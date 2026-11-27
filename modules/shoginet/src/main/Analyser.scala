@@ -26,33 +26,35 @@ final class Analyser(
     new lila.hub.DuctSequencer(maxSize = 256, timeout = 5 seconds, "shoginetAnalyser")
 
   def apply(game: Game, sender: Work.Sender): Fu[Boolean] =
-    (game.metadata.analysed ?? analysisRepo.exists(game.id)) flatMap {
-      case true => fuFalse
-      case _ =>
-        limiter(sender, ignoreConcurrentCheck = false) flatMap { accepted =>
-          accepted ?? {
-            makeWork(game, sender) pipe { work =>
-              workQueue {
-                repo getSimilarAnalysis work flatMap {
-                  case Some(similar) => {
-                    val maybeUpdatedSimilar = updateAnalysis(similar, sender)
-                    maybeUpdatedSimilar.foreach { a =>
-                      repo.updateAnalysis(a)
+    if (!game.analysable) fuFalse
+    else
+      (game.metadata.analysed ?? analysisRepo.exists(game.id)) flatMap {
+        case true => fuFalse
+        case _ =>
+          limiter(sender, ignoreConcurrentCheck = false) flatMap { accepted =>
+            accepted ?? {
+              makeWork(game, sender) pipe { work =>
+                workQueue {
+                  repo getSimilarAnalysis work flatMap {
+                    case Some(similar) => {
+                      val maybeUpdatedSimilar = updateAnalysis(similar, sender)
+                      maybeUpdatedSimilar.foreach { a =>
+                        repo.updateAnalysis(a)
+                      }
+                      funit
                     }
-                    funit
+                    case _ =>
+                      lila.mon.shoginet.analysis.requestCount("game").increment()
+                      evalCache skipPositions work.game flatMap { skipPositions =>
+                        lila.mon.shoginet.analysis.evalCacheHits.record(skipPositions.size)
+                        repo addAnalysis work.copy(skipPositions = skipPositions)
+                      }
                   }
-                  case _ =>
-                    lila.mon.shoginet.analysis.requestCount("game").increment()
-                    evalCache skipPositions work.game flatMap { skipPositions =>
-                      lila.mon.shoginet.analysis.evalCacheHits.record(skipPositions.size)
-                      repo addAnalysis work.copy(skipPositions = skipPositions)
-                    }
                 }
               }
-            }
-          } inject accepted
-        }
-    }
+            } inject accepted
+          }
+      }
 
   def apply(gameId: String, sender: Work.Sender): Fu[Boolean] =
     gameRepo game gameId flatMap { _ ?? { apply(_, sender) } }

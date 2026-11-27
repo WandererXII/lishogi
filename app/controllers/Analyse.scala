@@ -20,19 +20,21 @@ final class Analyse(
   def requestAnalysis(id: String) =
     Auth { implicit ctx => me =>
       OptionFuResult(env.game.gameRepo game id) { game =>
-        env.shoginet.analyser(
-          game,
-          lila.shoginet.Work.Sender(
-            userId = me.id.some,
-            postGameStudy = none,
-            ip = HTTPRequest.lastRemoteAddress(ctx.req).some,
-            mod = isGranted(_.Hunter),
-            system = false,
-          ),
-        ) map {
-          case true  => NoContent
-          case false => Unauthorized
-        }
+        if (!game.analysable) fuccess(BadRequest)
+        else
+          env.shoginet.analyser(
+            game,
+            lila.shoginet.Work.Sender(
+              userId = me.id.some,
+              postGameStudy = none,
+              ip = HTTPRequest.lastRemoteAddress(ctx.req).some,
+              mod = isGranted(_.Hunter),
+              system = false,
+            ),
+          ) map {
+            case true  => NoContent
+            case false => Unauthorized
+          }
       }
     }
 
