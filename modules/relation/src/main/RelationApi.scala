@@ -210,7 +210,12 @@ final class RelationApi(
       }
     }
 
-  def unfollowAll(u1: ID): Funit = repo.unfollowAll(u1)
+  def removeAllRelationsOf(userId: ID): Fu[Set[ID]] =
+    for {
+      followedIds <- fetchFollowing(userId)
+      _           <- repo.removeAllRelationsFrom(userId)
+      _           <- repo.removeAllFollowers(userId)
+    } yield followedIds
 
   def unblock(u1: ID, u2: ID): Funit =
     (u1 != u2) ?? {

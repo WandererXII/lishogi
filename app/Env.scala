@@ -146,8 +146,7 @@ final class Env(
       badApple = u.lameOrTrollOrAlt
       playbanned <- playban.api.hasCurrentBan(u.id)
       _          <- user.repo.disable(u.id, keepEmail = badApple || playbanned)
-      following  <- relation.api.fetchFollowing(u.id)
-      _          <- relation.api.unfollowAll(u.id)
+      following  <- relation.api.removeAllRelationsOf(u.id)
       _          <- user.rankingApi.remove(u.id)
       _          <- team.api.quitAll(u.id)
       _          <- challenge.api.removeByUserId(u.id)
