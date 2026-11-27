@@ -119,7 +119,8 @@ final class StudyApi(
           studyRepo.insert(res.study) >>
             chapterRepo.bulkInsert(res.chapters) >>-
             indexStudy(res.study) >>-
-            scheduleTimeline(res.study.id) inject res.study.some
+            scheduleTimeline(res.study.id) >>-
+            Bus.publish(actorApi.StartStudy(res.study.id), "startStudy") inject res.study.some
         }
       case StudyForm.importGame.AsChapterOf(studyId) =>
         byId(studyId) flatMap {
@@ -131,11 +132,7 @@ final class StudyApi(
             )(Who(user.id, Sri(""))) >> byIdWithChapter(studyId) inject study.some
           case _ => fuccess(none)
         } orElse importGame(data.copy(form = data.form.copy(asStr = none)), user)
-    }) addEffect {
-      _ ?? { s =>
-        Bus.publish(actorApi.StartStudy(s.id), "startStudy")
-      }
-    }
+    })
 
   def clone(me: User, prev: Study): Fu[Option[Study]] =
     Settings.UserSelection.allows(prev.settings.cloneable, prev, me.id.some) ?? {

@@ -10,6 +10,7 @@ case class LightGame(
     sentePlayer: Player,
     gotePlayer: Player,
     status: Status,
+    variant: shogi.variant.Variant = shogi.variant.Standard,
 ) {
   def playable                                        = status < Status.Aborted
   def player(color: Color): Player                    = color.fold(sentePlayer, gotePlayer)
@@ -32,5 +33,6 @@ object LightGame {
       F.playerUids  -> true,
       F.winnerColor -> true,
       F.status      -> true,
+      F.variant     -> true,
     )
 }

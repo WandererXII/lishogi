@@ -13,7 +13,10 @@ object activity {
 
   def apply(u: User, as: Iterable[lila.activity.ActivityView])(implicit ctx: Context) =
     div(cls := "activity")(
-      as.toSeq map { a =>
+      // kids don't see posts, teams and streams, so skip days left with nothing else
+      as.toSeq.filter { a =>
+        ctx.noKid || !a.copy(posts = None, teams = None, stream = false).isEmpty
+      } map { a =>
         st.section(
           h2(semanticDate(a.interval.getStart)),
           div(cls := "entries")(
@@ -25,9 +28,7 @@ object activity {
             a.corresMoves map { case (nb, povs) =>
               renderCorresMoves(nb, povs)
             },
-            a.corresEnds map { case (score, povs) =>
-              renderCorresEnds(score, povs)
-            },
+            a.corresEnds map { _ map renderCorresEnds },
             a.follows map renderFollows,
             a.simuls map renderSimuls(u),
             a.studies map renderStudies,
@@ -47,7 +48,7 @@ object activity {
       iconTag(Icons.patron),
       div(
         trans.activity.supportedNbMonths
-          .plural(p.months, p.months, a(href := routes.Plan.index)("Patron")), // patron
+          .plural(p.months, p.months, a(href := routes.Plan.index)(trans.patron.lishogiPatron())),
       ),
     )
 
@@ -137,13 +138,15 @@ object activity {
       ),
     )
 
-  private def renderCorresEnds(score: Score, povs: List[lila.game.LightPov])(implicit
+  private def renderCorresEnds(ends: lila.activity.ActivityView.CorresEnds)(implicit
       ctx: Context,
-  ) =
+  ) = {
+    import ends.{ povs, score }
     entryTag(
-      iconTag(Icons.correspondence),
+      iconTag(ends.perf.icon),
       div(
         trans.activity.completedNbGames.plural(score.size, subCount(score.size)),
+        (ends.perf != lila.rating.PerfType.Correspondence) option frag(" (", ends.perf.trans, ")"),
         score.rp.filterNot(_.isEmpty).map(ratingProgFrag),
         scoreFrag(score),
         subTag(
@@ -172,6 +175,7 @@ object activity {
         ),
       ),
     )
+  }
 
   private def renderFollows(all: Follows)(implicit ctx: Context) =
     entryTag(
@@ -183,9 +187,7 @@ object activity {
             else trans.activity.followedNbPlayers.pluralSame(f.actualNb),
             subTag(
               fragList(f.ids.map(id => showUsernameById(id.some))),
-              f.nb.map { nb =>
-                frag(" and ", nb - maxSubEntries, " more")
-              },
+              (f.actualNb - f.ids.size > 0) option frag(" +", f.actualNb - f.ids.size),
             ),
           )
         },
@@ -207,10 +209,10 @@ object activity {
                     trans.xSimul(s.name),
                     " - ",
                     trans.by(
-                      showUsernameById(s.hostId.some),
+                      showUsernameById(s.hostId.some, withLink = false),
                     ),
                   ),
-                  scoreFrag(Score(s.wins, s.losses, s.draws, none)),
+                  lila.activity.ActivityView.simulScore(s, u.id).some.filter(_.size > 0) map scoreFrag,
                 )
               },
             ),

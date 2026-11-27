@@ -48,10 +48,11 @@ final class JsonView(
     }
     implicit def tourEntryWrites(implicit lang: Lang): OWrites[TourEntry] =
       OWrites[TourEntry] { e =>
+        val name: String = getTourName.get(e.tourId) | s"${lila.i18n.I18nKeys.tournament.txt()} ${e.tourId}"
         Json.obj(
           "tournament" -> Json.obj(
             "id"   -> e.tourId,
-            "name" -> ~getTourName.get(e.tourId),
+            "name" -> name,
           ),
           "nbGames"     -> e.nbGames,
           "score"       -> e.score,
@@ -62,6 +63,7 @@ final class JsonView(
     implicit def toursWrites(implicit lang: Lang): OWrites[ActivityView.Tours] =
       Json.writes[ActivityView.Tours]
     implicit val puzzlesWrites: OWrites[Puzzles] = Json.writes[Puzzles]
+    implicit val stormWrites: OWrites[Storm]     = Json.writes[Storm]
     implicit def simulWrites(user: User): OWrites[Simul] =
       OWrites[Simul] { s =>
         Json.obj(
@@ -69,7 +71,7 @@ final class JsonView(
           "name"     -> s.name,
           "isHost"   -> (s.hostId == user.id),
           "variants" -> s.variants,
-          "score"    -> Score(s.wins, s.losses, s.draws, none),
+          "score"    -> ActivityView.simulScore(s, user.id),
         )
       }
     implicit val playerWrites: OWrites[Player] = OWrites[lila.game.Player] { p =>
@@ -104,6 +106,7 @@ final class JsonView(
         .obj("interval" -> a.interval)
         .add("games", a.games)
         .add("puzzles", a.puzzles)
+        .add("storm", a.storm)
         .add("tournaments", a.tours)
         .add("simuls", a.simuls.map(_ map simulWrites(user).writes))
         .add(
@@ -114,8 +117,10 @@ final class JsonView(
         )
         .add(
           "correspondenceEnds",
-          a.corresEnds.map { case (score, povs) =>
-            Json.obj("score" -> score, "games" -> povs)
+          a.corresEnds.map { ends =>
+            JsObject(ends.map { e =>
+              e.perf.key -> Json.obj("score" -> e.score, "games" -> e.povs)
+            })
           },
         )
         .add("follows" -> a.follows)
@@ -135,5 +140,6 @@ final class JsonView(
         }))
         .add("patron" -> a.patron)
         .add("stream" -> a.stream)
+        .add("signup" -> a.signup)
     }
 }

@@ -308,11 +308,11 @@ final class Api(
       implicit val lang = reqLang
       UserActivityRateLimitPerIP(HTTPRequest lastRemoteAddress req, cost = 1) {
         lila.mon.api.activity.increment(1)
-        env.user.repo named name flatMap {
+        env.user.repo enabledNamed name flatMap {
           _ ?? { user =>
             env.activity.read.recent(user) flatMap {
               _.map { env.activity.jsonView(_, user) }.sequenceFu
-            }
+            } dmap { acts => JsArray(acts).some }
           }
         } map toApiResult
       }(fuccess(Limited))

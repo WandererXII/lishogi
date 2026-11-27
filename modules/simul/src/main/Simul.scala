@@ -135,7 +135,7 @@ case class Simul(
   private def Created(s: => Simul): Simul = if (isCreated) s else this
 
   def wins    = pairings.count(p => p.finished && p.wins.has(false))
-  def draws   = pairings.count(p => p.finished && p.wins.isEmpty)
+  def draws   = pairings.count(p => p.finished && p.status != shogi.Status.Aborted && p.wins.isEmpty)
   def losses  = pairings.count(p => p.finished && p.wins.has(true))
   def ongoing = pairings.count(_.ongoing)
 }

@@ -335,6 +335,22 @@ paths:
       summary: Get user activity
       description: |
         Read data to generate the activity feed of a user.
+
+        Returns one object per day with activity, most recent first, for up to the last 31 days.
+        Every key except `interval` is optional and present only when there is something to show.
+
+        - `interval`: start and end of the day, in milliseconds since the epoch.
+        - `games`: real-time games, keyed by perf key. `rp` is the rating before the first game and after the last one.
+        - `puzzles`, `storm`: puzzles solved, and Tsume Storm runs played with the best score.
+        - `tournaments`: `nb` is the number of tournaments finished that day, `best` holds the 15 with the best `rankPercent`.
+          `rankPercent` is `rank * 100 / nbPlayers`, rounded down, at least 1: lower is better.
+        - `simuls`: for the host, `score` adds up all games; for a participant, it is their own game.
+        - `correspondenceMoves`: `nb` moves played in the listed games (15 at most).
+        - `correspondenceEnds`: finished correspondence games, keyed by perf key (15 games at most).
+        - `follows`: `in` are new followers, `out` are newly followed players.
+          `ids` lists at most 15 users; `nb` is the total and is present only when there are more than 15.
+        - `studies`, `teams`, `posts`: 15 entries at most per day. Forum post `text` is cut to 500 characters.
+        - `patron`: number of months supported. `stream`, `signup`: present and `true` when the user streamed or signed up that day.
       tags:
         - Users
       security: []
@@ -354,8 +370,120 @@ paths:
                 default: "'*'"
           content:
             application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - interval
+                  properties:
+                    interval:
+                      type: object
+                      properties:
+                        start:
+                          type: integer
+                        end:
+                          type: integer
+                    games:
+                      type: object
+                    puzzles:
+                      type: object
+                    storm:
+                      type: object
+                    tournaments:
+                      type: object
+                    simuls:
+                      type: array
+                    correspondenceMoves:
+                      type: object
+                    correspondenceEnds:
+                      type: object
+                    follows:
+                      type: object
+                    studies:
+                      type: array
+                    teams:
+                      type: array
+                    posts:
+                      type: array
+                    patron:
+                      type: object
+                    stream:
+                      type: boolean
+                    signup:
+                      type: boolean
               example:
-                https://gist.github.com/ornicar/0ee2d2427cb74ed1a35e86f5ba09fabc
+                - interval:
+                    start: 1764201600000
+                    end: 1764288000000
+                  games:
+                    realTime:
+                      win: 3
+                      loss: 1
+                      draw: 0
+                      rp:
+                        before: 1612
+                        after: 1641
+                  puzzles:
+                    score:
+                      win: 8
+                      loss: 2
+                      draw: 0
+                      rp:
+                        before: 1720
+                        after: 1734
+                  storm:
+                    runs: 2
+                    score: 27
+                  tournaments:
+                    nb: 1
+                    best:
+                      - tournament:
+                          id: "Ab3dE5gH"
+                          name: "Hourly Blitz Arena"
+                        nbGames: 4
+                        score: 9
+                        rank: 3
+                        rankPercent: 12
+                  correspondenceEnds:
+                    correspondence:
+                      score:
+                        win: 1
+                        loss: 0
+                        draw: 0
+                        rp:
+                          before: 1500
+                          after: 1523
+                      games:
+                        - id: "q7ZvKm2X"
+                          color: "sente"
+                          url: "/q7ZvKm2X/sente"
+                          opponent:
+                            user: "example-opponent"
+                            rating: 1480
+                  follows:
+                    in:
+                      ids:
+                        - "example-follower"
+                  teams:
+                    - url: "/team/example-team"
+                      name: "Example Team"
+                - interval:
+                    start: 1764115200000
+                    end: 1764201600000
+                  correspondenceMoves:
+                    nb: 5
+                    games:
+                      - id: "q7ZvKm2X"
+                        color: "sente"
+                        url: "/q7ZvKm2X/sente"
+                        opponent:
+                          user: "example-opponent"
+                          rating: 1480
+                  studies:
+                    - id: "kLm9PqRs"
+                      name: "Yagura openings"
+                  signup: true
 
   /api/puzzle/daily:
     get:

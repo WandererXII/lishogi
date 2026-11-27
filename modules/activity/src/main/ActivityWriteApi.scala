@@ -1,5 +1,7 @@
 package lila.activity
 
+import scala.concurrent.duration._
+
 import lila.common.Day
 import lila.db.dsl._
 import lila.db.ignoreDuplicateKey
@@ -10,18 +12,29 @@ import lila.user.User
 final class ActivityWriteApi(
     coll: Coll,
     studyApi: lila.study.StudyApi,
-)(implicit ec: scala.concurrent.ExecutionContext) {
+)(implicit
+    ec: scala.concurrent.ExecutionContext,
+    system: akka.actor.ActorSystem,
+) {
 
   import BSONHandlers._
   import activities._
   import model._
 
+  private val sequencer =
+    new lila.hub.DuctSequencers(
+      maxSize = 256,
+      expiration = 1 minute,
+      timeout = 10 seconds,
+      name = "activity.write",
+    )
+
   def game(game: Game): Funit =
-    game.userIds
+    (!game.isUnlimited) ?? game.userIds.distinct
       .flatMap { userId =>
         game.playerByUserId(userId) map { player =>
           updateToday(userId) { a =>
-            if (!game.isCorrespondence)
+            if (game.hasClock)
               a.copy(
                 games = a.games.orDefault
                   .add(game.perfType, Score.make(game wonBy player.color, RatingProg make player))
@@ -38,7 +51,7 @@ final class ActivityWriteApi(
       .void
 
   def forumPost(post: lila.forum.Post): Funit =
-    post.userId.filter(User.lishogiId !=) ?? { userId =>
+    (!post.troll && !post.isTeam) ?? post.userId.filter(User.lishogiId !=) ?? { userId =>
       updateToday(userId) { a =>
         a.copy(
           posts = (~a.posts + PostId(post.id)).some,
@@ -90,8 +103,12 @@ final class ActivityWriteApi(
         a.copy(follows = (~a.follows addIn from).some)
       }
 
+  def unfollow(from: User.ID, to: User.ID): Funit =
+    updateAll(to, "f.i.ids", from)(_ removeIn from) >>
+      updateAll(from, "f.o.ids", to)(_ removeOut to)
+
   def unfollowAll(from: User, following: Set[User.ID]) =
-    coll.secondaryPreferred.distinctEasy[User.ID, Set](
+    coll.distinctEasy[User.ID, Set](
       "f.o.ids",
       byUser(from.id),
     ) flatMap { extra =>
@@ -99,14 +116,19 @@ final class ActivityWriteApi(
       all.nonEmpty.?? {
         logger.info(s"${from.id} unfollow ${all.size} users")
         all
-          .map { userId =>
-            coll.update.one(
-              byUser(userId) ++ $doc("f.i.ids" -> from.id),
-              $pull("f.i.ids" -> from.id),
-            )
-          }
+          .map { userId => updateAll(userId, "f.i.ids", from.id)(_ removeIn from.id) }
           .sequenceFu
           .void
+      }
+    }
+
+  private def updateAll(userId: User.ID, field: String, id: User.ID)(f: Follows => Follows): Funit =
+    sequencer(userId) {
+      coll.list[Activity](byUser(userId) ++ $doc(field -> id)) flatMap {
+        _.map { a =>
+          val updated = a.copy(follows = a.follows.map(f).filterNot(_.isEmpty))
+          coll.update.one($id(updated.id), updated).void
+        }.sequenceFu.void
       }
     }
 
@@ -127,15 +149,17 @@ final class ActivityWriteApi(
   def streamStart(userId: User.ID) =
     updateToday(userId) { _.copy(stream = true) }
 
-  def erase(user: User) = coll.delete.one(byUser(user.id))
+  def erase(user: User) = sequencer(user.id) { coll.delete.one(byUser(user.id)).void }
 
   private def getToday(userId: User.ID): Fu[Option[Activity]] =
     coll.one[Activity](byUser(userId) ++ $doc(ActivityFields.day -> Day.today.value))
   private def getOrCreateToday(userId: User.ID): Fu[Activity] =
     getToday(userId) map { _ | Activity.make(userId) }
   private def updateToday(userId: User.ID)(f: Activity => Activity): Funit =
-    getOrCreateToday(userId) flatMap { old =>
-      val updated = f(old)
-      coll.update.one($id(updated.id), updated, upsert = true).void.recover(ignoreDuplicateKey)
+    sequencer(userId) {
+      getOrCreateToday(userId) flatMap { old =>
+        val updated = f(old)
+        coll.update.one($id(updated.id), updated, upsert = true).void.recover(ignoreDuplicateKey)
+      }
     }
 }

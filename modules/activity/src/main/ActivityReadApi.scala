@@ -6,6 +6,7 @@ import reactivemongo.api.ReadPreference
 
 import lila.db.dsl._
 import lila.game.LightPov
+import lila.rating.PerfType
 import lila.user.User
 
 final class ActivityReadApi(
@@ -15,15 +16,14 @@ final class ActivityReadApi(
     simulApi: lila.simul.SimulApi,
     studyApi: lila.study.StudyApi,
     tourLeaderApi: lila.tournament.LeaderboardApi,
+    teamApi: lila.team.TeamApi,
+    getTeamName: lila.team.GetTeamName,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import BSONHandlers._
   import model._
 
-  implicit private val ordering: Ordering.Double.TotalOrdering.type =
-    scala.math.Ordering.Double.TotalOrdering
-
-  private val recentNb = 7
+  private val recentNb = 3 * 7 // 3 weeks
 
   def recent(u: User): Fu[Vector[ActivityView]] =
     for {
@@ -38,7 +38,7 @@ final class ActivityReadApi(
       views <- activities.map { a =>
         one(a).mon(_.user segment "activity.view")
       }.sequenceFu
-    } yield addSignup(u.createdAt, views)
+    } yield addSignup(u.createdAt, views.filterNot(_.isEmpty))
 
   private def one(a: Activity): Fu[ActivityView] =
     for {
@@ -63,7 +63,15 @@ final class ActivityReadApi(
       corresEnds <- a.corres ?? { corres =>
         getLightPovs(a.userId, corres.end) dmap {
           _.map { povs =>
-            Score.make(povs) -> povs
+            // one entry per perf, variants are rated separately
+            povs
+              .groupBy(pov => PerfType.from(pov.game.variant, hasClock = false))
+              .map { case (pt, povs) =>
+                // corres.end is newest first, the score folds oldest first
+                ActivityView.CorresEnds(pt, Score.make(povs.reverse), povs)
+              }
+              .toList
+              .sortBy(-_.score.size)
           }
         }
       }
@@ -79,14 +87,25 @@ final class ActivityReadApi(
             studyApi publicIdNames studies.value dmap some
           }
           .map(_ filter (_.nonEmpty))
-      tours <- a.games.exists(_.hasNonCorres) ?? {
+      // only teams the user is still a member of, enabled and not deleted
+      teams <- a.teams ?? { t =>
+        t.value
+          .map { id =>
+            teamApi.belongsTo(id, a.userId) dmap { member =>
+              (member && getTeamName(id).isDefined) option id
+            }
+          }
+          .sequenceFu
+          .dmap { ids => activities.Teams(ids.flatten).some.filter(_.value.nonEmpty) }
+      }
+      tours <- (a.games.isDefined || a.corres.isDefined) ?? {
         val dateRange = a.date -> a.date.plusDays(1)
         tourLeaderApi
-          .timeRange(a.userId, dateRange)
+          .finishedInRange(a.userId, dateRange)
           .dmap { entries =>
             entries.nonEmpty option ActivityView.Tours(
               nb = entries.size,
-              best = entries.sortBy(_.rankRatio.value).take(activities.maxSubEntries),
+              best = entries.sortBy(_.rankRatio.value)(Ordering.Double.TotalOrdering).take(activities.maxSubEntries),
             )
           }
           .mon(_.user segment "activity.tours")
@@ -103,7 +122,7 @@ final class ActivityReadApi(
       corresEnds = corresEnds,
       follows = a.follows,
       studies = studies,
-      teams = a.teams,
+      teams = teams,
       tours = tours,
       stream = a.stream,
     )
@@ -113,7 +132,7 @@ final class ActivityReadApi(
       case ((false, as), a) if a.interval contains at => (true, as :+ a.copy(signup = true))
       case ((found, as), a)                           => (found, as :+ a)
     }
-    if (!found && views.sizeIs < recentNb && DateTime.now.minusDays(8).isBefore(at))
+    if (!found && views.sizeIs < recentNb && DateTime.now.minusDays(recentNb + 1).isBefore(at))
       views :+ ActivityView(
         interval = new Interval(at.withTimeAtStartOfDay, at.withTimeAtStartOfDay plusDays 1),
         signup = true,

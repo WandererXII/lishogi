@@ -57,7 +57,7 @@ object BSONHandlers {
       val startedAtPly =
         startedAtStep - (if ((startedAtStep % 2 == 1) == startedAtColor.sente) 1 else 0)
 
-      val gameVariant = Variant(r intD F.variant) | shogi.variant.Standard
+      val gameVariant = light.variant
 
       val plies =
         r int F.plies atMost Game.maxPlies(gameVariant) // unlimited can cause StackOverflowError
@@ -226,6 +226,7 @@ object BSONHandlers {
         sentePlayer = makePlayer(F.sentePlayer, Sente, senteId, senteUid),
         gotePlayer = makePlayer(F.gotePlayer, Gote, goteId, goteUid),
         status = r.get[Status](F.status),
+        variant = Variant(r intD F.variant) | shogi.variant.Standard,
       )
     }
   }

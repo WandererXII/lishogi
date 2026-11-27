@@ -16,12 +16,11 @@ object activities {
       copy(
         value = value + (pt -> value.get(pt).fold(score)(_ add score)),
       )
-    def hasNonCorres = value.exists(_._1 != PerfType.Correspondence)
   }
   implicit val GamesZero: Zero[Games] = Zero(Games(Map.empty))
 
   case class Posts(value: List[PostId]) extends AnyVal {
-    def +(postId: PostId) = Posts(postId :: value)
+    def +(postId: PostId) = Posts((postId :: value) take maxSubEntries)
   }
   case class PostId(value: String) extends AnyVal
   implicit val PostsZero: Zero[Posts] = Zero(Posts(Nil))
@@ -38,7 +37,7 @@ object activities {
 
   case class SimulId(value: String) extends AnyVal
   case class Simuls(value: List[SimulId]) extends AnyVal {
-    def +(s: SimulId) = copy(value = s :: value)
+    def +(s: SimulId) = copy(value = (s :: value).distinct take maxSubEntries)
   }
   implicit val SimulsZero: Zero[Simuls] = Zero(Simuls(Nil))
 
@@ -55,9 +54,11 @@ object activities {
   case class Patron(months: Int) extends AnyVal
 
   case class Follows(in: Option[FollowList], out: Option[FollowList]) {
-    def addIn(id: User.ID)  = copy(in = Some(~in + id))
-    def addOut(id: User.ID) = copy(out = Some(~out + id))
-    def isEmpty             = in.fold(true)(_.isEmpty) && out.fold(true)(_.isEmpty)
+    def addIn(id: User.ID)    = copy(in = Some(~in + id))
+    def addOut(id: User.ID)   = copy(out = Some(~out + id))
+    def removeIn(id: User.ID)  = copy(in = in.map(_ - id).filterNot(_.isEmpty))
+    def removeOut(id: User.ID) = copy(out = out.map(_ - id).filterNot(_.isEmpty))
+    def isEmpty               = in.fold(true)(_.isEmpty) && out.fold(true)(_.isEmpty)
   }
   case class FollowList(ids: List[User.ID], nb: Option[Int]) {
     def actualNb = nb | ids.size
@@ -70,13 +71,19 @@ object activities {
           nb = nb.map(1 +).orElse(newIds.sizeIs > maxSubEntries option newIds.size),
         )
       }
+    def -(id: User.ID) =
+      if (!ids.contains(id)) this
+      else {
+        val newIds = ids.filterNot(id ==)
+        copy(ids = newIds, nb = nb.map(_ - 1).filter(_ > newIds.size))
+      }
     def isEmpty = ids.isEmpty
   }
   implicit val FollowListZero: Zero[FollowList] = Zero(FollowList(Nil, None))
   implicit val FollowsZero: Zero[Follows]       = Zero(Follows(None, None))
 
   case class Studies(value: List[Study.Id]) extends AnyVal {
-    def +(s: Study.Id) = copy(value = (s :: value) take maxSubEntries)
+    def +(s: Study.Id) = copy(value = (s :: value).distinct take maxSubEntries)
   }
   implicit val StudiesZero: Zero[Studies] = Zero(Studies(Nil))
 

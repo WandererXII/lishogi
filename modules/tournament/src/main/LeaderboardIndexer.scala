@@ -1,6 +1,7 @@
 package lila.tournament
 
 import akka.stream.scaladsl._
+import org.joda.time.DateTime
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api._
 import reactivemongo.api.bson._
@@ -29,7 +30,7 @@ final private class LeaderboardIndexer(
         .cursor[Tournament](ReadPreference.secondaryPreferred)
         .documentSource()
         .via(lila.common.LilaStream.logRate[Tournament]("leaderboard index tour")(logger))
-        .mapAsyncUnordered(1)(generateTourEntries)
+        .mapAsyncUnordered(1)(tour => generateTourEntries(tour, tour.finishesAt))
         .mapConcat(identity)
         .via(lila.common.LilaStream.logRate[Entry]("leaderboard index entries")(logger))
         .grouped(500)
@@ -40,7 +41,7 @@ final private class LeaderboardIndexer(
 
   def indexOne(tour: Tournament): Funit =
     leaderboardRepo.coll.delete.one($doc("t" -> tour.id)) >>
-      generateTourEntries(tour) flatMap saveEntries
+      generateTourEntries(tour, DateTime.now) flatMap saveEntries
 
   private def saveEntries(entries: Seq[Entry]): Funit =
     entries.nonEmpty ?? leaderboardRepo.coll.insert
@@ -49,7 +50,7 @@ final private class LeaderboardIndexer(
       )
       .void
 
-  private def generateTourEntries(tour: Tournament): Fu[List[Entry]] =
+  private def generateTourEntries(tour: Tournament, finishedAt: DateTime): Fu[List[Entry]] =
     for {
       nbGames <-
         if (tour.isArena) pairingRepo.countByTourIdAndUserIds(tour.id)
@@ -68,7 +69,7 @@ final private class LeaderboardIndexer(
           freq = tour.schedule.map(_.freq),
           speed = tour.schedule.map(_.speed),
           perf = tour.perfType,
-          date = tour.startsAt,
+          date = finishedAt,
         )
       }
     }

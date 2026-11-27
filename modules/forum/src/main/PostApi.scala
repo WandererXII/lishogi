@@ -153,7 +153,11 @@ final class PostApi(
       }
     }
   def liteViewsByIds(postIds: Seq[Post.ID]): Fu[Seq[PostLiteView]] =
-    env.postRepo.byIds(postIds) flatMap liteViews
+    env.postRepo.coll
+      .find($inIds(postIds), $doc("editHistory" -> false, "ip" -> false).some)
+      .cursor[Post](ReadPreference.secondaryPreferred)
+      .list(postIds.size)
+      .flatMap(liteViews)
 
   def liteView(post: Post): Fu[Option[PostLiteView]] =
     liteViews(List(post)) dmap (_.headOption)

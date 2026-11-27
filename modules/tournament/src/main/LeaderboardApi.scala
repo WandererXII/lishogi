@@ -26,16 +26,16 @@ final class LeaderboardApi(
 
   def bestByUser(user: User, page: Int) = paginator(user, page, $sort asc "w")
 
-  def timeRange(userId: User.ID, range: (DateTime, DateTime)): Fu[List[Entry]] =
+  def finishedInRange(userId: User.ID, range: (DateTime, DateTime)): Fu[List[Entry]] =
     repo.coll
       .find(
         $doc(
           "u" -> userId,
-          "d" $gt range._1 $lt range._2,
+          "d" $gte range._1 $lt range._2,
         ),
       )
       .sort($sort desc "d")
-      .cursor[Entry]()
+      .cursor[Entry](ReadPreference.secondaryPreferred)
       .list()
 
   def chart(user: User): Fu[ChartData] = {

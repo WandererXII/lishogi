@@ -54,9 +54,13 @@ private object BSONHandlers {
       )
   }
 
+  // unknown perf keys are dropped, not merged into one RealTime entry
   implicit private[activity] lazy val gamesHandler: BSONHandler[Games] =
-    typedMapHandler[PerfType, Score](perfTypeKeyIso)
-      .as[Games](Games.apply, _.value)
+    stringMapHandler[Score]
+      .as[Games](
+        m => Games(m.flatMap { case (k, v) => PerfType.byKey(k).map(_ -> v) }),
+        _.value.map { case (k, v) => perfTypeKeyIso.to(k) -> v },
+      )
 
   implicit private[activity] lazy val gameIdHandler: BSONHandler[GameId] =
     BSONStringHandler.as[GameId](GameId.apply, _.value)

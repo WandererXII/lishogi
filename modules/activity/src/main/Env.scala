@@ -17,6 +17,7 @@ final class Env(
     tourLeaderApi: lila.tournament.LeaderboardApi,
     getTourName: lila.tournament.GetTourName,
     getTeamName: lila.team.GetTeamName,
+    teamApi: lila.team.TeamApi,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: ActorSystem,
@@ -42,6 +43,7 @@ final class Env(
     "startStudy",
     "streamStart",
     "stormRun",
+    "gdprErase",
   ) {
     case lila.game.actorApi.FinishGame(game, _, _) if !game.aborted => write.game(game).unit
     case lila.forum.actorApi.CreatePost(post)                       => write.forumPost(post).unit
@@ -51,6 +53,7 @@ final class Env(
       write.corresMove(move.gameId, userId).unit
     case lila.hub.actorApi.plan.MonthInc(userId, months) => write.plan(userId, months).unit
     case lila.hub.actorApi.relation.Follow(from, to)     => write.follow(from, to).unit
+    case lila.hub.actorApi.relation.UnFollow(from, to)   => write.unfollow(from, to).unit
     case lila.study.actorApi.StartStudy(id)              =>
       // wait some time in case the study turns private
       system.scheduler.scheduleOnce(5 minutes) { write.study(id).unit }.unit

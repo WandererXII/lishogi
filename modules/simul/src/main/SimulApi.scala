@@ -125,8 +125,10 @@ final class SimulApi(
                 }
               }
             } flatMap { s =>
-              Bus.publish(Simul.OnStart(s), "startSimul")
-              update(s) >>- currentHostIdsCache.invalidateUnit()
+              update(s) >>- {
+                Bus.publish(Simul.OnStart(s), "startSimul")
+                currentHostIdsCache.invalidateUnit()
+              }
             }
           }
         }
