@@ -61,7 +61,7 @@ final private class PuzzleTrustApi(colls: PuzzleColls)(implicit
     (user.perfs.bestStandardRating - 1500) / 300
   } atLeast 0
 
-  private def patronBonus(user: User) = (~user.planMonths * 5) atMost 20
+  private def patronBonus(user: User) = user.isPatron ?? 20
 
   private def modBonus(user: User) =
     if (user.roles.exists(_ contains "ROLE_PUZZLES")) 100

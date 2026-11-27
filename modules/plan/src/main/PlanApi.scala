@@ -68,10 +68,9 @@ final class PlanApi(
                   Patron(
                     _id = Patron.UserId(user.id),
                     payPal = payPal.some,
-                    lastLevelUp = Some(DateTime.now),
                   ).expireInOneMonth,
                 ) >>
-                  setDbUserPlan(user, lila.user.Plan.start) >>
+                  setDbUserPlanOnDonation(user, lila.user.Plan.start) >>
                   notifier.onStart(user)
               case Some(patron) =>
                 val p2 = patron
@@ -79,10 +78,9 @@ final class PlanApi(
                     payPal = payPal.some,
                     free = none,
                   )
-                  .levelUpIfPossible
                   .expireInOneMonth
                 patronColl.update.one($id(patron.id), p2) >>
-                  setDbUserPlanOnCharge(user, p2)
+                  setDbUserPlanOnDonation(user, user.plan.enable)
             } >> {
               charge.lifetimeWorthy ?? setLifetime(user)
             } >>- logger.info(s"Charged ${user.username} with paypal: $cents")
@@ -90,13 +88,10 @@ final class PlanApi(
         }
     }
 
-  private def setDbUserPlanOnCharge(user: User, patron: Patron): Funit = {
-    val plan =
-      if (patron.canLevelUp) user.plan.incMonths
-      else user.plan.enable
-    Bus.publish(lila.hub.actorApi.plan.MonthInc(user.id, plan.months), "plan")
-    setDbUserPlan(user, plan)
-  }
+  private def setDbUserPlanOnDonation(user: User, plan: lila.user.Plan): Funit =
+    setDbUserPlan(user, plan) >>- {
+      Bus.publish(lila.hub.actorApi.plan.MonthInc(user.id, plan.months), "plan")
+    }
 
   import PlanApi.SyncResult.ReloadUser
   import PlanApi.SyncResult.Synced
@@ -163,21 +158,13 @@ final class PlanApi(
       cents = Cents(amount * 100), // dollars to cents
     )
     addCharge(charge)
-    userRepo.setPlan(
-      user,
-      lila.user.Plan(
-        months = user.plan.months | 1,
-        active = true,
-        since = user.plan.since orElse DateTime.now.some,
-      ),
-    ) >> patronColl.update
+    setDbUserPlanOnDonation(user, user.plan.enable) >> patronColl.update
       .one(
         $id(user.id),
         $set(
-          "lastLevelUp" -> DateTime.now,
-          "lifetime"    -> false,
-          "patreon"     -> true,
-          "expiresAt"   -> DateTime.now.plusMonths(1).plusDays(1),
+          "lifetime"  -> false,
+          "patreon"   -> true,
+          "expiresAt" -> DateTime.now.plusMonths(1).plusDays(1),
         ),
         upsert = true,
       )
@@ -187,18 +174,13 @@ final class PlanApi(
   def setLifetime(user: User): Funit =
     userRepo.setPlan(
       user,
-      lila.user.Plan(
-        months = user.plan.months | 1,
-        active = true,
-        since = user.plan.since orElse DateTime.now.some,
-      ),
+      user.plan.enable,
     ) >> patronColl.update
       .one(
         $id(user.id),
         $set(
-          "lastLevelUp" -> DateTime.now,
-          "lifetime"    -> true,
-          "free"        -> Patron.Free(DateTime.now),
+          "lifetime" -> true,
+          "free"     -> Patron.Free(DateTime.now),
         ),
         upsert = true,
       )
@@ -207,19 +189,14 @@ final class PlanApi(
   def giveMonth(user: User): Funit =
     userRepo.setPlan(
       user,
-      lila.user.Plan(
-        months = user.plan.months | 1,
-        active = true,
-        since = user.plan.since orElse DateTime.now.some,
-      ),
+      user.plan.enable,
     ) >> patronColl.update
       .one(
         $id(user.id),
         $set(
-          "lastLevelUp" -> DateTime.now,
-          "lifetime"    -> false,
-          "free"        -> Patron.Free(DateTime.now),
-          "expiresAt"   -> DateTime.now.plusMonths(1).plusDays(1),
+          "lifetime"  -> false,
+          "free"      -> Patron.Free(DateTime.now),
+          "expiresAt" -> DateTime.now.plusMonths(1).plusDays(1),
         ),
         upsert = true,
       )

@@ -8,20 +8,12 @@ case class Patron(
     free: Option[Patron.Free] = none,
     expiresAt: Option[DateTime] = none,
     lifetime: Option[Boolean] = None,
-    lastLevelUp: Option[DateTime] = None,
     patreon: Option[Boolean] = None,
 ) {
 
   def id = _id
 
   def userId = _id.value
-
-  def canLevelUp = lastLevelUp.exists(_.isBefore(DateTime.now.minusDays(25)))
-
-  def levelUpIfPossible =
-    copy(
-      lastLevelUp = if (canLevelUp) Some(DateTime.now) else lastLevelUp,
-    )
 
   def expireInOneMonth: Patron =
     copy(
