@@ -146,6 +146,7 @@ final class Env(
       badApple = u.lameOrTrollOrAlt
       playbanned <- playban.api.hasCurrentBan(u.id)
       _          <- user.repo.disable(u.id, keepEmail = badApple || playbanned)
+      following  <- relation.api.fetchFollowing(u.id)
       _          <- relation.api.unfollowAll(u.id)
       _          <- user.rankingApi.remove(u.id)
       _          <- team.api.quitAll(u.id)
@@ -158,9 +159,7 @@ final class Env(
       _          <- coach.api.remove(u.id)
       reports    <- report.api.processAndGetBySuspect(lila.report.Suspect(u))
       _          <- self ?? mod.logApi.selfCloseAccount(u.id, reports)
-      _ <- u.marks.troll ?? relation.api.fetchFollowing(u.id) flatMap {
-        activity.write.unfollowAll(u, _)
-      }
+      _          <- u.marks.troll ?? activity.write.unfollowAll(u, following)
     } yield Bus.publish(lila.hub.actorApi.security.CloseAccount(u.id), "accountClose")
 
   Bus.subscribeFun("garbageCollect") { case lila.hub.actorApi.security.GarbageCollect(userId) =>
