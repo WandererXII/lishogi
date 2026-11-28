@@ -32,10 +32,10 @@ final class NotationDump(
       realPlayers.fold(notation)(_.update(game, notation))
     }
 
-  private def addEvals(p: Notation, analysis: Analysis): Notation =
+  private[api] def addEvals(p: Notation, analysis: Analysis): Notation =
     analysis.infos.foldLeft(p) { case (notation, info) =>
       notation.updatePly(
-        info.ply,
+        info.ply - analysis.startPly,
         move => {
           val comment = info.cp
             .map(_.pawns.toString)

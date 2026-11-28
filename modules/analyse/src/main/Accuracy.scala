@@ -30,7 +30,8 @@ object Accuracy {
     )
 
   def diffsList(pov: PovLike, analysis: Analysis): List[Int] = {
-    if (pov.color == pov.startColor) Info.start(pov.startedAtPly) :: analysis.infos
+    if (pov.color == pov.startColor)
+      (analysis.startInfo | Info(pov.startedAtPly, lila.tree.Eval.empty)) :: analysis.infos
     else analysis.infos
   }.grouped(2)
     .foldLeft(List[Int]()) {

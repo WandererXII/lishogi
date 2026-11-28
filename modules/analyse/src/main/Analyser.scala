@@ -9,7 +9,6 @@ import lila.hub.actorApi.map.TellIfExists
 final class Analyser(
     gameRepo: GameRepo,
     analysisRepo: AnalysisRepo,
-    requesterApi: RequesterApi,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   def get(game: Game): Fu[Option[Analysis]] =
@@ -27,14 +26,12 @@ final class Analyser(
               sendAnalysisProgress(analysis, complete = true) >>- {
                 Bus.publish(actorApi.AnalysisReady(game, analysis), "analysisReady")
                 Bus.publish(InsertGame(game), "gameSearchInsert")
-                requesterApi.save(analysis).unit
               }
           }
         }
       case Some(_) =>
         analysisRepo.save(analysis) >>
-          sendAnalysisProgress(analysis, complete = true) >>-
-          requesterApi.save(analysis).unit
+          sendAnalysisProgress(analysis, complete = true)
     }
 
   def progress(analysis: Analysis): Funit = sendAnalysisProgress(analysis, complete = false)

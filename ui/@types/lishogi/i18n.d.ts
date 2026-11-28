@@ -2095,6 +2095,7 @@ declare global {
     | 'study:onlyContributorsCanRequestAnalysis'
     | 'study:getAFullComputerAnalysis'
     | 'study:makeSureTheChapterIsComplete'
+    | 'study:analysisRequestDeclined'
     | 'study:allSyncMembersRemainOnTheSamePosition'
     | 'study:shareChanges'
     | 'study:playing'

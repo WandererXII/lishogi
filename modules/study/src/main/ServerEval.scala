@@ -1,5 +1,6 @@
 package lila.study
 
+import scala.concurrent.Promise
 import scala.concurrent.duration._
 
 import play.api.libs.json._
@@ -14,6 +15,7 @@ import lila.analyse.Info
 import lila.hub.actorApi.shoginet.PostGameStudyRequest
 import lila.hub.actorApi.shoginet.StudyChapterRequest
 import lila.tree.Node.Comment
+import lila.tree.Node.Comments
 import lila.user.User
 
 object ServerEval {
@@ -25,11 +27,21 @@ object ServerEval {
 
     private val onceEvery = lila.memo.OnceEvery(5 minutes)
 
-    def apply(study: Study, chapter: Chapter, userId: User.ID): Funit =
+    // onDeclined is called when shoginet refuses the request (e.g. daily limit)
+    // or fails to handle it, so the pending eval doesn't stay stuck
+    def apply(study: Study, chapter: Chapter, userId: User.ID)(onDeclined: => Unit): Funit =
       chapter.serverEval.fold(true) { eval =>
         !eval.done && onceEvery(chapter.id.value)
       } ?? {
         chapterRepo.startServerEval(chapter) >>- {
+          val accepted = Promise[Boolean]()
+          accepted.future onComplete { res =>
+            res.failed foreach { e =>
+              logger.warn(s"Server eval request failed for ${study.id}/${chapter.id}", e)
+            }
+            if (!res.getOrElse(false))
+              (chapterRepo.clearPendingServerEval(chapter) >>- onDeclined).unit
+          }
           chapter.setup.gameId
             .ifTrue(chapter.isFirstGameRootChapter)
             .fold {
@@ -40,6 +52,7 @@ object ServerEval {
                 variant = chapter.setup.variant,
                 moves = chapter.root.mainline.map(_.usi).toList,
                 userId = userId,
+                accepted = accepted,
               )
             } { gameId =>
               shoginet ! PostGameStudyRequest(
@@ -47,6 +60,7 @@ object ServerEval {
                 gameId = gameId,
                 studyId = study.id.value,
                 chapterId = chapter.id.value,
+                accepted = accepted,
               )
             }
         }
@@ -68,15 +82,14 @@ object ServerEval {
                 .fold(chapter.root.mainline.zip(analysis.infoAdvices).toList)(Path.root) {
                   case (path, (node, (info, advOpt))) =>
                     chapter.root.nodeAt(path).flatMap { parent =>
-                      analysisLine(parent, chapter.setup.variant, info) map { subTree =>
-                        parent.addChild(subTree) -> subTree
-                      }
-                    } ?? { case (newParent, subTree) =>
-                      chapterRepo.addSubTree(subTree, newParent, path)(chapter)
+                      analysisLine(parent, chapter.setup.variant, info) map { parent -> _ }
+                    } ?? { case (parent, subTree) =>
+                      chapterRepo.mergeSubTree(subTree, parent, path)(chapter)
                     } >> {
                       import BSONHandlers._
                       import Node.{ BsonFields => F }
-                      ((info.eval.score.isDefined && node.score.isEmpty) || (advOpt.isDefined && !node.comments.hasLishogiComment)) ??
+                      val judgement = judgementUpdate(node, advOpt, complete)
+                      ((info.eval.score.isDefined && node.score.isEmpty) || judgement.isDefined) ??
                         chapterRepo
                           .setNodeValues(
                             chapter,
@@ -85,26 +98,14 @@ object ServerEval {
                               F.score -> info.eval.score
                                 .ifTrue {
                                   node.score.isEmpty ||
-                                  advOpt.isDefined && node.comments
-                                    .findBy(Comment.Author.Lishogi)
-                                    .isEmpty
+                                  advOpt.isDefined && !node.comments.hasLishogiComment
                                 }
                                 .flatMap(EvalScoreBSONHandler.writeOpt),
-                              F.comments -> advOpt
-                                .map { adv =>
-                                  node.comments + Comment(
-                                    Comment.Id.make,
-                                    Comment.Text(
-                                      adv.makeComment(withEval = false, withBestMove = true),
-                                    ),
-                                    Comment.Author.Lishogi,
-                                  )
-                                }
+                              F.comments -> judgement
+                                .map(_._1)
                                 .flatMap(CommentsBSONHandler.writeOpt),
-                              F.glyphs -> advOpt
-                                .map { adv =>
-                                  node.glyphs merge Glyphs.fromList(List(adv.judgment.glyph))
-                                }
+                              F.glyphs -> judgement
+                                .map(_._2)
                                 .flatMap(GlyphsBSONHandler.writeOpt),
                             ),
                           )
@@ -126,6 +127,41 @@ object ServerEval {
             } logFailure logger
         }
       }
+
+    // Judgement comment and glyph of a node, or None when they don't change.
+    private def judgementUpdate(
+        node: Node,
+        advOpt: Option[lila.analyse.Advice],
+        complete: Boolean,
+    ): Option[(Comments, Glyphs)] = {
+      val hadJudgement = node.comments.hasLishogiComment
+      (complete || !hadJudgement) ?? {
+        val userGlyphs =
+          if (hadJudgement && node.glyphs.moveOrDrop.exists(judgementGlyphs.contains))
+            node.glyphs.copy(moveOrDrop = None)
+          else node.glyphs
+        val userComments = Comments(node.comments.value.filterNot(_.by == Comment.Author.Lishogi))
+        val updated = advOpt.fold(userComments -> userGlyphs) { adv =>
+          val comment = Comment(
+            Comment.Id.make,
+            Comment.Text(adv.makeComment(withEval = false, withBestMove = true)),
+            Comment.Author.Lishogi,
+          )
+          val glyphs =
+            if (userGlyphs.moveOrDrop.isDefined) userGlyphs
+            else
+              userGlyphs.copy(moveOrDrop = adv.judgment.glyph match {
+                case g: shogi.format.Glyph.MoveOrDropAssessment => g.some
+                case _                                          => none
+              })
+          (if (hadJudgement) node.comments.set(comment) else node.comments + comment) -> glyphs
+        }
+        Option.when(updated != (node.comments -> node.glyphs))(updated)
+      }
+    }
+
+    private val judgementGlyphs: Set[shogi.format.Glyph] =
+      lila.analyse.Advice.Judgement.all.map(_.glyph).toSet
 
     def postGameStudies(analysis: Analysis, complete: Boolean) =
       analysis.postGameStudies foreach { pgs =>

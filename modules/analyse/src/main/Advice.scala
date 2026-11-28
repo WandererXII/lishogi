@@ -55,8 +55,9 @@ object Advice {
     val all = List(Inaccuracy, Mistake, Blunder)
   }
 
+  // no judgement based on a missing eval
   def apply(prev: Info, info: Info): Option[Advice] =
-    CpAdvice(prev, info) orElse MateAdvice(prev, info)
+    (!prev.isEmpty && !info.isEmpty) ?? (CpAdvice(prev, info) orElse MateAdvice(prev, info))
 
   private[analyse] case class CpAdvice(
       judgment: Advice.Judgement,

@@ -11,17 +11,19 @@ final class RequesterApi(coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   private def today = formatter.print(DateTime.now)
 
-  def save(analysis: Analysis): Funit =
-    coll.update
-      .one(
-        $id(analysis.uid | "anonymous"),
-        $inc("total" -> 1) ++
-          $inc(today -> 1) ++
-          $set("last" -> analysis.id),
+  def tryAdd(userId: User.ID, max: Int): Fu[Boolean] = {
+    val day = today
+    coll
+      .findAndUpdateEasy[Bdoc](
+        $id(userId),
+        $inc("total" -> 1) ++ $inc(day -> 1),
+        fetchNewObject = true,
         upsert = true,
       )
-      .void
-
-  def countToday(userId: User.ID): Fu[Int] =
-    coll.primitiveOne[Int]($id(userId), today) map (~_)
+      .flatMap { doc =>
+        if (doc.flatMap(_.getAsOpt[Int](day)).exists(_ > max))
+          coll.update.one($id(userId), $inc("total" -> -1) ++ $inc(day -> -1)) inject false
+        else fuTrue
+      }
+  }
 }

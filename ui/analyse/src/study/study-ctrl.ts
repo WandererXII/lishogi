@@ -1,6 +1,7 @@
 import { prop } from 'common/common';
 import throttle from 'common/throttle';
 import { debounce } from 'common/timings';
+import { i18n } from 'i18n';
 import { makeNotation } from 'shogi/notation';
 import type { Config } from 'shogiground/config';
 import { path as treePath } from 'tree';
@@ -458,6 +459,12 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     },
     validationError(d: any) {
       alert(d.error);
+    },
+    serverEvalDeclined(d: { chapterId: string }) {
+      if (d.chapterId !== vm.chapterId) return;
+      serverEval.reset();
+      redraw();
+      alert(i18n('study:analysisRequestDeclined'));
     },
     setComment(d: any) {
       const position = d.p;

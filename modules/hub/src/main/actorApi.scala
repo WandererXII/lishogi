@@ -224,6 +224,7 @@ package shoginet {
       gameId: String,
       studyId: String,
       chapterId: String,
+      accepted: Promise[Boolean],
   )
   case class StudyChapterRequest(
       studyId: String,
@@ -232,6 +233,7 @@ package shoginet {
       variant: shogi.variant.Variant,
       moves: List[Usi],
       userId: String,
+      accepted: Promise[Boolean],
   )
 }
 

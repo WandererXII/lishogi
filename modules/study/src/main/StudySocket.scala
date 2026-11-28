@@ -191,7 +191,7 @@ final private class StudySocket(
           }
         case "requestAnalysis" =>
           o.get[Chapter.Id]("d") foreach { chapterId =>
-            user foreach { api.analysisRequest(studyId, chapterId, _) }
+            who foreach { api.analysisRequest(studyId, chapterId, _) }
           }
         case "invite" =>
           for {
@@ -417,6 +417,8 @@ final private class StudySocket(
   def reloadSri(sri: Sri) = notifySri(sri, "reload", JsNull)
   def reloadSriBecauseOf(sri: Sri, chapterId: Chapter.Id) =
     notifySri(sri, "reload", Json.obj("chapterId" -> chapterId))
+  def serverEvalDeclined(chapterId: Chapter.Id, sri: Sri) =
+    notifySri(sri, "serverEvalDeclined", Json.obj("chapterId" -> chapterId))
   def validationError(error: String, sri: Sri) =
     notifySri(sri, "validationError", Json.obj("error" -> error))
 

@@ -4,6 +4,8 @@ import org.joda.time.DateTime
 
 import shogi.Color
 
+import lila.tree.Eval
+
 case class Analysis(
     id: String, // game ID, or chapter ID if studyId is set
     studyId: Option[String],
@@ -13,14 +15,20 @@ case class Analysis(
     uid: Option[String], // requester lishogi ID
     by: Option[String],  // analyser lishogi ID
     date: DateTime,
+    startEval: Option[Eval] = None,
 ) {
 
   def requestedBy = uid | "lishogi"
 
+  // eval before the first move, none if unknown
+  // Older analyses don't store it, assume default start eval for startPly 0
+  lazy val startInfo: Option[Info] =
+    startEval.map(Info(startPly, _)) orElse (startPly == 0).option(Info.start(startPly))
+
   lazy val infoAdvices: InfoAdvices = {
-    (Info.start(startPly) :: infos) sliding 2 collect { case List(prev, info) =>
+    (startInfo :: infos.map(some)) sliding 2 collect { case List(prev, Some(info)) =>
       info -> {
-        info.hasVariation ?? Advice(prev, info)
+        info.hasVariation ?? prev.flatMap(Advice(_, info))
       }
     }
   }.toList
@@ -68,6 +76,7 @@ object Analysis {
         uid = r strO "uid",
         by = r strO "by",
         date = r date "date",
+        startEval = r strO "se" map (Info.decodeEval(startPly, _)),
       )
     }
     def writes(w: BSON.Writer, o: Analysis) =
@@ -80,6 +89,7 @@ object Analysis {
         "uid"     -> o.uid,
         "by"      -> o.by,
         "date"    -> w.date(o.date),
+        "se"      -> o.startEval.map(e => Info(o.startPly, e.dropBest).encode),
       )
   }
 }

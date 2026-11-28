@@ -70,6 +70,8 @@ object Info {
       case _ => Info(ply, Eval.empty)
     }
 
+  def decodeEval(ply: Int, str: String): Eval = decode(ply, str).eval
+
   def decodeList(str: String, fromPly: Int): List[Info] =
     str.split(listSeparator).toList.zipWithIndex map { case (infoStr, index) =>
       decode(index + 1 + fromPly, infoStr)

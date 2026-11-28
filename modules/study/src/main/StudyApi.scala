@@ -847,10 +847,12 @@ final class StudyApi(
 
   def resetAllRanks = studyRepo.resetAllRanks
 
-  def analysisRequest(studyId: Study.Id, chapterId: Chapter.Id, userId: User.ID): Funit =
+  def analysisRequest(studyId: Study.Id, chapterId: Chapter.Id, who: Who): Funit =
     sequenceStudyWithChapter(studyId, chapterId) { case Study.WithChapter(study, chapter) =>
-      Contribute(userId, study) {
-        serverEvalRequester(study, chapter, userId)
+      Contribute(who.u, study) {
+        serverEvalRequester(study, chapter, who.u) {
+          sendTo(study.id)(_.serverEvalDeclined(chapter.id, who.sri))
+        }
       }
     }
 

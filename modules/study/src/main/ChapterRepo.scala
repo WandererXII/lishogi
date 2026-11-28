@@ -129,6 +129,39 @@ final class ChapterRepo(
     coll(_.update.one($id(chapter.id), $set(set))).void
   }
 
+  // writes only the nodes of subTree that don't exist under parent yet,
+  // existing nodes (and their comments, glyphs, children, position) are left untouched
+  def mergeSubTree(
+      subTree: Node,
+      parent: RootOrNode,
+      parentPath: Path,
+  )(chapter: Chapter): Funit = {
+    val set = mergeToBsonDoc(chapter.root, parent, parentPath, Vector(subTree))
+    (!set.isEmpty) ?? coll(_.update.one($id(chapter.id), $set(set))).void
+  }
+
+  private def mergeToBsonDoc(
+      root: Node.Root,
+      parent: RootOrNode,
+      parentPath: Path,
+      nodes: Vector[Node],
+  ): Bdoc = {
+    val (newParent, set) = nodes.foldLeft(parent -> $empty) { case ((p, set), node) =>
+      p.children
+        .get(node.id)
+        .fold(
+          (p addChild node) -> (set ++ $doc(subTreeToBsonElements(root, parentPath, node))),
+        ) { existing =>
+          p -> (set ++ mergeToBsonDoc(root, existing, parentPath + existing, node.children.nodes))
+        }
+    }
+    set ++ {
+      (newParent.children.nodes.sizeIs > 1 && newParent.children.nodes.sizeIs > parent.children.nodes.size) ?? $doc(
+        pathToField(root, parentPath, Node.BsonFields.order) -> newParent.children.nodes.map(_.id),
+      )
+    }
+  }
+
   private def subTreeToBsonElements(
       root: Node.Root,
       parentPath: Path,
@@ -236,6 +269,10 @@ final class ChapterRepo(
         ),
       )
     }.void
+
+  // so a declined request can be made again
+  def clearPendingServerEval(chapter: Chapter) =
+    coll(_.unsetField($id(chapter.id) ++ $doc("serverEval.done" -> false), "serverEval")).void
 
   def completeServerEval(chapter: Chapter) =
     coll(_.updateField($id(chapter.id), "serverEval.done", true)).void

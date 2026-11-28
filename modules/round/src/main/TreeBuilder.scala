@@ -55,7 +55,7 @@ object TreeBuilder {
           clock = withFlags.clocks ?? game.clock.map { c =>
             Centis.ofSeconds(c.limitSeconds)
           },
-          eval = infos lift 0 map makeEval,
+          eval = analysis.flatMap(_.startEval) orElse (infos lift 0 map makeEval),
         )
         def makeBranch(index: Int, p: shogi.Position, usi: Usi) = {
           val sfen   = p.toSfen
