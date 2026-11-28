@@ -36,19 +36,12 @@ final class Analyser(
               makeWork(game, sender) pipe { work =>
                 workQueue {
                   repo getSimilarAnalysis work flatMap {
-                    case Some(similar) => {
-                      val maybeUpdatedSimilar = updateAnalysis(similar, sender)
-                      maybeUpdatedSimilar.foreach { a =>
-                        repo.updateAnalysis(a)
+                    case Some(similar) =>
+                      repo.addAnalysisRequester(similar.id, sender) flatMap { added =>
+                        // the work was completed or given up meanwhile
+                        !added ?? addGameWork(work)
                       }
-                      funit
-                    }
-                    case _ =>
-                      lila.mon.shoginet.analysis.requestCount("game").increment()
-                      evalCache skipPositions work.game flatMap { skipPositions =>
-                        lila.mon.shoginet.analysis.evalCacheHits.record(skipPositions.size)
-                        repo addAnalysis work.copy(skipPositions = skipPositions)
-                      }
+                    case _ => addGameWork(work)
                   }
                 }
               }
@@ -81,8 +74,14 @@ final class Analyser(
     }
 
   def study(req: lila.hub.actorApi.shoginet.StudyChapterRequest): Fu[Boolean] =
-    analysisRepo exists req.chapterId flatMap {
-      case true => fuFalse
+    analysisRepo byId req.chapterId flatMap {
+      case Some(analysis) =>
+        // already analysed (the merge didn't complete): deliver it again
+        Bus.publish(
+          lila.analyse.actorApi.StudyAnalysisProgress(analysis, complete = true),
+          "studyAnalysisProgress",
+        )
+        fuTrue
       case _ => {
         import req._
         val sender = Work.Sender(req.userId.some, none, none, mod = false, system = false)
@@ -99,8 +98,8 @@ final class Analyser(
                 moves = moves take maxPlies map (_.usi) mkString " ",
               ),
               puzzleWorthy = false,
-              // if gote moves first, use 1 as startPly so the analysis doesn't get reversed
-              startPly = initialSfen.flatMap(_.color).??(_.fold(0, 1)),
+              // odd when gote moves first, so the analysis doesn't get reversed
+              startPly = initialSfen.flatMap(_.toPosition(variant)).fold(0)(_.startedAtPly),
               sender = sender,
             )
             workQueue {
@@ -119,33 +118,13 @@ final class Analyser(
       }
     }
 
-  private def updateAnalysis(
-      analysis: Work.Analysis,
-      sender: Work.Sender,
-  ): Option[Work.Analysis] = {
-    val senderUpdate = updateAnalysisSender(analysis, sender)
-    val pgsUpdates =
-      sender.postGameStudy.flatMap(
-        updateAnalysisPostGameStudies(senderUpdate.getOrElse(analysis), _),
-      )
-
-    pgsUpdates.orElse(senderUpdate)
+  private def addGameWork(work: Work.Analysis): Funit = {
+    lila.mon.shoginet.analysis.requestCount("game").increment()
+    evalCache skipPositions work.game flatMap { skipPositions =>
+      lila.mon.shoginet.analysis.evalCacheHits.record(skipPositions.size)
+      repo addAnalysis work.copy(skipPositions = skipPositions)
+    }
   }
-
-  private def updateAnalysisSender(
-      analysis: Work.Analysis,
-      sender: Work.Sender,
-  ): Option[Work.Analysis] =
-    if (analysis.isAcquired || !analysis.sender.system || sender.system)
-      none
-    else analysis.copy(sender = sender).some
-
-  private def updateAnalysisPostGameStudies(
-      analysis: Work.Analysis,
-      postGameStudy: lila.analyse.Analysis.PostGameStudy,
-  ): Option[Work.Analysis] =
-    if (analysis.postGameStudies.contains(postGameStudy)) none
-    else analysis.copy(postGameStudies = analysis.postGameStudies + postGameStudy).some
 
   private def makeWork(game: Game, sender: Work.Sender): Work.Analysis =
     makeWork(

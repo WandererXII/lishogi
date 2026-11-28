@@ -86,7 +86,7 @@ final class ShoginetApi(
         .one[Work.Analysis]
         .flatMap {
           _ ?? { work =>
-            repo.updateAnalysis(work assignTo client) inject work.some
+            repo.acquireAnalysis(work.id, client) inject work.some
           }
         }
     }.map { _ map JsonApi.analysis(config.analysisNodes) }
@@ -131,11 +131,15 @@ final class ShoginetApi(
               {
                 analysisBuilder(client, work, complete.analysis) flatMap { analysis =>
                   monitor.analysis(work, client, complete)
-                  repo.deleteAnalysis(work) inject PostAnalysisResult.Complete(work, analysis)
+                  repo.deleteAnalysis(work.id) map { deleted =>
+                    // include post-game studies added while the work was running
+                    val pgs = deleted.fold(analysis.postGameStudies)(_.postGameStudies)
+                    PostAnalysisResult.Complete(work, analysis.copy(postGameStudies = pgs))
+                  }
                 }
               } recoverWith { case e: Exception =>
                 Monitor.failure(work, client, e)
-                repo.updateOrGiveUpAnalysis(work.invalid) >> fufail(e)
+                repo.releaseOrGiveUpAnalysis(work) >> fufail(e)
               }
             case partial: PartialAnalysis =>
               {
@@ -173,7 +177,7 @@ final class ShoginetApi(
       repo.getAnalysis(workId).map(_.filter(_ isAcquiredBy client)) flatMap {
         _ ?? { work =>
           Monitor.abort(client)
-          repo.updateAnalysis(work.abort)
+          repo.releaseOrGiveUpAnalysis(work)
         }
       }
     }

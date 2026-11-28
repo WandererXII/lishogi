@@ -67,7 +67,7 @@ final private class Cleaner(
       }
       .take(200)
       .mapAsyncUnordered(4) { ana =>
-        repo.updateOrGiveUpAnalysis(ana.timeout) >>-
+        repo.releaseOrGiveUpAnalysis(ana) >>-
           logger.info(s"Timeout analysis $ana") >>-
           ana.acquired.foreach { ack =>
             Monitor.timeout(ack.userId)

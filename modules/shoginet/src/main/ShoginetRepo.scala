@@ -2,6 +2,7 @@ package lila.shoginet
 
 import scala.concurrent.duration._
 
+import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -59,14 +60,44 @@ final private class ShoginetRepo(
       ),
     )
 
-  def addAnalysis(ana: Work.Analysis)    = analysisColl.insert.one(ana).void
-  def getAnalysis(id: Work.Id)           = analysisColl.find(selectWork(id)).one[Work.Analysis]
-  def updateAnalysis(ana: Work.Analysis) = analysisColl.update.one(selectWork(ana.id), ana).void
-  def deleteAnalysis(ana: Work.Analysis) = analysisColl.delete.one(selectWork(ana.id)).void
-  def giveUpAnalysis(ana: Work.Analysis) =
-    deleteAnalysis(ana) >>- logger.warn(s"Give up on analysis $ana")
-  def updateOrGiveUpAnalysis(ana: Work.Analysis) =
-    if (ana.isOutOfTries) giveUpAnalysis(ana) else updateAnalysis(ana)
+  def addAnalysis(ana: Work.Analysis) = analysisColl.insert.one(ana).void
+  def getAnalysis(id: Work.Id)        = analysisColl.find(selectWork(id)).one[Work.Analysis]
+
+  // Analysis works are updated field by field, not replaced with a possibly stale copy:
+  // Analyser adds requesters while clients acquire and complete the work.
+  def acquireAnalysis(id: Work.Id, client: Client) =
+    analysisColl.update
+      .one(
+        selectWork(id),
+        $set(
+          "acquired"     -> Work.Acquired(client.key, client.userId, DateTime.now),
+          "lastTryByKey" -> client.key,
+        ) ++ $inc("tries" -> 1),
+      )
+      .void
+
+  def releaseOrGiveUpAnalysis(ana: Work.Analysis): Funit =
+    if (ana.isOutOfTries) deleteAnalysis(ana.id).void >>- logger.warn(s"Give up on analysis $ana")
+    else analysisColl.update.one(selectWork(ana.id), $unset("acquired")).void
+
+  // returns the work as it was when deleted, with requesters added since it was read
+  def deleteAnalysis(id: Work.Id): Fu[Option[Work.Analysis]] =
+    analysisColl.findAndModify(selectWork(id), analysisColl.removeModifier) map {
+      _.result[Work.Analysis]
+    }
+
+  // a user takes over a queued system request, a post-game study is informed once it's done;
+  // false if the post-game study wasn't added because the work no longer exists
+  def addAnalysisRequester(id: Work.Id, sender: Work.Sender): Fu[Boolean] =
+    (!sender.system ?? analysisColl.update
+      .one(
+        selectWork(id) ++ $doc("acquired" $exists false, "sender.system" -> true),
+        $set("sender" -> sender),
+      )
+      .void) >>
+      sender.postGameStudy.fold(fuTrue) { pgs =>
+        analysisColl.update.one(selectWork(id), $addToSet("postGameStudies" -> pgs)).map(_.n > 0)
+      }
 
   def addPuzzle(puzzle: Work.Puzzle)         = puzzleColl.insert.one(puzzle).void
   def addPuzzles(puzzles: List[Work.Puzzle]) = puzzleColl.insert.many(puzzles).void

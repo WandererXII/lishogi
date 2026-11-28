@@ -13,7 +13,7 @@ final private class Limiter(
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   def apply(sender: Work.Sender, ignoreConcurrentCheck: Boolean): Fu[Boolean] =
-    (fuccess(ignoreConcurrentCheck) >>| concurrentCheck(sender)) flatMap {
+    (if (ignoreConcurrentCheck) queuedStudyCheck(sender) else concurrentCheck(sender)) flatMap {
       case false => fuFalse
       case true  => perDayCheck(sender)
     }
@@ -31,7 +31,6 @@ final private class Limiter(
         !analysisColl.exists(
           $doc(
             "sender.userId" -> userId,
-            "game.variant"  -> shogi.variant.Standard.id,
           ),
         )
       case Work.Sender(_, _, Some(ip), _, _) =>
@@ -43,13 +42,28 @@ final private class Limiter(
       case _ => fuFalse
     }
 
+  private val maxQueuedStudyWorks = 5
+
+  private def queuedStudyCheck(sender: Work.Sender) =
+    sender match {
+      case Work.Sender(_, _, _, mod, system) if mod || system => fuTrue
+      case Work.Sender(Some(userId), _, _, _, _) =>
+        analysisColl.countSel(
+          $doc(
+            "sender.userId" -> userId,
+            "game.studyId" $exists true,
+          ),
+        ) map (_ < maxQueuedStudyWorks)
+      case _ => fuTrue
+    }
+
   private val maxPerDay = 30
 
   private def perDayCheck(sender: Work.Sender) =
     sender match {
       case Work.Sender(_, _, _, mod, system) if mod || system => fuTrue
       case Work.Sender(Some(userId), _, _, _, _) =>
-        requesterApi.countToday(userId) map (_ < maxPerDay)
+        requesterApi.tryAdd(userId, maxPerDay)
       case Work.Sender(_, _, Some(ip), _, _) =>
         fuccess {
           RequestLimitPerIP(ip, cost = 1)(true)(false)

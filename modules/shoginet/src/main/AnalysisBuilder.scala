@@ -22,24 +22,21 @@ final private class AnalysisBuilder(evalCache: ShoginetEvalCache)(implicit
       evals: List[Option[Evaluation.OrSkipped]],
       isPartial: Boolean = true,
   ): Fu[Analysis] =
-    evalCache.evals(work) flatMap { cachedFull =>
-      // remove first eval in partial analysis
-      // to prevent the mobile app from thinking it's complete
-      // https://github.com/veloce/lichobile/issues/722
-      val cached = if (isPartial) cachedFull - 0 else cachedFull
+    evalCache.evals(work) flatMap { cached =>
       def debug  = s"${work.game.variant.key} analysis for ${work.game.id} by ${client.fullId}"
+      val merged = mergeEvalsAndCached(work, evals, cached)
       VariationValidation(
         work.game,
         Analysis(
           id = work.game.id,
           studyId = work.game.studyId,
           postGameStudies = work.postGameStudies,
-          infos =
-            makeInfos(mergeEvalsAndCached(work, evals, cached), work.game.usiList, work.startPly),
+          infos = makeInfos(merged, work.game.usiList, work.startPly),
           startPly = work.startPly,
           uid = work.sender.userId,
           by = !client.lishogi option client.userId.value,
           date = DateTime.now,
+          startEval = makeStartEval(merged, work.startPly),
         ),
       ) match {
         case (analysis, errors) =>
@@ -70,6 +67,12 @@ final private class AnalysisBuilder(evalCache: ShoginetEvalCache)(implicit
           none[Evaluation]
         }
     }
+
+  private def makeStartEval(evals: List[Option[Evaluation]], startedAtPly: Int): Option[Eval] =
+    evals.headOption.flatten.filterNot(_.isCheckmate) map { e =>
+      val eval = Eval(e.score.cp, e.score.mate, None)
+      if (startedAtPly % 2 == 1) eval.invert else eval
+    } filter (e => e.cp.isDefined || e.mate.isDefined)
 
   private def makeInfos(
       evals: List[Option[Evaluation]],

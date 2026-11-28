@@ -98,20 +98,29 @@ final class Env(
             gameId,
             Work.Sender(userId = none, postGameStudy = none, ip = none, mod = false, system = true),
           ).unit
-        case lila.hub.actorApi.shoginet.PostGameStudyRequest(userId, gameId, studyId, chapterId) =>
-          analyser
-            .postGameStudy(
+        case lila.hub.actorApi.shoginet.PostGameStudyRequest(
+              userId,
               gameId,
-              Work.Sender(
-                userId = userId.some,
-                postGameStudy = lila.analyse.Analysis.PostGameStudy(studyId, chapterId).some,
-                ip = none,
-                mod = false,
-                system = false,
+              studyId,
+              chapterId,
+              accepted,
+            ) =>
+          accepted
+            .completeWith(
+              analyser.postGameStudy(
+                gameId,
+                Work.Sender(
+                  userId = userId.some,
+                  postGameStudy = lila.analyse.Analysis.PostGameStudy(studyId, chapterId).some,
+                  ip = none,
+                  mod = false,
+                  system = false,
+                ),
               ),
             )
             .unit
-        case req: lila.hub.actorApi.shoginet.StudyChapterRequest => analyser.study(req).unit
+        case req: lila.hub.actorApi.shoginet.StudyChapterRequest =>
+          req.accepted.completeWith(analyser.study(req)).unit
       }
     }),
     name = config.actorName,
