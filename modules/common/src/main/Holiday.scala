@@ -33,7 +33,10 @@ object Holiday {
       case (_, JANUARY, 1) =>
         YearStart.some
 
-      case (_, FEBRUARY, 3) =>
+      case (2029 | 2033, FEBRUARY, 2) =>
+        Setsubun.some
+
+      case (year, FEBRUARY, 3) if year != 2029 && year != 2033 =>
         Setsubun.some
 
       case (_, MARCH, 3) =>
@@ -45,8 +48,9 @@ object Holiday {
       case (_, JULY, 7) =>
         Tanabata.some
 
+      // Tsukimi dates are listed up to 2030 only, extend in time
       case (2026, SEPTEMBER, 25) | (2027, SEPTEMBER, 15) | (2028, OCTOBER, 3) |
-          (2029, SEPTEMBER, 2) | (2030, SEPTEMBER, 12) =>
+          (2029, SEPTEMBER, 22) | (2030, SEPTEMBER, 12) =>
         Tsukimi.some
 
       case (_, SEPTEMBER, 29) =>

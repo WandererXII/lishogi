@@ -20,7 +20,7 @@ object Protocol {
   }
 
   object AuthorizationCode {
-    def random() = AuthorizationCode(s"liu_${lila.common.ThreadLocalRandom.nextString(32)}")
+    def random() = AuthorizationCode(s"liu_${lila.common.Random.secureString(32)}")
   }
 
   case class ClientId(value: String) extends AnyVal

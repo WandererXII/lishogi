@@ -74,10 +74,7 @@ object HTTPRequest {
 
   def isHuman(req: RequestHeader) = !isCrawler(req) && !isShoginet(req)
 
-  def isFacebookOrTwitterBot(req: RequestHeader) =
-    userAgent(req) ?? { ua =>
-      ua.contains("facebookexternalhit/") || ua.contains("twitterbot/")
-    }
+  val isFacebookOrTwitterBot = UaMatcher("""(?i)facebookexternalhit/|twitterbot/""")
 
   private[this] val fileExtensionRegex = """\.(?<!^\.)[a-zA-Z0-9]{2,4}$""".r
 

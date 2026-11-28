@@ -98,8 +98,12 @@ object RawHtml {
           val csb = new jStringBuilder()
           if (!isTldInternal) csb.append(domain)
           if (pathS >= 0) {
-            if (sArr(pathS) != '/') csb.append('/')
-            csb.append(sArr, pathS, end - pathS)
+            // internal: skip extra leading slashes, "//host" would be a protocol-relative (off-site) href
+            val from =
+              if (isTldInternal) Math.min(end, pathS + sArr.segmentLength(_ == '/', pathS))
+              else pathS
+            if (from == end || sArr(from) != '/') csb.append('/')
+            csb.append(sArr, from, end - from)
           }
 
           val allButScheme = escapeHtmlRaw(csb.toString)

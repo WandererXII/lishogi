@@ -82,6 +82,14 @@ class RawHtmlTest extends Specification {
       addLinks("@foo") must_== """<a href="/@/foo">@foo</a>"""
     }
 
+    "no protocol-relative internal links" in {
+      addLinks("see lishogi.org//evil.com now") must_==
+        """see <a href="/evil.com">lishogi.org/evil.com</a> now"""
+      addLinks("https://lishogi.org//evil.com/x") must_==
+        """<a href="/evil.com/x">lishogi.org/evil.com/x</a>"""
+      addLinks("lishogi.org///x") must_== """<a href="/x">lishogi.org/x</a>"""
+      addLinks("""lishogi.org/\\evil.com""") must not contain """href="/\\"""
+    }
     "handle weird characters" in {
       addLinks("lishogi.org/-–%20") must_== """<a href="/-–%20">lishogi.org/-–%20</a>"""
     }

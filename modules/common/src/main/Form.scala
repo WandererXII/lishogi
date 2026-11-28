@@ -49,15 +49,15 @@ object Form {
 
   def trim(m: Mapping[String]) = m.transform[String](_.trim, identity)
 
-  // trims and removes garbage chars before validation
+  // removes garbage chars and trims before validation
   val cleanTextFormatter: Formatter[String] = new Formatter[String] {
     def bind(key: String, data: Map[String, String]) =
       data
         .get(key)
-        .map(_.trim)
         .map(StringUtils.removeGarbageChars)
+        .map(_.trim)
         .toRight(Seq(FormError(key, "error.required", Nil)))
-    def unbind(key: String, value: String) = Map(key -> StringUtils.removeGarbageChars(value.trim))
+    def unbind(key: String, value: String) = Map(key -> StringUtils.removeGarbageChars(value).trim)
   }
 
   val cleanText: Mapping[String] = of(cleanTextFormatter)
