@@ -68,7 +68,16 @@ trait CollExt { self: dsl with QueryBuilderExt =>
           readConcern = ReadConcern.Local,
         )
 
-    def exists(selector: Bdoc): Fu[Boolean] = countSel(selector).dmap(0 !=)
+    def exists(selector: Bdoc): Fu[Boolean] =
+      coll
+        .count(
+          selector = selector.some,
+          limit = 1.some,
+          skip = 0,
+          hint = None,
+          readConcern = ReadConcern.Local,
+        )
+        .dmap(0 !=)
 
     def byOrderedIds[D: BSONDocumentReader, I: BSONWriter](
         ids: Iterable[I],
@@ -117,7 +126,7 @@ trait CollExt { self: dsl with QueryBuilderExt =>
         .cursor[Bdoc]()
         .list()
         .dmap {
-          _ flatMap { _.getAsOpt[V](field) }
+          _ flatMap { readField[V](_, field) }
         }
 
     def primitive[V: BSONReader](selector: Bdoc, sort: Bdoc, field: String): Fu[List[V]] =
@@ -127,7 +136,7 @@ trait CollExt { self: dsl with QueryBuilderExt =>
         .cursor[Bdoc]()
         .list()
         .dmap {
-          _ flatMap { _.getAsOpt[V](field) }
+          _ flatMap { readField[V](_, field) }
         }
 
     def primitive[V: BSONReader](selector: Bdoc, sort: Bdoc, nb: Int, field: String): Fu[List[V]] =
@@ -137,7 +146,7 @@ trait CollExt { self: dsl with QueryBuilderExt =>
         .cursor[Bdoc]()
         .list(nb)
         .dmap {
-          _ flatMap { _.getAsOpt[V](field) }
+          _ flatMap { readField[V](_, field) }
         }
 
     def primitiveOne[V: BSONReader](selector: Bdoc, field: String): Fu[Option[V]] =
@@ -145,7 +154,7 @@ trait CollExt { self: dsl with QueryBuilderExt =>
         .find(selector, $doc(field -> true).some)
         .one[Bdoc]
         .dmap {
-          _ flatMap { _.getAsOpt[V](field) }
+          _ flatMap { readField[V](_, field) }
         }
 
     def primitiveOne[V: BSONReader](selector: Bdoc, sort: Bdoc, field: String): Fu[Option[V]] =
@@ -154,7 +163,7 @@ trait CollExt { self: dsl with QueryBuilderExt =>
         .sort(sort)
         .one[Bdoc]
         .dmap {
-          _ flatMap { _.getAsOpt[V](field) }
+          _ flatMap { readField[V](_, field) }
         }
 
     def primitiveMap[I: BSONReader: BSONWriter, V](
@@ -295,8 +304,25 @@ trait CollExt { self: dsl with QueryBuilderExt =>
         collation = none,
         arrayFilters = Seq.empty,
       ) map {
-        _.value flatMap implicitly[BSONDocumentReader[D]].readOpt
+        _.value flatMap { doc =>
+          implicitly[BSONDocumentReader[D]].readTry(doc) match {
+            case scala.util.Success(d) => d.some
+            case scala.util.Failure(err) =>
+              logger.warn(
+                s"findAndUpdateEasy ${coll.name} ${BSONDocument pretty selector}: can't decode document: ${err.getMessage}",
+              )
+              none
+          }
+        }
       }
 
   }
+
+  // resolves dotted paths ("glicko.r") through sub-documents; arrays are not traversed
+  private def readField[V: BSONReader](doc: BSONDocument, field: String): Option[V] =
+    field.indexOf('.') match {
+      case -1 => doc.getAsOpt[V](field)
+      case i =>
+        doc.getAsOpt[BSONDocument](field.take(i)).flatMap(readField[V](_, field.drop(i + 1)))
+    }
 }

@@ -14,6 +14,15 @@ case class ByteArray(value: Array[Byte]) {
     } mkString ","
 
   override def toString = toHexStr
+
+  // compare by content, not by array reference
+  override def equals(other: Any) =
+    other match {
+      case o: ByteArray => java.util.Arrays.equals(value, o.value)
+      case _            => false
+    }
+
+  override def hashCode = java.util.Arrays.hashCode(value)
 }
 
 object ByteArray {

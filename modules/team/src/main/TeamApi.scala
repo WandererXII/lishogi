@@ -287,7 +287,7 @@ final class TeamApi(
     teamRepo.coll
       .find(
         $doc(
-          "name".$startsWith(java.util.regex.Pattern.quote(term), "i"),
+          "name".$startsWith(term, "i"),
           "enabled" -> true,
         ),
       )

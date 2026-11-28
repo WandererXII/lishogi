@@ -39,6 +39,11 @@ trait dsl {
 
   def $id[T: BSONWriter](id: T): Bdoc = $doc("_id" -> id)
 
+  def escapeRegex(str: String): String =
+    str.flatMap { c =>
+      if ("\\^$.|?*+()[]{}".contains(c)) s"\\$c" else c.toString
+    }
+
   def $inIds[T: BSONWriter](ids: Iterable[T]): Bdoc =
     $id($doc("$in" -> ids))
 
@@ -107,6 +112,7 @@ trait dsl {
     $doc("$unset" -> $doc((Seq(field) ++ fields).map(k => (k, BSONString("")))))
   }
 
+  /** Empty list gives `$empty`: never use it alone as an update, that replaces the document. */
   def $unset(fields: Seq[String]): Bdoc =
     fields.nonEmpty ?? {
       $doc("$unset" -> $doc(fields.map(k => (k, BSONString("")))))
@@ -132,7 +138,9 @@ trait dsl {
   /** Matches values that are greater than or equal to the value specified in the query. */
   def $gte[T: BSONWriter](value: T) = $doc("$gte" -> value)
 
-  /** Matches any of the values that exist in an array specified in the query. */
+  /** Matches any of the values that exist in an array specified in the query. Spread a collection:
+    * `$in(xs: _*)`.
+    */
   def $in[T: BSONWriter](values: T*) = $doc("$in" -> values)
 
   /** Matches values that are less than the value specified in the query. */
@@ -144,7 +152,9 @@ trait dsl {
   /** Matches all values that are not equal to the value specified in the query. */
   def $ne[T: BSONWriter](value: T) = $doc("$ne" -> value)
 
-  /** Matches values that do not exist in an array specified to the query. */
+  /** Matches values that do not exist in an array specified to the query. Spread a collection:
+    * `$nin(xs: _*)`.
+    */
   def $nin[T: BSONWriter](values: T*) = $doc("$nin" -> values)
 
   def $exists(value: Boolean) = $doc("$exists" -> value)
@@ -312,8 +322,9 @@ trait dsl {
     def $regex(value: String, options: String = ""): SimpleExpression[BSONRegex] =
       SimpleExpression(field, BSONRegex(value, options))
 
+    // `value` is a literal prefix, not a pattern
     def $startsWith(value: String, options: String = ""): SimpleExpression[BSONRegex] =
-      $regex(s"^$value", options)
+      $regex(s"^${escapeRegex(value)}", options)
   }
 
   trait ArrayOperators { self: ElementBuilder =>
@@ -357,4 +368,4 @@ trait dsl {
 
 }
 
-object dsl extends dsl with CollExt with QueryBuilderExt with CursorExt with Handlers
+object dsl extends dsl with CollExt with QueryBuilderExt with Handlers

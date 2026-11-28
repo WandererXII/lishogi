@@ -34,7 +34,7 @@ final class MsgSearch(
         $doc(
           "users" -> $doc(
             $eq(me.id),
-            "$regex" -> BSONRegex(s"^$q", ""),
+            "$regex" -> BSONRegex(s"^${escapeRegex(q)}", ""),
           ),
           "del" $ne me.id,
         ),

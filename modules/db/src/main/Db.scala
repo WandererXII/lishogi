@@ -46,7 +46,7 @@ final class Db(
       }
       .await(5.seconds, s"db:$name"),
   ) { lap =>
-    logger.info(s"MongoDB connected to $uri in ${lap.showDuration}")
+    logger.info(s"MongoDB connected to ${redactUri(uri)} in ${lap.showDuration}")
   }
 
   def apply(name: CollName): Coll = db(name.value)
@@ -55,4 +55,8 @@ final class Db(
     db.runCommand(command, FailoverStrategy.strict)
       .one[dsl.Bdoc](readPreference)
   })
+
+  // hide the `user:password@` part of a connection URI
+  private def redactUri(uri: String): String =
+    uri.replaceFirst("^(mongodb(?:\\+srv)?://)[^/]*@", "$1***@")
 }
