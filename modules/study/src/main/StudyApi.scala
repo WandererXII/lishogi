@@ -785,7 +785,7 @@ final class StudyApi(
             lang = data.lang
               .filter(_.nonEmpty)
               .flatMap(dl =>
-                lila.i18n.LangList.allWithMissing.collectFirst {
+                lila.i18n.LangList.allLangsSorted.collectFirst {
                   case (l, _) if l.code == dl => l
                 },
               )

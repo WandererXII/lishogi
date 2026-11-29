@@ -35,7 +35,7 @@ final class Dasher(env: Env) extends LilaController(env) {
               "lang" -> Json.obj(
                 "current"  -> ctx.lang.code,
                 "accepted" -> I18nLangPicker.allFromRequestHeaders(ctx.req).map(_.code),
-                "list"     -> LangList.choices,
+                "list"     -> LangList.translatedChoices,
               ),
               "sound" -> Json.obj(
                 "system" -> JsArray(lila.pref.SoundSet.all.map { sound =>

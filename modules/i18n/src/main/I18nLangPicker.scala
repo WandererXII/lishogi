@@ -31,18 +31,32 @@ object I18nLangPicker {
     langs.sortBy { mine.getOrElse(_, Int.MaxValue) }
   }
 
+  // explicit choice for languages with several supported variants,
+  // the rest is deterministic (first by code wins)
+  private val preferredByLanguage: Map[String, Lang] = Map(
+    "en" -> enLang,
+    "pt" -> Lang("pt", "BR"),
+  )
+
   private val defaultByLanguage: Map[String, Lang] =
-    LangList.all.keys
+    LangList.translated.keys.toList
+      .sortBy(_.code)
       .foldLeft(Map.empty[String, Lang]) { case (acc, lang) =>
-        acc + (lang.language -> lang)
-      }
+        if (acc contains lang.language) acc else acc + (lang.language -> lang)
+      } ++ preferredByLanguage
+
+  // languages without own translations mapped to a close supported language
+  private val languageAliases: Map[String, Lang] = Map(
+    "no" -> Lang("nb", "NO"),
+    "nn" -> Lang("nb", "NO"),
+  )
 
   def findCloser(to: Lang): Option[Lang] =
-    if (LangList.all.keySet contains to) Some(to)
+    if (LangList.translated.keySet contains to) Some(to)
     else if (to.language == "zh") {
       if (List("TW", "HK", "MO").contains(to.country) || to.script == "Hant") Lang.get("zh-TW")
       else Lang.get("zh-CN")
-    } else defaultByLanguage.get(to.language)
+    } else languageAliases.get(to.language) orElse defaultByLanguage.get(to.language)
 
   def byQuery(code: String): Option[Lang] = byStr(code)
 

@@ -46,25 +46,32 @@ object MessageCompiler {
         val puts = xmlFiles flatMap { case (db, file) =>
           try {
             val xml = XML.loadFile(file)
-            xml.child.collect {
+            xml.child.flatMap {
               case e if e.label == "string" =>
-                val safe = escape(e.text)
-                val translation = escapeHtmlOption(safe) match {
-                  case None          => s"""new Simple(\"\"\"$safe\"\"\")"""
-                  case Some(escaped) => s"""new Escaped(\"\"\"$safe\"\"\",\"\"\"$escaped\"\"\")"""
-                }
-                s"""m.put(${toKey(e, db)},$translation)"""
-              case e if e.label == "plurals" =>
-                val items: Map[String, String] = e.child
-                  .filter(_.label == "item")
-                  .map { i =>
-                    ucfirst(i.\("@quantity").toString) -> s"""\"\"\"${escape(i.text)}\"\"\""""
+                escape(e.text, locale, db, e) map { safe =>
+                  val translation = escapeHtmlOption(safe) match {
+                    case None          => s"""new Simple(\"\"\"$safe\"\"\")"""
+                    case Some(escaped) => s"""new Escaped(\"\"\"$safe\"\"\",\"\"\"$escaped\"\"\")"""
                   }
-                  .toMap
-                s"""m.put(${toKey(e, db)},new Plurals(${pluralMap(items)}))"""
+                  s"""m.put(${toKey(e, db)},$translation)"""
+                }
+              case e if e.label == "plurals" =>
+                val items: Option[Map[String, String]] = e.child
+                  .filter(_.label == "item")
+                  .foldLeft(Option(Map.empty[String, String])) { (acc, i) =>
+                    for {
+                      m    <- acc
+                      safe <- escape(i.text, locale, db, e)
+                    } yield m + (ucfirst(i.\("@quantity").toString) -> s"""\"\"\"$safe\"\"\"""")
+                  }
+                items map { its => s"""m.put(${toKey(e, db)},new Plurals(${pluralMap(its)}))""" }
+              case _ => None
             }
           } catch {
-            case _: Exception => Nil
+            case _: java.io.FileNotFoundException => Nil
+            case e: Exception =>
+              println(s"[warn] [i18n] Skipped whole file $file (locale $locale, db $db): $e")
+              Nil
           }
         }
 
@@ -119,12 +126,14 @@ private object Registry {
 
   private def quote(msg: String) = s"""""\"$msg""\""""
 
-  private def escape(str: String) = {
+  private def escape(str: String, locale: String, db: String, e: scala.xml.Node): Option[String] =
     // is someone trying to inject scala code?
-    if (str contains "\"\"\"") sys error s"Skipped translation: $str"
+    if (str contains "\"\"\"") {
+      println(s"[warn] [i18n] Skipped translation $locale ${toKey(e, db)}: $str")
+      None
+    }
     // crowdin escapes ' and " with \, and encodes &. We'll do it at runtime instead.
-    else str.replace("\\'", "'").replace("\\\"", "\"")
-  }
+    else Some(str.replace("\\'", "'").replace("\\\"", "\""))
 
   private def pluralMap(items: Map[String, String]): String =
     if (items.size > 4) s"""Map(${items.map { case (k, v) => s"$k->$v" } mkString ","})"""

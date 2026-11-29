@@ -7,7 +7,7 @@ object LangList {
   val english  = enLang -> "English"
   val japanese = jaLang -> "日本語"
 
-  val all = Map(
+  val translated = Map(
     english,
     Lang("af", "ZA") -> "Afrikaans",
     Lang("ar", "SA") -> "العربية",
@@ -49,8 +49,7 @@ object LangList {
     Lang("zh", "TW") -> "繁體中文",
   )
 
-  // lishogi not translated to these
-  val missing = Map(
+  val untranslated = Map(
     Lang("as", "IN")  -> "অসমীয়া",
     Lang("az", "AZ")  -> "Azərbaycanca",
     Lang("bg", "BG")  -> "български език",
@@ -107,24 +106,25 @@ object LangList {
     Lang("zu", "ZA")  -> "isiZulu",
   )
 
-  lazy val allWithMissing =
-    (all ++ missing).toList.sortBy(_._1.code)
+  lazy val allLangs: Map[Lang, String] = translated ++ untranslated
+
+  lazy val allLangsSorted: List[(Lang, String)] = allLangs.toList.sortBy(_._1.code)
 
   // English and Japanese on top
   // Instead of "en-GB" and "en-US" we get only "en"
-  lazy val allByLangCodesSorted: List[(String, String)] =
-    List(
-      (languageCode(english._1)  -> english._2),
-      (languageCode(japanese._1) -> japanese._2),
-    ) ++ ((all ++ missing).toSeq
-      .foldLeft(Map.empty[String, String]) { case (acc, (k, v)) =>
-        val nk = languageCode(k)
-        if (acc.contains(nk)) acc else acc + (nk -> v)
-      })
-      .toList
-      .sortBy(_._1)
+  lazy val allByLangCodesSorted: List[(String, String)] = {
+    val top = List(english, japanese).map { case (l, n) => languageCode(l) -> n }
+    // for a code shared by several langs (pt), prefer the lang it resolves to
+    val byCode = allLangsSorted
+      .groupBy { case (l, _) => languageCode(l) }
+      .map { case (code, langs) =>
+        val preferred = I18nLangPicker.byStr(code)
+        code -> langs.find(lv => preferred contains lv._1).getOrElse(langs.head)._2
+      }
+    top ++ byCode.removedAll(top.map(_._1)).toList.sortBy(_._1)
+  }
 
-  lazy val popular: List[Lang] = {
+  lazy val translatedPopular: List[Lang] = {
     // 01/06/2023 based on db.user4.aggregate({$sortByCount:'$lang'}).toArray()
     // GB should be third, but let's have en together
     val langs =
@@ -154,14 +154,13 @@ object LangList {
         "da-DK",
         "th-TH",
         "ar-SA",
-        "no-NO",
+        "nb-NO",
         "ro-RO",
         "ca-ES",
         "el-GR",
         "he-IL",
         "sr-SP",
         "id-ID",
-        "nb-NO",
         "be-BY",
         "af-ZA",
         "hi-IN",
@@ -173,7 +172,7 @@ object LangList {
         .flatMap(Lang.get)
         .zipWithIndex
         .toMap
-    all.keys.toList.sortBy(l => langs.getOrElse(l, Int.MaxValue))
+    translated.keys.toList.sortBy(l => langs.getOrElse(l, Int.MaxValue))
   }
 
   // based on https://crowdin.com/project/lishogi
@@ -201,15 +200,23 @@ object LangList {
   case class Only(langs: Seq[String]) extends AlternativeLangs
 
   // no english, sorted by popularity
-  lazy val alternativeHrefLangCodes: List[String] =
-    popular.withFilter(l => mostlyTranslated.contains(l.code)).map(languageCode).take(15)
+  lazy val translatedAlternativeHrefLangCodes: List[String] =
+    translatedPopular.withFilter(l => mostlyTranslated.contains(l.code)).map(languageCode).take(15)
 
-  def name(lang: Lang): String   = all.getOrElse(lang, lang.code)
+  def name(lang: Lang): String   = allLangs.getOrElse(lang, lang.code)
   def name(code: String): String = Lang.get(code).fold(code)(name)
 
-  def nameByStr(str: String): String = I18nLangPicker.byStr(str).fold(str)(name)
+  private lazy val nameByLangCode: Map[String, String] = allByLangCodesSorted.toMap
 
-  lazy val choices: List[(String, String)] = all.toList
+  def nameByStr(str: String): String =
+    Lang
+      .get(str)
+      .flatMap(allLangs.get)
+      .orElse(nameByLangCode.get(str))
+      .orElse(I18nLangPicker.byStr(str).map(name))
+      .getOrElse(str)
+
+  lazy val translatedChoices: List[(String, String)] = translated.toList
     .map { case (l, name) =>
       l.code -> name
     }

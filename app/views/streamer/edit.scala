@@ -218,7 +218,7 @@ object edit extends Context.ToLang {
                   form3.group(
                     form("name"),
                     streamerName(),
-                    help = keepItShort(25).some,
+                    help = keepItShort.pluralSame(25).some,
                     half = true,
                   )(form3.input(_)),
                   form3.checkbox(

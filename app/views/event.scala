@@ -152,7 +152,7 @@ object event {
       )(form3.input(_)),
       form3.split(
         form3.group(form("lang"), raw("Language"), half = true)(
-          form3.select(_, lila.i18n.LangList.choices),
+          form3.select(_, lila.i18n.LangList.translatedChoices),
         ),
         form3.group(
           form("hostedBy"),

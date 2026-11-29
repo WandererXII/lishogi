@@ -15,10 +15,11 @@ object index {
   def apply(form: Form[_], paginator: Option[Paginator[lila.game.Game]] = None, nbGames: Long)(
       implicit ctx: Context,
   ) = {
-    val commons = bits of form
+    val commons      = bits of form
+    val nbGamesCount = nbGames.min(Int.MaxValue).toInt
     import commons._
     views.html.base.layout(
-      title = searchInXGames.txt(nbGames.localize, nbGames),
+      title = searchInXGames.pluralTxt(nbGamesCount, nbGames.localize),
       moreCss = cssTag("misc.search"),
       moreJs = frag(
         jsTag("misc.search"),
@@ -67,7 +68,7 @@ object index {
                 submitButton(cls := "button")(trans.search.search()),
                 div(cls := "wait")(
                   spinner,
-                  searchInXGames(nbGames.localize),
+                  searchInXGames.plural(nbGamesCount, nbGames.localize),
                 ),
               ),
             ),
@@ -80,7 +81,7 @@ object index {
             if (pager.nbResults > 0)
               frag(
                 div(cls := "search__status box__pad")(
-                  strong(xGamesFound(pager.nbResults.localize, pager.nbResults)),
+                  strong(xGamesFound.plural(pager.nbResults, pager.nbResults.localize)),
                   " - ",
                   permalink,
                 ),

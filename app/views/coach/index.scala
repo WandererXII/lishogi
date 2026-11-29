@@ -28,7 +28,11 @@ object index {
       moreJs = infiniteScrollTag,
     ) {
       val langSelections = ("all", trans.allLanguages.txt()) :: lila.i18n.I18nLangPicker
-        .sortFor(LangList.popular.filter(l => langCodes(l.code)), ctx.req)
+        .sortFor(
+          (LangList.translatedPopular ++ LangList.untranslated.keys.toList.sortBy(_.code))
+            .filter(l => langCodes(l.code)),
+          ctx.req,
+        )
         .map { l =>
           l.code -> LangList.name(l)
         }

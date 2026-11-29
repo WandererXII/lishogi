@@ -13,7 +13,7 @@ import lila.i18n.LangList
 object edit {
 
   private lazy val jsonLanguages = safeJsonValue {
-    Json toJson LangList.allWithMissing.map { case (lang, langName) =>
+    Json toJson LangList.allLangsSorted.map { case (lang, langName) =>
       Json.obj(
         "code"  -> lang.code,
         "value" -> langName,

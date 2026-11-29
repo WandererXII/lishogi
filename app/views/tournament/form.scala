@@ -9,10 +9,10 @@ import lila.api.Context
 import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
 import lila.tournament.Condition
-import lila.tournament.TournamentForm
 import lila.tournament.Format
 import lila.tournament.TimeControl
 import lila.tournament.Tournament
+import lila.tournament.TournamentForm
 
 object form {
 
@@ -160,7 +160,7 @@ object form {
             _,
             Condition.DataForm.nbRatedGames map {
               case 0 => (0, trans.noRestriction.txt())
-              case x => (x, trans.moreThanNbRatedGames.txt(x))
+              case x => (x, trans.moreThanNbRatedGames.pluralSameTxt(x))
             },
           ),
         ),

@@ -251,7 +251,7 @@ object layout {
       .flatMap(lila.i18n.I18nLangPicker.byQuery)
       .filterNot(_.language == "en")
       .fold("") { l =>
-        s"?lang=${lila.i18n.languageCode(l)}"
+        s"?lang=${lila.i18n.queryLangCode(l)}"
       }
     s"""<link rel="canonical" href="$netBaseUrl${canonicalPath.value}$langQuery" />"""
   }
@@ -267,7 +267,7 @@ object layout {
       val path = ctx.req.path
       altLangs match {
         case lila.i18n.LangList.All =>
-          defaultWithEnHrefLang(path) + (lila.i18n.LangList.alternativeHrefLangCodes.map {
+          defaultWithEnHrefLang(path) + (lila.i18n.LangList.translatedAlternativeHrefLangCodes.map {
             langCode =>
               hrefLang(langCode, s"$path?lang=$langCode")
           }).mkString

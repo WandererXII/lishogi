@@ -25,4 +25,10 @@ package object i18n extends PackageObject {
       else "zh-Hans"
     } else lcode
   }
+
+  // code for `?lang=` links: languageCode if it resolves back to the same lang, full code otherwise (pt-PT)
+  def queryLangCode(lang: Lang): String = {
+    val code = languageCode(lang)
+    if (I18nLangPicker.byQuery(code) contains lang) code else lang.code
+  }
 }

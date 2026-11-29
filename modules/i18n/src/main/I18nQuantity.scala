@@ -123,7 +123,7 @@ private object I18nQuantity {
       case _                                       => default _
     }
 
-  private val langMap: Map[String, Selector] = LangList.all.map { case (lang, _) =>
+  private val langMap: Map[String, Selector] = LangList.translated.map { case (lang, _) =>
     lang.code -> selectorFor(lang)
   }
 }

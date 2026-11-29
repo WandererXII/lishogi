@@ -159,7 +159,7 @@ private object bits {
       )
 
     def turns = {
-      val options = Query.plies.map(v => (v, trans.nbMoves.txt(v)))
+      val options = Query.plies.map(v => (v, trans.nbMoves.pluralSameTxt(v)))
       tr(
         th(label(nbTurns())),
         td(
