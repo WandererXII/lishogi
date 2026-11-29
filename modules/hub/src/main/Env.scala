@@ -11,7 +11,6 @@ object actors {
     val actor: ActorSelection
     val ! = actor ! _
   }
-  case class GameSearch(actor: ActorSelection)    extends Actor
   case class ForumSearch(actor: ActorSelection)   extends Actor
   case class TeamSearch(actor: ActorSelection)    extends Actor
   case class Shoginet(actor: ActorSelection)      extends Actor
@@ -36,7 +35,6 @@ final class Env(
 
   private val config = appConfig.get[Config]("hub")
 
-  val gameSearch    = GameSearch(select("actor.game.search"))
   val renderer      = Renderer(select("actor.renderer"))
   val captcher      = Captcher(select("actor.captcher"))
   val forumSearch   = ForumSearch(select("actor.forum.search"))

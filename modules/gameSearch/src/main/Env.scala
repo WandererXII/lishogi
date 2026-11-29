@@ -15,7 +15,6 @@ import lila.search._
 private class GameSearchConfig(
     @ConfigName("index") val indexName: String,
     @ConfigName("paginator.max_per_page") val paginatorMaxPerPage: MaxPerPage,
-    @ConfigName("actor.name") val actorName: String,
 )
 
 @Module

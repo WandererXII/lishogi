@@ -186,7 +186,6 @@ final class RelationApi(
         case true => funit
         case _ =>
           repo.block(u1, u2) >> limitBlock(u1) >> unfollow(u2, u1) >>- {
-            Bus.publish(lila.hub.actorApi.relation.Block(u1, u2), "relation")
             Bus.publish(
               lila.hub.actorApi.socket.SendTo(u2, lila.socket.Socket.makeMessage("blockedBy", u1)),
               "socketUsers",
@@ -222,7 +221,6 @@ final class RelationApi(
       fetchBlocks(u1, u2) flatMap {
         case true =>
           repo.unblock(u1, u2) >>- {
-            Bus.publish(lila.hub.actorApi.relation.UnBlock(u1, u2), "relation")
             Bus.publish(
               lila.hub.actorApi.socket
                 .SendTo(u2, lila.socket.Socket.makeMessage("unblockedBy", u1)),

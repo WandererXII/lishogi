@@ -31,7 +31,6 @@ import lila.game.clock.LagMetrics
 import lila.hub.DuctConcMap
 import lila.hub.actorApi.map.Exists
 import lila.hub.actorApi.map.Tell
-import lila.hub.actorApi.map.TellAll
 import lila.hub.actorApi.map.TellIfExists
 import lila.hub.actorApi.map.TellMany
 import lila.hub.actorApi.round.Abort
@@ -207,7 +206,6 @@ final class RoundSocket(
     case Tell(gameId, msg)          => rounds.tell(gameId, msg)
     case TellIfExists(gameId, msg)  => rounds.tellIfPresent(gameId, msg)
     case TellMany(gameIds, msg)     => rounds.tellIds(gameIds, msg)
-    case TellAll(msg)               => rounds.tellAll(msg)
     case Exists(gameId, promise)    => promise success rounds.exists(gameId)
     case TourStanding(tourId, json) => send(Protocol.Out.tourStanding(tourId, json))
     case lila.game.actorApi.StartGame(game) if game.hasClock =>

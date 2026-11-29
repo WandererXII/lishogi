@@ -41,8 +41,6 @@ final class Env(
     system.actorOf(
       Props(new Actor {
         def receive = {
-          case lila.hub.actorApi.notify.Notified(userId) =>
-            api.markAllRead(Notification.Notifies(userId)).unit
           case lila.hub.actorApi.notify.NotifiedBatch(userIds) =>
             api.markAllRead(userIds.map(Notification.Notifies.apply)).unit
           case lila.game.actorApi.CorresAlarmEvent(pov) =>

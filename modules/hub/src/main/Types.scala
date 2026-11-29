@@ -1,9 +1,5 @@
 package lila.hub
 
-trait TellMap {
-  def tell(id: String, msg: Any): Unit
-}
-
 object LightTeam {
   type TeamID   = String
   type TeamName = String

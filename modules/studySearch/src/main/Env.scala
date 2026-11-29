@@ -8,6 +8,7 @@ import com.softwaremill.macwire._
 import lila.common.Bus
 import lila.common.paginator._
 import lila.hub.LateMultiThrottler
+import lila.hub.actorApi.study.RemoveStudies
 import lila.hub.actorApi.study.RemoveStudy
 import lila.search._
 import lila.study.Study
@@ -52,6 +53,7 @@ final class Env(
 
   Bus.subscribeFun("study") {
     case lila.study.actorApi.SaveStudy(study) => api.store(study).unit
-    case RemoveStudy(id, _)                   => client.deleteById(Id(id)).unit
+    case RemoveStudy(id)                      => client.deleteById(Id(id)).unit
+    case RemoveStudies(ids)                   => client.deleteByIds(ids map Id.apply).unit
   }
 }

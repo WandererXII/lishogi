@@ -260,15 +260,6 @@ final class PlanApi(
     chargeColl.insert.one(charge).void >>- {
       recentChargeUserIdsCache.invalidateUnit()
       monthlyGoalApi.get foreach { m =>
-        Bus.publish(
-          lila.hub.actorApi.plan.ChargeEvent(
-            username = charge.userId.flatMap(lightUserApi.sync).fold("Anonymous")(_.name),
-            amount = charge.cents.value,
-            percent = m.percent,
-            DateTime.now,
-          ),
-          "plan",
-        )
         lila.mon.plan.goal.update(m.goal.value)
         lila.mon.plan.current.update(m.current.value)
         lila.mon.plan.percent.update(m.percent)

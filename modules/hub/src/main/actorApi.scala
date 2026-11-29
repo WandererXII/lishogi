@@ -20,7 +20,6 @@ package map {
   case class Tell(id: String, msg: Any)
   case class TellIfExists(id: String, msg: Any)
   case class TellMany(ids: Seq[String], msg: Any)
-  case class TellAll(msg: Any)
   case class Exists(id: String, promise: Promise[Boolean])
 }
 
@@ -48,7 +47,6 @@ package report {
   case class Shutup(userId: String, text: String, major: Boolean)
   case class Booster(winnerId: String, loserId: String)
   case class AutoFlag(suspectId: String, resource: String, text: String)
-  case class CheatReportCreated(userId: String)
 }
 
 package security {
@@ -105,10 +103,6 @@ package captcha {
   case object AnyCaptcha
   case class GetCaptcha(id: String)
   case class ValidCaptcha(id: String, solution: String)
-}
-
-package lobby {
-  case class ReloadTournaments(html: String)
 }
 
 package simul {
@@ -203,17 +197,14 @@ package tv {
 }
 
 package notify {
-  case class Notified(userId: String)
   case class NotifiedBatch(userIds: Iterable[String])
 }
 
 package team {
   case class CreateTeam(id: String, name: String, userId: String)
   case class JoinTeam(id: String, userId: String)
-  case class IsLeader(id: String, userId: String, promise: Promise[Boolean])
   case class IsLeaderOf(leaderId: String, memberId: String, promise: Promise[Boolean])
   case class KickFromTeam(teamId: String, userId: String)
-  case class TeamIdsJoinedBy(userId: String, promise: Promise[List[LightTeam.TeamID]])
 }
 
 package shoginet {
@@ -287,24 +278,21 @@ package round {
 }
 
 package bookmark {
-  case class Toggle(gameId: String, userId: String)
   case class Remove(gameId: String)
 }
 
 package relation {
-  case class Block(u1: String, u2: String)
-  case class UnBlock(u1: String, u2: String)
   case class Follow(u1: String, u2: String)
   case class UnFollow(u1: String, u2: String)
 }
 
 package study {
-  case class RemoveStudy(studyId: String, contributors: Set[String])
+  case class RemoveStudy(studyId: String)
+  case class RemoveStudies(studyIds: List[String])
   case class RoundRematch(studyId: String, gameId: String)
   case class RoundRematchOffer(studyId: String, by: Option[shogi.Color])
 }
 
 package plan {
-  case class ChargeEvent(username: String, amount: Int, percent: Int, date: DateTime)
   case class MonthInc(userId: String, months: Int)
 }

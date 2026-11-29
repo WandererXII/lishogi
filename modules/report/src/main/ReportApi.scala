@@ -6,7 +6,6 @@ import com.softwaremill.macwire._
 import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 
-import lila.common.Bus
 import lila.db.dsl._
 import lila.memo.CacheApi._
 import lila.user.User
@@ -65,13 +64,7 @@ final class ReportApi(
             val report = Report.make(scored, prev)
             lila.mon.mod.report.create(report.reason.key).increment()
             coll.update.one($id(report.id), report, upsert = true).void >>
-              autoAnalysis(candidate) >>- {
-                if (report.isCheat)
-                  Bus.publish(
-                    lila.hub.actorApi.report.CheatReportCreated(report.user),
-                    "cheatReport",
-                  )
-              }
+              autoAnalysis(candidate)
           } >>-
           nbOpenCache.invalidateUnit()
       }

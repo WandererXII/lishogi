@@ -15,13 +15,18 @@ final class LateMultiThrottler(
 
   import LateMultiThrottler._
 
-  var executions = Set.empty[String]
+  var executions = Set.empty[String] // scheduled or running
+  var running    = Set.empty[String] // run started: work arriving now may not be seen by it
+  var rerun      = Map.empty[String, Work]
 
   def receive: Receive = {
+
+    case work: Work if running.contains(work.id) => rerun = rerun + (work.id -> work)
 
     case Work(id, run, delayOption, timeoutOption) if !executions.contains(id) =>
       implicit val system = context.system
       lila.common.Future.delay(delayOption | 0.seconds) {
+        self ! Started(id)
         timeoutOption.orElse(executionTimeout).fold(run()) { timeout =>
           run().withTimeout(
             duration = timeout,
@@ -33,9 +38,15 @@ final class LateMultiThrottler(
       }
       executions = executions + id
 
-    case _: Work => // already executing similar work
+    case _: Work     => // already scheduled, the pending run will read fresh state
+    case Started(id) => running = running + id
     case Done(id) =>
       executions = executions - id
+      running = running - id
+      rerun.get(id) foreach { work =>
+        rerun = rerun - id
+        self ! work
+      }
 
     case x => logger.branch("LateMultiThrottler").warn(s"Unsupported message $x")
   }
@@ -56,6 +67,7 @@ object LateMultiThrottler {
       timeout: Option[FiniteDuration], // how long to wait before timing out
   )
 
+  case class Started(id: String)
   case class Done(id: String)
 
   def work(

@@ -14,6 +14,8 @@ import lila.common.Centis
 import lila.hub.actorApi.map.Tell
 import lila.hub.actorApi.round.RematchNo
 import lila.hub.actorApi.round.RematchYes
+import lila.hub.actorApi.study.RemoveStudies
+import lila.hub.actorApi.study.RemoveStudy
 import lila.hub.actorApi.timeline.Propagate
 import lila.hub.actorApi.timeline.StudyCreate
 import lila.hub.actorApi.timeline.StudyLike
@@ -802,7 +804,8 @@ final class StudyApi(
     sequenceStudy(study.id) { study =>
       chatApi.remove(Chat.Id(study.id.value))
       studyRepo.delete(study) >>
-        chapterRepo.deleteByStudy(study)
+        chapterRepo.deleteByStudy(study) >>-
+        Bus.publish(RemoveStudy(study.id.value), "study")
     }
 
   def like(studyId: Study.Id, v: Boolean)(who: Who): Funit =
@@ -863,7 +866,9 @@ final class StudyApi(
     studyRepo.allIdsByOwner(user.id) flatMap { ids =>
       chatApi.removeAll(ids.map(id => Chat.Id(id.value)))
       studyRepo.deleteByIds(ids) >>
-        chapterRepo.deleteByStudyIds(ids)
+        chapterRepo.deleteByStudyIds(ids) >>- {
+          if (ids.nonEmpty) Bus.publish(RemoveStudies(ids.map(_.value)), "study")
+        }
     }
 
   private def indexStudy(study: Study) =

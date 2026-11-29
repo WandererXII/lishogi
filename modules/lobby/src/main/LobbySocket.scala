@@ -10,7 +10,6 @@ import cats.implicits._
 import lila.game.Pov
 import lila.hub.Trouper
 import lila.hub.actorApi.game.ChangeFeatured
-import lila.hub.actorApi.lobby._
 import lila.hub.actorApi.timeline._
 import lila.lobby.actorApi._
 import lila.socket.RemoteSocket.{ Protocol => P, _ }
@@ -65,8 +64,6 @@ final class LobbySocket(
         members.clear()
         idleSris.clear()
         hookSubscriberSris.clear()
-
-      case ReloadTournaments(html) => tellActive(makeMessage("tournaments", html))
 
       case ReloadTimelines(users) => send(Out.tellLobbyUsers(users, makeMessage("reload_timeline")))
 

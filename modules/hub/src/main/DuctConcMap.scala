@@ -11,7 +11,7 @@ import alleycats.Zero
 final class DuctConcMap[D <: Duct](
     mkDuct: String => D,
     initialCapacity: Int,
-) extends TellMap {
+) {
 
   def getOrMake(id: String): D = ducts.computeIfAbsent(id, loadFunction)
 
