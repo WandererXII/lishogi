@@ -28,10 +28,10 @@ object RatingRange {
   // ^\d{3,4}\-\d{3,4}$
   def apply(from: String): Option[RatingRange] =
     for {
-      min <- from.takeWhile('-' !=).toIntOption
-      if acceptable(min)
-      max <- from.dropWhile('-' !=).drop(1).toIntOption
-      if acceptable(max)
+      rawMin <- from.takeWhile('-' !=).toIntOption
+      rawMax <- from.dropWhile('-' !=).drop(1).toIntOption
+      min = rawMin atLeast RatingRange.min
+      max = rawMax atMost RatingRange.max
       if min < max
     } yield RatingRange(min, max)
 
@@ -43,6 +43,4 @@ object RatingRange {
     else apply(from).filter(_ != default)
 
   def valid(from: String) = apply(from).isDefined
-
-  private def acceptable(rating: Int) = broad contains rating
 }
