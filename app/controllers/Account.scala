@@ -169,11 +169,9 @@ final class Account(
               env.security.emailChange
                 .send(me, newUserEmail.email)
                 .logFailure(lila.log("auth"), e => s"emailChange: ${e.getMessage}")
-              Redirect(routes.Account.email)
-                .flashSuccess {
-                  lila.i18n.I18nKeys.checkYourEmail.txt()
-                }
-                .fuccess
+              Redirect(routes.Account.email).flashSuccess {
+                lila.i18n.I18nKeys.checkYourEmail.txt()
+              }.fuccess
             }(rateLimitedFu)
           }
         }

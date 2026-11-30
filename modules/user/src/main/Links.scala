@@ -23,10 +23,12 @@ object Link {
 
   sealed abstract class Site(val name: String, val domains: List[String]) {
 
-    def matches(domain: String) =
+    def matches(domain: String) = {
+      val host = domain.toLowerCase.takeWhile(_ != ':')
       domains.exists { d =>
-        domain endsWith d
+        host == d || host.endsWith(s".$d")
       }
+    }
   }
 
   object Site {

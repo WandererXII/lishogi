@@ -380,10 +380,9 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     coll.update
       .one(
         $id(id),
-        $set(F.email -> normalizedEmail) ++ $unset(F.prevEmail) ++ {
-          if (email.value == normalizedEmail.value) $unset(F.verbatimEmail)
-          else $set(F.verbatimEmail -> email)
-        },
+        if (email.value == normalizedEmail.value)
+          $set(F.email -> normalizedEmail) ++ $unset(F.prevEmail, F.verbatimEmail)
+        else $set(F.email -> normalizedEmail, F.verbatimEmail -> email) ++ $unset(F.prevEmail),
       )
       .void
   }
@@ -609,17 +608,18 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     implicit def countHandler = Count.countBSONHandler
 
     val normalizedEmail = email.normalize
+    val now             = DateTime.now
     $doc(
       F.id               -> normalize(username),
       F.username         -> username,
       F.email            -> normalizedEmail,
-      F.mustConfirmEmail -> mustConfirmEmail.option(DateTime.now),
+      F.mustConfirmEmail -> mustConfirmEmail.option(now),
       F.bpass            -> passwordHash,
       F.perfs            -> $empty,
       F.count            -> Count.default,
       F.enabled          -> true,
-      F.createdAt        -> DateTime.now,
-      F.seenAt           -> DateTime.now,
+      F.createdAt        -> now,
+      F.seenAt           -> now,
       F.playTime         -> User.PlayTime(0, 0),
       F.lang             -> lang,
     ) ++ {

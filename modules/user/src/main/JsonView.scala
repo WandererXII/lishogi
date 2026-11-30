@@ -79,7 +79,6 @@ object JsonView {
       .obj(
         "id"       -> u.id,
         "username" -> u.username,
-        "title"    -> u.title,
         "games"    -> u.count.game,
       )
       .add("tos" -> u.marks.dirty)

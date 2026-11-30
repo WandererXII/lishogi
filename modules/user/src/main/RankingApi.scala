@@ -214,16 +214,17 @@ final class RankingApi(
      */
     private def monitorRatingDistribution(perfId: Perf.ID)(nbUsersList: List[NbUsers]): Unit = {
       val total = nbUsersList.foldLeft(0)(_ + _)
-      (Stat.minRating to Stat.maxRating by Stat.group).toList
-        .zip(nbUsersList)
-        .foldLeft(0) { case (prev, (rating, nbUsers)) =>
-          val acc = prev + nbUsers
-          PerfType.byId(perfId) foreach { pt =>
-            lila.mon.rating.distribution(pt.key, rating).update(prev.toDouble / total)
+      if (total > 0)
+        (Stat.minRating to Stat.maxRating by Stat.group).toList
+          .zip(nbUsersList)
+          .foldLeft(0) { case (prev, (rating, nbUsers)) =>
+            val acc = prev + nbUsers
+            PerfType.byId(perfId) foreach { pt =>
+              lila.mon.rating.distribution(pt.key, rating).update(prev.toDouble / total)
+            }
+            acc
           }
-          acc
-        }
-        .unit
+          .unit
     }
   }
 }
