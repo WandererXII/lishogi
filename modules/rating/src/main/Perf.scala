@@ -98,18 +98,35 @@ case object Perf {
   val recentMaxSize = 12
 
   // levels defeated
-  case class AiLevels(standard: Option[Int], minishogi: Option[Int], kyotoshogi: Option[Int]) {
-    def nonEmpty = standard.nonEmpty || minishogi.nonEmpty || kyotoshogi.nonEmpty
+  // field names must match variant.key, see UserRepo.setPerfAiLevel
+  case class AiLevels(
+      standard: Option[Int],
+      minishogi: Option[Int],
+      kyotoshogi: Option[Int],
+      checkshogi: Option[Int],
+      dobutsu: Option[Int],
+  ) {
+    def nonEmpty =
+      standard.nonEmpty || minishogi.nonEmpty || kyotoshogi.nonEmpty || checkshogi.nonEmpty || dobutsu.nonEmpty
 
     def apply(v: shogi.variant.Variant): Option[Int] = v match {
       case shogi.variant.Standard   => standard
       case shogi.variant.Minishogi  => minishogi
       case shogi.variant.Kyotoshogi => kyotoshogi
+      case shogi.variant.Checkshogi => checkshogi
+      case shogi.variant.Dobutsu    => dobutsu
       case _                        => none
     }
   }
   object AiLevels {
-    val default = AiLevels(None, None, None)
+    val default = AiLevels(None, None, None, None, None)
+
+    def tracks(v: shogi.variant.Variant): Boolean = v match {
+      case shogi.variant.Standard | shogi.variant.Minishogi | shogi.variant.Kyotoshogi |
+          shogi.variant.Checkshogi | shogi.variant.Dobutsu =>
+        true
+      case _ => false
+    }
   }
 
   case class Storm(score: Int, runs: Int) {

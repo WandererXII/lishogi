@@ -207,7 +207,7 @@ final private class Finisher(
     }
 
   private def updateAiLevels(game: Game, user: User): Funit =
-    !game.fromPosition ?? {
+    (!game.fromPosition && lila.rating.Perf.AiLevels.tracks(game.variant)) ?? {
       (game.aiLevel.filter(level => user.perfs.aiLevels(game.variant).fold(true)(_ < level))) ?? {
         level =>
           userRepo.setPerfAiLevel(user.id, game.variant, level).void

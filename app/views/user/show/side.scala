@@ -83,6 +83,8 @@ object side {
         u.perfs.aiLevels.standard.ifTrue(u.noBot).map(l => aiLevel(l, shogi.variant.Standard)),
         u.perfs.aiLevels.minishogi.ifTrue(u.noBot).map(l => aiLevel(l, shogi.variant.Minishogi)),
         u.perfs.aiLevels.kyotoshogi.ifTrue(u.noBot).map(l => aiLevel(l, shogi.variant.Kyotoshogi)),
+        u.perfs.aiLevels.checkshogi.ifTrue(u.noBot).map(l => aiLevel(l, shogi.variant.Checkshogi)),
+        u.perfs.aiLevels.dobutsu.ifTrue(u.noBot).map(l => aiLevel(l, shogi.variant.Dobutsu)),
       ),
     )
   }
