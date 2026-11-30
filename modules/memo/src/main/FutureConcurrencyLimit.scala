@@ -22,20 +22,32 @@ final class FutureConcurrencyLimit[K](
   private lazy val monitor = lila.mon.security.concurrencyLimit(key)
 
   def apply(k: K, limited: => Fu[Result])(op: => Fu[Result]): Fu[Result] =
-    get(k) match {
-      case c @ _ if c >= maxConcurrency =>
-        monitor.increment()
-        limited
-      case c @ _ =>
-        inc(k)
-        op addEffectAnyway {
-          dec(k)
-        }
+    if (tryAcquire(k))
+      op addEffectAnyway {
+        dec(k)
+      }
+    else {
+      monitor.increment()
+      limited
     }
 
   private def get(k: K): Int = ~storage.getIfPresent(toString(k))
-  private def inc(k: K): Unit =
-    concurrentMap.compute(toString(k), (_, c) => (~Option(c) + 1) atMost maxConcurrency).unit
+
+  // check and take a slot in one atomic step.
+  // The get first keeps refused requests from resetting the ttl
+  private def tryAcquire(k: K): Boolean = get(k) < maxConcurrency && {
+    var acquired = false
+    concurrentMap.compute(
+      toString(k),
+      (_, c) => {
+        val current = ~Option(c)
+        acquired = current < maxConcurrency
+        if (acquired) current + 1 else c
+      },
+    )
+    acquired
+  }
+
   private def dec(k: K): Unit =
     concurrentMap.computeIfPresent(toString(k), (_, c) => (c - 1) atLeast 0).unit
 }

@@ -106,9 +106,15 @@ final class BeafedAsync[K, V](val cache: AsyncCache[K, V]) extends AnyVal {
   def invalidateAll(): Unit    = cache.underlying.synchronous.invalidateAll()
 
   def update(key: K, f: V => V): Unit =
-    cache.getIfPresent(key) foreach { v =>
-      cache.put(key, v dmap f)
-    }
+    cache.underlying.asMap
+      .computeIfPresent(
+        key,
+        (_, fv) =>
+          if (fv.isDone && !fv.isCompletedExceptionally)
+            java.util.concurrent.CompletableFuture.completedFuture(f(fv.join()))
+          else null,
+      )
+      .unit
 }
 
 final class BeafedAsyncUnit[V](val cache: AsyncCache[Unit, V]) extends AnyVal {

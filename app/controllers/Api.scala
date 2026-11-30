@@ -386,12 +386,18 @@ final class Api(
   private[controllers] def GlobalConcurrencyLimitPerIpAndUserOption[T](
       req: RequestHeader,
       me: Option[lila.user.User],
-  )(makeSource: => Source[T, _])(makeResult: Source[T, _] => Result): Result =
-    GlobalConcurrencyLimitPerIP.compose[T](HTTPRequest lastRemoteAddress req) flatMap { limitIp =>
-      GlobalConcurrencyLimitPerUserOption[T](me) map { limitUser =>
-        makeResult(limitIp(limitUser(makeSource)))
+  )(makeSource: => Source[T, _])(makeResult: Source[T, _] => Result): Result = {
+    val ip = HTTPRequest lastRemoteAddress req
+    GlobalConcurrencyLimitPerIP.compose[T](ip) flatMap { limitIp =>
+      GlobalConcurrencyLimitPerUserOption[T](me) match {
+        case Some(limitUser) => some(makeResult(limitIp(limitUser(makeSource))))
+        case None =>
+          // limitIp won't be applied, give back the IP slot it took
+          GlobalConcurrencyLimitPerIP.release(ip)
+          none
       }
     } getOrElse lila.memo.ConcurrencyLimit.limitedDefault(1)
+  }
 
   private type SourceIdentity[T] = Source[T, _] => Source[T, _]
 }

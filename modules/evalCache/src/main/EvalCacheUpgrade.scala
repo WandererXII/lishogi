@@ -30,7 +30,7 @@ final private class EvalCacheUpgrade(scheduler: akka.actor.Scheduler)(implicit
 
   def register(sri: Socket.Sri, variant: Variant, sfen: Sfen, multiPv: Int, path: String)(
       push: Push,
-  ): Unit = {
+  ): Unit = synchronized {
     members get sri.value foreach { wm =>
       unregisterEval(wm.setupId, sri)
     }
@@ -40,7 +40,7 @@ final private class EvalCacheUpgrade(scheduler: akka.actor.Scheduler)(implicit
     expirableSris put sri.value
   }
 
-  def onEval(input: EvalCacheEntry.Input, sri: Socket.Sri): Unit = {
+  def onEval(input: EvalCacheEntry.Input, sri: Socket.Sri): Unit = synchronized {
     (1 to input.eval.multiPv) flatMap { multiPv =>
       val setupId = makeSetupId(input.id.variant, input.sfen, multiPv)
       evals get setupId map (setupId -> _)
@@ -59,11 +59,13 @@ final private class EvalCacheUpgrade(scheduler: akka.actor.Scheduler)(implicit
     }
   }
 
-  private def expire(sri: Socket.Sri): Unit =
+  // runs on the scheduler thread
+  private def expire(sri: Socket.Sri): Unit = synchronized {
     members get sri.value foreach { wm =>
       unregisterEval(wm.setupId, sri)
       members -= sri.value
     }
+  }
 
   private def unregisterEval(setupId: SetupId, sri: Socket.Sri): Unit =
     evals get setupId foreach { eval =>
