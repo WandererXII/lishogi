@@ -15,7 +15,7 @@ final class OnlineApiUsers(isOnline: IsOnline) {
   )
 
   def setOnline(userId: lila.user.User.ID): Unit = {
-    val wasOffline = !isOnline(userId) && !cache.get(userId)
+    val wasOffline = !isOnline(userId)
     cache.put(userId)
     if (wasOffline) publish(userId, isOnline = true)
   }
