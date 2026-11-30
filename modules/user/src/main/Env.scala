@@ -79,7 +79,7 @@ final class Env(
       rankingApi.remove(userId).unit
     },
     "gdprErase" -> { case User.GDPRErase(user) =>
-      repo erase user
+      repo.erase(user) >>- lightUserApi.invalidate(user.id)
       noteApi erase user
       ()
     },

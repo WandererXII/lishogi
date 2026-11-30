@@ -32,7 +32,8 @@ final class Account(
       FormFuResult(env.user.forms.profile) { err =>
         fuccess(html.account.profile(me, err))
       } { profile =>
-        env.user.repo.setProfile(me.id, profile) inject
+        env.user.repo.setProfile(me.id, profile) >>-
+          env.user.lightUserApi.invalidate(me.id) inject
           Redirect(routes.User show me.username).flashSuccess
       }
     }
@@ -44,7 +45,8 @@ final class Account(
         fuccess(html.account.username(me, err))
       } { username =>
         env.user.repo
-          .setUsernameCased(me.id, username) inject
+          .setUsernameCased(me.id, username) >>-
+          env.user.lightUserApi.invalidate(me.id) inject
           Redirect(routes.User show me.username).flashSuccess recover { case e =>
             BadRequest(
               html.account.username(me, env.user.forms.username(me).withGlobalError(e.getMessage)),
