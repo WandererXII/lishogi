@@ -16,8 +16,6 @@ final class Env(
     system: akka.actor.ActorSystem,
 ) {
 
-  private def scheduler = system.scheduler
-
   lazy val jsonView = wire[BotJsonView]
 
   lazy val gameStateStream = wire[GameStateStream]

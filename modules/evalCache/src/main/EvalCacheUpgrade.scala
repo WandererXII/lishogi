@@ -24,7 +24,7 @@ final private class EvalCacheUpgrade(scheduler: akka.actor.Scheduler)(implicit
   private val members = HashMap.empty[SriString, WatchingMember]
   private val evals   = HashMap.empty[SetupId, EvalState]
   private val expirableSris =
-    new ExpireCallbackMemo(scheduler, 10 minutes, sri => expire(Socket.Sri(sri)))
+    new ExpireCallbackMemo(10 minutes, sri => expire(Socket.Sri(sri)))
 
   private val upgradeMon = lila.mon.evalCache.upgrade
 

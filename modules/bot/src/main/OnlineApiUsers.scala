@@ -7,13 +7,9 @@ import lila.hub.actorApi.socket.ApiUserIsOnline
 import lila.memo.ExpireCallbackMemo
 import lila.socket.IsOnline
 
-final class OnlineApiUsers(
-    isOnline: IsOnline,
-    scheduler: akka.actor.Scheduler,
-)(implicit ec: scala.concurrent.ExecutionContext) {
+final class OnlineApiUsers(isOnline: IsOnline) {
 
   private val cache = new ExpireCallbackMemo(
-    scheduler,
     10.seconds,
     userId => publish(userId, isOnline = false),
   )
