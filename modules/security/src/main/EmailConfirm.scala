@@ -148,7 +148,7 @@ object EmailConfirm {
         "username" -> text.verifying(
           Constraints minLength 2,
           Constraints maxLength 30,
-          Constraints.pattern(regex = User.newUsernameRegex),
+          Constraints.pattern(regex = User.usernameRegex),
         ),
       ),
     )

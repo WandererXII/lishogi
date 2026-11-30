@@ -199,7 +199,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       .void
 
   def setUsernameCased(id: ID, username: String): Funit = {
-    if (id == username.toLowerCase) {
+    if (User.couldBeUsername(username) && id == username.toLowerCase) {
       coll.update.one(
         $id(id) ++ (F.changedCase $exists false),
         $set(F.username -> username, F.changedCase -> true),
@@ -294,10 +294,10 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     coll.primitive[String]($inIds(usernames.map(normalize)), F.id)
 
   private[user] def userIdsLikeFilter(text: String, filter: Bdoc, max: Int): Fu[List[User.ID]] =
-    User.couldBeStartOfUsername(text) ?? {
+    User.startOfUsername(text) ?? { prefix =>
       coll
         .find(
-          $doc(F.id $startsWith normalize(text)) ++ enabledSelect ++ filter,
+          $doc(F.id $startsWith prefix) ++ enabledSelect ++ filter,
           $doc(F.id -> true).some,
         )
         .sort($doc("len" -> 1))

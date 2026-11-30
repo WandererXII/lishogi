@@ -53,12 +53,12 @@ final private class RelationRepo(coll: Coll, userRepo: lila.user.UserRepo)(impli
       .map(~_.flatMap(_.getAsOpt[List[User.ID]]("ids")))
 
   def followingLike(userId: ID, term: String): Fu[List[ID]] =
-    User.couldBeStartOfUsername(term) ?? {
+    User.startOfUsername(term) ?? { prefix =>
       coll.secondaryPreferred.distinctEasy[ID, List](
         "u2",
         $doc(
           "u1" -> userId,
-          "u2" $startsWith term.toLowerCase,
+          "u2" $startsWith prefix,
           "r" -> Follow,
         ),
       )

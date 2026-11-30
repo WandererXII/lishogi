@@ -355,11 +355,11 @@ final class PlayerRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCo
       .result
 
   def searchPlayers(tourId: Tournament.ID, term: String, nb: Int): Fu[List[User.ID]] =
-    User.couldBeStartOfUsername(term) ?? {
+    User.startOfUsername(term) ?? { prefix =>
       coll.primitive[User.ID](
         selector = $doc(
           "tid" -> tourId,
-          "uid" $startsWith term.toLowerCase,
+          "uid" $startsWith prefix,
         ),
         sort = $sort desc "m",
         nb = nb,

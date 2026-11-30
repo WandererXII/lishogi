@@ -221,17 +221,19 @@ object User {
     reactivemongo.api.bson.Macros.handler[PlayTime]
 
   // what usernames are like -- also split into further parts for clearer signup error messages
-  val newUsernameRegex  = """(?i)[a-z][\w-]{0,28}[a-z0-9]""".r
-  val newUsernamePrefix = """(?i)[a-z].*""".r
-  val newUsernameSuffix = """(?i).*[a-z0-9]""".r
-  val newUsernameChars  = """(?i)[\w-]*""".r
+  val usernameRegex  = """(?i)[a-z][\w-]{0,28}[a-z0-9]""".r
+  val usernamePrefix = """(?i)[a-z].*""".r
+  val usernameSuffix = """(?i).*[a-z0-9]""".r
+  val usernameChars  = """(?i)[\w-]*""".r
 
-  def couldBeUsername(str: User.ID) = newUsernameRegex.matches(str)
+  def couldBeUsername(str: User.ID) = usernameRegex.matches(str)
 
   // at least 2 chars long
   private val startOfUsernameRegex = """(?i)[a-z0-9][\w-]{1,29}""".r
-  def couldBeStartOfUsername(str: User.ID) =
-    startOfUsernameRegex.matches(str.trim.takeWhile(_ != ' '))
+  def couldBeStartOfUsername(str: User.ID) = startOfUsername(str).isDefined
+
+  def startOfUsername(str: String): Option[String] =
+    Some(str.trim.takeWhile(_ != ' ')).filter(startOfUsernameRegex.matches).map(normalize)
 
   def normalize(username: String) = username.toLowerCase
 

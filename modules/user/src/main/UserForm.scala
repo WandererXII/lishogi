@@ -25,7 +25,10 @@ final class UserForm(authenticator: Authenticator) {
       single(
         "username" -> cleanText.verifying(
           "changeUsernameNotSame",
-          name => name.toLowerCase == user.username.toLowerCase && name != user.username,
+          name =>
+            User.couldBeUsername(name) &&
+              name.toLowerCase == user.username.toLowerCase &&
+              name != user.username,
         ),
       ),
     ).fill(user.username)
@@ -80,7 +83,7 @@ object UserForm {
   lazy val usernameConstraints = Seq(
     Constraints minLength 2,
     Constraints maxLength 30,
-    Constraints.pattern(regex = User.newUsernameRegex),
+    Constraints.pattern(regex = User.usernameRegex),
   )
   lazy val usernameField = text.verifying(usernameConstraints: _*)
 }

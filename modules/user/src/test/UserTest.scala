@@ -5,9 +5,9 @@ import org.specs2.mutable.Specification
 class UserTest extends Specification {
 
   def canSignup(str: User.ID) =
-    User.newUsernamePrefix.pattern.matcher(str).matches && User.newUsernameSuffix.pattern
+    User.usernamePrefix.pattern.matcher(str).matches && User.usernameSuffix.pattern
       .matcher(str)
-      .matches && User.newUsernameChars.pattern.matcher(str).matches
+      .matches && User.usernameChars.pattern.matcher(str).matches
 
   "username regex" in {
     import User.couldBeUsername
@@ -49,6 +49,14 @@ class UserTest extends Specification {
       couldBeStartOfUsername("--") must beFalse
       couldBeStartOfUsername("_abc") must beFalse
       couldBeStartOfUsername("a']bc") must beFalse
+    }
+
+    "normalized start of username" in {
+      User.startOfUsername("abc") must beSome("abc")
+      User.startOfUsername("abc ") must beSome("abc")
+      User.startOfUsername(" Abc def") must beSome("abc")
+      User.startOfUsername("a bc") must beNone
+      User.startOfUsername("  ") must beNone
     }
   }
 

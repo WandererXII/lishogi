@@ -62,15 +62,15 @@ final class SecurityForm(
         Constraints minLength 2,
         Constraints maxLength 20,
         Constraints.pattern(
-          regex = User.newUsernamePrefix,
+          regex = User.usernamePrefix,
           error = "usernamePrefixInvalid",
         ),
         Constraints.pattern(
-          regex = User.newUsernameSuffix,
+          regex = User.usernameSuffix,
           error = "usernameSuffixInvalid",
         ),
         Constraints.pattern(
-          regex = User.newUsernameChars,
+          regex = User.usernameChars,
           error = "usernameCharsInvalid",
         ),
       )
