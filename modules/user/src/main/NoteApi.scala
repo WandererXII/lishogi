@@ -69,16 +69,7 @@ final class NoteApi(
       date = DateTime.now,
     )
 
-    coll.insert.one(note).void >>-
-      lila.common.Bus.publish(
-        lila.hub.actorApi.user.Note(
-          from = from.username,
-          to = to.username,
-          text = note.text,
-          mod = modOnly,
-        ),
-        "userNote",
-      )
+    coll.insert.one(note).void
 
   }
 

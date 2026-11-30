@@ -30,8 +30,6 @@ case class Profile(
 
   def nonEmptyBio = ne(bio)
 
-  def isEmpty = List(country, bio, firstName, lastName).count(_.isDefined) == 0
-
   def actualLinks: List[Link] = links ?? Links.make
 
   private def ne(str: Option[String]) = str.filter(_.nonEmpty)
