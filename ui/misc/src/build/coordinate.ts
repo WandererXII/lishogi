@@ -1,3 +1,4 @@
+import { prefs } from 'common/prefs';
 import { capitalize } from 'common/string';
 import { colorName } from 'shogi/color-name';
 import { COLORS } from 'shogiops/constants';
@@ -5,10 +6,6 @@ import { handRoles } from 'shogiops/position/util';
 
 interface CoordinatesOpts {
   scoreUrl: string;
-  points: {
-    sente: number[];
-    gote: number[];
-  };
 }
 
 type ColorPref = Color | 'random';
@@ -98,38 +95,40 @@ function main(opts: CoordinatesOpts): void {
     });
   });
 
+  // the canvases get replaced after each game, so the old charts must be destroyed
+  let charts: { destroy(): void }[] = [];
   const showCharts = () => {
-    $side.find<HTMLCanvasElement>('.user_chart').each(function (
-      this: HTMLCanvasElement,
-      index: number,
-    ) {
-      const isSente = index === 0;
-      const data = isSente ? opts.points.sente : opts.points.gote;
-      (window.lishogi.modules as any).chartCoordinate(this, data);
-    });
+    charts.forEach(c => c.destroy());
+    charts = $side
+      .find<HTMLCanvasElement>('.user_chart')
+      .toArray()
+      .map(canvas => {
+        const data: number[] = JSON.parse(canvas.dataset.points || '[]');
+        return (window.lishogi.modules as any).chartCoordinate(canvas, data);
+      });
   };
   showCharts();
 
   const clearCoords = () => {
     $.each($coords, (_i, e) => {
-      e.text('');
+      e.text('').removeAttr('data-key');
     });
   };
 
-  const newCoord = (prevCoord: string) => {
+  // raw coordinate key, e.g. '55' (file + rank digits)
+  const newCoord = (prevCoord: string | undefined): string => {
     // disallow the previous coordinate's row or file from being selected
-    let files = '123456789';
-    const fileIndex = files.indexOf(prevCoord[0]);
-    files = files.slice(0, fileIndex) + files.slice(fileIndex + 1, 9);
+    const files = '123456789'.replace(prevCoord?.[0] ?? '', '');
+    const rows = '123456789'.replace(prevCoord?.[1] ?? '', '');
 
-    let rows = '123456789';
-    const rowIndex = rows.indexOf(prevCoord[1]);
-    rows = rows.slice(0, rowIndex) + rows.slice(rowIndex + 1, 9);
-
-    return codeCoords(
-      files[Math.round(Math.random() * (files.length - 1))] +
-        rows[Math.round(Math.random() * (rows.length - 1))],
+    return (
+      files[Math.floor(Math.random() * files.length)] +
+      rows[Math.floor(Math.random() * rows.length)]
     );
+  };
+
+  const setCoord = ($el: JQuery, key: string) => {
+    $el.attr('data-key', key).text(codeCoords(key));
   };
 
   const advanceCoords = () => {
@@ -139,7 +138,7 @@ function main(opts: CoordinatesOpts): void {
       e.attr('id', `next_coord${i}`);
     });
     lastElement.attr('id', `next_coord${$coords.length}`);
-    lastElement.text(newCoord($coords[$coords.length - 1].text()));
+    setCoord(lastElement, newCoord($coords[$coords.length - 1].attr('data-key')));
     $coords.push(lastElement);
   };
 
@@ -163,7 +162,6 @@ function main(opts: CoordinatesOpts): void {
         })
         .then(html => {
           $side.find('.scores').html(html);
-          opts.points[color].push(score);
           showCharts();
         });
   };
@@ -216,13 +214,14 @@ function main(opts: CoordinatesOpts): void {
     };
     switch (notationPref) {
       // 11
-      case 0:
-      case 1:
+      case prefs.notation.WESTERN:
+      case prefs.notation.KAWASAKI:
         return key;
       // 1一
-      case 2:
+      case prefs.notation.JAPANESE:
+      case prefs.notation.KIF:
         return key[0] + rankMap1[key[1]];
-      case 6:
+      case prefs.notation.YOROZUYA:
         return rankMap3[key[0]] + rankMap1[key[1]];
       default:
         return key[0] + rankMap2[key[1]];
@@ -244,7 +243,7 @@ function main(opts: CoordinatesOpts): void {
         events: {
           select: (key: string) => {
             const hit =
-              codeCoords(key[0] + (key.charCodeAt(1) - 96).toString()) == $coords[0].text();
+              key[0] + (key.charCodeAt(1) - 96).toString() === $coords[0].attr('data-key');
             if (hit) {
               score++;
               $score.text(score);
@@ -260,8 +259,9 @@ function main(opts: CoordinatesOpts): void {
           },
         },
       });
-      $coords[0].text(newCoord('a1'));
-      for (let i = 1; i < $coords.length; i++) $coords[i].text(newCoord($coords[i - 1].text()));
+      setCoord($coords[0], newCoord(undefined));
+      for (let i = 1; i < $coords.length; i++)
+        setCoord($coords[i], newCoord($coords[i - 1].attr('data-key')));
       tick();
     }, 1000);
   });

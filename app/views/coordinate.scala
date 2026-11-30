@@ -20,12 +20,6 @@ object coordinate {
           "misc.coordinate",
           Json.obj(
             "scoreUrl" -> ctx.isAuth.option(routes.Coordinate.score.url),
-            "points" -> scoreOption.map(s => {
-              Json.obj(
-                "sente" -> s.sente,
-                "gote"  -> s.gote,
-              )
-            }),
           ),
         ),
       ),
@@ -121,7 +115,7 @@ object coordinate {
                 raw(s"""<strong>${"%.2f".format(s.sum.toDouble / s.size)}</strong>"""),
               ),
             ),
-            canvas(cls := "user_chart"),
+            canvas(cls := "user_chart", attr("data-points") := Json.toJson(s).toString),
           ),
         )
       },

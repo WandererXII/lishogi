@@ -1,5 +1,7 @@
 package controllers
 
+import scala.concurrent.duration._
+
 import lila.app._
 
 final class Coordinate(env: Env) extends LilaController(env) {
@@ -13,6 +15,13 @@ final class Coordinate(env: Env) extends LilaController(env) {
       }
     }
 
+  // normal play posts at most once per 30 seconds
+  private val ScoreRateLimitPerUser = new lila.memo.RateLimit[lila.user.User.ID](
+    credits = 100,
+    duration = 10.minutes,
+    key = "coordinate.score.user",
+  )
+
   def score =
     AuthBody { implicit ctx => me =>
       implicit val body = ctx.body
@@ -20,12 +29,14 @@ final class Coordinate(env: Env) extends LilaController(env) {
         .bindFromRequest()
         .fold(
           _ => fuccess(BadRequest),
-          data => env.coordinate.api.addScore(me.id, data.isSente, data.score),
-        ) >> {
-        env.coordinate.api getScore me.id map { s =>
-          Ok(views.html.coordinate.scoreCharts(s))
-        }
-      }
+          data =>
+            ScoreRateLimitPerUser(me.id) {
+              env.coordinate.api.addScore(me.id, data.isSente, data.score) >>
+                env.coordinate.api.getScore(me.id).map { s =>
+                  Ok(views.html.coordinate.scoreCharts(s))
+                }
+            }(rateLimitedFu),
+        )
     }
 
 }
