@@ -91,10 +91,11 @@ ${Mailgun.txt.serviceNote}
         canReopen(user, hasModClose) flatMap {
           case true =>
             userRepo reopen user.id map { hasEmail =>
-              if (!hasEmail) logger.warn(s"Reopened ${user.id} without email, previous email is taken")
+              if (!hasEmail)
+                logger.warn(s"Reopened ${user.id} without email, previous email is taken")
               user.some
             }
-          case _    => fuccess(none)
+          case _ => fuccess(none)
         }
       }
     }

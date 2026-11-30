@@ -71,7 +71,7 @@ final class SecurityApi(
 
   def loadLoginForm(str: String): Fu[Form[LoginCandidate.Result]] = {
     EmailAddress.from(str) match {
-      case Some(address)                     => authenticator.loginCandidateByEmail(address.normalize)
+      case Some(address) => authenticator.loginCandidateByEmail(address.normalize)
       case None if User.couldBeUsername(str) => authenticator.loginCandidateById(User normalize str)
       case _                                 => fuccess(none)
     }

@@ -229,7 +229,7 @@ object User {
   def couldBeUsername(str: User.ID) = usernameRegex.matches(str)
 
   // at least 2 chars long
-  private val startOfUsernameRegex = """(?i)[a-z0-9][\w-]{1,29}""".r
+  private val startOfUsernameRegex         = """(?i)[a-z0-9][\w-]{1,29}""".r
   def couldBeStartOfUsername(str: User.ID) = startOfUsername(str).isDefined
 
   def startOfUsername(str: String): Option[String] =

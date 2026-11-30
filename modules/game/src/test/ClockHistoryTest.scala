@@ -41,10 +41,15 @@ class BinaryClockHistoryTest extends Specification {
     "preserve a fixed pre-migration compression fixture" in {
       val expected = Array[Byte](12, -26, 11, -96, 64)
       val times    = Vector(6000, 5900, 5700, 5600).map(Centis.apply)
-      clockHistory.writeSide(Centis(6000), times, flagged = false).value.toVector must_== expected.toVector
+      clockHistory
+        .writeSide(Centis(6000), times, flagged = false)
+        .value
+        .toVector must_== expected.toVector
       clockHistory.readSide(Centis(6000), ByteArray(expected), flagged = false) must_==
         Vector(6003, 5899, 5699, 5600).map(Centis.apply)
-      clockHistory.readSide(Centis(6000), ByteArray(expected), flagged = true).last must_== Centis(0)
+      clockHistory.readSide(Centis(6000), ByteArray(expected), flagged = true).last must_== Centis(
+        0,
+      )
     }
     "handle empty vectors" in {
       clockHistory.writeSide(Centis(720000), Vector.empty, flagged = false).isEmpty must beTrue

@@ -105,7 +105,9 @@ final class ActivityReadApi(
           .dmap { entries =>
             entries.nonEmpty option ActivityView.Tours(
               nb = entries.size,
-              best = entries.sortBy(_.rankRatio.value)(Ordering.Double.TotalOrdering).take(activities.maxSubEntries),
+              best = entries
+                .sortBy(_.rankRatio.value)(Ordering.Double.TotalOrdering)
+                .take(activities.maxSubEntries),
             )
           }
           .mon(_.user segment "activity.tours")

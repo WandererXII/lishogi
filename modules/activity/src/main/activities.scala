@@ -54,11 +54,11 @@ object activities {
   case class Patron(months: Int) extends AnyVal
 
   case class Follows(in: Option[FollowList], out: Option[FollowList]) {
-    def addIn(id: User.ID)    = copy(in = Some(~in + id))
-    def addOut(id: User.ID)   = copy(out = Some(~out + id))
+    def addIn(id: User.ID)     = copy(in = Some(~in + id))
+    def addOut(id: User.ID)    = copy(out = Some(~out + id))
     def removeIn(id: User.ID)  = copy(in = in.map(_ - id).filterNot(_.isEmpty))
     def removeOut(id: User.ID) = copy(out = out.map(_ - id).filterNot(_.isEmpty))
-    def isEmpty               = in.fold(true)(_.isEmpty) && out.fold(true)(_.isEmpty)
+    def isEmpty                = in.fold(true)(_.isEmpty) && out.fold(true)(_.isEmpty)
   }
   case class FollowList(ids: List[User.ID], nb: Option[Int]) {
     def actualNb = nb | ids.size

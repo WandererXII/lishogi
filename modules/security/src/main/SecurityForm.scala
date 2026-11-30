@@ -13,8 +13,8 @@ import lila.user.TotpSecret
 import lila.user.User
 import lila.user.User.ClearPassword
 import lila.user.User.TotpToken
-import lila.user.UserRepo
 import lila.user.UserForm
+import lila.user.UserRepo
 
 final class SecurityForm(
     userRepo: UserRepo,

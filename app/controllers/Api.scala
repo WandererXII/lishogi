@@ -391,7 +391,7 @@ final class Api(
     GlobalConcurrencyLimitPerIP.compose[T](ip) flatMap { limitIp =>
       GlobalConcurrencyLimitPerUserOption[T](me) match {
         case Some(limitUser) => some(makeResult(limitIp(limitUser(makeSource))))
-        case None =>
+        case None            =>
           // limitIp won't be applied, give back the IP slot it took
           GlobalConcurrencyLimitPerIP.release(ip)
           none

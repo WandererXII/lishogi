@@ -48,7 +48,8 @@ final class JsonView(
     }
     implicit def tourEntryWrites(implicit lang: Lang): OWrites[TourEntry] =
       OWrites[TourEntry] { e =>
-        val name: String = getTourName.get(e.tourId) | s"${lila.i18n.I18nKeys.tournament.txt()} ${e.tourId}"
+        val name: String =
+          getTourName.get(e.tourId) | s"${lila.i18n.I18nKeys.tournament.txt()} ${e.tourId}"
         Json.obj(
           "tournament" -> Json.obj(
             "id"   -> e.tourId,

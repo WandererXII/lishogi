@@ -212,7 +212,10 @@ object activity {
                       showUsernameById(s.hostId.some, withLink = false),
                     ),
                   ),
-                  lila.activity.ActivityView.simulScore(s, u.id).some.filter(_.size > 0) map scoreFrag,
+                  lila.activity.ActivityView
+                    .simulScore(s, u.id)
+                    .some
+                    .filter(_.size > 0) map scoreFrag,
                 )
               },
             ),

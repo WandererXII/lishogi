@@ -186,9 +186,10 @@ class GameClockTest extends Specification {
       val time = new Time
       val game = opening(make(time))
       time.advance(100)
-      val sealedGame = game.pauseAndSealUsi(Usi("2g2f").get, prepare(game, "2g2f"), blur = false).game
-      val stored     = BSONHandlers.gameBSONHandler.write(sealedGame)
-      val loaded     = BSONHandlers.gameBSONHandler.read(stored)
+      val sealedGame =
+        game.pauseAndSealUsi(Usi("2g2f").get, prepare(game, "2g2f"), blur = false).game
+      val stored = BSONHandlers.gameBSONHandler.write(sealedGame)
+      val loaded = BSONHandlers.gameBSONHandler.read(stored)
       loaded.turnColor must_== Sente
       loaded.clock.get.color must_== Gote
       loaded.clock.get.isRunning must beFalse

@@ -4,7 +4,8 @@ import scala.util.chaining._
 
 import org.specs2.mutable._
 
-import shogi.{ Gote, Sente }
+import shogi.Gote
+import shogi.Sente
 
 import lila.common.Centis
 import lila.db.ByteArray

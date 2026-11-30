@@ -169,10 +169,11 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
   private val idNameProjection = $doc("name" -> true)
 
   def publicIdNames(ids: List[Study.Id]): Fu[List[Study.IdName]] =
-    coll(_.find($inIds(ids) ++ selectPublic, idNameProjection.some).cursor[Study.IdName]().list()) map {
-      found =>
-        val byId = found.map(s => s.id -> s).toMap
-        ids.distinct.flatMap(byId.get)
+    coll(
+      _.find($inIds(ids) ++ selectPublic, idNameProjection.some).cursor[Study.IdName]().list(),
+    ) map { found =>
+      val byId = found.map(s => s.id -> s).toMap
+      ids.distinct.flatMap(byId.get)
     }
 
   def recentByOwner(userId: User.ID, nb: Int) =
