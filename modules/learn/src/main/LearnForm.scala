@@ -5,23 +5,17 @@ import play.api.data._
 
 object LearnForm {
 
-  val scoreForm = Form(
-    mapping(
-      "stage" -> nonEmptyText,
-      "level" -> number,
-      "score" -> number,
-    )(ScoreEntry.apply)(ScoreEntry.unapply),
-  )
+  private val scoreEntryMapping = mapping(
+    "stage" -> nonEmptyText(maxLength = 30).verifying("Invalid stage", _ matches "[a-zA-Z0-9]+"),
+    "level" -> number(min = 1, max = StageProgress.maxLevel),
+    "score" -> number(min = 0, max = StageProgress.maxScore),
+  )(ScoreEntry.apply)(ScoreEntry.unapply)
+
+  val scoreForm = Form(scoreEntryMapping)
 
   val scoresForm = Form(
     mapping(
-      "scores" -> list(
-        mapping(
-          "stage" -> nonEmptyText,
-          "level" -> number,
-          "score" -> number,
-        )(ScoreEntry.apply)(ScoreEntry.unapply),
-      ),
+      "scores" -> list(scoreEntryMapping).verifying("Too many scores", _.sizeIs <= 200),
     )(identity)(Some(_)),
   )
 

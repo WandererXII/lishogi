@@ -8,4 +8,8 @@ final class Env(
   lazy val api = new LearnApi(
     coll = db(CollName("learn_progress")),
   )
+
+  lila.common.Bus.subscribeFun("gdprErase") { case lila.user.User.GDPRErase(user) =>
+    api.reset(user).unit
+  }
 }

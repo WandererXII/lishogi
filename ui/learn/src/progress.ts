@@ -1,3 +1,4 @@
+import { stages } from './categories';
 import type { LearnOpts, LearnProgress, Score } from './interfaces';
 
 const defaultProgress: LearnProgress = {
@@ -22,8 +23,11 @@ export class ProgressStorage {
     return false;
   }
 
+  // stored scores can be longer than the stage (levels were removed since)
   get(stageKey: string): number[] {
-    return this.progress.stages[stageKey]?.scores || [];
+    const scores = this.progress.stages[stageKey]?.scores || [];
+    const nbLevels = stages.find(s => s.key === stageKey)?.levels.length;
+    return nbLevels !== undefined ? scores.slice(0, nbLevels) : scores;
   }
 
   reset(): void {

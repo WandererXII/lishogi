@@ -12,19 +12,23 @@ case class LearnProgress(
   def id = _id
 
   def withScore(score: ScoreEntry) =
-    copy(
-      stages = stages + (
-        score.stage -> stages
-          .getOrElse(score.stage, StageProgress.empty)
-          .withScore(score.level, StageProgress.Score(score.score))
-      ),
-      updatedAt = DateTime.now,
-    )
+    if (!stages.contains(score.stage) && stages.sizeIs >= LearnProgress.maxStages) this
+    else
+      copy(
+        stages = stages + (
+          score.stage -> stages
+            .getOrElse(score.stage, StageProgress.empty)
+            .withScore(score.level, StageProgress.Score(score.score))
+        ),
+        updatedAt = DateTime.now,
+      )
 }
 
 object LearnProgress {
 
   case class Id(value: String) extends AnyVal
+
+  val maxStages = 50
 
   def empty(id: Id) =
     LearnProgress(

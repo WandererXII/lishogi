@@ -9,14 +9,11 @@ import { average } from '../util';
 
 function calcPercentage(ctrl: LearnCtrl): number {
   const max = ctrl.stages.map(s => s.levels.length).reduce((a, b) => a + b, 0) * 3;
-  const keys = Object.keys(ctrl.progress.progress.stages);
-  const total: number = keys
-    .map(k =>
-      ((ctrl.progress.progress.stages[k]?.scores || []) as number[]).reduce((a, b) => a + b, 0),
-    )
+  const total: number = ctrl.stages
+    .map(s => ctrl.progress.get(s.key).reduce((a, b) => a + b, 0))
     .reduce((a, b) => a + b, 0);
 
-  return Math.round((total / max) * 100);
+  return Math.min(100, Math.round((total / max) * 100));
 }
 
 function makeStars(start: number) {
