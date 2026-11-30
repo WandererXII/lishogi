@@ -25,21 +25,31 @@ final class MongoCache[K, V: BSONHandler] private (
 
   private val cache = build { loader => k =>
     val dbKey = makeDbKey(k)
-    coll.one[Entry]($id(dbKey)) flatMap {
-      case None =>
-        lila.mon.mongoCache.request(name, hit = false).increment()
-        loader(k)
-          .flatMap { v =>
-            coll.update.one(
-              $id(dbKey),
-              Entry(dbKey, v, DateTime.now.plusSeconds(dbTtl.toSeconds.toInt)),
-              upsert = true,
-            ) inject v
-          }
-          .mon(_.mongoCache.compute(name))
-      case Some(entry) =>
-        lila.mon.mongoCache.request(name, hit = true).increment()
-        fuccess(entry.v)
+    coll.one[Bdoc]($id(dbKey)) flatMap { docOpt =>
+      val fresh = docOpt flatMap { doc =>
+        entryBSONHandler.readTry(doc) match {
+          case scala.util.Success(entry) => entry.e.isAfterNow option entry
+          case scala.util.Failure(err) =>
+            logger.warn(s"MongoCache $name: cannot decode $dbKey, recomputing: ${err.getMessage}")
+            none
+        }
+      }
+      fresh match {
+        case None =>
+          lila.mon.mongoCache.request(name, hit = false).increment()
+          loader(k)
+            .flatMap { v =>
+              coll.update.one(
+                $id(dbKey),
+                Entry(dbKey, v, DateTime.now.plusSeconds(dbTtl.toSeconds.toInt)),
+                upsert = true,
+              ) inject v
+            }
+            .mon(_.mongoCache.compute(name))
+        case Some(entry) =>
+          lila.mon.mongoCache.request(name, hit = true).increment()
+          fuccess(entry.v)
+      }
     }
   }
 
