@@ -42,7 +42,7 @@ final class LightUserApi(
     compute = id => repo.coll.one[LightUser]($id(id), projection.some),
     default = id => LightUser(id, id, none, isPatron = false, none).some,
     strategy = Syncache.WaitAfterUptime(8 millis),
-    expireAfter = Syncache.ExpireAfterWrite(20 minutes),
+    lifetime = Syncache.ExpireAfterWrite(20 minutes),
   )
 }
 

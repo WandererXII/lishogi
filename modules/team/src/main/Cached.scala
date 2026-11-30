@@ -18,7 +18,7 @@ final class Cached(
     compute = teamRepo.name,
     default = _ => none,
     strategy = Syncache.WaitAfterUptime(20 millis),
-    expireAfter = Syncache.ExpireAfterAccess(20 minutes),
+    lifetime = Syncache.ExpireAfterAccess(20 minutes),
   )
 
   def blockingTeamName(id: Team.ID) = nameCache sync id
@@ -35,7 +35,7 @@ final class Cached(
       } yield Team.IdsStr(enabled),
     default = _ => Team.IdsStr.empty,
     strategy = Syncache.WaitAfterUptime(20 millis),
-    expireAfter = Syncache.ExpireAfterWrite(1 hour),
+    lifetime = Syncache.ExpireAfterWrite(1 hour),
   )
 
   def syncTeamIds                  = teamIdsCache sync _

@@ -258,8 +258,7 @@ final class ArticleApi(
     compute = key => fetchForLobby(key),
     default = _ => Nil,
     strategy = Syncache.NeverWait,
-    expireAfter = Syncache.NoExpire,
-    refreshAfter = Syncache.RefreshAfterWrite(10 minutes),
+    lifetime = Syncache.RefreshAfterWrite(10 minutes),
   )
 
   private val maxShown = 3

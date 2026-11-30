@@ -1,11 +1,12 @@
 package lila.memo
 
-import java.util.concurrent.TimeUnit
+import scala.concurrent.Await
 import scala.concurrent.duration._
+import scala.jdk.FutureConverters._
 import scala.util.Success
 import scala.util.chaining._
 
-import com.github.benmanes.caffeine.cache._
+import com.github.blemale.scaffeine.AsyncLoadingCache
 
 import lila.common.Uptime
 
@@ -19,79 +20,61 @@ final private[memo] class Syncache[K, V](
     compute: K => Fu[V],
     default: K => V,
     strategy: Syncache.Strategy,
-    expireAfter: Syncache.ExpireAfter,
-    refreshAfter: Syncache.RefreshAfter,
+    lifetime: Syncache.Lifetime,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import Syncache._
 
-  // sync cached values
-  private[memo] val cache: LoadingCache[K, Fu[V]] =
-    Caffeine
-      .newBuilder()
-      .asInstanceOf[Caffeine[K, Fu[V]]]
+  private[memo] val cache: AsyncLoadingCache[K, V] =
+    CacheApi.scaffeine
       .initialCapacity(initialCapacity)
+      .recordStats()
       .pipe { c =>
-        expireAfter match {
-          case ExpireAfterAccess(duration) =>
-            c.expireAfterAccess(duration.toMillis, TimeUnit.MILLISECONDS)
-          case ExpireAfterWrite(duration) =>
-            c.expireAfterWrite(duration.toMillis, TimeUnit.MILLISECONDS)
-          case NoExpire =>
-            c
+        lifetime match {
+          case ExpireAfterAccess(duration) => c.expireAfterAccess(duration)
+          case ExpireAfterWrite(duration)  => c.expireAfterWrite(duration)
+          case RefreshAfterWrite(duration) => c.refreshAfterWrite(duration)
+          case NoExpire                    => c
         }
       }
-      .pipe { c =>
-        refreshAfter match {
-          case RefreshAfterWrite(duration) =>
-            c.refreshAfterWrite(duration.toMillis, TimeUnit.MILLISECONDS)
-          case NoRefresh =>
-            c
-        }
-      }
-      .recordStats
-      .build[K, Fu[V]](new CacheLoader[K, Fu[V]] {
-        def load(k: K) =
+      .buildAsyncFuture[K, V](
+        loader = k =>
           compute(k)
-            .mon(_ => recCompute) // monitoring: record async time
-            .recover { case e: Exception =>
+            .mon(_ => recCompute)
+            .addFailureEffect { e =>
               logger.branch(s"syncache $name").warn(s"key=$k", e)
-              cache invalidate k
-              default(k)
-            }
-      })
+            },
+        reloadLoader = Some((k: K, _: V) => compute(k).mon(_ => recCompute)),
+      )
 
   // get the value asynchronously, never blocks (preferred)
-  def async(k: K): Fu[V] = cache get k
+  def async(k: K): Fu[V] =
+    cache.get(k).recover { case _: Exception => default(k) }
 
   // get the value synchronously, might block depending on strategy
   def sync(k: K): V = {
-    val future = cache get k
-    future.value match {
-      case Some(Success(v)) => v
-      case Some(_) =>
-        cache invalidate k
-        default(k)
-      case _ =>
-        incMiss()
-        strategy match {
-          case NeverWait            => default(k)
-          case AlwaysWait(duration) => waitForResult(k, future, duration)
-          case WaitAfterUptime(duration, uptime) =>
-            if (Uptime startedSinceSeconds uptime) waitForResult(k, future, duration)
-            else default(k)
-        }
+    val future = cache.underlying.get(k)
+    if (future.isDone) {
+      if (future.isCompletedExceptionally) default(k)
+      else future.join()
+    } else {
+      incMiss()
+      strategy match {
+        case NeverWait            => default(k)
+        case AlwaysWait(duration) => waitForResult(k, future.asScala, duration)
+        case WaitAfterUptime(duration, uptime) =>
+          if (Uptime startedSinceSeconds uptime) waitForResult(k, future.asScala, duration)
+          else default(k)
+      }
     }
   }
 
-  // maybe optimize later with cache batching
   def asyncMany(ks: List[K]): Fu[List[V]] = ks.map(async).sequenceFu
 
-  def invalidate(k: K): Unit = cache invalidate k
+  def invalidate(k: K): Unit = cache.synchronous().invalidate(k)
 
   def preloadOne(k: K): Funit = async(k).void
 
-  // maybe optimize later with cache batching
   def preloadMany(ks: Seq[K]): Funit = ks.distinct.map(preloadOne).sequenceFu.void
   def preloadSet(ks: Set[K]): Funit  = ks.map(preloadOne).sequenceFu.void
 
@@ -100,11 +83,16 @@ final private[memo] class Syncache[K, V](
   private def waitForResult(k: K, fu: Fu[V], duration: FiniteDuration): V =
     try {
       lila.common.Chronometer.syncMon(_ => recWait) {
-        fu.await(duration, "syncache")
+        Await.ready(fu, duration)
+      }.value match {
+        case Some(Success(v)) => v
+        case _                => default(k)
       }
     } catch {
       case _: java.util.concurrent.TimeoutException =>
         incTimeout()
+        default(k)
+      case _: InterruptedException =>
         default(k)
     }
 
@@ -121,12 +109,9 @@ object Syncache {
   case class AlwaysWait(duration: FiniteDuration)                               extends Strategy
   case class WaitAfterUptime(duration: FiniteDuration, uptimeSeconds: Int = 20) extends Strategy
 
-  sealed trait ExpireAfter
-  case class ExpireAfterAccess(duration: FiniteDuration) extends ExpireAfter
-  case class ExpireAfterWrite(duration: FiniteDuration)  extends ExpireAfter
-  case object NoExpire                                   extends ExpireAfter
-
-  sealed trait RefreshAfter
-  case class RefreshAfterWrite(duration: FiniteDuration) extends RefreshAfter
-  case object NoRefresh                                  extends RefreshAfter
+  sealed trait Lifetime
+  case class ExpireAfterAccess(duration: FiniteDuration) extends Lifetime
+  case class ExpireAfterWrite(duration: FiniteDuration)  extends Lifetime
+  case class RefreshAfterWrite(duration: FiniteDuration) extends Lifetime
+  case object NoExpire                                   extends Lifetime
 }

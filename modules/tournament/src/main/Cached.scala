@@ -31,7 +31,7 @@ final private[tournament] class Cached(
     },
     default = _ => none,
     strategy = Syncache.WaitAfterUptime(20 millis),
-    expireAfter = Syncache.ExpireAfterAccess(25 minutes),
+    lifetime = Syncache.ExpireAfterAccess(25 minutes),
   )
 
   val arrangementNameCache = cacheApi.sync[Arrangement.ID, Option[String]](
@@ -42,7 +42,7 @@ final private[tournament] class Cached(
     },
     default = _ => none,
     strategy = Syncache.WaitAfterUptime(50 millis),
-    expireAfter = Syncache.ExpireAfterAccess(20 minutes),
+    lifetime = Syncache.ExpireAfterAccess(20 minutes),
   )
 
   def ranking(tour: Tournament): Fu[Ranking] =

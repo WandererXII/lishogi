@@ -26,7 +26,7 @@ final class TrophyApi(
       },
     default = _ => TrophyKind.Unknown,
     strategy = Syncache.WaitAfterUptime(20 millis),
-    expireAfter = Syncache.ExpireAfterWrite(1 hour),
+    lifetime = Syncache.ExpireAfterWrite(1 hour),
   )
 
   implicit private val trophyKindStringBSONHandler: BSONHandler[TrophyKind] =
