@@ -5,7 +5,6 @@ import play.api.i18n.Lang
 import play.api.libs.json._
 
 import lila.api.Context
-import lila.event.Event
 import lila.forum.MiniForumPost
 import lila.game.Game
 import lila.game.Pov
@@ -43,7 +42,6 @@ final class Preload(
   def apply(
       posts: Fu[List[MiniForumPost]],
       tours: Fu[List[Tournament]],
-      events: Fu[List[Event]],
       simuls: Fu[List[Simul]],
       studies: Fu[List[MiniStudy]],
       streamerSpots: Int,
@@ -51,7 +49,6 @@ final class Preload(
     lobbyApi(ctx).mon(_.lobby segment "lobbyApi") zip
       posts.mon(_.lobby segment "posts") zip
       tours.mon(_.lobby segment "tours") zip
-      events.mon(_.lobby segment "events") zip
       simuls.mon(_.lobby segment "simuls") zip
       studies.mon(_.lobby segment "studies") zip
       tv.getBestGame.mon(_.lobby segment "tvBestGame") zip
@@ -65,7 +62,7 @@ final class Preload(
       (ctx.userId ?? playbanApi.currentBan).mon(_.lobby segment "playban") zip
       (ctx.blind ?? ctx.me ?? roundProxy.urgentGames) flatMap {
         // format: off
-        case ((((((((((((((data, povs), posts), tours), events), simuls), studies), feat), entries), lead), tWinners), puzzle), streams), playban), blindGames) =>
+        case (((((((((((((data, povs), posts), tours), simuls), studies), feat), entries), lead), tWinners), puzzle), streams), playban), blindGames) =>
         // format: on
           (ctx.me ?? { me => currentGameMyTurn(povs, lightUserApi.sync)(me)(ctx.lang) })
             .mon(_.lobby segment "currentGame") zip
@@ -80,7 +77,6 @@ final class Preload(
                 entries,
                 posts,
                 tours,
-                events,
                 simuls,
                 studies,
                 feat,
@@ -132,7 +128,6 @@ object Preload {
       userTimeline: Vector[Entry],
       forumRecent: List[MiniForumPost],
       tours: List[Tournament],
-      events: List[Event],
       simuls: List[Simul],
       studies: List[MiniStudy],
       featured: Option[Game],

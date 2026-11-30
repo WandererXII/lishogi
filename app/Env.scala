@@ -69,7 +69,6 @@ final class Env(
     val studySearch: lila.studySearch.Env,
     val learn: lila.learn.Env,
     val plan: lila.plan.Env,
-    val event: lila.event.Env,
     val coach: lila.coach.Env,
     val activity: lila.activity.Env,
     val streamer: lila.streamer.Env,
@@ -241,7 +240,6 @@ final class EnvBoot(
   lazy val studySearch: lila.studySearch.Env = wire[lila.studySearch.Env]
   lazy val learn: lila.learn.Env             = wire[lila.learn.Env]
   lazy val plan: lila.plan.Env               = wire[lila.plan.Env]
-  lazy val event: lila.event.Env             = wire[lila.event.Env]
   lazy val coach: lila.coach.Env             = wire[lila.coach.Env]
   lazy val activity: lila.activity.Env       = wire[lila.activity.Env]
   lazy val streamer: lila.streamer.Env       = wire[lila.streamer.Env]

@@ -100,7 +100,6 @@ final class LilaComponents(ctx: ApplicationLoader.Context)
   lazy val dasher: Dasher                 = wire[Dasher]
   lazy val dev: Dev                       = wire[Dev]
   lazy val editor: Editor                 = wire[Editor]
-  lazy val event: Event                   = wire[Event]
   lazy val `export`: Export               = wire[Export]
   lazy val forumCateg: ForumCateg         = wire[ForumCateg]
   lazy val forumPost: ForumPost           = wire[ForumPost]

@@ -22,8 +22,6 @@ object menu {
         a(cls := active.active("email"), href := routes.Mod.emailConfirm)("Email confirm"),
       isGranted(_.ManageTournament) option
         a(cls := active.active("tour"), href := routes.TournamentCrud.index(1))("Tournaments"),
-      isGranted(_.ManageEvent) option
-        a(cls := active.active("event"), href := routes.Event.manager)("Events"),
       isGranted(_.SeeReport) option
         a(cls := active.active("log"), href := routes.Mod.log)("Mod log"),
       isGranted(_.Shadowban) option

@@ -114,7 +114,7 @@ object home {
               " »",
             ),
           ),
-          div(cls := "lobby__spotlights")(bits.spotlights(events, simuls, tours)),
+          div(cls := "lobby__spotlights")(bits.spotlights(simuls, tours)),
           (if (ctx.isAuth)
              div(cls := "timeline")(
                ctx.blind option h2("Timeline"),

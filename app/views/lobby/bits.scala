@@ -14,15 +14,13 @@ object bits {
   )
 
   def spotlights(
-      events: List[lila.event.Event],
       simuls: List[lila.simul.Simul],
       tours: List[lila.tournament.Tournament],
   )(implicit ctx: Context) = {
-    val max            = 3 - events.size
-    val toursSelected  = lila.tournament.Spotlight.select(tours, ctx.me, max - events.size)
+    val max            = 3
+    val toursSelected  = lila.tournament.Spotlight.select(tours, ctx.me, max)
     val simulsSelected = simuls.take((max - toursSelected.size) atLeast 1)
     frag(
-      events.map(bits.eventSpotlight),
       simulsSelected map views.html.simul.bits.homepageSpotlight,
       toursSelected map views.html.tournament.homepageSpotlight.apply,
     )
@@ -207,23 +205,6 @@ object bits {
       div(cls := "lobby__app"),
       div(cls := "lobby__nope")(
         st.section(cls := "lobby__app__content")(content),
-      ),
-    )
-
-  private def eventSpotlight(e: lila.event.Event)(implicit ctx: Context) =
-    a(
-      href := (if (e.isNow) e.url else routes.Event.show(e.id).url),
-      cls := List(
-        s"tour-spotlight event-spotlight id_${e.id}" -> true,
-      ),
-    )(
-      i(cls := "img", dataIcon := Icons.mic),
-      span(cls := "content")(
-        span(cls := "name")(e.title),
-        span(cls := "headline")(e.headline),
-        span(cls := "more")(
-          if (e.isNow) trans.eventInProgress() else momentFromNow(e.startsAt),
-        ),
       ),
     )
 }
