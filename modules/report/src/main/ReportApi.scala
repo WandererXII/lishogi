@@ -574,7 +574,16 @@ final class ReportApi(
           "inquiry.mod" $exists true,
           "inquiry.seenAt" $lt DateTime.now.minusMinutes(20),
         )
-        coll.delete.one(selector ++ $doc("text" -> Report.spontaneousText)) >>
+        coll.delete.one(
+          selector ++ $doc(
+            "reason" -> Reason.Other.key,
+            "atoms"  -> $doc("$size" -> 1),
+            "atoms.0.text" $in List(Report.spontaneousText, Report.appealText),
+            "$expr" -> $doc(
+              "$eq" -> $arr($doc("$arrayElemAt" -> $arr("$atoms.by", 0)), "$inquiry.mod"),
+            ),
+          ),
+        ) >>
           coll.update.one(selector, $unset("inquiry"), multi = true).void
       }
   }

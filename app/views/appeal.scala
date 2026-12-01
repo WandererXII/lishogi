@@ -156,7 +156,7 @@ object appeal2 {
             div(cls := "appeal__msg__text")(richText(msg.text)),
           )
         },
-        (asMod == inquiry) && appeal.isOpen option renderForm(
+        (asMod == inquiry) && (appeal.isOpen || !asMod) option renderForm(
           textForm,
           action =
             if (asMod) routes.Appeal.reply(appeal.id).url
@@ -169,7 +169,7 @@ object appeal2 {
   private def renderStatus(appeal: Appeal) =
     div(cls := "appeal__status")(
       appeal.status match {
-        case Appeal.Status.Closed => "The appeal is closed."
+        case Appeal.Status.Closed => "The appeal is closed. You can write below to reopen it."
         case Appeal.Status.Unread => "The appeal is being reviewed by the moderation team."
         case Appeal.Status.Read   => "The appeal is open and awaiting your input."
         case Appeal.Status.Muted  => "The appeal is on hold."
@@ -204,7 +204,7 @@ object appeal2 {
     postForm(st.action := action)(
       form3.globalError(form),
       form3.group(form("text"), if (isNew) "Create an appeal" else "Add something to the appeal")(
-        form3.textarea(_)(rows := 6),
+        form3.textarea(_)(rows := 6, maxlength := Appeal.maxMsgLength),
       ),
       form3.submit(trans.send()),
     )

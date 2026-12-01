@@ -27,19 +27,26 @@ case class Appeal(
       updatedAt = DateTime.now,
       status =
         if (isByMod(msg) && status == Appeal.Status.Unread) Appeal.Status.Read
-        else if (!isByMod(msg) && status == Appeal.Status.Read) Appeal.Status.Unread
+        else if (!isByMod(msg) && (status == Appeal.Status.Read || status == Appeal.Status.Closed))
+          Appeal.Status.Unread
         else status,
     )
   }
 
   def close = copy(status = Appeal.Status.Closed)
-  def open  = copy(status = Appeal.Status.Read)
   def mute  = copy(status = Appeal.Status.Muted)
+
+  def open = copy(status =
+    if (msgs.lastOption.exists(!isByMod(_))) Appeal.Status.Unread
+    else Appeal.Status.Read,
+  )
 
   def isByMod(msg: AppealMsg) = msg.by != id
 }
 
 object Appeal {
+
+  val maxMsgLength = 2000
 
   sealed trait Status {
     val key = toString.toLowerCase
