@@ -12,7 +12,7 @@ export interface BackgroundCtrl {
   set(k: Key): void;
   get(): Key;
   getImage(): string;
-  setImage(i: string): void;
+  setImage(i: string, after?: Promise<unknown>): void;
   close: Close;
 }
 
@@ -57,7 +57,7 @@ export function ctrl(
       data.current = c;
       redraw();
 
-      window.lishogi.xhr
+      const bgSaved = window.lishogi.xhr
         .text('POST', '/pref/bg', { formData: { bg: c } })
         .catch(() => announceFail(false));
 
@@ -70,7 +70,8 @@ export function ctrl(
       }
 
       if (c === 'transp' && !data.image) {
-        this.setImage(this.getImage());
+        // wait for the bg response, so its session cookie isn't overwritten by the bgImg one
+        this.setImage(this.getImage(), bgSaved);
       } else if (c === 'custom') {
         loadCssPath('common.custom');
         open('customBackground');
@@ -80,10 +81,10 @@ export function ctrl(
       window.lishogi.pubsub.emit('background-change');
     },
     getImage: () => data.image || '//lishogi1.org/assets/images/background/nature.jpg',
-    setImage(i: string) {
+    setImage(i: string, after: Promise<unknown> = Promise.resolve()) {
       data.image = i;
-      window.lishogi.xhr
-        .text('POST', '/pref/bgImg', { formData: { bgImg: i } })
+      after
+        .then(() => window.lishogi.xhr.text('POST', '/pref/bgImg', { formData: { bgImg: i } }))
         .catch(() => announceFail(validateUrl(data.image)));
       applyBackground(data, list);
       redraw();
