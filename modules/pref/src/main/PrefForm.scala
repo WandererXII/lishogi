@@ -121,7 +121,7 @@ object PrefForm {
         challenge = challenge,
         tourChallenge = tourChallenge,
         message = message,
-        studyInvite = studyInvite | Pref.default.studyInvite,
+        studyInvite = studyInvite | pref.studyInvite,
         premove = behavior.premove == 1,
         boardLayout = display.boardLayout,
         animation = display.animation,

@@ -62,6 +62,7 @@ final class ChallengeGranter(
       .fold[Fu[Option[ChallengeDenied.Reason]]](fuccess(YouAreAnon.some)) { from =>
         relationApi.fetchRelation(dest, from) zip
           prefApi.getPref(dest).map(prefSelector) map {
+            case _ if from.id == dest.id   => SelfChallenge.some
             case (Some(Block), _)          => YouAreBlocked.some
             case (_, Pref.Challenge.NEVER) => TheyDontAcceptChallenges.some
             case (Some(Follow), _)         => none // always accept from followed
@@ -75,7 +76,6 @@ final class ChallengeGranter(
                 (diff > ratingThreshold) option RatingOutsideRange(perfType)
               }
             case (_, Pref.Challenge.ALWAYS) => none
-            case _ if from == dest          => SelfChallenge.some
             case _                          => none
           }
       }

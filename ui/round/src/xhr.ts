@@ -19,6 +19,6 @@ export function challengeRematch(gameId: string): Promise<void> {
 
 export const setZen: (zen: boolean) => void = throttle(1000, zen =>
   window.lishogi.xhr.text('POST', '/pref/zen', {
-    formData: { zen },
+    formData: { zen: zen ? 1 : 0 },
   }),
 );

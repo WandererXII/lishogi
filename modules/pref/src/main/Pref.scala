@@ -55,7 +55,8 @@ case class Pref(
   def id = _id
 
   def isLightBackground =
-    (background == "light") || (background == "custom" && ~customBackground.map(_.light))
+    background == "light" || background == "light-new" || (background == "custom" && ~customBackground
+      .map(_.light))
 
   def isNewBackground = background.endsWith("-new")
 
