@@ -6,9 +6,12 @@ final class Spam(
     spamKeywords: () => lila.common.Strings,
 ) {
 
-  def detect(text: String) =
-    staticBlacklist.exists(text.contains) ||
-      spamKeywords().value.exists(text.contains)
+  def detect(text: String) = {
+    val lower = text.toLowerCase
+    bannedYoutubeIds.exists(text.contains) ||
+    staticBlacklist.exists(lower.contains) ||
+    spamKeywords().value.exists(k => lower.contains(k.toLowerCase))
+  }
 
   private def referBlacklist =
     List(
@@ -21,7 +24,7 @@ final class Spam(
       "decodechess.com/ref/",
     )
 
-  private lazy val staticBlacklist = List("chess-bot.com") ::: bannedYoutubeIds ::: referBlacklist
+  private lazy val staticBlacklist = "chess-bot.com" :: referBlacklist.map(_.toLowerCase)
 
   def replace(text: String) =
     replacements.foldLeft(text) { case (t, (regex, rep)) =>
@@ -30,10 +33,10 @@ final class Spam(
 
   /* Keep the link to the website but remove the referrer ID */
   private val replacements = List(
-    """chess24.com\?ref=\w+""".r           -> "chess24.com",
-    """chess.com/register\?refId=\w+""".r  -> "chess.com",
-    """chess.com/register\?ref_id=\w+""".r -> "chess.com",
-    """\bchess-bot(\.com)?[^\s]*""".r      -> "[redacted]",
+    """(?i)chess24.com\?ref=\w+""".r           -> "chess24.com",
+    """(?i)chess.com/register\?refId=\w+""".r  -> "chess.com",
+    """(?i)chess.com/register\?ref_id=\w+""".r -> "chess.com",
+    """(?i)\bchess-bot(\.com)?[^\s]*""".r      -> "[redacted]",
   ) ::: bannedYoutubeIds.map { id =>
     id.r -> "7orFjhLkcxA"
   }
