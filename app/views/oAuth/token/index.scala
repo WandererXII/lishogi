@@ -8,7 +8,9 @@ import lila.app.ui.ScalatagsTemplate._
 
 object index {
 
-  def apply(tokens: List[lila.oauth.AccessToken])(implicit ctx: Context) = {
+  def apply(tokens: List[lila.oauth.AccessToken], created: Option[lila.common.Bearer] = None)(
+      implicit ctx: Context,
+  ) = {
 
     val title = "Personal API access tokens"
 
@@ -46,7 +48,7 @@ object index {
           a(href := routes.Api.index)("API documentation (WIP)"),
           ".",
         ),
-        tokens.headOption.filter(_.isBrandNew).map { token =>
+        created.map { plain =>
           div(cls := "box__pad brand")(
             iconTag(Icons.correct)(cls := "is-green"),
             div(
@@ -55,7 +57,7 @@ object index {
                 br,
                 "You won’t be able to see it again!",
               ),
-              code(token.plain.secret),
+              code(plain.secret),
             ),
           )
         },

@@ -15,14 +15,14 @@ final class AccessTokenApi(coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
   import AccessToken.{ BSONFields => F }
   import OAuthScope.scopeHandler
 
-  private def create(token: AccessToken): Fu[AccessToken] = coll.insert.one(token).inject(token)
+  private def create(token: AccessToken, plain: Bearer): Fu[AccessToken.WithPlain] =
+    coll.insert.one(token).inject(AccessToken.WithPlain(token, plain))
 
-  def create(setup: OAuthTokenForm.Data, me: User): Fu[AccessToken] = {
+  def create(setup: OAuthTokenForm.Data, me: User): Fu[AccessToken.WithPlain] = {
     val plain = Bearer.randomPersonal()
     create(
       AccessToken(
         id = AccessToken.Id.from(plain),
-        plain = plain,
         userId = me.id,
         description = setup.description.some,
         createdAt = DateTime.now().some,
@@ -30,15 +30,15 @@ final class AccessTokenApi(coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
         clientOrigin = None,
         expires = None,
       ),
+      plain,
     )
   }
 
-  def create(granted: AccessTokenRequest.Granted): Fu[AccessToken] = {
+  def create(granted: AccessTokenRequest.Granted): Fu[AccessToken.WithPlain] = {
     val plain = Bearer.random()
     create(
       AccessToken(
         id = AccessToken.Id.from(plain),
-        plain = plain,
         userId = granted.userId,
         description = None,
         createdAt = DateTime.now().some,
@@ -46,6 +46,7 @@ final class AccessTokenApi(coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
         clientOrigin = granted.redirectUri.clientOrigin.some,
         expires = DateTime.now().plusMonths(12).some,
       ),
+      plain,
     )
   }
 
@@ -116,7 +117,7 @@ final class AccessTokenApi(coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
       )
       .sort($sort desc F.usedAt)
       .cursor[Bdoc]()
-      .list(100)
+      .list()
       .flatMap { invalidate =>
         coll.delete
           .one(

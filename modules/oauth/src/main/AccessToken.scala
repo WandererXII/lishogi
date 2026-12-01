@@ -9,7 +9,6 @@ import lila.user.User
 
 case class AccessToken(
     id: AccessToken.Id,
-    plain: Bearer,
     userId: User.ID,
     createdAt: Option[DateTime],
     description: Option[String], // for personal access tokens
@@ -17,9 +16,7 @@ case class AccessToken(
     scopes: List[OAuthScope],
     clientOrigin: Option[String],
     expires: Option[DateTime],
-) {
-  def isBrandNew = createdAt.exists(DateTime.now.minusSeconds(5).isBefore)
-}
+)
 
 object AccessToken {
 
@@ -28,12 +25,14 @@ object AccessToken {
     def from(bearer: Bearer) = Id(Algo.sha256(bearer.secret).hex)
   }
 
+  // a freshly created token with its secret, which is never stored
+  case class WithPlain(token: AccessToken, plain: Bearer)
+
   case class ForAuth(userId: User.ID, scopes: List[OAuthScope], clientOrigin: Option[String])
 
   object BSONFields {
     val id           = "_id"
-    val plain        = "plain"
-    val userId       = "userId"
+    val userId      = "userId"
     val createdAt    = "created"
     val description  = "description"
     val usedAt       = "used"
@@ -55,8 +54,6 @@ object AccessToken {
 
   implicit private[oauth] val idHandler: BSONHandler[Id] =
     stringAnyValHandler[Id](_.value, Id.apply)
-  implicit private[oauth] val bearerHandler: BSONHandler[Bearer] =
-    stringAnyValHandler[Bearer](_.secret, Bearer.apply)
 
   implicit val ForAuthBSONReader: BSONDocumentReader[ForAuth] = new BSONDocumentReader[ForAuth] {
     def readDocument(doc: BSONDocument) =
@@ -74,7 +71,6 @@ object AccessToken {
     def reads(r: BSON.Reader): AccessToken =
       AccessToken(
         id = r.get[Id](id),
-        plain = r.get[Bearer](plain),
         userId = r str userId,
         createdAt = r.getO[DateTime](createdAt),
         description = r strO description,
@@ -87,7 +83,6 @@ object AccessToken {
     def writes(w: BSON.Writer, o: AccessToken) =
       $doc(
         id           -> o.id,
-        plain        -> o.plain,
         userId       -> o.userId,
         createdAt    -> o.createdAt,
         description  -> o.description,

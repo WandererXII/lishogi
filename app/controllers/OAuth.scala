@@ -86,15 +86,16 @@ final class OAuth(env: Env) extends LilaController(env) {
           case Validated.Valid(prepared) =>
             env.oAuth.authorizationApi.consume(prepared) flatMap {
               case Validated.Valid(granted) =>
-                env.oAuth.tokenApi.create(granted) map { token =>
-                  Ok(
-                    Json
-                      .obj(
-                        "token_type"   -> "Bearer",
-                        "access_token" -> token.plain.secret,
-                      )
-                      .add("expires_in" -> token.expires.map(_.getSeconds - nowSeconds)),
-                  )
+                env.oAuth.tokenApi.create(granted) map {
+                  case lila.oauth.AccessToken.WithPlain(token, plain) =>
+                    Ok(
+                      Json
+                        .obj(
+                          "token_type"   -> "Bearer",
+                          "access_token" -> plain.secret,
+                        )
+                        .add("expires_in" -> token.expires.map(_.getSeconds - nowSeconds)),
+                    )
                 }
               case Validated.Invalid(err) => BadRequest(err.toJson).fuccess
             }

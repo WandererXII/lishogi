@@ -76,25 +76,48 @@ object Protocol {
     private def host: Option[String] = Option(value.host).map(_.toString)
 
     // https://github.com/smola/galimatias/issues/72 will be more precise
-    def clientOrigin: String = s"${value.scheme}://${~host}"
+    def clientOrigin: String =
+      if (value.isHierarchical) {
+        val port = if (value.port != value.defaultPort) s":${value.port}" else ""
+        s"${value.scheme}://${~host}$port"
+      } else {
+        // galimatias doesn't parse the authority of custom schemes (capacitor, ionic)
+        val data = value.schemeData
+        val authority =
+          if (data.startsWith("//")) {
+            val hostPort = data.drop(2).takeWhile(_ != '/')
+            hostPort.drop(hostPort.lastIndexOf('@') + 1).toLowerCase
+          } else ""
+        if (authority.nonEmpty) s"${value.scheme}://$authority" else s"${value.scheme}:$data"
+      }
 
     def withoutQuery: String = value.withQuery(null).toString
 
-    def error(error: Error, state: Option[State]): String = value
-      .withQuery(
-        s"error=${urlencode(error.error)}&error_description=${urlencode(error.description)}&state=${urlencode(~state.map(_.value))}",
-      )
-      .toString
+    def error(error: Error, state: Option[State]): String = withParams(
+      s"error=${urlencode(error.error)}&error_description=${urlencode(error.description)}&state=${urlencode(~state.map(_.value))}",
+    )
 
-    def code(code: AuthorizationCode, state: Option[State]): String = value
-      .withQuery(
-        s"code=${urlencode(code.secret)}&state=${urlencode(~state.map(_.value))}",
-      )
-      .toString
+    def code(code: AuthorizationCode, state: Option[State]): String = withParams(
+      s"code=${urlencode(code.secret)}&state=${urlencode(~state.map(_.value))}",
+    )
 
-    def matches(other: UncheckedRedirectUri) = value.toString == other.value
+    // keep the client's own query params (RFC 6749 3.1.2), except the ones we set
+    private def withParams(params: String): String = {
+      val kept = Option(value.query).fold(List.empty[String])(
+        _.split('&').toList.filter { p =>
+          p.nonEmpty && !RedirectUri.reservedParams(p.takeWhile(_ != '='))
+        },
+      )
+      value.withQuery((kept :+ params).mkString("&")).toString
+    }
+
+    // compare normalised forms, value was normalised when it was parsed on /oauth
+    def matches(other: UncheckedRedirectUri) =
+      RedirectUri.from(other.value).toOption.exists(_.value.toString == value.toString)
   }
   object RedirectUri {
+    private val reservedParams = Set("code", "state", "error", "error_description")
+
     def from(redirectUri: String): Validated[Error, RedirectUri] =
       Try {
         URL.parse(
@@ -146,7 +169,7 @@ object Protocol {
     case object CodeVerifierTooShort        extends InvalidRequest("code_verifier too short")
 
     case class InvalidScope(val key: String) extends Error("invalid_scope") {
-      def description = s"invalid scope: ${urlencode(key)}"
+      def description = s"invalid scope: $key"
     }
 
     abstract class UnauthorizedClient(val description: String) extends Error("unauthorized_client")

@@ -35,8 +35,12 @@ final class OAuthToken(env: Env) extends LilaController(env) {
           err => BadRequest(html.oAuth.token.create(err, me)).fuccess,
           setup =>
             env.security.rateLimits.personalToken(me) {
-              tokenApi.create(setup, me) inject
-                Redirect(routes.OAuthToken.index).flashSuccess
+              // the secret is not stored, so it is shown in this response only
+              tokenApi.create(setup, me) flatMap { created =>
+                tokenApi.listPersonal(me) map { tokens =>
+                  Ok(html.oAuth.token.index(tokens, created.plain.some)).noCache
+                }
+              }
             }(rateLimitedFu),
         )
     }
