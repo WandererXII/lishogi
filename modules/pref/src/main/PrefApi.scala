@@ -13,11 +13,18 @@ import lila.user.User
 final class PrefApi(
     coll: Coll,
     cacheApi: lila.memo.CacheApi,
-)(implicit ec: scala.concurrent.ExecutionContext) {
+)(implicit ec: scala.concurrent.ExecutionContext, system: akka.actor.ActorSystem) {
 
   import PrefHandlers._
 
   private def fetchPref(id: User.ID): Fu[Option[Pref]] = coll.one[Pref]($id(id))
+
+  private val sequencer = new lila.hub.DuctSequencers(
+    maxSize = 64,
+    expiration = 1 minute,
+    timeout = 5 seconds,
+    name = "pref.write",
+  )
 
   private val cache = cacheApi[User.ID, Option[Pref]](2048, "pref.fetchPref") {
     _.expireAfterAccess(10 minutes)
@@ -64,19 +71,22 @@ final class PrefApi(
       userIds map followables.contains
     }
 
-  def setPref(pref: Pref): Funit =
+  private def savePref(pref: Pref): Funit =
     coll.update.one($id(pref.id), pref, upsert = true).void.recover(lila.db.ignoreDuplicateKey) >>-
       cache.put(pref.id, fuccess(pref.some))
 
-  def setPref(user: User, change: Pref => Pref): Funit =
-    getPref(user) map change flatMap setPref
+  def setPref(user: User, change: Pref => Pref): Funit = setPref(user.id, change)
 
   def setPref(userId: User.ID, change: Pref => Pref): Funit =
-    getPref(userId) map change flatMap setPref
+    sequencer(userId) {
+      getPref(userId) map change flatMap savePref
+    }
 
   def setPrefString(user: User, name: String, value: String): Funit =
-    getPref(user) map { _.set(name, value) } orFail
-      s"Bad pref ${user.id} $name -> $value" flatMap setPref
+    sequencer(user.id) {
+      getPref(user) map { _.set(name, value) } orFail
+        s"Bad pref ${user.id} $name -> $value" flatMap savePref
+    }
 
   def setBot(user: User): Funit =
     setPref(
@@ -91,6 +101,6 @@ final class PrefApi(
 
   def saveNewUserPrefs(user: User, req: RequestHeader): Funit = {
     val reqPref = RequestPref fromRequest req
-    (reqPref != Pref.default) ?? setPref(reqPref.copy(_id = user.id))
+    (reqPref != Pref.default) ?? sequencer(user.id) { savePref(reqPref.copy(_id = user.id)) }
   }
 }

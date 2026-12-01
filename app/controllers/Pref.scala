@@ -32,13 +32,13 @@ final class Pref(env: Env) extends LilaController(env) {
     }
 
   def formApply =
-    AuthBody { implicit ctx => _ =>
+    AuthBody { implicit ctx => me =>
       implicit val req = ctx.body
       forms.pref
         .bindFromRequest()
         .fold(
           err => BadRequest(err.toString).fuccess,
-          data => api.setPref(data(ctx.pref)) inject Ok("saved"),
+          data => api.setPref(me, data.apply _) inject Ok("saved"),
         )
     }
 
