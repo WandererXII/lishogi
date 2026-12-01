@@ -49,6 +49,7 @@
   <string name="onlyContributorsCanRequestAnalysis">Endast bidragare till studien kan begära en datoranalys.</string>
   <string name="getAFullComputerAnalysis">Hämta en fullständig dataanalys på serversidan av huvudlinjen.</string>
   <string name="makeSureTheChapterIsComplete">Försäkra dig om att kapitlet är färdigt. Du kan bara begära analysen en gång.</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Alla SYNC medlemmar förblir på samma position</string>
   <string name="shareChanges">Dela ändringar med åskådare och spara dem på servern</string>
   <string name="playing">Spelar</string>
