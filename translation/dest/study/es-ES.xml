@@ -49,6 +49,7 @@
   <string name="onlyContributorsCanRequestAnalysis">Sólo los colaboradores del estudio pueden solicitar un análisis por ordenador.</string>
   <string name="getAFullComputerAnalysis">Obtén un análisis completo de la línea principal en el servidor.</string>
   <string name="makeSureTheChapterIsComplete">Asegúrate de que el capítulo está completo. Sólo puede solicitar el análisis una vez.</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Todos los miembros de SYNC permanecen en la misma posición</string>
   <string name="shareChanges">Comparte cambios con los espectadores y guárdalos en el servidor</string>
   <string name="playing">Jugando</string>
