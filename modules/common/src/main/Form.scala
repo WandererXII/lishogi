@@ -82,12 +82,13 @@ object Form {
     cleanText.verifying(mustBeOneOf(choices), choices.contains _)
 
   def urlText =
-    text.verifying { url =>
-      url.getBytes(UTF_8).sizeIs < 350 && (url.isEmpty || url.startsWith("https://") || url
-        .startsWith(
-          "//",
-        ))
-    }
+    text.verifying(isValidUrl _)
+
+  def isValidUrl(url: String): Boolean =
+    url.getBytes(UTF_8).sizeIs < 350 && (url.isEmpty || url.startsWith("https://") || url
+      .startsWith(
+        "//",
+      ))
 
   def hasKey[A](choices: Options[A], key: A) =
     choices.map(_._1).toList contains key

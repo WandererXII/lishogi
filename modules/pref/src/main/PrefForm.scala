@@ -194,37 +194,45 @@ object PrefForm {
 
   val pieceSet = Form(
     single(
-      "set" -> text.verifying(PieceSet contains _),
+      "set" -> text.verifying(PieceSet contains _).transform[String](PieceSet(_).key, identity),
     ),
   )
 
   val chuPieceSet = Form(
     single(
-      "set" -> text.verifying(ChuPieceSet contains _),
+      "set" -> text
+        .verifying(ChuPieceSet contains _)
+        .transform[String](ChuPieceSet(_).key, identity),
     ),
   )
 
   val kyoPieceSet = Form(
     single(
-      "set" -> text.verifying(KyoPieceSet contains _),
+      "set" -> text
+        .verifying(KyoPieceSet contains _)
+        .transform[String](KyoPieceSet(_).key, identity),
     ),
   )
 
   val dobutsuPieceSet = Form(
     single(
-      "set" -> text.verifying(DobutsuPieceSet contains _),
+      "set" -> text
+        .verifying(DobutsuPieceSet contains _)
+        .transform[String](DobutsuPieceSet(_).key, identity),
     ),
   )
 
   val soundSet = Form(
     single(
-      "set" -> text.verifying(SoundSet contains _),
+      "set" -> text.verifying(SoundSet contains _).transform[String](SoundSet(_).key, identity),
     ),
   )
 
   val clockSoundSet = Form(
     single(
-      "set" -> text.verifying(ClockSoundSet contains _),
+      "set" -> text
+        .verifying(ClockSoundSet contains _)
+        .transform[String](ClockSoundSet(_).key, identity),
     ),
   )
 

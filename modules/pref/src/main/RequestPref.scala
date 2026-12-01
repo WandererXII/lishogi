@@ -17,26 +17,31 @@ object RequestPref {
 
   def fromRequest(req: RequestHeader, languageNotation: Boolean = true): Pref = {
 
-    def paramOrSession(name: String): Option[String] =
-      queryParam(req, name) orElse req.session.get(name)
+    def paramOrSession(name: String, valid: String => Boolean): Option[String] =
+      queryParam(req, name).filter(valid) orElse req.session.get(name).filter(valid)
 
-    val bg       = paramOrSession("bg") | default.background
-    val theme    = paramOrSession("theme") | default.theme
-    val pieceSet = paramOrSession("pieceSet") | default.pieceSet
+    val bitValues = Set("0", "1")
 
     default.copy(
-      background = bg,
-      theme = theme,
-      pieceSet = pieceSet,
-      chuPieceSet = paramOrSession("chuPieceSet") | default.chuPieceSet,
-      kyoPieceSet = paramOrSession("kyoPieceSet") | default.kyoPieceSet,
-      dobutsuPieceSet = paramOrSession("dobutsuPieceSet") | default.dobutsuPieceSet,
-      soundSet = paramOrSession("soundSet") | default.soundSet,
-      clockSoundSet = paramOrSession("clockSoundSet") | default.clockSoundSet,
-      bgImg = paramOrSession("bgImg"),
-      notation =
-        paramOrSession("notation").flatMap(_.toIntOption) | defaultNotation(req, languageNotation),
-      thickGrid = paramOrSession("thickGrid").flatMap(_.toIntOption) | default.thickGrid,
+      background = paramOrSession("bg", Background.contains) | default.background,
+      theme = paramOrSession("theme", Theme.contains) | default.theme,
+      pieceSet =
+        paramOrSession("pieceSet", PieceSet.contains).map(PieceSet(_).key) | default.pieceSet,
+      chuPieceSet = paramOrSession("chuPieceSet", ChuPieceSet.contains)
+        .map(ChuPieceSet(_).key) | default.chuPieceSet,
+      kyoPieceSet = paramOrSession("kyoPieceSet", KyoPieceSet.contains)
+        .map(KyoPieceSet(_).key) | default.kyoPieceSet,
+      dobutsuPieceSet = paramOrSession("dobutsuPieceSet", DobutsuPieceSet.contains)
+        .map(DobutsuPieceSet(_).key) | default.dobutsuPieceSet,
+      soundSet =
+        paramOrSession("soundSet", SoundSet.contains).map(SoundSet(_).key) | default.soundSet,
+      clockSoundSet = paramOrSession("clockSoundSet", ClockSoundSet.contains).map(
+        ClockSoundSet(_).key,
+      ) | default.clockSoundSet,
+      bgImg = req.session.get("bgImg").filter(lila.common.Form.isValidUrl),
+      notation = paramOrSession("notation", Notations.allToString.contains)
+        .flatMap(_.toIntOption) | defaultNotation(req, languageNotation),
+      thickGrid = paramOrSession("thickGrid", bitValues).flatMap(_.toIntOption) | default.thickGrid,
     )
   }
 

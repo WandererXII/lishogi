@@ -38,7 +38,9 @@ export function validateUrl(url: string | undefined): boolean {
   return (
     !url ||
     url === '' ||
-    ((url.startsWith('https://') || url.startsWith('//')) && url.length >= 10 && url.length <= 400)
+    ((url.startsWith('https://') || url.startsWith('//')) &&
+      url.length >= 10 &&
+      new TextEncoder().encode(url).length < 350)
   );
 }
 
