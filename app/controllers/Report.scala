@@ -49,10 +49,19 @@ final class Report(
       }
 
   def inquiry(id: String) =
-    Secure(_.SeeReport) { _ => me =>
-      api.inquiries.toggle(AsMod(me), id) map { newInquiry =>
-        newInquiry.fold(Redirect(routes.Report.list))(onInquiryStart)
-      }
+    Auth { implicit ctx => me =>
+      if (isGranted(_.SeeReport))
+        api.inquiries.toggle(AsMod(me), id) map { newInquiry =>
+          newInquiry.fold(Redirect(routes.Report.list))(onInquiryStart)
+        }
+      else if (isGranted(_.Appeals))
+        // appeals-only mods can only release their own inquiry, by suspect id (appeal page)
+        api.inquiries.ofModId(me.id) flatMap {
+          case Some(current) if current.user == id =>
+            api.inquiries.toggle(AsMod(me), current.id) inject Redirect(routes.Appeal.queue)
+          case _ => authorizationFailed
+        }
+      else authorizationFailed
     }
 
   private def onInquiryStart(inquiry: ReportModel) =

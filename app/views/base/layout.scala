@@ -457,14 +457,22 @@ object layout {
     )
 
     private def reports(implicit ctx: Context) =
-      isGranted(_.SeeReport) option
+      if (isGranted(_.SeeReport))
         a(
           cls       := "link data-count link-center",
           title     := "Moderation",
           href      := routes.Report.list,
           dataCount := blockingReportNbOpen,
           dataIcon  := Icons.agent,
-        )
+        ).some
+      else if (isGranted(_.Appeals))
+        a(
+          cls      := "link link-center",
+          title    := "Moderation",
+          href     := routes.Appeal.queue,
+          dataIcon := Icons.agent,
+        ).some
+      else none
 
     private def teamRequests(implicit ctx: Context) =
       ctx.teamNbRequests > 0 option

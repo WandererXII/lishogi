@@ -110,14 +110,14 @@ object list {
           div(cls := "header")(
             i(cls := "icon"),
             span(cls := "tabs")(
-              a(
+              isGranted(_.SeeReport) option a(
                 href := routes.Report.listWithFilter("all"),
                 cls  := List("new" -> (counts.sum > 0), "active" -> (filter == "all")),
               )(
                 countTag(counts.sum > 0 option counts.sum),
                 "All",
               ),
-              lila.report.Room.all.map { room =>
+              isGranted(_.SeeReport) option frag(lila.report.Room.all.map { room =>
                 a(
                   href := routes.Report.listWithFilter(room.key),
                   cls := List(
@@ -129,23 +129,23 @@ object list {
                   countTag(counts.get(room)),
                   room.name,
                 )
-              },
-              (appeals > 0 && isGranted(_.Appeals)) option a(
+              }),
+              isGranted(_.Appeals) option a(
                 href := routes.Appeal.queue,
                 cls := List(
-                  "new"    -> true,
+                  "new"    -> (appeals > 0),
                   "active" -> (filter == "appeal"),
                 ),
               )(
-                countTag(appeals),
+                countTag(appeals > 0 option appeals),
                 "Appeals",
               ),
-              streamers > 0 option
+              (streamers > 0 && isGranted(_.SeeReport)) option
                 a(href := s"${routes.Streamer.index()}?requests=1", cls := "new")(
                   countTag(streamers),
                   "Streamers",
                 ),
-              puzzles > 0 option
+              (puzzles > 0 && isGranted(_.SeeReport)) option
                 a(href := routes.Puzzle.reportList(1, closed = false), cls := "new")(
                   countTag(puzzles),
                   "Puzzles",

@@ -286,18 +286,23 @@ final class Mod(
     }
 
   def spontaneousInquiry(username: String) =
-    Secure(_.SeeReport) { implicit ctx => me =>
-      OptionFuResult(env.user.repo named username) { user =>
-        env.appeal.api.exists(user) flatMap { isAppeal =>
-          val f =
-            if (isAppeal) env.report.api.inquiries.appeal _
-            else env.report.api.inquiries.spontaneous _
-          f(AsMod(me), Suspect(user)) inject {
-            if (isAppeal) Redirect(routes.Appeal.show(user.username))
-            else redirect(user.username, mod = true)
+    Auth { implicit ctx => me =>
+      if (!isGranted(_.SeeReport) && !isGranted(_.Appeals)) authorizationFailed
+      else
+        OptionFuResult(env.user.repo named username) { user =>
+          env.appeal.api.exists(user) flatMap { isAppeal =>
+            if (!isAppeal && !isGranted(_.SeeReport)) authorizationFailed
+            else {
+              val f =
+                if (isAppeal) env.report.api.inquiries.appeal _
+                else env.report.api.inquiries.spontaneous _
+              f(AsMod(me), Suspect(user)) inject {
+                if (isAppeal) Redirect(routes.Appeal.show(user.username))
+                else redirect(user.username, mod = true)
+              }
+            }
           }
         }
-      }
     }
 
   def gamify =

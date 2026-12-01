@@ -10,8 +10,11 @@ object menu {
 
   def apply(active: String)(implicit ctx: Context) =
     st.nav(cls := "page-menu__menu subnav")(
-      isGranted(_.SeeReport) option
-        a(cls := active.active("report"), href := routes.Report.list)("Reports"),
+      (isGranted(_.SeeReport) || isGranted(_.Appeals)) option
+        a(
+          cls  := active.active("report"),
+          href := (if (isGranted(_.SeeReport)) routes.Report.list else routes.Appeal.queue),
+        )("Reports"),
       isGranted(_.ChatTimeout) option
         a(cls := active.active("public-chat"), href := routes.Mod.publicChat)("Public Chats"),
       isGranted(_.SeeReport) option
