@@ -48,26 +48,45 @@ final class RemoteSocket(
 
   private val requests = new ConcurrentHashMap[Int, Promise[String]](32)
 
-  def request[R](sendReq: Int => Unit, readRes: String => R): Fu[R] = {
-    val id = lila.common.ThreadLocalRandom.nextPositiveInt()
-    sendReq(id)
+  def request[R](
+      sendReq: Int => Unit,
+      readRes: String => R,
+      timeout: FiniteDuration = 3.seconds,
+  ): Fu[R] = {
     val promise = Promise[String]()
-    requests.put(id, promise)
-    promise.future map readRes
+    // register before sending, so a fast reply can't arrive for an unknown id
+    var id = lila.common.ThreadLocalRandom.nextPositiveInt()
+    while (requests.putIfAbsent(id, promise) != null)
+      id = lila.common.ThreadLocalRandom.nextPositiveInt()
+    sendReq(id)
+    promise.future
+      .withTimeout(timeout, lila.base.LilaException(s"Socket request $id timed out after $timeout"))
+      .addEffectAnyway(requests.remove(id, promise).unit)
+      .map(readRes)
   }
 
   val onlineUserIds: AtomicReference[Set[String]] = new AtomicReference(Set("lishogi"))
 
+  // lila-ws batches lags (~1s) and disconnects (5s) on separate timers,
+  // so a lag sample can arrive after its user's disconnect batch
+  private val recentlyDisconnected = new lila.memo.ExpireSetMemo(10.seconds)
+
   val baseHandler: Handler = {
     case In.ConnectUser(userId) =>
+      recentlyDisconnected.remove(userId)
       onlineUserIds.getAndUpdate(_ + userId).unit
+    case In.ConnectUsers(userIds) =>
+      recentlyDisconnected.removeAll(userIds)
+      onlineUserIds.getAndUpdate(_ ++ userIds).unit
     case In.DisconnectUsers(userIds) =>
+      recentlyDisconnected.putAll(userIds)
       onlineUserIds.getAndUpdate(_ -- userIds).unit
     case In.NotifiedBatch(userIds) => notification ! lila.hub.actorApi.notify.NotifiedBatch(userIds)
     case In.Lags(lags) =>
       lags foreach (UserLagCache.put _).tupled
       // this shouldn't be necessary... ensure that users are known to be online
-      onlineUserIds.getAndUpdate((x: UserIds) => x ++ lags.keys).unit
+      val gone = recentlyDisconnected.intersect(lags.keys)
+      onlineUserIds.getAndUpdate((x: UserIds) => x ++ lags.keys.filterNot(gone.contains)).unit
     case In.TellSri(sri, userId, typ, msg) =>
       Bus.publish(TellSriIn(sri.value, userId, msg), s"remoteSocketIn:$typ")
     case In.TellUser(userId, typ, msg) =>
@@ -197,6 +216,7 @@ object RemoteSocket {
 
       case object WsBoot                                                               extends In
       case class ConnectUser(userId: String)                                           extends In
+      case class ConnectUsers(userIds: Iterable[String])                               extends In
       case class DisconnectUsers(userId: Iterable[String])                             extends In
       case class ConnectSris(cons: Iterable[(Sri, Option[String])])                    extends In
       case class DisconnectSris(sris: Iterable[Sri])                                   extends In
@@ -210,6 +230,7 @@ object RemoteSocket {
       val baseReader: Reader = raw =>
         raw.path match {
           case "connect/user"     => ConnectUser(raw.args).some
+          case "connect/users"    => ConnectUsers(commas(raw.args)).some
           case "disconnect/users" => DisconnectUsers(commas(raw.args)).some
           case "connect/sris" =>
             ConnectSris {

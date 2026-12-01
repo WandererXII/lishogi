@@ -40,10 +40,12 @@ final private class StudySocket(
   subscribeChat(rooms, _.Study)
 
   def isPresent(studyId: Study.Id, userId: User.ID): Fu[Boolean] =
-    remoteSocketApi.request[Boolean](
-      id => send(Protocol.Out.getIsPresent(id, studyId, userId)),
-      _ == "true",
-    )
+    remoteSocketApi
+      .request[Boolean](
+        id => send(Protocol.Out.getIsPresent(id, studyId, userId)),
+        _ == "true",
+      )
+      .nevermind // no answer from lila-ws (down, offline or slow): treat as absent
 
   def onServerEval(studyId: Study.Id, eval: ServerEval.Progress): Unit =
     eval match {
