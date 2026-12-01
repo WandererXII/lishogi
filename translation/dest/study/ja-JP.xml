@@ -46,6 +46,7 @@
   <string name="onlyContributorsCanRequestAnalysis">コンピューター解析をリクエストできるのは投稿参加者だけです。</string>
   <string name="getAFullComputerAnalysis">主手順についてサーバー上でのコンピューター解析を行なう。</string>
   <string name="makeSureTheChapterIsComplete">章が完成したか確認してください。解析の要請は 1 回だけです。</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">同期したメンバーは同じ局面に留まります</string>
   <string name="shareChanges">変更を観戦者と共有し、サーバーに保存する</string>
   <string name="playing">プレイ中</string>
