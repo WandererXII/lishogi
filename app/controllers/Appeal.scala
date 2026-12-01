@@ -72,12 +72,12 @@ final class Appeal(env: Env, reportC: => Report) extends LilaController(env) {
     Secure(_.Appeals) { implicit ctx => _ =>
       asMod(username) { (appeal, _) =>
         val res = action match {
-          case "close" => env.appeal.api.close(appeal)
-          case "open"  => env.appeal.api.open(appeal)
-          case "mute"  => env.appeal.api.mute(appeal)
-          case _       => funit
+          case "close" => env.appeal.api.close(appeal).some
+          case "open"  => env.appeal.api.open(appeal).some
+          case "mute"  => env.appeal.api.mute(appeal).some
+          case _       => none
         }
-        res inject Redirect(routes.Appeal.show(username)).flashSuccess
+        res.fold(notFound) { _ inject Redirect(routes.Appeal.show(username)).flashSuccess }
       }
     }
 

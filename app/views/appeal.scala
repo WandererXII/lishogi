@@ -105,7 +105,7 @@ object appeal2 {
                 showUsernameById(appeal.id.some),
               ),
               td(appeal.msgs.lastOption map { msg =>
-                msg.text
+                shorten(msg.text, 140)
               }),
               td(
                 a(href := routes.Appeal.show(appeal.id), cls := "button")("View"),
