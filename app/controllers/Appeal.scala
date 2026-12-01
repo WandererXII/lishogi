@@ -26,7 +26,17 @@ final class Appeal(env: Env, reportC: => Report) extends LilaController(env) {
             env.appeal.api.mine(me) map { appeal =>
               BadRequest(html.appeal2.home(appeal, err))
             },
-          text => env.appeal.api.post(text, me) inject Redirect(routes.Appeal.home).flashSuccess,
+          text =>
+            env.appeal.api.post(text, me) flatMap {
+              case true => fuccess(Redirect(routes.Appeal.home).flashSuccess)
+              case false =>
+                env.appeal.api.mine(me) map { appeal =>
+                  val err = env.appeal.forms.text
+                    .fill(text)
+                    .withGlobalError("You can't add more messages to this appeal.")
+                  BadRequest(html.appeal2.home(appeal, err))
+                }
+            },
         )
     }
 

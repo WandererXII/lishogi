@@ -9,6 +9,7 @@ final class AppealApi(
     coll: Coll,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
+  import Appeal.Status
   import BsonHandlers._
 
   def mine(me: User): Fu[Option[Appeal]] = coll.byId[Appeal](me.id)
@@ -17,33 +18,40 @@ final class AppealApi(
 
   def exists(user: User) = coll.exists($id(user.id))
 
-  def post(text: String, me: User) =
+  // false if the suspect can't add more messages
+  def post(text: String, me: User): Fu[Boolean] = {
+    val msg = AppealMsg(by = me.id, text = text, at = DateTime.now)
     mine(me) flatMap {
       case None =>
-        val appeal =
-          Appeal(
-            _id = me.id,
-            msgs = Vector(
-              AppealMsg(
-                by = me.id,
-                text = text,
-                at = DateTime.now,
-              ),
+        coll.insert
+          .one(
+            Appeal(
+              _id = me.id,
+              msgs = Vector(msg),
+              status = Status.Unread,
+              createdAt = msg.at,
+              updatedAt = msg.at,
             ),
-            status = Appeal.Status.Unread,
-            createdAt = DateTime.now,
-            updatedAt = DateTime.now,
           )
-        coll.insert.one(appeal) inject appeal
-      case Some(prev) =>
-        val appeal = prev.post(text, me)
-        coll.update.one($id(appeal.id), appeal) inject appeal
+          .inject(true)
+          .recoverWith(lila.db.recoverDuplicateKey(_ => pushSuspectMsg(me.id, msg)))
+      case Some(prev) if !prev.canAddMsg => fuFalse
+      case Some(_)                       => pushSuspectMsg(me.id, msg)
     }
-
-  def reply(text: String, prev: Appeal, mod: User) = {
-    val appeal = prev.post(text, mod)
-    coll.update.one($id(appeal.id), appeal) inject appeal
   }
+
+  private def pushSuspectMsg(id: User.ID, msg: AppealMsg): Fu[Boolean] =
+    pushMsg(id, msg) >> setStatus(id, List(Status.Read, Status.Closed), Status.Unread) inject true
+
+  def reply(text: String, appeal: Appeal, mod: User): Funit =
+    pushMsg(appeal.id, AppealMsg(by = mod.id, text = text, at = DateTime.now)) >>
+      setStatus(appeal.id, List(Status.Unread), Status.Read)
+
+  private def pushMsg(id: User.ID, msg: AppealMsg): Funit =
+    coll.update.one($id(id), $push("msgs" -> msg) ++ $set("updatedAt" -> msg.at)).void
+
+  private def setStatus(id: User.ID, from: List[Status], to: Status): Funit =
+    coll.update.one($id(id) ++ $doc("status" $in from.map(_.key)), $set("status" -> to.key)).void
 
   def countUnread = coll.countSel($doc("status" -> Appeal.Status.Unread.key))
 
@@ -63,11 +71,11 @@ final class AppealApi(
     }
 
   def close(appeal: Appeal) =
-    coll.update.one($id(appeal.id), appeal.close).void
+    coll.updateField($id(appeal.id), "status", Status.Closed.key).void
 
   def open(appeal: Appeal) =
-    coll.update.one($id(appeal.id), appeal.open).void
+    coll.updateField($id(appeal.id), "status", appeal.openStatus.key).void
 
   def mute(appeal: Appeal) =
-    coll.update.one($id(appeal.id), appeal.mute).void
+    coll.updateField($id(appeal.id), "status", Status.Muted.key).void
 }

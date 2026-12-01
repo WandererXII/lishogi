@@ -16,37 +16,19 @@ case class Appeal(
   def isMuted                  = status == Appeal.Status.Muted
   def isAbout(userId: User.ID) = _id == userId
 
-  def post(text: String, by: User) = {
-    val msg = AppealMsg(
-      by = by.id,
-      text = text,
-      at = DateTime.now,
-    )
-    copy(
-      msgs = msgs :+ msg,
-      updatedAt = DateTime.now,
-      status =
-        if (isByMod(msg) && status == Appeal.Status.Unread) Appeal.Status.Read
-        else if (!isByMod(msg) && (status == Appeal.Status.Read || status == Appeal.Status.Closed))
-          Appeal.Status.Unread
-        else status,
-    )
-  }
-
-  def close = copy(status = Appeal.Status.Closed)
-  def mute  = copy(status = Appeal.Status.Muted)
-
-  def open = copy(status =
+  def openStatus =
     if (msgs.lastOption.exists(!isByMod(_))) Appeal.Status.Unread
-    else Appeal.Status.Read,
-  )
+    else Appeal.Status.Read
+
+  def canAddMsg = msgs.count(!isByMod(_)) < Appeal.maxSuspectMsgs
 
   def isByMod(msg: AppealMsg) = msg.by != id
 }
 
 object Appeal {
 
-  val maxMsgLength = 2000
+  val maxMsgLength   = 2000
+  val maxSuspectMsgs = 50
 
   sealed trait Status {
     val key = toString.toLowerCase
