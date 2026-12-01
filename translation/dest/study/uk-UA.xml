@@ -55,6 +55,7 @@
   <string name="onlyContributorsCanRequestAnalysis">Лише редактори дослідження можуть дати запит на комп\'ютерний аналіз.</string>
   <string name="getAFullComputerAnalysis">Отримати повний серверний комп\'ютерний аналіз головної лінії.</string>
   <string name="makeSureTheChapterIsComplete">Переконайтесь, що розділ завершено. Ви можете дати запит на аналіз лише один раз.</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Усі синхронізовані учасники залишаються на тій же позиції</string>
   <string name="shareChanges">Зберегти зміни на сервері та опублікувати для глядачів</string>
   <string name="playing">Гра триває</string>
