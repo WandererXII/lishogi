@@ -98,7 +98,9 @@ function main(opts: CoordinatesOpts): void {
   // the canvases get replaced after each game, so the old charts must be destroyed
   let charts: { destroy(): void }[] = [];
   const showCharts = () => {
-    charts.forEach(c => c.destroy());
+    charts.forEach(c => {
+      c.destroy();
+    });
     charts = $side
       .find<HTMLCanvasElement>('.user_chart')
       .toArray()
