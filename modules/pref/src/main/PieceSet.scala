@@ -77,6 +77,7 @@ object PieceSet extends PieceSetBase {
     new PieceSet("logy_games", "Logy Games"),
     new PieceSet("mnemonic", "Mnemonic"),
     new PieceSet("western", "Western"),
+    new PieceSet("modernica", "Modernica"),
     new PieceSet("blank", "Blank", pro = true),
     new PieceSet("invisible", "Invisible", pro = true),
   )
