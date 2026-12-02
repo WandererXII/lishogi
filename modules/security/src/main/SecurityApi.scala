@@ -145,7 +145,7 @@ final class SecurityApi(
     HTTPRequest.userSessionId(req) ?? { store.dedup(userId, _) }
 
   def setFingerPrint(req: RequestHeader, fp: FingerPrint): Fu[Option[FingerHash]] =
-    HTTPRequest.userSessionId(req) ?? { store.setFingerPrint(_, fp) map some }
+    HTTPRequest.userSessionId(req) ?? { store.setFingerPrint(_, fp) }
 
   def recentUserIdsByFingerHash(fh: FingerHash) = recentUserIdsByField("fp")(fh.value)
 

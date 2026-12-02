@@ -128,9 +128,9 @@ final class Store(val coll: Coll, cacheApi: lila.memo.CacheApi, localIp: IpAddre
       .cursor[UserSession]()
       .gather[List](nb)
 
-  def setFingerPrint(id: String, fp: FingerPrint): Fu[FingerHash] =
+  def setFingerPrint(id: String, fp: FingerPrint): Fu[Option[FingerHash]] =
     FingerHash(fp) match {
-      case None => fufail(s"Can't hash $id's fingerprint $fp")
+      case None => fuccess(none)
       case Some(hash) =>
         coll.updateField($id(id), "fp", hash) >>- {
           authInfo(id) foreach {
@@ -138,7 +138,7 @@ final class Store(val coll: Coll, cacheApi: lila.memo.CacheApi, localIp: IpAddre
               authCache.put(id, fuccess(i.copy(hasFp = true).some))
             }
           }
-        } inject hash
+        } inject hash.some
     }
 
   def chronoInfoByUser(user: User): Fu[List[Info]] =
