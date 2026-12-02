@@ -118,13 +118,14 @@ final class Signup(
   )(user: User)(implicit req: RequestHeader, lang: Lang): Fu[Signup.Result] =
     store.deletePreviousSessions(user) >> {
       if (mustConfirm.value) {
-        emailConfirm
+        val sent = emailConfirm
           .send(user, email.acceptable)
           .logFailure(logger, e => s"Signup confirm email ${user.username}: ${e.getMessage}")
         if (emailConfirm.effective)
           api.saveSignup(user.id, fingerPrint) inject
             Signup.ConfirmEmail(user, email.acceptable)
-        else fuccess(Signup.AllSet(user, email.acceptable))
+        // wait for EmailConfirmSkip.send to clear the mustConfirmEmail flag 
+        else sent.nevermind inject Signup.AllSet(user, email.acceptable)
       } else fuccess(Signup.AllSet(user, email.acceptable))
     }
 
