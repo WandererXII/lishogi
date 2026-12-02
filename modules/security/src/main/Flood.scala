@@ -22,7 +22,7 @@ final class Flood(duration: FiniteDuration) {
     val msg  = Message(text, Instant.now)
     val msgs = ~cache.getIfPresent(uid)
     !duplicateMessage(msg, msgs) && !quickPost(msg, msgs) ~ {
-      _ ?? cache.put(uid, msg :: msgs)
+      _ ?? cache.put(uid, (msg :: msgs).take(floodNumber + 1))
     }
   }
 

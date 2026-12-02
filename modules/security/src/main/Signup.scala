@@ -147,7 +147,7 @@ final class Signup(
     authLog(
       user.username,
       email.value,
-      s"fp: ${fingerPrint} mustConfirm: $mustConfirm fp: ${fingerPrint.??(_.value)}}",
+      s"fp: ${fingerPrint.??(_.value)} mustConfirm: $mustConfirm",
     )
 
   private def signupErrLog(err: Form[_]) =

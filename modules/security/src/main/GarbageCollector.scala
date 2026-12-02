@@ -96,7 +96,11 @@ final class GarbageCollector(
       val message =
         s"Will dispose of @${user.username} in $wait. Email: ${email.value}. $msg${!armed ?? " [SIMULATION]"}"
       logger.info(message)
-      noteApi.lishogiWrite(user, s"Garbage collected because of $msg")
+      noteApi.lishogiWrite(
+        user,
+        if (armed) s"Garbage collected because of $msg"
+        else s"[SIMULATION] Would have been garbage collected because of $msg",
+      )
       fuccess(
         if (armed) {
           doInitialSb(user)
