@@ -154,6 +154,7 @@ final class StudyApi(
               Chat.Id(study.id.value),
               s"Cloned from lishogi.org/study/${prev.id}",
               _.Study,
+              permanentChat = true,
             ) inject study.some
         }
     }

@@ -127,9 +127,10 @@ final class ChatApi(
       text: String,
       busChan: BusChan.Select,
       volatile: Boolean = false,
+      permanentChat: Boolean = false,
   ): Funit = {
     val line = UserLine(systemUserId, none, text, troll = false, deleted = false)
-    (!volatile ?? pushLine(chatId, line)) >>- {
+    (!volatile ?? pushLine(chatId, line, permanentChat)) >>- {
       if (!volatile) cached.invalidate(chatId)
       publish(chatId, actorApi.ChatLine(chatId, line), busChan)
     }
