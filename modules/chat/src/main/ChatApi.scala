@@ -51,7 +51,7 @@ final class ChatApi(
               Chat.Mine(chat forUser user.some, _)
             }
           }
-        case None => cache.get(chatId) dmap { Chat.Mine(_, timeout = false) }
+        case None => cache.get(chatId) dmap { c => Chat.Mine(c forUser none, timeout = false) }
       }
   }
 
@@ -76,7 +76,7 @@ final class ChatApi(
           }
         }
       case Some(user)   => fuccess(Chat.Mine(Chat.make(chatId) forUser user.some, timeout = false))
-      case None if cond => find(chatId) dmap { Chat.Mine(_, timeout = false) }
+      case None if cond => find(chatId) dmap { c => Chat.Mine(c forUser none, timeout = false) }
       case None         => fuccess(Chat.Mine(Chat.make(chatId), timeout = false))
     }
 
