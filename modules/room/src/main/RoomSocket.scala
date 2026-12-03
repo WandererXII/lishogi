@@ -108,7 +108,7 @@ object RoomSocket {
       }
   }
 
-  private val chatMsgs = Set("message", "chat_timeout", "chat_reinstate")
+  private val chatMsgs = Set("message", "chat_timeout", "chat_reinstate", "chat_clear")
 
   def subscribeChat(rooms: TrouperMap[RoomState], busChan: BusChan.Select) = {
     import lila.chat.actorApi._
@@ -161,9 +161,10 @@ object RoomSocket {
               }
             }
           case "room/versions" =>
-            SetVersions(P.In.commas(raw.args) map {
+            SetVersions(P.In.commas(raw.args) flatMap {
               _.split(':') match {
-                case Array(roomId, v) => (roomId, SocketVersion(java.lang.Integer.parseInt(v)))
+                case Array(roomId, v) => v.toIntOption.map(v => (roomId, SocketVersion(v)))
+                case _                => None
               }
             }).some
           case _ => P.In.baseReader(raw)
