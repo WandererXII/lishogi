@@ -140,8 +140,10 @@ final class ChatApi(
       busChan: BusChan.Select,
   ): Funit =
     coll.byId[Chat](chatId.value) zip userRepo.byId(modId) zip userRepo.byId(userId) flatMap {
+      case ((Some(chat), Some(mod)), Some(user)) if isMod(mod) =>
+        doTimeout(chat, mod, user, reason, ChatTimeout.Scope.Global, text, busChan)
       case ((Some(chat), Some(mod)), Some(user))
-          if isMod(mod) || scope == ChatTimeout.Scope.Local =>
+          if scope == ChatTimeout.Scope.Local && !isMod(user) =>
         doTimeout(chat, mod, user, reason, scope, text, busChan)
       case _ => funit
     }

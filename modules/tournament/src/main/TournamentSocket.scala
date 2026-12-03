@@ -16,6 +16,7 @@ import lila.user.User
 
 final private class TournamentSocket(
     api: TournamentApi,
+    tournamentRepo: TournamentRepo,
     remoteSocketApi: lila.socket.RemoteSocket,
     chat: lila.chat.ChatApi,
 )(implicit
@@ -105,6 +106,9 @@ final private class TournamentSocket(
       chat,
       logger,
       roomId => _.Tournament(roomId.value).some,
+      localTimeout = Some { (roomId, modId, _) =>
+        tournamentRepo.isCreator(roomId.value, modId)
+      },
       chatBusChan = _.Tournament,
     )
 
