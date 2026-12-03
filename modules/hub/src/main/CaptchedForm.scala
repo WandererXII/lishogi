@@ -23,8 +23,8 @@ trait CaptchedForm {
   def anyCaptcha: Fu[Captcha] =
     (captcher.actor ? AnyCaptcha).mapTo[Captcha]
 
-  def getCaptcha(id: String): Fu[Captcha] =
-    (captcher.actor ? GetCaptcha(id)).mapTo[Captcha]
+  def getCaptcha(id: String): Fu[Option[Captcha]] =
+    (captcher.actor ? GetCaptcha(id)).mapTo[Option[Captcha]]
 
   def withCaptcha[A](form: Form[A])(implicit
       ec: scala.concurrent.ExecutionContext,
@@ -33,7 +33,11 @@ trait CaptchedForm {
 
   import scala.language.reflectiveCalls
   def validateCaptcha(data: CaptchedData) =
-    getCaptcha(data.gameId).await(2 seconds, "getCaptcha") valid data.move.trim.toLowerCase
+    getCaptcha(data.gameId)
+      .await(2 seconds, "getCaptcha")
+      .exists(
+        _ valid data.move.trim.toLowerCase,
+      )
 
   def captchaFailMessage = Captcha.failMessage
 }

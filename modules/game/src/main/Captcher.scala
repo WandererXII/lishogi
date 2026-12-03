@@ -1,7 +1,5 @@
 package lila.game
 
-import scala.util.Success
-
 import akka.actor._
 import akka.pattern.pipe
 import cats.data.NonEmptyList
@@ -24,32 +22,36 @@ final private class Captcher(gameRepo: GameRepo)(implicit ec: scala.concurrent.E
     case actorApi.NewCaptcha => Impl.refresh.unit
 
     case ValidCaptcha(id: String, solution: String) =>
-      Impl.get(id).map(_ valid solution).pipeTo(sender()).unit
+      Impl.get(id).map(_.exists(_ valid solution)).pipeTo(sender()).unit
+
+    case Captcher.Add(c) => Impl.add(c)
   }
 
   private object Impl {
 
-    def get(id: String): Fu[Captcha] =
+    def get(id: String): Fu[Option[Captcha]] =
       find(id) match {
-        case None    => getFromDb(id) map (c => (c | Captcha.default) ~ add)
-        case Some(c) => fuccess(c)
+        case None    => getFromDb(id) map { c => c foreach addLater; c }
+        case Some(c) => fuccess(c.some)
       }
 
     def current = challenges.head
 
     def refresh =
-      createFromDb andThen { case Success(Some(captcha)) =>
-        add(captcha)
-      }
+      createFromDb map { _ foreach addLater }
+
+    // futures run off the actor: let the actor itself update `challenges`
+    private def addLater(c: Captcha): Unit = self ! Captcher.Add(c)
 
     // Private stuff
 
     private val capacity   = 256
     private var challenges = NonEmptyList.one(Captcha.default)
 
-    private def add(c: Captcha): Unit = {
+    def add(c: Captcha): Unit = {
       find(c.gameId) ifNone {
-        challenges = NonEmptyList(c, challenges.toList take capacity)
+        challenges =
+          NonEmptyList(c, challenges.toList.filterNot(_ == Captcha.default) take capacity)
       }
     }
 
@@ -99,4 +101,8 @@ final private class Captcher(gameRepo: GameRepo)(implicit ec: scala.concurrent.E
     private def sfen(position: Position): String =
       position.toSfenWithoutMoveNumber.value
   }
+}
+
+private object Captcher {
+  private case class Add(c: Captcha)
 }
