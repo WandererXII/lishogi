@@ -220,15 +220,16 @@ final class RoundSocket(
 
   {
     import lila.chat.actorApi._
-    Bus.subscribeFun(BusChan.Round.chan, BusChan.Global.chan) {
+    Bus.subscribeFun(BusChan.Round.chan) {
       case ChatLine(Chat.Id(id), l) =>
         rounds.tellIfPresent(id, RoundLine(l))
       case OnTimeout(Chat.Id(id), userId) =>
-        send(RP.Out.tellRoom(RoomId(id take Game.gameIdSize), makeMessage("chat_timeout", userId)))
-      case OnReinstate(Chat.Id(id), userId) =>
-        send(
-          RP.Out.tellRoom(RoomId(id take Game.gameIdSize), makeMessage("chat_reinstate", userId)),
-        )
+        send(RP.Out.tellRoom(RoomId(id), makeMessage("chat_timeout", userId)))
+    }
+    // reinstates of every chat come on the global channel, keep only loaded games
+    Bus.subscribeFun(BusChan.Global.chan) {
+      case OnReinstate(Chat.Id(id), userId) if rounds exists id =>
+        send(RP.Out.tellRoom(RoomId(id), makeMessage("chat_reinstate", userId)))
     }
   }
 
