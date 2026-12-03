@@ -162,6 +162,7 @@ final class Game(
       evals = getBoolOpt("evals", req) | extended,
       shiftJis = getBoolOpt("shiftJis", req) | false,
       notationInJson = getBoolOpt("notationInJson", req) | false,
+      delayMoves = !get("key", req).exists(env.noDelaySecretSetting.get().value.contains),
     )
 
   private[controllers] def gameContentType(config: GameApiV2.Config) =
