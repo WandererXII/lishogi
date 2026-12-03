@@ -41,6 +41,7 @@
     "server:i18n": "pnpm -F @bin/utils run trans:dump",
     "server:icons": "pnpm -F @bin/utils run icons:dump",
     "server:modules": "pnpm -F @bin/utils run module-deps",
+    "ui:modules": "pnpm -F @bin/utils run ui-module-deps",
     "server:format": "./lila.sh 'scalafmtCheck;scalafmtSbtCheck;'",
     "server:format:fix": "./lila.sh 'scalafmtAll;scalafmtSbt;'"
   }
