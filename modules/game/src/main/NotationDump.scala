@@ -45,9 +45,8 @@ final class NotationDump(
           if (movetimes.forall(_ == Centis(0))) Vector[Centis]() else movetimes
         }
         val clocksTotal = clocksSpent.foldLeft(Vector[Centis]())((acc, cur) =>
-          acc :+ (acc.takeRight(2).headOption.getOrElse(Centis(0)) + cur),
+          acc :+ (acc.lift(acc.size - 2).getOrElse(Centis(0)) + cur),
         )
-        val clockOffset = game.startColor.fold(0, 1)
         val extendedMoves = Replay.usiWithRoleWhilePossible(
           game.usis,
           game.initialSfen,
@@ -56,7 +55,6 @@ final class NotationDump(
         makeMoveList(
           flags keepDelayIf game.playable applyDelay extendedMoves,
           game.position.startedAtStep,
-          clockOffset,
           clocksSpent,
           clocksTotal,
         )
@@ -154,15 +152,14 @@ final class NotationDump(
   private def makeMoveList(
       extendedMoves: List[Usi.WithRole],
       startedAtStep: Int,
-      clockOffset: Int,
       clocksSpent: Vector[Centis],
       clocksTotal: Vector[Centis],
   ): List[NotationStep] = extendedMoves.zipWithIndex.map { case (usiWithRole, index) =>
     NotationStep(
       stepNumber = index + startedAtStep,
       usiWithRole = usiWithRole,
-      secondsSpent = clocksSpent lift (index - clockOffset) map (_.roundSeconds),
-      secondsTotal = clocksTotal lift (index - clockOffset) map (_.roundSeconds),
+      secondsSpent = clocksSpent lift index map (_.roundSeconds),
+      secondsTotal = clocksTotal lift index map (_.roundSeconds),
     )
   }
 }
