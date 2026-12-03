@@ -61,9 +61,12 @@ object BSONHandlers {
 
       val plies =
         r int F.plies atMost Game.maxPlies(gameVariant) // unlimited can cause StackOverflowError
-      val plyColor   = Color.fromPly(plies)
-      val clockColor = if (light.status == Status.Paused) !plyColor else plyColor
-      val createdAt  = r date F.createdAt
+      val plyColor  = Color.fromPly(plies)
+      val sealedUsi = r.strO(F.sealedUsi).flatMap(Usi.apply)
+      // with a sealed move the clock was already switched; a force-paused game (no sealed move) keeps it
+      val clockColor =
+        if (light.status == Status.Paused && sealedUsi.isDefined) !plyColor else plyColor
+      val createdAt = r date F.createdAt
 
       val periodEntries = BinaryFormat.periodEntries
         .read(
@@ -132,7 +135,7 @@ object BSONHandlers {
         status = light.status,
         daysPerTurn = r intO F.daysPerTurn,
         binaryMoveTimes = r bytesO F.moveTimes,
-        sealedUsi = r.strO(F.sealedUsi).flatMap(Usi.apply),
+        sealedUsi = sealedUsi,
         mode = Mode(r boolD F.rated),
         proMode = r.strO(F.proMode).map(ProMode.apply),
         bookmarks = r intD F.bookmarks,

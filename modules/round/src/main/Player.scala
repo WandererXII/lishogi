@@ -176,7 +176,7 @@ final private class Player(
     }
 
   private def notifyOfPausedGame(usi: Usi, game: Game): Funit = {
-    gameRepo.pause(game.id, usi).void >>- Bus.publish(PauseGame(game), "pauseGame")
+    gameRepo.pause(game.id, usi.some).void >>- Bus.publish(PauseGame(game), "pauseGame")
   }
 
   private[round] def notifyUsi(usi: Usi, game: Game): Unit = {

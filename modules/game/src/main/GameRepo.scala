@@ -286,14 +286,15 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   private def holdAlertField(color: Color) = s"p${color.fold(0, 1)}.${Player.BSONFields.holdAlert}"
 
-  def pause(id: ID, sealedUsi: shogi.format.usi.Usi) =
+  // sealedUsi is None for force-paused games
+  def pause(id: ID, sealedUsi: Option[shogi.format.usi.Usi]) =
     coll.update.one(
       $id(id),
       nonEmptyMod(
         "$set",
         $doc(
           F.status    -> Status.Paused.id,
-          F.sealedUsi -> sealedUsi.usi,
+          F.sealedUsi -> sealedUsi.map(_.usi),
           F.checkAt   -> DateTime.now.plusDays(14),
         ),
       ) ++ $doc(

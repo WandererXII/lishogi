@@ -12,6 +12,7 @@ import lila.game.Provisionals
 import lila.game.RatingDiffs
 import lila.game.actorApi.AbortedBy
 import lila.game.actorApi.FinishGame
+import lila.game.actorApi.PauseGame
 import lila.game.clock.DecayingStats
 import lila.i18n.{ I18nKeys => trans }
 import lila.playban.PlaybanApi
@@ -46,8 +47,10 @@ final private class Finisher(
 
   def forcePause(game: Game)(implicit proxy: GameProxy): Fu[Events] = {
     val prog = lila.game.Progress(game, game.forcePause)
-    proxy.save(prog)
-    fuccess(List(lila.game.Event.Reload))
+    proxy.save(prog) >>
+      gameRepo.pause(game.id, none) >>-
+      Bus.publish(PauseGame(prog.game), "pauseGame") inject
+      List(lila.game.Event.Reload)
   }
 
   def outOfTime(game: Game)(implicit proxy: GameProxy): Fu[Events] = {
