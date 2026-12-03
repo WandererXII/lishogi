@@ -22,7 +22,9 @@ final private class BotFarming(
     g.twoUserIds match {
       case Some((u1, u2)) if g.finished && g.rated && g.hasBot =>
         crosstableApi(u1, u2) flatMap { ct =>
-          gameRepo.gamesFromSecondary(ct.results.reverse.take(PREV_GAMES).map(_.gameId)) map {
+          gameRepo.gamesFromSecondary(
+            ct.results.reverse.map(_.gameId).filterNot(_ == g.id).take(PREV_GAMES),
+          ) map {
             _ exists { prev =>
               g.winnerUserId == prev.winnerUserId &&
               (g.usis.size < SHORT_GAME_PLIES || g.usis.take(SAME_PLIES) == prev.usis.take(

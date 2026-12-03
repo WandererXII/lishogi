@@ -78,6 +78,7 @@ final class CrosstableApi(
               "$slice" -> -Crosstable.maxGames,
             ),
           ),
+          upsert = true,
         )
         val updateMatchup =
           matchupColl.update.one(
