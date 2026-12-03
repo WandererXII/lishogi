@@ -75,9 +75,6 @@ final class RemoteSocket(
     case In.ConnectUser(userId) =>
       recentlyDisconnected.remove(userId)
       onlineUserIds.getAndUpdate(_ + userId).unit
-    case In.ConnectUsers(userIds) =>
-      recentlyDisconnected.removeAll(userIds)
-      onlineUserIds.getAndUpdate(_ ++ userIds).unit
     case In.DisconnectUsers(userIds) =>
       recentlyDisconnected.putAll(userIds)
       onlineUserIds.getAndUpdate(_ -- userIds).unit
@@ -216,7 +213,6 @@ object RemoteSocket {
 
       case object WsBoot                                                               extends In
       case class ConnectUser(userId: String)                                           extends In
-      case class ConnectUsers(userIds: Iterable[String])                               extends In
       case class DisconnectUsers(userId: Iterable[String])                             extends In
       case class ConnectSris(cons: Iterable[(Sri, Option[String])])                    extends In
       case class DisconnectSris(sris: Iterable[Sri])                                   extends In
@@ -230,7 +226,6 @@ object RemoteSocket {
       val baseReader: Reader = raw =>
         raw.path match {
           case "connect/user"     => ConnectUser(raw.args).some
-          case "connect/users"    => ConnectUsers(commas(raw.args)).some
           case "disconnect/users" => DisconnectUsers(commas(raw.args)).some
           case "connect/sris" =>
             ConnectSris {
