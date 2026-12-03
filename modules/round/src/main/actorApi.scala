@@ -40,6 +40,7 @@ package round {
 
   case object AbortForce
   case class ResignForce(playerId: PlayerId)
+  case class ResignPaused(playerId: PlayerId)
   case class DrawForce(playerId: PlayerId)
   case class DrawClaim(playerId: PlayerId)
   case class DrawYes(playerId: PlayerId)

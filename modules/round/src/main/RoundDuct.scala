@@ -314,6 +314,11 @@ final private[round] class RoundDuct(
         pov.game.resignable ?? finisher.other(pov.game, _.Resign, winner = Some(!pov.color))
       }
 
+    case ResignPaused(playerId) =>
+      handle(playerId) { pov =>
+        pov.game.paused ?? finisher.other(pov.game, _.Resign, winner = Some(!pov.color))
+      }
+
     case ShoginetResign =>
       handleAi { pov =>
         pov.game.resignable ?? finisher.other(pov.game, _.Resign, winner = Some(!pov.color))

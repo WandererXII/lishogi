@@ -103,6 +103,11 @@ final class Env(
           tellRound(pov.gameId, Resign(pov.playerId))
         }
       }
+      gameRepo.allPaused(userId) foreach {
+        _ foreach { pov =>
+          tellRound(pov.gameId, actorApi.round.ResignPaused(Game.PlayerId(pov.playerId)))
+        }
+      }
     },
     "gameStartId" -> { case Game.Id(gameId) =>
       onStart(gameId)

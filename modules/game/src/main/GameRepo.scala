@@ -211,6 +211,11 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       .list[Game](Query nowPlaying userId)
       .dmap { _ flatMap { Pov.ofUserId(_, userId) } }
 
+  def allPaused(userId: User.ID): Fu[List[Pov]] =
+    coll
+      .list[Game](Query paused userId)
+      .dmap { _ flatMap { Pov.ofUserId(_, userId) } }
+
   def quickLastPlayedId(userId: User.ID): Fu[Option[Game.ID]] =
     coll
       .find(Query user userId, $id(true).some)
