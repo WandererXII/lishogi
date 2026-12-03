@@ -22,7 +22,8 @@ export interface ChatOpts {
     sente?: string;
     gote?: string;
   };
-  playerFilter?: boolean;
+  playerFilter?: boolean; // hide lines of non-players (players, during a live game)
+  spectatorNote?: boolean; // tell spectators that players can't see their messages
 }
 
 export interface ChatPlugin {

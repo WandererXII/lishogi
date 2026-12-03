@@ -6,7 +6,6 @@ case class UserRecord(
     puf: Option[List[Double]],
     tef: Option[List[Double]],
     prm: Option[List[Double]],
-    prc: Option[List[Double]],
     puc: Option[List[Double]],
 ) {
 
@@ -17,7 +16,6 @@ case class UserRecord(
       TextReport(TextType.PublicForumMessage, ~puf),
       TextReport(TextType.TeamForumMessage, ~tef),
       TextReport(TextType.PrivateMessage, ~prm),
-      TextReport(TextType.PrivateChat, ~prc),
       TextReport(TextType.PublicChat, ~puc),
     )
 }
@@ -47,7 +45,6 @@ object TextType {
   case object PublicForumMessage extends TextType("puf", 20, "Public forum message")
   case object TeamForumMessage   extends TextType("tef", 20, "Team forum message")
   case object PrivateMessage     extends TextType("prm", 20, "Private message")
-  case object PrivateChat        extends TextType("prc", 40, "Private chat")
   case object PublicChat         extends TextType("puc", 60, "Public chat")
 }
 

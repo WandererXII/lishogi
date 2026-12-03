@@ -39,7 +39,7 @@ object chat {
           Json
             .obj()
             .add("sente" -> game.player(shogi.Sente).userId)
-            .add("sente" -> game.player(shogi.Gote).userId),
+            .add("gote" -> game.player(shogi.Gote).userId),
       )
       .add("finished" -> game.finished)
 

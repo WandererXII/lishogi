@@ -67,7 +67,6 @@ package shutup {
   case class RecordPublicForumMessage(userId: String, text: String)
   case class RecordTeamForumMessage(userId: String, text: String)
   case class RecordPrivateMessage(userId: String, toUserId: String, text: String)
-  case class RecordPrivateChat(chatId: String, userId: String, text: String)
   case class RecordPublicChat(userId: String, text: String, source: PublicSource)
 
   sealed abstract class PublicSource(val parentName: String)
@@ -75,7 +74,7 @@ package shutup {
     case class Tournament(id: String)  extends PublicSource("tournament")
     case class Simul(id: String)       extends PublicSource("simul")
     case class Study(id: String)       extends PublicSource("study")
-    case class Watcher(gameId: String) extends PublicSource("watcher")
+    case class Game(gameId: String)    extends PublicSource("game")
     case class Team(id: String)        extends PublicSource("team")
     case class Chatroom(id: String)    extends PublicSource("chatroom")
     case class Unknown(source: String) extends PublicSource("unknown")

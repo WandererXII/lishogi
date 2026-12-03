@@ -3,14 +3,12 @@ package lila.shutup
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
-import lila.game.GameRepo
 import lila.hub.actorApi.shutup.PublicSource
 import lila.user.User
 import lila.user.UserRepo
 
 final class ShutupApi(
     coll: Coll,
-    gameRepo: GameRepo,
     userRepo: UserRepo,
     relationApi: lila.relation.RelationApi,
     reporter: lila.hub.actors.Report,
@@ -33,13 +31,6 @@ final class ShutupApi(
     record(userId, text, TextType.TeamForumMessage)
   def publicChat(userId: User.ID, text: String, source: PublicSource) =
     record(userId, text, TextType.PublicChat, source.some)
-
-  def privateChat(chatId: String, userId: User.ID, text: String) =
-    gameRepo.getSourceAndUserIds(chatId) flatMap {
-      case (source, _) if source.has(lila.game.Source.Friend) => funit // ignore challenges
-      case (_, userIds) =>
-        record(userId, text, TextType.PrivateChat, none, userIds find (userId !=))
-    }
 
   def privateMessage(userId: User.ID, toUserId: User.ID, text: String) =
     record(userId, text, TextType.PrivateMessage, none, toUserId.some)
@@ -99,7 +90,7 @@ final class ShutupApi(
           TextType.PublicForumMessage.key,
           TextType.TeamForumMessage.key,
           TextType.PrivateMessage.key,
-          TextType.PrivateChat.key,
+          "prc", // retired private game chat ratios
           TextType.PublicChat.key,
         ),
       )

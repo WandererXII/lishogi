@@ -7,6 +7,7 @@ import lila.chat.Chat
 import lila.chat.ChatApi
 import lila.chat.ChatTimeout
 import lila.game.Game
+import lila.hub.actorApi.shutup.PublicSource
 import lila.i18n.I18nKey
 import lila.user.User
 
@@ -44,7 +45,7 @@ final class Messenger(api: ChatApi) {
   }.unit
 
   def user(gameId: Game.Id, userId: User.ID, text: String): Funit =
-    api.write(Chat.Id(gameId.value), userId, text, publicSource = none, _.Round)
+    api.write(Chat.Id(gameId.value), userId, text, PublicSource.Game(gameId.value), _.Round)
 
   def anon(gameId: Game.Id, anonColor: shogi.Color, text: String): Funit =
     api.writeAnon(Chat.Id(gameId.value), anonColor, text, _.Round)

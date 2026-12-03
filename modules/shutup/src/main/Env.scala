@@ -18,7 +18,6 @@ final class Env(
     appConfig: Configuration,
     reporter: lila.hub.actors.Report,
     relationApi: lila.relation.RelationApi,
-    gameRepo: lila.game.GameRepo,
     userRepo: UserRepo,
     db: lila.db.Db,
 )(implicit
@@ -43,8 +42,6 @@ final class Env(
           api.teamForumMessage(userId, text).unit
         case RecordPrivateMessage(userId, toUserId, text) =>
           api.privateMessage(userId, toUserId, text).unit
-        case RecordPrivateChat(chatId, userId, text) =>
-          api.privateChat(chatId, userId, text).unit
         case RecordPublicChat(userId, text, source) =>
           api.publicChat(userId, text, source).unit
       }

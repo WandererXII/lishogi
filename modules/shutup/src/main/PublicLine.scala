@@ -25,7 +25,7 @@ object PublicLine {
       v split ':' match {
         case Array("t", id)     => Source.Tournament(id)
         case Array("s", id)     => Source.Simul(id)
-        case Array("w", gameId) => Source.Watcher(gameId)
+        case Array("w", gameId) => Source.Game(gameId)
         case Array("u", id)     => Source.Study(id)
         case Array("e", id)     => Source.Team(id)
         case Array("h", id)     => Source.Chatroom(id)
@@ -38,7 +38,7 @@ object PublicLine {
         case Source.Tournament(id)  => s"t:$id"
         case Source.Simul(id)       => s"s:$id"
         case Source.Study(id)       => s"u:$id"
-        case Source.Watcher(gameId) => s"w:$gameId"
+        case Source.Game(gameId)    => s"w:$gameId"
         case Source.Team(id)        => s"e:$id"
         case Source.Chatroom(id)    => s"h:$id"
         case Source.Unknown(source) => s"i:$source"

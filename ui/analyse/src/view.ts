@@ -11,7 +11,7 @@ import spinner from 'common/spinner';
 import stepwiseScroll from 'common/wheel';
 import { playable } from 'game/game';
 import * as router from 'game/router';
-import { finished } from 'game/status';
+import { finished, playing } from 'game/status';
 import { studyModal } from 'game/view/post-game-study';
 import statusView from 'game/view/status';
 import { i18n, i18nFormatCapitalized, i18nPluralSame } from 'i18n';
@@ -554,7 +554,9 @@ export default function (ctrl: AnalyseCtrl): VNode {
                     hook: onInsert(_ => {
                       if (ctrl.opts.chat.instance) ctrl.opts.chat.instance.destroy();
                       ctrl.opts.chat.parseMoves = true;
-                      ctrl.opts.chat.playerFilter = !finished(ctrl.data);
+                      const live = playing(ctrl.data);
+                      ctrl.opts.chat.playerFilter = live && !ctrl.data.player.spectator;
+                      ctrl.opts.chat.spectatorNote = live && !!ctrl.data.player.spectator;
 
                       const data = ctrl.opts.data;
                       const sentePlayer =

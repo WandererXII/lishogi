@@ -56,10 +56,8 @@ final class BotPlayer(
     fuccess {
       lila.mon.bot.chats(me.username).increment()
       val chatId = lila.chat.Chat.Id(gameId)
-      val source = d.room == "spectator" option {
-        lila.hub.actorApi.shutup.PublicSource.Watcher(gameId)
-      }
-      chatApi.write(chatId, me.id, d.text, publicSource = source, _.Round)
+      val source = lila.hub.actorApi.shutup.PublicSource.Game(gameId)
+      chatApi.write(chatId, me.id, d.text, source, _.Round)
     }
 
   def rematchAccept(id: Game.ID, me: User): Fu[Boolean] = rematch(id, me, accept = true)

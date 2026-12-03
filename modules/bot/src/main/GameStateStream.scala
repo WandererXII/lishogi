@@ -102,8 +102,13 @@ final class GameStateStream(
 
       def receive = {
         case MoveGameEvent(g, _, _) if g.id == id => pushState(g).unit
-        case lila.chat.actorApi.ChatLine(chatId, UserLine(username, _, text, false, false)) =>
-          pushChatLine(username, text, chatId.value.sizeIs == Game.gameIdSize).unit
+        // one shared game chat: lines by anyone but the players (or the system) are spectators'
+        case lila.chat.actorApi.ChatLine(_, line @ UserLine(username, _, text, false, false)) =>
+          pushChatLine(
+            username,
+            text,
+            player = line.isSystem || game.userIds.contains(line.userId),
+          ).unit
         case FinishGame(g, _, _) if g.id == id                  => onGameOver(g.some).unit
         case AbortedBy(pov) if pov.gameId == id                 => onGameOver(pov.game.some).unit
         case lila.game.actorApi.BoardDrawOffer(g) if g.id == id => pushState(g).unit

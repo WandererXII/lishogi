@@ -12,7 +12,6 @@ import lila.common.String.noShouting
 import lila.common.config.NetDomain
 import lila.db.dsl._
 import lila.hub.actorApi.shutup.PublicSource
-import lila.hub.actorApi.shutup.RecordPrivateChat
 import lila.hub.actorApi.shutup.RecordPublicChat
 import lila.memo.CacheApi._
 import lila.user.User
@@ -91,23 +90,18 @@ final class ChatApi(
       chatId: Chat.Id,
       userId: User.ID,
       text: String,
-      publicSource: Option[PublicSource],
+      source: PublicSource,
       busChan: BusChan.Select,
       permanentChat: Boolean = false,
   ): Funit =
     makeUserLine(chatId, userId, text) flatMap {
       _ ?? { line =>
         pushLine(chatId, line, permanentChat) >>- {
-          if (publicSource.isDefined) cached.invalidate(chatId)
-          shutup ! {
-            publicSource match {
-              case Some(source) => RecordPublicChat(userId, text, source)
-              case _            => RecordPrivateChat(chatId.value, userId, text)
-            }
-          }
+          cached.invalidate(chatId)
+          shutup ! RecordPublicChat(userId, text, source)
           publish(chatId, actorApi.ChatLine(chatId, line), busChan)
           lila.mon.chat
-            .message(publicSource.fold("player")(_.parentName), line.troll)
+            .message(source.parentName, line.troll)
             .increment()
             .unit
         }

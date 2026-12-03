@@ -99,7 +99,7 @@ object communication {
                   case PublicSource.Simul(id)      => views.html.simul.bits.link(id)
                   case PublicSource.Team(id)       => views.html.team.bits.link(id)
                   case PublicSource.Chatroom(id)   => div(s"Chatroom: $id")
-                  case PublicSource.Watcher(id) =>
+                  case PublicSource.Game(id) =>
                     a(href := routes.Round.gameOrChallengeDefault(id))("Game #", id)
                   case PublicSource.Study(id) => a(href := routes.Study.show(id))("Study #", id)
                   case PublicSource.Unknown(source) => div(s"Unknown: $source")

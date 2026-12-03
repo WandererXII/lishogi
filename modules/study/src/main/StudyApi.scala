@@ -190,7 +190,7 @@ final class StudyApi(
             Chat.Id(studyId.value),
             userId = userId,
             text = text,
-            publicSource = lila.hub.actorApi.shutup.PublicSource.Study(studyId.value).some,
+            source = lila.hub.actorApi.shutup.PublicSource.Study(studyId.value),
             busChan = _.Study,
             permanentChat = true,
           )

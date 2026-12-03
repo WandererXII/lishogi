@@ -87,7 +87,7 @@ function renderInput(ctrl: ChatCtrl): VNode | undefined {
   let placeholder: string;
   if (ctrl.vm.timeout) placeholder = i18n('youHaveBeenTimedOut');
   else if (ctrl.opts.blind) placeholder = 'Chat';
-  else if (ctrl.opts.playerFilter) placeholder = `Players can't see your messages during game.`;
+  else if (ctrl.opts.spectatorNote) placeholder = `Players can't see your messages during game.`;
   else placeholder = i18n('talkInChat');
 
   return h('input.mchat__say', {

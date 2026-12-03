@@ -1,6 +1,7 @@
 import { makeChat } from 'chat';
 import type { ChatCtrl, ChatOpts } from 'chat/interfaces';
 import { wsConnect } from 'common/ws';
+import { playableEvenPaused } from 'game/game';
 import type { TourPlayer } from 'game/interfaces';
 import { finished } from 'game/status';
 import { i18n } from 'i18n';
@@ -34,6 +35,13 @@ export function boot(
           time: Number.parseFloat($(this).data('time')),
         });
       });
+  }
+  // In a live game, players don't see spectators' lines, and spectators are told so.
+  // Turned off when the game ends.
+  function setChatFilter(o: Partial<ChatOpts>, d: RoundData) {
+    const live = playableEvenPaused(d);
+    o.playerFilter = live && !d.player.spectator;
+    o.spectatorNote = live && !!d.player.spectator;
   }
   function getPresetGroup(d: RoundData) {
     if (d.player.spectator || d.opponent.ai) return;
@@ -93,10 +101,17 @@ export function boot(
   }).send;
   opts.klasses = Array.from(element.classList);
 
-  if (!data.tournament && !data.simul)
-    opts.onChange = (d: RoundData) => {
-      if (chat) chat.preset.setGroup(getPresetGroup(d));
-    };
+  opts.onChange = (d: RoundData) => {
+    if (chat) {
+      if (!d.tournament && !d.simul) chat.preset.setGroup(getPresetGroup(d));
+      const wasFiltered = chat.opts.playerFilter || chat.opts.spectatorNote;
+      setChatFilter(chat.opts, d);
+      if (wasFiltered && !chat.opts.playerFilter && !chat.opts.spectatorNote) {
+        chat.data.domVersion++;
+        chat.redraw();
+      }
+    }
+  };
 
   ctrl = start(element, opts);
   const chatOpts = opts.chat;
@@ -116,6 +131,7 @@ export function boot(
       sente: sentePlayer.user?.id,
       gote: gotePlayer.user?.id,
     };
+    setChatFilter(chatOpts as ChatOpts, data);
 
     chat = makeChat(chatOpts as ChatOpts);
   }
