@@ -184,7 +184,7 @@ final class Report(
 
   def thanks(reported: String) =
     Auth { implicit ctx => me =>
-      env.relation.api.fetchBlocks(me.id, reported) map { blocked =>
+      env.relation.api.fetchBlocks(me.id, UserModel normalize reported) map { blocked =>
         html.report.thanks(reported, blocked)
       }
     }

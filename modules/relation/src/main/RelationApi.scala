@@ -2,7 +2,6 @@ package lila.relation
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api._
 import reactivemongo.api.bson._
 
@@ -22,7 +21,6 @@ final class RelationApi(
     timeline: actors.Timeline,
     prefApi: lila.pref.PrefApi,
     cacheApi: lila.memo.CacheApi,
-    userRepo: lila.user.UserRepo,
     config: RelationConfig,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
@@ -144,35 +142,20 @@ final class RelationApi(
         fetchRelation(u1, u2) zip fetchRelation(u2, u1) flatMap {
           case (Some(Follow), _) => funit
           case (_, Some(Block))  => funit
-          case _ =>
-            repo.follow(u1, u2) >> limitFollow(u1) >>- {
-              countFollowersCache.update(u2, 1 +)
-              countFollowingCache.update(u1, prev => (prev + 1) atMost config.maxFollow.value)
-              timeline ! Propagate(FollowUser(u1, u2)).toMutualsOf(u1).toUsers(List(u2))
-              Bus.publish(lila.hub.actorApi.relation.Follow(u1, u2), "relation")
-              lila.mon.relation.follow.increment().unit
-            }
+          case (rel, _)          =>
+            (rel.contains(Block) ?? unblock(u1, u2)) >> repo.follow(u1, u2) >>
+              coll.countSel($doc("u1" -> u1, "r" -> Follow)) flatMap { nb =>
+                if (config.maxFollow < nb) repo.unfollow(u1, u2)
+                else
+                  fuccess {
+                    countFollowersCache.update(u2, 1 +)
+                    countFollowingCache.update(u1, prev => (prev + 1) atMost config.maxFollow.value)
+                    timeline ! Propagate(FollowUser(u1, u2)).toMutualsOf(u1).toUsers(List(u2))
+                    Bus.publish(lila.hub.actorApi.relation.Follow(u1, u2), "relation")
+                    lila.mon.relation.follow.increment().unit
+                  }
+              }
         }
-    }
-
-  private val limitFollowRateLimiter = new lila.memo.RateLimit[ID](
-    credits = 1,
-    duration = 1 hour,
-    key = "follow.limit.cleanup",
-  )
-
-  private def limitFollow(u: ID) =
-    countFollowing(u) flatMap { nb =>
-      (config.maxFollow < nb) ?? {
-        limitFollowRateLimiter(u) {
-          fetchFollowing(u) flatMap userRepo.filterClosedOrInactiveIds(DateTime.now.minusDays(90))
-        }(fuccess(Nil)) flatMap {
-          case Nil => repo.drop(u, true, nb - config.maxFollow.value)
-          case inactiveIds =>
-            repo.unfollowMany(u, inactiveIds) >>-
-              countFollowingCache.update(u, _ - inactiveIds.size)
-        }
-      }
     }
 
   private def limitBlock(u: ID) =
@@ -184,8 +167,8 @@ final class RelationApi(
     (u1 != u2 && u2 != User.lishogiId) ?? {
       fetchBlocks(u1, u2) flatMap {
         case true => funit
-        case _ =>
-          repo.block(u1, u2) >> limitBlock(u1) >> unfollow(u2, u1) >>- {
+        case _    =>
+          unfollow(u1, u2) >> repo.block(u1, u2) >> limitBlock(u1) >> unfollow(u2, u1) >>- {
             Bus.publish(
               lila.hub.actorApi.socket.SendTo(u2, lila.socket.Socket.makeMessage("blockedBy", u1)),
               "socketUsers",
@@ -212,9 +195,16 @@ final class RelationApi(
   def removeAllRelationsOf(userId: ID): Fu[Set[ID]] =
     for {
       followedIds <- fetchFollowing(userId)
+      followerIds <- coll.distinctEasy[ID, Set]("u1", $doc("u2" -> userId, "r" -> Follow))
       _           <- repo.removeAllRelationsFrom(userId)
       _           <- repo.removeAllFollowers(userId)
-    } yield followedIds
+    } yield {
+      followedIds foreach countFollowersCache.invalidate
+      followerIds foreach countFollowingCache.invalidate
+      countFollowingCache invalidate userId
+      countFollowersCache invalidate userId
+      followedIds
+    }
 
   def unblock(u1: ID, u2: ID): Funit =
     (u1 != u2) ?? {

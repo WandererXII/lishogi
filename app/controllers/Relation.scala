@@ -56,7 +56,12 @@ final class Relation(
             )
             .void
         case _ =>
-          api.follow(me.id, UserModel normalize userId).nevermind >> renderActions(
+          env.user.repo
+            .enabledById(UserModel normalize userId)
+            .flatMap {
+              _ ?? { u => api.follow(me.id, u.id) }
+            }
+            .nevermind >> renderActions(
             userId,
             getBool("mini"),
           )
