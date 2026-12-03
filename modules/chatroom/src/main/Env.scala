@@ -4,7 +4,9 @@ import scala.concurrent.duration._
 
 import akka.actor.ActorSystem
 import com.softwaremill.macwire._
+import org.joda.time.DateTime
 
+import lila.db.dsl._
 import lila.socket.Socket.GetVersion
 import lila.socket.Socket.SocketVersion
 import lila.user.User
@@ -29,7 +31,13 @@ final class Env(
     chatroomSocket.rooms.ask[SocketVersion](id.value)(GetVersion)
 
   system.scheduler.scheduleWithFixedDelay(80 seconds, 10 minutes) { () =>
-    chatApi.clearInactive(lila.chat.Chat.Id(lishogiChatroomId), _.Chatroom).unit
+    chatApi
+      .clear(
+        lila.chat.Chat.Id(lishogiChatroomId),
+        _.Chatroom,
+        $doc(lila.chat.Chat.BSONFields.updatedAt $lt DateTime.now.minusMinutes(15)),
+      )
+      .unit
   }
 
 }

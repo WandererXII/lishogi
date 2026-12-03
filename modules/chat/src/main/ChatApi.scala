@@ -171,18 +171,16 @@ final class ChatApi(
     val line = c.hasRecentLine(user) option UserLine(
       username = systemUserId,
       title = None,
-      text = s"${user.username} was timed out 10 minutes for ${reason.name}.",
+      text = s"${user.username} was timed out for ${reason.name}.",
       troll = false,
       deleted = false,
     )
-    val c2   = c.markDeleted(user)
-    val chat = line.fold(c2)(c2.add)
-    coll.update.one($id(chat.id), chat).void >>
+    markLinesDeleted(c, user, line) >>
       chatTimeout.add(c, mod, user, reason, scope) >>- {
-        cached.invalidate(chat.id)
-        publish(chat.id, actorApi.OnTimeout(chat.id, user.id), busChan)
+        cached.invalidate(c.id)
+        publish(c.id, actorApi.OnTimeout(c.id, user.id), busChan)
         line foreach { l =>
-          publish(chat.id, actorApi.ChatLine(chat.id, l), busChan)
+          publish(c.id, actorApi.ChatLine(c.id, l), busChan)
         }
         if (isMod(mod))
           modActor ! lila.hub.actorApi.mod.ChatTimeout(
@@ -196,22 +194,24 @@ final class ChatApi(
       }
   }
 
-  def delete(c: Chat, user: User, busChan: BusChan.Select): Funit = {
-    val chat = c.markDeleted(user)
-    coll.update.one($id(chat.id), chat).void >>- {
-      cached.invalidate(chat.id)
-      publish(chat.id, actorApi.OnTimeout(chat.id, user.id), busChan)
+  def deleteLinesAndNotify(c: Chat, user: User, busChan: BusChan.Select): Funit =
+    markLinesDeleted(c, user, none) >>- {
+      cached.invalidate(c.id)
+      publish(c.id, actorApi.OnTimeout(c.id, user.id), busChan)
     }
+
+  private def markLinesDeleted(c: Chat, user: User, extraLine: Option[Line]): Funit = {
+    val deleted = c markDeleted user
+    val updated = extraLine.fold(deleted)(deleted.add) truncate maxLinesPerChat.value
+    (updated.lines != c.lines) ?? coll.update
+      .one($id(c.id), $set(Chat.BSONFields.lines -> updated.lines))
+      .void
   }
 
-  def clearInactive(id: Chat.Id, busChan: BusChan.Select): Funit =
+  def clear(id: Chat.Id, busChan: BusChan.Select, selector: Bdoc = $empty): Funit =
     coll.update
       .one(
-        $id(id) ++
-          $doc(
-            Chat.BSONFields.updatedAt $lt DateTime.now.minusMinutes(15),
-            Chat.BSONFields.lines $exists true,
-          ),
+        $id(id) ++ selector ++ $doc(Chat.BSONFields.lines $exists true),
         $unset(Chat.BSONFields.lines),
       ) map { res =>
       (res.nModified > 0) ?? {
@@ -232,9 +232,9 @@ final class ChatApi(
     Bus.publish(msg, Chat chanOf chatId)
   }
 
-  def remove(chatId: Chat.Id) = coll.delete.one($id(chatId)).void
+  def deleteChat(chatId: Chat.Id) = coll.delete.one($id(chatId)).void
 
-  def removeAll(chatIds: List[Chat.Id]) = coll.delete.one($inIds(chatIds)).void
+  def deleteChats(chatIds: List[Chat.Id]) = coll.delete.one($inIds(chatIds)).void
 
   private def pushLine(chatId: Chat.Id, line: Line, permanentChat: Boolean = false): Funit =
     coll.update

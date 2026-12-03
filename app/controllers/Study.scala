@@ -395,7 +395,7 @@ final class Study(
   def clearChat(id: String) =
     Auth { _ => me =>
       env.study.api.isOwner(id, me) flatMap {
-        _ ?? env.chat.api.remove(Chat.Id(id))
+        _ ?? env.chat.api.clear(Chat.Id(id), _.Study)
       } inject Redirect(routes.Study.show(id))
     }
 

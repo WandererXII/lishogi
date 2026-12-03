@@ -216,7 +216,7 @@ final class TournamentApi(
     tournamentRepo.remove(tour).void >>
       (if (tour.isArena) pairingRepo.removeByTour(tour.id)
        else arrangementRepo.removeByTour(tour.id)) >>
-      playerRepo.removeByTour(tour.id) >> chatApi.remove(
+      playerRepo.removeByTour(tour.id) >> chatApi.deleteChat(
         lila.chat.Chat.Id(tour.id),
       ) >>- {
         socket.foreach(_.reload(tour.id))

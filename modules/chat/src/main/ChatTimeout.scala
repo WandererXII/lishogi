@@ -18,7 +18,10 @@ final class ChatTimeout(
   private val global = new lila.memo.ExpireSetMemo(duration)
 
   def add(chat: Chat, mod: User, user: User, reason: Reason, scope: Scope): Funit =
-    isActive(chat.id, user.id) flatMap {
+    (scope match {
+      case Scope.Global => fuccess(global get user.id)
+      case Scope.Local  => isActive(chat.id, user.id)
+    }) flatMap {
       case true => funit
       case false =>
         if (scope == Scope.Global) global put user.id

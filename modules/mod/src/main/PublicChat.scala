@@ -18,7 +18,7 @@ final class PublicChat(
     all.flatMap { case (tours, simuls) =>
       (tours.map(_._2) ::: simuls.map(_._2))
         .filter(_ hasLinesOf suspect.user)
-        .map(chatApi.delete(_, suspect.user, _.Global))
+        .map(chatApi.deleteLinesAndNotify(_, suspect.user, _.Global))
         .sequenceFu
         .void
     }

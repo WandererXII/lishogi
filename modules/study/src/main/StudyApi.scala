@@ -803,7 +803,7 @@ final class StudyApi(
 
   def delete(study: Study) =
     sequenceStudy(study.id) { study =>
-      chatApi.remove(Chat.Id(study.id.value))
+      chatApi.deleteChat(Chat.Id(study.id.value))
       studyRepo.delete(study) >>
         chapterRepo.deleteByStudy(study) >>-
         Bus.publish(RemoveStudy(study.id.value), "study")
@@ -865,7 +865,7 @@ final class StudyApi(
 
   def erase(user: User) =
     studyRepo.allIdsByOwner(user.id) flatMap { ids =>
-      chatApi.removeAll(ids.map(id => Chat.Id(id.value)))
+      chatApi.deleteChats(ids.map(id => Chat.Id(id.value)))
       studyRepo.deleteByIds(ids) >>
         chapterRepo.deleteByStudyIds(ids) >>- {
           if (ids.nonEmpty) Bus.publish(RemoveStudies(ids.map(_.value)), "study")
