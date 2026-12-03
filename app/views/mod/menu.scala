@@ -27,11 +27,6 @@ object menu {
         a(cls := active.active("tour"), href := routes.TournamentCrud.index(1))("Tournaments"),
       isGranted(_.SeeReport) option
         a(cls := active.active("log"), href := routes.Mod.log)("Mod log"),
-      isGranted(_.Shadowban) option
-        a(cls := active.active("panic"), href := routes.Mod.chatPanic)(
-          "Chat Panic: ",
-          strong(if (isChatPanicEnabled) "ON" else "OFF"),
-        ),
       isGranted(_.Admin) option
         a(cls := active.active("mods"), href := routes.Mod.table)("Mods"),
       isGranted(_.Settings) option

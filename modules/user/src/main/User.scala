@@ -189,9 +189,11 @@ object User {
       title: Option[Title],
       enabled: Boolean,
       marks: Option[UserMarks],
+      kid: Option[Boolean],
   ) {
     def isBot   = title has Title.BOT
     def isTroll = marks.exists(_.troll)
+    def isKid   = kid has true
   }
 
   case class Contact(

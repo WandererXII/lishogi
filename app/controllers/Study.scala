@@ -287,10 +287,7 @@ final class Study(
     }
 
   private[controllers] def chatOf(study: lila.study.Study)(implicit ctx: Context) = {
-    !ctx.kid &&         // no public chats for kids
-    ctx.me.fold(true) { // anon can see public chats
-      env.chat.panic.allowed
-    }
+    !ctx.kid // no public chats for kids
   } ?? env.chat.api
     .findMine(Chat.Id(study.id.value), ctx.me)
     .dmap(some)

@@ -211,7 +211,7 @@ final class Round(
   private[controllers] def getGameChat(game: GameModel)(implicit
       ctx: Context,
   ): Fu[Option[Chat.Game]] =
-    (ctx.noKid && ctx.me.fold(HTTPRequest isHuman ctx.req)(env.chat.panic.allowed)) ?? {
+    (ctx.noKid && (ctx.isAuth || HTTPRequest.isHuman(ctx.req))) ?? {
       env.chat.api.findMineIf(Chat.Id(game.id), ctx.me, !game.justCreated) flatMap { mine =>
         env.user.lightUserApi.preloadMany(mine.chat.userIds) inject Chat
           .Game(

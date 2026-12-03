@@ -258,7 +258,7 @@ final class ChatApi(
       t1: String,
   ): Fu[Option[UserLine]] =
     userRepo.speaker(userId) zip chatTimeout.isActive(chatId, userId) dmap {
-      case (Some(user), false) if user.enabled =>
+      case (Some(user), false) if user.enabled && !user.isKid =>
         Writer cut t1 flatMap { t2 =>
           (user.isBot || flood.allowMessage(s"$chatId/$userId", t2)) option {
             UserLine(

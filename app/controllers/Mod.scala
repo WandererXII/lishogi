@@ -458,18 +458,6 @@ final class Mod(
         } getOrElse BadRequest(html.mod.emailConfirm(rawQuery, none, none)).fuccess
     }
 
-  def chatPanic =
-    Secure(_.Shadowban) { implicit ctx => _ =>
-      Ok(html.mod.chatPanic(env.chat.panic.get)).fuccess
-    }
-
-  def chatPanicPost =
-    OAuthMod(_.Shadowban) { req => _ =>
-      val v = getBool("v", req)
-      env.chat.panic.set(v)
-      fuccess(().some)
-    }(_ => _ => _ => Redirect(routes.Mod.chatPanic).fuccess)
-
   private def withSuspect[A](username: String)(f: Suspect => Fu[A])(implicit zero: Zero[A]): Fu[A] =
     env.report.api getSuspect username flatMap {
       _ ?? f

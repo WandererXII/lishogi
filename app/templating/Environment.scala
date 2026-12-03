@@ -44,8 +44,6 @@ object Environment
 
   def contactEmailLink = a(href := s"mailto:$contactEmail")(contactEmail)
 
-  def isChatPanicEnabled = env.chat.panic.enabled
-
   def blockingReportNbOpen: Int = env.report.api.nbOpen.awaitOrElse(20.millis, "nbReports", 0)
 
 }

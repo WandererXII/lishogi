@@ -58,8 +58,6 @@ final class Env(
     netDomain = netDomain,
   )
 
-  lazy val panic = wire[ChatPanic]
-
   system.scheduler.scheduleWithFixedDelay(timeoutCheckEvery, timeoutCheckEvery) { () =>
     timeout.checkExpired foreach api.reinstate
   }

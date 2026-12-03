@@ -19,7 +19,6 @@ final private class MsgSecurity(
     userRepo: lila.user.UserRepo,
     relationApi: lila.relation.RelationApi,
     spam: lila.security.Spam,
-    chatPanic: lila.chat.ChatPanic,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: akka.actor.ActorSystem,
@@ -136,8 +135,7 @@ final private class MsgSecurity(
         fuccess(Granter.byRoles(_.ModMessage)(~contacts.orig.roles)) >>| {
           kidCheck(contacts, isNew) ?? {
             !relationApi.fetchBlocks(contacts.dest.id, contacts.orig.id) >>&
-              (create(contacts) >>| reply(contacts)) >>&
-              chatPanic.allowed(contacts.orig.id, userRepo.byId)
+              (create(contacts) >>| reply(contacts))
           }
         }
       }
