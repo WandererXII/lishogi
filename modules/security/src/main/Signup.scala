@@ -124,7 +124,7 @@ final class Signup(
         if (emailConfirm.effective)
           api.saveSignup(user.id, fingerPrint) inject
             Signup.ConfirmEmail(user, email.acceptable)
-        // wait for EmailConfirmSkip.send to clear the mustConfirmEmail flag 
+        // wait for EmailConfirmSkip.send to clear the mustConfirmEmail flag
         else sent.nevermind inject Signup.AllSet(user, email.acceptable)
       } else fuccess(Signup.AllSet(user, email.acceptable))
     }

@@ -32,7 +32,7 @@ object AccessToken {
 
   object BSONFields {
     val id           = "_id"
-    val userId      = "userId"
+    val userId       = "userId"
     val createdAt    = "created"
     val description  = "description"
     val usedAt       = "used"

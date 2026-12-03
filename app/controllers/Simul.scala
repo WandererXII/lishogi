@@ -80,7 +80,7 @@ final class Simul(
     }
 
   private[controllers] def canHaveChat(implicit ctx: Context): Boolean =
-    !ctx.kid &&                                  // no public chats for kids
+    !ctx.kid &&                                    // no public chats for kids
       (ctx.isAuth || HTTPRequest.isHuman(ctx.req)) // anon can see public chats
 
   def hostPing(simulId: String) =
