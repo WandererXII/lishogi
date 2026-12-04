@@ -46,7 +46,8 @@ final class HistoryApi(coll: Coll, userRepo: UserRepo, cacheApi: lila.memo.Cache
     ).flatten.map { case (k, p) =>
       k -> p.intRating
     }
-    val days = daysBetween(user.createdAt, game.movedAt)
+    // called when the game finishes, which can be days after the last move (corres, paused games)
+    val days = daysBetween(user.createdAt, DateTime.now)
     coll.update
       .one(
         $id(user.id),
