@@ -39,17 +39,23 @@ object Analyser {
       Dictionary.it ++
       bannedYoutubeIds
 
+  // \b is ASCII-only without (?U), so non-ASCII letters (ı ç é ã) would count as word bounds
+  // other scripts (cyrillic, japanese) still act as bounds, like before
+  private val latinWordChar = """[\p{IsLatin}\p{M}\p{N}_]"""
+
   private val latinBigRegex = {
-    """(?i)\b""" +
+    s"""(?i)(?<!$latinWordChar)""" +
       latinWordsRegexes.mkString("(", "|", ")") +
-      """\b"""
+      s"""(?!$latinWordChar)"""
   }.r
 
   // unicode compatible bounds
   // https://shiba1014.medium.com/regex-word-boundaries-with-unicode-207794f6e7ed
   private object bounds {
-    val pre                 = """(?<=[\s,.:;"'\?!、。＋：；？！]|^)"""
-    val post                = """(?=[\s,.:;"'\?!、。＋：；？！]|$)"""
+    // \s is ASCII-only without (?U), \p{Z} adds unicode spaces like the ideographic space U+3000
+    private val chars       = """\s\p{Z},.:;"'\?!()、。，．・＋：；？！「」『』【】（）…‥～〜ｗ"""
+    val pre                 = s"""(?<=[$chars]|^)"""
+    val post                = s"""(?=[$chars]|$$)"""
     def wrap(regex: String) = pre + regex + post
   }
 

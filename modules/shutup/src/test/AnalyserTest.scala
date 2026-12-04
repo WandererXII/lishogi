@@ -109,5 +109,61 @@ class AnalyserTest extends Specification {
       dirty("""四月ばか""") must beFalse
       dirty("""ちんちんちん""") must beFalse
     }
+    "japanese with full-width spacing and punctuation" in {
+      find("ばか しね") must_== List("ばか", "しね")
+      find("ばか　しね") must_== List("ばか", "しね")
+      find("お前　ばか　だな") must_== List("ばか")
+      find("ばか，しね") must_== List("ばか", "しね")
+      find("ばか(笑)") must_== List("ばか")
+      find("「ばか」") must_== List("ばか")
+      find("ばかｗｗｗ") must_== List("ばか")
+      find("ばか…") must_== List("ばか")
+      dirty("名ばかり　です") must beFalse
+      dirty("それ　ばかり") must beFalse
+      dirty("四月ばか　です") must beFalse
+    }
+    "russian with unicode spaces" in {
+      find("ты сука") must_== List("сука")
+      find("ты　сука") must_== List("сука")
+      dirty("Привет друг") must beFalse
+    }
+    "turkish words ending in non-ascii letters" in {
+      find("sen gerizekalı mısın") must_== List("gerizekalı")
+      find("piç herif") must_== List("piç")
+      find("ananın amı") must_== List("ananın amı")
+      find("piçlik") must_== List("piçlik")
+    }
+    "ascii words followed by accented letters" in {
+      dirty("o vagão chegou") must beFalse
+      dirty("vagó por la calle") must beFalse
+      dirty("j'ai pigé") must beFalse
+      find("vag pig") must_== List("vag", "pig")
+      find("お前fuckだ") must_== List("fuck")
+    }
+    "russian sos" in {
+      find("соси отсоси сосать") must_== List("соси", "отсоси", "сосать")
+    }
+    "cyrillic en as latin h" in {
+      find("\u041dITLER") must_== List("hitler")
+      find("s\u043dit") must_== List("shit")
+      dirty("\u041dа\u043dа") must beFalse
+      dirty("он не хочет") must beFalse
+    }
+    "kill and hope phrases" in {
+      dirty("kill yourself") must beTrue
+      dirty("go kill your family") must beTrue
+      dirty("hang urself") must beTrue
+      dirty("hope you die") must beTrue
+      dirty("hope u and your family burn") must beTrue
+      dirty("i hope you and your family die") must beTrue
+      dirty("hope you are well") must beFalse
+      dirty("i hope your day goes well") must beFalse
+      dirty("skill yourself up") must beFalse
+    }
+    "long repeated phrases are flagged without throwing" in {
+      dirty("kill " + "your self and " * 5000) must beTrue
+      dirty("hope " + "u and " * 5000 + "die") must beTrue
+      dirty("hope " + "u and " * 5000 + "x") must beFalse
+    }
   }
 }
