@@ -44,6 +44,7 @@ case class Entry(
     case "plan-start"          => planStartHandler.readTry(data).get
     case "stream-start"        => streamStartHandler.readTry(data).get
     case "system-notification" => systemNotificationHandler.readTry(data).get
+    case "article-published"   => articlePublishedHandler.readTry(data).get
     case "blog-post"           => throw Deprecated
     case _                     => sys error s"Unhandled atom type: $typ"
   }) match {
