@@ -58,12 +58,15 @@ const styles: ChartPerf[] = [
 
 const oneDay = 24 * 60 * 60 * 1000;
 
-const dateFormat = (d: Date) => d.toLocaleDateString();
+// points are UTC midnights of the server's calendar day
+const dateFormat = (d: Date) => d.toLocaleDateString(undefined, { timeZone: 'UTC' });
 
 function main(ratingHistoryOpts: { data: string; singlePerfKey: string }): void {
   $('.spinner').remove();
 
   const $el = $('canvas.rating-history');
+  // the profile shows a stub instead of the chart for lame users
+  if (!$el.length) return;
   const data = JSON.parse(ratingHistoryOpts.data) as PerfRatingHistory[];
   const singlePerfKey = ratingHistoryOpts.singlePerfKey;
 
