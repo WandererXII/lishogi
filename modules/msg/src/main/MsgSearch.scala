@@ -33,8 +33,12 @@ final class MsgSearch(
       .find(
         $doc(
           "users" -> $doc(
-            $eq(me.id),
-            "$regex" -> BSONRegex(s"^${escapeRegex(q)}", ""),
+            "$all" -> List(me.id),
+            // the match must be the other participant, not me
+            "$elemMatch" -> $doc(
+              "$ne"    -> me.id,
+              "$regex" -> BSONRegex(s"^${escapeRegex(User.normalize(q))}", ""),
+            ),
           ),
           "del" $ne me.id,
         ),
