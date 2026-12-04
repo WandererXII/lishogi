@@ -43,6 +43,21 @@ object Coach {
 
   case class WithUser(coach: Coach, user: lila.user.User)
 
+  object BSONFields {
+    val id          = "_id"
+    val listed      = "listed"
+    val available   = "available"
+    val approved    = "approved"
+    val profile     = "profile"
+    val picturePath = "picturePath"
+    val user        = "user"
+    val userRating  = s"$user.rating"
+    val userSeenAt  = s"$user.seenAt"
+    val languages   = "languages"
+    val createdAt   = "createdAt"
+    val updatedAt   = "updatedAt"
+  }
+
   case class Id(value: String)          extends AnyVal with StringValue
   case class Listed(value: Boolean)     extends AnyVal
   case class Available(value: Boolean)  extends AnyVal

@@ -18,16 +18,17 @@ final class CoachPager(
   val maxPerPage = lila.common.config.MaxPerPage(10)
 
   import BsonHandlers._
+  import Coach.{ BSONFields => F }
   import CoachPager._
 
   def apply(lang: Option[Lang], order: Order, page: Int): Fu[Paginator[Coach.WithUser]] = {
     val adapter = new Adapter[Coach](
       collection = coll,
       selector = $doc(
-        "listed"   -> Coach.Listed(true),
-        "approved" -> Coach.Approved(true),
+        F.listed   -> true,
+        F.approved -> true,
       ) ++ lang.?? { l =>
-        $doc("languages" -> l.code)
+        $doc(F.languages -> l.code)
       },
       projection = none,
       sort = order.predicate,

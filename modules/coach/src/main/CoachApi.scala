@@ -16,6 +16,7 @@ final class CoachApi(
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import BsonHandlers._
+  import Coach.{ BSONFields => F }
 
   def byId(id: Coach.Id): Fu[Option[Coach]] = coachColl.byId[Coach](id.value)
 
@@ -33,16 +34,21 @@ final class CoachApi(
     Granter(_.Coach)(user) ?? {
       find(user) orElse {
         val c = Coach.WithUser(Coach make user, user)
-        coachColl.insert.one(c.coach) inject c.some
+        coachColl.insert
+          .one(c.coach)
+          .inject(c.some)
+          .recoverWith(lila.db.recoverDuplicateKey(_ => find(user))) // lost a race
       }
     }
 
   def isListedCoach(user: User): Fu[Boolean] =
-    Granter(_.Coach)(user) ?? coachColl.exists($id(user.id) ++ $doc("listed" -> true))
+    Granter(_.Coach)(user) ?? coachColl.exists(
+      $id(user.id) ++ $doc(F.listed -> true, F.approved -> true),
+    )
 
   def setSeenAt(user: User): Funit =
     Granter(_.Coach)(user) ?? coachColl.update
-      .one($id(user.id), $set("user.seenAt" -> DateTime.now))
+      .one($id(user.id), $set(F.userSeenAt -> DateTime.now))
       .void
 
   def setRating(userPre: User): Funit =
@@ -50,7 +56,7 @@ final class CoachApi(
       userRepo.byId(userPre.id) flatMap {
         _ ?? { user =>
           coachColl.update
-            .one($id(user.id), $set("user.rating" -> user.perfs.bestStandardRating))
+            .one($id(user.id), $set(F.userRating -> user.perfs.bestStandardRating))
             .void
         }
       }
@@ -68,18 +74,21 @@ final class CoachApi(
   private[coach] def toggleApproved(username: String, value: Boolean): Fu[String] =
     coachColl.update.one(
       $id(User.normalize(username)),
-      $set("approved" -> value),
+      $set(F.approved -> value),
     ) dmap { result =>
       if (result.n > 0) "Done!"
       else "No such coach"
     }
 
-  def remove(userId: User.ID): Funit = coachColl.updateField($id(userId), "listed", false).void
+  def remove(userId: User.ID): Funit = coachColl.updateField($id(userId), F.listed, false).void
 
   private val languagesCache = cacheApi.unit[Set[String]] {
     _.refreshAfterWrite(1 hour)
       .buildAsyncFuture { _ =>
-        coachColl.secondaryPreferred.distinctEasy[String, Set]("languages", $empty)
+        coachColl.secondaryPreferred.distinctEasy[String, Set](
+          F.languages,
+          $doc(F.listed -> true, F.approved -> true),
+        )
       }
   }
   def allLanguages: Fu[Set[String]] = languagesCache.get {}
