@@ -48,7 +48,9 @@ object StreamerForm {
           "requested" -> boolean,
           "ignored"   -> boolean,
           "chat"      -> boolean,
-          "quick"     -> optional(nonEmptyText),
+          "quick" -> optional(
+            nonEmptyText.verifying("Invalid quick action", ApprovalData.quickActions.contains _),
+          ),
         )(ApprovalData.apply)(ApprovalData.unapply),
       ),
     )(UserData.apply)(UserData.unapply),
@@ -126,7 +128,11 @@ object StreamerForm {
       quick.fold(this) {
         case "approve" => copy(granted = true, requested = false)
         case "decline" => copy(granted = false, requested = false)
+        case _         => this
       }
+  }
+  object ApprovalData {
+    val quickActions = Set("approve", "decline")
   }
 
   implicit private val picturePathFormat: Formatter[PicturePath] =

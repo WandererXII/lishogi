@@ -85,11 +85,10 @@ final class Streamer(
     AuthBody { implicit ctx => me =>
       ctx.noKid ?? {
         NoLame {
-          NoShadowban {
-            api find me flatMap {
-              case None => api.create(me) inject Redirect(routes.Streamer.edit)
-              case _    => Redirect(routes.Streamer.edit).fuccess
-            }
+          api find me flatMap {
+            case None if StreamerModel.canApply(me) || isGranted(_.Streamers) =>
+              api.create(me) inject Redirect(routes.Streamer.edit)
+            case _ => Redirect(routes.Streamer.edit).fuccess
           }
         }
       }
@@ -154,8 +153,10 @@ final class Streamer(
     }
 
   def approvalRequest =
-    AuthBody { _ => me =>
-      api.approval.request(me) inject Redirect(routes.Streamer.edit)
+    AuthBody { implicit ctx => me =>
+      NoLame {
+        api.approval.request(me) inject Redirect(routes.Streamer.edit)
+      }
     }
 
   private def AsStreamer(f: StreamerModel.WithUser => Fu[Result])(implicit ctx: Context) =

@@ -138,16 +138,21 @@ final class StreamerApi(
 
     def request(user: User) =
       find(user) flatMap {
-        _.filter(!_.streamer.approval.granted) ?? { s =>
-          coll.updateField($id(s.streamer.id), "approval.requested", true).void
+        _.filter(s => !s.streamer.approval.granted && s.streamer.completeEnough) ?? { s =>
+          coll.update
+            .one(
+              $id(s.streamer.id),
+              $set(F.approvalRequested -> true, F.updatedAt -> DateTime.now),
+            )
+            .void
         }
       }
 
     def countRequests: Fu[Int] =
       coll.countSel(
         $doc(
-          "approval.requested" -> true,
-          "approval.ignored"   -> false,
+          F.approvalRequested -> true,
+          F.approvalIgnored   -> false,
         ),
       )
   }
