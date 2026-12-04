@@ -87,8 +87,7 @@ final class SimulApi(
     WithSimul(repo.findCreated, simulId) { simul =>
       if (simul.nbAccepted >= Game.maxPlayingRealtime) simul
       else {
-        timeline ! (Propagate(SimulJoin(user.id, simul.id, simul.name)) toFollowersOf user.id)
-        Variant(variantKey).filter(simul.variants.contains).fold(simul) { variant =>
+        val updated = Variant(variantKey).filter(simul.variants.contains).fold(simul) { variant =>
           simul addApplicant SimulApplicant.make(
             SimulPlayer.make(
               user,
@@ -97,6 +96,9 @@ final class SimulApi(
             ),
           )
         }
+        if (!simul.hasApplicant(user.id) && updated.hasApplicant(user.id))
+          timeline ! (Propagate(SimulJoin(user.id, simul.id, simul.name)) toFollowersOf user.id)
+        updated
       }
     }
 
