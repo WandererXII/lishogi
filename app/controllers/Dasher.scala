@@ -90,7 +90,6 @@ final class Dasher(env: Env) extends LilaController(env) {
                 "current" -> ctx.currentDobutsuPieceSet.key,
                 "list"    -> lila.pref.DobutsuPieceSet.all,
               ),
-              "inbox"    -> ctx.hasInbox,
               "coach"    -> isGranted(_.Coach),
               "streamer" -> isStreamer,
               "notation" -> Json.obj(

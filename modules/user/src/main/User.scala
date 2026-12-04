@@ -203,6 +203,7 @@ object User {
       marks: Option[UserMarks],
       roles: Option[List[String]],
       createdAt: DateTime,
+      enabled: Boolean,
   ) {
     def id                     = _id
     def isKid                  = ~kid

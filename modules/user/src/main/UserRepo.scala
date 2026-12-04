@@ -326,9 +326,6 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   def isTroll(id: ID): Fu[Boolean] = coll.exists($id(id) ++ trollSelect(true))
 
-  def isCreatedSince(id: ID, since: DateTime): Fu[Boolean] =
-    coll.exists($id(id) ++ $doc(F.createdAt $lt since))
-
   def setRoles(id: ID, roles: List[String]): Funit =
     coll.updateField($id(id), F.roles, roles).void
 
@@ -563,7 +560,13 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     import User.contactHandler
     coll.byOrderedIds[User.Contact, User.ID](
       List(orig, dest),
-      $doc(F.kid -> true, F.marks -> true, F.roles -> true, F.createdAt -> true).some,
+      $doc(
+        F.kid       -> true,
+        F.marks     -> true,
+        F.roles     -> true,
+        F.createdAt -> true,
+        F.enabled   -> true,
+      ).some,
     )(_._id) map {
       case List(o, d) => User.Contacts(o, d).some
       case _          => none

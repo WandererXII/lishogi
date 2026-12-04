@@ -11,7 +11,8 @@ final class Msg(
 
   def home =
     Auth { implicit ctx => me =>
-      ctx.hasInbox ?? negotiate(
+      // kids get a restricted inbox, with only their lishogi thread (see MsgApi)
+      negotiate(
         html = inboxJson(me) map { json =>
           Ok(views.html.msg.home(json))
         },
@@ -24,7 +25,7 @@ final class Msg(
       if (username == "new")
         Redirect(get("user").fold(routes.Msg.home)(routes.Msg.convo(_))).fuccess
       else
-        ctx.hasInbox ?? env.msg.api.convoWith(me, username, before).flatMap {
+        env.msg.api.convoWith(me, username, before).flatMap {
           case None =>
             negotiate(
               html = Redirect(routes.Msg.home).fuccess,
@@ -42,8 +43,9 @@ final class Msg(
     }
 
   def search(q: String) =
-    Auth { ctx => me =>
-      ctx.hasInbox ?? {
+    Auth { _ => me =>
+      // kids only have their lishogi thread, nothing to search
+      !me.kid ?? {
         lila.user.User.startOfUsername(q) match {
           case None    => env.msg.json.searchResult(me)(env.msg.search.empty) map { Ok(_) }
           case Some(q) => env.msg.search(me, q) flatMap env.msg.json.searchResult(me) map { Ok(_) }
@@ -52,11 +54,9 @@ final class Msg(
     }
 
   def unreadCount =
-    Auth { ctx => me =>
+    Auth { _ => me =>
       JsonOk {
-        ctx.hasInbox ?? {
-          env.msg.api unreadCount me
-        }
+        env.msg.api unreadCount me
       }
     }
 

@@ -83,7 +83,11 @@ final class NotifyApi(
   def exists = repo.exists _
 
   private def shouldSkip(notification: Notification) =
-    (!notification.isMsg ?? userRepo.isKid(notification.notifies.value)) >>| {
+    // kids only get private message notifications from lishogi (the only thread they can open)
+    (notification.content match {
+      case PrivateMessage(sender, _) => sender.value != lila.user.User.lishogiId
+      case _                         => true
+    }) ?? userRepo.isKid(notification.notifies.value) >>| {
       notification.content match {
         case MentionedInThread(_, _, topicId, _, _) =>
           repo.hasRecentNotificationsInThread(notification.notifies, topicId)

@@ -52,6 +52,17 @@
         background: theme.$c-bg-box;
         padding: 0.6em 1.2em;
       }
+
+      &:has(.msg-app__side__kid) {
+        flex-basis: auto;
+        min-height: local.$msg-top-height;
+      }
+    }
+
+    &__kid {
+      margin: 0.6em 1.5em;
+      color: theme.$c-font-dim;
+      font-size: 0.9em;
     }
 
     &__content {

@@ -35,7 +35,7 @@ final class MsgApi(
 
   def threadsOf(me: User): Fu[List[MsgThread]] =
     colls.thread
-      .find($doc("users" -> me.id, "del" $ne me.id))
+      .find(visibleThreadsOf(me.id, me.kid))
       .sort($sort desc "lastMsg.date")
       .cursor[MsgThread]()
       .list(50)
@@ -57,16 +57,18 @@ final class MsgApi(
     val before = beforeMillis flatMap { millis =>
       Try(new DateTime(millis)).toOption
     }
-    (userId != me.id) ?? lightUserApi.async(userId).flatMap {
-      _ ?? { contact =>
-        for {
-          _         <- setReadBy(threadId, me, userId)
-          msgs      <- threadMsgsFor(threadId, me, before)
-          relations <- relationApi.fetchRelations(me.id, userId)
-          postable  <- security.may.post(me.id, userId, isNew = msgs.headOption.isEmpty)
-        } yield MsgConvo(contact, msgs, relations, postable).some
+    (userId != me.id && (!me.kid || userId == User.lishogiId)) ?? lightUserApi
+      .async(userId)
+      .flatMap {
+        _ ?? { contact =>
+          for {
+            _         <- setReadBy(threadId, me, userId)
+            msgs      <- threadMsgsFor(threadId, me, before)
+            relations <- relationApi.fetchRelations(me.id, userId)
+            postable  <- security.may.post(me.id, userId)
+          } yield MsgConvo(contact, msgs, relations, postable).some
+        }
       }
-    }
   }
 
   def delete(me: User, username: String): Funit = {
@@ -211,15 +213,18 @@ final class MsgApi(
         notifier.deleteAllBy(threads, user)
     }
 
-  def unreadCount(me: User): Fu[Int] = unreadCountCache.get(me.id)
+  // kids can only read their thread with lishogi; hidden threads (del) are left out
+  private def visibleThreadsOf(userId: User.ID, kid: Boolean): Bdoc =
+    (if (kid) $doc("users" $all List(userId, User.lishogiId))
+     else $doc("users" -> userId)) ++ $doc("del" $ne userId)
 
-  private val unreadCountCache = cacheApi[User.ID, Int](256, "message.unreadCount") {
+  def unreadCount(me: User): Fu[Int] = unreadCountCache.get(me.id -> me.kid)
+
+  private val unreadCountCache = cacheApi[(User.ID, Boolean), Int](256, "message.unreadCount") {
     _.expireAfterWrite(10 seconds)
-      .buildAsyncFuture[User.ID, Int] { userId =>
+      .buildAsyncFuture[(User.ID, Boolean), Int] { case (userId, kid) =>
         colls.thread.countSel(
-          $doc(
-            "users" -> userId,
-            "del" $ne userId, // hidden threads, as in threadsOf
+          visibleThreadsOf(userId, kid) ++ $doc(
             "lastMsg.read" -> false,
             "lastMsg.user" $ne userId,
           ),

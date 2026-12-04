@@ -17,7 +17,7 @@ export default function (ctrl: DasherCtrl): VNode {
             i18n('profile'),
           ),
 
-          d.inbox ? h('a.text', linkCfg('/inbox', icons.mail), i18n('inbox')) : null,
+          h('a.text', linkCfg('/inbox', icons.mail), i18n('inbox')),
 
           h(
             'a.text',

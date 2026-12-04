@@ -10,7 +10,7 @@ import { userIcon, userName } from './util';
 export function renderInput(ctrl: MsgCtrl): VNode {
   return h('div.msg-app__side__search', [
     ctrl.data.me.kid
-      ? null
+      ? h('p.msg-app__side__kid', i18n('kidModeExplanation'))
       : h('input', {
           attrs: {
             value: '',

@@ -64,7 +64,7 @@ final private class MsgSecurity(
       val text = rawText.trim
       if (text.isEmpty) fuccess(Invalid)
       else
-        may.post(contacts, isNew) flatMap {
+        may.post(contacts) flatMap {
           case false => fuccess(Block)
           case _ =>
             isLimited(contacts, isNew, unlimited) orElse
@@ -119,21 +119,23 @@ final private class MsgSecurity(
       (contacts.orig.isTroll && !contacts.dest.isTroll) ?? fuccess(Troll.some)
 
     private def isDirt(user: User.Contact, text: String, isNew: Boolean): Fu[Option[Verdict]] =
-      (isNew && Analyser(text).dirty) ??
-        !userRepo.isCreatedSince(user.id, DateTime.now.minusDays(30)) dmap { _ option Dirt }
+      fuccess((isNew && Analyser(text).dirty && !user.isDaysOld(30)) option Dirt)
   }
 
   object may {
 
-    def post(orig: User.ID, dest: User.ID, isNew: Boolean): Fu[Boolean] =
+    def post(orig: User.ID, dest: User.ID): Fu[Boolean] =
       userRepo.contacts(orig, dest) flatMap {
-        _ ?? { post(_, isNew) }
+        _ ?? { post(_) }
       }
 
-    def post(contacts: User.Contacts, isNew: Boolean): Fu[Boolean] =
-      fuccess(contacts.dest.id != User.lishogiId) >>& {
-        fuccess(Granter.byRoles(_.ModMessage)(~contacts.orig.roles)) >>| {
-          kidCheck(contacts, isNew) ?? {
+    def post(contacts: User.Contacts): Fu[Boolean] =
+      fuccess(contacts.dest.id != User.lishogiId && contacts.dest.enabled) >>& {
+        // lishogi (system messages, mod warnings) doesn't depend on its roles
+        fuccess(
+          contacts.orig.id == User.lishogiId || Granter.byRoles(_.ModMessage)(~contacts.orig.roles),
+        ) >>| {
+          kidCheck(contacts) ?? {
             !relationApi.fetchBlocks(contacts.dest.id, contacts.orig.id) >>&
               (create(contacts) >>| reply(contacts))
           }
@@ -148,9 +150,9 @@ final private class MsgSecurity(
         case lila.pref.Pref.Message.ALWAYS => fuccess(true)
       }
 
-    // Even if the dest prefs disallow it,
-    // you can still reply if they recently messaged you,
-    // unless they deleted the thread.
+    // Even if the dest prefs disallow it, you can still post into an existing thread:
+    // - if dest hasn't deleted it (however old it is and whoever wrote last), or
+    // - if dest deleted it but sent its last message less than 3 days ago.
     private def reply(contacts: User.Contacts): Fu[Boolean] =
       colls.thread.exists(
         $id(MsgThread.id(contacts.orig.id, contacts.dest.id)) ++ $or(
@@ -162,8 +164,9 @@ final private class MsgSecurity(
         ),
       )
 
-    private def kidCheck(contacts: User.Contacts, isNew: Boolean): Boolean =
-      !(contacts.orig.isKid && isNew) && !contacts.dest.isKid
+    // kids can't send or receive messages, except from lishogi and mods (bypass above)
+    private def kidCheck(contacts: User.Contacts): Boolean =
+      !contacts.orig.isKid && !contacts.dest.isKid
   }
 
   private def isLeaderOf(contacts: User.Contacts) =

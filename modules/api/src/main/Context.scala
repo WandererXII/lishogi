@@ -55,7 +55,6 @@ sealed trait Context extends lila.user.UserContextWrapper {
   def blind           = pageData.blindMode
   def noBlind         = !blind
   def nonce           = pageData.nonce
-  def hasInbox        = me.exists(!_.kid)
 
   def currentTheme = lila.pref.Theme(pref.theme)
 

@@ -24,7 +24,6 @@ interface DasherData {
   piece: PieceSetData;
   chuPiece: PieceSetData;
   kyoPiece: PieceSetData;
-  inbox: boolean;
   coach: boolean;
   streamer: boolean;
 }
