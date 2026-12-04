@@ -55,8 +55,14 @@ object TreeBuilder {
           clock = withFlags.clocks ?? game.clock.map { c =>
             Centis.ofSeconds(c.limitSeconds)
           },
-          eval = analysis.flatMap(_.startEval) orElse (infos lift 0 map makeEval),
+          eval = analysis.flatMap(_.startInfo).map(_.eval),
         )
+        // best line for a first move mistake, from the initial position
+        def withRootAnalysisChild(r: Root): Root =
+          advices
+            .get(init.plies + 1)
+            .flatMap(adv => analysisLine(game.id, game.variant, sfen)(adv.info))
+            .fold(r)(r.addChild)
         def makeBranch(index: Int, p: shogi.Position, usi: Usi) = {
           val sfen   = p.toSfen
           val info   = infos lift (index - 1)
@@ -89,9 +95,11 @@ object TreeBuilder {
         positions.zip(game.usis).zipWithIndex.reverse match {
           case Nil => root
           case ((p, m), i) :: rest =>
-            root prependChild rest.foldLeft(makeBranch(i + 1, p, m)) { case (node, ((p, m), i)) =>
-              makeBranch(i + 1, p, m) prependChild node
-            }
+            withRootAnalysisChild(
+              root prependChild rest.foldLeft(makeBranch(i + 1, p, m)) { case (node, ((p, m), i)) =>
+                makeBranch(i + 1, p, m) prependChild node
+              },
+            )
         }
     }
   }
@@ -101,7 +109,14 @@ object TreeBuilder {
       root: Branch,
       variant: Variant,
       fromSfen: Sfen,
-  )(info: Info): Branch = {
+  )(info: Info): Branch =
+    analysisLine(id, variant, fromSfen)(info).fold(root)(root.addChild)
+
+  private def analysisLine(
+      id: String,
+      variant: Variant,
+      fromSfen: Sfen,
+  )(info: Info): Option[Branch] = {
     def makeBranch(p: shogi.Position, usi: Usi) = {
       val sfen = p.toSfen
       Branch(
@@ -119,13 +134,14 @@ object TreeBuilder {
       case (positions, error) =>
         error foreach logShogiError(id)
         positions.drop(1).zip(usis).reverse match {
-          case Nil => root
+          case Nil => none
           case (p, m) :: rest =>
-            root addChild rest
+            rest
               .foldLeft(makeBranch(p, m)) { case (node, (p, m)) =>
                 makeBranch(p, m) addChild node
               }
               .setComp
+              .some
         }
     }
   }

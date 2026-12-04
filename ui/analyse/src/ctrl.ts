@@ -907,7 +907,8 @@ export default class AnalyseCtrl {
   }
 
   hasFullComputerAnalysis = (): boolean => {
-    return Object.keys(this.mainline[0].eval || {}).length > 0;
+    // the root has no eval when the start eval is unknown
+    return this.mainline.slice(0, 2).some(n => Object.keys(n.eval || {}).length > 0);
   };
 
   private resetAutoShapes() {
@@ -959,7 +960,10 @@ export default class AnalyseCtrl {
     if (!this.showComputer()) this.tree.removeComputerVariations();
     this.data.analysis = data.analysis;
     if (data.analysis)
-      data.analysis.partial = !!treeOps.findInMainline(data.tree, this.partialAnalysisCallback);
+      data.analysis.partial = !!treeOps.findInMainline(
+        data.tree,
+        n => n !== data.tree && this.partialAnalysisCallback(n),
+      );
     if (this.retro) this.retro.onMergeAnalysisData();
     li.pubsub.emit('analysis.server.progress', this.data);
     this.redraw();
