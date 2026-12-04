@@ -20,7 +20,7 @@ final class Env(
     ec: scala.concurrent.ExecutionContext,
 ) {
 
-  val lishogiChatroomId = "lishogi-chatroom"
+  val lishogiChatroomId = lila.chat.Chat.chatroomId.value
 
   private val chatroomSocket = wire[ChatroomSocket]
 

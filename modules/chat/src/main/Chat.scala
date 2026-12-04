@@ -58,6 +58,9 @@ object Chat {
 
   import lila.db.BSON
 
+  // the site chatroom (modules/chatroom)
+  val chatroomId = Id("lishogi-chatroom")
+
   def make(id: Chat.Id)   = Chat(id, Nil)
   def chanOf(id: Chat.Id) = s"chat:$id"
 

@@ -15,8 +15,8 @@ final class PublicChat(
     tournamentChats zip simulChats
 
   def delete(suspect: Suspect): Funit =
-    all.flatMap { case (tours, simuls) =>
-      (tours.map(_._2) ::: simuls.map(_._2))
+    all.zip(chatApi.find(Chat.chatroomId)).flatMap { case ((tours, simuls), chatroom) =>
+      (chatroom :: tours.map(_._2) ::: simuls.map(_._2))
         .filter(_ hasLinesOf suspect.user)
         .map(chatApi.deleteLinesAndNotify(_, suspect.user, _.Global))
         .sequenceFu
