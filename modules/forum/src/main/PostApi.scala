@@ -93,7 +93,13 @@ final class PostApi(
           fufail("Post can no longer be edited")
         case (_, post) =>
           val newPost = post.editPost(DateTime.now, spam replace newText)
-          env.postRepo.coll.update.one($id(post.id), newPost) inject newPost
+          env.postRepo.coll.update.one($id(post.id), newPost) >>- {
+            if (newPost.text != post.text) shutup ! {
+              if (newPost.isTeam)
+                lila.hub.actorApi.shutup.RecordTeamForumMessage(user.id, newPost.text)
+              else lila.hub.actorApi.shutup.RecordPublicForumMessage(user.id, newPost.text)
+            }
+          } inject newPost
       }
     }
 
