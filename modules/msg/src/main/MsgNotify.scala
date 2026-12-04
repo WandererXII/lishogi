@@ -28,16 +28,16 @@ final private class MsgNotify(
   def onPost(threadId: MsgThread.Id): Unit = schedule(threadId)
 
   def onRead(threadId: MsgThread.Id, userId: User.ID, contactId: User.ID): Funit = {
-    !cancel(threadId) ??
-      notifyApi
-        .markRead(
-          lila.notify.Notification.Notifies(userId),
-          $doc(
-            "content.type" -> "privateMessage",
-            "content.user" -> contactId,
-          ),
-        )
-        .void
+    cancel(threadId).unit
+    notifyApi
+      .markRead(
+        lila.notify.Notification.Notifies(userId),
+        $doc(
+          "content.type" -> "privateMessage",
+          "content.user" -> contactId,
+        ),
+      )
+      .void
   }
 
   def deleteAllBy(threads: List[MsgThread], user: User): Funit =
