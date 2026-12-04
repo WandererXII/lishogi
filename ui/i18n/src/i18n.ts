@@ -12,11 +12,11 @@ export const i18n = (key: I18nKeyBasic): string => {
 const interpolate = (str: string, args: any[]): string => {
   if (args.length && str.includes('$s')) {
     for (let i = 1; i < 4; i++) {
-      str = str.replace(`%${i}$s`, args[i - 1]);
+      str = str.replace(`%${i}$s`, () => args[i - 1]);
     }
   }
   args.forEach(arg => {
-    str = str.replace('%s', arg);
+    str = str.replace('%s', () => arg);
   });
   return str;
 };
