@@ -17,6 +17,8 @@ case class CoachProfile(
 
   lazy val youtubeUrls = youtubeVideos ?? UrlList.youtube.apply
 
+  lazy val youtubeChannelUrl = youtubeChannel flatMap UrlList.youtubeChannel.apply
+
   lazy val studyIds = publicStudies ?? UrlList.study.apply
 }
 

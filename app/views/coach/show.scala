@@ -90,7 +90,7 @@ object show {
           ),
           profile.youtubeUrls.nonEmpty option st.section(cls := "coach-show__youtube")(
             h2(
-              profile.youtubeChannel.map { url =>
+              profile.youtubeChannelUrl.map { url =>
                 a(href := url, target := "_blank", rel := "nofollow noopener")(youtubeVideos())
               } getOrElse youtubeVideos(),
             ),
