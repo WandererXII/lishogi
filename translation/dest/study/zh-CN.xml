@@ -46,6 +46,7 @@
   <string name="onlyContributorsCanRequestAnalysis">只有研究贡献者可以请求进行计算机分析。</string>
   <string name="getAFullComputerAnalysis">请求服务器完整地分析主线走法。</string>
   <string name="makeSureTheChapterIsComplete">请确保章节已完成。您只能请求分析一次。</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">SYNC 中所有成员处于相同局面</string>
   <string name="shareChanges">与旁观者共享更改并云端保存</string>
   <string name="playing">下棋中</string>

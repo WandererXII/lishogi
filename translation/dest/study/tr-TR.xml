@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="private">Gizli</string>
+  <string name="private">Özel</string>
   <string name="myStudies">Benim çalışmalarım</string>
   <string name="studiesIContributeTo">Katkıda bulunduğum çalışmalar</string>
   <string name="myPublicStudies">Paylaştığım çalışmalar</string>
@@ -49,6 +49,7 @@
   <string name="onlyContributorsCanRequestAnalysis">Sadece katılımcılar bilgisayar analizi isteyebilir.</string>
   <string name="getAFullComputerAnalysis">Bu varyant için ayrıntılı bir sunucu analizi yapın.</string>
   <string name="makeSureTheChapterIsComplete">Bu bölümü tamamladığınızdan emin olun. Sadece bir kez bilgisayar analizi talep edebilirsiniz.</string>
+  <string name="analysisRequestDeclined">Bilgisayar analizi isteği reddedildi. Günlük limitinize ulaşmış olabilirsiniz ya da devam eden başka bir analiziniz olabilir.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Senkronize edilen bütün üyeler aynı pozisyonda kalır</string>
   <string name="shareChanges">Değişiklikleri izleyiciler ile paylaşın ve sunucuya kaydedin</string>
   <string name="playing">Oynanıyor</string>
@@ -135,7 +136,7 @@
   <string name="endTag" comment="Tags for kif and csa">Bitiş</string>
   <string name="siteTag" comment="Tags for kif and csa">Site</string>
   <string name="eventTag" comment="Tags for kif and csa">Olay</string>
-  <string name="timeControlTag" comment="Tags for kif and csa">Zaman kontrolü</string>
+  <string name="timeControlTag" comment="Tags for kif and csa">Süre ayarı</string>
   <string name="xEloTag" comment="Tags for kif and csa; Sente/Gote">%s Ukd</string>
   <string name="xTitleTag" comment="Tags for kif and csa; Sente/Gote">%s rütbe</string>
   <string name="xTeamTag" comment="Tags for kif and csa; Sente/Gote">%s takım</string>

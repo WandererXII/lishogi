@@ -46,6 +46,7 @@
   <string name="onlyContributorsCanRequestAnalysis">เฉพาะผู้ช่วยเอื้อเฟื้อการศึกษาที่สามารถร้องขอการวิเคราะห์ด้วยคอมพิวเตอร์</string>
   <string name="getAFullComputerAnalysis">รับการวิเคราะห์ด้วยคอมพิวเตอร์ฝั่งเซิร์ฟเวอร์อย่างสมบูรณ์ของสายหลัก</string>
   <string name="makeSureTheChapterIsComplete">โปรดแน่ใจว่าบทนั้นสมบูรณ์แล้ว คุณสามารถร้องขอการวิเคราะห์ได้ครั้งเดียวเท่านั้น</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">สมาชิก SYNC ทั้งหมดคงอยู่บนตำแหน่งเหมือนเดิม</string>
   <string name="shareChanges">แชร์การเปลี่ยนแปลงกับผู้ชมและบันทึกลงบนเซิร์ฟเวอร์</string>
   <string name="playing">กำลังเล่น</string>

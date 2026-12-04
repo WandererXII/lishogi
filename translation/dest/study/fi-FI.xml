@@ -49,6 +49,7 @@
   <string name="onlyContributorsCanRequestAnalysis">Vain tutkielman osallistujat voivat pyytää tietokoneanalyysin.</string>
   <string name="getAFullComputerAnalysis">Hanki palvelimelta täysi tietokoneanalyysi päälinjasta.</string>
   <string name="makeSureTheChapterIsComplete">Varmista, että luku on valmis. Voit pyytää analyysiä vain kerran.</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Kaikki SYNC-jäsenet pysyvät samassa asemassa</string>
   <string name="shareChanges">Anna katsojien nähdä muutokset ja tallenna ne palvelimelle</string>
   <string name="playing">Meneillään</string>
