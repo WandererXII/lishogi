@@ -21,7 +21,7 @@ final private[timeline] class Push(
   implicit def ec: ExecutionContextExecutor = context.dispatcher
 
   def receive = { case Propagate(data, propagations) =>
-    propagate(propagations) flatMap { users =>
+    propagate(data, propagations) flatMap { users =>
       unsubApi.filterUnsub(data.channel, users)
     } foreach { users =>
       if (users.nonEmpty)
@@ -31,9 +31,13 @@ final private[timeline] class Push(
     }
   }
 
-  private def propagate(propagations: List[Propagation]): Fu[List[User.ID]] =
+  private def propagate(data: Atom, propagations: List[Propagation]): Fu[List[User.ID]] =
     scala.concurrent.Future.traverse(propagations) {
-      case Users(ids)    => fuccess(ids)
+      // explicit recipients who block one of the atom's users get nothing
+      case Users(ids) =>
+        lila.common.Future.filterNot(ids) { id =>
+          lila.common.Future.exists(data.userIds)(relationApi.fetchBlocks(id, _))
+        }
       case Followers(id) => relationApi.freshFollowersFromSecondary(id)
       case Mutuals(id)   => relationApi.fetchMutuals(id)
       case ExceptUser(_) => fuccess(Nil)
