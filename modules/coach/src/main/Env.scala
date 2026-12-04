@@ -22,7 +22,11 @@ final class Env(
 
   lazy val pager = wire[CoachPager]
 
-  lila.common.Bus.subscribeFun("finishGame", "setPermissions") {
+  lila.common.Bus.subscribeFun("adjustCheater", "shadowban", "finishGame", "setPermissions") {
+    case lila.hub.actorApi.mod.MarkCheater(userId, true) =>
+      api.toggleApproved(userId, value = false).unit
+    case lila.hub.actorApi.mod.Shadowban(userId, true) =>
+      api.toggleApproved(userId, value = false).unit
     case lila.hub.actorApi.mod.SetPermissions(userId, permissions) =>
       api.toggleApproved(userId, permissions.has(Permission.Coach.dbKey)).unit
     case lila.game.actorApi.FinishGame(game, sente, gote) if game.rated =>
