@@ -19,33 +19,51 @@ final class PerfStatIndexer(
     system: akka.actor.ActorSystem,
 ) {
 
-  private val workQueue =
-    new lila.hub.DuctSequencer(maxSize = 64, timeout = 10 seconds, name = "perfStatIndexer")
+  // first-time scans of a user's game history, one at a time
+  private val indexQueue =
+    new lila.hub.DuctSequencer(maxSize = 64, timeout = 1 minute, name = "perfStatIndexer")
+
+  // every write of one perf_stat document (live updates and the first-time index) runs here, in order.
+  // The timeout must outlast a full scan, or a live update could run while the scan is still going.
+  private val docQueue = new lila.hub.DuctSequencers(
+    maxSize = 64,
+    expiration = 10 minutes,
+    timeout = 5 minutes,
+    name = "perfStat",
+  )
+
+  // same rule for live updates and the first-time index
+  private def countable(game: Game) = game.bothPlayersHaveMoved
 
   private[perfStat] def userPerf(user: User, perfType: PerfType): Fu[PerfStat] =
-    workQueue {
-      storage.find(user.id, perfType) getOrElse gameRepo
-        .sortedCursor(
-          Query.user(user.id) ++
-            Query.finished ++
-            Query.pliesGt(2) ++
-            Query.variant(PerfType variantOf perfType),
-          Query.sortChronological,
-          readPreference = ReadPreference.secondaryPreferred,
-        )
-        .fold(PerfStat.init(user.id, perfType)) {
-          case (perfStat, game) if game.perfType == perfType =>
-            Pov.ofUserId(game, user.id).fold(perfStat)(perfStat.agg)
-          case (perfStat, _) => perfStat
-        }
-        .flatMap { ps =>
-          storage insert ps recover lila.db.recoverDuplicateKey(_ => ()) inject ps
-        }
-        .mon(_.perfStat.indexTime)
+    indexQueue {
+      docQueue(PerfStat.makeId(user.id, perfType)) {
+        storage.find(user.id, perfType) getOrElse index(user.id, perfType)
+      }
     }
 
+  private def index(userId: User.ID, perfType: PerfType): Fu[PerfStat] =
+    gameRepo
+      .sortedCursor(
+        Query.user(userId) ++
+          Query.finished ++
+          Query.pliesGt(1) ++
+          Query.variant(PerfType variantOf perfType),
+        Query.sortChronological,
+        readPreference = ReadPreference.secondaryPreferred,
+      )
+      .fold(PerfStat.init(userId, perfType)) {
+        case (perfStat, game) if game.perfType == perfType && countable(game) =>
+          Pov.ofUserId(game, userId).fold(perfStat)(perfStat.agg)
+        case (perfStat, _) => perfStat
+      }
+      .flatMap { ps =>
+        storage insert ps recover lila.db.recoverDuplicateKey(_ => ()) inject ps
+      }
+      .mon(_.perfStat.indexTime)
+
   def addGame(game: Game): Funit =
-    game.players
+    countable(game) ?? game.players
       .flatMap { player =>
         player.userId.map { userId =>
           addPov(Pov(game, player), userId)
@@ -54,10 +72,12 @@ final class PerfStatIndexer(
       .sequenceFu
       .void
 
-  private def addPov(pov: Pov, userId: String): Funit =
-    storage.find(userId, pov.game.perfType) flatMap {
-      _ ?? { perfStat =>
-        storage.update(perfStat agg pov)
+  private def addPov(pov: Pov, userId: User.ID): Funit =
+    docQueue(PerfStat.makeId(userId, pov.game.perfType)) {
+      storage.find(userId, pov.game.perfType) flatMap {
+        _ ?? { perfStat =>
+          storage.update(perfStat agg pov)
+        }
       }
     }
 }

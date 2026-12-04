@@ -484,7 +484,7 @@ final class User(
       OptionFuResult(env.user.repo named username) { u =>
         if ((u.disabled || (u.lame && !ctx.is(u))) && !isGranted(_.UserSpy)) notFound
         else
-          PerfType.byKey(perfKey).fold(notFound) { perfType =>
+          PerfType.byKey(perfKey).filter(PerfType.nonPuzzle.contains).fold(notFound) { perfType =>
             for {
               ranks       <- env.user.cached rankingsOf u.id
               oldPerfStat <- env.perfStat.get(u, perfType)

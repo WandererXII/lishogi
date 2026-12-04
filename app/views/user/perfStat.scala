@@ -189,7 +189,7 @@ object perfStat {
             ),
             tr(cls := "full")(
               th(disconnections()),
-              td(if (count.disconnects > count.all * 100 / 15) tag("red") else emptyFrag)(
+              td(if (count.disconnects * 100 > count.all * 15) tag("red") else emptyFrag)(
                 count.disconnects,
               ),
               td(pct(count.disconnects, count.all)),
