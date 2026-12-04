@@ -75,7 +75,6 @@ final class LiveStreamApi(
   //         description = Streamer.Description("Very long description for a very good streamer").some,
   //         twitch = Streamer.Twitch("test").some,
   //         youTube = Streamer.YouTube("UCtesttesttesttesttestte").some,
-  //         seenAt = DateTime.now,
   //         liveAt = DateTime.now.some,
   //         createdAt = DateTime.now,
   //         updatedAt = DateTime.now,

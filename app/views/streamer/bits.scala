@@ -56,7 +56,7 @@ object bits extends Context.ToLang {
         p(cls := "at")(currentlyStreaming(strong(s.status)))
       } getOrElse frag(
         div(cls := "at-wrap")(
-          p(cls := "at")(trans.lastSeenActive(momentFromNow(s.streamer.seenAt))),
+          p(cls := "at")(trans.lastSeenActive(momentFromNow(s.user.seenAt | s.user.createdAt))),
           s.streamer.liveAt.map { liveAt =>
             p(cls := "at")(lastStream(momentFromNow(liveAt)))
           },

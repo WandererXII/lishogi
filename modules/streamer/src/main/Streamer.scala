@@ -14,7 +14,6 @@ case class Streamer(
     description: Option[Streamer.Description],
     twitch: Option[Streamer.Twitch],
     youTube: Option[Streamer.YouTube],
-    seenAt: DateTime,         // last seen online
     liveAt: Option[DateTime], // last seen streaming
     createdAt: DateTime,
     updatedAt: DateTime,
@@ -55,7 +54,6 @@ object Streamer {
       description = none,
       twitch = none,
       youTube = none,
-      seenAt = DateTime.now,
       liveAt = none,
       createdAt = DateTime.now,
       updatedAt = DateTime.now,

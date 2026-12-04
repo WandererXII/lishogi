@@ -50,16 +50,10 @@ final class StreamerApi(
 
   def allListedIds: Fu[Set[Streamer.Id]] = cache.listedIds.getUnit
 
-  def setSeenAt(user: User): Funit =
-    cache.listedIds.getUnit flatMap { ids =>
-      ids.contains(Streamer.Id(user.id)) ??
-        coll.update.one($id(user.id), $set("seenAt" -> DateTime.now)).void
-    }
-
   def setLiveNow(ids: List[Streamer.Id]): Funit =
     coll.update.one($doc("_id" $in ids), $set("liveAt" -> DateTime.now), multi = true) >>
-      cache.neverStreamedIds.getUnit.map { ids =>
-        if (ids.exists(ids.contains)) cache.neverStreamedIds.invalidateUnit()
+      cache.neverStreamedIds.getUnit.map { neverStreamed =>
+        if (ids.exists(neverStreamed.contains)) cache.neverStreamedIds.invalidateUnit()
       }
 
   def update(

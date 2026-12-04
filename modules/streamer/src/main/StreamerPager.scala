@@ -5,7 +5,6 @@ import reactivemongo.api._
 import lila.common.paginator.Paginator
 import lila.db.dsl._
 import lila.db.paginator.Adapter
-import lila.db.paginator.CachedAdapter
 import lila.user.User
 import lila.user.UserRepo
 
@@ -36,7 +35,7 @@ final class StreamerPager(
       sort = $sort desc "liveAt",
     ) mapFutureList withUsers
     Paginator(
-      adapter = new CachedAdapter(adapter, nbResults = fuccess(6000)),
+      adapter = adapter,
       currentPage = page,
       maxPerPage = maxPerPage,
     )
