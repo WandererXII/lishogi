@@ -86,8 +86,10 @@ final class Env(
 
   lazy val liveStreamApi = wire[LiveStreamApi]
 
-  lila.common.Bus.subscribeFun("adjustCheater") {
+  lila.common.Bus.subscribeFun("adjustCheater", "shadowban") {
     case lila.hub.actorApi.mod.MarkCheater(userId, true) =>
+      api.demote(userId).unit
+    case lila.hub.actorApi.mod.Shadowban(userId, true) =>
       api.demote(userId).unit
   }
 

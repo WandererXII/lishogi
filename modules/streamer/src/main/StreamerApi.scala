@@ -105,7 +105,7 @@ final class StreamerApi(
           "approval.granted"   -> false,
         ),
       )
-      .void
+      .void >>- cache.listedIds.invalidateUnit()
 
   def create(u: User): Funit =
     coll.insert.one(Streamer make u).void.recover(lila.db.ignoreDuplicateKey)
