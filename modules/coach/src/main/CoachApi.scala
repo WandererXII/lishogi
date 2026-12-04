@@ -62,12 +62,18 @@ final class CoachApi(
       }
     }
 
-  def update(c: Coach.WithUser, data: CoachProfileForm.Data): Funit =
+  def updateProfile(coach: Coach, data: CoachProfileForm.Data): Funit =
     coachColl.update
       .one(
-        $id(c.coach.id),
-        data(c.coach),
-        upsert = true,
+        $id(coach.id),
+        $set(
+          F.listed      -> data.listed,
+          F.available   -> data.available,
+          F.languages   -> data.languages,
+          F.profile     -> data.profile,
+          F.picturePath -> data.picturePath,
+          F.updatedAt   -> DateTime.now,
+        ) ++ data.picturePath.isEmpty.??($unset(F.picturePath)),
       )
       .void
 

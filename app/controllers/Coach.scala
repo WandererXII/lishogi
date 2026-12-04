@@ -60,8 +60,9 @@ final class Coach(env: Env) extends LilaController(env) {
           .edit(c.coach)
           .bindFromRequest()
           .fold(
-            _ => fuccess(BadRequest),
-            data => api.update(c, data) inject Redirect(routes.Coach.show(c.coach.id.value)),
+            err => fuccess(BadRequest(html.coach.edit(c, err))),
+            data =>
+              api.updateProfile(c.coach, data) inject Redirect(routes.Coach.show(c.coach.id.value)),
           )
       }
     }

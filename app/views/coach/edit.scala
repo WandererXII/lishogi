@@ -78,10 +78,7 @@ object edit {
               help = trans.coach.languagesSpokenHelp().some,
               half = true,
             )(
-              form3.input(_)(
-                data("all")   := jsonLanguages,
-                data("value") := c.coach.languages.mkString(","),
-              ),
+              form3.input(_)(data("all") := jsonLanguages),
             ),
             form3.group(
               form("profile.hourlyRate"),
