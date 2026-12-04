@@ -60,14 +60,29 @@ object CoachPager {
 
   sealed abstract class Order(
       val key: String,
-      val name: String,
+      val name: lila.i18n.I18nKey,
       val predicate: Bdoc,
   )
 
   object Order {
-    case object Login         extends Order("login", "Last login", $sort desc "user.seenAt")
-    case object LishogiRating extends Order("rating", "Lishogi rating", $sort desc "user.rating")
-    case object Alphabetical  extends Order("alphabetical", "Alphabetical", $sort asc "_id")
+    case object Login
+        extends Order(
+          "login",
+          lila.i18n.I18nKeys.coach.lastLogin,
+          $sort desc Coach.BSONFields.userSeenAt,
+        )
+    case object LishogiRating
+        extends Order(
+          "rating",
+          lila.i18n.I18nKeys.coach.lishogiRating,
+          $sort desc Coach.BSONFields.userRating,
+        )
+    case object Alphabetical
+        extends Order(
+          "alphabetical",
+          lila.i18n.I18nKeys.coach.alphabetical,
+          $sort asc Coach.BSONFields.id,
+        )
 
     val default                   = Login
     val all                       = List(Login, LishogiRating, Alphabetical)

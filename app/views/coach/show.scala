@@ -57,8 +57,8 @@ object show {
           ),
           if (ctx.me.exists(c.coach.is))
             frag(
-              if (c.coach.isListed) p("This page is now public.")
-              else "This page is not public yet. ",
+              if (c.coach.isListed) p(thisPageIsNowPublic())
+              else frag(thisPageIsNotPublicYet(), " "),
               a(href := routes.Coach.edit, cls := "text", dataIcon := Icons.pencil)(
                 editMyCoachProfile(),
               ),

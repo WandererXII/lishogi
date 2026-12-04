@@ -1142,6 +1142,14 @@ object I18nKeys {
     val `publicStudiesHelp` = new I18nKey("coach:publicStudiesHelp")
     val `youtubeChannelUrl` = new I18nKey("coach:youtubeChannelUrl")
     val `youtubeVideosHelp` = new I18nKey("coach:youtubeVideosHelp")
+    val `lastLogin` = new I18nKey("coach:lastLogin")
+    val `lishogiRating` = new I18nKey("coach:lishogiRating")
+    val `alphabetical` = new I18nKey("coach:alphabetical")
+    val `thisPageIsNowPublic` = new I18nKey("coach:thisPageIsNowPublic")
+    val `thisPageIsNotPublicYet` = new I18nKey("coach:thisPageIsNotPublicYet")
+    val `headlineHelp` = new I18nKey("coach:headlineHelp")
+    val `defaultCoachPicture` = new I18nKey("coach:defaultCoachPicture")
+    val `youtubeChannelUrlInvalid` = new I18nKey("coach:youtubeChannelUrlInvalid")
 }
 
   object contact {

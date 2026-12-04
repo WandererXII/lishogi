@@ -69,8 +69,7 @@ object edit {
           form3.group(
             form("profile.headline"),
             trans.coach.headline(),
-            help =
-              raw("Just one sentence to make students want to choose you (3 to 170 chars)").some,
+            help = trans.coach.headlineHelp().some,
           )(form3.input(_)),
           form3.split(
             form3.group(

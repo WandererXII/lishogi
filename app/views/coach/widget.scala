@@ -43,7 +43,7 @@ object widget {
         img(
           cls := "default picture",
           src := staticUrl("images/placeholder.png"),
-          alt := "Default Lishogi coach picture",
+          alt := defaultCoachPicture.txt(),
         )
       }
 

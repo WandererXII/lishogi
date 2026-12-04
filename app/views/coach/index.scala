@@ -66,13 +66,13 @@ object index {
               ),
               views.html.base.bits.mselect(
                 "coach-sort",
-                order.name,
+                order.name.txt(),
                 lila.coach.CoachPager.Order.all map { o =>
                   a(
                     href := routes.Coach.search(lang.fold("all")(_.code), o.key),
                     cls  := (order == o).option("current"),
                   )(
-                    o.name,
+                    o.name(),
                   )
                 },
               ),
