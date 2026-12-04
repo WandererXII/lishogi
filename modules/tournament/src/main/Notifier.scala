@@ -99,7 +99,7 @@ final class Notifier(
       .find(
         $doc(
           "startsAt" $gt now.plusHours(23) $lt now.plusHours(24),
-          "createdAt" $gt now.plusHours(28),
+          "createdAt" $lt now.minusHours(4),
         ) ++ $or(
           "notified" $exists false,
           "notified" $lt now.minusHours(48),
