@@ -22,7 +22,7 @@ object Analyser {
       case 'у' => 'y'
       case 'х' => 'x'
       case 'к' => 'k'
-      case 'Н' => 'h'
+      case 'н' => 'h'
       case 'о' => 'o'
       case c   => c
     }
