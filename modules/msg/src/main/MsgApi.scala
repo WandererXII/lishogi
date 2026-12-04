@@ -217,7 +217,12 @@ final class MsgApi(
     _.expireAfterWrite(10 seconds)
       .buildAsyncFuture[User.ID, Int] { userId =>
         colls.thread.countSel(
-          $doc("users" -> userId, "lastMsg.read" -> false, "lastMsg.user" $ne userId),
+          $doc(
+            "users" -> userId,
+            "del" $ne userId, // hidden threads, as in threadsOf
+            "lastMsg.read" -> false,
+            "lastMsg.user" $ne userId,
+          ),
         )
       }
   }

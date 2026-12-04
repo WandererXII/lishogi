@@ -23,6 +23,7 @@ private object BsonHandlers {
             user1 = u1,
             user2 = u2,
             lastMsg = r.get[Last]("lastMsg"),
+            del = r.getO[List[User.ID]]("del"),
           )
         case x => sys error s"Invalid MsgThread users: $x"
       }
