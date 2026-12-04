@@ -135,13 +135,13 @@ object bits extends Context.ToLang {
       xIsStreaming(usernameOrId(userId)),
     )
 
-  def contextualWrap(userIds: Seq[User.ID], hidden: Boolean = false)(implicit lang: Lang): Frag =
-    userIds.nonEmpty option div(cls := s"context-streamers${hidden ?? " none"}")(
+  def contextualWrap(userIds: Seq[User.ID], hidden: Boolean = false)(implicit ctx: Context): Frag =
+    (ctx.noKid && userIds.nonEmpty) option div(cls := s"context-streamers${hidden ?? " none"}")(
       userIds map views.html.streamer.bits.contextual,
     )
 
-  def contextualWrap(userId: User.ID)(implicit lang: Lang): Frag =
-    div(cls := "context-streamers")(
+  def contextualWrap(userId: User.ID)(implicit ctx: Context): Frag =
+    ctx.noKid option div(cls := "context-streamers")(
       views.html.streamer.bits.contextual(userId),
     )
 

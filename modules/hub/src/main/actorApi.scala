@@ -155,7 +155,7 @@ package timeline {
   case class PlanStart(userId: String) extends Atom("planStart", okForKid = true) {
     def userIds = List(userId)
   }
-  case class StreamStart(id: String, name: String) extends Atom("streamStart", okForKid = true) {
+  case class StreamStart(id: String, name: String) extends Atom("streamStart", okForKid = false) {
     def userIds = List(id)
   }
   case class SystemNotification(msg: String) extends Atom("systemNotification", okForKid = true) {
