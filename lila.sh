@@ -39,5 +39,4 @@ elif [ "$major_version" -gt 21 ]; then
   echo "Warning: production uses Java version 21."
 fi
 
-command="sbt $@"
-$command
+exec sbt "$@"
