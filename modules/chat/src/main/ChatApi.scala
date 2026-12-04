@@ -252,11 +252,12 @@ final class ChatApi(
       chatId: Chat.Id,
       userId: String,
       t1: String,
-  ): Fu[Option[UserLine]] =
+  ): Fu[Option[UserLine]] = {
+    val chatroom = chatId == Chat.chatroomId
     userRepo.speaker(userId) zip chatTimeout.isActive(chatId, userId) dmap {
-      case (Some(user), false) if user.enabled && !user.isKid =>
+      case (Some(user), false) if user.enabled && !user.isKid && !(chatroom && user.isLame) =>
         Writer cut t1 flatMap { t2 =>
-          (user.isBot || flood.allowMessage(s"$chatId/$userId", t2)) option {
+          ((user.isBot && !chatroom) || flood.allowMessage(s"$chatId/$userId", t2)) option {
             UserLine(
               user.username,
               user.title.map(_.value),
@@ -268,6 +269,7 @@ final class ChatApi(
         }
       case _ => none
     }
+  }
 
   private def makeAnonLine(chatId: Chat.Id, color: Color, t1: String): Option[Line] =
     Writer cut t1 flatMap { t2 =>

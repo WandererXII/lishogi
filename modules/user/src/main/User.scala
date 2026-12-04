@@ -194,6 +194,7 @@ object User {
     def isBot   = title has Title.BOT
     def isTroll = marks.exists(_.troll)
     def isKid   = kid has true
+    def isLame  = marks.exists(m => m.engine || m.boost)
   }
 
   case class Contact(
