@@ -15,6 +15,7 @@ final class StreamerPager(
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import BsonHandlers._
+  private val F = Streamer.BSONFields
 
   def notLive(
       page: Int,
@@ -27,12 +28,12 @@ final class StreamerPager(
         if (approvalRequested) approvalRequestedSelector
         else
           $doc(
-            "approval.granted" -> true,
-            "listed"           -> Streamer.Listed(true),
-            "_id" $nin live.streams.map(_.streamer.id),
+            F.approvalGranted -> true,
+            F.listed          -> Streamer.Listed(true),
+            F.id $nin live.streams.map(_.streamer.id),
           ),
       projection = none,
-      sort = $sort desc "liveAt",
+      sort = $sort desc F.liveAt,
     ) mapFutureList withUsers
     Paginator(
       adapter = adapter,
@@ -44,14 +45,14 @@ final class StreamerPager(
   def nextRequestId: Fu[Option[Streamer.Id]] =
     coll.primitiveOne[Streamer.Id](
       $doc(approvalRequestedSelector),
-      $sort asc "updatedAt",
-      "_id",
+      $sort asc F.updatedAt,
+      F.id,
     )
 
   private val approvalRequestedSelector =
     $doc(
-      "approval.requested" -> true,
-      "approval.ignored"   -> false,
+      F.approvalRequested -> true,
+      F.approvalIgnored   -> false,
     )
 
   private def withUsers(streamers: Seq[Streamer]): Fu[Seq[Streamer.WithUser]] =

@@ -18,6 +18,7 @@ final class StreamerApi(
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import BsonHandlers._
+  private val F = Streamer.BSONFields
 
   def withColl[A](f: Coll => A): A = f(coll)
 
@@ -51,7 +52,7 @@ final class StreamerApi(
   def allListedIds: Fu[Set[Streamer.Id]] = cache.listedIds.getUnit
 
   def setLiveNow(ids: List[Streamer.Id]): Funit =
-    coll.update.one($doc("_id" $in ids), $set("liveAt" -> DateTime.now), multi = true) >>
+    coll.update.one($doc(F.id $in ids), $set(F.liveAt -> DateTime.now), multi = true) >>
       cache.neverStreamedIds.getUnit.map { neverStreamed =>
         if (ids.exists(neverStreamed.contains)) cache.neverStreamedIds.invalidateUnit()
       }
@@ -62,7 +63,27 @@ final class StreamerApi(
       asMod: Boolean,
   ): Fu[Streamer.ModChange] = {
     val streamer = data(prev, asMod)
-    coll.update.one($id(streamer.id), streamer) >>-
+    val unsets = List(
+      streamer.picturePath.isEmpty option F.picturePath,
+      streamer.headline.isEmpty option F.headline,
+      streamer.description.isEmpty option F.description,
+      streamer.twitch.isEmpty option F.twitch,
+      streamer.youTube.isEmpty option F.youTube,
+    ).flatten
+    coll.update.one(
+      $id(streamer.id),
+      $set(
+        F.name        -> streamer.name,
+        F.picturePath -> streamer.picturePath,
+        F.headline    -> streamer.headline,
+        F.description -> streamer.description,
+        F.twitch      -> streamer.twitch,
+        F.youTube     -> streamer.youTube,
+        F.listed      -> streamer.listed,
+        F.approval    -> asMod.option(streamer.approval),
+        F.updatedAt   -> streamer.updatedAt,
+      ) ++ unsets.nonEmpty.??($unset(unsets)),
+    ) >>-
       cache.listedIds.invalidateUnit() inject {
         val modChange = Streamer.ModChange(
           list =
@@ -95,8 +116,8 @@ final class StreamerApi(
       .one(
         $id(userId),
         $set(
-          "approval.requested" -> false,
-          "approval.granted"   -> false,
+          F.approvalRequested -> false,
+          F.approvalGranted   -> false,
         ),
       )
       .void >>- cache.listedIds.invalidateUnit()
@@ -137,16 +158,17 @@ final class StreamerApi(
         $doc(
           "$or" -> List(
             streamer.twitch.map(_.userId).map { t =>
-              $doc("twitch.userId" -> t)
+              // Twitch usernames are case-insensitive, stored ids keep the typed case
+              $doc(F.twitchUserId.$regex(s"^${escapeRegex(t)}$$", "i"))
             },
             streamer.youTube.map(_.channelId).map { t =>
-              $doc("youTube.channelId" -> t)
+              $doc(F.youTubeChannelId -> t)
             },
           ).flatten,
-          "_id" $ne streamer.userId,
+          F.id $ne streamer.userId,
         ),
       )
-      .sort($sort desc "createdAt")
+      .sort($sort desc F.createdAt)
       .cursor[Streamer](readPreference = ReadPreference.secondaryPreferred)
       .list(10)
 
@@ -154,15 +176,15 @@ final class StreamerApi(
 
     private def selectListedApproved =
       $doc(
-        "listed"           -> true,
-        "approval.granted" -> true,
+        F.listed          -> true,
+        F.approvalGranted -> true,
       )
 
     val listedIds = cacheApi.unit[Set[Streamer.Id]] {
       _.refreshAfterWrite(1 hour)
         .buildAsyncFuture { _ =>
           coll.secondaryPreferred.distinctEasy[Streamer.Id, Set](
-            "_id",
+            F.id,
             selectListedApproved,
           )
         }
@@ -172,8 +194,8 @@ final class StreamerApi(
       _.refreshAfterWrite(1 hour)
         .buildAsyncFuture { _ =>
           coll.secondaryPreferred.distinctEasy[Streamer.Id, Set](
-            "_id",
-            selectListedApproved ++ $doc("liveAt" $exists false),
+            F.id,
+            selectListedApproved ++ $doc(F.liveAt $exists false),
           )
         }
     }

@@ -59,6 +59,26 @@ object Streamer {
       updatedAt = DateTime.now,
     )
 
+  object BSONFields {
+    val id                = "_id"
+    val listed            = "listed"
+    val approval          = "approval"
+    val approvalRequested = s"$approval.requested"
+    val approvalGranted   = s"$approval.granted"
+    val approvalIgnored   = s"$approval.ignored"
+    val picturePath       = "picturePath"
+    val name              = "name"
+    val headline          = "headline"
+    val description       = "description"
+    val twitch            = "twitch"
+    val twitchUserId      = s"$twitch.userId"
+    val youTube           = "youTube"
+    val youTubeChannelId  = s"$youTube.channelId"
+    val liveAt            = "liveAt"
+    val createdAt         = "createdAt"
+    val updatedAt         = "updatedAt"
+  }
+
   case class Id(value: User.ID)     extends AnyVal with StringValue
   case class Listed(value: Boolean) extends AnyVal
   case class Approval(
