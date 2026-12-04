@@ -1,4 +1,5 @@
 import notify from 'common/notification';
+import { i18n } from 'i18n';
 import type { Ctrl, NotifyData, NotifyOpts } from './interfaces';
 import { asText } from './view';
 
@@ -49,7 +50,7 @@ export default function ctrl(opts: NotifyOpts, redraw: Redraw): Ctrl {
     return window.lishogi.xhr
       .json('GET', '/notify', { url: { page: page || 1 } })
       .then((d: any) => update(d, false))
-      .catch(() => window.lishogi.announce({ msg: 'Failed to load notifications' }));
+      .catch(() => window.lishogi.announce({ msg: i18n('failedToLoadNotifications') }));
   }
 
   function nextPage() {
@@ -100,7 +101,7 @@ export default function ctrl(opts: NotifyOpts, redraw: Redraw): Ctrl {
   function clear() {
     window.lishogi.xhr.text('POST', '/notify/clear').then(
       _ => update(emptyNotifyData, false),
-      _ => window.lishogi.announce({ msg: 'Failed to clear notifications' }),
+      _ => window.lishogi.announce({ msg: i18n('failedToClearNotifications') }),
     );
   }
 

@@ -17,17 +17,17 @@ export const renderers: Renderers = {
     html: n =>
       generic(n, `/forum/redirect/post/${n.content.postId}`, icons.talkAlt, [
         h('span', [h('strong', userFullName(n.content.mentionedBy)), drawTime(n)]),
-        h('span', ` mentioned you in « ${n.content.topic} ».`),
+        h('span', i18nFormat('mentionedYouInX', n.content.topic)),
       ]),
-    text: n => `${userFullName(n.content.mentionedBy)} mentioned you in « ${n.content.topic} ».`,
+    text: n => i18nFormat('xMentionedYouInY', userFullName(n.content.mentionedBy), n.content.topic),
   },
   invitedStudy: {
     html: n =>
       generic(n, `/study/${n.content.studyId}`, icons.study, [
         h('span', [h('strong', userFullName(n.content.invitedBy)), drawTime(n)]),
-        h('span', ` invited you to « ${n.content.studyName} ».`),
+        h('span', i18nFormat('invitedYouToX', n.content.studyName)),
       ]),
-    text: n => `${userFullName(n.content.invitedBy)} invited you to « ${n.content.studyName} ».`,
+    text: n => i18nFormat('xInvitedYouToY', userFullName(n.content.invitedBy), n.content.studyName),
   },
   privateMessage: {
     html: n =>
@@ -35,15 +35,15 @@ export const renderers: Renderers = {
         h('span', [h('strong', userFullName(n.content.user)), drawTime(n)]),
         h('span', n.content.text),
       ]),
-    text: n => `${userFullName(n.content.sender)}: ${n.content.text}`,
+    text: n => `${userFullName(n.content.user)}: ${n.content.text}`,
   },
   teamJoined: {
     html: n =>
       generic(n, `/team/${n.content.id}`, icons.banner, [
         h('span', [h('strong', n.content.name), drawTime(n)]),
-        h('span', 'You are now part of the team.'),
+        h('span', i18n('youAreNowPartOfTeam')),
       ]),
-    text: n => `You have joined  « ${n.content.name}  ».`,
+    text: n => i18nFormat('youHaveJoinedTeamX', n.content.name),
   },
   titledTourney: {
     html: n =>
@@ -60,23 +60,16 @@ export const renderers: Renderers = {
         h('span', [i18n('starting'), ' ', new Date(n.content.date).toLocaleString()]),
       ]);
     },
-    text: _ => 'Tournament you signed up for is coming up',
+    text: _ => i18n('tournamentComingUp'),
   },
   arrangementReminder: {
     html: n => {
       return generic(n, `/tournament/${arrangementPath(n)}`, icons.clock, [
         h('span', [h('strong', [i18n('tourArrangements:yourUpcomingGames')]), drawTime(n)]),
-        h('span', [
-          i18nFormat(
-            'tourArrangements:upcomingGameWithX',
-            (n.content.users as { name: string }[]).find(
-              (u: any) => u.name.toLowerCase() !== document.body.dataset.user,
-            )?.name,
-          ),
-        ]),
+        h('span', [i18nFormat('tourArrangements:upcomingGameWithX', arrangementOpponent(n))]),
       ]);
     },
-    text: _ => 'Arranged match is coming up',
+    text: n => i18nFormat('tourArrangements:upcomingGameWithX', arrangementOpponent(n)),
   },
   arrangementConfirmation: {
     html: n => {
@@ -85,12 +78,12 @@ export const renderers: Renderers = {
         h('span', i18nFormat('tourArrangements:xAcceptedTime', userFullName(n.content.user))),
       ]);
     },
-    text: _ => 'Opponent confirmed the time you suggested',
+    text: n => i18nFormat('tourArrangements:xAcceptedTime', userFullName(n.content.user)),
   },
   reportedBanned: {
     html: n =>
       generic(n, undefined, icons.infoCircle, [
-        h('span', [h('strong', i18n('reportedSomeoneBanned'))]),
+        h('span', [h('strong', i18n('reportedSomeoneBanned')), drawTime(n)]),
         h('span', i18n('thankYou')),
       ]),
     text: _ => i18n('reportedSomeoneBanned'),
@@ -172,10 +165,10 @@ export const renderers: Renderers = {
   pausedGame: {
     html: n =>
       generic(n, `/${n.content.id}`, icons.play, [
-        h('span', [h('strong', 'Do not forget!'), drawTime(n)]),
-        h('span', `Adjourned game with ${userFullName(n.content.opponent)}`),
+        h('span', [h('strong', i18n('doNotForget')), drawTime(n)]),
+        h('span', i18nFormat('adjournedGameWithX', userFullName(n.content.opponent))),
       ]),
-    text: n => `Adjourned game with ${userFullName(n.content.opponent)}`,
+    text: n => i18nFormat('adjournedGameWithX', userFullName(n.content.opponent)),
   },
   planStart: {
     html: n =>
@@ -196,10 +189,10 @@ export const renderers: Renderers = {
   ratingRefund: {
     html: n =>
       generic(n, '/player/myself', icons.infoCircle, [
-        h('span', [h('strong', 'You lost to a cheater'), drawTime(n)]),
-        h('span', `Refund: ${n.content.points} ${n.content.perf} rating points.`),
+        h('span', [h('strong', i18n('lostAgainstCheater')), drawTime(n)]),
+        h('span', i18nFormat('refundXPointsPerfY', n.content.points, n.content.perf)),
       ]),
-    text: n => `Refund: ${n.content.points} ${n.content.perf} rating points.`,
+    text: n => i18nFormat('refundXPointsPerfY', n.content.points, n.content.perf),
   },
   corresAlarm: {
     html: n =>
@@ -212,7 +205,7 @@ export const renderers: Renderers = {
   articlePublished: {
     html: n =>
       generic(n, `/article/${n.content.id}`, icons.article, [
-        h('span', [h('strong', i18n('article:article'))]),
+        h('span', [h('strong', i18n('article:article')), drawTime(n)]),
         h('span', i18n('article:articlePublished')),
       ]),
     text: _ => i18n('article:articlePublished'),
@@ -256,6 +249,12 @@ function drawTime(n: Notification) {
 function userFullName(u?: LightUser) {
   if (!u) return i18n('anonymousUser');
   return u.title ? `${u.title} ${u.name}` : u.name;
+}
+
+function arrangementOpponent(n: Notification): string | undefined {
+  return (n.content.users as ({ name: string } | null)[]).find(
+    u => u && u.name.toLowerCase() !== document.body.dataset.user,
+  )?.name;
 }
 
 function arrangementPath(n: Notification): string {

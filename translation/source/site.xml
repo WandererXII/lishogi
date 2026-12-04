@@ -1097,4 +1097,20 @@
 	<string name="documentation" comment="Shown in top menu as a link">Documentation</string>
 	<string name="lishogiUsername">Lishogi username</string>
 	<string name="nothingHere">Nothing here, yet.</string>
+	<string name="mentionedYouInX" comment="Notification - shown after the username of who mentioned you, %s is a forum topic">mentioned you in « %s ».</string>
+	<string name="xMentionedYouInY" comment="Notification - %1$s is a username, %2$s is a forum topic">%1$s mentioned you in « %2$s ».</string>
+	<string name="invitedYouToX" comment="Notification - shown after the username of who invited you, %s is a study name">invited you to « %s ».</string>
+	<string name="xInvitedYouToY" comment="Notification - %1$s is a username, %2$s is a study name">%1$s invited you to « %2$s ».</string>
+	<string name="youAreNowPartOfTeam" comment="Notification">You are now part of the team.</string>
+	<string name="youHaveJoinedTeamX" comment="Notification - %s is a team name">You have joined « %s ».</string>
+	<string name="tournamentComingUp" comment="Notification">Tournament you signed up for is coming up</string>
+	<string name="doNotForget" comment="Notification about an adjourned (paused) game">Do not forget!</string>
+	<string name="adjournedGameWithX" comment="Notification - %s is the opponent's name">Adjourned game with %s</string>
+	<string name="lostAgainstCheater" comment="Notification about a rating refund">You lost to a cheater</string>
+	<string name="refundXPointsPerfY" comment="Notification - %1$s is a number of points, %2$s is a rating category (e.g. Blitz)">Refund: %1$s %2$s rating points.</string>
+	<string name="noNotifications">No notifications.</string>
+	<string name="browserNoNotificationPopups">Browser does not support notification popups</string>
+	<string name="notificationPopupsDisabled">Notification popups disabled by browser setting</string>
+	<string name="failedToLoadNotifications">Failed to load notifications</string>
+	<string name="failedToClearNotifications">Failed to clear notifications</string>
 </resources>

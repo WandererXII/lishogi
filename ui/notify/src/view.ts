@@ -52,7 +52,7 @@ function renderContent(ctrl: Ctrl, d: NotifyData): VNode[] {
     );
 
   if (!('Notification' in window))
-    nodes.push(h('div.browser-notification', 'Browser does not support notification popups'));
+    nodes.push(h('div.browser-notification', i18n('browserNoNotificationPopups')));
   else if (Notification.permission == 'denied') nodes.push(notificationDenied());
 
   return nodes;
@@ -71,7 +71,7 @@ function notificationDenied(): VNode {
         target: '_blank',
       },
     },
-    'Notification popups disabled by browser setting',
+    i18n('notificationPopupsDisabled'),
   );
 }
 
@@ -107,5 +107,5 @@ function recentNotifications(d: NotifyData, scrolling: boolean): VNode {
 }
 
 function empty() {
-  return h('div.empty.text', { attrs: { 'data-icon': icons.infoCircle } }, 'No notifications.');
+  return h('div.empty.text', { attrs: { 'data-icon': icons.infoCircle } }, i18n('noNotifications'));
 }
