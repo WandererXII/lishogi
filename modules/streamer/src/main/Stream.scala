@@ -77,7 +77,7 @@ object Stream {
       implicit val youtubeResultReads: Reads[Result]           = Json.reads[Result]
     }
 
-    case class StreamsFetched(list: List[YouTube.Stream], at: DateTime)
+    case class StreamsFetched(list: List[YouTube.Stream], at: DateTime, ok: Boolean = true)
   }
 
   def toJson(stream: Stream) = Json.obj(

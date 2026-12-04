@@ -14,6 +14,10 @@ final private class TwitchApi(ws: WSClient, config: TwitchConfig)(implicit ec: E
 
   private var tmpToken = Secret("init")
 
+  // so the first fetch doesn't fail on the placeholder token
+  private lazy val initToken: Funit =
+    renewToken.recover { case e: Exception => logger.warn(e.getMessage) }
+
   def fetchStreams(
       streamers: List[Streamer],
       page: Int,
@@ -27,7 +31,8 @@ final private class TwitchApi(ws: WSClient, config: TwitchConfig)(implicit ec: E
       ) ::: List(
         pagination.flatMap(_.cursor).map { "after" -> _ },
       ).flatten
-      ws.url("https://api.twitch.tv/helix/streams")
+      initToken >> ws
+        .url("https://api.twitch.tv/helix/streams")
         .withQueryStringParameters(query: _*)
         .withHttpHeaders(
           "Client-ID"     -> config.clientId,
@@ -42,12 +47,8 @@ final private class TwitchApi(ws: WSClient, config: TwitchConfig)(implicit ec: E
             }
           case res if res.status == 401 && res.body.contains("Invalid OAuth token") =>
             logger.warn("Renewing twitch API token")
-            renewToken >> fuccess(Twitch.Result(None, None))
+            renewToken >> fufail[Twitch.Result]("twitch API token renewed, streams not fetched")
           case res => fufail(s"twitch ${lila.log.http(res.status, res.body)}")
-        }
-        .recover { case e: Exception =>
-          logger.warn(e.getMessage)
-          Twitch.Result(None, None)
         }
         .monSuccess(_.tv.streamer.twitch)
         .flatMap { result =>
