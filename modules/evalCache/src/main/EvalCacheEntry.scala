@@ -65,7 +65,11 @@ object EvalCacheEntry {
         pvs.toList.forall(_.score.mateFound) || (knodes.value >= MIN_KNODES || depth >= MIN_DEPTH)
       }
 
-    def truncatePvs = copy(pvs = pvs.map(_.truncate))
+    // at most MAX_MULTI_PV pvs, each starting with a different move, each cut to MAX_PV_SIZE moves
+    def truncatePvs = {
+      val kept = pvs.toList.distinctBy(_.moves.value.head).take(MAX_MULTI_PV)
+      copy(pvs = NonEmptyList(pvs.head, kept.drop(1)).map(_.truncate))
+    }
 
     def takePvs(multiPv: Int) =
       copy(
