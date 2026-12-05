@@ -35,7 +35,7 @@ final private class EvalCacheUpgrade(scheduler: akka.actor.Scheduler)(implicit
       unregisterEval(wm.setupId, sri)
     }
     val setupId = makeSetupId(variant, sfen, multiPv)
-    members += (sri.value -> WatchingMember(push, setupId, path))
+    members += (sri.value -> WatchingMember(push, setupId, sfen, path))
     evals += (setupId     -> evals.get(setupId).fold(EvalState(Set(sri.value), 0))(_ addSri sri))
     expirableSris put sri.value
   }
@@ -50,9 +50,9 @@ final private class EvalCacheUpgrade(scheduler: akka.actor.Scheduler)(implicit
       evals += (setupId -> eval.copy(depth = input.eval.depth))
       val wms = eval.sris.withFilter(sri.value !=) flatMap members.get
       if (wms.nonEmpty) {
-        val json = JsonHandlers.writeEval(input.eval, input.sfen)
+        // same position, but the watcher's sfen may have another move number
         wms foreach { wm =>
-          wm.push(json + ("path" -> JsString(wm.path)))
+          wm.push(JsonHandlers.writeEval(input.eval, wm.sfen) + ("path" -> JsString(wm.path)))
         }
         upgradeMon.count.increment(wms.size)
       }
@@ -94,5 +94,5 @@ private object EvalCacheUpgrade {
   private def makeSetupId(variant: Variant, sfen: Sfen, multiPv: Int): SetupId =
     s"${variant.id}${EvalCacheEntry.SmallSfen.make(sfen).value}^$multiPv"
 
-  private case class WatchingMember(push: Push, setupId: SetupId, path: String)
+  private case class WatchingMember(push: Push, setupId: SetupId, sfen: Sfen, path: String)
 }
