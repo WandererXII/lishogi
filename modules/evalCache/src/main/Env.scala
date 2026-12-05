@@ -16,6 +16,7 @@ final class Env(
     scheduler: akka.actor.Scheduler,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
+    system: akka.actor.ActorSystem,
 ) {
 
   private lazy val coll = db(CollName("eval_cache"))

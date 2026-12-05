@@ -18,7 +18,7 @@ final class EvalCacheApi(
     truster: EvalCacheTruster,
     upgrade: EvalCacheUpgrade,
     cacheApi: lila.memo.CacheApi,
-)(implicit ec: scala.concurrent.ExecutionContext) {
+)(implicit ec: scala.concurrent.ExecutionContext, system: akka.actor.ActorSystem) {
 
   import BSONHandlers._
   import EvalCacheEntry._
@@ -70,27 +70,42 @@ final class EvalCacheApi(
         logger.info(s"Invalid from ${trustedUser.user.username} $error ${input.sfen}")
         funit
       case None =>
-        getEntry(input.id) flatMap {
-          case None =>
-            val entry = EvalCacheEntry(
-              _id = input.id,
-              nbMoves = destSize(input.id.variant, input.sfen),
-              evals = List(input.eval),
-              usedAt = DateTime.now,
-            )
-            coll.insert.one(entry).void.recover(lila.db.ignoreDuplicateKey) >>-
-              cache.put(input.id, fuccess(entry.some)) >>-
-              upgrade.onEval(input, sri)
-          case Some(oldEntry) =>
-            val entry = oldEntry add input.eval
-            !(entry similarTo oldEntry) ?? {
-              coll.update.one($id(entry.id), entry, upsert = true).void >>-
-                cache.put(input.id, fuccess(entry.some)) >>-
-                upgrade.onEval(input, sri)
-            }
-
+        // one put at a time per position, so concurrent puts don't overwrite each other
+        putSequencer(s"${input.id.variant.id}:${input.id.smallSfen.value}") {
+          getEntry(input.id) flatMap {
+            case None =>
+              val entry = EvalCacheEntry(
+                _id = input.id,
+                nbMoves = destSize(input.id.variant, input.sfen),
+                evals = List(input.eval),
+                usedAt = DateTime.now,
+              )
+              coll.insert
+                .one(entry)
+                .void
+                .>>- {
+                  cache.put(input.id, fuccess(entry.some))
+                  upgrade.onEval(input, sri)
+                }
+                .recover(lila.db.ignoreDuplicateKey)
+            case Some(oldEntry) =>
+              val entry = oldEntry add input.eval
+              !(entry similarTo oldEntry) ?? {
+                coll.update.one($id(entry.id), entry, upsert = true).void >>- {
+                  cache.put(input.id, fuccess(entry.some))
+                  upgrade.onEval(input, sri)
+                }
+              }
+          }
         }
     }
+
+  private val putSequencer = new lila.hub.DuctSequencers(
+    maxSize = 64,
+    expiration = 1 minute,
+    timeout = 5 seconds,
+    name = "evalCache.put",
+  )
 
   private def destSize(variant: shogi.variant.Variant, sfen: Sfen): Int =
     ~(sfen.toPosition(variant) map { position =>
