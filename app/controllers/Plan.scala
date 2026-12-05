@@ -99,16 +99,26 @@ final class Plan(env: Env)(implicit system: akka.actor.ActorSystem) extends Lila
             }
           },
           ipn =>
-            env.plan.api.onPaypalCharge(
-              userId = ipn.userId,
-              email = ipn.email map PayPal.Email.apply,
-              subId = ipn.subId map PayPal.SubId.apply,
-              cents = lila.plan.Cents(ipn.grossCents),
-              name = ipn.name,
-              txnId = ipn.txnId,
-              ip = lila.common.HTTPRequest.lastRemoteAddress(req).value,
-              key = get("key", req) | "N/A",
-            ) inject Ok,
+            if (ipn.isCancel)
+              env.plan.api.onPaypalSubscriptionCancel(
+                userId = ipn.userId,
+                subId = ipn.subId map PayPal.SubId.apply,
+                ip = lila.common.HTTPRequest.lastRemoteAddress(req).value,
+                key = get("key", req) | "N/A",
+              ) inject Ok
+            else
+              env.plan.api.onPaypalCharge(
+                userId = ipn.userId,
+                email = ipn.email map PayPal.Email.apply,
+                subId = ipn.subId map PayPal.SubId.apply,
+                cents = lila.plan.Cents(ipn.grossCents),
+                currency = ipn.currency,
+                paymentStatus = ipn.paymentStatus,
+                name = ipn.name,
+                txnId = ipn.txnId,
+                ip = lila.common.HTTPRequest.lastRemoteAddress(req).value,
+                key = get("key", req) | "N/A",
+              ) inject Ok,
         )
     }
 }

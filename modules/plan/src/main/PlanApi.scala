@@ -33,6 +33,8 @@ final class PlanApi(
       email: Option[Patron.PayPal.Email],
       subId: Option[Patron.PayPal.SubId],
       cents: Cents,
+      currency: Option[String],
+      paymentStatus: Option[String],
       name: Option[String],
       txnId: Option[String],
       ip: String,
@@ -40,6 +42,16 @@ final class PlanApi(
   ): Funit =
     if (key != payPalIpnKey.value) {
       logger.error(s"Invalid PayPal IPN key $key from $ip $userId $cents")
+      funit
+    } else if (!currency.contains("USD")) {
+      logger.warn(
+        s"Ignoring non-USD paypal charge from $ip $userId gross ${BigDecimal(cents.value) / 100} $currency $txnId",
+      )
+      funit
+    } else if (paymentStatus.exists(_ != "Completed")) {
+      logger.info(
+        s"Ignoring paypal charge with status $paymentStatus from $ip $userId $cents $txnId",
+      )
       funit
     } else if (cents.value < 100) {
       logger.info(s"Ignoring small paypal charge from $ip $userId $cents $txnId")
@@ -58,7 +70,12 @@ final class PlanApi(
           .some,
         cents = cents,
       )
-      addCharge(charge) >>
+      // PayPal resends the same transaction (retries after an error): store it only once,
+      // but still apply the plan update, which may be what failed the first time
+      txnId.??(id => chargeColl.exists($doc("payPal.txnId" -> id))).flatMap { recorded =>
+        if (recorded) fuccess(logger.info(s"Paypal charge $txnId of $userId already recorded"))
+        else addCharge(charge)
+      } >>
         (userId ?? userRepo.named) flatMap { userOption =>
           userOption ?? { user =>
             val payPal = Patron.PayPal(email, subId, DateTime.now)
@@ -79,8 +96,11 @@ final class PlanApi(
                     free = none,
                   )
                   .expireInOneMonth
+                // a returning patron (plan inactive) is announced like a new one; renewals
+                // and PayPal retries find the plan already active and are not
                 patronColl.update.one($id(patron.id), p2) >>
-                  setDbUserPlanOnDonation(user, user.plan.enable)
+                  setDbUserPlanOnDonation(user, user.plan.enable) >>
+                  (!user.plan.active ?? notifier.onStart(user))
             } >> {
               charge.lifetimeWorthy ?? setLifetime(user)
             } >>- logger.info(s"Charged ${user.username} with paypal: $cents")
@@ -129,6 +149,35 @@ final class PlanApi(
           case _ => fuccess(Synced(patron.some))
         }
     }
+
+  // subscr_cancel: the subscription won't renew. Forget its id so a new monthly subscription
+  // can be started; the paid period still ends through Expiration.
+  def onPaypalSubscriptionCancel(
+      userId: Option[User.ID],
+      subId: Option[Patron.PayPal.SubId],
+      ip: String,
+      key: String,
+  ): Funit =
+    if (key != payPalIpnKey.value) {
+      logger.error(s"Invalid PayPal IPN key $key from $ip $userId subscr_cancel")
+      funit
+    } else
+      (userId, subId) match {
+        case (Some(uid), Some(sid)) =>
+          patronColl.update
+            .one($id(uid) ++ $doc("payPal.subId" -> sid.value), $unset("payPal.subId"))
+            .map { res =>
+              if (res.n > 0) logger.info(s"Paypal subscription ${sid.value} of $uid cancelled")
+              else
+                logger.info(
+                  s"Ignoring paypal subscr_cancel ${sid.value} of $uid: no matching subscription",
+                )
+            }
+        case _ =>
+          fuccess(
+            logger.info(s"Ignoring paypal subscr_cancel without user or subscription from $ip"),
+          )
+      }
 
   def isLifetime(user: User): Fu[Boolean] =
     userPatron(user) map {
