@@ -101,13 +101,13 @@ final class PuzzleReplayApi(
                         },
                       ),
                     ),
-                    $doc("$limit"   -> maxPuzzles),
                     $doc("$project" -> $doc("_id" -> true)),
                   ),
                 ),
               ),
             ),
             Unwind("puzzle"),
+            Limit(maxPuzzles),
             Group(BSONNull)("ids" -> PushField("puzzle._id")),
           )
         }

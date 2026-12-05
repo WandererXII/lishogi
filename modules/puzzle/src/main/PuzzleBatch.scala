@@ -54,11 +54,9 @@ final class PuzzleBatch(colls: PuzzleColls, anonApi: PuzzleAnon, pathApi: Puzzle
                         ),
                       ),
                     ),
-                    PipelineOperator(
-                      $doc(
-                        "$replaceWith" -> $doc("$arrayElemAt" -> $arr("$puzzle", 0)),
-                      ),
-                    ),
+                    // drops ids whose puzzle is missing
+                    Unwind("puzzle"),
+                    ReplaceRootField("puzzle"),
                   )
                 }.map {
                   _.view.flatMap(PuzzleBSONHandler.readOpt).toVector
