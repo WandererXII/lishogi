@@ -283,22 +283,28 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     session.complete(data.puzzle.id, win);
     return xhr.complete(data.puzzle.id, data.theme.key, win, data.replay).then(res => {
       if (!res) return;
-      if (res?.next.user && data.user) {
-        data.user.rating = res.next.user.rating;
-        data.user.provisional = res.next.user.provisional;
+      const next = res.next && 'game' in res.next ? res.next : undefined;
+      if (data.user && res.round) {
+        if (next?.user) {
+          data.user.rating = next.user.rating;
+          data.user.provisional = next.user.provisional;
+        } else data.user.rating += res.round.ratingDiff;
         vm.round = res.round;
-        if (res.round?.ratingDiff) session.setRatingDiff(data.puzzle.id, res.round.ratingDiff);
+        if (res.round.ratingDiff) session.setRatingDiff(data.puzzle.id, res.round.ratingDiff);
       }
       if (win) speech.success();
-      if (res.replayComplete) vm.next.reject('replay complete');
-      else vm.next.resolve(res.next);
+      if (next) vm.next.resolve(next);
+      else {
+        vm.next.reject(res.replayComplete ? 'replay complete' : 'no puzzle');
+        vm.next.promise.catch(() => {}); // handled in nextPuzzle
+      }
       redraw();
     });
   }
 
   function nextPuzzle(): void {
     ceval.stop();
-    vm.next.promise.then(initiate).then(redraw).catch(redirectToDashboard);
+    vm.next.promise.then(initiate).then(redraw).catch(redirectAway);
 
     if (!data.replay) {
       const path = `/training/${data.theme.key}`;
@@ -306,8 +312,9 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     }
   }
 
-  function redirectToDashboard() {
+  function redirectAway() {
     if (data.replay) window.lishogi.redirect(`/training/dashboard/${data.replay.days}`);
+    else window.lishogi.redirect('/training/themes');
   }
 
   function instanciateKeyboard(): void {

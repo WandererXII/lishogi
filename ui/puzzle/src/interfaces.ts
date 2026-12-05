@@ -212,7 +212,7 @@ export interface Puzzle {
 
 export interface PuzzleResult {
   round?: PuzzleRound;
-  next: PuzzleData;
+  next?: PuzzleData | { noPuzzle: true }; // absent on replayComplete or unknown puzzle
   replayComplete?: boolean;
 }
 

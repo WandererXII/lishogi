@@ -148,7 +148,13 @@ final class Puzzle(
                             _    <- env.puzzle.replay.onComplete(round, replayDays, theme.key)
                             next <- env.puzzle.replay(me, replayDays.some, theme.key)
                             json <- next match {
-                              case None => fuccess(Json.obj("replayComplete" -> true))
+                              case None =>
+                                fuccess(
+                                  Json.obj(
+                                    "round" -> env.puzzle.jsonView.roundJson(me, round, perf),
+                                    "replayComplete" -> true,
+                                  ),
+                                )
                               case Some((puzzle, replay)) =>
                                 renderJson(puzzle.some, theme, replay.some) map { nextJson =>
                                   Json.obj(
