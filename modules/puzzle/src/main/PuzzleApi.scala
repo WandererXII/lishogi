@@ -180,12 +180,13 @@ final class PuzzleApi(
         name = "puzzle.vote",
       )
 
-    def update(id: Puzzle.Id, user: User, vote: Boolean): Funit =
+    // false if the user has no stored round for this puzzle (e.g. casual), so nothing to vote on
+    def update(id: Puzzle.Id, user: User, vote: Boolean): Fu[Boolean] =
       sequencer(id.value) {
         round
           .find(user, id)
           .flatMap {
-            _ ?? { prevRound =>
+            _.fold(fuFalse) { prevRound =>
               trustApi.vote(user, prevRound, vote) flatMap {
                 _ ?? { weight =>
                   val voteValue = (if (vote) 1 else -1) * weight
@@ -195,7 +196,7 @@ final class PuzzleApi(
                       _.updateField($id(prevRound.id), PuzzleRound.BSONFields.vote, voteValue)
                     } void
                 }
-              }
+              } inject true
             }
           }
       }
@@ -238,9 +239,34 @@ final class PuzzleApi(
         }
       }
 
-    def vote(user: User, id: Puzzle.Id, theme: PuzzleTheme.Key, vote: Option[Boolean]): Funit =
+    // sequenced so that quick votes on several themes don't overwrite each other's `t`
+    private val sequencer =
+      new lila.hub.DuctSequencers(
+        maxSize = 16,
+        expiration = 5 minutes,
+        timeout = 3 seconds,
+        name = "puzzle.themeVote",
+      )
+
+    // false if the user has no stored round for this puzzle (e.g. casual), so nothing to vote on
+    def vote(
+        user: User,
+        id: Puzzle.Id,
+        theme: PuzzleTheme.Key,
+        vote: Option[Boolean],
+    ): Fu[Boolean] =
+      sequencer(PuzzleRound.Id(user.id, id).toString) {
+        voteNow(user, id, theme, vote)
+      }
+
+    private def voteNow(
+        user: User,
+        id: Puzzle.Id,
+        theme: PuzzleTheme.Key,
+        vote: Option[Boolean],
+    ): Fu[Boolean] =
       round.find(user, id) flatMap {
-        _ ?? { round =>
+        _.fold(fuFalse) { round =>
           round.themeVote(theme, vote) ?? { newThemes =>
             import PuzzleRound.{ BSONFields => F }
             val update =
@@ -272,7 +298,7 @@ final class PuzzleApi(
                   ) void
               }
             }
-          }
+          } inject true
         }
       }
   }

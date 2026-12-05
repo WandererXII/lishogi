@@ -510,7 +510,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   };
 
   const voteTheme = (theme: ThemeKey, v: boolean) => {
-    if (vm.round) {
+    if (vm.round && !data.casual) {
       vm.round.themes = vm.round.themes || ({} as RoundThemes);
       if (v === vm.round.themes[theme]) {
         delete vm.round.themes[theme];

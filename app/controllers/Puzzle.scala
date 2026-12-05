@@ -32,13 +32,29 @@ final class Puzzle(
       ctx: Context,
   ): Fu[JsObject] =
     puzzleOpt.fold(fuccess(Json.obj("noPuzzle" -> true))) { puzzle =>
+      val user = newUser orElse ctx.me
       env.puzzle.jsonView(
         puzzle = puzzle,
         theme = theme,
         replay = replay,
-        user = newUser orElse ctx.me,
-      )
+        user = user,
+      ) map {
+        _.add("casual" -> user.exists(env.puzzle.api.casual(_, puzzle.id)))
+      }
     }
+
+  // a directly linked puzzle the user has never played is casual: unrated, round not stored
+  private def setCasualIfUnplayed(puzzle: Puz)(implicit ctx: Context): Funit =
+    ctx.me ?? { me =>
+      !env.puzzle.api.round.exists(me, puzzle.id) map {
+        _ ?? env.puzzle.api.casual.set(me, puzzle.id)
+      }
+    }
+
+  private def NoBotJson(a: => Fu[play.api.mvc.Result])(implicit
+      ctx: Context,
+  ): Fu[play.api.mvc.Result] =
+    if (ctx.me.exists(_.isBot)) fuccess(notForBotAccounts) else a
 
   private def renderShow(
       puzzle: Puz,
@@ -189,7 +205,10 @@ final class Puzzle(
           .bindFromRequest()
           .fold(
             jsonFormError,
-            vote => env.puzzle.api.vote.update(Puz.Id(id), me, vote) inject jsonOkResult,
+            vote =>
+              env.puzzle.api.vote.update(Puz.Id(id), me, vote) map {
+                if (_) jsonOkResult else notFoundJsonSync("No round to vote on")
+              },
           )
       }
     }
@@ -209,7 +228,10 @@ final class Puzzle(
             .bindFromRequest()
             .fold(
               jsonFormError,
-              vote => env.puzzle.api.theme.vote(me, Puz.Id(id), theme.key, vote) inject jsonOkResult,
+              vote =>
+                env.puzzle.api.theme.vote(me, Puz.Id(id), theme.key, vote) map {
+                  if (_) jsonOkResult else notFoundJsonSync("No round to vote on")
+                },
             )
         }
       }
@@ -247,11 +269,7 @@ final class Puzzle(
           }
         case None if themeOrId.sizeIs == Puz.idSize =>
           OptionFuResult(env.puzzle.api.puzzle find Puz.Id(themeOrId)) { puz =>
-            ctx.me.?? { me =>
-              !env.puzzle.api.round.exists(me, puz.id) map {
-                _ ?? env.puzzle.api.casual.set(me, puz.id)
-              }
-            } >>
+            setCasualIfUnplayed(puz) >>
               renderShow(puz, PuzzleTheme.mix, themeView = false)
           }
         case None => fuccess(Redirect(routes.Puzzle.home))
@@ -263,7 +281,8 @@ final class Puzzle(
     NoBot {
       val theme = PuzzleTheme.findOrAny(themeKey)
       OptionFuResult(env.puzzle.api.puzzle find Puz.Id(id)) { puzzle =>
-        if (puzzle.themes contains theme.key) renderShow(puzzle, theme, themeView = false)
+        if (theme == PuzzleTheme.mix || puzzle.themes.contains(theme.key))
+          setCasualIfUnplayed(puzzle) >> renderShow(puzzle, theme, themeView = false)
         else Redirect(routes.Puzzle.show(puzzle.id.value)).fuccess
       }
     }
@@ -456,16 +475,15 @@ final class Puzzle(
     Open { implicit ctx =>
       negotiate(
         html = notFound,
-        json = PuzzleTheme.find(themeOrId) match {
-          case None if themeOrId.sizeIs == Puz.idSize =>
-            OptionFuResult(env.puzzle.api.puzzle find Puz.Id(themeOrId)) { puz =>
-              ctx.me.?? { me =>
-                !env.puzzle.api.round.exists(me, puz.id) map {
-                  _ ?? env.puzzle.api.casual.set(me, puz.id)
-                }
-              } >> Ok(env.puzzle.jsonView.mobile(Seq(puz), PuzzleTheme.mix, ctx.me)).fuccess
-            }
-          case themeOpt => batch(themeOpt.getOrElse(PuzzleTheme.mix)) dmap { Ok(_) }
+        json = NoBotJson {
+          PuzzleTheme.find(themeOrId) match {
+            case None if themeOrId.sizeIs == Puz.idSize =>
+              OptionFuResult(env.puzzle.api.puzzle find Puz.Id(themeOrId)) { puz =>
+                setCasualIfUnplayed(puz) >>
+                  Ok(env.puzzle.jsonView.mobile(Seq(puz), PuzzleTheme.mix, ctx.me)).fuccess
+              }
+            case themeOpt => batch(themeOpt.getOrElse(PuzzleTheme.mix)) dmap { Ok(_) }
+          }
         },
       )
     }
@@ -477,25 +495,29 @@ final class Puzzle(
       implicit val req = ctx.body
       negotiate(
         html = notFound,
-        json = env.puzzle.forms.mobile.solutions
-          .bindFromRequest()
-          .fold(
-            jsonFormError,
-            solutions =>
-              ctx.me match {
-                case Some(me) =>
-                  env.puzzle.finisher.batch(
-                    me,
-                    solutions.take(maxOfflineBatch),
-                  ) map {
-                    _.map { case (round, rDiff) => env.puzzle.jsonView.roundJsonApi(round, rDiff) }
-                  } dmap { JsonOk(_) }
-                case None =>
-                  env.puzzle.finisher.batchIncPuzzlePlays(
-                    solutions.take(maxOfflineBatch).flatMap(sol => Puz.toId(sol.id)),
-                  ) inject { jsonOkResult }
-              },
-          ),
+        json = NoBotJson {
+          env.puzzle.forms.mobile.solutions
+            .bindFromRequest()
+            .fold(
+              jsonFormError,
+              solutions =>
+                ctx.me match {
+                  case Some(me) =>
+                    env.puzzle.finisher.batch(
+                      me,
+                      solutions.take(maxOfflineBatch),
+                    ) map {
+                      _.map { case (round, rDiff) =>
+                        env.puzzle.jsonView.roundJsonApi(round, rDiff)
+                      }
+                    } dmap { JsonOk(_) }
+                  case None =>
+                    env.puzzle.finisher.batchIncPuzzlePlays(
+                      solutions.take(maxOfflineBatch).flatMap(sol => Puz.toId(sol.id)),
+                    ) inject { jsonOkResult }
+                },
+            )
+        },
       )
     }
 

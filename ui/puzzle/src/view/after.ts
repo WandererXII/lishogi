@@ -53,7 +53,7 @@ export default function (ctrl: Controller): VNode {
       'div.complete',
       ctrl.vm.result == 'win' ? i18n('puzzle:puzzleSuccess') : i18n('puzzle:puzzleComplete'),
     ),
-    data.user ? renderVote(ctrl) : renderContinue(ctrl),
+    data.user && !data.casual ? renderVote(ctrl) : renderContinue(ctrl),
     h('div.puzzle__more', [
       h('div', [
         ctrl.getData().user

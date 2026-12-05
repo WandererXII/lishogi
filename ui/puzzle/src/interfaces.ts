@@ -158,6 +158,7 @@ export interface PuzzleData {
   user: PuzzleUser | undefined;
   replay?: PuzzleReplay;
   player: { color: Color };
+  casual?: boolean;
 }
 
 export interface PuzzleReplay {

@@ -43,7 +43,7 @@ const editor = (ctrl: Controller): VNode => {
       ),
     )
     .sort();
-  const allThemes = location.pathname == '/training/daily' ? null : ctrl.allThemes;
+  const allThemes = location.pathname == '/training/daily' || data.casual ? null : ctrl.allThemes;
   const availableThemes = allThemes ? allThemes.dynamic.filter(t => !votedThemes[t]) : null;
   if (availableThemes) availableThemes.sort((a, b) => (i18nThemes[a] < i18nThemes[b] ? -1 : 1));
   return h('div.puzzle__themes', [
