@@ -36,7 +36,7 @@ final private class EvalCacheSocketHandler(
 
   def untrustedEvalPut(sri: Socket.Sri, userId: User.ID, data: JsObject): Unit =
     truster cachedTrusted userId foreach {
-      _ foreach { tu =>
+      _ filter (_.trust.isEnough) foreach { tu =>
         JsonHandlers.readPutData(tu, data) foreach {
           api.put(tu, _, sri)
         }
