@@ -47,7 +47,7 @@ final class PuzzleApi(
             $set(
               F.voteDown -> 9999,
               F.vote     -> -1f,
-              "deleted"  -> true,
+              F.deleted  -> true,
             ),
           ),
         )

@@ -129,6 +129,7 @@ final class JsonView(
       "themes" -> simplifyThemes(puzzle.themes),
     )
     .add("initialUsi", puzzle.gameId.isDefined option puzzle.line.head.usi)
+    .add("deleted", puzzle.deleted)
 
   private def simplifyThemes(themes: Set[PuzzleTheme.Key]) =
     themes.filterNot(_ == PuzzleTheme.mate.key)

@@ -21,6 +21,7 @@ case class Puzzle(
     author: Option[String] = None,
     description: Option[String] = None,
     submittedBy: Option[String] = None,
+    deleted: Boolean = false, // marked for deletion by a curator, still served
 ) {
 
   // ply after "initial move" when we start solving
@@ -75,11 +76,12 @@ object Puzzle {
     val plays       = "plays"
     val themes      = "themes"
     val day         = "day"
-    val dirty       = "dirty" // themes need to be denormalized
+    val dirty       = "dirty"   // themes need to be denormalized
     val author      = "a"
     val description = "dsc"
     val submittedBy = "sb"
-    val users       = "users" // players of the source game, for `PuzzleApi.puzzle.of`
+    val users       = "users"   // players of the source game, for `PuzzleApi.puzzle.of`
+    val deleted     = "deleted" // set by `PuzzleApi.puzzle.downvoteToDeletion`
   }
 
   implicit val idIso: Iso.StringIso[Id] = lila.common.Iso.string[Id](Id.apply, _.value)

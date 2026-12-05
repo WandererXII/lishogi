@@ -1919,6 +1919,7 @@ declare global {
     | 'puzzle:lookupOfPlayer'
     | 'puzzle:submissions'
     | 'puzzle:searchPuzzles'
+    | 'puzzle:markedForDeletion'
     | 'puzzleTheme:advantage'
     | 'puzzleTheme:advantageDescription'
     | 'puzzleTheme:castling'

@@ -208,6 +208,7 @@ export interface Puzzle {
   plays: number;
   initialPly: number;
   themes: ThemeKey[];
+  deleted?: boolean; // marked for deletion by a curator
 }
 
 export interface PuzzleResult {

@@ -1931,6 +1931,7 @@ object I18nKeys {
     val `submittedByX` = new I18nKey("puzzle:submittedByX")
     val `searchPuzzles` = new I18nKey("puzzle:searchPuzzles")
     val `fromXGamesFound` = new I18nKey("puzzle:fromXGamesFound")
+    val `markedForDeletion` = new I18nKey("puzzle:markedForDeletion")
     val `playedXTimes` = new I18nKey("puzzle:playedXTimes")
     val `xMovesLeft` = new I18nKey("puzzle:xMovesLeft")
 }

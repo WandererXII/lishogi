@@ -50,6 +50,7 @@ function puzzleInfos(ctrl: Controller, puzzle: Puzzle): VNode {
           'p',
           i18nVdomPlural('playedXTimes', puzzle.plays, h('strong', numberFormat(puzzle.plays))),
         ),
+        puzzle.deleted ? h('p.deleted', i18n('puzzle:markedForDeletion')) : null,
       ]),
     ],
   );

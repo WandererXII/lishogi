@@ -41,6 +41,7 @@ object BsonHandlers {
         author = r.strO(F.author),
         description = r.strO(F.description),
         submittedBy = r.strO(F.submittedBy),
+        deleted = r.boolD(F.deleted),
       )
     }
 
@@ -57,6 +58,7 @@ object BsonHandlers {
         F.author      -> p.author,
         F.description -> p.description,
         F.submittedBy -> p.submittedBy,
+        F.deleted     -> p.deleted.option(true),
       )
 
   }

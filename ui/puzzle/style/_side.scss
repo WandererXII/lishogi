@@ -51,6 +51,11 @@
       color: theme.$c-font-dimmer;
     }
 
+    .deleted {
+      color: theme.$c-bad;
+      font-weight: bold;
+    }
+
     .infos {
       @extend %flex-center-nowrap;
 
