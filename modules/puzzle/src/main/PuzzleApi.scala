@@ -83,23 +83,37 @@ final class PuzzleApi(
   }
 
   object report {
+    // a user's repeat report of a puzzle they already have an open report for is dropped
     def create(
         puzzle: Puzzle.Id,
         text: Option[String],
         by: User.ID,
-    ) =
-      colls.report(
-        _.insert.one(
-          PuzzleReport(
-            puzzle,
-            text,
-            by,
-          ),
-        ),
-      )
+    ): Funit =
+      colls.report { coll =>
+        coll.exists($doc("puzzle" -> puzzle.value, "by" -> by, "closed" -> false)) flatMap {
+          case true => funit
+          case false =>
+            coll.insert
+              .one(
+                PuzzleReport(
+                  puzzle,
+                  text,
+                  by,
+                ),
+              )
+              .void
+        }
+      }
 
-    def close(id: String, value: Boolean) =
-      colls.report(_.updateField($id(id), "closed", value))
+    // returns the report if it exists
+    def close(id: String, value: Boolean): Fu[Option[PuzzleReport]] =
+      colls.report { coll =>
+        coll.byId[PuzzleReport](id) flatMap {
+          _ ?? { report =>
+            coll.updateField($id(id), "closed", value) inject report.some
+          }
+        }
+      }
 
     def list(page: Int, closed: Boolean): Fu[Paginator[PuzzleReport]] =
       colls.report { coll =>

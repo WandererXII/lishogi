@@ -247,40 +247,43 @@ final class ShoginetApi(
       source: Option[String],
       submittedBy: String,
   ): Funit = {
-    val puzs = sfens
+    val positions = sfens
       .flatMap(sfen => sfen.toPosition(shogi.variant.Standard))
-      .withFilter(
-        _.playable(strict = true),
-      )
-      .map { position =>
-        Work.Puzzle(
-          _id = Work.makeId,
-          game = Work.Game(
-            id = "synthetic",
-            initialSfen = position.toSfenWithoutMoveNumber.some,
-            studyId = none,
-            variant = position.variant,
-            moves = "",
-          ),
-          engine =
-            if (ShoginetApi.forYaneuraOu(position)) lila.game.EngineConfig.Engine.YaneuraOu.name
-            else lila.game.EngineConfig.Engine.Fairy.name,
-          source = Work.Puzzle.Source(
-            game = none,
-            user = Work.Puzzle.Source
-              .FromUser(
-                submittedBy = submittedBy,
-                author = source,
-              )
-              .some,
-          ),
-          tries = 0,
-          lastTryByKey = none,
-          acquired = none,
-          createdAt = DateTime.now,
-        )
-      }
-    repo.addPuzzles(puzs)
+      .filter(_.playable(strict = true))
+      .distinctBy(_.toSfenWithoutMoveNumber)
+    repo.queuedSyntheticSfens(positions.map(_.toSfenWithoutMoveNumber.value)) flatMap { queued =>
+      val puzs = positions
+        .filterNot(p => queued(p.toSfenWithoutMoveNumber.value))
+        .map { position =>
+          Work.Puzzle(
+            _id = Work.makeId,
+            game = Work.Game(
+              id = "synthetic",
+              initialSfen = position.toSfenWithoutMoveNumber.some,
+              studyId = none,
+              variant = position.variant,
+              moves = "",
+            ),
+            engine =
+              if (ShoginetApi.forYaneuraOu(position)) lila.game.EngineConfig.Engine.YaneuraOu.name
+              else lila.game.EngineConfig.Engine.Fairy.name,
+            source = Work.Puzzle.Source(
+              game = none,
+              user = Work.Puzzle.Source
+                .FromUser(
+                  submittedBy = submittedBy,
+                  author = source,
+                )
+                .some,
+            ),
+            tries = 0,
+            lastTryByKey = none,
+            acquired = none,
+            createdAt = DateTime.now,
+          )
+        }
+      puzs.nonEmpty ?? repo.addPuzzles(puzs)
+    }
   }
 
   def queuedPuzzles(userId: String): Fu[Int] =

@@ -1,5 +1,6 @@
 package controllers
 
+import scala.concurrent.duration._
 import scala.util.chaining._
 
 import play.api.data.Form
@@ -349,21 +350,38 @@ final class Puzzle(
       Ok(html.puzzle.form(env.puzzle.forms.newPuzzles)).fuccess
     }
 
+  // each submitted position costs one credit
+  private val uploadRateLimit =
+    new lila.memo.RateLimit[lila.user.User.ID](30, 1.day, key = "puzzle.upload")
+
   def addPuzzles =
     AuthBody { implicit ctx => me =>
       implicit val body = ctx.body
-      env.puzzle.forms.newPuzzles
-        .bindFromRequest()
-        .fold(
-          _ => BadRequest.fuccess,
-          { case (sfensStr, source) =>
-            val sfens =
-              augmentString(sfensStr).linesIterator.map(shogi.format.forsyth.Sfen.clean).toList
-            env.shoginet.api.addPuzzles(sfens.take(5), source, me.id) inject Redirect(
+      val form          = env.puzzle.forms.newPuzzles.bindFromRequest()
+      form.fold(
+        _ => BadRequest.fuccess,
+        { case (sfensStr, source) =>
+          val sfens =
+            augmentString(sfensStr).linesIterator
+              .filter(_.trim.nonEmpty)
+              .map(shogi.format.forsyth.Sfen.clean)
+              .toList
+              .take(5)
+          uploadRateLimit(me.id, cost = sfens.size) {
+            env.shoginet.api.addPuzzles(sfens, source, me.id) inject Redirect(
               routes.Puzzle.submitted(),
             )
-          },
-        )
+          } {
+            TooManyRequests(
+              html.puzzle.form(
+                form.withGlobalError(
+                  "You can submit at most 30 positions per day. Try again later.",
+                ),
+              ),
+            ).fuccess
+          }
+        },
+      )
     }
 
   def submitted(name: Option[String], page: Int) =
@@ -380,23 +398,38 @@ final class Puzzle(
       }
     }
 
+  // generous: the UI allows one report per puzzle, and repeat open reports are dropped anyway
+  private val reportRateLimit =
+    new lila.memo.RateLimit[lila.user.User.ID](30, 1.hour, key = "puzzle.report")
+
   def reportCreate =
     AuthBody { implicit ctx => me =>
-      implicit val body = ctx.body
-      env.puzzle.forms.report
-        .bindFromRequest()
-        .fold(
-          _ => BadRequest.fuccess,
-          { case (puzzleId, text) =>
-            env.puzzle.api.report.create(Puz.Id(puzzleId), text, me.id) inject jsonOkResult
-          },
-        )
+      NoBot {
+        implicit val body = ctx.body
+        env.puzzle.forms.report
+          .bindFromRequest()
+          .fold(
+            _ => BadRequest.fuccess,
+            { case (puzzleId, text) =>
+              Puz.toId(puzzleId).fold(fuFalse)(env.puzzle.api.puzzle.exists) flatMap {
+                case false => BadRequest.fuccess
+                case true =>
+                  reportRateLimit(me.id) {
+                    env.puzzle.api.report.create(Puz.Id(puzzleId), text, me.id) inject jsonOkResult
+                  }(rateLimitedFu)
+              }
+            },
+          )
+      }
     }
 
   def reportClose(id: String, puzzle: Option[String], close: Boolean) =
     Secure(_.Puzzles) { _ => me =>
-      (env.puzzle.api.report.close(id, close) >>
-        env.mod.logApi.puzzleCloseReport(lila.report.Mod(me), id)) inject Redirect(
+      env.puzzle.api.report.close(id, close) flatMap {
+        _ ?? { report =>
+          env.mod.logApi.puzzleReport(lila.report.Mod(me), report.puzzle.value, close)
+        }
+      } inject Redirect(
         puzzle.fold(routes.Puzzle.reportList(1, !close)) { pid =>
           routes.Puzzle.reportOfPuzzle(pid, 1)
         },

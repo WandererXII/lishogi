@@ -104,6 +104,12 @@ final private class ShoginetRepo(
   def getPuzzle(id: Work.Id)                 = puzzleColl.find(selectWork(id)).one[Work.Puzzle]
   def countUserPuzzles(userId: String) =
     puzzleColl.countSel($doc("source.user.submittedBy" -> userId))
+  // initial sfens of user-submitted positions already waiting in the queue
+  def queuedSyntheticSfens(sfens: List[String]): Fu[Set[String]] =
+    sfens.nonEmpty ?? puzzleColl.distinctEasy[String, Set](
+      "game.initialSfen",
+      $doc("game.id" -> "synthetic", "game.initialSfen" $in sfens),
+    )
   def updatePuzzle(puzzle: Work.Puzzle) = puzzleColl.update.one(selectWork(puzzle.id), puzzle).void
   def deletePuzzle(puzzle: Work.Puzzle) = puzzleColl.delete.one(selectWork(puzzle.id)).void
   def giveUpPuzzle(puzzle: Work.Puzzle) =

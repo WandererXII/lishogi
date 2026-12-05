@@ -37,13 +37,13 @@ final class ModlogApi(repo: ModlogRepo)(implicit
       Modlog(mod.user.id, none, Modlog.puzzleDelete, details = s"#$puzzleId".some)
     }
 
-  def puzzleCloseReport(mod: Mod, reportId: String) =
+  def puzzleReport(mod: Mod, puzzleId: String, close: Boolean) =
     add {
       Modlog(
         mod.user.id,
         none,
-        Modlog.puzzleCloseReport,
-        details = s"/training/report/$reportId".some,
+        if (close) Modlog.puzzleCloseReport else Modlog.puzzleReopenReport,
+        details = s"/training/report/puzzle/$puzzleId".some,
       )
     }
 
