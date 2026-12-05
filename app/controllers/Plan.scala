@@ -68,8 +68,8 @@ final class Plan(env: Env)(implicit system: akka.actor.ActorSystem) extends Lila
   def features =
     Open { implicit ctx =>
       pageHit
-      fuccess {
-        html.plan.features()
+      env.game.cached.nbTotal map { nbGames =>
+        html.plan.features(nbGames)
       }
     }
 

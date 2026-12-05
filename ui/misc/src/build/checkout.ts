@@ -19,7 +19,7 @@ window.lishogi.ready.then(() => {
   // Other is selected but no amount specified
   // happens with backward button
   if (!$checkout.find('.amount_choice group.amount input:checked').data('amount'))
-    $checkout.find('#plan_monthly_1000').trigger('click');
+    $checkout.find('#plan_1000').trigger('click');
 
   const selectAmountGroup = () => {
     const freq = getFreq();
@@ -41,7 +41,7 @@ window.lishogi.ready.then(() => {
     let cents = Math.round(amount * 100);
     if (!cents) {
       $(this).text($(this).data('trans-other'));
-      $checkout.find('#plan_monthly_1000').trigger('click');
+      $checkout.find('#plan_1000').trigger('click');
       return false;
     }
     if (cents < min) cents = min;

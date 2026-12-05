@@ -947,6 +947,7 @@ object I18nKeys {
   val `notificationPopupsDisabled` = new I18nKey("notificationPopupsDisabled")
   val `failedToLoadNotifications` = new I18nKey("failedToLoadNotifications")
   val `failedToClearNotifications` = new I18nKey("failedToClearNotifications")
+  val `website` = new I18nKey("website")
   val `opponentLeftCounter` = new I18nKey("opponentLeftCounter")
   val `nbMoves` = new I18nKey("nbMoves")
   val `nbPlayers` = new I18nKey("nbPlayers")
@@ -1730,6 +1731,8 @@ object I18nKeys {
     val `donationPolicy` = new I18nKey("patron:donationPolicy")
     val `expired` = new I18nKey("patron:expired")
     val `considerRenewing` = new I18nKey("patron:considerRenewing")
+    val `youSupportThroughPatreon` = new I18nKey("patron:youSupportThroughPatreon")
+    val `patreonDonationsHandledManually` = new I18nKey("patron:patreonDonationsHandledManually")
     val `patronForMonths` = new I18nKey("patron:patronForMonths")
 }
 
@@ -2155,6 +2158,7 @@ object I18nKeys {
     val `onlyContributorsCanRequestAnalysis` = new I18nKey("study:onlyContributorsCanRequestAnalysis")
     val `getAFullComputerAnalysis` = new I18nKey("study:getAFullComputerAnalysis")
     val `makeSureTheChapterIsComplete` = new I18nKey("study:makeSureTheChapterIsComplete")
+    val `analysisRequestDeclined` = new I18nKey("study:analysisRequestDeclined")
     val `allSyncMembersRemainOnTheSamePosition` = new I18nKey("study:allSyncMembersRemainOnTheSamePosition")
     val `shareChanges` = new I18nKey("study:shareChanges")
     val `playing` = new I18nKey("study:playing")

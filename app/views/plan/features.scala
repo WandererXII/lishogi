@@ -10,7 +10,7 @@ import lila.app.ui.ScalatagsTemplate._
 
 object features {
 
-  def apply()(implicit ctx: Context) =
+  def apply(nbGames: Long)(implicit ctx: Context) =
     views.html.base.layout(
       title = trans.features.txt(),
       moreCss = cssTag("misc.feature"),
@@ -25,7 +25,7 @@ object features {
     ) {
       main(cls := "box box-pad features")(
         table(
-          header(h1(dataIcon := Icons.desktop)("Website")),
+          header(h1(dataIcon := Icons.desktop)(trans.website())),
           tbody(
             tr(check)(
               a(href := routes.Tournament.homeDefault(1))(trans.tournaments()),
@@ -69,7 +69,8 @@ object features {
             tr(check)(
               a(href := routes.Search.index(1))(trans.search.advancedSearch()),
               " - ",
-              trans.search.searchInXGames.pluralSameTxt(2_000_000),
+              trans.search.searchInXGames
+                .pluralTxt(nbGames.min(Int.MaxValue).toInt, nbGames.localize),
             ),
             tr(check)(
               a(href := routes.ForumCateg.index)(trans.forum()),
@@ -78,8 +79,10 @@ object features {
               a(href := routes.Team.all())(trans.team.teams()),
             ),
             tr(check)(
-              trans.availableInNbLanguages
-                .plural(38, a(href := "https://crowdin.com/project/lishogi")("38")),
+              trans.availableInNbLanguages.plural(
+                lila.i18n.LangList.translated.size,
+                a(href := "https://crowdin.com/project/lishogi")(lila.i18n.LangList.translated.size),
+              ),
             ),
             tr(check)(
               strong(trans.patron.noAdsNoSubs()),

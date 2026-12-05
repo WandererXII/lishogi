@@ -17,6 +17,10 @@ object index {
       bestIds: List[String],
   )(implicit ctx: Context) = {
 
+    // monthly is disabled for a renewing PayPal subscription, otherwise the default for logged-in users
+    val monthlyDisabled = patron.exists(_.payPal.exists(_.renew))
+    val monthlyDefault  = ctx.isAuth && !monthlyDisabled
+
     views.html.base.layout(
       title = becomePatron.txt(),
       moreCss = cssTag("misc.plan"),
@@ -48,6 +52,8 @@ object index {
               div(
                 h1(thankYou()),
                 if (p.isLifetime) youHaveLifetime()
+                else if (p.isPatreon)
+                  youSupportThroughPatreon() // Patreon support doesn't expire on expiresAt
                 else
                   p.expiresAt.map { expires =>
                     frag(
@@ -153,7 +159,8 @@ object index {
                         tpe  := "radio",
                         name := "freq",
                         id   := "freq_monthly",
-                        checked,
+                        monthlyDisabled option disabled,
+                        monthlyDefault option checked,
                         value := "monthly",
                       ),
                       label(`for` := "freq_monthly")(monthly()),
@@ -164,7 +171,7 @@ object index {
                         tpe  := "radio",
                         name := "freq",
                         id   := "freq_onetime",
-                        checked,
+                        !monthlyDefault option checked,
                         value := "onetime",
                       ),
                       label(`for` := "freq_onetime")(onetime()),
@@ -264,7 +271,7 @@ object index {
             "Patreon",
           ),
           ".",
-          ctx.isAuth option " Donations through Patreon will be handled manually within few days.",
+          ctx.isAuth option frag(" ", patreonDonationsHandledManually()),
         ),
       ),
       dl(

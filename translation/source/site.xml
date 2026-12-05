@@ -1113,4 +1113,5 @@
 	<string name="notificationPopupsDisabled">Notification popups disabled by browser setting</string>
 	<string name="failedToLoadNotifications">Failed to load notifications</string>
 	<string name="failedToClearNotifications">Failed to clear notifications</string>
+	<string name="website">Website</string>
 </resources>
