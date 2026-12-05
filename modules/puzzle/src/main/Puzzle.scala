@@ -79,6 +79,7 @@ object Puzzle {
     val author      = "a"
     val description = "dsc"
     val submittedBy = "sb"
+    val users       = "users" // players of the source game, for `PuzzleApi.puzzle.of`
   }
 
   implicit val idIso: Iso.StringIso[Id] = lila.common.Iso.string[Id](Id.apply, _.value)

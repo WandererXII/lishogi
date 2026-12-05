@@ -58,7 +58,7 @@ final class PuzzleApi(
         Paginator(
           adapter = new Adapter[Puzzle](
             collection = coll,
-            selector = $doc("users" -> user.id),
+            selector = $doc(F.users -> user.id),
             projection = none,
             sort = $sort desc "glicko.r",
           ),
@@ -282,6 +282,7 @@ final class PuzzleApi(
         themes: List[String],
         source: Either[Option[String], lila.game.Game.ID],
         submittedBy: Option[String],
+        users: List[User.ID] = Nil, // players of the source game
     ): Fu[Option[Puzzle.Id]] = {
       val validated = for {
         position <- sfen.toPosition(shogi.variant.Standard)
@@ -315,6 +316,7 @@ final class PuzzleApi(
                   Puzzle.BSONFields.voteUp   -> 10,
                   Puzzle.BSONFields.voteDown -> 0,
                   "gen"                      -> "puz1", // for easier deletion if necessary
+                  Puzzle.BSONFields.users    -> users.distinct.some.filter(_.nonEmpty),
                 ),
               ),
             )

@@ -20,6 +20,7 @@ final class ShoginetApi(
     monitor: Monitor,
     sink: lila.analyse.Analyser,
     puzzles: lila.puzzle.PuzzleApi,
+    gameRepo: lila.game.GameRepo,
     socketExists: String => Fu[Boolean],
     config: ShoginetApi.Config,
 )(implicit
@@ -203,15 +204,21 @@ final class ShoginetApi(
           fufail(WorkNotFound)
         case Some(work) if work isAcquiredBy client =>
           (data.puzzle ?? { puz =>
-            puzzles.submissions
-              .addNew(
-                sfen = puz.sfen,
-                line = puz.line,
-                themes = puz.themes,
-                source = work.source.game.map(_.id).toRight(work.source.user.flatMap(_.author)),
-                submittedBy = work.source.user.map(_.submittedBy),
-              )
-              .map2(id => Monitor.newPuzzle(id.value, client))
+            // registered players of the source game, so the puzzle shows on their "from my games" page
+            work.source.game.?? { g =>
+              gameRepo.light.game(g.id).dmap(_.??(_.players.flatMap(_.userId)))
+            } flatMap { users =>
+              puzzles.submissions
+                .addNew(
+                  sfen = puz.sfen,
+                  line = puz.line,
+                  themes = puz.themes,
+                  source = work.source.game.map(_.id).toRight(work.source.user.flatMap(_.author)),
+                  submittedBy = work.source.user.map(_.submittedBy),
+                  users = users,
+                )
+                .map2(id => Monitor.newPuzzle(id.value, client))
+            }
           }) >> repo.deletePuzzle(work)
         case Some(work) =>
           Monitor.notAcquired(work, client)
