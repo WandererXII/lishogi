@@ -143,12 +143,16 @@ final class PuzzleApi(
       colls.round(_.exists($id(PuzzleRound.Id(user.id, puzzleId).toString)))
 
     def upsert(r: PuzzleRound, theme: PuzzleTheme.Key): Funit = {
-      val roundDoc = RoundHandler.write(r) ++
-        $doc(
-          PuzzleRound.BSONFields.user  -> r.id.userId,
-          PuzzleRound.BSONFields.theme -> theme.some.filter(_ != PuzzleTheme.mix.key),
-        )
-      colls.round(_.update.one($id(r.id), roundDoc, upsert = true)).void
+      import PuzzleRound.{ BSONFields => F }
+      val playedTheme = theme.some.filter(_ != PuzzleTheme.mix.key)
+      val update = $set(
+        F.win     -> r.win,
+        F.fixedAt -> r.fixedAt,
+        F.date    -> r.date,
+        F.user    -> r.id.userId,
+        F.theme   -> playedTheme,
+      ) ++ playedTheme.isEmpty.??($unset(F.theme))
+      colls.round(_.update.one($id(r.id), update, upsert = true)).void
     }
   }
 
