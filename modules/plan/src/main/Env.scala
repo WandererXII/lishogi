@@ -37,7 +37,7 @@ final class Env(
   private lazy val notifier: PlanNotifier = wire[PlanNotifier]
 
   private lazy val monthlyGoalApi = new MonthlyGoalApi(
-    getGoal = () => Usd(donationGoalSetting.get()),
+    getGoal = () => Usd(donationGoalSetting.get() atLeast 0),
     chargeColl = chargeColl,
   )
 

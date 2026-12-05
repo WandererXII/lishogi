@@ -31,5 +31,5 @@ final private class MonthlyGoalApi(getGoal: () => Usd, chargeColl: Coll)(implici
 
 case class MonthlyGoal(current: Cents, goal: Cents) {
 
-  def percent = 100 * current.value / goal.value
+  def percent = if (goal.value > 0) 100 * current.value / goal.value else 0
 }
