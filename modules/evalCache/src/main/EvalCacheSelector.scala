@@ -32,17 +32,20 @@ object EvalCacheSelector {
 
   private def greatTrust(t: Trust) = t.value >= 5
 
-  private def ranking(e: Eval): (Double, Double, Double) = {
+  // all well trusted evals count as equally trusted
+  private def trustRank(e: Eval): Double =
+    if (greatTrust(e.trust)) 99999 else e.trust.value
+
+  private def ranking(e: Eval): (Double, Double, Double) =
     // if well trusted, only rank on depth and tie on nodes
-    if (greatTrust(e.trust)) (99999, e.depth, e.knodes.value)
     // else, rank on trust, and tie on depth then nodes
-    else (e.trust.value, e.depth, e.knodes.value)
-  }
+    (trustRank(e), e.depth, e.knodes.value)
 
   //     {multiPv:4,depth:30} makes {multiPv:2,depth:25} obsolete,
-  // but {multiPv:2,depth:30} does not make {multiPv:4,depth:25} obsolete
+  // but {multiPv:2,depth:30} does not make {multiPv:4,depth:25} obsolete,
+  // and a less trusted eval never makes a more trusted one obsolete
   private def makesObsolete(a: Eval, b: Eval) =
-    a.multiPv > b.multiPv && a.depth >= b.depth
+    a.multiPv > b.multiPv && a.depth >= b.depth && trustRank(a) >= trustRank(b)
 
   // for sorting
   def negativeNodesAndDepth(e: Eval) = (-e.depth, -e.knodes.value)
