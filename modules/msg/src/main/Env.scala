@@ -57,7 +57,28 @@ final class Env(
         obj  <- msg obj "d"
         dest <- obj str "dest" map User.normalize
         text <- obj str "text"
-      } api.post(userId, dest, text)
+      } api
+        .post(userId, dest, text)
+        .logFailure(logger)
+        .nevermind(MsgApi.PostResult.Invalid)
+        .foreach {
+          case MsgApi.PostResult.Success => ()
+          case res                       =>
+            // tell the sender, whose client shows the message optimistically
+            Bus.publish(
+              lila.hub.actorApi.socket.SendTo(
+                userId,
+                lila.socket.Socket.makeMessage(
+                  "msgReject",
+                  play.api.libs.json.Json.obj(
+                    "dest"   -> dest,
+                    "reason" -> (if (res == MsgApi.PostResult.Limited) "limit" else "reject"),
+                  ),
+                ),
+              ),
+              "socketUsers",
+            )
+        }
     },
   )
 }

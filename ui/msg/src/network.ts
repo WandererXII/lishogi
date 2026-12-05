@@ -79,6 +79,7 @@ export function websocketHandler(ctrl: MsgCtrl) {
     });
   });
   listen('socket.in.msgType', ctrl.receiveTyping);
+  listen('socket.in.msgReject', ctrl.receiveReject);
   listen('socket.in.blockedBy', ctrl.changeBlockBy);
   listen('socket.in.unblockedBy', ctrl.changeBlockBy);
 

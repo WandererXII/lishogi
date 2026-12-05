@@ -76,7 +76,13 @@ final class Msg(
           .bindFromRequest()
           .fold(
             err => jsonFormErrorFor(err, req, me.some),
-            text => env.msg.api.post(me.id, userId, text),
+            text =>
+              env.msg.api.post(me.id, userId, text) map {
+                case lila.msg.MsgApi.PostResult.Success => jsonOkResult
+                case lila.msg.MsgApi.PostResult.Limited =>
+                  rateLimited(jsonError("Too many messages, try again later"))
+                case _ => BadRequest(jsonError("The message was rejected"))
+              },
           )
       }
     }

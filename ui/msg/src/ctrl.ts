@@ -26,6 +26,7 @@ export default class MsgCtrl {
   canGetMoreSince?: Date;
   typing?: Typing;
   textStore?: LishogiStorage;
+  lastSent: Record<string, string> = {}; // by dest, to restore it if the server refuses it
 
   constructor(
     data: MsgData,
@@ -100,6 +101,7 @@ export default class MsgCtrl {
   post = (text: string): void => {
     if (this.data.convo) {
       network.post(this.data.convo.user.id, text);
+      this.lastSent[this.data.convo.user.id] = text;
       const msg: LastMsg = {
         text,
         user: this.data.me.id,
@@ -138,7 +140,8 @@ export default class MsgCtrl {
     } else
       network.loadContacts().then(data => {
         this.data.contacts = data.contacts;
-        this.notify(this.findContact(msg.user)!, msg);
+        const loaded = this.findContact(msg.user);
+        if (loaded) this.notify(loaded, msg);
         this.redraw();
       });
   };
@@ -214,6 +217,32 @@ export default class MsgCtrl {
   unblock = (): void => {
     const userId = this.data.convo?.user.id;
     if (userId) network.unblock(userId).then(() => this.openConvo(userId));
+  };
+
+  // the server refused a message that post() already displayed: reload the real state
+  receiveReject = (d: { dest: string; reason: string }): void => {
+    const text = this.lastSent[d.dest];
+    delete this.lastSent[d.dest];
+    if (d.dest == this.data.convo?.user.id) {
+      // put the refused text back, unless the user already typed something new
+      const area = document.querySelector<HTMLTextAreaElement>(
+        'textarea.msg-app__convo__post__text',
+      );
+      if (text && area && !area.value) {
+        area.value = text;
+        area.dispatchEvent(new Event('input')); // resize and save it
+      }
+      this.openConvo(d.dest);
+    } else
+      network.loadContacts().then(data => {
+        this.data.contacts = data.contacts;
+        this.redraw();
+      });
+    alert(
+      d.reason == 'limit'
+        ? 'You are sending too many messages. Your message was not sent.'
+        : 'Your message was not sent.',
+    );
   };
 
   changeBlockBy = (userId: string): void => {

@@ -85,62 +85,77 @@ final class MsgApi(
       dest: User.ID,
       text: String,
       multi: Boolean = false,
-  ): Funit =
-    Msg.make(text, orig) ?? { msgPre =>
-      val threadId = MsgThread.id(orig, dest)
-      for {
-        contacts <- userRepo.contacts(orig, dest) orFail s"Missing convo contact user $orig->$dest"
-        isNew    <- !colls.thread.exists($id(threadId))
-        verdict  <- security.can.post(contacts, msgPre.text, isNew, unlimited = multi)
-        res <- verdict match {
-          case _: MsgSecurity.Reject => funit
-          case send: MsgSecurity.Send =>
-            val msg =
-              if (verdict == MsgSecurity.Spam) msgPre.copy(text = spam.replace(msgPre.text))
-              else msgPre
-            val msgWrite = colls.msg.insert.one(writeMsg(msg, threadId))
-            val threadWrite =
-              if (isNew)
-                colls.thread.insert.one {
-                  writeThread(
-                    MsgThread.make(orig, dest, msg),
-                    delBy = List(
-                      multi option orig,
-                      send.mute option dest,
-                    ).flatten,
-                  )
-                }.void
-              else
+  ): Fu[MsgApi.PostResult] =
+    // no self-conversations (convoWith can't open them)
+    Msg
+      .make(text, orig)
+      .filter(_ => orig != dest)
+      .fold[Fu[MsgApi.PostResult]](
+        fuccess(MsgApi.PostResult.Invalid),
+      ) { msgPre =>
+        val threadId = MsgThread.id(orig, dest)
+        for {
+          contacts <- userRepo.contacts(
+            orig,
+            dest,
+          ) orFail s"Missing convo contact user $orig->$dest"
+          isNew   <- !colls.thread.exists($id(threadId))
+          verdict <- security.can.post(contacts, msgPre.text, isNew, unlimited = multi)
+          res <- verdict match {
+            case MsgSecurity.Limit   => fuccess(MsgApi.PostResult.Limited)
+            case MsgSecurity.Invalid => fuccess(MsgApi.PostResult.Invalid)
+            case MsgSecurity.Block   => fuccess(MsgApi.PostResult.Bounced)
+            case send: MsgSecurity.Send =>
+              val msg =
+                if (verdict == MsgSecurity.Spam) msgPre.copy(text = spam.replace(msgPre.text))
+                else msgPre
+              val msgWrite = colls.msg.insert.one(writeMsg(msg, threadId))
+              def threadUpdate =
                 colls.thread.update
                   .one(
                     $id(threadId),
-                    $set("lastMsg" -> msg.asLast) ++ {
-                      if (multi) $pull("del" -> List(orig))
-                      else
-                        $pull(
-                          // unset "deleted by receiver" unless the message is muted
-                          "del" $in (orig :: (!send.mute).option(dest).toList),
-                        )
-                    },
+                    $set("lastMsg" -> msg.asLast) ++
+                      $pull(
+                        // unset "deleted by receiver" unless the message is muted;
+                        // multi posts keep the thread hidden for the sender
+                        "del" $in ((!multi)
+                          .option(orig)
+                          .toList ::: (!send.mute).option(dest).toList),
+                      ),
                   )
                   .void
-            (msgWrite zip threadWrite).void >>- {
-              if (!send.mute) {
-                notifier.onPost(threadId)
-                Bus.publish(
-                  lila.hub.actorApi.socket.SendTo(
-                    dest,
-                    lila.socket.Socket.makeMessage("msgNew", json.renderMsg(msg)),
-                  ),
-                  "socketUsers",
-                )
-                shutup ! lila.hub.actorApi.shutup.RecordPrivateMessage(orig, dest, text)
-              }
-            }
-          case _ => funit
-        }
-      } yield res
-    }
+              val threadWrite =
+                if (isNew)
+                  colls.thread.insert
+                    .one {
+                      writeThread(
+                        MsgThread.make(orig, dest, msg),
+                        delBy = List(
+                          multi option orig,
+                          send.mute option dest,
+                        ).flatten,
+                      )
+                    }
+                    .void
+                    // a concurrent first post created the thread meanwhile
+                    .recoverWith(lila.db.recoverDuplicateKey(_ => threadUpdate))
+                else threadUpdate
+              (msgWrite zip threadWrite).void >>- {
+                if (!send.mute) {
+                  notifier.onPost(threadId)
+                  Bus.publish(
+                    lila.hub.actorApi.socket.SendTo(
+                      dest,
+                      lila.socket.Socket.makeMessage("msgNew", json.renderMsg(msg)),
+                    ),
+                    "socketUsers",
+                  )
+                  shutup ! lila.hub.actorApi.shutup.RecordPrivateMessage(orig, dest, text)
+                }
+              } inject MsgApi.PostResult.Success
+          }
+        } yield res
+      }
 
   def setRead(userId: User.ID, contactId: User.ID): Funit = {
     val threadId = MsgThread.id(userId, contactId)
@@ -161,14 +176,14 @@ final class MsgApi(
       if (dest.realLang.exists(_.language == "ja")) preset.jaText else preset.enText,
     )
 
-  def systemPost(destId: User.ID, text: String) =
-    post(User.lishogiId, destId, text, multi = true)
+  def systemPost(destId: User.ID, text: String): Funit =
+    post(User.lishogiId, destId, text, multi = true).void
 
   def multiPost(orig: User, destSource: Source[User.ID, _], text: String): Funit =
     destSource
       .filter(orig.id !=)
       .mapAsync(4) {
-        post(orig.id, _, text, multi = true).logFailure(logger).nevermind
+        post(orig.id, _, text, multi = true).void.logFailure(logger).nevermind
       }
       .toMat(Sink.ignore)(Keep.right)
       .run()
@@ -261,4 +276,16 @@ final class MsgApi(
     ) flatMap { res =>
       (res.nModified > 0) ?? notifier.onRead(threadId, me.id, contactId)
     }
+}
+
+object MsgApi {
+
+  sealed trait PostResult
+  object PostResult {
+    // muted messages (troll, spam, dirt) are stored on purpose and count as a success
+    case object Success extends PostResult
+    case object Invalid extends PostResult
+    case object Limited extends PostResult
+    case object Bounced extends PostResult
+  }
 }
