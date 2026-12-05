@@ -201,6 +201,11 @@ final class ModlogApi(repo: ModlogRepo)(implicit
       Modlog(mod.id.value, user.some, Modlog.permissions, details = details.some)
     }
 
+  def lifetimePatron(mod: User.ID, user: User.ID, reason: String) =
+    add {
+      Modlog(mod, user.some, Modlog.lifetimePatron, details = reason.some)
+    }
+
   def reportban(mod: Mod, sus: Suspect, v: Boolean) =
     add {
       Modlog.make(mod, sus, if (v) Modlog.reportban else Modlog.unreportban)

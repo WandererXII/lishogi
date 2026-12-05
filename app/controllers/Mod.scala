@@ -410,8 +410,17 @@ final class Mod(
                   val newPermissions = finalPermissions diff origPermissions
                   (newPermissions(Permission.Coach) ?? env.security.automaticEmail
                     .onBecomeCoach(user)) >>
+                    // SeeReport holders (incl. via roles like Shusher/Admin) get lifetime patron;
+                    // skip if they already have it, so re-saves don't rewrite the patron doc
                     (finalPermissions.exists(_ is Permission.SeeReport) ?? env.plan.api
-                      .setLifetime(user))
+                      .isLifetime(user)
+                      .flatMap { lifetime =>
+                        (!lifetime || !user.plan.active) ?? {
+                          env.plan.api.setLifetime(user) >>
+                            env.mod.logApi
+                              .lifetimePatron(me.id, user.id, "has SeeReport permission")
+                        }
+                      })
               } inject Redirect(routes.Mod.permissions(username)).flashSuccess
             },
           )
