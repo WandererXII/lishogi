@@ -65,7 +65,13 @@ object report {
               },
               pagerNextTable(
                 reports,
-                np => routes.Puzzle.reportList(np).url,
+                np =>
+                  puzzleOrClosed
+                    .fold(
+                      p => routes.Puzzle.reportOfPuzzle(p.value, np),
+                      closed => routes.Puzzle.reportList(np, closed),
+                    )
+                    .url,
               ),
             ),
           ),

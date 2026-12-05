@@ -21,7 +21,7 @@ object submitted {
       ctx: Context,
   ) =
     views.html.base.layout(
-      title = s"${trans.puzzle.submissions.txt()}${user.map(u => s" - ${u.username}")}",
+      title = s"${trans.puzzle.submissions.txt()}${user.??(u => s" - ${u.username}")}",
       moreCss = cssTag("puzzle.page"),
       moreJs = infiniteScrollTag,
     )(

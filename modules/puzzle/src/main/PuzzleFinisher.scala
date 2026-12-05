@@ -46,7 +46,7 @@ final private[puzzle] class PuzzleFinisher(
         apply(
           Puzzle.Id(sol.id),
           PuzzleTheme.findOrAny(sol.theme).key,
-          user,
+          user.copy(perfs = user.perfs.copy(puzzle = perf)),
           Result(sol.win),
           noRating = false,
         ) map {
