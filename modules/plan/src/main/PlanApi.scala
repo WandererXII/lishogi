@@ -118,7 +118,11 @@ final class PlanApi(
 
           case None if patron.isPatreon => fuccess(Synced(patron.some))
 
-          case None if user.plan.active && patron.free.isEmpty =>
+          // a cancelled Patreon patron keeps the plan until expiresAt, when Expiration ends it
+          case None
+              if user.plan.active && patron.free.isEmpty && !patron.expiresAt.exists(
+                _.isAfterNow,
+              ) =>
             logger.warn(s"${user.username} sync: disable plan of patron with no paypal")
             setDbUserPlan(user, user.plan.disable) inject ReloadUser
 
@@ -157,18 +161,17 @@ final class PlanApi(
       userId = Some(user.id),
       cents = Cents(amount * 100), // dollars to cents
     )
-    addCharge(charge)
-    setDbUserPlanOnDonation(user, user.plan.enable) >> patronColl.update
-      .one(
-        $id(user.id),
-        $set(
-          "lifetime"  -> false,
-          "patreon"   -> true,
-          "expiresAt" -> DateTime.now.plusMonths(1).plusDays(1),
-        ),
-        upsert = true,
-      )
-      .void >>- lightUserApi.invalidate(user.id)
+    addCharge(charge) >>
+      setDbUserPlanOnDonation(user, user.plan.enable) >> patronColl.update
+        .one(
+          $id(user.id),
+          $set(
+            "patreon"   -> true,
+            "expiresAt" -> DateTime.now.plusMonths(1).plusDays(1),
+          ),
+          upsert = true,
+        )
+        .void >>- lightUserApi.invalidate(user.id)
   }
 
   def setLifetime(user: User): Funit =
@@ -194,7 +197,6 @@ final class PlanApi(
       .one(
         $id(user.id),
         $set(
-          "lifetime"  -> false,
           "free"      -> Patron.Free(DateTime.now),
           "expiresAt" -> DateTime.now.plusMonths(1).plusDays(1),
         ),

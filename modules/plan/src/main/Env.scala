@@ -82,13 +82,15 @@ final class Env(
           userRepo named user flatMap { _ ?? api.giveMonth } inject "ok"
         case "patron" :: "patreon" :: "cancel" :: user :: Nil =>
           userRepo named user flatMap { _ ?? api.unsetPatreon } inject "ok"
-        case "patron" :: "patreon" :: user :: price :: Nil => {
-          val p = price.toIntOption
-          userRepo named user flatMap {
-            case Some(u) => api.setPatreon(u, ~p) inject "ok"
-            case None    => fuccess("User not found")
+        case "patron" :: "patreon" :: user :: price :: Nil =>
+          price.toIntOption.filter(_ > 0) match {
+            case None => fuccess(s"Invalid price: $price (whole dollars, > 0)")
+            case Some(p) =>
+              userRepo named user flatMap {
+                case Some(u) => api.setPatreon(u, p) inject "ok"
+                case None    => fuccess("User not found")
+              }
           }
-        }
       }
     }
 }

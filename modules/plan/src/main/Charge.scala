@@ -16,7 +16,7 @@ case class Charge(
 
   def serviceName =
     if (isPayPal) "paypal"
-    else "???"
+    else "patreon" // only setPatreon records charges without payPal
 
   def lifetimeWorthy = cents >= Cents.lifetime
 }
