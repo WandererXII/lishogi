@@ -7,6 +7,7 @@ import lila.user.UserRepo
 
 final private class Expiration(
     userRepo: UserRepo,
+    lightUserApi: lila.user.LightUserApi,
     patronColl: Coll,
     notifier: PlanNotifier,
 )(implicit ec: scala.concurrent.ExecutionContext) {
@@ -26,7 +27,7 @@ final private class Expiration(
   private def disableUserPlanOf(patron: Patron): Funit =
     userRepo byId patron.userId flatMap {
       _ ?? { user =>
-        userRepo.setPlan(user, user.plan.disable) >>
+        userRepo.setPlan(user, user.plan.disable) >>- lightUserApi.invalidate(user.id) >>
           notifier.onExpire(user)
       }
     }

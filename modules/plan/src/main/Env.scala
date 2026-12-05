@@ -61,6 +61,7 @@ final class Env(
 
   private lazy val expiration = new Expiration(
     userRepo,
+    lightUserApi,
     patronColl,
     notifier,
   )
