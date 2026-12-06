@@ -31,9 +31,19 @@ final class Analyse(
               mod = isGranted(_.Hunter),
               system = false,
             ),
-          ) map {
-            case true  => NoContent
-            case false => Unauthorized
+          ) flatMap {
+            case true  => fuccess(NoContent)
+            case false =>
+              // already analysed meanwhile, or declined by the limiter
+              env.analyse.analysisRepo.exists(game.id) map {
+                case true => Conflict
+                case false =>
+                  TooManyRequests(
+                    jsonError(
+                      "Analysis request declined: daily limit reached or another analysis in progress",
+                    ),
+                  )
+              }
           }
       }
     }

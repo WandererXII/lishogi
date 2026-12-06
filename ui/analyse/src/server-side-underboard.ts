@@ -115,7 +115,13 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
         if (confirm(i18n('youNeedAnAccountToDoThat'))) location.href = '/signup';
         return false;
       }
-      window.lishogi.xhr.formToXhr(this).then(startAdvantageChart).catch(li.reload);
+      window.lishogi.xhr
+        .formToXhr(this)
+        .then(startAdvantageChart)
+        .catch((res: Response) => {
+          if (res?.status === 429) alert(i18n('study:analysisRequestDeclined'));
+          else li.reload();
+        });
       return false;
     });
   }

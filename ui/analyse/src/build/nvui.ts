@@ -282,13 +282,17 @@ function requestAnalysisButton(
     {
       hook: bind('click', _ => {
         window.lishogi.xhr
-          .json('POST', `/${ctrl.data.game.id}/request-analysis`)
+          .text('POST', `/${ctrl.data.game.id}/request-analysis`)
           .then(() => {
             inProgress(true);
             notify('Server-side analysis in progress');
           })
-          .catch(() => {
-            notify('Cannot run server-side analysis');
+          .catch((res: Response) => {
+            notify(
+              res?.status === 429
+                ? i18n('study:analysisRequestDeclined')
+                : 'Cannot run server-side analysis',
+            );
           });
       }),
     },
