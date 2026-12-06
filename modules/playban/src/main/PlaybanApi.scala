@@ -186,8 +186,13 @@ final class PlaybanApi(
   // memorize users without any ban to save DB reads
   private val cleanUserIds = new lila.memo.ExpireSetMemo(30 minutes)
 
+  // bumped after each ban write, so that a `currentBan` read started before it
+  // doesn't mark the user as clean
+  private val banGeneration = new java.util.concurrent.atomic.AtomicLong
+
   def currentBan(userId: User.ID): Fu[Option[TempBan]] =
     !cleanUserIds.get(userId) ?? {
+      val generation = banGeneration.get
       coll
         .find(
           $doc("_id" -> userId, "b.0" $exists true),
@@ -197,7 +202,7 @@ final class PlaybanApi(
         .dmap {
           _.flatMap(_.getAsOpt[List[TempBan]]("b")).??(_.find(_.inEffect))
         } addEffect { ban =>
-        if (ban.isEmpty) cleanUserIds put userId
+        if (ban.isEmpty && banGeneration.get == generation) cleanUserIds put userId
       }
     }
 
@@ -303,11 +308,6 @@ final class PlaybanApi(
       (!record.banInEffect) ?? {
         lila.mon.playban.ban.count.increment()
         lila.mon.playban.ban.mins.record(ban.mins)
-        Bus.publish(
-          lila.hub.actorApi.playban
-            .Playban(record.userId, ban.mins, inTournament = source has Source.Tournament),
-          "playban",
-        )
         coll.update
           .one(
             $id(record.userId),
@@ -319,7 +319,15 @@ final class PlaybanApi(
                 ),
               ),
           )
-          .void >>- cleanUserIds.remove(record.userId)
+          .void >>- {
+          banGeneration.incrementAndGet()
+          cleanUserIds.remove(record.userId)
+          Bus.publish(
+            lila.hub.actorApi.playban
+              .Playban(record.userId, ban.mins, inTournament = source has Source.Tournament),
+            "playban",
+          )
+        }
       }
     }
 }
