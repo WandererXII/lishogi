@@ -387,10 +387,12 @@ final class User(
           (isGranted(_.Doxing) || (user.lameOrAlt && !user.hasTitle)) ??
             html.user.mod.identification(spy)
         }
-        val assess = env.mod.assessApi.getPlayerAggregateAssessmentWithGames(user.id) flatMap {
-          _ ?? { as =>
-            env.user.lightUserApi
-              .preloadMany(as.games.flatMap(_.userIds)) inject html.user.mod.assessments(as)
+        val assess = isGranted(_.ViewBlurs) ?? {
+          env.mod.assessApi.getPlayerAggregateAssessmentWithGames(user.id) flatMap {
+            _ ?? { as =>
+              env.user.lightUserApi
+                .preloadMany(as.games.flatMap(_.userIds)) inject html.user.mod.assessments(as)
+            }
           }
         }
         implicit val extractor = EventSource.EventDataExtractor[Frag](_.render)
