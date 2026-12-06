@@ -297,6 +297,17 @@ function translateMessage(t: string): string {
       return i18n('gameAborted');
     case 'xPlayedIllegalMove':
       return i18nFormat('xPlayedIllegalMove', colorName(color, handicap));
+    // playban warnings: parts[2] is the username
+    case 'playbanWarningAbort':
+      return i18nFormat('playbanWarningAbort', parts[2]);
+    case 'playbanWarningNoStart':
+      return i18nFormat('playbanWarningNoStart', parts[2]);
+    case 'playbanWarningRageQuit':
+      return i18nFormat('playbanWarningRageQuit', parts[2]);
+    case 'playbanWarningSitting':
+      return i18nFormat('playbanWarningSitting', parts[2]);
+    case 'playbanWarningSandbag':
+      return i18nFormat('playbanWarningSandbag', parts[2]);
     default:
       console.warn('Unhandled translation', t);
       return i18n(trans as any);

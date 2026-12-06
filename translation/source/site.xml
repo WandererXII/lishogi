@@ -71,6 +71,11 @@
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s left the game</string>
 	<string name="xDidntMove" comment="%s - sente(black)/gote(white)">%s didn't move</string>
 	<string name="xPlayedIllegalMove" comment="%s - sente(black)/gote(white)">%s played an illegal move</string>
+	<string name="playbanWarningAbort" comment="Chat warning to a player. %s - username">Warning, %s. Aborting too many games will result in a temporary ban.</string>
+	<string name="playbanWarningNoStart" comment="Chat warning to a player. %s - username">Warning, %s. Failing to start games will result in a temporary ban.</string>
+	<string name="playbanWarningRageQuit" comment="Chat warning to a player. %s - username">Warning, %s. Leaving games without resigning will result in a temporary ban.</string>
+	<string name="playbanWarningSitting" comment="Chat warning to a player. %s - username">Warning, %s. Letting time run out instead of resigning will result in a temporary ban.</string>
+	<string name="playbanWarningSandbag" comment="Chat warning to a player. %s - username">Warning, %s. Losing games on purpose will result in a ban.</string>
 	<string name="shareThisUrlToLetSpectatorsSeeTheGame">Share this URL to let spectators see the game</string>
 	<string name="theComputerAnalysisHasFailed">The computer analysis has failed</string>
 	<string name="viewTheComputerAnalysis">View the computer analysis</string>
