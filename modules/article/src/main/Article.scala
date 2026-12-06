@@ -189,6 +189,8 @@ object Article {
 
   val maxDrafts = 5
 
+  val defaultRankBoost = 10
+
   object BSONFields {
     val id          = "_id"
     val author      = "a"

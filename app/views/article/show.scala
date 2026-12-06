@@ -81,9 +81,17 @@ object show {
                     p(trans.article.articleUnderReview()),
                     isAdmin option systemKeyForm(article),
                     stateButton(article, Article.State.Draft, trans.article.draft.txt()),
-                    (isMod || isGranted(_.ArticlePublisher)) option frag(
-                      isMod option st.input(name := "boost", tpe := "number", value := "0"),
-                      stateButton(article, Article.State.Published, "Publish"),
+                    (isMod || isGranted(_.ArticlePublisher)) option stateButton(
+                      article,
+                      Article.State.Published,
+                      "Publish",
+                      isMod option st.input(
+                        name        := "boost",
+                        tpe         := "number",
+                        value       := Article.defaultRankBoost.toString,
+                        attr("min") := "0",
+                        attr("max") := "365",
+                      ),
                     ),
                     editButton,
                   )
@@ -205,8 +213,14 @@ object show {
     )
   }
 
-  private def stateButton(article: Article, state: Article.State, title: String) =
+  private def stateButton(
+      article: Article,
+      state: Article.State,
+      title: String,
+      extra: Option[Frag] = None,
+  ) =
     postForm(action := routes.Article.setState(article.id))(
+      extra,
       submitButton(cls := "button")(title),
       form3.hidden("state", state.key),
     )
