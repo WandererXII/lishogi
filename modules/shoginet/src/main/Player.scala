@@ -68,7 +68,7 @@ final class Player(
 
   private def makeWork(game: Game, ec: lila.game.EngineConfig): Fu[Work.Move] =
     if (game.position.playable(strict = true))
-      if (game.plies <= maxPlies)
+      if (game.playedPlies <= maxPlies)
         fuccess(
           Work.Move(
             _id = Work.makeId,
@@ -98,6 +98,6 @@ final class Player(
             createdAt = DateTime.now,
           ),
         )
-      else fufail(s"[shoginet] Too many moves (${game.plies}), won't play ${game.id}")
+      else fufail(s"[shoginet] Too many moves (${game.playedPlies}), won't play ${game.id}")
     else fufail(s"[shoginet] invalid position on ${game.id}")
 }
