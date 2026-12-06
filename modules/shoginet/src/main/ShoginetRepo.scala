@@ -86,12 +86,13 @@ final private class ShoginetRepo(
       _.result[Work.Analysis]
     }
 
-  // a user takes over a queued system request, a post-game study is informed once it's done;
+  // a user takes over a system request (even one already being computed, so the game page
+  // shows it as requested), a post-game study is informed once it's done;
   // false if the post-game study wasn't added because the work no longer exists
   def addAnalysisRequester(id: Work.Id, sender: Work.Sender): Fu[Boolean] =
     (!sender.system ?? analysisColl.update
       .one(
-        selectWork(id) ++ $doc("acquired" $exists false, "sender.system" -> true),
+        selectWork(id) ++ $doc("sender.system" -> true),
         $set("sender" -> sender),
       )
       .void) >>
