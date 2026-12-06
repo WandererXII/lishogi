@@ -313,13 +313,9 @@ final class Article(env: Env) extends LilaController(env) {
 
   private def publishAndDiscuss(id: ArticleModel.ID, by: lila.user.User.ID, boost: Int): Funit =
     api.publish(id, by, boost) flatMap {
-      _ ?? {
-        api.byId(id) flatMap {
-          _.filterNot(_.isSystemPage) ?? { art =>
-            makeDiscussTopic(art).recover { case e: Exception =>
-              lila.log("article").warn(s"Discuss topic for $id", e)
-            }
-          }
+      _.filterNot(_.isSystemPage) ?? { art =>
+        makeDiscussTopic(art).recover { case e: Exception =>
+          lila.log("article").warn(s"Discuss topic for $id", e)
         }
       }
     }
@@ -348,7 +344,7 @@ final class Article(env: Env) extends LilaController(env) {
         case _ =>
           api.byId(id) flatMap {
             // fallback for articles published before topics were made on publish
-            case Some(art) if art.state == ArticleModel.State.Published =>
+            case Some(art) if art.published && !art.isSystemPage =>
               if (ctx.isAuth)
                 makeDiscussTopic(art) inject Redirect(
                   routes.ForumTopic.show(discussCategSlug, art.id),

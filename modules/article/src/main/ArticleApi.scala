@@ -139,8 +139,8 @@ final class ArticleApi(
       )
       .void
 
-  // true on the first publication; a re-publish keeps the original date and doesn't notify
-  def publish(id: Article.ID, by: User.ID, rankBoost: Int): Fu[Boolean] =
+  // the published article on its first publication; a re-publish keeps the original date and doesn't notify
+  def publish(id: Article.ID, by: User.ID, rankBoost: Int): Fu[Option[Article]] =
     byId(id) flatMap {
       _ ?? { article =>
         (!article.published) ?? {
@@ -173,7 +173,14 @@ final class ArticleApi(
                     ) toFollowersOf article.author
                   }
                 }
-              } inject first
+              } inject first.option(
+                article.copy(
+                  state = Article.State.Published,
+                  publishedAt = publishedAt.some,
+                  approvedBy = by.some,
+                  rankBoost = rankBoost,
+                ),
+              )
             }
         }
       }
