@@ -96,35 +96,38 @@ final private[forum] class TopicApi(
           } inject topic
     }
 
-  def makeArticleDiscuss(categ: Categ, slug: String, name: String, url: String): Funit = {
-    val topic = Topic.make(
-      categId = categ.slug,
-      slug = slug,
-      name = name,
-      troll = false,
-      userId = User.lishogiId,
-      hidden = false,
-    )
-    val post = Post.make(
-      topicId = topic.id,
-      author = none,
-      userId = User.lishogiId.some,
-      ip = none,
-      troll = false,
-      hidden = false,
-      text = s"Comments on $url",
-      lang = none,
-      number = 1,
-      categId = categ.id,
-      modIcon = true.some,
-    )
-    env.postRepo.coll.insert.one(post) >>
-      env.topicRepo.coll.insert.one(topic withPost post) >>
-      env.categRepo.coll.update.one($id(categ.id), categ withTopic post) >>-
-      (indexer ! InsertPost(post)) >>-
-      env.recent.invalidate() >>-
-      Bus.publish(actorApi.CreatePost(post), "forumPost") void
-  }
+  def makeArticleDiscuss(categ: Categ, slug: String, name: String, url: String): Funit =
+    env.topicRepo.unsafe.byTree(categ.slug, slug) flatMap {
+      _.isEmpty ?? {
+        val topic = Topic.make(
+          categId = categ.slug,
+          slug = slug,
+          name = name,
+          troll = false,
+          userId = User.lishogiId,
+          hidden = false,
+        )
+        val post = Post.make(
+          topicId = topic.id,
+          author = none,
+          userId = User.lishogiId.some,
+          ip = none,
+          troll = false,
+          hidden = false,
+          text = s"Comments on $url",
+          lang = none,
+          number = 1,
+          categId = categ.id,
+          modIcon = true.some,
+        )
+        env.postRepo.coll.insert.one(post) >>
+          env.topicRepo.coll.insert.one(topic withPost post) >>
+          env.categRepo.coll.update.one($id(categ.id), categ withTopic post) >>-
+          (indexer ! InsertPost(post)) >>-
+          env.recent.invalidate() >>-
+          Bus.publish(actorApi.CreatePost(post), "forumPost") void
+      }
+    }
 
   def paginator(categ: Categ, page: Int, forUser: Option[User]): Fu[Paginator[TopicView]] = {
     val adapter = new Adapter[Topic](
