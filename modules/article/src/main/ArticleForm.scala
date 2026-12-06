@@ -37,9 +37,13 @@ object ArticleForm {
       translator = content.translator,
     )
 
+  // codes offered by the language select (includes zh-Hans/zh-Hant)
+  private val langCodes: Set[Article.Lang.Code] =
+    lila.i18n.LangList.allByLangCodesSorted.map(_._1).toSet
+
   val contentSetup = Form(
     mapping(
-      "langCode"   -> cleanText(minLength = 2, maxLength = 3),
+      "langCode"   -> stringIn(langCodes),
       "title"      -> cleanText(minLength = 3, maxLength = 50),
       "image"      -> optional(cleanText(minLength = 5, maxLength = 250)),
       "intro"      -> cleanText(minLength = 10, maxLength = 300),

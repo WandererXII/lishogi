@@ -123,6 +123,7 @@ object form {
             form,
             langChoices = lila.i18n.LangList.allByLangCodesSorted.find(_._1 == langCode).toList,
             editForm = true,
+            hasTranslations = article.langCodes.size > 1,
           ),
           form3.actions(
             a(href := routes.Article.show(article.id, langCode, article.slug(langCode)))(
@@ -155,6 +156,7 @@ object form {
       langChoices: List[(Article.Lang.Code, String)],
       translateForm: Boolean = false,
       editForm: Boolean = false,
+      hasTranslations: Boolean = false,
   )(implicit
       ctx: Context,
   ) = {
@@ -165,9 +167,11 @@ object form {
       form3.group(form("langCode"), trans.language())(
         form3.select(_, langChoices, disabled = editForm),
       ),
-      translateForm option form3.group(form("translator"), trans.article.translator())(
-        form3.input(_),
-      ),
+      (translateForm || (editForm && (hasTranslations || form("translator").value
+        .exists(_.nonEmpty)))) option form3
+        .group(form("translator"), trans.article.translator())(
+          form3.input(_),
+        ),
       form3.group(form("title"), trans.article.title())(form3.input(_)),
       form3.group(form("image"), trans.article.coverImage()) { f =>
         form3.imageUploader(f, secret)

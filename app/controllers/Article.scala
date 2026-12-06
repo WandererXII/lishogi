@@ -161,9 +161,18 @@ final class Article(env: Env) extends LilaController(env) {
           .fold(
             err => BadRequest(html.article.form.translate(err, art, lang)).fuccess,
             setup =>
-              api.update(id, setup) inject Redirect(
-                routes.Article.show(id, setup.langCode, setup.slug),
-              ),
+              if (!art.translatable || art.langCodes.contains(setup.langCode))
+                BadRequest(
+                  html.article.form.translate(
+                    forms.contentSetup.fill(setup).withError("langCode", "error.invalid"),
+                    art,
+                    lang,
+                  ),
+                ).fuccess
+              else
+                api.update(id, setup) inject Redirect(
+                  routes.Article.show(id, setup.langCode, setup.slug),
+                ),
           )
       }
     }
@@ -186,9 +195,11 @@ final class Article(env: Env) extends LilaController(env) {
           .fold(
             err => BadRequest(html.article.form.edit(err, art, lang)).fuccess,
             setup =>
-              api.update(id, setup) inject Redirect(
-                routes.Article.show(id, setup.langCode, setup.slug),
-              ),
+              if (!art.langCodes.contains(lang)) notFound
+              else
+                api.update(id, setup.copy(langCode = lang)) inject Redirect(
+                  routes.Article.show(id, lang, setup.slug),
+                ),
           )
       }
     }

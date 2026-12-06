@@ -130,6 +130,9 @@ object show {
               ),
               div(cls := "langs")(
                 article.translations.toSeq.map { case (lc, c) =>
+              article.translator(langCode) map { t =>
+                span(cls := "text translator")(s"${trans.article.translator.txt()}: $t")
+              },
                   a(
                     cls  := s"lang-alt${(langCode == lc) ?? " selected"}",
                     href := s"${routes.Article.show(article.id, lc, c.slug)}",
