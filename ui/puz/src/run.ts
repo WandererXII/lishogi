@@ -9,6 +9,7 @@ export const makeSgOpts = (run: Run, canMove: boolean): SgConfig => {
   const pos = cur.position();
   const sfen = makeSfen(pos);
   const splitSfen = sfen.split(' ');
+  const lastMove = cur.lastMove();
   return {
     sfen: { board: splitSfen[0], hands: splitSfen[2] },
     activeColor: run.pov,
@@ -24,6 +25,6 @@ export const makeSgOpts = (run: Run, canMove: boolean): SgConfig => {
       roles: handRoles('standard'),
     },
     checks: !!pos.isCheck(),
-    lastDests: cur.moveIndex > 0 ? usiToSquareNames(cur.lastMove()) : undefined,
+    lastDests: lastMove ? usiToSquareNames(lastMove) : undefined,
   };
 };

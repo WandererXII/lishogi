@@ -81,6 +81,7 @@ final class StormSelector(colls: PuzzleColls, cacheApi: CacheApi)(implicit ec: E
                               "$project" -> $doc(
                                 "sfen"   -> true,
                                 "line"   -> true,
+                                "gameId" -> true,
                                 "rating" -> $doc("$toInt" -> "$glicko.r"),
                               ),
                             ),

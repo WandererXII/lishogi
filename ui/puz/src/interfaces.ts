@@ -23,6 +23,7 @@ export interface Puzzle {
   sfen: string;
   line: string;
   rating: number;
+  lastUsi?: Usi; // game puzzles: the opponent's move played before sfen
 }
 
 export interface Run {

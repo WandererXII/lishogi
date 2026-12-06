@@ -61,11 +61,13 @@ object StormJson {
   implicit val dayWrites: OWrites[StormDay] = Json.writes[StormDay]
 
   implicit val puzzleWrites: OWrites[StormPuzzle] = OWrites { p =>
-    Json.obj(
-      "id"     -> p.id,
-      "sfen"   -> p.sfen,
-      "line"   -> p.line.toList.map(_.usi).mkString(" "),
-      "rating" -> p.rating,
-    )
+    Json
+      .obj(
+        "id"     -> p.id,
+        "sfen"   -> p.sfen,
+        "line"   -> p.line.toList.map(_.usi).mkString(" "),
+        "rating" -> p.rating,
+      )
+      .add("lastUsi" -> p.lastUsi.map(_.usi))
   }
 }

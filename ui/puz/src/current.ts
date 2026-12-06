@@ -29,7 +29,8 @@ export default class CurrentPuzzle {
 
   expectedMove = (): string => this.line[this.moveIndex];
 
-  lastMove = (): string => this.line[this.moveIndex - 1];
+  lastMove = (): Usi | undefined =>
+    this.moveIndex > 0 ? this.line[this.moveIndex - 1] : this.puzzle.lastUsi;
 
   isOver = (): boolean => this.moveIndex >= this.line.length - 1;
 }

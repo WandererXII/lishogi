@@ -126,6 +126,7 @@ const renderHistory = (ctrl: StormCtrl): VNode => {
                     miniBoard.initOneWithState(vnode.elm as HTMLElement, {
                       variant: 'standard',
                       sfen: round.puzzle.sfen,
+                      lastMove: round.puzzle.lastUsi,
                       orientation: toColor(round.puzzle.sfen.split(' ')[1]),
                     }),
                   destroy: vnode => miniBoard.destroy(vnode.elm as HTMLElement),

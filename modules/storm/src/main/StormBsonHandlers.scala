@@ -29,7 +29,24 @@ private object StormBsonHandlers {
           .toNel
           .toTry("Empty move list?!")
         rating <- r.getAsTry[Int]("rating")
-      } yield StormPuzzle(id, sfen, line, rating)
+        // game puzzles: sfen is before the opponent's move `line.head`, serve them like tsume
+        puzzle <- r
+          .getAsOpt[String]("gameId")
+          .fold(StormPuzzle(id, sfen, line, rating, none).some) { _ =>
+            for {
+              pos      <- sfen.toPosition(shogi.variant.Standard)
+              after    <- pos(line.head).toOption
+              solution <- line.tail.toNel
+            } yield StormPuzzle(
+              id,
+              after.toSfenWithoutMoveNumber,
+              solution,
+              rating,
+              line.head.some,
+            )
+          }
+          .toTry(s"Invalid game puzzle line ${id.value}")
+      } yield puzzle
     }
 
   implicit lazy val stormDayIdHandler: BSONHandler[StormDay.Id] = {
