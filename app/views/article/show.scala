@@ -36,7 +36,14 @@ object show {
       openGraph = lila.app.ui
         .OpenGraph(
           `type` = "article",
-          image = article.image(langCode),
+          image = article
+            .image(langCode)
+            .map(
+              urlOrImageStorageUrl(
+                _,
+                lila.common.ImageStorage.Imgproxy.opts(width = 1200, height = 630).some,
+              ),
+            ),
           title = article.title(langCode),
           url =
             s"$netBaseUrl${routes.Article.show(article.id, langCode, article.slug(langCode)).url}",
@@ -114,6 +121,9 @@ object show {
               span(cls := "text", dataIcon := Icons.person)(
                 showUsernameById(article.author.some, withOnline = false),
               ),
+              article.translator(langCode) map { t =>
+                span(cls := "text translator")(s"${trans.article.translator.txt()}: $t")
+              },
               !article.isSystemPage option a(
                 cls                := "text like-button",
                 attr("data-liked") := liked.toString,
@@ -130,9 +140,6 @@ object show {
               ),
               div(cls := "langs")(
                 article.translations.toSeq.map { case (lc, c) =>
-              article.translator(langCode) map { t =>
-                span(cls := "text translator")(s"${trans.article.translator.txt()}: $t")
-              },
                   a(
                     cls  := s"lang-alt${(langCode == lc) ?? " selected"}",
                     href := s"${routes.Article.show(article.id, lc, c.slug)}",
@@ -149,7 +156,12 @@ object show {
           ),
           !article.isSystemPage option (
             if (isAuthorOrMod)
-              div(cls := "chip-list", attr("data-url") := routes.Article.setCategories(article.id))(
+              div(
+                cls              := "chip-list",
+                attr("data-url") := routes.Article.setCategories(article.id),
+                attr("data-max") := (Article.Category.MaxPerArticle - (!isMod && article.categories
+                  .contains(Article.Category.Official)).??(1)),
+              )(
                 Article.Category.all.filter(c => c != Article.Category.Official || isMod) map { c =>
                   div(
                     cls                := s"chip${article.categories.contains(c) ?? " selected"}",

@@ -96,11 +96,11 @@ final class ArticleApi(
       id: Article.ID,
       categories: List[Article.Category],
   ): Fu[List[Article.Category]] = {
-    val c = categories.take(Article.Category.MaxPerArticle)
+    val c = categories.distinct.take(Article.Category.MaxPerArticle)
     coll.update
       .one(
         $id(id),
-        $set(F.categories -> categories.map(_.key)),
+        $set(F.categories -> c.map(_.key)),
       )
       .void inject c
   }

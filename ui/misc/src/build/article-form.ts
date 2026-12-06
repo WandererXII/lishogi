@@ -13,7 +13,7 @@ function initEditor(selector: string, textareaSelector: string) {
     el,
     height: '500px',
     initialEditType: 'wysiwyg',
-    hideModeSwitch: !el.dataset.mod,
+    hideModeSwitch: el.dataset.mod !== 'true',
     usageStatistics: false,
     initialValue: textarea.value || '',
     autofocus: false,

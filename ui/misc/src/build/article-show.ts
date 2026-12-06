@@ -1,23 +1,24 @@
 import { icons } from 'common/icons';
 import { debounce } from 'common/timings';
 
-const maxCategs = 3;
+const defaultMaxCategs = 3;
 
 window.lishogi.ready.then(() => {
   const match = window.location.pathname.match(/^\/article\/([^/]+)\//);
   const id = match?.[1];
   if (!id) throw new Error('no id');
 
-  const chipList = document.querySelector<HTMLElement>('.chip-list');
+  const chipList = document.querySelector<HTMLElement>('.chip-list[data-url]');
 
   if (chipList) {
+    const maxCategs = Number(chipList.dataset.max) || defaultMaxCategs;
     const chips = Array.from(chipList.querySelectorAll<HTMLElement>('.chip'));
     const selected = new Set<string>(
       chips.filter(chip => chip.classList.contains('selected')).map(chip => chip.dataset.categ!),
     );
 
     function updateFullState() {
-      if (selected.size >= 3) chipList!.classList.add('full');
+      if (selected.size >= maxCategs) chipList!.classList.add('full');
       else chipList!.classList.remove('full');
     }
     updateFullState();

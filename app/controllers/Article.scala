@@ -265,11 +265,17 @@ final class Article(env: Env) extends LilaController(env) {
     AuthBody { implicit ctx => _ =>
       AsAuthorOrMod(id, editableOnly = true) { art =>
         if (art.editable || isGranted(_.ArticleMod)) {
-          val categs =
+          val isMod = isGranted(_.ArticleMod)
+          val requested =
             get("categs").toList
               .flatMap(_.split(','))
               .flatMap(ArticleModel.Category.byKey)
-              .filter(c => c != ArticleModel.Category.Official || isGranted(_.ArticleMod))
+              .filter(c => c != ArticleModel.Category.Official || isMod)
+          // keep a mod-set Official, first so the limit keeps it
+          val categs =
+            if (!isMod && art.categories.contains(ArticleModel.Category.Official))
+              ArticleModel.Category.Official :: requested
+            else requested
           JsonOk(api.setCategories(id, categs).map(_.map(_.key)))
         } else Unauthorized.fuccess
       }
