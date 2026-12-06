@@ -245,7 +245,7 @@ final class Article(env: Env) extends LilaController(env) {
                   stateKey == ArticleModel.State.Published.key && isGranted(_.ArticlePublisher)
                 )
                   Some(api.publish(id, me.id, 10))
-                else if (stateKey == ArticleModel.State.ToPublish.key)
+                else if (stateKey == ArticleModel.State.ToPublish.key && (!art.published || isMod))
                   Some(api.submitForPublishing(id))
                 else if (stateKey == ArticleModel.State.Draft.key && (!art.published || isMod))
                   Some(api.draft(id))
