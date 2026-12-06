@@ -110,6 +110,10 @@ export default class StormCtrl {
 
     let captureSound = pos.board.occupied.has(md.to);
 
+    // read before playing: play empties md.from and flips the turn
+    const turn = pos.turn;
+    const role = isMove(md) ? pos.board.roleAt(md.from) : undefined;
+
     pos = pos.play(md);
 
     const outcome = pos.outcome()?.result;
@@ -118,8 +122,7 @@ export default class StormCtrl {
     if (
       (outcome && winResult.includes(outcome)) ||
       usi == puzzle.expectedMove() ||
-      (!isDrop(md) &&
-        this.isSameMove(usi, puzzle.expectedMove(), pos.turn, pos.board.roleAt(md.from)))
+      (!isDrop(md) && this.isSameMove(usi, puzzle.expectedMove(), turn, role))
     ) {
       puzzle.moveIndex++;
       this.run.combo.inc();
