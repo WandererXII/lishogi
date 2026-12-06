@@ -258,11 +258,6 @@ object RoundSocket {
         else if (pov.game.isSlow) 2
         else 1
       } / {
-        pov.game.position.materialImbalance match {
-          case i if (pov.color.sente && i <= -4) || (pov.color.gote && i >= 4) => 3
-          case _                                                               => 1
-        }
-      } / {
         if (pov.player.hasUser) 1 else 2
       }
 
