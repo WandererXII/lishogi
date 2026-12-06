@@ -88,7 +88,10 @@ final private class Finisher(
       game,
       _.IllegalMove,
       winner = winner.some,
-    ) >>- messenger.systemTrans(game, trans.xPlayedIllegalMove, (!winner, game.isHandicap).some)
+    ) >>- {
+      messenger.systemTrans(game, trans.xPlayedIllegalMove, (!winner, game.isHandicap).some)
+      playban.other(game, _.IllegalMove, winner.some).unit
+    }
   }
 
   def other(
