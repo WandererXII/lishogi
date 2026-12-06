@@ -57,7 +57,11 @@ export default class StormCtrl {
     }, config.timeToStart + 1000);
   }
 
+  // only a started, not yet ended run can end
+  private canEnd = (): boolean => !!this.run.clock.startAt && !this.run.endAt;
+
   end = (): void => {
+    if (!this.canEnd()) return;
     this.run.history.reverse();
     this.run.endAt = getNow();
     this.redraw();
@@ -70,6 +74,7 @@ export default class StormCtrl {
   };
 
   endNow = (): void => {
+    if (!this.canEnd()) return;
     this.pushToHistory(false);
     this.end();
   };
@@ -228,5 +233,5 @@ export default class StormCtrl {
   };
 
   private hotkeys = () =>
-    window.lishogi.mousetrap.bind('space', () => location.reload()).bind('return', this.end);
+    window.lishogi.mousetrap.bind('space', () => location.reload()).bind('return', this.endNow);
 }
