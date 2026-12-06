@@ -283,9 +283,12 @@ final class Article(env: Env) extends LilaController(env) {
           .bindFromRequest()
           .fold(
             _ => BadRequest.fuccess,
-            systemKey => {
-              api.setSystemKey(id, systemKey) >> Redirect(routes.Article.showRedirect(id)).fuccess
-            },
+            systemKey =>
+              api.setSystemKey(id, systemKey) map {
+                case true => Redirect(routes.Article.showRedirect(id))
+                case false =>
+                  BadRequest(s"System key '$systemKey' is already used by another article")
+              },
           )
       } else Unauthorized.fuccess
     }
@@ -408,7 +411,7 @@ final class Article(env: Env) extends LilaController(env) {
     }
 
   private def authorOrMod(article: ArticleModel)(implicit ctx: Context): Boolean =
-    ctx.userId.has(article.author) || isGranted(_.ArticleMod)
+    isGranted(_.ArticleMod) || (!article.isSystemPage && ctx.userId.has(article.author))
 
   private def AsAuthorOrMod(
       id: ArticleModel.ID,

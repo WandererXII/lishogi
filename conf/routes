@@ -78,7 +78,7 @@ POST  /article/delete/:id              controllers.Article.deleteArticle(id: Str
 POST  /article/delete/:id/:lang        controllers.Article.deleteLang(id: String, lang: String)
 POST  /article/state/:id               controllers.Article.setState(id: String)
 POST  /article/categories/:id          controllers.Article.setCategories(id: String)
-POST  /article/system-key/:key         controllers.Article.setSystemKey(key: String)
+POST  /article/system-key/:id          controllers.Article.setSystemKey(id: String)
 POST  /article/like/:id                controllers.Article.like(id: String)
 GET   /article/discuss/:id             controllers.Article.discuss(id: String)
 GET   /article/:id                     controllers.Article.showRedirect(id: String)

@@ -172,24 +172,29 @@ final class ArticleApi(
       }
     }
 
-  def setSystemKey(id: Article.ID, key: String): Funit =
+  def setSystemKey(id: Article.ID, key: String): Fu[Boolean] =
     if (key.isEmpty)
-      coll.update
-        .one(
-          $id(id),
-          $unset(F.systemKey),
-        )
-        .void
+      coll.update.one($id(id), $unset(F.systemKey)) >>
+        coll.update
+          .one(
+            $id(id) ++ $doc(F.state -> Article.State.Published.key, F.publishedAt $exists false),
+            $set(F.state -> Article.State.Draft.key),
+          )
+          .inject(true)
     else
-      coll.update
-        .one(
-          $id(id),
-          $set(
-            F.systemKey -> key,
-            F.state     -> Article.State.Published.key,
-          ),
-        )
-        .void
+      coll.exists($doc(F.systemKey -> key, F.id $ne id)) flatMap {
+        case true => fuFalse
+        case false =>
+          coll.update
+            .one(
+              $id(id),
+              $set(
+                F.systemKey -> key,
+                F.state     -> Article.State.Published.key,
+              ),
+            )
+            .inject(true)
+      }
 
   def liked(id: Article.ID, userId: User.ID): Fu[Boolean] =
     coll.exists($id(id) ++ $doc(F.likers -> userId))

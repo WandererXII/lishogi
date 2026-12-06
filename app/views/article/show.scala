@@ -15,7 +15,7 @@ object show {
       langCode: Article.Lang.Code,
       liked: Boolean,
   )(implicit ctx: Context) = {
-    val isAuthor      = ctx.me.exists(_.id == article.author)
+    val isAuthor      = !article.isSystemPage && ctx.me.exists(_.id == article.author)
     val isMod         = isGranted(_.ArticleMod)
     val isAdmin       = isGranted(_.Admin)
     val isAuthorOrMod = isAuthor || isMod
