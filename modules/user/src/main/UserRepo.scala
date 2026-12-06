@@ -177,7 +177,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       .one(
         $id(userId),
         newHighScore.fold(incStormRuns) { score =>
-          incStormRuns ++ $set("perfs.storm.score" -> score)
+          incStormRuns ++ $max("perfs.storm.score" -> score)
         },
       )
       .void

@@ -16,7 +16,9 @@ import lila.user.UserRepo
 // stores data of the best run of the day
 // plus the number of runs
 case class StormDay(
-    _id: StormDay.Id,
+    _id: String,
+    userId: User.ID,
+    day: Day,
     score: Int,
     moves: Int,
     errors: Int,
@@ -44,15 +46,27 @@ case class StormDay(
 
 object StormDay {
 
-  case class Id(userId: User.ID, day: Day)
-  object Id {
-    def today(userId: User.ID)     = Id(userId, Day.today)
-    def lastWeek(userId: User.ID)  = Id(userId, Day daysAgo 7)
-    def lastMonth(userId: User.ID) = Id(userId, Day daysAgo 30)
-    def allTime(userId: User.ID)   = Id(userId, Day(0))
+  // one document per user and day; `_id` is random, like activity documents
+  object BSONFields {
+    val id      = "_id"
+    val userId  = "u"
+    val day     = "d"
+    val score   = "score"
+    val moves   = "moves"
+    val errors  = "errors"
+    val combo   = "combo"
+    val time    = "time"
+    val highest = "highest"
+    val runs    = "runs"
   }
 
-  def empty(id: Id) = StormDay(id, 0, 0, 0, 0, 0, 0, 0)
+  private[storm] def byUser(userId: User.ID): Bdoc = $doc(BSONFields.userId -> userId)
+
+  private[storm] def byUserAndDay(userId: User.ID, day: Day): Bdoc =
+    byUser(userId) ++ $doc(BSONFields.day -> day.value)
+
+  def empty(userId: User.ID, day: Day) =
+    StormDay(lila.common.ThreadLocalRandom nextString 8, userId, day, 0, 0, 0, 0, 0, 0, 0)
 }
 
 final class StormDayApi(coll: Coll, highApi: StormHighApi, userRepo: UserRepo, sign: StormSign)(
@@ -67,18 +81,19 @@ final class StormDayApi(coll: Coll, highApi: StormHighApi, userRepo: UserRepo, s
     user ?? { u =>
       if (sign.check(u, ~data.signed)) {
         Bus.publish(lila.hub.actorApi.storm.StormRun(u.id, data.score), "stormRun")
-        highApi get u.id flatMap { prevHigh =>
-          val todayId = Id today u.id
+        // one day for the whole run, so a run around midnight is stored and cached consistently
+        val today = Day.today
+        highApi.get(u.id, today) flatMap { prevHigh =>
           coll
-            .one[StormDay]($id(todayId))
+            .one[StormDay](byUserAndDay(u.id, today))
             .map {
-              _.getOrElse(StormDay empty todayId) add data
+              _.getOrElse(StormDay.empty(u.id, today)) add data
             }
             .flatMap { day =>
               coll.update.one($id(day._id), day, upsert = true)
             }
             .flatMap { _ =>
-              val (high, newHigh) = highApi.update(u.id, prevHigh, data.score)
+              val (high, newHigh) = highApi.update(u.id, today, prevHigh, data.score)
               userRepo.addStormRun(
                 u.id,
                 high.allTime.some.filter(prevHigh.allTime <),
@@ -106,23 +121,24 @@ final class StormDayApi(coll: Coll, highApi: StormHighApi, userRepo: UserRepo, s
     Paginator(
       adapter = new Adapter[StormDay](
         collection = coll,
-        selector = idRegexFor(userId),
+        selector = byUser(userId),
         projection = none,
-        sort = $sort desc "_id",
+        sort = newestFirst,
       ),
       page,
       MaxPerPage(30),
     )
 
+  // removes every day of the user, `delete.one` with no limit is a multi-delete
   def eraseAllFor(user: User) =
-    coll.delete.one(idRegexFor(user.id)).void
+    coll.delete.one(byUser(user.id)).void
 
   def apiHistory(userId: User.ID, days: Int): Fu[List[StormDay]] =
     coll
-      .find(idRegexFor(userId))
-      .sort($sort desc "_id")
+      .find(byUser(userId))
+      .sort(newestFirst)
       .cursor[StormDay](ReadPreference.secondaryPreferred)
       .list(days)
 
-  private def idRegexFor(userId: User.ID) = $doc("_id" $startsWith s"${userId}:")
+  private val newestFirst = $sort desc BSONFields.day
 }

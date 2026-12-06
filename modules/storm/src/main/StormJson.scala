@@ -55,10 +55,19 @@ object StormJson {
 
   private val dateFormat = DateTimeFormat forPattern "Y/M/d"
 
-  implicit val dayIdWrites: Writes[StormDay.Id] = Writes { id =>
-    JsString(dateFormat print id.day.toDate)
+  // same shape as before: the date as `_id`, the user and the document id are not exposed
+  implicit val dayWrites: OWrites[StormDay] = OWrites { d =>
+    Json.obj(
+      "_id"     -> dateFormat.print(d.day.toDate),
+      "score"   -> d.score,
+      "moves"   -> d.moves,
+      "errors"  -> d.errors,
+      "combo"   -> d.combo,
+      "time"    -> d.time,
+      "highest" -> d.highest,
+      "runs"    -> d.runs,
+    )
   }
-  implicit val dayWrites: OWrites[StormDay] = Json.writes[StormDay]
 
   implicit val puzzleWrites: OWrites[StormPuzzle] = OWrites { p =>
     Json

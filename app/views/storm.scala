@@ -105,7 +105,7 @@ object storm {
             tbody(cls := "infinite-scroll")(
               history.currentPageResults.map { day =>
                 tr(
-                  td(showDate(day._id.day.toDate)),
+                  td(showDate(day.day.toDate)),
                   td(numberTag(cls := "score")(day.score)),
                   td(numberTag(day.moves)),
                   td(numberTag(f"${day.accuracyPercent}%1.1f"), "%"),

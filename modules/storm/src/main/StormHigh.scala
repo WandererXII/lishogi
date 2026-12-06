@@ -33,16 +33,23 @@ object StormHigh {
 
 final class StormHighApi(coll: Coll, cacheApi: CacheApi)(implicit ctx: ExecutionContext) {
 
-  import StormBsonHandlers._
   import StormHigh.NewHigh
 
-  def get(userId: User.ID): Fu[StormHigh] = cache get userId
+  // keyed by day so that cached highs roll over with the day, week and month windows
+  def get(userId: User.ID, day: lila.common.Day = lila.common.Day.today): Fu[StormHigh] =
+    cache.get(userId -> day.value)
 
-  def update(userId: User.ID, prev: StormHigh, score: Int): (StormHigh, Option[NewHigh]) = {
+  // `day` must be the one `prev` was read with, so the result is cached under the same key
+  def update(
+      userId: User.ID,
+      day: lila.common.Day,
+      prev: StormHigh,
+      score: Int,
+  ): (StormHigh, Option[NewHigh]) = {
     val newHigh = prev update score
     newHigh -> {
       (newHigh != prev) ?? {
-        cache.put(userId, fuccess(newHigh))
+        cache.put(userId -> day.value, fuccess(newHigh))
         import NewHigh._
         if (newHigh.allTime > prev.allTime) AllTime(prev.allTime).some
         else if (newHigh.month > prev.month) Month(prev.month).some
@@ -52,24 +59,27 @@ final class StormHighApi(coll: Coll, cacheApi: CacheApi)(implicit ctx: Execution
     }
   }
 
-  private val cache = cacheApi[User.ID, StormHigh](512, "storm.high") {
+  private val cache = cacheApi[(User.ID, Int), StormHigh](512, "storm.high") {
     _.expireAfterAccess(1 hour).buildAsyncFuture(compute)
   }
 
-  private def compute(userId: User.ID): Fu[StormHigh] =
+  private def compute(key: (User.ID, Int)): Fu[StormHigh] = {
+    val (userId, today) = key
     coll
       .aggregateOne() { framework =>
         import framework._
-        def matchSince(sinceId: User.ID => StormDay.Id) = Match($doc("_id" $gte sinceId(userId)))
-        val scoreSort                                   = Sort(Descending("score"))
-        Match($doc("_id" $lte StormDay.Id.today(userId) $gt StormDay.Id.allTime(userId))) -> List(
-          Project($doc("score" -> true)),
-          Sort(Descending("_id")),
+        import StormDay.BSONFields
+        def matchSince(daysAgo: Int) =
+          Match($doc(BSONFields.day $gte (today - daysAgo)))
+        val scoreSort = Sort(Descending(BSONFields.score))
+        Match(StormDay.byUser(userId) ++ $doc(BSONFields.day $gt 0 $lte today)) -> List(
+          Project($doc(BSONFields.id -> false, BSONFields.day -> true, BSONFields.score -> true)),
+          Sort(Descending(BSONFields.day)),
           Facet(
             List(
-              "day"     -> List(Limit(1), matchSince(StormDay.Id.today)),
-              "week"    -> List(Limit(7), matchSince(StormDay.Id.lastWeek), scoreSort, Limit(1)),
-              "month"   -> List(Limit(30), matchSince(StormDay.Id.lastMonth), scoreSort, Limit(1)),
+              "day"     -> List(Limit(1), matchSince(0)),
+              "week"    -> List(Limit(7), matchSince(7), scoreSort, Limit(1)),
+              "month"   -> List(Limit(30), matchSince(30), scoreSort, Limit(1)),
               "allTime" -> List(scoreSort, Limit(1)),
             ),
           ),
@@ -86,4 +96,5 @@ final class StormHighApi(coll: Coll, cacheApi: CacheApi)(implicit ctx: Execution
         )
       }
       .map(_ | StormHigh.default)
+  }
 }
