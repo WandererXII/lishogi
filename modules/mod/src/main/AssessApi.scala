@@ -45,20 +45,22 @@ final class AssessApi(
   def createPlayerAssessment(assessed: PlayerAssessment) =
     assessRepo.coll.update.one($id(assessed._id), assessed, upsert = true).void
 
-  private def getPlayerAssessmentsByUserId(userId: String, nb: Int) =
+  private def getPlayerAssessmentsByUserId(userId: String, nb: Int, readPref: ReadPreference) =
     assessRepo.coll
       .find($doc("userId" -> userId))
       .sort($doc("date" -> -1))
-      .cursor[PlayerAssessment](ReadPreference.secondaryPreferred)
+      .cursor[PlayerAssessment](readPref)
       .gather[List](nb)
 
+  // use primary when reading right after writing assessments
   private def getPlayerAggregateAssessment(
       userId: String,
       nb: Int = 100,
+      readPref: ReadPreference = ReadPreference.secondaryPreferred,
   ): Fu[Option[PlayerAggregateAssessment]] =
     userRepo byId userId flatMap {
       _.filter(_.noBot) ?? { user =>
-        getPlayerAssessmentsByUserId(userId, nb) map { games =>
+        getPlayerAssessmentsByUserId(userId, nb, readPref) map { games =>
           games.nonEmpty option PlayerAggregateAssessment(user, games)
         }
       }
@@ -113,7 +115,7 @@ final class AssessApi(
     }
 
   def assessUser(userId: String): Funit = {
-    getPlayerAggregateAssessment(userId) flatMap {
+    getPlayerAggregateAssessment(userId, readPref = ReadPreference.primary) flatMap {
       case Some(playerAggregateAssessment) =>
         playerAggregateAssessment.action match {
           case AccountAction.MarkEngine =>
