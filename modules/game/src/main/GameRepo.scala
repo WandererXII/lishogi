@@ -20,7 +20,6 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
   import BSONHandlers._
   import Game.ID
   import Game.{ BSONFields => F }
-  import Player.holdAlertBSONHandler
 
   def game(gameId: ID): Fu[Option[Game]] = coll.byId[Game](gameId)
 
@@ -239,52 +238,6 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   def incBookmarks(id: ID, value: Int) =
     coll.update.one($id(id), $inc(F.bookmarks -> value)).void
-
-  def setHoldAlert(pov: Pov, alert: Player.HoldAlert): Funit =
-    coll
-      .updateField(
-        $id(pov.gameId),
-        holdAlertField(pov.color),
-        alert,
-      )
-      .void
-
-  def setBorderAlert(pov: Pov) = setHoldAlert(pov, Player.HoldAlert(0, 0, 20))
-
-  def holdAlerts(game: Game): Fu[Player.HoldAlert.Map] =
-    coll.one[Bdoc](
-      $doc(
-        F.id -> game.id,
-        $or(
-          holdAlertField(shogi.Sente) $exists true,
-          holdAlertField(shogi.Gote) $exists true,
-        ),
-      ),
-      $doc(
-        F.id                        -> false,
-        holdAlertField(shogi.Sente) -> true,
-        holdAlertField(shogi.Gote)  -> true,
-      ).some,
-    ) map {
-      _.fold(Player.HoldAlert.emptyMap) { doc =>
-        def holdAlertOf(playerField: String) =
-          doc.child(playerField).flatMap(_.getAsOpt[Player.HoldAlert](Player.BSONFields.holdAlert))
-        Color.Map(
-          sente = holdAlertOf("p0"),
-          gote = holdAlertOf("p1"),
-        )
-      }
-    }
-
-  def hasHoldAlert(pov: Pov): Fu[Boolean] =
-    coll.exists(
-      $doc(
-        $id(pov.gameId),
-        holdAlertField(pov.color) $exists true,
-      ),
-    )
-
-  private def holdAlertField(color: Color) = s"p${color.fold(0, 1)}.${Player.BSONFields.holdAlert}"
 
   // sealedUsi is None for force-paused games
   def pause(id: ID, sealedUsi: Option[shogi.format.usi.Usi]) =

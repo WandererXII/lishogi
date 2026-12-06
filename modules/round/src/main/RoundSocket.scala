@@ -171,8 +171,7 @@ final class RoundSocket(
     case Protocol.In.Bye(fullId) => tellRound(fullId.gameId, ByePlayer(fullId.playerId))
     case RP.In.TellRoomSri(_, P.In.TellSri(_, _, tpe, _)) =>
       logger.warn(s"Unhandled round socket message: $tpe")
-    case hold: Protocol.In.HoldAlert => tellRound(hold.fullId.gameId, hold)
-    case r: Protocol.In.SelfReport   => Bus.publish(r, "selfReport")
+    case r: Protocol.In.SelfReport => Bus.publish(r, "selfReport")
     case P.In.TellSri(sri, userId, tpe, msg) => // eval cache
       Bus.publish(TellSriIn(sri.value, userId, msg), s"remoteSocketIn:$tpe")
     case RP.In.SetVersions(versions) =>
@@ -273,7 +272,6 @@ object RoundSocket {
           extends P.In
       case class WatcherChatSay(gameId: Game.Id, userId: User.ID, msg: String)       extends P.In
       case class Bye(fullId: FullId)                                                 extends P.In
-      case class HoldAlert(fullId: FullId, ip: IpAddress, mean: Int, sd: Int)        extends P.In
       case class Flag(gameId: Game.Id, color: Color, fromPlayerId: Option[PlayerId]) extends P.In
       case class Berserk(gameId: Game.Id, userId: User.ID)                           extends P.In
       case class SelfReport(fullId: FullId, ip: IpAddress, userId: Option[User.ID], name: String)
@@ -326,13 +324,6 @@ object RoundSocket {
               Berserk(Game.Id(gameId), userId).some
             }
           case "r/bye" => Bye(Game.FullId(raw.args)).some
-          case "r/hold" =>
-            raw.get(4) { case Array(fullId, ip, meanS, sdS) =>
-              for {
-                mean <- meanS.toIntOption
-                sd   <- sdS.toIntOption
-              } yield HoldAlert(FullId(fullId), IpAddress(ip), mean, sd)
-            }
           case "r/report" =>
             raw.get(4) { case Array(fullId, ip, user, name) =>
               SelfReport(FullId(fullId), IpAddress(ip), P.In.optional(user), name).some

@@ -90,29 +90,27 @@ final class AssessApi(
         }).sequenceFu.void
       }) >> assessUser(user.id)
 
-  def onAnalysisReady(game: Game, analysis: Analysis, thenAssessUser: Boolean = true): Funit =
-    gameRepo holdAlerts game flatMap { holdAlerts =>
-      def consistentMoveTimes(game: Game)(player: Player) =
-        Statistics.moderatelyConsistentMoveTimes(Pov(game, player))
-      val shouldAssess =
-        if (!game.source.exists(assessableSources.contains)) false
-        else if (game.mode.casual) false
-        else if (Player.HoldAlert suspicious holdAlerts) true
-        else if (game.isCorrespondence) false
-        else if (game.playedPlies < 40) false
-        else if (game.players exists consistentMoveTimes(game)) true
-        else if (game.createdAt isBefore bottomDate) false
-        else true
-      shouldAssess.?? {
-        val analysed        = Analysed(game, analysis, holdAlerts)
-        val assessibleSente = Assessible(analysed, shogi.Sente)
-        val assessibleGote  = Assessible(analysed, shogi.Gote)
-        createPlayerAssessment(assessibleSente playerAssessment) >>
-          createPlayerAssessment(assessibleGote playerAssessment)
-      } >> ((shouldAssess && thenAssessUser) ?? {
-        game.sentePlayer.userId.??(assessUser) >> game.gotePlayer.userId.??(assessUser)
-      })
-    }
+  def onAnalysisReady(game: Game, analysis: Analysis, thenAssessUser: Boolean = true): Funit = {
+    def consistentMoveTimes(game: Game)(player: Player) =
+      Statistics.moderatelyConsistentMoveTimes(Pov(game, player))
+    val shouldAssess =
+      if (!game.source.exists(assessableSources.contains)) false
+      else if (game.mode.casual) false
+      else if (game.isCorrespondence) false
+      else if (game.playedPlies < 40) false
+      else if (game.players exists consistentMoveTimes(game)) true
+      else if (game.createdAt isBefore bottomDate) false
+      else true
+    shouldAssess.?? {
+      val analysed        = Analysed(game, analysis)
+      val assessibleSente = Assessible(analysed, shogi.Sente)
+      val assessibleGote  = Assessible(analysed, shogi.Gote)
+      createPlayerAssessment(assessibleSente playerAssessment) >>
+        createPlayerAssessment(assessibleGote playerAssessment)
+    } >> ((shouldAssess && thenAssessUser) ?? {
+      game.sentePlayer.userId.??(assessUser) >> game.gotePlayer.userId.??(assessUser)
+    })
+  }
 
   def assessUser(userId: String): Funit = {
     getPlayerAggregateAssessment(userId, readPref = ReadPreference.primary) flatMap {
@@ -182,12 +180,10 @@ final class AssessApi(
       else if (!game.mode.rated) fuccess(none)
       // discard old games
       else if (game.createdAt isBefore bottomDate) fuccess(none)
-      // someone is using a bot
       else
-        gameRepo holdAlerts game map { holdAlerts =>
-          if (Player.HoldAlert suspicious holdAlerts) HoldAlert.some
+        fuccess {
           // sente has consistent move times
-          else if (senteSuspCoefVariation.isDefined && randomPercent(70))
+          if (senteSuspCoefVariation.isDefined && randomPercent(70))
             senteSuspCoefVariation.map(_ => SenteMoveTime)
           // gote has consistent move times
           else if (goteSuspCoefVariation.isDefined && randomPercent(70))

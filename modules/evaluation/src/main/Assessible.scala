@@ -7,10 +7,9 @@ import shogi.Color
 import lila.analyse.Accuracy
 import lila.analyse.Analysis
 import lila.game.Game
-import lila.game.Player
 import lila.game.Pov
 
-case class Analysed(game: Game, analysis: Analysis, holdAlerts: Player.HoldAlert.Map)
+case class Analysed(game: Game, analysis: Analysis)
 
 case class Assessible(analysed: Analysed, color: Color) {
   import Statistics._
@@ -35,9 +34,6 @@ case class Assessible(analysed: Analysed, color: Color) {
 
   lazy val moderateBlurRate: Boolean =
     !game.isSimul && game.playerBlurPercent(color) > 70
-
-  lazy val suspiciousHoldAlert: Boolean =
-    holdAlerts(color).exists(_.suspicious)
 
   lazy val highestChunkBlurs: Int =
     game.player(color).blurs.booleans.sliding(12).map(_.count(identity)).max
@@ -72,7 +68,6 @@ case class Assessible(analysed: Analysed, color: Color) {
     highlyConsistentMoveTimes || highlyConsistentMoveTimeStreaks,
     moderatelyConsistentMoveTimes(Pov(game, color)),
     noFastMoves(Pov(game, color)),
-    suspiciousHoldAlert,
   )
 
   private val T = true
@@ -82,39 +77,36 @@ case class Assessible(analysed: Analysed, color: Color) {
     import GameAssessment._
     val flags = mkFlags
     val assessment = flags match {
-      //               SF1 SF2 BLR1 BLR2 HCMT MCMT NFM Holds
-      case PlayerFlags(T, _, T, _, _, _, T, _) =>
+      //               SF1 SF2 BLR1 BLR2 HCMT MCMT NFM
+      case PlayerFlags(T, _, T, _, _, _, T) =>
         Cheating // high accuracy, high blurs, no fast moves
-      case PlayerFlags(T, _, _, T, _, _, _, _) => Cheating // high accuracy, moderate blurs
-      case PlayerFlags(T, _, _, _, T, _, _, _) =>
+      case PlayerFlags(T, _, _, T, _, _, _) => Cheating // high accuracy, moderate blurs
+      case PlayerFlags(T, _, _, _, T, _, _) =>
         Cheating // high accuracy, highly consistent move times
-      case PlayerFlags(_, _, T, _, T, _, _, _) =>
+      case PlayerFlags(_, _, T, _, T, _, _) =>
         Cheating // high blurs, highly consistent move times
 
-      case PlayerFlags(_, _, _, T, _, T, _, _) =>
+      case PlayerFlags(_, _, _, T, _, T, _) =>
         LikelyCheating // moderate blurs, consistent move times
-      case PlayerFlags(T, _, _, _, _, _, _, T) => LikelyCheating // Holds are bad, hmk?
-      case PlayerFlags(_, T, _, _, _, _, _, T) => LikelyCheating // Holds are bad, hmk?
-      case PlayerFlags(_, _, _, _, T, _, _, _) => LikelyCheating // very consistent move times
-      case PlayerFlags(_, T, T, _, _, _, _, _) => LikelyCheating // always has advantage, high blurs
+      case PlayerFlags(_, _, _, _, T, _, _) => LikelyCheating // very consistent move times
+      case PlayerFlags(_, T, T, _, _, _, _) => LikelyCheating // always has advantage, high blurs
 
-      case PlayerFlags(_, T, _, _, _, T, T, _) =>
+      case PlayerFlags(_, T, _, _, _, T, T) =>
         Unclear // always has advantage, consistent move times
-      case PlayerFlags(T, _, _, _, _, T, T, _) =>
+      case PlayerFlags(T, _, _, _, _, T, T) =>
         Unclear // high accuracy, consistent move times, no fast moves
-      case PlayerFlags(T, _, _, F, _, F, T, _) =>
+      case PlayerFlags(T, _, _, F, _, F, T) =>
         Unclear // high accuracy, no fast moves, but doesn't blur or flat line
 
-      case PlayerFlags(T, _, _, _, _, _, F, _) =>
+      case PlayerFlags(T, _, _, _, _, _, F) =>
         UnlikelyCheating // high accuracy, but has fast moves
 
-      case PlayerFlags(F, F, _, _, _, _, _, _) =>
+      case PlayerFlags(F, F, _, _, _, _, _) =>
         NotCheating // low accuracy, doesn't hold advantage
       case _ => NotCheating
     }
 
-    if (flags.suspiciousHoldAlert) assessment
-    else if (~game.wonBy(color)) assessment
+    if (~game.wonBy(color)) assessment
     else if (assessment == Cheating) LikelyCheating
     else if (assessment == LikelyCheating) Unclear
     else assessment
@@ -147,7 +139,6 @@ case class Assessible(analysed: Analysed, color: Color) {
       mtAvg = mtAvg,
       mtSd = mtSd,
       blurs = blurs,
-      hold = suspiciousHoldAlert,
       blurStreak = highestChunkBlurs.some.filter(0 <),
       mtStreak = highlyConsistentMoveTimeStreaks.some.filter(identity),
       tcFactor = tcFactor.some,

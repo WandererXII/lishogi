@@ -248,7 +248,6 @@ object mon {
   }
   object cheat {
     val cssBot                       = counter("cheat.cssBot").withoutTags()
-    val holdAlert                    = counter("cheat.holdAlert").withoutTags()
     def autoAnalysis(reason: String) = counter("cheat.autoAnalysis").withTag("reason", reason)
     val autoMark                     = counter("cheat.autoMark.count").withoutTags()
     val autoReport                   = counter("cheat.autoReport.count").withoutTags()

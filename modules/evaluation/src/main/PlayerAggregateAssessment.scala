@@ -23,7 +23,6 @@ case class PlayerAssessment(
     mtAvg: Int,
     mtSd: Int,
     blurs: Int,
-    hold: Boolean,
     blurStreak: Option[Int],
     mtStreak: Option[Boolean],
     tcFactor: Option[Double],
@@ -66,7 +65,6 @@ case class PlayerAggregateAssessment(
     val difs = List(
       (sfAvgBlurs, sfAvgNoBlurs),
       (sfAvgLowVar, sfAvgHighVar),
-      (sfAvgHold, sfAvgNoHold),
     )
 
     val actionable: Boolean = {
@@ -122,10 +120,6 @@ case class PlayerAggregateAssessment(
   val sfAvgLowVar  = sfAvgGiven(a => a.mtSd.toDouble / a.mtAvg < 0.5)
   val sfAvgHighVar = sfAvgGiven(a => a.mtSd.toDouble / a.mtAvg >= 0.5)
 
-  // Average SF Avg and CI given bot
-  val sfAvgHold   = sfAvgGiven(_.hold)
-  val sfAvgNoHold = sfAvgGiven(!_.hold)
-
   def isGreatUser = user.perfs.bestRating > 2000 && user.count.rated >= 75
 
   def isNewRatedUser = user.count.rated < 10
@@ -173,7 +167,6 @@ case class PlayerFlags(
     highlyConsistentMoveTimes: Boolean,
     moderatelyConsistentMoveTimes: Boolean,
     noFastMoves: Boolean,
-    suspiciousHoldAlert: Boolean,
 )
 
 object PlayerFlags {
@@ -193,7 +186,6 @@ object PlayerFlags {
         highlyConsistentMoveTimes = r boolD "hcmt",
         moderatelyConsistentMoveTimes = r boolD "cmt",
         noFastMoves = r boolD "nfm",
-        suspiciousHoldAlert = r boolD "sha",
       )
 
     def writes(w: BSON.Writer, o: PlayerFlags) =
@@ -205,7 +197,6 @@ object PlayerFlags {
         "hcmt" -> w.boolO(o.highlyConsistentMoveTimes),
         "cmt"  -> w.boolO(o.moderatelyConsistentMoveTimes),
         "nfm"  -> w.boolO(o.noFastMoves),
-        "sha"  -> w.boolO(o.suspiciousHoldAlert),
       )
   }
 }

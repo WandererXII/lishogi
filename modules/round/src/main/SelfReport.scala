@@ -7,7 +7,6 @@ import lila.user.UserRepo
 
 final class SelfReport(
     tellRound: TellRound,
-    gameRepo: lila.game.GameRepo,
     userRepo: UserRepo,
     proxyRepo: GameProxyRepo,
 )(implicit ec: scala.concurrent.ExecutionContext) {
@@ -47,7 +46,7 @@ final class SelfReport(
                   lila.round.actorApi.round.Cheat(pov.color),
                 )
               }
-              else gameRepo.setBorderAlert(pov).void
+              else funit
             }
           }
       }

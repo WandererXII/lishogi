@@ -103,7 +103,6 @@ export interface Player {
   onGame: boolean;
   gone: number | boolean;
   blurs?: Blurs;
-  hold?: Hold;
   ratingDiff?: number;
   rating?: number;
   provisional?: string;
@@ -185,12 +184,6 @@ interface Perf {
 interface Blurs {
   nb: number;
   percent: number;
-}
-
-interface Hold {
-  ply: number;
-  mean: number;
-  sd: number;
 }
 
 export type ContinueMode = 'friend' | 'ai';

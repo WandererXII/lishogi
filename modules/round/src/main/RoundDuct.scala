@@ -21,7 +21,6 @@ import lila.game.Game.PlayerId
 import lila.game.GameRepo
 import lila.game.Pov
 import lila.game.Progress
-import lila.game.{ Player => GamePlayer }
 import lila.hub.Duct
 import lila.hub.actorApi.round.Abort
 import lila.hub.actorApi.round.BotPlay
@@ -194,23 +193,6 @@ final private[round] class RoundDuct(
           case l: lila.chat.UserLine => Event.UserMessage(l)
           case l: lila.chat.AnonLine => Event.AnonMessage(l)
         }))
-      }
-
-    case Protocol.In.HoldAlert(fullId, ip, mean, sd) =>
-      handle(fullId.playerId) { pov =>
-        gameRepo hasHoldAlert pov flatMap {
-          case true => funit
-          case false =>
-            lila
-              .log("cheat")
-              .info(
-                s"hold alert $ip https://lishogi.org/${pov.gameId}/${pov.color.name}#${pov.game.plies} ${pov.player.userId | "anon"} mean: $mean SD: $sd",
-              )
-            lila.mon.cheat.holdAlert.increment()
-            gameRepo
-              .setHoldAlert(pov, GamePlayer.HoldAlert(ply = pov.game.plies, mean = mean, sd = sd))
-              .void
-        } inject Nil
       }
 
     case a: lila.analyse.actorApi.AnalysisProgress =>

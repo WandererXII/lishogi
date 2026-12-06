@@ -6,7 +6,6 @@ object AutoAnalysis {
 
   object Reason {
 
-    case object HoldAlert            extends Reason
     case object SenteMoveTime        extends Reason
     case object GoteMoveTime         extends Reason
     case object Blurs                extends Reason

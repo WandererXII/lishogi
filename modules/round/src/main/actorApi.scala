@@ -6,7 +6,6 @@ import scala.concurrent.Promise
 import shogi.Color
 import shogi.format.usi.Usi
 
-import lila.common.IpAddress
 import lila.game.Game.PlayerId
 import lila.game.clock.LagMetrics
 import lila.socket.Socket.SocketVersion
@@ -57,7 +56,6 @@ package round {
   case object Abandon
   case class ForecastPlay(lastUsi: Usi)
   case class Cheat(color: Color)
-  case class HoldAlert(playerId: PlayerId, mean: Int, sd: Int, ip: IpAddress)
   case class GoBerserk(color: Color, promise: Promise[Boolean])
   case object NoStart
   case object TooManyPlies

@@ -3,7 +3,6 @@ package lila.game
 import scala.util.chaining._
 
 import cats.implicits._
-import reactivemongo.api.bson.BSONDocumentHandler
 
 import shogi.Color
 
@@ -153,20 +152,7 @@ object Player {
       )
     }
 
-  case class HoldAlert(ply: Int, mean: Int, sd: Int) {
-    def suspicious = HoldAlert.suspicious(ply)
-  }
-  object HoldAlert {
-    type Map = Color.Map[Option[HoldAlert]]
-    val emptyMap: Map                 = Color.Map(none, none)
-    def suspicious(ply: Int): Boolean = ply >= 16 && ply <= 40
-    def suspicious(m: Map): Boolean   = m exists { _ exists (_.suspicious) }
-  }
-
   case class UserInfo(id: String, rating: Int, provisional: Boolean)
-
-  import reactivemongo.api.bson.Macros
-  implicit val holdAlertBSONHandler: BSONDocumentHandler[HoldAlert] = Macros.handler[HoldAlert]
 
   object BSONFields {
 
@@ -182,7 +168,6 @@ object Player {
     val ratingDiff        = "d"
     val provisional       = "p"
     val blursBits         = "l"
-    val holdAlert         = "h"
     val berserk           = "be"
     val name              = "na"
   }

@@ -343,7 +343,8 @@ object mod {
 
   def assessments(pag: lila.evaluation.PlayerAggregateAssessment.WithGames)(implicit
       ctx: Context,
-  ): Frag =
+  ): Frag = {
+    val shown = pag.pag.playerAssessments.sortBy(-_.assessment.id).take(15)
     mzSection("assessments")(
       pag.pag.sfAvgBlurs.map { blursYes =>
         p(cls := "text", dataIcon := Icons.error)(
@@ -389,28 +390,6 @@ object mod {
           },
         )
       },
-      pag.pag.sfAvgHold.map { holdYes =>
-        p(cls := "text", dataIcon := Icons.error)(
-          "ACPL in games with bot signature ",
-          strong(holdYes._1),
-          " [",
-          holdYes._2,
-          ", ",
-          holdYes._3,
-          "]",
-          pag.pag.sfAvgNoHold ?? { holdNo =>
-            frag(
-              " against ",
-              strong(holdNo._1),
-              " [",
-              holdNo._2,
-              ", ",
-              holdNo._3,
-              "]  in games without bot signature.",
-            )
-          },
-        )
-      },
       table(cls := "slist")(
         thead(
           tr(
@@ -420,80 +399,73 @@ object mod {
             th("Centi-Pawn", br, "(Avg ± SD)"),
             th("Move Times", br, "(Avg ± SD)"),
             th(span(title := "The frequency of which the user leaves the game page.")("Blurs")),
-            th(span(title := "Bot detection using grid click analysis.")("Bot")),
             th("Date"),
             th(span(title := "Aggregate match")(raw("&Sigma;"))),
           ),
         ),
         tbody(
-          pag.pag.playerAssessments
-            .sortBy(-_.assessment.id)
-            .take(15)
-            .map { result =>
-              tr(
-                td(
-                  a(href := routes.Round.gameOrChallenge(result.gameId, result.color.name))(
-                    pag.pov(result) match {
-                      case None    => result.gameId
-                      case Some(p) => span(showPlayer(p.opponent, withOnline = false))
-                    },
-                  ),
-                ),
-                td(
-                  pag.pov(result).map { p =>
-                    a(href := routes.Round.gameOrChallenge(p.gameId, p.color.name))(
-                      p.game.isTournament option iconTag(Icons.trophy),
-                      iconTag(p.game.perfType.icon),
-                      shortClockName(p.game.clock.map(_.config)),
-                    )
+          shown.map { result =>
+            tr(
+              td(
+                a(href := routes.Round.gameOrChallenge(result.gameId, result.color.name))(
+                  pag.pov(result) match {
+                    case None    => result.gameId
+                    case Some(p) => span(showPlayer(p.opponent, withOnline = false))
                   },
                 ),
-                td(span(pag.pov(result).fold("?")(p => p.game.playedPlies.toString))),
-                td(
-                  span(
-                    cls      := s"sig sig_${Display.stockfishSig(result)}",
-                    dataIcon := Icons.circleFull,
-                  ),
-                  s" ${result.sfAvg} ± ${result.sfSd}",
+              ),
+              td(
+                pag.pov(result).map { p =>
+                  a(href := routes.Round.gameOrChallenge(p.gameId, p.color.name))(
+                    p.game.isTournament option iconTag(Icons.trophy),
+                    iconTag(p.game.perfType.icon),
+                    shortClockName(p.game.clock.map(_.config)),
+                  )
+                },
+              ),
+              td(span(pag.pov(result).fold("?")(p => p.game.playedPlies.toString))),
+              td(
+                span(
+                  cls      := s"sig sig_${Display.stockfishSig(result)}",
+                  dataIcon := Icons.circleFull,
                 ),
-                td(
-                  span(
-                    cls      := s"sig sig_${Display.moveTimeSig(result)}",
-                    dataIcon := Icons.circleFull,
-                  ),
-                  s" ${result.mtAvg / 10} ± ${result.mtSd / 10}",
-                  (~result.mtStreak) ?? frag(br, "STREAK"),
+                s" ${result.sfAvg} ± ${result.sfSd}",
+              ),
+              td(
+                span(
+                  cls      := s"sig sig_${Display.moveTimeSig(result)}",
+                  dataIcon := Icons.circleFull,
                 ),
-                td(
-                  span(cls := s"sig sig_${Display.blurSig(result)}", dataIcon := Icons.circleFull),
-                  s" ${result.blurs}%",
-                  result.blurStreak.filter(8.<=) map { s =>
-                    frag(br, s"STREAK $s/12")
-                  },
+                s" ${result.mtAvg / 10} ± ${result.mtSd / 10}",
+                (~result.mtStreak) ?? frag(br, "STREAK"),
+              ),
+              td(
+                span(cls := s"sig sig_${Display.blurSig(result)}", dataIcon := Icons.circleFull),
+                s" ${result.blurs}%",
+                result.blurStreak.filter(8.<=) map { s =>
+                  frag(br, s"STREAK $s/12")
+                },
+              ),
+              td(
+                span(
+                  pag
+                    .pov(result)
+                    .fold("?")(p =>
+                      s"${p.game.movedAt.getDayOfMonth}-${p.game.movedAt.getMonthOfYear}-${p.game.movedAt.getYear}",
+                    ),
                 ),
-                td(
-                  span(cls := s"sig sig_${Display.holdSig(result)}", dataIcon := Icons.circleFull),
-                  if (result.hold) "Yes" else "No",
+              ),
+              td(
+                div(cls := "aggregate")(
+                  span(cls := s"sig sig_${result.assessment.id}")(result.assessment.emoticon),
                 ),
-                td(
-                  span(
-                    pag
-                      .pov(result)
-                      .fold("?")(p =>
-                        s"${p.game.movedAt.getDayOfMonth}-${p.game.movedAt.getMonthOfYear}-${p.game.movedAt.getYear}",
-                      ),
-                  ),
-                ),
-                td(
-                  div(cls := "aggregate")(
-                    span(cls := s"sig sig_${result.assessment.id}")(result.assessment.emoticon),
-                  ),
-                ),
-              )
-            },
+              ),
+            )
+          },
         ),
       ),
     )
+  }
 
   private val sortNumberTh    = th(attr("data-sort-method") := "number")
   private val dataSort        = attr("data-sort")
