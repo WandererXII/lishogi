@@ -85,6 +85,11 @@ function userMod($zone: any): void {
         .then(html => {
           $zone.find('#mz_actions').replaceWith(html);
           userMod($zone);
+          if (el.dataset.reloadZone) reloadZone();
+        })
+        .catch(err => {
+          $(el).find('input').prop('disabled', false);
+          alert(`Action failed${err instanceof Response ? `: ${err.status} ${err.statusText}` : ''}`);
         });
       return false;
     });

@@ -30,10 +30,11 @@ object mod {
         postForm(action := routes.Mod.spontaneousInquiry(u.username), title := "Start an inquiry")(
           submitButton(cls := "btn-rack__btn inquiry")(i),
         ),
-        postForm(
-          action := routes.Mod.refreshUserAssess(u.username),
-          title  := "Collect data",
-          cls    := "xhr",
+        isGranted(_.MarkEngine) option postForm(
+          action                   := routes.Mod.refreshUserAssess(u.username),
+          title                    := "Collect data",
+          cls                      := "xhr",
+          attr("data-reload-zone") := "1",
         )(
           submitButton(cls := "btn-rack__btn")("Evaluate"),
         ),
