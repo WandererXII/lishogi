@@ -53,8 +53,9 @@ object ArticleForm {
   )
 
   val state = Form(
-    single(
+    tuple(
       "state" -> stringIn(Article.State.all.map(_.key)),
+      "boost" -> optional(number(min = 0, max = 365)),
     ),
   )
 

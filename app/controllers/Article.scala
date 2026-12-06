@@ -235,16 +235,16 @@ final class Article(env: Env) extends LilaController(env) {
           .bindFromRequest()
           .fold(
             _ => BadRequest.fuccess,
-            stateKey => {
+            { case (stateKey, boost) =>
               val isMod = isGranted(_.ArticleMod)
 
               val actionOpt: Option[Funit] =
                 if (stateKey == ArticleModel.State.Published.key && isMod)
-                  Some(api.publish(id, me.id, (getInt("boost") | 0) atLeast 0))
+                  Some(publishAndDiscuss(id, me.id, boost | ArticleModel.defaultRankBoost))
                 else if (
                   stateKey == ArticleModel.State.Published.key && isGranted(_.ArticlePublisher)
                 )
-                  Some(api.publish(id, me.id, 10))
+                  Some(publishAndDiscuss(id, me.id, ArticleModel.defaultRankBoost))
                 else if (stateKey == ArticleModel.State.ToPublish.key && (!art.published || isMod))
                   Some(api.submitForPublishing(id))
                 else if (stateKey == ArticleModel.State.Draft.key && (!art.published || isMod))
@@ -309,27 +309,51 @@ final class Article(env: Env) extends LilaController(env) {
     }
   }
 
+  private val discussCategSlug = "articles"
+
+  private def publishAndDiscuss(id: ArticleModel.ID, by: lila.user.User.ID, boost: Int): Funit =
+    api.publish(id, by, boost) flatMap {
+      _ ?? {
+        api.byId(id) flatMap {
+          _.filterNot(_.isSystemPage) ?? { art =>
+            makeDiscussTopic(art).recover { case e: Exception =>
+              lila.log("article").warn(s"Discuss topic for $id", e)
+            }
+          }
+        }
+      }
+    }
+
+  private def makeDiscussTopic(art: ArticleModel): Funit =
+    env.forum.categRepo.bySlug(discussCategSlug) flatMap {
+      _ ?? { categ =>
+        env.forum.topicApi.makeArticleDiscuss(
+          categ = categ,
+          slug = art.id,
+          name = art.title(
+            ArticleModel.Lang.resolve(art.langCodes, ArticleModel.Lang.defaultCode),
+          ),
+          url = s"${env.net.baseUrl}${routes.Article.showRedirect(art.id)}",
+        )
+      }
+    }
+
   def discuss(id: String) =
-    Open { _ =>
-      val categSlug = "articles"
-      env.forum.topicRepo.byTree(categSlug, id) flatMap {
+    Open { implicit ctx =>
+      env.forum.topicRepo.byTree(discussCategSlug, id) flatMap {
         case Some(topic) =>
           fuccess(
             Redirect(routes.ForumTopic.show(topic.categId, topic.slug)),
           )
         case _ =>
           api.byId(id) flatMap {
+            // fallback for articles published before topics were made on publish
             case Some(art) if art.state == ArticleModel.State.Published =>
-              env.forum.categRepo.bySlug(categSlug) flatMap {
-                _ ?? { categ =>
-                  env.forum.topicApi.makeArticleDiscuss(
-                    categ = categ,
-                    slug = art.id,
-                    name = "IDK...",
-                    url = s"${env.net.baseUrl}${routes.Article.showRedirect(id)}",
-                  )
-                }
-              } inject Redirect(routes.ForumTopic.show(categSlug, art.id))
+              if (ctx.isAuth)
+                makeDiscussTopic(art) inject Redirect(
+                  routes.ForumTopic.show(discussCategSlug, art.id),
+                )
+              else authenticationFailed
             case _ => NotFound.fuccess
           }
       }

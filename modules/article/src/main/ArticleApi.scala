@@ -139,35 +139,42 @@ final class ArticleApi(
       )
       .void
 
-  def publish(id: Article.ID, by: User.ID, rankBoost: Int): Funit =
+  // true on the first publication; a re-publish keeps the original date and doesn't notify
+  def publish(id: Article.ID, by: User.ID, rankBoost: Int): Fu[Boolean] =
     byId(id) flatMap {
       _ ?? { article =>
         (!article.published) ?? {
-          val now = DateTime.now
-          coll.update.one(
-            $id(article.id),
-            $set(
-              F.state       -> Article.State.Published.key,
-              F.publishedAt -> now,
-              F.approvedBy  -> by,
-              F.rankBoost   -> rankBoost,
-              F.rank        -> Article.calculateRank(1 /* author */, now, rankBoost),
-            ),
-          ) >> notifyApi.addNotification(
-            Notification.make(
-              notifies = Notification.Notifies(article.author),
-              content = lila.notify.ArticlePublished(article.id),
-            ),
-          ) >>- {
-            if (article.publishedAt.isEmpty) {
-              timeline ! {
-                import lila.hub.actorApi.timeline.{ Propagate, ArticlePublished }
-                Propagate(
-                  ArticlePublished(article.author, article.id),
-                ) toFollowersOf article.author
-              }
+          val firstPublish = article.publishedAt.isEmpty
+          val publishedAt  = article.publishedAt | DateTime.now
+          coll.update
+            .one(
+              $id(article.id) ++ $doc(F.state $ne Article.State.Published.key),
+              $set(
+                F.state       -> Article.State.Published.key,
+                F.publishedAt -> publishedAt,
+                F.approvedBy  -> by,
+                F.rankBoost   -> rankBoost,
+                F.rank -> Article.calculateRank(article.likes atLeast 1, publishedAt, rankBoost),
+              ),
+            )
+            .flatMap { res =>
+              val first = res.n > 0 && firstPublish
+              first ?? {
+                notifyApi.addNotification(
+                  Notification.make(
+                    notifies = Notification.Notifies(article.author),
+                    content = lila.notify.ArticlePublished(article.id),
+                  ),
+                ) >>- {
+                  timeline ! {
+                    import lila.hub.actorApi.timeline.{ Propagate, ArticlePublished }
+                    Propagate(
+                      ArticlePublished(article.author, article.id),
+                    ) toFollowersOf article.author
+                  }
+                }
+              } inject first
             }
-          }
         }
       }
     }
