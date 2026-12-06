@@ -173,9 +173,9 @@ final class AssessApi(
       // give up on correspondence games
       else if (game.isCorrespondence) fuccess(none)
       // stop here for short games
-      else if (game.playedPlies < 36) fuccess(none)
+      else if (game.playedPlies < 40) fuccess(none)
       // stop here for long games
-      else if (game.playedPlies > 90) fuccess(none)
+      else if (game.playedPlies > 120) fuccess(none)
       // stop here for casual games
       else if (!game.mode.rated) fuccess(none)
       // discard old games
