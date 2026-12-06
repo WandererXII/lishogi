@@ -23,7 +23,10 @@ object list {
       active = "recent",
       langSearch = lang,
       pag = pag,
-      url = lang.fold(routes.Article.default())(l => routes.Article.recent(l)),
+      url = lang.fold(
+        if (ctx.isJapanese) routes.Article.recent(Article.Lang.allCode)
+        else routes.Article.default(),
+      )(l => routes.Article.recent(l)),
       canonicalPath = lila.common.CanonicalPath(routes.Article.default(1)).some,
       categoryKey = category.map(_.key) orElse "all".some,
     )
@@ -38,7 +41,10 @@ object list {
       active = "best",
       langSearch = lang,
       pag = pag,
-      url = lang.fold(routes.Article.bestDefault())(l => routes.Article.best(l)),
+      url = lang.fold(
+        if (ctx.isJapanese) routes.Article.best(Article.Lang.allCode)
+        else routes.Article.bestDefault(),
+      )(l => routes.Article.best(l)),
       canonicalPath = lila.common.CanonicalPath(routes.Article.bestDefault(1)).some,
       categoryKey = category.map(_.key) orElse "all".some,
     )
@@ -92,6 +98,7 @@ object list {
       pager: Paginator[Article.Preview],
       url: Call,
       langSearch: Option[Article.Lang.Code],
+      categoryKey: Option[String] = none,
   )(implicit
       ctx: Context,
   ) =
@@ -105,7 +112,15 @@ object list {
         pager.currentPageResults.map { a =>
           div(cls := "article-widget paginated")(bits.widget(a, langSearch))
         },
-        pagerNext(pager, np => addQueryParameter(url.url, "page", np)),
+        pagerNext(
+          pager,
+          np =>
+            addQueryParameter(
+              categoryKey.fold(url.url)(addQueryParameter(url.url, "category", _)),
+              "page",
+              np,
+            ),
+        ),
       )
 
   private def layout(
@@ -129,7 +144,11 @@ object list {
         main(cls := "page-menu__content article-index box")(
           div(cls := "box__top")(
             h1(title),
-            active == "recent" option bits.langSelect(langSearch.getOrElse(Article.Lang.allCode)),
+            (active == "recent" || active == "best") option bits.langSelect(
+              langSearch.getOrElse(Article.Lang.allCode),
+              categoryKey.filter(_ != "all"),
+              if (active == "best") routes.Article.best(_) else routes.Article.recent(_),
+            ),
             ctx.isAuth option a(
               href     := routes.Article.form,
               cls      := "button button-green text",
@@ -153,7 +172,7 @@ object list {
                 }),
             )
           },
-          paginate(pag, url, langSearch),
+          paginate(pag, url, langSearch, categoryKey.filter(_ != "all")),
         ),
       )
     }

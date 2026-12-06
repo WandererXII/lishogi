@@ -11,7 +11,11 @@ import lila.i18n.LangList
 
 object bits {
 
-  def langSelect(langCode: String)(implicit ctx: Context) = {
+  def langSelect(
+      langCode: String,
+      categoryKey: Option[String] = none,
+      listUrl: String => play.api.mvc.Call = routes.Article.recent(_),
+  )(implicit ctx: Context) = {
     views.html.base.bits.mselect(
       "langs",
       if (Article.Lang.allCode == langCode) trans.allLanguages.txt()
@@ -20,7 +24,11 @@ object bits {
         Article.Lang.allCode,
         trans.allLanguages.txt(),
       ) :: LangList.allByLangCodesSorted.toList) map { case (code, name) =>
-        a(href := routes.Article.recent(code), cls := (langCode == code).option("current"))(
+        val url = listUrl(code).url
+        a(
+          href := categoryKey.fold(url)(addQueryParameter(url, "category", _)),
+          cls  := (langCode == code).option("current"),
+        )(
           name,
         )
       },

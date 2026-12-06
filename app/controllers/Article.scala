@@ -21,9 +21,7 @@ final class Article(env: Env) extends LilaController(env) {
 
   def recent(lang: String, page: Int) =
     Open { implicit ctx =>
-      val l = lang.some.filter(l =>
-        l.nonEmpty && l != ArticleModel.Lang.allCode,
-      ) orElse (ctx.isJapanese option ctx.lang.language)
+      val l     = listLang(lang)
       val categ = get("category").flatMap(ArticleModel.Category.byKey)
       env.article.pager.recent(
         l,
@@ -39,11 +37,13 @@ final class Article(env: Env) extends LilaController(env) {
 
   def bestDefault(page: Int) = best("", page)
 
+  private def listLang(lang: String)(implicit ctx: Context): Option[ArticleModel.Lang.Code] =
+    if (lang == ArticleModel.Lang.allCode) none
+    else lang.some.filter(_.nonEmpty) orElse (ctx.isJapanese option ctx.lang.language)
+
   def best(lang: String, page: Int) =
     Open { implicit ctx =>
-      val l = lang.some.filter(l =>
-        l.nonEmpty && l != ArticleModel.Lang.allCode,
-      ) orElse (ctx.isJapanese option ctx.lang.language)
+      val l     = listLang(lang)
       val categ = get("category").flatMap(ArticleModel.Category.byKey)
       env.article.pager.best(
         l,
