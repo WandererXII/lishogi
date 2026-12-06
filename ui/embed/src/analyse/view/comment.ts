@@ -1,6 +1,7 @@
 import { isEmpty } from 'common/common';
 import { enrichText, innerHTML } from 'common/rich-text';
 import type { MaybeVNodes } from 'common/snabbdom';
+import { adviceCommentClass, replaceI18nPatterns } from 'shogi/advice';
 import { plyColor } from 'shogi/common';
 import { usiToNotation } from 'shogi/notation';
 import { h } from 'snabbdom';
@@ -18,15 +19,17 @@ export function renderMainlineCommentsOf(
 
   return node.comments!.map(comment => {
     let sel = `comment${color}`;
-    if (comment.text.startsWith('Inaccuracy.')) sel += '.inaccuracy';
-    else if (comment.text.startsWith('Mistake.')) sel += '.mistake';
-    else if (comment.text.startsWith('Blunder.')) sel += '.blunder';
+    const judgement = adviceCommentClass(comment.text, node.glyphs);
+    if (judgement) sel += `.${judgement}`;
     const by = withAuthor ? `<span class="by">${authorText(comment.by)}</span>` : '';
     const truncated = truncateComment(comment.text, 200);
     return h(sel, {
       hook: innerHTML(by + truncated, text => {
         const s = text.split('</span>');
-        return by + enrichText(usiToNotation(node, parentNode, variant, s[s.length - 1]));
+        return (
+          by +
+          enrichText(usiToNotation(node, parentNode, variant, replaceI18nPatterns(s[s.length - 1])))
+        );
       }),
     });
   });
@@ -45,7 +48,8 @@ export function renderInlineCommentsOf(
       return h('comment', {
         hook: innerHTML(
           truncated,
-          text => by + enrichText(usiToNotation(node, parentNode, variant, text)),
+          text =>
+            by + enrichText(usiToNotation(node, parentNode, variant, replaceI18nPatterns(text))),
         ),
       });
     })

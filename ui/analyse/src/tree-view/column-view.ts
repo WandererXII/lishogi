@@ -1,6 +1,7 @@
 import { isEmpty } from 'common/common';
 import { enrichText, innerHTML } from 'common/rich-text';
 import type { MaybeVNodes } from 'common/snabbdom';
+import { adviceCommentClass, replaceI18nPatterns } from 'shogi/advice';
 import { notationsWithColor, usiToNotation } from 'shogi/notation';
 import { h, type VNode } from 'snabbdom';
 import { ops as treeOps, path as treePath } from 'tree';
@@ -16,7 +17,6 @@ import {
   nodeClasses,
   nonEmpty,
   renderInlineCommentsOf,
-  replaceI18nPatterns,
   retroLine,
   truncateComment,
 } from './util';
@@ -210,9 +210,8 @@ function renderMainlineCommentsOf(
   return node.comments!.map(comment => {
     if (comment.by === 'lishogi' && !ctx.showComputer) return undefined;
     let sel = `comment${colorClass}`;
-    if (comment.text.startsWith('i18n{inaccuracy;}')) sel += '.inaccuracy';
-    else if (comment.text.startsWith('i18n{mistake;}')) sel += '.mistake';
-    else if (comment.text.startsWith('i18n{blunder;}')) sel += '.blunder';
+    const judgement = adviceCommentClass(comment.text, node.glyphs);
+    if (judgement) sel += `.${judgement}`;
     if (conceal) sel += `.${conceal}`;
     const by = withAuthor ? `<span class="by">${commentAuthorText(comment.by)}</span>` : '';
     const truncated = truncateComment(comment.text, 400, ctx);

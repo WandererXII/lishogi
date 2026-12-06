@@ -19,7 +19,7 @@ object JsonView {
           Json
             .obj(
               "name"    -> a.judgment.key,
-              "comment" -> a.makeComment(withEval = false, withBestMove = true),
+              "comment" -> Advice.renderComment(a.makeComment)(lila.i18n.defaultLang),
             )
             .add(
               "glyph" -> withGlyph.option(

@@ -15,7 +15,9 @@ import {
   supportedVariant,
   validUsi,
 } from 'nvui/shogi';
+import { replaceI18nPatterns } from 'shogi/advice';
 import { engineNameFromCode } from 'shogi/engine-name';
+import { usiToNotation } from 'shogi/notation';
 import { Shogiground } from 'shogiground';
 import { opposite } from 'shogiground/util';
 import { h, type VNode } from 'snabbdom';
@@ -86,7 +88,12 @@ function main(redraw: Redraw) {
                 'aria-atomic': 'true',
               },
             },
-            renderCurrentNode(ctrl.node, ctrl.data.game.variant.key, style),
+            renderCurrentNode(
+              ctrl.node,
+              ctrl.nodeList[ctrl.nodeList.length - 2],
+              ctrl.data.game.variant.key,
+              style,
+            ),
           ),
           h('h2', i18n('nvui:moveForm')),
           h(
@@ -260,7 +267,7 @@ function renderAcpl(
               [
                 node.ply + ctrl.plyOffset(),
                 renderMove(node.usi, node.sfen, variant, style),
-                renderComments(node),
+                renderComments(node, ctrl.mainline[ctrl.mainline.indexOf(node) - 1], variant),
               ].join(' '),
             ),
           ),
@@ -308,7 +315,7 @@ function renderMainline(
 ) {
   const res: Array<string | VNode> = [];
   let path: Tree.Path = '';
-  nodes.forEach(node => {
+  nodes.forEach((node, i) => {
     if (!node.usi) return;
     path += node.id;
     const content: MaybeVNodes = [
@@ -325,26 +332,42 @@ function renderMainline(
         content.join(' '),
       ),
     );
-    res.push(renderComments(node));
+    res.push(renderComments(node, nodes[i - 1], variant));
     res.push(', ');
     if (node.ply % 2 === 0) res.push(h('br'));
   });
   return res;
 }
 
-function renderCurrentNode(node: Tree.Node, variant: VariantKey, style: Style): string {
-  return [node.ply, renderMove(node.usi, node.sfen, variant, style), renderComments(node)].join(
-    ' ',
-  );
+function renderCurrentNode(
+  node: Tree.Node,
+  parentNode: Tree.Node | undefined,
+  variant: VariantKey,
+  style: Style,
+): string {
+  return [
+    node.ply,
+    renderMove(node.usi, node.sfen, variant, style),
+    renderComments(node, parentNode, variant),
+  ].join(' ');
 }
 
-function renderComments(node: Tree.Node): string {
+function renderComments(
+  node: Tree.Node,
+  parentNode: Tree.Node | undefined,
+  variant: VariantKey,
+): string {
   if (!node.comments) return '';
-  return (node.comments || []).map(c => renderComment(c)).join('. ');
+  return (node.comments || []).map(c => renderComment(c, node, parentNode, variant)).join('. ');
 }
 
-function renderComment(comment: Tree.Comment): string {
-  return comment.text;
+function renderComment(
+  comment: Tree.Comment,
+  node: Tree.Node,
+  parentNode: Tree.Node | undefined,
+  variant: VariantKey,
+): string {
+  return usiToNotation(node, parentNode, variant, replaceI18nPatterns(comment.text));
 }
 
 function renderPlayer(ctrl: AnalyseController, player: Player) {

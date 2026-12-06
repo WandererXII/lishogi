@@ -163,7 +163,11 @@ object NotationDump {
       }
       nameOpt.filter(_.nonEmpty).map(n => s"[${n}] ").getOrElse("")
     }
-    comments.list.map(c => s"${showAuthors ?? s"${getName(c.by)}"}${c.text.value}")
+    def getText(c: Comment) =
+      if (c.by == Comment.Author.Lishogi)
+        lila.analyse.Advice.renderComment(c.text.value)(lila.i18n.defaultLang)
+      else c.text.value
+    comments.list.map(c => s"${showAuthors ?? s"${getName(c.by)}"}${getText(c)}")
   }
 
   def toMoves(root: Node.Root, variant: Variant)(implicit flags: WithFlags): Vector[NotationStep] =

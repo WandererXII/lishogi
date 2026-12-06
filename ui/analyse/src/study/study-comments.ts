@@ -2,10 +2,10 @@ import { icons } from 'common/icons';
 import { richHTML } from 'common/rich-text';
 import { bind } from 'common/snabbdom';
 import { i18n } from 'i18n';
+import { replaceI18nPatterns } from 'shogi/advice';
 import { usiToNotation } from 'shogi/notation';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
-import { replaceI18nPatterns } from '../tree-view/util';
 import { nodeFullName } from '../util';
 import type { StudyCtrl } from './interfaces';
 

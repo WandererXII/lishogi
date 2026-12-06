@@ -144,7 +144,7 @@ object ServerEval {
         val updated = advOpt.fold(userComments -> userGlyphs) { adv =>
           val comment = Comment(
             Comment.Id.make,
-            Comment.Text(adv.makeComment(withEval = false, withBestMove = true)),
+            Comment.Text(adv.makeComment),
             Comment.Author.Lishogi,
           )
           val glyphs =

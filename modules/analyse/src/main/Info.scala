@@ -32,13 +32,6 @@ case class Info(
 
   def invert = copy(eval = eval.invert)
 
-  def cpComment: Option[String] = cp map (_.showPawns)
-  def mateComment: Option[String] =
-    mate map { m =>
-      s"Mate in ${math.abs(m.value)}"
-    }
-  def evalComment: Option[String] = cpComment orElse mateComment
-
   def isEmpty = cp.isEmpty && mate.isEmpty
 
   override def toString =

@@ -1,9 +1,13 @@
 package lila.analyse
 
 import scala.util.chaining._
+import scala.util.matching.Regex
+
+import play.api.i18n.Lang
 
 import shogi.format.Glyph
 
+import lila.i18n.Translator
 import lila.i18n.{ I18nKeys => trans }
 import lila.tree.Eval._
 
@@ -18,24 +22,16 @@ sealed trait Advice {
   def cp    = info.cp
   def mate  = info.mate
 
-  def makeComment(withEval: Boolean, withBestMove: Boolean): String =
-    withEval.??(evalComment ?? { c =>
-      s"($c) "
-    }) +
-      (this match {
-        case Advice.MateAdvice(seq, _, _, _) => i18n(seq.descKey)
-        case Advice.CpAdvice(judgment, _, _) => i18n(judgment.key)
-      }) + s"${i18n(trans.dotSymbol.key)} " + {
-        withBestMove ?? {
-          info.variation.headOption ?? { usi =>
-            i18n(trans.bestMoveWasX.key, lila.common.String.usiNotationFormat(ply - 1, usi))
-          }
-        }
+  // client-side template, e.g. `i18n{blunder;}i18n{dotSymbol;} i18n{bestMoveWasX;[usi:12.7g7f]}`
+  def makeComment: String =
+    (this match {
+      case Advice.MateAdvice(seq, _, _, _) => i18n(seq.descKey)
+      case Advice.CpAdvice(judgment, _, _) => i18n(judgment.key)
+    }) + s"${i18n(trans.dotSymbol.key)} " + {
+      info.variation.headOption ?? { usi =>
+        i18n(trans.bestMoveWasX.key, lila.common.String.usiNotationFormat(ply - 1, usi))
       }
-
-  def evalComment: Option[String] = {
-    List(prev.evalComment, info.evalComment).flatten mkString " → "
-  }.some filter (_.nonEmpty)
+    }
 
   private def i18n(key: String, args: String*): String =
     s"i18n{$key;${args.mkString(",")}}"
@@ -43,6 +39,35 @@ sealed trait Advice {
 }
 
 object Advice {
+
+  private val templateKeys: Set[String] =
+    Set(
+      trans.dotSymbol.key,
+      trans.bestMoveWasX.key,
+      MateSequence.MateCreated.descKey,
+      MateSequence.MateDelayed.descKey,
+      MateSequence.MateLost.descKey,
+    ) ++ Judgement.all.map(_.key)
+
+  private val i18nTemplateRegex = """i18n\{([^}]*)\}""".r
+  private val usiTemplateRegex  = """\[usi:\d+\.([^\]]+)\]""".r
+
+  // Renders a `makeComment` template as plain text for API and file exports,
+  // with the best move in USI
+  def renderComment(template: String)(implicit lang: Lang): String = {
+    val translated = i18nTemplateRegex.replaceAllIn(
+      template,
+      m => {
+        val parts = m.group(1).split(';').map(_.trim).filter(_.nonEmpty).toList
+        val text = parts match {
+          case key :: args if templateKeys(key) => Translator.txt.literal(key, args, lang)
+          case _                                => m.matched
+        }
+        Regex.quoteReplacement(text)
+      },
+    )
+    usiTemplateRegex.replaceAllIn(translated, m => Regex.quoteReplacement(m.group(1)))
+  }
 
   sealed abstract class Judgement(val glyph: Glyph, val key: String) {
     override def toString = key
