@@ -148,8 +148,9 @@ final class PlaybanApi(
               .filter { c =>
                 val cc = c.currentClockFor(loser.color)
                 cc.time < Centis(1000) &&
-                cc.periods == c.periodsTotal &&
+                cc.periods == c.players(loser.color).periodsTotal &&
                 game.turnOf(loser) &&
+                !game.paused &&
                 Status.Resign.is(status)
               }
               .map { c =>
