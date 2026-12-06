@@ -104,7 +104,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
           ++ Query.pliesGt(20)
           ++ Query.clockHistory(true),
       )
-      .sort($sort asc F.createdAt)
+      .sort($sort desc F.createdAt)
       .cursor[Game](ReadPreference.secondaryPreferred)
       .list(nb)
 

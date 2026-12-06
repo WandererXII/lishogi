@@ -479,7 +479,7 @@ object mod {
                     pag
                       .pov(result)
                       .fold("?")(p =>
-                        s"${p.game.movedAt.getDayOfMonth}-${p.game.movedAt.getMonthOfYear}",
+                        s"${p.game.movedAt.getDayOfMonth}-${p.game.movedAt.getMonthOfYear}-${p.game.movedAt.getYear}",
                       ),
                   ),
                 ),
