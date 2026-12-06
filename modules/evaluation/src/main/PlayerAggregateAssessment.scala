@@ -108,8 +108,8 @@ case class PlayerAggregateAssessment(
     else {
       val filteredSfAvg = filteredAssessments.map(_.sfAvg)
       val avg           = listAverage(filteredSfAvg)
-      // listDeviation does not apply Bessel's correction, so we do it here by using sqrt(n - 1) instead of sqrt(n)
-      val width = listDeviation(filteredSfAvg) / sqrt(n - 1) * 1.96
+      // listDeviation is already the sample SD (Bessel's correction applied), so the standard error is sd / sqrt(n)
+      val width = listDeviation(filteredSfAvg) / sqrt(n.toDouble) * 1.96
       Some((avg.toInt, (avg - width).toInt, (avg + width).toInt))
     }
   }
@@ -141,9 +141,18 @@ case class PlayerAggregateAssessment(
       }
       .mkString("\n")
 
-    s"""Cheating Games: $cheatingSum (weighted: $weightedCheatingSum)
-    Likely Cheating Games: $likelyCheatingSum (weighted: $weightedLikelyCheatingSum)
-    $gameLinks"""
+    def round(d: Double): String =
+      BigDecimal(d)
+        .setScale(2, BigDecimal.RoundingMode.HALF_UP)
+        .bigDecimal
+        .stripTrailingZeros
+        .toPlainString
+
+    List(
+      s"Cheating Games: $cheatingSum (weighted: ${round(weightedCheatingSum)})",
+      s"Likely Cheating Games: $likelyCheatingSum (weighted: ${round(weightedLikelyCheatingSum)})",
+      gameLinks,
+    ).filter(_.nonEmpty).mkString("\n")
   }
 }
 
