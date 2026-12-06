@@ -51,7 +51,7 @@ final private class Limiter(
         analysisColl.countSel(
           $doc(
             "sender.userId" -> userId,
-            "game.studyId" $exists true,
+            $or("game.studyId" $exists true, "sender.postGameStudy" $exists true),
           ),
         ) map (_ < maxQueuedStudyWorks)
       case _ => fuTrue

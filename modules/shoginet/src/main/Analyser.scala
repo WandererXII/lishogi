@@ -30,8 +30,10 @@ final class Analyser(
     else
       (game.metadata.analysed ?? analysisRepo.exists(game.id)) flatMap {
         case true => fuFalse
-        case _ =>
-          limiter(sender, ignoreConcurrentCheck = false) flatMap { accepted =>
+        case _    =>
+          // post-game study chapters share the queued study works limit with plain chapters
+          val studyRequest = sender.postGameStudy.isDefined
+          limiter(sender, ignoreConcurrentCheck = studyRequest) flatMap { accepted =>
             accepted ?? {
               makeWork(game, sender) pipe { work =>
                 workQueue {
