@@ -153,12 +153,13 @@ final private class ShoginetRepo(
   def selectWork(id: Work.Id)       = $id(id.value)
   def selectClient(key: Client.Key) = $id(key.value)
 
-  private[shoginet] def toKey(keyOrUser: String): Fu[Client.Key] =
-    clientColl.primitiveOne[String](
+  // all keys matching a key or a username (one user may have several keys)
+  private[shoginet] def toKeys(keyOrUser: String): Fu[List[Client.Key]] =
+    clientColl.primitive[String](
       $or(
         "_id" $eq keyOrUser,
         "userId" $eq lila.user.User.normalize(keyOrUser),
       ),
       "_id",
-    ) orFail "client not found" map Client.Key.apply
+    ) map { _.map(Client.Key.apply) }
 }

@@ -126,8 +126,15 @@ final class Env(
     name = config.actorName,
   )
 
-  private def disable(username: String) =
-    repo toKey username flatMap { repo.enableClient(_, enabled = false) }
+  // applies to every key of the user (or to the given key)
+  private def eachKey(keyOrUser: String)(f: Client.Key => Funit): Funit =
+    repo toKeys keyOrUser flatMap {
+      case Nil  => fufail("client not found")
+      case keys => keys.map(f).sequenceFu.void
+    }
+
+  private def disable(keyOrUser: String): Funit =
+    eachKey(keyOrUser) { repo.enableClient(_, enabled = false) }
 
   def cli =
     new lila.common.Cli {
@@ -138,9 +145,9 @@ final class Env(
             s"Created key: ${(client.key.value)} for: $userId"
           }
         case "shoginet" :: "client" :: "delete" :: key :: Nil =>
-          repo toKey key flatMap repo.deleteClient inject "done!"
+          eachKey(key) { repo.deleteClient(_).void } inject "done!"
         case "shoginet" :: "client" :: "enable" :: key :: Nil =>
-          repo toKey key flatMap { repo.enableClient(_, enabled = true) } inject "done!"
+          eachKey(key) { repo.enableClient(_, enabled = true) } inject "done!"
         case "shoginet" :: "client" :: "disable" :: key :: Nil => disable(key) inject "done!"
       }
     }
