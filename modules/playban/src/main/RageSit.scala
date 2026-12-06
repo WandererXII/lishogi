@@ -3,8 +3,6 @@ package lila.playban
 import scala.math.log10
 import scala.math.sqrt
 
-import shogi.Color
-
 import lila.game.Game
 
 case class RageSit(counter: Int) extends AnyVal {
@@ -26,27 +24,20 @@ object RageSit {
   case object Reset      extends Update
   case class Inc(v: Int) extends Update
 
-  def imbalanceInc(game: Game, loser: Color) =
+  // Lowers the counter of a player who rage-quit, sat or sit-resigned.
+  // Material balance is not used: in shogi captured pieces go to hand,
+  // handicaps start unbalanced and a mated side is often ahead in material.
+  def rageInc(game: Game) =
     Inc {
-      {
-        (game.position.materialImbalance) match {
-          case a if a >= 4  => 1
-          case a if a <= -4 => -1
-          case _            => 0
-        }
-      } * {
-        if (loser.sente) 1 else -1
-      } * {
-        if (game.isVeryVeryFast || game.isVeryFast) 5
-        else if (game.isFast) 10
-        else 15
-      }
+      if (game.isVeryVeryFast || game.isVeryFast) -5
+      else if (game.isFast) -10
+      else -15
     }
 
   def redeem(game: Game): Inc =
     Inc {
       if (game.isVeryVeryFast) 0
-      else if (game.isVeryFast) scala.util.Random.nextInt(1)
+      else if (game.isVeryFast) scala.util.Random.nextInt(2)
       else if (game.isFast) 1
       else 2
     }

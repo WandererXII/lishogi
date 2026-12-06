@@ -72,7 +72,7 @@ final class PlaybanApi(
   def rageQuit(game: Game, quitterColor: Color): Funit =
     sandbag(game, quitterColor) >> IfBlameable(game) {
       game.player(quitterColor).userId ?? { userId =>
-        save(Outcome.RageQuit, userId, RageSit.imbalanceInc(game, quitterColor), game.source) >>-
+        save(Outcome.RageQuit, userId, RageSit.rageInc(game), game.source) >>-
           feedback.rageQuit(Pov(game, quitterColor))
       }
     }
@@ -93,7 +93,7 @@ final class PlaybanApi(
       } yield save(
         Outcome.Sitting,
         userId,
-        RageSit.imbalanceInc(game, flaggerColor),
+        RageSit.rageInc(game),
         game.source,
       ) >>-
         feedback.sitting(Pov(game, flaggerColor)) >>
@@ -110,7 +110,7 @@ final class PlaybanApi(
           limit       <- unreasonableTime
         } yield lastUsiTime.toSeconds >= limit)
       } map { userId =>
-        save(Outcome.SitMoving, userId, RageSit.imbalanceInc(game, flaggerColor), game.source) >>-
+        save(Outcome.SitMoving, userId, RageSit.rageInc(game), game.source) >>-
           feedback.sitting(Pov(game, flaggerColor)) >>
           propagateSitting(game, userId)
       }
@@ -161,7 +161,7 @@ final class PlaybanApi(
                 save(
                   Outcome.SitResign,
                   loserId,
-                  RageSit.imbalanceInc(game, loser.color),
+                  RageSit.rageInc(game),
                   game.source,
                 ) >>-
                   feedback.sitting(Pov(game, loser.color)) >>
