@@ -39,6 +39,7 @@ final private class Cleaner(
       .sort($sort desc "acquired.date")
       .cursor[Work.Puzzle]()
       .documentSource()
+      .filter(_.acquiredAt.fold(true)(_ isBefore durationAgo(puzzleTimeout)))
       .take(200)
       .mapAsyncUnordered(4) { p =>
         repo.updateOrGiveUpPuzzle(p.timeout) >>-
