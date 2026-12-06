@@ -81,7 +81,6 @@ final private class Cleaner(
   private def cleanMoves: Funit =
     moveDb.clean() map { moves =>
       moves foreach { move =>
-        logger.info(s"Timeout move $move")
         move.acquired foreach { ack =>
           Monitor.timeout(ack.userId)
         }

@@ -94,25 +94,24 @@ final class MoveDB(implicit system: ActorSystem) {
                   Monitor.move(client).unit
                   Bus.publish(Tell(move.game.id, ShoginetPlay(usi, move.ply)), "roundSocket")
                 case _ =>
-                  sender() ! None
                   updateOrGiveUp(move.invalid)
                   Monitor.failure(move, client, new Exception("Missing move")).unit
               }
             }
           case Some(move) =>
-            sender() ! None
             Monitor.notAcquired(move, client).unit
         }
       }
 
       case Clean =>
         val since    = DateTime.now minusSeconds 5
-        val timedOut = coll.values.filter(_ acquiredBefore since)
+        val timedOut = coll.values.filter(_ acquiredBefore since).toList
         if (timedOut.nonEmpty) logger.debug(s"cleaning ${timedOut.size} of ${coll.size} moves")
         timedOut.foreach { m =>
           logger.warn(s"Timeout move $m")
           updateOrGiveUp(m.timeout)
         }
+        sender() ! timedOut
     }
 
     def updateOrGiveUp(move: Move) =
