@@ -40,11 +40,12 @@ final class ArticleApi(
   def byBlogIdOrUid(idOrUid: String) =
     coll.one[Article]($doc(F.blogBcKey -> idOrUid))
 
-  def countDraftsByAuthor(author: User.ID): Fu[Int] =
+  // drafts and articles waiting for review
+  def countUnpublishedByAuthor(author: User.ID): Fu[Int] =
     coll.countSel(
       $doc(
         F.author -> author,
-        F.state  -> Article.State.Draft.key,
+        F.state $in List(Article.State.Draft.key, Article.State.ToPublish.key),
       ),
     )
 

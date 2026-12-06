@@ -84,13 +84,15 @@ final class Article(env: Env) extends LilaController(env) {
     }
   }
 
-  def submitted(page: Int) = Open { implicit ctx =>
-    env.article.pager.waitingForApproval(page) flatMap { pag =>
-      negotiate(
-        html = Ok(html.article.list.submitted(pag)).fuccess,
-        json = apiArticles(pag),
-      )
-    }
+  def submitted(page: Int) = Auth { implicit ctx => _ =>
+    if (isGranted(_.ArticleMod))
+      env.article.pager.waitingForApproval(page) flatMap { pag =>
+        negotiate(
+          html = Ok(html.article.list.submitted(pag)).fuccess,
+          json = apiArticles(pag),
+        )
+      }
+    else notFound
   }
 
   def system(page: Int) = Auth { implicit ctx => _ =>
@@ -105,7 +107,7 @@ final class Article(env: Env) extends LilaController(env) {
   }
 
   private def MaxDrafts(res: => Fu[Result])(implicit ctx: Context): Fu[Result] =
-    ctx.me ?? { me => api.countDraftsByAuthor(me.id) } flatMap { nb =>
+    ctx.me ?? { me => api.countUnpublishedByAuthor(me.id) } flatMap { nb =>
       if (nb >= ArticleModel.maxDrafts)
         negotiate(
           html = BadRequest(views.html.site.message.tooManyDrafts(ArticleModel.maxDrafts)).fuccess,
