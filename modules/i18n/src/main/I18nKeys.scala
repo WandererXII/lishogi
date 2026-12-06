@@ -325,6 +325,7 @@ object I18nKeys {
   val `selectHandicap` = new I18nKey("selectHandicap")
   val `pasteTheSfenStringHere` = new I18nKey("pasteTheSfenStringHere")
   val `pasteTheKifCsaStringHere` = new I18nKey("pasteTheKifCsaStringHere")
+  val `orUploadKifCsaFile` = new I18nKey("orUploadKifCsaFile")
   val `fromPosition` = new I18nKey("fromPosition")
   val `default` = new I18nKey("default")
   val `continueFromHere` = new I18nKey("continueFromHere")

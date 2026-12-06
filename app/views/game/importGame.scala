@@ -35,7 +35,7 @@ object importGame {
               form3.group(form("notation"), trans.pasteTheKifCsaStringHere())(form3.textarea(_)()),
             ),
             div(cls := "right")(
-              form3.group(form("notationFile"), raw("Or upload a KIF/CSA file"), klass = "upload") {
+              form3.group(form("notationFile"), trans.orUploadKifCsaFile(), klass = "upload") {
                 f =>
                   form3.file.notation(f)
               },

@@ -415,6 +415,7 @@
 	<string name="selectHandicap">Select handicap</string>
 	<string name="pasteTheSfenStringHere">Paste the SFEN text here</string>
 	<string name="pasteTheKifCsaStringHere">Paste the KIF or CSA text here</string>
+	<string name="orUploadKifCsaFile">Or upload a KIF/CSA file</string>
 	<string name="fromPosition">From position</string>
 	<string name="default" comment="Default starting position as opposed to custom starting position">Default</string>
 	<string name="continueFromHere">Continue from here</string>
