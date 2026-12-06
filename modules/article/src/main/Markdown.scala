@@ -56,7 +56,7 @@ object Markdown {
         } catch {
           case e: StackOverflowError =>
             logger.branch(key).error("StackOverflowError", e)
-            text
+            lila.base.RawHtml.nl2br(lila.common.base.StringUtils.escapeHtmlRaw(text))
         }
       }
       .logIfSlow(75, logger.branch(key))(_ => s"slow markdown size:${text.length}")
@@ -101,25 +101,51 @@ object Markdown {
         part: AttributablePart,
         attributes: MutableAttributes,
     ): Unit = {
-      if (
-        (node.isInstanceOf[Link] || node.isInstanceOf[AutoLink]) &&
-        part == AttributablePart.LINK
-      ) {
-        attributes.replaceValue("target", "_blank").unit
-        attributes.replaceValue("rel", rel).unit
-        attributes
-          .replaceValue(
-            "href",
-            removeUrlTrackingParameters(attributes.getValue("href")),
-          )
-          .unit
+      if (part == AttributablePart.LINK) {
+        if (node.isInstanceOf[Link] || node.isInstanceOf[AutoLink]) {
+          attributes.replaceValue("target", "_blank").unit
+          attributes.replaceValue("rel", rel).unit
+          attributes
+            .replaceValue(
+              "href",
+              removeUrlTrackingParameters(attributes.getValue("href")),
+            )
+            .unit
+        }
+        List("href", "src") foreach { name =>
+          if (attributes.contains(name) && isScriptUrl(attributes.getValue(name)))
+            attributes.remove(name).unit
+        }
       }
     }
   }
 
-  private val trackingParametersRegex =
-    """(?i)(?:\?|&(?:amp;)?)(?:utm_\w+|gclid|gclsrc|_ga)=\w+""".r
+  // browsers ignore ASCII whitespace/control chars inside the scheme and its case
+  private val scriptUrlRegex =
+    """^(?:javascript|vbscript|data|file):""".r
 
-  private def removeUrlTrackingParameters(url: String): String =
-    trackingParametersRegex.replaceAllIn(url, "")
+  private def isScriptUrl(url: String): Boolean =
+    scriptUrlRegex
+      .findFirstIn(url.filter(_ > ' ').toLowerCase(java.util.Locale.ROOT))
+      .isDefined
+
+  private val trackingParameterRegex =
+    """(?i)(?:amp;)?(?:utm_\w+|gclid|gclsrc|_ga)(?:=.*)?""".r
+
+  private def removeUrlTrackingParameters(url: String): String = {
+    val (beforeFragment, fragment) = url.indexOf('#') match {
+      case -1 => (url, "")
+      case i  => url.splitAt(i)
+    }
+    beforeFragment.indexOf('?') match {
+      case -1 => url
+      case i =>
+        val base   = beforeFragment.take(i)
+        val params = beforeFragment.drop(i + 1).split("&", -1).toList
+        val kept   = params.filterNot(trackingParameterRegex.matches)
+        if (kept.sizeIs == params.size) url
+        else if (kept.forall(_.isEmpty)) base + fragment
+        else s"$base?${kept.mkString("&")}$fragment"
+    }
+  }
 }
