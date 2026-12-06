@@ -233,17 +233,26 @@ final class Setup(
           .fold(
             newJsonFormError,
             config =>
-              env.relation.api.fetchBlocking(me.id) flatMap { blocking =>
-                val uniqId = s"sri:${me.id}"
-                config.hook(Sri(uniqId), me.some, sid = uniqId.some, blocking) match {
-                  case Left(hook) =>
-                    PostRateLimit(HTTPRequest lastRemoteAddress req) {
-                      BoardApiHookConcurrencyLimitPerUser(me.id)(
-                        env.lobby.boardApiHookStream(hook.copy(boardApi = true)),
-                      )(apiC.sourceToNdJsonOption).fuccess
-                    }(rateLimitedFu)
-                  case _ => BadRequest(jsonError("Invalid board API seek")).fuccess
-                }
+              env.playban.api.currentBan(me.id) flatMap {
+                case Some(ban) =>
+                  Forbidden(
+                    jsonError(
+                      s"Banned from playing for ${ban.remainingMinutes} minutes. Reason: Too many aborts, unplayed games, or rage quits.",
+                    ),
+                  ).fuccess
+                case None =>
+                  env.relation.api.fetchBlocking(me.id) flatMap { blocking =>
+                    val uniqId = s"sri:${me.id}"
+                    config.hook(Sri(uniqId), me.some, sid = uniqId.some, blocking) match {
+                      case Left(hook) =>
+                        PostRateLimit(HTTPRequest lastRemoteAddress req) {
+                          BoardApiHookConcurrencyLimitPerUser(me.id)(
+                            env.lobby.boardApiHookStream(hook.copy(boardApi = true)),
+                          )(apiC.sourceToNdJsonOption).fuccess
+                        }(rateLimitedFu)
+                      case _ => BadRequest(jsonError("Invalid board API seek")).fuccess
+                    }
+                  }
               },
           )
     }

@@ -56,4 +56,9 @@ final class Env(
   lila.common.Bus.subscribeFun("abortGame") { case lila.game.actorApi.AbortedBy(pov) =>
     abortListener(pov).unit
   }
+
+  // a new playban takes the user's hooks out of the lobby, so nobody can bite them
+  lila.common.Bus.subscribeFun("playban") { case lila.hub.actorApi.playban.Playban(userId, _, _) =>
+    lobbyTrouper ! actorApi.RemoveUserHooks(userId)
+  }
 }

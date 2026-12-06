@@ -129,6 +129,9 @@ final private class LobbyTrouper(
 
     case RemoveHooks(hooks) => hooks foreach remove
 
+    case RemoveUserHooks(userId) =>
+      HookRepo.vector.filter(_.userId has userId) foreach remove
+
     case Resync => socket ! HookIds(HookRepo.vector.map(_.id))
 
     case HookSub(member, true) =>
