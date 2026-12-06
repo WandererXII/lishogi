@@ -26,7 +26,7 @@ const li = window.lishogi;
 
 export default class LobbyController {
   data: LobbyData;
-  playban: any;
+  playban: { minutes: number; remainingSeconds: number } | undefined;
   isAnon: boolean;
   isBot: boolean;
   socket: LobbySocket;
@@ -87,7 +87,7 @@ export default class LobbyController {
     this.startWatching();
 
     if (this.playban) {
-      if (this.playban.remainingSecond < 86400)
+      if (this.playban.remainingSeconds < 86400)
         setTimeout(li.reload, this.playban.remainingSeconds * 1000);
     } else {
       setInterval(() => {
