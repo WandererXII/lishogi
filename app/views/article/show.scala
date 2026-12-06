@@ -20,7 +20,7 @@ object show {
     val isAdmin       = isGranted(_.Admin)
     val isAuthorOrMod = isAuthor || isMod
     val editable      = (isAuthor && article.editable) || isMod
-    val likesDisabled = !article.published || !ctx.isAuth
+    val likesDisabled = !ctx.me.exists(u => article.likeableBy(u.id))
 
     val editButton = a(
       dataIcon := Icons.gear,

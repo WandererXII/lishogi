@@ -300,7 +300,13 @@ final class Article(env: Env) extends LilaController(env) {
     }
 
   def like(id: String) = Auth { implicit ctx => me =>
-    JsonOk(api.like(id, me.id, getBool("v")))
+    NoLameOrBot {
+      JsonOptionOk {
+        // shadowbanned: show the stored count, don't record the like
+        if (me.marks.troll) api.byId(id).map(_.filter(_.likeableBy(me.id)).map(_.likes))
+        else api.like(id, me.id, getBool("v"))
+      }
+    }
   }
 
   def discuss(id: String) =

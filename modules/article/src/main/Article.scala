@@ -50,6 +50,8 @@ case class Article(
 
   def published = state == Article.State.Published
 
+  def likeableBy(userId: String) = published && !isSystemPage && author != userId
+
 }
 
 object Article {

@@ -199,20 +199,33 @@ final class ArticleApi(
   def liked(id: Article.ID, userId: User.ID): Fu[Boolean] =
     coll.exists($id(id) ++ $doc(F.likers -> userId))
 
-  def like(id: Article.ID, userId: User.ID, v: Boolean): Fu[Int] =
-    coll.update.one(
-      $id(id),
-      if (v) $addToSet(F.likers -> userId) else $pull(F.likers -> userId),
-    ) >> {
-      likesAndRank(id) flatMap {
-        case None => fuccess(0)
-        case Some((likes, rank)) =>
-          coll.update.one(
-            $id(id),
-            $set(F.likes -> likes, F.rank -> rank),
-          ) inject likes
+  // keep in sync with Article.likeableBy
+  private def likeableSelector(id: Article.ID, userId: User.ID) =
+    $id(id) ++ $doc(
+      F.state -> Article.State.Published.key,
+      F.systemKey $exists false,
+      F.author $ne userId,
+    )
+
+  def like(id: Article.ID, userId: User.ID, v: Boolean): Fu[Option[Int]] =
+    coll.update
+      .one(
+        likeableSelector(id, userId),
+        if (v) $addToSet(F.likers -> userId) else $pull(F.likers -> userId),
+      )
+      .flatMap { res =>
+        if (res.n == 0) fuccess(none)
+        else
+          likesAndRank(id) flatMap {
+            case None                => fuccess(none)
+            case Some((likes, rank)) =>
+              // skip if the likers changed meanwhile: that request stores the newer count
+              coll.update.one(
+                $id(id) ++ $doc(F.likers -> $doc("$size" -> likes)),
+                $set(F.likes -> likes, F.rank -> rank),
+              ) inject likes.some
+          }
       }
-    }
 
   private def likesAndRank(id: Article.ID): Fu[Option[(Int, Article.Rank)]] =
     coll

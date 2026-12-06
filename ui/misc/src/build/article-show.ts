@@ -58,14 +58,20 @@ window.lishogi.ready.then(() => {
 
   document.querySelectorAll<HTMLElement>('.like-button').forEach(btn => {
     btn.addEventListener('click', async () => {
+      if (btn.closest('.no-likes')) return;
+
       const likedBefore = btn.dataset.liked === 'true';
       const likedAfter = !likedBefore;
 
-      console.log(likedBefore, likedAfter);
-
-      const res = await window.lishogi.xhr.text('POST', `/article/like/${id}`, {
-        url: { v: String(likedAfter) },
-      });
+      let res: string;
+      try {
+        res = await window.lishogi.xhr.text('POST', `/article/like/${id}`, {
+          url: { v: String(likedAfter) },
+        });
+      } catch (_) {
+        window.lishogi.announce({ tpe: 'failure', msg: 'Failed to save your like' });
+        return;
+      }
 
       document.querySelectorAll<HTMLElement>('.like-button').forEach(b => {
         b.dataset.liked = String(likedAfter);
