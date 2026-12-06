@@ -22,16 +22,31 @@ final class Analyser(
         gameRepo game analysis.id flatMap {
           _ ?? { game =>
             gameRepo.setAnalysed(game.id)
-            analysisRepo.save(analysis) >>
-              sendAnalysisProgress(analysis, complete = true) >>- {
-                Bus.publish(actorApi.AnalysisReady(game, analysis), "analysisReady")
-                Bus.publish(InsertGame(game), "gameSearchInsert")
-              }
+            analysisRepo.save(analysis) flatMap {
+              case true =>
+                sendAnalysisProgress(analysis, complete = true) >>- {
+                  Bus.publish(actorApi.AnalysisReady(game, analysis), "analysisReady")
+                  Bus.publish(InsertGame(game), "gameSearchInsert")
+                }
+              case false => sendStoredAnalysis(analysis)
+            }
           }
         }
       case Some(_) =>
-        analysisRepo.save(analysis) >>
-          sendAnalysisProgress(analysis, complete = true)
+        analysisRepo.save(analysis) flatMap {
+          case true  => sendAnalysisProgress(analysis, complete = true)
+          case false => sendStoredAnalysis(analysis)
+        }
+    }
+
+  // a second work for the same id completed: keep the stored analysis,
+  // but still complete the requesters of this work (e.g. its post-game studies)
+  private def sendStoredAnalysis(analysis: Analysis): Funit =
+    analysisRepo byId analysis.id flatMap { stored =>
+      sendAnalysisProgress(
+        stored.fold(analysis)(_.copy(postGameStudies = analysis.postGameStudies)),
+        complete = true,
+      )
     }
 
   def progress(analysis: Analysis): Funit = sendAnalysisProgress(analysis, complete = false)

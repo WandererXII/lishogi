@@ -18,8 +18,6 @@ case class Analysis(
     startEval: Option[Eval] = None,
 ) {
 
-  def requestedBy = uid | "lishogi"
-
   // eval before the first move, none if unknown
   // Older analyses don't store it, assume default start eval for startPly 0
   lazy val startInfo: Option[Info] =

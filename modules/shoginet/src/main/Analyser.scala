@@ -55,7 +55,7 @@ final class Analyser(
   def postGameStudy(gameId: String, sender: Work.Sender): Fu[Boolean] =
     gameRepo game gameId flatMap {
       _ ?? { g =>
-        (g.metadata.analysed ?? analysisRepo.byId(g.id)) flatMap {
+        analysisRepo.byGame(g) flatMap {
           case Some(analysis) =>
             sender.postGameStudy foreach { pgs =>
               Bus.publish(
@@ -82,6 +82,7 @@ final class Analyser(
           "studyAnalysisProgress",
         )
         fuTrue
+      case _ if !Game.analysableVariants(req.variant) => fuFalse
       case _ => {
         import req._
         val sender = Work.Sender(req.userId.some, none, none, mod = false, system = false)

@@ -9,7 +9,9 @@ final class AnalysisRepo(coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   type ID = String
 
-  def save(analysis: Analysis) = coll.insert one analysis void
+  // false if an analysis with the same id is already stored (kept as is)
+  def save(analysis: Analysis): Fu[Boolean] =
+    coll.insert.one(analysis) inject true recover lila.db.recoverDuplicateKey(_ => false)
 
   def byId(id: ID): Fu[Option[Analysis]] = coll.byId[Analysis](id)
 
