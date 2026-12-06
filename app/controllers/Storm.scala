@@ -64,13 +64,16 @@ final class Storm(env: Env) extends LilaController(env) {
 
   def apiDashboardOf(username: String, days: Int) =
     Open { _ =>
-      val userId = lila.user.User normalize username
       if (days < 0 || days > 365) notFoundJson("Invalid days parameter")
       else
-        ((days > 0) ?? env.storm.dayApi.apiHistory(userId, days)) zip env.storm.highApi.get(
-          userId,
-        ) map { case (history, high) =>
-          Ok(env.storm.json.apiDashboard(high, history))
+        env.user.repo.enabledNamed(username) flatMap {
+          case None => notFoundJson()
+          case Some(user) =>
+            ((days > 0) ?? env.storm.dayApi.apiHistory(user.id, days)) zip env.storm.highApi.get(
+              user.id,
+            ) map { case (history, high) =>
+              Ok(env.storm.json.apiDashboard(high, history))
+            }
         }
 
     }
