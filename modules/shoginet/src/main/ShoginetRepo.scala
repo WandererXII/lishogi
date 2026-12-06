@@ -28,8 +28,12 @@ final private class ShoginetRepo(
 
   def getClient(key: Client.Key)        = clientCache get key
   def getEnabledClient(key: Client.Key) = getClient(key).map { _.filter(_.enabled) }
-  def getAnonClient: Fu[Client] =
-    getEnabledClient(Client.anon.key) getOrElse fuccess(Client.anon)
+  // stored anon doc if any (None when disabled), else the default anon client
+  def getAnonClient: Fu[Option[Client]] =
+    getClient(Client.anon.key).map {
+      case Some(client) => client.enabled option client
+      case None         => Client.anon.some
+    }
   def updateClient(client: Client): Funit =
     clientColl.update.one(selectClient(client.key), client, upsert = true).void >>-
       clientCache.invalidate(client.key)

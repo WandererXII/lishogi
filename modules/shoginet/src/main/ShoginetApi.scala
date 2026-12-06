@@ -39,7 +39,7 @@ final class ShoginetApi(
   def keyExists(key: Client.Key) = repo.getEnabledClient(key).map(_.isDefined)
 
   def authenticateClient(req: JsonApi.Request, ip: IpAddress): Fu[Try[Client]] = {
-    if (config.anonMode && req.shoginet.apikey.value.isEmpty) repo.getAnonClient map some
+    if (config.anonMode && req.shoginet.apikey.value.isEmpty) repo.getAnonClient
     else repo.getEnabledClient(req.shoginet.apikey)
   } map {
     case None => Failure(new Exception("Can't authenticate: invalid key or disabled client"))
