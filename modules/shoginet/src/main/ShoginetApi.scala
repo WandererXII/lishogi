@@ -144,7 +144,10 @@ final class ShoginetApi(
               }
             case partial: PartialAnalysis =>
               {
-                fuccess(work.game.studyId.isDefined) >>| socketExists(work.game.id)
+                // post-game study chapters show progress even if nobody watches the game
+                fuccess(
+                  work.game.studyId.isDefined || work.postGameStudies.nonEmpty,
+                ) >>| socketExists(work.game.id)
               } flatMap {
                 case true =>
                   analysisBuilder.partial(client, work, partial.analysis) map { analysis =>
