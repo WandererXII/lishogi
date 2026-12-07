@@ -73,4 +73,6 @@ Porén, os Patróns poden gabarse da súa nova icona de perfil.</string>
 	<string name="donationPolicy">Política de doazóns</string>
 	<string name="expired">A túa conta de Patrón caducou</string>
 	<string name="considerRenewing">Por favor, considera renovala!</string>
+	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
+	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
 </resources>
