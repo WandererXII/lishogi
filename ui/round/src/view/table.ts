@@ -51,12 +51,27 @@ export const renderTablePlay = (ctrl: RoundController): MaybeVNodes => {
   const d = ctrl.data;
   const loading = isLoading(ctrl);
   const pausable = ctrl.showPauseButton();
-  const paused = pausable && (status.paused(ctrl.data) || status.prepaused(ctrl.data));
-  const submit = button.submitUsi(ctrl) || button.sealedUsi(ctrl);
+  // both agreed to adjourn: the game is still playable, only resigning stays available
+  const prepaused = pausable && status.prepaused(ctrl.data);
+  const paused = pausable && (status.paused(ctrl.data) || prepaused);
+  const resignIcon = ctrl.resignConfirm
+    ? button.resignConfirm(ctrl)
+    : button.standard(
+        ctrl,
+        game.resignable,
+        icons.surrender,
+        i18n('resign'),
+        'resign-confirm.fbt-red',
+        () => ctrl.resign(true),
+      );
+  const submit = button.submitUsi(ctrl);
+  const sealed = button.sealedUsi(ctrl);
   const ricons = loading
     ? loaderIcon
     : paused
-      ? []
+      ? prepaused
+        ? [resignIcon]
+        : []
       : [
           game.abortable(d)
             ? button.standard(ctrl, undefined, icons.cancel, i18n('abortGame'), 'abort')
@@ -94,31 +109,24 @@ export const renderTablePlay = (ctrl: RoundController): MaybeVNodes => {
                 )
             : null,
           button.forecast(ctrl),
-          ctrl.resignConfirm
-            ? button.resignConfirm(ctrl)
-            : button.standard(
-                ctrl,
-                game.resignable,
-                icons.surrender,
-                i18n('resign'),
-                'resign-confirm.fbt-red',
-                () => ctrl.resign(true),
-              ),
+          resignIcon,
         ];
   const buttons: MaybeVNodes = loading
     ? []
     : submit
       ? [submit]
-      : [
-          button.resume(ctrl),
-          button.opponentGone(ctrl),
-          button.cancelDrawOffer(ctrl),
-          button.cancelPauseOffer(ctrl),
-          button.answerOpponentDrawOffer(ctrl),
-          button.answerOpponentPauseOffer(ctrl),
-          button.cancelTakebackProposition(ctrl),
-          button.answerOpponentTakebackProposition(ctrl),
-        ];
+      : sealed
+        ? [sealed, button.opponentGone(ctrl)]
+        : [
+            button.resume(ctrl),
+            button.opponentGone(ctrl),
+            button.cancelDrawOffer(ctrl),
+            button.cancelPauseOffer(ctrl),
+            button.answerOpponentDrawOffer(ctrl),
+            button.answerOpponentPauseOffer(ctrl),
+            button.cancelTakebackProposition(ctrl),
+            button.answerOpponentTakebackProposition(ctrl),
+          ];
   return [
     replay.render(ctrl),
     h('div.rcontrols', [
