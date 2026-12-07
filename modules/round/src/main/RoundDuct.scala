@@ -381,7 +381,8 @@ final private[round] class RoundDuct(
 
     case ResumeYes(playerId) =>
       handle(playerId) { pov =>
-        getPlayer(!pov.color).isOnline ?? {
+        if (!getPlayer(!pov.color).isOnline) fuccess(List(Event.ReloadOwner))
+        else {
           pauser.resumeYes(pov) map {
             case Left(events) => events
             case Right((usi, prog)) =>
@@ -474,6 +475,8 @@ final private[round] class RoundDuct(
       }
 
     case Tick =>
+      val expiredResume = pauser.expireResumeOffer(gameId)
+      if (expiredResume.nonEmpty) publish(expiredResume)
       proxy.withGameOptionSync { g =>
         (g.forceResignable && g.bothPlayersHaveMoved) ?? fuccess {
           Color.all.foreach { c =>

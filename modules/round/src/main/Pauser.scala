@@ -61,12 +61,28 @@ final private[round] class Pauser(
       case _ => fuccess(List(Event.ReloadOwner))
     }
 
+  private val resumeRateLimit = new lila.memo.RateLimit[String](
+    credits = 5,
+    duration = 15 minute,
+    key = "round.resume",
+  )
+
   private val resumeOffers: Cache[Game.ID, Pauser.ResumeOffers] = CacheApi.scaffeineNoScheduler
-    .expireAfterWrite(3 minutes)
+    .expireAfterWrite(1 hour)
     .build[Game.ID, Pauser.ResumeOffers]()
 
+  private def validResumeOffers(gameId: Game.ID): Option[Pauser.ResumeOffers] =
+    resumeOffers.getIfPresent(gameId).filterNot(_.expired)
+
   def isOfferingResume(gameId: Game.ID, color: shogi.Color): Boolean =
-    resumeOffers.getIfPresent(gameId).exists(_(color))
+    validResumeOffers(gameId).exists(_(color))
+
+  // removes an expired resumption offer, returns the event clearing it on the clients
+  def expireResumeOffer(gameId: Game.ID): Events =
+    resumeOffers.getIfPresent(gameId).filter(_.expired) ?? { _ =>
+      resumeOffers invalidate gameId
+      List(Event.ResumeOffer(by = none))
+    }
 
   private def isOfferingResumeFromPov(pov: Pov): Boolean =
     isOfferingResume(pov.gameId, pov.color)
@@ -103,8 +119,14 @@ final private[round] class Pauser(
                   Right((usi, prog)).withLeft[Events]
                 }
             )
-        } else if (!isOfferingResume(g.id, color)) {
-          resumeOffers.put(g.id, Pauser.ResumeOffers(sente = color.sente, gote = color.gote))
+        } else if (resumeOffers.getIfPresent(g.id).exists(o => o.expired && o(!color))) {
+          // the accepted offer has just expired: clear it rather than turning the click into a new offer
+          fuccess(Left(expireResumeOffer(g.id)))
+        } else if (!isOfferingResume(g.id, color) && resumeRateLimit(pov.fullId)(true)(false)) {
+          resumeOffers.put(
+            g.id,
+            Pauser.ResumeOffers(sente = color.sente, gote = color.gote, at = nowMillis),
+          )
           messenger.systemTrans(g, trans.xOffersResumption, (color, g.isHandicap).some)
           fuccess(Left(List(Event.ResumeOffer(by = color.some))))
         } else fuccess(Left(List(Event.ReloadOwner)))
@@ -129,7 +151,10 @@ final private[round] class Pauser(
 
 private object Pauser {
 
-  case class ResumeOffers(sente: Boolean, gote: Boolean) {
+  val resumeOfferTtl = 3 minutes
+
+  case class ResumeOffers(sente: Boolean, gote: Boolean, at: Long) {
     def apply(color: shogi.Color) = color.fold(sente, gote)
+    def expired                   = nowMillis - at > resumeOfferTtl.toMillis
   }
 }
