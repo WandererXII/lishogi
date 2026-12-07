@@ -16,6 +16,7 @@ import lila.round.RoundDuct.TakebackSituation
 final private class Takebacker(
     messenger: Messenger,
     prefApi: PrefApi,
+    forecastApi: ForecastApi,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   def yes(
@@ -122,7 +123,8 @@ final private class Takebacker(
   private def saveAndNotify(p1: Progress)(implicit proxy: GameProxy): Fu[Events] = {
     val p2 = p1 + Event.Reload
     messenger.systemTrans(p2.game, trans.takebackPropositionAccepted)
-    proxy.save(p2) inject p2.events
+    // forecasts were recorded for positions the rewind discarded
+    forecastApi.clearGame(p1.origin) >> proxy.save(p2) inject p2.events
   }
 
   private def publishTakeback(pov: Pov)(implicit proxy: GameProxy): Unit = {
