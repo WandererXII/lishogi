@@ -1,7 +1,9 @@
 package lila.importer
 
+import lila.common.Bus
 import lila.game.Game
 import lila.game.GameRepo
+import lila.game.actorApi.InsertGame
 
 final class Importer(gameRepo: GameRepo)(implicit ec: scala.concurrent.ExecutionContext) {
 
@@ -23,7 +25,7 @@ final class Importer(gameRepo: GameRepo)(implicit ec: scala.concurrent.Execution
             illegalUsi = game.illegalUsi,
             status = game.status,
           )
-        } inject game
+        } >>- Bus.publish(InsertGame(game), "gameSearchInsert") inject game
       }
     }
   }
