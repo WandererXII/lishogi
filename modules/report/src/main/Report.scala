@@ -40,7 +40,9 @@ case class Report(
               existing.copy(
                 at = atom.at,
                 score = atom.score,
-                text = s"${existing.text}\n\n${atom.text}",
+                text =
+                  if (existing.text.length + atom.text.length > Atom.maxTextLength) existing.text
+                  else s"${existing.text}\n\n${atom.text}",
               ) :: atoms.toList.filterNot(_.by == atom.by)
             }.toNel | atoms,
           )
@@ -105,6 +107,10 @@ object Report {
     def byHuman = !byLishogi
 
     def byLishogi = by == ReporterId.lishogi
+  }
+  object Atom {
+    // bounds how far repeated reports by one reporter can grow their atom
+    val maxTextLength = 5000
   }
 
   case class Inquiry(mod: User.ID, seenAt: DateTime)

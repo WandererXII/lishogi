@@ -56,7 +56,7 @@ final private[report] class ReportForm(
   val flag = Form(
     mapping(
       "username" -> lila.user.UserForm.usernameField,
-      "resource" -> nonEmptyText,
+      "resource" -> nonEmptyText(maxLength = 100),
       "text"     -> nonEmptyText(maxLength = 140),
     )(ReportFlag.apply)(ReportFlag.unapply),
   )
