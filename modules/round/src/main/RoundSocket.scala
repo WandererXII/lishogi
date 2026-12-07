@@ -261,9 +261,11 @@ final class RoundSocket(
 
 object RoundSocket {
 
-  val tickSeconds       = 5
-  val tickInterval      = tickSeconds.seconds
-  val ragequitTimeout   = 10.seconds
+  val tickSeconds     = 5
+  val tickInterval    = tickSeconds.seconds
+  val ragequitTimeout = 10.seconds
+  // how soon after bye2 the player must go offline for the disconnect to count as leaving
+  val byeValidity       = 10.seconds
   val disconnectTimeout = 40.seconds
 
   def povDisconnectTimeout(pov: Pov): FiniteDuration =

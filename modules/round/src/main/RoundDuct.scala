@@ -64,8 +64,8 @@ final private[round] class RoundDuct(
   final private class Player(color: Color) {
 
     private var offlineSince: Option[Long] = nowMillis.some
-    // wether the player closed the window intentionally
-    private var bye: Boolean = false
+    // when the player last said they were leaving the page (bye2)
+    private var byeAt: Option[Long] = none
     // connected as a bot
     private var botConnected: Boolean = false
 
@@ -78,11 +78,18 @@ final private[round] class RoundDuct(
       // only a returning player is no longer gone; a crowd update for a still offline player changes nothing
       if (on) isLongGone foreach { _ ?? notifyGone(color, gone = false) }
       offlineSince = if (on) None else offlineSince orElse nowMillis.some
-      bye = bye && !on
+      if (on) byeAt = none
     }
     def setBye(): Unit = {
-      bye = true
+      byeAt = nowMillis.some
     }
+
+    // wether the player closed the window intentionally:
+    // only if they went offline shortly after saying bye, not if they cancelled leaving and stayed
+    private def bye: Boolean =
+      byeAt.exists { at =>
+        offlineSince.exists(_ - at < RoundSocket.byeValidity.toMillis)
+      }
 
     private def isHostingSimul: Fu[Boolean] = mightBeSimul ?? userId ?? isSimulHost
 
