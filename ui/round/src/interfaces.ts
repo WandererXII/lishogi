@@ -32,7 +32,7 @@ export interface RoundData extends GameData {
   pref: Pref;
   steps: Step[];
   forecastCount?: number;
-  correspondence: CorresClockData;
+  correspondence?: CorresClockData;
   tv?: Tv;
   userTv?: {
     id: string;
@@ -42,7 +42,7 @@ export interface RoundData extends GameData {
 
 interface Expiration {
   idleMillis: number;
-  movedAt: number;
+  movedAt: number; // not in the JSON: set by round.massage and apiUsi
   millisToMove: number;
 }
 

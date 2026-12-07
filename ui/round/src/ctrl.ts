@@ -669,7 +669,8 @@ export default class RoundController {
     this.lionFirstMove = undefined;
     if (this.clock)
       this.clock.setClock(d, d.clock!.sente, d.clock!.gote, d.clock!.sPeriods, d.clock!.gPeriods);
-    if (this.corresClock) this.corresClock.update(d.correspondence.sente, d.correspondence.gote);
+    if (this.corresClock && d.correspondence)
+      this.corresClock.update(d.correspondence.sente, d.correspondence.gote);
     if (!this.replaying()) ground.reload(this);
     this.setTitle();
     this.moveOn.next();

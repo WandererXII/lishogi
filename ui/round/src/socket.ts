@@ -92,7 +92,7 @@ export function make(send: Socket.Send, ctrl: RoundController): RoundSocket {
       }
     },
     cclock(o) {
-      if (ctrl.corresClock) {
+      if (ctrl.corresClock && ctrl.data.correspondence) {
         ctrl.data.correspondence.sente = o.sente;
         ctrl.data.correspondence.gote = o.gote;
         ctrl.corresClock.update(o.sente, o.gote);

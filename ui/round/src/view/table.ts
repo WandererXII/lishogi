@@ -162,7 +162,7 @@ function whosTurn(ctrl: RoundController, color: Color, position: Position) {
 
 function showCorresClock(ctrl: RoundController): boolean {
   return (
-    ctrl.data.correspondence &&
+    !!ctrl.data.correspondence &&
     ctrl.data.game.plies > 1 &&
     !(ctrl.data.game.status.id > status.ids.paused)
   );
