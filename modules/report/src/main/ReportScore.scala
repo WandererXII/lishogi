@@ -2,6 +2,7 @@ package lila.report
 
 final private class ReportScore(
     getAccuracy: ReporterId => Fu[Option[Accuracy]],
+    thresholds: Thresholds,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   def apply(candidate: Report.Candidate): Fu[Report.Candidate.Scored] =
@@ -18,8 +19,10 @@ final private class ReportScore(
 
   private object impl {
 
-    val baseScore               = 20
-    val baseScoreAboveThreshold = 20
+    val baseScore = 20
+
+    // automatic print and playbans reports must show up in the mod queue
+    def baseScoreAboveThreshold: Double = thresholds.score().toDouble
 
     def accuracyScore(a: Option[Accuracy]): Double =
       a ?? { accuracy =>
