@@ -204,7 +204,6 @@ final class JsonView(
                 .add("squareOverlay" -> pref.squareOverlay)
                 .add("destination" -> pref.destination)
                 .add("dropDestination" -> pref.dropDestination),
-              "evalPut" -> JsBoolean(me.??(evalCache.shouldPut)),
             )
             .add("evalPut" -> me.??(evalCache.shouldPut))
             .add("tv" -> tv.collect { case OnLishogiTv(channel, flip) =>
