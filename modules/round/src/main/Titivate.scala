@@ -7,6 +7,7 @@ import akka.actor._
 import akka.stream.scaladsl._
 import org.joda.time.DateTime
 
+import lila.common.Bus
 import lila.common.LilaStream
 import lila.db.dsl._
 import lila.game.Game
@@ -123,7 +124,8 @@ final private[round] class Titivate(
         case game if game.unplayed =>
           bookmark ! lila.hub.actorApi.bookmark.Remove(game.id)
           chatApi.deleteChat(lila.chat.Chat.Id(game.id))
-          gameRepo.remove(game.id)
+          gameRepo.remove(game.id) >>-
+            Bus.publish(lila.game.actorApi.RemoveGame(game), "removeGame")
 
         case game =>
           game.clock match {
