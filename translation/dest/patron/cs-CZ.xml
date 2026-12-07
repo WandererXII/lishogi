@@ -75,4 +75,6 @@ Patroni se však blýsknou novou cool ikonou profilu.</string>
 	<string name="donationPolicy">Darovací podmínky</string>
 	<string name="expired">Patron account expired</string>
 	<string name="considerRenewing">Please consider renewing it!</string>
+	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
+	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
 </resources>
