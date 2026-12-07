@@ -500,8 +500,8 @@ case class Game(
           // acceptance. In these cases, record a final clock time
           // for the active color. This ensures the end time in
           // clockHistory always matches the final clock time on
-          // the board.
-          if (!finished)
+          // the board. A sealed move already recorded the sealer's entry.
+          if (!finished && !(paused && sealedUsi.isDefined))
             history
               .record(turnColor, clk, position.fullTurnNumber)
           else history
