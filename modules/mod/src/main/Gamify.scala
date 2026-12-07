@@ -146,7 +146,7 @@ final class Gamify(
           GroupField("processedBy")(
             "nb" -> Sum(
               $doc(
-                "$cond" -> $arr($doc("$eq" -> $arr("room", Room.Cheat.key)), 3, 1),
+                "$cond" -> $arr($doc("$eq" -> $arr("$room", Room.Cheat.key)), 3, 1),
               ),
             ),
           ),
