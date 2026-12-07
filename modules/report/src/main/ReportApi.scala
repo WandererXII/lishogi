@@ -193,7 +193,10 @@ final class ReportApi(
       all <- recent(suspect, 10)
       open = all.filter(_.open)
       _ <- doProcessReport($inIds(open.map(_.id)), ModId.lishogi)
-    } yield open
+    } yield {
+      nbOpenCache.invalidateUnit()
+      open
+    }
 
   def reopenReports(suspect: Suspect): Funit =
     for {
@@ -209,7 +212,7 @@ final class ReportApi(
             multi = true,
           )
           .void
-    } yield ()
+    } yield nbOpenCache.invalidateUnit()
 
   // the rooms that lishogi's own marks close (ModApi.autoMark, garbageCollect, GCImmediateSb)
   private def closedByMark(report: Report, user: User) =
@@ -299,7 +302,7 @@ final class ReportApi(
         $id(id),
         $set("room" -> Room.Xfiles.key) ++ $unset("inquiry"),
       )
-      .void
+      .void >>- nbOpenCache.invalidateUnit()
 
   private val closedSelect: Bdoc   = $doc("open" -> false)
   private def scoreThresholdSelect = $doc("score" $gte thresholds.score())
@@ -532,7 +535,10 @@ final class ReportApi(
               Report.Inquiry(mod.user.id, DateTime.now),
             )
             .void
-      } yield report.inquiry.isEmpty option report
+      } yield {
+        nbOpenCache.invalidateUnit()
+        report.inquiry.isEmpty option report
+      }
 
     def toggleNext(mod: Mod, room: Room): Fu[Option[Report]] =
       workQueue {
@@ -574,7 +580,7 @@ final class ReportApi(
               none,
             )
             .copy(inquiry = Report.Inquiry(mod.user.id, DateTime.now).some)
-          coll.insert.one(report) inject report
+          coll.insert.one(report) >>- nbOpenCache.invalidateUnit() inject report
         }
       }
 
@@ -594,7 +600,8 @@ final class ReportApi(
             ),
           ),
         ) >>
-          coll.update.one(selector, $unset("inquiry"), multi = true).void
+          coll.update.one(selector, $unset("inquiry"), multi = true).void >>-
+          nbOpenCache.invalidateUnit()
       }
   }
 }
