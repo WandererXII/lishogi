@@ -75,4 +75,6 @@ Patroni zyskują jedynie unikalną ikonę profilu (skrzydełka).</string>
 	<string name="donationPolicy">Polityka darowizn</string>
 	<string name="expired">Konto Patrona wygasło</string>
 	<string name="considerRenewing">Prosimy o rozważenie odnowienia!</string>
+	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
+	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
 </resources>
