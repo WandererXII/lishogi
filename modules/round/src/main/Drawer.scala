@@ -63,7 +63,7 @@ final private[round] class Drawer(
     )
 
   def force(game: Game)(implicit proxy: GameProxy): Fu[Events] =
-    finisher.other(game, _.Draw, winner = none)
+    game.playable ?? finisher.other(game, _.Draw, winner = none)
 
   private def publishDrawOffer(game: Game): Unit = if (game.nonAi) {
     if (game.isCorrespondence)
