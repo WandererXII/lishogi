@@ -108,7 +108,7 @@ case class ImportData(notation: String, analyse: Option[String]) {
 
     def name(whichName: TagPicker, whichRating: TagPicker): String =
       parsed.tags(whichName).fold("?") { n =>
-        n + ~parsed.tags(whichRating).map(e => s" (${e take 8})")
+        n.take(ImportData.maxNameLength) + ~parsed.tags(whichRating).map(e => s" (${e take 8})")
       }
 
     val notationTrunc = notation.take(maxLength)
@@ -153,6 +153,9 @@ case class ImportData(notation: String, analyse: Option[String]) {
 }
 
 object ImportData {
+
+  // player names come from notation tags, which have no length limit
+  val maxNameLength = 64
 
   // mirrors the CSA step regex in scalashogi, which is no longer public
   private val csaMoveOrDropRegex =
