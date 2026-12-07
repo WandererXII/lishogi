@@ -79,8 +79,8 @@ final private class Finisher(
       lila.mon.round.expiration.count.increment()
       playban.noStart(Pov(game, culprit))
       if (game.isMandatory) apply(game, _.NoStart, winner = Some(!culprit.color))
-      else apply(game, _.Aborted, winner = none)
-    } >>- messenger.systemTrans(game, trans.gameAborted)
+      else apply(game, _.Aborted, winner = none) >>- messenger.systemTrans(game, trans.gameAborted)
+    }
 
   def illegal(game: Game)(implicit proxy: GameProxy): Fu[Events] = {
     val winner = !game.player.color
