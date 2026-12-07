@@ -100,11 +100,13 @@ final class Main(
 
   def jsmon(event: String) =
     Open { implicit ctx =>
-      JsMonRateLimitPerIp(HTTPRequest lastRemoteAddress ctx.req) {
-        lila.mon.http.jsmon(event).increment()
-        env.report.jsEventsApi.update(event, ctx.userId, get("v"))
-        NoContent.fuccess
-      }(rateLimitedFu)
+      if (!lila.report.JsEventsApi.knownEvents(event)) NoContent.fuccess
+      else
+        JsMonRateLimitPerIp(HTTPRequest lastRemoteAddress ctx.req) {
+          lila.mon.http.jsmon(event).increment()
+          env.report.jsEventsApi.update(event, ctx.userId, get("v"))
+          NoContent.fuccess
+        }(rateLimitedFu)
     }
 
   def getJsmon =

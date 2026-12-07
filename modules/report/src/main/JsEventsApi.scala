@@ -50,10 +50,19 @@ final class JsEventsApi(
         $set(
           "u" -> DateTime.now,
         ) ++ $inc("c" -> 1) ++ {
-          value ?? { v => $addToSet("v" -> v.take(32)) }
+          value ?? { v =>
+            $push("v" -> $doc("$each" -> List(v.take(32)), "$slice" -> -JsEventsApi.maxValues))
+          }
         },
         upsert = true,
       )
       .void
 
+}
+
+object JsEventsApi {
+
+  val knownEvents = Set("playerVersion", "socketVersion")
+
+  val maxValues = 30
 }
