@@ -68,7 +68,7 @@ export function userHtml(ctrl: RoundController, player: Player, position: Positi
         ),
         rating ? h('rating', rating + (player.provisional ? '?' : '')) : null,
         ratingDiff,
-        player.engine
+        user.tosViolation
           ? h('span', {
               attrs: {
                 'data-icon': icons.error,

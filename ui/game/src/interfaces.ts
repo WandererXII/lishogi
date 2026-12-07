@@ -166,6 +166,7 @@ interface PlayerUser {
   online: boolean;
   username: string;
   patron?: boolean;
+  tosViolation?: boolean;
   title?: string;
   countryCode?: string;
   perfs: {
