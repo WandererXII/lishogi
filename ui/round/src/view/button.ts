@@ -315,18 +315,14 @@ export function forecast(ctrl: RoundController): MaybeVNode {
   if (!isForecast) return;
 
   const forecastCount = ctrl.data.forecastCount;
-  const disabled =
-    !game.userAnalysable(ctrl.data) || (game.hasAi(ctrl.data) && !status.finished(ctrl.data));
   return h(
     'a.fbt.forecast',
     {
       class: {
         text: !!forecastCount,
-        disabled: disabled,
       },
       attrs: {
-        disabled: disabled,
-        title: isForecast ? i18n('conditionalPremoves') : i18n('analysis'),
+        title: i18n('conditionalPremoves'),
         href: `/${ctrl.data.game.id}/forecasts#${ctrl.ply}`,
         'data-icon': icons.pencil,
       },
