@@ -660,6 +660,9 @@ export default class RoundController {
       this.clock?.resetByoTicks();
     }
     round.massage(d);
+    // the reload URL doesn't say which TV the game is watched on
+    d.tv ??= this.data.tv;
+    d.userTv ??= this.data.userTv;
     this.data = d;
     this.initNotation();
     this.shouldSendMoveTime = false;

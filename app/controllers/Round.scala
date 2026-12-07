@@ -134,7 +134,8 @@ final class Round(
           } yield Ok(html.round.watcher.crawler(pov, kif))
       },
       json = for {
-        data     <- env.api.roundApi.watcher(pov, none, tv = none)
+        tour <- env.tournament.api.gameView.watcher(pov.game)
+        data <- env.api.roundApi.watcher(pov, tour, tv = userTv.map(u => lila.round.OnUserTv(u.id)))
         analysis <- analyser get pov.game
         chat     <- getGameChat(pov.game)
       } yield Ok {
