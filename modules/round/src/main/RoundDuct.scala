@@ -248,25 +248,36 @@ final private[round] class RoundDuct(
     // round stuff
 
     case p: HumanPlay =>
-      handle(p.playerId) { pov =>
-        if (pov.player.isAi) fufail(s"player $pov can't play AI")
-        else if (pov.game.outoftime(withGrace = true))
-          finisher.outOfTime(pov.game)
-        else {
-          recordLag(pov)
-          player.human(p, this)(pov)
+      // not `handle`: its error handler would swallow refused moves,
+      // and the mover needs the failure to get resynced
+      proxy
+        .withPov(p.playerId) {
+          _ ?? { pov =>
+            {
+              if (pov.player.isAi) fufail(s"player $pov can't play AI")
+              else if (pov.game.outoftime(withGrace = true))
+                finisher.outOfTime(pov.game)
+              else {
+                recordLag(pov)
+                player.human(p, this)(pov)
+              }
+            } dmap publish
+          }
         }
-      }.chronometer.lap.addEffects(
-        err => {
-          p.promise.foreach(_ failure err)
-          socketSend(Protocol.Out.resyncPlayer(Game.Id(gameId) full p.playerId))
-        },
-        lap => {
-          p.promise.foreach(_ success {})
-          lila.mon.round.move.time.record(lap.nanos)
-          MoveLatMonitor record lap.micros
-        },
-      )
+        .chronometer
+        .lap
+        .addEffects(
+          err => {
+            errorHandler("HumanPlay").lift(err).unit
+            p.promise.foreach(_ failure err)
+            socketSend(Protocol.Out.resyncPlayer(Game.Id(gameId) full p.playerId))
+          },
+          lap => {
+            p.promise.foreach(_ success {})
+            lila.mon.round.move.time.record(lap.nanos)
+            MoveLatMonitor record lap.micros
+          },
+        )
 
     case p: BotPlay =>
       val res = proxy.withPov(PlayerId(p.playerId)) {
