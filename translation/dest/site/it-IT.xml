@@ -71,6 +71,11 @@
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s ha lasciato la partita</string>
 	<string name="xDidntMove" comment="%s - sente(black)/gote(white)">%s non ha mosso</string>
 	<string name="xPlayedIllegalMove" comment="%s - sente(black)/gote(white)">%s played an illegal move</string>
+	<string name="playbanWarningAbort" comment="Chat warning to a player. %s - username">Warning, %s. Aborting too many games will result in a temporary ban.</string>
+	<string name="playbanWarningNoStart" comment="Chat warning to a player. %s - username">Warning, %s. Failing to start games will result in a temporary ban.</string>
+	<string name="playbanWarningRageQuit" comment="Chat warning to a player. %s - username">Warning, %s. Leaving games without resigning will result in a temporary ban.</string>
+	<string name="playbanWarningSitting" comment="Chat warning to a player. %s - username">Warning, %s. Letting time run out instead of resigning will result in a temporary ban.</string>
+	<string name="playbanWarningSandbag" comment="Chat warning to a player. %s - username">Warning, %s. Losing games on purpose will result in a ban.</string>
 	<string name="shareThisUrlToLetSpectatorsSeeTheGame">Condividi questo URL per ammettere spettatori alla partita</string>
 	<string name="theComputerAnalysisHasFailed">Il computer ha fallito l\'analisi</string>
 	<string name="viewTheComputerAnalysis">Guarda l\'analisi del computer</string>
@@ -410,6 +415,7 @@
 	<string name="selectHandicap">Seleziona Handicap</string>
 	<string name="pasteTheSfenStringHere">Incolla il testo SFEN qui</string>
 	<string name="pasteTheKifCsaStringHere">Incolla il testo KIF o CSA qui</string>
+	<string name="orUploadKifCsaFile">Or upload a KIF/CSA file</string>
 	<string name="fromPosition">Da una posizione</string>
 	<string name="default" comment="Default starting position as opposed to custom starting position">Predefinito</string>
 	<string name="continueFromHere">Continua da qui</string>
@@ -1098,4 +1104,21 @@ Bullet, Blitz, Classico e altre opzioni sono disponibili per un divertimento sfr
 	<string name="documentation" comment="Shown in top menu as a link">Documentation</string>
 	<string name="lishogiUsername">Lishogi username</string>
 	<string name="nothingHere">Nothing here, yet.</string>
+	<string name="mentionedYouInX" comment="Notification - shown after the username of who mentioned you, %s is a forum topic">mentioned you in « %s ».</string>
+	<string name="xMentionedYouInY" comment="Notification - %1$s is a username, %2$s is a forum topic">%1$s mentioned you in « %2$s ».</string>
+	<string name="invitedYouToX" comment="Notification - shown after the username of who invited you, %s is a study name">invited you to « %s ».</string>
+	<string name="xInvitedYouToY" comment="Notification - %1$s is a username, %2$s is a study name">%1$s invited you to « %2$s ».</string>
+	<string name="youAreNowPartOfTeam" comment="Notification">You are now part of the team.</string>
+	<string name="youHaveJoinedTeamX" comment="Notification - %s is a team name">You have joined « %s ».</string>
+	<string name="tournamentComingUp" comment="Notification">Tournament you signed up for is coming up</string>
+	<string name="doNotForget" comment="Notification about an adjourned (paused) game">Do not forget!</string>
+	<string name="adjournedGameWithX" comment="Notification - %s is the opponent's name">Adjourned game with %s</string>
+	<string name="lostAgainstCheater" comment="Notification about a rating refund">You lost to a cheater</string>
+	<string name="refundXPointsPerfY" comment="Notification - %1$s is a number of points, %2$s is a rating category (e.g. Blitz)">Refund: %1$s %2$s rating points.</string>
+	<string name="noNotifications">No notifications.</string>
+	<string name="browserNoNotificationPopups">Browser does not support notification popups</string>
+	<string name="notificationPopupsDisabled">Notification popups disabled by browser setting</string>
+	<string name="failedToLoadNotifications">Failed to load notifications</string>
+	<string name="failedToClearNotifications">Failed to clear notifications</string>
+	<string name="website">Website</string>
 </resources>
