@@ -28,7 +28,8 @@ final class Round(
   def gameOrChallenge(gameId: String, color: String) =
     Open { implicit ctx =>
       env.round.proxyRepo.gameWithVersion(gameId) flatMap {
-        case Some((game, socketVersion)) if game.replayable && !getBool("game") =>
+        case Some((game, socketVersion))
+            if game.replayable && !getBool("game") && !HTTPRequest.acceptsJson(ctx.req) =>
           analyseC.replay(Pov(game, parseColorString(game, color)), socketVersion, userTv = none)
         case Some((game, socketVersion)) =>
           myGameColor(game) match {
