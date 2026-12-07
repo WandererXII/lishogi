@@ -82,8 +82,7 @@ final class JsonView(
                 ),
               "opponent" -> {
                 commonPlayerJson(game, opponent, opponentUser, withFlags) ++ Json.obj(
-                  "color" -> opponent.color.name,
-                  "ai"    -> opponent.aiLevel,
+                  "ai" -> opponent.aiLevel,
                 )
               }.add("aiCode", opponent.aiCode)
                 .add("isGone" -> (!opponent.isAi && socket.isGone(opponent.color)))
