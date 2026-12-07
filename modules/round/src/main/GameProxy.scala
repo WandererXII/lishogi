@@ -96,8 +96,11 @@ final private class GameProxy(
 
   private def flushProgress(): Funit = {
     scheduledFlush.cancel()
-    dirtyProgress ?? gameRepo.update addEffect { _ =>
-      dirtyProgress = none
+    dirtyProgress ?? { progress =>
+      gameRepo.update(progress) addEffect { _ =>
+        // a save during the write replaced it: keep the newer one for the next flush
+        if (dirtyProgress.exists(_ eq progress)) dirtyProgress = none
+      }
     }
   }
 
