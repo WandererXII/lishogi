@@ -43,7 +43,7 @@ final private class Player(
     play match {
       case HumanPlay(_, usi, ply, blur, lag, _) =>
         pov match {
-          case Pov(game, _) if game.playedPlies > Game.maxPlies(game.variant) =>
+          case Pov(game, _) if game.playable && game.playedPlies >= Game.maxPlies(game.variant) =>
             round ! TooManyPlies
             fuccess(Nil)
           case Pov(game, color) if game.playableBy(color) && game.plies == ply =>
@@ -75,7 +75,7 @@ final private class Player(
       pov: Pov,
   )(implicit proxy: GameProxy): Fu[Events] =
     pov match {
-      case Pov(game, _) if game.playedPlies > Game.maxPlies(game.variant) =>
+      case Pov(game, _) if game.playable && game.playedPlies >= Game.maxPlies(game.variant) =>
         round ! TooManyPlies
         fuccess(Nil)
       case Pov(game, color) if game playableBy color =>
