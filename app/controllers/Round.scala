@@ -157,10 +157,7 @@ final class Round(
     }
 
   private def parseColorString(game: lila.game.Game, str: String): shogi.Color =
-    shogi.Color
-      .fromName(str)
-      .orElse(game.playerByUserId(str.toLowerCase).map(_.color))
-      .getOrElse(game.firstColor)
+    shogi.Color.fromName(str).getOrElse(game.firstColor)
 
   private def otherPovs(game: GameModel)(implicit ctx: Context): Fu[List[Pov]] =
     ctx.me ?? { user =>
