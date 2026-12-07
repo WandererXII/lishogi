@@ -2,7 +2,7 @@ export const userModInfo = (username: string): Promise<any> =>
   window.lishogi.xhr.json('GET', `/mod/chat-user/${username}`);
 
 export const flag = (resource: string, username: string, text: string): Promise<any> =>
-  window.lishogi.xhr.json('POST', '/report/flag', {
+  window.lishogi.xhr.text('POST', '/report/flag', {
     formData: { username, resource, text },
   });
 

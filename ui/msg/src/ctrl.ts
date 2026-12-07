@@ -1,5 +1,6 @@
 import notify from 'common/notification';
 import throttle from 'common/throttle';
+import { i18n } from 'i18n';
 import type {
   Contact,
   Convo,
@@ -205,7 +206,11 @@ export default class MsgCtrl {
     const user = this.data.convo?.user;
     if (user) {
       const text = this.data.convo?.msgs.find(m => m.user != this.data.me.id)?.text.slice(0, 140);
-      if (text) network.report(user.name, text).then(_ => alert('Your report has been sent.'));
+      if (text)
+        network.report(user.name, text).then(
+          _ => alert('Your report has been sent.'),
+          _ => alert(i18n('error.unknown')),
+        );
     }
   };
 

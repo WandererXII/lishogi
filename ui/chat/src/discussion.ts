@@ -341,7 +341,7 @@ function report(ctrl: ChatCtrl, line: HTMLElement) {
   if (confirm(`Report "${text}" to moderators?`)) {
     const userId = userA.href.split('/')[4];
     if (userId) {
-      flag(ctrl.data.resourceId, userId, text);
+      flag(ctrl.data.resourceId, userId, text).catch(() => alert(i18n('error.unknown')));
     }
   }
 }
