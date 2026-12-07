@@ -87,6 +87,9 @@ final private[round] class Pauser(
               prog.game.clock
                 .filter(_.isRunning)
                 .fold(60)(clk => (clk.estimateTotalSeconds / 60) atLeast 1),
+            ) >>- lila.common.Bus.publish(
+              lila.game.actorApi.ResumeGame(prog.game),
+              "resumeGame",
             ) inject (
               prog.game.usis.lastOption
                 .filter(usi => Some(usi) == g.sealedUsi && g.plies < prog.game.plies)

@@ -197,7 +197,15 @@ final class RoundSocket(
     roundHandler orElse remoteSocketApi.baseHandler,
   ) >>- send(P.Out.boot)
 
-  Bus.subscribeFun("tvSelect", "roundSocket", "tourStanding", "startGame", "finishGame") {
+  Bus.subscribeFun(
+    "tvSelect",
+    "roundSocket",
+    "tourStanding",
+    "startGame",
+    "finishGame",
+    "pauseGame",
+    "resumeGame",
+  ) {
     case TvSelect(gameId, json) => send(Protocol.Out.tvSelect(gameId, json))
     case Tell(gameId, e @ BotConnected(color, v)) =>
       rounds.tell(gameId, e)
@@ -214,6 +222,15 @@ final class RoundSocket(
     case lila.game.actorApi.FinishGame(game, _, _) if game.hasClock =>
       game.userIds.some.filter(_.nonEmpty) foreach { usersPlaying =>
         send(Protocol.Out.finishGame(usersPlaying))
+      }
+    // an adjourned game no longer counts as being played, until it's resumed
+    case lila.game.actorApi.PauseGame(game) if game.hasClock =>
+      game.userIds.some.filter(_.nonEmpty) foreach { users =>
+        send(Protocol.Out.finishGame(users))
+      }
+    case lila.game.actorApi.ResumeGame(game) if game.hasClock =>
+      game.userIds.some.filter(_.nonEmpty) foreach { users =>
+        send(Protocol.Out.startGame(users))
       }
   }
 

@@ -11,12 +11,18 @@ final class PlayingUsers {
 
   def apply(userId: User.ID): Boolean = playing get userId
 
-  Bus.subscribeFun("startGame", "finishGame") {
+  Bus.subscribeFun("startGame", "finishGame", "pauseGame", "resumeGame") {
 
     case lila.game.actorApi.FinishGame(game, _, _) if game.hasClock =>
       game.userIds.some.filter(_.nonEmpty) foreach playing.removeAll
 
+    case lila.game.actorApi.PauseGame(game) if game.hasClock =>
+      game.userIds.some.filter(_.nonEmpty) foreach playing.removeAll
+
     case lila.game.actorApi.StartGame(game) if game.hasClock =>
+      game.userIds.some.filter(_.nonEmpty) foreach playing.putAll
+
+    case lila.game.actorApi.ResumeGame(game) if game.hasClock =>
       game.userIds.some.filter(_.nonEmpty) foreach playing.putAll
   }
 }

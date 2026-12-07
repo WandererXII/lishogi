@@ -15,6 +15,8 @@ case class FinishGame(
 
 case class PauseGame(game: Game)
 
+case class ResumeGame(game: Game)
+
 case class InsertGame(game: Game)
 
 case class AbortedBy(pov: Pov)
