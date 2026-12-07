@@ -325,7 +325,7 @@ final private[round] class RoundDuct(
                 pov.game,
                 Some(pov.color),
               )
-            case _ => fuccess(List(Event.Reload))
+            case _ => notifyGone(!pov.color, gone = false) inject Nil
           }
         }
       }
@@ -335,7 +335,7 @@ final private[round] class RoundDuct(
         (pov.game.drawable && !pov.game.hasAi && pov.game.hasClock && !pov.isMyTurn && pov.forceResignable && pov.game.bothPlayersHaveMoved) ?? {
           getPlayer(!pov.color).isLongGone flatMap {
             case true => finisher.rageQuit(pov.game, None)
-            case _    => fuccess(List(Event.Reload))
+            case _    => notifyGone(!pov.color, gone = false) inject Nil
           }
         }
       }
