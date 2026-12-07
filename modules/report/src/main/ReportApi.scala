@@ -198,7 +198,9 @@ final class ReportApi(
   def reopenReports(suspect: Suspect): Funit =
     for {
       all <- recent(suspect, 10)
-      closed = all.filter(_.processedBy has ModId.lishogi.value)
+      closed = all.filter { r =>
+        r.processedBy.has(ModId.lishogi.value) && !closedByMark(r, suspect.user)
+      }
       _ <-
         coll.update
           .one(
@@ -208,6 +210,14 @@ final class ReportApi(
           )
           .void
     } yield ()
+
+  // the rooms that lishogi's own marks close (ModApi.autoMark, garbageCollect, GCImmediateSb)
+  private def closedByMark(report: Report, user: User) =
+    report.room match {
+      case Room.Cheat | Room.Print => user.marks.engine || user.marks.alt
+      case Room.Comm               => user.marks.troll || user.marks.alt
+      case _                       => false
+    }
 
   def autoBoostReport(winnerId: User.ID, loserId: User.ID): Funit =
     securityApi.shareIpOrPrint(winnerId, loserId) zip
