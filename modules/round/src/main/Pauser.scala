@@ -47,6 +47,7 @@ final private[round] class Pauser(
 
   def no(pov: Pov)(implicit proxy: GameProxy): Fu[Events] =
     pov match {
+      case Pov(g, _) if g.prePaused => fuccess(List(Event.ReloadOwner))
       case Pov(g, color) if pov.player.isOfferingPause =>
         proxy.save {
           messenger.systemWithTimestamp(g, trans.adjournmentOfferCanceled)

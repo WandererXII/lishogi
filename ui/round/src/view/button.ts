@@ -437,7 +437,7 @@ export function answerOpponentDrawOffer(ctrl: RoundController): MaybeVNode {
 }
 
 export function answerOpponentPauseOffer(ctrl: RoundController): MaybeVNode {
-  return ctrl.data.opponent.offeringPause
+  return ctrl.data.opponent.offeringPause && !ctrl.data.player.offeringPause
     ? h(
         'div.negotiation.pause',
         {
