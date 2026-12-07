@@ -93,7 +93,7 @@ final private[api] class GameApi(
 
   private def gamesJson(withFlags: WithFlags)(games: Seq[Game]): Fu[Seq[JsObject]] = {
     val allAnalysis =
-      if (withFlags.analysis) analysisRepo byIds games.map(_.id)
+      if (withFlags.analysis) analysisRepo byGames games
       else fuccess(List.fill(games.size)(none[Analysis]))
     allAnalysis map { analysisOptions =>
       (games zip analysisOptions) map { case (g, analysisOption) =>

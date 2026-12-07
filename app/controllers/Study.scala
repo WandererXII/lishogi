@@ -231,13 +231,12 @@ final class Study(
         chapter.setup.fromNotation,
       )
       analysis <- chapter.serverEval.exists(_.done) ?? {
+        def byId(id: String) =
+          env.analyse.analyser.byId(id, chapter.setup.variant, chapter.root.sfen.some)
         chapter.setup.gameId
           .ifTrue(chapter.isFirstGameRootChapter)
-          .fold(
-            env.analyse.analyser.byId(chapter.id.value),
-          ) { gameId =>
-            env.analyse.analyser
-              .byId(gameId)
+          .fold(byId(chapter.id.value)) { gameId =>
+            byId(gameId)
               .map2(_.copy(id = chapter.id.value, studyId = sc.study.id.value.some))
           }
       }

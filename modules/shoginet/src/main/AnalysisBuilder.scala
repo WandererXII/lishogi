@@ -23,8 +23,9 @@ final private class AnalysisBuilder(evalCache: ShoginetEvalCache)(implicit
       isPartial: Boolean = true,
   ): Fu[Analysis] =
     evalCache.evals(work) flatMap { cached =>
-      def debug  = s"${work.game.variant.key} analysis for ${work.game.id} by ${client.fullId}"
-      val merged = mergeEvalsAndCached(work, evals, cached)
+      def debug     = s"${work.game.variant.key} analysis for ${work.game.id} by ${client.fullId}"
+      val merged    = mergeEvalsAndCached(work, evals, cached)
+      val startEval = makeStartEval(merged, work.startPly)
       VariationValidation(
         work.game,
         Analysis(
@@ -36,10 +37,11 @@ final private class AnalysisBuilder(evalCache: ShoginetEvalCache)(implicit
           uid = work.sender.userId,
           by = !client.lishogi option client.userId.value,
           date = DateTime.now,
-          startEval = makeStartEval(merged, work.startPly),
-        ),
+          startEval = startEval,
+        ).withDefaultStartEval(work.game.variant, work.game.initialSfen),
       ) match {
-        case (analysis, errors) =>
+        case (validated, errors) =>
+          val analysis = validated.copy(startEval = startEval)
           errors foreach { e =>
             logger.debug(s"[Variation validation] $debug $e")
           }

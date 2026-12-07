@@ -1,5 +1,8 @@
 package lila.analyse
 
+import shogi.format.forsyth.Sfen
+import shogi.variant.Variant
+
 import lila.common.Bus
 import lila.game.Game
 import lila.game.GameRepo
@@ -14,7 +17,8 @@ final class Analyser(
   def get(game: Game): Fu[Option[Analysis]] =
     analysisRepo byGame game
 
-  def byId(id: Analysis.ID): Fu[Option[Analysis]] = analysisRepo byId id
+  def byId(id: Analysis.ID, variant: Variant, initialSfen: Option[Sfen]): Fu[Option[Analysis]] =
+    analysisRepo.byId(id, variant, initialSfen)
 
   def save(analysis: Analysis): Funit =
     analysis.studyId match {
@@ -25,24 +29,31 @@ final class Analyser(
             analysisRepo.save(analysis) flatMap {
               case true =>
                 sendAnalysisProgress(analysis, complete = true) >>- {
-                  Bus.publish(actorApi.AnalysisReady(game, analysis), "analysisReady")
+                  Bus.publish(
+                    actorApi.AnalysisReady(game, analysis withDefaultStartEval game),
+                    "analysisReady",
+                  )
                   Bus.publish(InsertGame(game), "gameSearchInsert")
                 }
-              case false => sendStoredAnalysis(analysis)
+              case false =>
+                sendStoredAnalysis(
+                  analysis,
+                  analysisRepo.byId(game.id, game.variant, game.initialSfen),
+                )
             }
           }
         }
       case Some(_) =>
         analysisRepo.save(analysis) flatMap {
           case true  => sendAnalysisProgress(analysis, complete = true)
-          case false => sendStoredAnalysis(analysis)
+          case false => sendStoredAnalysis(analysis, analysisRepo.byIdWithoutDefault(analysis.id))
         }
     }
 
   // a second work for the same id completed: keep the stored analysis,
   // but still complete the requesters of this work (e.g. its post-game studies)
-  private def sendStoredAnalysis(analysis: Analysis): Funit =
-    analysisRepo byId analysis.id flatMap { stored =>
+  private def sendStoredAnalysis(analysis: Analysis, fetchStored: Fu[Option[Analysis]]): Funit =
+    fetchStored flatMap { stored =>
       sendAnalysisProgress(
         stored.fold(analysis)(_.copy(postGameStudies = analysis.postGameStudies)),
         complete = true,
@@ -67,7 +78,7 @@ final class Analyser(
                 actorApi.AnalysisProgress(
                   game = game,
                   variant = game.variant,
-                  analysis = analysis,
+                  analysis = analysis withDefaultStartEval game,
                 ),
               ),
               "roundSocket",

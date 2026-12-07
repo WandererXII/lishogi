@@ -77,9 +77,11 @@ object ServerEval {
       analysis.studyId.map(Study.Id.apply) ?? { studyId =>
         sequencer.sequenceStudyWithChapter(studyId, Chapter.Id(analysis.id)) {
           case Study.WithChapter(_, chapter) =>
+            val analysisWithStart =
+              analysis.withDefaultStartEval(chapter.setup.variant, chapter.root.sfen.some)
             (complete ?? chapterRepo.completeServerEval(chapter)) >> {
               lila.common.Future
-                .fold(chapter.root.mainline.zip(analysis.infoAdvices).toList)(Path.root) {
+                .fold(chapter.root.mainline.zip(analysisWithStart.infoAdvices).toList)(Path.root) {
                   case (path, (node, (info, advOpt))) =>
                     chapter.root.nodeAt(path).flatMap { parent =>
                       analysisLine(parent, chapter.setup.variant, info) map { parent -> _ }
@@ -119,7 +121,7 @@ object ServerEval {
                     ServerEval.Progress(
                       chapterId = chapter.id,
                       root = chapter.root,
-                      analysis = toJson(chapter, analysis),
+                      analysis = toJson(chapter, analysisWithStart),
                     ),
                   )
                 }

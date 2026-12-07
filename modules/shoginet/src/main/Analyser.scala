@@ -76,7 +76,7 @@ final class Analyser(
     }
 
   def study(req: lila.hub.actorApi.shoginet.StudyChapterRequest): Fu[Boolean] =
-    analysisRepo byId req.chapterId flatMap {
+    analysisRepo.byId(req.chapterId, req.variant, req.initialSfen) flatMap {
       case Some(analysis) =>
         // already analysed (the merge didn't complete): deliver it again
         Bus.publish(

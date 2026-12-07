@@ -3,6 +3,8 @@ package lila.analyse
 import org.joda.time.DateTime
 
 import shogi.Color
+import shogi.format.forsyth.Sfen
+import shogi.variant.Variant
 
 import lila.tree.Eval
 
@@ -19,9 +21,17 @@ case class Analysis(
 ) {
 
   // eval before the first move, none if unknown
-  // Older analyses don't store it, assume default start eval for startPly 0
-  lazy val startInfo: Option[Info] =
-    startEval.map(Info(startPly, _)) orElse (startPly == 0).option(Info.start(startPly))
+  lazy val startInfo: Option[Info] = startEval.map(Info(startPly, _))
+
+  def withDefaultStartEval(variant: Variant, initialSfen: Option[Sfen]): Analysis =
+    if (
+      startEval.isEmpty && startPly == 0 && variant.standard &&
+      initialSfen.forall(_.initialOf(variant))
+    ) copy(startEval = Info.start(startPly).eval.some)
+    else this
+
+  def withDefaultStartEval(game: lila.game.Game): Analysis =
+    withDefaultStartEval(game.variant, game.initialSfen)
 
   lazy val infoAdvices: InfoAdvices = {
     (startInfo :: infos.map(some)) sliding 2 collect { case List(prev, Some(info)) =>
