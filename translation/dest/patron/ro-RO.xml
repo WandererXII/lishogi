@@ -74,4 +74,6 @@ However, Patrons get bragging rights with a cool new profile icon.</string>
 	<string name="donationPolicy">Donation policy</string>
 	<string name="expired">Patron account expired</string>
 	<string name="considerRenewing">Please consider renewing it!</string>
+	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
+	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
 </resources>
