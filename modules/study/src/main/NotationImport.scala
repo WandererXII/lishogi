@@ -25,74 +25,77 @@ object NotationImport {
       endStatus: Option[Chapter.EndStatus],
   )
 
+  // same limit as the game import form, instead of parsing only the beginning
+  private def preprocess(notation: String): Validated[String, Preprocessed] =
+    if (ImportData tooLong notation) Validated.invalid(s"Maximum length is ${ImportData.maxLength}")
+    else ImportData(notation, analyse = none).preprocess(user = none)
+
   def apply(notation: String, contributors: List[LightUser]): Validated[String, Result] =
-    ImportData(notation, analyse = none).preprocess(user = none).map {
-      case Preprocessed(game, setup, parsedNotation) =>
-        val annotator = findAnnotator(parsedNotation, contributors)
-        parseComments(parsedNotation.initialPosition.comments, annotator) match {
-          case (shapes, comments) =>
-            val root = Node.Root(
-              ply = setup.plies,
-              sfen = game.initialSfen | game.variant.initialSfen,
-              check = setup.check,
-              shapes = shapes,
-              comments = comments,
-              glyphs = Glyphs.empty,
-              clock = lila.game.clock.NotationClock.config(parsedNotation.tags).map(_.limit),
-              gameMainline = none,
-              children = Node.Children {
-                val variations =
-                  makeVariations(parsedNotation.parsedSteps.value, setup, annotator)
-                makeNode(
-                  prev = setup,
-                  parsedSteps = parsedNotation.parsedSteps.value,
-                  annotator = annotator,
-                ).fold(variations)(_ :: variations).toVector
-              },
-            )
-            val endStatus: Option[Chapter.EndStatus] = (game.finished option game.status).map {
-              status =>
-                Chapter.EndStatus(
-                  status = status,
-                  winner = game.winnerColor,
-                )
-            }
-            Result(
-              root = root,
-              variant = game.variant,
-              tags = StudyTags(parsedNotation.tags), // tags in studies are kif format even for CSA
-              endStatus = endStatus,
-            )
-        }
+    preprocess(notation).map { case Preprocessed(game, setup, parsedNotation) =>
+      val annotator = findAnnotator(parsedNotation, contributors)
+      parseComments(parsedNotation.initialPosition.comments, annotator) match {
+        case (shapes, comments) =>
+          val root = Node.Root(
+            ply = setup.plies,
+            sfen = game.initialSfen | game.variant.initialSfen,
+            check = setup.check,
+            shapes = shapes,
+            comments = comments,
+            glyphs = Glyphs.empty,
+            clock = lila.game.clock.NotationClock.config(parsedNotation.tags).map(_.limit),
+            gameMainline = none,
+            children = Node.Children {
+              val variations =
+                makeVariations(parsedNotation.parsedSteps.value, setup, annotator)
+              makeNode(
+                prev = setup,
+                parsedSteps = parsedNotation.parsedSteps.value,
+                annotator = annotator,
+              ).fold(variations)(_ :: variations).toVector
+            },
+          )
+          val endStatus: Option[Chapter.EndStatus] = (game.finished option game.status).map {
+            status =>
+              Chapter.EndStatus(
+                status = status,
+                winner = game.winnerColor,
+              )
+          }
+          Result(
+            root = root,
+            variant = game.variant,
+            tags = StudyTags(parsedNotation.tags), // tags in studies are kif format even for CSA
+            endStatus = endStatus,
+          )
+      }
     }
 
   def userAnalysis(notation: String): Validated[String, (Game, Node.Root, Tags)] =
-    ImportData(notation, analyse = none).preprocess(user = none).map {
-      case Preprocessed(game, setup, parsedNotation) =>
-        val annotator = findAnnotator(parsedNotation, Nil)
-        parseComments(parsedNotation.initialPosition.comments, annotator) match {
-          case (shapes, comments) =>
-            val root = Node.Root(
-              ply = setup.plies,
-              sfen = game.initialSfen | game.variant.initialSfen,
-              check = setup.check,
-              shapes = shapes,
-              comments = comments,
-              glyphs = Glyphs.empty,
-              clock = lila.game.clock.NotationClock.config(parsedNotation.tags).map(_.limit),
-              gameMainline = none,
-              children = Node.Children {
-                val variations =
-                  makeVariations(parsedNotation.parsedSteps.value, setup, annotator)
-                makeNode(
-                  prev = setup,
-                  parsedSteps = parsedNotation.parsedSteps.value,
-                  annotator = annotator,
-                ).fold(variations)(_ :: variations).toVector
-              },
-            )
-            (game withId "synthetic", root, parsedNotation.tags)
-        }
+    preprocess(notation).map { case Preprocessed(game, setup, parsedNotation) =>
+      val annotator = findAnnotator(parsedNotation, Nil)
+      parseComments(parsedNotation.initialPosition.comments, annotator) match {
+        case (shapes, comments) =>
+          val root = Node.Root(
+            ply = setup.plies,
+            sfen = game.initialSfen | game.variant.initialSfen,
+            check = setup.check,
+            shapes = shapes,
+            comments = comments,
+            glyphs = Glyphs.empty,
+            clock = lila.game.clock.NotationClock.config(parsedNotation.tags).map(_.limit),
+            gameMainline = none,
+            children = Node.Children {
+              val variations =
+                makeVariations(parsedNotation.parsedSteps.value, setup, annotator)
+              makeNode(
+                prev = setup,
+                parsedSteps = parsedNotation.parsedSteps.value,
+                annotator = annotator,
+              ).fold(variations)(_ :: variations).toVector
+            },
+          )
+          (game withId "synthetic", root, parsedNotation.tags)
+      }
     }
 
   private def findAnnotator(

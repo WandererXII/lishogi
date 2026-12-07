@@ -4,6 +4,9 @@ import scala.util.chaining._
 
 import play.api.data.Forms._
 import play.api.data._
+import play.api.data.validation.Constraint
+import play.api.data.validation.Invalid
+import play.api.data.validation.Valid
 
 import cats.data.Validated
 
@@ -24,8 +27,10 @@ final class ImporterForm {
 
   lazy val importForm = Form(
     mapping(
-      "notation" -> nonEmptyText.verifying("invalidNotation", p => checkNotation(p).isValid),
-      "analyse"  -> optional(nonEmptyText),
+      "notation" -> nonEmptyText
+        .verifying(ImportData.maxLengthConstraint)
+        .verifying("invalidNotation", p => checkNotation(p).isValid),
+      "analyse" -> optional(nonEmptyText),
     )(ImportData.apply)(ImportData.unapply),
   )
 
@@ -44,10 +49,10 @@ case class ImportData(notation: String, analyse: Option[String]) {
 
   private type TagPicker = Tag.type => TagType
 
-  private val maxPlies  = 600
-  private val maxLength = 32768
+  private val maxPlies = 600
 
-  val notationTrunc = notation take (maxLength * 2)
+  // parsed, stored and hashed alike; the import form refuses longer notations
+  val notationTrunc = notation take ImportData.maxLength
 
   // csa and kif together
   private def createStatus(termination: String): Status =
@@ -113,8 +118,6 @@ case class ImportData(notation: String, analyse: Option[String]) {
         n.take(ImportData.maxNameLength) + ~parsed.tags(whichRating).map(e => s" (${e take 8})")
       }
 
-    val notationTrunc = notation.take(maxLength)
-
     val dbGame = Game
       .make(
         position = position,
@@ -156,7 +159,16 @@ case class ImportData(notation: String, analyse: Option[String]) {
 
 object ImportData {
 
-  // player names come from notation tags, which have no length limit
+  val maxLength = 65536
+
+  def tooLong(notation: String) = notation.lengthIs > maxLength
+
+  // not Constraints.maxLength: its `maxlength` attribute would make browsers cut pasted text silently
+  val maxLengthConstraint = Constraint[String] { (n: String) =>
+    if (tooLong(n)) Invalid("error.maxLength", maxLength)
+    else Valid
+  }
+
   val maxNameLength = 64
 
   // mirrors the CSA step regex in scalashogi, which is no longer public

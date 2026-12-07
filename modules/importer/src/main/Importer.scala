@@ -10,7 +10,7 @@ final class Importer(gameRepo: GameRepo)(implicit ec: scala.concurrent.Execution
   def apply(data: ImportData, user: Option[String], forceId: Option[String] = none): Fu[Game] = {
 
     def gameExists(processing: => Fu[Game]): Fu[Game] =
-      gameRepo.findNotationImport(data.notation) flatMap { _.fold(processing)(fuccess) }
+      gameRepo.findNotationImport(data.notationTrunc) flatMap { _.fold(processing)(fuccess) }
 
     gameExists {
       (data preprocess user).toFuture flatMap { case Preprocessed(g, _, _) =>

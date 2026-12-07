@@ -6,6 +6,7 @@ import play.api.data._
 import shogi.format.forsyth.Sfen
 
 import lila.common.Form.cleanNonEmptyText
+import lila.importer.ImportData
 
 object StudyForm {
 
@@ -13,7 +14,7 @@ object StudyForm {
 
     lazy val form = Form(
       mapping(
-        "notation" -> nonEmptyText,
+        "notation" -> nonEmptyText.verifying(ImportData.maxLengthConstraint),
       )(Data.apply)(Data.unapply),
     )
 
