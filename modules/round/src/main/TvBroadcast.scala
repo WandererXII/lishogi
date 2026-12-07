@@ -20,6 +20,9 @@ final private class TvBroadcast extends Actor {
 
   private var featuredId = none[String]
 
+  // last `featured` message, sent to new subscribers so they know which game the moves belong to
+  private var featuredMsg = none[JsObject]
+
   Bus.subscribe(self, "changeFeaturedGame")
 
   implicit def system: ExecutionContextExecutor = context.dispatcher
@@ -41,13 +44,16 @@ final private class TvBroadcast extends Actor {
           }
         }
 
-    case Add(queue)    => queues = queues + queue
+    case Add(queue) =>
+      queues = queues + queue
+      featuredMsg foreach queue.offer
     case Remove(queue) => queues = queues - queue
 
     case ChangeFeatured(id, msg) =>
       unsubscribeFromFeaturedId()
       Bus.subscribe(self, MoveGameEvent makeChan id)
       featuredId = id.some
+      featuredMsg = msg.some
       queues.foreach(_ offer msg)
 
     case MoveGameEvent(_, sfen, move) if queues.nonEmpty =>
