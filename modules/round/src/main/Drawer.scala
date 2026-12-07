@@ -33,25 +33,27 @@ final private[round] class Drawer(
     }
   }
 
-  def no(pov: Pov)(implicit proxy: GameProxy): Fu[Events] = pov.game.drawable ?? {
-    pov match {
-      case Pov(g, color) if pov.player.isOfferingDraw =>
-        proxy.save {
-          messenger.systemTrans(g, trans.drawOfferCanceled)
-          Progress(g) map { g =>
-            g.updatePlayer(color, _.removeDrawOffer)
-          }
-        } inject List(Event.DrawOffer(by = none))
-      case Pov(g, color) if pov.opponent.isOfferingDraw =>
-        proxy.save {
-          messenger.systemTrans(g, trans.xDeclinesDraw, (color, g.isHandicap).some)
-          Progress(g) map { g =>
-            g.updatePlayer(!color, _.removeDrawOffer)
-          }
-        } inject List(Event.DrawOffer(by = none))
-      case _ => fuccess(List(Event.ReloadOwner))
+  // also on paused games: sealing a move declines the opponent's offer, like a normal move
+  def no(pov: Pov)(implicit proxy: GameProxy): Fu[Events] =
+    (pov.game.drawable || pov.game.paused) ?? {
+      pov match {
+        case Pov(g, color) if pov.player.isOfferingDraw =>
+          proxy.save {
+            messenger.systemTrans(g, trans.drawOfferCanceled)
+            Progress(g) map { g =>
+              g.updatePlayer(color, _.removeDrawOffer)
+            }
+          } inject List(Event.DrawOffer(by = none))
+        case Pov(g, color) if pov.opponent.isOfferingDraw =>
+          proxy.save {
+            messenger.systemTrans(g, trans.xDeclinesDraw, (color, g.isHandicap).some)
+            Progress(g) map { g =>
+              g.updatePlayer(!color, _.removeDrawOffer)
+            }
+          } inject List(Event.DrawOffer(by = none))
+        case _ => fuccess(List(Event.ReloadOwner))
+      }
     }
-  }
 
   def claim(pov: Pov)(implicit proxy: GameProxy): Fu[Events] =
     (pov.game.playable && pov.game.history.fourfoldRepetition) ?? finisher.other(
