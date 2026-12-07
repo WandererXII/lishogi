@@ -62,4 +62,5 @@
   <string name="submittedByX">Crebacabezas enviados por %s</string>
   <string name="searchPuzzles">Buscar crebacabezas</string>
   <string name="fromXGamesFound">%1$s crebacabezas atopados nas partidas de %2$s</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>
