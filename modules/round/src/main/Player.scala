@@ -106,9 +106,12 @@ final private class Player(
     if (progress.game.finished) usiFinish(progress.game) dmap { progress.events ::: _ }
     else {
       if (progress.game.playableByAi) requestShoginet(progress.game, round)
-      if (pov.opponent.isOfferingDraw) round ! DrawNo(PlayerId(pov.player.id))
-      if (pov.player.isProposingTakeback) round ! TakebackNo(PlayerId(pov.player.id))
-      if (pov.player.isOfferingPause) round ! PauseNo(PlayerId(pov.player.id))
+      val sealing = progress.game.paused
+      if (pov.opponent.isOfferingDraw || (sealing && pov.player.isOfferingDraw))
+        round ! DrawNo(PlayerId(pov.player.id))
+      if (pov.player.isProposingTakeback || (sealing && pov.opponent.isProposingTakeback))
+        round ! TakebackNo(PlayerId(pov.player.id))
+      if (pov.player.isOfferingPause && !sealing) round ! PauseNo(PlayerId(pov.player.id))
       if (progress.game.forecastable) round ! ForecastPlay(usi)
       scheduleExpiration(progress.game)
       fuccess(progress.events)
