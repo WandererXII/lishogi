@@ -62,4 +62,5 @@
   <string name="submittedByX">Bulmacalar, %s tarafından gönderildi</string>
   <string name="searchPuzzles">Bulmacaları ara</string>
   <string name="fromXGamesFound">%2$s oyunda %1$s bulmaca bulundu.</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>
