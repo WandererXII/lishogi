@@ -247,7 +247,8 @@ function translateMessage(t: string): string {
   if (prefix !== 'key') return t;
 
   const trans = parts[1];
-  const color = parts[2] as any;
+  // lowercase: lines stored before the fix contain 'Sente'/'Gote'
+  const color = parts[2]?.toLowerCase() as Color;
   const handicap = parts[3] === 'true';
 
   switch (trans) {

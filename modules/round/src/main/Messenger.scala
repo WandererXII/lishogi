@@ -18,7 +18,7 @@ final class Messenger(api: ChatApi) {
     s"[${dateTimeFormatter print DateTime.now} ($stepNumber. move)]$str"
 
   private def colorAndHandicapFormat(colorAndHandicap: Option[(shogi.Color, Boolean)]): String =
-    colorAndHandicap ?? { ch => s"${ch._1.toString}:${ch._2}" }
+    colorAndHandicap ?? { ch => s"${ch._1.name}:${ch._2}" }
 
   def systemWithTimestamp(
       game: Game,
