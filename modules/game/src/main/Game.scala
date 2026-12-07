@@ -430,6 +430,7 @@ case class Game(
   def playerCanOfferPause(color: Color) =
     Game.pausableVariants.contains(variant) &&
       started && playable && nonAi &&
+      !isMandatory && // no adjournment in arena or simul games
       plies >= 20 && players.forall(_.hasUser) &&
       !player(color).isOfferingPause &&
       clock.exists(c =>

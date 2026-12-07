@@ -43,9 +43,15 @@ export function drawable(data: GameData): boolean {
   return playable(data) && data.game.plies >= 2 && !data.player.offeringDraw && !hasAi(data);
 }
 
+// no adjournment in arena or simul games, same as server
+export function adjournableEvent(data: GameData): boolean {
+  return !data.simul && data.tournament?.format !== 'arena';
+}
+
 export function pausable(data: GameData): boolean {
   return (
     data.game.variant.key === 'chushogi' &&
+    adjournableEvent(data) &&
     playable(data) &&
     data.game.plies >= 20 &&
     !data.player.offeringPause &&

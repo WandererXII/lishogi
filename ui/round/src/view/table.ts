@@ -81,7 +81,7 @@ export const renderTablePlay = (ctrl: RoundController): MaybeVNodes => {
                   () => ctrl.offerDraw(true),
                 )
             : null,
-          pausable
+          pausable && game.adjournableEvent(d)
             ? ctrl.pauseConfirm
               ? button.pauseConfirm(ctrl)
               : button.standard(
