@@ -7,7 +7,9 @@ import lila.user.User
 
 final class PlayingUsers {
 
-  private val playing = new lila.memo.ExpireSetMemo(4 hours)
+  // only a safety net for missed finish events: must outlast the longest clocked game
+  // (2 x 180 min + 1000 plies x 180 s byoyomi/increment is about 56 hours)
+  private val playing = new lila.memo.ExpireSetMemo(3 days)
 
   def apply(userId: User.ID): Boolean = playing get userId
 
