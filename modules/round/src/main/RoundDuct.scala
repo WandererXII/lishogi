@@ -127,7 +127,7 @@ final private[round] class RoundDuct(
     val v = version
     proxy.game.dmap2(g => (g, v))
   }
-  def updateGame(f: Game => Game): Funit = proxy update f
+  private def updateGame(f: Game => Game): Funit = proxy update f
 
   val process: Duct.ReceiveAsync = {
 
@@ -218,6 +218,10 @@ final private[round] class RoundDuct(
           ),
         )
       }
+
+    // from other modules: in the duct, so it can't put back a game from before a move
+    case UpdateGame(f, promise) =>
+      updateGame(f).tap(promise.completeWith)
 
     case PostGameStudy(studyId) =>
       updateGame { game =>
@@ -589,6 +593,7 @@ object RoundDuct {
   case object Stop
   case object WsBoot
   case class LilaStop(promise: Promise[Unit])
+  case class UpdateGame(f: Game => Game, promise: Promise[Unit])
 
   private[round] case class TakebackSituation(nbDeclined: Int, lastDeclined: Option[DateTime]) {
 

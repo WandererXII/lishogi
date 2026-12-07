@@ -98,7 +98,7 @@ final class RoundSocket(
   // update the proxied game
   def updateIfPresent(gameId: Game.ID)(f: Game => Game): Funit =
     rounds.getIfPresent(gameId) ?? {
-      _ updateGame f
+      _.ask[Unit](RoundDuct.UpdateGame(f, _))
     }
 
   val rounds = new DuctConcMap[RoundDuct](
