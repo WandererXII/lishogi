@@ -202,9 +202,11 @@ final class UserAnalysis(
                 err => BadRequest(err.toString).fuccess,
                 forecasts => {
                   val wait = 50 + (Forecast maxPlies forecasts min 10) * 50
-                  env.round.forecastApi.playAndSave(pov, usi, forecasts) >>
+                  (env.round.forecastApi.playAndSave(pov, usi, forecasts) >>
                     lila.common.Future.sleep(wait.millis) inject
-                    Ok(Json.obj("reload" -> true))
+                    Ok(Json.obj("reload" -> true))) recover { case e: Exception =>
+                    BadRequest(jsonError(e.getMessage))
+                  }
                 },
               )
           case None => fuccess(theftResponse)

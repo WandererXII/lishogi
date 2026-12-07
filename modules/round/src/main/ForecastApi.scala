@@ -63,7 +63,10 @@ final class ForecastApi(coll: Coll, tellRound: TellRound)(implicit
               promise = promise.some,
             ),
           )
-          saveSteps(pov, steps) >> promise.future
+          // saved before the move, so they're ready if the opponent replies at once
+          saveSteps(pov, steps) >> promise.future.recoverWith { case e: Exception =>
+            clearPov(pov) >> fufail(e)
+          }
       }
 
   def loadForDisplay(pov: Pov): Fu[Option[Forecast]] =

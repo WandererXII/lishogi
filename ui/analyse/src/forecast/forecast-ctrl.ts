@@ -107,7 +107,8 @@ export function make(cfg: ForecastData, data: AnalyseData, redraw: () => void): 
           forecasts = data.steps || [];
         }
         redraw();
-      });
+      })
+      .catch(reloadToLastPly);
   }
 
   return {
