@@ -142,7 +142,7 @@ final class RelationApi(
         fetchRelation(u1, u2) zip fetchRelation(u2, u1) flatMap {
           case (Some(Follow), _) => funit
           case (_, Some(Block))  => funit
-          case (rel, _)          =>
+          case (rel, _) =>
             (rel.contains(Block) ?? unblock(u1, u2)) >> repo.follow(u1, u2) >>
               coll.countSel($doc("u1" -> u1, "r" -> Follow)) flatMap { nb =>
                 if (config.maxFollow < nb) repo.unfollow(u1, u2)
@@ -167,7 +167,7 @@ final class RelationApi(
     (u1 != u2 && u2 != User.lishogiId) ?? {
       fetchBlocks(u1, u2) flatMap {
         case true => funit
-        case _    =>
+        case _ =>
           unfollow(u1, u2) >> repo.block(u1, u2) >> limitBlock(u1) >> unfollow(u2, u1) >>- {
             Bus.publish(
               lila.hub.actorApi.socket.SendTo(u2, lila.socket.Socket.makeMessage("blockedBy", u1)),

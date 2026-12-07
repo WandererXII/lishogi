@@ -35,9 +35,8 @@ object importGame {
               form3.group(form("notation"), trans.pasteTheKifCsaStringHere())(form3.textarea(_)()),
             ),
             div(cls := "right")(
-              form3.group(form("notationFile"), trans.orUploadKifCsaFile(), klass = "upload") {
-                f =>
-                  form3.file.notation(f)
+              form3.group(form("notationFile"), trans.orUploadKifCsaFile(), klass = "upload") { f =>
+                form3.file.notation(f)
               },
               form3.checkbox(
                 form("analyse"),

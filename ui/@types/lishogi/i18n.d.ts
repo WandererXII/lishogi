@@ -595,6 +595,7 @@ declare global {
     | 'selectHandicap'
     | 'pasteTheSfenStringHere'
     | 'pasteTheKifCsaStringHere'
+    | 'orUploadKifCsaFile'
     | 'fromPosition'
     | 'default'
     | 'continueFromHere'
