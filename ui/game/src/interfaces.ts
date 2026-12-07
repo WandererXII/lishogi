@@ -102,11 +102,11 @@ export interface Player {
   aiCode?: EngineCode;
   onGame: boolean;
   gone: number | boolean;
+  isGone?: boolean; // from the round JSON, the socket updates `gone`
   blurs?: Blurs;
   ratingDiff?: number;
   rating?: number;
   provisional?: string;
-  engine?: boolean;
   berserk?: boolean;
   version: number;
 }

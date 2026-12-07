@@ -25,4 +25,6 @@ export function massage(d: RoundData): void {
   }
 
   if (d.expiration) d.expiration.movedAt = Date.now() - d.expiration.idleMillis;
+
+  if (d.opponent.isGone) d.opponent.gone = true;
 }
