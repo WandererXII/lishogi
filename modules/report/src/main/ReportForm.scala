@@ -57,7 +57,7 @@ final private[report] class ReportForm(
     mapping(
       "username" -> lila.user.UserForm.usernameField,
       "resource" -> nonEmptyText,
-      "text"     -> text(minLength = 3, maxLength = 140),
+      "text"     -> nonEmptyText(maxLength = 140),
     )(ReportFlag.apply)(ReportFlag.unapply),
   )
 
