@@ -40,7 +40,14 @@ final class SelfReport(
           proxyRepo.pov(fullId.value) flatMap {
             _ ?? { pov =>
               if (!known) doLog()
-              if (Set("ceval", "rcb", "ccs")(name)) fuccess {
+              // only the player can report themselves; for anon players the full id is enough
+              val notThePlayer = pov.player.userId.exists(uid => !userId.contains(uid))
+              if (notThePlayer)
+                lila
+                  .log("cheat")
+                  .branch("jslog")
+                  .warn(s"Self report $name on ${pov.gameId} ${pov.color} by ${userId | "anon"}")
+              if (!notThePlayer && Set("ceval", "rcb", "ccs")(name)) fuccess {
                 tellRound(
                   pov.gameId,
                   lila.round.actorApi.round.Cheat(pov.color),
