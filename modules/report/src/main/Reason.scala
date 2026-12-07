@@ -29,8 +29,11 @@ object Reason {
     (v.key, v)
   } toMap
 
+  // `all` is also the public form whitelist, so Playbans is only added for decoding
+  private val storedByKey = byKey + (Playbans.key -> Playbans)
+
   implicit val reasonIso: Iso[String, Reason] =
-    lila.common.Iso[String, Reason](k => byKey.getOrElse(k, Other), _.key)
+    lila.common.Iso[String, Reason](k => storedByKey.getOrElse(k, Other), _.key)
 
   def apply(key: String): Option[Reason] = byKey get key
 
