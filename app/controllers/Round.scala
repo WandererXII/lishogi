@@ -48,33 +48,34 @@ final class Round(
     negotiate(
       html = {
         if (!pov.game.started) notFound
-        else
+        else {
           pov.game.playableByAi ?? env.shoginet.player(pov.game)
-        env.tournament.api.gameView.player(pov) flatMap { tour =>
-          gameC.preloadUsers(pov.game) zip
-            (pov.game.simulId ?? env.simul.repo.find) zip
-            getGameChat(pov.game) zip
-            (ctx.noBlind ?? env.game.crosstableApi
-              .withMatchup(pov.game)) zip
-            (pov.game.isSwitchable ?? otherPovs(pov.game)) zip
-            env.bookmark.api.exists(pov.game, ctx.me) zip
-            env.api.roundApi.player(pov, tour) map {
-              case ((((((_, simul), chatOption), crosstable), playing), bookmarked), data) =>
-                simul foreach env.simul.api.onPlayerConnection(pov.game, ctx.me)
-                Ok(
-                  html.round.player(
-                    pov = pov,
-                    data = data,
-                    socketVersion = socketVersion,
-                    tour = tour,
-                    simul = simul,
-                    cross = crosstable,
-                    playing = playing,
-                    chatOption = chatOption,
-                    bookmarked = bookmarked,
-                  ),
-                ).noCache
-            }
+          env.tournament.api.gameView.player(pov) flatMap { tour =>
+            gameC.preloadUsers(pov.game) zip
+              (pov.game.simulId ?? env.simul.repo.find) zip
+              getGameChat(pov.game) zip
+              (ctx.noBlind ?? env.game.crosstableApi
+                .withMatchup(pov.game)) zip
+              (pov.game.isSwitchable ?? otherPovs(pov.game)) zip
+              env.bookmark.api.exists(pov.game, ctx.me) zip
+              env.api.roundApi.player(pov, tour) map {
+                case ((((((_, simul), chatOption), crosstable), playing), bookmarked), data) =>
+                  simul foreach env.simul.api.onPlayerConnection(pov.game, ctx.me)
+                  Ok(
+                    html.round.player(
+                      pov = pov,
+                      data = data,
+                      socketVersion = socketVersion,
+                      tour = tour,
+                      simul = simul,
+                      cross = crosstable,
+                      playing = playing,
+                      chatOption = chatOption,
+                      bookmarked = bookmarked,
+                    ),
+                  ).noCache
+              }
+          }
         }
       },
       json = {
