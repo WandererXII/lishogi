@@ -280,6 +280,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     F.playingUids                                 -> true,
     F.consecutiveAttacks                          -> true,
     F.lastLionCapture                             -> true,
+    F.sealedUsi                                   -> true,
     ("p0." + Player.BSONFields.lastDrawOffer)     -> true,
     ("p1." + Player.BSONFields.lastDrawOffer)     -> true,
     ("p0." + Player.BSONFields.isOfferingDraw)    -> true,

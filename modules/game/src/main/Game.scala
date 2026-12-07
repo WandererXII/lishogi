@@ -488,6 +488,7 @@ case class Game(
   def finish(status: Status, winner: Option[Color]) =
     copy(
       status = status,
+      sealedUsi = none, // a paused game can end without being resumed
       sentePlayer = sentePlayer.finish(winner contains Sente),
       gotePlayer = gotePlayer.finish(winner contains Gote),
       clock = clock map { _.stop },
