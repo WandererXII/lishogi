@@ -1,6 +1,7 @@
 import { icons } from 'common/icons';
 import * as enhance from 'common/rich-text';
-import { i18n, i18nFormat, i18nFormatCapitalized } from 'i18n';
+import { capitalize } from 'common/string';
+import { i18n, i18nFormat, i18nFormatCapitalized, i18nVdomPlural } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { h, thunk, type VNode, type VNodeData } from 'snabbdom';
 import type { ChatCtrl, Line } from './interfaces';
@@ -296,6 +297,21 @@ function translateMessage(t: string): string {
       return i18nFormatCapitalized('xDeclinesResumption', colorName(color, handicap));
     case 'gameAborted':
       return i18n('gameAborted');
+    case 'xGetsMoreTime':
+      return i18nFormatCapitalized('xGetsMoreTime', colorName(color, handicap));
+    case 'xGetsNbMoreSeconds': {
+      // parts[4]: number of seconds
+      const seconds = Number.parseInt(parts[4]);
+      return Number.isNaN(seconds)
+        ? i18nFormatCapitalized('xGetsMoreTime', colorName(color, handicap))
+        : capitalize(
+            i18nVdomPlural('xGetsNbMoreSeconds', seconds, colorName(color, handicap), seconds).join(
+              '',
+            ),
+          );
+    }
+    case 'lishogiHasBeenUpdated':
+      return i18n('lishogiHasBeenUpdated');
     case 'xPlayedIllegalMove':
       return i18nFormat('xPlayedIllegalMove', colorName(color, handicap));
     // playban warnings: parts[2] is the username

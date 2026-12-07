@@ -32,13 +32,19 @@ final class Messenger(api: ChatApi) {
       volatile,
     )
 
+  // `extra` fields are appended after color and handicap: `key:<i18nKey>:<color>:<handicap>:<extra>...`
   def systemTrans(
       game: Game,
       trans: I18nKey,
       colorAndHandicap: Option[(shogi.Color, Boolean)] = none,
       volatile: Boolean = false,
+      extra: List[String] = Nil,
   ): Unit =
-    system(game, s"key:${trans.key}:${colorAndHandicapFormat(colorAndHandicap)}", volatile)
+    system(
+      game,
+      (s"key:${trans.key}:${colorAndHandicapFormat(colorAndHandicap)}" :: extra).mkString(":"),
+      volatile,
+    )
 
   def system(game: Game, message: String, volatile: Boolean = false): Unit = {
     api.system(Chat.Id(game.id), message, _.Round, volatile)

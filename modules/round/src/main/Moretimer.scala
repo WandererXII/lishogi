@@ -6,6 +6,7 @@ import lila.game.Event
 import lila.game.Game
 import lila.game.Pov
 import lila.game.Progress
+import lila.i18n.{ I18nKeys => trans }
 import lila.pref.Pref
 import lila.pref.PrefApi
 
@@ -22,7 +23,12 @@ final private class Moretimer(
         if (pov.game.hasClock) give(pov.game, List(!pov.color), duration).some
         else
           pov.game.hasCorrespondenceClock option {
-            messenger.system(pov.game, s"${!pov.color} gets more time", volatile = true)
+            messenger.systemTrans(
+              pov.game,
+              trans.xGetsMoreTime,
+              (!pov.color, pov.game.isHandicap).some,
+              volatile = true,
+            )
             val p = pov.game.correspondenceGiveTime
             p.game.correspondenceClock.map(Event.CorrespondenceClock.apply).fold(p)(p + _)
           }
@@ -40,7 +46,13 @@ final private class Moretimer(
         c.giveTime(color, centis)
       }
       colors.foreach { c =>
-        messenger.system(game, s"$c + ${duration.value.toSeconds} seconds", volatile = true)
+        messenger.systemTrans(
+          game,
+          trans.xGetsNbMoreSeconds,
+          (c, game.isHandicap).some,
+          volatile = true,
+          extra = List(duration.value.toSeconds.toString),
+        )
       }
       (game withClock newClock) ++ colors.map { Event.ClockInc(_, centis) }
     }

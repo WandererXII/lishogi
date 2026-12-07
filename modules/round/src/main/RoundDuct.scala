@@ -32,6 +32,7 @@ import lila.hub.actorApi.round.Resign
 import lila.hub.actorApi.round.ShoginetPlay
 import lila.hub.actorApi.round.ShoginetPlayFallback
 import lila.hub.actorApi.round.ShoginetResign
+import lila.i18n.{ I18nKeys => trans }
 import lila.room.RoomSocket.{ Protocol => RP, _ }
 import lila.round.actorApi._
 import lila.round.actorApi.round._
@@ -449,7 +450,7 @@ final private[round] class RoundDuct(
     case WsBoot =>
       handle { game =>
         game.playable ?? {
-          messenger.system(game, "Lishogi has been updated! Sorry for the inconvenience.")
+          messenger.systemTrans(game, trans.lishogiHasBeenUpdated)
           val progress = moretimer.give(game, Color.all, MoretimeDuration(30 seconds))
           proxy save progress inject (progress.events :+ Event.Reload)
         }
