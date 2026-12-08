@@ -21,11 +21,6 @@ final case class SimulPairing(
       status = s,
       wins = w map player.is,
     )
-
-  def winnerColor =
-    wins.map { w =>
-      if (w) !hostColor else hostColor
-    }
 }
 
 private[simul] object SimulPairing {

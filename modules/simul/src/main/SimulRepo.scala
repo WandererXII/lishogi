@@ -64,9 +64,6 @@ final private[simul] class SimulRepo(simulColl: Coll)(implicit
   def byIds(ids: List[Simul.ID]): Fu[List[Simul]] =
     simulColl.byIds[Simul](ids)
 
-  def exists(id: Simul.ID): Fu[Boolean] =
-    simulColl.exists($id(id))
-
   def findStarted(id: Simul.ID): Fu[Option[Simul]] =
     find(id) map (_ filter (_.isStarted))
 
@@ -156,19 +153,4 @@ final private[simul] class SimulRepo(simulColl: Coll)(implicit
         $set("hostSeenAt" -> DateTime.now),
       )
       .void
-
-  def setText(simul: Simul, text: String) =
-    simulColl.update
-      .one(
-        $id(simul.id),
-        $set("text" -> text),
-      )
-      .void
-
-  def cleanup =
-    simulColl.delete.one(
-      createdSelect ++ $doc(
-        "createdAt" -> $doc("$lt" -> (DateTime.now minusMinutes 60)),
-      ),
-    )
 }

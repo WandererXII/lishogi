@@ -117,8 +117,6 @@ object SimulForm {
         .verifying("Custom position is not valid", _.isCustomPositionValid),
     )
 
-  def setText = Form(single("text" -> text))
-
   case class Setup(
       name: String,
       clockTime: Int,

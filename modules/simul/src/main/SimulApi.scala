@@ -188,15 +188,6 @@ final class SimulApi(
       }
     }
 
-  def setText(simulId: Simul.ID, text: String): Funit =
-    workQueue(simulId) {
-      repo.find(simulId) flatMap {
-        _ ?? { simul =>
-          repo.setText(simul, text) >>- socket.reload(simulId)
-        }
-      }
-    }
-
   def finishGame(game: Game): Funit =
     game.simulId ?? { simulId =>
       workQueue(simulId) {

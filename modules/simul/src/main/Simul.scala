@@ -114,11 +114,6 @@ case class Simul(
 
   def gameIds = pairings.map(_.gameId)
 
-  def perfTypes: List[PerfType] =
-    variants map { variant =>
-      PerfType.from(variant, hasClock = true)
-    }
-
   def variantRich = variants.sizeIs > 3
 
   def isHost(userOption: Option[User]): Boolean = userOption ?? isHost

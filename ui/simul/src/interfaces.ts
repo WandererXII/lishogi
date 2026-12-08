@@ -47,7 +47,6 @@ export interface Applicant {
 
 export interface Pairing {
   player: Player;
-  variant: VariantKey;
   hostColor: Color;
   game: Game;
 }

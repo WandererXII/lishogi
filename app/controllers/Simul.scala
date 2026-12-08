@@ -120,19 +120,6 @@ final class Simul(
       }
     }
 
-  def setText(simulId: String) =
-    OpenBody { implicit ctx =>
-      AsHost(simulId) { simul =>
-        implicit val req = ctx.body
-        forms.setText
-          .bindFromRequest()
-          .fold(
-            _ => BadRequest.fuccess,
-            text => env.simul.api.setText(simul.id, text) inject jsonOkResult,
-          )
-      }
-    }
-
   def form =
     Auth { implicit ctx => me =>
       NoLameOrBot {
