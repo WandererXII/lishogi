@@ -53,6 +53,10 @@ final class Env(
 
   lazy val socket = wire[LobbySocket]
 
+  // closing an account takes its hooks out of the lobby, including Board API ones
+  def removeUserHooks(userId: lila.user.User.ID): Unit =
+    lobbyTrouper ! actorApi.RemoveUserHooks(userId)
+
   lila.common.Bus.subscribeFun("abortGame") { case lila.game.actorApi.AbortedBy(pov) =>
     abortListener(pov).unit
   }

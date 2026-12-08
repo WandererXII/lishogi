@@ -150,7 +150,7 @@ final class Env(
       _          <- team.api.quitAll(u.id)
       _          <- challenge.api.removeByUserId(u.id)
       _          <- tournament.api.withdrawAll(u)
-      _          <- lobby.seekApi.removeByUser(u)
+      _          <- lobby.seekApi.removeByUser(u) >>- lobby.removeUserHooks(u.id)
       _          <- security.store.closeAllSessionsOf(u.id)
       _          <- push.webSubscriptionApi.unsubscribeByUser(u)
       _          <- streamer.api.demote(u.id)
