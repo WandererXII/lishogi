@@ -3,6 +3,7 @@ package controllers
 import scala.concurrent.duration._
 
 import play.api.libs.json.Json
+import play.api.mvc.Result
 import play.api.mvc.Results
 import views._
 
@@ -162,58 +163,68 @@ final class Setup(
       case HookResult.Refused => BadRequest(jsonError("Game was not created"))
     }
 
+  private val socketSriRegex = """^[\w-]{1,64}$""".r
+
+  private def ValidSri(sri: String)(f: => Fu[Result]): Fu[Result] =
+    if (socketSriRegex matches sri) f
+    else BadRequest(jsonError("Invalid sri")).fuccess
+
   def hook(sri: String) =
     OpenBody { implicit ctx =>
-      NoBot {
-        implicit val req = ctx.body
-        PostRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
-          NoPlaybanOrCurrent {
-            forms
-              .hook(ctx)
-              .bindFromRequest()
-              .fold(
-                jsonFormError,
-                userConfig =>
-                  (ctx.userId ?? env.relation.api.fetchBlocking) flatMap { blocking =>
-                    processor.hook(
-                      userConfig withinLimits ctx.me,
-                      Sri(sri),
-                      HTTPRequest sid req,
-                      blocking,
-                    ) map hookResponse
-                  },
-              )
-          }
-        }(rateLimitedFu)
+      ValidSri(sri) {
+        NoBot {
+          implicit val req = ctx.body
+          PostRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
+            NoPlaybanOrCurrent {
+              forms
+                .hook(ctx)
+                .bindFromRequest()
+                .fold(
+                  jsonFormError,
+                  userConfig =>
+                    (ctx.userId ?? env.relation.api.fetchBlocking) flatMap { blocking =>
+                      processor.hook(
+                        userConfig withinLimits ctx.me,
+                        Sri(sri),
+                        HTTPRequest sid req,
+                        blocking,
+                      ) map hookResponse
+                    },
+                )
+            }
+          }(rateLimitedFu)
+        }
       }
     }
 
   def like(sri: String, gameId: String) =
     Open { implicit ctx =>
-      NoBot {
-        PostRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
-          NoPlaybanOrCurrent {
-            env.game.gameRepo game gameId flatMap {
-              _ ?? { game =>
-                for {
-                  blocking <- ctx.userId ?? env.relation.api.fetchBlocking
-                  hookConfig = lila.setup.HookConfig.default withRatingRange get(
-                    "rr",
-                  ) updateFrom game
-                  sameOpponents = game.userIds
-                  hookResult <-
-                    processor
-                      .hook(
-                        hookConfig,
-                        Sri(sri),
-                        HTTPRequest sid ctx.req,
-                        blocking ++ sameOpponents,
-                      )
-                } yield hookResponse(hookResult)
+      ValidSri(sri) {
+        NoBot {
+          PostRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
+            NoPlaybanOrCurrent {
+              env.game.gameRepo game gameId flatMap {
+                _ ?? { game =>
+                  for {
+                    blocking <- ctx.userId ?? env.relation.api.fetchBlocking
+                    hookConfig = lila.setup.HookConfig.default withRatingRange get(
+                      "rr",
+                    ) updateFrom game
+                    sameOpponents = game.userIds
+                    hookResult <-
+                      processor
+                        .hook(
+                          hookConfig,
+                          Sri(sri),
+                          HTTPRequest sid ctx.req,
+                          blocking ++ sameOpponents,
+                        )
+                  } yield hookResponse(hookResult)
+                }
               }
             }
-          }
-        }(rateLimitedFu)
+          }(rateLimitedFu)
+        }
       }
     }
 
