@@ -16,10 +16,13 @@ object bits {
   def spotlights(
       simuls: List[lila.simul.Simul],
       tours: List[lila.tournament.Tournament],
+      isFeaturable: lila.simul.Simul => Boolean,
   )(implicit ctx: Context) = {
-    val max            = 3
-    val toursSelected  = lila.tournament.Spotlight.select(tours, ctx.me, max)
-    val simulsSelected = simuls.take((max - toursSelected.size) atLeast 1)
+    val max           = 3
+    val toursSelected = lila.tournament.Spotlight.select(tours, ctx.me, max)
+    // lazy: isFeaturable spends a host's feature credit, so only check simuls until enough are picked
+    val simulsSelected =
+      simuls.iterator.filter(isFeaturable).take((max - toursSelected.size) atLeast 1).toList
     frag(
       simulsSelected map views.html.simul.bits.homepageSpotlight,
       toursSelected map views.html.tournament.homepageSpotlight.apply,
