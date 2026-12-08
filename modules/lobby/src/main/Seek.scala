@@ -102,7 +102,7 @@ object Seek {
       createdAt = DateTime.now,
     )
 
-  def renew(seek: Seek) =
+  def renew(seek: Seek, user: LobbyUser) =
     new Seek(
       _id = lila.common.ThreadLocalRandom nextString idSize,
       variant = seek.variant,
@@ -110,7 +110,7 @@ object Seek {
       daysPerTurn = seek.daysPerTurn,
       mode = seek.mode,
       color = seek.color,
-      user = seek.user,
+      user = user,
       ratingRange = seek.ratingRange,
       createdAt = DateTime.now,
     )

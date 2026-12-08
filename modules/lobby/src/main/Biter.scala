@@ -1,5 +1,7 @@
 package lila.lobby
 
+import scala.concurrent.duration._
+
 import shogi.Mode
 import shogi.Position
 
@@ -38,6 +40,7 @@ final private class Biter(
       ).withUniqueId
       _ <- gameRepo insertDenormalized game
     } yield {
+      if (hook.realColor == Color.Random) randomColorGameIds put game.id
       lila.mon.lobby.hook.join.increment()
       JoinHook(sri, hook, game, creatorColor)
     }
@@ -57,6 +60,12 @@ final private class Biter(
       lila.mon.lobby.seek.join.increment()
       JoinSeek(user.id, seek, game, creatorColor)
     }
+
+  // hook games whose colours came from userRepo.firstGetsSente, so an abort can undo it;
+  // a realtime game can only be aborted in its first minutes
+  private val randomColorGameIds = new lila.memo.ExpireSetMemo(1 hour)
+
+  def hadRandomColors(hookGameId: Game.ID): Boolean = randomColorGameIds get hookGameId
 
   // a closed account can't start a lobby game
   private def enabledUser(id: User.ID): Fu[User] =
