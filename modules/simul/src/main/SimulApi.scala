@@ -108,7 +108,10 @@ final class SimulApi(
   def accept(simulId: Simul.ID, userId: String, accepted: Boolean): Funit =
     userRepo byId userId flatMap {
       _ ?? { user =>
-        WithSimul(repo.findCreated, simulId) { _.accept(user.id, accepted) }
+        WithSimul(repo.findCreated, simulId) { simul =>
+          if (accepted && simul.nbAccepted >= Game.maxPlayingRealtime) simul
+          else simul.accept(user.id, accepted)
+        }
       }
     }
 
