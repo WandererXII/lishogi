@@ -160,6 +160,11 @@ final class Simul(
       }
     }
 
+  // offer the host's teams, so a mod editing someone else's simul keeps the host's team
+  private def hostTeams(simul: Sim, me: lila.user.User): Fu[List[lila.hub.LightTeam]] =
+    if (simul.hostId == me.id) apiC.teamsIBelongTo(me)
+    else env.user.repo.byId(simul.hostId) flatMap { _ ?? apiC.teamsIBelongTo }
+
   def join(id: String, variant: String) =
     Auth { implicit ctx => implicit me =>
       NoLameOrBot {
@@ -181,7 +186,7 @@ final class Simul(
   def edit(id: String) =
     Auth { implicit ctx => me =>
       WithEditableSimul(id) { simul =>
-        apiC.teamsIBelongTo(me) map { teams =>
+        hostTeams(simul, me) map { teams =>
           Ok(html.simul.form.edit(forms.edit(simul), teams, simul))
         }
       }
@@ -196,7 +201,7 @@ final class Simul(
           .bindFromRequest()
           .fold(
             err =>
-              apiC.teamsIBelongTo(me) map { teams =>
+              hostTeams(simul, me) map { teams =>
                 BadRequest(html.simul.form.edit(err, teams, simul))
               },
             data => env.simul.api.update(simul, data) inject Redirect(routes.Simul.show(id)),
