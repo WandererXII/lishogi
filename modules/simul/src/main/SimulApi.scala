@@ -4,9 +4,12 @@ import scala.concurrent.duration._
 
 import play.api.libs.json.Json
 
+import akka.actor.Props
+
 import shogi.variant.Variant
 
 import lila.common.Bus
+import lila.common.Debouncer
 import lila.game.Game
 import lila.game.GameRepo
 import lila.hub.actorApi.timeline.Propagate
@@ -14,6 +17,7 @@ import lila.hub.actorApi.timeline.SimulCreate
 import lila.hub.actorApi.timeline.SimulJoin
 import lila.memo.CacheApi._
 import lila.rating.PerfType
+import lila.socket.Socket.SendToFlag
 import lila.user.User
 import lila.user.UserRepo
 
@@ -37,6 +41,11 @@ final class SimulApi(
       timeout = 10 seconds,
       name = "simulApi",
     )
+
+  val allCreatedFeaturable = cacheApi.unit[List[Simul]] {
+    _.refreshAfterWrite(30 seconds)
+      .buildAsyncFuture(_ => repo.allCreatedFeaturable)
+  }
 
   def currentHostIds: Fu[Set[String]] = currentHostIdsCache.get {}
 
@@ -64,6 +73,7 @@ final class SimulApi(
       team = setup.team,
     )
     repo.create(simul, me.hasGames) >>- {
+      publish()
       timeline ! (Propagate(SimulCreate(me.id, simul.id, simul.name)) toFollowersOf me.id)
     } inject simul
   }
@@ -152,7 +162,10 @@ final class SimulApi(
     workQueue(simulId) {
       repo.findCreated(simulId) flatMap {
         _ ?? { simul =>
-          (repo remove simul) >>- socket.aborted(simul.id)
+          (repo remove simul) >>- {
+            socket.aborted(simul.id)
+            publish()
+          }
         }
       }
     }
@@ -258,7 +271,26 @@ final class SimulApi(
     }
 
   private def update(simul: Simul) =
-    repo.update(simul) >>- socket.reload(simul.id)
+    repo.update(simul) >>- {
+      socket.reload(simul.id)
+      publish()
+    }
+
+  private object publish {
+    private val siteMessage = SendToFlag("simul", Json.obj("t" -> "reload"))
+    private val debouncer = system.actorOf(
+      Props(
+        new Debouncer(
+          5 seconds,
+          { (_: Debouncer.Nothing) =>
+            allCreatedFeaturable.invalidateUnit()
+            Bus.publish(siteMessage, "sendToFlag")
+          },
+        ),
+      ),
+    )
+    def apply(): Unit = { debouncer ! Debouncer.Nothing }
+  }
 
   private def WithSimul(
       finding: Simul.ID => Fu[Option[Simul]],
