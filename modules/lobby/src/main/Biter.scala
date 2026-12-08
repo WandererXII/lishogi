@@ -52,7 +52,10 @@ final private class Biter(
         goteUser = creatorColor.fold(user.some, owner.some),
       ).withUniqueId
       _ <- gameRepo insertDenormalized game
-    } yield JoinSeek(user.id, seek, game, creatorColor)
+    } yield {
+      lila.mon.lobby.seek.join.increment()
+      JoinSeek(user.id, seek, game, creatorColor)
+    }
 
   // a closed account can't start a lobby game
   private def enabledUser(id: User.ID): Fu[User] =

@@ -98,7 +98,6 @@ final class LobbySocket(
         send(P.Out.tellSri(sri, gameStartRedirect(game pov !creatorColor)))
 
       case JoinSeek(userId, seek, game, creatorColor) =>
-        lila.mon.lobby.seek.join.increment()
         send(Out.tellLobbyUsers(List(seek.user.id), gameStartRedirect(game pov creatorColor)))
         send(Out.tellLobbyUsers(List(userId), gameStartRedirect(game pov !creatorColor)))
 

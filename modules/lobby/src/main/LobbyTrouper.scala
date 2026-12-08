@@ -84,16 +84,7 @@ final private class LobbyTrouper(
 
     case BiteSeek(seekId, user) =>
       NoPlayban(user.some) {
-        gameCache.nbPlaying(user.id) foreach { nbPlaying =>
-          if (maxPlaying > nbPlaying) {
-            lila.mon.lobby.seek.join.increment()
-            seekApi find seekId foreach {
-              _ foreach { seek =>
-                biter(seek, user) foreach this.!
-              }
-            }
-          }
-        }
+        biteSeek(seekId, user).unit
       }
 
     case msg @ JoinHook(_, hook, game, _) =>
@@ -103,7 +94,8 @@ final private class LobbyTrouper(
 
     case msg @ JoinSeek(_, seek, game, _) =>
       onStart(game.id)
-      seekApi.archive(seek, game.id)
+      // the seek is already deleted from the list (claimed in biteSeek)
+      seekApi.archive(seek, game.id).logFailure(logger)
       socket ! msg
       socket ! RemoveSeek(seek.id)
 
@@ -159,6 +151,32 @@ final private class LobbyTrouper(
       remove(hook)
       HookRepo bySri sri foreach remove
       biter(hook, sri, user) foreach this.!
+    }
+
+  // true if a game was started
+  private def biteSeek(seekId: String, user: LobbyUser): Fu[Boolean] =
+    gameCache.nbPlaying(user.id) flatMap { nbPlaying =>
+      if (maxPlaying > nbPlaying) {
+        seekApi find seekId flatMap {
+          case Some(seek) if biter.canJoin(seek, user) =>
+            // delete the seek first, so only one joiner gets a game from it
+            seekApi.claim(seek.id) flatMap {
+              case false => fuFalse
+              case true =>
+                biter(seek, user) map { join =>
+                  this ! join
+                  true
+                } recoverWith { case e: Exception =>
+                  logger.warn(s"Cannot join seek ${seek.id}: ${e.getMessage}")
+                  seekApi.insert(seek) inject false
+                }
+            }
+          case _ => fuFalse
+        }
+      } else fuFalse
+    } recover { case e: Exception =>
+      logger.warn(s"Cannot bite seek $seekId: ${e.getMessage}")
+      false
     }
 
   private def findCompatibleHook(hook: Hook): Option[Hook] =

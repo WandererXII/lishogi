@@ -102,10 +102,15 @@ final class SeekApi(
       "gameId"     -> gameId,
       "archivedAt" -> DateTime.now,
     )
-    coll.delete.one($doc("_id" -> seek.id)).void >>-
-      cacheClear() >>
-      archiveColl.insert.one(archiveDoc)
+    archiveColl.insert.one(archiveDoc).void
   }
+
+  // deletes the seek if it's still there; only one caller can get true for a seek
+  def claim(seekId: String): Fu[Boolean] =
+    coll.delete.one($id(seekId)).map { res =>
+      if (res.n > 0) cacheClear()
+      res.n > 0
+    }
 
   def findArchived(gameId: String): Fu[Option[Seek]] =
     archiveColl.one[Seek]($doc("gameId" -> gameId))
