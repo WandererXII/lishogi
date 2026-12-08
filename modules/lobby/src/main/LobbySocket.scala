@@ -87,7 +87,6 @@ final class LobbySocket(
         system.scheduler.scheduleOnce(1249 millis)(this ! SendHookRemovals).unit
 
       case JoinHook(sri, hook, game, creatorColor) =>
-        lila.mon.lobby.hook.join.increment()
         send(P.Out.tellSri(hook.sri, gameStartRedirect(game pov creatorColor)))
         send(P.Out.tellSri(sri, gameStartRedirect(game pov !creatorColor)))
 
