@@ -140,8 +140,8 @@ final class LobbySocket(
     }
 
     private def quit(sri: Sri): Unit = {
-      connecting -= sri.value
       members -= sri.value
+      connecting -= sri.value
       idleSris -= sri.value
       hookSubscriberSris -= sri.value
     }
