@@ -127,6 +127,9 @@ final class SimulApi(
       }
     }
 
+  // simulId:userId of joins already posted to the timeline, so join/withdraw/join posts once
+  private val joinPropagated = new lila.memo.ExpireSetMemo(1 day)
+
   private def withApplicant(simul: Simul, user: User, variantKey: String): Simul =
     if (simul.nbAccepted >= Game.maxPlayingRealtime) simul
     else {
@@ -139,8 +142,13 @@ final class SimulApi(
           ),
         )
       }
-      if (!simul.hasApplicant(user.id) && updated.hasApplicant(user.id))
+      if (
+        !simul.hasApplicant(user.id) && updated.hasApplicant(user.id) &&
+        !joinPropagated.get(s"${simul.id}:${user.id}")
+      ) {
+        joinPropagated.put(s"${simul.id}:${user.id}")
         timeline ! (Propagate(SimulJoin(user.id, simul.id, simul.name)) toFollowersOf user.id)
+      }
       updated
     }
 
