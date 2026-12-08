@@ -74,8 +74,11 @@ final private class LobbyTrouper(
 
     case BiteHook(hookId, sri, user) =>
       NoPlayban(user) {
-        biteHook(hookId, sri, user)
+        // the playban check completes off the loop: come back to it before touching HookRepo
+        this ! BiteHookAllowed(hookId, sri, user)
       }
+
+    case BiteHookAllowed(hookId, sri, user) => biteHook(hookId, sri, user)
 
     case BiteSeek(seekId, user) =>
       NoPlayban(user.some) {
@@ -205,6 +208,8 @@ private object LobbyTrouper {
   private case class Tick(promise: Promise[Unit])
 
   private case class WithPromise[A](value: A, promise: Promise[Unit])
+
+  private case class BiteHookAllowed(hookId: String, sri: Sri, user: Option[LobbyUser])
 
   def start(
       broomPeriod: FiniteDuration,
