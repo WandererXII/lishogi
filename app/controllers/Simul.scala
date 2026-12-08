@@ -231,7 +231,7 @@ final class Simul(
               hostTeams(simul, me) map { teams =>
                 BadRequest(html.simul.form.edit(err, teams, simul))
               },
-            data => env.simul.api.update(simul, data) inject Redirect(routes.Simul.show(id)),
+            data => env.simul.api.update(simul.id, data) inject Redirect(routes.Simul.show(id)),
           )
       }
     }

@@ -78,20 +78,38 @@ final class SimulApi(
     } inject simul
   }
 
-  def update(prev: Simul, setup: SimulForm.Setup): Fu[Simul] = {
-    val simul = prev.copy(
-      name = setup.name,
-      clock = setup.clock,
-      variants = setup.actualVariants,
-      position = setup.position,
-      proMode = setup.proMode.some,
-      color = setup.color.some,
-      text = setup.text,
-      estimatedStartAt = setup.estimatedStartAt,
-      team = setup.team,
-    )
-    repo.update(simul) inject simul
-  }
+  // re-reads the simul in the queue, so concurrent joins, accepts or a start aren't overwritten
+  def update(simulId: Simul.ID, setup: SimulForm.Setup): Funit =
+    workQueue(simulId) {
+      repo.findCreated(simulId) flatMap {
+        _.filterNot(_.isStarted) ?? { prev =>
+          val variants = setup.actualVariants
+          val hostRating =
+            if (variants == prev.variants) fuccess(prev.hostRating)
+            else
+              userRepo byId prev.hostId dmap {
+                _.fold(prev.hostRating)(Simul.hostRatingOf(_, variants))
+              }
+          hostRating flatMap { rating =>
+            update(
+              prev.copy(
+                name = setup.name,
+                clock = setup.clock,
+                variants = variants,
+                position = setup.position,
+                proMode = setup.proMode.some,
+                color = setup.color.some,
+                text = setup.text,
+                estimatedStartAt = setup.estimatedStartAt,
+                team = setup.team,
+                hostRating = rating,
+                applicants = prev.applicants.filter(a => variants.contains(a.player.variant)),
+              ),
+            ) >>- socket.edited(simulId)
+          }
+        }
+      }
+    }
 
   def addApplicant(simulId: Simul.ID, user: User, variantKey: String): Funit =
     WithSimul(repo.findCreated, simulId) { simul =>

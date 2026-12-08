@@ -29,6 +29,10 @@ final private class SimulSocket(
       }
     }
 
+  // open pages reload in full, as the side panel and team are server-rendered
+  def edited(simulId: Simul.ID): Unit =
+    rooms.tell(simulId, NotifyVersion("edited", Json.obj()))
+
   def aborted(simulId: Simul.ID): Unit =
     rooms.tell(simulId, NotifyVersion("aborted", Json.obj()))
 

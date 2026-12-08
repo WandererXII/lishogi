@@ -146,6 +146,16 @@ object Simul {
 
   case class OnStart(simul: Simul) extends AnyVal
 
+  def hostRatingOf(host: User, variants: List[Variant]): Int =
+    host.perfs.bestRatingIn {
+      variants.map { variant =>
+        PerfType.from(
+          variant = variant,
+          hasClock = true,
+        )
+      } ::: List(PerfType.RealTime)
+    }
+
   def make(
       host: User,
       name: String,
@@ -164,14 +174,7 @@ object Simul {
       status = SimulStatus.Created,
       clock = clock,
       hostId = host.id,
-      hostRating = host.perfs.bestRatingIn {
-        variants.map { variant =>
-          PerfType.from(
-            variant = variant,
-            hasClock = true,
-          )
-        } ::: List(PerfType.RealTime)
-      },
+      hostRating = hostRatingOf(host, variants),
       hostGameId = none,
       createdAt = DateTime.now,
       estimatedStartAt = estimatedStartAt,

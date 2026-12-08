@@ -13,6 +13,7 @@ export function makeSocket(send: Socket.Send, ctrl: SimulCtrl): SimulSocket {
       ctrl.redraw();
     },
     aborted: window.lishogi.reload,
+    edited: window.lishogi.reload,
     hostGame(gameId: string) {
       ctrl.data.host.gameId = gameId;
       ctrl.redraw();
