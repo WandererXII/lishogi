@@ -5,6 +5,7 @@ import play.api.libs.json._
 import org.joda.time.DateTime
 
 import shogi.Mode
+import shogi.format.forsyth.Sfen
 
 import lila.game.clock.Clock
 import lila.rating.RatingRange
@@ -32,6 +33,9 @@ case class Hook(
   val realVariant = shogi.variant.Variant orDefault variant
 
   val realMode = Mode orDefault mode
+
+  lazy val handicapSfen: Option[Sfen] =
+    handicap.map(Sfen.apply).filter(shogi.Handicap.isHandicap(_, realVariant))
 
   val isAuth = user.nonEmpty
 

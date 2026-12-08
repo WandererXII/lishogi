@@ -76,7 +76,9 @@ final class FormFactory {
       )(HookConfig.from)(_.>>)
         .verifying("Invalid clock", _.validClock)
         .verifying("Invalid timemode", _.validTimeMode(ctx.isAuth))
-        .verifying("Can't create rated unlimited in lobby", _.noRatedUnlimited),
+        .verifying("Can't create rated unlimited in lobby", _.noRatedUnlimited)
+        .verifying("Invalid handicap", _.validHandicap)
+        .verifying("Choose a colour for a handicap game", _.validHandicapColor),
     )
   }
 
@@ -107,6 +109,8 @@ final class FormFactory {
       ),
     )(_ => none)
       .verifying("Invalid clock", _.validClock)
+      .verifying("Invalid handicap", _.validHandicap)
+      .verifying("Choose a colour for a handicap game", _.validHandicapColor)
       .verifying(
         "Invalid time control",
         hook =>

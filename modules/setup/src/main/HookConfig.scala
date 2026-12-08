@@ -1,5 +1,6 @@
 package lila.setup
 
+import shogi.Handicap
 import shogi.Mode
 import shogi.format.forsyth.Sfen
 
@@ -39,6 +40,16 @@ case class HookConfig(
   private def perfType =
     lila.rating.PerfType.from(variant, hasClock = timeMode == TimeMode.RealTime)
 
+  def validHandicap = handicap.forall(HookConfig.knownHandicap(variant, _).isDefined)
+
+  private def handicapSfen = handicap.flatMap(HookConfig.knownHandicap(variant, _))
+
+  // a handicap game needs a chosen side: the giver plays gote
+  def validHandicapColor = handicap.isEmpty || color != Color.Random
+
+  private def realMode(clock: Option[lila.game.clock.Clock.Config]) =
+    if (lila.game.Game.allowRated(handicapSfen, clock, variant)) mode else Mode.Casual
+
   def >> =
     (
       variant.id,
@@ -67,9 +78,9 @@ case class HookConfig(
           Hook.make(
             sri = sri,
             variant = variant,
-            handicap = handicap.map(_.value),
+            handicap = handicapSfen.map(_.value),
             clock = clock,
-            mode = if (lila.game.Game.allowRated(None, clock.some, variant)) mode else Mode.Casual,
+            mode = realMode(clock.some),
             color = color.name,
             user = user,
             blocking = blocking,
@@ -81,9 +92,9 @@ case class HookConfig(
         Right(user map { u =>
           Seek.make(
             variant = variant,
-            handicap = handicap.map(_.value),
+            handicap = handicapSfen.map(_.value),
             daysPerTurn = makeDaysPerTurn,
-            mode = mode,
+            mode = realMode(none),
             color = color.name,
             user = u,
             blocking = blocking,
@@ -94,7 +105,9 @@ case class HookConfig(
 
   def noRatedUnlimited = mode.casual || hasClock || makeDaysPerTurn.isDefined
 
-  def updateFrom(game: lila.game.Game) =
+  // side: the player's colour in the finished game, kept for a handicap rematch
+  def updateFrom(game: lila.game.Game, side: Option[shogi.Color]) = {
+    val handicap = game.initialSfen.flatMap(HookConfig.knownHandicap(game.variant, _))
     copy(
       variant = game.variant,
       timeMode = TimeMode ofGame game,
@@ -104,12 +117,19 @@ case class HookConfig(
       periods = game.clock.map(_.periodsTotal) | periods,
       days = game.daysPerTurn | days,
       mode = game.mode,
+      handicap = handicap,
+      color = if (handicap.isDefined) side.fold(color)(_.fold(Color.Sente, Color.Gote)) else color,
     )
+  }
 
   def withRatingRange(str: Option[String]) = copy(ratingRange = RatingRange orDefault str)
 }
 
 object HookConfig extends BaseHumanConfig {
+
+  // the canonical SFEN of a known handicap of the variant, so equal handicaps compare equal
+  def knownHandicap(variant: shogi.variant.Variant, sfen: Sfen): Option[Sfen] =
+    Handicap.allByVariant.get(variant).flatMap(_.find(_.sfen.truncate == sfen.truncate)).map(_.sfen)
 
   def from(
       v: Int,
@@ -128,9 +148,7 @@ object HookConfig extends BaseHumanConfig {
     val variant  = shogi.variant.Variant(v) err s"Invalid game variant $v"
     new HookConfig(
       variant = variant,
-      handicap = h
-        .map(Sfen.apply)
-        .filter(sfen => sfen.toPosition(variant).exists(_.playable(strict = true))),
+      handicap = h.map(Sfen.apply),
       timeMode = TimeMode(tm) err s"Invalid time mode $tm",
       time = t,
       increment = i,

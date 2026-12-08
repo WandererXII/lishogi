@@ -5,6 +5,7 @@ import play.api.libs.json._
 import org.joda.time.DateTime
 
 import shogi.Mode
+import shogi.format.forsyth.Sfen
 
 import lila.rating.RatingRange
 import lila.user.User
@@ -30,6 +31,9 @@ case class Seek(
 
   val realMode = Mode orDefault mode
 
+  lazy val handicapSfen: Option[Sfen] =
+    handicap.map(Sfen.apply).filter(shogi.Handicap.isHandicap(_, realVariant))
+
   def compatibleWith(h: Seek) =
     user.id != h.user.id &&
       compatibilityProperties == h.compatibilityProperties &&
@@ -41,7 +45,7 @@ case class Seek(
       range.contains(s.rating)
     }
 
-  private def compatibilityProperties = (variant, mode, daysPerTurn)
+  private def compatibilityProperties = (variant, handicap, mode, daysPerTurn)
 
   lazy val realRatingRange: Option[RatingRange] = RatingRange noneIfDefault ratingRange
 

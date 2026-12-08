@@ -207,18 +207,25 @@ final class Setup(
                 _ ?? { game =>
                   for {
                     blocking <- ctx.userId ?? env.relation.api.fetchBlocking
-                    hookConfig = lila.setup.HookConfig.default withRatingRange get(
-                      "rr",
-                    ) updateFrom game
+                    side = ctx.me.flatMap(game.player(_)).orElse {
+                      ctx.req.cookies
+                        .get(lila.game.AnonCookie.name)
+                        .flatMap(c => game.player(c.value))
+                    } map (_.color)
+                    hookConfig = lila.setup.HookConfig.default
+                      .withRatingRange(get("rr"))
+                      .updateFrom(game, side)
                     sameOpponents = game.userIds
                     hookResult <-
-                      processor
-                        .hook(
-                          hookConfig,
-                          Sri(sri),
-                          HTTPRequest sid ctx.req,
-                          blocking ++ sameOpponents,
-                        )
+                      if (!hookConfig.validHandicapColor) fuccess(HookResult.Refused)
+                      else
+                        processor
+                          .hook(
+                            hookConfig,
+                            Sri(sri),
+                            HTTPRequest sid ctx.req,
+                            blocking ++ sameOpponents,
+                          )
                   } yield hookResponse(hookResult)
                 }
               }

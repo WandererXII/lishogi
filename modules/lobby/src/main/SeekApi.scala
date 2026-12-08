@@ -64,6 +64,7 @@ final class SeekApi(
           val seekH =
             List[Any](
               seek.variant,
+              seek.handicap,
               seek.daysPerTurn,
               seek.mode,
               seek.color,

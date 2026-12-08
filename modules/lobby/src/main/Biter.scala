@@ -1,5 +1,6 @@
 package lila.lobby
 
+import shogi.Mode
 import shogi.Position
 
 import lila.game.Game
@@ -77,17 +78,17 @@ final private class Biter(
     }
 
   private def makeGame(hook: Hook, senteUser: Option[User], goteUser: Option[User]) = {
-    val position = Position(hook.realVariant)
+    val position = Position(hook.handicapSfen, hook.realVariant)
     val clock    = hook.clock.toClock(position.color)
     val perfType = lila.rating.PerfType.from(hook.realVariant, hasClock = true)
     Game
       .make(
         position = position,
         clock = clock.some,
-        initialSfen = None,
+        initialSfen = hook.handicapSfen,
         sentePlayer = Player.make(shogi.Sente, senteUser, perfType),
         gotePlayer = Player.make(shogi.Gote, goteUser, perfType),
-        mode = hook.realMode,
+        mode = if (hook.handicapSfen.isDefined) Mode.Casual else hook.realMode,
         proMode = false,
         source = lila.game.Source.Lobby,
         notationImport = None,
@@ -99,11 +100,11 @@ final private class Biter(
     val perfType = lila.rating.PerfType.from(seek.realVariant, hasClock = false)
     Game
       .make(
-        position = Position(seek.realVariant),
-        initialSfen = None,
+        position = Position(seek.handicapSfen, seek.realVariant),
+        initialSfen = seek.handicapSfen,
         sentePlayer = Player.make(shogi.Sente, senteUser, perfType),
         gotePlayer = Player.make(shogi.Gote, goteUser, perfType),
-        mode = seek.realMode,
+        mode = if (seek.handicapSfen.isDefined) Mode.Casual else seek.realMode,
         proMode = false,
         source = lila.game.Source.Lobby,
         daysPerTurn = seek.daysPerTurn,
