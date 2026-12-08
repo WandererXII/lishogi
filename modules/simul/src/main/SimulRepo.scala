@@ -128,8 +128,13 @@ final private[simul] class SimulRepo(simulColl: Coll)(implicit
     simulColl.update
       .one(
         $id(simul.id),
-        $set(SimulBSONHandler writeTry simul get) ++
-          simul.estimatedStartAt.isEmpty ?? ($unset("estimatedStartAt")),
+        $set(SimulBSONHandler writeTry simul get) ++ $unset(
+          List(
+            "position"         -> simul.position,
+            "estimatedStartAt" -> simul.estimatedStartAt,
+            "team"             -> simul.team,
+          ).collect { case (field, None) => field },
+        ),
       )
       .void
 
