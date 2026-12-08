@@ -46,7 +46,9 @@ final private class LobbyTrouper(
         HookRepo bySid sid foreach remove
       }
       findCompatibleHook(hook) match {
-        case Some(h) => biteHook(h.id, hook.sri, hook.user)
+        case Some(h) =>
+          biteHook(h.id, hook.sri, hook.user)
+          Bus.publish(RemoveHook(hook.id), s"hookRemove:${hook.id}")
         case None =>
           HookRepo save msg.hook
           socket ! msg
