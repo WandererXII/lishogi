@@ -62,11 +62,13 @@ case class Hook(
   lazy val perf: Option[LobbyPerf] = user.map(_.perfAt(perfType))
   def rating: Option[Int]          = perf.map(_.rating)
 
+  def renderFor(viewer: Sri): JsObject =
+    if (viewer == sri) render + ("sri" -> JsString(sri.value)) else render
+
   def render: JsObject =
     Json
       .obj(
         "id"    -> id,
-        "sri"   -> sri,
         "clock" -> clock.show,
         "t"     -> clock.estimateTotalSeconds,
         "i"     -> (if (clock.incrementSeconds > 0) 1 else 0),

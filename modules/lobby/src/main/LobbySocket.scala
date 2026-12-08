@@ -68,14 +68,12 @@ final class LobbySocket(
       case ReloadTimelines(users) => send(Out.tellLobbyUsers(users, makeMessage("reload_timeline")))
 
       case AddHook(hook) =>
-        send(
-          P.Out.tellSris(
-            hookSubscriberSris diff idleSris filter { sri =>
-              members get sri exists { biter.canSee(hook, _) }
-            } map Sri.apply,
-            makeMessage("had", hook.render),
-          ),
-        )
+        val (owner, others) = hookSubscriberSris diff idleSris filter { sri =>
+          members get sri exists { biter.canSee(hook, _) }
+        } partition (_ == hook.sri.value)
+        send(P.Out.tellSris(others map Sri.apply, makeMessage("had", hook.render)))
+        if (owner.nonEmpty)
+          send(P.Out.tellSri(hook.sri, makeMessage("had", hook renderFor hook.sri)))
 
       case RemoveHook(hookId) => removedHookIds.append(hookId).unit
 
@@ -107,7 +105,7 @@ final class LobbySocket(
       case HookSub(member, false) => hookSubscriberSris -= member.sri.value
       case AllHooksFor(member, hooks) =>
         send(
-          P.Out.tellSri(member.sri, makeMessage("hooks", hooks.map(_.render))),
+          P.Out.tellSri(member.sri, makeMessage("hooks", hooks.map(_ renderFor member.sri))),
         )
         hookSubscriberSris += member.sri.value
     }

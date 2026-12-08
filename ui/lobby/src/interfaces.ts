@@ -12,7 +12,7 @@ interface Untyped {
 
 export interface Hook {
   id: string;
-  sri: string;
+  sri?: string; // only sent for the viewer's own hook
   clock: string;
   t: number; // time
   i: number; // increment
