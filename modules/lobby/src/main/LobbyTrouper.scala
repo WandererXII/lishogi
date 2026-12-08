@@ -70,8 +70,9 @@ final private class LobbyTrouper(
       HookRepo bySri sri foreach remove
 
     case CancelSeek(seekId, user) =>
-      seekApi.removeBy(seekId, user.id)
-      socket ! RemoveSeek(seekId)
+      seekApi.removeBy(seekId, user.id).logFailure(logger) foreach { removed =>
+        if (removed) socket ! RemoveSeek(seekId)
+      }
 
     case BiteHook(hookId, sri, user) =>
       NoPlayban(user) {

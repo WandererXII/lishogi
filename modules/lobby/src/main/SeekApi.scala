@@ -110,7 +110,8 @@ final class SeekApi(
   def findArchived(gameId: String): Fu[Option[Seek]] =
     archiveColl.one[Seek]($doc("gameId" -> gameId))
 
-  def removeBy(seekId: String, userId: String) =
+  // true if the user's seek was there and got deleted
+  def removeBy(seekId: String, userId: String): Fu[Boolean] =
     coll.delete
       .one(
         $doc(
@@ -118,7 +119,10 @@ final class SeekApi(
           "user.id" -> userId,
         ),
       )
-      .void >>- cacheClear()
+      .map { res =>
+        if (res.n > 0) cacheClear()
+        res.n > 0
+      }
 
   def removeByUser(user: User) =
     coll.delete.one($doc("user.id" -> user.id)).void >>- cacheClear()
