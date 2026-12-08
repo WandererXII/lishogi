@@ -1,5 +1,7 @@
 package controllers
 
+import scala.concurrent.duration._
+
 import play.api.libs.json._
 import play.api.mvc._
 import views._
@@ -153,12 +155,37 @@ final class Simul(
                 BadRequest(html.simul.form.create(err, teams))
               },
             setup =>
-              env.simul.api.create(setup, me) map { simul =>
-                Redirect(routes.Simul.show(simul.id))
+              rateLimitCreation(me, ctx.req) {
+                env.simul.api.create(setup, me) map { simul =>
+                  Redirect(routes.Simul.show(simul.id))
+                }
               },
           )
       }
     }
+
+  private val CreateLimitPerUser = new lila.memo.RateLimit[lila.user.User.ID](
+    credits = 10,
+    duration = 24.hour,
+    key = "simul.create.user",
+  )
+
+  private val CreateLimitPerIP = new lila.memo.RateLimit[lila.common.IpAddress](
+    credits = 20,
+    duration = 24.hour,
+    key = "simul.create.ip",
+  )
+
+  private def rateLimitCreation(me: lila.user.User, req: RequestHeader)(
+      create: => Fu[Result],
+  ): Fu[Result] = {
+    val limited = fuccess(Redirect(routes.Simul.home))
+    CreateLimitPerUser(me.id) {
+      CreateLimitPerIP(HTTPRequest lastRemoteAddress req) {
+        create
+      }(limited)
+    }(limited)
+  }
 
   // offer the host's teams, so a mod editing someone else's simul keeps the host's team
   private def hostTeams(simul: Sim, me: lila.user.User): Fu[List[lila.hub.LightTeam]] =
