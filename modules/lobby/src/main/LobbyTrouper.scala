@@ -62,8 +62,9 @@ final private class LobbyTrouper(
       }
 
     case SaveSeek(msg) =>
-      seekApi.insert(msg.seek)
-      socket ! msg
+      seekApi.insert(msg.seek).logFailure(logger) foreach { _ =>
+        socket ! msg
+      }
 
     case CancelHook(sri) =>
       HookRepo bySri sri foreach remove
