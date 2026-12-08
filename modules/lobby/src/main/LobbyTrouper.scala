@@ -57,8 +57,12 @@ final private class LobbyTrouper(
     case msg @ AddSeek(seek) =>
       lila.mon.lobby.seek.create.increment()
       findCompatibleSeek(seek) foreach {
-        case Some(s) => this ! BiteSeek(s.id, seek.user)
-        case None    => this ! SaveSeek(msg)
+        case Some(s) =>
+          // if the candidate can't be joined after all, keep the new seek instead
+          biteSeek(s.id, seek.user) foreach { started =>
+            if (!started) this ! SaveSeek(msg)
+          }
+        case None => this ! SaveSeek(msg)
       }
 
     case SaveSeek(msg) =>
