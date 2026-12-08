@@ -86,7 +86,7 @@ final class Simul(
   def hostPing(simulId: String) =
     Open { implicit ctx =>
       AsHost(simulId) { simul =>
-        env.simul.repo setHostSeenNow simul inject jsonOkResult
+        env.simul.api hostPing simul inject jsonOkResult
       }
     }
 

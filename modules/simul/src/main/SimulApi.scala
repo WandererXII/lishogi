@@ -142,9 +142,11 @@ final class SimulApi(
 
   def onPlayerConnection(game: Game, user: Option[User])(simul: Simul): Unit =
     if (user.exists(simul.isHost) && simul.isRunning) {
-      repo.setHostGameId(simul, game.id)
+      workQueue(simul.id)(repo.setHostGameId(simul, game.id)).unit
       socket.hostIsOn(simul.id, game.id)
     }
+
+  def hostPing(simul: Simul): Funit = workQueue(simul.id)(repo setHostSeenNow simul)
 
   def abort(simulId: Simul.ID): Funit =
     workQueue(simulId) {
