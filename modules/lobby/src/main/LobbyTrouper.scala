@@ -184,7 +184,10 @@ final private class LobbyTrouper(
         seek.user.id,
         seek.realVariant,
       )
-    } yield (candidates.find(c => !currentplyPlaying.contains(c.user.id)))
+    } yield candidates.find { c =>
+      !currentplyPlaying.contains(c.user.id) &&
+      !recentlyAbortedUserIdPairs.exists(c.user.id, seek.user.id)
+    }
 
   private def remove(hook: Hook) = {
     HookRepo remove hook
