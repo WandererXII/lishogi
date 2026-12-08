@@ -27,8 +27,8 @@ final private class Biter(
 
   private def join(hook: Hook, sri: Sri, lobbyUserOption: Option[LobbyUser]): Fu[JoinHook] =
     for {
-      userOption   <- lobbyUserOption.map(_.id) ?? userRepo.byId
-      ownerOption  <- hook.userId ?? userRepo.byId
+      userOption   <- lobbyUserOption.map(_.id).fold(fuccess(none[User]))(enabledUser(_) map some)
+      ownerOption  <- hook.userId.fold(fuccess(none[User]))(enabledUser(_) map some)
       creatorColor <- assignCreatorColor(ownerOption, userOption, hook.realColor)
       game <- makeGame(
         hook,
@@ -43,8 +43,8 @@ final private class Biter(
 
   private def join(seek: Seek, lobbyUser: LobbyUser): Fu[JoinSeek] =
     for {
-      user         <- userRepo byId lobbyUser.id orFail s"No such user: ${lobbyUser.id}"
-      owner        <- userRepo byId seek.user.id orFail s"No such user: ${seek.user.id}"
+      user         <- enabledUser(lobbyUser.id)
+      owner        <- enabledUser(seek.user.id)
       creatorColor <- assignCreatorColor(owner.some, user.some, seek.realColor)
       game <- makeGame(
         seek,
@@ -53,6 +53,10 @@ final private class Biter(
       ).withUniqueId
       _ <- gameRepo insertDenormalized game
     } yield JoinSeek(user.id, seek, game, creatorColor)
+
+  // a closed account can't start a lobby game
+  private def enabledUser(id: User.ID): Fu[User] =
+    userRepo enabledById id orFail s"No such enabled user: $id"
 
   private def assignCreatorColor(
       creatorUser: Option[User],
