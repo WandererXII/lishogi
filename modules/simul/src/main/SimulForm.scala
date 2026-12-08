@@ -41,7 +41,7 @@ object SimulForm {
       Constraints minLength 2,
       Constraints maxLength 40,
       Constraints.pattern(
-        regex = """[\p{L}\p{N}-\s:,;]+""".r,
+        regex = """[\p{L}\p{N}-\s:,;_]+""".r,
         error = "Invalid characters",
       ),
       Constraint[String] { (t: String) =>
