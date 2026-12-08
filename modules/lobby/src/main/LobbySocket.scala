@@ -43,10 +43,14 @@ final class LobbySocket(
     private val idleSris           = collection.mutable.Set[SriStr]()
     private val hookSubscriberSris = collection.mutable.Set[SriStr]()
     private val removedHookIds     = new collection.mutable.StringBuilder(1024)
+    private val connecting = scala.collection.mutable.HashMap.empty[SriStr, Long]
 
     val process: Trouper.Receive = {
 
-      case GetMember(sri, promise) => promise success members.get(sri.value)
+      case GetMember(sri, promise) =>
+        val member = members.get(sri.value)
+        if (member.isEmpty) connecting += (sri.value -> nowMillis)
+        promise success member
 
       case GetSrisP(promise) =>
         promise success Sris(members.keySet.view.map(Sri.apply).toSet)
@@ -56,12 +60,17 @@ final class LobbySocket(
       case Cleanup =>
         idleSris filterInPlace members.contains
         hookSubscriberSris filterInPlace members.contains
+        val expired = nowMillis - 60 * 1000
+        connecting filterInPlace { (_, at) => at > expired }
 
-      case Join(member) => members += (member.sri.value -> member)
+      case Join(member) =>
+        if (connecting.remove(member.sri.value).isDefined || members.contains(member.sri.value))
+          members += (member.sri.value -> member)
 
       case LeaveBatch(sris) => sris foreach quit
       case LeaveAll =>
         members.clear()
+        connecting.clear()
         idleSris.clear()
         hookSubscriberSris.clear()
 
@@ -132,6 +141,7 @@ final class LobbySocket(
     }
 
     private def quit(sri: Sri): Unit = {
+      connecting -= sri.value
       members -= sri.value
       idleSris -= sri.value
       hookSubscriberSris -= sri.value
