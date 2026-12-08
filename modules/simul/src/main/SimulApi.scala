@@ -111,23 +111,37 @@ final class SimulApi(
       }
     }
 
-  def addApplicant(simulId: Simul.ID, user: User, variantKey: String): Funit =
-    WithSimul(repo.findCreated, simulId) { simul =>
-      if (simul.nbAccepted >= Game.maxPlayingRealtime) simul
-      else {
-        val updated = Variant(variantKey).filter(simul.variants.contains).fold(simul) { variant =>
-          simul addApplicant SimulApplicant.make(
-            SimulPlayer.make(
-              user,
-              variant,
-              user.perfs(lila.rating.PerfType.from(variant, hasClock = true)),
-            ),
-          )
+  def addApplicant(
+      simulId: Simul.ID,
+      user: User,
+      variantKey: String,
+      canJoinTeam: String => Fu[Boolean],
+  ): Funit =
+    workQueue(simulId) {
+      repo.findCreated(simulId) flatMap {
+        _ ?? { simul =>
+          simul.team.fold(fuTrue)(canJoinTeam) flatMap {
+            _ ?? update(withApplicant(simul, user, variantKey))
+          }
         }
-        if (!simul.hasApplicant(user.id) && updated.hasApplicant(user.id))
-          timeline ! (Propagate(SimulJoin(user.id, simul.id, simul.name)) toFollowersOf user.id)
-        updated
       }
+    }
+
+  private def withApplicant(simul: Simul, user: User, variantKey: String): Simul =
+    if (simul.nbAccepted >= Game.maxPlayingRealtime) simul
+    else {
+      val updated = Variant(variantKey).filter(simul.variants.contains).fold(simul) { variant =>
+        simul addApplicant SimulApplicant.make(
+          SimulPlayer.make(
+            user,
+            variant,
+            user.perfs(lila.rating.PerfType.from(variant, hasClock = true)),
+          ),
+        )
+      }
+      if (!simul.hasApplicant(user.id) && updated.hasApplicant(user.id))
+        timeline ! (Propagate(SimulJoin(user.id, simul.id, simul.name)) toFollowersOf user.id)
+      updated
     }
 
   def removeApplicant(simulId: Simul.ID, user: User): Funit =

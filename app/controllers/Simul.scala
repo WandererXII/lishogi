@@ -142,10 +142,19 @@ final class Simul(
                 BadRequest(html.simul.form.create(err, teams))
               },
             setup =>
-              rateLimitCreation(me, ctx.req) {
-                env.simul.api.create(setup, me) map { simul =>
-                  Redirect(routes.Simul.show(simul.id))
-                }
+              hostCanUseTeam(setup.team, me.id) flatMap {
+                case false =>
+                  apiC.teamsIBelongTo(me) map { teams =>
+                    BadRequest(
+                      html.simul.form.create(withTeamError(forms.create(me), setup), teams),
+                    )
+                  }
+                case true =>
+                  rateLimitCreation(me, ctx.req) {
+                    env.simul.api.create(setup, me) map { simul =>
+                      Redirect(routes.Simul.show(simul.id))
+                    }
+                  }
               },
           )
       }
@@ -174,6 +183,16 @@ final class Simul(
     }(limited)
   }
 
+  // the host must be a member of the restricting team; this also rules out unknown/deleted teams
+  private def hostCanUseTeam(teamId: Option[String], hostId: lila.user.User.ID): Fu[Boolean] =
+    teamId.fold(fuTrue)(env.team.api.belongsTo(_, hostId))
+
+  private def withTeamError(
+      form: play.api.data.Form[lila.simul.SimulForm.Setup],
+      setup: lila.simul.SimulForm.Setup,
+  ) =
+    form.fill(setup).withError("team", "error.unknown")
+
   // offer the host's teams, so a mod editing someone else's simul keeps the host's team
   private def hostTeams(simul: Sim, me: lila.user.User): Fu[List[lila.hub.LightTeam]] =
     if (simul.hostId == me.id) apiC.teamsIBelongTo(me)
@@ -182,7 +201,14 @@ final class Simul(
   def join(id: String, variant: String) =
     Auth { implicit ctx => implicit me =>
       NoLameOrBot {
-        env.simul.api.addApplicant(id, me, variant) inject {
+        env.simul.api.addApplicant(
+          id,
+          me,
+          variant,
+          // a deleted/unknown team doesn't restrict joining, as the simul page shows no restriction then
+          teamId =>
+            env.team.api.belongsTo(teamId, me.id) >>| env.team.api.team(teamId).dmap(_.isEmpty),
+        ) inject {
           if (HTTPRequest isXhr ctx.req) Ok(Json.obj("ok" -> true)) as JSON
           else Redirect(routes.Simul.show(id))
         }
@@ -218,7 +244,19 @@ final class Simul(
               hostTeams(simul, me) map { teams =>
                 BadRequest(html.simul.form.edit(err, teams, simul))
               },
-            data => env.simul.api.update(simul.id, data) inject Redirect(routes.Simul.show(id)),
+            data =>
+              // keeping the current team is always fine, even if the host has left it since
+              (if (data.team == simul.team) fuTrue
+               else hostCanUseTeam(data.team, simul.hostId)) flatMap {
+                case false =>
+                  hostTeams(simul, me) map { teams =>
+                    BadRequest(
+                      html.simul.form.edit(withTeamError(forms.edit(simul), data), teams, simul),
+                    )
+                  }
+                case true =>
+                  env.simul.api.update(simul.id, data) inject Redirect(routes.Simul.show(id))
+              },
           )
       }
     }
