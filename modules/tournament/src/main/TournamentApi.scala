@@ -592,6 +592,8 @@ final class TournamentApi(
                   .sequenceFu
                   .void
               }) >>- {
+                // an annulled game that is still running must not go on as a rated game
+                if (!arr.finished) tellRound(gameId, AbortForce)
                 cached.arrangement.invalidateArrangements(tour.id)
                 cached.arrangement.invalidatePlayers(tour.id)
                 updateTournamentStanding(tour)
