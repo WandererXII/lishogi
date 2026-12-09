@@ -132,7 +132,7 @@ final class Mod(
 
   def disableTwoFactor(username: String) =
     Secure(_.DisableTwoFactor) { implicit ctx => me =>
-      modApi.disableTwoFactor(me.id, username) >> userC.modZoneOrRedirect(username)
+      modApi.disableTwoFactor(me.id, username) >> userC.renderModZoneActions(username)
     }
 
   def closeAccount(username: String) =
