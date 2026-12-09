@@ -23,7 +23,7 @@ object menu {
         a(cls := active.active("search"), href := routes.Mod.search)("Search users"),
       isGranted(_.SetEmail) option
         a(cls := active.active("email"), href := routes.Mod.emailConfirm)("Email confirm"),
-      isGranted(_.SeeReport) option
+      isGranted(_.ModLog) option
         a(cls := active.active("log"), href := routes.Mod.log)("Mod log"),
       isGranted(_.Admin) option
         a(cls := active.active("mods"), href := routes.Mod.table)("Mods"),
