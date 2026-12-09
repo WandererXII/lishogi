@@ -108,7 +108,7 @@ final class PlayApi(
   }
 
   def boardCommandGet(cmd: String) =
-    ScopedBody(_.Board.Play) { _ => me =>
+    ScopedBody(_.Board.Play) { implicit req => me =>
       cmd.split('/') match {
         case Array("game", id, "chat") => WithPovAsBoard(id, me)(getChat)
         case _                         => notFoundJson("No such command")
@@ -116,14 +116,14 @@ final class PlayApi(
     }
 
   def botCommandGet(cmd: String) =
-    ScopedBody(_.Bot.Play) { _ => me =>
+    ScopedBody(_.Bot.Play) { implicit req => me =>
       cmd.split('/') match {
         case Array("game", id, "chat") => WithPovAsBot(id, me)(getChat)
         case _                         => notFoundJson("No such command")
       }
     }
 
-  private def getChat(pov: Pov) =
+  private def getChat(pov: Pov)(implicit lang: Lang) =
     env.chat.api.find(lila.chat.Chat.Id(pov.game.id)) map lila.chat.JsonView.boardApi map {
       JsonOk(_)
     }

@@ -26,10 +26,10 @@ object JsonView {
       "writeable" -> writeable,
     )
 
-  def boardApi(chat: Chat) = JsArray {
+  def boardApi(chat: Chat)(implicit lang: play.api.i18n.Lang) = JsArray {
     chat.lines collect {
-      case UserLine(name, _, text, troll, del) if !troll && !del =>
-        Json.obj("text" -> text, "user" -> name)
+      case l @ UserLine(name, _, text, troll, del) if !troll && !del =>
+        Json.obj("text" -> (if (l.isSystem) SystemLineText(text) else text), "user" -> name)
       case AnonLine(_, text) =>
         Json.obj("text" -> text, "user" -> lila.user.User.anonymous)
     }

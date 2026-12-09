@@ -4611,6 +4611,7 @@ components:
 
     GameChat:
       description: |
+        Messages by the system (`user` `lishogi`) are plain text, possibly prefixed with `[<date> (<n>. move)]`.
         Messages by an anonymous player have the `user` `Anonymous`.
       example: [{
           "text": "Takeback sent",
@@ -5389,7 +5390,8 @@ components:
     ChatLineEvent:
       type: object
       description: |
-        A message posted in the game chat. Messages by an anonymous player have the `username` `Anonymous`.
+        A message posted in the game chat. Messages by the system (`username` `lishogi`) are plain text,
+        possibly prefixed with `[<date> (<n>. move)]`. Messages by an anonymous player have the `username` `Anonymous`.
       properties:
         type:
           type: string

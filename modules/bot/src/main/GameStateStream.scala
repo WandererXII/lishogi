@@ -117,7 +117,7 @@ final class GameStateStream(
         case lila.chat.actorApi.ChatLine(_, line @ UserLine(username, _, text, false, false)) =>
           pushChatLine(
             username,
-            text,
+            if (line.isSystem) lila.chat.SystemLineText(text) else text,
             player = line.isSystem || game.userIds.contains(line.userId),
           ).unit
         case lila.chat.actorApi.ChatLine(_, AnonLine(_, text)) =>
