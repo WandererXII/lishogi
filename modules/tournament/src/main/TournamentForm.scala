@@ -233,7 +233,7 @@ private[tournament] case class TournamentSetup(
   }
 
   def validMinutes(granted: Boolean) =
-    realFormat != Format.Arena || (~minutes.map(m => granted || minutes.contains(m)))
+    realFormat != Format.Arena || (~minutes.map(m => granted || TournamentForm.minutes.contains(m)))
 
   def validFinishDate =
     realFormat == Format.Arena || finishDate.exists(_.minusMinutes(19) isAfter realStartDate)
