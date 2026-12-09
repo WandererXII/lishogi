@@ -63,6 +63,7 @@ case class Modlog(
       case Modlog.teamKick            => "kick from team"
       case Modlog.teamEdit            => "edited team"
       case Modlog.setKidMode          => "set kid mode"
+      case Modlog.deletePmsAndChats   => "clear PMs and chats"
       case Modlog.viewPrivateComms    => "view private messages"
       case a                          => a
     }
@@ -128,6 +129,7 @@ object Modlog {
   val teamKick            = "teamKick"
   val teamEdit            = "teamEdit"
   val setKidMode          = "setKidMode"
+  val deletePmsAndChats   = "deletePmsAndChats"
   val viewPrivateComms    = "viewPrivateComms"
   val alert               = "alert"
 }

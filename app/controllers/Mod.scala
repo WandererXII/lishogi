@@ -124,8 +124,10 @@ final class Mod(
   def deletePmsAndChats(username: String) =
     OAuthMod(_.Shadowban) { _ => me =>
       withSuspect(username) { sus =>
-        env.mod.publicChat.delete(sus) >>
-          env.forum.postApi.deleteAllByUser(sus.user, me) >>
+        val withForum = isGranted(_.ModerateForum, me)
+        modLogApi.deletePmsAndChats(me.id, sus.user.id, withForum) >>
+          env.mod.publicChat.delete(sus) >>
+          (withForum ?? env.forum.postApi.deleteAllByUser(sus.user, me)) >>
           env.msg.api.deleteAllBy(sus.user) map some
       }
     }(actionResult(username))

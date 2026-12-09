@@ -89,12 +89,19 @@ object mod {
           )
         },
         (u.marks.troll && isGranted(_.Shadowban)) option {
+          val withForum = isGranted(_.ModerateForum)
+          val deleted = List(
+            "all PMs",
+            "messages in the chatroom, running official tournaments and featured simuls",
+          ) ::: withForum.??(List("all forum posts, with the whole topic if it's the first post"))
           postForm(
             action := routes.Mod.deletePmsAndChats(u.username),
-            title  := "Delete all PMs and public chat messages",
             cls    := "xhr",
           )(
-            submitButton(cls := "btn-rack__btn confirm")("Clear PMs & chats"),
+            submitButton(
+              cls   := "btn-rack__btn confirm",
+              title := s"Permanently delete ${deleted.mkString("; ")}.",
+            )(if (withForum) "Clear PMs, chats & forum posts" else "Clear PMs & chats"),
           )
         },
         isGranted(_.SetKidMode) option {

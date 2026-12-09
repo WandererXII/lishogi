@@ -73,6 +73,16 @@ final class ModlogApi(repo: ModlogRepo)(implicit
       Modlog(mod, kid.some, Modlog.setKidMode)
     }
 
+  def deletePmsAndChats(mod: User.ID, user: User.ID, withForum: Boolean) =
+    add {
+      Modlog(
+        mod,
+        user.some,
+        Modlog.deletePmsAndChats,
+        details = withForum option "and forum posts",
+      )
+    }
+
   // at most once per hour for the same mod and user, so that page reloads don't flood the log
   def viewPrivateComms(mod: User.ID, user: User.ID): Funit =
     coll.exists(
