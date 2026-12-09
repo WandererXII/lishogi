@@ -93,8 +93,13 @@ final class ModlogApi(repo: ModlogRepo)(implicit
       )
     }
 
+  // closed by a mod, and not reopened by one since
   def hasModClose(user: User.ID): Fu[Boolean] =
-    coll.exists($doc("user" -> user, "action" -> Modlog.closeAccount))
+    coll.primitiveOne[String](
+      $doc("user" -> user, "action" $in List(Modlog.closeAccount, Modlog.reopenAccount)),
+      $sort desc "date",
+      "action",
+    ) dmap { _ has Modlog.closeAccount }
 
   def reopenAccount(mod: User.ID, user: User.ID, hasEmail: Boolean) =
     add {
