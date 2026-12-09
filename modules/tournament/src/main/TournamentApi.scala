@@ -87,7 +87,7 @@ final class TournamentApi(
       streakable = setup.streakable | true,
       teamBattle = setup.teamBattleByTeam map TeamBattle.init,
       description = setup.description,
-      icon = setup.icon,
+      icon = setup.icon.flatMap(lila.common.String.iconSanityCheck),
       hasChat = setup.hasChat | true,
     ) pipe { tour =>
       tour.copy(conditions = setup.conditions.convert(myTeams.view.map(_.pair).toMap))
