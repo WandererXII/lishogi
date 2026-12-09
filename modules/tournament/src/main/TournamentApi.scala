@@ -129,7 +129,10 @@ final class TournamentApi(
         mode = if (tour.position.isDefined) shogi.Mode.Casual else tour.mode,
       )
     }
-    tournamentRepo.update(tour).void >>- socket.foreach(_.reloadFull(tour.id))
+    tournamentRepo.update(tour).void >>- {
+      cached.invalidateName(tour.id)
+      socket.foreach(_.reloadFull(tour.id))
+    }
   }
 
   def teamBattleUpdate(

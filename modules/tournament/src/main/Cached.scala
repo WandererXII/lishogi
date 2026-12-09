@@ -45,6 +45,11 @@ final private[tournament] class Cached(
     lifetime = Syncache.ExpireAfterAccess(20 minutes),
   )
 
+  def invalidateName(tourId: Tournament.ID): Unit =
+    (lila.i18n.defaultLang :: lila.i18n.LangList.allLangs.keys.toList).distinct foreach { lang =>
+      nameCache.invalidate(tourId -> lang)
+    }
+
   def ranking(tour: Tournament): Fu[Ranking] =
     if (tour.isFinished) finishedRanking get tour.id
     else ongoingRanking get tour.id
