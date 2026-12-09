@@ -49,15 +49,28 @@ final class ChallengeApi(
       tour: lila.tournament.Tournament,
       arr: lila.tournament.Arrangement,
       user: User,
+      playersActive: Boolean,
   )(implicit lang: play.api.i18n.Lang): Fu[Challenge] =
-    repo.activeByTourArrangement(tour.id, arr.id) getOrElse {
-      for {
-        c       <- challengeMaker.makeTourChallenge(tour, arr, user)
-        created <- create(c)
-        createdChallenge <-
-          if (created) fuccess(c) else fufail("Couldn't create challenge")
-      } yield (createdChallenge)
+    checkTourChallenge(tour, arr, playersActive) >> {
+      repo.activeByTourArrangement(tour.id, arr.id) getOrElse {
+        for {
+          c       <- challengeMaker.makeTourChallenge(tour, arr, user)
+          created <- create(c)
+          createdChallenge <-
+            if (created) fuccess(c) else fufail("Couldn't create challenge")
+        } yield (createdChallenge)
+      }
     }
+
+  private def checkTourChallenge(
+      tour: lila.tournament.Tournament,
+      arr: lila.tournament.Arrangement,
+      playersActive: Boolean,
+  ): Funit =
+    if (!tour.isStarted) fufail("The tournament is not in progress")
+    else if (arr.gameId.isDefined) fufail("This arrangement already has a game")
+    else if (!playersActive) fufail("A player of this arrangement left the tournament")
+    else funit
 
   def byId = repo byId _
 

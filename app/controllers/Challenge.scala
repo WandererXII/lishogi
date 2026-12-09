@@ -237,8 +237,9 @@ final class Challenge(
           for {
             _ <- env.tournament.cached.nameCache.preloadOne((tour.id, lila.i18n.defaultLang))
             _ <- tour.isOrganized ?? env.tournament.cached.arrangementNameCache.preloadOne(arr.id)
+            playersActive <- env.tournament.api.arrangementPlayersActive(tour, arr)
             res <- api
-              .makeTourChallenge(tour, arr, me)
+              .makeTourChallenge(tour, arr, me, playersActive)
               .fold(
                 err => BadRequest(jsonError(err.getMessage)),
                 challenge =>

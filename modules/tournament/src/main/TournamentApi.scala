@@ -470,6 +470,9 @@ final class TournamentApi(
       .orElse(createRobinArrangement(tour, arrId))
       .dmap(_.filter(_.tourId == tour.id))
 
+  def arrangementPlayersActive(tour: Tournament, arr: Arrangement): Fu[Boolean] =
+    playerRepo.existsActiveAll(tour.id, arr.userIds)
+
   private def createRobinArrangement(
       tour: Tournament,
       arrId: Arrangement.ID,
