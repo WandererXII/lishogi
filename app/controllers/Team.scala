@@ -185,7 +185,9 @@ final class Team(
     Auth { implicit ctx => me =>
       WithOwnedTeam(id) { team =>
         (api disable team) >>
-          env.mod.logApi.disableTeam(me.id, team.name, team.description) inject
+          !team.leaders(me.id) ?? {
+            env.mod.logApi.disableTeam(me.id, team.name, team.description)
+          } inject
           Redirect(routes.Team show id).flashSuccess
       }
     }
