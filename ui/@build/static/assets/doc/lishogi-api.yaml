@@ -1510,7 +1510,7 @@ paths:
                 conditions.teamMember.teamId:
                   type: string
                   description: |
-                    Restrict entry to members of a team.
+                    Restrict entry to members of a team you lead.
 
                     The teamId is the last part of a team URL, e.g. `https://lishogi.org/team/shogi-is-hard` has teamId = `shogi-is-hard`.
 

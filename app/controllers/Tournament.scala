@@ -265,8 +265,8 @@ final class Tournament(
   def form =
     Auth { implicit ctx => me =>
       NoLameOrBot {
-        env.team.teamRepo.enabledTeamsByLeader(me.id) map { teams =>
-          Ok(html.tournament.form.create(forms.create(me), teams.map(_.light)))
+        leaderTeams(me) map { teams =>
+          Ok(html.tournament.form.create(forms.create(me), teams))
         }
       }
     }
@@ -318,7 +318,7 @@ final class Tournament(
   def create =
     AuthBody { implicit ctx => me =>
       NoLameOrBot {
-        teamC.teamsIBelongTo(me) flatMap { teams =>
+        leaderTeams(me) flatMap { teams =>
           implicit val req = ctx.body
           negotiate(
             html = forms
@@ -360,7 +360,7 @@ final class Tournament(
         jsonFormErrorDefaultLang,
         setup =>
           rateLimitCreation(me, setup.isPrivate, req) {
-            teamC.teamsIBelongTo(me) flatMap { teams =>
+            leaderTeams(me) flatMap { teams =>
               api.createTournament(setup, me, teams) flatMap { tour =>
                 jsonView(
                   tour,
@@ -559,6 +559,9 @@ final class Tournament(
 
   private def getUserTeamIds(userId: lila.user.User.ID): Fu[List[TeamID]] =
     env.team.cached.teamIdsList(userId)
+
+  private def leaderTeams(me: UserModel): Fu[List[lila.hub.LightTeam]] =
+    env.team.teamRepo.enabledTeamsByLeader(me.id) map { _.map(_.light) }
 
   private def getLeaderTeamIds(userId: lila.user.User.ID): Fu[List[TeamID]] =
     env.team.teamRepo.enabledTeamIdsByLeader(userId)

@@ -70,6 +70,7 @@ final class TournamentApi(
       me: User,
       myTeams: List[LightTeam],
   ): Fu[Tournament] = {
+    val teamBattleByTeam = setup.teamBattleByTeam.filter(id => myTeams.exists(_.id == id))
     val tour = Tournament.make(
       by = Right(me),
       name = setup.name,
@@ -86,7 +87,7 @@ final class TournamentApi(
       position = setup.position,
       berserkable = setup.berserkable | true,
       streakable = setup.streakable | true,
-      teamBattle = setup.teamBattleByTeam map TeamBattle.init,
+      teamBattle = teamBattleByTeam map TeamBattle.init,
       description = setup.description,
       icon = setup.icon.flatMap(lila.common.String.iconSanityCheck),
       hasChat = setup.hasChat | true,
@@ -94,7 +95,7 @@ final class TournamentApi(
       tour.copy(conditions = setup.conditions.convert(myTeams.view.map(_.pair).toMap))
     }
     tournamentRepo.insert(tour) >> {
-      setup.teamBattleByTeam.orElse(tour.conditions.teamMember.map(_.teamId)).?? { teamId =>
+      teamBattleByTeam.orElse(tour.conditions.teamMember.map(_.teamId)).?? { teamId =>
         tournamentRepo.setForTeam(tour.id, teamId).void
       }
     } inject tour
