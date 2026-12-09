@@ -73,7 +73,7 @@ final class TournamentForm {
     Constraints minLength 2,
     Constraints maxLength 30,
     Constraints.pattern(
-      regex = """[\p{L}\p{N}-\s:,;]+""".r,
+      regex = """[\p{L}\p{N}-\s:,;_]+""".r,
       error = "error.unknown",
     ),
     Constraint[String] { (t: String) =>
