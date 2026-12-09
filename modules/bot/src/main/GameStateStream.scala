@@ -8,6 +8,7 @@ import play.api.libs.json._
 import akka.actor._
 import akka.stream.scaladsl._
 
+import lila.chat.AnonLine
 import lila.chat.Chat
 import lila.chat.UserLine
 import lila.common.Bus
@@ -109,6 +110,8 @@ final class GameStateStream(
             text,
             player = line.isSystem || game.userIds.contains(line.userId),
           ).unit
+        case lila.chat.actorApi.ChatLine(_, AnonLine(_, text)) =>
+          pushChatLine(lila.user.User.anonymous, text, player = true).unit
         case FinishGame(g, _, _) if g.id == id                  => onGameOver(g.some).unit
         case AbortedBy(pov) if pov.gameId == id                 => onGameOver(pov.game.some).unit
         case lila.game.actorApi.BoardDrawOffer(g) if g.id == id => pushState(g).unit

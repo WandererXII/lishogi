@@ -4657,6 +4657,8 @@ components:
         }
 
     GameChat:
+      description: |
+        Messages by an anonymous player have the `user` `Anonymous`.
       example: [{
           "text": "Takeback sent",
           "user": "lishogi"
@@ -5439,6 +5441,8 @@ components:
 
     ChatLineEvent:
       type: object
+      description: |
+        A message posted in the game chat. Messages by an anonymous player have the `username` `Anonymous`.
       properties:
         type:
           type: string

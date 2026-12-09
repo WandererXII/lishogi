@@ -30,6 +30,8 @@ object JsonView {
     chat.lines collect {
       case UserLine(name, _, text, troll, del) if !troll && !del =>
         Json.obj("text" -> text, "user" -> name)
+      case AnonLine(_, text) =>
+        Json.obj("text" -> text, "user" -> lila.user.User.anonymous)
     }
   }
 
