@@ -527,7 +527,7 @@ final class TournamentApi(
                 val updated = arr.setSettings(settings)
                 arrangementRepo.update(updated) >>- cached.arrangement.invalidateArrangements(
                   tourId,
-                ) >>- socket
+                ) >>- cached.arrangementNameCache.invalidate(updated.id) >>- socket
                   .foreach(_.arrangementChange(updated))
               }
             }
