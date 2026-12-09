@@ -18,22 +18,26 @@ private object AntmaPairing {
         lastOpponents.hash.get(u1).contains(u2) ||
           lastOpponents.hash.get(u2).contains(u1)
 
+      def sameTeam(a: RankedPlayer, b: RankedPlayer) =
+        data.tour.isTeamBattle && a.player.team == b.player.team
+
       def pairScore(a: RankedPlayer, b: RankedPlayer): Option[Int] =
         if (justPlayedTogether(a.player.userId, b.player.userId)) None
-        else if (data.tour.isTeamBattle && a.player.team == b.player.team) None
+        else if (sameTeam(a, b)) None
         else
           Some {
             Math.abs(a.rank - b.rank) * rankFactor(a, b) +
               Math.abs(a.player.rating - b.player.rating)
           }
 
-      def duelScore: (RankedPlayer, RankedPlayer) => Option[Int] = (_, _) => Some(1)
+      def duelScore(a: RankedPlayer, b: RankedPlayer): Option[Int] =
+        if (sameTeam(a, b)) None else Some(1)
 
       Chronometer.syncMon(_.tournament.pairing.wmmatching) {
         WMMatching(
           players.toArray,
-          if (data.onlyTwoActivePlayers) duelScore
-          else pairScore,
+          if (data.onlyTwoActivePlayers) duelScore _
+          else pairScore _,
         ).fold(
           err => {
             logger.error("WMMatching", err)
