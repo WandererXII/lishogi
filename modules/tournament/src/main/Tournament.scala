@@ -86,8 +86,10 @@ case class Tournament(
 
   def secondsToFinish = (finishesAt.getSeconds - nowSeconds).toInt atLeast 0
 
-  def pairingsClosed =
-    secondsToFinish < math.max(30, math.min(~timeControl.clock.map(_.limitSeconds) / 2, 120))
+  def pairingsCloseSeconds =
+    math.max(30, math.min(~timeControl.clock.map(_.estimateTotalSeconds) / 2, 180))
+
+  def pairingsClosed = secondsToFinish < pairingsCloseSeconds
 
   def candidatesFull = candidates.length > 250
 
