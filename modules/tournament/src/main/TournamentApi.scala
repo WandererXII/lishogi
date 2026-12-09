@@ -730,17 +730,35 @@ final class TournamentApi(
       tourId  <- game.tournamentId
       arrId   <- game.arrangementId
     } yield ((tourId, arrId, userIds))) ?? { case (tourId, arrId, userIds) =>
-      Sequencing(tourId)(tournamentRepo.startedById) { tour =>
-        getArrangementById(tour, arrId) flatMap {
-          _ ?? { arr =>
-            val user1Color =
-              if (game.player(shogi.Color.Sente).userId == arr.user1.map(_.id)) shogi.Color.Sente
-              else shogi.Color.Gote
-            arrangementRepo.update(arr.startGame(game.id, user1Color)) >>- {
-              cached.arrangement.invalidateArrangements(tour.id)
-              socket.foreach(_.reloadUsers(tour.id, List(userIds._1, userIds._2, tour.createdBy)))
+      workQueue(tourId) {
+        tournamentRepo.byId(tourId) flatMap {
+          case Some(tour) if tour.isStarted =>
+            getArrangementById(tour, arrId) flatMap {
+              _ ?? { arr =>
+                val mustNotCount =
+                  fuccess(arr.gameId.exists(_ != game.id)) >>|
+                    playerRepo.existsActiveAll(tour.id, List(userIds._1, userIds._2)).dmap(!_)
+                mustNotCount flatMap {
+                  case true =>
+                    tellRound(game.id, AbortForce)
+                    funit
+                  case false =>
+                    val user1Color =
+                      if (game.player(shogi.Color.Sente).userId == arr.user1.map(_.id))
+                        shogi.Color.Sente
+                      else shogi.Color.Gote
+                    arrangementRepo.update(arr.startGame(game.id, user1Color)) >>- {
+                      cached.arrangement.invalidateArrangements(tour.id)
+                      socket.foreach(
+                        _.reloadUsers(tour.id, List(userIds._1, userIds._2, tour.createdBy)),
+                      )
+                    }
+                }
+              }
             }
-          }
+          case _ =>
+            tellRound(game.id, AbortForce)
+            funit
         }
       }
     }
