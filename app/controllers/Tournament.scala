@@ -407,16 +407,22 @@ final class Tournament(
       repo byId id flatMap {
         _ ?? {
           case tour
-              if (tour.createdBy == me.id || isGranted(_.ManageTournament)) && !tour.isFinished =>
+              if (tour.createdBy == me.id || isGranted(_.ManageTournament)) && !tour.isFinished &&
+                tour.isTeamBattle && tour.isArena =>
             implicit val req = ctx.body
-            lila.tournament.TeamBattle.DataForm.empty
-              .bindFromRequest()
-              .fold(
-                err => BadRequest(html.tournament.teamBattle.edit(tour, err)).fuccess,
-                res =>
-                  api.teamBattleUpdate(tour, res, env.team.api.filterExistingIds) inject
-                    Redirect(routes.Tournament.show(tour.id)),
-              )
+            val bound        = lila.tournament.TeamBattle.DataForm.empty.bindFromRequest()
+            bound.fold(
+              err => BadRequest(html.tournament.teamBattle.edit(tour, err)).fuccess,
+              res =>
+                api.teamBattleUpdate(tour, res, env.team.api.filterExistingIds) map {
+                  case true => Redirect(routes.Tournament.show(tour.id))
+                  case false =>
+                    BadRequest(
+                      html.tournament.teamBattle
+                        .edit(tour, bound.withGlobalError("We need at least 2 teams")),
+                    )
+                },
+            )
           case tour => Redirect(routes.Tournament.show(tour.id)).fuccess
         }
       }

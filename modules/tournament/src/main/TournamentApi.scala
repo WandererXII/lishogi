@@ -139,9 +139,13 @@ final class TournamentApi(
       tour: Tournament,
       data: TeamBattle.DataForm.Setup,
       filterExistingTeamIds: Set[TeamID] => Fu[Set[TeamID]],
-  ): Funit =
-    filterExistingTeamIds(data.potentialTeamIds) flatMap { teamIds =>
-      tournamentRepo.setTeamBattle(tour.id, TeamBattle(teamIds, data.nbLeaders))
+  ): Fu[Boolean] =
+    (tour.isTeamBattle && tour.isArena) ?? filterExistingTeamIds(data.potentialTeamIds).flatMap {
+      teamIds =>
+        (teamIds.sizeIs > 1) ?? {
+          tournamentRepo.setTeamBattle(tour.id, TeamBattle(teamIds, data.nbLeaders)) >>-
+            socket.foreach(_.reloadFull(tour.id)) inject true
+        }
     }
 
   def teamBattleTeamInfo(tour: Tournament, teamId: TeamID): Fu[Option[TeamBattle.TeamInfo]] =
