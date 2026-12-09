@@ -222,21 +222,27 @@ final class ReportApi(
       case _                       => false
     }
 
-  def autoBoostReport(winnerId: User.ID, loserId: User.ID): Funit =
+  def autoBoostReport(
+      winnerId: User.ID,
+      loserId: User.ID,
+      isExempt: User.ID => Fu[Boolean],
+  ): Funit =
     securityApi.shareIpOrPrint(winnerId, loserId) zip
       userRepo.byId(winnerId) zip userRepo.byId(loserId) zip getLishogiReporter flatMap {
         case (((isSame, Some(winner)), Some(loser)), reporter) if !winner.lame && !loser.lame =>
-          create(
-            Candidate(
-              reporter = reporter,
-              suspect = Suspect(if (isSame) winner else loser),
-              reason = Reason.Boost,
-              text =
-                if (isSame) s"Farms rating points from @${loser.username} (same IP or print)"
+          val suspect = if (isSame) winner else loser
+          isExempt(suspect.id) flatMap { exempt =>
+            !exempt ?? create(
+              Candidate(
+                reporter = reporter,
+                suspect = Suspect(suspect),
+                reason = Reason.Boost,
+                text = if (isSame) s"Farms rating points from @${loser.username} (same IP or print)"
                 else
                   s"Sandbagging - the winning player @${winner.username} has different IPs & prints",
-            ),
-          )
+              ),
+            )
+          }
         case _ => funit
       }
 

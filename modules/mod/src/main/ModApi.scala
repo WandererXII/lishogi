@@ -18,7 +18,6 @@ final class ModApi(
     logApi: ModlogApi,
     reportApi: lila.report.ReportApi,
     noteApi: lila.user.NoteApi,
-    reporter: lila.hub.actors.Report,
     notifier: ModNotifier,
     lightUserApi: LightUserApi,
     refunder: RatingRefund,
@@ -80,10 +79,7 @@ final class ModApi(
       }
 
   def autoBoost(winnerId: User.ID, loserId: User.ID): Funit =
-    logApi.wasUnbooster(loserId) map {
-      case false => reporter ! lila.hub.actorApi.report.Booster(winnerId, loserId)
-      case true  => ()
-    }
+    reportApi.autoBoostReport(winnerId, loserId, isExempt = logApi.wasUnbooster)
 
   def setTroll(mod: Mod, prev: Suspect, value: Boolean): Fu[Suspect] = {
     val changed = value != prev.user.marks.troll

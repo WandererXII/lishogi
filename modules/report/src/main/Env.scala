@@ -71,8 +71,6 @@ final class Env(
           api.autoCheatReport(userId, text).unit
         case lila.hub.actorApi.report.Shutup(userId, text, major) =>
           api.autoInsultReport(userId, text, major).unit
-        case lila.hub.actorApi.report.Booster(winnerId, loserId) =>
-          api.autoBoostReport(winnerId, loserId).unit
       }
     }),
     name = config.actorName,
