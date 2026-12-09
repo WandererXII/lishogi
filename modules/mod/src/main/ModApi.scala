@@ -31,7 +31,7 @@ final class ModApi(
       _ <- reportApi.process(mod, sus, Set(Room.Cheat, Room.Print))
       _ <- logApi.alt(mod, sus, alt)
     } yield {
-      if (alt) notifier.reporters(mod, sus).unit
+      if (alt && !prev.user.marks.alt) notifier.reporters(mod, sus).unit
     }
 
   def setEngine(mod: Mod, prev: Suspect, engine: Boolean): Funit =
@@ -95,7 +95,7 @@ final class ModApi(
       }
     } >>
       reportApi.process(mod, sus, Set(Room.Comm)) >>- {
-        if (value) notifier.reporters(mod, sus).unit
+        if (changed && value) notifier.reporters(mod, sus).unit
       } inject sus
   }
 
