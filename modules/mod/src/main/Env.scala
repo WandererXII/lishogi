@@ -103,7 +103,10 @@ final class Env(
             }
           case lila.hub.actorApi.security.GarbageCollect(userId) =>
             reportApi getSuspect userId orFail s"No such suspect $userId" foreach { sus =>
-              api.garbageCollect(sus) >> publicChat.delete(sus)
+              // GC can be aborted by reverting the initial SB mark
+              sus.user.marks.troll ?? {
+                api.garbageCollect(sus) >> publicChat.delete(sus)
+              }
             }
           case lila.hub.actorApi.mod.AutoWarning(userId, subject) =>
             logApi.modMessage(User.lishogiId, userId, subject).unit
