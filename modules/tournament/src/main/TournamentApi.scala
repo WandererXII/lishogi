@@ -1096,8 +1096,11 @@ final class TournamentApi(
       .expireAfterWrite(2 minute)
       .build[Tournament.ID, Int]()
 
-    private def publishNow(tourId: Tournament.ID) =
-      tournamentTop(tourId) map { top =>
+    // read fresh: the cache would return the pre-game list and only reload in the background
+    private def publishNow(tourId: Tournament.ID) = {
+      val fresh = playerRepo.bestByTour(tourId, tournamentTopNb) dmap TournamentTop.apply
+      tournamentTopCache.put(tourId, fresh)
+      fresh map { top =>
         val lastHash: Int = ~lastPublished.getIfPresent(tourId)
         if (lastHash != top.hashCode) {
           Bus.publish(
@@ -1107,6 +1110,7 @@ final class TournamentApi(
           lastPublished.put(tourId, top.hashCode)
         }
       }
+    }
 
     private val throttler = system.actorOf(Props(new EarlyMultiThrottler(logger = logger)))
 
