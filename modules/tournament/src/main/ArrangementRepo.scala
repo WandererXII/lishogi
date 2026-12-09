@@ -173,12 +173,24 @@ final class ArrangementRepo(val coll: Coll)(implicit
       Match(selectTour(tourId) ++ selectWithGame) -> List(
         Project(
           $doc(
-            Arrangement.BSONFields.id     -> false,
-            Arrangement.BSONFields.winner -> true,
-            Arrangement.BSONFields.plies  -> true,
+            Arrangement.BSONFields.id -> false,
+            // w = user1 won, c = user1 is sente -> "sente won" when they match; draws stay null
+            "sw" -> $doc(
+              "$cond" -> $arr(
+                $doc("$eq" -> $arr($doc("$type" -> s"$$${Arrangement.BSONFields.winner}"), "bool")),
+                $doc(
+                  "$eq" -> $arr(
+                    s"$$${Arrangement.BSONFields.winner}",
+                    s"$$${Arrangement.BSONFields.color}",
+                  ),
+                ),
+                BSONNull,
+              ),
+            ),
+            Arrangement.BSONFields.plies -> true,
           ),
         ),
-        GroupField(Arrangement.BSONFields.winner)(
+        GroupField("sw")(
           "games" -> SumAll,
           "moves" -> SumField(Arrangement.BSONFields.plies),
         ),
