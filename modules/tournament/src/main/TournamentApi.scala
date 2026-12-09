@@ -656,7 +656,13 @@ final class TournamentApi(
             else
               fuccess(isStalling)
         } yield {
-          if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
+          if (tour.hasArrangements) {
+            cached.arrangement.invalidatePlayers(tour.id)
+            Bus.publish(
+              lila.hub.actorApi.round.TourPlayerRemoved(tour.id, userId),
+              "tourPlayerRemoved",
+            )
+          }
           if (pausable) pause.add(userId)
           socket.foreach(_.reload(tour.id))
         }
@@ -889,6 +895,10 @@ final class TournamentApi(
             }
         } else updateNbPlayers(tour.id)
       } >>- {
+        Bus.publish(
+          lila.hub.actorApi.round.TourPlayerRemoved(tour.id, userId),
+          "tourPlayerRemoved",
+        )
         if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
         socket.foreach(_.reload(tour.id))
       }
