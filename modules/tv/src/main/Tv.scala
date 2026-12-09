@@ -29,7 +29,7 @@ final class Tv(
           games <-
             historyIds
               .map { id =>
-                roundProxyGame(id) orElse gameRepo.game(id)
+                gameProxyRepo.gameIfPresent(id) orElse gameRepo.game(id)
               }
               .sequenceFu
               .dmap(_.flatten)
