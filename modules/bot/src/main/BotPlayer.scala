@@ -95,7 +95,7 @@ final class BotPlayer(
     else clientError("This game cannot be resigned")
 
   def declineDraw(pov: Pov): Unit =
-    if (pov.game.drawable && pov.opponent.isOfferingDraw)
+    if (pov.game.drawable && (pov.player.isOfferingDraw || pov.opponent.isOfferingDraw))
       tellRound(pov.gameId, DrawNo(PlayerId(pov.playerId)))
 
   def offerDraw(pov: Pov): Unit =
