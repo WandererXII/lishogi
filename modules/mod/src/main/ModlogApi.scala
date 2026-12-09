@@ -125,7 +125,6 @@ final class ModlogApi(repo: ModlogRepo)(implicit
       mod: User.ID,
       user: Option[User.ID],
       author: Option[User.ID],
-      ip: Option[String],
       text: String,
   ) =
     add {
@@ -134,7 +133,7 @@ final class ModlogApi(repo: ModlogRepo)(implicit
         user,
         Modlog.deletePost,
         details = Some(
-          author.??(_ + " ") + ip.??(_ + " ") + text.take(400),
+          author.??(_ + " ") + text.take(400),
         ),
       )
     }

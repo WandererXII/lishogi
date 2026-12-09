@@ -239,7 +239,6 @@ final class PostApi(
           mod.id,
           view.post.userId,
           view.post.author,
-          view.post.ip,
           text = "%s / %s / %s".format(view.categ.name, view.topic.name, view.post.text),
         )
     } yield ())
