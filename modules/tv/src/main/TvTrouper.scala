@@ -22,7 +22,7 @@ final private[tv] class TvTrouper(
 
   import TvTrouper._
 
-  Bus.subscribe(this, "startGame")
+  Bus.subscribe(this, "startGame", "resumeGame")
 
   private val channelTroupers: Map[Tv.Channel, ChannelTrouper] = Tv.Channel.all.map { c =>
     c -> new ChannelTrouper(c, onSelect = this.!, gameProxyRepo.game, rematches.getAcceptedId)
@@ -33,6 +33,12 @@ final private[tv] class TvTrouper(
   private def forward[A](channel: Tv.Channel, msg: Any) = {
     channelTroupers get channel foreach { _ ! msg }
   }
+
+  private def addCandidate(g: Game): Unit =
+    if (g.hasClock)
+      channelTroupers collect {
+        case (chan, trouper) if chan.filter(g) => trouper
+      } foreach (_ addCandidate g)
 
   protected val process: Trouper.Receive = {
 
@@ -47,11 +53,8 @@ final private[tv] class TvTrouper(
 
     case GetChampions(promise) => promise success Tv.Champions(channelChampions)
 
-    case lila.game.actorApi.StartGame(g) =>
-      if (g.hasClock)
-        channelTroupers collect {
-          case (chan, trouper) if chan.filter(g) => trouper
-        } foreach (_ addCandidate g)
+    case lila.game.actorApi.StartGame(g)  => addCandidate(g)
+    case lila.game.actorApi.ResumeGame(g) => addCandidate(g)
 
     case s @ TvTrouper.Select => channelTroupers.foreach(_._2 ! s)
 
