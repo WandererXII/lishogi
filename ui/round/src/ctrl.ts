@@ -739,7 +739,8 @@ export default class RoundController {
     this.redraw();
     this.autoScroll();
     this.onChange();
-    if (d.tv) setTimeout(li.reload, 10000);
+    // fallback only: the channel switches 20-26 s after the last move and tvSelect reloads the page then
+    if (d.tv) setTimeout(li.reload, 30000);
     speech.status(this);
   };
 
