@@ -39,7 +39,7 @@ final private[tv] class ChannelTrouper(
 
     case SetGame(game) =>
       onSelect(TvTrouper.Selected(channel, game))
-      history = game.id :: history.take(2)
+      history = game.id :: history.filterNot(_ == game.id).take(2)
 
     case TvTrouper.Select =>
       candidateIds.keys
