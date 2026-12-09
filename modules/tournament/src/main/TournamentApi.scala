@@ -391,7 +391,16 @@ final class TournamentApi(
                     proceedAsCandidate
                   else
                     withTeamId match {
-                      case None if tour.isTeamBattle => playerExists ?? proceedWithTeam(none)
+                      case _ if tour.isTeamBattle && playerExists =>
+                        playerRepo.find(tour.id, me.id) flatMap {
+                          _.flatMap(_.team).filter(t => withTeamId.forall(_ == t)) ?? { team =>
+                            getUserTeamIds(me.id) flatMap { myTeams =>
+                              if (myTeams has team) proceedWithTeam(none)
+                              else fuccess(false)
+                            }
+                          }
+                        }
+                      case None if tour.isTeamBattle => fuccess(false)
                       case None                      => proceedWithTeam(none)
                       case Some(team) =>
                         tour.teamBattle match {
