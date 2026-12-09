@@ -663,7 +663,7 @@ final class TournamentApi(
       _.filter(_.berserkable) ?? { game =>
         game.tournamentId ?? { tourId =>
           Sequencing(tourId)(tournamentRepo.startedById) { tour =>
-            pairingRepo.findPlaying(tour.id, userId) flatMap {
+            tour.berserkable ?? pairingRepo.findPlaying(tour.id, userId).flatMap {
               case Some(pairing) if !pairing.berserkOf(userId) =>
                 (pairing colorOf userId) ?? { color =>
                   roundSocket.rounds.ask(gameId) { GoBerserk(color, _) } flatMap {
