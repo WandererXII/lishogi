@@ -285,8 +285,14 @@ final class TournamentApi(
         {
           tour.isStarted ?? playerRepo.exists(tour.id, user.id)
         } flatMap {
-          case true => fuccess(tour.conditions.accepted)
-          case _    => verify(tour.conditions, user, tour.perfType, getUserTeamIds)
+          // existing players keep their place, but must still be in the team of a team-only tournament
+          case true =>
+            tour.conditions.accepted.list.map {
+              case Condition.WithVerdict(c: Condition.TeamMember, _) =>
+                c(user, getUserTeamIds) map c.withVerdict
+              case wv => fuccess(wv)
+            }.sequenceFu dmap Condition.All.WithVerdicts.apply
+          case _ => verify(tour.conditions, user, tour.perfType, getUserTeamIds)
         }
     }
 
