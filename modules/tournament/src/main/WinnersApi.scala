@@ -92,7 +92,9 @@ final class WinnersApi(
       .find(
         $doc(
           "startsAt" $gt since.minusHours(12),
-          "createdBy" $exists true,
+          "createdBy" $exists true, // not stored for scheduled (lishogi) tournaments
+          "password" $exists false,
+          "conditions.teamMember" $exists false,
           "nbPlayers" $gte 3,
           "winner" $exists true,
         ),
