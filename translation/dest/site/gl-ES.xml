@@ -75,7 +75,7 @@
 	<string name="playbanWarningNoStart" comment="Chat warning to a player. %s - username">Atención, %s. Non empezar as partidas provocará unha suspensión temporal.</string>
 	<string name="playbanWarningRageQuit" comment="Chat warning to a player. %s - username">Atención, %s. Abandonar as partidas sen renderse provocará unha suspensión temporal.</string>
 	<string name="playbanWarningSitting" comment="Chat warning to a player. %s - username">Atención, %s. Deixar que acabe o tempo en troques de renderse provocará unha suspensión temporal.</string>
-	<string name="playbanWarningSandbag" comment="Chat warning to a player. %s - username">Warning, %s. Losing games on purpose will result in a ban.</string>
+	<string name="playbanWarningSandbag" comment="Chat warning to a player. %s - username">Atención, %s. Perder partidas á mantenta provocará unha suspensión.</string>
 	<string name="shareThisUrlToLetSpectatorsSeeTheGame">Comparte esta ligazón para que os espectadores poidan ver a partida</string>
 	<string name="theComputerAnalysisHasFailed">A análise por computador fallou</string>
 	<string name="viewTheComputerAnalysis">Ver a análise por computador</string>
@@ -415,7 +415,7 @@
 	<string name="selectHandicap">Seleccionar desvantaxe</string>
 	<string name="pasteTheSfenStringHere">Pega o texto SFEN aquí</string>
 	<string name="pasteTheKifCsaStringHere">Pega o texto KIF ou CSA aquí</string>
-	<string name="orUploadKifCsaFile">Or upload a KIF/CSA file</string>
+	<string name="orUploadKifCsaFile">Ou sube un arquivo KIF/CSA</string>
 	<string name="fromPosition">Dende posición</string>
 	<string name="default" comment="Default starting position as opposed to custom starting position">Por defecto</string>
 	<string name="continueFromHere">Continuar dende aquí</string>
@@ -1103,21 +1103,21 @@
 	<string name="documentation" comment="Shown in top menu as a link">Documentación</string>
 	<string name="lishogiUsername">Nome de usuario de Lishogi</string>
 	<string name="nothingHere">Nada aquí polo de agora.</string>
-	<string name="mentionedYouInX" comment="Notification - shown after the username of who mentioned you, %s is a forum topic">mentioned you in « %s ».</string>
-	<string name="xMentionedYouInY" comment="Notification - %1$s is a username, %2$s is a forum topic">%1$s mentioned you in « %2$s ».</string>
-	<string name="invitedYouToX" comment="Notification - shown after the username of who invited you, %s is a study name">invited you to « %s ».</string>
-	<string name="xInvitedYouToY" comment="Notification - %1$s is a username, %2$s is a study name">%1$s invited you to « %2$s ».</string>
-	<string name="youAreNowPartOfTeam" comment="Notification">You are now part of the team.</string>
-	<string name="youHaveJoinedTeamX" comment="Notification - %s is a team name">You have joined « %s ».</string>
-	<string name="tournamentComingUp" comment="Notification">Tournament you signed up for is coming up</string>
-	<string name="doNotForget" comment="Notification about an adjourned (paused) game">Do not forget!</string>
-	<string name="adjournedGameWithX" comment="Notification - %s is the opponent's name">Adjourned game with %s</string>
-	<string name="lostAgainstCheater" comment="Notification about a rating refund">You lost to a cheater</string>
-	<string name="refundXPointsPerfY" comment="Notification - %1$s is a number of points, %2$s is a rating category (e.g. Blitz)">Refund: %1$s %2$s rating points.</string>
-	<string name="noNotifications">No notifications.</string>
-	<string name="browserNoNotificationPopups">Browser does not support notification popups</string>
-	<string name="notificationPopupsDisabled">Notification popups disabled by browser setting</string>
-	<string name="failedToLoadNotifications">Failed to load notifications</string>
-	<string name="failedToClearNotifications">Failed to clear notifications</string>
-	<string name="website">Website</string>
+	<string name="mentionedYouInX" comment="Notification - shown after the username of who mentioned you, %s is a forum topic">mencionoute en \"%s\".</string>
+	<string name="xMentionedYouInY" comment="Notification - %1$s is a username, %2$s is a forum topic">%1$s mencionoute en \"%2$s\".</string>
+	<string name="invitedYouToX" comment="Notification - shown after the username of who invited you, %s is a study name">invitoute a \"%s\".</string>
+	<string name="xInvitedYouToY" comment="Notification - %1$s is a username, %2$s is a study name">%1$s invitoute a \"%2$s\".</string>
+	<string name="youAreNowPartOfTeam" comment="Notification">Agora es parte do equipo</string>
+	<string name="youHaveJoinedTeamX" comment="Notification - %s is a team name">Unícheste a \"%s\".</string>
+	<string name="tournamentComingUp" comment="Notification">O torneo no que te inscribiches vai comezar</string>
+	<string name="doNotForget" comment="Notification about an adjourned (paused) game">Non te esquezas!</string>
+	<string name="adjournedGameWithX" comment="Notification - %s is the opponent's name">Partida adiada con %s</string>
+	<string name="lostAgainstCheater" comment="Notification about a rating refund">Perdiches contra un trampulleiro</string>
+	<string name="refundXPointsPerfY" comment="Notification - %1$s is a number of points, %2$s is a rating category (e.g. Blitz)">Devolución: %1$s puntos de %2$s.</string>
+	<string name="noNotifications">Sen notificacións.</string>
+	<string name="browserNoNotificationPopups">O navegador non admite notificacións emerxentes</string>
+	<string name="notificationPopupsDisabled">As notificacións emerxentes están desactivadas nos axustes do navegador</string>
+	<string name="failedToLoadNotifications">Erro ó cargar as notificacións</string>
+	<string name="failedToClearNotifications">Erro ó limpar as notificacións</string>
+	<string name="website">Sitio web</string>
 </resources>
