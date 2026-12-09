@@ -29,7 +29,7 @@ final class GameApiV2(
     gameRepo: lila.game.GameRepo,
     tournamentRepo: lila.tournament.TournamentRepo,
     pairingRepo: lila.tournament.PairingRepo,
-    // arrangementRepo: lila.tournament.ArrangementRepo,
+    arrangementRepo: lila.tournament.ArrangementRepo,
     playerRepo: lila.tournament.PlayerRepo,
     analysisRepo: lila.analyse.AnalysisRepo,
     getLightUser: LightUser.Getter,
@@ -146,41 +146,63 @@ final class GameApiV2(
 
   def exportByTournament(config: ByTournamentConfig): Source[String, _] =
     Source futureSource {
-      tournamentRepo.isTeamBattle(config.tournamentId) map { isTeamBattle =>
-        pairingRepo
-          .sortedCursor(
-            tournamentId = config.tournamentId,
-            batchSize = config.perSecond.value,
-          )
-          .documentSource()
-          .grouped(config.perSecond.value)
-          .throttle(1, 1 second)
-          .mapAsync(1) { pairings =>
-            isTeamBattle.?? {
-              playerRepo
-                .teamsOfPlayers(config.tournamentId, pairings.flatMap(_.users).distinct)
-                .dmap(_.toMap)
-            } flatMap { playerTeams =>
-              gameRepo.gameOptionsFromSecondary(pairings.map(_.gameId)) map {
-                _.zip(pairings) collect { case (Some(game), pairing) =>
-                  import cats.implicits._
-                  (
-                    game,
-                    (
-                      playerTeams.get(pairing.user1),
-                      playerTeams.get(
-                        pairing.user2,
-                      ),
-                    ) mapN shogi.Color.Map.apply[String],
-                  )
-                }
-              }
+      tournamentRepo
+        .byId(config.tournamentId)
+        .flatMap[
+          Source[(Game, Option[shogi.Color.Map[String]]), _],
+        ] {
+          case Some(tour) if tour.hasArrangements =>
+            // robin and organized games are recorded on arrangements, not pairings
+            arrangementRepo.gameIdsByTour(tour.id) map { gameIds =>
+              gameRepo
+                .sortedCursor(
+                  $inIds(gameIds),
+                  Query.sortCreated,
+                  batchSize = config.perSecond.value,
+                )
+                .documentSource()
+                .throttle(config.perSecond.value, 1 second)
+                .map(game => (game, none[shogi.Color.Map[String]]))
             }
-          }
-          .mapConcat(identity)
-          .mapAsync(4) { case (game, teams) =>
-            enrich(config.flags)(game) dmap { (_, teams) }
-          }
+          case tour =>
+            val isTeamBattle = tour.exists(_.isTeamBattle)
+            fuccess {
+              pairingRepo
+                .sortedCursor(
+                  tournamentId = config.tournamentId,
+                  batchSize = config.perSecond.value,
+                )
+                .documentSource()
+                .grouped(config.perSecond.value)
+                .throttle(1, 1 second)
+                .mapAsync(1) { pairings =>
+                  isTeamBattle.?? {
+                    playerRepo
+                      .teamsOfPlayers(config.tournamentId, pairings.flatMap(_.users).distinct)
+                      .dmap(_.toMap)
+                  } flatMap { playerTeams =>
+                    gameRepo.gameOptionsFromSecondary(pairings.map(_.gameId)) map {
+                      _.zip(pairings) collect { case (Some(game), pairing) =>
+                        import cats.implicits._
+                        (
+                          game,
+                          (
+                            playerTeams.get(pairing.user1),
+                            playerTeams.get(
+                              pairing.user2,
+                            ),
+                          ) mapN shogi.Color.Map.apply[String],
+                        )
+                      }
+                    }
+                  }
+                }
+                .mapConcat(identity)
+            }
+        } map {
+        _.mapAsync(4) { case (game, teams) =>
+          enrich(config.flags)(game) dmap { (_, teams) }
+        }
           .mapAsync(4) { case ((game, analysis), teams) =>
             config.format match {
               case Format.NOTATION =>

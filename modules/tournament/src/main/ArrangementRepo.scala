@@ -126,6 +126,14 @@ final class ArrangementRepo(val coll: Coll)(implicit
 
   def removeByTour(tourId: Tournament.ID) = coll.delete.one(selectTour(tourId)).void
 
+  // current games only, annulled ones (prevGameIds) are not part of the tournament
+  def gameIdsByTour(tourId: Tournament.ID): Fu[List[Game.ID]] =
+    coll.distinctEasy[Game.ID, List](
+      Arrangement.BSONFields.gameId,
+      selectTour(tourId) ++ selectWithGame,
+      ReadPreference.secondaryPreferred,
+    )
+
   def recentGameIdsByTourAndUserId(
       tourId: Tournament.ID,
       userId: User.ID,

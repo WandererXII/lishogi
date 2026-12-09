@@ -1589,7 +1589,7 @@ paths:
   /api/tournament/{id}/games:
     get:
       operationId: gamesByTournament
-      summary: Export games of an Arena tournament
+      summary: Export games of a tournament
       description: |
         Download games of a tournament in KIF or [ndjson](#section/Introduction/Streaming-with-ND-JSON) format.
 
