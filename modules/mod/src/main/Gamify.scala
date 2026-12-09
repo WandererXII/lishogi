@@ -113,8 +113,9 @@ final class Gamify(
           import framework._
           Match(
             $doc(
-              "date" -> dateRange(after, before),
-              "mod"  -> notLishogi,
+              "date"   -> dateRange(after, before),
+              "mod"    -> notLishogi,
+              "action" -> $ne(Modlog.viewPrivateComms),
             ),
           ) -> List(
             GroupField("mod")("nb" -> SumAll),

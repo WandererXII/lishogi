@@ -47,7 +47,7 @@ object communication {
                 a(
                   cls   := "priv button",
                   href  := routes.Mod.communicationPrivate(u.username),
-                  title := "View private messages. This will be logged in #commlog",
+                  title := "View private messages. This will be logged in the mod log",
                 )("PMs")
             },
           ),

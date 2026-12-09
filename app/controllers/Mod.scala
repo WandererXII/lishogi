@@ -227,11 +227,13 @@ final class Mod(
   private def communications(username: String, priv: Boolean) =
     Secure { perms =>
       if (priv) perms.ViewPrivateComms else perms.Shadowban
-    } { implicit ctx => _ =>
+    } { implicit ctx => me =>
       OptionFuOk(env.user.repo named username) { user =>
+        val logView = priv ?? modLogApi.viewPrivateComms(me.id, user.id)
         env.game.gameRepo
           .recentPovsByUserFromSecondary(user, 80)
           .mon(_.mod.comm.segment("recentPovs"))
+          .flatMap(povs => logView inject povs)
           .flatMap { povs =>
             priv.?? {
               env.chat.api

@@ -1,5 +1,6 @@
 package lila.mod
 
+import org.joda.time.DateTime
 import reactivemongo.api.bson.BSONDocumentHandler
 
 import lila.db.dsl._
@@ -70,6 +71,21 @@ final class ModlogApi(repo: ModlogRepo)(implicit
   def setKidMode(mod: User.ID, kid: User.ID) =
     add {
       Modlog(mod, kid.some, Modlog.setKidMode)
+    }
+
+  // at most once per hour for the same mod and user, so that page reloads don't flood the log
+  def viewPrivateComms(mod: User.ID, user: User.ID): Funit =
+    coll.exists(
+      $doc(
+        "mod"    -> mod,
+        "user"   -> user,
+        "action" -> Modlog.viewPrivateComms,
+        "date" $gt DateTime.now.minusHours(1),
+      ),
+    ) flatMap { recently =>
+      !recently ?? add {
+        Modlog(mod, user.some, Modlog.viewPrivateComms)
+      }
     }
 
   def disableTwoFactor(mod: User.ID, user: User.ID) =
