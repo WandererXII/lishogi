@@ -313,6 +313,7 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
           !tour.candidatesOnly option "candidatesOnly",
           !tour.proMode option "proMode",
           tour.icon.isEmpty option "icon",
+          tour.description.isEmpty option "description",
         ).flatten,
       ),
     )
