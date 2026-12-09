@@ -854,11 +854,29 @@ final class TournamentApi(
   private[tournament] def kickFromTeam(teamId: TeamID, userId: User.ID): Funit =
     tournamentRepo.withdrawableIds(userId, teamId = teamId.some) flatMap {
       _.map { tourId =>
-        Sequencing(tourId)(tournamentRepo.byId) { tour =>
-          val fu =
-            if (tour.isCreated) playerRepo.remove(tour.id, userId)
-            else playerRepo.withdraw(tour.id, userId)
-          fu >> updateNbPlayers(tourId) >>- socket.foreach(_.reload(tour.id))
+        Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
+          playerRepo.find(tour.id, userId) flatMap { player =>
+            // in a team battle, only the members playing for the kicking team
+            val concerned = !tour.isTeamBattle ||
+              tour.conditions.teamMember.exists(_.teamId == teamId) ||
+              player.exists(_.team has teamId)
+            concerned ?? {
+              val fu =
+                if (tour.isCreated) playerRepo.remove(tour.id, userId)
+                else playerRepo.withdraw(tour.id, userId)
+              fu >> updateNbPlayers(tourId) >>- {
+                if (tour.hasArrangements) {
+                  cached.arrangement.invalidatePlayers(tour.id)
+                  if (tour.isStarted)
+                    Bus.publish(
+                      lila.hub.actorApi.round.TourPlayerRemoved(tour.id, userId),
+                      "tourPlayerRemoved",
+                    )
+                }
+                socket.foreach(_.reload(tour.id))
+              }
+            }
+          }
         }
       }.sequenceFu.void
     }

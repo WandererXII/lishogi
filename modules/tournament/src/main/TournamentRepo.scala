@@ -162,7 +162,9 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
         implicit framework =>
           import framework._
           Match(
-            enterableSelect ++ nonEmptySelect ++ teamId.??(forTeamSelect) ++ onlyArena.??(arena),
+            enterableSelect ++ nonEmptySelect ++ teamId.?? { id =>
+              $or(forTeamSelect(id), $doc("teamBattle.teams" -> id))
+            } ++ onlyArena.??(arena),
           ) -> List(
             PipelineOperator(
               $doc(
