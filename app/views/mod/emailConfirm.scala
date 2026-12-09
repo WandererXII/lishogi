@@ -8,9 +8,12 @@ import lila.app.ui.ScalatagsTemplate._
 
 object emailConfirm {
 
-  def apply(query: String, user: Option[lila.user.User], email: Option[lila.common.EmailAddress])(
-      implicit ctx: Context,
-  ) =
+  def apply(
+      query: String,
+      user: Option[lila.user.User],
+      email: Option[lila.common.EmailAddress],
+      mustConfirm: Boolean,
+  )(implicit ctx: Context) =
     views.html.base.layout(
       title = "Email confirmation",
       moreCss = cssTag("user.mod.misc"),
@@ -65,19 +68,17 @@ this.setSelectionRange(this.value.length, this.value.length);
                   td(momentFromNow(u.createdAt)),
                   td(u.seenAt.map(momentFromNow(_))),
                   td(style := "font-size:2em")(
-                    if (!u.everLoggedIn) iconTag(Icons.correct)(cls := "is-green")
-                    else iconTag(Icons.cancel)(cls                  := "is-red"),
+                    if (!mustConfirm) iconTag(Icons.correct)(cls := "is-green")
+                    else iconTag(Icons.cancel)(cls               := "is-red"),
                   ),
                 ),
               ),
             )
           },
-          user.filterNot(_.everLoggedIn).map { _ =>
-            postForm(action := routes.Mod.emailConfirmApply)(
-              form3.hidden("q", query),
-              submitButton(cls := "button")("Set email and confirm"),
-            )
-          },
+          (user.isDefined && mustConfirm) option postForm(action := routes.Mod.emailConfirmApply)(
+            form3.hidden("q", query),
+            submitButton(cls := "button")("Set email and confirm"),
+          ),
         ),
       )
     }

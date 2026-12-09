@@ -446,7 +446,7 @@ final class Mod(
       ctx: BodyContext[_],
   ): Fu[Result] =
     q match {
-      case None => Ok(html.mod.emailConfirm("", none, none)).fuccess
+      case None => Ok(html.mod.emailConfirm("", none, none, mustConfirm = false)).fuccess
       case Some(rawQuery) =>
         val query = rawQuery.trim.split(' ').toList
         val email = query.headOption
@@ -455,20 +455,31 @@ final class Mod(
         def tryWith(setEmail: EmailAddress, q: String): Fu[Option[Result]] =
           env.mod.search(UserSearch.exact(q)) flatMap {
             case List(UserModel.WithEmails(user, _)) =>
-              (apply && !user.everLoggedIn).?? {
-                lila.mon.user.register.modConfirmEmail.increment()
-                modApi.setEmail(me.id, user.id, setEmail)
-              } >>
-                env.user.repo.email(user.id) map { userEmail =>
-                  Ok(html.mod.emailConfirm(rawQuery, user.some, userEmail)).some
+              for {
+                mustConfirm <- env.user.repo.mustConfirmEmail(user.id)
+                confirm = apply && mustConfirm
+                _ <- confirm ?? {
+                  lila.mon.user.register.modConfirmEmail.increment()
+                  modApi.setEmail(me.id, user.id, setEmail)
                 }
+                userEmail <- env.user.repo.email(user.id)
+              } yield Ok(
+                html.mod.emailConfirm(
+                  rawQuery,
+                  user.some,
+                  userEmail,
+                  mustConfirm = mustConfirm && !confirm,
+                ),
+              ).some
             case _ => fuccess(none)
           }
         email.?? { em =>
           tryWith(em.acceptable, em.acceptable.value) orElse {
             username ?? { tryWith(em.acceptable, _) }
           }
-        } getOrElse BadRequest(html.mod.emailConfirm(rawQuery, none, none)).fuccess
+        } getOrElse BadRequest(
+          html.mod.emailConfirm(rawQuery, none, none, mustConfirm = false),
+        ).fuccess
     }
 
   private def withSuspect[A](username: String)(f: Suspect => Fu[A])(implicit zero: Zero[A]): Fu[A] =

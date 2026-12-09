@@ -84,8 +84,6 @@ case class User(
 
   def timeNoSee: Duration = (nowMillis - (seenAt | createdAt).getMillis).millis
 
-  def everLoggedIn = seenAt.??(createdAt !=)
-
   def lame = marks.boost || marks.engine
 
   def lameOrTroll      = lame || marks.troll
