@@ -1,6 +1,6 @@
 window.lishogi.ready.then(() => {
   $('#inquiry .notes').on('mouseenter', function () {
-    ($(this).find('textarea')[0] as HTMLTextAreaElement).focus();
+    ($(this).find('textarea')[0] as HTMLTextAreaElement | undefined)?.focus();
   });
   $('#inquiry .costello').on('click', () => {
     $('#inquiry').toggleClass('hidden');

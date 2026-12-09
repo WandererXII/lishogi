@@ -109,8 +109,11 @@ object inquiry {
             countTag(in.notes.size),
             "Notes",
           ),
-          div(
-            postForm(cls := "note", action := s"${routes.User.writeNote(in.user.username)}?note")(
+          (isGranted(_.ModNote) || in.notes.nonEmpty) option div(
+            isGranted(_.ModNote) option postForm(
+              cls    := "note",
+              action := s"${routes.User.writeNote(in.user.username)}?note",
+            )(
               textarea(name := "text", placeholder := "Write a mod note"),
               input(tpe     := "hidden", name      := "mod", value := "true"),
               div(cls := "submission")(
