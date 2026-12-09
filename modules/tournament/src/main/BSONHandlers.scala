@@ -293,7 +293,7 @@ object BSONHandlers {
         Arrangement.BSONFields.prevGameIds   -> o.prevGameIds,
         Arrangement.BSONFields.startedAt     -> o.startedAt,
         Arrangement.BSONFields.status        -> o.status.map(_.id),
-        Arrangement.BSONFields.winner        -> o.winner.map(o.user1.contains),
+        Arrangement.BSONFields.winner        -> o.winner.map(o.user1.map(_.id).contains),
         Arrangement.BSONFields.plies         -> o.plies,
         Arrangement.BSONFields.scheduledAt   -> o.scheduledAt,
         Arrangement.BSONFields.lockedScheduledAt -> w.boolO(o.lockedScheduledAt),
