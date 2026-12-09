@@ -17,6 +17,8 @@ import lila.user.User
 final private class TournamentSocket(
     api: TournamentApi,
     tournamentRepo: TournamentRepo,
+    playerRepo: PlayerRepo,
+    userRepo: lila.user.UserRepo,
     remoteSocketApi: lila.socket.RemoteSocket,
     chat: lila.chat.ChatApi,
 )(implicit
@@ -112,7 +114,28 @@ final private class TournamentSocket(
       chatBusChan = _.Tournament,
     )
 
+  // same rules as the page's chat (controllers.Tournament.canHaveChat); kids are refused by ChatApi.write.
+  // Kicked players keep their player document, so they count as members, as on the page.
+  private def canChat(tourId: Tournament.ID, userId: User.ID): Fu[Boolean] =
+    tournamentRepo byId tourId flatMap {
+      case Some(tour) if tour.hasChat =>
+        if (!tour.isPrivate || tour.createdBy == userId) fuTrue
+        else
+          playerRepo.exists(tour.id, userId) flatMap {
+            case true => fuTrue
+            case false =>
+              userRepo byId userId map {
+                _ exists lila.security.Granter(_.ChatTimeout)
+              }
+          }
+      case _ => fuFalse
+    }
+
   private lazy val tourHandler: Handler = {
+    case say @ RP.In.ChatSay(roomId, userId, _) =>
+      canChat(roomId.value, userId) foreach { ok =>
+        if (ok) handler(say)
+      }
     case Protocol.In.WaitingUsers(roomId, users) =>
       allWaitingUsers
         .computeIfPresent(
