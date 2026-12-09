@@ -27,13 +27,15 @@ object side {
             span(
               strong(transKeyTxt(c.key)),
               span(cls := "champion")(
-                champions.get(c).fold[Frag](raw(" - ")) { p =>
-                  frag(
-                    p.user.title.fold[Frag](p.user.name)(t => frag(t, nbsp, p.user.name)),
-                    " ",
-                    p.rating,
-                  )
-                },
+                champions
+                  .get(c)
+                  .fold[Frag](if (champions.anonymous(c)) anonSpan else raw(" - ")) { p =>
+                    frag(
+                      p.user.title.fold[Frag](p.user.name)(t => frag(t, nbsp, p.user.name)),
+                      " ",
+                      p.rating,
+                    )
+                  },
               ),
             ),
           ),

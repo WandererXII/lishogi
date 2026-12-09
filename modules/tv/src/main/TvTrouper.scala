@@ -28,7 +28,8 @@ final private[tv] class TvTrouper(
     c -> new ChannelTrouper(c, onSelect = this.!, gameProxyRepo.game, rematches.getAcceptedId)
   }.toMap
 
-  private var channelChampions = Map[Tv.Channel, Tv.Champion]()
+  private var channelChampions  = Map[Tv.Channel, Tv.Champion]()
+  private var anonymousChannels = Set.empty[Tv.Channel]
 
   private var currentGameIds = Map[Tv.Channel, Game.ID]()
 
@@ -53,7 +54,7 @@ final private[tv] class TvTrouper(
     case GetGameIds(channel, max, promise) =>
       forward(channel, ChannelTrouper.GetGameIds(max, promise))
 
-    case GetChampions(promise) => promise success Tv.Champions(channelChampions)
+    case GetChampions(promise) => promise success Tv.Champions(channelChampions, anonymousChannels)
 
     case lila.game.actorApi.StartGame(g)  => addCandidate(g)
     case lila.game.actorApi.ResumeGame(g) => addCandidate(g)
@@ -64,16 +65,24 @@ final private[tv] class TvTrouper(
 
     case Selected(channel, game) =>
       import lila.socket.Socket.makeMessage
-      import cats.implicits._
-      val player = game.players.sortBy { p =>
+      // only players with an account can be champions
+      val champion = (for {
+        p <- game.players
+        u <- p.userId flatMap lightUserApi.sync
+        r <- p.rating
+      } yield (p, u, r)).sortBy { case (p, _, r) =>
         if (!p.isHuman) {
-          if (channel.key == "computer") (Int.MaxValue / 2) + ~p.rating
+          if (channel.key == "computer") (Int.MaxValue / 2) + r
           else Int.MinValue
-        } else ~p.rating
-      }.lastOption | game.firstPlayer
-      val user = player.userId flatMap lightUserApi.sync
-      (user, player.rating) mapN { (u, r) =>
-        channelChampions += (channel -> Tv.Champion(u, r, game.id))
+        } else r
+      }.lastOption
+      champion match {
+        case Some((_, u, r)) =>
+          channelChampions += (channel -> Tv.Champion(u, r, game.id))
+          anonymousChannels -= channel
+        case None =>
+          channelChampions -= channel
+          anonymousChannels += channel
       }
       recentTvGames.put(game)
       currentGameIds += (channel -> game.id)
@@ -81,11 +90,11 @@ final private[tv] class TvTrouper(
         "channel" -> channel.key,
         "id"      -> game.id,
         "color"   -> game.firstColor.name,
-        "player" -> user.map { u =>
+        "player" -> champion.map { case (_, u, r) =>
           Json.obj(
             "name"   -> u.name,
             "title"  -> u.title,
-            "rating" -> player.rating,
+            "rating" -> r,
           )
         },
       )
