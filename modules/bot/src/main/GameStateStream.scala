@@ -17,6 +17,8 @@ import lila.game.Pov
 import lila.game.actorApi.AbortedBy
 import lila.game.actorApi.FinishGame
 import lila.game.actorApi.MoveGameEvent
+import lila.game.actorApi.PauseGame
+import lila.game.actorApi.ResumeGame
 import lila.hub.actorApi.map.Tell
 import lila.round.actorApi.BotConnected
 import lila.round.actorApi.round.QuietFlag
@@ -73,6 +75,8 @@ final class GameStateStream(
         s"boardTakeback:$id",
         "finishGame",
         "abortGame",
+        "pauseGame",
+        "resumeGame",
         uniqChan(game pov as),
         Chat chanOf Chat.Id(id),
       )
@@ -116,6 +120,9 @@ final class GameStateStream(
         case AbortedBy(pov) if pov.gameId == id                 => onGameOver(pov.game.some).unit
         case lila.game.actorApi.BoardDrawOffer(g) if g.id == id => pushState(g).unit
         case lila.game.actorApi.BoardTakeback(g) if g.id == id  => pushState(g).unit
+        // a paused game keeps the position before the sealed move, so it isn't shown
+        case PauseGame(g) if g.id == id  => pushState(g).unit
+        case ResumeGame(g) if g.id == id => pushState(g).unit
         case SetOnline =>
           onlineApiUsers.setOnline(user.id)
           context.system.scheduler
