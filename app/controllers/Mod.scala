@@ -220,7 +220,7 @@ final class Mod(
     }
 
   def table =
-    Secure(_.ModLog) { implicit ctx => _ =>
+    Secure(_.Admin) { implicit ctx => _ =>
       modApi.allMods map { html.mod.table(_) }
     }
 
