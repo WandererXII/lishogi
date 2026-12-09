@@ -813,8 +813,10 @@ final class TournamentApi(
 
   def pausePlaybanned(userId: User.ID) =
     tournamentRepo.withdrawableIds(userId, onlyArena = true) flatMap {
-      _.map {
-        playerRepo.withdraw(_, userId)
+      _.map { tourId =>
+        Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
+          playerRepo.withdraw(tour.id, userId) >>- socket.foreach(_.reload(tour.id))
+        }
       }.sequenceFu.void
     }
 
