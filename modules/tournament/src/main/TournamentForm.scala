@@ -93,6 +93,11 @@ final class TournamentForm {
           ),
         ) { tour =>
           m
+            // the start date can't move once the tournament has started (the input is disabled)
+            .transform[TournamentSetup](
+              s => if (tour.isCreated) s else s.copy(startDate = tour.startsAt.some),
+              identity,
+            )
             .verifying(
               "Finish date needs to be in the future",
               tour.isFinished || _.finishDate.fold(true)(_.isAfter(DateTime.now)),
