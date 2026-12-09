@@ -24,7 +24,14 @@ case class SocketStatus(
   def colorsOnGame: Set[Color] = Color.all.filter(onGame).toSet
 }
 case class RoomCrowd(sente: Boolean, gote: Boolean)
-case class BotConnected(color: Color, connected: Boolean)
+// a bot/board game stream opened or closed; each stream has its own id
+case class BotConnected(color: Color, connected: Boolean, streamId: String)
+// sent by an open stream every few seconds, so a re-created round duct knows about it
+case class BotStillConnected(color: Color, streamId: String)
+// published on `RoundWsBoot.chan` when lila-ws restarts and has forgotten the open streams
+case object RoundWsBoot {
+  val chan = "roundWsBoot"
+}
 
 package round {
 

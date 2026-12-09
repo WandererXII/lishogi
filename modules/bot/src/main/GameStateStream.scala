@@ -21,6 +21,8 @@ import lila.game.actorApi.PauseGame
 import lila.game.actorApi.ResumeGame
 import lila.hub.actorApi.map.Tell
 import lila.round.actorApi.BotConnected
+import lila.round.actorApi.BotStillConnected
+import lila.round.actorApi.RoundWsBoot
 import lila.round.actorApi.round.QuietFlag
 
 final class GameStateStream(
@@ -69,6 +71,9 @@ final class GameStateStream(
 
       var gameOver = false
 
+      // tells this stream apart from other streams of the same pov
+      val streamId = lila.common.ThreadLocalRandom nextString 8
+
       private val classifiers = List(
         MoveGameEvent makeChan id,
         s"boardDrawOffer:${id}",
@@ -79,6 +84,7 @@ final class GameStateStream(
         "resumeGame",
         uniqChan(game pov as),
         Chat chanOf Chat.Id(id),
+        RoundWsBoot.chan,
       )
 
       override def preStart(): Unit = {
@@ -90,7 +96,7 @@ final class GameStateStream(
         if (game.finishedOrAborted) onGameOver(none)
         else self ! SetOnline
         lila.mon.bot.gameStream("start").increment()
-        Bus.publish(Tell(game.id, BotConnected(as, connected = true)), "roundSocket")
+        Bus.publish(Tell(game.id, BotConnected(as, connected = true, streamId)), "roundSocket")
       }
 
       override def postStop(): Unit = {
@@ -99,7 +105,7 @@ final class GameStateStream(
         // hang around if game is over
         // so the opponent has a chance to rematch
         context.system.scheduler.scheduleOnce(if (gameOver) 10 second else 1 second) {
-          Bus.publish(Tell(game.id, BotConnected(as, connected = false)), "roundSocket")
+          Bus.publish(Tell(game.id, BotConnected(as, connected = false, streamId)), "roundSocket")
         }
         queue.complete()
         lila.mon.bot.gameStream("stop").increment().unit
@@ -123,8 +129,13 @@ final class GameStateStream(
         // a paused game keeps the position before the sealed move, so it isn't shown
         case PauseGame(g) if g.id == id  => pushState(g).unit
         case ResumeGame(g) if g.id == id => pushState(g).unit
+        // lila-ws restarted without the stream counts: count this stream again
+        case RoundWsBoot =>
+          Bus.publish(Tell(id, BotConnected(as, connected = true, streamId)), "roundSocket")
         case SetOnline =>
           onlineApiUsers.setOnline(user.id)
+          // sent from the actor, so it can't come after the stream's BotConnected false
+          Bus.publish(Tell(id, BotStillConnected(as, streamId)), "roundSocket")
           context.system.scheduler
             .scheduleOnce(6 second) {
               // gotta send a message to check if the client has disconnected

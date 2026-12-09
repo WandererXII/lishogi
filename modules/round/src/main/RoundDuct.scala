@@ -66,8 +66,9 @@ final private[round] class RoundDuct(
     private var offlineSince: Option[Long] = nowMillis.some
     // when the player last said they were leaving the page (bye2)
     private var byeAt: Option[Long] = none
-    // connected as a bot
-    private var botConnected: Boolean = false
+    // ids of the open bot/board game streams for this color
+    private var botStreams   = Set.empty[String]
+    private def botConnected = botStreams.nonEmpty
 
     var userId     = none[User.ID]
     var goneWeight = 1f
@@ -121,8 +122,8 @@ final private[round] class RoundDuct(
         }
       }
 
-    def setBotConnected(v: Boolean) =
-      botConnected = v
+    def setBotConnected(streamId: String, v: Boolean) =
+      botStreams = if (v) botStreams + streamId else botStreams - streamId
 
   }
 
@@ -484,9 +485,14 @@ final private[round] class RoundDuct(
         game.playableEvenPaused ?? finisher.other(game, _.Aborted, winner = none)
       }
 
-    case BotConnected(color, v) =>
+    case BotConnected(color, v, streamId) =>
       fuccess {
-        getPlayer(color) setBotConnected v
+        getPlayer(color).setBotConnected(streamId, v)
+      }
+
+    case BotStillConnected(color, streamId) =>
+      fuccess {
+        getPlayer(color).setBotConnected(streamId, v = true)
       }
 
     case NoStart =>

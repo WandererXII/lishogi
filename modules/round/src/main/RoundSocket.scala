@@ -186,6 +186,8 @@ final class RoundSocket(
         terminationDelay schedule Game.Id(id)
       }
       rounds.tellAll(RoundDuct.WsBoot)
+      // open bot/board streams send r/bot/online again
+      Bus.publish(RoundWsBoot, RoundWsBoot.chan)
   }
 
   private def finishRound(gameId: Game.Id): Unit =
@@ -207,7 +209,7 @@ final class RoundSocket(
     "resumeGame",
   ) {
     case TvSelect(gameId, json) => send(Protocol.Out.tvSelect(gameId, json))
-    case Tell(gameId, e @ BotConnected(color, v)) =>
+    case Tell(gameId, e @ BotConnected(color, v, _)) =>
       rounds.tell(gameId, e)
       send(Protocol.Out.botConnected(gameId, color, v))
     case Tell(gameId, msg)          => rounds.tell(gameId, msg)
