@@ -245,7 +245,6 @@ object Schedule {
         },
         minRating = none,
         maxRating = none,
-        titled = none,
         teamMember = none,
       )
     }

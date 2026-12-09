@@ -5,7 +5,6 @@ import play.api.i18n.Lang
 import lila.hub.LightTeam._
 import lila.i18n.{ I18nKeys => trans }
 import lila.rating.PerfType
-import lila.user.Title
 import lila.user.User
 
 sealed trait Condition {
@@ -29,13 +28,6 @@ object Condition {
   case class Refused(reason: Lang => String) extends Verdict(false)
 
   case class WithVerdict(condition: Condition, verdict: Verdict)
-
-  case object Titled extends Condition with FlatCond {
-    def name(pt: PerfType)(implicit lang: Lang) = "Only titled players"
-    def apply(user: User, pt: PerfType) =
-      if (user.title.exists(_ != Title.LM) && user.noBot) Accepted
-      else Refused(name(pt)(_))
-  }
 
   case class NbRatedGame(nb: Int) extends Condition with FlatCond {
 
@@ -110,12 +102,11 @@ object Condition {
       nbRatedGame: Option[NbRatedGame],
       maxRating: Option[MaxRating],
       minRating: Option[MinRating],
-      titled: Option[Titled.type],
       teamMember: Option[TeamMember],
   ) {
 
     lazy val list: List[Condition] =
-      List(nbRatedGame, maxRating, minRating, titled, teamMember).flatten
+      List(nbRatedGame, maxRating, minRating, teamMember).flatten
 
     def relevant = list.nonEmpty
 
@@ -140,7 +131,7 @@ object Condition {
     def sameRatings(other: All)   = sameMaxRating(other) && sameMinRating(other)
 
     def similar(other: All) =
-      sameRatings(other) && titled == other.titled && teamMember == other.teamMember
+      sameRatings(other) && teamMember == other.teamMember
 
   }
 
@@ -149,7 +140,6 @@ object Condition {
       nbRatedGame = none,
       maxRating = none,
       minRating = none,
-      titled = none,
       teamMember = none,
     )
 
@@ -177,17 +167,12 @@ object Condition {
   object BSONHandlers {
     import reactivemongo.api.bson._
 
-    import lila.db.dsl._
     implicit private val NbRatedGameHandler: BSONDocumentHandler[NbRatedGame] =
       Macros.handler[NbRatedGame]
     implicit private val MaxRatingHandler: BSONDocumentHandler[MaxRating] =
       Macros.handler[MaxRating]
     implicit private val MinRatingHandler: BSONDocumentHandler[MinRating] =
       Macros.handler[MinRating]
-    implicit private val TitledHandler: BSONHandler[Titled.type] = quickHandler[Titled.type](
-      { case _: BSONValue => Titled },
-      _ => BSONBoolean(true),
-    )
     implicit private val TeamMemberHandler: BSONDocumentHandler[TeamMember] =
       Macros.handler[TeamMember]
     implicit val AllBSONHandler: BSONDocumentHandler[All] = Macros.handler[All]
@@ -253,7 +238,6 @@ object Condition {
         ),
       "maxRating"  -> optional(maxRating),
       "minRating"  -> optional(minRating),
-      "titled"     -> optional(boolean),
       "teamMember" -> optional(teamMember),
     )(AllSetup.apply)(AllSetup.unapply)
       .verifying("Invalid ratings", _.validRatings)
@@ -262,7 +246,6 @@ object Condition {
         nbRatedGame: Option[NbRatedGame],
         maxRating: Option[MaxRating],
         minRating: Option[MinRating],
-        titled: Option[Boolean],
         teamMember: Option[TeamMemberSetup],
     ) {
 
@@ -277,7 +260,6 @@ object Condition {
           nbRatedGame,
           maxRating,
           minRating,
-          ~titled option Titled,
           teamMember.flatMap(_ convert teams),
         )
     }
@@ -286,7 +268,6 @@ object Condition {
         nbRatedGame = none,
         maxRating = none,
         minRating = none,
-        titled = none,
         teamMember = none,
       )
       def apply(all: All): AllSetup =
@@ -294,7 +275,6 @@ object Condition {
           nbRatedGame = all.nbRatedGame,
           maxRating = all.maxRating,
           minRating = all.minRating,
-          titled = all.titled has Titled option true,
           teamMember = all.teamMember.map(TeamMemberSetup.apply),
         )
     }
