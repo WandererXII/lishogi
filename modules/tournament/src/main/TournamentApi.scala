@@ -517,7 +517,7 @@ final class TournamentApi(
               ).some
             }
           }
-        } { arrangementRepo.byId }) flatMap {
+        } { arrangementRepo.byIdAndTour(_, tour.id) }) flatMap {
           _ ?? { arr =>
             (fuccess(settings.userIds.isEmpty) >>| playerRepo.existsActiveAll(
               tourId,
@@ -543,7 +543,7 @@ final class TournamentApi(
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       (tour.isOrganized && tour.createdBy == userId) ?? {
-        arrangementRepo.byId(arrId) flatMap {
+        arrangementRepo.byIdAndTour(arrId, tour.id) flatMap {
           _ ?? { arr =>
             (!arr.hasGame) ?? {
               arrangementRepo.delete(arr.id) >>-
@@ -569,7 +569,7 @@ final class TournamentApi(
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       (tour.createdBy == userId) ?? {
-        arrangementRepo.byId(arrId) flatMap {
+        arrangementRepo.byIdAndTour(arrId, tour.id) flatMap {
           _ ?? { arr =>
             (arr.gameId.has(gameId)) ?? {
               (arrangementRepo.update(arr.annulGame) >> {

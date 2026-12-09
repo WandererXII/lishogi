@@ -39,6 +39,9 @@ final class ArrangementRepo(val coll: Coll)(implicit
 
   def byId(id: Arrangement.ID): Fu[Option[Arrangement]] = coll.byId[Arrangement](id)
 
+  def byIdAndTour(id: Arrangement.ID, tourId: Tournament.ID): Fu[Option[Arrangement]] =
+    coll.one[Arrangement]($id(id) ++ selectTour(tourId))
+
   def byGame(tourId: Tournament.ID, gameId: Game.ID): Fu[Option[Arrangement]] =
     coll.one[Arrangement](selectTourGame(tourId, gameId))
 
