@@ -38,19 +38,21 @@ final private[round] class Drawer(
     (pov.game.drawable || pov.game.paused) ?? {
       pov match {
         case Pov(g, color) if pov.player.isOfferingDraw =>
-          proxy.save {
-            messenger.systemTrans(g, trans.drawOfferCanceled)
-            Progress(g) map { g =>
-              g.updatePlayer(color, _.removeDrawOffer)
-            }
-          } inject List(Event.DrawOffer(by = none))
+          messenger.systemTrans(g, trans.drawOfferCanceled)
+          val progress = Progress(g) map { g =>
+            g.updatePlayer(color, _.removeDrawOffer)
+          }
+          proxy.save(progress) >>-
+            publishBoardDrawState(progress.game) inject
+            List(Event.DrawOffer(by = none))
         case Pov(g, color) if pov.opponent.isOfferingDraw =>
-          proxy.save {
-            messenger.systemTrans(g, trans.xDeclinesDraw, (color, g.isHandicap).some)
-            Progress(g) map { g =>
-              g.updatePlayer(!color, _.removeDrawOffer)
-            }
-          } inject List(Event.DrawOffer(by = none))
+          messenger.systemTrans(g, trans.xDeclinesDraw, (color, g.isHandicap).some)
+          val progress = Progress(g) map { g =>
+            g.updatePlayer(!color, _.removeDrawOffer)
+          }
+          proxy.save(progress) >>-
+            publishBoardDrawState(progress.game) inject
+            List(Event.DrawOffer(by = none))
         case _ => fuccess(List(Event.ReloadOwner))
       }
     }
@@ -71,10 +73,14 @@ final private[round] class Drawer(
         lila.hub.actorApi.round.CorresDrawOfferEvent(game.id),
         "offerEventCorres",
       )
-    if (lila.game.Game.isBoardOrBotCompatible(game))
+    publishBoardDrawState(game)
+  }
+
+  // Bot/Board game streams push a gameState on it, also when an offer is withdrawn or declined
+  private def publishBoardDrawState(game: Game): Unit =
+    if (game.nonAi && lila.game.Game.isBoardOrBotCompatible(game))
       Bus.publish(
         lila.game.actorApi.BoardDrawOffer(game),
         lila.game.actorApi.BoardDrawOffer makeChan game.id,
       )
-  }
 }
