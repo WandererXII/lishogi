@@ -493,10 +493,10 @@ final class Tournament(
   def terminate(id: String) =
     Auth { implicit ctx => me =>
       WithEditableTournament(id, me) { tour =>
-        api kill tour inject {
-          env.mod.logApi.terminateTournament(me.id, tour.name)
-          Redirect(routes.Tournament.homeDefault(1))
-        }
+        (api kill tour) >>
+          (tour.createdBy != me.id) ?? {
+            env.mod.logApi.terminateTournament(me.id, tour.name)
+          } inject Redirect(routes.Tournament.homeDefault(1))
       }
     }
 
