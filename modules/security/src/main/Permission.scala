@@ -105,6 +105,7 @@ object Permission {
           ModerateForum,
           ReportBan,
           ModMessage,
+          ModNote,
           SeeReport,
           ModLog,
           ArticleMod,
