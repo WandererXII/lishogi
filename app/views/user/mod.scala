@@ -493,6 +493,7 @@ object mod {
       notes: List[lila.user.Note],
       bans: Map[String, Int],
       max: Int,
+      showIpPrint: Boolean,
   )(implicit ctx: Context): Frag =
     mzSection("others")(
       table(cls := "slist")(
@@ -521,8 +522,11 @@ object mod {
             val userNotes =
               notes.filter(n => n.to == o.id && (ctx.me.exists(n.isFrom) || isGranted(_.Doxing)))
             tr(
-              dataTags := s"${other.ips.mkString(" ")} ${other.fps.mkString(" ")}",
-              cls      := (o == u) option "same",
+              // only used to filter by the rows of the identification section
+              showIpPrint option {
+                dataTags := s"${other.ips.mkString(" ")} ${other.fps.mkString(" ")}"
+              },
+              cls := (o == u) option "same",
             )(
               if (dox || o == u)
                 td(dataSort := o.id)(

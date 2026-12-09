@@ -369,6 +369,8 @@ final class User(
         val actions = env.user.repo.isErased(user) map { erased =>
           html.user.mod.actions(user, emails, erased)
         }
+        val showIpPrint =
+          isGranted(_.ViewIpPrint) || (user.lameOrAlt && !user.hasTitle)
         val spyFu = env.security.userSpy(user, nbOthers)
         val others = spyFu flatMap { spy =>
           val familyUserIds = user.id :: spy.otherUserIds.toList
@@ -380,12 +382,19 @@ final class User(
               .logTimeIfGt(s"$username playban.bans", 2 seconds) zip
             lila.security.UserSpy.withMeSortedWithEmails(env.user.repo, user, spy) map {
               case ((notes, bans), othersWithEmail) =>
-                html.user.mod.otherUsers(user, spy, othersWithEmail, notes, bans, nbOthers)
+                html.user.mod.otherUsers(
+                  user,
+                  spy,
+                  othersWithEmail,
+                  notes,
+                  bans,
+                  nbOthers,
+                  showIpPrint = showIpPrint,
+                )
             }
         }
         val identification = spyFu map { spy =>
-          (isGranted(_.Doxing) || (user.lameOrAlt && !user.hasTitle)) ??
-            html.user.mod.identification(spy)
+          showIpPrint ?? html.user.mod.identification(spy)
         }
         val assess = isGranted(_.ViewBlurs) ?? {
           env.mod.assessApi.getPlayerAggregateAssessmentWithGames(user.id) flatMap {
