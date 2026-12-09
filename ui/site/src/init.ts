@@ -238,7 +238,7 @@ export function init(): void {
       return false;
     });
     $('a.delete, input.delete').on('click', () => confirm(i18n('delete')));
-    $('input.confirm, button.confirm').on('click', function (this: HTMLElement) {
+    $('body').on('click', 'input.confirm, button.confirm', function (this: HTMLElement) {
       return confirm($(this).attr('title') || i18n('confirm'));
     });
 
