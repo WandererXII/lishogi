@@ -82,7 +82,7 @@ final class GameStateStream(
         // prepend the full game JSON at the start of the stream
         queue offer (jsonView gameFull game).some
         // close stream if game is over
-        if (game.finished) onGameOver(none)
+        if (game.finishedOrAborted) onGameOver(none)
         else self ! SetOnline
         lila.mon.bot.gameStream("start").increment()
         Bus.publish(Tell(game.id, BotConnected(as, connected = true)), "roundSocket")
