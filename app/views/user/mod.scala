@@ -26,8 +26,11 @@ object mod {
 
   def actions(u: User, emails: User.Emails, erased: User.Erased)(implicit ctx: Context): Frag =
     mzSection("actions")(
-      isGranted(_.UserEvaluate) option div(cls := "btn-rack")(
-        postForm(action := routes.Mod.spontaneousInquiry(u.username), title := "Start an inquiry")(
+      div(cls := "btn-rack")(
+        isGranted(_.SeeReport) option postForm(
+          action := routes.Mod.spontaneousInquiry(u.username),
+          title  := "Start an inquiry",
+        )(
           submitButton(cls := "btn-rack__btn inquiry")(i),
         ),
         isGranted(_.MarkEngine) option postForm(

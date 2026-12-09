@@ -22,7 +22,6 @@ object Permission {
 
   case object ChatTimeout      extends Permission("CHAT_TIMEOUT", "Chat timeout")
   case object UserSpy          extends Permission("USER_SPY", "User profile mod view")
-  case object UserEvaluate     extends Permission("USER_EVALUATE", "Request evaluation")
   case object ViewPrivateComms extends Permission("VIEW_PRIVATE_COMS", "View private comms")
   case object Shadowban   extends Permission("SHADOWBAN", List(UserSpy, ChatTimeout), "Shadowban")
   case object SetKidMode  extends Permission("SET_KID_MODE", List(UserSpy), "Set Kid Mode")
@@ -83,7 +82,6 @@ object Permission {
           MarkBooster,
           CloseAccount,
           UserSpy,
-          UserEvaluate,
           SeeReport,
           ModLog,
           SeeInsights,
@@ -177,7 +175,6 @@ object Permission {
       SeeInsights,
       ViewBlurs,
       MarkEngine,
-      UserEvaluate,
       MarkBooster,
       RemoveRanking,
     ),
