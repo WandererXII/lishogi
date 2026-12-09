@@ -71,10 +71,10 @@
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s saíu da partida</string>
 	<string name="xDidntMove" comment="%s - sente(black)/gote(white)">%s non moveu</string>
 	<string name="xPlayedIllegalMove" comment="%s - sente(black)/gote(white)">%s realizou unha xogada ilegal</string>
-	<string name="playbanWarningAbort" comment="Chat warning to a player. %s - username">Warning, %s. Aborting too many games will result in a temporary ban.</string>
-	<string name="playbanWarningNoStart" comment="Chat warning to a player. %s - username">Warning, %s. Failing to start games will result in a temporary ban.</string>
-	<string name="playbanWarningRageQuit" comment="Chat warning to a player. %s - username">Warning, %s. Leaving games without resigning will result in a temporary ban.</string>
-	<string name="playbanWarningSitting" comment="Chat warning to a player. %s - username">Warning, %s. Letting time run out instead of resigning will result in a temporary ban.</string>
+	<string name="playbanWarningAbort" comment="Chat warning to a player. %s - username">Atención, %s. Abortar demasiadas partidas provocará unha suspensión temporal.</string>
+	<string name="playbanWarningNoStart" comment="Chat warning to a player. %s - username">Atención, %s. Non empezar as partidas provocará unha suspensión temporal.</string>
+	<string name="playbanWarningRageQuit" comment="Chat warning to a player. %s - username">Atención, %s. Abandonar as partidas sen renderse provocará unha suspensión temporal.</string>
+	<string name="playbanWarningSitting" comment="Chat warning to a player. %s - username">Atención, %s. Deixar que acabe o tempo en troques de renderse provocará unha suspensión temporal.</string>
 	<string name="playbanWarningSandbag" comment="Chat warning to a player. %s - username">Warning, %s. Losing games on purpose will result in a ban.</string>
 	<string name="shareThisUrlToLetSpectatorsSeeTheGame">Comparte esta ligazón para que os espectadores poidan ver a partida</string>
 	<string name="theComputerAnalysisHasFailed">A análise por computador fallou</string>
