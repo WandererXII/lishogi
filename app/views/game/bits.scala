@@ -19,6 +19,10 @@ object bits {
       miniPlayer(pov.player),
     )
 
+  // goes inside the home page's `a.lobby__tv`, so it can't be a link itself
+  def featured(pov: Pov): Frag =
+    miniWrap(pov, gameSfenNoCtx(pov, tv = true, withLink = false))(lila.i18n.defaultLang)
+
   def mini(pov: Pov)(implicit ctx: Context): Frag =
     a(href := gameLink(pov))(
       miniWrap(pov, gameSfen(pov, withLink = false)),

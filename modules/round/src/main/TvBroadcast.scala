@@ -49,7 +49,7 @@ final private class TvBroadcast extends Actor {
       featuredMsg foreach queue.offer
     case Remove(queue) => queues = queues - queue
 
-    case ChangeFeatured(id, msg) =>
+    case ChangeFeatured(id, msg, _) =>
       unsubscribeFromFeaturedId()
       Bus.subscribe(self, MoveGameEvent makeChan id)
       featuredId = id.some

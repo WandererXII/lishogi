@@ -101,19 +101,20 @@ final private[tv] class TvTrouper(
       Bus.publish(lila.hub.actorApi.tv.TvSelect(game.id, data), "tvSelect")
       if (channel == Tv.Channel.Standard) {
         implicit def timeout = lila.tv.makeTimeout(100 millis)
-        actorAsk(renderer.actor, actorApi.RenderFeaturedTv(game)) foreach { case html: String =>
-          val event = lila.hub.actorApi.game.ChangeFeatured(
-            game.id,
-            makeMessage(
-              "featured",
-              Json.obj(
-                "html"  -> html,
-                "color" -> game.firstColor.name,
-                "id"    -> game.id,
-              ),
-            ),
-          )
-          Bus.publish(event, "changeFeaturedGame")
+        actorAsk(renderer.actor, actorApi.RenderFeaturedTv(game)) foreach {
+          case actorApi.FeaturedTvHtml(embedHtml, lobbyHtml) =>
+            def msg(html: String) =
+              makeMessage(
+                "featured",
+                Json.obj(
+                  "html"  -> html,
+                  "color" -> game.firstColor.name,
+                  "id"    -> game.id,
+                ),
+              )
+            val event =
+              lila.hub.actorApi.game.ChangeFeatured(game.id, msg(embedHtml), msg(lobbyHtml))
+            Bus.publish(event, "changeFeaturedGame")
         }
       }
   }

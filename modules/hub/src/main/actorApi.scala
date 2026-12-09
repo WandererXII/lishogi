@@ -187,7 +187,7 @@ package timeline {
 }
 
 package game {
-  case class ChangeFeatured(id: String, msg: JsObject)
+  case class ChangeFeatured(id: String, msg: JsObject, lobbyMsg: JsObject)
   case object Count
 }
 

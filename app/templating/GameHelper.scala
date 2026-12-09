@@ -251,12 +251,20 @@ trait GameHelper {
     )(shogigroundEmpty(variant, pov.color))
   }
 
-  def gameSfenNoCtx(pov: Pov, tv: Boolean = false, blank: Boolean = false): Frag = {
+  def gameSfenNoCtx(
+      pov: Pov,
+      tv: Boolean = false,
+      blank: Boolean = false,
+      withLink: Boolean = true,
+  ): Frag = {
     val isLive  = pov.game.isBeingPlayed
     val variant = pov.game.variant
-    a(
-      href := (if (tv) routes.Tv.index
-               else routes.Round.gameOrChallenge(pov.gameId, pov.color.name)),
+    val tag     = if (withLink) a else span
+    tag(
+      href := withLink.option(
+        if (tv) routes.Tv.index.url
+        else routes.Round.gameOrChallenge(pov.gameId, pov.color.name).url,
+      ),
       title       := gameTitle(pov.game, pov.color)(defaultLang),
       cls         := miniBoardCls(pov.gameId, variant, isLive),
       dataLive    := isLive.option(pov.gameId),
@@ -264,7 +272,7 @@ trait GameHelper {
       dataSfen    := pov.game.position.toSfenWithoutMoveNumber.value,
       dataLastUsi := ~pov.game.lastUsiStr,
       dataVariant := variant.key,
-      target      := blank.option("_blank"),
+      target      := (blank && withLink).option("_blank"),
     )(shogigroundEmpty(variant, pov.color))
   }
 

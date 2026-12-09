@@ -105,7 +105,7 @@ final class LobbySocket(
 
       case AddSeek(_) | RemoveSeek(_) => tellActive(makeMessage("reload_seeks"))
 
-      case ChangeFeatured(_, msg) => tellActive(msg)
+      case ChangeFeatured(_, _, lobbyMsg) => tellActive(lobbyMsg)
 
       case SetIdle(sri, true)  => idleSris += sri.value
       case SetIdle(sri, false) => idleSris -= sri.value
