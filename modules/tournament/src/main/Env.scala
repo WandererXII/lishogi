@@ -34,6 +34,7 @@ final class Env(
     lightUserApi: lila.user.LightUserApi,
     onStart: lila.round.OnStart,
     historyApi: lila.history.HistoryApi,
+    playbanApi: lila.playban.PlaybanApi,
     remoteSocketApi: lila.socket.RemoteSocket,
     mode: play.api.Mode,
 )(implicit

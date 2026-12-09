@@ -46,6 +46,7 @@ final class TournamentApi(
     lightUserApi: lila.user.LightUserApi,
     proxyRepo: lila.round.GameProxyRepo,
     notifier: Notifier,
+    playbanApi: lila.playban.PlaybanApi,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: ActorSystem,
@@ -318,25 +319,36 @@ final class TournamentApi(
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       val askedToJoin = tour.candidates.contains(userId) || tour.denied.contains(userId)
-      (tour.createdBy == by && askedToJoin && tour.notFull) ?? {
+      (tour.createdBy == by && askedToJoin && (!accept || tour.notFull)) ?? {
         userRepo.byId(userId) flatMap {
           _ ?? { user =>
             val updatedCandidates = tour.candidates.filterNot(_ == user.id)
-            if (accept)
-              playerRepo.join(
-                tour.id,
-                user,
-                tour.perfType,
-                none,
-                useOrder = tour.isRobin,
-              ) >> tournamentRepo.setProcessedCandidate(
-                tour.id,
-                candidates = updatedCandidates,
-                denied = tour.denied.filterNot(_ == user.id),
-              ) >> updateNbPlayers(tour.id) >>- {
-                if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
-                socket.foreach(_.reload(tour.id))
-              }
+            def canPlay =
+              if (user.disabled || user.lame || user.isBot) fuFalse
+              else !playbanApi.hasCurrentBan(user.id)
+            if (accept) canPlay flatMap {
+              case false =>
+                tournamentRepo.setProcessedCandidate(
+                  tour.id,
+                  candidates = updatedCandidates,
+                  denied = tour.denied,
+                ) >>- socket.foreach(_.reloadUsers(tour.id, List(userId, by)))
+              case true =>
+                playerRepo.join(
+                  tour.id,
+                  user,
+                  tour.perfType,
+                  none,
+                  useOrder = tour.isRobin,
+                ) >> tournamentRepo.setProcessedCandidate(
+                  tour.id,
+                  candidates = updatedCandidates,
+                  denied = tour.denied.filterNot(_ == user.id),
+                ) >> updateNbPlayers(tour.id) >>- {
+                  if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
+                  socket.foreach(_.reload(tour.id))
+                }
+            }
             else
               tournamentRepo.setProcessedCandidate(
                 tour.id,
