@@ -29,6 +29,9 @@ final private[tv] class ChannelTrouper(
 
   private val candidateIds = new lila.memo.ExpireSetMemo(20 minutes)
 
+  // so `Select` doesn't recreate a finished game's round duct every tick
+  private var finishedCurrent = Option.empty[Game]
+
   protected val process: Trouper.Receive = {
 
     case GetGameId(promise) => promise success oneId
@@ -41,23 +44,37 @@ final private[tv] class ChannelTrouper(
       onSelect(TvTrouper.Selected(channel, game))
       history = game.id :: history.filterNot(_ == game.id).take(2)
 
+    case CurrentFinished(game) => finishedCurrent = game.some
+
     case TvTrouper.Select =>
-      candidateIds.keys
-        .map(proxyGame)
+      val current: Fu[Option[Game]] = finishedCurrent.filter(g => oneId has g.id) match {
+        case Some(game) => fuccess(game.some)
+        case None       => oneId ?? proxyGame
+      }
+      candidateIds.keys.toList
+        .map { id =>
+          proxyGame(id) dmap { id -> _ }
+        }
         .sequenceFu
-        .map(
-          _.view
-            .collect {
-              case Some(g) if isActive(g) => g
-            }
-            .toList,
-        )
+        .map { loaded =>
+          val (keep, drop) = loaded.partition { case (_, game) =>
+            game.exists(g => g.isBeingPlayed || isActive(g))
+          }
+          candidateIds removeAll drop.map(_._1)
+          candidateIds putAll keep.map(_._1)
+          keep.view.collect {
+            case (_, Some(g)) if isActive(g) => g
+          }.toList
+        }
         .foreach { candidates =>
-          oneId ?? proxyGame foreach {
+          current foreach {
             case Some(game) if isActive(game) =>
               fuccess(wayBetter(game, candidates)) orElse rematch(game) foreach elect
-            case Some(game) => rematch(game) orElse fuccess(bestOf(candidates)) foreach elect
-            case _          => elect(bestOf(candidates))
+            case Some(game) =>
+              if (game.finishedOrAborted && !finishedCurrent.exists(_.id == game.id))
+                this ! CurrentFinished(game)
+              rematch(game) orElse fuccess(bestOf(candidates)) foreach elect
+            case _ => elect(bestOf(candidates))
           }
           manyIds = candidates
             .sortBy { g =>
@@ -125,6 +142,7 @@ object ChannelTrouper {
   case class GetGameId(promise: Promise[Option[Game.ID]])
   case class GetGameIds(max: Int, promise: Promise[List[Game.ID]])
   private case class SetGame(game: Game)
+  private case class CurrentFinished(game: Game)
 
   case class GetGameIdAndHistory(promise: Promise[GameIdAndHistory])
   case class GameIdAndHistory(gameId: Option[Game.ID], history: List[Game.ID])
