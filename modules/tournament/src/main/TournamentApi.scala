@@ -266,7 +266,8 @@ final class TournamentApi(
 
   def kill(tour: Tournament): Funit = {
     if (tour.isStarted && tour.isArena) fuccess(arenaKillSchedule add tour.id).void
-    else if (tour.isStarted || tour.isCreated) destroy(tour)
+    else if (tour.isStarted || tour.isCreated)
+      Sequencing(tour.id)(tournamentRepo.enterableById)(destroy)
     else funit
   }
 
