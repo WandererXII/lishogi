@@ -1,6 +1,7 @@
 import { svgSprite } from 'common/icon-selector';
 import { addDays } from 'date-fns/addDays';
 import { areIntervalsOverlapping } from 'date-fns/areIntervalsOverlapping';
+import { differenceInMinutes } from 'date-fns/differenceInMinutes';
 import { eachDayOfInterval } from 'date-fns/eachDayOfInterval';
 import { format } from 'date-fns/format';
 import { getHours } from 'date-fns/getHours';
@@ -20,9 +21,12 @@ function tournamentClass(tour: Tournament, day: Date) {
 }
 
 function renderTournament(tour: Tournament, day: Date) {
-  let left = ((getHours(tour.bounds.start) + getMinutes(tour.bounds.start) / 60) / 24) * 100;
-  if (tour.bounds.start < day) left -= 100;
-  const width = (tour.minutes / 60 / 24) * 100;
+  // only the part of the tournament within this day (multi-day tournaments span several rows)
+  const dayEnd = addDays(day, 1);
+  const start: Date = tour.bounds.start > day ? tour.bounds.start : day;
+  const end: Date = tour.bounds.end < dayEnd ? tour.bounds.end : dayEnd;
+  const left = start > day ? ((getHours(start) + getMinutes(start) / 60) / 24) * 100 : 0;
+  const width = (differenceInMinutes(end, start) / 60 / 24) * 100;
 
   return h(
     'a.tournament',
