@@ -58,14 +58,13 @@ final class Analyse(
           (!pov.game.metadata.analysed ?? env.shoginet.api.userAnalysisExists(pov.gameId)) zip
           (pov.game.simulId ?? env.simul.repo.find) zip
           roundC.getGameChat(pov.game) zip
-          env.bookmark.api.exists(pov.game, ctx.me) zip
           env.api.notationDump(
             pov.game,
             analysis = none,
             NotationDump.WithFlags(clocks = false),
           ) flatMap {
             case (
-                  ((((analysis, analysisInProgress), simul), chat), bookmarked),
+                  (((analysis, analysisInProgress), simul), chat),
                   kif,
                 ) =>
               env.api.roundApi.review(
@@ -90,7 +89,7 @@ final class Analyse(
                     simul,
                     userTv,
                     chat,
-                    bookmarked = bookmarked,
+                    bookmarked = roundC.bookmarkedIn(data),
                     myGameColor(pov.game).map(pov.game.player),
                   ),
                 ).enableSharedArrayBuffer

@@ -42,6 +42,9 @@ final class Round(
 
   private def analyser = env.analyse.analyser
 
+  private[controllers] def bookmarkedIn(data: play.api.libs.json.JsObject): Boolean =
+    (data \ "bookmarked").asOpt[Boolean] | false
+
   private def renderPlayer(pov: Pov, socketVersion: SocketVersion)(implicit
       ctx: Context,
   ): Fu[Result] =
@@ -57,9 +60,8 @@ final class Round(
               (ctx.noBlind ?? env.game.crosstableApi
                 .withMatchup(pov.game)) zip
               (pov.game.isSwitchable ?? otherPovs(pov.game)) zip
-              env.bookmark.api.exists(pov.game, ctx.me) zip
               env.api.roundApi.player(pov, tour) map {
-                case ((((((_, simul), chatOption), crosstable), playing), bookmarked), data) =>
+                case (((((_, simul), chatOption), crosstable), playing), data) =>
                   simul foreach env.simul.api.onPlayerConnection(pov.game, ctx.me)
                   Ok(
                     html.round.player(
@@ -71,7 +73,7 @@ final class Round(
                       cross = crosstable,
                       playing = playing,
                       chatOption = chatOption,
-                      bookmarked = bookmarked,
+                      bookmarked = bookmarkedIn(data),
                     ),
                   ).noCache
               }
@@ -103,9 +105,8 @@ final class Round(
           env.tournament.api.gameView.watcher(pov.game) zip
             (pov.game.simulId ?? env.simul.repo.find) zip
             getGameChat(pov.game) zip
-            (ctx.noBlind ?? env.game.crosstableApi.withMatchup(pov.game)) zip
-            env.bookmark.api.exists(pov.game, ctx.me) flatMap {
-              case ((((tour, simul), chat), crosstable), bookmarked) =>
+            (ctx.noBlind ?? env.game.crosstableApi.withMatchup(pov.game)) flatMap {
+              case (((tour, simul), chat), crosstable) =>
                 env.api.roundApi.watcher(
                   pov,
                   tour,
@@ -123,7 +124,7 @@ final class Round(
                       crosstable,
                       userTv = userTv,
                       chatOption = chat,
-                      bookmarked = bookmarked,
+                      bookmarked = bookmarkedIn(data),
                     ),
                   )
                 }
