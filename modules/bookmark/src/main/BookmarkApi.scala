@@ -1,5 +1,7 @@
 package lila.bookmark
 
+import scala.concurrent.duration._
+
 import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
@@ -15,7 +17,7 @@ final class BookmarkApi(
     gameRepo: GameRepo,
     gameProxyRepo: lila.round.GameProxyRepo,
     paginator: PaginatorBuilder,
-)(implicit ec: scala.concurrent.ExecutionContext) {
+)(implicit ec: scala.concurrent.ExecutionContext, system: akka.actor.ActorSystem) {
 
   private def exists(gameId: Game.ID, userId: User.ID): Fu[Boolean] =
     coll exists selectId(gameId, userId)
@@ -41,15 +43,33 @@ final class BookmarkApi(
   def remove(gameId: Game.ID, userId: User.ID): Funit =
     coll.delete.one(selectId(gameId, userId)).void
 
+  // Sequenced per user so that concurrent toggles (e.g. a double click) run one after
+  // the other, and `bm` only moves when a bookmark doc was really added or removed.
   def toggle(gameId: Game.ID, userId: User.ID): Funit =
-    exists(gameId, userId) flatMap { e =>
-      (if (e) remove(gameId, userId) else add(gameId, userId, DateTime.now)) inject !e
-    } flatMap { bookmarked =>
-      val inc = if (bookmarked) 1 else -1
-      gameRepo.incBookmarks(gameId, inc) >> gameProxyRepo.updateIfPresent(gameId)(
-        _.incBookmarks(inc),
-      )
+    sequencer(userId) {
+      exists(gameId, userId) flatMap { e =>
+        if (e) coll.delete.one(selectId(gameId, userId)).dmap(res => if (res.n > 0) -1 else 0)
+        else
+          gameRepo.exists(gameId) flatMap {
+            _ ?? {
+              add(gameId, userId, DateTime.now) inject 1 recover lila.db.recoverDuplicateKey(_ => 0)
+            }
+          }
+      } flatMap { inc =>
+        (inc != 0) ?? {
+          gameRepo.incBookmarks(gameId, inc) >> gameProxyRepo.updateIfPresent(gameId)(
+            _.incBookmarks(inc),
+          )
+        }
+      }
     }
+
+  private val sequencer = new lila.hub.DuctSequencers(
+    maxSize = 16,
+    expiration = 1 minute,
+    timeout = 5 seconds,
+    name = "bookmark.toggle",
+  )
 
   def countByUser(user: User): Fu[Int] = coll.countSel(userIdQuery(user.id))
 
