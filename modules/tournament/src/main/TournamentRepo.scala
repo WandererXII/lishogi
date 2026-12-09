@@ -24,7 +24,6 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
   private[tournament] val scheduledSelect = $doc("schedule" $exists true)
   private def forTeamSelect(id: TeamID)   = $doc("forTeams" -> id)
   private[tournament] val nonEmptySelect  = $doc("nbPlayers" $ne 0)
-  private[tournament] val selectUnique    = $doc("schedule.freq" -> "unique")
   private val arena                       = $doc("format" $exists false)
   // private val robin                    = $doc("format" -> Format.Robin.key)
 
@@ -43,9 +42,6 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
 
   def arenaById(id: Tournament.ID): Fu[Option[Tournament]] =
     coll.one[Tournament]($id(id) ++ arena)
-
-  def uniqueById(id: Tournament.ID): Fu[Option[Tournament]] =
-    coll.one[Tournament]($id(id) ++ selectUnique)
 
   def createdById(id: Tournament.ID): Fu[Option[Tournament]] =
     coll.one[Tournament]($id(id) ++ createdSelect)
@@ -278,14 +274,6 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
       .find($doc("endsAt" $lt DateTime.now) ++ startedSelect) // endsAt set only for non arenas
       .batchSize(1)
       .cursor[Tournament]()
-
-  def uniques(max: Int): Fu[List[Tournament]] =
-    coll
-      .find(selectUnique)
-      .sort($doc("startsAt" -> -1))
-      .hint(coll hint $doc("startsAt" -> -1))
-      .cursor[Tournament]()
-      .list(max)
 
   def scheduledUnfinished: Fu[List[Tournament]] =
     coll

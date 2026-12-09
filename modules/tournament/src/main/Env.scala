@@ -94,8 +94,6 @@ final class Env(
 
   lazy val api: TournamentApi = wire[TournamentApi]
 
-  lazy val crudApi = wire[crud.CrudApi]
-
   lazy val jsonView: JsonView = wire[JsonView]
 
   lazy val apiJsonView = wire[ApiJsonView]

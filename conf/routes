@@ -261,14 +261,6 @@ GET   /tournament/of-player/:path             controllers.UserTournament.ofPlaye
 GET   /@/:name/tournaments/:path              controllers.UserTournament.bc(path: String, name: String)
 GET   /tournament/arrangements/:path          controllers.UserTournament.arrangements(path: String, page: Int ?= 1)
 
-# Tournament CRUD
-GET   /tournament/manager                     controllers.TournamentCrud.index(page: Int ?= 1)
-GET   /tournament/manager/clone/$id<\w{8}>    controllers.TournamentCrud.cloneT(id: String)
-GET   /tournament/manager/$id<\w{8}>          controllers.TournamentCrud.edit(id: String)
-POST  /tournament/manager/$id<\w{8}>          controllers.TournamentCrud.update(id: String)
-GET   /tournament/manager/new                 controllers.TournamentCrud.form
-POST  /tournament/manager                     controllers.TournamentCrud.create
-
 # Simul
 GET   /simul                                  controllers.Simul.home
 GET   /simul/new                              controllers.Simul.form

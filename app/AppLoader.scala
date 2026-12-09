@@ -133,7 +133,6 @@ final class LilaComponents(ctx: ApplicationLoader.Context)
   lazy val team: Team                     = wire[Team]
   lazy val timeline: Timeline             = wire[Timeline]
   lazy val tournament: Tournament         = wire[Tournament]
-  lazy val tournamentCrud: TournamentCrud = wire[TournamentCrud]
   lazy val tv: Tv                         = wire[Tv]
   lazy val user: User                     = wire[User]
   lazy val userAnalysis: UserAnalysis     = wire[UserAnalysis]
