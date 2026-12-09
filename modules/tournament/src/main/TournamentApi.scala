@@ -975,10 +975,16 @@ final class TournamentApi(
         tour.winnerId.contains(userId) ?? {
           playerRepo winner tour.id flatMap {
             _ ?? { p =>
-              tournamentRepo.setWinnerId(tour.id, p.userId)
+              tournamentRepo.setWinnerId(tour.id, p.userId) >>- {
+                callbacks.clearWinnersCache(tour)
+                callbacks.clearTrophyCache(tour)
+              }
             }
           }
         }
+      } >> {
+        callbacks.clearJsonViewCache(tour)
+        callbacks.indexLeaderboard(tour).logFailure(logger, _ => s"${tour.id} indexLeaderboard")
       }
     }
 

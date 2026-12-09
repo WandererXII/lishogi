@@ -56,7 +56,7 @@ final private class LeaderboardIndexer(
         if (tour.isArena) pairingRepo.countByTourIdAndUserIds(tour.id)
         else arrangementRepo.countByTourIdAndUserIds(tour.id)
       players <- playerRepo.bestByTourWithRank(tour.id, nb = 9000, skip = 0)
-    } yield players.flatMap { case RankedPlayer(rank, player) =>
+    } yield players.filterNot(_.player.kicked).flatMap { case RankedPlayer(rank, player) =>
       nbGames get player.userId map { nb =>
         Entry(
           id = player._id,

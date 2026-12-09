@@ -20,9 +20,10 @@ final class PlayerRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCo
       "tid" -> tourId,
       "uid" -> userId,
     )
-  private val selectActive   = $doc("w" $ne true)
-  private val selectWithdraw = $doc("w" -> true)
-  private val bestSort       = $doc("m" -> -1)
+  private val selectActive    = $doc("w" $ne true)
+  private val selectWithdraw  = $doc("w" -> true)
+  private val selectNotKicked = $doc("k" $ne true)
+  private val bestSort        = $doc("m" -> -1)
 
   def byId(id: Player.ID): Fu[Option[Player]] = coll.one[Player]($id(id))
 
@@ -65,7 +66,7 @@ final class PlayerRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCo
     coll
       .aggregateList(maxDocs = TeamBattle.maxTeams) { framework =>
         import framework._
-        Match(selectTour(tourId)) -> List(
+        Match(selectTour(tourId) ++ selectNotKicked) -> List(
           Sort(Descending("m")),
           GroupField("t")(
             "m" -> Push(
@@ -238,8 +239,12 @@ final class PlayerRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCo
       useOrder: Boolean,
   ) =
     find(tourId, user.id) flatMap {
-      case Some(p) if p.withdraw => coll.update.one($id(p._id), $unset("w", "k"))
-      case Some(_)               => funit
+      case Some(p) if p.withdraw =>
+        coll.update.one(
+          $id(p._id),
+          $unset("w", "k") ++ $set("m" -> p.copy(withdraw = false, kicked = false).magicScore),
+        )
+      case Some(_) => funit
       case None if useOrder =>
         findLastJoinedOrder(tourId) flatMap { orderOpt =>
           coll.insert.one(
@@ -259,18 +264,18 @@ final class PlayerRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCo
     coll.update.one(selectTourUser(tourId, userId), $set("w" -> true)).void
 
   def kick(tourId: Tournament.ID, userId: User.ID) =
-    coll.update.one(selectTourUser(tourId, userId), $set("k" -> true, "w" -> true)).void
+    coll.update.one(selectTourUser(tourId, userId), $set("k" -> true, "w" -> true, "m" -> 0)).void
 
   private[tournament] def withPoints(tourId: Tournament.ID): Fu[List[Player]] =
     coll.list[Player](
-      selectTour(tourId) ++ $doc("m" $gt 0),
+      selectTour(tourId) ++ selectNotKicked ++ $doc("m" $gt 0),
     )
 
   private[tournament] def nbActivePlayers(tourId: Tournament.ID): Fu[Int] =
     coll.countSel(selectTour(tourId) ++ selectActive)
 
   def winner(tourId: Tournament.ID): Fu[Option[Player]] =
-    coll.find(selectTour(tourId)).sort(bestSort).one[Player]
+    coll.find(selectTour(tourId) ++ selectNotKicked).sort(bestSort).one[Player]
 
   // freaking expensive
   private[tournament] def computeRanking(tourId: Tournament.ID): Fu[Ranking] =

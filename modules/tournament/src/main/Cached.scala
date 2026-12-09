@@ -77,6 +77,9 @@ final private[tournament] class Cached(
         .buildAsyncFuture(playerRepo.computeRanking)
     }
 
+  def invalidateFinishedRanking(tourId: Tournament.ID): Unit =
+    finishedRanking.invalidate(tourId)
+
   object battle {
 
     val teamStanding =

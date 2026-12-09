@@ -182,6 +182,8 @@ final class JsonView(
     cachableData invalidate tour.id
     cached.arrangement invalidatePlayers tour.id
     cached.arrangement invalidateArrangements tour.id
+    cached invalidateFinishedRanking tour.id
+    podiumJsonCache invalidate tour.id
   }
 
   def fetchMyInfo(tour: Tournament, me: User): Fu[Option[MyInfo]] =
@@ -400,23 +402,24 @@ final class JsonView(
         .buildAsyncFuture { id =>
           tournamentRepo finishedById id flatMap {
             _ ?? { tour =>
-              playerRepo.bestByTourWithRank(id, 3).flatMap { top3 =>
-                // check that the winner is still correctly denormalized
-                top3.headOption
-                  .map(_.player.userId)
-                  .filter(w => tour.winnerId.fold(true)(w !=)) foreach {
-                  tournamentRepo.setWinnerId(tour.id, _)
-                }
-                top3.map { case rp @ RankedPlayer(_, player) =>
-                  for {
-                    sheet <- cached.sheet(tour, player.userId)
-                    json  <- arenaPlayerJson(lightUserApi, sheet.some, rp, tour.streakable)
-                  } yield json ++ Json
-                    .obj(
-                      "nb" -> sheetNbs(sheet),
-                    )
-                    .add("performance" -> player.performanceOption)
-                }.sequenceFu
+              playerRepo.bestByTourWithRank(id, 3).map(_.filterNot(_.player.kicked)).flatMap {
+                top3 =>
+                  // check that the winner is still correctly denormalized
+                  top3.headOption
+                    .map(_.player.userId)
+                    .filter(w => tour.winnerId.fold(true)(w !=)) foreach {
+                    tournamentRepo.setWinnerId(tour.id, _)
+                  }
+                  top3.map { case rp @ RankedPlayer(_, player) =>
+                    for {
+                      sheet <- cached.sheet(tour, player.userId)
+                      json  <- arenaPlayerJson(lightUserApi, sheet.some, rp, tour.streakable)
+                    } yield json ++ Json
+                      .obj(
+                        "nb" -> sheetNbs(sheet),
+                      )
+                      .add("performance" -> player.performanceOption)
+                  }.sequenceFu
               } map { l =>
                 JsArray(l).some
               }
