@@ -330,11 +330,14 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
   def calendar(from: DateTime, to: DateTime): Fu[List[Tournament]] =
     coll
       .find(
-        $doc("startsAt" $gte from $lte to) ++
+        $and(
+          // long tournaments that started before `from` are still running
+          $or($doc("startsAt" $gte from $lte to), startedSelect),
           $or(
             "schedule.freq" $in Schedule.Freq.all.filter(_.isWeeklyOrBetter),
             "nbPlayers" $gte 5,
           ),
+        ),
       )
       .sort($sort asc "startsAt")
       .cursor[Tournament](ReadPreference.secondaryPreferred)
