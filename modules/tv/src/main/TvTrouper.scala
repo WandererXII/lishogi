@@ -30,6 +30,8 @@ final private[tv] class TvTrouper(
 
   private var channelChampions = Map[Tv.Channel, Tv.Champion]()
 
+  private var currentGameIds = Map[Tv.Channel, Game.ID]()
+
   private def forward[A](channel: Tv.Channel, msg: Any) = {
     channelTroupers get channel foreach { _ ! msg }
   }
@@ -56,7 +58,9 @@ final private[tv] class TvTrouper(
     case lila.game.actorApi.StartGame(g)  => addCandidate(g)
     case lila.game.actorApi.ResumeGame(g) => addCandidate(g)
 
-    case s @ TvTrouper.Select => channelTroupers.foreach(_._2 ! s)
+    case s @ TvTrouper.Select =>
+      currentGameIds.values foreach recentTvGames.refresh
+      channelTroupers.foreach(_._2 ! s)
 
     case Selected(channel, game) =>
       import lila.socket.Socket.makeMessage
@@ -72,6 +76,7 @@ final private[tv] class TvTrouper(
         channelChampions += (channel -> Tv.Champion(u, r, game.id))
       }
       recentTvGames.put(game)
+      currentGameIds += (channel -> game.id)
       val data = Json.obj(
         "channel" -> channel.key,
         "id"      -> game.id,

@@ -8,13 +8,15 @@ import lila.game.GameRepo
 final class RecentTvGames(
     gameRepo: GameRepo,
 ) {
-  private val fast = new lila.memo.ExpireSetMemo(10 minutes)
-  private val slow = new lila.memo.ExpireSetMemo(2 hours)
+  // a game must stay here until it ends, see `refresh`
+  private val memo = new lila.memo.ExpireSetMemo(2 hours)
 
-  def get(gameId: Game.ID) = fast.get(gameId) || slow.get(gameId)
+  def get(gameId: Game.ID) = memo.get(gameId)
 
   def put(game: Game) = {
     gameRepo.setTv(game.id)
-    (if (game.isVeryVeryFast || game.isVeryFast) fast else slow) put game.id
+    memo put game.id
   }
+
+  def refresh(gameId: Game.ID) = memo put gameId
 }
