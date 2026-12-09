@@ -2655,7 +2655,7 @@ paths:
       \nUse this endpoint to get updates about the game in real-time, with a single request.\n\
       \nEach line is a JSON object containing a `type` field. Possible values are:\n
       \ - `gameFull` Full game data. All values are immutable, except for the `state` field.\n
-      \ - `gameState` Current state of the game. Immutable values not included. Sent when a move is played, or when the game ends.\n
+      \ - `gameState` Current state of the game. Immutable values not included. Sent when a move is played or taken back, when a draw offer is made, withdrawn or declined, when the game is paused or resumed, and when the game ends.\n
       \ - `chatLine` Chat message sent by a user in the game chat. Players and spectators share one chat; `room` is \"spectator\" for messages by anyone other than the game's players, \"player\" otherwise.\n\n
       \nThe first line is always of type `gameFull`.\n\n
       \nThe server closes the stream when the game ends, or if the game has already ended."
@@ -2970,7 +2970,7 @@ paths:
       \nUse this endpoint to get updates about the game in real-time, with a single request.\n\
       \nEach line is a JSON object containing a `type` field. Possible values are:\n
       \ - `gameFull` Full game data. All values are immutable, except for the `state` field.\n
-      \ - `gameState` Current state of the game. Immutable values not included.\n
+      \ - `gameState` Current state of the game. Immutable values not included. Sent when a move is played, when a draw offer is made, withdrawn or declined, when the game is paused or resumed, and when the game ends.\n
       \ - `chatLine` Chat message sent by a user (or the bot itself) in the game chat. Players and spectators share one chat; `room` is \"spectator\" for messages by anyone other than the game's players, \"player\" otherwise.\n\n
       \nThe first line is always of type `gameFull`."
       tags:
@@ -3762,6 +3762,7 @@ components:
       enum:
         - created
         - started
+        - paused
         - aborted
         - mate
         - resign
@@ -3772,8 +3773,14 @@ components:
         - cheat
         - noStart
         - unknownFinish
+        - tryRule
+        - perpetualCheck
+        - impasse27
         - royalsLost
         - bareKing
+        - repetition
+        - check
+        - illegalMove
 
     ChallengeUser:
       allOf:
@@ -5359,8 +5366,8 @@ components:
           description: Current moves in USI format
         btime:
           type: integer
-          description: Integer of milliseconds sente has left on the clock
-        qtime:
+          description: Integer of milliseconds Sente has left on the clock
+        wtime:
           type: integer
           description: Integer of milliseconds Gote has left on the clock
         binc:
@@ -5372,11 +5379,28 @@ components:
         byo:
           type: integer
           description: Integer of Byoyomi
+        sdraw:
+          type: boolean
+          description: true if Sente is offering a draw
+        gdraw:
+          type: boolean
+          description: true if Gote is offering a draw
         status:
           $ref: '#/components/schemas/GameStatus'
+        fairyMoves:
+          type: array
+          items:
+            type: string
+          description: The moves in fairy notation, only for variants with one (Kyoto shogi, Dobutsu shogi), else omitted
         winner:
           type: string
-          description: Color of the winner, if any
+          enum:
+            - sente
+            - gote
+          description: Color of the winner, if any, else omitted
+        rematch:
+          type: string
+          description: ID of the rematch game, if a rematch was accepted, else omitted
       required:
         - type
         - moves
@@ -5385,6 +5409,8 @@ components:
         - binc
         - winc
         - byo
+        - sdraw
+        - gdraw
         - status
 
     ChatLineEvent:
@@ -5779,6 +5805,8 @@ components:
           "binc": 10000,
           "winc": 10000,
           "byo": 0,
+          "sdraw": false,
+          "gdraw": false,
           "status": "started"
         }
       }
@@ -5786,12 +5814,14 @@ components:
     gameState:
       value: {
         "type": "gameState",
-        "moves": "7g7f 8h2b",
+        "moves": "7g7f 3c3d",
         "btime": 8395220,
         "wtime": 7598040,
         "binc": 10000,
         "winc": 10000,
         "byo": 0,
+        "sdraw": false,
+        "gdraw": false,
         "status": "started"
       }
 
@@ -5814,12 +5844,14 @@ components:
     gameStateResign:
       value: {
         "type": "gameState",
-        "moves": "e2e4 c7c5 f2f4 d7d6 g1f3 b8c6 f1c4 g8f6 d2d3 g7g6 e1g1 f8g7 b1c3",
-        "wtime": 7598040,
+        "moves": "7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d",
         "btime": 8395220,
+        "wtime": 7598040,
         "binc": 10000,
         "winc": 10000,
         "byo": 0,
+        "sdraw": false,
+        "gdraw": false,
         "status": "resign",
-        "winner": "gote"
+        "winner": "sente"
       }
