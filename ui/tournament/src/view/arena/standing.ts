@@ -26,7 +26,7 @@ function playerTr(ctrl: TournamentController, player: ArenaPlayer) {
         me: ctrl.opts.userId === userId,
         long: nbScores > 35,
         xlong: nbScores > 80,
-        disabled: !ctrl.data.isStarted || !ctrl.data.isFinished,
+        disabled: !ctrl.data.isStarted && !ctrl.data.isFinished,
       },
       on: {
         click: () => {
