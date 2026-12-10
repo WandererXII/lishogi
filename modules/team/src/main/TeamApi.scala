@@ -315,11 +315,17 @@ final class TeamApi(
       invalidateNbRequests(team.id) >>-
       (indexer ! RemoveTeam(team.id))
 
-  // delete for ever, with members but not forums
+  // delete for ever, with members and requests but not forums
   def delete(team: Team): Funit =
-    teamRepo.coll.delete.one($id(team.id)) >>
-      memberRepo.removeByteam(team.id) >>-
-      (indexer ! RemoveTeam(team.id))
+    memberRepo.userIdsByTeam(team.id) flatMap { userIds =>
+      teamRepo.coll.delete.one($id(team.id)) >>
+        memberRepo.removeByteam(team.id) >>
+        requestRepo.removeByTeam(team.id).void >>- {
+          userIds foreach cached.invalidateTeamIds
+          team.leaders foreach cached.nbRequests.invalidate
+          indexer ! RemoveTeam(team.id)
+        }
+    }
 
   def syncBelongsTo(teamId: Team.ID, userId: User.ID): Boolean =
     cached.syncTeamIds(userId) contains teamId
