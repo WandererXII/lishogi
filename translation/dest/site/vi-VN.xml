@@ -245,6 +245,11 @@
 	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s đề nghị tiếp tục</string>
 	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s từ chối tiếp tục</string>
 	<string name="yourOpponentProposesResumption">Đối thủ xin tiếp tục</string>
+	<string name="xGetsMoreTime" comment="%s - sente(black)/gote(white)">%s gets more time</string>
+	<plurals name="xGetsNbMoreSeconds" comment="%1$s - sente(black)/gote(white), %2$s - number of seconds">
+		<item quantity="other">%1$s gets %2$s more seconds</item>
+	</plurals>
+	<string name="lishogiHasBeenUpdated">Lishogi has been updated! Sorry for the inconvenience.</string>
 	<string name="makeASealedMove">Đi một nước sẽ được đi sau khi ván cờ được tiếp tục</string>
 	<string name="waitingForASealedMove">Đang chờ đối thủ đi nước đi phong bàn</string>
 	<string name="accept">Đồng ý</string>
