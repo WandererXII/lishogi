@@ -419,15 +419,23 @@ final class Team(
       auth = implicit ctx =>
         me =>
           WithOwnedTeam(id) { team =>
-            doPmAll(team, me)(ctx.body).fold(
-              err =>
-                env.tournament.api
-                  .visibleByTeam(team.id, 0, 20)
-                  .dmap(_.next)
-                  .map { tours =>
-                    BadRequest(html.team.admin.pmAll(team, err, tours))
-                  },
-              done => done inject Redirect(routes.Team.show(team.id)).flashSuccess,
+            implicit val req = ctx.body
+            def formPage(form: Form[_]) =
+              env.tournament.api
+                .visibleByTeam(team.id, 0, 20)
+                .dmap(_.next)
+                .map { tours =>
+                  html.team.admin.pmAll(team, form, tours)
+                }
+            doPmAll(team, me).fold(
+              err => formPage(err) map { BadRequest(_) },
+              {
+                case true => Redirect(routes.Team.show(team.id)).flashSuccess.fuccess
+                case _ =>
+                  formPage(
+                    forms.pmAll.bindFromRequest().withError("message", trans.messageAllLimit.key),
+                  ) map { rateLimited(_) }
+              },
             )
           },
       scoped = implicit req =>
@@ -436,7 +444,11 @@ final class Team(
             _.filter(_ leaders me.id) ?? { team =>
               doPmAll(team, me).fold(
                 err => BadRequest(errorsAsJson(err)(reqLang)).fuccess,
-                done => done inject jsonOkResult,
+                sent =>
+                  fuccess {
+                    if (sent) jsonOkResult
+                    else rateLimited(jsonError(trans.messageAllLimit.txt()(reqLang)))
+                  },
               )
             }
           },
@@ -497,24 +509,25 @@ final class Team(
       }
     }
 
+  // false if the rate limit prevented sending
   private def doPmAll(team: TeamModel, me: UserModel)(implicit
       req: Request[_],
-  ): Either[Form[_], Funit] =
+  ): Either[Form[_], Boolean] =
     forms.pmAll
       .bindFromRequest()
       .fold(
         err => Left(err),
         msg =>
           Right {
-            PmAllLimitPerUser(me.id) {
+            PmAllLimitPerUser[Boolean](me.id) {
               val url = s"${env.net.baseUrl}${routes.Team.show(team.id)}"
               val full = s"""$msg
 ---
 You received this because you are subscribed to messages of the team $url."""
               env.msg.api
                 .multiPost(me, env.team.memberStream.subscribedIds(team, MaxPerSecond(50)), full)
-              funit // we don't wait for the stream to complete, it would make lishogi time out
-            }(funit)
+              true // we don't wait for the stream to complete, it would make lishogi time out
+            }(false)
           },
       )
 
