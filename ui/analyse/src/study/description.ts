@@ -105,6 +105,7 @@ function edit(ctrl: DescriptionCtrl, id: string): VNode {
     h('form.form3', [
       h('div.form-group', [
         h(`textarea#form-control.desc-text.${id}`, {
+          attrs: { maxlength: 2500 },
           hook: onInsert<HTMLInputElement>(el => {
             el.value = ctrl.text === '-' ? '' : ctrl.text || '';
             el.onkeyup = el.onpaste = () => {
