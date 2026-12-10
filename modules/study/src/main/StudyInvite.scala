@@ -9,6 +9,7 @@ import lila.notify.NotifyApi
 import lila.pref.Pref
 import lila.relation.Block
 import lila.relation.Follow
+import lila.relation.Relation
 import lila.user.User
 
 final private class StudyInvite(
@@ -62,23 +63,7 @@ final private class StudyInvite(
               else fufail("This user only accept study invitations from friends")
           }
       _ <- studyRepo.addMember(study, StudyMember.make(invited, role))
-      shouldNotify = !isPresent && (!inviter.marks.troll || relation.has(Follow))
-      rateLimitCost =
-        if (relation has Follow) 10
-        else if (inviter.roles has "ROLE_COACH") 20
-        else if (inviter.hasTitle) 20
-        else if (inviter.perfs.bestRating >= 2000) 50
-        else if (invited.hasTitle) 200
-        else 100
-      _ <- shouldNotify ?? notifyRateLimit(inviter.id, rateLimitCost) {
-        val notificationContent = InvitedToStudy(
-          InvitedToStudy.InvitedBy(inviter.id),
-          InvitedToStudy.StudyName(study.name.value),
-          InvitedToStudy.StudyId(study.id.value),
-        )
-        val notification = Notification.make(Notification.Notifies(invited.id), notificationContent)
-        notifyApi.addNotification(notification)
-      }(funit)
+      _ <- !isPresent ?? notify(study, inviter, invited, relation)
     } yield invited
 
   def getInvitedUser(inviter: User, invitedUsername: String): Fu[User] =
@@ -99,16 +84,35 @@ final private class StudyInvite(
       }
     } yield invited
 
-  def notify(study: Study, invitedId: User.ID, cost: Int): Funit =
-    notifyRateLimit(study.ownerId, cost) {
+  def notify(study: Study, inviter: User, invited: User): Funit =
+    relationApi.fetchRelation(invited.id, inviter.id) flatMap {
+      notify(study, inviter, invited, _)
+    }
+
+  private def notify(
+      study: Study,
+      inviter: User,
+      invited: User,
+      relation: Option[Relation],
+  ): Funit = {
+    val shouldNotify = !inviter.marks.troll || relation.has(Follow)
+    val rateLimitCost =
+      if (relation has Follow) 10
+      else if (inviter.roles has "ROLE_COACH") 20
+      else if (inviter.hasTitle) 20
+      else if (inviter.perfs.bestRating >= 2000) 50
+      else if (invited.hasTitle) 200
+      else 100
+    shouldNotify ?? notifyRateLimit(inviter.id, rateLimitCost) {
       val notificationContent = InvitedToStudy(
-        InvitedToStudy.InvitedBy(study.ownerId),
+        InvitedToStudy.InvitedBy(inviter.id),
         InvitedToStudy.StudyName(study.name.value),
         InvitedToStudy.StudyId(study.id.value),
       )
-      val notification = Notification.make(Notification.Notifies(invitedId), notificationContent)
+      val notification = Notification.make(Notification.Notifies(invited.id), notificationContent)
       notifyApi.addNotification(notification)
     }(funit)
+  }
 
   def admin(study: Study, user: User): Funit =
     studyRepo.coll {

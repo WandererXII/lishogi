@@ -63,7 +63,9 @@ final class PostGameStudyApi(
         List(user.id.some, invitedUser.map(_.id)).flatten,
       )
       .flatMap(scs => insertNewStudy(scs))
-      .dmap(_.id)
+      .flatMap { study =>
+        invitedUser.??(inviter.notify(study, user, _)) inject study.id
+      }
 
   def getGameOfUser(gameId: Game.ID, user: User): Fu[Option[Game]] =
     getGame(gameId).map(_.filter(_.userIds.contains(user.id)))
