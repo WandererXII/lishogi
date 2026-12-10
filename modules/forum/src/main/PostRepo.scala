@@ -101,8 +101,9 @@ final class PostRepo(val coll: Coll, filter: Filter = Safe)(implicit
     coll.one[Post](
       $doc(
         "createdAt" $gt DateTime.now.minusHours(1),
-        "userId" -> ~post.userId,
-        "text"   -> post.text,
+        "userId"  -> ~post.userId,
+        "topicId" -> post.topicId,
+        "text"    -> post.text,
       ),
     )
 
