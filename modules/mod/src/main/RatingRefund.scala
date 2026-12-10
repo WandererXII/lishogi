@@ -63,7 +63,7 @@ final private class RatingRefund(
           val newPerf = victim.user.perfs(pt) refund points
           userRepo.setPerf(victim.user.id, pt, newPerf) >>
             historyApi.setPerfRating(victim.user, pt, newPerf.intRating) >>
-            rankingApi.save(victim.user, pt, newPerf) >>
+            (victim.user.enabled ?? rankingApi.save(victim.user, pt, newPerf)) >>
             notifier.refund(victim, pt, points)
         }
 
