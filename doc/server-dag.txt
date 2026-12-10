@@ -34,9 +34,8 @@ tournament:  round
 timeline:    relation
 simul:       round
 report:      playban
-perfStat:    game
 evaluation:  analyse
-mod:         evaluation, perfStat, report, simul, tournament
+mod:         evaluation, report, simul, tournament
 team:        mod
 search:      common
 teamSearch:  search, team
@@ -50,6 +49,7 @@ setup:       lobby
 challenge:   tournament
 push:        challenge
 plan:        notify
+perfStat:    game
 learn:       user
 gameSearch:  game, search
 forum:       mod
