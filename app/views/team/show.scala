@@ -15,6 +15,8 @@ object show {
 
   import trans.team._
 
+  private def canSubscribe(t: Team, info: TeamInfo) = t.enabled && info.mine
+
   def apply(
       t: Team,
       members: Paginator[lila.common.LightUser],
@@ -33,26 +35,21 @@ object show {
           description = shorten(t.description, 152),
         )
         .some,
-      moreJs =
-        for {
-          v    <- socketVersion
-          chat <- chatOption
-        } yield frag(
-          moduleJsTag(
-            "team",
-            Json.obj(
-              "id"            -> t.id,
-              "socketVersion" -> v.value,
-              "chat" -> views.html.chat.json(
-                chat.chat,
-                name = if (t.isChatFor(_.LEADERS)) leadersChat.txt() else trans.chatRoom.txt(),
-                timeout = chat.timeout,
-                resourceId = lila.chat.Chat.ResourceId(s"team/${chat.chat.id}"),
-                localMod = ctx.userId exists t.leaders.contains,
-              ),
-            ),
-          ),
-        ),
+      moreJs = (chatOption.isDefined || canSubscribe(t, info)) option moduleJsTag(
+        "team",
+        Json
+          .obj("id" -> t.id)
+          .add("socketVersion" -> socketVersion.map(_.value))
+          .add("chat" -> chatOption.map { chat =>
+            views.html.chat.json(
+              chat.chat,
+              name = if (t.isChatFor(_.LEADERS)) leadersChat.txt() else trans.chatRoom.txt(),
+              timeout = chat.timeout,
+              resourceId = lila.chat.Chat.ResourceId(s"team/${chat.chat.id}"),
+              localMod = ctx.userId exists t.leaders.contains,
+            )
+          }),
+      ),
       canonicalPath = lila.common.CanonicalPath(routes.Team.show(t.id)).some,
     ) {
       val enabledOrLeader = t.enabled || info.ledByMe || isGranted(_.Admin)
@@ -95,7 +92,7 @@ object show {
                   )
                 else ctx.isAuth option joinButton(t),
               ),
-              (t.enabled && info.mine) option {
+              canSubscribe(t, info) option {
                 postForm(
                   cls    := "team-show__subscribe form3",
                   action := routes.Team.subscribe(t.id),
