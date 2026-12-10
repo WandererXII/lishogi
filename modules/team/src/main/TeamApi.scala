@@ -219,8 +219,12 @@ final class TeamApi(
 
   def quitAll(userId: User.ID): Funit =
     cached.teamIdsList(userId) flatMap { teamIds =>
-      memberRepo.removeByUser(userId) >>
-        teamIds.map { teamRepo.incMembers(_, -1) }.sequenceFu.void
+      memberRepo.removeByUser(userId) >>- cached.invalidateTeamIds(userId) >>
+        deleteRequestsByUserId(userId) >>
+        teamIds.map { teamRepo.incMembers(_, -1) }.sequenceFu.void >>
+        teamRepo.teamIdsByLeader(userId).flatMap {
+          _.map { removeLeader(_, userId) }.sequenceFu.void
+        }
     }
 
   // only mods can kick the creator of the team

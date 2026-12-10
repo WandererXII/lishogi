@@ -42,6 +42,10 @@ final class TeamRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
         "_id",
       )
 
+  // including disabled teams
+  def teamIdsByLeader(userId: User.ID): Fu[List[Team.ID]] =
+    coll.primitive[Team.ID]($doc("leaders" -> userId), "_id")
+
   def leadersOf(teamId: Team.ID): Fu[Set[User.ID]] =
     coll.primitiveOne[Set[User.ID]]($id(teamId), "leaders").dmap(~_)
 
