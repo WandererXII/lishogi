@@ -225,7 +225,13 @@ final class TeamApi(
   private case class TagifyUser(value: String)
   implicit private val TagifyUserReads: Reads[TagifyUser] = Json.reads[TagifyUser]
 
-  def setLeaders(team: Team, json: String, by: User, byMod: Boolean): Funit = {
+  // none if refused, otherwise the given names that aren't members and were left out
+  def setLeaders(
+      team: Team,
+      json: String,
+      by: User,
+      byMod: Boolean,
+  ): Fu[Option[Set[String]]] = {
     val leaders: Set[User.ID] = Try {
       json.trim.nonEmpty ?? {
         Json.parse(json).validate[List[TagifyUser]] match {
@@ -245,10 +251,12 @@ final class TeamApi(
         ) {
           cached.leaders.put(team.id, fuccess(ids))
           logger.info(s"valid setLeaders ${team.id}: ${ids mkString ", "} by @${by.id}")
-          teamRepo.setLeaders(team.id, ids).void
+          teamRepo.setLeaders(team.id, ids) >>-
+            (team.leaders ++ ids).foreach(cached.nbRequests.invalidate) inject
+            (leaders diff ids).some
         } else {
           logger.info(s"invalid setLeaders ${team.id}: ${ids mkString ", "} by @${by.id}")
-          funit
+          fuccess(none)
         }
       }
     }

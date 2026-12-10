@@ -13,6 +13,7 @@ import lila.app._
 import lila.common.HTTPRequest
 import lila.common.config.MaxPerSecond
 import lila.hub.LightTeam
+import lila.i18n.I18nKeys.{ team => trans }
 import lila.security.Granter
 import lila.team.Joined
 import lila.team.Motivate
@@ -166,9 +167,15 @@ final class Team(
         implicit val req = ctx.body
         forms.leaders(team).bindFromRequest().value ?? {
           api.setLeaders(team, _, me, isGranted(_.ManageTeam))
-        } inject Redirect(
-          routes.Team.show(team.id),
-        ).flashSuccess
+        } map { res =>
+          val redirect = Redirect(routes.Team.show(team.id))
+          res match {
+            case Some(ignored) if ignored.isEmpty => redirect.flashSuccess
+            case Some(_) =>
+              redirect.flashSuccess(trans.leadersSavedWithoutNonMembers.txt())
+            case _ => redirect.flashFailure(trans.leadersNotChanged.txt())
+          }
+        }
       }
     }
 
