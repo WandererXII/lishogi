@@ -245,6 +245,11 @@
 	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s が再開を提案しました。</string>
 	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s が再開を拒否しました。</string>
 	<string name="yourOpponentProposesResumption">あなたの対戦相手が再開を提案しています。</string>
+	<string name="xGetsMoreTime" comment="%s - sente(black)/gote(white)">%s gets more time</string>
+	<plurals name="xGetsNbMoreSeconds" comment="%1$s - sente(black)/gote(white), %2$s - number of seconds">
+		<item quantity="other">%1$s gets %2$s more seconds</item>
+	</plurals>
+	<string name="lishogiHasBeenUpdated">Lishogi has been updated! Sorry for the inconvenience.</string>
 	<string name="makeASealedMove">再開後に指される封じ手を指してください。</string>
 	<string name="waitingForASealedMove">対戦相手が封じ手を指すのを待っています。</string>
 	<string name="accept">承諾</string>
