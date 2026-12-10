@@ -93,14 +93,35 @@ final class PostApi(
     else if (!post.canStillBeEdited || post.shadowbannedSince(user))
       fuccess(Left("Post can no longer be edited"))
     else {
-      val newPost = post.editPost(DateTime.now, spam replace newText)
-      env.postRepo.coll.update.one($id(post.id), newPost) >>- {
-        if (newPost.text != post.text) shutup ! {
-          if (newPost.isTeam)
-            lila.hub.actorApi.shutup.RecordTeamForumMessage(user.id, newPost.text)
-          else lila.hub.actorApi.shutup.RecordPublicForumMessage(user.id, newPost.text)
+      val edited  = post.editPost(DateTime.now, spam replace newText)
+      val changed = edited.text != post.text
+      for {
+        lang  <- changed ?? detectLanguage(newText)
+        categ <- changed ?? env.categRepo.bySlug(topic.categId)
+        newPost = edited.copy(lang = lang.map(_.language) orElse post.lang)
+        _ <- env.postRepo.coll.update.one(
+          $id(post.id),
+          $set(
+            "text"        -> newPost.text,
+            "editHistory" -> newPost.editHistory,
+            "updatedAt"   -> newPost.updatedAt,
+            "lang"        -> newPost.lang,
+          ),
+        )
+      } yield {
+        if (changed) {
+          if (!categ.exists(_.quiet)) {
+            indexer ! InsertPost(newPost)
+            env.recent.invalidate()
+          }
+          shutup ! {
+            if (newPost.isTeam)
+              lila.hub.actorApi.shutup.RecordTeamForumMessage(user.id, newPost.text)
+            else lila.hub.actorApi.shutup.RecordPublicForumMessage(user.id, newPost.text)
+          }
         }
-      } inject Right(newPost)
+        Right(newPost)
+      }
     }
 
   def urlData(postId: String, forUser: Option[User]): Fu[Option[PostUrlData]] =
