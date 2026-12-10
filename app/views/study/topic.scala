@@ -33,7 +33,7 @@ object topic {
         main(cls := "page-menu__content study-topics box box-pad")(
           h1(trans.study.studyTopics()),
           myForm.map { form =>
-            postForm(cls := "form3", action := routes.Study.topics(langCode))(
+            postForm(cls := "form3", action := routes.Study.setTopics(langCode))(
               form3.group(form("topics"), trans.study.topicsDescription())(
                 form3.textarea(_)(rows := 10),
               ),

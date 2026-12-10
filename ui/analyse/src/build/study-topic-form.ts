@@ -31,7 +31,7 @@ window.lishogi.ready.then(() => {
       clearTimeout(clickDebounce);
       clickDebounce = setTimeout(() => {
         if (!e.detail.tag.classList.contains('tagify__tag--editable')) {
-          location.href = `/study/topic/${encodeURIComponent(e.detail.data.value)}/mine`;
+          location.href = `/study/topic/${encodeURIComponent(e.detail.data.value)}/all/mine`;
         }
       }, 200);
     })

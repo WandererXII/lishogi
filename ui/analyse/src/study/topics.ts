@@ -38,7 +38,7 @@ export function view(ctrl: StudyCtrl): VNode {
       h(
         'a.chip',
         {
-          attrs: { href: `/study/topic/${encodeURIComponent(topic)}/hot` },
+          attrs: { href: `/study/topic/${encodeURIComponent(topic)}/all/hot` },
         },
         topic,
       ),

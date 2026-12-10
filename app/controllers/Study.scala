@@ -612,17 +612,23 @@ final class Study(
         }
     }
 
-  def setTopics =
+  def setTopics(lang: String) =
     AuthBody { implicit ctx => me =>
       implicit val req = ctx.body
       lila.study.StudyForm.topicsForm
         .bindFromRequest()
         .fold(
-          _ => Ok(Json.obj("reload" -> true)).fuccess,
+          _ => Redirect(routes.Study.topics(lang)).fuccess,
           topics =>
             env.study.topicApi.userTopics(me, topics) inject
-              Ok(Json.obj("reload" -> true)),
+              Redirect(routes.Study.topics(lang)),
         )
+    }
+
+  // list URLs from before the language segment
+  def oldList(list: String, order: String) =
+    Action { req =>
+      Redirect(s"/study/$list/${Lang.default}/$order", req.queryString, MOVED_PERMANENTLY)
     }
 
   private[controllers] def CanViewResult(

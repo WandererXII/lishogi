@@ -168,10 +168,12 @@ POST  /study/$id<\w{8}>/clear-chat      controllers.Study.clearChat(id: String)
 POST  /study/$id<\w{8}>/import-notation controllers.Study.importNotation(id: String)
 GET   /study/$id<\w{8}>/multi-board     controllers.Study.multiBoard(id: String, page: Int ?= 1)
 POST  /study/$id<\w{8}>/admin           controllers.Study.admin(id: String)
-GET   /study/topic/:lang                controllers.Study.topics(lang: String)
-POST  /study/topic                      controllers.Study.setTopics
-GET   /study/topic/:topic/:lang/:order  controllers.Study.byTopic(topic: String, lang: String, order: String, page: Int ?= 1)
 GET   /study/topic/autocomplete         controllers.Study.topicAutocomplete
+GET   /study/topic/:lang                controllers.Study.topics(lang: String)
+POST  /study/topic/:lang                controllers.Study.setTopics(lang: String)
+GET   /study/topic/:topic/:lang/:order  controllers.Study.byTopic(topic: String, lang: String, order: String, page: Int ?= 1)
+GET   /study/topic                      controllers.Main.movedPermanently(to: String = "/study/topic/all")
+GET   /study/$list<(?:all|mine|member|public|private|likes|(?:by|topic|post-game-study)/[^/]+)>/$order<hot|newest|oldest|updated|popular|mine> controllers.Study.oldList(list: String, order: String)
 
 # Learn
 GET   /learn                           controllers.Learn.index

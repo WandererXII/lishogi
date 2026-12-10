@@ -22,7 +22,7 @@ export function studyModal(gameId: string, orientation: Color, onClose: () => vo
             {
               attrs: {
                 'data-icon': icons.infoCircle,
-                href: `/study/post-game-study/${gameId}/hot`,
+                href: `/study/post-game-study/${gameId}/all/hot`,
               },
             },
             i18n('postGameStudiesOfGame'),
