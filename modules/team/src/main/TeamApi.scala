@@ -68,18 +68,14 @@ final class TeamApi(
 
   def update(team: Team, edit: TeamEdit, me: User): Funit =
     edit.trim pipe { e =>
-      team.copy(
-        location = e.location,
-        description = e.description,
-        open = e.isOpen,
-        chat = e.chat,
-      ) pipe { team =>
-        teamRepo.coll.update.one($id(team.id), team).void >>
-          !team.leaders(me.id) ?? {
-            modLog.teamEdit(me.id, team.createdBy, team.name)
-          } >>-
-          (indexer ! InsertTeam(team))
-      }
+      teamRepo.update(team.id, e) >>
+        !team.leaders(me.id) ?? {
+          modLog.teamEdit(me.id, team.createdBy, team.name)
+        } >>
+        // closed teams must stay out of search
+        teamRepo.enabled(team.id).map {
+          _ foreach { team => indexer ! InsertTeam(team) }
+        }
     }
 
   def mine(me: User): Fu[List[Team]] =

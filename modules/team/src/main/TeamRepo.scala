@@ -48,6 +48,23 @@ final class TeamRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
   def setLeaders(teamId: Team.ID, leaders: Set[User.ID]): Funit =
     coll.updateField($id(teamId), "leaders", leaders).void
 
+  // only the fields of the edit form
+  def update(teamId: Team.ID, edit: TeamEdit): Funit = {
+    val set = $doc(
+      "description" -> edit.description,
+      "open"        -> edit.isOpen,
+      "chat"        -> edit.chat,
+    )
+    coll.update
+      .one(
+        $id(teamId),
+        edit.location.fold($set(set) ++ $unset("location")) { l =>
+          $set(set ++ $doc("location" -> l))
+        },
+      )
+      .void
+  }
+
   def leads(teamId: Team.ID, userId: User.ID) =
     coll.exists($id(teamId) ++ $doc("leaders" -> userId))
 
