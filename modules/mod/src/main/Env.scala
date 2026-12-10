@@ -22,7 +22,6 @@ final class Env(
     db: lila.db.Db,
     reporter: lila.hub.actors.Report,
     shoginet: lila.hub.actors.Shoginet,
-    perfStat: lila.perfStat.Env,
     reportApi: lila.report.ReportApi,
     lightUserApi: lila.user.LightUserApi,
     securityApi: lila.security.SecurityApi,

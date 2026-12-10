@@ -10,7 +10,6 @@ import lila.game.BSONHandlers._
 import lila.game.Game
 import lila.game.GameRepo
 import lila.game.Query
-import lila.perfStat.PerfStat
 import lila.rating.PerfType
 import lila.report.Suspect
 import lila.report.Victim
@@ -25,7 +24,6 @@ final private class RatingRefund(
     historyApi: lila.history.HistoryApi,
     rankingApi: lila.user.RankingApi,
     logApi: ModlogApi,
-    perfStat: lila.perfStat.Env,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import RatingRefund._
@@ -58,10 +56,8 @@ final private class RatingRefund(
             } yield refs.add(victim, g.perfType, -diff, rating)) | refs
           }
 
-        def pointsToRefund(ref: Refund, curRating: Int, perfs: PerfStat): Int = {
-          ref.diff - (ref.diff + curRating - ref.topRating atLeast 0) / 2 atMost
-            perfs.highest.fold(100) { _.int - curRating + 20 }
-        }.squeeze(0, 150)
+        def pointsToRefund(ref: Refund, curRating: Int): Int =
+          (ref.diff - (ref.diff + curRating - ref.topRating atLeast 0) / 2).squeeze(0, 150)
 
         def refundPoints(victim: Victim, pt: PerfType, points: Int): Funit = {
           val newPerf = victim.user.perfs(pt) refund points
@@ -74,16 +70,10 @@ final private class RatingRefund(
         def applyRefund(ref: Refund) =
           userRepo byId ref.victim flatMap {
             _ ?? { user =>
-              perfStat.get(user, ref.perf) flatMap { perfs =>
-                val points = pointsToRefund(
-                  ref,
-                  curRating = user.perfs(ref.perf).intRating,
-                  perfs = perfs,
-                )
-                (points > 0) ?? {
-                  logger.info(s"Refunding $ref -> $points")
-                  refundPoints(Victim(user), ref.perf, points)
-                }
+              val points = pointsToRefund(ref, curRating = user.perfs(ref.perf).intRating)
+              (points > 0) ?? {
+                logger.info(s"Refunding $ref -> $points")
+                refundPoints(Victim(user), ref.perf, points)
               }
             }
           }
