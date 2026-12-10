@@ -435,7 +435,10 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       xhrReload();
     },
     members(d: any) {
+      const wasMember = !!members.myMember();
       members.update(d);
+      // kicked or left: this page must stop receiving the private study's updates
+      if (wasMember && !members.myMember() && data.visibility === 'private') return li.reload();
       configureAnalysis();
       redraw();
     },

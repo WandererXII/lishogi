@@ -195,6 +195,9 @@ object RoomSocket {
         s"tell/room/chat $roomId $version ${P.Out.boolean(isTroll)} ${Json stringify payload}"
       def stop(roomId: RoomId) =
         s"room/stop $roomId"
+      // only study rooms support it in lila-ws
+      def kick(roomId: RoomId, userId: User.ID) =
+        s"room/kick $roomId $userId"
     }
   }
 

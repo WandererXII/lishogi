@@ -420,14 +420,17 @@ final class StudyApi(
             .isPostGameStudyWithOpponentPlayer(userId))
         }
         allowed ?? {
-          studyRepo.removeMember(study, userId) >>-
+          studyRepo.removeMember(study, userId) >>- {
             onMembersChange(study, (study.members - userId), study.members.ids)
+            if (study.isPrivate) sendTo(study.id)(_.kick(userId))
+          }
         }
       }
     }
 
   def isContributor = studyRepo.isContributor _
   def isMember      = studyRepo.isMember _
+  def isAdminMember = studyRepo.isAdminMember _
 
   private def onMembersChange(
       study: Study,

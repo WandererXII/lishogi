@@ -327,6 +327,9 @@ final private class StudySocket(
     )
   def reloadMembers(members: StudyMembers, sendTo: Iterable[User.ID])(studyId: Study.Id) =
     send(RP.Out.tellRoomUsers(studyId, sendTo, makeMessage("members", members)))
+  // closes that user's connections to this study
+  def kick(userId: User.ID)(studyId: Study.Id) =
+    send(RP.Out.kick(studyId, userId))
 
   def setComment(pos: Position.Ref, comment: Comment, who: Who) =
     version(
