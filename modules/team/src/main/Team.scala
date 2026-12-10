@@ -93,9 +93,15 @@ object Team {
       chat = ChatFor.MEMBERS,
     )
 
+  // pages at /team/:id and /api/team/:id, see conf/routes
+  private val reservedIds =
+    Set("new", "me", "leader", "all", "requests", "search", "autocomplete", "of")
+
   def nameToId(name: String) =
     (lila.common.String slugify name) pipe { slug =>
       // if most chars are not latin, go for random slug
-      if (slug.sizeIs > (name.size / 2)) slug else lila.common.ThreadLocalRandom nextString 8
+      val id =
+        if (slug.sizeIs > (name.size / 2)) slug else lila.common.ThreadLocalRandom nextString 8
+      if (reservedIds(id)) s"n-$id" else id
     }
 }
