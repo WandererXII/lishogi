@@ -277,10 +277,12 @@ final class Study(
     }
 
   def chapterMeta(id: String, chapterId: String) =
-    Open { _ =>
-      env.study.chapterRepo.byId(chapterId).map {
-        _.filter(_.studyId.value == id) ?? { chapter =>
-          Ok(env.study.jsonView.chapterConfig(chapter))
+    Open { implicit ctx =>
+      OptionFuResult(env.study.api byId id) { study =>
+        CanViewResult(study) {
+          OptionResult(env.study.chapterRepo.byIdAndStudy(chapterId, study.id)) { chapter =>
+            Ok(env.study.jsonView.chapterConfig(chapter))
+          }
         }
       }
     }
