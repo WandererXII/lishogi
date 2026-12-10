@@ -121,18 +121,22 @@ final class PostApi(
       }
     }
 
-  def react(postId: String, me: User, reaction: String, v: Boolean): Fu[Option[Post]] =
-    Post.reactions(reaction) ?? {
-      if (v) lila.mon.forum.reaction(reaction).increment()
-      env.postRepo.coll
-        .findAndUpdateEasy[Post](
-          selector = $id(postId),
-          update = {
-            if (v) $addToSet(s"reactions.$reaction" -> me.id)
-            else $pull(s"reactions.$reaction"       -> me.id)
-          },
-          fetchNewObject = true,
-        )
+  def react(post: Post, me: User, reaction: String, v: Boolean): Fu[Option[Post]] =
+    (Post.reactions(reaction) && !post.erased && post.visibleBy(me)) ?? {
+      // shadowbanned: don't record the reaction, others would see it
+      if (v && me.marks.troll) fuccess(post.some)
+      else {
+        if (v) lila.mon.forum.reaction(reaction).increment()
+        env.postRepo.coll
+          .findAndUpdateEasy[Post](
+            selector = $id(post.id),
+            update = {
+              if (v) $addToSet(s"reactions.$reaction" -> me.id)
+              else $pull(s"reactions.$reaction"       -> me.id)
+            },
+            fetchNewObject = true,
+          )
+      }
     }
 
   def views(posts: List[Post]): Fu[List[PostView]] =

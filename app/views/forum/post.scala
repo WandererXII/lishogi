@@ -72,7 +72,7 @@ object post {
         if (post.erased) "<erased>"
         else richText(post.text),
       ),
-      reactions(post, canReact),
+      reactions(post, canReact && !post.erased),
       ctx.userId.exists(post.shouldShowEditForm(_)) option
         postForm(cls := "edit-post-form", action := routes.ForumPost.edit(post.id))(
           textarea(

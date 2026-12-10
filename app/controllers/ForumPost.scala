@@ -92,9 +92,13 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
 
   def react(id: String, reaction: String, v: Boolean) =
     Auth { implicit ctx => me =>
-      postApi.react(id, me, reaction, v) map {
-        _ ?? { post =>
-          Ok(views.html.forum.post.reactions(post, canReact = true))
+      OptionFuResult(postApi.get(id)) { case (topic, post) =>
+        isGrantedReact(topic.categId) flatMap {
+          _ ?? postApi.react(post, me, reaction, v)
+        } map {
+          _ ?? { newPost =>
+            Ok(views.html.forum.post.reactions(newPost, canReact = true))
+          }
         }
       }
     }

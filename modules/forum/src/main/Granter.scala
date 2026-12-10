@@ -13,7 +13,15 @@ trait Granter {
   protected def userOwnsTeam(teamId: String, userId: String): Fu[Boolean]
 
   def isGrantedWrite(categSlug: String)(implicit ctx: UserContext): Fu[Boolean] =
-    ctx.me.filter(isOldEnoughToForum) ?? { me =>
+    ctx.me.filter(u => !u.kid && isOldEnoughToForum(u)) ?? { me =>
+      categSlug match {
+        case TeamSlugPattern(teamId) => userBelongsToTeam(teamId, me.id)
+        case _                       => fuTrue
+      }
+    }
+
+  def isGrantedReact(categSlug: String)(implicit ctx: UserContext): Fu[Boolean] =
+    ctx.me.filterNot(_.kid) ?? { me =>
       categSlug match {
         case TeamSlugPattern(teamId) => userBelongsToTeam(teamId, me.id)
         case _                       => fuTrue
