@@ -260,8 +260,10 @@ final class StudyApi(
                     who,
                   ),
                 )
-                (opts.promoteToMainline && !Path.isMainline(chapter.root, newPosition.path)) ??
-                  promote(study.id, position.ref + node, toMainline = true)(who)
+                // sequenced on its own: waiting for it here would block the study's queue
+                if (opts.promoteToMainline && !Path.isMainline(chapter.root, newPosition.path))
+                  promote(study.id, newPosition, toMainline = true)(who).unit
+                funit
               }
           }
       }
