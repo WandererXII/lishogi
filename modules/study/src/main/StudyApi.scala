@@ -381,8 +381,8 @@ final class StudyApi(
         study.isPostGameStudyWithOpponentPlayer(who.u) && !study.isPostGameStudyWithOpponentPlayer(
           userId,
         ),
-      )) flatMap {
-        _ ?? {
+      )) flatMap { allowed =>
+        (allowed && study.isMember(userId)) ?? {
           val role    = StudyMember.Role.byId.getOrElse(roleStr, StudyMember.Role.Read)
           val members = study.members.update(userId, _.copy(role = role))
           studyRepo.setRole(study, userId, role) >>- onMembersChange(study, members, members.ids)
