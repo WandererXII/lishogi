@@ -170,13 +170,21 @@ function textareaHook(ctrl: AnalyseCtrl, field: 'deviation' | 'hint'): Hooks {
         const node = ctrl.node;
         node.gamebook = node.gamebook || {};
         node.gamebook[field] = el.value.trim();
-        saveNode(ctrl, node.gamebook, 50);
+        saveNode(ctrl, node.gamebook);
       };
       vnode.data!.path = ctrl.path;
+      vnode.data!.value = value;
     },
     postpatch(old: VNode, vnode: VNode) {
-      if (old.data!.path !== ctrl.path) (vnode.elm as HTMLInputElement).value = value;
+      const el = vnode.elm as HTMLInputElement;
+      // also show edits made by other members, unless there's newer text being typed
+      if (
+        old.data!.path !== ctrl.path ||
+        (old.data!.value !== value && old.data!.value === el.value.trim())
+      )
+        el.value = value;
       vnode.data!.path = ctrl.path;
+      vnode.data!.value = value;
     },
   };
 }

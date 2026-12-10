@@ -252,6 +252,7 @@ final private class StudySocket(
 
   import lila.tree.Node.clockWrites
   import lila.tree.Node.commentWriter
+  import lila.tree.Node.gamebookWriter
   import lila.tree.Node.glyphsWriter
   import lila.tree.Node.shapesWrites
   private type SendToStudy = Study.Id => Unit
@@ -350,6 +351,15 @@ final private class StudySocket(
       Json.obj(
         "p" -> pos,
         "g" -> glyphs,
+        "w" -> who,
+      ),
+    )
+  def setGamebook(pos: Position.Ref, gamebook: Gamebook, who: Who) =
+    version(
+      "setGamebook",
+      Json.obj(
+        "p" -> pos,
+        "g" -> gamebook,
         "w" -> who,
       ),
     )

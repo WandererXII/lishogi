@@ -477,6 +477,21 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       ctrl.tree.setCommentAt(d.c, position.path);
       redraw();
     },
+    setGamebook(d: any) {
+      const position = d.p;
+      const who = d.w;
+      setMemberActive(who);
+      if (wrongChapter(d)) return;
+      if (who && who.s === li.sri) return;
+      ctrl.tree.updateAt(position.path, node => {
+        // edited in place: keeps the shapes added by gamebook play
+        node.gamebook = node.gamebook || {};
+        node.gamebook.deviation = d.g.deviation;
+        node.gamebook.hint = d.g.hint;
+      });
+      if (ctrl.path === position.path) gamebookPlay?.onGamebookChange();
+      redraw();
+    },
     setTags(d: any) {
       setMemberActive(d.w);
       if (d.chapterId !== vm.chapterId) return;

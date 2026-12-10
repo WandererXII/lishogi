@@ -596,8 +596,10 @@ final class StudyApi(
           chapter.setGamebook(gamebook, position.path) match {
             case Some(newChapter) =>
               studyRepo.updateNow(study)
-              chapterRepo.setGamebook(gamebook)(newChapter, position.path) >>-
+              chapterRepo.setGamebook(gamebook)(newChapter, position.path) >>- {
+                sendTo(study.id)(_.setGamebook(position, gamebook, who))
                 indexStudy(study)
+              }
             case None =>
               fufail(s"Invalid setGamebook $studyId $position") >>-
                 reloadSriBecauseOf(study, who.sri, chapter.id)

@@ -102,6 +102,12 @@ export default class GamebookPlayCtrl {
     if (this.state.hint) this.state.showHint = !this.state.showHint;
   };
 
+  onGamebookChange = (): void => {
+    if (this.state.feedback !== 'play') return;
+    this.state.hint = this.root.node.gamebook?.hint;
+    if (!this.state.hint) this.state.showHint = false;
+  };
+
   solution = (): void => {
     this.root.shogiground.setShapes(
       makeShapesFromUsi(this.root.turnColor(), this.root.node.children[0].usi!, 'engine'),
