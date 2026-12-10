@@ -147,14 +147,19 @@ function renderHint(ctrl: AnalyseCtrl): VNode {
   ]);
 }
 
-const saveNode = throttle(500, (ctrl: AnalyseCtrl, gamebook: Tree.Gamebook) => {
-  ctrl.socket.send('setGamebook', {
-    path: ctrl.path,
-    ch: ctrl.study!.vm.chapterId,
-    gamebook: gamebook,
+// one throttle per edited move, so a delayed save isn't replaced by an edit of another move
+const savers: Record<string, (gamebook: Tree.Gamebook) => void> = {};
+
+function saveNode(ctrl: AnalyseCtrl, gamebook: Tree.Gamebook): void {
+  const path = ctrl.path;
+  const ch = ctrl.study!.vm.chapterId;
+  const key = `${ch} ${path}`;
+  savers[key] ??= throttle(500, (gamebook: Tree.Gamebook) => {
+    ctrl.socket.send('setGamebook', { path, ch, gamebook });
+    ctrl.redraw();
   });
-  ctrl.redraw();
-});
+  savers[key](gamebook);
+}
 
 function nodeGamebookValue(node: Tree.Node, field: 'deviation' | 'hint'): string {
   return node.gamebook?.[field] || '';
