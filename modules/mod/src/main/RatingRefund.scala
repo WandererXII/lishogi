@@ -69,7 +69,7 @@ final private class RatingRefund(
 
         def applyRefund(ref: Refund) =
           userRepo byId ref.victim flatMap {
-            _ ?? { user =>
+            _.filterNot(_.lame) ?? { user =>
               val points = pointsToRefund(ref, curRating = user.perfs(ref.perf).intRating)
               (points > 0) ?? {
                 logger.info(s"Refunding $ref -> $points")
