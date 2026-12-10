@@ -64,7 +64,7 @@ final private[forum] class TopicApi(
           topicId = topic.id,
           author = none,
           userId = ctx.me map (_.id),
-          ip = ctx.isAnon option ctx.req.remoteAddress,
+          ip = ctx.req.remoteAddress.some,
           troll = ctx.troll,
           hidden = topic.hidden,
           text = spam.replace(data.post.text),
