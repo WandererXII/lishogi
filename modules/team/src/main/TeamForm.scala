@@ -35,7 +35,10 @@ final private[team] class TeamForm(
       Fields.gameId,
       Fields.move,
     )(TeamSetup.apply)(TeamSetup.unapply)
-      .verifying("This team already exists", d => !teamExists(d).await(2 seconds, "teamExists"))
+      .verifying(
+        lila.i18n.I18nKeys.team.teamAlreadyExists.key,
+        d => !teamExists(d).await(2 seconds, "teamExists"),
+      )
       .verifying(captchaFailMessage, validateCaptcha _),
   )
 

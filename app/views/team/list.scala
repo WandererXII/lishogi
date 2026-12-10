@@ -41,7 +41,7 @@ object list {
     }
 
   def ledByMe(teams: List[lila.team.Team])(implicit ctx: Context) =
-    bits.layout(title = myTeams.txt()) {
+    bits.layout(title = teamsIlead.txt()) {
       main(cls := "team-list page-menu")(
         bits.menu("leader".some),
         div(cls := "page-menu__content box")(

@@ -63,13 +63,13 @@ object form {
             },
             form3.group(form("location"), trans.location())(form3.input(_)),
             form3.group(form("description"), trans.description())(form3.textarea(_)(rows := 10)),
-            form3.group(form("chat"), frag("Team chat")) { f =>
+            form3.group(form("chat"), teamChat()) { f =>
               form3.select(
                 f,
                 Seq(
-                  Team.ChatFor.NONE    -> "No chat",
-                  Team.ChatFor.LEADERS -> "Team leaders",
-                  Team.ChatFor.MEMBERS -> "Team members",
+                  Team.ChatFor.NONE    -> noChat.txt(),
+                  Team.ChatFor.LEADERS -> teamLeaders.txt(),
+                  Team.ChatFor.MEMBERS -> teamMembers.txt(),
                 ),
               )
             },
@@ -84,7 +84,7 @@ object form {
               submitButton(
                 dataIcon := Icons.cancel,
                 cls      := "text button button-empty button-red confirm",
-                st.title := "Closes the team forever.", // can actually be reverted
+                st.title := closeTeamHelp.txt(), // can actually be reverted
               )(trans.close()),
             ),
             isGranted(_.ManageTeam) option
@@ -92,7 +92,7 @@ object form {
                 submitButton(
                   dataIcon := Icons.trashBin,
                   cls      := "text button button-empty button-red confirm",
-                  st.title := "Deletes the team and its memberships. Cannot be reverted!",
+                  st.title := deleteTeamHelp.txt(),
                 )(trans.delete()),
               ),
           ),

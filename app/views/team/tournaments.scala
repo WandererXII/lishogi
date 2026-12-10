@@ -67,9 +67,9 @@ object tournaments {
           ),
           td(cls := "infos")(
             frag(
-              tour.teamBattle map { battle =>
-                frag(battle.teams.size, " teams battle")
-              } getOrElse "Inner team",
+              tour.teamBattle.fold(trans.team.teamTournament()) { battle =>
+                trans.team.xTeamsBattle.pluralSame(battle.teams.size)
+              },
               br,
               renderStartsAt(tour),
             ),

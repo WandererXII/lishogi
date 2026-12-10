@@ -68,13 +68,13 @@ object message {
     }
 
   def teamCreateLimit(implicit ctx: Context) =
-    apply("Cannot create a team") {
-      "You have already created a team this week."
+    apply(trans.team.cannotCreateTeam.txt()) {
+      trans.team.tooManyTeamsCreated()
     }
 
   def teamJoinLimit(implicit ctx: Context) =
-    apply("Cannot join the team") {
-      "You have already joined too many teams."
+    apply(trans.team.cannotJoinTeam.txt()) {
+      trans.team.tooManyTeamsJoined()
     }
 
   def authFailed(implicit ctx: Context) =

@@ -62,7 +62,7 @@ object show {
         div(cls := "box__top")(
           h1(cls := "text", dataIcon := Icons.banner)(t.name),
           div(
-            if (t.disabled) span(cls := "staff")("CLOSED")
+            if (t.disabled) span(cls := "staff")(teamClosed())
             else nbMembers.plural(t.nbMembers, strong(t.nbMembers.localize)),
           ),
         ),
@@ -99,7 +99,7 @@ object show {
                 )(
                   div(
                     span(form3.cmnToggle("team-subscribe", "subscribe", checked = info.subscribed)),
-                    label(`for` := "team-subscribe")("Subscribe to team messages"),
+                    label(`for` := "team-subscribe")(subscribeToMessages()),
                   ),
                 )
               },
