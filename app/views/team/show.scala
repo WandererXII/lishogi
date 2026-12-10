@@ -83,7 +83,7 @@ object show {
             ),
             div(cls := "team-show__actions")(
               (t.enabled && !info.mine) option frag(
-                if (info.requestedByMe)
+                if (info.requestedByMe && !t.open)
                   frag(
                     strong(beingReviewed()),
                     postForm(action := routes.Team.quit(t.id))(

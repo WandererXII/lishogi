@@ -113,6 +113,11 @@ final class TeamApi(
       }
     }
 
+  private def invalidateNbRequests(teamId: Team.ID): Funit =
+    teamRepo leadersOf teamId map {
+      _ foreach cached.nbRequests.invalidate
+    }
+
   def join(teamId: Team.ID, me: User, msg: Option[String]): Fu[Option[Requesting]] =
     teamRepo.coll.byId[Team](teamId) flatMap {
       _ ?? { team =>
@@ -140,15 +145,20 @@ final class TeamApi(
     requestable(team, user) flatMap {
       _ ?? {
         val request = Request.make(team = team.id, user = user.id, message = msg)
-        requestRepo.coll.insert.one(request).void >>- (cached.nbRequests invalidate team.createdBy)
+        requestRepo.coll.insert.one(request) >> invalidateNbRequests(team.id)
       }
     }
 
   def cancelRequest(teamId: Team.ID, user: User): Fu[Option[Team]] =
     teamRepo.coll.byId[Team](teamId) flatMap {
       _ ?? { team =>
-        requestRepo.cancel(team.id, user) map (_ option team)
+        removeRequest(team.id, user) map (_ option team)
       }
+    }
+
+  private def removeRequest(teamId: Team.ID, user: User): Fu[Boolean] =
+    requestRepo.cancel(teamId, user) flatMap { removed =>
+      removed ?? invalidateNbRequests(teamId) inject removed
     }
 
   def processRequest(team: Team, request: Request, accept: Boolean): Funit =
@@ -165,14 +175,11 @@ final class TeamApi(
   def deleteRequestsByUserId(userId: User.ID) =
     requestRepo.getByUserId(userId) flatMap {
       _.map { request =>
-        requestRepo.remove(request.id) >>
-          teamRepo.leadersOf(request.team).map {
-            _ foreach cached.nbRequests.invalidate
-          }
+        requestRepo.remove(request.id) >> invalidateNbRequests(request.team)
       }.sequenceFu
     }
 
-  def doJoin(team: Team, user: User): Funit =
+  private def doJoin(team: Team, user: User): Funit =
     !belongsTo(team.id, user.id) flatMap {
       _ ?? {
         memberRepo.add(team.id, user.id) >>
@@ -182,7 +189,7 @@ final class TeamApi(
             Bus.publish(JoinTeam(id = team.id, userId = user.id), "team")
           }
       } recover lila.db.ignoreDuplicateKey
-    }
+    } flatMap { _ => removeRequest(team.id, user).void }
 
   def quit(teamId: Team.ID, me: User): Fu[Option[Team]] =
     teamRepo.coll.byId[Team](teamId) flatMap {
@@ -272,7 +279,8 @@ final class TeamApi(
       memberRepo.userIdsByTeam(team.id).map {
         _ foreach cached.invalidateTeamIds
       } >>
-      requestRepo.removeByTeam(team.id).void >>-
+      requestRepo.removeByTeam(team.id) >>
+      invalidateNbRequests(team.id) >>-
       (indexer ! RemoveTeam(team.id))
 
   // delete for ever, with members but not forums
