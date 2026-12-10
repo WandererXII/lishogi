@@ -24,7 +24,7 @@ function createBuildContext(
     entryPoints: [entryPoint],
     absWorkingDir: pkg.rootDirRealPath,
     bundle: true,
-    target: 'es2017', // todo
+    target: 'es2021',
     format: 'iife',
     charset: 'utf8',
     sourcemap: undefined,

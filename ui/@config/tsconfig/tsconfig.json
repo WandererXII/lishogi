@@ -13,8 +13,8 @@
     "isolatedDeclarations": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "target": "ES2017",
-    "lib": ["DOM", "DOM.Iterable", "ES2017"],
+    "target": "ES2021",
+    "lib": ["DOM", "DOM.Iterable", "ES2021"],
     "types": ["lishogi", "jquery"]
   },
   "include": ["${configDir}/src"]

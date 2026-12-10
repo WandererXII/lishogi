@@ -1,7 +1,7 @@
 {
   "extends": "@config/tsconfig",
   "compilerOptions": {
-    "lib": ["ES2017"],
+    "lib": ["ES2021"],
     "types": ["types-serviceworker"]
   }
 }

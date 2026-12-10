@@ -17,11 +17,11 @@
     "node": ">=22"
   },
   "browserslist": [
-    "chrome >= 58",
-    "edge >= 79",
-    "firefox >= 54",
-    "safari >= 11",
-    "ios_saf >= 11"
+    "chrome >= 85",
+    "edge >= 85",
+    "firefox >= 79",
+    "safari >= 14.1",
+    "ios_saf >= 14.5"
   ],
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
