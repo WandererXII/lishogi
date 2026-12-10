@@ -95,20 +95,22 @@ final class TeamApi(
     teamRepo.countCreatedSince(me.id, Period weeks 1)
 
   def requestsWithUsers(team: Team): Fu[List[RequestWithUser]] =
-    for {
-      requests <- requestRepo findByTeam team.id
-      users    <- userRepo usersFromSecondary requests.map(_.user)
-    } yield requests zip users map { case (request, user) =>
-      RequestWithUser(request, user)
-    }
+    requestRepo findByTeam team.id flatMap withVisibleUsers
 
   def requestsWithUsers(user: User): Fu[List[RequestWithUser]] =
     for {
       teamIds  <- teamRepo enabledTeamIdsByLeader user.id
       requests <- requestRepo findByTeams teamIds
-      users    <- userRepo usersFromSecondary requests.map(_.user)
-    } yield requests zip users map { case (request, user) =>
-      RequestWithUser(request, user)
+      visible  <- withVisibleUsers(requests)
+    } yield visible
+
+  // leaders don't see the requests of shadowbanned users
+  private def withVisibleUsers(requests: List[Request]): Fu[List[RequestWithUser]] =
+    userRepo usersFromSecondary requests.map(_.user) map { users =>
+      val visible = users.filterNot(_.marks.troll).map(u => u.id -> u).toMap
+      requests.flatMap { request =>
+        visible.get(request.user).map(RequestWithUser(request, _))
+      }
     }
 
   def join(teamId: Team.ID, me: User, msg: Option[String]): Fu[Option[Requesting]] =

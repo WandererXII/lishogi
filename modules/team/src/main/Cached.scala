@@ -4,11 +4,13 @@ import scala.concurrent.duration._
 
 import lila.memo.Syncache
 import lila.user.User
+import lila.user.UserRepo
 
 final class Cached(
     teamRepo: TeamRepo,
     memberRepo: MemberRepo,
     requestRepo: RequestRepo,
+    userRepo: UserRepo,
     cacheApi: lila.memo.CacheApi,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
@@ -50,7 +52,14 @@ final class Cached(
       .maximumSize(4096)
       .buildAsyncFuture[User.ID, Int] { userId =>
         teamIds(userId) flatMap { ids =>
-          ids.value.nonEmpty ?? teamRepo.countRequestsOfLeader(userId, requestRepo.coll)
+          // same as the requests page, see TeamApi.requestsWithUsers
+          ids.value.nonEmpty ?? {
+            for {
+              teamIds <- teamRepo enabledTeamIdsByLeader userId
+              senders <- requestRepo userIdsByTeams teamIds
+              visible <- userRepo filterNotTroll senders
+            } yield senders count visible.contains
+          }
         }
       }
   }

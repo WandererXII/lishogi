@@ -102,28 +102,6 @@ final class TeamRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       .find(enabledSelect)
       .cursor[Team](ReadPreference.secondaryPreferred)
 
-  def countRequestsOfLeader(userId: User.ID, requestColl: Coll): Fu[Int] =
-    coll
-      .aggregateOne(readPreference = ReadPreference.secondaryPreferred) { implicit framework =>
-        import framework._
-        Match($doc("leaders" -> userId)) -> List(
-          PipelineOperator(
-            $doc(
-              "$lookup" -> $doc(
-                "from"         -> requestColl.name,
-                "localField"   -> "_id",
-                "foreignField" -> "team",
-                "as"           -> "requests",
-              ),
-            ),
-          ),
-          Group(BSONNull)(
-            "nb" -> Sum($doc("$size" -> "$requests")),
-          ),
-        )
-      }
-      .map(~_.flatMap(_.int("nb")))
-
   private[team] val enabledSelect = $doc("enabled" -> true)
 
   private[team] val sortPopular = $sort desc "nbMembers"

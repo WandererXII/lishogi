@@ -24,6 +24,9 @@ final class RequestRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionC
   def findByTeams(teamIds: List[ID]): Fu[List[Request]] =
     teamIds.nonEmpty ?? coll.list[Request](teamsQuery(teamIds))
 
+  def userIdsByTeams(teamIds: List[ID]): Fu[List[User.ID]] =
+    teamIds.nonEmpty ?? coll.primitive[User.ID](teamsQuery(teamIds), "user")
+
   def selectId(teamId: ID, userId: ID) = $id(Request.makeId(teamId, userId))
   def teamQuery(teamId: ID)            = $doc("team" -> teamId)
   def teamsQuery(teamIds: List[ID])    = $doc("team" $in teamIds)

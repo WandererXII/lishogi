@@ -531,6 +531,13 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       ReadPreference.secondaryPreferred,
     )
 
+  def filterNotTroll(userIds: Seq[User.ID]): Fu[Set[User.ID]] =
+    userIds.nonEmpty ?? coll.distinctEasy[String, Set](
+      F.id,
+      $inIds(userIds) ++ trollSelect(false),
+      ReadPreference.secondaryPreferred,
+    )
+
   def userIdsWithRoles(roles: List[String]): Fu[Set[User.ID]] =
     coll.distinctEasy[String, Set]("_id", $doc("roles" $in roles))
 
