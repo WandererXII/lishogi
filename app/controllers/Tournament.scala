@@ -274,8 +274,8 @@ final class Tournament(
   def teamBattleForm(teamId: TeamID) =
     Auth { implicit ctx => me =>
       NoLameOrBot {
-        env.team.api.leads(teamId, me.id) map {
-          _ ?? {
+        getLeaderTeamIds(me.id) map {
+          _.contains(teamId) ?? {
             Ok(html.tournament.form.create(forms.create(me, teamId.some), Nil))
           }
         }
@@ -414,7 +414,11 @@ final class Tournament(
             bound.fold(
               err => BadRequest(html.tournament.teamBattle.edit(tour, err)).fuccess,
               res =>
-                api.teamBattleUpdate(tour, res, env.team.api.filterExistingIds) map {
+                api.teamBattleUpdate(
+                  tour,
+                  res,
+                  env.team.api.filterExistingIds(_, tour.teamBattle.??(_.teams)),
+                ) map {
                   case true => Redirect(routes.Tournament.show(tour.id))
                   case false =>
                     BadRequest(

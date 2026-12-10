@@ -279,9 +279,14 @@ final class TeamApi(
   def leads(teamId: Team.ID, userId: User.ID): Fu[Boolean] =
     teamRepo.leads(teamId, userId)
 
-  def filterExistingIds(ids: Set[String]): Fu[Set[Team.ID]] =
+  // existing teams, closed ones only if they are in `current`
+  def filterExistingIds(ids: Set[Team.ID], current: Set[Team.ID]): Fu[Set[Team.ID]] =
     teamRepo.coll
-      .distinctEasy[Team.ID, Set]("_id", $doc("_id" $in ids), ReadPreference.secondaryPreferred)
+      .distinctEasy[Team.ID, Set](
+        "_id",
+        $inIds(ids) ++ $or(teamRepo.enabledSelect, $inIds(current)),
+        ReadPreference.secondaryPreferred,
+      )
 
   def autocomplete(term: String, max: Int): Fu[List[Team]] =
     teamRepo.coll
