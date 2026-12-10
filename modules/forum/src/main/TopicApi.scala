@@ -144,11 +144,8 @@ final private[forum] class TopicApi(
         }
       }
     }
-    val cachedAdapter =
-      if (categ.isTeam) adapter
-      else new CachedAdapter(adapter, nbResults = fuccess(1000))
     Paginator(
-      adapter = cachedAdapter,
+      adapter = adapter,
       currentPage = page,
       maxPerPage = maxPerPage,
     )
