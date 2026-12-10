@@ -26,6 +26,7 @@ import lila.study.{ Study => StudyModel }
 final class Study(
     env: Env,
     userAnalysisC: => UserAnalysis,
+    exportC: => Export,
 ) extends LilaController(env) {
 
   def search(text: String, page: Int) =
@@ -561,13 +562,18 @@ final class Study(
         _.fold(notFound) { case WithChapter(study, chapter) =>
           CanViewResult(study) {
             if (chapter.setup.variant.standard) {
-              env.study.gifExport.ofChapter(chapter) map { stream =>
-                Ok.chunked(stream)
-                  .withHeaders(
-                    noProxyBufferHeader,
-                    CONTENT_DISPOSITION -> s"attachment; filename=${env.study.notationDump.filename(study, chapter)}.gif",
-                  ) as "image/gif"
-              }
+              exportC.ExportGifRateLimitGlobal(
+                "-",
+                msg = HTTPRequest.lastRemoteAddress(ctx.req).value,
+              ) {
+                env.study.gifExport.ofChapter(chapter) map { stream =>
+                  Ok.chunked(stream)
+                    .withHeaders(
+                      noProxyBufferHeader,
+                      CONTENT_DISPOSITION -> s"attachment; filename=${env.study.notationDump.filename(study, chapter)}.gif",
+                    ) as "image/gif"
+                }
+              }(rateLimitedFu)
             } else notFound
           }
         }

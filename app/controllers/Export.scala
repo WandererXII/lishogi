@@ -23,7 +23,7 @@ final class Export(env: Env) extends LilaController(env) {
     duration = 1.minute,
     key = "export.image.global",
   )
-  private val ExportGifRateLimitGlobal = new lila.memo.RateLimit[String](
+  private[controllers] val ExportGifRateLimitGlobal = new lila.memo.RateLimit[String](
     credits = 240,
     duration = 1.minute,
     key = "export.gif.global",
