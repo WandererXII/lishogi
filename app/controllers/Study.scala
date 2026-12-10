@@ -586,12 +586,12 @@ final class Study(
     }
 
   def topicAutocomplete =
-    Action.async { req =>
-      get("term", req).filter(_.nonEmpty) match {
+    Open { implicit ctx =>
+      get("term").filter(_.nonEmpty) match {
         case None => BadRequest("No search term provided").fuccess
         case Some(term) =>
           import lila.study.JsonView._
-          env.study.topicApi.findLike(term, get("user", req)) map { topics =>
+          env.study.topicApi.findLike(term, ctx.me.map(_.id)) map { topics =>
             Ok(Json.toJson(topics)) as JSON
           }
       }

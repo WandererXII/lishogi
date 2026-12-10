@@ -58,7 +58,7 @@ export function view(ctrl: StudyCtrl): VNode {
 
 let tagify: any | undefined;
 
-export function formView(ctrl: TopicsCtrl, userId?: string): VNode {
+export function formView(ctrl: TopicsCtrl): VNode {
   return modal({
     class: 'study__modal.study-topics',
     onClose() {
@@ -79,7 +79,7 @@ export function formView(ctrl: TopicsCtrl, userId?: string): VNode {
           h(
             'textarea',
             {
-              hook: onInsert(elm => setupTagify(elm as HTMLTextAreaElement, userId)),
+              hook: onInsert(elm => setupTagify(elm as HTMLTextAreaElement)),
             },
             ctrl.getTopics().join(', ').replace(/[<>]/g, ''),
           ),
@@ -96,7 +96,7 @@ export function formView(ctrl: TopicsCtrl, userId?: string): VNode {
   });
 }
 
-function setupTagify(elm: HTMLTextAreaElement, userId?: string) {
+function setupTagify(elm: HTMLTextAreaElement) {
   loadCssPath('misc.tagify');
   loadVendorScript('tagify', 'tagify.js').then(() => {
     tagify = new window.Tagify(elm, { pattern: /.{2,}/, maxTags: 30 });
@@ -114,7 +114,7 @@ function setupTagify(elm: HTMLTextAreaElement, userId?: string) {
         .json(
           'GET',
           '/study/topic/autocomplete',
-          { url: { term, user: userId } },
+          { url: { term } },
           {
             signal: abortCtrl.signal,
           },

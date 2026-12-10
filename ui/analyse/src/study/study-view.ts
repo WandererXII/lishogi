@@ -299,7 +299,7 @@ export function overboard(ctrl: StudyCtrl): MaybeVNode {
   if (ctrl.chapters.newForm.vm.open) return chapterNewFormView(ctrl.chapters.newForm);
   if (ctrl.chapters.editForm.current()) return chapterEditFormView(ctrl.chapters.editForm);
   if (ctrl.members.inviteForm.open()) return inviteFormView(ctrl.members.inviteForm);
-  if (ctrl.topics.open()) return topicsFormView(ctrl.topics, ctrl.members.myId);
+  if (ctrl.topics.open()) return topicsFormView(ctrl.topics);
   if (ctrl.form.open()) return studyFormView(ctrl.form);
   return undefined;
 }
