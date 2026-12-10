@@ -5,10 +5,10 @@
   "type": "module",
   "dependencies": {
     "@build/helpers": "workspace:*",
-    "autoprefixer": "^10.6.1",
-    "cssnano": "^9.9.0",
-    "postcss": "^8.5.30",
-    "sass-embedded": "^1.105.2",
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^10.0.2",
+    "postcss": "^8.5.34",
+    "sass-embedded": "^1.109.0",
     "sass-graph-ts": "^5.1.0"
   },
   "scripts": {

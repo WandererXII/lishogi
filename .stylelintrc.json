@@ -21,6 +21,7 @@
     "selector-id-pattern": null,
     "selector-not-notation": "simple",
     "selector-type-no-unknown": null,
+    "selector-no-deprecated": [true, { "ignoreSelectors": ["glyph"] }],
     "shorthand-property-no-redundant-values": null,
     "property-no-deprecated": null,
     "declaration-property-value-keyword-no-deprecated": null,

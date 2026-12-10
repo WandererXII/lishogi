@@ -4,10 +4,10 @@
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "dependencies": {
-    "@liskadan/sliding-puzzles": "^0.3.0",
+    "@liskadan/sliding-puzzles": "^0.3.1",
     "@textcomplete/core": "^0.1.13",
     "@textcomplete/textarea": "^0.1.13",
-    "@toast-ui/editor": "^3.2.2",
+    "@toast-ui/editor": "^3.2.3",
     "breakpoint-sass": "catalog:",
     "canvas-confetti": "^1.9.4",
     "chat": "workspace:*",

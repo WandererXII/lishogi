@@ -8,7 +8,7 @@
     "dedent": "^1.7.2"
   },
   "devDependencies": {
-    "jsdom": "^29.0.1",
+    "jsdom": "^31.0.1",
     "svg-path-bbox": "^2.1.0",
     "svgo": "^4.1.0"
   },

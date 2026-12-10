@@ -16,15 +16,22 @@
   "engines": {
     "node": ">=22"
   },
+  "browserslist": [
+    "chrome >= 58",
+    "edge >= 79",
+    "firefox >= 54",
+    "safari >= 11",
+    "ios_saf >= 11"
+  ],
   "devDependencies": {
-    "@biomejs/biome": "^2.5.15",
+    "@biomejs/biome": "^2.6.10",
     "@config/tsconfig": "workspace:*",
     "@types/jquery": "^3.5.34",
     "@types/lishogi": "workspace:*",
     "@types/node": "^22.20.5",
-    "prettier": "^3.9.10",
-    "stylelint": "^17.16.0",
-    "stylelint-config-standard-scss": "^17.0.0",
+    "prettier": "^3.10.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },

@@ -32,15 +32,8 @@ export async function createBuilder(
     : [
         autoprefixer({ remove: false }),
         cssnano({
-          preset: [
-            'default',
-            {
-              normalizeWhitespace: isProd,
-              colormin: { precision: 3 },
-              discardComments: { removeAll: isProd },
-              calc: false,
-            },
-          ],
+          disable: ['calc'],
+          options: { discardComments: { removeAll: true } },
         }),
       ];
   const processor = postcss(postCssPlugins);
