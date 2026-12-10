@@ -520,13 +520,14 @@ final class ReportApi(
      * If the mod has no current inquiry, just start this one.
      * If they had another inquiry, cancel it and start this one instead.
      * If they already are on this inquiry, cancel it.
+     * A closed report stays closed, unless reopen is set.
      */
-    def toggle(mod: Mod, id: Report.ID): Fu[Option[Report]] =
+    def toggle(mod: Mod, id: Report.ID, reopen: Boolean = false): Fu[Option[Report]] =
       workQueue {
-        doToggle(mod, id)
+        doToggle(mod, id, reopen)
       }
 
-    private def doToggle(mod: Mod, id: Report.ID): Fu[Option[Report]] =
+    private def doToggle(mod: Mod, id: Report.ID, reopen: Boolean): Fu[Option[Report]] =
       for {
         report <- coll.byId[Report](id) orElse coll.one[Report](
           $doc("user" -> id, "inquiry.mod" $exists true),
@@ -534,13 +535,16 @@ final class ReportApi(
         current <- ofModId(mod.user.id)
         _       <- current ?? cancel(mod)
         _ <-
-          report.inquiry.isEmpty ?? coll
-            .updateField(
-              $id(report.id),
-              "inquiry",
-              Report.Inquiry(mod.user.id, DateTime.now),
-            )
-            .void
+          report.inquiry.isEmpty ?? {
+            val inquiry = $doc("inquiry" -> Report.Inquiry(mod.user.id, DateTime.now))
+            coll.update
+              .one(
+                $id(report.id),
+                if (reopen) $set(inquiry ++ $doc("open" -> true)) ++ $unset("processedBy")
+                else $set(inquiry),
+              )
+              .void
+          }
       } yield {
         nbOpenCache.invalidateUnit()
         report.inquiry.isEmpty option report
@@ -550,21 +554,16 @@ final class ReportApi(
       workQueue {
         findNext(room) flatMap {
           _ ?? { report =>
-            doToggle(mod, report.id)
+            doToggle(mod, report.id, reopen = false)
           }
         }
       }
 
     private def cancel(mod: Mod)(report: Report): Funit =
-      if (report.isOther && report.onlyAtom.map(_.by.value).has(mod.user.id))
+      if (report.open && report.isOther && report.onlyAtom.map(_.by.value).has(mod.user.id))
         coll.delete.one($id(report.id)).void // cancel spontaneous inquiry
       else
-        coll.update
-          .one(
-            $id(report.id),
-            $unset("inquiry", "processedBy") ++ $set("open" -> true),
-          )
-          .void
+        coll.unsetField($id(report.id), "inquiry").void
 
     def spontaneous(mod: Mod, sus: Suspect): Fu[Report] =
       openOther(mod, sus, Report.spontaneousText)
@@ -598,6 +597,7 @@ final class ReportApi(
         )
         coll.delete.one(
           selector ++ $doc(
+            "open"   -> true,
             "reason" -> Reason.Other.key,
             "atoms"  -> $doc("$size" -> 1),
             "atoms.0.text" $in List(Report.spontaneousText, Report.appealText),

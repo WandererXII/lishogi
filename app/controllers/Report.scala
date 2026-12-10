@@ -51,7 +51,7 @@ final class Report(
   def inquiry(id: String) =
     Auth { implicit ctx => me =>
       if (isGranted(_.SeeReport))
-        api.inquiries.toggle(AsMod(me), id) map { newInquiry =>
+        api.inquiries.toggle(AsMod(me), id, reopen = getBool("reopen")) map { newInquiry =>
           newInquiry.fold(Redirect(routes.Report.list))(onInquiryStart)
         }
       else if (isGranted(_.Appeals))

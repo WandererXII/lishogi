@@ -64,7 +64,10 @@ object list {
                     case None =>
                       frag(
                         if (r.processedBy.isDefined)
-                          postForm(action := routes.Report.inquiry(r.id), cls := "reopen")(
+                          postForm(
+                            action := s"${routes.Report.inquiry(r.id)}?reopen=1",
+                            cls    := "reopen",
+                          )(
                             submitButton(dataIcon := Icons.play, cls := "text button")(
                               "Reopen",
                             ),
