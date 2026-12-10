@@ -128,7 +128,7 @@ final private class StudyMaker(
           ),
           root = r,
           tags = StudyTags(tags),
-          order = 1,
+          order = i + 1,
           ownerId = ownerId,
           practice = false,
           gamebook = false,
