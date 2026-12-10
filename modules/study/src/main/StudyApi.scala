@@ -303,9 +303,8 @@ final class StudyApi(
   def clearAnnotations(studyId: Study.Id, chapterId: Chapter.Id)(who: Who) =
     sequenceStudyWithChapter(studyId, chapterId) { case Study.WithChapter(study, chapter) =>
       Contribute(who.u, study) {
-        chapterRepo.update(chapter.updateRoot { root =>
-          root.withChildren(_.updateAllWith(_.clearAnnotations).some)
-        } | chapter) >>- sendTo(study.id)(_.updateChapter(chapter.id, who))
+        chapterRepo.update(chapter.copy(root = chapter.root.clearAnnotations)) >>-
+          sendTo(study.id)(_.updateChapter(chapter.id, who))
       }
     }
 

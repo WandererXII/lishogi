@@ -320,6 +320,15 @@ object Node {
       if (path.isEmpty) copy(clock = clock).some
       else updateChildrenAt(path, _ withClock clock)
 
+    def clearAnnotations =
+      copy(
+        comments = Comments(Nil),
+        shapes = Shapes(Nil),
+        glyphs = Glyphs.empty,
+        score = none,
+        children = children.updateAllWith(_.clearAnnotations),
+      )
+
     def forceVariationAt(force: Boolean, path: Path): Option[Root] =
       if (path.isEmpty) copy(clock = clock).some
       else updateChildrenAt(path, _ withForceVariation force)
