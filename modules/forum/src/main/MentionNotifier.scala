@@ -23,7 +23,7 @@ final class MentionNotifier(
 
   def notifyMentionedUsers(post: Post, topic: Topic): Funit =
     post.userId.ifFalse(post.troll) ?? { author =>
-      filterValidUsers(extractMentionedUsers(post), author) flatMap { validUsers =>
+      filterValidUsers(extractMentionedUsers(post) - author, author) flatMap { validUsers =>
         val mentionedBy   = MentionedInThread.MentionedBy(author)
         val notifications = validUsers.map(createMentionNotification(post, topic, _, mentionedBy))
         notifyApi.addNotifications(notifications)
@@ -73,6 +73,6 @@ final class MentionNotifier(
   private def extractMentionedUsers(post: Post): Set[User.ID] =
     post.text.contains('@') ?? {
       val m = lila.common.String.atUsernameRegex.findAllMatchIn(post.text)
-      (post.author foldLeft m.map(_ group 1).map(User.normalize).toSet) { _ - _ }
+      m.map(_ group 1).map(User.normalize).toSet
     }
 }
