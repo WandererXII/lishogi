@@ -1,6 +1,7 @@
 package lila.study
 
 import scala.concurrent.duration._
+import scala.util.Try
 
 import play.api.libs.json._
 
@@ -54,6 +55,18 @@ object StudyTopics {
         .toList
         .distinct
     }
+
+  private case class TagifyTopic(value: String)
+  implicit private val TagifyTopicReads: Reads[TagifyTopic] = Json.reads[TagifyTopic]
+
+  // Tagify submits JSON; without it, the textarea has plain comma separated topics
+  def fromForm(str: String): StudyTopics =
+    fromStrs {
+      Try(Json.parse(str)).toOption.flatMap(_.asOpt[List[TagifyTopic]]) match {
+        case Some(topics) => topics.map(_.value)
+        case None         => str.split("[,\r\n]").toList
+      }
+    }
 }
 
 final private class StudyTopicRepo(val coll: AsyncColl)
@@ -101,25 +114,14 @@ final class StudyTopicApi(
       _.flatMap(_.getAsOpt[StudyTopics]("topics")) | StudyTopics.empty
     }
 
-  private case class TagifyTopic(value: String)
-  implicit private val TagifyTopicReads: Reads[TagifyTopic] = Json.reads[TagifyTopic]
-
-  def userTopics(user: User, json: String): Funit = {
-    val topics =
-      if (json.trim.isEmpty) StudyTopics.empty
-      else
-        Json.parse(json).validate[List[TagifyTopic]] match {
-          case JsSuccess(topics, _) => StudyTopics fromStrs topics.map(_.value)
-          case _                    => StudyTopics.empty
-        }
+  def userTopics(user: User, str: String): Funit =
     userTopicRepo.coll {
       _.update.one(
         $id(user.id),
-        $set("topics" -> topics),
+        $set("topics" -> StudyTopics.fromForm(str)),
         upsert = true,
       )
     }.void
-  }
 
   def userTopicsAdd(userId: User.ID, topics: StudyTopics): Funit =
     topics.value.nonEmpty ??
