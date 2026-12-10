@@ -114,8 +114,11 @@ private object StudyFlatTree {
           (Path.gameMainlineExtensionDbKey -> $doc(gameMainlineExtensions(root)))
       }
 
+    // only the initial position and the game moves, moves after the game's end are stored by rootVariations
     def gameMainlineExtensions(root: Node.Root): Vector[(String, Bdoc)] =
-      root.children.first ?? { traverseGameMainlineExtensions(_) }
+      root.mainline.take(root.gameMainline.??(_.usis.size)).prepended[RootOrNode](root).collect {
+        case rn if storeNode(rn) => rn.ply.toString -> writeGameMainlineExtension(rn)
+      }
 
     private def rootVariations(root: Node.Root): Vector[(String, Bdoc)] =
       root.children.nodes.flatMap {
@@ -134,14 +137,6 @@ private object StudyFlatTree {
           traverse(_, path)
         } appended (Path.encodeDbKey(path) -> writeNode(node))
       }
-
-    private def traverseGameMainlineExtensions(rn: RootOrNode): Vector[(String, Bdoc)] = {
-      val rest = rn.children.first ?? {
-        traverseGameMainlineExtensions(_)
-      }
-      if (storeNode(rn)) rest appended (rn.ply.toString -> writeGameMainlineExtension(rn))
-      else rest
-    }
 
     private def traverseVariations(
         node: Node,
