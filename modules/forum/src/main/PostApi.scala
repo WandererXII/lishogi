@@ -84,23 +84,23 @@ final class PostApi(
       }
     }
 
-  def editPost(postId: String, newText: String, user: User): Fu[Post] =
-    get(postId) flatMap { post =>
-      post.fold[Fu[Post]](fufail("Post no longer exists.")) {
-        case (_, post) if !post.canBeEditedBy(user.id) =>
-          fufail("You are not authorized to modify this post.")
-        case (_, post) if !post.canStillBeEdited =>
-          fufail("Post can no longer be edited")
-        case (_, post) =>
-          val newPost = post.editPost(DateTime.now, spam replace newText)
-          env.postRepo.coll.update.one($id(post.id), newPost) >>- {
-            if (newPost.text != post.text) shutup ! {
-              if (newPost.isTeam)
-                lila.hub.actorApi.shutup.RecordTeamForumMessage(user.id, newPost.text)
-              else lila.hub.actorApi.shutup.RecordPublicForumMessage(user.id, newPost.text)
-            }
-          } inject newPost
-      }
+  // Left: why the edit is refused
+  def editPost(topic: Topic, post: Post, newText: String, user: User): Fu[Either[String, Post]] =
+    if (!post.canBeEditedBy(user.id))
+      fuccess(Left("You are not authorized to modify this post."))
+    else if (topic.closed && !MasterGranter(_.ModerateForum)(user))
+      fuccess(Left("This topic is closed"))
+    else if (!post.canStillBeEdited || post.shadowbannedSince(user))
+      fuccess(Left("Post can no longer be edited"))
+    else {
+      val newPost = post.editPost(DateTime.now, spam replace newText)
+      env.postRepo.coll.update.one($id(post.id), newPost) >>- {
+        if (newPost.text != post.text) shutup ! {
+          if (newPost.isTeam)
+            lila.hub.actorApi.shutup.RecordTeamForumMessage(user.id, newPost.text)
+          else lila.hub.actorApi.shutup.RecordPublicForumMessage(user.id, newPost.text)
+        }
+      } inject Right(newPost)
     }
 
   def urlData(postId: String, forUser: Option[User]): Fu[Option[PostUrlData]] =

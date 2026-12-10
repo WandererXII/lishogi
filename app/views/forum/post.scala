@@ -40,6 +40,8 @@ object post {
       canModCateg: Boolean,
       canReact: Boolean,
   )(implicit ctx: Context) = {
+    val canEdit =
+      (topic.open || isGranted(_.ModerateForum)) && ctx.me.exists(post.shouldShowEditForm(_))
     st.article(cls := List("forum-post" -> true, "erased" -> post.erased), id := post.number)(
       div(cls := "forum-post__metas")(
         div(cls := s"author${post.userId.exists(topic.userId.has) ?? " author--op"}")(
@@ -57,7 +59,7 @@ object post {
               },
           ),
           isGranted(_.IpBan) option span(cls := "mod postip")(post.ip),
-          ctx.userId.fold(false)(post.shouldShowEditForm(_)) option
+          canEdit option
             a(cls := "mod edit button button-empty text", dataIcon := Icons.pencil)("Edit"),
           canModCateg option a(
             cls      := "mod delete button button-empty button-red",
@@ -73,7 +75,7 @@ object post {
         else richText(post.text),
       ),
       reactions(post, canReact && !post.erased),
-      ctx.userId.exists(post.shouldShowEditForm(_)) option
+      canEdit option
         postForm(cls := "edit-post-form", action := routes.ForumPost.edit(post.id))(
           textarea(
             bits.dataTopic := topic.id,

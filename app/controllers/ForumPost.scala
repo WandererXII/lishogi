@@ -70,17 +70,33 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
   def edit(postId: String) =
     AuthBody { implicit ctx => me =>
       implicit val req = ctx.body
-      forms.postEdit
-        .bindFromRequest()
-        .fold(
-          _ => Redirect(routes.ForumPost.redirect(postId)).fuccess,
-          data =>
-            CreateRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
-              postApi.editPost(postId, data.changes, me).map { post =>
-                Redirect(routes.ForumPost.redirect(post.id))
-              }
-            }(rateLimitedFu),
-        )
+      val form         = forms.postEdit.bindFromRequest()
+      // give the text back, so that it isn't lost
+      def refused(status: Status, reason: String) =
+        status(s"$reason\n\nYour edit was not saved:\n\n${~form.data.get("changes")}")
+      form.fold(
+        _ =>
+          refused(
+            BadRequest,
+            s"A post must have between 3 and ${lila.forum.ForumForm.maxTextLength} characters.",
+          ).fuccess,
+        data =>
+          CreateRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
+            postApi.get(postId) flatMap {
+              case None => refused(NotFound, "Post no longer exists.").fuccess
+              case Some((topic, post)) =>
+                isGrantedWrite(topic.categId) flatMap {
+                  case false =>
+                    refused(Forbidden, "You cannot post to this category").fuccess
+                  case true =>
+                    postApi.editPost(topic, post, data.changes, me) map {
+                      case Left(reason)   => refused(BadRequest, reason)
+                      case Right(newPost) => Redirect(routes.ForumPost.redirect(newPost.id))
+                    }
+                }
+            }
+          }(refused(TooManyRequests, "Too many requests. Try again later.").fuccess),
+      )
     }
 
   def delete(categSlug: String, id: String) =

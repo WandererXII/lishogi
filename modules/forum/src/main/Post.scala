@@ -42,13 +42,16 @@ case class Post(
   def updatedOrCreatedAt = updatedAt | createdAt
 
   def canStillBeEdited =
-    updatedOrCreatedAt.plus(permitEditsFor.toMillis).isAfterNow
+    createdAt.plus(permitEditsFor.toMillis).isAfterNow
 
   def canBeEditedBy(editingId: String): Boolean = userId.fold(false)(editingId == _)
 
-  def shouldShowEditForm(editingId: String) =
-    canBeEditedBy(editingId) &&
-      updatedOrCreatedAt.plus(showEditFormFor.toMillis).isAfterNow
+  def shadowbannedSince(author: User) = author.marks.troll && !troll
+
+  def shouldShowEditForm(me: User) =
+    canBeEditedBy(me.id) &&
+      !shadowbannedSince(me) &&
+      createdAt.plus(showEditFormFor.toMillis).isAfterNow
 
   def editPost(updated: DateTime, newText: String): Post = {
     val oldVersion = new OldVersion(text, updatedOrCreatedAt)
