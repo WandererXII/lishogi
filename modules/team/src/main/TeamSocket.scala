@@ -1,11 +1,13 @@
 package lila.team
 
+import lila.hub.actorApi.team.KickFromTeam
 import lila.room.RoomSocket.{ Protocol => RP, _ }
 import lila.socket.RemoteSocket.{ Protocol => P, _ }
 
 final private class TeamSocket(
     remoteSocketApi: lila.socket.RemoteSocket,
     chat: lila.chat.ChatApi,
+    api: TeamApi,
     cached: Cached,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
@@ -15,7 +17,19 @@ final private class TeamSocket(
 
   subscribeChat(rooms, _.Team)
 
-  private lazy val handler: Handler =
+  // lila-ws then checks the access again when the page reconnects
+  lila.common.Bus.subscribeFun("teamKick") { case KickFromTeam(teamId, userId) =>
+    send(RP.Out.kick(RoomId(teamId), userId))
+  }
+
+  // lila-ws only checks the access when the page connects
+  private lazy val sayHandler: Handler = { case say: RP.In.ChatSay =>
+    api.canChat(say.roomId.value, say.userId) foreach { can =>
+      if (can) rHandler(say)
+    }
+  }
+
+  private lazy val rHandler: Handler =
     roomHandler(
       rooms,
       chat,
@@ -30,6 +44,6 @@ final private class TeamSocket(
   private lazy val send: String => Unit = remoteSocketApi.makeSender("team-out").apply _
 
   remoteSocketApi.subscribe("team-in", RP.In.reader)(
-    handler orElse remoteSocketApi.baseHandler,
+    sayHandler orElse rHandler orElse remoteSocketApi.baseHandler,
   ) >>- send(P.Out.boot)
 }

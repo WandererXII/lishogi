@@ -22,6 +22,7 @@ import lila.hub.actorApi.timeline.TeamCreate
 import lila.hub.actorApi.timeline.TeamJoin
 import lila.memo.CacheApi._
 import lila.mod.ModlogApi
+import lila.security.Granter
 import lila.team.actorApi._
 import lila.user.User
 import lila.user.UserRepo
@@ -243,6 +244,18 @@ final class TeamApi(
       }
     }
   }
+
+  // same rules as teamView in lila-ws, which only checks when the page connects
+  def canChat(teamId: Team.ID, userId: User.ID): Fu[Boolean] =
+    team(teamId) flatMap {
+      _.filterNot(_ isChatFor (_.NONE)) ?? { team =>
+        val allowed =
+          if (team.disabled) fuFalse
+          else if (team isChatFor (_.LEADERS)) fuccess(team leaders userId)
+          else memberRepo.exists(team.id, userId)
+        allowed >>| userRepo.byId(userId).dmap(_ exists Granter(_.ChatTimeout))
+      }
+    }
 
   def isLeaderOf(leader: User.ID, member: User.ID) =
     cached.teamIdsList(member) flatMap { teamIds =>
