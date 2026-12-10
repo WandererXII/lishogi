@@ -13,7 +13,7 @@ final private[forum] class ForumForm(
   import ForumForm._
 
   val postMapping = mapping(
-    "text"    -> cleanText(minLength = 3),
+    "text"    -> cleanText(minLength = 3, maxLength = maxTextLength),
     "gameId"  -> text,
     "move"    -> text,
     "modIcon" -> optional(boolean),
@@ -22,7 +22,11 @@ final private[forum] class ForumForm(
 
   val post = Form(postMapping)
 
-  val postEdit = Form(mapping("changes" -> text(minLength = 3))(PostEdit.apply)(PostEdit.unapply))
+  val postEdit = Form(
+    mapping(
+      "changes" -> cleanText(minLength = 3, maxLength = maxTextLength),
+    )(PostEdit.apply)(PostEdit.unapply),
+  )
 
   def postWithCaptcha = withCaptcha(post)
 
@@ -35,6 +39,8 @@ final private[forum] class ForumForm(
 }
 
 object ForumForm {
+
+  val maxTextLength = 10000
 
   case class PostData(
       text: String,
