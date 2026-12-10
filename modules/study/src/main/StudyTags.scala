@@ -12,7 +12,7 @@ object StudyTags {
     tags pipe filterRelevant pipe removeContradictingTermination pipe sort
 
   def setRootClockFromTags(c: Chapter): Option[Chapter] =
-    c.updateRoot {
+    !c.root.isGameRoot ?? c.updateRoot {
       _.setClockAt(lila.game.clock.NotationClock.config(c.tags) map (_.limit), Path.root)
     } filter (c !=)
 
