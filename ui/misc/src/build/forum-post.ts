@@ -25,11 +25,13 @@ window.lishogi.ready.then(() => {
       e.preventDefault();
 
       const post = $(this).closest('.forum-post');
-      const message = post.find('.message').toggle();
+      const message = post.find('.forum-post__message');
+      const height = message.height()!;
       const form = post.find('form.edit-post-form').toggle();
 
       (form[0] as HTMLFormElement).reset();
-      form.find('textarea').height(message.height()!);
+      message.toggle();
+      form.find('textarea').height(height);
     });
 
   $<HTMLTextAreaElement>('.post-text-area').one('focus', function (this: HTMLTextAreaElement) {
