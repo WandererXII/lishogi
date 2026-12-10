@@ -79,7 +79,7 @@ final class StudyTopicApi(
       val favsFu: Fu[List[StudyTopic]] =
         myId.?? { userId =>
           userTopics(userId).map {
-            _.value.filter(_.value startsWith str) take nb
+            _.value.filter(_.value.toLowerCase startsWith str.toLowerCase) take nb
           }
         }
       favsFu flatMap { favs =>
@@ -88,10 +88,10 @@ final class StudyTopicApi(
             _.find($doc("_id".$startsWith(str, "i")))
               .sort($sort.naturalAsc)
               .cursor[Bdoc](readPref)
-              .list(nb - favs.size)
+              .list(nb)
           }
           .dmap { _ flatMap docTopic }
-          .dmap { favs ::: _ }
+          .dmap { popular => (favs ::: popular).distinct take nb }
       }
     }
   } dmap StudyTopics.apply
