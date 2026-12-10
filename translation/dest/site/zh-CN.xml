@@ -245,6 +245,11 @@
 	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s proposes resumption</string>
 	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s declines resumption</string>
 	<string name="yourOpponentProposesResumption">Your opponent proposes resumption</string>
+	<string name="xGetsMoreTime" comment="%s - sente(black)/gote(white)">%s gets more time</string>
+	<plurals name="xGetsNbMoreSeconds" comment="%1$s - sente(black)/gote(white), %2$s - number of seconds">
+		<item quantity="other">%1$s gets %2$s more seconds</item>
+	</plurals>
+	<string name="lishogiHasBeenUpdated">Lishogi has been updated! Sorry for the inconvenience.</string>
 	<string name="makeASealedMove">下一步棋，在对局恢复后会自动生效</string>
 	<string name="waitingForASealedMove">等待对手下封手前最后一步</string>
 	<string name="accept">接受</string>
