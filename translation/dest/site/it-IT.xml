@@ -255,6 +255,12 @@
 	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s proposes resumption</string>
 	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s declines resumption</string>
 	<string name="yourOpponentProposesResumption">Your opponent proposes resumption</string>
+	<string name="xGetsMoreTime" comment="%s - sente(black)/gote(white)">%s gets more time</string>
+	<plurals name="xGetsNbMoreSeconds" comment="%1$s - sente(black)/gote(white), %2$s - number of seconds">
+		<item quantity="one">%1$s gets %2$s more second</item>
+		<item quantity="other">%1$s gets %2$s more seconds</item>
+	</plurals>
+	<string name="lishogiHasBeenUpdated">Lishogi has been updated! Sorry for the inconvenience.</string>
 	<string name="makeASealedMove">Make a move, that will be played after the game is resumed</string>
 	<string name="waitingForASealedMove">Waiting for the opponent to make a sealed move</string>
 	<string name="accept">Accetta</string>
