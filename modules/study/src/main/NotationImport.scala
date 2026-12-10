@@ -44,7 +44,7 @@ object NotationImport {
             glyphs = Glyphs.empty,
             clock = lila.game.clock.NotationClock.config(parsedNotation.tags).map(_.limit),
             gameMainline = none,
-            children = Node.Children {
+            children = mergeDuplicates {
               val variations =
                 makeVariations(parsedNotation.parsedSteps.value, setup, annotator)
               makeNode(
@@ -84,7 +84,7 @@ object NotationImport {
             glyphs = Glyphs.empty,
             clock = lila.game.clock.NotationClock.config(parsedNotation.tags).map(_.limit),
             gameMainline = none,
-            children = Node.Children {
+            children = mergeDuplicates {
               val variations =
                 makeVariations(parsedNotation.parsedSteps.value, setup, annotator)
               makeNode(
@@ -174,11 +174,9 @@ object NotationImport {
                       clock = parsedStep.metas.timeSpent.map(d =>
                         lila.common.Centis.ofMillis(d.toMillis),
                       ),
-                      children = removeDuplicatedChildrenFirstNode {
+                      children = mergeDuplicates {
                         val variations = makeVariations(rest, game, annotator)
-                        Node.Children {
-                          makeNode(game, rest, annotator).fold(variations)(_ :: variations).toVector
-                        }
+                        makeNode(game, rest, annotator).fold(variations)(_ :: variations).toVector
                       },
                       forceVariation = false,
                     ).some
@@ -192,15 +190,20 @@ object NotationImport {
         None
     }
 
-  private def removeDuplicatedChildrenFirstNode(children: Node.Children): Node.Children =
-    children.first match {
-      case Some(main) if children.variations.exists(_.id == main.id) =>
-        Node.Children {
-          main +: children.variations.flatMap { node =>
-            if (node.id == main.id) node.children.nodes
-            else Vector(node)
-          }
+  // a variation can start with the same move as the main line or another variation
+  // unlike Children.addNode, keeps the order of the moves, so that the main move stays first
+  private def mergeDuplicates(nodes: Vector[Node]): Node.Children =
+    nodes.foldLeft(Node.emptyChildren) { case (children, node) =>
+      children.get(node.id).fold(Node.Children(children.nodes :+ node)) { prev =>
+        children.update {
+          prev
+            .merge(node.withoutChildren)
+            .copy(
+              glyphs = node.glyphs merge prev.glyphs,
+              clock = prev.clock orElse node.clock,
+              children = mergeDuplicates(prev.children.nodes ++ node.children.nodes),
+            )
         }
-      case _ => children
+      }
     }
 }
