@@ -324,14 +324,44 @@ final class Study(
         )
     }
 
+  private val CreateLimitPerUser = new lila.memo.RateLimit[lila.user.User.ID](
+    credits = 30 * 3,
+    duration = 24.hour,
+    key = "study.create.user",
+  )
+
+  private val CreateLimitPerIP = new lila.memo.RateLimit[IpAddress](
+    credits = 60 * 3,
+    duration = 24.hour,
+    key = "study.create.ip",
+  )
+
   private def createStudy(data: lila.study.StudyForm.importGame.Data, me: lila.user.User)(implicit
       ctx: Context,
-  ) =
-    env.study.api.importGame(lila.study.StudyMaker.ImportGame(data), me) flatMap {
-      _.fold(notFound) { s =>
-        Redirect(routes.Study.show(s.id.value)).fuccess
+  ): Fu[Result] = {
+    import lila.study.StudyForm.importGame.{ AsChapterOf, AsNewStudy }
+    def create: Fu[Result] =
+      env.study.api.importGame(lila.study.StudyMaker.ImportGame(data), me) flatMap {
+        _.fold(notFound) { s =>
+          Redirect(routes.Study.show(s.id.value)).fuccess
+        }
       }
+    // importGame falls back to a new study if the user can't contribute
+    val asChapter = data.as match {
+      case AsNewStudy           => fuFalse
+      case AsChapterOf(studyId) => env.study.api.isContributor(studyId, me.id)
     }
+    asChapter flatMap {
+      case true => create
+      case _ =>
+        val cost = if (isGranted(_.Coach) || me.hasTitle) 1 else 3
+        CreateLimitPerUser(me.id, cost = cost) {
+          CreateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req, cost = cost) {
+            create
+          }(rateLimitedFu)
+        }(rateLimitedFu)
+    }
+  }
 
   def postGameStudyWithOpponent(gameId: String) =
     AuthBody { _ => me =>
