@@ -255,6 +255,12 @@
 	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s propone retomar la partida</string>
 	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s rechaza retomar la partida</string>
 	<string name="yourOpponentProposesResumption">Tu rival propone retomar la partida</string>
+	<string name="xGetsMoreTime" comment="%s - sente(black)/gote(white)">%s gets more time</string>
+	<plurals name="xGetsNbMoreSeconds" comment="%1$s - sente(black)/gote(white), %2$s - number of seconds">
+		<item quantity="one">%1$s gets %2$s more second</item>
+		<item quantity="other">%1$s gets %2$s more seconds</item>
+	</plurals>
+	<string name="lishogiHasBeenUpdated">Lishogi has been updated! Sorry for the inconvenience.</string>
 	<string name="makeASealedMove">Haz un movimiento: será efectuado cuando se retome la partida</string>
 	<string name="waitingForASealedMove">Esperando a que el rival realice la jugada sellada</string>
 	<string name="accept">Aceptar</string>
