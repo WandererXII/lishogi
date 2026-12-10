@@ -131,6 +131,9 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
         ),
     ).void
 
+  def resetPosition(study: Study): Funit =
+    coll(_.update.one($id(study.id), $set("position" -> study.position))).void
+
   def incViews(study: Study) = coll.map(_.incFieldUnchecked($id(study.id), F.views))
 
   def updateNow(s: Study): Funit =

@@ -70,7 +70,7 @@ final class StudyApi(
               case None => fixNoChapter(study)
               case Some(chapter) =>
                 val fixed = study withChapter chapter
-                studyRepo updateSomeFields fixed inject
+                studyRepo.resetPosition(fixed) inject
                   Study.WithChapter(fixed, chapter).some
             }
           case Some(chapter) => fuccess(Study.WithChapter(study, chapter).some)
@@ -164,7 +164,7 @@ final class StudyApi(
     chapters.headOption match {
       case Some(c) if study.isOld && study.position != c.initialPosition =>
         val newStudy = study rewindTo c
-        studyRepo.updateSomeFields(newStudy) zip chapterRepo.byId(c.id) map { case (_, chapter) =>
+        studyRepo.resetPosition(newStudy) zip chapterRepo.byId(c.id) map { case (_, chapter) =>
           newStudy -> chapter
         }
       case _ => fuccess(study -> none)
