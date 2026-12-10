@@ -122,7 +122,7 @@ final class TeamApi(
     }
 
   def join(teamId: Team.ID, me: User, msg: Option[String]): Fu[Option[Requesting]] =
-    teamRepo.coll.byId[Team](teamId) flatMap {
+    teamRepo.enabled(teamId) flatMap {
       _ ?? { team =>
         if (team.open) doJoin(team, me) inject Joined(team).some
         else
@@ -134,7 +134,7 @@ final class TeamApi(
 
   def requestable(teamId: Team.ID, user: User): Fu[Option[Team]] =
     for {
-      teamOption <- teamRepo.coll.byId[Team](teamId)
+      teamOption <- teamRepo enabled teamId
       able       <- teamOption.??(requestable(_, user))
     } yield teamOption filter (_ => able)
 
@@ -308,7 +308,11 @@ final class TeamApi(
     }
 
   def enable(team: Team): Funit =
-    teamRepo.enable(team).void >>- (indexer ! InsertTeam(team))
+    teamRepo.enable(team).void >>
+      memberRepo.userIdsByTeam(team.id).map {
+        _ foreach cached.invalidateTeamIds
+      } >>-
+      (indexer ! InsertTeam(team))
 
   def disable(team: Team): Funit =
     teamRepo.disable(team).void >>

@@ -82,7 +82,7 @@ final class Team(
 
   def users(teamId: String) =
     Action.async { implicit req =>
-      api.team(teamId) flatMap {
+      env.team.teamRepo.enabled(teamId) flatMap {
         _ ?? { team =>
           apiC.jsonStream {
             env.team
@@ -152,7 +152,7 @@ final class Team(
     }
   def kickUser(teamId: String, userId: String) =
     Scoped(_.Team.Write) { _ => me =>
-      api team teamId flatMap {
+      env.team.teamRepo.enabled(teamId) flatMap {
         _ ?? { team =>
           if (!team.leaders(me.id)) Forbidden(jsonError("Not your team")).fuccess
           else if (!api.canKick(team, userId, me))
@@ -364,7 +364,9 @@ final class Team(
       import cats.implicits._
       OptionFuResult(for {
         requestOption <- api request requestId
-        teamOption    <- requestOption.??(req => env.team.teamRepo.byLeader(req.team, me.id))
+        teamOption <- requestOption.??(req =>
+          env.team.teamRepo.byLeader(req.team, me.id).dmap(_.filter(_.enabled)),
+        )
       } yield (teamOption, requestOption).mapN((_, _))) { case (team, request) =>
         implicit val req = ctx.body
         forms.processRequest
@@ -422,7 +424,7 @@ final class Team(
 
   def pmAll(id: String) =
     Auth { implicit ctx => _ =>
-      WithOwnedTeam(id) { team =>
+      WithOwnedOpenTeam(id) { team =>
         env.tournament.api
           .visibleByTeam(team.id, 0, 20)
           .dmap(_.next)
@@ -436,7 +438,7 @@ final class Team(
     AuthOrScopedBody(_.Team.Write)(
       auth = implicit ctx =>
         me =>
-          WithOwnedTeam(id) { team =>
+          WithOwnedOpenTeam(id) { team =>
             implicit val req = ctx.body
             def formPage(form: Form[_]) =
               env.tournament.api
@@ -458,7 +460,7 @@ final class Team(
           },
       scoped = implicit req =>
         me =>
-          api team id flatMap {
+          env.team.teamRepo.enabled(id) flatMap {
             _.filter(_ leaders me.id) ?? { team =>
               doPmAll(team, me).fold(
                 err => BadRequest(errorsAsJson(err)(reqLang)).fuccess,
@@ -498,6 +500,7 @@ final class Team(
             } yield {
               env.team.jsonView.teamWrites.writes(team) ++ Json
                 .obj(
+                  "enabled"   -> team.enabled,
                   "joined"    -> joined,
                   "requested" -> requested,
                 )
@@ -578,11 +581,21 @@ You received this because you are subscribed to messages of the team $url."""
       case _ => a
     }
 
+  // leaders can't act on closed teams, only mods
   private def WithOwnedTeam(
       teamId: String,
   )(f: TeamModel => Fu[Result])(implicit ctx: Context): Fu[Result] =
     OptionFuResult(api team teamId) { team =>
-      if (ctx.userId.exists(team.leaders.contains) || isGranted(_.ManageTeam)) f(team)
+      if ((team.enabled && ctx.userId.exists(team.leaders.contains)) || isGranted(_.ManageTeam))
+        f(team)
+      else Redirect(routes.Team.show(team.id)).fuccess
+    }
+
+  private def WithOwnedOpenTeam(
+      teamId: String,
+  )(f: TeamModel => Fu[Result])(implicit ctx: Context): Fu[Result] =
+    WithOwnedTeam(teamId) { team =>
+      if (team.enabled) f(team)
       else Redirect(routes.Team.show(team.id)).fuccess
     }
 
