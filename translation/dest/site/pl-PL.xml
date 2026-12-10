@@ -275,6 +275,14 @@
 	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s proponuje wznowienie</string>
 	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s odrzuca wznowienie</string>
 	<string name="yourOpponentProposesResumption">Przeciwnik proponuje wznowienie</string>
+	<string name="xGetsMoreTime" comment="%s - sente(black)/gote(white)">%s gets more time</string>
+	<plurals name="xGetsNbMoreSeconds" comment="%1$s - sente(black)/gote(white), %2$s - number of seconds">
+		<item quantity="one">%1$s gets %2$s more second</item>
+		<item quantity="few">%1$s gets %2$s more seconds</item>
+		<item quantity="many">%1$s gets %2$s more seconds</item>
+		<item quantity="other">%1$s gets %2$s more seconds</item>
+	</plurals>
+	<string name="lishogiHasBeenUpdated">Lishogi has been updated! Sorry for the inconvenience.</string>
 	<string name="makeASealedMove">Wykonaj ruch, który zostanie zagrany po wznowieniu gry</string>
 	<string name="waitingForASealedMove">Oczekiwanie na wykonanie tajnego ruchu przez przeciwnika</string>
 	<string name="accept">Przyjmij</string>
