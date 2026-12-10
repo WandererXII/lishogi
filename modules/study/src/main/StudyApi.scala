@@ -149,7 +149,8 @@ final class StudyApi(
         .run()
         .flatMap { (first: Chapter) =>
           val study = study1 rewindTo first
-          studyRepo.insert(study) >>
+          studyRepo.insert(study) >>-
+            indexStudy(study) >>
             chatApi.system(
               Chat.Id(study.id.value),
               s"Cloned from lishogi.org/study/${prev.id}",
