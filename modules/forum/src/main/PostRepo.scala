@@ -116,6 +116,9 @@ final class PostRepo(val coll: Coll, filter: Filter = Safe)(implicit
       ReadPreference.secondaryPreferred,
     )
 
+  def idsByUser(userId: User.ID): Fu[List[String]] =
+    coll.distinctEasy[String, List]("_id", $doc("userId" -> userId))
+
   def allUserIdsByTopicId(topicId: String): Fu[List[User.ID]] =
     coll.distinctEasy[User.ID, List](
       "userId",

@@ -42,7 +42,7 @@ object post {
   )(implicit ctx: Context) = {
     st.article(cls := List("forum-post" -> true, "erased" -> post.erased), id := post.number)(
       div(cls := "forum-post__metas")(
-        div(cls := s"author${(topic.userId == post.userId) ?? " author--op"}")(
+        div(cls := s"author${post.userId.exists(topic.userId.has) ?? " author--op"}")(
           authorLink(post = post),
           a(href := url)(
             post.updatedAt

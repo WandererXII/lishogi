@@ -36,6 +36,9 @@ final class TopicRepo(val coll: Coll, filter: Filter = Safe)(implicit
   def sticky(id: String, value: Boolean): Funit =
     coll.updateField($id(id), "sticky", value).void
 
+  def eraseUser(userId: User.ID): Funit =
+    coll.unsetField($doc("userId" -> userId), "userId", multi = true).void
+
   def byCateg(categ: Categ): Fu[List[Topic]] =
     coll.list[Topic](byCategQuery(categ))
 

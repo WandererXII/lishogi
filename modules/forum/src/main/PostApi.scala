@@ -265,12 +265,18 @@ final class PostApi(
       )
 
   def erase(user: User): Funit =
-    env.postRepo.coll.update
-      .one(
-        $doc("userId" -> user.id),
-        $unset("userId", "editHistory", "lang", "ip") ++
-          $set("text" -> "", "erasedAt" -> DateTime.now),
-        multi = true,
-      )
-      .void
+    for {
+      postIds <- env.postRepo.idsByUser(user.id)
+      _       <- env.topicRepo.eraseUser(user.id)
+      _ <- env.postRepo.coll.update
+        .one(
+          $doc("userId" -> user.id),
+          $unset("userId", "editHistory", "lang", "ip") ++
+            $set("text" -> "", "erasedAt" -> DateTime.now),
+          multi = true,
+        )
+    } yield {
+      env.recent.invalidate()
+      postIds.grouped(500).foreach(ids => indexer ! RemovePosts(ids))
+    }
 }
