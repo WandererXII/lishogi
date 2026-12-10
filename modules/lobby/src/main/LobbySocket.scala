@@ -43,7 +43,7 @@ final class LobbySocket(
     private val idleSris           = collection.mutable.Set[SriStr]()
     private val hookSubscriberSris = collection.mutable.Set[SriStr]()
     private val removedHookIds     = new collection.mutable.StringBuilder(1024)
-    private val connecting = scala.collection.mutable.HashMap.empty[SriStr, Long]
+    private val connecting         = scala.collection.mutable.HashMap.empty[SriStr, Long]
 
     val process: Trouper.Receive = {
 
