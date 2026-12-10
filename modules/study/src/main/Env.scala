@@ -98,7 +98,9 @@ final class Env(
     }
 
   lila.common.Bus.subscribeFun("gdprErase", "studyAnalysisProgress", "studyRematch") {
-    case lila.user.User.GDPRErase(user) => api.erase(user).unit
+    case lila.user.User.GDPRErase(user) =>
+      api.erase(user).unit
+      topicApi.eraseUserTopics(user.id).unit
     case lila.analyse.actorApi.StudyAnalysisProgress(analysis, complete) =>
       serverEvalMerger(analysis, complete).unit
     case lila.analyse.actorApi.PostGameStudyAnalysisProgress(analysis, complete) =>

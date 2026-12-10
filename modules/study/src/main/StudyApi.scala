@@ -875,6 +875,12 @@ final class StudyApi(
         chapterRepo.deleteByStudyIds(ids) >>- {
           if (ids.nonEmpty) Bus.publish(RemoveStudies(ids.map(_.value)), "study")
         }
+    } flatMap { _ =>
+      // other users' studies
+      for {
+        joined <- studyRepo.allByMember(user.id)
+        _      <- studyRepo.removeMemberFromAll(user.id)
+      } yield joined foreach indexStudy
     }
 
   private def indexStudy(study: Study) =

@@ -191,6 +191,19 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
   private[study] def allIdsByOwner(userId: User.ID): Fu[List[Study.Id]] =
     coll(_.distinctEasy[Study.Id, List]("_id", selectOwnerId(userId), readPref))
 
+  private[study] def allByMember(userId: User.ID): Fu[List[Study]] =
+    coll(_.find(selectMemberId(userId), projection.some).cursor[Study](readPref).list())
+
+  private[study] def removeMemberFromAll(userId: User.ID): Funit =
+    coll {
+      _.update
+        .one(
+          selectMemberId(userId),
+          $unset(s"members.$userId") ++ $pull(F.uids -> userId),
+          multi = true,
+        )
+    }.void
+
   def recentByContributor(userId: User.ID, nb: Int) =
     coll {
       _.find(selectContributorId(userId), idNameProjection.some)

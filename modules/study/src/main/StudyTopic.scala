@@ -134,6 +134,9 @@ final class StudyTopicApi(
           )
       }.void
 
+  def eraseUserTopics(userId: User.ID): Funit =
+    userTopicRepo.coll(_.delete.one($id(userId))).void
+
   def popular(nb: Int): Fu[StudyTopics] =
     topicRepo
       .coll {
