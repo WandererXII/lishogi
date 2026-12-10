@@ -4,8 +4,6 @@ import scala.concurrent.duration._
 
 import play.api.libs.json._
 
-import cats.data.Validated
-
 import shogi.format.Glyph
 import shogi.format.Glyphs
 
@@ -230,18 +228,15 @@ final private class StudySocket(
 
   private def moveOrDrop(studyId: Study.Id, au: AnaUsi, opts: MoveOpts)(who: Who) = {
     val path = Path(au.path)
-    au.node match {
-      case Validated.Valid(node) if path.depth < Node.MAX_PLIES =>
-        au.chapterId.ifTrue(opts.write) foreach { chapterId =>
-          api.addNode(
-            studyId,
-            Position.Ref(Chapter.Id(chapterId), path),
-            node withClock opts.clock,
-            opts,
-          )(who)
-        }
-      case _ =>
-    }
+    if (path.depth < Node.MAX_PLIES)
+      au.chapterId.ifTrue(opts.write) foreach { chapterId =>
+        api.addNode(
+          studyId,
+          Position.Ref(Chapter.Id(chapterId), path),
+          au.usi,
+          opts,
+        )(who)
+      }
   }
 
   private lazy val send: String => Unit = remoteSocketApi.makeSender("study-out").apply _

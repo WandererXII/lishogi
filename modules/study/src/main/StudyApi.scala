@@ -6,6 +6,7 @@ import akka.stream.scaladsl._
 
 import shogi.format.Glyph
 import shogi.format.Tags
+import shogi.format.usi.Usi
 
 import lila.chat.Chat
 import lila.chat.ChatApi
@@ -220,13 +221,27 @@ final class StudyApi(
   def addNode(
       studyId: Study.Id,
       position: Position.Ref,
-      node: Node,
+      usi: Usi,
       opts: MoveOpts,
   )(who: Who) =
     sequenceStudyWithChapter(studyId, position.chapterId) {
       case Study.WithChapter(study, chapter) =>
         Contribute(who.u, study) {
-          doAddNode(study, Position(chapter, position.path), node, opts)(who).void
+          // played on the parent in the chapter, not on the position sent by the client
+          chapter.root
+            .nodeAt(position.path)
+            .flatMap(AnaUsi.node(_, usi, chapter.setup.variant).toOption) match {
+            case None =>
+              reloadSriBecauseOf(study, who.sri, chapter.id)
+              fufail(s"Invalid addNode $studyId $position $usi")
+            case Some(node) =>
+              doAddNode(
+                study,
+                Position(chapter, position.path),
+                node withClock opts.clock,
+                opts,
+              )(who)
+          }
         }
     }
 
