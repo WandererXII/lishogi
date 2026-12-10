@@ -130,7 +130,7 @@ final class Team(
     Auth { implicit ctx => me =>
       WithOwnedTeam(id) { team =>
         env.team.memberRepo userIdsByTeam team.id map { userIds =>
-          html.team.admin.kick(team, userIds.filter(me.id !=))
+          html.team.admin.kick(team, userIds.filter(u => u != me.id && api.canKick(team, u, me)))
         }
       }
     }
@@ -139,17 +139,25 @@ final class Team(
     AuthBody { implicit ctx => me =>
       WithOwnedTeam(id) { team =>
         implicit val req = ctx.body
-        forms.selectMember.bindFromRequest().value ?? { api.kick(team, _, me) } inject Redirect(
-          routes.Team.show(team.id),
-        ).flashSuccess
+        val username     = forms.selectMember.bindFromRequest().value
+        val redirect     = Redirect(routes.Team.show(team.id))
+        if (username.exists(!api.canKick(team, _, me)))
+          redirect.flashFailure(trans.cannotKickCreator.txt()).fuccess
+        else
+          username ?? { api.kick(team, _, me) } map { kicked =>
+            if (kicked) redirect.flashSuccess
+            else redirect.flashFailure(trans.userNotInTeam.txt())
+          }
       }
     }
   def kickUser(teamId: String, userId: String) =
     Scoped(_.Team.Write) { _ => me =>
       api team teamId flatMap {
         _ ?? { team =>
-          if (team leaders me.id) api.kick(team, userId, me) inject jsonOkResult
-          else Forbidden(jsonError("Not your team")).fuccess
+          if (!team.leaders(me.id)) Forbidden(jsonError("Not your team")).fuccess
+          else if (!api.canKick(team, userId, me))
+            Forbidden(jsonError("You cannot kick the creator of the team")).fuccess
+          else api.kick(team, userId, me) inject jsonOkResult
         }
       }
     }

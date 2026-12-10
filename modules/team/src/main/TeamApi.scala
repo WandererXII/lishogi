@@ -223,12 +223,24 @@ final class TeamApi(
         teamIds.map { teamRepo.incMembers(_, -1) }.sequenceFu.void
     }
 
-  def kick(team: Team, userId: User.ID, me: User): Funit =
-    doQuit(team, userId) >>
-      (!team.leaders(me.id)).?? {
-        modLog.teamKick(me.id, userId, team.name)
-      } >>-
-      Bus.publish(KickFromTeam(teamId = team.id, userId = userId), "teamKick")
+  // only mods can kick the creator of the team
+  def canKick(team: Team, username: String, me: User): Boolean = {
+    val userId = User normalize username
+    userId != team.createdBy || userId == me.id || Granter(_.ManageTeam)(me)
+  }
+
+  // whether a member was kicked
+  def kick(team: Team, username: String, me: User): Fu[Boolean] = {
+    val userId = User normalize username
+    doQuit(team, userId) flatMap { wasMember =>
+      wasMember ?? {
+        (!team.leaders(me.id)).?? {
+          modLog.teamKick(me.id, userId, team.name)
+        } >>-
+          Bus.publish(KickFromTeam(teamId = team.id, userId = userId), "teamKick")
+      } inject wasMember
+    }
+  }
 
   private case class TagifyUser(value: String)
   implicit private val TagifyUserReads: Reads[TagifyUser] = Json.reads[TagifyUser]
