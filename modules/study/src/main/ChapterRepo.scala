@@ -259,20 +259,17 @@ final class ChapterRepo(
       name <- doc.getAsOpt[Chapter.Name]("name")
     } yield Chapter.IdName(id, name)
 
-  def startServerEval(chapter: Chapter) =
+  def startServerEval(chapter: Chapter, path: Path) =
     coll {
       _.updateField(
         $id(chapter.id),
         "serverEval",
         Chapter.ServerEval(
           done = false,
+          path = path.some,
         ),
       )
     }.void
-
-  // so a declined request can be made again
-  def clearPendingServerEval(chapter: Chapter) =
-    coll(_.unsetField($id(chapter.id) ++ $doc("serverEval.done" -> false), "serverEval")).void
 
   def completeServerEval(chapter: Chapter) =
     coll(_.updateField($id(chapter.id), "serverEval.done", true)).void

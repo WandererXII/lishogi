@@ -13,6 +13,7 @@ import shogi.format.usi.UsiCharPair
 import lila.analyse.Analysis
 import lila.analyse.Info
 import lila.hub.actorApi.shoginet.PostGameStudyRequest
+import lila.hub.actorApi.shoginet.StudyChapterReply
 import lila.hub.actorApi.shoginet.StudyChapterRequest
 import lila.tree.Node.Comment
 import lila.tree.Node.Comments
@@ -28,44 +29,84 @@ object ServerEval {
     private val onceEvery = lila.memo.OnceEvery(5 minutes)
 
     // onDeclined is called when shoginet refuses the request (e.g. daily limit)
-    // or fails to handle it, so the pending eval doesn't stay stuck
+    // or fails to handle it.
+    // The path is saved once shoginet tells which moves get analysed:
+    // an earlier request may still deliver its results, for the path it was made with.
     def apply(study: Study, chapter: Chapter, userId: User.ID)(onDeclined: => Unit): Funit =
       chapter.serverEval.fold(true) { eval =>
         !eval.done && onceEvery(chapter.id.value)
       } ?? {
-        chapterRepo.startServerEval(chapter) >>- {
-          val accepted = Promise[Boolean]()
-          accepted.future onComplete { res =>
-            res.failed foreach { e =>
-              logger.warn(s"Server eval request failed for ${study.id}/${chapter.id}", e)
-            }
-            if (!res.getOrElse(false))
-              (chapterRepo.clearPendingServerEval(chapter) >>- onDeclined).unit
-          }
-          chapter.setup.gameId
-            .ifTrue(chapter.isFirstGameRootChapter)
-            .fold {
-              shoginet ! StudyChapterRequest(
-                studyId = study.id.value,
-                chapterId = chapter.id.value,
-                initialSfen = chapter.root.sfen.some,
-                variant = chapter.setup.variant,
-                moves = chapter.root.mainline.map(_.usi).toList,
-                userId = userId,
-                accepted = accepted,
-              )
-            } { gameId =>
-              shoginet ! PostGameStudyRequest(
-                userId = userId,
-                gameId = gameId,
-                studyId = study.id.value,
-                chapterId = chapter.id.value,
-                accepted = accepted,
-              )
-            }
+        send(study, chapter, userId) recover { case e: Exception =>
+          logger.warn(s"Server eval request failed for ${study.id}/${chapter.id}", e)
+          StudyChapterReply.Declined
+        } flatMap {
+          case StudyChapterReply.Queued =>
+            chapterRepo.startServerEval(chapter, currentPath(chapter))
+          case StudyChapterReply.AlreadyRequested => funit
+          case StudyChapterReply.Declined         => fuccess(onDeclined)
         }
       }
+
+    private def send(study: Study, chapter: Chapter, userId: User.ID): Fu[StudyChapterReply] =
+      chapter.setup.gameId
+        .ifTrue(chapter.isFirstGameRootChapter)
+        .fold {
+          val reply = Promise[StudyChapterReply]()
+          shoginet ! StudyChapterRequest(
+            studyId = study.id.value,
+            chapterId = chapter.id.value,
+            initialSfen = chapter.root.sfen.some,
+            variant = chapter.setup.variant,
+            moves = chapter.root.mainline.map(_.usi).toList,
+            userId = userId,
+            reply = reply,
+          )
+          reply.future
+        } { gameId =>
+          val accepted = Promise[Boolean]()
+          shoginet ! PostGameStudyRequest(
+            userId = userId,
+            gameId = gameId,
+            studyId = study.id.value,
+            chapterId = chapter.id.value,
+            accepted = accepted,
+          )
+          // the moves of the game don't change
+          accepted.future dmap {
+            if (_) StudyChapterReply.Queued else StudyChapterReply.Declined
+          }
+        }
   }
+
+  private[study] def currentPath(chapter: Chapter): Path =
+    chapter.root.gameMainlinePath
+      .ifTrue(chapter.isFirstGameRootChapter) | chapter.root.mainlinePath
+
+  private[study] def analysedNodes(chapter: Chapter): Vector[(Node, Path)] =
+    chapter.root.children.nodesOn(
+      chapter.serverEval.flatMap(_.path) | currentPath(chapter),
+    )
+
+  private[study] def limitLines(
+      root: Node.Root,
+      lines: List[(RootOrNode, Option[Node])],
+  ): List[Option[Node]] =
+    lines
+      .foldLeft(root.children.countRecursive -> List.empty[Option[Node]]) {
+        case ((nbNodes, acc), (parent, line)) =>
+          val newNbNodes = nbNodes + line.fold(0)(nbNewNodes(parent, _))
+          // lines that already exist are kept, even above the limit
+          if (newNbNodes == nbNodes || newNbNodes <= Chapter.maxNodesWithEngineLines)
+            (newNbNodes, line :: acc)
+          else (nbNodes, none :: acc)
+      }
+      ._2
+      .reverse
+
+  private def nbNewNodes(parent: RootOrNode, node: Node): Int =
+    parent.children.get(node.id).fold(1 + node.children.countRecursive) { existing =>
+      node.children.nodes.map(nbNewNodes(existing, _)).sum
+    }
 
   final class Merger(
       sequencer: StudySequencer,
@@ -79,14 +120,24 @@ object ServerEval {
           case Study.WithChapter(_, chapter) =>
             val analysisWithStart =
               analysis.withDefaultStartEval(chapter.setup.variant, chapter.root.sfen.some)
+            val analysed = analysedNodes(chapter)
+            val parents: Vector[(RootOrNode, Path)] =
+              analysed.prepended[(RootOrNode, Path)](chapter.root -> Path.root)
+            val steps = parents.zip(analysed).zip(analysisWithStart.infoAdvices).toList
+            val allLines = steps.map { case (((parent, _), _), (info, _)) =>
+              parent -> analysisLine(parent, chapter.setup.variant, info)
+            }
+            val lines = limitLines(chapter.root, allLines)
+            if (complete && lines.count(_.isDefined) < allLines.count(_._2.isDefined))
+              logger.info(
+                s"Server eval lines skipped, too many nodes ${chapter.studyId}/${chapter.id}",
+              )
             (complete ?? chapterRepo.completeServerEval(chapter)) >> {
               lila.common.Future
-                .fold(chapter.root.mainline.zip(analysisWithStart.infoAdvices).toList)(Path.root) {
-                  case (path, (node, (info, advOpt))) =>
-                    chapter.root.nodeAt(path).flatMap { parent =>
-                      analysisLine(parent, chapter.setup.variant, info) map { parent -> _ }
-                    } ?? { case (parent, subTree) =>
-                      chapterRepo.mergeSubTree(subTree, parent, path)(chapter)
+                .fold(steps.zip(lines))(()) {
+                  case (_, ((((parent, parentPath), (node, path)), (info, advOpt)), line)) =>
+                    line ?? { subTree =>
+                      chapterRepo.mergeSubTree(subTree, parent, parentPath)(chapter)
                     } >> {
                       import BSONHandlers._
                       import Node.{ BsonFields => F }
@@ -95,7 +146,7 @@ object ServerEval {
                         chapterRepo
                           .setNodeValues(
                             chapter,
-                            path + node,
+                            path,
                             List(
                               F.score -> info.eval.score
                                 .ifTrue {
@@ -111,8 +162,8 @@ object ServerEval {
                                 .flatMap(GlyphsBSONHandler.writeOpt),
                             ),
                           )
-                    } inject path + node
-                } void
+                    }
+                }
             } >>- {
               chapterRepo.byId(Chapter.Id(analysis.id)).foreach {
                 _ ?? { chapter =>

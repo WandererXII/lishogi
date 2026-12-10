@@ -8,6 +8,7 @@ import org.joda.time.DateTime
 import lila.analyse.AnalysisRepo
 import lila.common.Bus
 import lila.game.Game
+import lila.hub.actorApi.shoginet.StudyChapterReply
 
 final class Analyser(
     repo: ShoginetRepo,
@@ -75,7 +76,7 @@ final class Analyser(
       }
     }
 
-  def study(req: lila.hub.actorApi.shoginet.StudyChapterRequest): Fu[Boolean] =
+  def study(req: lila.hub.actorApi.shoginet.StudyChapterRequest): Fu[StudyChapterReply] =
     analysisRepo.byId(req.chapterId, req.variant, req.initialSfen) flatMap {
       case Some(analysis) =>
         // already analysed (the merge didn't complete): deliver it again
@@ -83,15 +84,16 @@ final class Analyser(
           lila.analyse.actorApi.StudyAnalysisProgress(analysis, complete = true),
           "studyAnalysisProgress",
         )
-        fuTrue
-      case _ if !Game.analysableVariants(req.variant) => fuFalse
+        fuccess(StudyChapterReply.AlreadyRequested)
+      case _ if !Game.analysableVariants(req.variant) => fuccess(StudyChapterReply.Declined)
       case _ => {
         import req._
         val sender = Work.Sender(req.userId.some, none, none, mod = false, system = false)
         limiter(sender, ignoreConcurrentCheck = true) flatMap { accepted =>
-          if (!accepted)
+          if (!accepted) {
             logger.info(s"Study request declined: ${req.studyId}/${req.chapterId} by $sender")
-          accepted ?? {
+            fuccess(StudyChapterReply.Declined)
+          } else {
             val work = makeWork(
               game = Work.Game(
                 id = chapterId,
@@ -107,16 +109,16 @@ final class Analyser(
             )
             workQueue {
               repo getSimilarAnalysis work flatMap {
-                _.isEmpty ?? {
+                case Some(_) => fuccess(StudyChapterReply.AlreadyRequested)
+                case None =>
                   lila.mon.shoginet.analysis.requestCount("study").increment()
                   evalCache skipPositions work.game flatMap { skipPositions =>
                     lila.mon.shoginet.analysis.evalCacheHits.record(skipPositions.size)
                     repo addAnalysis work.copy(skipPositions = skipPositions)
-                  }
-                }
+                  } inject StudyChapterReply.Queued
               }
             }
-          } inject accepted
+          }
         }
       }
     }

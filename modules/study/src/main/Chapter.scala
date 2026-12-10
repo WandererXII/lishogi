@@ -93,6 +93,9 @@ object Chapter {
   // It works but could be used for DoS.
   val maxNodes = 3000
 
+  // server analysis stops adding engine lines here, to leave room for the contributors' moves
+  val maxNodesWithEngineLines = maxNodes - 500
+
   case class Id(value: String) extends AnyVal with StringValue
   implicit val idIso: Iso.StringIso[Id] = lila.common.Iso.string[Id](Id.apply, _.value)
 
@@ -120,7 +123,7 @@ object Chapter {
       fromNotation: Boolean = false,
   ) {}
 
-  case class ServerEval(done: Boolean)
+  case class ServerEval(done: Boolean, path: Option[Path] = None)
 
   case class Metadata(
       _id: Id,

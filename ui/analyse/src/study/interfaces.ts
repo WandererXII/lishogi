@@ -177,7 +177,7 @@ export interface StudyChapter {
 
 interface StudyChapterServerEval {
   done: boolean;
-  path: string;
+  path?: string;
 }
 
 interface StudyChapterSetup {

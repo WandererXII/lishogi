@@ -120,7 +120,7 @@ final class Env(
             )
             .unit
         case req: lila.hub.actorApi.shoginet.StudyChapterRequest =>
-          req.accepted.completeWith(analyser.study(req)).unit
+          req.reply.completeWith(analyser.study(req)).unit
       }
     }),
     name = config.actorName,

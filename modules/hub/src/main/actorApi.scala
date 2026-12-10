@@ -222,8 +222,14 @@ package shoginet {
       variant: shogi.variant.Variant,
       moves: List[Usi],
       userId: String,
-      accepted: Promise[Boolean],
+      reply: Promise[StudyChapterReply],
   )
+  sealed trait StudyChapterReply
+  object StudyChapterReply {
+    case object Declined extends StudyChapterReply
+    case object Queued extends StudyChapterReply
+    case object AlreadyRequested extends StudyChapterReply
+  }
 }
 
 package round {
