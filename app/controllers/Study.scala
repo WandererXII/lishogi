@@ -194,11 +194,17 @@ final class Study(
         for {
           (sc, data) <- getJsonData(oldSc)
           res <- negotiate(
-            html = for {
-              chat     <- chatOf(sc.study)
-              sVersion <- env.study.version(sc.study.id)
-              streams  <- streamsOf(sc.study)
-            } yield Ok(html.study.show(sc, data, chat, sVersion, streams)).enableSharedArrayBuffer,
+            html =
+              for {
+                chat     <- chatOf(sc.study)
+                sVersion <- env.study.version(sc.study.id)
+                streams  <- streamsOf(sc.study)
+                adminMember <- isGranted(_.StudyAdmin) ?? ctx.userId.?? {
+                  env.study.api.isAdminMember(sc.study, _)
+                }
+              } yield Ok(
+                html.study.show(sc, data, chat, sVersion, streams, adminMember),
+              ).enableSharedArrayBuffer,
             json = chatOf(sc.study).map { chatOpt =>
               Ok(
                 Json.obj(

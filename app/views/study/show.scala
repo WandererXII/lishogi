@@ -15,6 +15,7 @@ object show {
       chatOption: Option[lila.chat.Chat.Mine],
       socketVersion: lila.socket.Socket.SocketVersion,
       streams: List[lila.streamer.Stream],
+      adminMember: Boolean,
   )(implicit ctx: Context) =
     views.html.base.layout(
       title = sc.study.name.value,
@@ -24,8 +25,10 @@ object show {
         moduleJsTag(
           "analyse",
           Json.obj(
-            "mode"     -> "study",
-            "study"    -> data.study.add("admin" -> isGranted(_.StudyAdmin)),
+            "mode" -> "study",
+            "study" -> data.study
+              .add("admin" -> isGranted(_.StudyAdmin))
+              .add("adminMember" -> adminMember),
             "data"     -> data.analysis,
             "tagTypes" -> lila.study.StudyTags.typesToString,
             "userId"   -> ctx.userId,

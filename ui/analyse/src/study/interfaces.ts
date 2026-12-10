@@ -114,6 +114,7 @@ export interface StudyData {
   description?: string;
   topics?: Topic[];
   admin: boolean;
+  adminMember?: boolean; // entered as admin
 }
 
 export type Topic = string;

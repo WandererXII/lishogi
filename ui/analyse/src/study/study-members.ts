@@ -23,7 +23,7 @@ interface Opts {
   tab: Prop<ToolTab>;
   notif: NotifCtrl;
   onBecomingContributor(): void;
-  admin: boolean;
+  adminMember: boolean;
   redraw(): void;
 }
 
@@ -53,7 +53,7 @@ export function ctrl(opts: Opts): StudyMembersCtrl {
   }
 
   function isOwnerOrAdmin() {
-    return isOwner() || (opts.admin && canContribute());
+    return isOwner() || (opts.adminMember && canContribute());
   }
 
   function myMember() {
@@ -198,7 +198,10 @@ export function view(ctrl: StudyCtrl): VNode {
   function memberConfig(member: StudyMember): VNode {
     const roleId = `member-role-${member.user.id}`;
     const canUpdateMembers =
-      (isOwner || (canInvite && !isPostGameStudyPlayer(ctrl.data, member.user.id))) &&
+      (isOwner ||
+        (canInvite &&
+          member.user.id !== ctrl.data.ownerId &&
+          !isPostGameStudyPlayer(ctrl.data, member.user.id))) &&
       member.user.id !== members.myId;
 
     return h(
@@ -298,7 +301,7 @@ export function view(ctrl: StudyCtrl): VNode {
             ),
           )
         : null,
-      !members.canContribute() && ctrl.data.admin
+      ctrl.data.admin && !members.isOwnerOrAdmin()
         ? h(
             'form.admin',
             {
