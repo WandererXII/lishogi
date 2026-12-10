@@ -159,7 +159,8 @@ private object StudyFlatTree {
       }
 
     private def storeNode(rn: RootOrNode): Boolean =
-      rn.score.isDefined || rn.comments.value.nonEmpty || rn.shapes.value.nonEmpty || !rn.glyphs.isEmpty
+      rn.score.isDefined || rn.comments.value.nonEmpty || rn.shapes.value.nonEmpty || !rn.glyphs.isEmpty ||
+        rn.gamebook.exists(_.nonEmpty)
 
   }
 }

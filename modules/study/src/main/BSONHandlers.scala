@@ -229,6 +229,7 @@ object BSONHandlers {
     Node.GameMainlineExtension(
       shapes = doc.getAsOpt[Shapes](F.shapes) getOrElse Shapes.empty,
       comments = doc.getAsOpt[Comments](F.comments) getOrElse Comments.empty,
+      gamebook = doc.getAsOpt[Gamebook](F.gamebook),
       glyphs = doc.getAsOpt[Glyphs](F.glyphs) getOrElse Glyphs.empty,
       score = doc.getAsOpt[Score](F.score),
     )
@@ -239,6 +240,7 @@ object BSONHandlers {
     $doc(
       shapes   -> rn.shapes.value.nonEmpty.option(rn.shapes),
       comments -> rn.comments.value.nonEmpty.option(rn.comments),
+      gamebook -> rn.gamebook.filter(_.nonEmpty),
       glyphs   -> rn.glyphs.nonEmpty,
       score    -> rn.score,
       order -> {

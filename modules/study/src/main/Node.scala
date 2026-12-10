@@ -245,6 +245,7 @@ object Node {
   case class GameMainlineExtension(
       shapes: Shapes = Shapes(Nil),
       comments: Comments = Comments(Nil),
+      gamebook: Option[Gamebook] = None,
       glyphs: Glyphs = Glyphs.empty,
       score: Option[Score] = None,
   ) {
@@ -253,6 +254,7 @@ object Node {
       n.copy(
         shapes = n.shapes ++ shapes,
         comments = n.comments ++ comments,
+        gamebook = gamebook orElse n.gamebook,
         glyphs = n.glyphs merge glyphs,
         score = score,
       )
@@ -261,6 +263,7 @@ object Node {
       r.copy(
         shapes = r.shapes ++ shapes,
         comments = r.comments ++ comments,
+        gamebook = gamebook orElse r.gamebook,
         glyphs = r.glyphs merge glyphs,
         score = score,
       )
