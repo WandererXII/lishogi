@@ -12,7 +12,7 @@ window.lishogi.ready.then(() => {
     .on('click', 'form.unsub button', function (this: HTMLButtonElement) {
       const form = $(this).parent().toggleClass('on off')[0] as HTMLFormElement;
       window.lishogi.xhr.text('POST', form.action, {
-        formData: {
+        url: {
           unsub: this.dataset.unsub,
         },
       });
