@@ -7,6 +7,8 @@ import play.api.libs.json._
 import play.api.mvc._
 import views._
 
+import akka.util.ByteString
+
 import lila.api.Context
 import lila.app._
 import lila.chat.Chat
@@ -546,13 +548,19 @@ final class Study(
           CanViewResult(study) {
             lila.mon.notation.study.increment()
             val flags = requestNotationFlags(ctx.req, csa)
-            Ok.chunked(env.study.notationDump(study, flags))
-              .withHeaders(
-                noProxyBufferHeader,
-                CONTENT_DISPOSITION -> s"attachment; filename=${env.study.notationDump filename study}${fileType(flags)}",
-              )
-              .as(notationContentType)
-              .fuccess
+            val possible = fuccess(!flags.csa) >>| env.study.chapterRepo
+              .orderedMetadataByStudy(study.id)
+              .map(_.forall(_.setup.variant.standard))
+            possible map {
+              case true =>
+                Ok.chunked(
+                  env.study.notationDump(study, flags).map(c => ByteString(encodeNotation(c, flags))),
+                ).withHeaders(
+                  noProxyBufferHeader,
+                  CONTENT_DISPOSITION -> s"attachment; filename=${env.study.notationDump filename study}${fileType(flags)}",
+                ).as(notationContentType)
+              case _ => csaVariantError
+            }
           }
         }
       }(rateLimitedFu)
@@ -564,21 +572,30 @@ final class Study(
         _.fold(notFound) { case WithChapter(study, chapter) =>
           CanViewResult(study) {
             lila.mon.notation.studyChapter.increment()
-            val flags   = requestNotationFlags(ctx.req, csa)
-            val content = env.study.notationDump.ofChapter(study, flags)(chapter).toString
-            val contentEncoded =
-              if (flags.shiftJis) getBytesShiftJis(content) else content.getBytes(UTF_8)
-            Ok(contentEncoded)
-              .withHeaders(
-                CONTENT_DISPOSITION -> s"attachment; filename=${env.study.notationDump
-                    .filename(study, chapter)}${fileType(flags)}",
-              )
-              .as(notationContentType)
-              .fuccess
+            val flags = requestNotationFlags(ctx.req, csa)
+            if (flags.csa && !chapter.setup.variant.standard) csaVariantError.fuccess
+            else {
+              val content = env.study.notationDump.ofChapter(study, flags)(chapter).toString
+              Ok(encodeNotation(content, flags))
+                .withHeaders(
+                  CONTENT_DISPOSITION -> s"attachment; filename=${env.study.notationDump
+                      .filename(study, chapter)}${fileType(flags)}",
+                )
+                .as(notationContentType)
+                .fuccess
+            }
           }
         }
       }
     }
+
+  private def csaVariantError = BadRequest("CSA doesn't support variants")
+
+  private def encodeNotation(
+      content: String,
+      flags: lila.study.NotationDump.WithFlags,
+  ): Array[Byte] =
+    if (flags.shiftJis) getBytesShiftJis(content) else content.getBytes(UTF_8)
 
   private def fileType(flags: lila.study.NotationDump.WithFlags): String =
     if (flags.csa) ".csa" else ".kif"
