@@ -210,8 +210,10 @@ final class Team(
   def form =
     Auth { implicit ctx => me =>
       LimitPerWeek(me) {
-        forms.anyCaptcha map { captcha =>
-          Ok(html.team.form.create(forms.create, captcha))
+        JoinLimit(me) {
+          forms.anyCaptcha map { captcha =>
+            Ok(html.team.form.create(forms.create, captcha))
+          }
         }
       }
     }
@@ -219,19 +221,21 @@ final class Team(
   def create =
     AuthBody { implicit ctx => implicit me =>
       LimitPerWeek(me) {
-        implicit val req = ctx.body
-        forms.create
-          .bindFromRequest()
-          .fold(
-            err =>
-              forms.anyCaptcha map { captcha =>
-                BadRequest(html.team.form.create(err, captcha))
-              },
-            data =>
-              api.create(data, me) map { team =>
-                Redirect(routes.Team.show(team.id)).flashSuccess
-              },
-          )
+        JoinLimit(me) {
+          implicit val req = ctx.body
+          forms.create
+            .bindFromRequest()
+            .fold(
+              err =>
+                forms.anyCaptcha map { captcha =>
+                  BadRequest(html.team.form.create(err, captcha))
+                },
+              data =>
+                api.create(data, me) map { team =>
+                  Redirect(routes.Team.show(team.id)).flashSuccess
+                },
+            )
+        }
       }
     }
 
@@ -253,39 +257,33 @@ final class Team(
     AuthOrScopedBody(_.Team.Write)(
       auth = implicit ctx =>
         me =>
-          api countTeamsOf me flatMap { nb =>
-            if (nb >= TeamModel.maxJoin)
-              negotiate(
-                html = BadRequest(views.html.site.message.teamJoinLimit).fuccess,
-                json = BadRequest(jsonError("You have joined too many teams")).fuccess,
-              )
-            else
-              negotiate(
-                html = api.join(id, me, none) flatMap {
-                  case Some(Joined(team)) =>
-                    Redirect(routes.Team.show(team.id)).flashSuccess.fuccess
-                  case Some(Motivate(team)) =>
-                    Redirect(routes.Team.requestForm(team.id)).flashSuccess.fuccess
-                  case _ => notFound(ctx)
-                },
-                json = {
-                  implicit val body = ctx.body
-                  forms.apiRequest
-                    .bindFromRequest()
-                    .fold(
-                      newJsonFormError,
-                      msg =>
-                        api.join(id, me, msg) flatMap {
-                          case Some(Joined(_)) => jsonOkResult.fuccess
-                          case Some(Motivate(_)) =>
-                            BadRequest(
-                              jsonError("This team requires confirmation."),
-                            ).fuccess
-                          case _ => notFoundJson("Team not found")
-                        },
-                    )
-                },
-              )
+          JoinLimit(me) {
+            negotiate(
+              html = api.join(id, me, none) flatMap {
+                case Some(Joined(team)) =>
+                  Redirect(routes.Team.show(team.id)).flashSuccess.fuccess
+                case Some(Motivate(team)) =>
+                  Redirect(routes.Team.requestForm(team.id)).flashSuccess.fuccess
+                case _ => notFound(ctx)
+              },
+              json = {
+                implicit val body = ctx.body
+                forms.apiRequest
+                  .bindFromRequest()
+                  .fold(
+                    newJsonFormError,
+                    msg =>
+                      api.join(id, me, msg) flatMap {
+                        case Some(Joined(_)) => jsonOkResult.fuccess
+                        case Some(Motivate(_)) =>
+                          BadRequest(
+                            jsonError("This team requires confirmation."),
+                          ).fuccess
+                        case _ => notFoundJson("Team not found")
+                      },
+                  )
+              },
+            )
           },
       scoped = implicit req =>
         me => {
@@ -295,15 +293,19 @@ final class Team(
             .fold(
               newJsonFormError,
               msg =>
-                api.join(id, me, msg) flatMap {
-                  case Some(Joined(_)) => jsonOkResult.fuccess
-                  case Some(Motivate(_)) =>
-                    Forbidden(
-                      jsonError(
-                        "This team requires confirmation, and is not owned by the oAuth app owner.",
-                      ),
-                    ).fuccess
-                  case _ => notFoundJson("Team not found")
+                api.hasTooManyTeams(me) flatMap {
+                  case true => TooManyTeamsJson.fuccess
+                  case _ =>
+                    api.join(id, me, msg) flatMap {
+                      case Some(Joined(_)) => jsonOkResult.fuccess
+                      case Some(Motivate(_)) =>
+                        Forbidden(
+                          jsonError(
+                            "This team requires confirmation, and is not owned by the oAuth app owner.",
+                          ),
+                        ).fuccess
+                      case _ => notFoundJson("Team not found")
+                    }
                 },
             )
         },
@@ -329,34 +331,38 @@ final class Team(
 
   def requestForm(id: String) =
     Auth { implicit ctx => me =>
-      OptionFuOk(api.requestable(id, me)) { team =>
-        forms.anyCaptcha map { html.team.request.requestForm(team, forms.request, _) }
+      JoinLimit(me) {
+        OptionFuOk(api.requestable(id, me)) { team =>
+          forms.anyCaptcha map { html.team.request.requestForm(team, forms.request, _) }
+        }
       }
     }
 
   def requestCreate(id: String) =
     AuthBody { implicit ctx => me =>
-      OptionFuResult(api.requestable(id, me)) { team =>
-        implicit val req = ctx.body
-        forms.request
-          .bindFromRequest()
-          .fold(
-            err =>
-              forms.anyCaptcha map { captcha =>
-                BadRequest(html.team.request.requestForm(team, err, captcha))
-              },
-            setup =>
-              api.createRequest(team, me, setup.message) inject Redirect(
-                routes.Team.show(team.id),
-              ).flashSuccess,
-          )
+      JoinLimit(me) {
+        OptionFuResult(api.requestable(id, me)) { team =>
+          implicit val req = ctx.body
+          forms.request
+            .bindFromRequest()
+            .fold(
+              err =>
+                forms.anyCaptcha map { captcha =>
+                  BadRequest(html.team.request.requestForm(team, err, captcha))
+                },
+              setup =>
+                api.createRequest(team, me, setup.message) inject Redirect(
+                  routes.Team.show(team.id),
+                ).flashSuccess,
+            )
+        }
       }
     }
 
   def requestProcess(requestId: String) =
     AuthBody { implicit ctx => me =>
       import cats.implicits._
-      OptionFuRedirectUrl(for {
+      OptionFuResult(for {
         requestOption <- api request requestId
         teamOption    <- requestOption.??(req => env.team.teamRepo.byLeader(req.team, me.id))
       } yield (teamOption, requestOption).mapN((_, _))) { case (team, request) =>
@@ -364,9 +370,13 @@ final class Team(
         forms.processRequest
           .bindFromRequest()
           .fold(
-            _ => fuccess(routes.Team.show(team.id).toString),
+            _ => Redirect(routes.Team.show(team.id)).fuccess,
             { case (decision, url) =>
-              api.processRequest(team, request, (decision == "accept")) inject url
+              api.processRequest(team, request, (decision == "accept")) map {
+                case true => Redirect(url)
+                case _ =>
+                  Redirect(url).flashFailure(trans.userJoinedTooManyTeams.txt())
+              }
             },
           )
       }
@@ -554,6 +564,18 @@ You received this because you are subscribed to messages of the team $url."""
       if (count > 10 || (count > 3 && !Granter(_.ManageTeam)(me)))
         Forbidden(views.html.site.message.teamCreateLimit).fuccess
       else a
+    }
+
+  private def TooManyTeamsJson = BadRequest(jsonError("You have joined too many teams"))
+
+  private def JoinLimit(me: UserModel)(a: => Fu[Result])(implicit ctx: Context): Fu[Result] =
+    api.hasTooManyTeams(me) flatMap {
+      case true =>
+        negotiate(
+          html = BadRequest(views.html.site.message.teamJoinLimit).fuccess,
+          json = TooManyTeamsJson.fuccess,
+        )
+      case _ => a
     }
 
   private def WithOwnedTeam(

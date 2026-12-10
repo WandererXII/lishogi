@@ -33,7 +33,7 @@ final class Cached(
     compute = u =>
       for {
         teamIds <- memberRepo.teamIdsByUser(u)
-        enabled <- teamRepo.filterEnabled(teamIds take 100)
+        enabled <- teamRepo.filterEnabled(teamIds)
       } yield Team.IdsStr(enabled),
     default = _ => Team.IdsStr.empty,
     strategy = Syncache.WaitAfterUptime(20 millis),

@@ -89,6 +89,9 @@ final class TeamApi(
   def countTeamsOf(me: User) =
     cached teamIdsList me.id dmap (_.size)
 
+  def hasTooManyTeams(user: User): Fu[Boolean] =
+    countTeamsOf(user).dmap(_ >= Team.maxJoin)
+
   def hasTeams(me: User): Fu[Boolean] = cached.teamIds(me.id).map(_.value.nonEmpty)
 
   def countCreatedRecently(me: User): Fu[Int] =
@@ -161,16 +164,17 @@ final class TeamApi(
       removed ?? invalidateNbRequests(teamId) inject removed
     }
 
-  def processRequest(team: Team, request: Request, accept: Boolean): Funit =
+  // false if the user can't be accepted because of the teams limit, the request then stays
+  def processRequest(team: Team, request: Request, accept: Boolean): Fu[Boolean] =
     for {
-      _ <- requestRepo.coll.delete.one(request)
-      _ = cached.nbRequests invalidate team.createdBy
-      userOption <- userRepo byId request.user
-      _ <-
-        userOption
-          .filter(_ => accept)
-          .??(user => doJoin(team, user) >> notifier.acceptRequest(team, request))
-    } yield ()
+      userOption <- accept ?? userRepo.byId(request.user)
+      tooMany    <- userOption ?? hasTooManyTeams
+      _ <- !tooMany ?? {
+        requestRepo.coll.delete.one(request) >>
+          invalidateNbRequests(team.id) >>
+          userOption.??(user => doJoin(team, user) >> notifier.acceptRequest(team, request))
+      }
+    } yield !tooMany
 
   def deleteRequestsByUserId(userId: User.ID) =
     requestRepo.getByUserId(userId) flatMap {
