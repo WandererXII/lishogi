@@ -14,11 +14,17 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
   private val CreateRateLimit =
     new lila.memo.RateLimit[IpAddress](2, 5.minutes, key = "forum.topic")
 
+  private def noUserTopics = fuccess(Forbidden("You cannot post to this category"))
+
   def form(categSlug: String) =
     Open { implicit ctx =>
       NotForKids {
-        OptionFuOk(env.forum.categRepo bySlug categSlug) { categ =>
-          forms.anyCaptcha map { html.forum.topic.form(categ, forms.topic, _) }
+        OptionFuResult(env.forum.categRepo bySlug categSlug) { categ =>
+          if (categ.isArticles) noUserTopics
+          else
+            forms.anyCaptcha map { captcha =>
+              Ok(html.forum.topic.form(categ, forms.topic, captcha))
+            }
         }
       }
     }
@@ -28,20 +34,22 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
       CategGrantWrite(categSlug) {
         implicit val req = ctx.body
         OptionFuResult(env.forum.categRepo bySlug categSlug) { categ =>
-          forms.topic
-            .bindFromRequest()
-            .fold(
-              err =>
-                forms.anyCaptcha map { captcha =>
-                  BadRequest(html.forum.topic.form(categ, err, captcha))
-                },
-              data =>
-                CreateRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
-                  topicApi.makeTopic(categ, data, me) map { topic =>
-                    Redirect(routes.ForumTopic.show(categ.slug, topic.slug, 1))
-                  }
-                }(rateLimitedFu),
-            )
+          if (categ.isArticles) noUserTopics
+          else
+            forms.topic
+              .bindFromRequest()
+              .fold(
+                err =>
+                  forms.anyCaptcha map { captcha =>
+                    BadRequest(html.forum.topic.form(categ, err, captcha))
+                  },
+                data =>
+                  CreateRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
+                    topicApi.makeTopic(categ, data, me) map { topic =>
+                      Redirect(routes.ForumTopic.show(categ.slug, topic.slug, 1))
+                    }
+                  }(rateLimitedFu),
+              )
         }
       }
     }

@@ -309,7 +309,7 @@ final class Article(env: Env) extends LilaController(env) {
     }
   }
 
-  private val discussCategSlug = "articles"
+  private val discussCategSlug = lila.forum.Categ.articlesId
 
   private def publishAndDiscuss(id: ArticleModel.ID, by: lila.user.User.ID, boost: Int): Funit =
     api.publish(id, by, boost) flatMap {

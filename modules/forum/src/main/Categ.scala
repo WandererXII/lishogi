@@ -43,5 +43,12 @@ case class Categ(
       lastPostIdTroll = post.id,
     )
 
+  // topics are only opened by publishing articles
+  def isArticles = id == Categ.articlesId
+
   def slug = id
+}
+
+object Categ {
+  val articlesId = "articles"
 }

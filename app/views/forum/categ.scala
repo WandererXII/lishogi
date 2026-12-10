@@ -43,7 +43,7 @@ object categ {
       stickyPosts: List[lila.forum.TopicView],
   )(implicit ctx: Context) = {
 
-    val newTopicButton = canWrite option
+    val newTopicButton = (canWrite && !categ.isArticles) option
       a(
         href     := routes.ForumTopic.form(categ.slug),
         cls      := "button button-empty button-green text",
