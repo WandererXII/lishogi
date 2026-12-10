@@ -11,18 +11,33 @@ final class CategApi(env: Env)(implicit ec: scala.concurrent.ExecutionContext) {
   def list(teams: Iterable[String], forUser: Option[User]): Fu[List[CategView]] =
     for {
       categs <- env.categRepo withTeams teams
-      views <- (categs map { categ =>
-        env.postApi get (categ lastPostId forUser) map { topicPost =>
-          CategView(
-            categ,
-            topicPost map { case (topic, post) =>
-              (topic, post, env.postApi lastPageOf topic)
-            },
-            forUser,
-          )
+      views <- (categs map {
+        withVisibleCounts(_, forUser) flatMap { categ =>
+          env.postApi get (categ lastPostId forUser) flatMap {
+            _ ?? { case (topic, post) =>
+              env.topicApi.withVisibleCounts(topic, forUser) dmap { t =>
+                (t, post, env.postApi.lastPageOf(t, forUser)).some
+              }
+            }
+          } dmap { CategView(categ, _, forUser) }
         }
       }).sequenceFu
     } yield views
+
+  // see TopicApi.withVisibleCounts
+  private def withVisibleCounts(categ: Categ, forUser: Option[User]): Fu[Categ] =
+    if (forUser.exists(_.marks.troll)) {
+      val postRepo = env.postRepo forUser forUser
+      for {
+        nbTopics <- env.topicRepo.forUser(forUser) countByCateg categ
+        nbPosts  <- postRepo countByCateg categ
+        lastPost <- postRepo lastByCateg categ
+      } yield categ.copy(
+        nbTopicsTroll = nbTopics,
+        nbPostsTroll = nbPosts,
+        lastPostIdTroll = lastPost.??(_.id),
+      )
+    } else fuccess(categ)
 
   def makeTeam(slug: String, name: String): Funit =
     env.categRepo.nextPosition flatMap { position =>

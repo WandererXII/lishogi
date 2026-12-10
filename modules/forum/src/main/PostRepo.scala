@@ -33,8 +33,12 @@ final class PostRepo(val coll: Coll, filter: Filter = Safe)(implicit
   def byCategAndId(categSlug: String, id: String): Fu[Option[Post]] =
     coll.one[Post](selectCateg(categSlug) ++ $id(id))
 
-  def countBeforeNumber(topicId: String, number: Int): Fu[Int] =
-    coll.countSel(selectTopic(topicId) ++ $doc("number" -> $lt(number)))
+  // numbers can repeat for troll users, dates match the order of the topic page
+  def countBefore(topicId: String, date: DateTime): Fu[Int] =
+    coll.countSel(selectTopic(topicId) ++ $doc("createdAt" $lt date))
+
+  def lastNumber(topic: Topic): Fu[Int] =
+    coll.primitiveOne[Int](selectTopic(topic.id), $sort desc "number", "number") dmap (~_)
 
   def isFirstPost(topicId: String, postId: String): Fu[Boolean] =
     coll.primitiveOne[String](selectTopic(topicId), $sort.createdAsc, "_id") dmap {

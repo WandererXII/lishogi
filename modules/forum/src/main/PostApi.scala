@@ -39,7 +39,7 @@ final class PostApi(
       topic: Topic,
       data: ForumForm.PostData,
   )(implicit ctx: UserContext): Fu[Post] =
-    lastNumberOf(topic) flatMap { number =>
+    env.postRepo.forUser(ctx.me).lastNumber(topic) flatMap { number =>
       detectLanguage(data.text) zip recentUserIds(topic, number) flatMap {
         case (lang, topicUserIds) =>
           val post = Post.make(
@@ -128,7 +128,7 @@ final class PostApi(
     get(postId) flatMap {
       case Some((_, post)) if !post.visibleBy(forUser) => fuccess(none[PostUrlData])
       case Some((topic, post)) =>
-        env.postRepo.forUser(forUser).countBeforeNumber(topic.id, post.number) dmap { nb =>
+        env.postRepo.forUser(forUser).countBefore(topic.id, post.createdAt) dmap { nb =>
           val page = nb / maxPerPage.value + 1
           PostUrlData(topic.categId, topic.slug, page, post.number).some
         }
@@ -168,7 +168,7 @@ final class PostApi(
       for {
         topic <- topics find (_.id == post.topicId)
         categ <- categs find (_.slug == topic.categId)
-      } yield PostView(post, topic, categ, lastPageOf(topic))
+      } yield PostView(post, topic, categ, lastPageOf(topic, none))
     } flatten
 
   def viewsFromIds(postIds: Seq[Post.ID]): Fu[List[PostView]] =
@@ -209,11 +209,8 @@ final class PostApi(
       }
     }
 
-  def lastNumberOf(topic: Topic): Fu[Int] =
-    env.postRepo lastByTopic topic dmap { _ ?? (_.number) }
-
-  def lastPageOf(topic: Topic): Int =
-    (topic.nbPosts + maxPerPage.value - 1) / maxPerPage.value
+  def lastPageOf(topic: Topic, forUser: Option[User]): Int =
+    (topic.nbPosts(forUser) + maxPerPage.value - 1) / maxPerPage.value
 
   def paginator(topic: Topic, page: Int, me: Option[User]): Fu[Paginator[Post]] =
     Paginator(

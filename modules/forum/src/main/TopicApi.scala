@@ -134,13 +134,17 @@ final private[forum] class TopicApi(
       collection = env.topicRepo.coll,
       selector = env.topicRepo.forUser(forUser) byCategNotStickyQuery categ,
       projection = none,
-      sort = $sort.updatedDesc,
-    ) mapFutureList { topics =>
-      env.postRepo.coll.optionsByOrderedIds[Post, String](topics.map(_ lastPostId forUser))(
-        _.id,
-      ) map { posts =>
-        topics zip posts map { case (topic, post) =>
-          TopicView(categ, topic, post, env.postApi lastPageOf topic, forUser)
+      sort =
+        if (forUser.exists(_.marks.troll)) $sort desc "updatedAtTroll"
+        else $sort.updatedDesc,
+    ) mapFutureList {
+      _.map(withVisibleCounts(_, forUser)).sequenceFu flatMap { topics =>
+        env.postRepo.coll.optionsByOrderedIds[Post, String](topics.map(_ lastPostId forUser))(
+          _.id,
+        ) map { posts =>
+          topics zip posts map { case (topic, post) =>
+            TopicView(categ, topic, post, env.postApi.lastPageOf(topic, forUser), forUser)
+          }
         }
       }
     }
@@ -153,12 +157,25 @@ final private[forum] class TopicApi(
 
   def getSticky(categ: Categ, forUser: Option[User]): Fu[List[TopicView]] =
     env.topicRepo.stickyByCateg(categ) flatMap { topics =>
-      topics.map { topic =>
-        env.postRepo.coll.byId[Post](topic lastPostId forUser) map { post =>
-          TopicView(categ, topic, post, env.postApi lastPageOf topic, forUser)
+      topics.map {
+        withVisibleCounts(_, forUser) flatMap { topic =>
+          env.postRepo.coll.byId[Post](topic lastPostId forUser) map { post =>
+            TopicView(categ, topic, post, env.postApi.lastPageOf(topic, forUser), forUser)
+          }
         }
       }.sequenceFu
     }
+
+  // the stored troll fields include the posts of all troll users,
+  // but a troll user only sees their own
+  def withVisibleCounts(topic: Topic, forUser: Option[User]): Fu[Topic] =
+    if (forUser.exists(_.marks.troll)) {
+      val postRepo = env.postRepo forUser forUser
+      postRepo.countByTopic(topic) zip postRepo.lastByTopic(topic) dmap {
+        case (nbPosts, lastPost) =>
+          topic.copy(nbPostsTroll = nbPosts, lastPostIdTroll = lastPost.??(_.id))
+      }
+    } else fuccess(topic)
 
   def delete(categ: Categ, topic: Topic): Funit =
     env.postRepo.idsByTopicId(topic.id) flatMap { postIds =>
