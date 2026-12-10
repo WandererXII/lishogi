@@ -21,7 +21,11 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
           for {
             teamIds <- ctx.userId ?? env.team.cached.teamIdsSet
             posts   <- env.forumSearch(text, page, ctx.troll)
-          } yield html.forum.search(text, posts, teamIds)
+            // the search of a troll user also finds the posts of other troll users
+            visible = posts.withCurrentPageResults(
+              posts.currentPageResults.filter(_.post visibleBy ctx.me),
+            )
+          } yield html.forum.search(text, visible, teamIds)
       }
     }
 

@@ -102,9 +102,9 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
   /** Returns a list of the usernames of people participating in a forum topic conversation
     */
   def participants(topicId: String) =
-    Auth { _ => _ =>
+    Auth { _ => me =>
       for {
-        userIds   <- postApi allUserIds topicId
+        userIds   <- postApi.allUserIds(topicId, me.some)
         usernames <- env.user.repo usernamesByIds userIds
       } yield Ok(Json.toJson(usernames.sortBy(_.toLowerCase)))
     }

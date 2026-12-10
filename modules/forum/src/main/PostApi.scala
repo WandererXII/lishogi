@@ -243,7 +243,8 @@ final class PostApi(
         )
     } yield ())
 
-  def allUserIds(topicId: Topic.ID) = env.postRepo allUserIdsByTopicId topicId
+  def allUserIds(topicId: Topic.ID, forUser: Option[User]) =
+    env.postRepo.forUser(forUser) allUserIdsByTopicId topicId
 
   def nbByUser(userId: String) = env.postRepo.coll.countSel($doc("userId" -> userId))
 
