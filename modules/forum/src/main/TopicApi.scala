@@ -183,7 +183,8 @@ final private[forum] class TopicApi(
   // run in env.sequencer
   def delete(categ: Categ, topic: Topic): Funit =
     env.postRepo.idsByTopicId(topic.id) flatMap { postIds =>
-      (env.postRepo removeByTopic topic.id zip env.topicRepo.coll.delete.one($id(topic.id))) >>
+      (env.postRepo.unsafe removeByTopic topic.id zip env.topicRepo.coll.delete
+        .one($id(topic.id))) >>
         (env.categApi denormalize categ) >>-
         (indexer ! RemovePosts(postIds)) >>-
         env.recent.invalidate()

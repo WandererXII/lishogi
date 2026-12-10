@@ -262,7 +262,7 @@ final class PostApi(
   def deletePostView(view: PostView, mod: User) =
     (for {
       _ <- env.sequencer(view.categ.id) {
-        env.postRepo.isFirstPost(view.topic.id, view.post.id) flatMap { first =>
+        env.postRepo.unsafe.isFirstPost(view.topic.id, view.post.id) flatMap { first =>
           if (first) env.topicApi.delete(view.categ, view.topic)
           else
             env.postRepo.coll.delete.one($id(view.post.id)) >>
