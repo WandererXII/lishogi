@@ -453,7 +453,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       setMemberActive(who);
       if (wrongChapter(d)) return;
       if (who && who.s === li.sri) return;
-      ctrl.tree.setShapes(d.s, ctrl.path);
+      ctrl.tree.setShapes(d.s, position.path);
       if (ctrl.path === position.path) ctrl.setShapes(d.s);
       redraw();
     },
