@@ -40,7 +40,10 @@ final class NotationDump(
   def ofChapter(study: Study, flags: WithFlags)(chapter: Chapter) = {
     val variant = chapter.setup.variant
     val tags    = makeTags(study, chapter)
-    val moves   = toMoves(chapter.root, variant)(flags).toList
+    // only imports store the time spent on the move, games store the remaining time
+    val moves = toMoves(chapter.root, variant)(
+      flags.copy(clocks = flags.clocks && chapter.setup.fromNotation),
+    ).toList
     val initial = Initial(
       renderComments(
         chapter.root.comments,
@@ -185,8 +188,14 @@ object NotationDump {
       variant: Variant,
       variations: Variations,
       showAuthors: Boolean,
+      // seconds spent before the first move: by the player to move, by the opponent
+      initialTotals: (Int, Int) = (0, 0),
   )(implicit flags: WithFlags): Vector[NotationStep] = {
     val enriched = shogi.Replay.usiWithRoleWhilePossible(line.map(_.usi), initialSfen.some, variant)
+    def secondsSpent(node: Node) = flags.clocks ?? node.clock.map(_.roundSeconds)
+    val totals = line.scanLeft(initialTotals) { case ((player, opponent), node) =>
+      (opponent, player + ~secondsSpent(node))
+    }
     line
       .zip(enriched)
       .foldLeft(Vector.empty[NotationStep]) { case (moves, (node, usiWithRole)) =>
@@ -210,10 +219,13 @@ object NotationDump {
                   variant,
                   noVariations,
                   showAuthors,
+                  totals(moves.size),
                 ).toList
               }
               .toList
           },
+          secondsSpent = secondsSpent(node),
+          secondsTotal = secondsSpent(node).map(_ => totals(moves.size + 1)._2),
         ) +: moves
       }
       .reverse
