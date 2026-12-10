@@ -67,7 +67,9 @@ object ForumForm {
       } > 0
     }
 
-  private val ventingRegex = """cheat|engine|rating|loser|banned|abort""".r
+  // whole words, so that "celebrating" or "engineer" don't match
+  private val ventingRegex =
+    """(?i)(?<![a-z])(cheat(s|ed|er|ers|ing)?|engines?|ratings?|losers?|banned|abort(s|ed|ing)?)(?![a-z])""".r
 
   case class PostEdit(changes: String)
 }
