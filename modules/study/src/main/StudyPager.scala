@@ -110,7 +110,7 @@ final class StudyPager(
       page: Int,
   ) =
     paginator(
-      postGameStudy(true) ++ $doc("postGameStudy.gameId" $eq s"$gameId"),
+      postGameStudy(true) ++ $doc("postGameStudy.gameId" $eq s"$gameId") ++ accessSelect(me),
       me,
       langCode,
       order,
