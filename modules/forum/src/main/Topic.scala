@@ -63,7 +63,8 @@ object Topic {
       // if most chars are not latin, go for random slug
       val s = if (slug.sizeIs > (name.size / 2)) slug else ThreadLocalRandom nextString 8
       // prevent possible collision with blog topics
-      if (s.startsWith("blog")) s"n-$s" else s
+      // and with the new topic page, /forum/:categSlug/form
+      if (s.startsWith("blog") || s == "form") s"n-$s" else s
     }
 
   val idSize = 8
