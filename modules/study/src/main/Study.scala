@@ -66,6 +66,7 @@ case class Study(
       ownerId = owner.id,
       visibility = Study.Visibility.Private,
       from = Study.From.Study(id),
+      postGameStudy = none,
       likes = Likes(1),
       createdAt = DateTime.now,
       updatedAt = DateTime.now,
