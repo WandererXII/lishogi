@@ -38,49 +38,63 @@ final class PostApi(
       categ: Categ,
       topic: Topic,
       data: ForumForm.PostData,
+  )(implicit ctx: UserContext): Fu[Option[Post]] =
+    detectLanguage(data.text) flatMap { lang =>
+      env.sequencer(categ.id) {
+        // the topic may have been deleted or hidden since it was loaded
+        env.topicRepo.coll.byId[Topic](topic.id) flatMap {
+          _ ?? { insertPost(categ, _, data, lang.map(_.language)) dmap some }
+        }
+      }
+    }
+
+  private def insertPost(
+      categ: Categ,
+      topic: Topic,
+      data: ForumForm.PostData,
+      lang: Option[String],
   )(implicit ctx: UserContext): Fu[Post] =
     env.postRepo.forUser(ctx.me).lastNumber(topic) flatMap { number =>
-      detectLanguage(data.text) zip recentUserIds(topic, number) flatMap {
-        case (lang, topicUserIds) =>
-          val post = Post.make(
-            topicId = topic.id,
-            author = none,
-            userId = ctx.userId,
-            ip = ctx.req.remoteAddress.some,
-            text = spam.replace(data.text),
-            number = number + 1,
-            lang = lang.map(_.language),
-            troll = ctx.troll,
-            hidden = topic.hidden,
-            categId = categ.id,
-            modIcon = (~data.modIcon && ~ctx.me.map(MasterGranter(_.PublicMod))).option(true),
-          )
-          env.postRepo findDuplicate post flatMap {
-            case Some(dup) if !post.modIcon.getOrElse(false) => fuccess(dup)
-            case _ =>
-              env.postRepo.coll.insert.one(post) >>
-                env.topicRepo.coll.update.one($id(topic.id), topic withPost post) >>
-                env.categRepo.coll.update.one($id(categ.id), categ withTopic post) >>-
-                (!categ.quiet ?? (indexer ! InsertPost(post))) >>-
-                (!categ.quiet ?? env.recent.invalidate()) >>-
-                ctx.userId.?? { userId =>
-                  shutup ! {
-                    if (post.isTeam)
-                      lila.hub.actorApi.shutup.RecordTeamForumMessage(userId, post.text)
-                    else lila.hub.actorApi.shutup.RecordPublicForumMessage(userId, post.text)
-                  }
-                } >>- {
-                  (ctx.userId ifFalse post.troll ifFalse categ.quiet) ?? { userId =>
-                    timeline ! Propagate(ForumPost(userId, topic.id.some, topic.name, post.id))
-                      .pipe {
-                        _ toFollowersOf userId toUsers topicUserIds exceptUser userId
-                      }
-                  }
-                  lila.mon.forum.post.create.increment()
-                  env.mentionNotifier.notifyMentionedUsers(post, topic)
-                  Bus.publish(actorApi.CreatePost(post), "forumPost")
-                } inject post
-          }
+      recentUserIds(topic, number) flatMap { topicUserIds =>
+        val post = Post.make(
+          topicId = topic.id,
+          author = none,
+          userId = ctx.userId,
+          ip = ctx.req.remoteAddress.some,
+          text = spam.replace(data.text),
+          number = number + 1,
+          lang = lang,
+          troll = ctx.troll,
+          hidden = topic.hidden,
+          categId = categ.id,
+          modIcon = (~data.modIcon && ~ctx.me.map(MasterGranter(_.PublicMod))).option(true),
+        )
+        env.postRepo findDuplicate post flatMap {
+          case Some(dup) if !post.modIcon.getOrElse(false) => fuccess(dup)
+          case _ =>
+            env.postRepo.coll.insert.one(post) >>
+              env.topicRepo.addPost(post) >>
+              env.categRepo.addPost(post, newTopic = false) >>-
+              (!categ.quiet ?? (indexer ! InsertPost(post))) >>-
+              (!categ.quiet ?? env.recent.invalidate()) >>-
+              ctx.userId.?? { userId =>
+                shutup ! {
+                  if (post.isTeam)
+                    lila.hub.actorApi.shutup.RecordTeamForumMessage(userId, post.text)
+                  else lila.hub.actorApi.shutup.RecordPublicForumMessage(userId, post.text)
+                }
+              } >>- {
+                (ctx.userId ifFalse post.troll ifFalse categ.quiet) ?? { userId =>
+                  timeline ! Propagate(ForumPost(userId, topic.id.some, topic.name, post.id))
+                    .pipe {
+                      _ toFollowersOf userId toUsers topicUserIds exceptUser userId
+                    }
+                }
+                lila.mon.forum.post.create.increment()
+                env.mentionNotifier.notifyMentionedUsers(post, topic)
+                Bus.publish(actorApi.CreatePost(post), "forumPost")
+              } inject post
+        }
       }
     }
 
@@ -247,15 +261,17 @@ final class PostApi(
 
   def deletePostView(view: PostView, mod: User) =
     (for {
-      first <- env.postRepo.isFirstPost(view.topic.id, view.post.id)
-      _ <-
-        if (first) env.topicApi.delete(view.categ, view.topic)
-        else
-          env.postRepo.coll.delete.one($id(view.post.id)) >>
-            (env.topicApi denormalize view.topic) >>
-            (env.categApi denormalize view.categ) >>-
-            env.recent.invalidate() >>-
-            (indexer ! RemovePost(view.post.id))
+      _ <- env.sequencer(view.categ.id) {
+        env.postRepo.isFirstPost(view.topic.id, view.post.id) flatMap { first =>
+          if (first) env.topicApi.delete(view.categ, view.topic)
+          else
+            env.postRepo.coll.delete.one($id(view.post.id)) >>
+              (env.topicApi denormalize view.topic) >>
+              (env.categApi denormalize view.categ) >>-
+              env.recent.invalidate() >>-
+              (indexer ! RemovePost(view.post.id))
+        }
+      }
       _ <- MasterGranter(_.ModerateForum)(mod) ?? modLog
         .deletePost(
           mod.id,

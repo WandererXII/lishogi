@@ -33,16 +33,6 @@ case class Categ(
 
   def isTeam = team.nonEmpty
 
-  def withTopic(post: Post): Categ =
-    copy(
-      nbTopics = if (post.troll) nbTopics else nbTopics + 1,
-      nbPosts = if (post.troll) nbPosts else nbPosts + 1,
-      lastPostId = if (post.troll) lastPostId else post.id,
-      nbTopicsTroll = nbTopicsTroll + 1,
-      nbPostsTroll = nbPostsTroll + 1,
-      lastPostIdTroll = post.id,
-    )
-
   // topics are only opened by publishing articles
   def isArticles = id == Categ.articlesId
 

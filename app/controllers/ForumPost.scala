@@ -58,8 +58,9 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
                   ),
                 data =>
                   CreateRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
-                    postApi.makePost(categ, topic, data) map { post =>
-                      Redirect(routes.ForumPost.redirect(post.id))
+                    postApi.makePost(categ, topic, data) flatMap {
+                      case Some(post) => Redirect(routes.ForumPost.redirect(post.id)).fuccess
+                      case None       => notFound
                     }
                   }(rateLimitedFu),
               )

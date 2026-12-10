@@ -73,9 +73,7 @@ final private[forum] class TopicApi(
           categId = categ.id,
           modIcon = (~data.post.modIcon && ~ctx.me.map(MasterGranter(_.PublicMod))).option(true),
         )
-        env.postRepo.coll.insert.one(post) >>
-          env.topicRepo.coll.insert.one(topic withPost post) >>
-          env.categRepo.coll.update.one($id(categ.id), categ withTopic post) >>-
+        insertTopic(topic, post) >>-
           (!categ.quiet ?? (indexer ! InsertPost(post))) >>-
           (!categ.quiet ?? env.recent.invalidate()) >>-
           ctx.userId.?? { userId =>
@@ -120,13 +118,18 @@ final private[forum] class TopicApi(
           categId = categ.id,
           modIcon = true.some,
         )
-        env.postRepo.coll.insert.one(post) >>
-          env.topicRepo.coll.insert.one(topic withPost post) >>
-          env.categRepo.coll.update.one($id(categ.id), categ withTopic post) >>-
+        insertTopic(topic, post) >>-
           (indexer ! InsertPost(post)) >>-
           env.recent.invalidate() >>-
-          Bus.publish(actorApi.CreatePost(post), "forumPost") void
+          Bus.publish(actorApi.CreatePost(post), "forumPost")
       }
+    }
+
+  private def insertTopic(topic: Topic, post: Post): Funit =
+    env.sequencer(topic.categId) {
+      env.postRepo.coll.insert.one(post) >>
+        env.topicRepo.coll.insert.one(topic withPost post) >>
+        env.categRepo.addPost(post, newTopic = true)
     }
 
   def paginator(categ: Categ, page: Int, forUser: Option[User]): Fu[Paginator[TopicView]] = {
@@ -177,6 +180,7 @@ final private[forum] class TopicApi(
       }
     } else fuccess(topic)
 
+  // run in env.sequencer
   def delete(categ: Categ, topic: Topic): Funit =
     env.postRepo.idsByTopicId(topic.id) flatMap { postIds =>
       (env.postRepo removeByTopic topic.id zip env.topicRepo.coll.delete.one($id(topic.id))) >>
@@ -205,6 +209,7 @@ final private[forum] class TopicApi(
         modLog.toggleStickyTopic(mod.id, categ.name, topic.name, !topic.isSticky)
     }
 
+  // run in env.sequencer, or it can overwrite newer counts
   def denormalize(topic: Topic): Funit =
     for {
       nbPosts       <- env.postRepo countByTopic topic
@@ -215,13 +220,13 @@ final private[forum] class TopicApi(
         env.topicRepo.coll.update
           .one(
             $id(topic.id),
-            topic.copy(
-              nbPosts = nbPosts,
-              lastPostId = lastPost ?? (_.id),
-              updatedAt = lastPost.fold(topic.updatedAt)(_.createdAt),
-              nbPostsTroll = nbPostsTroll,
-              lastPostIdTroll = lastPostTroll ?? (_.id),
-              updatedAtTroll = lastPostTroll.fold(topic.updatedAtTroll)(_.createdAt),
+            $set(
+              "nbPosts"         -> nbPosts,
+              "lastPostId"      -> lastPost.??(_.id),
+              "updatedAt"       -> lastPost.map(_.createdAt),
+              "nbPostsTroll"    -> nbPostsTroll,
+              "lastPostIdTroll" -> lastPostTroll.??(_.id),
+              "updatedAtTroll"  -> lastPostTroll.map(_.createdAt),
             ),
           )
           .void

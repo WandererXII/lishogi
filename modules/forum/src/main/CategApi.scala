@@ -79,7 +79,7 @@ final class CategApi(env: Env)(implicit ec: scala.concurrent.ExecutionContext) {
       env.categRepo.coll.insert.one(categ).void >>
         env.postRepo.coll.insert.one(post).void >>
         env.topicRepo.coll.insert.one(topic withPost post).void >>
-        env.categRepo.coll.update.one($id(categ.id), categ withTopic post).void
+        env.categRepo.addPost(post, newTopic = true)
     }
 
   def show(
@@ -93,6 +93,7 @@ final class CategApi(env: Env)(implicit ec: scala.concurrent.ExecutionContext) {
       }
     }
 
+  // run in env.sequencer, or it can overwrite newer counts
   def denormalize(categ: Categ): Funit =
     for {
       nbTopics      <- env.topicRepo countByCateg categ
@@ -105,13 +106,13 @@ final class CategApi(env: Env)(implicit ec: scala.concurrent.ExecutionContext) {
         env.categRepo.coll.update
           .one(
             $id(categ.id),
-            categ.copy(
-              nbTopics = nbTopics,
-              nbPosts = nbPosts,
-              lastPostId = lastPost ?? (_.id),
-              nbTopicsTroll = nbTopicsTroll,
-              nbPostsTroll = nbPostsTroll,
-              lastPostIdTroll = lastPostTroll ?? (_.id),
+            $set(
+              "nbTopics"        -> nbTopics,
+              "nbPosts"         -> nbPosts,
+              "lastPostId"      -> lastPost.??(_.id),
+              "nbTopicsTroll"   -> nbTopicsTroll,
+              "nbPostsTroll"    -> nbPostsTroll,
+              "lastPostIdTroll" -> lastPostTroll.??(_.id),
             ),
           )
           .void

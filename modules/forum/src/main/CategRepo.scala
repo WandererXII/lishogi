@@ -8,6 +8,26 @@ final class CategRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCon
 
   def bySlug(slug: String) = coll.byId[Categ](slug)
 
+  // troll posts and topics only count in the troll fields
+  def addPost(post: Post, newTopic: Boolean): Funit = {
+    val posts  = if (post.troll) 0 else 1
+    val topics = if (newTopic) 1 else 0
+    coll.update
+      .one(
+        $id(post.categId),
+        $inc(
+          "nbPosts"       -> posts,
+          "nbTopics"      -> (if (post.troll) 0 else topics),
+          "nbPostsTroll"  -> 1,
+          "nbTopicsTroll" -> topics,
+        ) ++ $set(
+          $doc("lastPostIdTroll" -> post.id) ++
+            (!post.troll ?? $doc("lastPostId" -> post.id)),
+        ),
+      )
+      .void
+  }
+
   def withTeams(teams: Iterable[String]): Fu[List[Categ]] =
     coll
       .find(

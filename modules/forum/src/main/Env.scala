@@ -1,5 +1,7 @@
 package lila.forum
 
+import scala.concurrent.duration._
+
 import play.api.Configuration
 
 import com.softwaremill.macwire._
@@ -36,6 +38,7 @@ final class Env(
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     mat: akka.stream.Materializer,
+    system: akka.actor.ActorSystem,
 ) {
 
   private val config = appConfig.get[ForumConfig]("forum")(AutoConfig.loader)
@@ -43,6 +46,14 @@ final class Env(
   lazy val categRepo = new CategRepo(db(CollName("f_categ")))
   lazy val topicRepo = new TopicRepo(db(CollName("f_topic")))
   lazy val postRepo  = new PostRepo(db(CollName("f_post")))
+
+  // One at a time per category: posting and deleting (post numbers, counters, last posts).
+  private[forum] lazy val sequencer = new lila.hub.DuctSequencers(
+    maxSize = 64,
+    expiration = 10 minutes,
+    timeout = 20 seconds,
+    name = "forum.categ",
+  )
 
   lazy val categApi: CategApi = {
     val mk = (env: Env) => wire[CategApi]

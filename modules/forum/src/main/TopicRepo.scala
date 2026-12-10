@@ -36,6 +36,21 @@ final class TopicRepo(val coll: Coll, filter: Filter = Safe)(implicit
   def sticky(id: String, value: Boolean): Funit =
     coll.updateField($id(id), "sticky", value).void
 
+  // troll posts only count in the troll fields
+  def addPost(post: Post): Funit =
+    coll.update
+      .one(
+        $id(post.topicId),
+        $inc(
+          "nbPosts"      -> (if (post.troll) 0 else 1),
+          "nbPostsTroll" -> 1,
+        ) ++ $set(
+          $doc("lastPostIdTroll" -> post.id, "updatedAtTroll" -> post.createdAt) ++
+            (!post.troll ?? $doc("lastPostId" -> post.id, "updatedAt" -> post.createdAt)),
+        ),
+      )
+      .void
+
   def eraseUser(userId: User.ID): Funit =
     coll.unsetField($doc("userId" -> userId), "userId", multi = true).void
 
