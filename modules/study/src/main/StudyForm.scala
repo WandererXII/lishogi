@@ -111,6 +111,8 @@ object StudyForm {
         "initial"     -> boolean,
         "sticky"      -> boolean,
         "notation"    -> nonEmptyText,
+        // missing means default, as in ChapterMaker.Data
+        "isDefaultName" -> default(boolean, true),
       )(Data.apply)(Data.unapply),
     )
 
@@ -122,6 +124,7 @@ object StudyForm {
         initial: Boolean,
         sticky: Boolean,
         notation: String,
+        isDefaultName: Boolean,
     ) {
 
       def orientation = orientationStr.flatMap(shogi.Color.fromName) | shogi.Sente
@@ -137,6 +140,7 @@ object StudyForm {
               orientation = orientation.name,
               mode = mode,
               initial = initial && index == 0,
+              isDefaultName = isDefaultName,
             )
         }
     }
