@@ -203,10 +203,18 @@ final class TeamApi(
       teamRepo.coll.byIds[Team](_, ReadPreference.secondaryPreferred)
     }
 
-  private def doQuit(team: Team, userId: User.ID): Funit =
-    memberRepo.remove(team.id, userId) map { res =>
+  // whether the user was a member
+  private def doQuit(team: Team, userId: User.ID): Fu[Boolean] =
+    memberRepo.remove(team.id, userId) flatMap { res =>
       if (res.n == 1) teamRepo.incMembers(team.id, -1)
       cached.invalidateTeamIds(userId)
+      removeLeader(team.id, userId) inject (res.n == 1)
+    }
+
+  private def removeLeader(teamId: Team.ID, userId: User.ID): Funit =
+    teamRepo.removeLeader(teamId, userId) >>- {
+      cached.leaders invalidate teamId
+      cached.nbRequests invalidate userId
     }
 
   def quitAll(userId: User.ID): Funit =

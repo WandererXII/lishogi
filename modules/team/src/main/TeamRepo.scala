@@ -48,6 +48,9 @@ final class TeamRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
   def setLeaders(teamId: Team.ID, leaders: Set[User.ID]): Funit =
     coll.updateField($id(teamId), "leaders", leaders).void
 
+  def removeLeader(teamId: Team.ID, userId: User.ID): Funit =
+    coll.update.one($id(teamId), $pull("leaders" -> userId)).void
+
   // only the fields of the edit form
   def update(teamId: Team.ID, edit: TeamEdit): Funit = {
     val set = $doc(
