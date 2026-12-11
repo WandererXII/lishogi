@@ -315,7 +315,7 @@ function titleValueWrap(title: string, value: MaybeVNode, extra?: MaybeVNode): V
 
 function totalSection(ctrl: TournamentController, a: Arrangement): VNode {
   const hasMe = ctrl.arrangementHasMe(a);
-  const challenge = ctrl.challengeData.in?.find(c => {
+  const challenge = [...ctrl.challengeData.in, ...ctrl.challengeData.out].find(c => {
     return c.tourInfo?.arrId === a.id;
   });
 
