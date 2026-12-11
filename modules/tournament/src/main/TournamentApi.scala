@@ -737,7 +737,10 @@ final class TournamentApi(
             getArrangementById(tour, arrId) flatMap {
               _ ?? { arr =>
                 val mustNotCount =
-                  fuccess(arr.gameId.exists(_ != game.id)) >>|
+                  fuccess(
+                    arr.gameId.exists(_ != game.id) ||
+                      !arr.hasUser(userIds._1) || !arr.hasUser(userIds._2),
+                  ) >>|
                     playerRepo.existsActiveAll(tour.id, List(userIds._1, userIds._2)).dmap(!_)
                 mustNotCount flatMap {
                   case true =>
