@@ -9,6 +9,7 @@ import play.api.Environment
 import play.api.Mode
 import play.api.UsefulException
 import play.api.http.DefaultHttpErrorHandler
+import play.api.libs.json.Json
 import play.api.mvc.Results._
 import play.api.mvc._
 import play.api.routing._
@@ -55,7 +56,9 @@ final class ErrorHandler(
         .log("http")
         .warn(s"ERROR 503 $actionName ${e.message} (muting ${e.service} errors for 10s)")
     Future {
-      if (canShowErrorPage(req)) ServiceUnavailable(errorPage(req))
+      if (HTTPRequest acceptsJson req)
+        ServiceUnavailable(Json.obj("error" -> "Sorry, this service is temporarily unavailable."))
+      else if (canShowErrorPage(req)) ServiceUnavailable(errorPage(req))
       else ServiceUnavailable("Sorry, this service is temporarily unavailable.")
     } recover { case util.control.NonFatal(err) =>
       lila.log("http").error(s"""Error handler exception on "${e.message}\"""", err)
@@ -69,7 +72,9 @@ final class ErrorHandler(
       val client     = HTTPRequest clientName req
       lila.mon.http.error(actionName, client, req.method, 500).increment()
       lila.log("http").error(s"ERROR 500 $actionName", exception)
-      if (canShowErrorPage(req)) InternalServerError(errorPage(req))
+      if (HTTPRequest acceptsJson req)
+        InternalServerError(Json.obj("error" -> "Sorry, something went wrong."))
+      else if (canShowErrorPage(req)) InternalServerError(errorPage(req))
       else InternalServerError("Sorry, something went wrong.")
     } recover { case util.control.NonFatal(e) =>
       lila.log("http").error(s"""Error handler exception on "${exception.getMessage}\"""", e)
