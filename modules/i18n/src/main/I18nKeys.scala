@@ -2040,6 +2040,8 @@ object I18nKeys {
     val `onlyAnalysed` = new I18nKey("search:onlyAnalysed")
     val `descending` = new I18nKey("search:descending")
     val `ascending` = new I18nKey("search:ascending")
+    val `permalink` = new I18nKey("search:permalink")
+    val `oneSearchAtATime` = new I18nKey("search:oneSearchAtATime")
     val `searchInXGames` = new I18nKey("search:searchInXGames")
     val `xGamesFound` = new I18nKey("search:xGamesFound")
 }

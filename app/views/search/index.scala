@@ -77,7 +77,9 @@ object index {
         div(cls := "search__result", id := "results")(
           paginator.map { pager =>
             val permalink =
-              a(cls := "permalink", href := routes.Search.index(), rel := "nofollow")("Permalink")
+              a(cls := "permalink", href := routes.Search.index(), rel := "nofollow")(
+                trans.search.permalink(),
+              )
             if (pager.nbResults > 0)
               frag(
                 div(cls := "search__status box__pad")(

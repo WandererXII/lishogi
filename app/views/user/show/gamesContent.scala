@@ -34,11 +34,13 @@ object gamesContent {
       div(cls := "search__result")(
         if (filterName == "search") {
           val permalink =
-            a(rel := "nofollow", href := routes.User.games(u.username, filterName))("Permalink")
+            a(rel := "nofollow", href := routes.User.games(u.username, filterName))(
+              trans.search.permalink(),
+            )
           if (pager.nbResults > 0)
             frag(
               div(cls := "search__status")(
-                strong(pager.nbResults.localize, " games found"),
+                strong(trans.search.xGamesFound.plural(pager.nbResults, pager.nbResults.localize)),
                 " - ",
                 permalink,
               ),

@@ -56,7 +56,7 @@ object search {
                     )
                   else
                     frag(
-                      td("[You can't access this team forum post]"),
+                      td("[", trans.unauthorizedError(), "]"),
                       info,
                     ),
                 )
