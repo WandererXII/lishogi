@@ -13,29 +13,27 @@ window.lishogi.ready.then(() => {
   }
 
   function userChoices(row: HTMLElement) {
-    const options = ["<option value=''></option>"];
+    const options = [new Option('', '')];
     const isSelected = (
       row: HTMLElement,
       rowClassName: string,
       user: string,
       dataKey: string,
-    ): string => {
-      const player = $form.data(dataKey);
-      return row.classList.contains(rowClassName) && player.length && user == player
-        ? 'selected'
-        : '';
+    ): boolean => {
+      // not .data(), it converts types
+      const player = $form.attr(`data-${dataKey}`);
+      return row.classList.contains(rowClassName) && !!player && user == player;
     };
     getUsernames().forEach(user => {
-      const option: string[] = [];
-      option.push(`<option value='${user}'`);
-      option.push(isSelected(row, 'winner', user, 'req-winner'));
-      option.push(isSelected(row, 'loser', user, 'req-loser'));
-      option.push(isSelected(row, 'senteUser', user, 'req-sente'));
-      option.push(isSelected(row, 'goteUser', user, 'req-gote'));
-      option.push(`>${user}</option>`);
-      options.push(option.join(''));
+      const selected =
+        isSelected(row, 'winner', user, 'req-winner') ||
+        isSelected(row, 'loser', user, 'req-loser') ||
+        isSelected(row, 'senteUser', user, 'req-sente') ||
+        isSelected(row, 'goteUser', user, 'req-gote');
+      // names come from the url, they must not be parsed as html
+      options.push(new Option(user, user, selected, selected));
     });
-    $(row).find('select').html(options.join(''));
+    $(row).find('select').empty().append(options);
     $(row).toggleNone(options.length > 1);
   }
 
