@@ -307,7 +307,8 @@ final class StudyApi(
                 if (chapter.root.gameMainlinePath
                   .fold(true)(gmp => gmp.isOnPathOf(newChapter.root.mainlinePath))) =>
               chapterRepo.update(newChapter) >>-
-                sendTo(study.id)(_.deleteNode(position, who))
+                sendTo(study.id)(_.deleteNode(position, who)) >>-
+                indexStudy(study)
             case _ =>
               fufail(s"Invalid delNode $studyId $position") >>-
                 reloadSriBecauseOf(study, who.sri, chapter.id)
@@ -319,7 +320,8 @@ final class StudyApi(
     sequenceStudyWithChapter(studyId, chapterId) { case Study.WithChapter(study, chapter) =>
       Contribute(who.u, study) {
         chapterRepo.update(chapter.copy(root = chapter.root.clearAnnotations)) >>-
-          sendTo(study.id)(_.updateChapter(chapter.id, who))
+          sendTo(study.id)(_.updateChapter(chapter.id, who)) >>-
+          indexStudy(study)
       }
     }
 
