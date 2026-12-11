@@ -182,12 +182,12 @@ object Challenge {
       case "gote"  => ColorChoice.Gote   -> shogi.Gote
       case _       => ColorChoice.Random -> randomColor
     }
-    val finalMode = timeControl match {
-      case TimeControl.Clock(clock)
-          if !lila.game.Game.allowRated(initialSfen, clock.some, variant) =>
-        Mode.Casual
-      case _ => mode
+    val clock = timeControl match {
+      case TimeControl.Clock(config) => config.some
+      case _                         => none
     }
+    val finalMode =
+      if (lila.game.Game.allowRated(initialSfen, clock, variant)) mode else Mode.Casual
     new Challenge(
       _id = id,
       status = Status.Created,
