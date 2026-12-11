@@ -39,6 +39,9 @@ final class GameSearchApi(
       }
     }
 
+  def delete(id: Game.ID): Funit =
+    client.deleteById(Id(id)).logFailure(logger, e => s"delete $id: ${e.getMessage}")
+
   private def storable(game: Game) = game.finished || game.imported
 
   private def toDoc(game: Game, analysed: Boolean) =

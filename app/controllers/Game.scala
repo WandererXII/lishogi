@@ -26,7 +26,8 @@ final class Game(
           env.hub.bookmark ! lila.hub.actorApi.bookmark.Remove(game.id)
           (env.game.gameRepo remove game.id) >>
             (env.analyse.analysisRepo remove game.id) >>
-            env.game.cached.clearNbImportedByCache(me.id) inject
+            env.game.cached.clearNbImportedByCache(me.id) >>-
+            env.gameSearch.api.delete(game.id).unit inject
             Redirect(routes.User.show(me.username))
         } else
           fuccess {
