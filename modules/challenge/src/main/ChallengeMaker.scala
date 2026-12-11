@@ -52,7 +52,8 @@ final class ChallengeMaker(
         timeControl = timeControl,
         mode = pov.game.mode,
         proMode = pov.game.isProMode,
-        color = (!pov.color).name,
+        // handicap games keep the sides, like in-game rematches
+        color = (if (pov.game.isHandicap) pov.color else !pov.color).name,
         challenger = Challenge.toRegistered(pov.game.variant, timeControl)(challenger),
         destUser = dest.some,
         rematchOf = pov.gameId.some,

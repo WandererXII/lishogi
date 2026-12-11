@@ -6,6 +6,7 @@ import { game as gameRoute } from 'game/router';
 import * as status from 'game/status';
 import { studyModal } from 'game/view/post-game-study';
 import { i18n, i18nPluralSame, i18nVdomPlural } from 'i18n';
+import { isHandicap } from 'shogiops/handicaps';
 import { type Hooks, h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import type { RoundData } from '../interfaces';
@@ -134,6 +135,12 @@ function analysisButton(ctrl: RoundController): VNode | null {
     : null;
 }
 
+// handicap rematches keep the sides
+function rematchUrl(d: RoundData): string {
+  const handicap = isHandicap({ rules: d.game.variant.key, sfen: d.game.initialSfen });
+  return gameRoute(d.game.rematch!, (handicap ? d.player : d.opponent).color);
+}
+
 function rematchButtons(ctrl: RoundController): MaybeVNodes {
   const d = ctrl.data;
   const me = !!d.player.offeringRematch;
@@ -175,7 +182,7 @@ function rematchButtons(ctrl: RoundController): MaybeVNodes {
           'click',
           e => {
             const d = ctrl.data;
-            if (d.game.rematch) location.href = gameRoute(d.game.rematch, d.opponent.color);
+            if (d.game.rematch) location.href = rematchUrl(d);
             else if (d.player.offeringRematch) {
               d.player.offeringRematch = false;
               ctrl.socket.send('rematch-no');
@@ -644,7 +651,7 @@ export function watcherFollowUp(ctrl: RoundController): VNode | null {
           {
             attrs: {
               'data-icon': icons.view,
-              href: `/${d.game.rematch}/${d.opponent.color}`,
+              href: rematchUrl(d),
             },
           },
           i18n('viewRematch'),
