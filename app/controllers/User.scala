@@ -24,6 +24,7 @@ import lila.common.IpAddress
 import lila.common.paginator.Paginator
 import lila.game.Pov
 import lila.game.{ Game => GameModel }
+import lila.i18n.{ I18nKeys => trans }
 import lila.rating.PerfType
 import lila.socket.Socket.SocketVersion
 import lila.socket.UserLagCache
@@ -34,6 +35,7 @@ final class User(
     roundC: => Round,
     gameC: => Game,
     modC: => Mod,
+    searchC: => Search,
 ) extends LilaController(env) {
 
   private def relationApi    = env.relation.api
@@ -94,38 +96,51 @@ final class User(
 
   def gamesAll(username: String, page: Int) = games(username, GameFilter.All.name, page)
 
+  // the search tab searches like /games/search
+  private def LimitSearch(filter: String, page: Int)(res: => Fu[Result])(implicit ctx: Context) =
+    if (filter == GameFilter.Search.name)
+      searchC.limitGameSearch(page) {
+        negotiate(
+          html = rateLimited(trans.search.oneSearchAtATime.txt()).fuccess,
+          json = searchC.concurrentSearchJson,
+        )
+      }(res)
+    else res
+
   def games(username: String, filter: String, page: Int) =
     OpenBody { implicit ctx =>
       Reasonable(page) {
         EnabledUser(username) { u =>
-          negotiate(
-            html = for {
-              nbs <- env.userNbGames(u, ctx, withCrosstable = true)
-              filters = GameFilterMenu(u, nbs, filter)
-              pag <- env.gamePaginator(
-                user = u,
-                nbs = nbs.some,
-                filter = filters.current,
-                me = ctx.me,
-                page = page,
-              )(ctx.body, formBinding)
-              _ <- env.user.lightUserApi preloadMany pag.currentPageResults.flatMap(_.userIds)
-              _ <- env.tournament.cached.nameCache preloadMany {
-                pag.currentPageResults.flatMap(_.tournamentId).map(_ -> ctxLang)
-              }
-              res <-
-                if (HTTPRequest isSynchronousHttp ctx.req) for {
-                  info   <- env.userInfo(u, nbs, ctx)
-                  _      <- env.team.cached.nameCache preloadMany info.teamIds
-                  social <- env.socialInfo(u, ctx)
-                  searchForm =
-                    (filters.current == GameFilter.Search) option
-                      GameFilterMenu
-                        .searchForm(userGameSearch, filters.current)(ctx.body, formBinding)
-                } yield html.user.show.page.games(u, info, pag, filters, searchForm, social)
-                else fuccess(html.user.show.gamesContent(u, nbs, pag, filters, filter))
-            } yield res,
-            json = apiGames(u, filter, page),
+          LimitSearch(filter, page)(
+            negotiate(
+              html = for {
+                nbs <- env.userNbGames(u, ctx, withCrosstable = true)
+                filters = GameFilterMenu(u, nbs, filter)
+                pag <- env.gamePaginator(
+                  user = u,
+                  nbs = nbs.some,
+                  filter = filters.current,
+                  me = ctx.me,
+                  page = page,
+                )(ctx.body, formBinding)
+                _ <- env.user.lightUserApi preloadMany pag.currentPageResults.flatMap(_.userIds)
+                _ <- env.tournament.cached.nameCache preloadMany {
+                  pag.currentPageResults.flatMap(_.tournamentId).map(_ -> ctxLang)
+                }
+                res <-
+                  if (HTTPRequest isSynchronousHttp ctx.req) for {
+                    info   <- env.userInfo(u, nbs, ctx)
+                    _      <- env.team.cached.nameCache preloadMany info.teamIds
+                    social <- env.socialInfo(u, ctx)
+                    searchForm =
+                      (filters.current == GameFilter.Search) option
+                        GameFilterMenu
+                          .searchForm(userGameSearch, filters.current)(ctx.body, formBinding)
+                  } yield html.user.show.page.games(u, info, pag, filters, searchForm, social)
+                  else fuccess(html.user.show.gamesContent(u, nbs, pag, filters, filter))
+              } yield res,
+              json = apiGames(u, filter, page),
+            ),
           )
         }
       }

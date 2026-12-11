@@ -2,11 +2,14 @@ package controllers
 
 import scala.concurrent.duration._
 
+import play.api.mvc.Result
 import views._
 
+import lila.api.Context
 import lila.app._
 import lila.common.HTTPRequest
 import lila.common.IpAddress
+import lila.i18n.{ I18nKeys => trans }
 
 final class Search(env: Env) extends LilaController(env) {
 
@@ -23,67 +26,67 @@ final class Search(env: Env) extends LilaController(env) {
     maxConcurrency = 1,
   )
 
+  // shared by every page that searches games
+  private[controllers] def limitGameSearch(page: Int)(concurrent: => Fu[Result])(
+      res: => Fu[Result],
+  )(implicit ctx: Context): Fu[Result] =
+    NotForBots {
+      val ip   = HTTPRequest lastRemoteAddress ctx.req
+      val cost = scala.math.sqrt(page.toDouble).toInt
+      SearchRateLimitPerIP(ip, cost = cost) {
+        SearchConcurrencyLimitPerIP(ip, limited = concurrent)(res)
+      }(rateLimitedFu)
+    }
+
+  private[controllers] def concurrentSearchJson(implicit ctx: Context): Fu[Result] =
+    TooManyRequests(jsonError(trans.search.oneSearchAtATime.txt())).fuccess
+
   def index(p: Int) =
     OpenBody { implicit ctx =>
-      NotForBots {
-        val page = p atLeast 1
-        Reasonable(page, 100) {
-          val ip           = HTTPRequest lastRemoteAddress ctx.req
-          val cost         = scala.math.sqrt(page.toDouble).toInt
-          implicit def req = ctx.body
-          env.game.cached.nbTotal flatMap { nbGames =>
-            def limited =
-              fuccess {
+      val page = p atLeast 1
+      Reasonable(page, 100) {
+        implicit def req = ctx.body
+        env.game.cached.nbTotal flatMap { nbGames =>
+          def limited =
+            negotiate(
+              html = fuccess {
                 val form = searchForm
                   .bindFromRequest()
-                  .withError(
-                    key = "",
-                    message = "Please only send one request at a time per IP address",
-                  )
+                  .withError(key = "", message = trans.search.oneSearchAtATime.key)
                 TooManyRequests(html.search.index(form, none, nbGames))
-              }
-            SearchRateLimitPerIP(ip, cost = cost) {
-              SearchConcurrencyLimitPerIP(ip, limited = limited) {
-                negotiate(
-                  html = searchForm
-                    .bindFromRequest()
-                    .fold(
-                      failure => Ok(html.search.index(failure, none, nbGames)).fuccess,
-                      data =>
-                        data.nonEmptyQuery ?? { query =>
-                          env.gameSearch.paginator(query, page) map some
-                        } map { pager =>
-                          Ok(html.search.index(searchForm fill data, pager, nbGames))
-                        } recover { _ =>
-                          InternalServerError("Sorry, we can't process that query at the moment")
-                        },
-                    ),
-                  json = searchForm
-                    .bindFromRequest()
-                    .fold(
-                      _ =>
-                        Ok {
-                          jsonError("Could not process search query")
-                        }.fuccess,
-                      data =>
-                        data.nonEmptyQuery ?? { query =>
-                          env.gameSearch.paginator(query, page) dmap some
-                        } flatMap {
-                          case Some(s) =>
-                            env.api.userGameApi.jsPaginator(s) dmap {
-                              Ok(_)
-                            }
-                          case None =>
-                            BadRequest(jsonError("Could not process search query")).fuccess
-                        } recover { _ =>
-                          InternalServerError(
-                            jsonError("Sorry, we can't process that query at the moment"),
-                          )
-                        },
-                    ),
-                )
-              }
-            }(rateLimitedFu)
+              },
+              json = concurrentSearchJson,
+            )
+          limitGameSearch(page)(limited) {
+            negotiate(
+              html = searchForm
+                .bindFromRequest()
+                .fold(
+                  failure => Ok(html.search.index(failure, none, nbGames)).fuccess,
+                  data =>
+                    data.nonEmptyQuery ?? { query =>
+                      env.gameSearch.paginator(query, page) map some
+                    } map { pager =>
+                      Ok(html.search.index(searchForm fill data, pager, nbGames))
+                    },
+                ),
+              json = searchForm
+                .bindFromRequest()
+                .fold(
+                  _ => BadRequest(jsonError("Could not process search query")).fuccess,
+                  data =>
+                    data.nonEmptyQuery ?? { query =>
+                      env.gameSearch.paginator(query, page) dmap some
+                    } flatMap {
+                      case Some(s) =>
+                        env.api.userGameApi.jsPaginator(s) dmap {
+                          Ok(_)
+                        }
+                      case None =>
+                        BadRequest(jsonError("Could not process search query")).fuccess
+                    },
+                ),
+            )
           }
         }
       }
