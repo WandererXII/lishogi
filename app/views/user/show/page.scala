@@ -90,7 +90,7 @@ object page {
           moduleJsTag("chart.rating-history", Json.obj("data" -> rc)),
         )
       },
-      withSearch option frag(jsTag("misc.search")),
+      withSearch option frag(jsTag("misc.search"), flatpickrTag),
       isGranted(_.UserSpy) option jsTag("user.mod"),
     )
 
