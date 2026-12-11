@@ -1,6 +1,8 @@
 package lila.challenge
 
 import org.joda.time.DateTime
+import reactivemongo.api.Cursor
+import reactivemongo.core.errors.DatabaseException
 
 import lila.common.config.Max
 import lila.db.dsl._
@@ -134,8 +136,16 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
       .find(selector)
       .hint(coll hint $doc("seenAt" -> 1)) // partial index
       .cursor[Challenge]()
-      .list(max)
-      .recoverWith { case _: reactivemongo.core.errors.DatabaseException =>
+      // list would hide the error of a missing index
+      .collect[List](
+        max,
+        (challenges: List[Challenge], err: Throwable) =>
+          err match {
+            case e: DatabaseException => Cursor.Fail(e)
+            case _                    => Cursor.Cont(challenges)
+          },
+      )
+      .recoverWith { case _: DatabaseException =>
         coll.list[Challenge](selector, max)
       }
   }
