@@ -47,12 +47,14 @@ window.lishogi.ready.then(() => {
 
   const toggleAiLevel = () => {
     $form.find('.opponent select').each(function () {
-      $form.find('.aiLevel').toggleNone($(this).val() == 1);
-      $form.find('.opponentName').toggleNone($(this).val() != 1);
+      const isAi = $(this).val() == 1;
+      // hidden fields must not filter, disabled ones are neither serialized nor submitted
+      $form.find('.aiLevel').toggleNone(isAi);
+      $form.find('.aiLevel select').prop('disabled', !isAi);
+      $form.find('.opponentName').toggleNone(!isAi);
+      $form.find('.opponentName input').not('[type=hidden]').prop('disabled', isAi);
     });
   };
-  toggleAiLevel();
-  $form.find('.opponent select').on('change', toggleAiLevel);
 
   const serialize = (all = false) => {
     const sel = $form.find('input,select');
@@ -63,7 +65,11 @@ window.lishogi.ready.then(() => {
       .serialize();
   };
 
+  // before the hidden fields are disabled: it has to match the current results
   const serialized = serialize();
+
+  toggleAiLevel();
+  $form.find('.opponent select').on('change', toggleAiLevel);
 
   const result = document.querySelector('.search__result')!;
   const rows = result.querySelectorAll('.search__rows');

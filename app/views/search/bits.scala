@@ -170,7 +170,7 @@ private object bits {
     }
 
     def duration = {
-      val options = translatedSeconds(Query.clockInits)
+      val options = translatedSeconds(Query.durations)
       tr(
         tr(
           th(label(trans.duration())),
@@ -270,6 +270,7 @@ private object bits {
             Query.winnerColors.map(v =>
               (v, Query.winnerColorsToColor(v).map(standardColorName).getOrElse("-")),
             ),
+            "".some,
           ),
         ),
       )

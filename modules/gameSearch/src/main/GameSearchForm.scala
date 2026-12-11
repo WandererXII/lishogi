@@ -4,6 +4,7 @@ import play.api.data.Forms._
 import play.api.data._
 
 import org.joda.time.DateTime
+import org.joda.time.DateTimeZone
 
 import shogi.Mode
 
@@ -109,13 +110,25 @@ private[gameSearch] case class SearchData(
         clock.byoMin,
         clock.byoMax,
       ),
-      date = Range(dateMin, dateMax),
+      date = dateRange,
       status = status,
       analysed = analysed map (_ == 1),
       senteUser = players.cleanSente,
       goteUser = players.cleanGote,
       sorting = Sorting(sortOrDefault.field, sortOrDefault.order),
     )
+
+  // the upper bound is an exact time, a day without time must reach its end
+  private def dateRange = {
+    val range = Range(dateMin, dateMax)
+    Range(
+      range.a,
+      range.b.map { date =>
+        val utc = date withZone DateTimeZone.UTC
+        if (utc.getMillisOfDay == 0) utc.plusDays(1).minusMillis(1) else date
+      },
+    )
+  }
 
   def nonEmptyQuery = Some(query).filter(_.nonEmpty)
 }

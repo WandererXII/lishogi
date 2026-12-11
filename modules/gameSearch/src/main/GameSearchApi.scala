@@ -53,7 +53,7 @@ final class GameSearchApi(
           case s if s.is(_.Repetition) => shogi.Status.Draw
           case _                       => game.status
         }).id,
-        Fields.plies         -> (game.plies + 1) / 2,
+        Fields.plies         -> game.playedPlies,
         Fields.rated         -> game.rated,
         Fields.perf          -> game.perfType.id,
         Fields.uids          -> game.userIds.toArray.some.filterNot(_.isEmpty),

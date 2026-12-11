@@ -10,5 +10,5 @@ case class Clocking(
 ) {
 
   def nonEmpty =
-    initMin.isDefined || initMax.isDefined || incMin.isDefined || incMax.isDefined || byoMin.isDefined || byoMin.isDefined
+    initMin.isDefined || initMax.isDefined || incMin.isDefined || incMax.isDefined || byoMin.isDefined || byoMax.isDefined
 }
