@@ -157,8 +157,9 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
       )
       .void
 
+  // not for open challenges, so they don't sweep once the first player has joined
   def setSeen(id: Challenge.ID) =
-    coll.updateField($id(id), "seenAt", DateTime.now).void
+    coll.updateField($id(id) ++ $doc("open" $ne true), "seenAt", DateTime.now).void
 
   def offline(challenge: Challenge) = setStatus(challenge, Status.Offline, Some(_ plusHours 3))
   def cancel(challenge: Challenge)  = setStatus(challenge, Status.Canceled, Some(_ plusHours 3))
