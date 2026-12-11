@@ -5,6 +5,7 @@ import play.api.libs.json._
 import akka.stream.scaladsl._
 
 import lila.common.Json.jodaWrites
+import lila.forum.CategRepo
 import lila.forum.Post
 import lila.forum.PostApi
 import lila.forum.PostLiteView
@@ -16,6 +17,7 @@ final class ForumSearchApi(
     client: ESClient,
     postApi: PostApi,
     postRepo: PostRepo,
+    categRepo: CategRepo,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     mat: akka.stream.Materializer,
@@ -49,8 +51,9 @@ final class ForumSearchApi(
   def reset =
     client match {
       case c: ESClientHttp =>
-        c.putMapping >> {
-          postRepo.cursor
+        c.putMapping >> categRepo.quietIds.flatMap { quietCategIds =>
+          postRepo
+            .searchableCursor(quietCategIds)
             .documentSource()
             .via(lila.common.LilaStream.logRate[Post]("forum index")(logger))
             .grouped(200)

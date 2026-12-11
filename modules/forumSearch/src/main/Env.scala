@@ -22,6 +22,7 @@ final class Env(
     makeClient: Index => ESClient,
     postApi: lila.forum.PostApi,
     postRepo: lila.forum.PostRepo,
+    categRepo: lila.forum.CategRepo,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: ActorSystem,

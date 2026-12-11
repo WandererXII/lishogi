@@ -43,6 +43,9 @@ final class CategRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCon
   def nextPosition: Fu[Int] =
     coll.primitiveOne[Int]($empty, $sort desc "pos", "pos") dmap (~_ + 1)
 
+  def quietIds: Fu[List[String]] =
+    coll.primitive[String]($doc("quiet" -> true), "_id")
+
   def nbPosts(id: String): Fu[Int] =
     coll.primitiveOne[Int]($id(id), "nbPosts") dmap (~_)
 }

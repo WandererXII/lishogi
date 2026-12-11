@@ -130,8 +130,8 @@ final class PostRepo(val coll: Coll, filter: Filter = Safe)(implicit
       ReadPreference.secondaryPreferred,
     )
 
-  def cursor =
+  def searchableCursor(quietCategIds: List[String]) =
     coll
-      .find($empty)
+      .find($doc("categId" $nin quietCategIds, "erasedAt" $exists false))
       .cursor[Post](ReadPreference.secondaryPreferred)
 }
