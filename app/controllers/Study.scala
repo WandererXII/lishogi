@@ -31,6 +31,13 @@ final class Study(
     exportC: => Export,
 ) extends LilaController(env) {
 
+  private val SearchRateLimitPerIP = new lila.memo.RateLimit[IpAddress](
+    credits = 50,
+    duration = 5.minutes,
+    key = "search.study.ip",
+    enforce = env.net.rateLimit.value,
+  )
+
   def search(text: String, page: Int) =
     OpenBody { implicit ctx =>
       Reasonable(page) {
@@ -42,12 +49,14 @@ final class Study(
             )
           }
         else
-          env.studySearch(ctx.me)(text, page) flatMap { pag =>
-            negotiate(
-              html = Ok(html.study.list.search(pag, text)).fuccess,
-              json = apiStudies(pag),
-            )
-          }
+          SearchRateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req) {
+            env.studySearch(ctx.me)(text, page) flatMap { pag =>
+              negotiate(
+                html = Ok(html.study.list.search(pag, text)).fuccess,
+                json = apiStudies(pag),
+              )
+            }
+          }(rateLimitedFu)
       }
     }
 

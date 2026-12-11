@@ -13,19 +13,28 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
   private val CreateRateLimit =
     new lila.memo.RateLimit[IpAddress](4, 5.minutes, key = "forum.post")
 
+  private val SearchRateLimitPerIP = new lila.memo.RateLimit[IpAddress](
+    credits = 50,
+    duration = 5.minutes,
+    key = "search.forum.ip",
+    enforce = env.net.rateLimit.value,
+  )
+
   def search(text: String, page: Int) =
     OpenBody { implicit ctx =>
       NotForKids {
         if (text.trim.isEmpty) Redirect(routes.ForumCateg.index).fuccess
         else
-          for {
-            teamIds <- ctx.userId ?? env.team.cached.teamIdsSet
-            posts   <- env.forumSearch(text, page, ctx.troll)
-            // the search of a troll user also finds the posts of other troll users
-            visible = posts.withCurrentPageResults(
-              posts.currentPageResults.filter(_.post visibleBy ctx.me),
-            )
-          } yield html.forum.search(text, visible, teamIds)
+          SearchRateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req) {
+            for {
+              teamIds <- ctx.userId ?? env.team.cached.teamIdsSet
+              posts   <- env.forumSearch(text, page, ctx.troll)
+              // the search of a troll user also finds the posts of other troll users
+              visible = posts.withCurrentPageResults(
+                posts.currentPageResults.filter(_.post visibleBy ctx.me),
+              )
+            } yield Ok(html.forum.search(text, visible, teamIds))
+          }(rateLimitedFu)
       }
     }
 

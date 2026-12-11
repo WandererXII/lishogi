@@ -11,6 +11,7 @@ import views._
 import lila.api.Context
 import lila.app._
 import lila.common.HTTPRequest
+import lila.common.IpAddress
 import lila.common.config.MaxPerSecond
 import lila.hub.LightTeam
 import lila.i18n.I18nKeys.{ team => trans }
@@ -49,11 +50,20 @@ final class Team(
       OptionFuOk(api team id) { renderTeam(_, page) }
     }
 
+  private val SearchRateLimitPerIP = new lila.memo.RateLimit[IpAddress](
+    credits = 50,
+    duration = 5.minutes,
+    key = "search.team.ip",
+    enforce = env.net.rateLimit.value,
+  )
+
   def search(text: String, page: Int) =
     OpenBody { implicit ctx =>
-      if (text.trim.isEmpty) paginator popularTeams page map { html.team.list.all(_) }
+      if (text.trim.isEmpty) paginator popularTeams page map { pag => Ok(html.team.list.all(pag)) }
       else
-        env.teamSearch(text, page) map { html.team.list.search(text, _) }
+        SearchRateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req) {
+          env.teamSearch(text, page) map { pag => Ok(html.team.list.search(text, pag)) }
+        }(rateLimitedFu)
     }
 
   private def renderTeam(team: TeamModel, page: Int)(implicit ctx: Context) =
@@ -511,13 +521,14 @@ final class Team(
     }
 
   def apiSearch(text: String, page: Int) =
-    Action.async {
+    Action.async { req =>
       import env.team.jsonView._
       import lila.common.paginator.PaginatorJson._
-      JsonFuOk {
-        if (text.trim.isEmpty) paginator popularTeams page
-        else env.teamSearch(text, page)
-      }
+      if (text.trim.isEmpty) JsonFuOk(paginator popularTeams page)
+      else
+        SearchRateLimitPerIP(HTTPRequest lastRemoteAddress req) {
+          JsonFuOk(env.teamSearch(text, page))
+        }(rateLimitedFu)
     }
 
   def apiTeamsOf(username: String) =
