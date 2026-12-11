@@ -69,7 +69,6 @@ final class StudySearchApi(
       Fields.topics -> s.study.topicsOrEmpty.value.map(_.value),
       // Fields.createdAt -> study.createdAt)
       // Fields.updatedAt -> study.updatedAt,
-      Fields.likes  -> s.study.likes.value,
       Fields.public -> s.study.isPublic,
     )
 

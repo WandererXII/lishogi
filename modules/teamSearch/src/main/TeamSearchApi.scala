@@ -30,7 +30,6 @@ final class TeamSearchApi(
       Fields.name        -> team.name,
       Fields.description -> team.description.take(10000),
       Fields.location    -> team.location,
-      Fields.nbMembers   -> team.nbMembers,
     )
 
   def reset =
