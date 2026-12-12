@@ -12,7 +12,7 @@ trait NumberHelper { self: I18nHelper =>
 
   private def formatter(implicit lang: Lang): NumberFormat =
     formatters.computeIfAbsent(
-      lang.language,
+      lang.code,
       _ => NumberFormat.getInstance(lang.toLocale),
     )
 
