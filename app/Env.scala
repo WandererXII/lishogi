@@ -153,6 +153,7 @@ final class Env(
       _          <- lobby.seekApi.removeByUser(u) >>- lobby.removeUserHooks(u.id)
       _          <- security.store.closeAllSessionsOf(u.id)
       _          <- push.webSubscriptionApi.unsubscribeByUser(u)
+      _          <- push.unregisterDevices(u)
       _          <- streamer.api.demote(u.id)
       _          <- coach.api.remove(u.id)
       reports    <- report.api.processAndGetBySuspect(lila.report.Suspect(u))
