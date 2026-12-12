@@ -72,9 +72,6 @@ case class AiConfig(
 
   def pov(user: Option[User]) = Pov(game(user), creatorColor)
 
-  def timeControlNonStandard =
-    variant.standard || time >= 1 || byoyomi >= 10 || increment >= 5
-
   def validLevel(isBot: Boolean) =
     !isBot || level < 10
 }

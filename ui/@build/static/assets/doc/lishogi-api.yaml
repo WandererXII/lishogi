@@ -3426,7 +3426,7 @@ paths:
                   maximum: 10
                 'clock.limit':
                   type: number
-                  description: Clock initial time in seconds. Must be 0, 15, 30, 45, 60, 90, or a multiple of 60. The four clock settings must be sent together. Without a clock and without `days`, the game is unlimited.
+                  description: Clock initial time in seconds. Must be 0, 15, 30, 45, 60, 90, or a multiple of 60. The four clock settings must be sent together. Without a clock and without `days`, the game is unlimited. For variants other than standard, the clock needs at least 60 seconds, 10 seconds byoyomi or 5 seconds increment.
                   example: 300
                   minimum: 0
                   maximum: 10800
@@ -3463,9 +3463,10 @@ paths:
                   default: 'random'
                 variant:
                   $ref: '#/components/schemas/VariantKey'
+                  description: '`chushogi` and `annanshogi` are not available against the AI.'
                 sfen:
                   type: string
-                  description: Custom initial position (in SFEN), for the selected variant. Defaults to the initial position of the variant.
+                  description: Custom initial position (in SFEN), for the selected variant. Defaults to the initial position of the variant. Each side needs exactly one king and no more pieces than the variant has.
                   example: "lnsgkgsnl/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1"
       responses:
         "200":

@@ -24,7 +24,7 @@ final case class ApiAiConfig(
 ) extends Config
     with Positional {
 
-  val strictSfen = false
+  val strictSfen = true
 
   def >> = (level, variant.key.some, clock, daysO, color.name.some, sfen.map(_.value)).some
 
@@ -69,6 +69,9 @@ final case class ApiAiConfig(
     } start
 
   def pov(user: Option[User]) = Pov(game(user), creatorColor)
+
+  def validLevel(isBot: Boolean) =
+    !isBot || level < 10
 
 }
 

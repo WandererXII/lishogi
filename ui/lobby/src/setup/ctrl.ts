@@ -158,6 +158,7 @@ export default class SetupCtrl {
     const ratedOk = this.data.mode != Mode.Rated || this.canBeRated();
     const aiOk =
       this.key !== 'ai' ||
+      this.data.timeMode !== TimeMode.RealTime ||
       this.data.variant === 1 ||
       this.data.time >= 1 ||
       this.data.byoyomi >= 10 ||

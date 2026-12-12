@@ -287,7 +287,8 @@ final class Setup(
       implicit val lang = reqLang
       BotAiRateLimit(me.id, cost = me.isBot ?? 1) {
         PostRateLimit(HTTPRequest lastRemoteAddress req) {
-          forms.api.ai
+          forms.api
+            .ai(me)
             .bindFromRequest()
             .fold(
               jsonFormError,

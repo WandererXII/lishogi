@@ -46,6 +46,10 @@ private[setup] trait Config {
       c.estimateTotalSeconds >= 60
     }
 
+  // games against the AI in non-standard variants need a longer clock
+  def timeControlNonStandard =
+    !hasClock || variant.standard || time >= 1 || byoyomi >= 10 || increment >= 5
+
   def clockHasTime = time + increment + byoyomi > 0
 
   def makeClock = hasClock option justMakeClock

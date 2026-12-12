@@ -134,6 +134,11 @@ final class FormFactory {
     private lazy val variant =
       "variant" -> optional(text.verifying(Variant.byKey.contains _))
 
+    private lazy val aiVariant =
+      "variant" -> optional(
+        text.verifying(Variant.byKey.get(_).exists(v => Config.aiVariants contains v.id)),
+      )
+
     def user(from: User) = Form(
       mapping(
         variant,
@@ -149,15 +154,18 @@ final class FormFactory {
         .verifying("Invalid speed", _ validSpeed from.isBot),
     )
 
-    lazy val ai = Form(
+    def ai(me: User) = Form(
       mapping(
         "level" -> level,
-        variant,
+        aiVariant,
         clock,
         "days"  -> optional(days),
         "color" -> optional(color),
         "sfen"  -> sfenField,
-      )(ApiAiConfig.from)(_.>>).verifying("invalidSfen", _.validSfen),
+      )(ApiAiConfig.from)(_.>>)
+        .verifying("invalidSfen", _.validSfen)
+        .verifying("Can't play that time control with this variant", _.timeControlNonStandard)
+        .verifying("Bots can't challenge the highest difficulty", _ validLevel me.isBot),
     )
 
     lazy val open = Form(
