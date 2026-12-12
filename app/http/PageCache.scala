@@ -15,13 +15,23 @@ final class PageCache(cacheApi: lila.memo.CacheApi) {
   }
 
   def apply(compute: () => Fu[Result])(implicit ctx: Context): Fu[Result] =
-    if (ctx.isAnon && langs(ctx.lang.code) && defaultPrefs(ctx.req) && !hasCookies(ctx.req))
+    if (
+      ctx.isAnon && langs(ctx.lang.code) && defaultPrefs(ctx.req) && !hasCookies(ctx.req) &&
+      ctx.req.queryString.removed("lang").isEmpty
+    )
       cache.getFuture(cacheKey(ctx), _ => compute())
     else
       compute()
 
-  private def cacheKey(ctx: Context) =
-    s"${HTTPRequest actionName ctx.req}(${ctx.lang.code})"
+  // everything the page depends on besides the anon defaults checked above:
+  // `?lang=` (canonical link), notation from Accept-Language, blind mode cookie
+  private def cacheKey(ctx: Context) = {
+    val queryLang = ctx.req
+      .getQueryString("lang")
+      .flatMap(lila.i18n.I18nLangPicker.byQuery)
+      .fold("")(l => s"?lang=${lila.i18n.queryLangCode(l)}")
+    s"${HTTPRequest actionName ctx.req}(${ctx.lang.code})$queryLang:${ctx.pref.notation}${ctx.blind ?? ":blind"}"
+  }
 
   private def defaultPrefs(req: RequestHeader) =
     lila.pref.RequestPref.fromRequest(req, languageNotation = false) == lila.pref.Pref.default
