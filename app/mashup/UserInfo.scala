@@ -146,7 +146,8 @@ object UserInfo {
         streamerApi.isActualStreamer(user).mon(_.user segment "streamer") zip
         (user.count.game >= 10)
           .??(
-            prefApi.getPref(user.id, pref => (pref.insightsShare || Granter(_.SeeInsights)(user))),
+            if (ctx.userId contains user.id) fuTrue
+            else prefApi.getPref(user.id, _.insightsShare),
           ) zip
         playbanApi.completionRate(user.id).mon(_.user segment "completion") zip
         (nbs.playing > 0) ?? isHostingSimul(user.id).mon(_.user segment "simul") zip
