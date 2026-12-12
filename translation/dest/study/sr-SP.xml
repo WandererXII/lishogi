@@ -52,6 +52,7 @@
   <string name="onlyContributorsCanRequestAnalysis">Само сарадници у студији могу захтевати компјутерску анализу.</string>
   <string name="getAFullComputerAnalysis">Добијте потпуну компјутерску анализу главне линије са сервера.</string>
   <string name="makeSureTheChapterIsComplete">Побрините се да је поглавље завршено. Можете тражити анализу само једном.</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Сви синхронизовани чланови остају у истом положају</string>
   <string name="shareChanges">Делите измене са гледаоцима и чувајте их на серверу</string>
   <string name="playing">У току</string>

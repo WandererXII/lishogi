@@ -73,6 +73,11 @@
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s opustil hru.</string>
 	<string name="xDidntMove" comment="%s - sente(black)/gote(white)">%s netáhl</string>
 	<string name="xPlayedIllegalMove" comment="%s - sente(black)/gote(white)">%s hrál nepovolený tah</string>
+	<string name="playbanWarningAbort" comment="Chat warning to a player. %s - username">Warning, %s. Aborting too many games will result in a temporary ban.</string>
+	<string name="playbanWarningNoStart" comment="Chat warning to a player. %s - username">Warning, %s. Failing to start games will result in a temporary ban.</string>
+	<string name="playbanWarningRageQuit" comment="Chat warning to a player. %s - username">Warning, %s. Leaving games without resigning will result in a temporary ban.</string>
+	<string name="playbanWarningSitting" comment="Chat warning to a player. %s - username">Warning, %s. Letting time run out instead of resigning will result in a temporary ban.</string>
+	<string name="playbanWarningSandbag" comment="Chat warning to a player. %s - username">Warning, %s. Losing games on purpose will result in a ban.</string>
 	<string name="shareThisUrlToLetSpectatorsSeeTheGame">Pomocí tohoto odkazu můžete pozvat ostatní ke sledování této partie</string>
 	<string name="theComputerAnalysisHasFailed">Počítačová analýza selhala</string>
 	<string name="viewTheComputerAnalysis">Zobrazit počítačovou analýzu</string>
@@ -270,6 +275,14 @@
 	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s navrhuje pokračování</string>
 	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s odmítá pokračování</string>
 	<string name="yourOpponentProposesResumption">Váš soupeř navrhuje pokračování</string>
+	<string name="xGetsMoreTime" comment="%s - sente(black)/gote(white)">%s gets more time</string>
+	<plurals name="xGetsNbMoreSeconds" comment="%1$s - sente(black)/gote(white), %2$s - number of seconds">
+		<item quantity="one">%1$s gets %2$s more second</item>
+		<item quantity="few">%1$s gets %2$s more seconds</item>
+		<item quantity="many">%1$s gets %2$s more seconds</item>
+		<item quantity="other">%1$s gets %2$s more seconds</item>
+	</plurals>
+	<string name="lishogiHasBeenUpdated">Lishogi has been updated! Sorry for the inconvenience.</string>
 	<string name="makeASealedMove">Proveďte tah, který se bude hrát po obnovení hry</string>
 	<string name="waitingForASealedMove">Čekání na soupeřovo zapečetěný tah</string>
 	<string name="accept">Přijmout</string>
@@ -456,6 +469,7 @@
 	<string name="selectHandicap">Vyberte znevýhodnění</string>
 	<string name="pasteTheSfenStringHere">Zde vložte SFEN</string>
 	<string name="pasteTheKifCsaStringHere">Zde vložte KIF nebo CSA</string>
+	<string name="orUploadKifCsaFile">Or upload a KIF/CSA file</string>
 	<string name="fromPosition">Z pozice</string>
 	<string name="default" comment="Default starting position as opposed to custom starting position">Výchozí</string>
 	<string name="continueFromHere">Pokračovat zde</string>
@@ -851,6 +865,7 @@
 	<string name="glicko2Rating">Glicko-2 hodnocení</string>
 	<string name="checkYourEmail">Zkontrolujte svoji emailovou složku</string>
 	<string name="weHaveSentYouAnEmailClickTheLink">Zaslali jsme vám email. Klikněte na odkaz v emailu pro aktivaci vašeho účtu.</string>
+	<string name="ifYourEmailMatchesWeHaveSentYouALink">If your email address matches an eligible account, we\'ve sent you an email with a link.</string>
 	<string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">Pokud email nenaleznete v doručené poště, zkontrolujte další místa, kde by mohl být, jako spam, zprávy ze sociálních sítí, koš nebo jiné složky.</string>
 	<string name="weHaveSentYouAnEmailTo">Zaslali jsme vám email na %s. Klikněte na odkaz v emailu pro přenastavení vašeho hesla.</string>
 	<string name="byRegisteringYouAgreeToBeBoundByOur">Registrací berete na vědomí naše %s.</string>
@@ -1178,4 +1193,23 @@
 	<string name="chooseFileOrDrag" comment="Instructions for uploading an image">Choose a file or drag it here</string>
 	<string name="profilePicture" comment="For streamers and coaches">Picture</string>
 	<string name="documentation" comment="Shown in top menu as a link">Documentation</string>
+	<string name="lishogiUsername">Lishogi username</string>
+	<string name="nothingHere">Nothing here, yet.</string>
+	<string name="mentionedYouInX" comment="Notification - shown after the username of who mentioned you, %s is a forum topic">mentioned you in « %s ».</string>
+	<string name="xMentionedYouInY" comment="Notification - %1$s is a username, %2$s is a forum topic">%1$s mentioned you in « %2$s ».</string>
+	<string name="invitedYouToX" comment="Notification - shown after the username of who invited you, %s is a study name">invited you to « %s ».</string>
+	<string name="xInvitedYouToY" comment="Notification - %1$s is a username, %2$s is a study name">%1$s invited you to « %2$s ».</string>
+	<string name="youAreNowPartOfTeam" comment="Notification">You are now part of the team.</string>
+	<string name="youHaveJoinedTeamX" comment="Notification - %s is a team name">You have joined « %s ».</string>
+	<string name="tournamentComingUp" comment="Notification">Tournament you signed up for is coming up</string>
+	<string name="doNotForget" comment="Notification about an adjourned (paused) game">Do not forget!</string>
+	<string name="adjournedGameWithX" comment="Notification - %s is the opponent's name">Adjourned game with %s</string>
+	<string name="lostAgainstCheater" comment="Notification about a rating refund">You lost to a cheater</string>
+	<string name="refundXPointsPerfY" comment="Notification - %1$s is a number of points, %2$s is a rating category (e.g. Blitz)">Refund: %1$s %2$s rating points.</string>
+	<string name="noNotifications">No notifications.</string>
+	<string name="browserNoNotificationPopups">Browser does not support notification popups</string>
+	<string name="notificationPopupsDisabled">Notification popups disabled by browser setting</string>
+	<string name="failedToLoadNotifications">Failed to load notifications</string>
+	<string name="failedToClearNotifications">Failed to clear notifications</string>
+	<string name="website">Website</string>
 </resources>

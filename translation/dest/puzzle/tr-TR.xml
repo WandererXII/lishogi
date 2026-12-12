@@ -28,8 +28,8 @@
   <string name="ratingX">Puan: %s</string>
   <string name="hidden">gizli</string>
   <plurals name="playedXTimes">
-    <item quantity="one">%s kere oynandı</item>
-    <item quantity="other">%s kere oynandı</item>
+    <item quantity="one">Bu bulmaca %s defa oynandı</item>
+    <item quantity="other">Bu bulmaca %s defa oynandı</item>
   </plurals>
   <plurals name="xMovesLeft">
     <item quantity="one">%s hamle kaldı</item>
@@ -62,4 +62,5 @@
   <string name="submittedByX">Bulmacalar, %s tarafından gönderildi</string>
   <string name="searchPuzzles">Bulmacaları ara</string>
   <string name="fromXGamesFound">%2$s oyunda %1$s bulmaca bulundu.</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>

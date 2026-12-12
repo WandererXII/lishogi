@@ -52,6 +52,7 @@
   <string name="onlyContributorsCanRequestAnalysis">רק תורמי הניתוח יכולים לבקש ניתוח מחשב.</string>
   <string name="getAFullComputerAnalysis">לקבלת ניתוח-שרת מלא של הוריאנט הראשי.</string>
   <string name="makeSureTheChapterIsComplete">וודא שהפרק הוא שלם. תוכל לבקש ניתוח מחשב רק פעם אחת.</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">כל חברי SYNC נשארים באותו מצב</string>
   <string name="shareChanges">שתף שינויים עם הצופים ושמור אותם על השרת</string>
   <string name="playing">משחק</string>

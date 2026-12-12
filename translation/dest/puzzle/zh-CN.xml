@@ -60,4 +60,5 @@
   <string name="submittedByX">由 %s 提交的谜题</string>
   <string name="searchPuzzles">搜索题目</string>
   <string name="fromXGamesFound">从 %2$s 找到了 %1$s 个题目</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>

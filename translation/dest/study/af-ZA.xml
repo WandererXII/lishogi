@@ -49,6 +49,7 @@
   <string name="onlyContributorsCanRequestAnalysis">Slegs die studie bydraers kan versoek om \'n rekenaar analise te doen.</string>
   <string name="getAFullComputerAnalysis">Kry \'n vol-bediener rekenaar analise van die hooflyn.</string>
   <string name="makeSureTheChapterIsComplete">Maak seker dat die hoofstuk volledig is. Jy kan slegs eenkeer \'n analise versoek.</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Alle SYNC lede bly op dieselfde posisie</string>
   <string name="shareChanges">Deel veranderinge met toeskouers en stoor dit op die bediener</string>
   <string name="playing">Besig om te speel</string>

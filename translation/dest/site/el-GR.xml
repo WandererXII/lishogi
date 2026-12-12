@@ -71,6 +71,11 @@
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s left the game</string>
 	<string name="xDidntMove" comment="%s - sente(black)/gote(white)">%s didn\'t move</string>
 	<string name="xPlayedIllegalMove" comment="%s - sente(black)/gote(white)">%s played an illegal move</string>
+	<string name="playbanWarningAbort" comment="Chat warning to a player. %s - username">Warning, %s. Aborting too many games will result in a temporary ban.</string>
+	<string name="playbanWarningNoStart" comment="Chat warning to a player. %s - username">Warning, %s. Failing to start games will result in a temporary ban.</string>
+	<string name="playbanWarningRageQuit" comment="Chat warning to a player. %s - username">Warning, %s. Leaving games without resigning will result in a temporary ban.</string>
+	<string name="playbanWarningSitting" comment="Chat warning to a player. %s - username">Warning, %s. Letting time run out instead of resigning will result in a temporary ban.</string>
+	<string name="playbanWarningSandbag" comment="Chat warning to a player. %s - username">Warning, %s. Losing games on purpose will result in a ban.</string>
 	<string name="shareThisUrlToLetSpectatorsSeeTheGame">Στείλτε αυτήν τη διεύθυνση για να επιτρέψετε σε θεατές να δουν το παιχνίδι</string>
 	<string name="theComputerAnalysisHasFailed">Η ανάλυση του υπολογιστή απέτυχε</string>
 	<string name="viewTheComputerAnalysis">Δείτε την ανάλυση του υπολογιστή</string>
@@ -250,6 +255,12 @@
 	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s proposes resumption</string>
 	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s declines resumption</string>
 	<string name="yourOpponentProposesResumption">Your opponent proposes resumption</string>
+	<string name="xGetsMoreTime" comment="%s - sente(black)/gote(white)">%s gets more time</string>
+	<plurals name="xGetsNbMoreSeconds" comment="%1$s - sente(black)/gote(white), %2$s - number of seconds">
+		<item quantity="one">%1$s gets %2$s more second</item>
+		<item quantity="other">%1$s gets %2$s more seconds</item>
+	</plurals>
+	<string name="lishogiHasBeenUpdated">Lishogi has been updated! Sorry for the inconvenience.</string>
 	<string name="makeASealedMove">Make a move, that will be played after the game is resumed</string>
 	<string name="waitingForASealedMove">Waiting for the opponent to make a sealed move</string>
 	<string name="accept">Αποδοχή</string>
@@ -410,6 +421,7 @@
 	<string name="selectHandicap">Select handicap</string>
 	<string name="pasteTheSfenStringHere">Paste the SFEN text here</string>
 	<string name="pasteTheKifCsaStringHere">Paste the KIF or CSA text here</string>
+	<string name="orUploadKifCsaFile">Or upload a KIF/CSA file</string>
 	<string name="fromPosition">Από συγκεκριμένη θέση</string>
 	<string name="default" comment="Default starting position as opposed to custom starting position">Default</string>
 	<string name="continueFromHere">Συνέχεια από εδώ</string>
@@ -781,6 +793,7 @@
 	<string name="glicko2Rating">Βαθμολογία Glicko-2</string>
 	<string name="checkYourEmail">Ελέγξτε το ηλ. ταχυδρομείο σας</string>
 	<string name="weHaveSentYouAnEmailClickTheLink">Σας έχουμε στείλει ένα μήνυμα ηλ. ταχυδρομείου. Κάντε κλικ τον σύνδεσμο στο ηλ.ταχυδρομείο για να ενεργοποιήσετε τον λογαριασμό σας.</string>
+	<string name="ifYourEmailMatchesWeHaveSentYouALink">If your email address matches an eligible account, we\'ve sent you an email with a link.</string>
 	<string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">Εάν δεν μπορείτε να δείτε το μήνυμα ηλ. ταχυδρομείου, ελέγξτε άλλες θέσεις που θα μπορούσε να είναι, όπως στα διαγραμμένα, ανεπιθύμητη αλληλογραφία, κοινωνικά, ή σε άλλους φακέλους.</string>
 	<string name="weHaveSentYouAnEmailTo">Έχουμε στείλει ένα μήνυμα ηλ. ταχυδρομείου στο %s. Κάντε κλικ τον σύνδεσμο στο ηλ. ταχυδρομείο για να επαναφέρετε τον κωδικό πρόσβασής σας.</string>
 	<string name="byRegisteringYouAgreeToBeBoundByOur">Με την εγγραφή σας συμφωνείτε ότι δεσμεύεστε από τους %s.</string>
@@ -1094,4 +1107,23 @@
 	<string name="chooseFileOrDrag" comment="Instructions for uploading an image">Choose a file or drag it here</string>
 	<string name="profilePicture" comment="For streamers and coaches">Picture</string>
 	<string name="documentation" comment="Shown in top menu as a link">Documentation</string>
+	<string name="lishogiUsername">Lishogi username</string>
+	<string name="nothingHere">Nothing here, yet.</string>
+	<string name="mentionedYouInX" comment="Notification - shown after the username of who mentioned you, %s is a forum topic">mentioned you in « %s ».</string>
+	<string name="xMentionedYouInY" comment="Notification - %1$s is a username, %2$s is a forum topic">%1$s mentioned you in « %2$s ».</string>
+	<string name="invitedYouToX" comment="Notification - shown after the username of who invited you, %s is a study name">invited you to « %s ».</string>
+	<string name="xInvitedYouToY" comment="Notification - %1$s is a username, %2$s is a study name">%1$s invited you to « %2$s ».</string>
+	<string name="youAreNowPartOfTeam" comment="Notification">You are now part of the team.</string>
+	<string name="youHaveJoinedTeamX" comment="Notification - %s is a team name">You have joined « %s ».</string>
+	<string name="tournamentComingUp" comment="Notification">Tournament you signed up for is coming up</string>
+	<string name="doNotForget" comment="Notification about an adjourned (paused) game">Do not forget!</string>
+	<string name="adjournedGameWithX" comment="Notification - %s is the opponent's name">Adjourned game with %s</string>
+	<string name="lostAgainstCheater" comment="Notification about a rating refund">You lost to a cheater</string>
+	<string name="refundXPointsPerfY" comment="Notification - %1$s is a number of points, %2$s is a rating category (e.g. Blitz)">Refund: %1$s %2$s rating points.</string>
+	<string name="noNotifications">No notifications.</string>
+	<string name="browserNoNotificationPopups">Browser does not support notification popups</string>
+	<string name="notificationPopupsDisabled">Notification popups disabled by browser setting</string>
+	<string name="failedToLoadNotifications">Failed to load notifications</string>
+	<string name="failedToClearNotifications">Failed to clear notifications</string>
+	<string name="website">Website</string>
 </resources>
