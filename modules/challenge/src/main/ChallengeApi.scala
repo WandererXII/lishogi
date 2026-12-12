@@ -120,30 +120,35 @@ final class ChallengeApi(
     new lila.hub.DuctSequencer(maxSize = 64, timeout = 5 seconds, "challengeAccept")
 
   def accept(
-      c: Challenge,
+      challenge: Challenge,
       user: Option[User],
       sid: Option[String],
       color: Option[shogi.Color] = None,
   ): Fu[Option[Pov]] =
     acceptQueue {
-      if (c.challengerIsOpen)
-        repo.setChallenger(c.setChallenger(user, sid), color) inject none
-      else
-        joiner(c, user, color).flatMap {
-          _ ?? { pov =>
-            (repo accept c) >>- {
-              uncacheAndNotify(c)
-              Bus.publish(Event.Accept(c, user.map(_.id)), "challenge")
-              c.rematchOf foreach { gameId =>
-                rematches.accept(gameId, pov.game.id)
-                import lila.hub.actorApi.map.TellIfExists
-                import lila.game.actorApi.NotifyRematch
-                lila.common.Bus
-                  .publish(TellIfExists(gameId, NotifyRematch(pov.game)), "roundSocket")
+      // challenge was read before the queue, it may have been canceled, declined or joined since
+      repo.byId(challenge.id).dmap(_.filter(c => c.active && c.canJoin(user, sid))) flatMap {
+        _ ?? { c =>
+          if (c.challengerIsOpen)
+            repo.setChallenger(c.setChallenger(user, sid), color) inject none
+          else
+            joiner(c, user, color).flatMap {
+              _ ?? { pov =>
+                (repo accept c) >>- {
+                  uncacheAndNotify(c)
+                  Bus.publish(Event.Accept(c, user.map(_.id)), "challenge")
+                  c.rematchOf foreach { gameId =>
+                    rematches.accept(gameId, pov.game.id)
+                    import lila.hub.actorApi.map.TellIfExists
+                    import lila.game.actorApi.NotifyRematch
+                    lila.common.Bus
+                      .publish(TellIfExists(gameId, NotifyRematch(pov.game)), "roundSocket")
+                  }
+                } inject pov.some
               }
-            } inject pov.some
-          }
+            }
         }
+      }
     }
 
   def sendRematchOf(game: Game, user: User): Fu[Boolean] =
@@ -192,7 +197,7 @@ final class ChallengeApi(
     }
 
   def oauthAccept(dest: User, challenge: Challenge): Fu[Option[Game]] =
-    joiner(challenge, dest.some, none).map2(_.game)
+    challenge.canJoin(dest.some, none) ?? joiner(challenge, dest.some, none).map2(_.game)
 
   private def isLimitedByMaxPlaying(c: Challenge) =
     if (c.hasClock) fuFalse

@@ -78,16 +78,11 @@ final class Challenge(
               Ok(html.challenge.theirs(c, json, user, get("color") flatMap shogi.Color.fromName))
             },
         json = Ok(json).fuccess,
-      ) flatMap withChallengeAnonCookie(mine && c.challengerIsAnon, c, owner = true)
+      ) flatMap withChallengeAnonCookie(mine && c.challengerIsAnon, c.id, c.finalColor)
     } dmap env.lilaCookie.ensure(ctx.req)
 
   private def isMine(challenge: ChallengeModel)(implicit ctx: Context) =
-    challenge.challenger match {
-      case lila.challenge.Challenge.Challenger.Anonymous(secret) =>
-        HTTPRequest sid ctx.req contains secret
-      case lila.challenge.Challenge.Challenger.Registered(userId, _) => ctx.userId contains userId
-      case lila.challenge.Challenge.Challenger.Open                  => false
-    }
+    challenge.isChallenger(ctx.me, HTTPRequest sid ctx.req)
 
   private def isForMe(challenge: ChallengeModel)(implicit ctx: Context) =
     challenge.destUserId.fold(true)(ctx.userId.contains)
@@ -103,7 +98,7 @@ final class Challenge(
               negotiate(
                 html = Redirect(routes.Round.gameOrChallengeDefault(pov.gameId)).fuccess,
                 json = env.api.roundApi.player(pov, none) map { Ok(_) },
-              ) flatMap withChallengeAnonCookie(ctx.isAnon, c, owner = false)
+              ) flatMap withChallengeAnonCookie(ctx.isAnon, pov.gameId, pov.color)
             case None =>
               negotiate(
                 html = Redirect(
@@ -131,15 +126,15 @@ final class Challenge(
       }
     }
 
-  private def withChallengeAnonCookie(cond: Boolean, c: ChallengeModel, owner: Boolean)(
+  private def withChallengeAnonCookie(cond: Boolean, gameId: String, color: shogi.Color)(
       res: Result,
   )(implicit ctx: Context): Fu[Result] =
     cond ?? {
-      env.game.gameRepo.game(c.id).map {
+      env.game.gameRepo.game(gameId).map {
         _ map { game =>
           env.lilaCookie.cookie(
             AnonCookie.name,
-            game.player(if (owner) c.finalColor else !c.finalColor).id,
+            game.player(color).id,
             maxAge = AnonCookie.maxAge.some,
             httpOnly = false.some,
           )

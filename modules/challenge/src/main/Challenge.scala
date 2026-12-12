@@ -50,6 +50,12 @@ case class Challenge(
       case Challenger.Open => true
       case _               => false
     }
+  def isChallenger(user: Option[User], sid: Option[String]) =
+    challenger match {
+      case Challenger.Registered(id, _) => user.exists(_.id == id)
+      case Challenger.Anonymous(secret) => sid contains secret
+      case Challenger.Open              => false
+    }
   def destUserId = destUser.map(_.id)
 
   def userIds = List(challengerUserId, destUserId).flatten
@@ -73,6 +79,14 @@ case class Challenge(
   def active   = online || status == Status.Offline
   def declined = status == Status.Declined
   def accepted = status == Status.Accepted
+
+  def anonCanJoin = hasClock && !mode.rated
+
+  // whether they may take a seat, not whether the challenge is still active
+  def canJoin(user: Option[User], sid: Option[String]) =
+    (user.isDefined || anonCanJoin) &&
+      !isChallenger(user, sid) &&
+      destUserId.forall(id => user.exists(_.id == id))
 
   def setChallenger(u: Option[User], secret: Option[String]) =
     copy(

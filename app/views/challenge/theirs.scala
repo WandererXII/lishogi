@@ -48,7 +48,12 @@ object theirs {
                   // very rare message, don't translate
                   s"You have the wrong color link for this open challenge. The ${color.??(_.name)} player has already joined.",
                 )
-              else if ((!c.mode.rated && c.hasClock) || ctx.isAuth) {
+              else if (c.destUserId.exists(destId => ctx.userId.exists(destId !=)))
+                div(cls := "waiting")(
+                  showUsernameById(c.destUserId),
+                  span(trans.waitingForOpponent()),
+                )
+              else if (ctx.isAuth || (c.anonCanJoin && c.destUser.isEmpty)) {
                 frag(
                   (c.mode.rated && c.unlimited) option
                     badTag(trans.bewareTheGameIsRatedButHasNoClock()),
