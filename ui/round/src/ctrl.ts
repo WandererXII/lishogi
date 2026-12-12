@@ -782,8 +782,12 @@ export default class RoundController {
       () => {
         li.challengeApp?.open();
       },
-      _ => {
+      async err => {
         this.challengeRematched = false;
+        this.redraw();
+        // the body is empty when rate limited
+        const error = err instanceof Response && (await err.json().catch(() => null))?.error;
+        li.announce({ msg: error || "Sorry, couldn't create the rematch." });
       },
     );
   };

@@ -393,17 +393,19 @@ final class Challenge(
       OptionFuResult(env.game.gameRepo game gameId) { g =>
         Pov.opponentOfUserId(g, me.id).flatMap(_.userId) ?? env.user.repo.byId flatMap {
           _ ?? { opponent =>
-            env.challenge.granter(me.some, opponent, g.perfType) flatMap {
-              case Some(d) =>
-                BadRequest(jsonError {
-                  lila.challenge.ChallengeDenied translated d
-                }).fuccess
-              case _ =>
-                api.sendRematchOf(g, me) map {
-                  case true => Ok
-                  case _    => BadRequest(jsonError("Sorry, couldn't create the rematch."))
-                }
-            }
+            ChallengeIpRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
+              env.challenge.granter(me.some, opponent, g.perfType) flatMap {
+                case Some(d) =>
+                  BadRequest(jsonError {
+                    lila.challenge.ChallengeDenied translated d
+                  }).fuccess
+                case _ =>
+                  api.sendRematchOf(g, me) map {
+                    case true => jsonOkResult
+                    case _    => BadRequest(jsonError("Sorry, couldn't create the rematch."))
+                  }
+              }
+            }(rateLimitedFu)
           }
         }
       }
