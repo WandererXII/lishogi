@@ -38,7 +38,14 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
         }
     }
 
-  def update(c: Challenge): Funit = coll.update.one($id(c.id), c).void
+  // returns whether the challenge was still active and without a destination
+  def setDestUser(id: Challenge.ID, destUser: Challenger.Registered): Fu[Boolean] =
+    coll.update
+      .one(
+        selectCreatedOrOffline ++ $id(id) ++ $doc("destUser" $exists false),
+        $set("destUser" -> destUser),
+      )
+      .dmap(_.n > 0)
 
   def createdByChallengerId(userId: String): Fu[List[Challenge]] =
     coll

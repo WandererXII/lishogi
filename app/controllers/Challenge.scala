@@ -197,7 +197,11 @@ final class Challenge(
       import play.api.data.Forms._
       implicit def req = ctx.body
       OptionFuResult(api byId id) { c =>
-        if (isMine(c))
+        // tournament challenges are only for the players of the arrangement
+        if (!isMine(c) || c.tourInfo.isDefined) notFound
+        else if (!c.active || c.destUser.isDefined || c.isOpen)
+          Redirect(routes.Challenge.show(c.id)).fuccess
+        else
           Form(
             single(
               "username" -> lila.user.UserForm.usernameField,
@@ -207,7 +211,7 @@ final class Challenge(
               _ => funit,
               username =>
                 ChallengeIpRateLimit(HTTPRequest lastRemoteAddress req) {
-                  env.user.repo named username flatMap {
+                  env.user.repo enabledNamed username flatMap {
                     case None                       => Redirect(routes.Challenge.show(c.id)).fuccess
                     case Some(dest) if ctx.is(dest) => Redirect(routes.Challenge.show(c.id)).fuccess
                     case Some(dest) =>
@@ -215,12 +219,23 @@ final class Challenge(
                         case Some(denied) =>
                           showChallenge(c, lila.challenge.ChallengeDenied.translated(denied).some)
                         case None =>
-                          api.setDestUser(c, dest) inject Redirect(routes.Challenge.show(c.id))
+                          api.setDestUser(c, dest) flatMap {
+                            case true => Redirect(routes.Challenge.show(c.id)).fuccess
+                            case false =>
+                              api byId c.id flatMap {
+                                // nothing changed meanwhile, so it's the limit of ongoing games
+                                case Some(c) if c.active && c.destUser.isEmpty =>
+                                  showChallenge(
+                                    c,
+                                    s"You or ${dest.username} have too many ongoing games.".some,
+                                  )
+                                case _ => Redirect(routes.Challenge.show(c.id)).fuccess
+                              }
+                          }
                       }
                   }
                 }(rateLimitedFu),
             )
-        else notFound
       }
     }
 

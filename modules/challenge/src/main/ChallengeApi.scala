@@ -146,11 +146,18 @@ final class ChallengeApi(
       }
     }
 
-  def setDestUser(c: Challenge, u: User): Funit = {
+  def setDestUser(c: Challenge, u: User): Fu[Boolean] = {
     val challenge = c setDestUser u
-    repo.update(challenge) >>- {
-      uncacheAndNotify(challenge)
-      Bus.publish(Event.Create(challenge), "challenge")
+    isLimitedByMaxPlaying(challenge) flatMap {
+      case true  => fuFalse
+      case false =>
+        // in the queue, so it can't interleave with an accept
+        acceptQueue(challenge.destUser ?? { repo.setDestUser(c.id, _) }) addEffect {
+          _ ?? {
+            uncacheAndNotify(challenge)
+            Bus.publish(Event.Create(challenge), "challenge")
+          }
+        }
     }
   }
 
