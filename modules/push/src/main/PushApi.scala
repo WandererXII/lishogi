@@ -30,7 +30,7 @@ final private class PushApi(
 ) {
 
   def finish(game: Game): Funit =
-    if (!game.isCorrespondence || game.hasAi) funit
+    if (!game.isCorrespondence || game.hasAi || game.aborted) funit
     else
       game.userIds
         .map { userId =>
