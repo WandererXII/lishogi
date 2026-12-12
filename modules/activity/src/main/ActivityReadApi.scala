@@ -27,20 +27,52 @@ final class ActivityReadApi(
 
   def recent(u: User): Fu[Vector[ActivityView]] =
     for {
-      activities <-
+      stored <-
         coll
           .find(byUser(u.id))
           .sort($sort desc ActivityFields.day)
           .cursor[Activity](ReadPreference.secondaryPreferred)
           .vector(recentNb)
-          .dmap(_.filterNot(_.isEmpty))
           .mon(_.user segment "activity.raws")
+      activities = stored.filterNot(_.isEmpty)
+      // tournament results are not stored in activities: show each on the day it ended,
+      // also when the user has no stored activity (or no game) that day
+      // with a full page, stop at the oldest shown day; otherwise go back as far as activities are kept
+      since = stored.lastOption
+        .filter(_ => stored.sizeIs >= recentNb)
+        .fold(DateTime.now.minusDays(Activity.expireAfterDays).withTimeAtStartOfDay)(_.date)
+      tours <- toursByDay(u.id, since)
       views <- activities.map { a =>
-        one(a).mon(_.user segment "activity.view")
+        one(a, tours.get(a.date.getMillis)).mon(_.user segment "activity.view")
       }.sequenceFu
-    } yield addSignup(u.createdAt, views.filterNot(_.isEmpty))
+      storedDays = activities.map(_.date.getMillis).toSet
+      tourDays = tours.collect {
+        case (day, t) if !storedDays(day) =>
+          val date = new DateTime(day)
+          ActivityView(interval = new Interval(date, date plusDays 1), tours = t.some)
+      }
+      all = (views.filterNot(_.isEmpty) ++ tourDays).sortBy(-_.interval.getStartMillis)
+    } yield addSignup(u.createdAt, all)
 
-  private def one(a: Activity): Fu[ActivityView] =
+  // keyed by the millis of the start of the day the tournament ended
+  private def toursByDay(userId: User.ID, since: DateTime): Fu[Map[Long, ActivityView.Tours]] =
+    tourLeaderApi
+      .finishedInRange(userId, since -> DateTime.now.plusDays(1).withTimeAtStartOfDay)
+      .dmap {
+        _.groupBy(_.date.withTimeAtStartOfDay.getMillis).view
+          .mapValues { entries =>
+            ActivityView.Tours(
+              nb = entries.size,
+              best = entries
+                .sortBy(_.rankRatio.value)(Ordering.Double.TotalOrdering)
+                .take(activities.maxSubEntries),
+            )
+          }
+          .toMap
+      }
+      .mon(_.user segment "activity.tours")
+
+  private def one(a: Activity, tours: Option[ActivityView.Tours]): Fu[ActivityView] =
     for {
       posts <- a.posts ?? { p =>
         postApi
@@ -97,20 +129,6 @@ final class ActivityReadApi(
           }
           .sequenceFu
           .dmap { ids => activities.Teams(ids.flatten).some.filter(_.value.nonEmpty) }
-      }
-      tours <- (a.games.isDefined || a.corres.isDefined) ?? {
-        val dateRange = a.date -> a.date.plusDays(1)
-        tourLeaderApi
-          .finishedInRange(a.userId, dateRange)
-          .dmap { entries =>
-            entries.nonEmpty option ActivityView.Tours(
-              nb = entries.size,
-              best = entries
-                .sortBy(_.rankRatio.value)(Ordering.Double.TotalOrdering)
-                .take(activities.maxSubEntries),
-            )
-          }
-          .mon(_.user segment "activity.tours")
       }
     } yield ActivityView(
       interval = a.interval,
