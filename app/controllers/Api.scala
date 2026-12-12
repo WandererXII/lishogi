@@ -110,6 +110,7 @@ final class Api(
       sfens = getBool("with_sfens", req),
       moveTimes = getBool("with_movetimes", req),
       token = get("token", req),
+      delayMoves = !get("key", req).exists(env.noDelaySecretSetting.get().value.contains),
     )
 
   // for mobile app

@@ -108,7 +108,13 @@ final private[api] class GameApi(
       g: Game,
       analysisOption: Option[Analysis],
       withFlags: WithFlags,
-  ) =
+  ) = {
+    // same move delay as the game exports, paused games stay undelayed
+    val delay =
+      lila.game.NotationDump.WithFlags(delayMoves = withFlags.delayMoves) keepDelayIf g.playable
+    val usis = delay applyDelay g.usis
+    def keptMoves(color: shogi.Color) =
+      if (color == g.startColor) (usis.size + 1) / 2 else usis.size / 2
     Json
       .obj(
         "id"          -> g.id,
@@ -140,12 +146,14 @@ final private[api] class GameApi(
             )
             .add("name", p.name)
             .add("provisional" -> p.provisional)
-            .add("moveCentis" -> withFlags.moveTimes ?? g.moveTimes(p.color).map(_.map(_.centis)))
+            .add("moveCentis" -> withFlags.moveTimes ?? g.moveTimes(p.color).map {
+              _.take(keptMoves(p.color)).map(_.centis)
+            })
             .add("blurs" -> withFlags.blurs.option(p.blurs.nb))
             .add("analysis" -> analysisOption.flatMap(analysisJson.player(g pov p.color)))
         }),
         "analysis" -> analysisOption.ifTrue(withFlags.analysis).map(analysisJson.moves(_)),
-        "moves"    -> withFlags.moves.option(g.usis.map(_.usi) mkString " "),
+        "moves"    -> withFlags.moves.option(usis.map(_.usi) mkString " "),
         "sfens" -> (withFlags.sfens && g.finished) ?? {
           shogi.Replay
             .positionsWhileValid(
@@ -162,6 +170,7 @@ final private[api] class GameApi(
         "url"    -> makeUrl(g),
       )
       .noNull
+  }
 }
 
 object GameApi {
@@ -173,6 +182,7 @@ object GameApi {
       moveTimes: Boolean = false,
       blurs: Boolean = false,
       token: Option[String] = none,
+      delayMoves: Boolean = true,
   ) {
 
     def applyToken(validToken: String) =
