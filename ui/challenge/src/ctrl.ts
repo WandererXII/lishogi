@@ -25,9 +25,11 @@ export default function (opts: ChallengeOpts, data: ChallengeData, redraw: () =>
           opts.show();
           li.sound.playOnce('new-challenge');
         }
-        const pushSubsribed =
+        // the server only pushes challenges without a clock
+        const pushed =
+          c.timeControl.type !== 'clock' &&
           Number.parseInt(li.storage.get('push-subscribed2') || '0', 10) + 86400000 >= Date.now(); // 24h
-        !pushSubsribed &&
+        !pushed &&
           c.challenger &&
           notify(i18nFormat('challengeFromX', showUser(c.challenger)));
         opts.pulse();
