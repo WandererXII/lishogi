@@ -36,9 +36,14 @@ final class RealPlayerApi(
                 .flatMap { line =>
                   line.split(';').map(_.trim) match {
                     case Array(id, name, rating) =>
-                      Some(id -> RealPlayer(name.some.filter(_.nonEmpty), rating.toIntOption))
+                      Some(
+                        User.normalize(id) -> RealPlayer(
+                          name.some.filter(_.nonEmpty),
+                          rating.toIntOption,
+                        ),
+                      )
                     case Array(id, name) =>
-                      Some(id -> RealPlayer(name.some.filter(_.nonEmpty), none))
+                      Some(User.normalize(id) -> RealPlayer(name.some.filter(_.nonEmpty), none))
                     case _ => none
                   }
                 }
