@@ -59,7 +59,8 @@ trait GameHelper {
       val sentePlayer = playerText(game.player(shogi.Sente), withRank = false)
       val gotePlayer  = playerText(game.player(shogi.Gote), withRank = false)
       val players =
-        if (game.finishedOrAborted) trans.xPlayedY.txt(sentePlayer, gotePlayer)
+        if (game.aborted) trans.xVsY.txt(sentePlayer, gotePlayer)
+        else if (game.finished) trans.xPlayedY.txt(sentePlayer, gotePlayer)
         else trans.xIsPlayingY.txt(sentePlayer, gotePlayer)
       val gameDesc =
         List(
@@ -68,8 +69,11 @@ trait GameHelper {
           game.clock.map(_.config) ?? { clock => s"(${clock.show})" },
         ).filter(_.nonEmpty).mkString(" ")
       val result = game.winner.map(w => trans.xWon.txt(playerText(w))) getOrElse {
-        if (game.finishedOrAborted) trans.gameWasDraw.txt()
-        else trans.winnerIsNotYetDecided.txt()
+        game.status match {
+          case S.Aborted | S.UnknownFinish | S.Cheat => statusName(game.status, game.variant.some)
+          case _ if game.finished                    => trans.gameWasDraw.txt()
+          case _                                     => trans.winnerIsNotYetDecided.txt()
+        }
       }
       s"$players - $gameDesc - $result ${trans.clickGame.txt()}"
     }
