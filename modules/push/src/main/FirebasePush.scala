@@ -56,7 +56,7 @@ final private class FirebasePush(
       .withHttpHeaders(
         "Authorization" -> s"Bearer ${token.getTokenValue}",
         "Accept"        -> "application/json",
-        "Content-type"  -> "application/json; UTF-8",
+        "Content-Type"  -> "application/json; charset=UTF-8",
       )
       .post(
         Json.obj(
