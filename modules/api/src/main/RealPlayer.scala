@@ -20,9 +20,9 @@ final class RealPlayerApi(
   private val cache = cacheApi[String, Option[RealPlayers]](4, "api.realPlayer") {
     _.expireAfterAccess(10 seconds)
       .buildAsyncFuture { url =>
-        ws.url(url)
-          .withRequestTimeout(3.seconds)
-          .get()
+        // a malformed url throws while the request is built: turn it into a failed future
+        fuccess(url)
+          .flatMap { ws.url(_).withRequestTimeout(3.seconds).get() }
           .map { res =>
             val valid =
               res.status == 200 &&
