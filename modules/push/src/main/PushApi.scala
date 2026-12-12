@@ -138,7 +138,7 @@ final private class PushApi(
                 asyncOpponentName(pov) flatMap { opponent =>
                   pushToAll(
                     userId,
-                    _.takeback,
+                    _.drawOffer,
                     PushApi.Data(
                       title = "Draw offer",
                       body = s"$opponent offers a draw",

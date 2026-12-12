@@ -496,6 +496,7 @@ object mon {
       }
       val move        = send("move") _
       val takeback    = send("takeback") _
+      val drawOffer   = send("drawOffer") _
       val corresAlarm = send("corresAlarm") _
       val finish      = send("finish") _
       val message     = send("message") _
