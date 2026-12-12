@@ -20,7 +20,6 @@ trait ShogiHelper { self: I18nHelper =>
         if (isHandicap) handicapColorName(color)
         else standardColorName(color),
       )
-      .toLowerCase
       .capitalize
 
   def standardColorName(color: shogi.Color)(implicit ctx: Context): String =
