@@ -50,6 +50,9 @@ case class HookConfig(
   private def realMode(clock: Option[lila.game.clock.Clock.Config]) =
     if (lila.game.Game.allowRated(handicapSfen, clock, variant)) mode else Mode.Casual
 
+  // rated lobby games always get a random colour, like the lobby form allows
+  private def realColor(mode: Mode) = if (mode.rated) Color.Random else color
+
   def >> =
     (
       variant.id,
@@ -73,15 +76,16 @@ case class HookConfig(
   ): Either[Hook, Option[Seek]] =
     timeMode match {
       case TimeMode.RealTime =>
-        val clock = justMakeClock
+        val clock    = justMakeClock
+        val gameMode = realMode(clock.some)
         Left(
           Hook.make(
             sri = sri,
             variant = variant,
             handicap = handicapSfen.map(_.value),
             clock = clock,
-            mode = realMode(clock.some),
-            color = color.name,
+            mode = gameMode,
+            color = realColor(gameMode).name,
             user = user,
             blocking = blocking,
             sid = sid,
@@ -89,13 +93,14 @@ case class HookConfig(
           ),
         )
       case _ =>
+        val gameMode = realMode(none)
         Right(user map { u =>
           Seek.make(
             variant = variant,
             handicap = handicapSfen.map(_.value),
             daysPerTurn = makeDaysPerTurn,
-            mode = realMode(none),
-            color = color.name,
+            mode = gameMode,
+            color = realColor(gameMode).name,
             user = u,
             blocking = blocking,
             ratingRange = ratingRange,

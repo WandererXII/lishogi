@@ -2615,7 +2615,7 @@ paths:
                   $ref: '#/components/schemas/VariantKey'
                 color:
                   type: string
-                  description: The color to play. Better left empty to automatically get a random color.
+                  description: The color to play. Better left empty to automatically get a random color. Rated seeks always get a random color.
                   enum:
                     - random
                     - sente
