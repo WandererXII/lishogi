@@ -167,6 +167,8 @@ final class ChallengeApi(
   def sendRematchOf(game: Game, user: User): Fu[Boolean] =
     Pov.ofUserId(game, user.id).filter(_.game.playerCouldRematch) match {
       case None => fuFalse
+      // a rematch game was already made, the game page links to it
+      case Some(_) if rematches.getAccepted(game.id).isDefined => fuFalse
       // the opponent already offers a rematch, accept it instead of taking over their offer
       case Some(pov) if rematches.isOffering((!pov).ref) =>
         Bus.publish(
