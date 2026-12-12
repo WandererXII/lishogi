@@ -96,12 +96,9 @@ final class ChallengeApi(
 
   def createdByDestId = repo createdByDestId _
 
-  def cancel(c: Challenge) = repo.cancel(c) >>- {
-    uncacheAndNotify(c)
-    Bus.publish(Event.Cancel(c), "challenge")
-  }
+  def cancel(c: Challenge): Funit = end(c, Event.Cancel(c))(repo.cancel(c))
 
-  private def offline(c: Challenge) = (repo offline c) >>- uncacheAndNotify(c)
+  private def offline(c: Challenge) = repo.offline(c).void >>- uncacheAndNotify(c)
 
   private[challenge] def ping(id: Challenge.ID): Funit =
     repo statusById id flatMap {
@@ -111,10 +108,26 @@ final class ChallengeApi(
       case _ => fuccess(socketReload(id))
     }
 
-  def decline(c: Challenge) = repo.decline(c) >>- {
-    uncacheAndNotify(c)
-    Bus.publish(Event.Decline(c), "challenge")
-  }
+  def decline(c: Challenge): Funit = end(c, Event.Decline(c))(repo.decline(c))
+
+  // in the queue, so it can't interleave with an accept
+  private def end(c: Challenge, event: Any)(update: => Fu[Boolean]): Funit =
+    acceptQueue(update) map { wasActive =>
+      if (wasActive) {
+        dropRematchOffer(c)
+        Bus.publish(event, "challenge")
+      }
+      uncacheAndNotify(c)
+    }
+
+  private def dropRematchOffer(c: Challenge): Unit =
+    c.rematchOf.filter(rematches.getOffered(_).exists(_.nextId == c.id)) foreach { gameId =>
+      rematches.drop(gameId)
+      Bus.publish(
+        lila.hub.actorApi.map.TellIfExists(gameId, lila.game.actorApi.RematchOfferDropped),
+        "roundSocket",
+      )
+    }
 
   private val acceptQueue =
     new lila.hub.DuctSequencer(maxSize = 64, timeout = 5 seconds, "challengeAccept")

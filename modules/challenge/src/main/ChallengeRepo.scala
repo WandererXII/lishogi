@@ -179,11 +179,12 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
 
   def statusById(id: Challenge.ID) = coll.primitiveOne[Status]($id(id), "status")
 
+  // returns whether the challenge was still active
   private def setStatus(
       challenge: Challenge,
       status: Status,
       expiresAt: Option[DateTime => DateTime],
-  ) =
+  ): Fu[Boolean] =
     coll.update
       .one(
         selectCreatedOrOffline ++ $id(challenge.id),
@@ -194,7 +195,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
           ),
         ),
       )
-      .void
+      .dmap(_.n > 0)
 
   private[challenge] def remove(id: Challenge.ID) = coll.delete.one($id(id)).void
 

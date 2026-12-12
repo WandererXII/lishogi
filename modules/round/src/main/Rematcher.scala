@@ -78,6 +78,13 @@ final private class Rematcher(
     pov.game.postGameStudy.foreach(pgs => publishForPostGameStudy(pgs, events))
   }
 
+  // the rematch challenge was canceled or declined
+  def offerDropped(game: Game): Events = {
+    val events = List(Event.RematchOffer(by = none))
+    game.postGameStudy.foreach(publishForPostGameStudy(_, events))
+    events
+  }
+
   def publishForPostGameStudy(studyId: String, events: Events) =
     events.foreach {
       case Event.RematchTaken(gameId) =>

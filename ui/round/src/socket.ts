@@ -106,6 +106,7 @@ export function make(send: Socket.Send, ctrl: RoundController): RoundSocket {
     },
     endData: ctrl.endWithData,
     rematchOffer(by: Color | null) {
+      ctrl.challengeRematched = false;
       ctrl.data.player.offeringRematch = by === ctrl.data.player.color;
       ctrl.data.opponent.offeringRematch = by === ctrl.data.opponent.color;
       // spectators keep the offer state (their table renders no rematch controls), but aren't notified

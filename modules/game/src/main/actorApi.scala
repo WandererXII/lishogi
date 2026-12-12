@@ -47,3 +47,4 @@ object BoardTakeback {
 }
 
 case class NotifyRematch(newGame: Game)
+case object RematchOfferDropped
