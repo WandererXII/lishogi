@@ -35,11 +35,11 @@ object EmbedConfig {
     implicit val req = reqHeader
     val customTheme = CustomTheme(
       boardColor = get("t-boardColor") | CustomTheme.default.boardColor,
-      boardImg = get("t-boardImg") | CustomTheme.default.boardImg,
+      boardImg = get("t-boardImg").map(unwrapCssUrl) | CustomTheme.default.boardImg,
       gridColor = get("t-gridColor") | CustomTheme.default.gridColor,
       gridWidth = get("t-gridWidth").flatMap(_.toIntOption) | CustomTheme.default.gridWidth,
       handsColor = get("t-handsColor") | CustomTheme.default.handsColor,
-      handsImg = get("t-handsImg") | CustomTheme.default.handsImg,
+      handsImg = get("t-handsImg").map(unwrapCssUrl) | CustomTheme.default.handsImg,
     ).some.filterNot(_ == CustomTheme.default)
 
     val customBg = get("bg-bgPage") map { bgPage =>
@@ -77,6 +77,14 @@ object EmbedConfig {
       nonce = Nonce.random,
     )
   }
+
+  // the embedding page may send the css value `url(<img>)`, `toVars` wraps it again
+  private val cssUrlRegex = """(?i)^url\(\s*["']?(.*?)["']?\s*\)$""".r
+  private def unwrapCssUrl(value: String): String =
+    value match {
+      case cssUrlRegex(url) => url
+      case _                => value
+    }
 
   private def get(name: String)(implicit req: RequestHeader): Option[String] =
     req.queryString get name flatMap (_.headOption) filter (_.nonEmpty)

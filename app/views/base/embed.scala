@@ -34,7 +34,12 @@ object embed {
           vendorJsTag("shogiground", "shogiground.min.js"),
           moreJs,
         ),
-        st.body(cls := s"base highlight ${config.theme}")(
+        st.body(
+          cls := List(
+            s"base highlight ${config.theme}" -> true,
+            s"grid-width-${config.customTheme.fold(lila.pref.CustomTheme.default.gridWidth)(_.gridWidth)}" -> (config.theme == "custom"),
+          ),
+        )(
           layout.dataSoundSet        := lila.pref.SoundSet.silent.key,
           layout.dataClockSoundSet   := lila.pref.ClockSoundSet.silent.key,
           layout.dataAssetUrl        := env.net.assetBaseUrl,

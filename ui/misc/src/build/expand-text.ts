@@ -380,15 +380,18 @@ function configureSrc(url: string) {
         'boardColor',
         'boardImg',
         'gridColor',
-        'gridWidth',
         // hands are transparent - so not needed
         // 'handsColor',
         // 'handsImg',
       ];
       for (const v of allVars) {
-        const vv = style.getPropertyValue(`--custom-${camelToKebab(v)}`).trim();
+        let vv = style.getPropertyValue(`--custom-${camelToKebab(v)}`).trim();
+        // the css value is `url(<img>)`, the embed expects the bare image url
+        if (v === 'boardImg') vv = vv.replace(/^url\(\s*(['"]?)(.*)\1\s*\)$/i, '$2');
         if (vv && (v !== 'boardImg' || vv !== 'none')) parsed.searchParams.append(`t-${v}`, vv);
       }
+      const gridWidth = document.body.className.match(/\bgrid-width-(\d)\b/)?.[1];
+      if (gridWidth) parsed.searchParams.append('t-gridWidth', gridWidth);
     }
   }
 
