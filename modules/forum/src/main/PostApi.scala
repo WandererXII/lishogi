@@ -92,7 +92,7 @@ final class PostApi(
                 }
                 lila.mon.forum.post.create.increment()
                 env.mentionNotifier.notifyMentionedUsers(post, topic)
-                Bus.publish(actorApi.CreatePost(post), "forumPost")
+                if (!categ.quiet) Bus.publish(actorApi.CreatePost(post), "forumPost")
               } inject post
         }
       }
