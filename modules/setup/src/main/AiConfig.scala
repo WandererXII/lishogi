@@ -103,50 +103,5 @@ object AiConfig extends BaseConfig {
       sfen = sfen map Sfen.apply,
     )
 
-  val default = AiConfig(
-    variant = variantDefault,
-    timeMode = TimeMode.Unlimited,
-    time = 5d,
-    increment = 0,
-    byoyomi = 10,
-    periods = 1,
-    days = 2,
-    level = 1,
-    color = Color.default,
-  )
-
   val levels = (1 to 10).toList
-
-  import lila.db.BSON
-  import lila.db.dsl._
-
-  implicit private[setup] val aiConfigBSONHandler: BSON[AiConfig] = new BSON[AiConfig] {
-
-    def reads(r: BSON.Reader): AiConfig =
-      AiConfig(
-        variant = shogi.variant.Variant orDefault (r int "v"),
-        timeMode = TimeMode orDefault (r int "tm"),
-        time = r double "t",
-        increment = r int "i",
-        byoyomi = r intD "b",
-        periods = r intD "p",
-        days = r int "d",
-        level = r int "l",
-        color = Color.Sente,
-        sfen = r.getO[Sfen]("f").filter(_.value.nonEmpty),
-      )
-
-    def writes(w: BSON.Writer, o: AiConfig) =
-      $doc(
-        "v"  -> o.variant.id,
-        "tm" -> o.timeMode.id,
-        "t"  -> o.time,
-        "i"  -> o.increment,
-        "b"  -> o.byoyomi,
-        "p"  -> o.periods,
-        "d"  -> o.days,
-        "l"  -> o.level,
-        "f"  -> o.sfen,
-      )
-  }
 }

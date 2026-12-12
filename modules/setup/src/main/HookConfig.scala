@@ -185,39 +185,4 @@ object HookConfig extends BaseHumanConfig {
     ratingRange = RatingRange.default,
     color = Color.default,
   )
-
-  import lila.db.BSON
-  import lila.db.dsl._
-
-  implicit private[setup] val hookConfigBSONHandler: BSON[HookConfig] = new BSON[HookConfig] {
-
-    def reads(r: BSON.Reader): HookConfig =
-      HookConfig(
-        variant = shogi.variant.Variant orDefault (r int "v"),
-        handicap = r.strO("h").map(Sfen.apply),
-        timeMode = TimeMode orDefault (r int "tm"),
-        time = r double "t",
-        increment = r int "i",
-        byoyomi = r intD "b",
-        periods = r intD "p",
-        days = r int "d",
-        mode = Mode orDefault (r int "m"),
-        color = Color.Random,
-        ratingRange = r strO "e" flatMap RatingRange.apply getOrElse RatingRange.default,
-      )
-
-    def writes(w: BSON.Writer, o: HookConfig) =
-      $doc(
-        "v"  -> o.variant.id,
-        "h"  -> o.handicap.map(_.value),
-        "tm" -> o.timeMode.id,
-        "t"  -> o.time,
-        "i"  -> o.increment,
-        "b"  -> o.byoyomi,
-        "p"  -> o.periods,
-        "d"  -> o.days,
-        "m"  -> o.mode.id,
-        "e"  -> o.ratingRange.toString,
-      )
-  }
 }

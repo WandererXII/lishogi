@@ -8,8 +8,6 @@ object TimeMode {
   case object RealTime       extends TimeMode(1)
   case object Correspondence extends TimeMode(2)
 
-  val default = RealTime
-
   val all = List(Unlimited, RealTime, Correspondence)
 
   val ids = all map (_.id)
@@ -19,8 +17,6 @@ object TimeMode {
   } toMap
 
   def apply(id: Int): Option[TimeMode] = byId get id
-
-  def orDefault(id: Int) = apply(id) | default
 
   def ofGame(game: lila.game.Game) =
     if (game.hasClock) RealTime
