@@ -163,10 +163,11 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
   private[challenge] def expired(max: Int): Fu[List[Challenge]] =
     coll.list[Challenge]($doc("expiresAt" $lt DateTime.now), max)
 
+  // only if still Offline: an accept or cancel may have happened since the status was read
   def setSeenAgain(id: Challenge.ID) =
     coll.update
       .one(
-        $id(id),
+        $id(id) ++ $doc("status" -> Status.Offline.id),
         $doc(
           "$set" -> $doc(
             "status"    -> Status.Created.id,
