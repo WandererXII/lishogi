@@ -127,7 +127,13 @@ case class HookConfig(
     )
   }
 
-  def withRatingRange(str: Option[String]) = copy(ratingRange = RatingRange orDefault str)
+  // deltas around the user's rating in this hook's perf
+  def withRatingRange(user: Option[User], deltas: Option[String]) =
+    (for {
+      me    <- user
+      str   <- deltas
+      range <- RatingRange(me.perfs(perfType).intRating, str)
+    } yield copy(ratingRange = range)) | this
 }
 
 object HookConfig extends BaseHumanConfig {

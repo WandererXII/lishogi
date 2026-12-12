@@ -27,13 +27,23 @@ object RatingRange {
 
   // ^\d{3,4}\-\d{3,4}$
   def apply(from: String): Option[RatingRange] =
+    parse(from) flatMap { case (min, max) => bounded(min, max) }
+
+  // "below-above": a range around the rating
+  def apply(rating: Int, deltas: String): Option[RatingRange] =
+    parse(deltas) flatMap { case (below, above) => bounded(rating - below, rating + above) }
+
+  private def parse(str: String): Option[(Int, Int)] =
     for {
-      rawMin <- from.takeWhile('-' !=).toIntOption
-      rawMax <- from.dropWhile('-' !=).drop(1).toIntOption
-      min = rawMin atLeast RatingRange.min
-      max = rawMax atMost RatingRange.max
-      if min < max
-    } yield RatingRange(min, max)
+      a <- str.takeWhile('-' !=).toIntOption
+      b <- str.dropWhile('-' !=).drop(1).toIntOption
+    } yield (a, b)
+
+  private def bounded(rawMin: Int, rawMax: Int): Option[RatingRange] = {
+    val min = rawMin atLeast RatingRange.min
+    val max = rawMax atMost RatingRange.max
+    (min < max) option RatingRange(min, max)
+  }
 
   def orDefault(from: String)         = apply(from) | default
   def orDefault(from: Option[String]) = from.flatMap(apply) | default

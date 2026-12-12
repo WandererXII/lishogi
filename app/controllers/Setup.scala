@@ -213,8 +213,9 @@ final class Setup(
                         .flatMap(c => game.player(c.value))
                     } map (_.color)
                     hookConfig = lila.setup.HookConfig.default
-                      .withRatingRange(get("rr"))
                       .updateFrom(game, side)
+                      .withRatingRange(ctx.me, get("rd"))
+                      .withinLimits(ctx.me)
                     sameOpponents = game.userIds
                     hookResult <-
                       if (!hookConfig.validHandicapColor) fuccess(HookResult.Refused)
@@ -261,7 +262,8 @@ final class Setup(
                 case None =>
                   env.relation.api.fetchBlocking(me.id) flatMap { blocking =>
                     val uniqId = s"sri:${me.id}"
-                    config.hook(Sri(uniqId), me.some, sid = uniqId.some, blocking) match {
+                    (config withinLimits me.some)
+                      .hook(Sri(uniqId), me.some, sid = uniqId.some, blocking) match {
                       case Left(hook) =>
                         PostRateLimit(HTTPRequest lastRemoteAddress req) {
                           BoardApiHookConcurrencyLimitPerUser(me.id)(

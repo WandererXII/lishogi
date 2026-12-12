@@ -2625,6 +2625,7 @@ paths:
                   type: string
                   description: |
                     The rating range of potential opponents. Better left empty.
+                    It is adjusted to overlap your own rating ±400, like lobby seeks.
                     Example: 1500-1800
       responses:
         "200":

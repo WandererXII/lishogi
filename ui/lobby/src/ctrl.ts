@@ -101,7 +101,8 @@ export default class LobbyController {
         window.lishogi.xhr
           .json('POST', `/setup/hook/${window.lishogi.sri}/like/${opts.hookLike}`, {
             url: {
-              rr: this.setupCtrl.ratingRange() || '',
+              // the server centres the range on the rating in the game's perf
+              rd: `${this.setupCtrl.data.ratingMin}-${this.setupCtrl.data.ratingMax}`,
             },
           })
           .then(res => {
