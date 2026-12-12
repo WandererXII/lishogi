@@ -41,9 +41,11 @@ export default function ctrl(opts: NotifyOpts, redraw: Redraw): Ctrl {
     opts.pulse();
     if (!li.quietMode) li.sound.playOnce('new-pm');
     const text = asText(notif);
-    const pushSubscribed =
+    // only these also reach the user as a web push (gameEnd: correspondence games)
+    const pushed =
+      ['privateMessage', 'corresAlarm', 'gameEnd'].includes(notif.type) &&
       Number.parseInt(li.storage.get('push-subscribed2') || '0', 10) + 86400000 >= Date.now(); // 24h
-    if (!pushSubscribed && text) notify(text);
+    if (!pushed && text) notify(text);
   }
 
   function loadPage(page: number) {
