@@ -76,7 +76,7 @@ final class HttpFilter(env: Env)(implicit val mat: Materializer) extends Filter 
         .getQueryString("lang")
         .flatMap(lila.i18n.I18nLangPicker.byQuery)
         .fold(result) { lang =>
-          result.withCookies(env.lilaCookie.session("lang", lang.code)(req))
+          env.lilaCookie.addToResultSession(result, "lang" -> lang.code)(req)
         }
     else
       result

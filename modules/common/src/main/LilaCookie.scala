@@ -21,6 +21,18 @@ final class LilaCookie(domain: NetDomain, baker: SessionCookieBaker) {
       s ++ kvs
     }
 
+  // adds to the session the response will set (its withSession, or else its session cookie,
+  // e.g. the sid from `ensure`, or else the request session) instead of overwriting it
+  def addToResultSession(res: Result, kvs: (String, String)*)(implicit req: RequestHeader): Result =
+    res.newSession match {
+      case Some(s) => res.withSession(s ++ kvs)
+      case None =>
+        val current = res.newCookies
+          .findLast(_.name == baker.COOKIE_NAME)
+          .fold(req.session)(c => baker.decodeFromCookie(c.some))
+        res.withCookies(cookie(baker.COOKIE_NAME, baker.encode(baker.serialize(current ++ kvs))))
+    }
+
   def newSession(implicit req: RequestHeader): Cookie = withSession(_ => Session.emptyCookie)
 
   def withSession(op: Session => Session)(implicit req: RequestHeader): Cookie =
