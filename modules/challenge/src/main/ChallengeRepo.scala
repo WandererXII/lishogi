@@ -19,6 +19,15 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
   def activeByRematchId(gameId: lila.game.Game.ID) =
     coll.one[Challenge](selectCreatedOrOffline ++ $doc("rematchOf" -> gameId))
 
+  def declinedRematch(gameId: lila.game.Game.ID, challengerId: String): Fu[Boolean] =
+    coll.exists(
+      $doc(
+        "challenger.id" -> challengerId,
+        "rematchOf"     -> gameId,
+        "status"        -> Status.Declined.id,
+      ),
+    )
+
   def byIdFor(id: Challenge.ID, dest: lila.user.User) =
     coll.one[Challenge]($id(id) ++ $doc("destUser.id" -> dest.id))
 

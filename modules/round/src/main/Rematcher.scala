@@ -109,12 +109,11 @@ final private class Rematcher(
         _ = rematches.accept(pov.gameId, nextGame.id)
         _ <- gameRepo insertDenormalized nextGame
       } yield {
-        // To delete potential challenge rematch
-        if (pov.game.isCorrespondence)
-          Bus.publish(
-            lila.hub.actorApi.round.RematchChallengeDelete(pov.gameId),
-            "rematchChallengeDelete",
-          )
+        // the offer may come from a rematch challenge (API), it's now joined
+        Bus.publish(
+          lila.hub.actorApi.round.RematchChallengeDelete(pov.gameId),
+          "rematchChallengeDelete",
+        )
         messenger.systemTrans(pov.game, trans.rematchOfferAccepted)
         onStart(nextGame.id)
         redirectEvents(nextGame)

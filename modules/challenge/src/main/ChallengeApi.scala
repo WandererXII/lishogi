@@ -165,12 +165,31 @@ final class ChallengeApi(
     }
 
   def sendRematchOf(game: Game, user: User): Fu[Boolean] =
-    challengeMaker.makeRematchOf(game, user) flatMap {
-      _ ?? { c =>
-        repo.byId(c.id).flatMap { existing =>
-          existing.isEmpty ?? create(c)
+    Pov.ofUserId(game, user.id).filter(_.game.playerCouldRematch) match {
+      case None => fuFalse
+      // the opponent already offers a rematch, accept it instead of taking over their offer
+      case Some(pov) if rematches.isOffering((!pov).ref) =>
+        Bus.publish(
+          lila.hub.actorApi.map
+            .Tell(game.id, lila.hub.actorApi.round.RematchYes(pov.playerId)),
+          "roundSocket",
+        )
+        fuTrue
+      case Some(_) =>
+        // declined challenges are kept for a while, then the user can ask again
+        repo.declinedRematch(game.id, user.id) flatMap {
+          case true => fuFalse
+          case false =>
+            challengeMaker.makeRematchOf(game, user) flatMap {
+              _ ?? { c =>
+                repo.byId(c.id).flatMap { existing =>
+                  existing.isEmpty ?? create(c) addEffect { created =>
+                    if (!created && existing.isEmpty) dropRematchOffer(c)
+                  }
+                }
+              }
+            }
         }
-      }
     }
 
   def setDestUser(c: Challenge, u: User): Fu[Boolean] = {
