@@ -66,8 +66,9 @@ final class Env(
     "tourPlayerRemoved" -> { case lila.hub.actorApi.round.TourPlayerRemoved(tourId, userId) =>
       api.removeAllByUserInTour(tourId, userId).unit
     },
-    "rematchChallengeDelete" -> { case lila.hub.actorApi.round.RematchChallengeDelete(gameId) =>
-      api.removeByRematchId(gameId).unit
+    "rematchChallengeDelete" -> {
+      case lila.hub.actorApi.round.RematchChallengeDelete(gameId, declined) =>
+        (if (declined) api.declineByRematchId(gameId) else api.removeByRematchId(gameId)).unit
     },
   )
 

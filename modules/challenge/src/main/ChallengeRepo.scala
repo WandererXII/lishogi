@@ -16,8 +16,8 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
 
   def byId(id: Challenge.ID) = coll.one[Challenge]($id(id))
 
-  def byRematchId(gameId: lila.game.Game.ID) =
-    coll.one[Challenge]($doc("rematchOf" -> gameId))
+  def activeByRematchId(gameId: lila.game.Game.ID) =
+    coll.one[Challenge](selectCreatedOrOffline ++ $doc("rematchOf" -> gameId))
 
   def byIdFor(id: Challenge.ID, dest: lila.user.User) =
     coll.one[Challenge]($id(id) ++ $doc("destUser.id" -> dest.id))

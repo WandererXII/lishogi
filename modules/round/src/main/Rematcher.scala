@@ -59,18 +59,20 @@ final private class Rematcher(
   }
 
   def no(pov: Pov): Fu[Events] = {
+    val declines = isOfferingFromPov(!pov)
     if (isOfferingFromPov(pov)) {
-      pov.opponent.userId foreach { forId =>
-        Bus.publish(lila.hub.actorApi.round.RematchCancel(pov.gameId), s"rematchFor:$forId")
-      }
+      for {
+        forId <- pov.opponent.userId
+        offer <- rematches.getOffered(pov.gameId)
+      } Bus.publish(lila.hub.actorApi.round.RematchCancel(offer.nextId), s"rematchFor:$forId")
       messenger.systemTrans(pov.game, trans.rematchOfferCanceled)
-    } else if (isOfferingFromPov(!pov)) {
+    } else if (declines) {
       declined put pov.fullId
       messenger.systemTrans(pov.game, trans.rematchOfferDeclined)
     }
     rematches.drop(pov.gameId)
     Bus.publish(
-      lila.hub.actorApi.round.RematchChallengeDelete(pov.gameId),
+      lila.hub.actorApi.round.RematchChallengeDelete(pov.gameId, declined = declines),
       "rematchChallengeDelete",
     )
     fuccess(List(Event.RematchOffer(by = none)))

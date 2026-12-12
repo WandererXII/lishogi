@@ -189,7 +189,10 @@ final class ChallengeApi(
   }
 
   def removeByRematchId(id: Challenge.ID) =
-    repo.byRematchId(id).map2(c => remove(c).void)
+    repo.activeByRematchId(id).map2(c => remove(c).void)
+
+  def declineByRematchId(id: Challenge.ID) =
+    repo.activeByRematchId(id).map2(c => decline(c).void)
 
   def removeByUserId(userId: User.ID) =
     repo allWithUserId userId flatMap { cs =>
