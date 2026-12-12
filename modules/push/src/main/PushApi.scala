@@ -236,7 +236,10 @@ final private class PushApi(
     }
 
   def challengeAccept(c: Challenge, joinerId: Option[String]): Funit =
-    c.challengerUser.ifTrue(c.finalColor.sente && !c.hasClock) ?? { challenger =>
+    // notify the challenger only if they move first (gote in handicap or gote-to-move positions)
+    c.challengerUser.ifTrue(
+      !c.hasClock && c.finalColor == shogi.Position(c.initialSfen, c.variant).color,
+    ) ?? { challenger =>
       joinerId ?? lightUser flatMap { lightJoiner =>
         pushToAll(
           challenger.id,
