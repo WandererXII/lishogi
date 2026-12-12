@@ -145,9 +145,9 @@ final class Challenge(
     }
 
   def decline(id: String) =
-    Auth { implicit ctx => _ =>
+    Auth { implicit ctx => me =>
       OptionFuResult(api byId id) { c =>
-        if (isForMe(c)) api decline c
+        if (c.destUserId has me.id) api decline c
         else notFound
       }
     }
