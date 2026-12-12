@@ -82,10 +82,7 @@ object mine {
               c.initialSfen.map { sfen =>
                 frag(
                   br,
-                  div(
-                    cls := "board-preview",
-                    views.html.game.bits.miniBoard(sfen, color = c.finalColor, variant = c.variant),
-                  ),
+                  bits.boardPreview(c, sfen, mine = true),
                 )
               },
               !c.isOpen option cancelForm,

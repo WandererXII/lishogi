@@ -80,6 +80,20 @@ object bits {
       div(cls := "mode")(modeName(c.mode)),
     )
 
+  // doesn't reveal which color was drawn for a random color challenge
+  def boardPreview(c: Challenge, sfen: shogi.format.forsyth.Sfen, mine: Boolean) =
+    div(
+      cls := "board-preview",
+      views.html.game.bits.miniBoard(
+        sfen,
+        color =
+          if (c.colorChoice == Challenge.ColorChoice.Random) shogi.Sente
+          else if (mine) c.finalColor
+          else !c.finalColor,
+        variant = c.variant,
+      ),
+    )
+
   def failButton(c: Challenge)(implicit ctx: Context) =
     c.tourInfo.fold(
       a(cls := "button button-fat", href := routes.Lobby.home)(trans.newOpponent()),
