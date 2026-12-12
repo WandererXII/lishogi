@@ -106,8 +106,13 @@ final class Challenge(
               ) flatMap withChallengeAnonCookie(ctx.isAnon, c, owner = false)
             case None =>
               negotiate(
-                html = Redirect(routes.Round.gameOrChallengeDefault(c.id)).fuccess,
-                json = notFoundJson("Someone else accepted the challenge"),
+                html = Redirect(
+                  // the game of an open challenge may have just started,
+                  // the challenge page gives an anonymous first joiner their player cookie
+                  if (c.isOpen) routes.Challenge.show(c.id)
+                  else routes.Round.gameOrChallengeDefault(c.id),
+                ).fuccess,
+                json = notFoundJson("The challenge is no longer available"),
               )
           }
       }
