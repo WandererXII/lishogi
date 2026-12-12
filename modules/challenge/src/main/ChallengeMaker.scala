@@ -37,7 +37,7 @@ final class ChallengeMaker(
     Pov.ofUserId(game, challenger.id) ?? { pov =>
       pov.opponent.userId ?? userRepo.byId flatMap {
         _ ?? { dest =>
-          rematches.offer(pov.ref) map { nextId =>
+          rematches.offer(pov) map { nextId =>
             makeRematch(pov, challenger, dest, nextId).some
           }
         }

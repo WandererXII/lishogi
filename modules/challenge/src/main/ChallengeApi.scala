@@ -151,7 +151,7 @@ final class ChallengeApi(
                   uncacheAndNotify(c)
                   Bus.publish(Event.Accept(c, user.map(_.id)), "challenge")
                   c.rematchOf foreach { gameId =>
-                    rematches.accept(gameId, pov.game.id)
+                    rematches.accept(gameId, pov.game)
                     import lila.hub.actorApi.map.TellIfExists
                     import lila.game.actorApi.NotifyRematch
                     lila.common.Bus

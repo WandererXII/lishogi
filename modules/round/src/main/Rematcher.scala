@@ -106,7 +106,7 @@ final private class Rematcher(
     def createGame(withId: Option[Game.ID]) =
       for {
         nextGame <- returnGame(pov, withId) map (_.start)
-        _ = rematches.accept(pov.gameId, nextGame.id)
+        _ = rematches.accept(pov.gameId, nextGame)
         _ <- gameRepo insertDenormalized nextGame
       } yield {
         // the offer may come from a rematch challenge (API), it's now joined
@@ -127,7 +127,7 @@ final private class Rematcher(
   }
 
   private def rematchCreate(pov: Pov): Fu[Events] =
-    rematches.offer(pov.ref) map { _ =>
+    rematches.offer(pov) map { _ =>
       messenger.systemTrans(pov.game, trans.rematchOfferSent)
       pov.opponent.userId foreach { forId =>
         Bus.publish(lila.hub.actorApi.round.RematchOffer(pov.gameId), s"rematchFor:$forId")
