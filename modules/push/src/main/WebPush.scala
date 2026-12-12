@@ -24,7 +24,6 @@ final private class WebPush(
     if (config.url.isEmpty) funit
     else
       ws.url(config.url)
-        .withHttpHeaders("ContentType" -> "application/json")
         .post(
           Json.obj(
             "subs" -> JsArray(subscriptions.map { sub =>
