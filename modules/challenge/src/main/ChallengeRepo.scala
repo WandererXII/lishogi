@@ -127,7 +127,10 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
       selectCreated ++ $doc(
         "challenger.id" -> challengerId,
         "destUser.id"   -> destUserId,
-      ),
+      ) ++ c.tourInfo.fold($doc("tourInfo" $exists false)) { ti =>
+        // a tournament challenge only replaces one for the same arrangement
+        $doc("tourInfo.t" -> ti.tournamentId, "tourInfo.a" -> ti.arrangementId)
+      },
     ))
 
   private def countCreatedByChallengerId(userId: String): Fu[Int] =
