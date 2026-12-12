@@ -209,14 +209,17 @@ final class ChallengeApi(
     }
   }
 
+  // the rematch was joined in game, no pending rematch challenge of that game is still valid
   def removeByRematchId(id: Challenge.ID) =
-    repo.activeByRematchId(id).map2(c => remove(c).void)
+    repo.allActiveByRematchId(id) flatMap { cs =>
+      lila.common.Future.applySequentially(cs)(remove).void
+    }
 
   def declineByRematchId(id: Challenge.ID) =
     repo.activeByRematchId(id).map2(c => decline(c).void)
 
   def removeByUserId(userId: User.ID) =
-    repo allWithUserId userId flatMap { cs =>
+    repo allActiveWithUserId userId flatMap { cs =>
       lila.common.Future.applySequentially(cs)(remove).void
     }
 

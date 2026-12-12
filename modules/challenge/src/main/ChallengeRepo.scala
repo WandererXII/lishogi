@@ -19,6 +19,9 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
   def activeByRematchId(gameId: lila.game.Game.ID) =
     coll.one[Challenge](selectCreatedOrOffline ++ $doc("rematchOf" -> gameId))
 
+  def allActiveByRematchId(gameId: lila.game.Game.ID) =
+    coll.list[Challenge](selectCreatedOrOffline ++ $doc("rematchOf" -> gameId))
+
   def declinedRematch(gameId: lila.game.Game.ID, challengerId: String): Fu[Boolean] =
     coll.exists(
       $doc(
@@ -94,10 +97,14 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
       )
       .void
 
-  private[challenge] def allWithUserId(userId: String): Fu[List[Challenge]] =
-    createdByChallengerId(userId) zip createdByDestId(userId) dmap { case (x, y) =>
-      x ::: y
-    }
+  // Created and Offline: an Offline challenge can still be accepted on the web
+  private[challenge] def allActiveWithUserId(userId: String): Fu[List[Challenge]] =
+    coll.list[Challenge](
+      selectCreatedOrOffline ++ $or(
+        $doc("challenger.id" -> userId),
+        $doc("destUser.id"   -> userId),
+      ),
+    )
 
   private[challenge] def allOfTourId(tourId: lila.tournament.Tournament.ID): Fu[List[Challenge]] =
     coll
