@@ -83,11 +83,13 @@ final class ErrorHandler(
 
   override def onClientError(req: RequestHeader, statusCode: Int, msg: String): Fu[Result] =
     statusCode match {
+      case _ if HTTPRequest acceptsJson req =>
+        val error = if (msg.trim.nonEmpty) msg.trim else "Sorry, the request could not be processed"
+        fuccess(Status(statusCode)(Json.obj("error" -> error)))
       case 404 if canShowErrorPage(req) => mainC.handlerNotFound(req)
       case 404                          => fuccess(NotFound("404 - Resource not found"))
-      case 403                          => lobbyC.handleStatus(req, Results.Forbidden)
       case _ if req.attrs.contains(request.RequestAttrKey.Session) =>
-        lobbyC.handleStatus(req, Results.BadRequest)
+        lobbyC.handleStatus(req, Status(statusCode))
       case _ =>
         fuccess {
           Results.BadRequest("Sorry, the request could not be processed")
