@@ -24,25 +24,29 @@ final private class DeviceApi(coll: Coll)(implicit ec: scala.concurrent.Executio
       .cursor[Device]()
       .list(max)
 
-  def register(user: User, platform: String, deviceId: String) = {
-    lila.mon.push.register.in(platform).increment()
-    coll.update
-      .one(
-        $id(deviceId),
-        Device(
-          _id = deviceId,
-          platform = platform,
-          userId = user.id,
-          seenAt = DateTime.now,
-        ),
-        upsert = true,
-      )
-      .void
-  }
+  // only firebase devices are ever read (FirebasePush)
+  def register(user: User, platform: String, deviceId: String): Funit =
+    (platform == "firebase") ?? {
+      lila.mon.push.register.in(platform).increment()
+      coll.update
+        .one(
+          $id(deviceId),
+          Device(
+            _id = deviceId,
+            platform = platform,
+            userId = user.id,
+            seenAt = DateTime.now,
+          ),
+          upsert = true,
+        )
+        .void
+    }
 
-  def unregister(user: User) = {
+  def unregister(user: User): Funit = unregisterByUserId(user.id)
+
+  def unregisterByUserId(userId: User.ID): Funit = {
     lila.mon.push.register.out.increment()
-    coll.delete.one($doc("userId" -> user.id)).void
+    coll.delete.one($doc("userId" -> userId)).void
   }
 
   def delete(device: Device) =
