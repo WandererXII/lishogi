@@ -6,9 +6,19 @@ built to WebAssembly and shipped under `ui/@build/vendor/assets/`.
 ## Builds
 
 Both builds come from upstream `yaneurao/YaneuraOu` at commit
-`a76b9f2` ("Remove triple extensions (#365)", `ENGINE_VERSION 10.00beta`), built with
-`emscripten/emsdk:3.1.43` via `tools/build/wasm_docker_build.js`. The evaluation function is
-not embedded; it is loaded from `EvalDir` at runtime, so each architecture is a separate binary.
+`a76b9f2` ("Remove triple extensions (#365)", `ENGINE_VERSION 10.00beta`), with the changes in
+<https://github.com/NanasakiMikan/YaneuraOu/tree/e4932bf272025a8d2aa49857819255dba69a96bb>
+on top. Build with `emscripten/emsdk:3.1.43`:
+
+```sh
+# inside a clone of the branch above
+python3 tools/build/nnue_arch_gen.py SFNN_ka2_2048_8_64_progress8   # micro only; gitignored
+node tools/build/wasm_docker_build.js k-p
+node tools/build/wasm_docker_build.js k-p-micro
+```
+
+The evaluation function is not embedded; it is loaded from `EvalDir` at runtime, so each
+architecture is a separate binary.
 
 | Vendored directory    | YaneuraOu edition                               | Net                          |
 | --------------------- | ----------------------------------------------- | ---------------------------- |
@@ -18,10 +28,11 @@ not embedded; it is loaded from `EvalDir` at runtime, so each architecture is a 
 Both builds pass `ENGINE_OPTIONS="FV_SCALE=24"`, the scale recommended by the net author, so
 the scale is fixed per build rather than set by the client.
 
-One local patch on top of the upstream revision is required: `source/nnue/network.cpp` builds
-the `progress.bin` path with `CommandLine::get_binary_directory()`, which does not resolve on
-Emscripten's virtual filesystem, so the file cannot be found. Under `__EMSCRIPTEN__` the path is
-taken as a virtual-FS path, matching how the net file itself is already handled.
+The branch above contains two changes: `source/nnue/network.cpp` builds the `progress.bin` path
+with `CommandLine::get_binary_directory()`, which does not resolve on Emscripten's virtual
+filesystem, so the file could never be found; under `__EMSCRIPTEN__` the path is taken as a
+virtual-FS path, matching how the net file itself is already handled. `tools/build/wasm_build.js`
+adds the two packages and their `FV_SCALE` / external-eval settings.
 
 ## Evaluation files
 
