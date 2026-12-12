@@ -75,6 +75,7 @@ final class Env(
     "challenge",
     "corresAlarm",
     "offerEventCorres",
+    "disableUser",
   ) {
     case lila.game.actorApi.FinishGame(game, _, _) =>
       logUnit { pushApi finish game }
@@ -92,5 +93,9 @@ final class Env(
       logUnit { pushApi.challengeAccept(c, joinerId) }
     case lila.game.actorApi.CorresAlarmEvent(pov) =>
       logUnit { pushApi corresAlarm pov }
+    case lila.hub.actorApi.mod.DisableUser(userId) =>
+      logUnit {
+        webSubscriptionApi.unsubscribeByUserId(userId) >> deviceApi.unregisterByUserId(userId)
+      }
   }
 }

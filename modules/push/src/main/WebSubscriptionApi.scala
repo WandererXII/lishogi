@@ -48,9 +48,10 @@ final class WebSubscriptionApi(coll: Coll)(implicit ec: scala.concurrent.Executi
     coll.delete.one($id(sessionId)).void
   }
 
-  def unsubscribeByUser(user: User): Funit = {
-    coll.delete.one($doc("userId" -> user.id)).void
-  }
+  def unsubscribeByUser(user: User): Funit = unsubscribeByUserId(user.id)
+
+  def unsubscribeByUserId(userId: User.ID): Funit =
+    coll.delete.one($doc("userId" -> userId)).void
 
   def unsubscribeByUserExceptSession(user: User, sessionId: String): Funit = {
     coll.delete
