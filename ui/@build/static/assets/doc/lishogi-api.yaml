@@ -3319,7 +3319,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ChallengeJson'
         "400":
-          description: The creation of the challenge failed.
+          description: The creation of the challenge failed, e.g. the user doesn't exist or their account is closed.
           content:
             application/json:
               schema:

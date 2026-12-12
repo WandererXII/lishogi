@@ -89,8 +89,13 @@ final class Setup(
                 json = jsonFormError(err),
               ),
             config =>
-              userId ?? env.user.repo.enabledById flatMap { destUser =>
+              userId.filter(_.nonEmpty) ?? env.user.repo.enabledById flatMap { destUser =>
                 destUser ?? { env.challenge.granter(ctx.me, _, config.perfType) } flatMap {
+                  case _ if userId.exists(_.nonEmpty) && destUser.isEmpty =>
+                    negotiate(
+                      html = notFound,
+                      json = BadRequest(jsonError("No such user")).fuccess,
+                    )
                   case Some(denied) =>
                     val message = lila.challenge.ChallengeDenied.translated(denied)
                     negotiate(
