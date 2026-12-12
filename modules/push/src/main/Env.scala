@@ -35,7 +35,8 @@ final class Env(
 
   private val config = appConfig.get[PushConfig]("push")(AutoConfig.loader)
 
-  def vapidPublicKey = config.web.vapidPublicKey
+  def vapidPublicKey: Option[String] =
+    config.web.url.nonEmpty option config.web.vapidPublicKey
 
   private lazy val deviceApi  = new DeviceApi(db(CollName("push_device")))
   lazy val webSubscriptionApi = new WebSubscriptionApi(db(CollName("push_subscription")))

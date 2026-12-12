@@ -339,7 +339,8 @@ export function init(): void {
         const vapid = document.body.getAttribute('data-vapid');
         // The server keys subscriptions by session, so a page without a user means
         // the session is gone: forget the flag so the next login subscribes again.
-        if (!document.body.hasAttribute('data-user')) pushStorage.remove();
+        // Without a vapid key web push is off, so nothing will arrive either.
+        if (!document.body.hasAttribute('data-user') || !vapid) pushStorage.remove();
         else if (vapid && Notification.permission == 'granted') {
           reg.pushManager.getSubscription().then(sub => {
             const curKey = sub?.options.applicationServerKey;
