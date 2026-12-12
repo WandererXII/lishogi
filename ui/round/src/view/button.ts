@@ -186,7 +186,7 @@ function rematchButtons(ctrl: RoundController): MaybeVNodes {
             else if (d.player.offeringRematch) {
               d.player.offeringRematch = false;
               ctrl.socket.send('rematch-no');
-            } else if (d.opponent.onGame) {
+            } else if (d.opponent.onGame || (!d.clock && d.opponent.offeringRematch)) {
               d.player.offeringRematch = true;
               ctrl.socket.send('rematch-yes');
             } else if (!(e.target as HTMLElement).classList.contains('disabled'))
