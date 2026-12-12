@@ -758,7 +758,7 @@ paths:
       description: |
         Download one game in either KIF or JSON format.
 
-        Ongoing games have their last 3 moves omitted, after move 5.
+        Ongoing games have their last 6 moves omitted, but the first 10 moves are always included.
       tags:
         - Games
       security: []
@@ -802,7 +802,9 @@ paths:
         - in: query
           name: players
           description: |
-            URL of a text file containing real names and ratings, to replace Lishogi usernames and ratings in the KIF.
+            URL of a `text/plain` file containing real names, to replace Lishogi usernames in the KIF or CSA.
+            One player per line: `username;real name`. Usernames are matched in any letter case.
+            A third field (`username;real name;rating`) is accepted but not written: KIF and CSA have no rating header.
             Example: <https://gist.githubusercontent.com/ornicar/6bfa91eb61a2dcae7bcd14cce1b2a4eb/raw/768b9f6cc8a8471d2555e47ba40fb0095e5fba37/gistfile1.txt>
           schema:
             type: string
@@ -829,7 +831,7 @@ paths:
       description: |
         Download the ongoing game, or the last game played, of a user.
         Available in either KIF or JSON format.
-        If the game is ongoing, the 3 last moves are omitted.
+        If the game is ongoing, the last 6 moves are omitted, but the first 10 moves are always included.
       tags:
         - Games
       security: []
@@ -872,7 +874,9 @@ paths:
         - in: query
           name: players
           description: |
-            URL of a text file containing real names and ratings, to replace Lishogi usernames and ratings in the KIF.
+            URL of a `text/plain` file containing real names, to replace Lishogi usernames in the KIF or CSA.
+            One player per line: `username;real name`. Usernames are matched in any letter case.
+            A third field (`username;real name;rating`) is accepted but not written: KIF and CSA have no rating header.
             Example: <https://gist.githubusercontent.com/ornicar/6bfa91eb61a2dcae7bcd14cce1b2a4eb/raw/768b9f6cc8a8471d2555e47ba40fb0095e5fba37/gistfile1.txt>
           schema:
             type: string
@@ -974,8 +978,9 @@ paths:
           description: Include the KIF moves.
           schema:
             type: boolean
+            default: true
         - in: query
-          name: pgnInJson
+          name: notationInJson
           description:
             Include the full KIF within the JSON response, in a `notation` field.
 
@@ -1009,32 +1014,19 @@ paths:
             default: false
         - in: query
           name: ongoing
-          description: Include ongoing games. The last 3 moves will be omitted.
+          description: Include ongoing games. Their last 6 moves are omitted, but the first 10 moves are always included.
           schema:
             type: boolean
             default: false
         - in: query
-          name: finished
-          description: Include finished games. Set to `false` to only get ongoing games.
-          schema:
-            type: boolean
-            default: true
-        - in: query
           name: players
           description: |
-            URL of a text file containing real names and ratings, to replace Lishogi usernames and ratings in the KIF.
+            URL of a `text/plain` file containing real names, to replace Lishogi usernames in the KIF or CSA.
+            One player per line: `username;real name`. Usernames are matched in any letter case.
+            A third field (`username;real name;rating`) is accepted but not written: KIF and CSA have no rating header.
             Example: <https://gist.githubusercontent.com/ornicar/6bfa91eb61a2dcae7bcd14cce1b2a4eb/raw/768b9f6cc8a8471d2555e47ba40fb0095e5fba37/gistfile1.txt>
           schema:
             type: string
-        - in: query
-          name: sort
-          description: "Sort order of the games."
-          schema:
-            type: string
-            default: dateDesc
-            enum:
-              - dateAsc
-              - dateDesc
       responses:
         "200":
           description: The games of the user.
@@ -1591,13 +1583,11 @@ paths:
       operationId: gamesByTournament
       summary: Export games of a tournament
       description: |
-        Download games of a tournament in KIF or [ndjson](#section/Introduction/Streaming-with-ND-JSON) format.
+        Download games of a tournament (arena, robin or organized) in KIF or [ndjson](#section/Introduction/Streaming-with-ND-JSON) format.
 
         Games are sorted by reverse chronological order (most recent first).
 
-        The game stream is throttled, depending on who is making the request:
-          - Anonymous request: 20 games per second
-          - [OAuth2 authenticated](#section/Authentication) request: 30 games per second
+        The game stream is throttled to 20 games per second.
       tags:
         - "Arena tournaments"
       security: []
@@ -1609,18 +1599,13 @@ paths:
             type: string
           required: true
         - in: query
-          name: player
-          description: Only games of a particular player. Leave empty to fetch games of all players.
-          schema:
-            type: string
-        - in: query
           name: moves
           description: Include the KIF moves.
           schema:
             type: boolean
             default: true
         - in: query
-          name: pgnInJson
+          name: notationInJson
           description: Include the full KIF within the JSON response, in a `notation` field.
           schema:
             type: boolean
@@ -1651,7 +1636,7 @@ paths:
             default: false
       responses:
         "200":
-          description: The list of games of an Arena tournament.
+          description: The list of games of a tournament.
           headers:
             Access-Control-Allow-Origin:
               schema:
@@ -3714,6 +3699,7 @@ components:
         - annanshogi
         - kyotoshogi
         - checkshogi
+        - dobutsu
 
     Clock:
       type: object
@@ -4002,8 +3988,6 @@ components:
           type: boolean
         variant: 
           $ref: '#/components/schemas/VariantKey'
-        speed:
-          $ref: '#/components/schemas/Speed'
         perf:
           type: string
         createdAt:
@@ -4028,6 +4012,7 @@ components:
           enum: [sente, gote]
         moves:
           type: string
+          description: Moves in USI notation, separated by spaces
         notation:
           type: string
         daysPerTurn:
@@ -4039,10 +4024,13 @@ components:
             properties:
               eval:
                 type: number
-                description: Evaluation in centipawns
+                description: Evaluation in centipawns (absent when `mate` is set)
+              mate:
+                type: number
+                description: Number of moves to mate (absent when `eval` is set)
               best:
                 type: string
-                example: c2c3
+                example: 2g2f
                 description: Best move in USI notation (only if played move was inaccurate)
               variation:
                 type: string
@@ -4060,8 +4048,7 @@ components:
                       - Blunder
                   comment:
                     type: string
-                    example: Blunder. Nxg6 was best.
-            required: [eval]
+                    example: Blunder. P-2f was best.
         tournament:
           type: string
         clock:
@@ -4081,7 +4068,6 @@ components:
         - id
         - rated
         - variant
-        - speed
         - perf
         - createdAt
         - lastMoveAt
@@ -4091,7 +4077,6 @@ components:
         "id": "q7ZvsdUF",
         "rated": true,
         "variant": "standard",
-        "speed": "realTime",
         "perf": "realTime",
         "createdAt": 1514505150384,
         "lastMoveAt": 1514505592843,
@@ -4116,7 +4101,7 @@ components:
             "ratingDiff": -4,
           }
         },
-        "moves": "d4 d5 c4 c6 Nc3 e6 e4 Nd7 exd5 cxd5 cxd5 exd5 Nxd5 Nb6 Bb5+ Bd7 Qe2+ Ne7 Nxb6 Qxb6 Bxd7+ Kxd7 Nf3 Qa6 Ne5+ Ke8 Qf3 f6 Nd3 Qc6 Qe2 Kf7 O-O Kg8 Bd2 Re8 Rac1 Nf5 Be3 Qe6 Rfe1 g6 b3 Bd6 Qd2 Kf7 Bf4 Qd7 Bxd6 Nxd6 Nc5 Rxe1+ Rxe1 Qc6 f3 Re8 Rxe8 Nxe8 Kf2 Nc7 Qb4 b6 Qc4+ Nd5 Nd3 Qe6 Nb4 Ne7 Qxe6+ Kxe6 Ke3 Kd6 g3 h6 Kd3 h5 Nc2 Kd5 a3 Nc6 Ne3+ Kd6 h4 Nd8 g4 Ne6 Ke4 Ng7 Nc4+ Ke6 d5+ Kd7 a4 g5 gxh5 Nxh5 hxg5 fxg5 Kf5 Nf4 Ne3 Nh3 Kg4 Ng1 Nc4 Kc7 Nd2 Kd6 Kxg5 Kxd5 f4 Nh3+ Kg4 Nf2+ Kf3 Nd3 Ke3 Nc5 Kf3 Ke6 Ke3 Kf5 Kd4 Ne6+ Kc4",
+        "moves": "7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d P*2c 2d2f 7a7b 3i3h 3a4b",
         "clock": {
           "initial": 300,
           "increment": 3,
