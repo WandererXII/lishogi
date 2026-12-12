@@ -337,7 +337,10 @@ export function init(): void {
       navigator.serviceWorker.register(workerUrl.href, { scope: '/', updateViaCache }).then(reg => {
         const pushStorage = storage.make('push-subscribed2');
         const vapid = document.body.getAttribute('data-vapid');
-        if (vapid && Notification.permission == 'granted') {
+        // The server keys subscriptions by session, so a page without a user means
+        // the session is gone: forget the flag so the next login subscribes again.
+        if (!document.body.hasAttribute('data-user')) pushStorage.remove();
+        else if (vapid && Notification.permission == 'granted') {
           reg.pushManager.getSubscription().then(sub => {
             const curKey = sub?.options.applicationServerKey;
             const isNewKey =
