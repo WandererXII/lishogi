@@ -27,6 +27,8 @@ final private[report] class ReportForm(
         Invalid(Seq(ValidationError("error.provideOneCheatedGameLink")))
   }
 
+  private val commAliases = Set("insult", "troll")
+
   val create = Form(
     mapping(
       "username" -> lila.user.UserForm.usernameField.verifying(
@@ -34,7 +36,9 @@ final private[report] class ReportForm(
           blockingFetchUser(_).isDefined
         },
       ),
-      "reason" -> text.verifying("error.required", Reason.keys contains _),
+      "reason" -> text
+        .transform[String](r => if (commAliases(r)) Reason.Comm.key else r, identity)
+        .verifying("error.required", Reason.keys contains _),
       "text"   -> text(minLength = 5, maxLength = 2000),
       "gameId" -> text,
       "move"   -> text,

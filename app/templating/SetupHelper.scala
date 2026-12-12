@@ -22,8 +22,9 @@ trait SetupHelper { self: I18nHelper =>
   def translatedReasonChoices(implicit lang: Lang) =
     List(
       (Reason.Cheat.key, trans.cheat.txt()),
-      (Reason.Comm.key, trans.insult.txt()),
-      (Reason.Comm.key, trans.troll.txt()),
+      // both are stored as Comm, distinct values keep the picked label on re-render
+      ("insult", trans.insult.txt()),
+      ("troll", trans.troll.txt()),
       (Reason.Other.key, trans.other.txt()),
     )
 
