@@ -392,8 +392,7 @@ function configureSrc(url: string) {
     }
   }
 
-  const addPieceSet = (variant: string) => {
-    const defaultPieceSet = 'ryoko_1kanji';
+  const addPieceSet = (variant: string, defaultPieceSet = 'ryoko_1kanji') => {
     const pieceSet = document.body.dataset[variant];
     if (pieceSet && pieceSet !== defaultPieceSet) parsed.searchParams.append(variant, pieceSet);
   };
@@ -401,6 +400,7 @@ function configureSrc(url: string) {
   addPieceSet('pieceSet');
   addPieceSet('chuPieceSet');
   addPieceSet('kyoPieceSet');
+  addPieceSet('dobutsuPieceSet', 'dobutsu');
 
   const bg = document.body.getAttribute('data-theme');
   if (bg) {
