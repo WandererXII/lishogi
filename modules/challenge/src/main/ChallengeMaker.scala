@@ -21,7 +21,12 @@ final class ChallengeMaker(
         game.opponentByUserId(dest.id).flatMap(_.userId) ?? userRepo.byId flatMap {
           _ ?? { challenger =>
             Pov(game, challenger) ?? { pov =>
-              makeRematch(pov, challenger, dest) dmap some
+              // only describe the current offer: it may have been withdrawn or accepted meanwhile
+              fuccess {
+                rematches.getOffered(pov.gameId).filter(_.by == pov.color) map { offer =>
+                  makeRematch(pov, challenger, dest, offer.nextId)
+                }
+              }
             }
           }
         }
@@ -32,33 +37,33 @@ final class ChallengeMaker(
     Pov.ofUserId(game, challenger.id) ?? { pov =>
       pov.opponent.userId ?? userRepo.byId flatMap {
         _ ?? { dest =>
-          makeRematch(pov, challenger, dest) dmap some
+          rematches.offer(pov.ref) map { nextId =>
+            makeRematch(pov, challenger, dest, nextId).some
+          }
         }
       }
     }
 
   // pov of the challenger
-  private def makeRematch(pov: Pov, challenger: User, dest: User): Fu[Challenge] = {
-    rematches.offer(pov.ref) map { nextId =>
-      val timeControl = (pov.game.clock, pov.game.daysPerTurn) match {
-        case (Some(clock), _) => TimeControl.Clock(clock.config)
-        case (_, Some(days))  => TimeControl.Correspondence(days)
-        case _                => TimeControl.Unlimited
-      }
-      Challenge.make(
-        id = nextId,
-        variant = pov.game.variant,
-        initialSfen = pov.game.initialSfen,
-        timeControl = timeControl,
-        mode = pov.game.mode,
-        proMode = pov.game.isProMode,
-        // handicap games keep the sides, like in-game rematches
-        color = (if (pov.game.isHandicap) pov.color else !pov.color).name,
-        challenger = Challenge.toRegistered(pov.game.variant, timeControl)(challenger),
-        destUser = dest.some,
-        rematchOf = pov.gameId.some,
-      )
+  private def makeRematch(pov: Pov, challenger: User, dest: User, nextId: Game.ID): Challenge = {
+    val timeControl = (pov.game.clock, pov.game.daysPerTurn) match {
+      case (Some(clock), _) => TimeControl.Clock(clock.config)
+      case (_, Some(days))  => TimeControl.Correspondence(days)
+      case _                => TimeControl.Unlimited
     }
+    Challenge.make(
+      id = nextId,
+      variant = pov.game.variant,
+      initialSfen = pov.game.initialSfen,
+      timeControl = timeControl,
+      mode = pov.game.mode,
+      proMode = pov.game.isProMode,
+      // handicap games keep the sides, like in-game rematches
+      color = (if (pov.game.isHandicap) pov.color else !pov.color).name,
+      challenger = Challenge.toRegistered(pov.game.variant, timeControl)(challenger),
+      destUser = dest.some,
+      rematchOf = pov.gameId.some,
+    )
   }
 
   def makeTourChallenge(
