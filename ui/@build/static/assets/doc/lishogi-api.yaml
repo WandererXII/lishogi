@@ -2504,9 +2504,10 @@ paths:
       \ - `gameStart` Start of a game\n
       \ - `gameFinish` Completion of a game\n
       \ - `challenge` A player sends you a challenge or you challenge someone\n
-      \ - `challengeDeclined` The opponent declines your challenge\n
+      \ - `challengeDeclined` You or your opponent declined the challenge\n
+      \ - `challengeCanceled` You or your opponent canceled the challenge\n
       \n
-      \ When the stream opens, all current challenges and games are sent."
+      \ When the stream opens, all current incoming challenges and games are sent."
       tags:
         - Board
         - Bot
@@ -2528,6 +2529,7 @@ paths:
                   - $ref: '#/components/schemas/GameFinishEvent'
                   - $ref: '#/components/schemas/ChallengeEvent'
                   - $ref: '#/components/schemas/ChallengeDeclinedEvent'
+                  - $ref: '#/components/schemas/ChallengeCanceledEvent'
               examples:
                 challenge:
                   $ref: '#/components/examples/challenge'
@@ -3224,8 +3226,9 @@ paths:
         If you also have an OAuth token with `challenge:write` scope for the receiving user,
         you can make them accept the challenge immediately by setting the `acceptByToken` field.
 
-        Challenges for realtime games (not correspondence) expire after 20s if not accepted.
-        To prevent that, use the `keepAliveStream` flag described below.
+        Challenges for realtime games go offline after 20s if not accepted, unless you keep the challenge page open in a browser.
+        Offline challenges can no longer be accepted through the API, only on the website, and expire after 3h.
+        Other challenges expire after 2 weeks.
       tags:
         - Challenges
       security:
@@ -3247,42 +3250,37 @@ paths:
               properties:
                 rated:
                   type: boolean
-                  description: Game is rated and impacts players ratings
+                  description: Game is rated and impacts players ratings. Games from a custom position and some time controls are always casual.
+                  default: false
                 'clock.limit':
                   type: number
-                  description: Clock initial time in seconds. If empty, a correspondence game is created.
+                  description: Clock initial time in seconds. Must be 0, 15, 30, 45, 60, 90, or a multiple of 60. The four clock settings must be sent together. Without a clock and without `days`, the game is unlimited.
                   example: 300
                   minimum: 0
                   maximum: 10800
                 'clock.increment':
                   type: integer
-                  description: Clock increment in seconds. If empty, a correspondence game is created.
+                  description: Clock increment in seconds.
                   example: 1
                   minimum: 0
-                  maximum: 60
+                  maximum: 180
                 'clock.byoyomi':
                   type: integer
-                  description: Clock byoyomi in seconds. If empty, a correspondence game is created.
+                  description: Clock byoyomi in seconds.
                   example: 1
                   minimum: 0
-                  maximum: 60
+                  maximum: 180
                 'clock.periods':
                   type: integer
-                  description: Clock periods for byoyomi in seconds. If empty, a correspondence game is created.
+                  description: Number of byoyomi periods.
                   example: 1
-                  minimum: 1
+                  minimum: 0
                   maximum: 5
                 days:
                   type: integer
-                  description: Days per move, for correspondence games. Clock settings must be omitted.
-                  enum:
-                    - 1
-                    - 2
-                    - 3
-                    - 5
-                    - 7
-                    - 10
-                    - 14
+                  description: Days per move, for correspondence games. Ignored if a clock is set.
+                  minimum: 1
+                  maximum: 14
                 color:
                   type: string
                   description: Which color you get to play
@@ -3295,34 +3293,18 @@ paths:
                   $ref: '#/components/schemas/VariantKey'
                 sfen:
                   type: string
-                  description: Custom initial position (in SFEN). Variant must be standard, and the game cannot be rated.
-                  default: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
-                keepAliveStream:
+                  description: Custom initial position (in SFEN), for the selected variant. Defaults to the initial position of the variant. Games from a custom position are always casual.
+                  example: "lnsgkgsnl/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1"
+                proMode:
                   type: boolean
-                  description: |
-                    If set, the response is streamed as [ndjson](#section/Introduction/Streaming-with-ND-JSON).
-                    The challenge is kept alive until the connection is closed by the client.
-                    When the challenge is accepted or declined, a message of the form `{"done":"accepted"}` is sent,
-                    then the connection is closed by the server.
-                    If not set, the response is not streamed, and the challenge expires after 20s if not accepted.
+                  description: Professional mode. Illegal moves lose the game.
+                  default: false
                 acceptByToken:
                   type: string
                   description: |
                     Immediately accept the challenge and create the game.
                     Pass in an OAuth token (with the `challenge:write` scope) for the receiving user.
-                    On success, the response will contain a `game` field instead of a `challenge` field.
-                message:
-                  type: string
-                  description: |
-                    **Only if `acceptByToken` is set.**
-
-                    Message that is sent to each player, when the game is created. It is sent from your user account.
-
-                    `{opponent}`, `{player}` and `{game}` are placeholders that will be replaced with the opponent name, player name, and the game URLs.
-
-                    You can omit this field to send the default message,
-                    but if you set your own message, it must at least contain the `{game}` placeholder.
-                  default: "Your game with {opponent} is ready: {game}."
+                    On success, the response is an object with a `game` field, instead of the challenge.
       responses:
         "200":
           description: The challenge was successfully created.
@@ -3440,42 +3422,36 @@ paths:
                   type: number
                   description: AI strength
                   minimum: 1
-                  maximum: 8
+                  maximum: 10
                 'clock.limit':
                   type: number
-                  description: Clock initial time in seconds. If empty, a correspondence game is created.
+                  description: Clock initial time in seconds. Must be 0, 15, 30, 45, 60, 90, or a multiple of 60. The four clock settings must be sent together. Without a clock and without `days`, the game is unlimited.
                   example: 300
                   minimum: 0
                   maximum: 10800
                 'clock.increment':
                   type: integer
-                  description: Clock increment in seconds. If empty, a correspondence game is created.
+                  description: Clock increment in seconds.
                   example: 1
                   minimum: 0
-                  maximum: 60
+                  maximum: 180
                 'clock.byoyomi':
                   type: integer
-                  description: Clock byoyomi in seconds. If empty, a correspondence game is created.
+                  description: Clock byoyomi in seconds.
                   example: 1
                   minimum: 0
-                  maximum: 60
+                  maximum: 180
                 'clock.periods':
                   type: integer
-                  description: Clock periods for byoyomi in seconds. If empty, a correspondence game is created.
+                  description: Number of byoyomi periods.
                   example: 1
-                  minimum: 1
+                  minimum: 0
                   maximum: 5
                 days:
                   type: integer
-                  description: Days per move, for correspondence games. Clock settings must be omitted.
-                  enum:
-                    - 1
-                    - 2
-                    - 3
-                    - 5
-                    - 7
-                    - 10
-                    - 14
+                  description: Days per move, for correspondence games. Ignored if a clock is set.
+                  minimum: 1
+                  maximum: 14
                 color:
                   type: string
                   description: Which color you get to play
@@ -3488,8 +3464,8 @@ paths:
                   $ref: '#/components/schemas/VariantKey'
                 sfen:
                   type: string
-                  description: Custom initial position (in SFEN). Variant must be standard, and the game cannot be rated.
-                  default: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+                  description: Custom initial position (in SFEN), for the selected variant. Defaults to the initial position of the variant.
+                  example: "lnsgkgsnl/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1"
       responses:
         "200":
           description: The game with Lishogi AI was successfully started.
@@ -3539,51 +3515,47 @@ paths:
               properties:
                 rated:
                   type: boolean
-                  description: Game is rated and impacts players ratings
+                  description: Game is rated and impacts players ratings. Games from a custom position and some time controls are always casual. Rated games need a clock or `days`.
+                  default: false
                 'clock.limit':
                   type: number
-                  description: Clock initial time in seconds. If empty, a correspondence game is created.
+                  description: Clock initial time in seconds. Must be 0, 15, 30, 45, 60, 90, or a multiple of 60. The four clock settings must be sent together. Without a clock and without `days`, the game is unlimited.
                   example: 300
                   minimum: 0
                   maximum: 10800
                 'clock.increment':
                   type: integer
-                  description: Clock increment in seconds. If empty, a correspondence game is created.
+                  description: Clock increment in seconds.
                   example: 1
                   minimum: 0
-                  maximum: 60
+                  maximum: 180
                 'clock.byoyomi':
                   type: integer
-                  description: Clock byoyomi in seconds. If empty, a correspondence game is created.
+                  description: Clock byoyomi in seconds.
                   example: 1
                   minimum: 0
-                  maximum: 60
+                  maximum: 180
                 'clock.periods':
                   type: integer
-                  description: Clock periods for byoyomi in seconds. If empty, a correspondence game is created.
+                  description: Number of byoyomi periods.
                   example: 1
-                  minimum: 1
+                  minimum: 0
                   maximum: 5
                 days:
                   type: integer
-                  description: Days per turn. For correspondence challenges.
-                  enum:
-                    - 1
-                    - 2
-                    - 3
-                    - 5
-                    - 7
-                    - 10
-                    - 14
+                  description: Days per turn. For correspondence challenges. Ignored if a clock is set.
+                  minimum: 1
+                  maximum: 14
                 variant:
                   $ref: '#/components/schemas/VariantKey'
                 sfen:
                   type: string
-                  description: Custom initial position (in SFEN). Variant must be standard, and the game cannot be rated.
-                  default: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
-                name:
-                  type: string
-                  description: Optional name for the challenge, that players will see on the challenge page.
+                  description: Custom initial position (in SFEN), for the selected variant. Defaults to the initial position of the variant. Games from a custom position are always casual.
+                  example: "lnsgkgsnl/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1"
+                proMode:
+                  type: boolean
+                  description: Professional mode. Illegal moves lose the game.
+                  default: false
       responses:
         "200":
           description: The challenge was successfully created.
@@ -3710,6 +3682,7 @@ components:
         - annanshogi
         - kyotoshogi
         - checkshogi
+        - dobutsu
       example: standard
       default: standard
 
@@ -3788,6 +3761,11 @@ components:
           type: boolean
         online:
           type: boolean
+        countryCode:
+          type: [string, 'null']
+        lag:
+          type: integer
+          description: Connection quality, from 1 (slow) to 4 (fast). Omitted if unknown.
 
     ChallengeJson:
       type: object
@@ -3801,20 +3779,27 @@ components:
           enum:
             - created
             - offline
+            - canceled
             - declined
             - accepted
         challenger:
-          $ref: '#/components/schemas/ChallengeUser'
+          description: Null if anonymous, or if nobody has joined an open challenge yet.
+          oneOf:
+            - $ref: '#/components/schemas/ChallengeUser'
+            - type: 'null'
         destUser:
           oneOf:
             - $ref: '#/components/schemas/ChallengeUser'
             - type: 'null'
         variant:
-          $ref: '#/components/schemas/Variant'
+          type: object
+          properties:
+            key:
+              $ref: '#/components/schemas/VariantKey'
+            name:
+              type: string
         rated:
           type: boolean
-        speed:
-          $ref: '#/components/schemas/Speed'
         timeControl:
           oneOf:
             - type: object
@@ -3858,6 +3843,8 @@ components:
               type: string
             name:
               type: string
+              description: Key of the perf
+              example: realTime
         direction:
           type: string
           enum:
@@ -3865,6 +3852,25 @@ components:
             - out
         initialSfen:
           type: string
+          description: Only for custom initial positions
+        rematchOf:
+          type: string
+          description: ID of the game this challenge is a rematch of
+        tourInfo:
+          type: object
+          description: Only for tournament challenges
+          properties:
+            tourId:
+              type: string
+            arrId:
+              type: string
+            tourName:
+              type: string
+            arrName:
+              type: string
+        socketVersion:
+          type: integer
+          description: Only in the response to the creation of the challenge
       required:
         - id
         - url
@@ -3873,7 +3879,6 @@ components:
         - destUser
         - variant
         - rated
-        - speed
         - timeControl
         - color
         - perf
@@ -3885,15 +3890,14 @@ components:
         "timeControl": {
           "increment": 2,
           "byoyomi": 0,
-          "periods": 1,
+          "periods": 0,
           "limit": 300,
           "show": "5+2",
           "type": "clock"
         },
         "variant": {
           "key": "standard",
-          "name": "Standard",
-          "short": "Std"
+          "name": "Standard"
         },
         "challenger": {
           "id": "random",
@@ -3913,57 +3917,48 @@ components:
         },
         "perf": {
           "icon": ";",
-          "name": "Correspondence"
+          "name": "realTime"
         },
         "rated": true,
-        "speed": "realTime",
-        "status": "created"
+        "status": "created",
+        "socketVersion": 0
       }
 
     ChallengeOpenJson:
+      allOf:
+        - $ref: '#/components/schemas/ChallengeJson'
+      properties:
+        urlSente:
+          type: string
+        urlGote:
+          type: string
       example: {
         "id": "VU0nyvsW",
         "url": "https://lishogi.org/VU0nyvsW",
         "urlSente": "https://lishogi.org/VU0nyvsW?color=sente",
         "urlGote": "https://lishogi.org/VU0nyvsW?color=gote",
         "color": "random",
-        "direction": "out",
         "timeControl": {
           "increment": 2,
           "byoyomi": 0,
-          "periods": 1,
+          "periods": 0,
           "limit": 300,
           "show": "5+2",
           "type": "clock"
         },
         "variant": {
           "key": "standard",
-          "name": "Standard",
-          "short": "Std"
+          "name": "Standard"
         },
-        "challenger": {
-          "id": "random",
-          "name": "Random",
-          "online": true,
-          "provisional": false,
-          "rating": 1940,
-          "title": "BOT"
-        },
-        "destUser": {
-          "id": "yobot_v2",
-          "name": "YoBot_v2",
-          "online": true,
-          "provisional": true,
-          "rating": 2670,
-          "title": "BOT"
-        },
+        "challenger": null,
+        "destUser": null,
         "perf": {
           "icon": ";",
-          "name": "Correspondence"
+          "name": "realTime"
         },
         "rated": true,
-        "speed": "realTime",
-        "status": "created"
+        "status": "created",
+        "socketVersion": 0
       }
 
     GameUser:
@@ -5494,6 +5489,23 @@ components:
         challenge:
           $ref: '#/components/schemas/ChallengeJson'
 
+    ChallengeCanceledEvent:
+      type: object
+      properties:
+        type:
+          type: string
+          const: challengeCanceled
+        challenge:
+          description: Only contains the `id` when an in-game rematch offer is canceled.
+          anyOf:
+            - $ref: '#/components/schemas/ChallengeJson'
+            - type: object
+              properties:
+                id:
+                  type: string
+              required:
+                - id
+
     Ok:
       properties:
         ok:
@@ -5611,10 +5623,6 @@ components:
           "id":"7pGLxJ4F",
           "url": "https://lishogi.org/VU0nyvsW",
           "status":"created",
-          "compat": {
-            "bot": false,
-            "board": true
-          },
           "challenger": {
             "id":"lovlas",
             "name":"Lovlas",
@@ -5622,7 +5630,7 @@ components:
             "rating": 2506,
             "patron": true,
             "online": true,
-            "lag": 24
+            "lag": 4
           },
           "destUser": {
             "id":"thibot",
@@ -5631,12 +5639,11 @@ components:
             "rating": 1500,
             "provisional": true,
             "online": true,
-            "lag": 45
+            "lag": 3
           },
           "variant": {
             "key":"standard",
-            "name":"Standard",
-            "short":"Std"
+            "name":"Standard"
           },
           "rated": true,
           "timeControl": {
@@ -5644,14 +5651,13 @@ components:
             "limit": 300,
             "increment": 25,
             "byoyomi": 0,
-            "periods": 1,
+            "periods": 0,
             "show":"5+25"
           },
           "color":"random",
-          "speed":"realTime",
           "perf": {
             "icon":"#",
-            "name":"Shogi"
+            "name":"realTime"
           }
         }
       }
@@ -5663,10 +5669,6 @@ components:
           "id":"7pGLxJ4F",
           "url": "https://lishogi.org/VU0nyvsW",
           "status":"created",
-          "compat": {
-            "bot": false,
-            "board": true
-          },
           "challenger": {
             "id":"lovlas",
             "name":"Lovlas",
@@ -5674,7 +5676,7 @@ components:
             "rating": 2506,
             "patron": true,
             "online": true,
-            "lag": 24
+            "lag": 4
           },
           "destUser": {
             "id":"thibot",
@@ -5683,12 +5685,11 @@ components:
             "rating": 1500,
             "provisional": true,
             "online": true,
-            "lag": 45
+            "lag": 3
           },
           "variant": {
             "key":"standard",
-            "name":"Standard",
-            "short":"Std"
+            "name":"Standard"
           },
           "rated": true,
           "timeControl": {
@@ -5696,14 +5697,13 @@ components:
             "limit": 300,
             "increment": 25,
             "byoyomi": 0,
-            "periods": 1,
+            "periods": 0,
             "show":"5+25"
           },
           "color":"random",
-          "speed":"realTime",
           "perf": {
             "icon":"#",
-            "name":"Shogi"
+            "name":"realTime"
           }
         }
       }
