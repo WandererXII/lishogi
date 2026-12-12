@@ -106,9 +106,9 @@ trait DateHelper { self: I18nHelper with StringHelper =>
     val years             = days / 365
     val text =
       if (minutes == 0) "Right now"
-      else if (hours == 0) s"$minutes minutes ago"
-      else if (days == 0) s"$hours hours ago"
-      else if (years == 0) s"$days days ago"
+      else if (hours == 0) s"${pluralize("minute", minutes.toInt)} ago"
+      else if (days == 0) s"${pluralize("hour", hours.toInt)} ago"
+      else if (years == 0) s"${pluralize("day", days.toInt)} ago"
       else s"${pluralize("year", years.toInt)} ago"
     timeTag(title := showEnglishDateTime(date))(text)
   }
