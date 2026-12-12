@@ -1,4 +1,4 @@
-import { defined, notNull, requestIdleCallbackWithFallback } from 'common/common';
+import { defined, notNull, requestIdleCallbackWithFallback, useJapanese } from 'common/common';
 import { icons } from 'common/icons';
 import { roleToForsyth } from 'common/shogiops';
 import type { MaybeVNodes } from 'common/snabbdom';
@@ -13,7 +13,8 @@ import { forsythToRole, makeSfen, parseSfen } from 'shogiops/sfen';
 import type { MoveOrDrop } from 'shogiops/types';
 import { makeUsi, opposite, parseUsi } from 'shogiops/util';
 import { h, type VNode } from 'snabbdom';
-import type { CevalCtrl, Eval, NodeEvals, ParentCtrl } from './types';
+import { getNnueNet, nnueNetLabel, nnueNets } from './nets';
+import type { CevalCtrl, Eval, NnueEngine, NodeEvals, ParentCtrl } from './types';
 import { renderEval, unsupportedVariants } from './util';
 import * as winningChances from './winning-chances';
 
@@ -88,16 +89,123 @@ function threatButton(ctrl: ParentCtrl): VNode | null {
   });
 }
 
-function engineName(ctrl: CevalCtrl): VNode[] {
+function nnueNetSelector(ctrl: CevalCtrl): VNode {
+  const label = () => nnueNetLabel(getNnueNet(ctrl.nnueEngine()), useJapanese());
+
+  return h(
+    'span.engine-picker',
+    {
+      hook: {
+        insert: vnode => {
+          const root = vnode.elm as HTMLElement;
+          const toggle = root.querySelector('button') as HTMLButtonElement;
+          let list: HTMLElement | undefined;
+          let scrollTimer: number | undefined;
+
+          const close = () => {
+            if (scrollTimer !== undefined) window.clearTimeout(scrollTimer);
+            scrollTimer = undefined;
+            document.removeEventListener('click', onOutsideClick, true);
+            document.removeEventListener('keydown', onKeyDown, true);
+            window.removeEventListener('scroll', onScroll, true);
+            if (!list) return;
+            list.remove();
+            list = undefined;
+            toggle.setAttribute('aria-expanded', 'false');
+          };
+
+          const onOutsideClick = (e: MouseEvent) => {
+            const target = e.target as Node;
+            if (list && !list.contains(target) && !root.contains(target)) close();
+          };
+          const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') close();
+          };
+          const onScroll = () => close();
+
+          const pick = (value: NnueEngine) => {
+            if (value === ctrl.nnueEngine()) return close();
+            ctrl.nnueEngine(value);
+            location.reload();
+          };
+
+          const open = () => {
+            const current = ctrl.nnueEngine();
+            list = document.createElement('div');
+            list.className = 'engine-picker__list';
+            list.setAttribute('role', 'listbox');
+            const rect = toggle.getBoundingClientRect();
+            list.style.top = `${Math.round(rect.bottom + 3)}px`;
+            list.style.left = `${Math.round(rect.left)}px`;
+
+            for (const net of nnueNets) {
+              const item = document.createElement('button');
+              item.type = 'button';
+              item.setAttribute('role', 'option');
+              item.setAttribute('aria-selected', String(net.value === current));
+              item.className = net.value === current ? 'current' : '';
+              item.textContent = nnueNetLabel(net, useJapanese());
+              item.addEventListener('click', () => pick(net.value));
+              list.appendChild(item);
+            }
+
+            document.body.appendChild(list);
+            toggle.setAttribute('aria-expanded', 'true');
+            document.addEventListener('click', onOutsideClick, true);
+            document.addEventListener('keydown', onKeyDown, true);
+            // Delay this so the focus-induced scroll on open cannot close the list.
+            scrollTimer = window.setTimeout(
+              () => window.addEventListener('scroll', onScroll, true),
+              120,
+            );
+            list.querySelector<HTMLElement>('.current')?.focus({ preventScroll: true });
+          };
+
+          toggle.addEventListener('click', () => (list ? close() : open()));
+          vnode.data!.closePicker = close;
+        },
+        destroy: vnode => {
+          (vnode.data as { closePicker?: () => void }).closePicker?.();
+        },
+        update: vnode => {
+          const toggle = (vnode.elm as HTMLElement).querySelector('button');
+          if (toggle) toggle.textContent = label();
+        },
+      },
+    },
+    h(
+      'button.engine-picker__toggle',
+      {
+        attrs: {
+          type: 'button',
+          'aria-haspopup': 'listbox',
+          'aria-expanded': 'false',
+          'aria-label': 'NNUE net',
+          title: 'NNUE net (page reload required after change)',
+        },
+      },
+      label(),
+    ),
+  );
+}
+
+function engineName(ctrl: CevalCtrl, selectable = false): VNode[] {
+  // Switching is only offered before analysis starts (engine off); while analysing
+  // we just show which net is in use.
+  const canPick = ctrl.technology == 'nnue' && ctrl.supportsNnue;
+  const current = ctrl.nnueEngine();
   return [
-    h('span', ctrl.engineName),
+    canPick
+      ? selectable
+        ? nnueNetSelector(ctrl)
+        : h('span', nnueNetLabel(getNnueNet(current), useJapanese()))
+      : h('span', ctrl.engineName),
     ctrl.technology == 'nnue'
       ? h(
           'span.technology.good',
           {
             attrs: {
-              title:
-                'Multi-threaded WebAssembly with SIMD (efficiently updatable neural network, using 4x smaller net by Sopel97)',
+              title: 'Multi-threaded WebAssembly with SIMD (efficiently updatable neural network)',
             },
           },
           'NNUE',
@@ -236,7 +344,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
       ]
     : [
         h('help', [
-          ...engineName(instance),
+          ...engineName(instance, true),
           h('span', [
             h('br'),
             analysable
