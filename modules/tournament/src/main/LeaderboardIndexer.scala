@@ -39,9 +39,14 @@ final private class LeaderboardIndexer(
         .run()
         .void
 
+  // re-indexing (e.g. after a cheater is removed) keeps the date of the first indexing
   def indexOne(tour: Tournament): Funit =
-    leaderboardRepo.coll.delete.one($doc("t" -> tour.id)) >>
-      generateTourEntries(tour, DateTime.now) flatMap saveEntries
+    leaderboardRepo.coll
+      .primitiveOne[DateTime]($doc("t" -> tour.id), "d")
+      .flatMap { prevDate =>
+        leaderboardRepo.coll.delete.one($doc("t" -> tour.id)) >>
+          generateTourEntries(tour, prevDate | DateTime.now) flatMap saveEntries
+      }
 
   private def saveEntries(entries: Seq[Entry]): Funit =
     entries.nonEmpty ?? leaderboardRepo.coll.insert
