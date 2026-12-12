@@ -29,13 +29,11 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
 
   def exists(id: Challenge.ID) = coll.countSel($id(id)).dmap(0 <)
 
-  def insert(c: Challenge): Funit =
-    coll.insert.one(c).void.recover(lila.db.ignoreDuplicateKey) >> c.challengerUser.?? {
-      challenger =>
-        createdByChallengerId(challenger.id).flatMap {
-          case challenges if challenges.sizeIs <= maxPerUser.value => funit
-          case challenges => challenges.drop(maxPerUser.value).map(_.id).map(remove).sequenceFu.void
-        }
+  // returns false if the challenger has too many pending challenges
+  def insert(c: Challenge): Fu[Boolean] =
+    c.challengerUserId.??(countCreatedByChallengerId).flatMap { nb =>
+      (nb < maxPerUser.value) ??
+        coll.insert.one(c).void.recover(lila.db.ignoreDuplicateKey).inject(true)
     }
 
   // returns whether the challenge was still active and without a destination
@@ -112,7 +110,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
       .cursor[Challenge]()
       .list()
 
-  private def sameOrigAndDest(c: Challenge) =
+  def sameOrigAndDest(c: Challenge): Fu[Option[Challenge]] =
     ~(for {
       challengerId <- c.challengerUserId
       destUserId   <- c.destUserId.ifTrue(c.active)
@@ -123,12 +121,8 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
       ),
     ))
 
-  def insertIfMissing(c: Challenge) = sameOrigAndDest(c) flatMap {
-    case Some(prev) if prev.rematchOf.exists(c.rematchOf.has) => funit
-    case Some(prev) if prev.id == c.id                        => funit
-    case Some(prev)                                           => cancel(prev) >> insert(c)
-    case None                                                 => insert(c)
-  }
+  private def countCreatedByChallengerId(userId: String): Fu[Int] =
+    coll.countSel(selectCreated ++ $doc("challenger.id" -> userId))
 
   private[challenge] def countCreatedByDestId(userId: String): Fu[Int] =
     coll.countSel(selectCreated ++ $doc("destUser.id" -> userId))

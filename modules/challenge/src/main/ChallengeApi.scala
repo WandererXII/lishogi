@@ -39,10 +39,19 @@ final class ChallengeApi(
     isLimitedByMaxPlaying(c) flatMap {
       case true => fuFalse
       case false =>
-        repo.insertIfMissing(c) >>- {
-          uncacheAndNotify(c)
-          Bus.publish(Event.Create(c), "challenge")
-        } inject true
+        repo.sameOrigAndDest(c) flatMap {
+          case Some(prev) if prev.id == c.id || prev.rematchOf.exists(c.rematchOf.has) => fuTrue
+          case Some(prev) => cancel(prev) >> insert(c)
+          case None       => insert(c)
+        }
+    }
+
+  private def insert(c: Challenge): Fu[Boolean] =
+    repo.insert(c) addEffect {
+      _ ?? {
+        uncacheAndNotify(c)
+        Bus.publish(Event.Create(c), "challenge")
+      }
     }
 
   def makeTourChallenge(
