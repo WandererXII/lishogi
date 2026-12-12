@@ -72,9 +72,15 @@ final class GameApiV2(
     }
   }
 
-  private def fileType(configInput: Config) = configInput.format match {
-    case Format.NOTATION => if (configInput.flags.csa) "csa" else "kif"
-    case Format.JSON     => Format.toString.toLowerCase
+  // file extension matching the content type set by the controllers
+  // csa is only produced for standard games (lila.game.NotationDump)
+  def fileType(configInput: Config, csaPossible: Boolean = true) = configInput.format match {
+    case Format.NOTATION => if (configInput.flags.csa && csaPossible) "csa" else "kif"
+    case Format.JSON =>
+      configInput match {
+        case _: OneConfig => "json"
+        case _            => "ndjson"
+      }
   }
 
   private val fileR = """[\s,]""".r
@@ -87,7 +93,7 @@ final class GameApiV2(
             notationDump.dumper.player(game.sentePlayer, su, lila.i18n.defaultLang),
             notationDump.dumper.player(game.gotePlayer, gu, lila.i18n.defaultLang),
             game.id,
-            fileType(configInput),
+            fileType(configInput, game.variant.standard),
           ),
           "_",
         ),
