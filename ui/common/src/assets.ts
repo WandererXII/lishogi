@@ -81,18 +81,28 @@ export const loadPieceSpriteByVariants: (variants: VariantKey[]) => void = (
   if (variants.includes('dobutsu')) loadDobutsuPieceSprite();
 };
 
-export const loadScript = (src: string): Promise<void> =>
-  new Promise((resolve, reject) => {
-    if (document.head.querySelector(`script[scr="${src}"]`)) return resolve();
+type LoadedScript = HTMLScriptElement & { lishogiLoad?: Promise<void> };
 
-    const nonce = document.body.getAttribute('data-nonce');
-    const el = document.createElement('script');
-    if (nonce) el.setAttribute('nonce', nonce);
-    el.onload = resolve as () => void;
-    el.onerror = reject;
-    el.src = src;
-    document.head.append(el);
+// `common` is bundled into each consumer, so the pending promise is kept on the
+// script element itself to be shared by all bundles
+export const loadScript = (src: string): Promise<void> => {
+  const existing = document.head.querySelector<LoadedScript>(`script[src="${src}"]`);
+  if (existing?.lishogiLoad) return existing.lishogiLoad;
+
+  const nonce = document.body.getAttribute('data-nonce');
+  const el: LoadedScript = document.createElement('script');
+  if (nonce) el.setAttribute('nonce', nonce);
+  el.lishogiLoad = new Promise((resolve, reject) => {
+    el.onload = () => resolve();
+    el.onerror = e => {
+      el.remove(); // allow a retry
+      reject(e);
+    };
   });
+  el.src = src;
+  document.head.append(el);
+  return el.lishogiLoad;
+};
 
 export const lishogiScriptPath = (name: string): string => {
   const isDev = !!document.body.dataset.dev;
