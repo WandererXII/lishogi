@@ -10,11 +10,13 @@ export function premove(variant: VariantKey): (key: Key, pieces: Pieces) => Key[
   return (key, pieces) => {
     const piece = pieces.get(key) as Piece | undefined;
     if (piece) {
-      const attackingPiece: Piece =
+      const pieceBehind =
         variant === 'annanshogi'
-          ? ((pieces.get(makeSquareName(directlyBehind(piece.color, parseSquareName(key)))) ??
-              piece) as Piece)
-          : piece;
+          ? (pieces.get(makeSquareName(directlyBehind(piece.color, parseSquareName(key)))) as
+              | Piece
+              | undefined)
+          : undefined;
+      const attackingPiece: Piece = pieceBehind?.color === piece.color ? pieceBehind : piece;
       const keySquare = parseSquareName(key);
       return Array.from(
         attacks(attackingPiece, keySquare, SquareSet.empty()).intersect(
