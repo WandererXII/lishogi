@@ -99,7 +99,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
             "updatedAt"   -> DateTime.now,
             "icon"        -> s.icon,
             "lang"        -> s.lang,
-          ),
+          ) ++ (if (s.lang.isEmpty) $unset("lang") else $empty),
         )
     }.void
 

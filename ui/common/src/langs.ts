@@ -1,4 +1,4 @@
-// regions only if necessary
+// language codes as stored by the server (`languageCode`): bare ISO code, script for chinese
 
 // langs we have on lishogi
 const translated: Record<string, string> = {
@@ -37,8 +37,8 @@ const translated: Record<string, string> = {
   tr: 'Türkçe',
   uk: 'українська',
   vi: 'Tiếng Việt',
-  'zh-CN': '中文',
-  'zh-TW': '繁體中文',
+  'zh-Hans': '中文',
+  'zh-Hant': '繁體中文',
 };
 
 // other 'big' langs, that we do not have

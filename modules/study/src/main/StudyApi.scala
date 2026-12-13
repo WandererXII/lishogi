@@ -807,14 +807,8 @@ final class StudyApi(
             visibility = data.vis,
             description = data.description.map(_.take(2500)),
             icon = data.icon.flatMap(lila.common.String.iconSanityCheck),
-            lang = data.lang
-              .filter(_.nonEmpty)
-              .flatMap(dl =>
-                lila.i18n.LangList.allLangsSorted.collectFirst {
-                  case (l, _) if l.code == dl => l
-                },
-              )
-              .map(lila.i18n.languageCode),
+            lang =
+              data.lang.filter(dl => lila.i18n.LangList.allByLangCodesSorted.exists(_._1 == dl)),
           )
           (newStudy != study) ?? {
             studyRepo.updateSomeFields(newStudy) >>-
