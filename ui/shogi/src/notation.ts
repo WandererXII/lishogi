@@ -136,11 +136,13 @@ export function usiToNotation(
   variant: VariantKey,
   text: string,
 ): string {
-  const matches = text.match(/\[usi:(\d*)\.?((?:\d\w|\w\*)\d\w(?:\+|=)?)\]/g);
+  // optional `<ply>.` prefix, then a USI: one- or two-digit files (chushogi), lion double moves
+  const usiRegex = /\[usi:(?:(\d+)\.)?((?:\d\d?[a-p]|[A-Z]\*)(?:\d\d?[a-p])?\d\d?[a-p][+=]?)\]/;
+  const matches = text.match(new RegExp(usiRegex, 'g'));
   if (!matches?.length) return text;
 
   for (const mText of matches) {
-    const match = mText.match(/usi:(\d*)\.?((?:\d\w|\w\*)\d\w(?:\+|=)?)/);
+    const match = mText.match(usiRegex);
     if (match) {
       const textUsi = match[2];
       const moveOrDrop = textUsi ? parseUsi(textUsi) : undefined;
@@ -151,7 +153,7 @@ export function usiToNotation(
       }
 
       const usi = makeUsi(moveOrDrop);
-      const textPlyColor = plyColor(Number.parseInt(match[1]) || node.ply);
+      const textPlyColor = plyColor(match[1] ? Number.parseInt(match[1]) : node.ply);
       const tryParentNodeFirst = plyColor(node.ply) !== textPlyColor;
 
       const makeDirectNotation = () => {
