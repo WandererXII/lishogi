@@ -33,8 +33,9 @@ sealed trait Advice {
       }
     }
 
+  // `i18n{key;arg1;arg2}`, args split on `;` by `renderComment` and the client `replaceI18nPatterns`
   private def i18n(key: String, args: String*): String =
-    s"i18n{$key;${args.mkString(",")}}"
+    s"i18n{$key;${args.mkString(";")}}"
 
 }
 

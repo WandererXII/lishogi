@@ -1,6 +1,6 @@
 import { i18n, i18nFormat } from 'i18n';
 
-// Translates the `i18n{key;arg1,arg2}` placeholders used by server advice comments (Advice.makeComment)
+// Translates the `i18n{key;arg1;arg2}` placeholders used by server advice comments (Advice.makeComment)
 export function replaceI18nPatterns(input: string): string {
   return input.replace(/i18n\{([^}]+)\}/g, (_, content: string) => {
     const parts = content
@@ -29,7 +29,7 @@ function translateAdviceComment(key: I18nKeyBasic | I18nKeyInterpolate, params: 
     case 'mateLostDescription':
       return i18n('mateLostDescription');
     case 'bestMoveWasX':
-      return i18nFormat('bestMoveWasX', params);
+      return i18nFormat('bestMoveWasX', ...params);
     default:
       return key;
   }
