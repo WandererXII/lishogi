@@ -55,12 +55,17 @@ function contentMsgs(ctrl: MsgCtrl, msgs: Msg[]): VNode[] {
   return nodes;
 }
 
+// keys keep each message on its own DOM node when older messages are prepended,
+// the translator attaches its UI next to these nodes
+const msgKey = (msg: Msg): string => `${msg.user}:${msg.date.getTime()}`;
+
 function renderDaily(ctrl: MsgCtrl, daily: Daily): VNode[] {
   return [
-    h('day', renderDate(daily.date)),
+    h('day', { key: `day:${renderFullDate(daily.date)}` }, renderDate(daily.date)),
     ...daily.msgs.map(group =>
       h(
         'group',
+        { key: `group:${msgKey(group[0])}` },
         group.map(msg => renderMsg(ctrl, msg)),
       ),
     ),
@@ -69,7 +74,7 @@ function renderDaily(ctrl: MsgCtrl, daily: Daily): VNode[] {
 
 function renderMsg(ctrl: MsgCtrl, msg: Msg) {
   const tag = msg.user == ctrl.data.me.id ? 'mine' : 'their';
-  return h(tag, [
+  return h(tag, { key: msgKey(msg) }, [
     renderText(msg),
     h('em', `${pad2(msg.date.getHours())}:${pad2(msg.date.getMinutes())}`),
   ]);
