@@ -139,7 +139,7 @@ export interface ModerationReason {
 }
 
 interface ModerationHistoryEntry {
-  reason: ModerationReason;
+  reason: string; // ModerationReason key
   mod: string;
   date: number;
 }
