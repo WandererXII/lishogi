@@ -32,7 +32,7 @@ export const nnueNets: NnueNet[] = [
     name: 'TsuyouraOu 11 mini',
     dir: 'yaneuraou.k-p',
     module: 'YaneuraOu_K_P',
-    version: 'a76b9f2',
+    version: 'a76b9f2-o3',
   },
   {
     value: 'yaneuraou-micro',
@@ -40,7 +40,7 @@ export const nnueNets: NnueNet[] = [
     name: 'TsuyouraOu 11 micro',
     dir: 'yaneuraou.k-p-micro',
     module: 'YaneuraOu_K_P_Micro',
-    version: 'a76b9f2-micro',
+    version: 'a76b9f2-micro-o3',
   },
 ];
 
