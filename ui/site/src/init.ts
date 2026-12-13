@@ -211,7 +211,7 @@ export function init(): void {
         });
     });
 
-    $('#topnav-toggle').on('change', e => {
+    $('#tn-tg').on('change', e => {
       const el = e.target as HTMLInputElement;
       document.body.classList.toggle('masked', el.checked);
     });
