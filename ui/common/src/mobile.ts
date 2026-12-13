@@ -69,7 +69,7 @@ export function hookMobileMousedown(f: (e: Event) => any): Hooks {
   return bind('ontouchstart' in window ? 'click' : 'mousedown', f);
 }
 
-export const isAndroid = (): boolean => /Android/.test(navigator.platform);
+export const isAndroid = (): boolean => /Android/.test(navigator.userAgent);
 
 export const isIOS = (): boolean => /iPhone|iPod/.test(navigator.platform) || isIPad();
 
