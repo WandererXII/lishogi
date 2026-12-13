@@ -1,6 +1,7 @@
 import { isEmpty } from 'common/common';
 import { enrichText, innerHTML } from 'common/rich-text';
 import type { MaybeVNodes } from 'common/snabbdom';
+import { escapeHtml } from 'common/string';
 import { adviceCommentClass, replaceI18nPatterns } from 'shogi/advice';
 import { plyColor } from 'shogi/common';
 import { usiToNotation } from 'shogi/notation';
@@ -21,16 +22,14 @@ export function renderMainlineCommentsOf(
     let sel = `comment${color}`;
     const judgement = adviceCommentClass(comment.text, node.glyphs);
     if (judgement) sel += `.${judgement}`;
-    const by = withAuthor ? `<span class="by">${authorText(comment.by)}</span>` : '';
+    const by = withAuthor ? `<span class="by">${escapeHtml(authorText(comment.by))}</span>` : '';
     const truncated = truncateComment(comment.text, 200);
     return h(sel, {
-      hook: innerHTML(by + truncated, text => {
-        const s = text.split('</span>');
-        return (
-          by +
-          enrichText(usiToNotation(node, parentNode, variant, replaceI18nPatterns(s[s.length - 1])))
-        );
-      }),
+      hook: innerHTML(
+        by + truncated,
+        () =>
+          by + enrichText(usiToNotation(node, parentNode, variant, replaceI18nPatterns(truncated))),
+      ),
     });
   });
 }
@@ -43,7 +42,9 @@ export function renderInlineCommentsOf(
   if (isEmpty(node.comments)) return [];
   return node
     .comments!.map(comment => {
-      const by = node.comments![1] ? `<span class="by">${authorText(comment.by)}</span>` : '';
+      const by = node.comments![1]
+        ? `<span class="by">${escapeHtml(authorText(comment.by))}</span>`
+        : '';
       const truncated = truncateComment(comment.text, 150);
       return h('comment', {
         hook: innerHTML(

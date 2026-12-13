@@ -1,6 +1,7 @@
 import { isEmpty } from 'common/common';
 import { enrichText, innerHTML } from 'common/rich-text';
 import type { MaybeVNodes } from 'common/snabbdom';
+import { escapeHtml } from 'common/string';
 import { adviceCommentClass, replaceI18nPatterns } from 'shogi/advice';
 import { notationsWithColor, usiToNotation } from 'shogi/notation';
 import { h, type VNode } from 'snabbdom';
@@ -213,23 +214,24 @@ function renderMainlineCommentsOf(
     const judgement = adviceCommentClass(comment.text, node.glyphs);
     if (judgement) sel += `.${judgement}`;
     if (conceal) sel += `.${conceal}`;
-    const by = withAuthor ? `<span class="by">${commentAuthorText(comment.by)}</span>` : '';
+    const by = withAuthor
+      ? `<span class="by">${escapeHtml(commentAuthorText(comment.by))}</span>`
+      : '';
     const truncated = truncateComment(comment.text, 400, ctx);
     return h(sel, {
-      hook: innerHTML(by + truncated, text => {
-        const s = text.split('</span>');
-        return (
+      hook: innerHTML(
+        by + truncated,
+        () =>
           by +
           enrichText(
             usiToNotation(
               node,
               ctx.ctrl.tree.nodeAtPath(opts.parentPath),
               ctx.ctrl.data.game.variant.key,
-              replaceI18nPatterns(s[s.length - 1]),
+              replaceI18nPatterns(truncated),
             ),
-          )
-        );
-      }),
+          ),
+      ),
     });
   });
 }

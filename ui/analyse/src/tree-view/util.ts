@@ -2,6 +2,7 @@ import { defined, isEmpty } from 'common/common';
 import { bindMobileTapHold } from 'common/mobile';
 import { enrichText, innerHTML } from 'common/rich-text';
 import type { MaybeVNodes } from 'common/snabbdom';
+import { escapeHtml } from 'common/string';
 import throttle from 'common/throttle';
 import { playable } from 'game/game';
 import { i18n } from 'i18n';
@@ -132,7 +133,7 @@ export function renderInlineCommentsOf(
     .comments!.map(comment => {
       if (comment.by === 'lishogi' && !ctx.showComputer) return undefined;
       const by = node.comments![1]
-        ? `<span class="by">${commentAuthorText(comment.by)}</span>`
+        ? `<span class="by">${escapeHtml(commentAuthorText(comment.by))}</span>`
         : '';
       const truncated = truncateComment(comment.text, 300, ctx);
       return h('comment', {
