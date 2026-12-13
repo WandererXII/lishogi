@@ -1,6 +1,6 @@
 import { bind } from 'common/snabbdom';
 import throttle from 'common/throttle';
-import { allGlyphs } from 'shogi/glyphs';
+import { allGlyphs, positionGlyphs } from 'shogi/glyphs';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
 
@@ -70,7 +70,7 @@ export function view(ctrl: GlyphCtrl): VNode {
 
   return h('div.study__glyphs', [
     h('div.move', allGlyphs.move.map(renderGlyph(ctrl, node))),
-    h('div.position', allGlyphs.position.map(renderGlyph(ctrl, node))),
+    h('div.position', positionGlyphs(ctrl.root.isHandicap()).map(renderGlyph(ctrl, node))),
     h('div.observation', allGlyphs.observation.map(renderGlyph(ctrl, node))),
   ]);
 }

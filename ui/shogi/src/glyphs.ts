@@ -1,9 +1,9 @@
-import { i18n } from 'i18n';
+import { i18n, i18nFormatCapitalized } from 'i18n';
+import { colorName } from './color-name';
 
 interface AllGlyphs {
   move: Tree.Glyph[];
   observation: Tree.Glyph[];
-  position: Tree.Glyph[];
 }
 
 export const baseGlyphs: Tree.Glyph[] = [
@@ -35,106 +35,112 @@ export const allGlyphs: AllGlyphs = {
     {
       id: 5,
       symbol: '!?',
-      name: 'Interesting move',
+      name: i18n('study:interestingMove'),
     },
     {
       id: 6,
       symbol: '?!',
-      name: 'Dubious move',
+      name: i18n('study:dubiousMove'),
     },
     {
       id: 7,
       symbol: '□',
-      name: 'Only move',
+      name: i18n('study:onlyMove'),
     },
     {
       id: 22,
       symbol: '⨀',
-      name: 'Zugzwang',
-    },
-  ],
-  position: [
-    {
-      id: 10,
-      symbol: '=',
-      name: 'Equal position',
-    },
-    {
-      id: 13,
-      symbol: '∞',
-      name: 'Unclear position',
-    },
-    {
-      id: 14,
-      symbol: '⩲',
-      name: 'Sente is slightly better',
-    },
-    {
-      id: 15,
-      symbol: '⩱',
-      name: 'Gote is slightly better',
-    },
-    {
-      id: 16,
-      symbol: '±',
-      name: 'Sente is better',
-    },
-    {
-      id: 17,
-      symbol: '∓',
-      name: 'Gote is better',
-    },
-    {
-      id: 18,
-      symbol: '+−',
-      name: 'Sente is winning',
-    },
-    {
-      id: 19,
-      symbol: '-+',
-      name: 'Gote is winning',
+      name: i18n('study:zugzwang'),
     },
   ],
   observation: [
     {
       id: 146,
       symbol: 'N',
-      name: 'Novelty',
+      name: i18n('study:novelty'),
     },
     {
       id: 32,
       symbol: '↑↑',
-      name: 'Development',
+      name: i18n('study:development'),
     },
     {
       id: 36,
       symbol: '↑',
-      name: 'Initiative',
+      name: i18n('study:initiative'),
     },
     {
       id: 40,
       symbol: '→',
-      name: 'Attack',
+      name: i18n('study:attack'),
     },
     {
       id: 132,
       symbol: '⇆',
-      name: 'Counterplay',
+      name: i18n('study:counterplay'),
     },
     {
       id: 138,
       symbol: '⊕',
-      name: 'Time trouble',
+      name: i18n('study:timeTrouble'),
     },
     {
       id: 44,
       symbol: '=∞',
-      name: 'With compensation',
+      name: i18n('study:withCompensation'),
     },
     {
       id: 140,
       symbol: '∆',
-      name: 'With the idea',
+      name: i18n('study:withTheIdea'),
     },
   ],
 };
+
+// built on call: labels 14-19 depend on the colour-name pref and handicap naming
+export function positionGlyphs(isHandicap: boolean): Tree.Glyph[] {
+  const sente = colorName('sente', isHandicap);
+  const gote = colorName('gote', isHandicap);
+  return [
+    {
+      id: 10,
+      symbol: '=',
+      name: i18n('study:equalPosition'),
+    },
+    {
+      id: 13,
+      symbol: '∞',
+      name: i18n('study:unclearPosition'),
+    },
+    {
+      id: 14,
+      symbol: '⩲',
+      name: i18nFormatCapitalized('study:xIsSlightlyBetter', sente),
+    },
+    {
+      id: 15,
+      symbol: '⩱',
+      name: i18nFormatCapitalized('study:xIsSlightlyBetter', gote),
+    },
+    {
+      id: 16,
+      symbol: '±',
+      name: i18nFormatCapitalized('study:xIsBetter', sente),
+    },
+    {
+      id: 17,
+      symbol: '∓',
+      name: i18nFormatCapitalized('study:xIsBetter', gote),
+    },
+    {
+      id: 18,
+      symbol: '+−',
+      name: i18nFormatCapitalized('study:xIsWinning', sente),
+    },
+    {
+      id: 19,
+      symbol: '-+',
+      name: i18nFormatCapitalized('study:xIsWinning', gote),
+    },
+  ];
+}
