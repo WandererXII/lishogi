@@ -185,24 +185,17 @@ function lineFromNonPlayer(ctrl: ChatCtrl, line: Line): boolean {
   );
 }
 
-function sameLines(l1: Line, l2: Line) {
-  return !!(l1.d && l2.d && l1.u === l2.u);
-}
-
 function selectLines(ctrl: ChatCtrl): Array<Line> {
-  let prev: Line | undefined;
   const ls: Array<Line> = [];
   ctrl.data.lines.forEach(line => {
     if (
       !line.d &&
-      (!prev || !sameLines(prev, line)) &&
       (!line.r || (line.u || '').toLowerCase() === ctrl.data.userId) &&
       !spam.skip(line.t) &&
       (!ctrl.opts.playerFilter || !lineFromNonPlayer(ctrl, line))
     ) {
       ls.push(line);
     }
-    prev = line;
   });
   return ls;
 }
