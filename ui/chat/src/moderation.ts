@@ -2,6 +2,7 @@ import { icons } from 'common/icons';
 import { numberFormat } from 'common/number';
 import { bind } from 'common/snabbdom';
 import spinner from 'common/spinner';
+import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type {
   ModerationCtrl,
@@ -22,14 +23,21 @@ export function moderationCtrl(opts: ModerationOpts): ModerationCtrl {
     const id = userA.href.split('/')[4];
     if (opts.permissions.timeout) {
       loading = true;
-      userModInfo(id).then(d => {
-        data = { ...d, text };
-        loading = false;
-        opts.redraw();
-      });
+      userModInfo(id).then(
+        d => {
+          data = { ...d, text };
+          loading = false;
+          opts.redraw();
+        },
+        () => {
+          loading = false;
+          opts.redraw();
+          alert(i18n('error.unknown'));
+        },
+      );
     } else {
       data = {
-        id,
+        id: id.toLowerCase(),
         username: id,
         text,
       };
