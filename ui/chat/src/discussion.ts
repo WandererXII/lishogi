@@ -67,7 +67,8 @@ export default function (ctrl: ChatCtrl): Array<VNode | undefined> {
     renderInput(ctrl),
   ];
 
-  const presets = presetView(ctrl.preset);
+  // presets are only offered while the input is usable
+  const presets = ctrl.canPost() ? presetView(ctrl.preset) : undefined;
   if (presets) vnodes.push(presets);
 
   return vnodes;

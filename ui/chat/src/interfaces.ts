@@ -71,7 +71,8 @@ export interface ChatCtrl {
   preset: PresetCtrl;
   note?: NoteCtrl;
   moderation(): ModerationCtrl | undefined;
-  post(text: string): void;
+  canPost(): boolean;
+  post(text: string): boolean;
   setTab(tab: Tab): void;
   setEnabled(v: boolean): void;
   plugin?: ChatPlugin;
@@ -89,7 +90,6 @@ interface ChatPalantir {
 export interface ViewModel {
   tab: Tab;
   enabled: boolean;
-  loading: boolean;
   timeout: boolean;
   writeable: boolean;
 }

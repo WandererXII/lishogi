@@ -26,7 +26,7 @@ interface PresetGroups {
 interface PresetOpts {
   initialGroup?: string;
   redraw: Redraw;
-  post(text: string): void;
+  post(text: string): boolean;
 }
 
 const enGroups: PresetGroups = {
@@ -75,8 +75,7 @@ export function presetCtrl(opts: PresetOpts): PresetCtrl {
       const sets = groups[group];
       if (!sets) return;
       if (said.includes(preset.key)) return;
-      opts.post(preset.text);
-      said.push(preset.key);
+      if (opts.post(preset.text)) said.push(preset.key);
     },
   };
 }

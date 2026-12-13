@@ -1,5 +1,6 @@
 import { loadCssPath } from 'common/assets';
 import { prop, requestIdleCallbackWithFallback } from 'common/common';
+import { i18nPluralSame } from 'i18n';
 import type {
   ChatCtrl,
   ChatOpts,
@@ -42,24 +43,33 @@ export default function (opts: ChatOpts, redraw: Redraw): ChatCtrl {
   const vm: ViewModel = {
     tab: allTabs.find(tab => tab === storedTab) || allTabs[0],
     enabled: opts.alwaysEnabled || !li.storage.get(chatEnabledKey),
-    loading: false,
     timeout: opts.timeout,
     writeable: opts.writeable,
   };
 
   /* If discussion is disabled, and we have another chat tab,
    * then select that tab over discussion */
-  if (allTabs.length > 1 && vm.tab === 'discussion' && li.storage.get('nochat'))
+  if (
+    !opts.alwaysEnabled &&
+    allTabs.length > 1 &&
+    vm.tab === 'discussion' &&
+    li.storage.get('nochat')
+  )
     vm.tab = allTabs[1];
 
-  const post = (text: string): void => {
+  // same conditions as the enabled chat input
+  const canPost = (): boolean =>
+    vm.writeable && !vm.timeout && !(data.loginRequired && !data.userId) && !data.restricted;
+
+  const post = (text: string): boolean => {
     text = text.trim();
-    if (!text) return;
+    if (!text || !canPost()) return false;
     if (text.length > data.maxLineLength) {
-      alert(`Max length: ${data.maxLineLength} chars. ${text.length} chars used.`);
-      return;
+      alert(i18nPluralSame('maximumNbCharacters', data.maxLineLength));
+      return false;
     }
     li.pubsub.emit('socket.send', 'talk', text);
+    return true;
   };
 
   const onTimeout = (userId: string) => {
@@ -151,9 +161,6 @@ export default function (opts: ChatOpts, redraw: Redraw): ChatCtrl {
     });
   };
 
-  const emitEnabled = () => li.pubsub.emit('chat.enabled', vm.enabled);
-  emitEnabled();
-
   return {
     data,
     opts,
@@ -170,11 +177,11 @@ export default function (opts: ChatOpts, redraw: Redraw): ChatCtrl {
     moderation: () => moderation,
     note,
     preset,
+    canPost,
     post,
     plugin: opts.plugin,
     setEnabled(v: boolean) {
       vm.enabled = v;
-      emitEnabled();
       if (!v) li.storage.set(chatEnabledKey, '1');
       else li.storage.remove(chatEnabledKey);
       redraw();
