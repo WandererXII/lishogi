@@ -78,7 +78,7 @@ export function makeConfig(
       move: userMove,
       drop: (piece, dest) => userDrop(piece as Piece, dest),
       insert(elements) {
-        if (elements) resizeHandle(elements, pref.resizeHandler, { visible: () => true });
+        if (elements) resizeHandle(elements, pref.resizeHandle, { visible: () => true });
       },
     },
     premovable: {

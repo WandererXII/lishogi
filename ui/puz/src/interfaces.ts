@@ -12,7 +12,7 @@ export interface PuzPrefs {
   highlightLastDests: boolean;
   highlightCheck: boolean;
   squareOverlay: boolean;
-  resizeHandler: PrefTypes['resizeHandle'];
+  resizeHandle: PrefTypes['resizeHandle'];
 }
 
 export type UserMove = (orig: Key, dest: Key, prom: boolean) => void;
