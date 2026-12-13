@@ -14,17 +14,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
 ) {
 
   import BSONHandlers._
-
-  private object F {
-    val uids      = "uids"
-    val likers    = "likers"
-    val views     = "views"
-    val rank      = "rank"
-    val likes     = "likes"
-    val topics    = "topics"
-    val createdAt = "createdAt"
-    val lang      = "lang"
-  }
+  import Study.{ BSONFields => F }
 
   private[study] val projection = $doc(
     F.uids   -> false,
@@ -46,21 +36,21 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
 
   def exists(id: Study.Id) = coll(_.exists($id(id)))
 
-  private[study] def selectOwnerId(ownerId: User.ID)   = $doc("ownerId" -> ownerId)
+  private[study] def selectOwnerId(ownerId: User.ID)   = $doc(F.ownerId -> ownerId)
   private[study] def selectMemberId(memberId: User.ID) = $doc(F.uids -> memberId)
   private[study] val selectPublic = $doc(
-    "visibility" -> VisibilityHandler.writeTry(Study.Visibility.Public).get,
+    F.visibility -> VisibilityHandler.writeTry(Study.Visibility.Public).get,
   )
-  private[study] val selectPrivateOrUnlisted = "visibility" $ne VisibilityHandler
+  private[study] val selectPrivateOrUnlisted = F.visibility $ne VisibilityHandler
     .writeTry(Study.Visibility.Public)
     .get
   private[study] def selectLiker(userId: User.ID) = $doc(F.likers -> userId)
   private[study] def selectContributorId(userId: User.ID) =
     selectMemberId(userId) ++ // use the index
-      $doc("ownerId" $ne userId) ++
-      $doc(s"members.$userId.role" -> "w")
+      $doc(F.ownerId $ne userId) ++
+      $doc(s"${F.members}.$userId.role" -> "w")
   private[study] def selectTopic(topic: StudyTopic) = $doc(F.topics -> topic)
-  private[study] def postGameStudy(exists: Boolean) = $doc("postGameStudy" $exists exists)
+  private[study] def postGameStudy(exists: Boolean) = $doc(F.postGameStudy $exists exists)
   private[study] def selectLangByCode(code: Option[String]) =
     code ?? { c => $doc(F.lang -> c) }
 
@@ -69,7 +59,9 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
   def postGameStudyWithOpponent(gameId: lila.game.Game.ID): Fu[Option[Study]] =
     coll(
       _.find(
-        $doc("postGameStudy.withOpponent" -> true) ++ $doc("postGameStudy.gameId" -> gameId),
+        $doc(s"${F.postGameStudy}.withOpponent" -> true) ++ $doc(
+          s"${F.postGameStudy}.gameId" -> gameId,
+        ),
         projection.some,
       ).one[Study],
     )
@@ -91,15 +83,15 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
         .one(
           $id(s.id),
           $set(
-            "position"    -> s.position,
-            "name"        -> s.name,
-            "settings"    -> s.settings,
-            "visibility"  -> s.visibility,
-            "description" -> ~s.description,
-            "updatedAt"   -> DateTime.now,
-            "icon"        -> s.icon,
-            "lang"        -> s.lang,
-          ) ++ (if (s.lang.isEmpty) $unset("lang") else $empty),
+            F.position    -> s.position,
+            F.name        -> s.name,
+            F.settings    -> s.settings,
+            F.visibility  -> s.visibility,
+            F.description -> ~s.description,
+            F.updatedAt   -> DateTime.now,
+            F.icon        -> s.icon,
+            F.lang        -> s.lang,
+          ) ++ (if (s.lang.isEmpty) $unset(F.lang) else $empty),
         )
     }.void
 
@@ -108,7 +100,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
       _.update
         .one(
           $id(s.id),
-          $set("topics" -> s.topics, "updatedAt" -> DateTime.now),
+          $set(F.topics -> s.topics, F.updatedAt -> DateTime.now),
         )
     }.void
 
@@ -117,7 +109,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
   def deleteByIds(ids: List[Study.Id]): Funit = coll(_.delete.one($inIds(ids))).void
 
   def membersById(id: Study.Id): Fu[Option[StudyMembers]] =
-    coll(_.primitiveOne[StudyMembers]($id(id), "members"))
+    coll(_.primitiveOne[StudyMembers]($id(id), F.members))
 
   def setPosition(studyId: Study.Id, position: Position.Ref): Funit =
     coll(
@@ -125,26 +117,26 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
         .one(
           $id(studyId),
           $set(
-            "position"  -> position,
-            "updatedAt" -> DateTime.now,
+            F.position  -> position,
+            F.updatedAt -> DateTime.now,
           ),
         ),
     ).void
 
   def resetPosition(study: Study): Funit =
-    coll(_.update.one($id(study.id), $set("position" -> study.position))).void
+    coll(_.update.one($id(study.id), $set(F.position -> study.position))).void
 
   def incViews(study: Study) = coll.map(_.incFieldUnchecked($id(study.id), F.views))
 
   def updateNow(s: Study): Funit =
-    coll.map(_.updateFieldUnchecked($id(s.id), "updatedAt", DateTime.now))
+    coll.map(_.updateFieldUnchecked($id(s.id), F.updatedAt, DateTime.now))
 
   def addMember(study: Study, member: StudyMember): Funit =
     coll {
       _.update
         .one(
           $id(study.id),
-          $set(s"members.${member.id}" -> member) ++ $addToSet(F.uids -> member.id),
+          $set(s"${F.members}.${member.id}" -> member) ++ $addToSet(F.uids -> member.id),
         )
     }.void
 
@@ -153,7 +145,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
       _.update
         .one(
           $id(study.id),
-          $unset(s"members.$userId") ++ $pull(F.uids -> userId),
+          $unset(s"${F.members}.$userId") ++ $pull(F.uids -> userId),
         )
     }.void
 
@@ -162,14 +154,14 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
       _.update
         .one(
           $id(study.id),
-          $set(s"members.$userId.role" -> role),
+          $set(s"${F.members}.$userId.role" -> role),
         )
     }.void
 
   def uids(studyId: Study.Id): Fu[Set[User.ID]] =
     coll(_.primitiveOne[Set[User.ID]]($id(studyId), F.uids)) dmap (~_)
 
-  private val idNameProjection = $doc("name" -> true)
+  private val idNameProjection = $doc(F.name -> true)
 
   def publicIdNames(ids: List[Study.Id]): Fu[List[Study.IdName]] =
     coll(
@@ -182,14 +174,14 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
   def recentByOwner(userId: User.ID, nb: Int) =
     coll {
       _.find(selectOwnerId(userId), idNameProjection.some)
-        .sort($sort desc "updatedAt")
+        .sort($sort desc F.updatedAt)
         .cursor[Study.IdName](readPref)
         .list(nb)
     }
 
   // heavy AF. Only use for GDPR.
   private[study] def allIdsByOwner(userId: User.ID): Fu[List[Study.Id]] =
-    coll(_.distinctEasy[Study.Id, List]("_id", selectOwnerId(userId), readPref))
+    coll(_.distinctEasy[Study.Id, List](F.id, selectOwnerId(userId), readPref))
 
   private[study] def allByMember(userId: User.ID): Fu[List[Study]] =
     coll(_.find(selectMemberId(userId), projection.some).cursor[Study](readPref).list())
@@ -199,7 +191,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
       _.update
         .one(
           selectMemberId(userId),
-          $unset(s"members.$userId") ++ $pull(F.uids -> userId),
+          $unset(s"${F.members}.$userId") ++ $pull(F.uids -> userId),
           multi = true,
         )
     }.void
@@ -207,30 +199,30 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
   def recentByContributor(userId: User.ID, nb: Int) =
     coll {
       _.find(selectContributorId(userId), idNameProjection.some)
-        .sort($sort desc "updatedAt")
+        .sort($sort desc F.updatedAt)
         .cursor[Study.IdName](readPref)
         .list(nb)
     }
 
   private val miniStudyProjection = $doc(
-    "name"      -> true,
-    "ownerId"   -> true,
-    "likes"     -> true,
-    "createdAt" -> true,
+    F.name      -> true,
+    F.ownerId   -> true,
+    F.likes     -> true,
+    F.createdAt -> true,
   )
   def hot(nb: Int) =
     coll {
       _.find(selectPublic ++ postGameStudy(false), miniStudyProjection.some)
-        .sort($sort desc "rank")
+        .sort($sort desc F.rank)
         .cursor[Study.MiniStudy](readPref)
         .list(nb)
     }
 
   def isContributor(studyId: Study.Id, userId: User.ID) =
-    coll(_.exists($id(studyId) ++ $doc(s"members.$userId.role" -> "w")))
+    coll(_.exists($id(studyId) ++ $doc(s"${F.members}.$userId.role" -> "w")))
 
   def isMember(studyId: Study.Id, userId: User.ID) =
-    coll(_.exists($id(studyId) ++ (s"members.$userId" $exists true)))
+    coll(_.exists($id(studyId) ++ (s"${F.members}.$userId" $exists true)))
 
   def like(studyId: Study.Id, userId: User.ID, v: Boolean): Fu[Study.Likes] =
     coll { c =>
@@ -258,7 +250,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
 
   def filterLiked(user: User, studyIds: Seq[Study.Id]): Fu[Set[Study.Id]] =
     studyIds.nonEmpty ??
-      coll(_.primitive[Study.Id]($inIds(studyIds) ++ selectLiker(user.id), "_id").dmap(_.toSet))
+      coll(_.primitive[Study.Id]($inIds(studyIds) ++ selectLiker(user.id), F.id).dmap(_.toSet))
 
   def resetAllRanks: Fu[Int] =
     coll {
@@ -269,7 +261,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
         .cursor[Bdoc]()
         .foldWhileM(0) { (count, doc) =>
           ~(for {
-            id        <- doc.getAsOpt[Study.Id]("_id")
+            id        <- doc.getAsOpt[Study.Id](F.id)
             likes     <- doc.getAsOpt[Study.Likes](F.likes)
             createdAt <- doc.getAsOpt[DateTime](F.createdAt)
           } yield coll {
@@ -283,7 +275,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
     }
 
   private[study] def isAdminMember(study: Study, userId: User.ID): Fu[Boolean] =
-    coll(_.exists($id(study.id) ++ $doc(s"members.$userId.admin" -> true)))
+    coll(_.exists($id(study.id) ++ $doc(s"${F.members}.$userId.admin" -> true)))
 
   private def countLikes(studyId: Study.Id): Fu[Option[(Study.Likes, DateTime)]] =
     coll {
@@ -293,7 +285,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
           Match($id(studyId)),
           Project(
             $doc(
-              "_id"       -> false,
+              F.id        -> false,
               F.likes     -> $doc("$size" -> s"$$${F.likers}"),
               F.createdAt -> true,
             ),

@@ -119,8 +119,8 @@ final private class StudyInvite(
       _.update
         .one(
           $id(study.id.value),
-          $set(s"members.${user.id}" -> $doc("role" -> "w", "admin" -> true)) ++
-            $addToSet("uids" -> user.id),
+          $set(s"${Study.BSONFields.members}.${user.id}" -> $doc("role" -> "w", "admin" -> true)) ++
+            $addToSet(Study.BSONFields.uids -> user.id),
         )
     }.void
 }

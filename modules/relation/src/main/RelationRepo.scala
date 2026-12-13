@@ -33,7 +33,12 @@ final private class RelationRepo(coll: Coll, userRepo: lila.user.UserRepo)(impli
                       "$expr" -> $doc(
                         "$and" -> $arr(
                           $doc("$eq" -> $arr("$_id", "$$uid")),
-                          $doc("$gt" -> $arr("$seenAt", DateTime.now.minusDays(10))),
+                          $doc(
+                            "$gt" -> $arr(
+                              s"$$${User.BSONFields.seenAt}",
+                              DateTime.now.minusDays(10),
+                            ),
+                          ),
                         ),
                       ),
                     ),

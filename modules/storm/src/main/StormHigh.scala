@@ -87,7 +87,10 @@ final class StormHighApi(coll: Coll, cacheApi: CacheApi)(implicit ctx: Execution
       }
       .map2 { doc =>
         def readScore(doc: Bdoc, field: String) =
-          ~doc.getAsOpt[List[Bdoc]](field).flatMap(_.headOption).flatMap(_.getAsOpt[Int]("score"))
+          ~doc
+            .getAsOpt[List[Bdoc]](field)
+            .flatMap(_.headOption)
+            .flatMap(_.getAsOpt[Int](StormDay.BSONFields.score))
         StormHigh(
           day = readScore(doc, "day"),
           week = readScore(doc, "week"),

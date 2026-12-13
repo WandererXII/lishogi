@@ -44,7 +44,7 @@ final class CrosstableApi(
     coll
       .find(
         select(u1, u2),
-        $doc("s1" -> true, "s2" -> true).some,
+        $doc(F.score1 -> true, F.score2 -> true).some,
       )
       .one[Bdoc] dmap { res =>
       ~(for {

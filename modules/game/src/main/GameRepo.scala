@@ -276,19 +276,19 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     )
 
   private val finishUnsets = $doc(
-    F.positionHashes                              -> true,
-    F.playingUids                                 -> true,
-    F.consecutiveAttacks                          -> true,
-    F.lastLionCapture                             -> true,
-    F.sealedUsi                                   -> true,
-    ("p0." + Player.BSONFields.lastDrawOffer)     -> true,
-    ("p1." + Player.BSONFields.lastDrawOffer)     -> true,
-    ("p0." + Player.BSONFields.isOfferingDraw)    -> true,
-    ("p1." + Player.BSONFields.isOfferingDraw)    -> true,
-    ("p0." + Player.BSONFields.isOfferingPause)   -> true,
-    ("p1." + Player.BSONFields.isOfferingPause)   -> true,
-    ("p0." + Player.BSONFields.proposeTakebackAt) -> true,
-    ("p1." + Player.BSONFields.proposeTakebackAt) -> true,
+    F.positionHashes                                           -> true,
+    F.playingUids                                              -> true,
+    F.consecutiveAttacks                                       -> true,
+    F.lastLionCapture                                          -> true,
+    F.sealedUsi                                                -> true,
+    s"${F.sentePlayer}.${Player.BSONFields.lastDrawOffer}"     -> true,
+    s"${F.gotePlayer}.${Player.BSONFields.lastDrawOffer}"      -> true,
+    s"${F.sentePlayer}.${Player.BSONFields.isOfferingDraw}"    -> true,
+    s"${F.gotePlayer}.${Player.BSONFields.isOfferingDraw}"     -> true,
+    s"${F.sentePlayer}.${Player.BSONFields.isOfferingPause}"   -> true,
+    s"${F.gotePlayer}.${Player.BSONFields.isOfferingPause}"    -> true,
+    s"${F.sentePlayer}.${Player.BSONFields.proposeTakebackAt}" -> true,
+    s"${F.gotePlayer}.${Player.BSONFields.proposeTakebackAt}"  -> true,
   )
 
   def finish(
@@ -363,7 +363,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   // used to make a compound sparse index
   def setImportCreatedAt(g: Game) =
-    coll.update.one($id(g.id), $set("pgni.ca" -> g.createdAt)).void
+    coll.update.one($id(g.id), $set(s"${F.notationImport}.${F.createdAt}" -> g.createdAt)).void
 
   def count(query: Query.type => Bdoc): Fu[Int] = coll countSel query(Query)
 

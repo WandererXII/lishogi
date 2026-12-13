@@ -17,9 +17,9 @@ private object StormBsonHandlers {
   implicit val StormPuzzleBSONReader: BSONDocumentReader[StormPuzzle] =
     new BSONDocumentReader[StormPuzzle] {
       def readDocument(r: BSONDocument) = for {
-        id      <- r.getAsTry[Puzzle.Id]("_id")
-        sfen    <- r.getAsTry[Sfen]("sfen")
-        lineStr <- r.getAsTry[String]("line")
+        id      <- r.getAsTry[Puzzle.Id](Puzzle.BSONFields.id)
+        sfen    <- r.getAsTry[Sfen](Puzzle.BSONFields.sfen)
+        lineStr <- r.getAsTry[String](Puzzle.BSONFields.line)
         line <- lineStr
           .split(' ')
           .toList
@@ -29,7 +29,7 @@ private object StormBsonHandlers {
         rating <- r.getAsTry[Int]("rating")
         // game puzzles: sfen is before the opponent's move `line.head`, serve them like tsume
         puzzle <- r
-          .getAsOpt[String]("gameId")
+          .getAsOpt[String](Puzzle.BSONFields.gameId)
           .fold(StormPuzzle(id, sfen, line, rating, none).some) { _ =>
             for {
               pos      <- sfen.toPosition(shogi.variant.Standard)

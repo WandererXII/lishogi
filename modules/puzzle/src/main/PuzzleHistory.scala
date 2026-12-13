@@ -40,8 +40,8 @@ object PuzzleHistory {
         .round {
           _.aggregateList(length, readPreference = ReadPreference.secondaryPreferred) { framework =>
             import framework._
-            Match($doc("u" -> user.id)) -> List(
-              Sort(Descending("d")),
+            Match($doc(PuzzleRound.BSONFields.user -> user.id)) -> List(
+              Sort(Descending(PuzzleRound.BSONFields.date)),
               Skip(offset),
               Limit(length),
               PipelineOperator(PuzzleRound puzzleLookup colls),

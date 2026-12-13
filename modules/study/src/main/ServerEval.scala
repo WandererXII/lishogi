@@ -140,7 +140,7 @@ object ServerEval {
                       chapterRepo.mergeSubTree(subTree, parent, parentPath)(chapter)
                     } >> {
                       import BSONHandlers._
-                      import Node.{ BsonFields => F }
+                      import Node.{ BSONFields => F }
                       val judgement = judgementUpdate(node, advOpt, complete)
                       ((info.eval.score.isDefined && node.score.isEmpty) || judgement.isDefined) ??
                         chapterRepo

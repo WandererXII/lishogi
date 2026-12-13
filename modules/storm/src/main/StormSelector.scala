@@ -5,6 +5,7 @@ import scala.concurrent.duration._
 
 import lila.db.dsl._
 import lila.memo.CacheApi
+import lila.puzzle.Puzzle
 import lila.puzzle.PuzzleColls
 
 /* The difficulty of storm should remain constant!
@@ -71,18 +72,23 @@ final class StormSelector(colls: PuzzleColls, cacheApi: CacheApi)(implicit ec: E
                               "$match" -> $doc(
                                 "$expr" -> $doc(
                                   "$and" -> $arr(
-                                    $doc("$eq"  -> $arr("$_id", "$$id")),
-                                    $doc("$lte" -> $arr("$glicko.d", maxDeviation)),
+                                    $doc("$eq" -> $arr("$_id", "$$id")),
+                                    $doc(
+                                      "$lte" -> $arr(
+                                        s"$$${Puzzle.BSONFields.glicko}.d",
+                                        maxDeviation,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                             $doc(
                               "$project" -> $doc(
-                                "sfen"   -> true,
-                                "line"   -> true,
-                                "gameId" -> true,
-                                "rating" -> $doc("$toInt" -> "$glicko.r"),
+                                Puzzle.BSONFields.sfen   -> true,
+                                Puzzle.BSONFields.line   -> true,
+                                Puzzle.BSONFields.gameId -> true,
+                                "rating" -> $doc("$toInt" -> s"$$${Puzzle.BSONFields.glicko}.r"),
                               ),
                             ),
                           ),

@@ -26,7 +26,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
   val normalize = User normalize _
 
   def topNbGame(nb: Int): Fu[List[User]] =
-    coll.find(enabledNoBotSelect).sort($sort desc "count.game").cursor[User]().list(nb)
+    coll.find(enabledNoBotSelect).sort($sort desc s"${F.count}.game").cursor[User]().list(nb)
 
   def byId(id: ID): Fu[Option[User]] = coll.byId[User](id)
 
@@ -44,7 +44,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     coll.list[User]($doc(F.prevEmail -> email), readPreference)
 
   def idByEmail(email: NormalizedEmailAddress): Fu[Option[String]] =
-    coll.primitiveOne[String]($doc(F.email -> email), "_id")
+    coll.primitiveOne[String]($doc(F.email -> email), F.id)
 
   def countRecentByPrevEmail(
       email: NormalizedEmailAddress,
@@ -96,7 +96,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
           F.marks $nin List(UserMark.Engine.key, UserMark.Boost.key),
         ) ++ $inIds(ids) ++ botSelect(false),
       )
-      .sort($sort desc "count.winH")
+      .sort($sort desc s"${F.count}.winH")
       .cursor[User](ReadPreference.secondaryPreferred)
       .list(nb)
 
@@ -122,7 +122,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       .one[Bdoc]
       .map {
         _.fold(lila.common.ThreadLocalRandom.nextBoolean()) { doc =>
-          doc.string("_id") contains u1
+          doc.string(F.id) contains u1
         }
       }
       .addEffect { v =>
@@ -171,13 +171,13 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       )
       .void
 
-  private val incStormRuns = $inc("perfs.storm.runs" -> 1)
+  private val incStormRuns = $inc(s"${F.perfs}.storm.runs" -> 1)
   def addStormRun(userId: User.ID, newHighScore: Option[Int]): Funit =
     coll.update
       .one(
         $id(userId),
         newHighScore.fold(incStormRuns) { score =>
-          incStormRuns ++ $max("perfs.storm.score" -> score)
+          incStormRuns ++ $max(s"${F.perfs}.storm.score" -> score)
         },
       )
       .void
@@ -186,7 +186,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     coll.update
       .one(
         $id(userId),
-        $set(s"perfs.ai.${variant.key}" -> level),
+        $set(s"${F.perfs}.ai.${variant.key}" -> level),
       )
       .void
 
@@ -235,19 +235,19 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       tvTime: Option[Int],
   ) = {
     val incs: List[BSONElement] = List(
-      "count.game".some,
-      rated option "count.rated",
-      ai option "count.ai",
+      s"${F.count}.game".some,
+      rated option s"${F.count}.rated",
+      ai option s"${F.count}.ai",
       (result match {
-        case -1 => "count.loss".some
-        case 1  => "count.win".some
-        case 0  => "count.draw".some
+        case -1 => s"${F.count}.loss".some
+        case 1  => s"${F.count}.win".some
+        case 0  => s"${F.count}.draw".some
         case _  => none
       }),
       (result match {
-        case -1 => "count.lossH".some
-        case 1  => "count.winH".some
-        case 0  => "count.drawH".some
+        case -1 => s"${F.count}.lossH".some
+        case 1  => s"${F.count}.winH".some
+        case 0  => s"${F.count}.drawH".some
         case _  => none
       }) ifFalse ai,
     ).flatten.map(k => BSONElement(k, BSONInteger(1))) ::: List(
@@ -258,7 +258,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     coll.update.one($id(id), $inc($doc(incs: _*)))
   }
 
-  def incToints(id: ID, nb: Int) = coll.update.one($id(id), $inc("toints" -> nb))
+  def incToints(id: ID, nb: Int) = coll.update.one($id(id), $inc(F.toints -> nb))
 
   def create(
       username: String,
@@ -358,9 +358,9 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       .one(
         $id(userId),
         $set(F.enabled -> false) ++ {
-          if (keepEmail) $unset(F.roles, "profile.bio", F.mustConfirmEmail)
+          if (keepEmail) $unset(F.roles, s"${F.profile}.bio", F.mustConfirmEmail)
           else
-            $unset(F.roles, "profile.bio", F.verbatimEmail) ++
+            $unset(F.roles, s"${F.profile}.bio", F.verbatimEmail) ++
               $doc("$rename" -> $doc(F.email -> F.prevEmail))
         },
       )
@@ -471,14 +471,14 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   private[user] def botIds =
     coll.distinctEasy[String, Set](
-      "_id",
+      F.id,
       botSelect(true) ++ enabledSelect,
       ReadPreference.secondaryPreferred,
     )
 
   def setPlan(user: User, plan: Plan): Funit = {
     implicit val pbw: BSONWriter[Plan] = Plan.planBSONHandler
-    coll.updateField($id(user.id), "plan", plan).void
+    coll.updateField($id(user.id), F.plan, plan).void
   }
 
   private def docPerf(doc: Bdoc, perfType: PerfType): Option[Perf] =
@@ -506,7 +506,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       .map {
         _.view
           .map { doc =>
-            ~doc.getAsOpt[ID]("_id") -> docPerf(doc, perfType).getOrElse(Perf.default)
+            ~doc.getAsOpt[ID](F.id) -> docPerf(doc, perfType).getOrElse(Perf.default)
           }
           .to(Map)
       }
@@ -515,7 +515,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     coll.updateFieldUnchecked($id(id), F.seenAt, DateTime.now)
 
   def setLang(user: User, lang: play.api.i18n.Lang) =
-    coll.updateField($id(user.id), "lang", lang.code).void
+    coll.updateField($id(user.id), F.lang, lang.code).void
 
   def filterByEnabledPatrons(userIds: List[User.ID]): Fu[Set[User.ID]] =
     coll.distinctEasy[String, Set](
@@ -539,7 +539,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     )
 
   def userIdsWithRoles(roles: List[String]): Fu[Set[User.ID]] =
-    coll.distinctEasy[String, Set]("_id", $doc("roles" $in roles))
+    coll.distinctEasy[String, Set](F.id, $doc(F.roles $in roles))
 
   def countEngines(userIds: List[User.ID]): Fu[Int] =
     coll.secondaryPreferred.countSel($inIds(userIds) ++ engineSelect(true))
@@ -585,19 +585,19 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       .one(
         $id(user.id),
         $unset(F.profile) ++ $set(
-          "enabled"  -> false,
-          "erasedAt" -> DateTime.now,
+          F.enabled  -> false,
+          F.erasedAt -> DateTime.now,
         ),
       )
       .void
 
   def isErased(user: User): Fu[User.Erased] =
     user.disabled ?? {
-      coll.exists($id(user.id) ++ $doc("erasedAt" $exists true))
+      coll.exists($id(user.id) ++ $doc(F.erasedAt $exists true))
     } map User.Erased.apply
 
   def byIdNotErased(id: ID): Fu[Option[User]] =
-    coll.one[User]($id(id) ++ $doc("erasedAt" $exists false))
+    coll.one[User]($id(id) ++ $doc(F.erasedAt $exists false))
 
   def filterClosedOrInactiveIds(since: DateTime)(ids: Iterable[ID]): Fu[List[ID]] =
     coll.distinctEasy[ID, List](
@@ -635,7 +635,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     ) ++ {
       (email.value != normalizedEmail.value) ?? $doc(F.verbatimEmail -> email)
     } ++ {
-      if (blind) $doc("blind" -> true) else $empty
+      if (blind) $doc(F.blind -> true) else $empty
     }
   }
 }

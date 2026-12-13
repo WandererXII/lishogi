@@ -87,6 +87,30 @@ object Study {
 
   val maxChapters = 64
 
+  object BSONFields {
+    val id            = "_id"
+    val name          = "name"
+    val members       = "members"
+    val position      = "position"
+    val ownerId       = "ownerId"
+    val visibility    = "visibility"
+    val settings      = "settings"
+    val from          = "from"
+    val postGameStudy = "postGameStudy"
+    val likes         = "likes"
+    val description   = "description"
+    val topics        = "topics"
+    val icon          = "icon"
+    val lang          = "lang"
+    val createdAt     = "createdAt"
+    val updatedAt     = "updatedAt"
+    // denormalized, not part of the Study model
+    val uids   = "uids"
+    val likers = "likers"
+    val views  = "views"
+    val rank   = "rank"
+  }
+
   case class Id(value: String) extends AnyVal with StringValue
   implicit val idIso: Iso.StringIso[Id] = Iso.string[Id](Id.apply, _.value)
 

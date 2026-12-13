@@ -48,8 +48,8 @@ object Query {
   def user(u: User): Bdoc   = F.playerUids $eq u.id
 
   val noAi: Bdoc = $doc(
-    "p0.ai" $exists false,
-    "p1.ai" $exists false,
+    s"${F.sentePlayer}.${Player.BSONFields.aiLevel}" $exists false,
+    s"${F.gotePlayer}.${Player.BSONFields.aiLevel}" $exists false,
   )
 
   def nowPlaying(u: String) = $doc(F.playingUids -> u)

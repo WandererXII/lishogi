@@ -111,7 +111,7 @@ object GameFilterMenu {
         case Imported =>
           pagBuilder(
             selector = Query imported user.id,
-            sort = $sort desc "pgni.ca",
+            sort = $sort desc s"${Game.BSONFields.notationImport}.${Game.BSONFields.createdAt}",
             nb = nb,
           )(page)
         case All =>

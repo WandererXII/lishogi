@@ -173,7 +173,7 @@ object BSONHandlers {
   )
 
   def readNode(doc: Bdoc, id: UsiCharPair): Option[Node] = {
-    import Node.{ BsonFields => F }
+    import Node.{ BSONFields => F }
     for {
       ply  <- doc.getAsOpt[Int](F.ply)
       usi  <- doc.getAsOpt[Usi](F.usi)
@@ -204,7 +204,7 @@ object BSONHandlers {
   }
 
   def writeNode(n: Node) = {
-    import Node.BsonFields._
+    import Node.BSONFields._
     val w = new Writer
     $doc(
       ply            -> n.ply,
@@ -225,7 +225,7 @@ object BSONHandlers {
   }
 
   def readGameMainlineExtension(doc: Bdoc): Node.GameMainlineExtension = {
-    import Node.{ BsonFields => F }
+    import Node.{ BSONFields => F }
     Node.GameMainlineExtension(
       shapes = doc.getAsOpt[Shapes](F.shapes) getOrElse Shapes.empty,
       comments = doc.getAsOpt[Comments](F.comments) getOrElse Comments.empty,
@@ -236,7 +236,7 @@ object BSONHandlers {
   }
 
   def writeGameMainlineExtension(rn: RootOrNode): Bdoc = {
-    import Node.BsonFields._
+    import Node.BSONFields._
     $doc(
       shapes   -> rn.shapes.value.nonEmpty.option(rn.shapes),
       comments -> rn.comments.value.nonEmpty.option(rn.comments),
@@ -251,7 +251,7 @@ object BSONHandlers {
 
   import Node.Root
   implicit private[study] lazy val NodeRootBSONHandler: BSON[Root] = new BSON[Root] {
-    import Node.{ BsonFields => F }
+    import Node.{ BSONFields => F }
     def reads(fullReader: Reader) = {
       val rootNode = fullReader.doc.getAsOpt[Bdoc](Path.rootDbKey)
       rootNode.fold {

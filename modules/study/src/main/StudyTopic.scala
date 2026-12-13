@@ -173,13 +173,13 @@ final class StudyTopicApi(
         List(
           Match(
             $doc(
-              "topics" $exists true,
-              "visibility" -> "public",
+              Study.BSONFields.topics $exists true,
+              Study.BSONFields.visibility -> "public",
             ),
           ),
-          Project($doc("topics" -> true, "_id" -> false)),
-          UnwindField("topics"),
-          SortByFieldCount("topics"),
+          Project($doc(Study.BSONFields.topics -> true, Study.BSONFields.id -> false)),
+          UnwindField(Study.BSONFields.topics),
+          SortByFieldCount(Study.BSONFields.topics),
           Project($doc("_id" -> true)),
           Out(topicRepo.coll.name.value),
         )

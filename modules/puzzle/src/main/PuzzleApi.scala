@@ -60,7 +60,7 @@ final class PuzzleApi(
             collection = coll,
             selector = $doc(F.users -> user.id),
             projection = none,
-            sort = $sort desc "glicko.r",
+            sort = $sort desc s"${F.glicko}.r",
           ),
           page,
           MaxPerPage(30),

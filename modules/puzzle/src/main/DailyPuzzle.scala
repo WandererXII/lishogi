@@ -82,7 +82,9 @@ final private[puzzle] class DailyPuzzle(
             ),
             UnwindField("puzzle"),
             ReplaceRootField("puzzle"),
-            AddFields($doc("dayScore" -> $doc("$multiply" -> $arr("$plays", "$vote")))),
+            AddFields(
+              $doc("dayScore" -> $doc("$multiply" -> $arr(s"$$${F.plays}", s"$$${F.vote}"))),
+            ),
             Sort(Descending("dayScore")),
             Limit(1),
           )

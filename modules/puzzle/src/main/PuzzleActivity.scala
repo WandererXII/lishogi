@@ -47,7 +47,7 @@ final class PuzzleActivity(
       _.primitiveMap[Puzzle.Id, Double](
         ids = rounds.map(_.id.puzzleId),
         field = s"${Puzzle.BSONFields.glicko}.r",
-        fieldExtractor = _.child("glicko").flatMap(_ double "r"),
+        fieldExtractor = _.child(Puzzle.BSONFields.glicko).flatMap(_ double "r"),
       ) map { ratings =>
         rounds flatMap { round =>
           ratings get round.id.puzzleId map { puzzleRating =>

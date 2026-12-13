@@ -75,7 +75,7 @@ final class StudyPager(
 
   def mineMember(me: User, langCode: String, order: Order, page: Int) =
     paginator(
-      postGameStudy(false) ++ selectMemberId(me.id) ++ $doc("ownerId" $ne me.id),
+      postGameStudy(false) ++ selectMemberId(me.id) ++ $doc(Study.BSONFields.ownerId $ne me.id),
       me.some,
       langCode,
       order,
@@ -85,7 +85,7 @@ final class StudyPager(
   def mineLikes(me: User, langCode: String, order: Order, page: Int) =
     paginator(
       postGameStudy(false) ++ selectLiker(me.id) ++ accessSelect(me.some) ++ $doc(
-        "ownerId" $ne me.id,
+        Study.BSONFields.ownerId $ne me.id,
       ),
       me.some,
       langCode,
@@ -110,7 +110,9 @@ final class StudyPager(
       page: Int,
   ) =
     paginator(
-      postGameStudy(true) ++ $doc("postGameStudy.gameId" $eq s"$gameId") ++ accessSelect(me),
+      postGameStudy(true) ++ $doc(
+        s"${Study.BSONFields.postGameStudy}.gameId" $eq s"$gameId",
+      ) ++ accessSelect(me),
       me,
       langCode,
       order,
@@ -125,7 +127,7 @@ final class StudyPager(
       langCode,
       order,
       page,
-      hint = onlyMine.isDefined option $doc("uids" -> 1, "rank" -> -1),
+      hint = onlyMine.isDefined option $doc(Study.BSONFields.uids -> 1, Study.BSONFields.rank -> -1),
     )
   }
 
@@ -148,13 +150,13 @@ final class StudyPager(
       selector = selector ++ selectLangByCode(StudyPager.Lang.filterLangCode(langCode)),
       projection = studyRepo.projection.some,
       sort = order match {
-        case Order.Hot     => $sort desc "rank"
-        case Order.Newest  => $sort desc "createdAt"
-        case Order.Oldest  => $sort asc "createdAt"
-        case Order.Updated => $sort desc "updatedAt"
-        case Order.Popular => $sort desc "likes"
+        case Order.Hot     => $sort desc Study.BSONFields.rank
+        case Order.Newest  => $sort desc Study.BSONFields.createdAt
+        case Order.Oldest  => $sort asc Study.BSONFields.createdAt
+        case Order.Updated => $sort desc Study.BSONFields.updatedAt
+        case Order.Popular => $sort desc Study.BSONFields.likes
         // mine filter for topic view
-        case Order.Mine => $sort desc "rank"
+        case Order.Mine => $sort desc Study.BSONFields.rank
       },
       hint = hint,
     ) mapFutureList withChaptersAndLiking(me)

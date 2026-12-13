@@ -265,6 +265,8 @@ object User {
     val totpSecret           = "totp"
     val changedCase          = "changedCase"
     val marks                = "marks"
+    val erasedAt             = "erasedAt"
+    val blind                = "blind"
   }
 
   import lila.db.BSON

@@ -72,12 +72,12 @@ final class PuzzleReplayApi(
           import framework._
           Match(
             $doc(
-              "u" -> user.id,
-              "d" $gt DateTime.now.minusDays(days),
-              "w" $ne true,
+              PuzzleRound.BSONFields.user -> user.id,
+              PuzzleRound.BSONFields.date $gt DateTime.now.minusDays(days),
+              PuzzleRound.BSONFields.win $ne true,
             ),
           ) -> List(
-            Sort(Ascending("d")),
+            Sort(Ascending(PuzzleRound.BSONFields.date)),
             PipelineOperator(
               $doc(
                 "$lookup" -> $doc(
@@ -95,7 +95,7 @@ final class PuzzleReplayApi(
                             $doc(
                               "$and" -> $arr(
                                 $doc("$eq" -> $arr("$_id", "$$pid")),
-                                $doc("$in" -> $arr(theme, "$themes")),
+                                $doc("$in" -> $arr(theme, s"$$${Puzzle.BSONFields.themes}")),
                               ),
                             )
                         },

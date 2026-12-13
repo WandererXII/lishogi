@@ -388,7 +388,7 @@ object Node {
 
   }
 
-  object BsonFields {
+  object BSONFields {
     val ply            = "p"
     val usi            = "u"
     val sfen           = "f"

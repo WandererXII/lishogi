@@ -106,17 +106,29 @@ final class PuzzleDashboardApi(
         import framework._
         val resultsGroup = List(
           "nb"     -> SumAll,
-          "wins"   -> Sum(countField("w")),
-          "fixes"  -> Sum(countField("f")),
+          "wins"   -> Sum(countField(PuzzleRound.BSONFields.win)),
+          "fixes"  -> Sum(countField(PuzzleRound.BSONFields.fixedAt)),
           "rating" -> AvgField("puzzle.rating"),
         )
-        Match($doc("u" -> userId, "d" $gt DateTime.now.minusDays(days))) -> List(
-          Sort(Descending("d")),
+        Match(
+          $doc(
+            PuzzleRound.BSONFields.user -> userId,
+            PuzzleRound.BSONFields.date $gt DateTime.now.minusDays(days),
+          ),
+        ) -> List(
+          Sort(Descending(PuzzleRound.BSONFields.date)),
           Limit(10_000),
           PipelineOperator(
             PuzzleRound.puzzleLookup(
               colls,
-              List($doc("$project" -> $doc("themes" -> true, "rating" -> "$glicko.r"))),
+              List(
+                $doc(
+                  "$project" -> $doc(
+                    Puzzle.BSONFields.themes -> true,
+                    "rating"                 -> s"$$${Puzzle.BSONFields.glicko}.r",
+                  ),
+                ),
+              ),
             ),
           ),
           Unwind("puzzle"),

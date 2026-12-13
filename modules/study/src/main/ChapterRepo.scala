@@ -97,21 +97,21 @@ final class ChapterRepo(
     coll(_.updateField($id(chapter.id), "tags", chapter.tags)).void
 
   def setShapes(shapes: lila.tree.Node.Shapes) =
-    setNodeValue(Node.BsonFields.shapes, shapes.value.nonEmpty option shapes) _
+    setNodeValue(Node.BSONFields.shapes, shapes.value.nonEmpty option shapes) _
 
   def setComments(comments: lila.tree.Node.Comments) =
-    setNodeValue(Node.BsonFields.comments, comments.value.nonEmpty option comments) _
+    setNodeValue(Node.BSONFields.comments, comments.value.nonEmpty option comments) _
 
   def setGamebook(gamebook: lila.tree.Node.Gamebook) =
-    setNodeValue(Node.BsonFields.gamebook, gamebook.nonEmpty option gamebook) _
+    setNodeValue(Node.BSONFields.gamebook, gamebook.nonEmpty option gamebook) _
 
   def setGlyphs(glyphs: shogi.format.Glyphs) =
-    setNodeValue(Node.BsonFields.glyphs, glyphs.nonEmpty) _
+    setNodeValue(Node.BSONFields.glyphs, glyphs.nonEmpty) _
 
-  def setClock(clock: Option[lila.common.Centis]) = setNodeValue(Node.BsonFields.clock, clock) _
+  def setClock(clock: Option[lila.common.Centis]) = setNodeValue(Node.BSONFields.clock, clock) _
 
   def forceVariation(force: Boolean) =
-    setNodeValue(Node.BsonFields.forceVariation, force option true) _
+    setNodeValue(Node.BSONFields.forceVariation, force option true) _
 
   // insert node and its children
   // and sets the parent order field
@@ -122,7 +122,7 @@ final class ChapterRepo(
   )(chapter: Chapter): Funit = {
     val set = $doc(subTreeToBsonElements(chapter.root, parentPath, subTree)) ++ {
       (newParent.children.nodes.sizeIs > 1) ?? $doc(
-        pathToField(chapter.root, parentPath, Node.BsonFields.order) -> newParent.children.nodes
+        pathToField(chapter.root, parentPath, Node.BSONFields.order) -> newParent.children.nodes
           .map(_.id),
       )
     }
@@ -157,7 +157,7 @@ final class ChapterRepo(
     }
     set ++ {
       (newParent.children.nodes.sizeIs > 1 && newParent.children.nodes.sizeIs > parent.children.nodes.size) ?? $doc(
-        pathToField(root, parentPath, Node.BsonFields.order) -> newParent.children.nodes.map(_.id),
+        pathToField(root, parentPath, Node.BSONFields.order) -> newParent.children.nodes.map(_.id),
       )
     }
   }
