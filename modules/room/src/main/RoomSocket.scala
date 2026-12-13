@@ -77,7 +77,8 @@ object RoomSocket {
         publicSource(roomId)(PublicSource) foreach { source =>
           chat.write(Chat.Id(roomId.value), userId, msg, source, chatBusChan).unit
         }
-      case Protocol.In.ChatTimeout(roomId, modId, suspect, reason, text) =>
+      case Protocol.In.ChatTimeout(roomId, modId, suspectName, reason, text) =>
+        val suspect = User.normalize(suspectName)
         lila.chat.ChatTimeout.Reason(reason) foreach { r =>
           localTimeout.?? { _(roomId, modId, suspect) } foreach { local =>
             val scope = if (local) ChatTimeout.Scope.Local else ChatTimeout.Scope.Global
