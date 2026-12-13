@@ -40,7 +40,13 @@ export function takebackable(data: GameData): boolean {
 }
 
 export function drawable(data: GameData): boolean {
-  return playable(data) && data.game.plies >= 2 && !data.player.offeringDraw && !hasAi(data);
+  return (
+    playable(data) &&
+    !abortable(data) &&
+    data.game.plies >= 2 &&
+    !data.player.offeringDraw &&
+    !hasAi(data)
+  );
 }
 
 // no adjournment in arena or simul games, same as server
