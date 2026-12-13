@@ -1,7 +1,6 @@
 import { icons } from 'common/icons';
 import { modal } from 'common/modal';
 import { onInsert } from 'common/snabbdom';
-import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 
@@ -72,31 +71,27 @@ function postGameStudyForm(gameId: string, orientation: Color): VNode {
     {
       attrs: { method: 'post', action: '/study/post-game-study' },
       hook: onInsert((el: HTMLFormElement) => {
+        let submitting = false;
         el.addEventListener('submit', (e: any) => {
           e.preventDefault();
-          debounce(
-            () => {
-              window.lishogi.xhr
-                .formToXhr(el)
-                .then(res => res.json())
-                .then(res => {
-                  if (res.redirect) {
-                    window.lishogi.properReload = true;
-                    window.location.href = res.redirect;
-                  }
-                })
-                .catch(error => {
-                  try {
-                    const res = error as Response;
-                    alert(`${res.statusText} - ${res.status}`);
-                  } catch {
-                    console.error(error);
-                  }
-                });
-            },
-            1000,
-            true,
-          )();
+          if (submitting) return;
+          submitting = true;
+          window.lishogi.xhr
+            .formToXhr(el)
+            .then(res => res.json())
+            .then(res => {
+              if (res.redirect) {
+                window.lishogi.properReload = true;
+                window.location.href = res.redirect;
+              } else submitting = false;
+            })
+            .catch(async error => {
+              submitting = false;
+              if (error instanceof Response) {
+                const body = await error.json().catch(() => undefined);
+                alert(body?.error || `${error.status} ${error.statusText}`.trim());
+              } else console.error(error);
+            });
         });
       }),
     },
