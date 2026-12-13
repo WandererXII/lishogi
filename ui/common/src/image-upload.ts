@@ -27,7 +27,7 @@ export function initImageUpload(config: ImageUploadConfig): void {
       <div class="image-upload__dropzone" role="button" tabindex="0" aria-label="Upload cover image">
         <div class="image-upload__idle">
           <p class="image-upload__label">${label}</p>
-          <p class="image-upload__hint">JPG, PNG, WebP; Max 3MB</p>
+          <p class="image-upload__hint">JPG, PNG; Max ${maxSize}MB</p>
         </div>
         <div class="image-upload__progress none">
           <div class="image-upload__spinner"></div>
