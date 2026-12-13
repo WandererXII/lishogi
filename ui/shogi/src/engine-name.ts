@@ -36,7 +36,8 @@ export function engineNameFromCode(code?: EngineCode, level?: number): string {
 }
 
 function isStandardMaterial(sfen: Sfen): boolean {
-  const pos = parseSfen('standard', sfen, false);
+  // strict: EngineConfig requires position.playable(strict = true)
+  const pos = parseSfen('standard', sfen, true);
   if (pos.isErr) return false;
   const board = pos.value.board;
   const hands = pos.value.hands.color('sente').combine(pos.value.hands.color('gote'));
@@ -59,22 +60,22 @@ const ENGINE_NAME_TO_CODE: Record<string, EngineCode> = {
   yaneuraou: EngineCode.YaneuraOu,
   やねうら王: EngineCode.YaneuraOu,
   やねうらおう: EngineCode.YaneuraOu,
-  fairy: EngineCode.Fairy,
+  'fairy stockfish': EngineCode.Fairy,
   'fairy-stockfish': EngineCode.Fairy,
 };
 
+// Only a whole engine name, optionally followed by a level - Namer.engineText: "<engine> <levelX>"
 export function engineFromName(input: string): { code: EngineCode; level?: number } | undefined {
   if (!input) return;
 
-  const lower = input.toLowerCase();
+  const lower = input.trim().toLowerCase();
 
-  const entry = Object.entries(ENGINE_NAME_TO_CODE).find(([name]) => lower.includes(name));
-  if (!entry) return;
-
-  const [_, code] = entry;
-
-  const m = input.match(/(?:level|レベル)\s*([0-9]+)/i);
-  const level = m ? Number(m[1]) : undefined;
-
-  return { code, level };
+  for (const [name, code] of Object.entries(ENGINE_NAME_TO_CODE)) {
+    if (!lower.startsWith(name)) continue;
+    const rest = lower.slice(name.length);
+    if (!rest) return { code };
+    const m = rest.match(/^\s+\S+?\s*([0-9]+)$/);
+    if (m) return { code, level: Number(m[1]) };
+  }
+  return;
 }
