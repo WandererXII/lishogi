@@ -69,7 +69,12 @@ export default function resizeHandle(
         conf.visible ? !conf.visible() : ply - (conf.initialPly || 0) >= 2,
       );
     toggle(conf.ply || 0);
-    window.lishogi.pubsub.on('ply', toggle);
+    // a full shogiground redraw replaces the board and this handle, drop the listener with it
+    const onPly = (ply: number) => {
+      if (el.isConnected) toggle(ply);
+      else window.lishogi.pubsub.off('ply', onPly);
+    };
+    window.lishogi.pubsub.on('ply', onPly);
   }
 
   addNag(el);
