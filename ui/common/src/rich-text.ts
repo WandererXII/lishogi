@@ -61,9 +61,9 @@ export function richHTML(text: string, newLines = true): Hooks {
 const linkPattern = /\b\b(?:https?:\/\/)?(lishogi\.org\/[-–—\w+&'@#/%?=()~|!:,.;]+[\w+&@#/%=~|])/gi;
 const movePattern = /\b(\d+)\s*(\.)\s*(([1-9][a-i])[1-9][a-i](\+|=)?)[!?]{0,5}/gi;
 function moveReplacer(match: string, turn: number) {
-  if (turn < 1 || turn > 200) return match;
-  const ply = turn - 1;
-  return `<a class="jump" data-ply="${ply}">${match}</a>`;
+  // shogi move N is ply N: jump to the position after the move
+  if (turn < 1 || turn > 1000) return match;
+  return `<a class="jump" data-ply="${turn}">${match}</a>`;
 }
 
 const addPlies = (html: string) => html.replace(movePattern, moveReplacer);
