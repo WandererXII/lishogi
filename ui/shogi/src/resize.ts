@@ -23,7 +23,7 @@ export default function resizeHandle(
     start.preventDefault();
 
     const mousemoveEvent = start.type === 'touchstart' ? 'touchmove' : 'mousemove';
-    const mouseupEvent = start.type === 'touchstart' ? 'touchend' : 'mouseup';
+    const mouseupEvents = start.type === 'touchstart' ? ['touchend', 'touchcancel'] : ['mouseup'];
 
     const startPos = eventPosition(start)!;
     const initialZoom = Number.parseInt(
@@ -51,14 +51,12 @@ export default function resizeHandle(
 
     document.addEventListener(mousemoveEvent, resize);
 
-    document.addEventListener(
-      mouseupEvent,
-      () => {
-        document.removeEventListener(mousemoveEvent, resize);
-        document.body.classList.remove('resizing');
-      },
-      { once: true },
-    );
+    const endResize = () => {
+      document.removeEventListener(mousemoveEvent, resize);
+      for (const ev of mouseupEvents) document.removeEventListener(ev, endResize);
+      document.body.classList.remove('resizing');
+    };
+    for (const ev of mouseupEvents) document.addEventListener(ev, endResize);
   };
 
   el.addEventListener('touchstart', startResize, { passive: false });
