@@ -38,7 +38,7 @@ export default function status(
     case 'impasse27':
       return i18n('impasse');
     case 'tryRule':
-      return 'Try rule';
+      return i18n('tryRule');
     case 'perpetualCheck':
       return i18n('perpetualCheck');
     case 'repetition':
