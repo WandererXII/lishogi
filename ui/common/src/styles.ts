@@ -6,6 +6,9 @@ export const cssVar = (name: string): string => {
   return styles().getPropertyValue(name).trim();
 };
 
+const htmlClasses = document.documentElement.classList;
 export const isLight: boolean =
-  document.documentElement.classList.contains('light') ||
-  document.documentElement.classList.contains('custom-light');
+  htmlClasses.contains('light') ||
+  htmlClasses.contains('light-new') ||
+  htmlClasses.contains('custom-light') ||
+  (htmlClasses.contains('system') && window.matchMedia('(prefers-color-scheme: light)').matches);
