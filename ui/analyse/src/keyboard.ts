@@ -125,6 +125,8 @@ export function bind(ctrl: AnalyseCtrl): void {
     kbd.bind(
       't',
       preventing(() => {
+        // same conditions as the "To study" action menu button
+        if (ctrl.study || ctrl.ongoing || ctrl.embed || !document.body.dataset.user) return;
         ctrl.studyModal(true);
         ctrl.redraw();
       }),
