@@ -6,7 +6,7 @@ import { makeSquareName } from 'shogiops/util';
 export function predrop(variant: VariantKey): (piece: Piece, pieces: Pieces) => Key[] {
   return (piece, pieces) => {
     const dims = dimensions(variant);
-    const limitDrops = variant !== 'kyotoshogi';
+    const limitDrops = !['kyotoshogi', 'annanshogi', 'dobutsu'].includes(variant);
     let mask = fullSquareSet(variant);
     if ((piece.role === 'pawn' || piece.role === 'lance') && limitDrops)
       mask = mask.diff(SquareSet.fromRank(piece.color === 'sente' ? 0 : dims.ranks - 1));
