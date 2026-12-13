@@ -89,7 +89,7 @@ function renderInput(ctrl: ChatCtrl): VNode | undefined {
   let placeholder: string;
   if (ctrl.vm.timeout) placeholder = i18n('youHaveBeenTimedOut');
   else if (ctrl.opts.blind) placeholder = 'Chat';
-  else if (ctrl.opts.spectatorNote) placeholder = `Players can't see your messages during game.`;
+  else if (ctrl.opts.spectatorNote) placeholder = i18n('playersCannotSeeMessagesDuringGame');
   else placeholder = i18n('talkInChat');
 
   return h('input.mchat__say', {
@@ -131,7 +131,7 @@ const setupHooks = (ctrl: ChatCtrl, chatEl: HTMLInputElement) => {
       } else {
         spam.report(txt);
         if (spam.hasTeamUrl(txt)) {
-          alert("Please don't advertise teams in the chat.");
+          alert(i18n('noTeamAdsInChat'));
         } else {
           ctrl.post(txt);
         }
@@ -332,11 +332,9 @@ function report(ctrl: ChatCtrl, line: HTMLElement) {
   if (!userA || !tNode) return;
 
   const text = tNode.innerText;
-  if (confirm(`Report "${text}" to moderators?`)) {
-    const userId = userA.href.split('/')[4];
-    if (userId) {
-      flag(ctrl.data.resourceId, userId, text).catch(() => alert(i18n('error.unknown')));
-    }
+  const userId = userA.href.split('/')[4];
+  if (userId && confirm(`${i18nFormat('reportXToModerators', userId)}\n\n"${text}"`)) {
+    flag(ctrl.data.resourceId, userId, text).catch(() => alert(i18n('error.unknown')));
   }
 }
 

@@ -33,7 +33,7 @@ function renderPalantir(ctrl: ChatCtrl) {
     : h('div.mchat__tab.palantir.palantir-slot', {
         attrs: {
           'data-icon': icons.call,
-          title: 'Voice chat',
+          title: i18n('voiceChat'),
         },
         hook: bind('click', () => {
           if (!p.loaded) {

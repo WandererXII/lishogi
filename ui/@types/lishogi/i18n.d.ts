@@ -375,6 +375,8 @@ declare global {
     | 'forceDraw'
     | 'talkInChat'
     | 'playersCannotSeeMessagesDuringGame'
+    | 'noTeamAdsInChat'
+    | 'voiceChat'
     | 'theFirstPersonToComeOnThisUrlWillPlayWithYou'
     | 'shareThisUrlToLetSpectatorsSeeTheGame'
     | 'theComputerAnalysisHasFailed'

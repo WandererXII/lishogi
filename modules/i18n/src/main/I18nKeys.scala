@@ -64,6 +64,8 @@ object I18nKeys {
   val `forceDraw` = new I18nKey("forceDraw")
   val `talkInChat` = new I18nKey("talkInChat")
   val `playersCannotSeeMessagesDuringGame` = new I18nKey("playersCannotSeeMessagesDuringGame")
+  val `noTeamAdsInChat` = new I18nKey("noTeamAdsInChat")
+  val `voiceChat` = new I18nKey("voiceChat")
   val `theFirstPersonToComeOnThisUrlWillPlayWithYou` = new I18nKey("theFirstPersonToComeOnThisUrlWillPlayWithYou")
   val `xResigned` = new I18nKey("xResigned")
   val `xLeftTheGame` = new I18nKey("xLeftTheGame")
