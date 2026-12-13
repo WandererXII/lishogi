@@ -1137,6 +1137,7 @@ declare global {
     | 'failedToLoadNotifications'
     | 'failedToClearNotifications'
     | 'website'
+    | 'dragToResize'
     | 'activity:activity'
     | 'activity:hostedALiveStream'
     | 'activity:signedUp'

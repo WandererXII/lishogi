@@ -1,6 +1,7 @@
 import { loadCssPath } from 'common/assets';
 import { type PrefTypes, prefs } from 'common/prefs';
 import { debounce } from 'common/timings';
+import { i18n } from 'i18n';
 import type { BoardElements } from 'shogiground/types';
 
 type MouchEvent = MouseEvent | TouchEvent;
@@ -92,7 +93,7 @@ function addNag(el: HTMLElement) {
   if (storage.get()) return;
 
   loadCssPath('misc.nag-circle');
-  el.title = 'Drag to resize';
+  el.title = i18n('dragToResize');
   el.innerHTML = '<div class="nag-circle"></div>';
   for (const mousedownEvent of ['touchstart', 'mousedown']) {
     el.addEventListener(
