@@ -18,7 +18,6 @@ export default function (ctrl: SimulCtrl): VNode {
       hook: onInsert(el => {
         $(el).replaceWith(ctrl.opts.$side);
         if (ctrl.opts.chat) {
-          ctrl.opts.chat.data.hostId = ctrl.data.host.id;
           makeChat(ctrl.opts.chat);
         }
       }),

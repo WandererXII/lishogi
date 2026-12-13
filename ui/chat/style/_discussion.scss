@@ -27,10 +27,6 @@
       }
     }
 
-    .deleted {
-      opacity: 0.4;
-    }
-
     .system {
       display: block;
       opacity: 0.65;
@@ -54,10 +50,6 @@
       padding: 0;
       color: theme.$c-font-dim;
       margin-right: 0.4em;
-    }
-
-    .title {
-      margin-right: 4px;
     }
 
     a:not(.user-link) {

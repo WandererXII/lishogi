@@ -41,7 +41,6 @@ object chat {
             .add("sente" -> game.player(shogi.Sente).userId)
             .add("gote" -> game.player(shogi.Gote).userId),
       )
-      .add("finished" -> game.finished)
 
   def json(
       chat: lila.chat.Chat,

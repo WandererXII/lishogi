@@ -5,7 +5,6 @@ import type { PresetCtrl } from './preset';
 export interface ChatOpts {
   data: ChatData;
   writeable: boolean;
-  kobold: boolean;
   blind: boolean;
   timeout: boolean;
   parseMoves: boolean;
