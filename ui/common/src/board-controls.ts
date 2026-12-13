@@ -26,7 +26,7 @@ function dataAct(e: Event): string | null {
   );
 }
 
-function repeater(jump: JumpButton, redraw: Redraw) {
+function repeater(jump: JumpButton, redraw: Redraw, e: PointerEvent) {
   const repeat = () => {
     jump.click();
     redraw();
@@ -36,9 +36,17 @@ function repeater(jump: JumpButton, redraw: Redraw) {
   let delay = 350;
   let timeout = setTimeout(repeat, 500);
   jump.click();
-  document.addEventListener('pointerup', () => clearTimeout(timeout), {
-    once: true,
-  });
+  // touch long-press may fire contextmenu, only stop on it for mouse (e.g. ctrl+click on mac)
+  const docEvents = ['pointerup', 'pointercancel'].concat(
+    e.pointerType === 'mouse' ? ['contextmenu'] : [],
+  );
+  const stop = () => {
+    clearTimeout(timeout);
+    for (const ev of docEvents) document.removeEventListener(ev, stop);
+    window.removeEventListener('blur', stop);
+  };
+  for (const ev of docEvents) document.addEventListener(ev, stop);
+  window.addEventListener('blur', stop);
 }
 
 function jumpButton(direction: JumpDirection, jump: JumpButton): VNode {
@@ -59,9 +67,11 @@ function jumpsControl(jumps: JumpsConfig): VNode {
         bindMobileMousedown(
           el,
           e => {
+            const pe = e as PointerEvent;
+            if (pe.button !== 0) return;
             const action = dataAct(e);
-            if (action === 'prev') repeater(jumps.prev, jumps.redraw);
-            if (action === 'next') repeater(jumps.next, jumps.redraw);
+            if (action === 'prev') repeater(jumps.prev, jumps.redraw, pe);
+            else if (action === 'next') repeater(jumps.next, jumps.redraw, pe);
             else if (action === 'first') jumps.first.click();
             else if (action === 'last') jumps.last.click();
           },

@@ -32,6 +32,11 @@
     }
   }
 
+  .jumps {
+    // panning would cancel a held prev/next
+    touch-action: none;
+  }
+
   .col1-controls {
     display: none;
     width: 100%;
