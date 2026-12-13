@@ -52,7 +52,7 @@ export default function (ctrl: ChatCtrl): Array<VNode | undefined> {
               window.lishogi.pubsub.emit('jump', jumpBtn.getAttribute('data-ply'));
             } else if (mod && modBtn?.parentNode) {
               mod.open(modBtn.parentNode as HTMLElement);
-            } else if (!mod && flagBtn && flagBtn.parentNode) {
+            } else if (flagBtn?.parentNode) {
               report(ctrl, flagBtn.parentNode as HTMLElement);
             }
           },
@@ -350,6 +350,8 @@ function renderLine(ctrl: ChatCtrl, line: Line) {
 
   const userNode = thunk('a', line.u, userLink, [line.u]);
   const lineUsersId = line.u?.toLowerCase();
+  const othersLine = !!ctrl.data.userId && !!lineUsersId && ctrl.data.userId !== lineUsersId;
+  const mod = ctrl.moderation();
 
   return h(
     'li',
@@ -367,14 +369,18 @@ function renderLine(ctrl: ChatCtrl, line: Line) {
             gote: ctrl.opts.players?.gote === lineUsersId,
           },
         },
-    ctrl.moderation()
+    mod?.permissions().timeout
       ? [lineUsersId ? modLineAction() : null, userNode, textNode]
       : [
-          ctrl.data.userId && lineUsersId && ctrl.data.userId !== lineUsersId
+          // local mods (study, team, simul, tournament) keep the report flag
+          mod && othersLine && !mod.permissions().localProtected?.includes(lineUsersId!)
+            ? modLineAction()
+            : null,
+          othersLine
             ? h('i.flag', {
                 attrs: {
                   'data-icon': icons.warning,
-                  title: 'Report',
+                  title: i18nFormat('reportXToModerators', line.u),
                 },
               })
             : null,

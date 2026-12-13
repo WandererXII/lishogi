@@ -166,7 +166,10 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     // unwrite if member lost privileges
     vm.mode.write = vm.mode.write && canContribute;
     li.pubsub.emit('chat.writeable', data.features.chat);
-    li.pubsub.emit('chat.permissions', { local: canContribute });
+    li.pubsub.emit('chat.permissions', {
+      local: canContribute,
+      localProtected: Object.keys(members.dict()), // members can't be timed out locally
+    });
     li.pubsub.emit('palantir.toggle', data.features.chat && !!members.myMember());
     const computer: boolean =
       !isGamebookPlay() && !!(data.chapter.features.computer || data.chapter.practice);

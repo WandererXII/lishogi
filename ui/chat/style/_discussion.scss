@@ -82,6 +82,11 @@
       }
     }
 
+    // local mods get both the mod and the report icon
+    i + i {
+      right: 30px;
+    }
+
     li:hover i {
       opacity: 0.55;
     }

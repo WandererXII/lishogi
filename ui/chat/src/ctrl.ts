@@ -110,14 +110,15 @@ export default function (opts: ChatOpts, redraw: Redraw): ChatCtrl {
   };
 
   const onPermissions = (obj: Permissions) => {
-    let p: keyof Permissions;
-    for (p in obj) opts.permissions[p] = obj[p];
+    Object.assign(opts.permissions, obj);
     instanciateModeration();
     redraw();
   };
 
   function instanciateModeration() {
-    if (opts.permissions.timeout || opts.permissions.local) {
+    if (!opts.permissions.timeout && !opts.permissions.local) moderation = undefined;
+    else if (!moderation) {
+      // reads opts.permissions live, so it can be kept across permission updates
       moderation = moderationCtrl({
         reasons: opts.timeoutReasons || [{ key: 'other', name: 'Inappropriate behavior' }],
         permissions: opts.permissions,

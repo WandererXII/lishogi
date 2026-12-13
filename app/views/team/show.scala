@@ -47,6 +47,7 @@ object show {
               timeout = chat.timeout,
               resourceId = lila.chat.Chat.ResourceId(s"team/${chat.chat.id}"),
               localMod = ctx.userId exists t.leaders.contains,
+              localProtected = t.leaders,
             )
           }),
       ),

@@ -52,11 +52,12 @@ export interface Line {
   d: boolean; // deleted
   c?: Color;
   r?: boolean; // troll
-  title?: string;
+  title?: string; // sent for mobile, unused here
 }
 
 export interface Permissions {
   local?: boolean;
+  localProtected?: string[]; // user ids the server never lets local mods time out
   timeout?: boolean;
   shadowban?: boolean;
 }

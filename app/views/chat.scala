@@ -52,6 +52,7 @@ object chat {
       restricted: Boolean = false,
       loginRequired: Boolean = true,
       localMod: Boolean = false,
+      localProtected: Iterable[String] = Nil,
       palantir: Boolean = false,
   )(implicit ctx: Context) =
     Json
@@ -70,10 +71,10 @@ object chat {
         "writeable" -> writeable,
         "permissions" -> Json
           .obj("local" -> localMod)
+          .add("localProtected" -> localMod.option(localProtected.toList))
           .add("timeout" -> isGranted(_.ChatTimeout))
           .add("shadowban" -> isGranted(_.Shadowban)),
       )
-      .add("kobold" -> ctx.troll)
       .add("blind" -> ctx.blind)
       .add("timeout" -> timeout)
       .add("noteId" -> (withNoteAge.isDefined && ctx.noBlind).option(chat.id.value take 8))

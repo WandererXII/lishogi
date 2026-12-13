@@ -41,6 +41,7 @@ object show {
                 resourceId = lila.chat.Chat.ResourceId(s"study/${c.chat.id}"),
                 palantir = ctx.userId exists sc.study.isMember,
                 localMod = ctx.userId exists sc.study.canContribute,
+                localProtected = sc.study.members.ids,
               )
             },
             "socketVersion" -> socketVersion.value,
