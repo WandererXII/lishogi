@@ -2,6 +2,7 @@ import { isHandicap } from 'shogiops/handicaps';
 import { promotionZone } from 'shogiops/position/util';
 import { parseSfen } from 'shogiops/sfen';
 import type { Rules } from 'shogiops/types';
+import { sfenColor } from './common';
 
 interface ImpasseInfo {
   king: boolean;
@@ -77,25 +78,25 @@ export function impasseInfo(
   };
 }
 
+// Only the side to move can declare impasse
 export function isImpasse(rules: Rules, sfen: Sfen, initialSfen?: Sfen): boolean {
   const info = impasseInfo(rules, sfen, initialSfen);
   if (info) {
-    return (['sente', 'gote'] as const).some(color => {
-      const i = info[color];
-      return (
-        i.king &&
-        i.nbOfPieces >= impasseNecessaryEnteredPieces &&
-        i.pieceValue >=
-          (color === 'sente' ? impasseNecessarySenteScore : impasseNecessaryGoteScore) &&
-        !i.check
-      );
-    });
+    const color = sfenColor(sfen);
+    const i = info[color];
+    return (
+      i.king &&
+      i.nbOfPieces >= impasseNecessaryEnteredPieces &&
+      i.pieceValue >=
+        (color === 'sente' ? impasseNecessarySenteScore : impasseNecessaryGoteScore) &&
+      !i.check
+    );
   } else return false;
 }
 
 function pointOffsetFromSfen(rules: Rules, sfen: string): number {
   const pos = parseSfen(rules, sfen, false);
-  if (pos.isErr || !isHandicap({ sfen: sfen })) return 0;
+  if (pos.isErr || !isHandicap({ sfen, rules })) return 0;
 
   const board = pos.value.board;
   const combinedHand = pos.value.hands.color('sente').combine(pos.value.hands.color('gote'));
@@ -107,11 +108,12 @@ function pointOffsetFromSfen(rules: Rules, sfen: string): number {
     .union(board.byRole('horse'))
     .union(board.byRole('dragon'));
 
-  return (
+  return Math.max(
+    0,
     impasseNecessaryGoteScore * 2 -
-    allPiecesWithoutKings.size() -
-    allMajorPieces.size() * 4 -
-    combinedHand.count() -
-    (combinedHand.get('bishop') + combinedHand.get('rook')) * 4
+      allPiecesWithoutKings.size() -
+      allMajorPieces.size() * 4 -
+      combinedHand.count() -
+      (combinedHand.get('bishop') + combinedHand.get('rook')) * 4,
   );
 }
