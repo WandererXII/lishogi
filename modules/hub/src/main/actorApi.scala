@@ -226,8 +226,8 @@ package shoginet {
   )
   sealed trait StudyChapterReply
   object StudyChapterReply {
-    case object Declined extends StudyChapterReply
-    case object Queued extends StudyChapterReply
+    case object Declined         extends StudyChapterReply
+    case object Queued           extends StudyChapterReply
     case object AlreadyRequested extends StudyChapterReply
   }
 }

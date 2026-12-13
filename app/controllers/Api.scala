@@ -381,11 +381,13 @@ final class Api(
       req: RequestHeader,
       me: Option[lila.user.User],
   )(makeSource: => Source[T, _])(makeResult: Source[T, _] => Result): Result =
-    GlobalConcurrencyLimitPerIP.compose[T](HTTPRequest lastRemoteAddress req) {
-      me.fold[Option[Source[T, _]]](some(makeSource)) { u =>
-        GlobalConcurrencyLimitUser.compose[T](u.id)(some(makeSource))
+    GlobalConcurrencyLimitPerIP
+      .compose[T](HTTPRequest lastRemoteAddress req) {
+        me.fold[Option[Source[T, _]]](some(makeSource)) { u =>
+          GlobalConcurrencyLimitUser.compose[T](u.id)(some(makeSource))
+        }
       }
-    }.fold(lila.memo.ConcurrencyLimit.limitedDefault(1))(makeResult)
+      .fold(lila.memo.ConcurrencyLimit.limitedDefault(1))(makeResult)
 }
 
 private[controllers] object Api {

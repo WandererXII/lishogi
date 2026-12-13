@@ -563,7 +563,9 @@ final class Study(
             possible map {
               case true =>
                 Ok.chunked(
-                  env.study.notationDump(study, flags).map(c => ByteString(encodeNotation(c, flags))),
+                  env.study
+                    .notationDump(study, flags)
+                    .map(c => ByteString(encodeNotation(c, flags))),
                 ).withHeaders(
                   noProxyBufferHeader,
                   CONTENT_DISPOSITION -> s"attachment; filename=${env.study.notationDump filename study}${fileType(flags)}",

@@ -29,9 +29,7 @@ export default function (opts: ChallengeOpts, data: ChallengeData, redraw: () =>
         const pushed =
           c.timeControl.type !== 'clock' &&
           Number.parseInt(li.storage.get('push-subscribed2') || '0', 10) + 86400000 >= Date.now(); // 24h
-        !pushed &&
-          c.challenger &&
-          notify(i18nFormat('challengeFromX', showUser(c.challenger)));
+        !pushed && c.challenger && notify(i18nFormat('challengeFromX', showUser(c.challenger)));
         opts.pulse();
       }
     });
