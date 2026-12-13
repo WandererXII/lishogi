@@ -2,7 +2,12 @@
 // Must match CLDR plural rules (Intl.PluralRules) for whole numbers, since Crowdin creates
 // plural slots from CLDR. Keep in sync with modules/i18n/src/main/I18nQuantity.scala.
 // Only covers languages in constants.ts, anything else gets the default rule.
+// Fractional counts (e.g. 1.5 seconds) go to Intl.PluralRules.
 export function quantity(lang: string): string {
+  return `(()=>{const r=new Intl.PluralRules(${JSON.stringify(lang)}),q=${integerQuantity(lang)};return o=>Number.isInteger(o)?q(o):r.select(o)})()`;
+}
+
+function integerQuantity(lang: string): string {
   switch (lang.split('-')[0]) {
     case 'pt':
       return lang === 'pt-BR' ? `o=>o<=1?"one":"other"` : `o=>o==1?'one':'other'`;
