@@ -22,7 +22,7 @@ export const ids: Record<StatusName, StatusId> = {
   royalsLost: 42,
   bareKing: 43,
   repetition: 44,
-  specialVariantEnd: 45,
+  check: 45,
   illegalMove: 46,
 };
 

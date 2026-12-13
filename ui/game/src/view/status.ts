@@ -73,8 +73,8 @@ export default function status(
       return variant === 'dobutsu' ? i18n('lionCaptured') : i18n('royalsLost');
     case 'bareKing':
       return i18n('bareKing');
-    case 'specialVariantEnd':
-      return i18n('check'); // enough for now
+    case 'check':
+      return i18n('check');
     case 'illegalMove':
       return i18n('illegalMove');
     default:

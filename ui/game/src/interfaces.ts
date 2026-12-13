@@ -75,7 +75,7 @@ export type StatusName =
   | 'repetition'
   | 'royalsLost'
   | 'bareKing'
-  | 'specialVariantEnd'
+  | 'check'
   | 'timeout'
   | 'draw'
   | 'outoftime'
