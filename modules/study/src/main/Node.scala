@@ -171,6 +171,9 @@ object Node {
             newNode = node.copy(children = newChildren)
           } yield {
             if (isDone) update(newNode) -> true
+            // like the client: un-forcing a forced first child is a promotion step
+            else if (newNode.id == mainlineNode.id && newNode.forceVariation)
+              update(newNode.copy(forceVariation = false)) -> true
             else if (newNode.id == mainlineNode.id) update(newNode) -> false
             else Children(newNode +: nodes.filterNot(newNode ==))   -> true
           }
