@@ -6,6 +6,7 @@ function main(data: any) {
     options: { reloadOnResume: true },
   });
   data.chat.withColorTags = true;
+  data.chat.alwaysEnabled = true;
   data.chat && makeChat(data.chat);
 
   wsOnOpen(() => {
