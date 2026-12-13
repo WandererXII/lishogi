@@ -218,6 +218,14 @@ function labelTranslate(k: string): string {
       return i18n('yes');
     case 'no':
       return i18n('no');
+    case 'moves':
+      return i18n('insights:moves');
+    case 'drops':
+      return i18n('insights:drops');
+    case 'total':
+      return i18n('insights:total');
+    case 'average':
+      return i18n('insights:average');
     default:
       return i18n(k as any);
   }
