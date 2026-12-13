@@ -10,15 +10,11 @@ export const i18n = (key: I18nKeyBasic): string => {
 };
 
 const interpolate = (str: string, args: any[]): string => {
-  if (args.length && str.includes('$s')) {
-    for (let i = 1; i < 4; i++) {
-      str = str.replace(`%${i}$s`, () => args[i - 1]);
-    }
-  }
-  args.forEach(arg => {
-    str = str.replace('%s', () => arg);
+  let next = 0;
+  return str.replace(/%(?:(\d)\$)?s/g, (match, pos?: string) => {
+    const i = pos ? Number(pos) - 1 : next++;
+    return i < args.length ? String(args[i]) : match;
   });
-  return str;
 };
 
 export const i18nFormat = (key: I18nKeyInterpolate, ...args: any[]): string => {
