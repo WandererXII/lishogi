@@ -29,7 +29,7 @@ export function status(ctrl: RoundController): void {
     ctrl.data.game.winner,
     handicap,
   );
-  if (s === 'playingRightNow') notation(ctrl.stepAt(ctrl.ply)?.notation);
+  if (ctrl.data.game.status.name === 'started') notation(ctrl.stepAt(ctrl.ply)?.notation);
   else if (window.lishogi.modules.speech) {
     window.lishogi.sound.say({ en: s, ja: s }, false);
     const w = ctrl.data.game.winner;
