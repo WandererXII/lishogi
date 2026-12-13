@@ -218,7 +218,7 @@ final class Round(
           .Game(
             mine.chat,
             timeout = mine.timeout,
-            restricted = game.fromLobby && ctx.isAnon,
+            restricted = false,
           )
           .some
       }
