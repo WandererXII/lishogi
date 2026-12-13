@@ -923,6 +923,7 @@ object I18nKeys {
   val `leavingLobbyAlert` = new I18nKey("leavingLobbyAlert")
   val `oneUrlPerLine` = new I18nKey("oneUrlPerLine")
   val `translate` = new I18nKey("translate")
+  val `translationUnavailable` = new I18nKey("translationUnavailable")
   val `newPlayerIntro` = new I18nKey("newPlayerIntro")
   val `newPlayerRegisterCta` = new I18nKey("newPlayerRegisterCta")
   val `newPlayerPreferences` = new I18nKey("newPlayerPreferences")

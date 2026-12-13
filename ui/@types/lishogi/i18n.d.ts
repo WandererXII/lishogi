@@ -1110,6 +1110,7 @@ declare global {
     | 'leavingLobbyAlert'
     | 'oneUrlPerLine'
     | 'translate'
+    | 'translationUnavailable'
     | 'newPlayerIntro'
     | 'newPlayerRegisterCta'
     | 'newPlayerPreferences'

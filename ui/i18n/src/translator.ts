@@ -37,6 +37,21 @@ declare global {
 // to avoid fetching new models for stuff like 'okk', 'suuuuuuure'
 const passableConfidence = 0.6;
 
+// elements already detected (or being detected), so repeated/overlapping calls skip them
+const checkedElements = new WeakSet<HTMLElement>();
+
+// detector, page (`languageCode` on the server) and Translator API use different codes for some languages
+const langAliases: Record<string, string> = { iw: 'he', nb: 'no', nn: 'no', fil: 'tl' };
+
+// code to pass to the Translator API: base language, except traditional chinese
+function translatorLang(code: string): string {
+  if (/^zh-(hant|tw|hk|mo)\b/i.test(code)) return 'zh-Hant';
+  const base = code.split('-')[0].toLowerCase();
+  return langAliases[base] || base;
+}
+
+const baseLang = (code: string): string => translatorLang(code).split('-')[0];
+
 export async function setupTranslator(
   textSelector: string,
   options?: { textSelector?: string },
@@ -49,8 +64,10 @@ export async function setupTranslator(
 
   document.body.classList.add('translator-enabled');
 
-  const targetLang = document.documentElement.lang || 'en';
-  const textElements = document.querySelectorAll<HTMLElement>(textSelector);
+  const targetLang = translatorLang(document.documentElement.lang || 'en');
+  const textElements = Array.from(document.querySelectorAll<HTMLElement>(textSelector)).filter(
+    el => !checkedElements.has(el),
+  );
   if (!textElements.length) return;
 
   let detector: LanguageDetector | null = null;
@@ -65,11 +82,13 @@ export async function setupTranslator(
   try {
     detector = await LanguageDetector.create();
 
-    for (const el of Array.from(textElements)) {
+    for (const el of textElements) {
+      if (checkedElements.has(el)) continue;
+      checkedElements.add(el);
       if (el.nextElementSibling?.classList.contains('translator-container')) continue;
 
       let cleanText = getText(el);
-      if (!cleanText) return;
+      if (!cleanText) continue;
       // just double the text if it's too short
       if (cleanText.length < 15) cleanText = `${cleanText}\n${cleanText}`;
 
@@ -82,18 +101,13 @@ export async function setupTranslator(
         sourceLang &&
         sourceLang !== 'und' &&
         confidence >= passableConfidence &&
-        sourceLang !== targetLang
+        baseLang(sourceLang) !== baseLang(targetLang)
       ) {
         const container = document.createElement('div');
         container.className = 'translator-container';
-        el.dataset.sourceLang = sourceLang;
+        el.dataset.sourceLang = translatorLang(sourceLang);
 
-        const btn = document.createElement('a');
-        btn.className = 'translate-btn';
-        btn.textContent = i18n('translate');
-        btn.addEventListener('click', buttonClick);
-
-        container.appendChild(btn);
+        container.appendChild(translateButton());
         el.insertAdjacentElement('afterend', container);
       }
     }
@@ -101,6 +115,21 @@ export async function setupTranslator(
     console.error('Language detection setup failed', e);
   } finally {
     if (detector) detector.destroy();
+  }
+
+  function translateButton(): HTMLElement {
+    const btn = document.createElement('a');
+    btn.className = 'translate-btn';
+    btn.textContent = i18n('translate');
+    btn.addEventListener('click', buttonClick);
+    return btn;
+  }
+
+  function errorText(text: string): HTMLElement {
+    const span = document.createElement('span');
+    span.className = 'translator-error';
+    span.textContent = text;
+    return span;
   }
 
   async function buttonClick(e: Event) {
@@ -131,7 +160,7 @@ export async function setupTranslator(
       });
 
       if (availability === 'unavailable') {
-        container.innerHTML = '<span class="translator-error">Translation unavailable.</span>';
+        container.replaceChildren(errorText(i18n('translationUnavailable')));
         return;
       }
 
@@ -162,7 +191,8 @@ export async function setupTranslator(
       container.appendChild(resultEl);
     } catch (err) {
       console.error('Translation Error:', err);
-      container.innerHTML = '<span class="translator-error">Failed.</span>';
+      // keep a button, so a temporary failure (e.g. model download) can be retried
+      container.replaceChildren(errorText(i18n('error.unknown')), translateButton());
     } finally {
       if (translator) translator.destroy();
     }
