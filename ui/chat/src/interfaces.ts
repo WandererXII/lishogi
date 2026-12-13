@@ -104,6 +104,8 @@ export interface NoteOpts {
 export interface NoteCtrl {
   id: string;
   text(): string | undefined;
+  loadFailed(): boolean;
+  saveFailed(): boolean;
   fetch(): void;
   post(text: string): void;
 }

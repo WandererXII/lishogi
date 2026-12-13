@@ -172,6 +172,7 @@ declare global {
   type LishogiFetchInit = {
     cache?: RequestCache;
     signal?: AbortSignal;
+    keepalive?: boolean;
   };
 
   type LishogiXhrFetch<T = any> = ((

@@ -60,7 +60,7 @@ function normalView(ctrl: ChatCtrl) {
     h(
       `div.mchat__content.${active}`,
       active === 'note' && ctrl.note
-        ? [noteView(ctrl.note)]
+        ? noteView(ctrl.note)
         : ctrl.plugin && active === ctrl.plugin.tab.key
           ? [ctrl.plugin.view()]
           : discussionView(ctrl),

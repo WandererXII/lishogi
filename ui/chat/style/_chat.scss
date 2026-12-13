@@ -35,6 +35,11 @@
         outline: none;
         resize: none;
       }
+
+      .note-error {
+        color: theme.$c-bad;
+        padding: 0.5em 1em;
+      }
     }
   }
 }
