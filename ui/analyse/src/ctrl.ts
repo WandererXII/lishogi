@@ -224,7 +224,7 @@ export default class AnalyseCtrl {
 
     const prevTree = merge && this.tree.root;
     this.tree = makeTree(treeOps.reconstruct(this.data.treeParts));
-    if (prevTree) this.tree.merge(prevTree);
+    if (prevTree) treeOps.mergeLocal(this.tree.root, prevTree);
     this.initNotation();
 
     this.actionMenu = new ActionMenuCtrl();

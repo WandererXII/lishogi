@@ -105,6 +105,16 @@ export function merge(n1: Tree.Node, n2: Tree.Node): void {
   });
 }
 
+// adds n2's missing nodes and evals into n1, keeps n1's annotations
+export function mergeLocal(n1: Tree.Node, n2: Tree.Node): void {
+  if (!n1.eval && n2.eval) n1.eval = n2.eval;
+  n2.children.forEach(c => {
+    const existing = childById(n1, c.id);
+    if (existing) mergeLocal(existing, c);
+    else n1.children.push(c);
+  });
+}
+
 export function hasBranching(node: Tree.Node, maxDepth: number): boolean {
   return (
     maxDepth <= 0 ||
