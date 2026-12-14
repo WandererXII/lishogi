@@ -27,4 +27,6 @@
 	<string name="onlyAnalysed">Csak azok a játszmák, ahol számítógépes elemzés elérhető</string>
 	<string name="descending" comment="sort">Descending</string>
 	<string name="ascending" comment="sort">Ascending</string>
+	<string name="permalink" comment="Permanent link to the results of a search">Permalink</string>
+	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
 </resources>
