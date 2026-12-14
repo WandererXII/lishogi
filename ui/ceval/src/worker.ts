@@ -102,8 +102,10 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
   } = {};
 
   start(work: Work): void {
-    if (ThreadedWasmWorker.owners.get(this.opts.module) === false)
-      return this.opts.onError?.(new Error('engine unavailable until reload'));
+    if (ThreadedWasmWorker.owners.get(this.opts.module) === false) {
+      this.opts.onError?.(new Error('engine unavailable until reload'));
+      return;
+    }
     ThreadedWasmWorker.owners.set(this.opts.module, this);
     super.start(work);
   }
