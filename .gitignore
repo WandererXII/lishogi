@@ -35,5 +35,6 @@ hs_*.log
 /ui/@build/**/_*
 
 # ai agents
+.agents/
 .claude/
 .scratch/
