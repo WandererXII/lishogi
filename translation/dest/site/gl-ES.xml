@@ -67,7 +67,7 @@
 	<string name="talkInChat">Por favor, sé correcto na sala de conversa!</string>
 	<string name="playersCannotSeeMessagesDuringGame">Os xogadores non poden ver as túas mensaxes durante a partida!</string>
 	<string name="noTeamAdsInChat">Por favor, non anuncies os equipos na sala de conversa.</string>
-	<string name="voiceChat" comment="Tooltip on the voice chat tab">Voice chat</string>
+	<string name="voiceChat" comment="Tooltip on the voice chat tab">Sala de conversa de voz</string>
 	<string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">A primeira persoa que chegue a este URL xogará contra ti</string>
 	<string name="xResigned" comment="%s - sente(black)/gote(white)">%s rendeuse</string>
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s saíu da partida</string>
@@ -1095,7 +1095,7 @@
 	<string name="leavingLobbyAlert">Ó marchares desta páxina eliminas as túas solicitudes de emparellamento pendentes.</string>
 	<string name="oneUrlPerLine">Unha URL por liña.</string>
 	<string name="translate" comment="Button text used to translate forum posts for example">Traducir</string>
-	<string name="translationUnavailable" comment="Shown instead of a translation when the browser cannot translate between the two languages">Translation unavailable</string>
+	<string name="translationUnavailable" comment="Shown instead of a translation when the browser cannot translate between the two languages">Tradución non dispoñible</string>
 	<string name="newPlayerIntro">Benvido a Lishogi. Se entras por primeira vez, esta guía axudarache a comezar e a descubrir o que este sitio web ofrece.</string>
 	<string name="newPlayerRegisterCta">Crea unha conta para desbloquear todas as funcións</string>
 	<string name="newPlayerPreferences">Personaliza a fasquía do sitio: pezas, taboleiros, notación, sons e máis.</string>
@@ -1129,5 +1129,5 @@
 	<string name="failedToLoadNotifications">Erro ó cargar as notificacións</string>
 	<string name="failedToClearNotifications">Erro ó limpar as notificacións</string>
 	<string name="website">Sitio web</string>
-	<string name="dragToResize" comment="Tooltip on the board resize handle">Drag to resize</string>
+	<string name="dragToResize" comment="Tooltip on the board resize handle">Arrastrar para redimensionar</string>
 </resources>
