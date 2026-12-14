@@ -4,6 +4,7 @@ import { i18nFormat } from 'i18n';
 import { anim } from 'shogiground/anim';
 import type { Api as SgApi } from 'shogiground/api';
 import { userDrop, userMove } from 'shogiground/board';
+import { unpromoteForHand } from 'shogiops/position/util';
 import type { Role, Square } from 'shogiops/types';
 import { h, type VNode } from 'snabbdom';
 
@@ -60,15 +61,23 @@ export function ctrl(root: RootController, step: Step): KeyboardMove {
   let focus = false;
   let handler: KeyboardMoveHandler | undefined;
   let preHandlerBuffer = step;
+  const sgState = root.shogiground.state;
   return {
     move(orig, dest, prom) {
       root.shogiground.cancelMoveOrDrop();
       anim(state => userMove(state, orig, dest, prom), root.shogiground.state);
     },
     drop(key, role) {
-      const color = root.data.player.color;
+      // live side from shogiground: the puzzle root's player.color goes stale
+      const active = sgState.activeColor;
+      const color = active === 'both' ? sgState.turnColor : (active ?? root.data.player.color);
+      // kyoto: a flipped drop names the promoted side; shogiground wants the hand role + prom
+      const handRole = unpromoteForHand(root.data.game.variant.key)(role) || role;
       root.shogiground.cancelMoveOrDrop();
-      anim(state => userDrop(state, { role, color }, key), root.shogiground.state);
+      anim(
+        state => userDrop(state, { role: handRole, color }, key, handRole !== role),
+        root.shogiground.state,
+      );
     },
     sg: root.shogiground,
     update(step) {

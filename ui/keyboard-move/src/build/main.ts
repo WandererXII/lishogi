@@ -1,7 +1,7 @@
 import type { DrawShape } from 'shogiground/draw';
 import { Board } from 'shogiops/board';
 import type { Position } from 'shogiops/position/position';
-import { unpromote } from 'shogiops/position/util';
+import { unpromoteForHand } from 'shogiops/position/util';
 import { parseSfen } from 'shogiops/sfen';
 import { SquareSet } from 'shogiops/square-set';
 import type { Color, Role, Square } from 'shogiops/types';
@@ -71,9 +71,9 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
       if (move) {
         if (isDrop(move))
           shapes.push({
-            orig: { color: pos!.turn, role: move.role },
+            orig: { color: pos!.turn, role: unpromoteForHand(pos!.rules)(move.role) || move.role },
             dest: makeSquareName(move.to),
-            brush: 'confirm',
+            brush: `${!canPlay ? 'pre-' : ''}confirm`,
           });
         else
           shapes.push({
@@ -101,13 +101,13 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
             for (const piece of pieces)
               shapes.push({ orig: makeSquareName(piece), dest: makeSquareName(piece), brush });
           }
-          if (
-            pos.hands.color(pos.turn).get(role) > 0 ||
-            pos.hands.color(pos.turn).get(unpromote(pos.rules)(role) || role) > 0
-          )
+          // kyoto: the flipped side of a hand piece is dropped from the hand piece
+          const handRole =
+            (pos.rules === 'kyotoshogi' && unpromoteForHand(pos.rules)(role)) || role;
+          if (pos.hands.color(pos.turn).get(handRole) > 0)
             shapes.push({
-              orig: { color: pos.turn, role },
-              dest: { color: pos.turn, role },
+              orig: { color: pos.turn, role: handRole },
+              dest: { color: pos.turn, role: handRole },
               brush,
             });
         }
