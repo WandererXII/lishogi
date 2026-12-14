@@ -66,7 +66,7 @@
 	<string name="forceDraw">Reclamar as táboas</string>
 	<string name="talkInChat">Por favor, sé correcto na sala de conversa!</string>
 	<string name="playersCannotSeeMessagesDuringGame">Os xogadores non poden ver as túas mensaxes durante a partida!</string>
-	<string name="noTeamAdsInChat">Please don\'t advertise teams in the chat.</string>
+	<string name="noTeamAdsInChat">Por favor, non anuncies os equipos na sala de conversa.</string>
 	<string name="voiceChat" comment="Tooltip on the voice chat tab">Voice chat</string>
 	<string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">A primeira persoa que chegue a este URL xogará contra ti</string>
 	<string name="xResigned" comment="%s - sente(black)/gote(white)">%s rendeuse</string>
