@@ -163,21 +163,21 @@
   <string name="hintOnDemand" comment="Interactive study lesson">Opcional, pista a petición do xogador:</string>
   <string name="playerTip" comment="Interactive study lesson">Dálle unha pista ó xogador para que poida atopar a xogada correcta</string>
   <string name="playQuestion" comment="Interactive study lesson">Que xogarías nesta posición?</string>
-  <string name="interestingMove" comment="Study move/position annotation">Interesting move</string>
-  <string name="dubiousMove" comment="Study move/position annotation">Dubious move</string>
-  <string name="onlyMove" comment="Study move/position annotation">Only move</string>
+  <string name="interestingMove" comment="Study move/position annotation">Xogada interesante</string>
+  <string name="dubiousMove" comment="Study move/position annotation">Xogada dubidosa</string>
+  <string name="onlyMove" comment="Study move/position annotation">Xogada única</string>
   <string name="zugzwang" comment="Study move/position annotation">Zugzwang</string>
-  <string name="equalPosition" comment="Study move/position annotation">Equal position</string>
-  <string name="unclearPosition" comment="Study move/position annotation">Unclear position</string>
-  <string name="xIsSlightlyBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is slightly better</string>
-  <string name="xIsBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is better</string>
-  <string name="xIsWinning" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is winning</string>
-  <string name="novelty" comment="Study move/position annotation">Novelty</string>
-  <string name="development" comment="Study move/position annotation">Development</string>
-  <string name="initiative" comment="Study move/position annotation">Initiative</string>
-  <string name="attack" comment="Study move/position annotation">Attack</string>
-  <string name="counterplay" comment="Study move/position annotation">Counterplay</string>
-  <string name="timeTrouble" comment="Study move/position annotation">Time trouble</string>
-  <string name="withCompensation" comment="Study move/position annotation">With compensation</string>
-  <string name="withTheIdea" comment="Study move/position annotation">With the idea</string>
+  <string name="equalPosition" comment="Study move/position annotation">Posición igualada</string>
+  <string name="unclearPosition" comment="Study move/position annotation">Posición pouco clara</string>
+  <string name="xIsSlightlyBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s está lixeiramente mellor</string>
+  <string name="xIsBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s está mellor</string>
+  <string name="xIsWinning" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s está gañando</string>
+  <string name="novelty" comment="Study move/position annotation">Novidade</string>
+  <string name="development" comment="Study move/position annotation">Desenvolvemento</string>
+  <string name="initiative" comment="Study move/position annotation">Iniciativa</string>
+  <string name="attack" comment="Study move/position annotation">Ataque</string>
+  <string name="counterplay" comment="Study move/position annotation">Contraataque</string>
+  <string name="timeTrouble" comment="Study move/position annotation">Apuros de tempo</string>
+  <string name="withCompensation" comment="Study move/position annotation">Con compensación</string>
+  <string name="withTheIdea" comment="Study move/position annotation">Coa idea</string>
 </resources>
