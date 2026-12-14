@@ -25,4 +25,6 @@
 	<string name="onlyAnalysed">コンピューター解析のある棋譜だけが対象</string>
 	<string name="descending" comment="sort">降順</string>
 	<string name="ascending" comment="sort">昇順</string>
+	<string name="permalink" comment="Permanent link to the results of a search">Permalink</string>
+	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
 </resources>
