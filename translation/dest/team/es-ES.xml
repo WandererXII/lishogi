@@ -45,4 +45,27 @@ Los jugadores a los que no les guste recibir tus mensajes pueden abandonar el eq
   <string name="upcomingTourns">Próximos torneos</string>
   <string name="completedTourns">Torneos finalizados</string>
   <string name="teamPage">Página del equipo</string>
+  <string name="teamClosed" comment="Shown next to the name of a closed team">CLOSED</string>
+  <string name="teamAlreadyExists">This team already exists</string>
+  <string name="cannotCreateTeam">Cannot create a team</string>
+  <string name="tooManyTeamsCreated">You have created too many teams this week.</string>
+  <string name="cannotJoinTeam">Cannot join the team</string>
+  <string name="tooManyTeamsJoined">You have already joined too many teams.</string>
+  <string name="subscribeToMessages">Subscribe to team messages</string>
+  <string name="messageAllLimit">Your message was not sent, because you have messaged team members too often. Please try again later.</string>
+  <string name="teamChat">Team chat</string>
+  <string name="noChat" comment="Option of the team chat setting">No chat</string>
+  <string name="teamMembers" comment="Option of the team chat setting">Team members</string>
+  <string name="closeTeamHelp">Closes the team forever.</string>
+  <string name="deleteTeamHelp">Deletes the team and its memberships. Cannot be reverted!</string>
+  <string name="onlyInviteTrustedLeaders">Only invite leaders that you fully trust. Team leaders can kick members and other leaders out of the team.</string>
+  <string name="leadersSavedWithoutNonMembers">Saved, without the users who are not members of the team.</string>
+  <string name="leadersNotChanged">The team leaders could not be changed.</string>
+  <string name="userNotInTeam">This user is not a member of the team.</string>
+  <string name="cannotKickCreator">You cannot kick the creator of the team.</string>
+  <string name="userJoinedTooManyTeams">This user has already joined too many teams.</string>
+  <plurals name="xTeamsBattle" comment="%s is the number of teams in a team battle">
+    <item quantity="one">%s team battle</item>
+    <item quantity="other">%s teams battle</item>
+  </plurals>
 </resources>
