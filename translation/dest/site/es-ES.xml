@@ -66,6 +66,8 @@
 	<string name="forceDraw">Declarar tablas</string>
 	<string name="talkInChat">Por favor, sé amable en el chat</string>
 	<string name="playersCannotSeeMessagesDuringGame">Los jugadores no pueden ver tus mensajes durante el juego!</string>
+	<string name="noTeamAdsInChat">Please don\'t advertise teams in the chat.</string>
+	<string name="voiceChat" comment="Tooltip on the voice chat tab">Voice chat</string>
 	<string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">La primera persona que entre en este enlace jugará contigo.</string>
 	<string name="xResigned" comment="%s - sente(black)/gote(white)">%s se ha rendido</string>
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s ha dejado la partida</string>
@@ -1093,6 +1095,7 @@
 	<string name="leavingLobbyAlert">Abandonar esta página elimina tus solicitudes de juego en tiempo real.</string>
 	<string name="oneUrlPerLine">Una URL por línea.</string>
 	<string name="translate" comment="Button text used to translate forum posts for example">Traducir</string>
+	<string name="translationUnavailable" comment="Shown instead of a translation when the browser cannot translate between the two languages">Translation unavailable</string>
 	<string name="newPlayerIntro">Bienvenido/a a Lishogi. Si eres nuevo/a aquí, este resumen te ayudará a empezar y a descubrir todo lo que ofrece el sitio web.</string>
 	<string name="newPlayerRegisterCta">Crea una cuenta para obtener acceso a todas las características</string>
 	<string name="newPlayerPreferences">Personaliza el aspecto del sitio web - paquetes de piezas, tableros, notación, sonidos y más.</string>
@@ -1126,4 +1129,5 @@
 	<string name="failedToLoadNotifications">Failed to load notifications</string>
 	<string name="failedToClearNotifications">Failed to clear notifications</string>
 	<string name="website">Website</string>
+	<string name="dragToResize" comment="Tooltip on the board resize handle">Drag to resize</string>
 </resources>
