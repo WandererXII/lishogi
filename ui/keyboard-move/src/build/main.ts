@@ -46,6 +46,7 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
   let pos: Position | null = null;
   let lastKey: Key | null | undefined;
   let canPlay: boolean | undefined;
+  let drewHints = false; // only clear auto-shapes we drew - others belong to the host page
 
   const submit: Submit = (v: string, submitOpts: SubmitOpts) => {
     opts.input.classList.remove('wrong');
@@ -159,7 +160,10 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
         opts.input.classList.toggle('wrong', wrong);
       }
     }
-    if (!opts.input.classList.contains('wrong')) opts.ctrl.sg.setAutoShapes(shapes);
+    if (!opts.input.classList.contains('wrong') && (shapes.length || drewHints)) {
+      opts.ctrl.sg.setAutoShapes(shapes);
+      drewHints = shapes.length > 0;
+    }
   };
   const clear = () => {
     opts.input.value = '';
