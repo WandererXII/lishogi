@@ -42,7 +42,8 @@ interface RootController {
   shogiground: SgApi;
   clock?: ClockController;
   data: RootData;
-  offerDraw?: (v: boolean, immediately?: boolean) => void;
+  offerDraw?: (v: boolean) => void;
+  showDrawButton?: () => boolean;
   resign?: (v: boolean, force?: boolean) => void;
   submitUsi?: (v: boolean) => void;
   userJumpPlyDelta?: (plyDelta: Ply) => void;
@@ -101,7 +102,7 @@ export function ctrl(root: RootController, step: Step): KeyboardMove {
       root.redraw();
     },
     clock: () => root.clock,
-    draw: () => (root.offerDraw ? root.offerDraw(true, true) : null),
+    draw: () => (root.showDrawButton?.() ? root.offerDraw?.(true) : null),
     resign: v => (root.resign ? root.resign(v, true) : null),
     next: () => root.next?.(),
     vote: (v: boolean) => root.vote?.(v),
