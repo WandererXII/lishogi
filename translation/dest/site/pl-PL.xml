@@ -68,6 +68,8 @@
 	<string name="forceDraw">Ogłoś remis</string>
 	<string name="talkInChat">Bądź uprzejmy na czacie!</string>
 	<string name="playersCannotSeeMessagesDuringGame">Gracze nie widzą twoich wiadomości podczas gry!</string>
+	<string name="noTeamAdsInChat">Please don\'t advertise teams in the chat.</string>
+	<string name="voiceChat" comment="Tooltip on the voice chat tab">Voice chat</string>
 	<string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">Pierwsza osoba, która przejdzie pod ten adres, dołączy do Twojej partii.</string>
 	<string name="xResigned" comment="%s - sente(black)/gote(white)">%s poddały się</string>
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s opuściły grę</string>
@@ -1179,6 +1181,7 @@
 	<string name="leavingLobbyAlert">Leaving this page removes your real time game requests.</string>
 	<string name="oneUrlPerLine">Jeden adres URL na linię.</string>
 	<string name="translate" comment="Button text used to translate forum posts for example">Przetłumacz</string>
+	<string name="translationUnavailable" comment="Shown instead of a translation when the browser cannot translate between the two languages">Translation unavailable</string>
 	<string name="newPlayerIntro">Witaj w lishogi. Jeśli jesteś tu nowy, poniższe przewodniki pozwolą Ci szybko rozpocząć odkrywanie funkcjonalności serwisu.</string>
 	<string name="newPlayerRegisterCta">Utwórz konto, aby odblokować wszystkie funkcje</string>
 	<string name="newPlayerPreferences">Dostosuj wygląd witryny – zestawy bierek, szachownicę, notację, dźwięki i inne.</string>
@@ -1212,4 +1215,5 @@
 	<string name="failedToLoadNotifications">Failed to load notifications</string>
 	<string name="failedToClearNotifications">Failed to clear notifications</string>
 	<string name="website">Website</string>
+	<string name="dragToResize" comment="Tooltip on the board resize handle">Drag to resize</string>
 </resources>
