@@ -246,7 +246,10 @@ function readClocks(clockCtrl: any | undefined) {
   window.lishogi.sound.say({ en: msgs.join('. ') });
 }
 
-function readOpponentName(activeColor: Color | 'both' | undefined, orientation: Color): void {
+function readOpponentName(
+  activeColor: Color | 'both' | undefined,
+  orientation: Color,
+): void {
   // a player sees the opponent on top unless the board is flipped
   const flipped = (activeColor === 'sente' || activeColor === 'gote') && orientation !== activeColor;
   const name = document.querySelector(`.ruser-${flipped ? 'bottom' : 'top'} .name`)?.textContent;
