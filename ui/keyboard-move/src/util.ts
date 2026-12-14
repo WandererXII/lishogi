@@ -49,32 +49,25 @@ export function toMoveOrDrop(str: string, pos: Position): MoveOrDrop | undefined
       const role = roleChar && toRole(pos.rules, roleChar[0]);
 
       if (role) {
-        const candidates = allCandidates(sqs[0], role, pos);
         const piece = { color: pos.turn, role };
-        if ((forceDrop || candidates.isEmpty()) && pos.dropDests(piece).has(sqs[0])) {
+        const moves = Array.from(allCandidates(sqs[0], role, pos), c => ({
+          from: c,
+          to: sqs[0],
+          promotion: pieceCanPromote(pos.rules)(piece, c, sqs[0], undefined) && !unpromotion,
+        }));
+        const legalMoves = moves.filter(m => pos.isLegal(m));
+        if ((forceDrop || !legalMoves.length) && pos.dropDests(piece).has(sqs[0])) {
           const drop = { role, to: sqs[0] };
           return pos.isLegal(drop) ? drop : undefined;
-        } else if (candidates.isSingleSquare())
-          return {
-            from: candidates.first()!,
-            to: sqs[0],
-            promotion:
-              pieceCanPromote(pos.rules)(piece, candidates.first()!, sqs[0], undefined) &&
-              !unpromotion,
-          };
-        else if (japaneseAmbiguitiesR.test(str)) {
-          const amb = str.match(japaneseAmbiguitiesR)!;
-
-          for (const c of candidates) {
-            const jpMove = makeJapaneseMoveOrDrop(pos, { from: c, to: sqs[0] })!;
-            if (amb.every(a => jpMove.includes(a)))
-              return {
-                from: c,
-                to: sqs[0],
-                promotion: pieceCanPromote(pos.rules)(piece, c, sqs[0], undefined) && !unpromotion,
-              };
-          }
         }
+        if (moves.length > 1 && japaneseAmbiguitiesR.test(str)) {
+          const amb = str.match(japaneseAmbiguitiesR)!;
+          const m = moves.find(m =>
+            amb.every(a => makeJapaneseMoveOrDrop(pos, { from: m.from, to: m.to })!.includes(a)),
+          );
+          if (m) return pos.isLegal(m) ? m : undefined;
+        }
+        if (legalMoves.length === 1) return legalMoves[0];
       }
     }
   }
