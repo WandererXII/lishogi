@@ -27,4 +27,6 @@
 	<string name="onlyAnalysed">Só partidas onde a análise por ordenador estea dispoñible</string>
 	<string name="descending" comment="sort">Descendente</string>
 	<string name="ascending" comment="sort">Ascendente</string>
+	<string name="permalink" comment="Permanent link to the results of a search">Permalink</string>
+	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
 </resources>
