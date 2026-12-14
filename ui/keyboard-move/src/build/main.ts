@@ -36,7 +36,6 @@ interface Opts {
 
 interface SubmitOpts {
   submitCommand: boolean;
-  isTrusted?: boolean;
 }
 type Submit = (v: string, submitOpts: SubmitOpts) => void;
 
@@ -50,8 +49,6 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
 
   const submit: Submit = (v: string, submitOpts: SubmitOpts) => {
     opts.input.classList.remove('wrong');
-
-    if (!submitOpts.isTrusted) return;
     v = v.toLowerCase().replace(/\s/g, '');
 
     if (v === '' && submitOpts.submitCommand) {
@@ -194,29 +191,25 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
       });
     }
 
-    submit(opts.input.value, {
-      submitCommand: false,
-      isTrusted: true,
-    });
+    submit(opts.input.value, { submitCommand: false });
   };
 }
 
 let initiated = false; // so that enter keydown to focus, doesn't trigger keyup to submit
+// IME: the Enter confirming a conversion has a composing keydown (isComposing/229), plain keyup
+const isComposing = (e: KeyboardEvent) => e.isComposing || e.keyCode === 229;
 function makeBindings(opts: any, submit: Submit, clear: () => void) {
+  let composing = false; // last keydown was part of an IME composition
   window.lishogi.mousetrap.bind('enter', () => opts.input.focus());
   opts.input.addEventListener('keyup', (e: KeyboardEvent) => {
     if (!e.isTrusted) return;
     const v = (e.target as HTMLInputElement).value;
-    const submitCommand = e.which === 13 && initiated;
+    const submitCommand = e.which === 13 && initiated && !composing && !isComposing(e);
 
     if (v.includes('/')) {
       focusChat();
       clear();
-    } else
-      submit(v, {
-        submitCommand: submitCommand,
-        isTrusted: e.isTrusted,
-      });
+    } else submit(v, { submitCommand });
   });
   opts.input.addEventListener('focus', () => opts.ctrl.setFocus(true));
   opts.input.addEventListener('blur', () => {
@@ -226,7 +219,8 @@ function makeBindings(opts: any, submit: Submit, clear: () => void) {
   // prevent default on arrow keys: they only replay moves
   opts.input.addEventListener('keydown', (e: KeyboardEvent) => {
     initiated = true;
-    if (e.which > 36 && e.which < 41) {
+    composing = isComposing(e);
+    if (!composing && e.which > 36 && e.which < 41) {
       if (e.which === 37) opts.ctrl.jump(-1);
       else if (e.which === 38) opts.ctrl.jump(-999);
       else if (e.which === 39) opts.ctrl.jump(1);
