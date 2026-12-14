@@ -66,6 +66,8 @@
 	<string name="forceDraw">Beraberlik ilan et</string>
 	<string name="talkInChat">Lütfen sohbette nazik ol!</string>
 	<string name="playersCannotSeeMessagesDuringGame">Oyun esnasında oyuncular mesajlarınızı göremezler!</string>
+	<string name="noTeamAdsInChat">Please don\'t advertise teams in the chat.</string>
+	<string name="voiceChat" comment="Tooltip on the voice chat tab">Voice chat</string>
 	<string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">Bağlantıya ilk ulaşan kişi rakibiniz olacak.</string>
 	<string name="xResigned" comment="%s - sente(black)/gote(white)">%s çekildi</string>
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s oyunu terk etti</string>
@@ -1093,6 +1095,7 @@
 	<string name="leavingLobbyAlert">Bu sayfadan ayrılmanız, gerçek zamanlı oyun isteklerinizi siler.</string>
 	<string name="oneUrlPerLine">Her satıra bir URL.</string>
 	<string name="translate" comment="Button text used to translate forum posts for example">Çevir</string>
+	<string name="translationUnavailable" comment="Shown instead of a translation when the browser cannot translate between the two languages">Translation unavailable</string>
 	<string name="newPlayerIntro">Lishogi\'ye hoş geldiniz. Eğer yeniyseniz, bu kısa genel bakış, başlamanıza ve sitenin neler sunduğunu keşfetmenize yardımcı olacaktır.</string>
 	<string name="newPlayerRegisterCta">Bütün özellikleri açmak için hesap oluşturun</string>
 	<string name="newPlayerPreferences">Sitenin görünümünü ve işlevselliğini özelleştirin - parça setleri, tahtalar, notasyon, sesler ve daha fazlası.</string>
@@ -1126,4 +1129,5 @@
 	<string name="failedToLoadNotifications">Failed to load notifications</string>
 	<string name="failedToClearNotifications">Failed to clear notifications</string>
 	<string name="website">Website</string>
+	<string name="dragToResize" comment="Tooltip on the board resize handle">Drag to resize</string>
 </resources>
