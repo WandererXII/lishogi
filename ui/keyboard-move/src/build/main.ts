@@ -4,7 +4,7 @@ import type { Position } from 'shogiops/position/position';
 import { unpromote } from 'shogiops/position/util';
 import { parseSfen } from 'shogiops/sfen';
 import { SquareSet } from 'shogiops/square-set';
-import type { Role, Square } from 'shogiops/types';
+import type { Color, Role, Square } from 'shogiops/types';
 import { isDrop, makeSquareName, opposite } from 'shogiops/util';
 import type { KeyboardMove, KeyboardMoveHandler } from '../ctrl';
 import {
@@ -127,7 +127,8 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
         }
       } else if (v.length > 0 && 'who'.startsWith(v)) {
         if ('who' === v) {
-          readOpponentName();
+          const { activeColor, orientation } = opts.ctrl.sg.state;
+          readOpponentName(activeColor, orientation);
           clear();
         }
       } else if (v.length > 0 && 'draw'.startsWith(v)) {
@@ -245,9 +246,11 @@ function readClocks(clockCtrl: any | undefined) {
   window.lishogi.sound.say({ en: msgs.join('. ') });
 }
 
-function readOpponentName(): void {
-  const opponentName = document.querySelector('.ruser-top name') as HTMLInputElement;
-  window.lishogi.sound.say({ en: opponentName.innerText.split('\n')[0] });
+function readOpponentName(activeColor: Color | 'both' | undefined, orientation: Color): void {
+  // a player sees the opponent on top unless the board is flipped
+  const flipped = (activeColor === 'sente' || activeColor === 'gote') && orientation !== activeColor;
+  const name = document.querySelector(`.ruser-${flipped ? 'bottom' : 'top'} .name`)?.textContent;
+  if (name) window.lishogi.sound.say({ en: name });
 }
 
 function simplePlural(nb: number, word: string) {
