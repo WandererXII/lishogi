@@ -78,7 +78,8 @@ interface ThreadedWasmWorkerOpts {
   baseUrl: string;
   module: NnueModule | 'Stockfish';
   version: string;
-  wasmMemory: WebAssembly.Memory;
+  /** Created only when the module is instantiated, after the eval files are downloaded. */
+  wasmMemory(): WebAssembly.Memory;
   downloadProgress?: (mb: number) => void;
   cache?: Cache;
   /** Eval files to place in the engine's virtual filesystem before boot. */
@@ -145,7 +146,7 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
       try {
         await cache.set(url, version, data);
       } catch (e) {
-        console.debug('ceval: idb cache store failed:', e);
+        console.warn(`ceval: could not cache ${url}, it will be downloaded again next time:`, e);
       }
     }
     return data;
@@ -166,6 +167,14 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
     await loadScript(
       assetUrl(`${this.opts.baseUrl + this.opts.baseName}.js`, { version, sameDomain: true }),
     );
+    // Fetch the eval files before instantiating the module: its shared wasm memory is
+    // most of a gigabyte for the larger nets and does not have to be held while the
+    // net is still downloading.
+    const evalFiles: { fsPath: string; data: ArrayBuffer }[] = [];
+    for (const { url, fsPath } of this.opts.evalFiles || []) {
+      evalFiles.push({ fsPath, data: await this.fetchBinary(url, version) });
+    }
+
     const engine = await (window as any)[this.opts.module]!({
       wasmBinary,
       locateFile: (path: string) =>
@@ -173,15 +182,14 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
           version: version,
           sameDomain: true,
         }),
-      wasmMemory: this.opts.wasmMemory,
+      wasmMemory: this.opts.wasmMemory(),
       onAbort: (reason: string) => this.onBootError(new Error(`engine aborted: ${reason}`)),
     });
 
     // Place eval files in the virtual filesystem. The engine reads them from
     // EvalDir while handling `isready`, so they must be present before the
     // first command is sent.
-    for (const { url, fsPath } of this.opts.evalFiles || []) {
-      const data = await this.fetchBinary(url, version);
+    for (const { fsPath, data } of evalFiles) {
       const dir = fsPath.slice(0, fsPath.lastIndexOf('/'));
       if (dir) {
         try {

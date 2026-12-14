@@ -286,7 +286,7 @@ export default function (opts: CevalOpts): CevalCtrl {
               opts.redraw();
             }),
             version: net.version,
-            wasmMemory: sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
+            wasmMemory: () => sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
             // The nets are shipped as external eval files, not embedded.
             evalFiles: net.evalFiles.map(file => ({
               url: `vendors/${net.dir}/eval/${file}`,
@@ -303,7 +303,7 @@ export default function (opts: CevalOpts): CevalCtrl {
             baseUrl: 'vendors/fairy-stockfish-nnue.wasm/',
             module: 'Stockfish',
             version: '4d4b393',
-            wasmMemory: sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
+            wasmMemory: () => sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
             onError: onWorkerError,
           });
         }
@@ -396,6 +396,8 @@ export default function (opts: CevalOpts): CevalCtrl {
       if (!enabled() && !document.hidden) {
         const disable = window.lishogi.storage.get('ceval.disable') || cevalDisabledSentinel;
         if (disable) window.lishogi.tempStorage.set('ceval.enabled-after', disable);
+        // Keep the cached net (up to 172 MB) from being evicted under storage pressure.
+        if (technology === 'nnue') void navigator.storage?.persist?.();
         enabled(true);
       } else {
         window.lishogi.tempStorage.set('ceval.enabled-after', '');

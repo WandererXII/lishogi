@@ -348,7 +348,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
           h('span', [
             h('br'),
             instance.bootFailed()
-              ? 'The engine failed to start. This device may not have enough memory: pick a smaller net.'
+              ? 'The engine failed to start. This device may not have enough memory, or the engine files could not be downloaded: pick a smaller net or reload the page.'
               : analysable
                 ? i18n('inLocalBrowser')
                 : unsupportedVariants.includes(instance.variant.key)
