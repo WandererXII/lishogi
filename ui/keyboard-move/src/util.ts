@@ -141,7 +141,7 @@ export function toRole(variant: VariantKey, str: string): Role | undefined {
     }
   } else if (str.length === 1) {
     str = str.replace('h', '+b').replace('d', '+r').replace('o', 'k');
-    if (variant !== 'kyotoshogi') str.replace('t', '+p');
+    if (variant !== 'kyotoshogi') str = str.replace('t', '+p');
   }
   return forsythToRole(variant)(str) || kanjiToRole(str)[0] || csaToRole(str.toUpperCase());
 }
