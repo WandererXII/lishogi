@@ -10,7 +10,7 @@ import { parseSquareName } from 'shogiops/util';
 
 const fileR: RegExp = /(?:[１２３４５６７８９]|[一二三四五六七八九]|[1-9])/;
 const rankR: RegExp = /(?:[１２３４５６７８９]|[一二三四五六七八九]|[1-9]|[a-i])/;
-const keyR: RegExp = new RegExp(`${fileR.source}${rankR.source}`, 'g');
+export const keyR: RegExp = new RegExp(`${fileR.source}${rankR.source}`, 'g');
 const japaneseAmbiguitiesR: RegExp = /左|右|上|行|引|寄|直/;
 
 export const allRolesR: RegExp =

@@ -11,6 +11,7 @@ import {
   allCandidates,
   allRolesR,
   KKlastDestR,
+  keyR,
   regexMatchAllSquares,
   toMoveOrDrop,
   toRole,
@@ -82,7 +83,8 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
           });
       } else if (pos) {
         const sqs = regexMatchAllSquares(v);
-        const m = v.match(allRolesR)?.[0] || '';
+        // strip the square first - rank letters b/d/g/h are also role letters
+        const m = (sqs.length === 1 ? v.replace(keyR, '') : v).match(allRolesR)?.[0] || '';
         const forceDrop = v.includes('*') || v.includes('打');
         const role = toRole(pos.rules, m);
         const brush = `${!canPlay ? 'pre-' : ''}suggest`;
