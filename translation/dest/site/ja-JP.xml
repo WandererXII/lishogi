@@ -65,6 +65,8 @@
 	<string name="forceDraw">引き分けにする</string>
 	<string name="talkInChat">チャットでは礼儀を忘れず</string>
 	<string name="playersCannotSeeMessagesDuringGame">Players cannot see your messages during the game!</string>
+	<string name="noTeamAdsInChat">Please don\'t advertise teams in the chat.</string>
+	<string name="voiceChat" comment="Tooltip on the voice chat tab">Voice chat</string>
 	<string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">このURLを最初にクリックした人があなたと対局します。</string>
 	<string name="xResigned" comment="%s - sente(black)/gote(white)">%sが投了しました</string>
 	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%sが退席しました</string>
@@ -1051,6 +1053,7 @@
 	<string name="leavingLobbyAlert">このページを離れると、実時間対局のリクエストは削除されます。</string>
 	<string name="oneUrlPerLine">1行につき1つのURL</string>
 	<string name="translate" comment="Button text used to translate forum posts for example">翻訳</string>
+	<string name="translationUnavailable" comment="Shown instead of a translation when the browser cannot translate between the two languages">Translation unavailable</string>
 	<string name="newPlayerIntro">Lishogiへようこそ。初めての方は、この簡単な案内で使い始め方やサイトでできることが分かります。</string>
 	<string name="newPlayerRegisterCta">アカウントを作成してすべての機能を利用</string>
 	<string name="newPlayerPreferences">駒のデザイン、盤面、棋譜表記、効果音など、サイトの見た目や使い心地をカスタマイズできます。</string>
@@ -1084,4 +1087,5 @@
 	<string name="failedToLoadNotifications">Failed to load notifications</string>
 	<string name="failedToClearNotifications">Failed to clear notifications</string>
 	<string name="website">Website</string>
+	<string name="dragToResize" comment="Tooltip on the board resize handle">Drag to resize</string>
 </resources>
