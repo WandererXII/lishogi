@@ -21,5 +21,12 @@ export async function getPackages(rootDir: string): Promise<Project[]> {
 }
 
 export function getPackageFromPath(pkgs: Project[], filepath: string): Project | undefined {
-  return pkgs.find(p => filepath.startsWith(`${p.rootDirRealPath}/`));
+  // glob() returns slash separated paths, while rootDirRealPath uses backslashes
+  // on Windows.
+  const normalized = filepath.replace(/\\/g, '/');
+  return pkgs.find(
+    p =>
+      normalized.startsWith(`${p.rootDirRealPath.replace(/\\/g, '/')}/`) ||
+      filepath.startsWith(`${p.rootDirRealPath}/`),
+  );
 }

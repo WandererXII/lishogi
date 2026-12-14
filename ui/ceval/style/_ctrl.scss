@@ -1,4 +1,6 @@
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/z-index' as z;
 @use 'pkg:common/abstract/functions';
 @use 'pkg:common/theme';
 
@@ -153,6 +155,85 @@
     &.hidden {
       opacity: 0.3;
       pointer-events: none;
+    }
+  }
+}
+
+.engine-picker {
+  display: inline-block;
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-inline: 3px solid transparent;
+      border-top: 4px solid currentColor;
+      opacity: 0.7;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: theme.$c-primary;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  &__list {
+    @extend %box-radius;
+
+    @include mixins.box-shadow;
+
+    position: fixed;
+    z-index: z.get('dropdown');
+    display: flex;
+    flex-direction: column;
+    min-width: 7em;
+    background: theme.$c-bg-popup;
+    border: theme.$border;
+    font-size: 12px;
+    line-height: 16px;
+
+    button {
+      border: 0;
+      padding: 5px 10px;
+      background: transparent;
+      color: theme.$c-font;
+      font: inherit;
+      text-align: start;
+      white-space: nowrap;
+      cursor: pointer;
+
+      &:hover {
+        @extend %metal-hover;
+      }
+
+      &.current {
+        background: theme.$c-primary;
+        color: theme.$c-primary-over;
+      }
+
+      &:focus-visible {
+        outline: 1px dotted currentColor;
+        outline-offset: -3px;
+      }
     }
   }
 }

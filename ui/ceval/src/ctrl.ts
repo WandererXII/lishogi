@@ -6,11 +6,13 @@ import { EngineCode, engineCode, engineNameFromCode } from 'shogi/engine-name';
 import { isImpasse } from 'shogi/impasse';
 import { initialSfen, parseSfen } from 'shogiops/sfen';
 import { Cache } from './cache';
+import { defaultNnueNet, getNnueNet } from './nets';
 import type {
   CevalCtrl,
   CevalOpts,
   CevalTechnology,
   Hovering,
+  NnueEngine,
   PvBoard,
   Started,
   Step,
@@ -78,6 +80,7 @@ export default function (opts: CevalOpts): CevalCtrl {
     return opts.storageKeyPrefix ? `${opts.storageKeyPrefix}.${k}` : k;
   };
   const enableNnue = storedProp('ceval.enable-nnue', true);
+  const nnueEngine = storedProp<NnueEngine>(storageKey('ceval.nnue-engine'), defaultNnueNet.value);
 
   // check root position
   const analysable = isAnalysable(opts.variant.key, opts.initialSfen);
@@ -255,16 +258,22 @@ export default function (opts: CevalOpts): CevalCtrl {
       if (technology == 'nnue') {
         const minMemory = 2048;
         const maxMemory = maxWasmPages(minMemory);
+        const net = getNnueNet(nnueEngine());
         worker = new ThreadedWasmWorker({
-          baseName: 'yaneuraou.k-p',
-          baseUrl: 'vendors/yaneuraou.k-p/lib/',
-          module: 'YaneuraOu_K_P',
+          baseName: net.dir,
+          baseUrl: `vendors/${net.dir}/lib/`,
+          module: net.module,
           downloadProgress: throttle(200, mb => {
             downloadProgress(mb);
             opts.redraw();
           }),
-          version: 'd49b90b2A',
+          version: net.version,
           wasmMemory: sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
+          // The nets are shipped as external eval files, not embedded.
+          evalFiles: [
+            { url: `vendors/${net.dir}/eval/nn.bin`, fsPath: '/eval/nn.bin' },
+            { url: `vendors/${net.dir}/eval/progress.bin`, fsPath: '/eval/progress.bin' },
+          ],
           cache: window.indexedDB && new Cache('ceval-wasm-cache'),
         });
       } else if (technology == 'hce') {
@@ -375,6 +384,7 @@ export default function (opts: CevalOpts): CevalCtrl {
     variant: opts.variant,
     isDeeper,
     goDeeper,
+    nnueEngine,
     canGoDeeper: () =>
       technology !== 'none' &&
       curDepth() < 99 &&

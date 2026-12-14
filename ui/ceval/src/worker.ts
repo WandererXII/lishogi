@@ -12,11 +12,23 @@ type WasmEngineModule = (opts: {
 interface Engine {
   addMessageListener(cb: (msg: string) => void): void;
   postMessage(msg: string): void;
+  FS: {
+    mkdir(path: string): void;
+    writeFile(path: string, data: Uint8Array): void;
+  };
+}
+
+interface EvalFile {
+  /** Asset path (same scheme as the wasm file), e.g. `vendors/yaneuraou.k-p/eval/nn.bin`. */
+  url: string;
+  /** Destination path in the engine's virtual filesystem, e.g. `/eval/nn.bin`. */
+  fsPath: string;
 }
 
 declare global {
   interface Window {
     YaneuraOu_K_P?: WasmEngineModule;
+    YaneuraOu_K_P_Micro?: WasmEngineModule;
     Fairy?: WasmEngineModule;
   }
 }
@@ -50,84 +62,120 @@ export abstract class AbstractWorker<T> {
 interface ThreadedWasmWorkerOpts {
   baseName: string;
   baseUrl: string;
-  module: 'YaneuraOu_K_P' | 'Stockfish';
+  module: 'YaneuraOu_K_P' | 'YaneuraOu_K_P_Micro' | 'Stockfish';
   version: string;
   wasmMemory: WebAssembly.Memory;
   downloadProgress?: (mb: number) => void;
   cache?: Cache;
+  /** Eval files to place in the engine's virtual filesystem before boot. */
+  evalFiles?: EvalFile[];
 }
 
 export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
-  private static protocols = { YaneuraOu_K_P: new Protocol(), Stockfish: new Protocol() };
-  private static engine: { YaneuraOu_K_P?: Engine; Stockfish?: Engine } = {};
+  private static protocols = {
+    YaneuraOu_K_P: new Protocol(),
+    YaneuraOu_K_P_Micro: new Protocol(),
+    Stockfish: new Protocol(),
+  };
+  private static engine: {
+    YaneuraOu_K_P?: Engine;
+    YaneuraOu_K_P_Micro?: Engine;
+    Stockfish?: Engine;
+  } = {};
 
   protected getProtocol(): Protocol {
     return ThreadedWasmWorker.protocols[this.opts.module];
   }
 
+  /**
+   * Fetch an asset as ArrayBuffer, going through the IndexedDB cache when available.
+   * Used for both the wasm binary and the external eval files.
+   */
+  private async fetchBinary(url: string, version: string): Promise<ArrayBuffer> {
+    const cache = this.opts.cache;
+    if (cache) {
+      try {
+        const [found, cached] = await cache.get(url, version);
+        if (found) return cached;
+      } catch (e) {
+        console.debug('ceval: idb cache load failed:', e);
+      }
+    }
+
+    const data: ArrayBuffer = await new Promise((resolve, reject) => {
+      const req = new XMLHttpRequest();
+      req.open('GET', assetUrl(url, { version }), true);
+      req.responseType = 'arraybuffer';
+      req.onerror = event => reject(event);
+      req.onprogress = event => this.opts.downloadProgress?.(event.loaded);
+      req.onload = _ => {
+        this.opts.downloadProgress?.(0);
+        if (req.status < 200 || req.status >= 300 || !req.response?.byteLength)
+          reject(new Error(`ceval: failed to fetch ${url} (HTTP ${req.status})`));
+        else resolve(req.response);
+      };
+      req.send();
+    });
+
+    if (cache) {
+      try {
+        await cache.set(url, version, data);
+      } catch (e) {
+        console.debug('ceval: idb cache store failed:', e);
+      }
+    }
+    return data;
+  }
+
   protected async boot(cfg: Config): Promise<void> {
-    if (!ThreadedWasmWorker.engine[this.opts.module]) {
-      const version = this.opts.version;
-      const cache = this.opts.cache;
+    if (ThreadedWasmWorker.engine[this.opts.module]) return;
 
-      // Fetch WASM file ourselves, for caching and progress indication.
-      let wasmBinary: ArrayBuffer | undefined;
-      if (cache) {
-        const wasmPath = `${this.opts.baseUrl + this.opts.baseName}.wasm`;
-        if (cache) {
-          try {
-            const [found, data] = await cache.get(wasmPath, version);
-            if (found) wasmBinary = data;
-          } catch (e) {
-            console.debug('ceval: idb cache load failed:', e);
-          }
-        }
+    const version = this.opts.version;
 
-        if (!wasmBinary) {
-          wasmBinary = await new Promise((resolve, reject) => {
-            const req = new XMLHttpRequest();
-            req.open('GET', assetUrl(wasmPath, { version }), true);
-            req.responseType = 'arraybuffer';
-            req.onerror = event => reject(event);
-            req.onprogress = event => this.opts.downloadProgress?.(event.loaded);
-            req.onload = _ => {
-              this.opts.downloadProgress?.(0);
-              resolve(req.response);
-            };
-            req.send();
-          });
-        }
+    // Fetch the wasm ourselves only when it can be cached; otherwise let the Emscripten
+    // loader fetch it same-origin, as it did before the nets became external files.
+    const wasmBinary = this.opts.cache
+      ? await this.fetchBinary(`${this.opts.baseUrl + this.opts.baseName}.wasm`, version)
+      : undefined;
 
+    // Load Emscripten module.
+    await loadScript(
+      assetUrl(`${this.opts.baseUrl + this.opts.baseName}.js`, { version, sameDomain: true }),
+    );
+    const engine = await (window as any)[this.opts.module]!({
+      wasmBinary,
+      locateFile: (path: string) =>
+        assetUrl(this.opts.baseUrl + path, {
+          version: version,
+          sameDomain: true,
+        }),
+      wasmMemory: this.opts.wasmMemory,
+    });
+
+    // Place eval files in the virtual filesystem. The engine reads them from
+    // EvalDir while handling `isready`, so they must be present before the
+    // first command is sent.
+    for (const { url, fsPath } of this.opts.evalFiles || []) {
+      const data = await this.fetchBinary(url, version);
+      const dir = fsPath.slice(0, fsPath.lastIndexOf('/'));
+      if (dir) {
         try {
-          await cache.set(wasmPath, version, wasmBinary);
-        } catch (e) {
-          console.debug('ceval: idb cache store failed:', e);
+          engine.FS.mkdir(dir);
+        } catch {
+          // directory already exists
         }
       }
-
-      // Load Emscripten module.
-      await loadScript(
-        assetUrl(`${this.opts.baseUrl + this.opts.baseName}.js`, { version, sameDomain: true }),
-      );
-      const engine = await (window as any)[this.opts.module]!({
-        wasmBinary,
-        locateFile: (path: string) =>
-          assetUrl(this.opts.baseUrl + path, {
-            version: version,
-            sameDomain: true,
-          }),
-        wasmMemory: this.opts.wasmMemory,
-      });
-
-      const protocol = this.getProtocol();
-      protocol.config = cfg;
-      engine.addMessageListener(protocol.received.bind(protocol));
-      protocol.connected(msg => {
-        console.info(`Engine <- ${msg}`);
-        engine.postMessage(msg);
-      });
-      ThreadedWasmWorker.engine[this.opts.module] = engine;
+      engine.FS.writeFile(fsPath, new Uint8Array(data));
     }
+
+    const protocol = this.getProtocol();
+    protocol.config = cfg;
+    engine.addMessageListener(protocol.received.bind(protocol));
+    protocol.connected(msg => {
+      console.info(`Engine <- ${msg}`);
+      engine.postMessage(msg);
+    });
+    ThreadedWasmWorker.engine[this.opts.module] = engine;
   }
 
   destroy(): void {
