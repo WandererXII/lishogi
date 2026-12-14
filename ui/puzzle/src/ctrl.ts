@@ -318,8 +318,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function instanciateKeyboard(): void {
-    const parent = tree.parentNode(vm.path);
-    const lastMove = parent.usi ? parseUsi(parent.usi) : undefined;
+    const lastMove = vm.node.usi ? parseUsi(vm.node.usi) : undefined;
 
     if (!keyboardMove) {
       keyboardMove = makeKeyboardMove(
@@ -456,8 +455,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     }
     vm.autoScrollRequested = true;
     if (keyboardMove) {
-      const parent = tree.parentNode(vm.path);
-      const lastMove = parent.usi ? parseUsi(parent.usi) : undefined;
+      const lastMove = vm.node.usi ? parseUsi(vm.node.usi) : undefined;
       keyboardMove.update({ sfen: vm.node.sfen, lastSquare: lastMove?.to });
     }
     window.lishogi.pubsub.emit('ply', vm.node.ply);

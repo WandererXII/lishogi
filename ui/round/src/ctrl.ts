@@ -649,7 +649,7 @@ export default class RoundController {
     if (this.keyboardMove)
       this.keyboardMove.update({
         sfen: step.sfen,
-        lastSquare: lastStep?.usi ? parseUsi(lastStep.usi)?.to : undefined,
+        lastSquare: this.stepDest(step),
       });
     speech.notation(step.notation);
   };
@@ -682,7 +682,7 @@ export default class RoundController {
     if (this.keyboardMove)
       this.keyboardMove.update({
         sfen: d.steps[d.steps.length - 1].sfen,
-        lastSquare: this.stepDest(d.steps[d.steps.length - 2]),
+        lastSquare: this.stepDest(d.steps[d.steps.length - 1]),
       });
   };
 
@@ -993,7 +993,7 @@ export default class RoundController {
     if (this.data.pref.keyboardMove && this.data.game.variant.key !== 'chushogi') {
       this.keyboardMove = makeKeyboardMove(this, {
         sfen: this.stepAt(this.ply).sfen,
-        lastSquare: this.stepDest(this.stepAt(this.ply - 1)),
+        lastSquare: this.stepDest(this.stepAt(this.ply)),
       });
       requestAnimationFrame(() => this.redraw());
     }
