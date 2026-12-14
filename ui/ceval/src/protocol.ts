@@ -29,10 +29,8 @@ export class Protocol {
   connected(send: (cmd: string) => void): void {
     this.send = send;
 
-    this.options = new Map([
-      ['Threads', '1'],
-      ['MultiPV', '1'],
-    ]);
+    // Engine defaults can differ from the requested thread count (NAGISA defaults to four).
+    this.options = new Map([['MultiPV', '1']]);
     this.send('usi');
   }
 
@@ -238,7 +236,7 @@ export class Protocol {
   }
 
   isYaneuraOu(): boolean {
-    return !!this.engineName?.startsWith('YaneuraOu');
+    return /^(YaneuraOu|NAGISA_V4\b)/.test(this.engineName ?? '');
   }
 
   compute(nextWork: Work | undefined): void {

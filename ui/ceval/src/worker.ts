@@ -1,5 +1,6 @@
 import { assetUrl, loadScript } from 'common/assets';
 import type { Cache } from './cache';
+import type { NnueModule } from './nets';
 import { Protocol } from './protocol';
 import type { Config, Work } from './types';
 
@@ -29,6 +30,7 @@ declare global {
   interface Window {
     YaneuraOu_K_P?: WasmEngineModule;
     YaneuraOu_K_P_Micro?: WasmEngineModule;
+    Nagisa?: WasmEngineModule;
     Fairy?: WasmEngineModule;
   }
 }
@@ -40,10 +42,20 @@ export abstract class AbstractWorker<T> {
 
   start(work: Work): void {
     if (!this.booted) {
-      this.boot({ threads: work.threads, hashSize: work.hashSize });
       this.booted = true;
+      try {
+        const booted = this.boot({ threads: work.threads, hashSize: work.hashSize });
+        if (booted instanceof Promise) booted.catch(e => this.onBootError(e));
+      } catch (e) {
+        this.onBootError(e);
+      }
     }
     this.getProtocol().compute(work);
+  }
+
+  protected onBootError(err: unknown): void {
+    this.booted = false;
+    console.error('ceval: engine failed to boot', err);
   }
 
   stop(): void {
@@ -55,14 +67,16 @@ export abstract class AbstractWorker<T> {
   }
 
   protected abstract getProtocol(): Protocol;
-  protected abstract boot(cfg: Config): void;
+  protected abstract boot(cfg: Config): void | Promise<void>;
   abstract destroy(): void;
 }
 
 interface ThreadedWasmWorkerOpts {
+  /** Called when the engine cannot be loaded or aborts at runtime, e.g. out of memory. */
+  onError?: (err: unknown) => void;
   baseName: string;
   baseUrl: string;
-  module: 'YaneuraOu_K_P' | 'YaneuraOu_K_P_Micro' | 'Stockfish';
+  module: NnueModule | 'Stockfish';
   version: string;
   wasmMemory: WebAssembly.Memory;
   downloadProgress?: (mb: number) => void;
@@ -72,16 +86,26 @@ interface ThreadedWasmWorkerOpts {
 }
 
 export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
+  private static owners = new Map<ThreadedWasmWorkerOpts['module'], ThreadedWasmWorker | false>();
   private static protocols = {
     YaneuraOu_K_P: new Protocol(),
     YaneuraOu_K_P_Micro: new Protocol(),
+    Nagisa: new Protocol(),
     Stockfish: new Protocol(),
   };
   private static engine: {
     YaneuraOu_K_P?: Engine;
     YaneuraOu_K_P_Micro?: Engine;
+    Nagisa?: Engine;
     Stockfish?: Engine;
   } = {};
+
+  start(work: Work): void {
+    if (ThreadedWasmWorker.owners.get(this.opts.module) === false)
+      return this.opts.onError?.(new Error('engine unavailable until reload'));
+    ThreadedWasmWorker.owners.set(this.opts.module, this);
+    super.start(work);
+  }
 
   protected getProtocol(): Protocol {
     return ThreadedWasmWorker.protocols[this.opts.module];
@@ -150,6 +174,7 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
           sameDomain: true,
         }),
       wasmMemory: this.opts.wasmMemory,
+      onAbort: (reason: string) => this.onBootError(new Error(`engine aborted: ${reason}`)),
     });
 
     // Place eval files in the virtual filesystem. The engine reads them from
@@ -172,16 +197,26 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
     protocol.config = cfg;
     engine.addMessageListener(protocol.received.bind(protocol));
     protocol.connected(msg => {
+      if (ThreadedWasmWorker.owners.get(this.opts.module) === false) return;
       console.info(`Engine <- ${msg}`);
       engine.postMessage(msg);
     });
     ThreadedWasmWorker.engine[this.opts.module] = engine;
   }
 
+  protected onBootError(err: unknown): void {
+    super.onBootError(err);
+    const owner = ThreadedWasmWorker.owners.get(this.opts.module);
+    ThreadedWasmWorker.owners.set(this.opts.module, false);
+    if (owner) owner.opts.onError?.(err);
+  }
+
   destroy(): void {
     // Terminated instances to not get freed reliably
     // (https://github.com/lichess-org/lila/issues/7334). So instead of
     // destroying, just stop instances and keep them around for reuse.
+    if (ThreadedWasmWorker.owners.get(this.opts.module) !== this) return;
+    ThreadedWasmWorker.owners.delete(this.opts.module);
     this.getProtocol().compute(undefined);
   }
 }
