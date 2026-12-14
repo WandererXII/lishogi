@@ -25,9 +25,7 @@ export interface KeyboardMove {
   registerHandler(h: KeyboardMoveHandler | undefined): void;
   hasFocus(): boolean;
   setFocus(v: boolean): void;
-  select(key: Key): void;
   confirmMove(): void;
-  usedMove: boolean;
   jump(delta: number): void;
   clock(): ClockController | undefined;
   draw(): void;
@@ -61,15 +59,8 @@ export function ctrl(root: RootController, step: Step): KeyboardMove {
   let focus = false;
   let handler: KeyboardMoveHandler | undefined;
   let preHandlerBuffer = step;
-  const sgState = root.shogiground.state;
-  const select = (key: Key, prom?: boolean): void => {
-    if (sgState.selected === key) root.shogiground.cancelMoveOrDrop();
-    else root.shogiground.selectSquare(key, prom, true);
-  };
-  let usedMove = false;
   return {
     move(orig, dest, prom) {
-      usedMove = true;
       root.shogiground.cancelMoveOrDrop();
       anim(state => userMove(state, orig, dest, prom), root.shogiground.state);
     },
@@ -104,9 +95,7 @@ export function ctrl(root: RootController, step: Step): KeyboardMove {
       focus = v;
       root.redraw();
     },
-    select,
     confirmMove: () => root.submitUsi?.(true),
-    usedMove,
     jump(plyDelta: number) {
       root.userJumpPlyDelta?.(plyDelta);
       root.redraw();
