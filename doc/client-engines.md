@@ -52,3 +52,47 @@ Both nets are by the YaneuraOu project and are distributed under the MIT license
 
 They are staged into the engine's virtual filesystem at `/eval/` before it boots, and are
 cached in IndexedDB alongside the wasm binary.
+
+## NAGISA V4
+
+NAGISA V4 is the strongest free engine at the time of writing, and it is offered as a
+third net. It needs about 1 GiB of wasm memory with one search thread and roughly
+170 MiB per additional thread. The thread count is capped at one.
+
+The picker offers every net on every device. Where `navigator.deviceMemory` is
+available the shared wasm memory cap scales with the reported RAM (2 GiB at 4 GB,
+1 GiB at 2 GB, 512 MiB at 1 GB, 256 MiB below that), so a 4 GB device can load NAGISA; on browsers
+without that API the per platform caps stay (2 GiB desktop, 512 MiB Android and iPad,
+256 MiB iOS). If the engine still cannot allocate its memory or aborts, the analysis
+panel turns itself off and says the engine failed to start, and the user can pick a
+smaller net.
+
+| Vendored directory | Edition                                                | Net                              |
+| ------------------ | ------------------------------------------------------ | -------------------------------- |
+| `yaneuraou.nagisa` | `YANEURAOU_ENGINE_SFNN_halfkahm2_2304_15_64_progress8` | 172 MiB, reads `eval_options.txt` |
+
+It is built from the author's 9.80 tree (`keinoda/YaneuraOu`, branch `nagisa-wasm`),
+because the upstream architecture generator does not reproduce the progress-bucket
+layout of this net. The build passes `HASH_KEY_BITS=128`, `TT_CLUSTER_SIZE=4`,
+`USE_LAZY_EVALUATE`, `USE_FINNY_TABLES` and `USE_FINNY_RESET`, and the net's
+recommended scale comes from the `eval_options.txt` staged next to it.
+
+The build was checked against its native counterpart: same `bestmove`, score and PV on
+`position startpos moves 7g7f 3c3d 2g2f` at depth 12, at about half the native nodes
+per second.
+
+### Provisioning
+
+The net does not fit in git: `nn.bin` is 172 MiB, over GitHub's 100 MB per file limit.
+`eval/` under `yaneuraou.nagisa` is gitignored. Run `sh bin/scripts/fetch-nnue-nets.sh`
+to fetch it from the engine release before building the UI. The UI build succeeds
+without the net but does not fetch it, so NAGISA cannot start in the resulting bundle.
+
+| File                                     | Size      | SHA-256 (first 32 hex digits)      |
+| ---------------------------------------- | --------- | ---------------------------------- |
+| `yaneuraou.nagisa/eval/nn.bin`           | 180556853 | `39dd05367e1b66c8a12d41aefb9ca810` |
+| `yaneuraou.nagisa/eval/progress.bin`     | 1003104   | `e7ed0eef88868335f9a46c58a121dccb` |
+| `yaneuraou.nagisa/eval/eval_options.txt` | 47        | `020a3fe9cb050556206d290dac0b93be` |
+
+Licensing differs from the MIT TsuyouraOu nets: NAGISA V4's data is published under the
+author's own terms.

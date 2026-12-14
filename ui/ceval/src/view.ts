@@ -347,11 +347,13 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
           ...engineName(instance, true),
           h('span', [
             h('br'),
-            analysable
-              ? i18n('inLocalBrowser')
-              : unsupportedVariants.includes(instance.variant.key)
-                ? i18n('variantNotSupported')
-                : 'Cannot analyse this position',
+            instance.bootFailed()
+              ? 'The engine failed to start. This device may not have enough memory, or the engine files could not be downloaded: pick a smaller net or reload the page.'
+              : analysable
+                ? i18n('inLocalBrowser')
+                : unsupportedVariants.includes(instance.variant.key)
+                  ? i18n('variantNotSupported')
+                  : 'Cannot analyse this position',
           ]),
         ]),
         pearl ? h('pearl', [pearl]) : null,
@@ -361,7 +363,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
     'div.switch',
     {
       class: {
-        disabled: ctrl.mandatoryCeval?.() || (!analysable && !enabled),
+        disabled: instance.bootFailed() || ctrl.mandatoryCeval?.() || (!analysable && !enabled),
       },
       attrs: {
         title: !analysable ? '' : `${i18n('toggleLocalEvaluation')} (l)`,
@@ -369,10 +371,11 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
     },
     [
       h('input#analyse-toggle-ceval.cmn-toggle.cmn-toggle--subtle', {
+        key: instance.bootFailed() ? 'failed' : undefined,
         attrs: {
           type: 'checkbox',
           checked: enabled,
-          disabled: !analysable && !enabled,
+          disabled: instance.bootFailed() || (!analysable && !enabled),
         },
         hook: {
           insert: vnode => (vnode.elm as HTMLElement).addEventListener('change', ctrl.toggleCeval),
