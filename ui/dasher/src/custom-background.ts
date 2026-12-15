@@ -42,7 +42,6 @@ export interface CustomBackgroundCtrl {
   set: (cbd: CustomBackgroundData) => void;
   setBgColor: (value: string, isLight: boolean) => void;
   setColor: <K extends ColorKey>(key: K, value: CustomBackgroundData[K]) => void;
-  // setShading: (isLight: boolean) => void;
   setImage: (url: string) => void;
   data: CustomBackgroundData;
   redraw: Redraw;
@@ -76,24 +75,18 @@ export function ctrl(
     data[c] = dataInit?.[c] || customPresets[0].preset[c];
   });
 
-  const emitChange = debounce(() => {
-    window.lishogi.pubsub.emit('background-change');
-  }, 2500);
-
   return {
     set: (cbd: CustomBackgroundData) => {
       Object.assign(data, cbd);
       applyEverything(data);
       redraw();
       saveCustomTheme(data);
-      emitChange();
     },
     setColor: <K extends ColorKey>(key: K, value: CustomBackgroundData[K]) => {
       data[key] = value;
       applyCustomColor(key, value);
       redraw();
       saveCustomTheme(data);
-      emitChange();
     },
     setBgColor: (value: string, isLight: boolean) => {
       data.bgPage = value;
@@ -104,14 +97,12 @@ export function ctrl(
       }
       redraw();
       saveCustomTheme(data);
-      emitChange();
     },
     setImage: (url: string) => {
       data.bgImg = url;
       applyImage(url);
       redraw();
       saveCustomTheme(data);
-      emitChange();
     },
     data,
     redraw,

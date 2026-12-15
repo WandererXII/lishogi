@@ -5,18 +5,12 @@ import type { Mode } from './dasher';
 export type Close = () => void;
 export type Open = (sub: Mode) => void;
 
-export function bind(
-  eventName: string,
-  f: (e: Event) => void,
-  redraw: Redraw | undefined = undefined,
-) {
+export function bind(eventName: string, f: (e: Event) => void) {
   return {
     insert: (vnode: VNode): void => {
       (vnode.elm as HTMLElement).addEventListener(eventName, e => {
         e.stopPropagation();
         f(e);
-        if (redraw) redraw();
-        return false;
       });
     },
   };

@@ -87,7 +87,6 @@ export function ctrl(
       }
 
       applyBackground(data, list);
-      window.lishogi.pubsub.emit('background-change');
     },
     getImage: () => data.image || '//lishogi1.org/assets/images/background/nature.jpg',
     setImage(i: string, after: Promise<unknown> = Promise.resolve()) {
@@ -207,7 +206,3 @@ function updateMetaThemeColor(background: Key, isLight: boolean): void {
     createMeta(isLight ? 'light' : 'dark');
   }
 }
-
-// function reloadAllTheThings() {
-//   if (window.Chart && confirm('Page will be reloaded')) window.lishogi.reload();
-// }
