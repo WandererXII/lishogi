@@ -5,6 +5,20 @@ import type { Mode } from './dasher';
 export type Close = () => void;
 export type Open = (sub: Mode) => void;
 
+// Each response replaces the whole session cookie, so send one preference at a time.
+let pendingSave: Promise<string> | undefined;
+
+export function savePref(name: string, formData: Record<string, string | number>): Promise<string> {
+  const post = () => window.lishogi.xhr.text('POST', `/pref/${name}`, { formData });
+  const save = pendingSave ? pendingSave.then(post, post) : post();
+  pendingSave = save;
+  const clear = () => {
+    if (pendingSave === save) pendingSave = undefined;
+  };
+  save.then(clear, clear);
+  return save;
+}
+
 export function bind(eventName: string, f: (e: Event) => void) {
   return {
     insert: (vnode: VNode): void => {

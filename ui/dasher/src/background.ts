@@ -3,7 +3,15 @@ import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import { type CustomBackgroundData, colors, cssVariableName } from './custom-background';
-import { bind, type Close, header, type Open, updateMetaThemeColor, validateUrl } from './util';
+import {
+  bind,
+  type Close,
+  header,
+  type Open,
+  savePref,
+  updateMetaThemeColor,
+  validateUrl,
+} from './util';
 
 type Key = 'system' | 'dark' | 'light' | 'dark-new' | 'light-new' | 'transp' | 'custom';
 
@@ -12,7 +20,7 @@ export interface BackgroundCtrl {
   set(k: Key): void;
   get(): Key;
   getImage(): string;
-  setImage(i: string, after?: Promise<unknown>): void;
+  setImage(i: string): void;
   close: Close;
 }
 
@@ -66,9 +74,7 @@ export function ctrl(
       data.current = c;
       redraw();
 
-      const bgSaved = window.lishogi.xhr
-        .text('POST', '/pref/bg', { formData: { bg: c } })
-        .catch(() => announceFail(false));
+      savePref('bg', { bg: c }).catch(() => announceFail(false));
 
       if (c === 'dark-new' || c === 'light-new') {
         removeCssPath('common.variables');
@@ -79,8 +85,7 @@ export function ctrl(
       }
 
       if (c === 'transp' && !data.image) {
-        // wait for the bg response, so its session cookie isn't overwritten by the bgImg one
-        this.setImage(this.getImage(), bgSaved);
+        this.setImage(this.getImage());
       } else if (c === 'custom') {
         loadCssPath('common.custom');
         open('customBackground');
@@ -89,11 +94,9 @@ export function ctrl(
       applyBackground(data, list);
     },
     getImage: () => data.image || '//lishogi1.org/assets/images/background/nature.jpg',
-    setImage(i: string, after: Promise<unknown> = Promise.resolve()) {
+    setImage(i: string) {
       data.image = i;
-      after
-        .then(() => window.lishogi.xhr.text('POST', '/pref/bgImg', { formData: { bgImg: i } }))
-        .catch(() => announceFail(validateUrl(data.image)));
+      savePref('bgImg', { bgImg: i }).catch(() => announceFail(validateUrl(data.image)));
       applyBackground(data, list);
       redraw();
     },

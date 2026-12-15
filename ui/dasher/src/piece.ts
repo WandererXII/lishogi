@@ -2,7 +2,7 @@ import { assetUrl, loadCss } from 'common/assets';
 import { i18n } from 'i18n';
 import { i18nVariant } from 'i18n/variant';
 import { h, type VNode } from 'snabbdom';
-import { bind, type Close, header } from './util';
+import { bind, type Close, header, savePref } from './util';
 
 type PieceSetKey = string;
 type PieceSet = {
@@ -58,11 +58,9 @@ export function ctrl(
 
       const prefix = variantPrefix(this.activeTab);
       const path = prefix ? `${prefix}PieceSet` : 'pieceSet';
-      window.lishogi.xhr
-        .text('POST', `/pref/${path}`, {
-          formData: { set: key },
-        })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save piece set preference' }));
+      savePref(path, { set: key }).catch(() =>
+        window.lishogi.announce({ msg: 'Failed to save piece set preference' }),
+      );
       redraw();
     },
     close,

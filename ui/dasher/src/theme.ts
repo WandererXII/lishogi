@@ -1,7 +1,7 @@
 import { icons } from 'common/icons';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { bind, header, type Open } from './util';
+import { bind, header, type Open, savePref } from './util';
 
 type ThemeKey = string;
 type Theme = {
@@ -28,19 +28,17 @@ export function ctrl(data: ThemeData, redraw: Redraw, open: Open): ThemeCtrl {
     set(key: ThemeKey) {
       data.current = key;
       applyTheme(key, data.list);
-      window.lishogi.xhr
-        .text('POST', '/pref/theme', { formData: { theme: key } })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save theme preference' }));
+      savePref('theme', { theme: key }).catch(() =>
+        window.lishogi.announce({ msg: 'Failed to save theme preference' }),
+      );
       redraw();
     },
     setThickGrid(isThick: boolean) {
       data.thickGrid = isThick;
       applyThickGrid(isThick);
-      window.lishogi.xhr
-        .text('POST', '/pref/thickGrid', {
-          formData: { thickGrid: isThick ? 1 : 0 },
-        })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save preference' }));
+      savePref('thickGrid', { thickGrid: isThick ? 1 : 0 }).catch(() =>
+        window.lishogi.announce({ msg: 'Failed to save preference' }),
+      );
       redraw();
     },
     open,

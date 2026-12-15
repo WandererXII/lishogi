@@ -3,7 +3,7 @@ import { icons } from 'common/icons';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { bind, type Close, header } from './util';
+import { bind, type Close, header, savePref } from './util';
 
 interface Sound {
   key: SoundSet | ClockSoundSet;
@@ -47,9 +47,9 @@ export function ctrl(soundData: SoundData, redraw: Redraw, close: Close): SoundC
         soundApi.say({ en: 'Speech synthesis ready', ja: '音声合成の準備が整いました' });
       else soundApi.move();
 
-      window.lishogi.xhr
-        .text('POST', '/pref/soundSet', { formData: { set: key } })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save sound preference' }));
+      savePref('soundSet', { set: key }).catch(() =>
+        window.lishogi.announce({ msg: 'Failed to save sound preference' }),
+      );
 
       redraw();
     },
@@ -58,9 +58,9 @@ export function ctrl(soundData: SoundData, redraw: Redraw, close: Close): SoundC
 
       soundApi.play('low-time', 'clock');
 
-      window.lishogi.xhr
-        .text('POST', '/pref/clockSoundSet', { formData: { set: key } })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save sound preference' }));
+      savePref('clockSoundSet', { set: key }).catch(() =>
+        window.lishogi.announce({ msg: 'Failed to save sound preference' }),
+      );
 
       redraw();
     },
