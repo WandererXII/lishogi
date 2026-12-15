@@ -13,7 +13,6 @@ export interface NotationData {
 export interface NotationCtrl {
   set(n: Notation): void;
   data: NotationData;
-  redraw: Redraw;
   close: Close;
 }
 
@@ -32,7 +31,6 @@ export function ctrl(data: NotationData, redraw: Redraw, close: Close): Notation
       redraw();
     },
     data,
-    redraw,
     close,
   };
 }
