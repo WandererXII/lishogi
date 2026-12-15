@@ -7,6 +7,7 @@ import { bind } from './util';
 
 export default function (ctrl: DasherCtrl): VNode {
   const d = ctrl.data;
+  const playing = document.body.classList.contains('playing');
 
   function userLinks(): VNode | null {
     return d.user
@@ -24,7 +25,7 @@ export default function (ctrl: DasherCtrl): VNode {
             linkCfg(
               '/account/preferences/game-display',
               icons.gear,
-              ctrl.opts.playing ? { target: '_blank' } : undefined,
+              playing ? { target: '_blank' } : undefined,
             ),
             i18n('preferences:preferences'),
           ),
@@ -34,7 +35,7 @@ export default function (ctrl: DasherCtrl): VNode {
             linkCfg(
               `/insights/${d.user.name}`,
               icons.target,
-              ctrl.opts.playing ? { target: '_blank' } : undefined,
+              playing ? { target: '_blank' } : undefined,
             ),
             i18n('insights:insights'),
           ),
@@ -79,7 +80,7 @@ export default function (ctrl: DasherCtrl): VNode {
 
   const notation = h('a.sub', modeCfg(ctrl, 'notation'), i18n('notationSystem'));
 
-  const zenToggle = ctrl.opts.playing
+  const zenToggle = playing
     ? h('div.zen.selector', [
         h(
           'a.text',

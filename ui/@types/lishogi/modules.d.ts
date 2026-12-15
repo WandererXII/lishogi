@@ -1,6 +1,6 @@
 export interface LishogiModules {
   challenge?: (opts: any) => { update: (d: any) => any };
-  dasher?: (opts: { playing: boolean }) => Promise<any>;
+  dasher?: () => Promise<any>;
   editor?: (opts: any) => any;
   keyboardMove?: (opts: any) => any;
   miscCli?: (opts: { $wrap: JQuery; toggle: () => void }) => any;

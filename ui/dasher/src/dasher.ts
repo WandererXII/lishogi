@@ -56,17 +56,15 @@ export interface DasherCtrl {
     customTheme: CustomThemeCtrl;
     piece: PieceCtrl;
   };
-  opts: DasherOpts;
 }
 
-export interface DasherOpts {
-  playing: boolean;
-}
-
-export function makeCtrl(opts: DasherOpts, data: DasherData, redraw: Redraw): DasherCtrl {
+export function makeCtrl(data: DasherData, redraw: Redraw): DasherCtrl {
   const mode: Prop<Mode> = prop(defaultMode as Mode);
 
   function setMode(m: Mode) {
+    if (m !== mode() && (m === 'customTheme' || m === 'customBackground')) {
+      if (subs[m].loading === 'failed') subs[m].loading = undefined;
+    }
     mode(m);
     redraw();
   }
@@ -97,6 +95,5 @@ export function makeCtrl(opts: DasherOpts, data: DasherData, redraw: Redraw): Da
     data,
     ping,
     subs,
-    opts,
   };
 }

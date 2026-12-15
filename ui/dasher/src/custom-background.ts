@@ -1,11 +1,17 @@
-import { spectrum } from 'common/assets';
 import { onInsert } from 'common/snabbdom';
-import spinner from 'common/spinner';
 import { camelToKebab } from 'common/string';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { header, type Open, updateMetaThemeColor, urlInput, validateUrl } from './util';
+import {
+  header,
+  type Open,
+  type PickerCtrl,
+  pickerLoading,
+  updateMetaThemeColor,
+  urlInput,
+  validateUrl,
+} from './util';
 
 export interface CustomBackgroundData {
   light: boolean;
@@ -38,15 +44,13 @@ export const colors: ColorKey[] = [
 
 const colorInputs = new Map<ColorKey, any>();
 
-export interface CustomBackgroundCtrl {
+export interface CustomBackgroundCtrl extends PickerCtrl {
   set: (cbd: CustomBackgroundData) => void;
   setBgColor: (value: string, isLight: boolean) => void;
   setColor: <K extends ColorKey>(key: K, value: CustomBackgroundData[K]) => void;
   setImage: (url: string) => void;
   data: CustomBackgroundData;
-  redraw: Redraw;
   open: Open;
-  loading?: 'loading' | 'done'; // load spectrum only once
 }
 
 const announceFail = (validUrl: boolean) =>
@@ -141,16 +145,9 @@ export function view(ctrl: CustomBackgroundCtrl): VNode {
       ],
     );
   } else {
-    if (!ctrl.loading) {
-      ctrl.loading = 'loading';
-      spectrum().then(() => {
-        ctrl.loading = 'done';
-        ctrl.redraw();
-      });
-    }
     return h('div.sub.custom-background.loading', [
       header(i18n('back'), () => ctrl.open('background')),
-      spinner(),
+      pickerLoading(ctrl),
     ]);
   }
 }

@@ -1,4 +1,7 @@
+import { spectrum } from 'common/assets';
 import { icons } from 'common/icons';
+import spinner from 'common/spinner';
+import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type { Mode } from './dasher';
 
@@ -96,4 +99,26 @@ export function updateMetaThemeColor(isLight: boolean, system = false): void {
   } else {
     createMeta(isLight ? 'light' : 'dark');
   }
+}
+
+export interface PickerCtrl {
+  loading?: 'loading' | 'done' | 'failed';
+  redraw: Redraw;
+}
+
+export function pickerLoading(ctrl: PickerCtrl): VNode {
+  if (!ctrl.loading) {
+    ctrl.loading = 'loading';
+    spectrum().then(
+      () => {
+        ctrl.loading = 'done';
+        ctrl.redraw();
+      },
+      () => {
+        ctrl.loading = 'failed';
+        ctrl.redraw();
+      },
+    );
+  }
+  return ctrl.loading === 'failed' ? h('p', i18n('error.unknown')) : spinner();
 }

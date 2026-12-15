@@ -1,10 +1,8 @@
-import { spectrum } from 'common/assets';
-import spinner from 'common/spinner';
 import { camelToKebab } from 'common/string';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { header, type Open, urlInput, validateUrl } from './util';
+import { header, type Open, type PickerCtrl, pickerLoading, urlInput, validateUrl } from './util';
 
 export interface CustomThemeData {
   boardColor: string;
@@ -18,12 +16,10 @@ export interface CustomThemeData {
 type Key = keyof CustomThemeData;
 type ColorKey = Key & ('gridColor' | 'boardColor' | 'handsColor');
 
-export interface CustomThemeCtrl {
+export interface CustomThemeCtrl extends PickerCtrl {
   set: <K extends Key>(key: K, value: CustomThemeData[K]) => void;
   data: CustomThemeData;
-  redraw: Redraw;
   open: Open;
-  loading?: 'loading' | 'done'; // load spectrum only once
 }
 
 const announceFail = (validUrl: boolean) =>
@@ -92,16 +88,9 @@ export function view(ctrl: CustomThemeCtrl): VNode {
       ],
     );
   } else {
-    if (!ctrl.loading) {
-      ctrl.loading = 'loading';
-      spectrum().then(() => {
-        ctrl.loading = 'done';
-        ctrl.redraw();
-      });
-    }
     return h('div.sub.custom-theme.loading', [
       header(i18n('customTheme'), () => ctrl.open('theme')),
-      spinner(),
+      pickerLoading(ctrl),
     ]);
   }
 }

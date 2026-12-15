@@ -70,9 +70,7 @@ function help() {
 
 function getDasher(cb: (dasher: any) => void) {
   loadLishogiScript('dasher').then(() => {
-    window.lishogi.modules.dasher!({
-      playing: $('body').hasClass('playing'),
-    }).then(cb);
+    window.lishogi.modules.dasher!().then(cb);
   });
 }
 

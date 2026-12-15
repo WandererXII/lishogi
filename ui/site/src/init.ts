@@ -156,18 +156,27 @@ export function init(): void {
     {
       let booted = false;
 
-      $('#top .dasher .toggle').one('mouseover click', () => {
+      const boot = () => {
         if (booted) return;
         booted = true;
         const $dasher = $('#dasher_app');
-        $dasher.html(initiatingHtml);
-        const playing = $('body').hasClass('playing');
+        if ($dasher.is(':empty') || $dasher.find('.retry').length) $dasher.html(initiatingHtml);
         loadCssPath('dasher');
-        loadLishogiScript('dasher').then(() => {
-          $dasher.empty();
-          window.lishogi.modules.dasher!({ playing });
-        });
-      });
+        loadLishogiScript('dasher')
+          .then(() => window.lishogi.modules.dasher!())
+          .catch(() => {
+            booted = false;
+            $dasher.empty().append(
+              $('<button class="retry">')
+                .text(`${i18n('error.unknown')} — ${i18n('retry')}`)
+                .on('click', e => {
+                  e.stopPropagation();
+                  boot();
+                }),
+            );
+          });
+      };
+      $('#top .dasher .toggle').on('mouseover click', boot);
     }
 
     // cli
