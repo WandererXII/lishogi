@@ -121,8 +121,8 @@ function gridWidthSelection(ctrl: CustomThemeCtrl, name: string, options: string
       {
         hook: {
           insert: vm =>
-            $(vm.elm as HTMLElement).on('change', function (this: HTMLElement) {
-              ctrl.set('gridWidth', $(this).val() as number);
+            $(vm.elm as HTMLElement).on('change', function (this: HTMLSelectElement) {
+              ctrl.set('gridWidth', Number(this.value));
             }),
         },
       },
@@ -132,7 +132,7 @@ function gridWidthSelection(ctrl: CustomThemeCtrl, name: string, options: string
           {
             attrs: {
               value: i,
-              selected: ctrl.data.gridWidth == i,
+              selected: ctrl.data.gridWidth === i,
             },
           },
           o,
@@ -183,7 +183,7 @@ function applyCustomTheme(key: Key, value: string | number) {
   if (key === 'gridWidth') {
     const kls = ['grid-width-0', 'grid-width-1', 'grid-width-2', 'grid-width-3'];
     document.body.classList.remove(...kls);
-    document.body.classList.add(kls[value as number]);
+    document.body.classList.add(`grid-width-${value}`);
   } else {
     if (key === 'boardImg' || key === 'handsImg') value = value ? `url(${value})` : 'none';
     document.documentElement.style.setProperty(cssVariableName(key), value as string);
