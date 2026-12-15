@@ -386,6 +386,16 @@ export default function (opts: CevalOpts): CevalCtrl {
     isDeeper,
     goDeeper,
     nnueEngine,
+    selectNnueEngine(value: NnueEngine) {
+      if (value === nnueEngine()) return;
+      nnueEngine(value);
+      // The worker is only created when analysis first starts, so until then the
+      // new net is simply picked up on start. A booted engine can't be swapped
+      // (instances are never freed, and a second one would need its own wasm
+      // memory), so only then a reload is needed.
+      if (worker) location.reload();
+      else opts.redraw();
+    },
     canGoDeeper: () =>
       technology !== 'none' &&
       curDepth() < 99 &&

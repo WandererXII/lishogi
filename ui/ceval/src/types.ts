@@ -99,6 +99,7 @@ export interface CevalCtrl {
   shouldUseYaneuraou: boolean;
   enableNnue: StoredBooleanProp;
   nnueEngine: StoredProp<NnueEngine>;
+  selectNnueEngine(value: NnueEngine): void;
   hovering: Prop<Hovering | null>;
   pvBoard: Prop<PvBoard | null>;
   toggle(): void;

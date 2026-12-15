@@ -124,9 +124,8 @@ function nnueNetSelector(ctrl: CevalCtrl): VNode {
           const onScroll = () => close();
 
           const pick = (value: NnueEngine) => {
-            if (value === ctrl.nnueEngine()) return close();
-            ctrl.nnueEngine(value);
-            location.reload();
+            close();
+            ctrl.selectNnueEngine(value);
           };
 
           const open = () => {
