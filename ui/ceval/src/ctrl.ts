@@ -80,7 +80,8 @@ export default function (opts: CevalOpts): CevalCtrl {
     return opts.storageKeyPrefix ? `${opts.storageKeyPrefix}.${k}` : k;
   };
   const enableNnue = storedProp('ceval.enable-nnue', true);
-  const nnueEngine = storedProp<NnueEngine>(storageKey('ceval.nnue-engine'), defaultNnueNet.value);
+  // Shared by every page (analysis, puzzles, practice), like ceval.enable-nnue.
+  const nnueEngine = storedProp<NnueEngine>('ceval.nnue-engine', defaultNnueNet.value);
 
   // check root position
   const analysable = isAnalysable(opts.variant.key, opts.initialSfen);
