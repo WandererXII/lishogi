@@ -66,7 +66,8 @@ export function ctrl(soundData: SoundData, redraw: Redraw, close: Close): SoundC
     },
     volume(v: number) {
       soundApi.volume(v);
-      if (soundApi.soundSet() === 'speech')
+      if (this.activeTab === 'clock') soundApi.play('low-time', 'clock');
+      else if (soundApi.soundSet() === 'speech')
         soundApi.say({ en: 'Volume set', ja: '音量が設定されました' });
       else soundApi.move();
     },
@@ -84,8 +85,9 @@ export function view(ctrl: SoundCtrl): VNode {
       : ctrl.data.clock;
 
   return h(
-    `div.sub.sound.${soundApi.soundSet()}`,
+    'div.sub.sound',
     {
+      class: { silent: current === 'silent' },
       hook: {
         insert() {
           if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = ctrl.redraw;
@@ -98,8 +100,8 @@ export function view(ctrl: SoundCtrl): VNode {
         'a.categ-tabs',
         {
           hook: bind('click', e => {
-            const tab = ((e.target as HTMLElement).dataset.tab || 'standard') as Tab;
-            ctrl.setActiveTab(tab);
+            const tab = (e.target as HTMLElement).dataset.tab;
+            if (tab === 'system' || tab === 'clock') ctrl.setActiveTab(tab);
           }),
         },
         (['system', 'clock'] as const).map(v =>
@@ -132,7 +134,7 @@ function slider(ctrl: SoundCtrl): VNode {
       hook: {
         insert: vnode => {
           const el = vnode.elm as HTMLInputElement;
-          const setVolume = debounce(ctrl.volume, 300);
+          const setVolume = debounce(ctrl.volume.bind(ctrl), 300);
 
           el.value = soundApi.volume().toString();
           el.addEventListener('input', _ => {
