@@ -82,6 +82,7 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
     YaneuraOu_K_P_Micro?: Engine;
     Stockfish?: Engine;
   } = {};
+  private static booting: Partial<Record<ThreadedWasmWorkerOpts['module'], Promise<void>>> = {};
 
   protected getProtocol(): Protocol {
     return ThreadedWasmWorker.protocols[this.opts.module];
@@ -91,7 +92,11 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
    * Fetch an asset as ArrayBuffer, going through the IndexedDB cache when available.
    * Used for both the wasm binary and the external eval files.
    */
-  private async fetchBinary(url: string, version: string): Promise<ArrayBuffer> {
+  private async fetchBinary(
+    url: string,
+    version: string,
+    onProgress: (loaded: number) => void,
+  ): Promise<ArrayBuffer> {
     const cache = this.opts.cache;
     if (cache) {
       try {
@@ -107,9 +112,8 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
       req.open('GET', assetUrl(url, { version }), true);
       req.responseType = 'arraybuffer';
       req.onerror = event => reject(event);
-      req.onprogress = event => this.opts.downloadProgress?.(event.loaded);
+      req.onprogress = event => onProgress(event.loaded);
       req.onload = _ => {
-        this.opts.downloadProgress?.(0);
         if (req.status < 200 || req.status >= 300 || !req.response?.byteLength)
           reject(new Error(`ceval: failed to fetch ${url} (HTTP ${req.status})`));
         else resolve(req.response);
@@ -127,36 +131,71 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
     return data;
   }
 
-  protected async boot(cfg: Config): Promise<void> {
-    if (ThreadedWasmWorker.engine[this.opts.module]) return;
-
-    const version = this.opts.version;
-
-    // Fetch the wasm ourselves only when it can be cached; otherwise let the Emscripten
-    // loader fetch it same-origin, as it did before the nets became external files.
-    const wasmBinary = this.opts.cache
-      ? await this.fetchBinary(`${this.opts.baseUrl + this.opts.baseName}.wasm`, version)
-      : undefined;
-
-    // Load Emscripten module.
-    await loadScript(
-      assetUrl(`${this.opts.baseUrl + this.opts.baseName}.js`, { version, sameDomain: true }),
-    );
-    const engine = await (window as any)[this.opts.module]!({
-      wasmBinary,
-      locateFile: (path: string) =>
-        assetUrl(this.opts.baseUrl + path, {
-          version: version,
-          sameDomain: true,
-        }),
-      wasmMemory: this.opts.wasmMemory,
+  protected boot(cfg: Config): Promise<void> {
+    // Instances share one engine per module. Dedupe in-flight boots too, so a second
+    // worker created while the first is still downloading doesn't instantiate again.
+    const module = this.opts.module;
+    if (ThreadedWasmWorker.engine[module]) return Promise.resolve();
+    ThreadedWasmWorker.booting[module] ??= this.doBoot(cfg).catch(e => {
+      ThreadedWasmWorker.booting[module] = undefined;
+      throw e;
     });
+    return ThreadedWasmWorker.booting[module];
+  }
+
+  private async doBoot(cfg: Config): Promise<void> {
+    const version = this.opts.version;
+    const evalFiles = this.opts.evalFiles || [];
+
+    // Report one running total over all files rather than restarting per file.
+    const loaded = new Map<string, number>();
+    const progress = (url: string) => (bytes: number) => {
+      loaded.set(url, bytes);
+      let total = 0;
+      for (const n of loaded.values()) total += n;
+      this.opts.downloadProgress?.(total);
+    };
+
+    let engine: Engine;
+    let evalData: ArrayBuffer[];
+    try {
+      // The eval files don't depend on the engine, so download them alongside it.
+      const evalDownloads = Promise.all(
+        evalFiles.map(f => this.fetchBinary(f.url, version, progress(f.url))),
+      );
+      // Keep a failure here from surfacing as unhandled if the wasm fails first.
+      evalDownloads.catch(() => {});
+
+      // Fetch the wasm ourselves only when it can be cached; otherwise let the Emscripten
+      // loader fetch it same-origin, as it did before the nets became external files.
+      const wasmPath = `${this.opts.baseUrl + this.opts.baseName}.wasm`;
+      const wasmBinary = this.opts.cache
+        ? await this.fetchBinary(wasmPath, version, progress(wasmPath))
+        : undefined;
+
+      // Load Emscripten module.
+      await loadScript(
+        assetUrl(`${this.opts.baseUrl + this.opts.baseName}.js`, { version, sameDomain: true }),
+      );
+      engine = await (window as any)[this.opts.module]!({
+        wasmBinary,
+        locateFile: (path: string) =>
+          assetUrl(this.opts.baseUrl + path, {
+            version: version,
+            sameDomain: true,
+          }),
+        wasmMemory: this.opts.wasmMemory,
+      });
+
+      evalData = await evalDownloads;
+    } finally {
+      this.opts.downloadProgress?.(0);
+    }
 
     // Place eval files in the virtual filesystem. The engine reads them from
     // EvalDir while handling `isready`, so they must be present before the
     // first command is sent.
-    for (const { url, fsPath } of this.opts.evalFiles || []) {
-      const data = await this.fetchBinary(url, version);
+    evalFiles.forEach(({ fsPath }, i) => {
       const dir = fsPath.slice(0, fsPath.lastIndexOf('/'));
       if (dir) {
         try {
@@ -165,8 +204,8 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
           // directory already exists
         }
       }
-      engine.FS.writeFile(fsPath, new Uint8Array(data));
-    }
+      engine.FS.writeFile(fsPath, new Uint8Array(evalData[i]));
+    });
 
     const protocol = this.getProtocol();
     protocol.config = cfg;
