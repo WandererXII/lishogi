@@ -1,6 +1,4 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/mixins';
-@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
@@ -211,20 +209,6 @@
     background: theme.$c-bg-zebra;
     border-top: theme.$border;
     padding: 0.5rem;
-  }
-
-  .board .zoom {
-    display: none;
-    border-top: theme.$border;
-    padding: 1.5rem;
-
-    @include breakpoint.breakpoint(uniboard.$mq-board-resizable) {
-      display: block;
-    }
-  }
-
-  .board .slider {
-    margin-top: 1rem;
   }
 
   .custom-theme {
