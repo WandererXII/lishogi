@@ -169,10 +169,18 @@ function makeColorPicker(key: Key, ctrl: CustomThemeCtrl, vnode: VNode) {
 
 function defaultColor(key: ColorKey): string {
   const kls = document.documentElement.classList;
-  const isDark = kls.contains('dark') || kls.contains('custom-dark');
-  const isTransp = kls.contains('transp');
-  if (key === 'gridColor') return isTransp ? '#cccccc' : isDark ? '#bababa' : '#4d4d4d';
-  else return isTransp ? '#00000099' : isDark ? '#262421' : '#ffffff';
+  // Match each theme's $c-font (grid) and $c-bg-box (board and hands).
+  const grid = key === 'gridColor';
+  if (kls.contains('transp')) return grid ? '#cccccc' : '#00000099';
+  if (kls.contains('dark-new')) return grid ? '#d2c0a2' : '#1d2021';
+  if (kls.contains('light-new')) return grid ? '#3a322e' : '#faf7e0';
+  if (
+    kls.contains('dark') ||
+    kls.contains('custom-dark') ||
+    (kls.contains('system') && !window.matchMedia('(prefers-color-scheme: light)').matches)
+  )
+    return grid ? '#bfbfbf' : '#262421';
+  return grid ? '#474747' : '#ffffff';
 }
 
 function cssVariableName(key: keyof Omit<CustomThemeData, 'gridWidth'>): string {
