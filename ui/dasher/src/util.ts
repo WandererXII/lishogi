@@ -1,6 +1,7 @@
 import { spectrum } from 'common/assets';
 import { icons } from 'common/icons';
 import spinner from 'common/spinner';
+import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type { Mode } from './dasher';
@@ -44,39 +45,37 @@ export function header(name: string, close: Close): VNode {
   );
 }
 
-export function validateUrl(url: string | undefined): boolean {
-  // modules/common/src/main/Form.scala
-  return (
-    !url ||
-    url === '' ||
-    ((url.startsWith('https://') || url.startsWith('//')) &&
-      url.length >= 10 &&
-      new TextEncoder().encode(url).length < 350)
-  );
-}
-
-export function urlInput<K extends string>(
-  key: K,
+export function urlInput(
   value: string,
-  set: (key: K, value: string) => void,
-  title: string,
+  set: (url: string) => void,
+  mode: 'transp' | 'custom' = 'custom',
 ): VNode {
-  return h('div.url-wrap', [
-    h('p', title),
+  const hint = 'Use https:// or // and fewer than 350 bytes.';
+  return h(mode === 'transp' ? 'div.image' : 'div.url-wrap', [
+    h('p', i18n('backgroundImageUrl')),
     h('input', {
-      attrs: {
-        type: 'text',
-        placeholder: 'https://',
-        value: value,
-      },
+      attrs: { type: 'text', placeholder: 'https://', value },
       hook: {
-        insert: vm =>
-          $(vm.elm as HTMLInputElement).on('change keyup paste', function (this: HTMLInputElement) {
-            const url = $(this).val()?.trim();
-            if (validateUrl(url)) set(key, url || '');
-          }),
+        insert: vm => {
+          const input = vm.elm as HTMLInputElement;
+          const save = () => {
+            if (input.validity.valid) set(input.value.trim());
+          };
+          const update = mode === 'transp' ? debounce(save, 300) : save;
+          input.addEventListener('input', () => {
+            const url = input.value.trim();
+            // Match isValidUrl in modules/common/src/main/Form.scala.
+            const valid =
+              !url ||
+              ((url.startsWith('https://') || url.startsWith('//')) &&
+                new TextEncoder().encode(url).length < 350);
+            input.setCustomValidity(valid ? '' : hint);
+            update();
+          });
+        },
       },
     }),
+    h('small.url-error', { attrs: { role: 'alert' } }, hint),
   ]);
 }
 

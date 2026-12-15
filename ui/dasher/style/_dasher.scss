@@ -267,6 +267,15 @@
     }
   }
 
+  .url-error {
+    display: none;
+    color: theme.$c-bad;
+  }
+
+  input:invalid + .url-error {
+    display: block;
+  }
+
   .url-wrap input {
     width: 100%;
   }

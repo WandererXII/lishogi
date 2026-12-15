@@ -1,5 +1,4 @@
 import { loadCssPath, removeCssPath } from 'common/assets';
-import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import { type CustomBackgroundData, colors, cssVariableName } from './custom-background';
@@ -10,7 +9,7 @@ import {
   type Open,
   savePref,
   updateMetaThemeColor,
-  validateUrl,
+  urlInput,
 } from './util';
 
 type Key = 'system' | 'dark' | 'light' | 'dark-new' | 'light-new' | 'transp' | 'custom';
@@ -61,10 +60,8 @@ export function ctrl(
     { key: 'light-new', name: `${i18n('light')} (BETA)` },
   );
 
-  const announceFail = (validUrl: boolean) =>
-    window.lishogi.announce({
-      msg: `Failed to save background preference${validUrl ? '' : ': URL should start with https'}`,
-    });
+  const announceFail = () =>
+    window.lishogi.announce({ msg: 'Failed to save background preference' });
 
   return {
     list,
@@ -74,7 +71,7 @@ export function ctrl(
       data.current = c;
       redraw();
 
-      savePref('bg', { bg: c }).catch(() => announceFail(false));
+      savePref('bg', { bg: c }).catch(announceFail);
 
       if (c === 'dark-new' || c === 'light-new') {
         removeCssPath('common.variables');
@@ -96,7 +93,7 @@ export function ctrl(
     getImage: () => data.image || '//lishogi1.org/assets/images/background/nature.jpg',
     setImage(i: string) {
       data.image = i;
-      savePref('bgImg', { bgImg: i }).catch(() => announceFail(validateUrl(data.image)));
+      savePref('bgImg', { bgImg: i }).catch(announceFail);
       applyBackground(data, list);
       redraw();
     },
@@ -125,31 +122,7 @@ export function view(ctrl: BackgroundCtrl): VNode {
         );
       }),
     ]),
-    cur === 'transp' ? imageInput(ctrl) : null,
-  ]);
-}
-
-function imageInput(ctrl: BackgroundCtrl) {
-  return h('div.image', [
-    h('p', i18n('backgroundImageUrl')),
-    h('input', {
-      attrs: {
-        type: 'text',
-        placeholder: 'https://',
-        value: ctrl.getImage(),
-      },
-      hook: {
-        insert: vnode => {
-          $(vnode.elm as HTMLElement).on(
-            'change keyup paste',
-            debounce(function (this: HTMLElement) {
-              const url = ($(this).val() as string).trim();
-              if (validateUrl(url)) ctrl.setImage(url);
-            }, 300),
-          );
-        },
-      },
-    }),
+    cur === 'transp' ? urlInput(ctrl.getImage(), ctrl.setImage, 'transp') : null,
   ]);
 }
 

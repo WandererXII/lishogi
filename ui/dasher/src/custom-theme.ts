@@ -2,7 +2,7 @@ import { camelToKebab } from 'common/string';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { header, type Open, type PickerCtrl, pickerLoading, urlInput, validateUrl } from './util';
+import { header, type Open, type PickerCtrl, pickerLoading, urlInput } from './util';
 
 export interface CustomThemeData {
   boardColor: string;
@@ -22,13 +22,8 @@ export interface CustomThemeCtrl extends PickerCtrl {
   open: Open;
 }
 
-const announceFail = (validUrl: boolean) =>
-  window.lishogi.announce({
-    msg: `Failed to save custom preferences${validUrl ? '' : ': URL should start with https'}`,
-  });
-
 export function ctrl(data: CustomThemeData, redraw: Redraw, open: Open): CustomThemeCtrl {
-  const saveTheme = debounce(function (this: HTMLElement) {
+  const saveTheme = debounce(function (this: HTMLSelectElement) {
     // once anything changes we lock in the values
     const posInitials: ColorKey[] = ['gridColor', 'boardColor', 'handsColor'];
     posInitials.forEach(key => {
@@ -39,7 +34,7 @@ export function ctrl(data: CustomThemeData, redraw: Redraw, open: Open): CustomT
     });
     window.lishogi.xhr
       .text('POST', '/pref/customTheme', { formData: data })
-      .catch(() => announceFail(validateUrl(data.boardImg) && validateUrl(data.handsImg)));
+      .catch(() => window.lishogi.announce({ msg: 'Failed to save custom preferences' }));
   }, 500);
 
   return {
@@ -68,7 +63,7 @@ export function view(ctrl: CustomThemeCtrl): VNode {
         h('div.board', [
           h('div.title', i18n('board')),
           colorInput('boardColor', ctrl, i18n('backgroundColor')),
-          urlInput<Key>('boardImg', ctrl.data.boardImg, ctrl.set, i18n('backgroundImageUrl')),
+          urlInput(ctrl.data.boardImg, url => ctrl.set('boardImg', url)),
         ]),
         h('div.grid', [
           h('div.title', i18n('grid')),
@@ -83,7 +78,7 @@ export function view(ctrl: CustomThemeCtrl): VNode {
         h('div.hands', [
           h('div.title', i18n('hands')),
           colorInput('handsColor', ctrl, i18n('backgroundColor')),
-          urlInput('handsImg', ctrl.data.handsImg, ctrl.set, i18n('backgroundImageUrl')),
+          urlInput(ctrl.data.handsImg, url => ctrl.set('handsImg', url)),
         ]),
       ],
     );

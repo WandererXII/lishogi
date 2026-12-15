@@ -10,7 +10,6 @@ import {
   pickerLoading,
   updateMetaThemeColor,
   urlInput,
-  validateUrl,
 } from './util';
 
 export interface CustomBackgroundData {
@@ -53,16 +52,11 @@ export interface CustomBackgroundCtrl extends PickerCtrl {
   open: Open;
 }
 
-const announceFail = (validUrl: boolean) =>
-  window.lishogi.announce({
-    msg: `Failed to save custom background${validUrl ? '' : ': URL should start with https'}`,
-  });
-
 const saveCustomTheme: (data: CustomBackgroundData) => void = debounce(
   (data: CustomBackgroundData) => {
     window.lishogi.xhr
       .text('POST', '/pref/customBackground', { formData: data })
-      .catch(() => announceFail(validateUrl(data.bgImg)));
+      .catch(() => window.lishogi.announce({ msg: 'Failed to save custom background' }));
   },
   750,
 );
@@ -135,12 +129,7 @@ export function view(ctrl: CustomBackgroundCtrl): VNode {
           colorInput('brag', ctrl, `${i18n('patron:lishogiPatron')}:`),
           colorInput('green', ctrl, `${i18n('success')}:`),
           colorInput('red', ctrl, `${i18n('error.unknown')}:`),
-          urlInput(
-            'bgImg',
-            ctrl.data.bgImg,
-            (_, url) => ctrl.setImage(url),
-            i18n('backgroundImageUrl'),
-          ),
+          urlInput(ctrl.data.bgImg, ctrl.setImage),
         ]),
       ],
     );
@@ -174,6 +163,10 @@ function presetSelection(ctrl: CustomBackgroundCtrl): VNode {
           el.addEventListener('change', e => {
             const preset = customPresets[Number.parseInt((e.target as HTMLSelectElement).value)];
             ctrl.set(preset.preset);
+            // Changing the value attribute alone leaves a manually edited input dirty.
+            const image = el.closest('.list')!.querySelector<HTMLInputElement>('.url-wrap input')!;
+            image.value = preset.preset.bgImg;
+            image.setCustomValidity('');
             colors.forEach(c => {
               const sp = colorInputs.get(c);
               sp.set(preset.preset[c]);
