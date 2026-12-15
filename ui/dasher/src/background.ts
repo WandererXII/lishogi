@@ -27,6 +27,14 @@ interface Background {
   name: string;
 }
 
+function supportsCustom(): boolean {
+  return (
+    typeof CSS !== 'undefined' &&
+    CSS.supports('color', 'oklch(0.5 0.2 240)') &&
+    CSS.supports('color', 'color-mix(in srgb, red, blue)')
+  );
+}
+
 export function ctrl(
   data: BackgroundData,
   redraw: Redraw,
@@ -54,6 +62,7 @@ export function ctrl(
     list,
     get: () => data.current,
     set(c: Key) {
+      if (c === 'custom' && !supportsCustom()) return;
       data.current = c;
       redraw();
 
@@ -95,9 +104,6 @@ export function ctrl(
 
 export function view(ctrl: BackgroundCtrl): VNode {
   const cur = ctrl.get();
-  const supportsCustom =
-    CSS.supports('color', 'oklch(0.5 0.2 240)') &&
-    CSS.supports('color', 'color-mix(in srgb, red, blue)');
 
   return h('div.sub.background', [
     header(i18n('background'), ctrl.close),
@@ -108,10 +114,9 @@ export function view(ctrl: BackgroundCtrl): VNode {
           {
             class: { active: cur === bg.key, half: bg.key.endsWith('-new') },
             hook: bind('click', () => ctrl.set(bg.key)),
-            disabled: bg.key === 'custom' && !supportsCustom,
-            title:
-              bg.key === 'custom' && !supportsCustom
-                ? 'Your browser does not support this'
+            attrs:
+              bg.key === 'custom' && !supportsCustom()
+                ? { disabled: true, title: 'Your browser does not support this' }
                 : undefined,
           },
           bg.name,

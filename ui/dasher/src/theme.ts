@@ -65,7 +65,7 @@ export function view(ctrl: ThemeCtrl): VNode {
 
 function themeView(ctrl: ThemeCtrl, t: Theme | 'thickGrid') {
   if (t === 'thickGrid') return thickGrid(ctrl);
-  else if (t.key === 'custom') return customThemeView(ctrl);
+  else if (t.key === 'custom') return document.body.dataset.user ? customThemeView(ctrl) : null;
   else
     return h(
       'a',
@@ -80,25 +80,24 @@ function themeView(ctrl: ThemeCtrl, t: Theme | 'thickGrid') {
 
 function thickGrid(ctrl: ThemeCtrl): VNode {
   const title = i18n('gridThick');
-  return h(
-    `div.thick-switch${['blue', 'gray', 'dobutsu'].includes(ctrl.data.current) ? '.disabled' : ''}`,
-    [
-      h('label', { attrs: { for: 'thickGrid' } }, title),
-      h('div.switch', [
-        h('input#thickGrid.cmn-toggle', {
-          attrs: {
-            type: 'checkbox',
-            title: title,
-            checked: ctrl.data.thickGrid,
-          },
-          hook: bind('change', (e: Event) =>
-            ctrl.setThickGrid((e.target as HTMLInputElement).checked),
-          ),
-        }),
-        h('label', { attrs: { for: 'thickGrid' } }),
-      ]),
-    ],
-  );
+  const disabled = ['blue', 'gray', 'dobutsu'].includes(ctrl.data.current);
+  return h(`div.thick-switch${disabled ? '.disabled' : ''}`, [
+    h('label', { attrs: { for: 'thickGrid' } }, title),
+    h('div.switch', [
+      h('input#thickGrid.cmn-toggle', {
+        attrs: {
+          type: 'checkbox',
+          title: title,
+          checked: ctrl.data.thickGrid,
+          disabled,
+        },
+        hook: bind('change', (e: Event) =>
+          ctrl.setThickGrid((e.target as HTMLInputElement).checked),
+        ),
+      }),
+      h('label', { attrs: { for: 'thickGrid' } }),
+    ]),
+  ]);
 }
 
 function customThemeView(ctrl: ThemeCtrl): VNode {
