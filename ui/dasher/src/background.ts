@@ -3,7 +3,7 @@ import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import { type CustomBackgroundData, colors, cssVariableName } from './custom-background';
-import { bind, type Close, header, type Open, validateUrl } from './util';
+import { bind, type Close, header, type Open, updateMetaThemeColor, validateUrl } from './util';
 
 type Key = 'system' | 'dark' | 'light' | 'dark-new' | 'light-new' | 'transp' | 'custom';
 
@@ -152,6 +152,7 @@ function imageInput(ctrl: BackgroundCtrl) {
 
 function applyBackground(data: BackgroundData, list: Background[]) {
   const key = data.current;
+  document.body.dataset.theme = key;
 
   if (key !== 'custom')
     colors
@@ -181,28 +182,7 @@ function applyBackground(data: BackgroundData, list: Background[]) {
   }
 
   updateMetaThemeColor(
-    key,
     key === 'light' || key === 'light-new' || (key === 'custom' && !!data.customBackground?.light),
+    key === 'system',
   );
-}
-
-function updateMetaThemeColor(background: Key, isLight: boolean): void {
-  document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
-    meta.remove();
-  });
-
-  const createMeta = (scheme: 'dark' | 'light', media?: string) => {
-    const meta = document.createElement('meta');
-    meta.name = 'theme-color';
-    meta.content = scheme === 'light' ? '#dbd7d1' : '#2e2a24';
-    if (media) meta.media = media;
-    document.head.appendChild(meta);
-  };
-
-  if (background === 'system') {
-    createMeta('light', '(prefers-color-scheme: light)');
-    createMeta('dark', '(prefers-color-scheme: dark)');
-  } else {
-    createMeta(isLight ? 'light' : 'dark');
-  }
 }

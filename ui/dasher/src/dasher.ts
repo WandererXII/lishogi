@@ -86,6 +86,8 @@ export function makeCtrl(opts: DasherOpts, data: DasherData, redraw: Redraw): Da
     notation: notationCtrl(data.notation, redraw, close),
     piece: pieceCtrl(data.piece, data.chuPiece, data.kyoPiece, redraw, close),
   };
+  // Reapply the editor's current shading and image when switching back to Custom.
+  data.background.customBackground = subs.customBackground.data;
 
   window.lishogi.pubsub.on('top.toggle.user_tag', () => setMode(defaultMode));
 

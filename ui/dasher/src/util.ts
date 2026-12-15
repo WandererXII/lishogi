@@ -62,3 +62,24 @@ export function urlInput<K extends string>(
     }),
   ]);
 }
+
+export function updateMetaThemeColor(isLight: boolean, system = false): void {
+  document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+    meta.remove();
+  });
+
+  const createMeta = (scheme: 'dark' | 'light', media?: string) => {
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = scheme === 'light' ? '#dbd7d1' : '#2e2a24';
+    if (media) meta.media = media;
+    document.head.appendChild(meta);
+  };
+
+  if (system) {
+    createMeta('light', '(prefers-color-scheme: light)');
+    createMeta('dark', '(prefers-color-scheme: dark)');
+  } else {
+    createMeta(isLight ? 'light' : 'dark');
+  }
+}

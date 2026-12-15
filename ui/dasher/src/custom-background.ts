@@ -5,7 +5,7 @@ import { camelToKebab } from 'common/string';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { header, type Open, urlInput, validateUrl } from './util';
+import { header, type Open, updateMetaThemeColor, urlInput, validateUrl } from './util';
 
 export interface CustomBackgroundData {
   light: boolean;
@@ -238,6 +238,7 @@ function applyCustomColor(key: ColorKey, value: string | undefined) {
 }
 
 function applyShading(isLight: boolean) {
+  updateMetaThemeColor(isLight);
   document.documentElement.classList.remove('custom-dark', 'custom-light');
   document.documentElement.classList.add(isLight ? 'custom-light' : 'custom-dark');
 }
