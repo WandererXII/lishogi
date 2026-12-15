@@ -21,8 +21,7 @@ export async function getPackages(rootDir: string): Promise<Project[]> {
 }
 
 export function getPackageFromPath(pkgs: Project[], filepath: string): Project | undefined {
-  // glob() returns slash separated paths, while rootDirRealPath uses backslashes
-  // on Windows.
+  // Windows compatibility
   const normalized = filepath.replace(/\\/g, '/');
   return pkgs.find(
     p =>
