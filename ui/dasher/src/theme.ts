@@ -124,5 +124,6 @@ function applyTheme(key: ThemeKey, list: Theme[]) {
   document.querySelectorAll('body').forEach(el => {
     el.classList.remove(...list.map(t => t.key));
     el.classList.add(key);
+    el.dataset.boardTheme = key;
   });
 }
