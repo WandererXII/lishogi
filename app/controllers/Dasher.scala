@@ -3,7 +3,6 @@ package controllers
 import play.api.libs.json._
 
 import lila.app._
-import lila.common.LightUser.lightUserWrites
 import lila.i18n.I18nLangPicker
 import lila.i18n.LangList
 import lila.pref.JsonView.customBackgroundWriter
@@ -31,7 +30,9 @@ final class Dasher(env: Env) extends LilaController(env) {
         json = ctx.me.??(env.streamer.api.isPotentialStreamer) map { isStreamer =>
           Ok {
             Json.obj(
-              "user" -> ctx.me.map(_.light),
+              "user" -> ctx.me.map { me =>
+                Json.obj("name" -> me.username).add("patron" -> me.isPatron)
+              },
               "lang" -> Json.obj(
                 "current"  -> ctx.lang.code,
                 "accepted" -> I18nLangPicker.allFromRequestHeaders(ctx.req).map(_.code),

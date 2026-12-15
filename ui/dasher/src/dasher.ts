@@ -14,7 +14,7 @@ import { type SoundCtrl, type SoundData, ctrl as soundCtrl } from './sound';
 import { type ThemeCtrl, type ThemeData, ctrl as themeCtrl } from './theme';
 
 interface DasherData {
-  user?: LightUser;
+  user: Pick<LightUser, 'name' | 'patron'> | null;
   lang: LangsData;
   notation: NotationData;
   sound: SoundData;
