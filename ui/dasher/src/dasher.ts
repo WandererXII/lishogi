@@ -34,7 +34,6 @@ export type Mode =
   | 'sound'
   | 'background'
   | 'customBackground'
-  | 'board'
   | 'notation'
   | 'theme'
   | 'customTheme'
