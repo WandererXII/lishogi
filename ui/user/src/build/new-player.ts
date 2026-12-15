@@ -7,7 +7,7 @@ setTimeout(() => {
 $(".row[href='']").on('click', e => {
   e.stopPropagation();
   e.preventDefault();
-  $('.dasher > a').trigger('click');
+  $('.dasher > .toggle').trigger('click');
   window.scrollTo(0, 0);
   setTimeout(triggerHighlights, 500);
 });

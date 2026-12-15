@@ -71,7 +71,7 @@ export function view(ctrl: PieceCtrl): VNode {
   return h('div.sub.piece', [
     header(i18n('pieceSet'), () => ctrl.close()),
     h(
-      'a.categ-tabs',
+      'div.categ-tabs',
       {
         hook: bind('click', e => {
           const tab = ((e.target as HTMLElement).dataset.tab || 'standard') as Tab;
@@ -80,7 +80,7 @@ export function view(ctrl: PieceCtrl): VNode {
       },
       (['standard', 'chushogi', 'kyotoshogi'] as const).map(v =>
         h(
-          'div',
+          'button',
           { attrs: { 'data-tab': v }, class: { active: ctrl.activeTab === v } },
           i18nVariant(v),
         ),
@@ -112,7 +112,7 @@ export function view(ctrl: PieceCtrl): VNode {
 function pieceView(current: PieceSetKey) {
   return (p: PieceSet) =>
     h(
-      'a.no-square',
+      'button.no-square',
       {
         attrs: { title: p.name, 'data-value': p.key },
         class: { active: current === p.key, 'not-pro': !p.pro },

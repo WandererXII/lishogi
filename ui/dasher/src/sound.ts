@@ -97,7 +97,7 @@ export function view(ctrl: SoundCtrl): VNode {
     [
       header(i18n('sound'), ctrl.close),
       h(
-        'a.categ-tabs',
+        'div.categ-tabs',
         {
           hook: bind('click', e => {
             const tab = (e.target as HTMLElement).dataset.tab;
@@ -106,7 +106,7 @@ export function view(ctrl: SoundCtrl): VNode {
         },
         (['system', 'clock'] as const).map(v =>
           h(
-            'div',
+            'button',
             { attrs: { 'data-tab': v }, class: { active: ctrl.activeTab === v } },
             v === 'system' ? i18n('preferences:systemSound') : i18n('clock'),
           ),
@@ -157,31 +157,28 @@ const credits: Partial<Record<SoundSet | ClockSoundSet, string>> = {
 
 function soundView(ctrl: SoundCtrl, current: string) {
   return (s: Sound) =>
-    h(
-      'a.text',
-      {
-        hook: bind('click', () =>
-          ctrl.activeTab === 'system'
-            ? ctrl.set(s.key as SoundSet)
-            : ctrl.setClock(s.key as ClockSoundSet),
-        ),
-        class: { active: current === s.key },
-      },
-      [
+    h('div.sound-choice', { key: s.key }, [
+      h(
+        'button.text',
+        {
+          hook: bind('click', () =>
+            ctrl.activeTab === 'system'
+              ? ctrl.set(s.key as SoundSet)
+              : ctrl.setClock(s.key as ClockSoundSet),
+          ),
+          class: { active: current === s.key },
+        },
         useJapanese() ? s.ja : s.en,
-        credits[s.key]
-          ? h('a.credit-link', {
-              hook: bind('click', e => {
-                e.stopPropagation();
-              }),
-              attrs: {
-                'data-icon': icons.link,
-                title: credits[s.key]!,
-                href: credits[s.key]!,
-                target: '_blank',
-              },
-            })
-          : undefined,
-      ],
-    );
+      ),
+      credits[s.key]
+        ? h('a.credit-link', {
+            attrs: {
+              'data-icon': icons.link,
+              title: credits[s.key]!,
+              href: credits[s.key]!,
+              target: '_blank',
+            },
+          })
+        : undefined,
+    ]);
 }

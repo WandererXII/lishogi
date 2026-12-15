@@ -36,7 +36,7 @@ export function bind(eventName: string, f: (e: Event) => void) {
 
 export function header(name: string, close: Close): VNode {
   return h(
-    'a.head.text',
+    'button.head.text',
     {
       attrs: { 'data-icon': icons.left },
       hook: bind('click', close),

@@ -130,9 +130,10 @@ object layout {
   private def dasher(me: lila.user.User) =
     div(
       cls := "dasher",
-      a(
-        id  := "user_tag",
-        cls := "toggle link",
+      button(
+        id                    := "user_tag",
+        cls                   := "toggle link",
+        attr("aria-expanded") := "false",
       )(me.username),
       div(
         id  := "dasher_app",
@@ -211,7 +212,11 @@ object layout {
         )(trans.signIn.txt()),
       ),
       div(cls := "dasher")(
-        a(cls := "toggle link anon")(
+        button(
+          cls                   := "toggle link anon",
+          attr("aria-label")    := trans.preferences.preferences.txt(),
+          attr("aria-expanded") := "false",
+        )(
           span(
             title    := trans.preferences.preferences.txt(),
             dataIcon := Icons.gear,

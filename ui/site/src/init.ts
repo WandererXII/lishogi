@@ -156,6 +156,19 @@ export function init(): void {
     {
       let booted = false;
 
+      $('#top .dasher').on('keydown', function (this: HTMLElement, e) {
+        if (
+          e.key !== 'Escape' ||
+          !this.classList.contains('shown') ||
+          $('.sp-container:not(.sp-hidden)').length
+        )
+          return;
+        e.stopPropagation();
+        const toggle = this.querySelector<HTMLButtonElement>('.toggle')!;
+        toggle.focus();
+        toggle.click();
+      });
+
       const boot = () => {
         if (booted) return;
         booted = true;
@@ -227,11 +240,17 @@ export function init(): void {
 
     loadInfiniteScroll('.infinitescroll');
 
-    $('#top').on('click', 'a.toggle', function (this: HTMLElement) {
+    $('#top').on('click', 'a.toggle, .dasher > button.toggle', function (this: HTMLElement) {
       const $p = $(this).parent();
       $p.toggleClass('shown');
-      $p.siblings('.shown').removeClass('shown');
-      window.lishogi.pubsub.emit(`top.toggle.${$(this).attr('id')}`);
+      $p.siblings('.shown')
+        .removeClass('shown')
+        .children('.toggle[aria-expanded]')
+        .attr('aria-expanded', 'false');
+      if (this.hasAttribute('aria-expanded'))
+        this.setAttribute('aria-expanded', String($p.hasClass('shown')));
+      const id = $p.hasClass('dasher') ? 'user_tag' : $(this).attr('id');
+      window.lishogi.pubsub.emit(`top.toggle.${id}`);
       setTimeout(() => {
         const handler: (e: JQuery.ClickEvent) => void = (e: JQuery.ClickEvent) => {
           if (
@@ -239,7 +258,7 @@ export function init(): void {
             $('.sp-container:not(.sp-hidden)').length
           )
             return;
-          $p.removeClass('shown');
+          $p.removeClass('shown').children('.toggle[aria-expanded]').attr('aria-expanded', 'false');
           $('html').off('click', handler);
         };
         $('html').on('click', handler);

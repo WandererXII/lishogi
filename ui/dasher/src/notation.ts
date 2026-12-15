@@ -47,7 +47,7 @@ export function view(ctrl: NotationCtrl): VNode {
 function notationView(ctrl: NotationCtrl, current: Notation) {
   return (n: Notation) =>
     h(
-      'a.text',
+      'button.text',
       {
         hook: bind('click', () => ctrl.set(n)),
         class: { active: current === n },

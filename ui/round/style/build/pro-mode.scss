@@ -5,8 +5,8 @@ sg-squares sq.dest:not(.hover) {
 }
 
 #dasher_app {
-  .theme .list a:has(span.gray),
-  .theme .list a:has(span.blue),
+  .theme .list button:has(span.gray),
+  .theme .list button:has(span.blue),
   .piece .list .no-square.not-pro {
     opacity: 0.7;
     pointer-events: none;

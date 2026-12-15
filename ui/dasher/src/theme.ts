@@ -66,7 +66,7 @@ function themeView(ctrl: ThemeCtrl, t: Theme | 'thickGrid') {
   else if (t.key === 'custom') return document.body.dataset.user ? customThemeView(ctrl) : null;
   else
     return h(
-      'a',
+      'button',
       {
         hook: bind('click', () => ctrl.set(t.key)),
         attrs: { title: t.name },
@@ -100,7 +100,7 @@ function thickGrid(ctrl: ThemeCtrl): VNode {
 
 function customThemeView(ctrl: ThemeCtrl): VNode {
   return h(
-    'a.custom',
+    'button.custom',
     {
       hook: bind('click', () => {
         ctrl.set('custom');

@@ -109,7 +109,7 @@ export function view(ctrl: BackgroundCtrl): VNode {
     h('div.selector.large', [
       ...ctrl.list.map(bg => {
         return h(
-          'a.text',
+          'button.text',
           {
             class: { active: cur === bg.key, half: bg.key.endsWith('-new') },
             hook: bind('click', () => ctrl.set(bg.key)),
