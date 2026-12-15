@@ -2,7 +2,7 @@ import { assetUrl, loadCss } from 'common/assets';
 import { i18n } from 'i18n';
 import { i18nVariant } from 'i18n/variant';
 import { h, type VNode } from 'snabbdom';
-import { bind, type Close, header, savePref } from './util';
+import { bind, type Close, header, isProMode, savePref } from './util';
 
 type PieceSetKey = string;
 type PieceSet = {
@@ -114,7 +114,7 @@ function pieceView(current: PieceSetKey) {
     h(
       'button.no-square',
       {
-        attrs: { title: p.name, 'data-value': p.key },
+        attrs: { title: p.name, 'data-value': p.key, disabled: !p.pro && isProMode() },
         class: { active: current === p.key, 'not-pro': !p.pro },
       },
       h('piece'),

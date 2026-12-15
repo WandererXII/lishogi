@@ -55,7 +55,12 @@ object player {
       shogiground = false,
       playing = true,
     )(
-      main(cls := s"round ${mainVariantClass(pov.game.variant)}")(
+      main(
+        cls := List(
+          s"round ${mainVariantClass(pov.game.variant)}" -> true,
+          "pro-mode"                                     -> pov.game.isProMode,
+        ),
+      )(
         st.aside(cls := "round__side")(
           bits.side(
             pov,

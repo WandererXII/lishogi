@@ -1,7 +1,7 @@
 import { icons } from 'common/icons';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { bind, header, type Open, savePref } from './util';
+import { bind, header, isProMode, type Open, savePref } from './util';
 
 type ThemeKey = string;
 type Theme = {
@@ -69,7 +69,10 @@ function themeView(ctrl: ThemeCtrl, t: Theme | 'thickGrid') {
       'button',
       {
         hook: bind('click', () => ctrl.set(t.key)),
-        attrs: { title: t.name },
+        attrs: {
+          title: t.name,
+          disabled: ['blue', 'gray'].includes(t.key) && isProMode(),
+        },
         class: { active: ctrl.data.current === t.key },
       },
       h(`span.${t.key}`),

@@ -23,6 +23,10 @@ export function savePref(name: string, formData: Record<string, string | number>
   return save;
 }
 
+export function isProMode(): boolean {
+  return !!document.querySelector('main.pro-mode');
+}
+
 export function bind(eventName: string, f: (e: Event) => void) {
   return {
     insert: (vnode: VNode): void => {
