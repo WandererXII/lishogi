@@ -89,9 +89,9 @@ function threatButton(ctrl: ParentCtrl): VNode | null {
   });
 }
 
-function nnueNetSelector(ctrl: CevalCtrl): VNode {
-  const label = () => nnueNetLabel(getNnueNet(ctrl.nnueEngine()), useJapanese());
+const pickerClosers = new WeakMap<Element, () => void>();
 
+function nnueNetSelector(ctrl: CevalCtrl): VNode {
   return h(
     'span.engine-picker',
     {
@@ -161,14 +161,12 @@ function nnueNetSelector(ctrl: CevalCtrl): VNode {
           };
 
           toggle.addEventListener('click', () => (list ? close() : open()));
-          vnode.data!.closePicker = close;
+          pickerClosers.set(root, close);
         },
+        // Keyed by element: vnode.data is recreated on every redraw, so anything
+        // stored there in `insert` is gone by the time `destroy` runs.
         destroy: vnode => {
-          (vnode.data as { closePicker?: () => void }).closePicker?.();
-        },
-        update: vnode => {
-          const toggle = (vnode.elm as HTMLElement).querySelector('button');
-          if (toggle) toggle.textContent = label();
+          pickerClosers.get(vnode.elm as Element)?.();
         },
       },
     },
@@ -180,10 +178,10 @@ function nnueNetSelector(ctrl: CevalCtrl): VNode {
           'aria-haspopup': 'listbox',
           'aria-expanded': 'false',
           'aria-label': 'NNUE net',
-          title: 'NNUE net (page reload required after change)',
+          title: 'NNUE net',
         },
       },
-      label(),
+      nnueNetLabel(getNnueNet(ctrl.nnueEngine()), useJapanese()),
     ),
   );
 }
