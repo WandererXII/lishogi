@@ -13,8 +13,8 @@ import lila.memo.CacheApi._
 
 final class KeyPages(env: Env)(implicit ec: scala.concurrent.ExecutionContext) {
 
-  private implicit val system: akka.actor.ActorSystem = env.system
-  private val widgetTimeout = 2.seconds
+  implicit private val system: akka.actor.ActorSystem = env.system
+  private val widgetTimeout                           = 2.seconds
 
   def home(status: Results.Status)(implicit ctx: Context): Fu[Result] =
     homeHtml
