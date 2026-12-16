@@ -75,9 +75,9 @@ function sparesVNodes(
     };
 
     if (typeof sel !== 'string') {
-      attrs['data-color'] = s[0];
-      attrs['data-role'] = s[1];
-      attrs.title = roleName(ctrl.rules, s[1] as Role);
+      attrs['data-color'] = sel[0];
+      attrs['data-role'] = sel[1];
+      attrs.title = roleName(ctrl.rules, sel[1]);
     }
 
     const selectableNode =
