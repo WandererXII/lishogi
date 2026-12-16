@@ -49,7 +49,7 @@ function renderLine(line: Element | null, data?: Watchers): void {
     count.textContent = String(data.nb);
     entries.push(count);
   }
-  list.replaceChildren();
+  list.textContent = '';
   entries.forEach((entry, index) => {
     if (index) list.append(', ');
     list.append(entry);
