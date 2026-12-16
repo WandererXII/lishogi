@@ -3,7 +3,7 @@ import { icons } from 'common/icons';
 import spinner from 'common/spinner';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
-import { h, type VNode } from 'snabbdom';
+import { type Hooks, h, type VNode } from 'snabbdom';
 import type { Mode } from './dasher';
 
 export type Close = () => void;
@@ -124,4 +124,36 @@ export function pickerLoading(ctrl: PickerCtrl): VNode {
     );
   }
   return ctrl.loading === 'failed' ? h('p', i18n('error.unknown')) : spinner();
+}
+
+export function colorPicker(
+  title: string,
+  { color, showAlpha, id }: { color: string; showAlpha: boolean; id?: string },
+  onMove: (value: { hex: string; light: boolean; container: HTMLElement }) => void,
+): VNode {
+  const hook: Hooks = {
+    insert: vnode => {
+      const picker = window.Spectrum.getInstance(vnode.elm as HTMLInputElement, {
+        type: 'component',
+        color,
+        preferredFormat: showAlpha ? 'hex8' : 'hex',
+        showAlpha,
+        showPalette: false,
+        showButtons: false,
+        allowEmpty: false,
+        move: debounce(({ detail: { color } }) => {
+          onMove({
+            hex: showAlpha ? color.toHex8String() : color.toHexString(),
+            light: color.isLight(),
+            container: picker.container,
+          });
+        }, 20),
+      });
+    },
+    destroy: vnode => {
+      const picker = window.Spectrum.getInstance(vnode.elm as HTMLInputElement);
+      picker.hide().destroy();
+    },
+  };
+  return h('div.color-wrap', [h('p', title), h(id ? `input#${id}` : 'input', { hook })]);
 }

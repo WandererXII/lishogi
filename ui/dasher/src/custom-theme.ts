@@ -1,8 +1,9 @@
+import { onInsert } from 'common/snabbdom';
 import { camelToKebab } from 'common/string';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { header, type Open, type PickerCtrl, pickerLoading, urlInput } from './util';
+import { colorPicker, header, type Open, type PickerCtrl, pickerLoading, urlInput } from './util';
 
 export interface CustomThemeData {
   boardColor: string;
@@ -90,11 +91,15 @@ export function view(ctrl: CustomThemeCtrl): VNode {
   }
 }
 
-function colorInput(key: Key, ctrl: CustomThemeCtrl, title: string): VNode {
-  return h('div.color-wrap', [
-    h('p', title),
-    h('input', { hook: { insert: vn => makeColorPicker(key, ctrl, vn) } }),
-  ]);
+function colorInput(key: ColorKey, ctrl: CustomThemeCtrl, title: string): VNode {
+  const color = ctrl.data[key] === 'initial' ? defaultColor(key) : ctrl.data[key];
+  return colorPicker(title, { color, showAlpha: true }, ({ hex, container }) => {
+    const previous = ctrl.data[key];
+    if (hex === previous) return;
+    const highlight = hex.endsWith('00') && previous.slice(1, -2) !== hex.slice(1, -2);
+    container.querySelector('.sp-alpha-handle')?.classList.toggle('highlight', highlight);
+    ctrl.set(key, hex);
+  });
 }
 
 function gridWidthSelection(ctrl: CustomThemeCtrl, name: string, options: string[]): VNode {
@@ -103,12 +108,9 @@ function gridWidthSelection(ctrl: CustomThemeCtrl, name: string, options: string
     h(
       'select',
       {
-        hook: {
-          insert: vm =>
-            $(vm.elm as HTMLElement).on('change', function (this: HTMLSelectElement) {
-              ctrl.set('gridWidth', Number(this.value));
-            }),
-        },
+        hook: onInsert<HTMLSelectElement>(select => {
+          select.addEventListener('change', () => ctrl.set('gridWidth', Number(select.value)));
+        }),
       },
       options.map((o, i) =>
         h(
@@ -124,31 +126,6 @@ function gridWidthSelection(ctrl: CustomThemeCtrl, name: string, options: string
       ),
     ),
   ]);
-}
-
-function makeColorPicker(key: Key, ctrl: CustomThemeCtrl, vnode: VNode) {
-  const move = (e: any) => {
-    const color = e.detail.color;
-    const hexColor = color.toHex8String();
-    const prevColor = ctrl.data[key] as string;
-    if (hexColor === prevColor) return;
-    if (hexColor.slice(-2) === '00' && prevColor.slice(1, -2) !== hexColor.slice(1, -2))
-      $('.sp-container:not(.sp-hidden) .sp-alpha-handle').addClass('highlight');
-    else if (prevColor.slice(-2) === '00')
-      $('.sp-container:not(.sp-hidden) .sp-alpha-handle').removeClass('highlight');
-    ctrl.set(key, hexColor);
-  };
-
-  $(vnode.elm as HTMLElement).spectrum({
-    type: 'component',
-    color: ctrl.data[key] === 'initial' ? defaultColor(key as ColorKey) : ctrl.data[key],
-    preferredFormat: 'hex8',
-    showPalette: false,
-    showButtons: false,
-    allowEmpty: false,
-    top: '37px',
-    move: debounce(move, 20),
-  });
 }
 
 function defaultColor(key: ColorKey): string {

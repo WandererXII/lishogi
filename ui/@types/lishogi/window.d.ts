@@ -2,6 +2,7 @@ import type { Chart } from 'chart.js/auto';
 import type flatpickr from 'flatpickr';
 import type { Howl, Howler } from 'howler';
 import type { Shogiground } from 'shogiground';
+import type Spectrum from 'spectrum-vanilla';
 import type Tagify from 'yaireo__tagify';
 import type { InfiniteScroll } from './infinite-scroll';
 import type { LishogiModules } from './modules';
@@ -104,6 +105,7 @@ declare global {
     Tagify: Tagify;
     Chart: typeof Chart;
     InfiniteScroll: typeof InfiniteScroll;
+    Spectrum: typeof Spectrum;
   }
 
   // handled by esbuild

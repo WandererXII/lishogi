@@ -15,8 +15,6 @@ declare global {
 
   interface JQuery {
     friends: any;
-    spectrum(opts: any): any;
-    spectrum(action: string, value: any): any;
     infinitescroll(opts: any, f?: (...args: any[]) => any): any;
     toggleNone(v?: boolean): void;
   }

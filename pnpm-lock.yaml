@@ -359,6 +359,9 @@ importers:
       '@types/howler':
         specifier: ^2.2.13
         version: 2.2.13
+      '@types/tinycolor2':
+        specifier: 1.4.6
+        version: 1.4.6
       '@types/yaireo__tagify':
         specifier: ^4.27.0
         version: 4.27.0
@@ -374,6 +377,9 @@ importers:
       shogiops:
         specifier: 'catalog:'
         version: 0.22.0
+      spectrum-vanilla:
+        specifier: ^1.1.2
+        version: 1.1.2
 
   ui/analyse:
     dependencies:
@@ -2309,6 +2315,9 @@ packages:
 
   '@types/svg-sprite@0.0.39':
     resolution: {integrity: sha512-6zpek4v8Ch8iZ9HnXlla8Zqt9bPi9MQZt3IAI6Xqn1Ts3xOUo2nX2qRGu/tfxCeNoQ925PMI+t6z6eiJh/RNzQ==}
+
+  '@types/tinycolor2@1.4.6':
+    resolution: {integrity: sha512-iEN8J0BoMnsWBqjVbWH/c0G0Hh7O21lpR2/+PrvAVgWdzL7eexIFm4JN/Wn10PTcmNdtS6U67r499mlWMXOxNw==}
 
   '@types/triple-beam@1.3.5':
     resolution: {integrity: sha512-6WaYesThRMCl19iryMYP7/x2OVgCtbIVflDGFpWnb9irXI3UjYE4AzmYuiUKY1AJstGijoY+MgUszMgRxIYTYw==}
@@ -6499,6 +6508,8 @@ snapshots:
       '@types/node': 22.20.5
       '@types/vinyl': 2.0.12
       winston: 3.19.0
+
+  '@types/tinycolor2@1.4.6': {}
 
   '@types/triple-beam@1.3.5': {}
 
