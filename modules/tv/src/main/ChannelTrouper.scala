@@ -106,9 +106,6 @@ final private[tv] class ChannelTrouper(
       score + fn(game)
     }
 
-  private def isActive(game: Game): Boolean =
-    game.onePlayerHasMoved && (game.isBeingPlayed || (game.finished && !game.olderThan(20)))
-
   private type Heuristic = Game => Int
 
   private val heuristics: List[Heuristic] = List(
@@ -138,6 +135,9 @@ final private[tv] class ChannelTrouper(
 }
 
 object ChannelTrouper {
+
+  private[tv] def isActive(game: Game): Boolean =
+    game.onePlayerHasMoved && (game.isBeingPlayed || (game.finished && !game.olderThan(20)))
 
   case class GetGameId(promise: Promise[Option[Game.ID]])
   case class GetGameIds(max: Int, promise: Promise[List[Game.ID]])
