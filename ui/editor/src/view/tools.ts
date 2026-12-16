@@ -38,6 +38,8 @@ function variants(ctrl: EditorCtrl): VNode {
       'select',
       {
         attrs: { id: 'variants' },
+        // `selected` attributes stop working once the user has picked an option
+        props: { value: ctrl.rules },
         on: {
           change(e) {
             ctrl.setRules((e.target as HTMLSelectElement).value as Rules);
@@ -57,6 +59,7 @@ function colorTurn(ctrl: EditorCtrl, state: EditorState): VNode {
       'select',
       {
         attrs: { id: 'color-turn' },
+        props: { value: ctrl.turn },
         on: {
           change(e) {
             ctrl.setTurn((e.target as HTMLSelectElement).value as Color);
