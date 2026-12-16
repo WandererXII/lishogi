@@ -16,7 +16,7 @@ export default function renderClock(run: Run, onFlag: OnFlag, withBonus: boolean
       hook: {
         insert(node) {
           const el = node.elm as HTMLDivElement;
-          el.innerText = formatMs(run.clock.millis());
+          el.textContent = formatMs(run.clock.millis());
           refreshInterval = setInterval(() => renderIn(run, onFlag, el, withBonus), 100);
         },
         destroy() {
@@ -46,7 +46,7 @@ function renderIn(run: Run, onFlag: OnFlag, el: HTMLElement, withBonus: boolean)
     ? computeModifierDiff(now, mods.bonus) - computeModifierDiff(now, mods.malus)
     : 0;
   const text = formatMs(millis - diffs);
-  if (text != lastText) el.innerText = text;
+  if (text != lastText) el.textContent = text;
   lastText = text;
   if (millis < 1 && !run.endAt) onFlag();
 }

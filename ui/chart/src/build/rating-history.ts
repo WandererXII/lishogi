@@ -79,7 +79,7 @@ function main(ratingHistoryOpts: { data: string; singlePerfKey: string }): void 
   const startDate = allData.startDate;
   const endDate = allData.endDate;
   const threeMonthsAgo = endDate.subtract(3, 'M');
-  const initial = startDate < threeMonthsAgo ? threeMonthsAgo : startDate;
+  const initial = startDate.isBefore(threeMonthsAgo) ? threeMonthsAgo : startDate;
   const config: ChartConfiguration<'line'> = {
     type: 'line',
     data: {

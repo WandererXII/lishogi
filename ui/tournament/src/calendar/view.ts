@@ -6,6 +6,8 @@ import { eachDayOfInterval } from 'date-fns/eachDayOfInterval';
 import { format } from 'date-fns/format';
 import { getHours } from 'date-fns/getHours';
 import { getMinutes } from 'date-fns/getMinutes';
+import { max } from 'date-fns/max';
+import { min } from 'date-fns/min';
 import { h, type VNode } from 'snabbdom';
 import type { Ctrl, Lanes, Tournament } from './interfaces';
 
@@ -23,8 +25,8 @@ function tournamentClass(tour: Tournament, day: Date) {
 function renderTournament(tour: Tournament, day: Date) {
   // only the part of the tournament within this day (multi-day tournaments span several rows)
   const dayEnd = addDays(day, 1);
-  const start: Date = tour.bounds.start > day ? tour.bounds.start : day;
-  const end: Date = tour.bounds.end < dayEnd ? tour.bounds.end : dayEnd;
+  const start = max([tour.bounds.start, day]);
+  const end = min([tour.bounds.end, dayEnd]);
   const left = start > day ? ((getHours(start) + getMinutes(start) / 60) / 24) * 100 : 0;
   const width = (differenceInMinutes(end, start) / 60 / 24) * 100;
 

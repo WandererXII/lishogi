@@ -186,7 +186,7 @@ function datalabels(data: MyChartData, labelsLength: number): DeepPartialObject<
   if (labelsLength >= 12) return { display: false };
   const maxValue = data.datasets.reduce((acc, cur) => {
     const max = Math.max(...(cur.data as number[]));
-    return max > acc ? max : acc;
+    return Math.max(max, acc);
   }, 0);
   return {
     display: true,

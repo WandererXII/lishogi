@@ -181,7 +181,7 @@
       width: 0;
       height: 0;
       border-inline: 3px solid transparent;
-      border-top: 4px solid currentColor;
+      border-top: 4px solid currentcolor;
       opacity: 0.7;
     }
 
@@ -191,14 +191,13 @@
     }
 
     &:focus-visible {
-      outline: 1px dotted currentColor;
+      outline: 1px dotted currentcolor;
       outline-offset: 2px;
     }
   }
 
   &__list {
     @extend %box-radius;
-
     @include mixins.box-shadow;
 
     position: fixed;
@@ -231,7 +230,7 @@
       }
 
       &:focus-visible {
-        outline: 1px dotted currentColor;
+        outline: 1px dotted currentcolor;
         outline-offset: -3px;
       }
     }
