@@ -53,9 +53,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   const threatMode = prop(false);
   const session = new PuzzleSession(opts.data.theme.key, opts.data.user?.id);
 
-  // required by ceval
   vm.showComputer = () => vm.mode === 'view';
-  vm.showAutoShapes = () => true;
 
   function setPath(path: Tree.Path): void {
     vm.path = path;
@@ -375,7 +373,9 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
           }
         });
       },
-      setAutoShapes: setAutoShapes,
+      setAutoShapes,
+      clearEvals: () => tree.removeCeval(),
+      startCeval,
     });
   }
 
@@ -392,7 +392,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function canUseCeval(): boolean {
-    return vm.mode === 'view' && !outcome();
+    return vm.showComputer() && !outcome();
   }
 
   function startCeval(): void {
@@ -412,6 +412,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function toggleCeval(): void {
+    if (!vm.showComputer() || ceval.technology === 'none') return;
     ceval.toggle();
     setAutoShapes();
     startCeval();
@@ -421,7 +422,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function toggleThreatMode(): void {
-    if (vm.node.check) return;
+    if (!vm.showComputer() || vm.node.check) return;
     if (!ceval.enabled()) ceval.toggle();
     if (!ceval.enabled()) return;
     threatMode(!threatMode());
@@ -592,7 +593,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     playUsi,
     playUsiList,
     showEvalGauge() {
-      return vm.showComputer() && ceval.enabled();
+      return vm.showComputer() && ceval.showGauge() && ceval.enabled();
     },
     getOrientation() {
       return shogiground.state.orientation;

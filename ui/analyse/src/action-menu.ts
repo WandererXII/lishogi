@@ -1,4 +1,6 @@
+import { boolSetting } from 'common/bool-setting';
 import { notEmpty } from 'common/common';
+import { onDropdownDismiss } from 'common/dropdown-menu';
 import { icons } from 'common/icons';
 import { editor, encodeSfen, setup } from 'common/links';
 import { modal } from 'common/modal';
@@ -6,9 +8,8 @@ import { bind, bindNonPassive, dataIcon, type MaybeVNodes } from 'common/snabbdo
 import { imported } from 'game/game';
 import { cont as contRoute } from 'game/router';
 import { i18n } from 'i18n';
-import { type Hooks, h, type VNode } from 'snabbdom';
+import { h, type VNode } from 'snabbdom';
 import type { AutoplayDelay } from './autoplay';
-import { type BoolSetting, boolSetting } from './bool-setting';
 import type AnalyseCtrl from './ctrl';
 import * as kifExport from './notation-export';
 
@@ -87,22 +88,6 @@ function autoplayButtons(ctrl: AnalyseCtrl): VNode {
   );
 }
 
-function rangeConfig(read: () => number, write: (value: number) => void): Hooks {
-  return {
-    insert: vnode => {
-      const el = vnode.elm as HTMLInputElement;
-      el.value = `${read()}`;
-      el.addEventListener('input', _ => write(Number.parseInt(el.value)));
-      el.addEventListener('mouseout', _ => el.blur());
-    },
-  };
-}
-
-function formatHashSize(v: number): string {
-  if (v < 1000) return `${v}MB`;
-  else return `${Math.round(v / 1024)}GB`;
-}
-
 function hiddenInput(name: string, value: string) {
   return h('input', {
     attrs: { type: 'hidden', name, value },
@@ -132,6 +117,7 @@ function studyButton(ctrl: AnalyseCtrl) {
           disabled: !document.body.dataset.user,
         },
         hook: bind('click', _ => {
+          ctrl.actionMenu.open = false;
           ctrl.studyModal(true);
           ctrl.redraw();
         }),
@@ -174,6 +160,7 @@ function studyButton(ctrl: AnalyseCtrl) {
 
 export class Ctrl {
   open = false;
+  unbind?: () => void;
   toggle = (): boolean => {
     this.open = !this.open;
     return this.open;
@@ -183,9 +170,6 @@ export class Ctrl {
 export function view(ctrl: AnalyseCtrl): VNode {
   const d = ctrl.data;
   const canContinue = !ctrl.ongoing && !ctrl.embed;
-  const ceval = ctrl.getCeval();
-  const mandatoryCeval = ctrl.mandatoryCeval();
-
   const tools: MaybeVNodes = [
     h('div.action-menu__tools', [
       h(
@@ -217,6 +201,7 @@ export function view(ctrl: AnalyseCtrl): VNode {
             'a.button.button-empty',
             {
               hook: bind('click', _ => {
+                ctrl.actionMenu.open = false;
                 ctrl.continueWith = !ctrl.continueWith;
                 ctrl.redraw();
               }),
@@ -229,181 +214,22 @@ export function view(ctrl: AnalyseCtrl): VNode {
     ]),
   ];
 
-  const notSupported = 'Browser does not support this option';
-
-  const cevalConfig: MaybeVNodes =
-    ceval?.possible && ceval.allowed()
-      ? ([h('h2', i18n('computerAnalysis'))] as MaybeVNodes)
-          .concat([
-            ctrlBoolSetting(
-              {
-                name: i18n('enable'),
-                title: `${mandatoryCeval ? 'Required by practice mode' : 'Engine'} (Hotkey: z)`,
-                id: 'all',
-                checked: ctrl.showComputer(),
-                disabled: mandatoryCeval,
-                change: ctrl.toggleComputer,
-              },
-              ctrl,
-            ),
-          ])
-          .concat(
-            ctrl.showComputer()
-              ? [
-                  ctrlBoolSetting(
-                    {
-                      name: i18n('bestMoveArrow'),
-                      title: 'Hotkey: a',
-                      id: 'shapes',
-                      checked: ctrl.showAutoShapes(),
-                      change: ctrl.toggleAutoShapes,
-                    },
-                    ctrl,
-                  ),
-                  ctrlBoolSetting(
-                    {
-                      name: i18n('evaluationGauge'),
-                      id: 'gauge',
-                      checked: ctrl.showGauge(),
-                      change: ctrl.toggleGauge,
-                    },
-                    ctrl,
-                  ),
-                  ctrlBoolSetting(
-                    {
-                      name: 'Move annotation',
-                      id: 'move-annotation',
-                      checked: ctrl.showMoveAnnotation(),
-                      change: ctrl.toggleMoveAnnotation,
-                    },
-                    ctrl,
-                  ),
-                  ctrlBoolSetting(
-                    {
-                      name: i18n('infiniteAnalysis'),
-                      title: i18n('removesTheDepthLimit'),
-                      id: 'infinite',
-                      checked: ceval.infinite(),
-                      change: ctrl.cevalSetInfinite,
-                    },
-                    ctrl,
-                  ),
-                  ctrlBoolSetting(
-                    {
-                      name: 'Use NNUE',
-                      title: ceval.supportsNnue
-                        ? 'Use NNUE  (page reload required after change)'
-                        : notSupported,
-                      id: 'enable-nnue',
-                      checked: ceval.supportsNnue && ceval.enableNnue(),
-                      change: ctrl.cevalSetEnableNnue,
-                      disabled: !ceval.supportsNnue,
-                    },
-                    ctrl,
-                  ),
-                  ctrlBoolSetting(
-                    {
-                      name: `${i18n('impasse')} - ${i18n('computerAnalysis')}`,
-                      title: ceval.supportsNnue ? 'YaneuraOu - EnteringKingRule' : notSupported,
-                      id: 'enteringKingRule',
-                      checked: ceval.supportsNnue && ceval.enteringKingRule(),
-                      change: ctrl.cevalSetEnteringKingRule,
-                      disabled: !ceval.supportsNnue,
-                    },
-                    ctrl,
-                  ),
-                  ctrlBoolSetting(
-                    {
-                      name: 'Fixed memory',
-                      title: 'Fixed memory',
-                      id: 'fixedMemory',
-                      checked: ceval.fixedMemory(),
-                      change: ctrl.cevalSetFixedMemoery,
-                    },
-                    ctrl,
-                  ),
-                  (id => {
-                    const max = 5;
-                    return h('div.setting', [
-                      h('label', { attrs: { for: id } }, i18n('multipleLines')),
-                      h(`input#${id}`, {
-                        attrs: {
-                          type: 'range',
-                          min: 0,
-                          max,
-                          step: 1,
-                        },
-                        hook: rangeConfig(
-                          () => Number.parseInt(ceval!.multiPv()),
-                          ctrl.cevalSetMultiPv,
-                        ),
-                      }),
-                      h('div.range_value', `${ceval.multiPv()} / ${max}`),
-                    ]);
-                  })('analyse-multipv'),
-                  ceval.threads
-                    ? (id => {
-                        return h('div.setting', [
-                          h(
-                            'label',
-                            {
-                              attrs: {
-                                for: id,
-                                ...(ceval.maxThreads <= 1 ? { title: notSupported } : null),
-                              },
-                            },
-                            i18n('cpus'),
-                          ),
-                          h(`input#${id}`, {
-                            attrs: {
-                              type: 'range',
-                              min: 1,
-                              max: ceval.maxThreads,
-                              step: 1,
-                              disabled: ceval.maxThreads <= 1,
-                            },
-                            hook: rangeConfig(() => ceval.threads!(), ctrl.cevalSetThreads),
-                          }),
-                          h('div.range_value', `${ceval.threads()} / ${ceval.maxThreads}`),
-                        ]);
-                      })('analyse-threads')
-                    : null,
-                  ceval.hashSize
-                    ? (id =>
-                        h('div.setting', [
-                          h(
-                            'label',
-                            {
-                              attrs: {
-                                for: id,
-                                ...(ceval.maxHashSize <= 16 ? { title: notSupported } : null),
-                              },
-                            },
-                            i18n('memory'),
-                          ),
-                          h(`input#${id}`, {
-                            attrs: {
-                              type: 'range',
-                              min: 4,
-                              max: Math.floor(Math.log2(ceval.maxHashSize)),
-                              step: 1,
-                              disabled: ceval.maxHashSize <= 16,
-                            },
-                            hook: rangeConfig(
-                              () => Math.floor(Math.log2(ceval.hashSize!())),
-                              v => ctrl.cevalSetHashSize(2 ** v),
-                            ),
-                          }),
-                          h('div.range_value', formatHashSize(ceval.hashSize())),
-                        ]))('analyse-memory')
-                    : null,
-                ]
-              : [],
-          )
-      : [];
-
-  const notationConfig = [
-    ctrlBoolSetting(
+  const menu = ctrl.actionMenu;
+  const settings = [
+    ctrl.ceval.possible && ctrl.ceval.allowed()
+      ? boolSetting(
+          {
+            id: 'all',
+            name: i18n('computerAnalysis'),
+            title: 'Z',
+            checked: ctrl.showComputer(),
+            disabled: ctrl.mandatoryCeval(),
+            change: ctrl.toggleComputer,
+          },
+          ctrl.redraw,
+        )
+      : null,
+    boolSetting(
       {
         name: i18n('inlineNotation'),
         title: 'Shift+I',
@@ -414,16 +240,30 @@ export function view(ctrl: AnalyseCtrl): VNode {
           ctrl.actionMenu.toggle();
         },
       },
-      ctrl,
+      ctrl.redraw,
     ),
   ];
 
   return h(
-    'div.action-menu',
+    'div.dropdown-menu.dropdown-menu--up.action-menu',
+    {
+      hook: {
+        insert(vnode) {
+          const panel = vnode.elm as HTMLElement;
+          const triggers = Array.from(
+            panel.parentElement!.querySelectorAll<HTMLElement>('[data-act="menu"]'),
+          );
+          menu.unbind = onDropdownDismiss(panel, triggers, () => {
+            menu.open = false;
+            ctrl.redraw();
+          });
+        },
+        destroy: () => menu.unbind?.(),
+      },
+    },
     tools
       .concat(deleteButton(ctrl, ctrl.opts.userId))
-      .concat(notationConfig)
-      .concat(cevalConfig)
+      .concat(settings)
       .concat(ctrl.mainline.length > 4 ? [h('h2', i18n('replayMode')), autoplayButtons(ctrl)] : []),
   );
 }
@@ -463,8 +303,4 @@ export function continueWithModal(ctrl: AnalyseCtrl): VNode {
       ),
     ],
   });
-}
-
-function ctrlBoolSetting(o: BoolSetting, ctrl: AnalyseCtrl) {
-  return boolSetting(o, ctrl.redraw);
 }

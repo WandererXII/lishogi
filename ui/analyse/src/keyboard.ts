@@ -102,7 +102,8 @@ export function bind(ctrl: AnalyseCtrl): void {
   kbd.bind(
     'a',
     preventing(() => {
-      ctrl.toggleAutoShapes(!ctrl.showAutoShapes());
+      ctrl.ceval.showAutoShapes(!ctrl.ceval.showAutoShapes());
+      ctrl.setAutoShapes();
       ctrl.redraw();
     }),
   );

@@ -248,11 +248,20 @@ function inputs(ctrl: AnalyseCtrl): VNode | undefined {
 }
 
 function controls(ctrl: AnalyseCtrl) {
-  return h('div.analyse__controls', [allControls(ctrl)]);
+  return h('div.analyse__controls', [
+    allControls(ctrl),
+    ctrl.actionMenu.open ? actionMenu(ctrl) : null,
+  ]);
 }
 
 function allControls(ctrl: AnalyseCtrl) {
-  const menuIsOpen = ctrl.actionMenu.open;
+  const menu = {
+    act: 'menu',
+    title: i18n('menu'),
+    icon: icons.menu,
+    expanded: ctrl.actionMenu.open,
+    cls: { active: ctrl.actionMenu.open },
+  };
   const canJumpPrev = ctrl.path !== '';
   const canJumpNext = !!ctrl.node.children[0];
 
@@ -270,13 +279,7 @@ function allControls(ctrl: AnalyseCtrl) {
               act: 'practice',
               icon: icons.bullseye,
             },
-            {
-              act: 'menu',
-              icon: icons.menu,
-              cls: {
-                active: menuIsOpen,
-              },
-            },
+            menu,
           ]
         : [
             {
@@ -306,13 +309,7 @@ function allControls(ctrl: AnalyseCtrl) {
                   act: 'settings',
                 }
               : undefined,
-            {
-              act: 'menu',
-              icon: icons.menu,
-              cls: {
-                active: menuIsOpen,
-              },
-            },
+            menu,
           ],
     col2: {
       left:
@@ -324,17 +321,10 @@ function allControls(ctrl: AnalyseCtrl) {
               icon: icons.bullseye,
               cls: {
                 active: !!ctrl.practice,
-                disabled:
-                  menuIsOpen ||
-                  !(ctrl.ceval.possible && ctrl.ceval.allowed() && !ctrl.isGamebook()),
+                disabled: !(ctrl.ceval.possible && ctrl.ceval.allowed() && !ctrl.isGamebook()),
               },
             },
-      right: {
-        act: 'menu',
-        title: i18n('menu'),
-        cls: { active: menuIsOpen },
-        icon: icons.menu,
-      },
+      right: menu,
     },
     onClick(act) {
       if (act === 'menu') {
@@ -391,7 +381,6 @@ export default function (ctrl: AnalyseCtrl): VNode {
   const concealOf = makeConcealOf(ctrl);
   const study = ctrl.study;
   const showCevalPvs = !ctrl.retro?.isSolving() && !ctrl.practice;
-  const menuIsOpen = ctrl.actionMenu.open;
   const gamebookPlay = ctrl.gamebookPlay();
   const gamebookPlayView = gamebookPlay && gbPlay.render(gamebookPlay);
   const gamebookEditView = gbEdit.running(ctrl) ? gbEdit.render(ctrl) : undefined;
@@ -475,15 +464,11 @@ export default function (ctrl: AnalyseCtrl): VNode {
       gaugeOn ? cevalView.renderGauge(ctrl) : null,
       gamebookPlayView ||
         h(addChapterId(study, 'div.analyse__tools'), [
-          ...(menuIsOpen
-            ? [actionMenu(ctrl)]
-            : [
-                cevalView.renderCeval(ctrl) || h('div.ceval'),
-                showCevalPvs ? cevalView.renderPvs(ctrl) : null,
-                renderAnalyseMoves(ctrl, concealOf),
-                gamebookEditView || forkView(ctrl, concealOf),
-                retroView(ctrl) || practiceView(ctrl),
-              ]),
+          cevalView.renderCeval(ctrl),
+          showCevalPvs ? cevalView.renderPvs(ctrl) : null,
+          renderAnalyseMoves(ctrl, concealOf),
+          gamebookEditView || forkView(ctrl, concealOf),
+          retroView(ctrl) || practiceView(ctrl),
         ]),
       gamebookPlayView ? null : controls(ctrl),
       ctrl.embed

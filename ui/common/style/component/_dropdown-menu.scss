@@ -1,0 +1,38 @@
+@use '../abstract/extends';
+@use '../abstract/z-index' as z;
+@use '../theme/generated/theme';
+
+.dropdown-menu {
+  @extend %box-neat-force;
+
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  top: calc(100% + 3px);
+  right: 0;
+  z-index: z.get('dropdown');
+  background-color: theme.$c-bg-zebra;
+  border: theme.$border;
+
+  &--up {
+    top: auto;
+    bottom: calc(100% + 3px);
+  }
+
+  > a {
+    width: 100%;
+    padding: 1rem;
+    color: theme.$c-font;
+
+    &::before {
+      margin-right: 0.4em;
+    }
+
+    &:hover {
+      @extend %metal-hover;
+
+      color: theme.$c-font;
+    }
+  }
+}

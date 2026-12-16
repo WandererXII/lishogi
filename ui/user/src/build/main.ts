@@ -1,15 +1,11 @@
 import * as domData from 'common/data';
+import { bindDropdownMenu } from 'common/dropdown-menu';
 
 window.lishogi.ready.then(() => {
-  $('.click-menu-open').on('click', e => {
-    e.stopPropagation();
-
-    const $menu = $('.click-menu');
-    $menu.toggleNone();
-
-    $(document).one('click', () => {
-      $menu.toggleNone(false);
-    });
+  $('.dropdown-menu-open').each(function (this: HTMLElement) {
+    const panel = this.nextElementSibling;
+    if (panel instanceof HTMLElement && panel.matches('.dropdown-menu'))
+      bindDropdownMenu(this, panel, { closeOnSelect: true });
   });
 
   $('.user-show .note-zone-toggle').each(function (this: HTMLElement) {

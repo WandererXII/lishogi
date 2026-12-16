@@ -1,5 +1,5 @@
-import { bind } from 'common/snabbdom';
 import { h, type VNode } from 'snabbdom';
+import { bind } from './snabbdom';
 
 export interface BoolSetting {
   name: string;
@@ -26,6 +26,7 @@ export function boolSetting(o: BoolSetting, redraw: Redraw): VNode {
           attrs: {
             type: 'checkbox',
             checked: o.checked,
+            disabled: !!o.disabled,
           },
           hook: bind('change', e => o.change((e.target as HTMLInputElement).checked), redraw),
         }),

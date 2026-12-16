@@ -105,9 +105,6 @@ export default class AnalyseCtrl {
   flipped = false;
   embed: boolean;
   showComments = true; // whether to display comments in the move tree
-  showAutoShapes: StoredBooleanProp = storedProp('analyse.show-auto-shapes', true);
-  showGauge: StoredBooleanProp = storedProp('analyse.show-gauge', true);
-  showMoveAnnotation: StoredBooleanProp = storedProp('analyse.show-move-annotation', true);
   showComputer: StoredBooleanProp = storedProp('analyse.show-computer', true);
   keyboardHelp: boolean = location.hash === '#keyboard';
   continueWith: boolean = location.hash === '#continue-with';
@@ -183,7 +180,7 @@ export default class AnalyseCtrl {
     this.startCeval();
     cevalRestarter();
     const evalParam = params.get('evaluation') || params.get('eval');
-    if (defined(evalParam)) {
+    if (evalParam !== null) {
       requestIdleCallbackWithFallback(() => this.ensureCevalState(evalParam === '1'));
     }
 
@@ -196,7 +193,7 @@ export default class AnalyseCtrl {
     this.showGround(true);
 
     if (location.hash === '#practice' || this.study?.data.chapter.practice) this.togglePractice();
-    else if (location.hash === '#menu') requestIdleCallbackWithFallback(this.actionMenu.toggle);
+    else if (location.hash === '#menu') this.actionMenu.open = true;
 
     keyboard.bind(this);
 
@@ -769,6 +766,8 @@ export default class AnalyseCtrl {
         this.onNewCeval(ev, work.path, work.threatMode);
       },
       setAutoShapes: this.setAutoShapes,
+      clearEvals: () => this.tree.removeCeval(),
+      startCeval: this.startCeval,
       redraw: this.redraw,
       ...(this.opts.study
         ? {
@@ -820,7 +819,7 @@ export default class AnalyseCtrl {
   });
 
   toggleCeval = (): void => {
-    if (!this.showComputer() || this.ceval.technology === 'none') return;
+    if ((!this.showComputer() && !this.ceval.enabled()) || this.ceval.technology === 'none') return;
     this.ceval.toggle();
     this.setAutoShapes();
     this.startCeval();
@@ -832,7 +831,7 @@ export default class AnalyseCtrl {
   };
 
   toggleThreatMode = (): void => {
-    if (this.node.check) return;
+    if (!this.showComputer() || this.node.check) return;
     if (!this.ceval.enabled()) this.ceval.toggle();
     if (!this.ceval.enabled()) return;
     this.threatMode(!this.threatMode());
@@ -850,55 +849,12 @@ export default class AnalyseCtrl {
     return false;
   };
 
-  private cevalReset(): void {
-    this.ceval.stop();
-    if (!this.ceval.enabled()) this.ceval.toggle();
-    this.startCeval();
-    this.redraw();
-  }
-
-  cevalSetMultiPv = (v: number): void => {
-    this.ceval.multiPv(v);
-    this.tree.removeCeval();
-    this.cevalReset();
-  };
-
-  cevalSetThreads = (v: number): void => {
-    this.ceval.setThreads(v);
-    this.cevalReset();
-  };
-
-  cevalSetHashSize = (v: number): void => {
-    this.ceval.setHashSize(v);
-    this.cevalReset();
-  };
-
-  cevalSetInfinite = (v: boolean): void => {
-    this.ceval.infinite(v);
-    this.cevalReset();
-  };
-
-  cevalSetEnableNnue = (v: boolean): void => {
-    this.ceval.enableNnue(v);
-    this.ceval.stop();
-    alert('Reload the window to see changes.');
-  };
-
-  cevalSetFixedMemoery = (v: boolean): void => {
-    this.ceval.fixedMemory(v);
-    this.ceval.stop();
-    alert('Reload the window to see changes.');
-  };
-
-  cevalSetEnteringKingRule = (v: boolean): void => {
-    this.ceval.enteringKingRule(v);
-    this.tree.removeCeval();
-    this.cevalReset();
-  };
-
   showEvalGauge(): boolean {
     return (
-      this.hasAnyComputerAnalysis() && this.showGauge() && !this.outcome() && this.showComputer()
+      this.hasAnyComputerAnalysis() &&
+      this.ceval.showGauge() &&
+      !this.outcome() &&
+      this.showComputer()
     );
   }
 
@@ -911,31 +867,12 @@ export default class AnalyseCtrl {
     return this.mainline.slice(0, 2).some(n => Object.keys(n.eval || {}).length > 0);
   };
 
-  private resetAutoShapes() {
-    if (this.showAutoShapes() || this.showMoveAnnotation()) this.setAutoShapes();
-    else this.shogiground?.setAutoShapes([]);
-  }
-
-  toggleAutoShapes = (v: boolean): void => {
-    this.showAutoShapes(v);
-    this.resetAutoShapes();
-  };
-
-  toggleGauge = (): void => {
-    this.showGauge(!this.showGauge());
-  };
-
-  toggleMoveAnnotation = (v: boolean): void => {
-    this.showMoveAnnotation(v);
-    this.resetAutoShapes();
-  };
-
   private onToggleComputer() {
     if (!this.showComputer()) {
       this.tree.removeComputerVariations();
       if (this.ceval.enabled()) this.toggleCeval();
       this.shogiground.setAutoShapes([]);
-    } else this.resetAutoShapes();
+    } else this.setAutoShapes();
   }
 
   toggleComputer = (): void => {

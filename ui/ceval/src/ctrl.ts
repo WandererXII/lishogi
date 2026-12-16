@@ -1,8 +1,9 @@
 import { prop } from 'common/common';
+import { createDropdownMenu } from 'common/dropdown-menu';
 import { isAndroid, isIOS, isIPad } from 'common/mobile';
 import { storedProp } from 'common/storage';
 import throttle from 'common/throttle';
-import { EngineCode, engineCode, engineNameFromCode } from 'shogi/engine-name';
+import { EngineCode, engineCode } from 'shogi/engine-name';
 import { isImpasse } from 'shogi/impasse';
 import { initialSfen, parseSfen } from 'shogiops/sfen';
 import { Cache } from './cache';
@@ -11,6 +12,7 @@ import type {
   CevalCtrl,
   CevalOpts,
   CevalTechnology,
+  EngineModel,
   Hovering,
   NnueEngine,
   PvBoard,
@@ -89,11 +91,10 @@ export default function (opts: CevalOpts): CevalCtrl {
   // select nnue > hce > none
   const useYaneuraou =
     analysable && engineCode(opts.variant.key, opts.initialSfen) === EngineCode.YaneuraOu;
-  const fairySupports = analysable && !useYaneuraou;
   let supportsNnue = false;
   let technology: CevalTechnology = 'none';
   if (
-    (useYaneuraou || fairySupports) &&
+    analysable &&
     typeof WebAssembly === 'object' &&
     typeof WebAssembly.validate === 'function' &&
     WebAssembly.validate(Uint8Array.from([0, 97, 115, 109, 1, 0, 0, 0]))
@@ -106,8 +107,8 @@ export default function (opts: CevalOpts): CevalCtrl {
         0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 7, 8, 1, 4, 116, 101, 115,
         116, 0, 0, 10, 15, 1, 13, 0, 65, 0, 253, 17, 65, 0, 253, 17, 253, 186, 1, 11,
       ]);
-      supportsNnue = WebAssembly.validate(sourceWithSimd);
-      if (useYaneuraou && enableNnue()) technology = 'nnue';
+      supportsNnue = useYaneuraou && WebAssembly.validate(sourceWithSimd);
+      if (supportsNnue && enableNnue()) technology = 'nnue';
     }
   }
 
@@ -154,7 +155,6 @@ export default function (opts: CevalOpts): CevalCtrl {
   const multiPv = storedProp(storageKey('ceval.multipv'), opts.multiPvDefault || 1);
   const enteringKingRule = storedProp(storageKey('ceval.enteringKingRule'), true);
   const infinite = storedProp('ceval.infinite', false);
-  const fixedMemory = storedProp('ceval.fixedMemory', false);
   let curEval: Tree.LocalEval | null = null;
   const allowed = prop(true);
   const enabled = prop(
@@ -269,7 +269,7 @@ export default function (opts: CevalOpts): CevalCtrl {
             opts.redraw();
           }),
           version: net.version,
-          wasmMemory: sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
+          wasmMemory: sharedWasmMemory(minMemory, maxMemory),
           // The nets are shipped as external eval files, not embedded.
           evalFiles: [
             { url: `vendors/${net.dir}/eval/nn.bin`, fsPath: '/eval/nn.bin' },
@@ -285,7 +285,7 @@ export default function (opts: CevalOpts): CevalCtrl {
           baseUrl: 'vendors/fairy-stockfish-nnue.wasm/',
           module: 'Stockfish',
           version: '4d4b393',
-          wasmMemory: sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
+          wasmMemory: sharedWasmMemory(minMemory, maxMemory),
         });
       }
     }
@@ -325,7 +325,9 @@ export default function (opts: CevalOpts): CevalCtrl {
   };
 
   return {
-    technology,
+    get technology() {
+      return technology;
+    },
     start: (path, steps, threadMode) => {
       isDeeper(false);
       start(path, steps, !!threadMode);
@@ -335,9 +337,22 @@ export default function (opts: CevalOpts): CevalCtrl {
     possible: opts.possible,
     enabled,
     downloadProgress,
+    settingsMenu: createDropdownMenu(opts.redraw),
+    showAutoShapes: storedProp('analyse.show-auto-shapes', true),
+    showGauge: storedProp('analyse.show-gauge', true),
+    showMoveAnnotation: storedProp('analyse.show-move-annotation', true),
+    setAutoShapes: opts.setAutoShapes,
+    restart(clearEvals = false) {
+      stop();
+      if (clearEvals) {
+        opts.clearEvals();
+        opts.setAutoShapes();
+      }
+      if (enabled()) opts.startCeval();
+      opts.redraw();
+    },
     multiPv,
     enteringKingRule,
-    fixedMemory,
     threads,
     setThreads(threads: number) {
       window.lishogi.storage.set(storageKey('ceval.threads'), threads.toString());
@@ -350,7 +365,6 @@ export default function (opts: CevalOpts): CevalCtrl {
     maxHashSize,
     infinite,
     supportsNnue,
-    enableNnue,
     hovering,
     setHovering(sfen: Sfen, usi?: Usi) {
       hovering(
@@ -385,16 +399,19 @@ export default function (opts: CevalOpts): CevalCtrl {
     variant: opts.variant,
     isDeeper,
     goDeeper,
-    nnueEngine,
-    selectNnueEngine(value: NnueEngine) {
-      if (value === nnueEngine()) return;
-      nnueEngine(value);
-      // The worker is only created when analysis first starts, so until then the
-      // new net is simply picked up on start. A booted engine can't be swapped
-      // (instances are never freed, and a second one would need its own wasm
-      // memory), so only then a reload is needed.
+    get model(): EngineModel {
+      return technology === 'nnue' ? getNnueNet(nnueEngine()).value : 'fairy';
+    },
+    selectModel(value: EngineModel) {
+      if (!supportsNnue || value === this.model) return;
+      enableNnue(value !== 'fairy');
+      if (value !== 'fairy') nnueEngine(value);
+      // A loaded WASM engine cannot release its memory, so swap it via a reload.
       if (worker) location.reload();
-      else opts.redraw();
+      else {
+        technology = value === 'fairy' ? 'hce' : 'nnue';
+        opts.redraw();
+      }
     },
     canGoDeeper: () =>
       technology !== 'none' &&
@@ -402,16 +419,11 @@ export default function (opts: CevalOpts): CevalCtrl {
       !isDeeper() &&
       ((!infinite() && !worker?.isComputing()) || showingCloud()),
     isComputing: () => !!running && !!worker?.isComputing(),
-    engineName:
-      technology !== 'none'
-        ? technology === 'hce'
-          ? engineNameFromCode(EngineCode.Fairy)
-          : engineNameFromCode(EngineCode.YaneuraOu)
-        : undefined,
     destroy: () => worker?.destroy(),
     redraw: opts.redraw,
-    shouldUseYaneuraou: useYaneuraou,
-    cachable: technology === 'nnue' || (!useYaneuraou && technology === 'hce'),
+    get cachable() {
+      return technology === 'nnue' || (!useYaneuraou && technology === 'hce');
+    },
     analysable: (sfen: Sfen) => isAnalysable(opts.variant.key, sfen),
   };
 }

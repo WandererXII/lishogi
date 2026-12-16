@@ -10,6 +10,7 @@ import type { Controller } from '../interfaces';
 
 interface Ctx {
   ctrl: Controller;
+  showComputer: boolean;
 }
 
 interface RenderOpts {
@@ -106,7 +107,7 @@ function renderMainlineMoveOf(ctx: Ctx, node: Tree.Node, opts: RenderOpts): VNod
       attrs: { p: path, title: puzzleTitle(node) },
       class: classes,
     },
-    renderMove(node),
+    renderMove(ctx, node),
   );
 }
 
@@ -122,8 +123,8 @@ function puzzleTitle(node: Tree.Node): string | false {
   }
 }
 
-function renderMove(node: Tree.Node): MaybeVNodes {
-  const ev = node.eval || node.ceval;
+function renderMove(ctx: Ctx, node: Tree.Node): MaybeVNodes {
+  const ev = ctx.showComputer ? node.eval || node.ceval : undefined;
   return [
     renderNotation(node),
     ev &&
@@ -180,7 +181,7 @@ export function render(ctrl: Controller): VNode {
   const root = ctrl.getTree().root;
   const ctx = {
     ctrl: ctrl,
-    showComputer: false,
+    showComputer: ctrl.showComputer(),
   };
   return h(
     'div.tview2.tview2-column',

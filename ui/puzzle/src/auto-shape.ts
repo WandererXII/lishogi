@@ -1,3 +1,4 @@
+import { moveAnnotation } from 'ceval/move-annotation';
 import type { CevalCtrl } from 'ceval/types';
 import * as winningChances from 'ceval/winning-chances';
 import type { Api as SgApi } from 'shogiground/api';
@@ -49,9 +50,9 @@ export default function (opts: Opts): DrawShape[] {
   let shapes: DrawShape[] = [];
   if (hovering && hovering.sfen === n.sfen)
     shapes = shapes.concat(makeAutoShapesFromUsi(hovering.usi, turnColor, 'engine'));
-  if (opts.vm.showAutoShapes() && opts.vm.showComputer()) {
+  if (opts.ceval.showAutoShapes() && opts.vm.showComputer()) {
     if (n.eval) shapes = shapes.concat(makeAutoShapesFromUsi(n.eval.best!, turnColor, 'engine'));
-    if (!hovering) {
+    if (!hovering && Number(opts.ceval.multiPv())) {
       const useCur = !opts.nextNodeBest && opts.ceval.enabled();
       const nextBest = useCur && n.ceval ? n.ceval.pvs[0].moves[0] : opts.nextNodeBest;
       if (nextBest)
@@ -85,5 +86,6 @@ export default function (opts: Opts): DrawShape[] {
         makeAutoShapesFromUsi(n.threat.pvs[0].moves[0], turnColor, 'engineThreat'),
       );
   }
+  if (opts.ceval.showMoveAnnotation() && opts.vm.showComputer()) shapes.push(...moveAnnotation(n));
   return shapes;
 }

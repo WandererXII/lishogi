@@ -1,4 +1,5 @@
 import type { Prop } from 'common/common';
+import type { createDropdownMenu } from 'common/dropdown-menu';
 import type { StoredBooleanProp, StoredProp } from 'common/storage';
 import type { Outcome } from 'shogiops/types';
 
@@ -6,6 +7,8 @@ export type CevalTechnology = 'hce' | 'nnue' | 'none'; // at least show cloud an
 
 /** NNUE engine variants shipped with the client. Both are YaneuraOu SFNN builds. */
 export type NnueEngine = 'yaneuraou-mini' | 'yaneuraou-micro';
+
+export type EngineModel = NnueEngine | 'fairy';
 
 export interface Eval {
   cp?: number;
@@ -48,6 +51,8 @@ export interface CevalOpts {
   initialSfen: string | undefined;
   emit: (ev: Tree.LocalEval, meta: EvalMeta) => void;
   setAutoShapes: () => void;
+  clearEvals: () => void;
+  startCeval: () => void;
   redraw: () => void;
 }
 
@@ -79,13 +84,17 @@ export interface CevalCtrl {
   analysable(sfen: string): boolean;
   cachable: boolean;
   isComputing(): boolean;
-  engineName: string | undefined;
   variant: Variant;
   setHovering: (sfen: string, usi?: string) => void;
   setPvBoard: (pvBoard: PvBoard | null) => void;
+  settingsMenu: ReturnType<typeof createDropdownMenu>;
+  showAutoShapes: StoredBooleanProp;
+  showGauge: StoredBooleanProp;
+  showMoveAnnotation: StoredBooleanProp;
+  setAutoShapes(): void;
+  restart(clearEvals?: boolean): void;
   multiPv: StoredProp<number>;
   enteringKingRule: StoredBooleanProp;
-  fixedMemory: StoredBooleanProp;
   start: (path: string, steps: Step[], threatMode?: boolean) => void;
   stop(): void;
   threads(): number;
@@ -96,10 +105,8 @@ export interface CevalCtrl {
   maxHashSize: number;
   infinite: StoredBooleanProp;
   supportsNnue: boolean;
-  shouldUseYaneuraou: boolean;
-  enableNnue: StoredBooleanProp;
-  nnueEngine: StoredProp<NnueEngine>;
-  selectNnueEngine(value: NnueEngine): void;
+  readonly model: EngineModel;
+  selectModel(value: EngineModel): void;
   hovering: Prop<Hovering | null>;
   pvBoard: Prop<PvBoard | null>;
   toggle(): void;

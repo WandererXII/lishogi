@@ -115,7 +115,6 @@ export interface Vm {
   voteDisabled?: boolean;
   reported?: boolean;
   showComputer(): boolean;
-  showAutoShapes(): boolean;
 }
 
 export interface PuzzleOpts {

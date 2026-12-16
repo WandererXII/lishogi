@@ -40,7 +40,7 @@ object header {
         )(trans.blocked())
     })
 
-    val more = div(cls := "none click-menu")(
+    val more = div(cls := "none dropdown-menu")(
       if (ctx is u)
         frag(
           a(
@@ -107,7 +107,7 @@ object header {
         )(trans.challengeToPlay()),
       followUnfollowUnblock,
       a(
-        cls      := "btn-rack__btn click-menu-open",
+        cls      := "btn-rack__btn dropdown-menu-open",
         dataIcon := Icons.ellipsis,
       ),
       more,
