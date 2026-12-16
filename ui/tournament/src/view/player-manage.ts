@@ -31,12 +31,10 @@ function playerManagement(ctrl: TournamentController): VNode {
               insert(vnode) {
                 requestAnimationFrame(() => {
                   const el = vnode.elm as HTMLInputElement;
-                  window.lishogi.userAutocomplete($(el), {
-                    tag: 'span',
+                  window.lishogi.userAutocomplete(el, {
                     tour: ctrl.data.id,
                     focus: false,
-                    minLength: 3,
-                    onSelect(v: any) {
+                    onSelect(v) {
                       toKick = v.id;
                       ctrl.redraw();
                     },

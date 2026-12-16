@@ -42,13 +42,12 @@ function main(opts: any): void {
         $(this).html('<span class="ddloader"></span>');
       });
     $(selector)
-      .find('input.friend-autocomplete')
+      .find<HTMLInputElement>('input.friend-autocomplete')
       .each(function () {
         const $input = $(this);
-        window.lishogi.userAutocomplete($input, {
-          focus: 1,
-          friend: 1,
-          tag: 'span',
+        window.lishogi.userAutocomplete(this, {
+          focus: true,
+          friend: true,
           onSelect: () => {
             $input.parents('form').trigger('submit');
           },

@@ -45,12 +45,12 @@
 
     .search,
     input,
-    .twitter-typeahead {
+    .autoComplete_wrapper {
       height: 100%;
     }
   }
 
-  .search .tt-menu .spinner {
+  .search .autoComplete_wrapper > ul .spinner {
     float: none;
     margin: 10px auto;
   }

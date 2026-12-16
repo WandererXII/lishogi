@@ -324,6 +324,9 @@ importers:
       '@build/helpers':
         specifier: workspace:*
         version: link:../helpers
+      '@tarekraafat/autocomplete.js':
+        specifier: ^10.2.11
+        version: 10.2.11
       '@yaireo/tagify':
         specifier: ^4.39.0
         version: 4.39.0(prop-types@15.8.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2246,6 +2249,9 @@ packages:
 
   '@so-ric/colorspace@1.1.6':
     resolution: {integrity: sha512-/KiKkpHNOBgkFJwu9sh48LkHSMYGyuTcSFK/qMBdnOAlrRJzRSXAOFB5qwzaVQuDl8wAvHVMkaASQDReTahxuw==}
+
+  '@tarekraafat/autocomplete.js@10.2.11':
+    resolution: {integrity: sha512-wdooaIvmgONHPAx/wu8BkHYtWd/j4enVlKcHCVhrGrNQ5eayOXgUQ73I0F5M4SVWGWx/gAxzLd1oSUus6hrpvw==}
 
   '@textcomplete/core@0.1.13':
     resolution: {integrity: sha512-C4S+ihQU5HsKQ/TbsmS0e7hfPZtLZbEXj5NDUgRnhu/1Nezpu892bjNZGeErZm+R8iyDIT6wDu6EgIhng4M8eQ==}
@@ -6411,6 +6417,8 @@ snapshots:
     dependencies:
       color: 5.0.3
       text-hex: 1.0.0
+
+  '@tarekraafat/autocomplete.js@10.2.11': {}
 
   '@textcomplete/core@0.1.13':
     dependencies:

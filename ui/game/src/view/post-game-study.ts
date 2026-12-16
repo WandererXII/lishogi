@@ -103,8 +103,7 @@ function postGameStudyForm(gameId: string, orientation: Color): VNode {
         h('label', i18n('studyWith')),
         h('input.user-invite', {
           hook: onInsert<HTMLInputElement>(el => {
-            window.lishogi.userAutocomplete($(el), {
-              tag: 'span',
+            window.lishogi.userAutocomplete(el, {
               focus: true,
             });
           }),

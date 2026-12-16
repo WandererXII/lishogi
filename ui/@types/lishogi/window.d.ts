@@ -7,6 +7,15 @@ import type { InfiniteScroll } from './infinite-scroll';
 import type { LishogiModules } from './modules';
 
 declare global {
+  interface UserCompleteOpts {
+    tag?: 'a' | 'span';
+    focus?: boolean;
+    friend?: boolean;
+    tour?: string;
+    onSelect?: (user: LightUser) => void;
+    onEnter?: (value: string) => void;
+  }
+
   interface Window {
     lishogi: {
       sri: string;
@@ -81,7 +90,7 @@ declare global {
       properReload?: boolean;
       quietMode?: boolean;
 
-      userAutocomplete: ($input: JQuery, opts: any) => Promise<any>;
+      userAutocomplete: (input: HTMLInputElement, opts: UserCompleteOpts) => Promise<void>;
       hookTooltip: (el: HTMLElement, render: (popup: HTMLElement) => void) => void;
       mousetrap: any;
     };

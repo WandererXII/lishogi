@@ -14,7 +14,6 @@ declare global {
   }
 
   interface JQuery {
-    typeahead: any;
     friends: any;
     spectrum(opts: any): any;
     spectrum(action: string, value: any): any;

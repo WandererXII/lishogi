@@ -219,18 +219,16 @@ export function init(): void {
       if ($('body').hasClass('blind-mode')) $input.one('focus', () => toggle());
     }
 
-    $('.user-autocomplete').each(function (this: HTMLElement) {
-      const opts = {
-        focus: true,
-        friend: $(this).data('friend'),
-        tag: $(this).data('tag'),
-      };
-      if ($(this).attr('autofocus')) userAutocomplete($(this), opts);
-      else
-        $(this).one('focus', function (this: HTMLElement) {
-          userAutocomplete($(this), opts);
+    for (const input of document.querySelectorAll<HTMLInputElement>('.user-autocomplete')) {
+      const init = () =>
+        userAutocomplete(input, {
+          focus: input.autofocus,
+          friend: $(input).data('friend'),
+          tag: input.dataset.tag === 'span' ? 'span' : 'a',
         });
-    });
+      if (input.autofocus || input === document.activeElement) init();
+      else input.addEventListener('focus', init, { once: true });
+    }
 
     $('#tn-tg').on('change', e => {
       const el = e.target as HTMLInputElement;

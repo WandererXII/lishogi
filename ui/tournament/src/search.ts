@@ -26,17 +26,16 @@ function input(ctrl: TournamentController): VNode {
         insert(vnode) {
           requestAnimationFrame(() => {
             const el = vnode.elm as HTMLInputElement;
-            window.lishogi.userAutocomplete($(el), {
-              tag: 'span',
+            function jump(id: string) {
+              ctrl.jumpToPageOf(id);
+              el.value = '';
+              ctrl.redraw();
+            }
+            window.lishogi.userAutocomplete(el, {
               tour: ctrl.data.id,
               focus: true,
-              minLength: 3,
-              onSelect(v: any) {
-                ctrl.jumpToPageOf(v.id || v);
-                $(el).typeahead('close');
-                el.value = '';
-                ctrl.redraw();
-              },
+              onSelect: user => jump(user.id),
+              onEnter: jump,
             });
           });
         },

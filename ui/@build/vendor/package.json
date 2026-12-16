@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@build/helpers": "workspace:*",
+    "@tarekraafat/autocomplete.js": "^10.2.11",
     "@yaireo/tagify": "^4.39.0",
     "fairy-stockfish-nnue.wasm": "1.1.12",
     "howler": "^2.2.4",
