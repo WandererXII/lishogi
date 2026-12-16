@@ -21,7 +21,7 @@ import {
 } from 'shogiops/sfen';
 import type { Role, Rules, Setup } from 'shogiops/types';
 import { toBW, toColor } from 'shogiops/util';
-import type { EditorData, EditorOptions, EditorState, Selected } from './interfaces';
+import type { EditorData, EditorOptions, EditorState, HistoryEntry, Selected } from './interfaces';
 import { makeConfig } from './shogiground';
 
 export default class EditorCtrl {
@@ -36,9 +36,9 @@ export default class EditorCtrl {
   rules: Rules;
   moveNumber!: number;
 
-  backStack: string[] = [];
-  currentBeforeStack: string;
-  forwardStack: string[] = [];
+  backStack: HistoryEntry[] = [];
+  currentBeforeStack: HistoryEntry;
+  forwardStack: HistoryEntry[] = [];
 
   constructor(
     public data: EditorData,
@@ -54,7 +54,7 @@ export default class EditorCtrl {
     this.bind();
 
     this.setShogiground(this.data.sfen);
-    this.currentBeforeStack = this.data.sfen;
+    this.currentBeforeStack = { rules: this.rules, sfen: this.getSfen() };
 
     this.updateUrl();
   }
@@ -117,14 +117,14 @@ export default class EditorCtrl {
     }
   }
 
-  lastClick: number | undefined;
+  lastClick: { key: Key; time: number } | undefined;
   doubleClickPieceUpdate(key: Key): void {
     if (this.selected() !== 'pointer') return;
 
     const now = Date.now();
     const doubleClickSpeed = 350;
 
-    if (this.lastClick && now - this.lastClick < doubleClickSpeed) {
+    if (this.lastClick?.key === key && now - this.lastClick.time < doubleClickSpeed) {
       const piece = this.shogiground.state.pieces.get(key);
       if (piece) {
         const promoted = promote(this.rules)(piece.role as Role);
@@ -141,20 +141,23 @@ export default class EditorCtrl {
 
       this.lastClick = undefined;
     } else {
-      this.lastClick = now;
+      this.lastClick = { key, time: now };
     }
   }
 
   onChange(history = false, pushState = false): void {
+    // a click that moved or dropped a piece can't start a double click
+    this.lastClick = undefined;
+
     const sfen = this.getSfen();
     this.data.sfen = sfen;
 
-    if (!history) {
-      if (this.currentBeforeStack) {
-        this.forwardStack = [];
-        this.backStack.push(this.currentBeforeStack);
-      }
-      this.currentBeforeStack = sfen;
+    const before = this.currentBeforeStack;
+    // clicking a spare also ends up here, without changing anything
+    if (!history && (before.sfen !== sfen || before.rules !== this.rules)) {
+      this.forwardStack = [];
+      this.backStack.push(before);
+      this.currentBeforeStack = { rules: this.rules, sfen };
     }
 
     this.updateUrl(pushState);
@@ -173,43 +176,43 @@ export default class EditorCtrl {
 
   forward(): void {
     if (this.forwardStack.length) {
-      const sfen = this.forwardStack.pop()!;
+      const entry = this.forwardStack.pop()!;
       this.backStack.push(this.currentBeforeStack);
-      this.currentBeforeStack = sfen;
-      this.setSfen(sfen, true);
+      this.currentBeforeStack = entry;
+      this.setSfen(entry.sfen, entry.rules, true);
     }
   }
 
   backward(): void {
     if (this.backStack.length) {
-      const sfen = this.backStack.pop()!;
+      const entry = this.backStack.pop()!;
       this.forwardStack.push(this.currentBeforeStack);
-      this.currentBeforeStack = sfen;
-      this.setSfen(sfen, true);
+      this.currentBeforeStack = entry;
+      this.setSfen(entry.sfen, entry.rules, true);
     }
   }
 
   last(): void {
     if (this.forwardStack.length) {
       this.forwardStack.reverse();
-      const sfen = this.forwardStack.pop()!;
+      const entry = this.forwardStack.pop()!;
       this.backStack.push(this.currentBeforeStack);
       this.backStack = this.backStack.concat(this.forwardStack);
       this.forwardStack = [];
-      this.currentBeforeStack = sfen;
-      this.setSfen(sfen, true);
+      this.currentBeforeStack = entry;
+      this.setSfen(entry.sfen, entry.rules, true);
     }
   }
 
   first(): void {
     if (this.backStack.length) {
       this.backStack.reverse();
-      const sfen = this.backStack.pop()!;
+      const entry = this.backStack.pop()!;
       this.forwardStack.push(this.currentBeforeStack);
       this.forwardStack = this.forwardStack.concat(this.backStack);
       this.backStack = [];
-      this.currentBeforeStack = sfen;
-      this.setSfen(sfen, true);
+      this.currentBeforeStack = entry;
+      this.setSfen(entry.sfen, entry.rules, true);
     }
   }
 
@@ -300,17 +303,35 @@ export default class EditorCtrl {
     );
   }
 
-  setShogiground(sfen: Sfen): void {
+  setShogiground(sfen: Sfen, rules: Rules = this.rules): void {
     const splitSfen = sfen.split(' ');
+    const newRules = rules !== this.rules;
+    this.rules = rules;
     if (this.shogiground)
-      this.shogiground.set({ sfen: { board: splitSfen[0], hands: splitSfen[2] } });
+      this.shogiground.set(
+        {
+          sfen: { board: splitSfen[0], hands: splitSfen[2] },
+          ...(newRules && {
+            hands: {
+              roles: handRoles(rules),
+              inlined: rules !== 'chushogi',
+            },
+            forsyth: {
+              fromForsyth: forsythToRole(rules),
+              toForsyth: roleToForsyth(rules),
+            },
+          }),
+        },
+        newRules,
+      );
+    if (newRules) loadPieceSpriteByVariant(rules);
     this.turn = toColor(splitSfen[1]);
 
     this.moveNumber = Number.parseInt(splitSfen[3]) || 1;
   }
 
-  setSfen(sfen: Sfen, history = false): void {
-    this.setShogiground(sfen);
+  setSfen(sfen: Sfen, rules: Rules = this.rules, history = false): void {
+    this.setShogiground(sfen, rules);
 
     this.onChange(history);
   }
@@ -401,34 +422,14 @@ export default class EditorCtrl {
   }
 
   setRules(rules: Rules): void {
-    this.rules = rules;
-    this.turn = 'sente';
-    const sfen = initialSfen(rules);
-    const splitSfen = sfen.split(' ');
-    this.shogiground.set(
-      {
-        sfen: {
-          board: splitSfen[0],
-          hands: splitSfen[2],
-        },
-        hands: {
-          roles: handRoles(rules),
-          inlined: rules !== 'chushogi',
-        },
-        forsyth: {
-          fromForsyth: forsythToRole(rules),
-          toForsyth: roleToForsyth(rules),
-        },
-      },
-      true,
-    );
-    loadPieceSpriteByVariant(rules);
+    this.setShogiground(initialSfen(rules), rules);
     this.onChange(false, true);
   }
 
   setOrientation(o: Color): void {
     this.options.orientation = o;
     if (this.shogiground.state.orientation !== o) this.shogiground.toggleOrientation();
-    this.onChange();
+    // undo entries don't hold the orientation, so a flip isn't one
+    this.onChange(true);
   }
 }

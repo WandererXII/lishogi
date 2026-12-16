@@ -20,6 +20,11 @@ export interface EditorState {
   playableSfen: string | undefined;
 }
 
+export interface HistoryEntry {
+  rules: Rules;
+  sfen: Sfen;
+}
+
 export type SpecialSelected = 'pointer' | 'trash';
 export function isSpecialSelected(s: string): s is SpecialSelected {
   return ['pointer', 'trash'].includes(s);
