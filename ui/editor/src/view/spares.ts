@@ -117,9 +117,18 @@ function selectedToClass(s: Selected): string {
 
 let initSpareEvent: Selected | undefined;
 let prevSelected: Selected | undefined;
+
+function clearSparePress(): void {
+  initSpareEvent = undefined;
+  prevSelected = undefined;
+}
+
 function selectSPStart(ctrl: EditorCtrl, s: Selected): (e: MouchEvent) => void {
   return (e: MouchEvent): void => {
     initSpareEvent = s;
+    // A mouse drag released over the board never reaches the spare's mouseup handler.
+    if (e.type === 'mousedown')
+      document.addEventListener('mouseup', clearSparePress, { once: true });
     e.preventDefault();
     ctrl.shogiground.selectPiece(null);
     prevSelected = ctrl.selected();
@@ -169,7 +178,7 @@ function selectSPEnd(ctrl: EditorCtrl, s: Selected): (e: MouchEvent) => void {
       if ((isTouch || !isDraggable) && typeof s !== 'string')
         ctrl.shogiground.selectPiece({ color: s[0], role: s[1] }, true, true);
     }
-    initSpareEvent = undefined;
+    clearSparePress();
     ctrl.redraw();
   };
 }
