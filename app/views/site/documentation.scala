@@ -41,6 +41,14 @@ object documentation {
     )
   }
 
+  def emptyRules(implicit ctx: Context) = layout(
+    title = trans.rules.txt(),
+    active = "rules",
+    contentCls = "page box box-pad",
+    moreCss = frag(cssTag("misc.page")),
+    moreJs = emptyFrag,
+  )(emptyFrag)
+
   def ranks(implicit ctx: Context) = layout(
     title = trans.ranks.txt(),
     active = "ranks",

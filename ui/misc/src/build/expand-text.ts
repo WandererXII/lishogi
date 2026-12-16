@@ -1,16 +1,19 @@
 import { loadPieceSpriteByVariant, loadScript } from 'common/assets';
 import { defined } from 'common/common';
 import { icons } from 'common/icons';
-import { roleToForsyth } from 'common/shogiops';
+import { promote, roleToForsyth } from 'common/shogiops';
 import { camelToKebab } from 'common/string';
 import { isLight } from 'common/styles';
+import { i18n } from 'i18n';
 import { notationFiles, notationRanks } from 'shogi/notation';
+import type { Api } from 'shogiground/api';
 import type { DrawShape, DrawShapePiece } from 'shogiground/draw';
-import { usiToSquareNames } from 'shogiops/compat';
+import { shogigroundDropDests, shogigroundMoveDests, usiToSquareNames } from 'shogiops/compat';
 import { RULES } from 'shogiops/constants';
-import { handRoles } from 'shogiops/position/util';
-import { forsythToRole, initialSfen } from 'shogiops/sfen';
-import type { Rules } from 'shogiops/types';
+import type { Position } from 'shogiops/position/position';
+import { handRoles, pieceCanPromote, pieceForcePromote } from 'shogiops/position/util';
+import { forsythToRole, initialSfen, makeBoardSfen, makeHandsSfen, parseSfen } from 'shogiops/sfen';
+import type { MoveOrDrop, Role, Rules } from 'shogiops/types';
 import { isDrop, makeSquareName, parseSquareName, parseUsi } from 'shogiops/util';
 
 type LinkType = 'youtube' | 'twitter' | 'game' | 'study';
@@ -317,6 +320,8 @@ function expandShogiLanguage() {
     if (!RULES.includes(variant)) return;
 
     const sfen = text.match(/sfen:\s*(.+)/)?.[1]?.trim() || initialSfen(variant);
+    const mode = text.match(/^practice:[ \t]*(true|movement|mate)[ \t]*$/m)?.[1];
+    const practice = variant === 'standard' && mode ? parseSfen(variant, sfen, false) : undefined;
     const orientation = (text.match(/orientation:\s*(.+)/)?.[1]?.trim() || 'sente') as Color;
     const lastMove = text.match(/lastMove:\s*(.+)/)?.[1]?.trim() as Usi;
     const shapes = text
@@ -335,7 +340,26 @@ function expandShogiLanguage() {
     wrap.className = 'sg-wrap';
     miniBoard.appendChild(wrap);
 
-    pre.replaceWith(miniBoardWrap);
+    const movement = practice?.isOk && mode === 'movement';
+    if (movement) {
+      const label = text.match(/^label:[ \t]*(.+)$/m)?.[1].trim();
+      if (label) {
+        const heading = document.createElement('strong');
+        heading.textContent = label;
+        miniBoardWrap.prepend(heading);
+      }
+      // Consecutive movement diagrams share a row for side-by-side comparisons.
+      const previous = pre.previousElementSibling;
+      if (previous?.classList.contains('movement-boards')) {
+        previous.appendChild(miniBoardWrap);
+        pre.remove();
+      } else {
+        const row = document.createElement('div');
+        row.className = 'movement-boards';
+        row.appendChild(miniBoardWrap);
+        pre.replaceWith(row);
+      }
+    } else pre.replaceWith(miniBoardWrap);
 
     const sgApi = window.Shogiground(
       {
@@ -345,7 +369,7 @@ function expandShogiLanguage() {
         },
         hands: {
           roles: handRoles(variant),
-          inlined: variant !== 'chushogi',
+          inlined: !movement && variant !== 'chushogi',
         },
         forsyth: {
           fromForsyth: forsythToRole(variant),
@@ -354,7 +378,7 @@ function expandShogiLanguage() {
         lastDests: usiToSquareNames(lastMove),
         orientation,
         coordinates: { enabled: true, files: notationFiles(), ranks: notationRanks() },
-        viewOnly: true,
+        viewOnly: !practice?.isOk,
         drawable: {
           enabled: false,
           visible: true,
@@ -363,8 +387,97 @@ function expandShogiLanguage() {
       { board: wrap },
     );
 
+    if (practice?.isOk && mode) enablePractice(sgApi, practice.value, miniBoardWrap, mode);
     if (shapes) sgApi.setAutoShapes(shapes.map(s => parseShape(s, variant)).filter(s => !!s));
   });
+}
+
+// Practice diagrams keep the same side to move, even after a capture.
+function enablePractice(sg: Api, initial: Position, wrap: HTMLElement, mode: string) {
+  let pos = initial;
+  const { rules, turn } = initial;
+
+  const result = document.createElement('output');
+  if (mode === 'mate') wrap.appendChild(result);
+
+  function update(move?: MoveOrDrop) {
+    if (!move) {
+      pos = initial;
+      result.textContent = '';
+    } else if (mode === 'movement' && !isDrop(move)) {
+      // A lone piece keeps its original moves even on a mandatory promotion square.
+      const piece = pos.board.pieceAt(move.from)!;
+      pos = pos.update({ board: pos.board.withoutPieceAt(move.from).withPieceAt(move.to, piece) });
+    } else if (mode === 'mate') {
+      pos = pos.play(move);
+      result.textContent =
+        pos.outcome()?.result === 'checkmate' ? i18n('checkmate') : i18n('notACheckmate');
+    } else pos = pos.play(move).update({ turn });
+
+    sg.set({
+      sfen: {
+        board: makeBoardSfen(rules, pos.board),
+        hands: makeHandsSfen(rules, pos.hands),
+      },
+      turnColor: pos.turn,
+      checks: mode === 'mate' && pos.isCheck(),
+      movable: { dests: shogigroundMoveDests(pos) },
+      droppable: { dests: shogigroundDropDests(pos) },
+      ...(!move && { lastDests: [] }),
+    });
+  }
+
+  sg.set({
+    activeColor: turn,
+    premovable: { enabled: false },
+    predroppable: { enabled: false },
+    movable: {
+      free: false,
+      events: {
+        after: (orig, dest, promotion) =>
+          update({ from: parseSquareName(orig)!, to: parseSquareName(dest)!, promotion }),
+      },
+    },
+    droppable: {
+      free: false,
+      events: {
+        after: (piece, dest) => update({ role: piece.role as Role, to: parseSquareName(dest)! }),
+      },
+    },
+    promotion:
+      mode === 'movement'
+        ? {}
+        : {
+            promotesTo: promote(rules),
+            movePromotionDialog(orig, dest) {
+              const from = parseSquareName(orig)!;
+              const to = parseSquareName(dest)!;
+              const piece = pos.board.pieceAt(from)!;
+              return (
+                pieceCanPromote(rules)(piece, from, to, pos.board.pieceAt(to)) &&
+                !pieceForcePromote(rules)(piece, to)
+              );
+            },
+            forceMovePromotion: (orig, dest) =>
+              pieceForcePromote(rules)(
+                pos.board.pieceAt(parseSquareName(orig)!)!,
+                parseSquareName(dest)!,
+              ),
+          },
+  });
+  update();
+
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'button button-empty text';
+  reset.dataset.icon = icons.reload;
+  reset.textContent = i18n('retry');
+  reset.onclick = () => {
+    sg.cancelMoveOrDrop();
+    update();
+  };
+  wrap.classList.add('practice');
+  wrap.appendChild(reset);
 }
 
 function configureSrc(url: string) {

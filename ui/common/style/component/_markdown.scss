@@ -112,11 +112,58 @@
     }
   }
 
+  .movement-boards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1rem 0 2rem;
+
+    .mini-board-wrap.practice {
+      flex: 1 1 19rem;
+      min-width: 0;
+      margin: 0;
+      text-align: center;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    .mini-board {
+      padding-bottom: calc(100% * 12 / 11);
+
+      .sg-wrap {
+        grid-template-areas: 'sg-board';
+        grid-template-rows: 1fr;
+        padding: 0;
+      }
+    }
+  }
+
   .mini-board-wrap {
     $space-around: 8rem;
 
     max-width: calc(100vh / 11 * 9 / 12 * 11 - #{uniboard.$hand-gap} - #{$space-around});
     margin: auto;
+
+    &.practice {
+      max-width: min(26rem, 55vh);
+      margin: 1rem auto 2rem;
+
+      output {
+        display: block;
+        min-height: 1.8em;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      button {
+        display: block;
+        margin: 0.5rem auto 0;
+      }
+    }
 
     &:has(.v-minishogi),
     &:has(.v-kyotoshogi) {
