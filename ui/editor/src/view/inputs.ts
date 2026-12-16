@@ -21,7 +21,9 @@ export function inputs(ctrl: EditorCtrl, sfen: string): VNode | undefined {
         on: {
           change(e) {
             const el = e.target as HTMLInputElement;
-            if (el.reportValidity()) ctrl.setSfen(el.value.trim());
+            const parsed = parseSfen(ctrl.rules, el.value.trim(), false);
+            // the parser accepts more formats than setSfen
+            if (el.reportValidity() && parsed.isOk) ctrl.setSfen(makeSfen(parsed.value));
           },
           input(e) {
             const el = e.target as HTMLInputElement;
