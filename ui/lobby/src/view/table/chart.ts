@@ -27,35 +27,21 @@ function renderPlot(ctrl: LobbyController, hs: Hook | Seek): VNode {
     },
     hook: {
       insert(vnode) {
-        $(vnode.elm as HTMLElement)
-          .powerTip({
-            intentPollInterval: 100,
-            placement: `${bottom > 75 ? 's' : 'n'}${left > 75 ? 'w' : 'e'}`,
-            mouseOnToPopup: true,
-            closeDelay: 200,
-            popupId: 'hook',
-          })
-          .data('powertipjq', $(renderPowertip(hs)))
-          .on({
-            powerTipRender() {
-              $('#hook .inner-clickable').on('click', () => {
-                ctrl.clickHook(hs.id);
-              });
-            },
-          });
+        window.lishogi.hookTooltip(vnode.elm as HTMLElement, popup => {
+          popup.innerHTML = renderTooltip(hs);
+          popup
+            .querySelector('.inner-clickable')
+            ?.addEventListener('click', () => ctrl.clickHook(hs.id));
+        });
         setTimeout(() => {
           (vnode.elm as HTMLElement).classList.remove('new');
         }, 20);
-      },
-      destroy(vnode) {
-        $(vnode.elm as HTMLElement).data('powertipjq', null);
-        $.powerTip.destroy(vnode.elm as HTMLElement);
       },
     },
   });
 }
 
-function renderPowertip(hs: Hook | Seek): string {
+function renderTooltip(hs: Hook | Seek): string {
   const usr = isHook(hs) ? hs.u : hs.username;
   const prov = isHook(hs) ? hs.prov : hs.provisional;
   const color = (isHook(hs) ? hs.c : hs.color) || 'random';

@@ -342,7 +342,7 @@ object header {
               u,
               withLink = false,
               withOnline = true,
-              withPowerTip = false,
+              withTooltip = false,
               withFlag = false,
             ),
             u.title

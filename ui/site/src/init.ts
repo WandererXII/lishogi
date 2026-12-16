@@ -15,6 +15,7 @@ import { notifyApp } from './notify';
 import { pubsub } from './pubsub';
 import { storage } from './storage';
 import * as timeago from './timeago';
+import { initTooltips } from './tooltip';
 import { userAutocomplete } from './user-autocomplete';
 import { initiatingHtml } from './util';
 import { updateWatchers } from './watchers';
@@ -133,7 +134,7 @@ export function init(): void {
       }, 10);
     });
 
-    document.body.addEventListener('mouseover', window.lishogi.powertip.mouseover);
+    initTooltips();
 
     window.addEventListener('resize', () =>
       document.body.dispatchEvent(new Event('shogiground.resize')),

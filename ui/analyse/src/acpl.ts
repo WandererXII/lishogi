@@ -50,46 +50,36 @@ const advices: Advice[] = [
 function playerTable(ctrl: AnalyseCtrl, color: Color): VNode {
   const d = ctrl.data;
   const acpl = d.analysis![color].acpl;
-  return h(
-    'table',
-    {
-      hook: {
-        insert(vnode) {
-          window.lishogi.powertip.manualUserIn(vnode.elm);
-        },
-      },
-    },
-    [
-      h(
-        'thead',
-        h('tr', [h('td', h(`i.is.color-icon.${color}`)), h('th', renderPlayer(ctrl, color))]),
-      ),
-      h(
-        'tbody',
-        advices
-          .map(a => {
-            const nb: number = d.analysis![color][a.kind];
-            const style = nb ? `.symbol.${a.kind}` : '';
-            const attrs: VNodeData = nb
-              ? {
-                  'data-color': color,
-                  'data-symbol': a.symbol,
-                }
-              : {};
-            return h(`tr${nb ? `.symbol${style}` : ''}`, { attrs }, [
-              h('td', `${nb}`),
-              h('th', a.name),
-            ]);
-          })
-          .concat(
-            h('tr', [
-              h('td', `${defined(acpl) ? acpl : '?'}`),
-              h('th', i18n('averageCentipawnLoss')),
-            ]),
-          ),
-      ),
-    ],
-  );
+  return h('table', [
+    h(
+      'thead',
+      h('tr', [h('td', h(`i.is.color-icon.${color}`)), h('th', renderPlayer(ctrl, color))]),
+    ),
+    h(
+      'tbody',
+      advices
+        .map(a => {
+          const nb: number = d.analysis![color][a.kind];
+          const style = nb ? `.symbol.${a.kind}` : '';
+          const attrs: VNodeData = nb
+            ? {
+                'data-color': color,
+                'data-symbol': a.symbol,
+              }
+            : {};
+          return h(`tr${nb ? `.symbol${style}` : ''}`, { attrs }, [
+            h('td', `${nb}`),
+            h('th', a.name),
+          ]);
+        })
+        .concat(
+          h('tr', [
+            h('td', `${defined(acpl) ? acpl : '?'}`),
+            h('th', i18n('averageCentipawnLoss')),
+          ]),
+        ),
+    ),
+  ]);
 }
 
 function doRender(ctrl: AnalyseCtrl): VNode {

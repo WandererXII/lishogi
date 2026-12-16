@@ -22,7 +22,7 @@ object mini {
       div(cls := "upt__info")(
         div(cls := "upt__info__top")(
           div(cls := "left")(
-            showUsername(u, withPowerTip = false),
+            showUsername(u, withTooltip = false),
             u.title
               .ifTrue(u.noBot)
               .map(t => frag(" - ", span(cls := "official-title")(lila.user.Title.trans(t)))),

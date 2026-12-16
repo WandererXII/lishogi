@@ -30,19 +30,11 @@ function renderContent(ctrl: Ctrl): VNode[] {
   return nb ? [allChallenges(ctrl, d, nb)] : [empty()];
 }
 
-function userPowertips(vnode: VNode) {
-  window.lishogi.powertip.manualUserIn(vnode.elm);
-}
-
 function allChallenges(ctrl: Ctrl, d: ChallengeData, nb: number): VNode {
   return h(
     'div.challenges',
     {
       class: { many: nb > 3 },
-      hook: {
-        insert: userPowertips,
-        postpatch: userPowertips,
-      },
     },
     d.in.map(challenge(ctrl, 'in')).concat(d.out.map(challenge(ctrl, 'out'))),
   );

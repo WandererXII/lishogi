@@ -1,7 +1,7 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/theme';
 
-#powerTip {
+#userTooltip {
   .forecast-info {
     .title {
       @extend %metal;

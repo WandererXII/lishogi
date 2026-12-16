@@ -3,19 +3,24 @@
 @use '../abstract/z-index' as z;
 @use '../theme/generated/theme';
 
-#powerTip,
+#userTooltip,
 #miniGame {
   @extend %box-radius-force, %popup-shadow;
 
   width: 20rem;
-  min-height: 8em; // determines powertip positioning
   background: theme.$c-bg-popup;
-  display: none;
-  position: absolute;
-  z-index: z.get('powertip');
 }
 
-#powerTip {
+.floating-tooltip {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  overflow: auto;
+  z-index: z.get('tooltip');
+}
+
+#userTooltip {
   .mini-board {
     border-width: 0 0 1px 0;
   }
@@ -125,8 +130,6 @@
 }
 
 #miniGame {
-  min-height: 262px;
-
   .spinner {
     margin: 82px auto 0 auto;
   }

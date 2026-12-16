@@ -10,7 +10,6 @@ const vendorsJs: [string, string[]][] = [
   ['spectrum-vanilla', ['dist/spectrum.min.js', 'dist/spectrum.min.css']],
   ['fairy-stockfish-nnue.wasm', ['stockfish.js', 'stockfish.wasm', 'stockfish.worker.js']],
   ['shogiground', ['dist/shogiground.min.js']],
-  ['jquery-powertip', ['dist/jquery.powertip.min.js']],
   ['infinite-scroll', ['dist/infinite-scroll.pkgd.min.js']],
   ['sortablejs', ['Sortable.min.js']],
   ['@yaireo/tagify', ['dist/tagify.js']],

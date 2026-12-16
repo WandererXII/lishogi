@@ -27,7 +27,7 @@ object post {
             span(cls := "post_topic")(shorten(p.topicName, 30)),
             ctx.isAuth option span(cls := "post_text")(shorten(p.text, 70)),
           ),
-          showUsernameById(p.userId, withOnline = false, withPowerTip = false),
+          showUsernameById(p.userId, withOnline = false, withTooltip = false),
         )
       },
     )

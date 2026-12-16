@@ -4,6 +4,7 @@
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "dependencies": {
+    "@floating-ui/dom": "^1.7.4",
     "common": "workspace:*",
     "i18n": "workspace:*"
   }

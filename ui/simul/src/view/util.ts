@@ -13,11 +13,6 @@ export function player(p: Player, ctrl: SimulCtrl): VNode {
         href: `/@/${p.id}`,
         'data-user-title': p.title || '',
       },
-      hook: {
-        destroy(vnode) {
-          $.powerTip.destroy(vnode.elm as HTMLElement);
-        },
-      },
     },
     [
       !isHost ? h(`i.line${p.patron ? '.patron' : ''}`) : undefined,

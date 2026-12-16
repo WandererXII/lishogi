@@ -116,9 +116,6 @@ function playerInfo(ctrl: TournamentController): VNode {
             {
               key: p.id,
               attrs: { 'data-href': `/${p.id}/${p.color}` },
-              hook: {
-                destroy: vnode => $.powerTip.destroy(vnode.elm as HTMLElement),
-              },
             },
             [
               h('th', `${Math.max(nb.game, poaLen) - i}`),

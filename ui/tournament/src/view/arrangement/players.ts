@@ -3,7 +3,7 @@ import { i18n, i18nPluralSame } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
 import type { ArrangementPlayer } from '../../interfaces';
-import { preloadUserTips, player as renderPlayer } from '../util';
+import { player as renderPlayer } from '../util';
 
 const maxlength = 15;
 
@@ -53,14 +53,6 @@ function renderPlayers(
     `table.slist.slist-clean.tour__standing${klass ? `.${klass}` : ''}`,
     h(
       'tbody',
-      {
-        hook: {
-          insert: vnode => preloadUserTips(vnode.elm as HTMLElement),
-          update(_, vnode) {
-            preloadUserTips(vnode.elm as HTMLElement);
-          },
-        },
-      },
       players.map((p, i) => playerTr(ctrl, p as ArrangementPlayer, i + 1)),
     ),
   );

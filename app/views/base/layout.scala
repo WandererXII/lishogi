@@ -287,7 +287,6 @@ object layout {
   private val vendorSiteJs = frag(
     jQueryTag,
     howlerTag,
-    powertipTag,
   )
 
   private val spaceRegex              = """\s{2,}+""".r

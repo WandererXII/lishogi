@@ -4,7 +4,7 @@ import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
 import type { ArenaPlayer, PageData } from '../../interfaces';
-import { preloadUserTips, player as renderPlayer } from '../util';
+import { player as renderPlayer } from '../util';
 import { teamName } from './battle';
 
 const scoreTagNames = ['score', 'streak', 'double'];
@@ -77,19 +77,6 @@ export function arenaStanding(ctrl: TournamentController, pag: PageData, klass?:
     {
       class: { loading: !pag.currentPageResults },
     },
-    [
-      h(
-        'tbody',
-        {
-          hook: {
-            insert: vnode => preloadUserTips(vnode.elm as HTMLElement),
-            update(_, vnode) {
-              preloadUserTips(vnode.elm as HTMLElement);
-            },
-          },
-        },
-        tableBody,
-      ),
-    ],
+    [h('tbody', tableBody)],
   );
 }

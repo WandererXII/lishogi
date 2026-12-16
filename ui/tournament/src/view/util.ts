@@ -69,9 +69,6 @@ export function player(
             href: `/@/${p.name}`,
           }
         : { 'data-href': `/@/${p.name}`, 'data-user-title': p.title || '' },
-      hook: {
-        destroy: vnode => $.powerTip.destroy(vnode.elm as HTMLElement),
-      },
     },
     [
       config.status ? h(`i.line${p.patron ? '.patron' : ''}`) : null,
@@ -99,10 +96,6 @@ export function numberRow(name: string, value: any, typ?: string): VNode {
           : numberFormat(value),
     ),
   ]);
-}
-
-export function preloadUserTips(el: HTMLElement): void {
-  window.lishogi.powertip.manualUserIn(el);
 }
 
 export function arrangementHasUser(a: Arrangement, userId: string): boolean {

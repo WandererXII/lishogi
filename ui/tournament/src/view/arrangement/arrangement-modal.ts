@@ -11,7 +11,7 @@ import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
 import type { Arrangement, ArrangementUser } from '../../interfaces';
 import xhr from '../../xhr';
-import { flatpickrConfig, playerName, preloadUserTips, player as renderPlayer } from '../util';
+import { flatpickrConfig, playerName, player as renderPlayer } from '../util';
 
 let fInstance: any = null;
 let showCalendar = false;
@@ -30,9 +30,7 @@ export function arrangementModal(ctrl: TournamentController): MaybeVNode {
 
   return modal({
     class: 'arrangement__modal',
-    onInsert(el) {
-      preloadUserTips(el);
-
+    onInsert() {
       document.addEventListener('visibilitychange', maybeLoadOnlineStatus);
       interval = setInterval(maybeLoadOnlineStatus, 35000);
       loadOnlineStatus(ctrl);

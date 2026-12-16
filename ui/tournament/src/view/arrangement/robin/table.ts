@@ -5,7 +5,7 @@ import { i18n, i18nFormat } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../../ctrl';
 import type { ArrangementPlayer } from '../../../interfaces';
-import { preloadUserTips, player as renderPlayer } from '../../util';
+import { player as renderPlayer } from '../../util';
 
 function tableClick(ctrl: TournamentController): (e: Event) => void {
   return (e: Event) => {
@@ -116,14 +116,6 @@ export function robinTable(ctrl: TournamentController, klass?: string): VNode {
           h('thead', h('tr', [h('th', '#'), h('th', i18n('player'))])),
           h(
             'tbody',
-            {
-              hook: {
-                insert: vnode => preloadUserTips(vnode.elm as HTMLElement),
-                update(_, vnode) {
-                  preloadUserTips(vnode.elm as HTMLElement);
-                },
-              },
-            },
             players.map((player, i) =>
               h(
                 'tr',

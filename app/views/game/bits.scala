@@ -98,7 +98,7 @@ object bits {
         withRank = true,
         withOnline = false,
         withLink = false,
-        withPowerTip = false,
+        withTooltip = false,
         withRating = false,
         withDiff = false,
       ),

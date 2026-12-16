@@ -82,7 +82,7 @@ declare global {
       quietMode?: boolean;
 
       userAutocomplete: ($input: JQuery, opts: any) => Promise<any>;
-      powertip: any;
+      hookTooltip: (el: HTMLElement, render: (popup: HTMLElement) => void) => void;
       mousetrap: any;
     };
 

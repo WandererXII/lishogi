@@ -183,9 +183,6 @@ function renderUser(user: LightUser) {
     'a.ulpt.user-link',
     {
       attrs: { href: `/@/${user.name}` },
-      hook: {
-        destroy: vnode => $.powerTip.destroy(vnode.elm as HTMLElement),
-      },
     },
     user.name,
   );

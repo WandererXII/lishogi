@@ -93,7 +93,6 @@ trait AssetHelper { self: I18nHelper with SecurityHelper =>
 
   lazy val jQueryTag         = vendorJsTag("jquery", "jquery.min.js")
   lazy val howlerTag         = vendorJsTag("howler", "howler.core.min.js")
-  lazy val powertipTag       = vendorJsTag("jquery-powertip", "jquery.powertip.min.js")
   lazy val infiniteScrollTag = vendorJsTag("infinite-scroll", "infinite-scroll.pkgd.min.js")
   lazy val fingerprintTag    = vendorJsTag("fipr", "fipr.js")
   lazy val tagifyTag         = vendorJsTag("tagify", "tagify.js")

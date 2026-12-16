@@ -51,129 +51,115 @@ export default function (ctrl: SimulCtrl): MaybeVNodes {
             ),
       ),
     ]),
-    h(
-      'div.halves',
-      {
-        hook: {
-          postpatch(_old, vnode) {
-            window.lishogi.powertip.manualUserIn(vnode.elm as HTMLElement);
-          },
-        },
-      },
-      [
-        h(
-          'div.half.candidates',
-          h('table.slist', [
+    h('div.halves', [
+      h(
+        'div.half.candidates',
+        h('table.slist', [
+          h(
+            'thead',
             h(
-              'thead',
+              'tr',
               h(
-                'tr',
-                h(
-                  'th',
-                  {
-                    attrs: { colspan: 3 },
-                  },
-                  i18nVdomPlural(
-                    'nbCandidatePlayers',
-                    candidates.length,
-                    h('strong', candidates.length),
-                  ),
+                'th',
+                {
+                  attrs: { colspan: 3 },
+                },
+                i18nVdomPlural(
+                  'nbCandidatePlayers',
+                  candidates.length,
+                  h('strong', candidates.length),
                 ),
               ),
             ),
-            h(
-              'tbody',
-              candidates.map(applicant => {
-                return h(
-                  'tr',
-                  {
-                    key: applicant.player.id,
-                    class: {
-                      me: ctrl.opts.userId === applicant.player.id,
-                    },
-                  },
-                  [
-                    h('td', util.player(applicant.player, ctrl)),
-                    variantIconFor(applicant),
-                    h(
-                      'td.action',
-                      isHost
-                        ? [
-                            h('a.button', {
-                              attrs: {
-                                'data-icon': icons.right,
-                                title: i18n('accept'),
-                              },
-                              hook: bind('click', () =>
-                                xhr.accept(applicant.player.id)(ctrl.data.id),
-                              ),
-                            }),
-                          ]
-                        : [],
-                    ),
-                  ],
-                );
-              }),
-            ),
-          ]),
-        ),
-        h('div.half.accepted', [
-          h('table.slist.user_list', [
-            h('thead', [
-              h(
+          ),
+          h(
+            'tbody',
+            candidates.map(applicant => {
+              return h(
                 'tr',
-                h(
-                  'th',
-                  {
-                    attrs: { colspan: 3 },
+                {
+                  key: applicant.player.id,
+                  class: {
+                    me: ctrl.opts.userId === applicant.player.id,
                   },
-                  i18nVdomPlural(
-                    'nbAcceptedPlayers',
-                    accepted.length,
-                    h('strong', accepted.length),
+                },
+                [
+                  h('td', util.player(applicant.player, ctrl)),
+                  variantIconFor(applicant),
+                  h(
+                    'td.action',
+                    isHost
+                      ? [
+                          h('a.button', {
+                            attrs: {
+                              'data-icon': icons.right,
+                              title: i18n('accept'),
+                            },
+                            hook: bind('click', () =>
+                              xhr.accept(applicant.player.id)(ctrl.data.id),
+                            ),
+                          }),
+                        ]
+                      : [],
                   ),
-                ),
-              ),
-            ]),
-            h(
-              'tbody',
-              accepted.map(applicant => {
-                return h(
-                  'tr',
-                  {
-                    key: applicant.player.id,
-                    class: {
-                      me: ctrl.opts.userId === applicant.player.id,
-                    },
-                  },
-                  [
-                    h('td', util.player(applicant.player, ctrl)),
-                    variantIconFor(applicant),
-                    h(
-                      'td.action',
-                      isHost
-                        ? [
-                            h('a.button.button-red', {
-                              attrs: {
-                                'data-icon': icons.cancel,
-                                title: i18n('decline'),
-                              },
-                              hook: bind('click', () =>
-                                xhr.reject(applicant.player.id)(ctrl.data.id),
-                              ),
-                            }),
-                          ]
-                        : [],
-                    ),
-                  ],
-                );
-              }),
-            ),
-          ]),
-          isHost && accepted.length < 2 ? h('div.help', i18n('acceptPlayersStartSimul')) : null,
+                ],
+              );
+            }),
+          ),
         ]),
-      ],
-    ),
+      ),
+      h('div.half.accepted', [
+        h('table.slist.user_list', [
+          h('thead', [
+            h(
+              'tr',
+              h(
+                'th',
+                {
+                  attrs: { colspan: 3 },
+                },
+                i18nVdomPlural('nbAcceptedPlayers', accepted.length, h('strong', accepted.length)),
+              ),
+            ),
+          ]),
+          h(
+            'tbody',
+            accepted.map(applicant => {
+              return h(
+                'tr',
+                {
+                  key: applicant.player.id,
+                  class: {
+                    me: ctrl.opts.userId === applicant.player.id,
+                  },
+                },
+                [
+                  h('td', util.player(applicant.player, ctrl)),
+                  variantIconFor(applicant),
+                  h(
+                    'td.action',
+                    isHost
+                      ? [
+                          h('a.button.button-red', {
+                            attrs: {
+                              'data-icon': icons.cancel,
+                              title: i18n('decline'),
+                            },
+                            hook: bind('click', () =>
+                              xhr.reject(applicant.player.id)(ctrl.data.id),
+                            ),
+                          }),
+                        ]
+                      : [],
+                  ),
+                ],
+              );
+            }),
+          ),
+        ]),
+        isHost && accepted.length < 2 ? h('div.help', i18n('acceptPlayersStartSimul')) : null,
+      ]),
+    ]),
     isHost && candidates.length ? randomButton(ctrl) : null,
     ctrl.data.proverb ? proverb(ctrl.data.proverb) : null,
     openModal
