@@ -62,16 +62,6 @@ function show(anchor: HTMLElement) {
   closeFrom(parentIndex + 1);
   document.body.append(popup);
 
-  if (hook) hook(popup);
-  else if (url) {
-    popup.innerHTML = game ? spinnerHtml : userPreview(anchor, url);
-    text('GET', `${url}/mini`).then(html => {
-      if (!popup.isConnected) return;
-      popup.innerHTML = html;
-      pubsub.emit('content_loaded');
-    }, close);
-  }
-
   function close() {
     const index = open.findIndex(tip => tip.popup === popup);
     if (index >= 0) closeFrom(index);
@@ -82,38 +72,62 @@ function show(anchor: HTMLElement) {
   const above = anchor.dataset.ptPos
     ? anchor.dataset.ptPos === 'n'
     : game || hook || parentIndex >= 0 || anchor.closest('.crosstable');
-  const dispose = position(reference, popup, above ? 'top' : 'bottom', close);
+  const placement = above ? 'top' : 'bottom';
+  const update = () => position(reference, popup, placement, close);
+
+  if (hook) hook(popup);
+  else if (url) {
+    popup.innerHTML = game ? spinnerHtml : userPreview(anchor, url);
+    text('GET', `${url}/mini`).then(html => {
+      if (!popup.isConnected) return;
+      const focused = popup.querySelector<HTMLElement>(':focus');
+      // Let flip measure the loaded content without the placeholder's size limits.
+      popup.style.maxHeight = '';
+      popup.style.maxWidth = '';
+      popup.innerHTML = html;
+      pubsub.emit('content_loaded');
+      update();
+      if (focused) {
+        const links = Array.from(popup.querySelectorAll<HTMLAnchorElement>('a[href]'));
+        (
+          links.find(link => link.dataset.icon === focused.dataset.icon) ??
+          links[0] ??
+          anchor
+        ).focus();
+      }
+    }, close);
+  }
+
+  const dispose = autoUpdate(reference, popup, update);
   open.push({ anchor, popup, dispose });
 }
 
-function position(
+async function position(
   reference: HTMLElement,
   popup: HTMLElement,
   placement: 'top' | 'bottom',
   close: () => void,
 ) {
   const padding = 8;
-  return autoUpdate(reference, popup, async () => {
-    const { x, y, middlewareData } = await computePosition(reference, popup, {
-      strategy: 'fixed',
-      placement,
-      middleware: [
-        offset(5),
-        flip({ padding }),
-        shift({ padding }),
-        size({
-          padding,
-          apply({ availableHeight, availableWidth }) {
-            popup.style.maxHeight = `${Math.max(0, availableHeight)}px`;
-            popup.style.maxWidth = `${Math.max(0, availableWidth)}px`;
-          },
-        }),
-        hide(),
-      ],
-    });
-    if (!reference.isConnected || middlewareData.hide?.referenceHidden) return close();
-    Object.assign(popup.style, { left: `${x}px`, top: `${y}px`, visibility: 'visible' });
+  const { x, y, middlewareData } = await computePosition(reference, popup, {
+    strategy: 'fixed',
+    placement,
+    middleware: [
+      offset(5),
+      flip({ padding }),
+      shift({ padding }),
+      size({
+        padding,
+        apply({ availableHeight, availableWidth }) {
+          popup.style.maxHeight = `${Math.max(0, availableHeight)}px`;
+          popup.style.maxWidth = `${Math.max(0, availableWidth)}px`;
+        },
+      }),
+      hide(),
+    ],
   });
+  if (!reference.isConnected || middlewareData.hide?.referenceHidden) return close();
+  Object.assign(popup.style, { left: `${x}px`, top: `${y}px`, visibility: 'visible' });
 }
 
 export function initTooltips(): void {
@@ -150,10 +164,28 @@ export function initTooltips(): void {
   document.body.addEventListener('mouseout', leave);
   document.body.addEventListener('focusin', enter);
   document.body.addEventListener('focusout', leave);
-  document.addEventListener('keydown', e => {
+  document.body.addEventListener('keydown', e => {
+    const tip = open[open.length - 1];
     if (e.key === 'Escape') {
+      if (tip && (tip.anchor === e.target || tip.popup.contains(document.activeElement))) {
+        e.stopPropagation();
+        tip.anchor.focus();
+      }
       clearTimeout(pending);
       closeFrom(0);
+    } else if (tip && e.key === 'Tab' && !e.defaultPrevented) {
+      // The popup lives under body. Bridge the two ends of its tab order to the trigger.
+      const { anchor, popup } = tip;
+      const links = popup.querySelectorAll<HTMLAnchorElement>('a[href]');
+      if (!links.length) return;
+      if (e.target === anchor && !e.shiftKey) {
+        e.preventDefault();
+        links[0].focus();
+      } else if (e.target === (e.shiftKey ? links[0] : links[links.length - 1])) {
+        // Forward Tab continues from the trigger to the next page control.
+        if (e.shiftKey) e.preventDefault();
+        anchor.focus();
+      }
     }
   });
 }
