@@ -96,6 +96,7 @@ function positions(ctrl: EditorCtrl, state: EditorState): VNode {
     h(
       'select#editor-positions',
       {
+        key: ctrl.rules, // the value can only be set once the variant's options exist
         props: {
           value: isHandicap({ sfen: state.sfen, rules: ctrl.rules })
             ? state.sfen.split(' ').slice(0, 4).join(' ')
