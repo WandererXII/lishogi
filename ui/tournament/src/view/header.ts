@@ -1,20 +1,19 @@
+import { startCountdown } from 'common/clock';
 import { icons } from 'common/icons';
-import type { MaybeVNode } from 'common/snabbdom';
+import { type MaybeVNode, onInsert } from 'common/snabbdom';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../ctrl';
 import type { TournamentDataFull } from '../interfaces';
 
-function startClock(time: number) {
-  return {
-    insert: (vnode: VNode) => $(vnode.elm as HTMLElement).clock({ time: time }),
-  };
-}
-
 const oneDayInSeconds = 60 * 60 * 24;
 
 function hasFreq(freq: string, d: TournamentDataFull) {
   return d.schedule && d.schedule.freq === freq;
+}
+
+function countdown(selector: string, seconds: number): VNode {
+  return h(selector, { hook: onInsert(el => startCountdown(el, seconds)) });
 }
 
 function clock(ctrl: TournamentController): MaybeVNode {
@@ -27,13 +26,10 @@ function clock(ctrl: TournamentController): MaybeVNode {
         h('span', ctrl.dateToFinish.toLocaleString()),
       ]);
     else
-      return h(
-        'div.clock.clock-title',
-        {
-          hook: startClock(d.secondsToFinish),
-        },
-        [h('span.shy', i18n('ending')), h('div.time')],
-      );
+      return h('div.clock.clock-title', [
+        h('span.shy', i18n('ending')),
+        countdown('div.time', d.secondsToFinish),
+      ]);
   }
   if (d.secondsToStart) {
     if (d.secondsToStart > oneDayInSeconds)
@@ -55,13 +51,10 @@ function clock(ctrl: TournamentController): MaybeVNode {
         }),
       ]);
     else
-      return h(
-        'div.clock.clock-title',
-        {
-          hook: startClock(d.secondsToStart),
-        },
-        [h('span.shy', i18n('starting')), h('span.time.text')],
-      );
+      return h('div.clock.clock-title', [
+        h('span.shy', i18n('starting')),
+        countdown('span.time.text', d.secondsToStart),
+      ]);
   } else return;
 }
 

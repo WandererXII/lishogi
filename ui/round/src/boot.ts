@@ -1,5 +1,6 @@
 import { makeChat } from 'chat';
 import type { ChatCtrl, ChatOpts } from 'chat/interfaces';
+import { startCountdown } from 'common/clock';
 import { wsConnect } from 'common/ws';
 import { playableEvenPaused } from 'game/game';
 import type { TourPlayer } from 'game/interfaces';
@@ -30,10 +31,9 @@ export function boot(
 
   function startTournamentClock() {
     if (data.tournament)
-      $('.game__tournament-clock .clock').each(function (this: HTMLElement) {
-        $(this).clock({
-          time: Number.parseFloat($(this).data('time')),
-        });
+      document.querySelectorAll<HTMLElement>('.game__tournament-clock .clock').forEach(clock => {
+        const time = clock.querySelector('.time');
+        if (time) startCountdown(time, Number(clock.dataset.time));
       });
   }
   // In a live game, players don't see spectators' lines, and spectators are told so.

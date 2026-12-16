@@ -18,9 +18,6 @@ declare global {
     powerTip(options?: PowerTip.Options | 'show' | 'hide'): JQuery;
     typeahead: any;
     friends: any;
-    clock: any;
-    watchers(): JQuery;
-    watchers(method: 'set', data: any): void;
     spectrum(opts: any): any;
     spectrum(action: string, value: any): any;
     infinitescroll(opts: any, f?: (...args: any[]) => any): any;

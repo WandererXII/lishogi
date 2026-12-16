@@ -38,3 +38,31 @@ function limitString(lim: number): string {
   else if (lim === 90) return '1.5';
   else return (lim / 60).toFixed(2);
 }
+
+const countdowns = new WeakSet<Element>();
+
+export function startCountdown(el: Element, seconds: number): void {
+  if (!Number.isFinite(seconds) || countdowns.has(el)) return;
+  countdowns.add(el);
+  const target = Date.now() + seconds * 1000;
+
+  function tick() {
+    const remaining = target - Date.now();
+    const total = Math.max(0, Math.round(remaining / 1000));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor(total / 60) % 60;
+    const seconds = total % 60;
+
+    if (hours > 72) el.textContent = new Date(target).toLocaleString();
+    else el.textContent = `${hours ? `${hours}:${pad(minutes)}` : minutes}:${pad(seconds)}`;
+
+    if (remaining > 0 && el.isConnected) setTimeout(tick, 1000);
+    else countdowns.delete(el);
+  }
+
+  tick();
+}
+
+function pad(value: number): string {
+  return String(value).padStart(2, '0');
+}

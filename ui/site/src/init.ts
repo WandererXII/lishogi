@@ -17,11 +17,11 @@ import { storage } from './storage';
 import * as timeago from './timeago';
 import { userAutocomplete } from './user-autocomplete';
 import { initiatingHtml } from './util';
-import { initWidgets } from './widget';
+import { updateWatchers } from './watchers';
 
 export function init(): void {
   fillJquery();
-  initWidgets();
+  pubsub.on('socket.in.crowd', updateWatchers);
 
   requestAnimationFrame(() => {
     initMiniBoards();
@@ -72,8 +72,6 @@ export function init(): void {
   setTimeout(() => {
     announce($('body').data('announce')); // server announcment
     pubsub.on('socket.in.announce', announce);
-
-    $('.chat__members').watchers();
 
     $('#main-wrap').on('pointerdown', '.autoselect', function (e) {
       if (this === document.activeElement) return;
