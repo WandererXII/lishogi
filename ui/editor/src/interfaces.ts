@@ -1,13 +1,14 @@
 import type { Role, Rules } from 'shogiops/types';
 
 export interface EditorData {
-  element: HTMLElement | undefined;
   baseUrl: string;
   sfen: string;
   variant: Rules;
   options: EditorOptions;
   pref: any;
-  embed: boolean;
+  // only from the study chapter form
+  element?: HTMLElement;
+  embed?: boolean;
 }
 
 export interface EditorOptions {

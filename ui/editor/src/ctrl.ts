@@ -7,6 +7,7 @@ import type { Api as SgApi } from 'shogiground/api';
 import type { NumberPair, Piece } from 'shogiground/types';
 import { eventPosition, opposite } from 'shogiground/util';
 import { Board } from 'shogiops/board';
+import { RULES } from 'shogiops/constants';
 import { Hands } from 'shogiops/hands';
 import { allRoles, handRoles, promotableRoles, unpromoteForHand } from 'shogiops/position/util';
 import {
@@ -56,6 +57,7 @@ export default class EditorCtrl {
     this.selected = prop<Selected>('pointer');
 
     this.bind();
+    if (!this.data.embed) this.bindBrowserHistory();
 
     this.setShogiground(this.data.sfen);
     this.currentBeforeStack = { rules: this.rules, sfen: this.getSfen() };
@@ -114,6 +116,21 @@ export default class EditorCtrl {
     };
     document.addEventListener('touchmove', onTouchMove);
     this.unbinds.push(() => document.removeEventListener('touchmove', onTouchMove));
+  }
+
+  private bindBrowserHistory(): void {
+    const onPopState = () => {
+      const { rules, sfen, orientation } = this.readEditorUrl();
+      const turned = orientation !== this.bottomColor();
+      // following an anchor also ends up here
+      if (rules === this.rules && sfen === this.getSfen() && !turned) return;
+
+      // not `setOrientation`, it would save the old position under the new address
+      if (turned) this.shogiground.toggleOrientation();
+      this.setSfen(sfen, rules);
+    };
+    window.addEventListener('popstate', onPopState);
+    this.unbinds.push(() => window.removeEventListener('popstate', onPopState));
   }
 
   // whoever removes the editor from a page that stays open has to call this
@@ -294,6 +311,19 @@ export default class EditorCtrl {
 
   makeEditorUrl(sfen: Sfen): string {
     return this.data.baseUrl + editor(this.rules, sfen, this.bottomColor());
+  }
+
+  // the opposite of `makeEditorUrl`
+  private readEditorUrl(): HistoryEntry & { orientation: Color } {
+    const path = window.location.pathname.split('/').slice(2);
+    const rules = RULES.find(r => r === path[0]);
+    const sfen = path.slice(rules ? 1 : 0).join('/');
+    const orientation = new URLSearchParams(window.location.search).get('orientation');
+    return {
+      rules: rules || 'standard',
+      sfen: sfen.replace(/_/g, ' ') || initialSfen(rules || 'standard'),
+      orientation: orientation === 'gote' ? 'gote' : 'sente',
+    };
   }
 
   bottomColor(): Color {

@@ -34,8 +34,10 @@ function continueWith(ctrl: EditorCtrl, state: EditorState): VNode {
         disabled: !state.playableSfen,
       },
       on: {
-        click: () => {
-          if (state.playableSfen) {
+        click: e => {
+          // the dialog is inside the button, its clicks (even the closing one) end up here as well
+          const inDialog = (e.target as HTMLElement).closest('#modal-overlay');
+          if (state.playableSfen && !inDialog) {
             openModal = true;
             ctrl.redraw();
           }
