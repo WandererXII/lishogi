@@ -29,13 +29,19 @@ final class Account(
   def profileApply =
     AuthBody { implicit ctx => me =>
       implicit val req: Request[_] = ctx.body
-      FormFuResult(env.user.forms.profile) { err =>
-        fuccess(html.account.profile(me, err))
-      } { profile =>
-        env.user.repo.setProfile(me.id, profile) >>-
-          env.user.lightUserApi.invalidate(me.id) inject
-          Redirect(routes.User show me.username).flashSuccess
-      }
+      val form                     = env.user.forms.profile.bindFromRequest()
+      form.fold(
+        err => BadRequest(html.account.profile(me, err)).fuccess,
+        data => {
+          // The bio field is not rendered in kid mode, keep the saved one then
+          val profile =
+            if (form.data contains "bio") data
+            else data.copy(bio = me.profileOrDefault.bio)
+          env.user.repo.setProfile(me.id, profile) >>-
+            env.user.lightUserApi.invalidate(me.id) inject
+            Redirect(routes.User show me.username).flashSuccess
+        },
+      )
     }
 
   def usernameApply =

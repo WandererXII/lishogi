@@ -66,7 +66,8 @@ object header {
         )
       else
         frag(
-          a(
+          // kids can only open their lishogi thread
+          (ctx.noKid || isSystem) option a(
             href     := routes.Msg.convo(u.id),
             dataIcon := Icons.talk,
           )(trans.composeMessage()),

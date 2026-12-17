@@ -48,7 +48,8 @@ object mini {
               href     := routes.User.tv(u.username),
             ),
             !blocked option frag(
-              a(
+              // kids can only open their lishogi thread
+              (ctx.noKid || u.id == lila.user.User.lishogiId) option a(
                 dataIcon := Icons.talk,
                 cls      := "btn-rack__btn",
                 title    := trans.chat.txt(),
