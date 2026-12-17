@@ -69,8 +69,7 @@ object edit extends Context.ToLang {
           div(cls := "box__pad") {
             frag(
               statusBox,
-              modData.map { case ((log, allNotes), same) =>
-                val notes = allNotes.filter(n => isGranted(_.Doxing) || !n.dox)
+              modData.map { case ((log, notes), same) =>
                 div(cls := "mod_log status")(
                   strong(cls := "text", dataIcon := Icons.warning)(
                     "Moderation history",

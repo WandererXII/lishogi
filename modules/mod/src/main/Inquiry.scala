@@ -33,7 +33,7 @@ final class InquiryApi(
         _ ?? { report =>
           reportApi.moreLike(report, 10) zip
             userRepo.named(report.user) zip
-            noteApi.forMod(report.user) zip
+            noteApi.forMod(report.user, withDox = lila.security.Granter(_.Doxing)(mod)) zip
             logApi.userHistory(report.user) map {
               case (((moreReports, userOption), notes), history) =>
                 userOption ?? { user =>

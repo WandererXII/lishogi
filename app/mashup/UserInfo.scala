@@ -69,7 +69,7 @@ object UserInfo {
       } zip
         ctx.me.?? { me =>
           noteApi
-            .get(u, me, Granter(_.ModNote)(me))
+            .get(u, me, isMod = Granter(_.ModNote)(me), withDox = Granter(_.Doxing)(me))
             .mon(_.user segment "notes")
         } zip
         ctx.isAuth.?? {

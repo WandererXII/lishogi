@@ -208,11 +208,6 @@ object header {
       ),
       social.notes.isEmpty option div(trans.noNoteYet()),
       social.notes
-        .filter { n =>
-          ctx.me.exists(n.isFrom) ||
-          isGranted(_.Doxing) ||
-          (!n.dox && isGranted(_.ModNote))
-        }
         .map { note =>
           div(cls := "note")(
             p(cls := "note__text")(richText(note.text)),

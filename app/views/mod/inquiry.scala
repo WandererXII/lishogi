@@ -49,7 +49,7 @@ object inquiry {
       )
 
     def renderNote(r: lila.user.Note) =
-      (!r.dox || isGranted(_.Doxing)) option div(cls := "doc note")(
+      div(cls := "doc note")(
         h3("by ", showUsernameById(r.from.some, withOnline = false), ", ", momentFromNow(r.date)),
         p(richText(r.text)),
       )

@@ -250,7 +250,7 @@ final class Mod(
               (env.shutup.api getPublicLines user.id)
                 .mon(_.mod.comm.segment("publicChats")) zip
               env.user.noteApi
-                .forMod(user.id)
+                .forMod(user.id, withDox = isGranted(_.Doxing))
                 .mon(_.mod.comm.segment("notes")) zip
               env.mod.logApi
                 .userHistory(user.id)

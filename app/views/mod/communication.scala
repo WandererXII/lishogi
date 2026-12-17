@@ -75,14 +75,13 @@ object communication {
           h2("Notes from other users"),
           div(cls := "notes")(
             notes.map { note =>
-              (isGranted(_.Doxing) || !note.dox) option
-                div(
-                  showUsernameById(note.from.some),
-                  " ",
-                  momentFromNowOnce(note.date),
-                  ": ",
-                  richText(note.text),
-                )
+              div(
+                showUsernameById(note.from.some),
+                " ",
+                momentFromNowOnce(note.date),
+                ": ",
+                richText(note.text),
+              )
             },
           ),
         ),
