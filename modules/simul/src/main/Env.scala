@@ -48,8 +48,6 @@ final class Env(
 
   private val simulSocket = wire[SimulSocket]
 
-  val isHosting = new lila.round.IsSimulHost(u => api.currentHostIds dmap (_ contains u))
-
   def allCreatedFeaturable = api.allCreatedFeaturable
 
   val featurable = new SimulIsFeaturable((simul: Simul) =>

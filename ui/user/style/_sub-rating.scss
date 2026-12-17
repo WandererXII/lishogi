@@ -83,12 +83,6 @@
       display: none;
     }
 
-    .shy {
-      font-size: 0.8em;
-      opacity: 0.6;
-      line-height: 1em;
-    }
-
     &.perf-puzzle .perf-rating-int {
       display: block;
       font-size: 1.3em;
@@ -103,11 +97,6 @@
 
   .ai-level {
     pointer-events: none;
-
-    &.ai-level-8 rating {
-      color: theme.$c-brag;
-      font-weight: bold;
-    }
   }
 
   h3 {
@@ -131,7 +120,6 @@
     }
 
     .perf-item > i,
-    .perf-item > span > span,
     h3 {
       display: none;
     }
@@ -154,11 +142,6 @@
       &::before {
         opacity: 0.8;
         font-size: 1.5em;
-      }
-
-      > span {
-        flex: 0 0 auto;
-        margin-right: 0;
       }
 
       strong {

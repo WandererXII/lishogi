@@ -19,7 +19,6 @@
 .user-show {
   overflow: hidden; /* this fixes profile overflow, but cuts out the trophies */
 
-  &__numbers,
   &__sub-header {
     @extend %flex-between;
 
@@ -76,30 +75,6 @@
 
   .crosstable {
     width: auto;
-  }
-
-  .new-player {
-    padding: 1.5em 3.5em;
-    overflow-y: scroll;
-    background: theme.$c-bg-box;
-
-    h2 {
-      font-size: 1.5em;
-    }
-
-    p {
-      margin: 1em 0;
-    }
-
-    li {
-      list-style: disc inside;
-      line-height: 1.5em;
-    }
-
-    @include breakpoint.breakpoint(uniboard.$mq-col1-uniboard) {
-      width: 100%;
-      padding: 0.8em;
-    }
   }
 
   .number-menu .to-games.active,

@@ -92,12 +92,8 @@ object side {
   private def showStorm(storm: lila.rating.Perf.Storm, user: User)(implicit lang: Lang) =
     a(
       dataIcon := Icons.storm,
-      cls := List(
-        "perf-item"  -> true,
-        "perf-storm" -> true,
-        "empty"      -> !storm.nonEmpty,
-      ),
-      href := routes.Storm.dashboardOf(user.username),
+      cls      := "perf-item perf-storm",
+      href     := routes.Storm.dashboardOf(user.username),
       div(
         h3("Storm"),
         div(cls := "perf-meta")(
@@ -116,7 +112,7 @@ object side {
   private def aiLevel(level: Int, variant: shogi.variant.Variant)(implicit lang: Lang) =
     div(
       dataIcon := Icons.cogs,
-      cls      := s"perf-item ai-level ai-level-$level",
+      cls      := "perf-item ai-level",
       span(
         h3(variantName(variant)),
         div(cls := "ai-level")(

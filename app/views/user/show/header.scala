@@ -11,9 +11,6 @@ import lila.user.User
 
 object header {
 
-  private val dataToints = attr("data-toints")
-  private val dataTab    = attr("data-tab")
-
   private def buttonRack(
       u: User,
       social: lila.app.mashup.UserInfo.Social,
@@ -157,9 +154,8 @@ object header {
     div(cls := "user-show__sub-header")(
       div(cls := "number-menu")(
         u.noBot option a(
-          href       := routes.UserTournament.ofPlayer("recent", u.username.some),
-          cls        := "nm-item tournament_stats",
-          dataToints := u.toints,
+          href := routes.UserTournament.ofPlayer("recent", u.username.some),
+          cls  := "nm-item tournament_stats",
         )(
           splitNumber(trans.nbTournamentPoints.pluralSame(u.toints)),
         ),
@@ -375,7 +371,6 @@ object header {
       !isSystem option stats(u, info),
       div(cls := "angles number-menu number-menu--tabs menu-box-pop")(
         a(
-          dataTab := "activity",
           cls := List(
             "nm-item to-activity" -> true,
             "active"              -> (angle == Angle.Activity),
@@ -383,7 +378,6 @@ object header {
           href := routes.User.show(u.username),
         )(trans.activity.activity()),
         !isSystem option a(
-          dataTab := "games",
           cls := List(
             "nm-item to-games" -> true,
             "active"           -> (angle.key == "games"),
