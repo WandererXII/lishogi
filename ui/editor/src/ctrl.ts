@@ -1,14 +1,14 @@
 import { loadPieceSpriteByVariant } from 'common/assets';
 import { defined, type Prop, prop } from 'common/common';
 import { analysis, editor } from 'common/links';
-import { roleToForsyth } from 'common/shogiops';
+import { promote, roleToForsyth, unpromote } from 'common/shogiops';
 import { Shogiground } from 'shogiground';
 import type { Api as SgApi } from 'shogiground/api';
 import type { NumberPair, Piece } from 'shogiground/types';
 import { eventPosition, opposite } from 'shogiground/util';
 import { Board } from 'shogiops/board';
-import { Hand, Hands } from 'shogiops/hands';
-import { handRoles, promotableRoles, promote, unpromote } from 'shogiops/position/util';
+import { Hands } from 'shogiops/hands';
+import { allRoles, handRoles, promotableRoles, unpromoteForHand } from 'shogiops/position/util';
 import {
   forsythToRole,
   initialSfen,
@@ -19,8 +19,8 @@ import {
   parseHands,
   parseSfen,
 } from 'shogiops/sfen';
-import type { Role, Rules, Setup } from 'shogiops/types';
-import { toBW, toColor } from 'shogiops/util';
+import type { Role, Rules, Setup, Square } from 'shogiops/types';
+import { makeSquareName, parseSquareName, toBW, toColor } from 'shogiops/util';
 import type { EditorData, EditorOptions, EditorState, HistoryEntry, Selected } from './interfaces';
 import { makeConfig } from './shogiground';
 
@@ -35,6 +35,8 @@ export default class EditorCtrl {
   turn!: Color;
   rules: Rules;
   moveNumber!: number;
+  // Chu Shogi: where the last move took a lion, only true for the board and turn it was loaded with
+  private lionCapture: { square: Square; board: string; turn: Color } | undefined;
 
   backStack: HistoryEntry[] = [];
   currentBeforeStack: HistoryEntry;
@@ -164,6 +166,8 @@ export default class EditorCtrl {
     // a click that moved or dropped a piece can't start a double click
     this.lastClick = undefined;
 
+    if (!defined(this.lastLionCapture())) this.lionCapture = undefined;
+
     const sfen = this.getSfen();
 
     const before = this.currentBeforeStack;
@@ -230,6 +234,13 @@ export default class EditorCtrl {
     }
   }
 
+  private lastLionCapture(): Square | undefined {
+    const last = this.lionCapture;
+    return last?.turn === this.turn && last.board === this.shogiground.getBoardSfen()
+      ? last.square
+      : undefined;
+  }
+
   private getSetup(): Setup {
     const board = parseBoardSfen(this.rules, this.shogiground.getBoardSfen()).unwrap(
       b => b,
@@ -244,6 +255,7 @@ export default class EditorCtrl {
       hands: hands,
       turn: this.turn,
       moveNumber: this.reasonableMoveNumber(),
+      lastLionCapture: this.lastLionCapture(),
     };
   }
 
@@ -252,8 +264,10 @@ export default class EditorCtrl {
     return [
       makeBoardSfen(this.rules, setup.board),
       toBW(setup.turn),
-      makeHandsSfen(this.rules, setup.hands),
-      this.reasonableMoveNumber(),
+      defined(setup.lastLionCapture)
+        ? makeSquareName(setup.lastLionCapture)
+        : makeHandsSfen(this.rules, setup.hands),
+      setup.moveNumber,
     ].join(' ');
   }
 
@@ -315,26 +329,41 @@ export default class EditorCtrl {
   setShogiground(sfen: Sfen, rules: Rules = this.rules): void {
     const splitSfen = sfen.split(' ');
     const newRules = rules !== this.rules;
+    const lionCapture = rules === 'chushogi' ? parseSquareName(splitSfen[2] || '') : undefined;
     this.rules = rules;
-    if (this.shogiground)
-      this.shogiground.set(
-        {
-          sfen: { board: splitSfen[0], hands: splitSfen[2] },
-          ...(newRules && {
-            hands: {
-              roles: handRoles(rules),
-              inlined: rules !== 'chushogi',
-            },
-            forsyth: {
-              fromForsyth: forsythToRole(rules),
-              toForsyth: roleToForsyth(rules),
-            },
-          }),
-        },
-        newRules,
-      );
-    if (newRules) loadPieceSpriteByVariant(rules);
+    this.shogiground.set(
+      {
+        sfen: { board: splitSfen[0], hands: defined(lionCapture) ? '-' : splitSfen[2] },
+        ...(newRules && {
+          hands: {
+            roles: handRoles(rules),
+            inlined: rules !== 'chushogi',
+          },
+          forsyth: {
+            fromForsyth: forsythToRole(rules),
+            toForsyth: roleToForsyth(rules),
+          },
+          promotion: {
+            promotesTo: promote(rules),
+            unpromotesTo: unpromote(rules),
+          },
+        }),
+      },
+      newRules,
+    );
+    if (newRules) {
+      loadPieceSpriteByVariant(rules);
+      const tool = this.selected();
+      // a spare the new variant doesn't have, `onChange` would select it again
+      if (typeof tool !== 'string' && !allRoles(rules).includes(tool[1])) {
+        this.selected('pointer');
+        this.shogiground.selectPiece(null);
+      }
+    }
     this.turn = toColor(splitSfen[1]);
+    this.lionCapture = defined(lionCapture)
+      ? { square: lionCapture, board: this.shogiground.getBoardSfen(), turn: this.turn }
+      : undefined;
 
     this.moveNumber = Number.parseInt(splitSfen[3]) || 1;
   }
@@ -354,13 +383,9 @@ export default class EditorCtrl {
     const setup = this.getSetup();
     const startingBoard = parseSfen(this.rules, initialSfen(this.rules), false).unwrap().board;
     return (
-      this.countPieces('pawn', setup) <= startingBoard.byRole('pawn').size() &&
-      this.countPieces('lance', setup) <= startingBoard.byRole('lance').size() &&
-      this.countPieces('knight', setup) <= startingBoard.byRole('knight').size() &&
-      this.countPieces('silver', setup) <= startingBoard.byRole('silver').size() &&
-      this.countPieces('gold', setup) <= startingBoard.byRole('gold').size() &&
-      this.countPieces('bishop', setup) <= startingBoard.byRole('bishop').size() &&
-      this.countPieces('rook', setup) <= startingBoard.byRole('rook').size() &&
+      handRoles(this.rules).every(
+        role => this.countPieces(role, setup) <= startingBoard.byRole(role).size(),
+      ) &&
       setup.board.occupied.size() + setup.hands.count() <
         startingBoard.occupied.size() - 2 + this.countPieces('king', setup)
     );
@@ -368,7 +393,8 @@ export default class EditorCtrl {
 
   countPieces(role: Role, setup?: Setup): number {
     if (!defined(setup)) setup = this.getSetup();
-    role = unpromote(this.rules)(role) || role;
+    // both faces of a Kyoto piece unpromote to each other, only one of them can be in hand
+    role = unpromoteForHand(this.rules)(role) || unpromote(this.rules)(role) || role;
     return (
       setup.board.byRole(role).size() +
       (handRoles(this.rules).includes(role)
@@ -382,51 +408,15 @@ export default class EditorCtrl {
 
   fillGotesHand(): void {
     const setup = this.getSetup();
-    const board = setup.board;
-    const senteHand = setup.hands.color('sente');
     const startingBoard = parseSfen(this.rules, initialSfen(this.rules)).unwrap().board;
+    let goteHand = setup.hands.color('gote');
 
-    const pieceCounts: { [index: string]: number } = {
-      lance:
-        startingBoard.byRole('lance').size() -
-        board.byRole('lance').size() -
-        board.byRole('promotedlance').size() -
-        senteHand.get('lance'),
-      knight:
-        startingBoard.byRole('knight').size() -
-        board.byRole('knight').size() -
-        board.byRole('promotedknight').size() -
-        senteHand.get('knight'),
-      silver:
-        startingBoard.byRole('silver').size() -
-        board.byRole('silver').size() -
-        board.byRole('promotedsilver').size() -
-        senteHand.get('silver'),
-      gold:
-        startingBoard.byRole('gold').size() - board.byRole('gold').size() - senteHand.get('gold'),
-      pawn:
-        startingBoard.byRole('pawn').size() -
-        board.byRole('pawn').size() -
-        board.byRole('tokin').size() -
-        senteHand.get('pawn'),
-      bishop:
-        startingBoard.byRole('bishop').size() -
-        board.byRole('bishop').size() -
-        board.byRole('horse').size() -
-        senteHand.get('bishop'),
-      rook:
-        startingBoard.byRole('rook').size() -
-        board.byRole('rook').size() -
-        board.byRole('dragon').size() -
-        senteHand.get('rook'),
-    };
-    let goteHand = Hand.empty();
-
-    for (const p in pieceCounts) {
-      if (pieceCounts[p] > 0) goteHand = goteHand.with(p as Role, pieceCounts[p]);
+    for (const role of handRoles(this.rules)) {
+      const missing = startingBoard.byRole(role).size() - this.countPieces(role, setup);
+      if (missing > 0) goteHand = goteHand.with(role, goteHand.get(role) + missing);
     }
 
-    this.setHands(Hands.from(senteHand, goteHand));
+    this.setHands(Hands.from(setup.hands.color('sente'), goteHand));
   }
 
   setRules(rules: Rules): void {

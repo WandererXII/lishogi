@@ -53,7 +53,7 @@ object editor {
       orientation: shogi.Color,
   )(implicit ctx: Context) =
     Json.obj(
-      "sfen"    -> position.toSfen.truncate.value,
+      "sfen"    -> position.toSfen.value,
       "variant" -> position.variant.key,
       "baseUrl" -> netBaseUrl,
       "options" -> Json.obj(

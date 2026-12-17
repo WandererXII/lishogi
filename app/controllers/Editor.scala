@@ -66,10 +66,13 @@ final class Editor(env: Env) extends LilaController(env) {
       OptionResult(env.game.gameRepo game id) { game =>
         Redirect {
           if (game.playableEvenPaused) routes.Round.gameOrChallengeDefault(game.id)
-          else
+          else {
+            // a position taken from a game starts at move 1 in the editor
+            val sfen = get("sfen").map(Sfen.clean).getOrElse(game.position.toSfen).truncate
             routes.Editor.parseArg(
-              s"${game.variant.key}/${get("sfen") | (game.position.toSfen).value}?orientation=${get("orientation") | "sente"}",
+              s"${game.variant.key}/${sfen.value}?orientation=${get("orientation") | "sente"}",
             )
+          }
         }
       }
     }
