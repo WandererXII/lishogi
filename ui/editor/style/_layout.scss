@@ -59,8 +59,7 @@
     'spare-top'
     'editor'
     'spare-bottom'
-    'actions'
-    'links';
+    'actions';
 
   &-interface {
     width: 100%;
@@ -85,8 +84,7 @@
 
     grid-template-areas:
       'editor    . spare-top spare-bottom .'
-      'actions actions actions actions .'
-      'links   links   links   links .';
+      'actions actions actions actions .';
 
     &.main-v-kyotoshogi,
     &.main-v-minishogi {
@@ -138,8 +136,7 @@
       variables.$block-gap minmax(0, $files2);
     grid-template-areas:
       'spare-top .       editor    .       spare-bottom'
-      'actions   actions actions   actions actions'
-      'links     links   links     links   links';
+      'actions   actions actions   actions actions';
 
     &-interface {
       width: calc($files2 + $files2 + var(--col3-uniboard-main-size));
@@ -148,7 +145,6 @@
     &.main-v-kyotoshogi,
     &.main-v-minishogi {
       $files2k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 7 * 2 + 1rem);
-      $files4k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 7 * 4 + 2rem);
 
       grid-template-columns:
         minmax(0, $files2k) variables.$block-gap var(--col3-uniboard-main-size)
@@ -157,7 +153,6 @@
 
     &.main-v-chushogi {
       $files2k-nh: calc((var(--col2-uniboard-main-size-no-hands)) / 12 * 4 + 1rem);
-      $files4k-nh: calc((var(--col2-uniboard-main-size-no-hands)) / 12 * 8 + 2rem);
 
       grid-template-columns:
         minmax(0, $files2k-nh) uniboard.$big-block-gap var(--col3-uniboard-main-size-no-hands)
@@ -166,7 +161,6 @@
 
     &.main-v-dobutsu {
       $files2k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 5 * 2 + 1rem);
-      $files4k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 5 * 4 + 2rem);
 
       grid-template-columns:
         minmax(0, $files2k) variables.$block-gap var(--col3-uniboard-main-size)

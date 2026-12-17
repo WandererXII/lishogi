@@ -36,8 +36,7 @@ $board-width: calc(
     'e-spare-top'
     'e-board'
     'e-spare-bottom'
-    'e-actions'
-    'e-tools';
+    'e-actions';
   user-select: none;
   width: 90%;
   max-width: calc(100vh / 15 * 9 / 12 * 11 - #{uniboard.$hands-gap});
@@ -58,8 +57,6 @@ $board-width: calc(
   }
 
   &-interface {
-    grid-area: e-tools;
-
     .tools {
       display: flex;
       gap: 4%;
@@ -105,8 +102,7 @@ $board-width: calc(
     grid-template-columns: 2fr 11fr 2fr;
     grid-template-areas:
       'e-spare-top e-board e-spare-bottom'
-      'e-actions e-actions e-actions'
-      'e-tools e-tools e-tools';
+      'e-actions e-actions e-actions';
 
     .spare {
       padding: 0 calc(#{uniboard.$hands-gap} / 11); // hands padding per square

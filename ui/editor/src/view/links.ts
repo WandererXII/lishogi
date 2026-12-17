@@ -103,7 +103,7 @@ function study(ctrl: EditorCtrl, state: EditorState): VNode {
         attrs: { type: 'hidden', name: 'variant', value: ctrl.rules },
       }),
       h('input', {
-        attrs: { type: 'hidden', name: 'sfen', value: state.sfen || '' },
+        attrs: { type: 'hidden', name: 'sfen', value: state.sfen },
       }),
       h(
         'button.button.text',

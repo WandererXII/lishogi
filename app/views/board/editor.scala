@@ -62,7 +62,6 @@ object editor {
       "pref" -> Json
         .obj(
           "animation"          -> ctx.pref.animationMillis,
-          "coords"             -> ctx.pref.coords,
           "moveEvent"          -> ctx.pref.moveEvent,
           "resizeHandle"       -> ctx.pref.resizeHandle,
           "highlightLastDests" -> ctx.pref.highlightLastDests,

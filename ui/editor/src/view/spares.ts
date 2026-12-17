@@ -32,19 +32,6 @@ export function sparePieces(ctrl: EditorCtrl, color: Color, position: 'top' | 'b
   }
   return h(
     `div.spare.spare-${position}.spare-${color}.v-${ctrl.rules}`,
-    {
-      // so we don't force redraw because of class change
-      hook: {
-        update(_oldVNode: VNode, vnode: VNode) {
-          const active = ctrl.shogiground.state.selectedPiece?.color === color;
-          const elm = vnode.elm as HTMLElement;
-          elm.classList.toggle('active', active);
-          if (ctrl.shogiground.state.selectedPiece && !active)
-            elm.classList.toggle('inactive', !active);
-          else elm.classList.remove('inactive');
-        },
-      },
-    },
     ctrl.rules === 'chushogi'
       ? [
           h('div.outer', h('div.inner', sparesVNodes(ctrl, baseRoles.slice(0, 12), color))),

@@ -150,7 +150,6 @@ export default class EditorCtrl {
     this.lastClick = undefined;
 
     const sfen = this.getSfen();
-    this.data.sfen = sfen;
 
     const before = this.currentBeforeStack;
     // clicking a spare also ends up here, without changing anything
@@ -166,7 +165,7 @@ export default class EditorCtrl {
     const curPiece =
       typeof cur !== 'string' ? ({ color: cur[0], role: cur[1] } as Piece) : undefined;
 
-    if (curPiece && this.shogiground && !this.shogiground.state.selectedPiece)
+    if (curPiece && !this.shogiground.state.selectedPiece)
       this.shogiground.selectPiece(curPiece, true, true);
 
     this.options.onChange?.(sfen, this.rules, this.bottomColor());
@@ -217,14 +216,11 @@ export default class EditorCtrl {
   }
 
   private getSetup(): Setup {
-    const splitSfen = this.data.sfen.split(' ');
-    const boardSfen = this.shogiground ? this.shogiground.getBoardSfen() : splitSfen[0] || '';
-    const board = parseBoardSfen(this.rules, boardSfen).unwrap(
+    const board = parseBoardSfen(this.rules, this.shogiground.getBoardSfen()).unwrap(
       b => b,
       _ => Board.empty(),
     );
-    const handsSfen = this.shogiground ? this.shogiground.getHandsSfen() : splitSfen[2] || '';
-    const hands = parseHands(this.rules, handsSfen).unwrap(
+    const hands = parseHands(this.rules, this.shogiground.getHandsSfen()).unwrap(
       b => b,
       _ => Hands.empty(),
     );
@@ -263,7 +259,7 @@ export default class EditorCtrl {
     };
   }
 
-  makeAnalysisUrl(sfen: Sfen, orientation: Color = 'sente'): string {
+  makeAnalysisUrl(sfen: Sfen, orientation: Color): string {
     return analysis(this.rules, sfen, undefined, orientation);
   }
 
@@ -272,9 +268,7 @@ export default class EditorCtrl {
   }
 
   bottomColor(): Color {
-    return this.shogiground
-      ? this.shogiground.state.orientation
-      : this.options.orientation || 'sente';
+    return this.shogiground.state.orientation;
   }
 
   reasonableMoveNumber(): number {
@@ -291,8 +285,8 @@ export default class EditorCtrl {
   }
 
   clearBoard(): void {
-    this.shogiground?.selectSquare(null);
-    this.shogiground?.selectPiece(null);
+    this.shogiground.selectSquare(null);
+    this.shogiground.selectPiece(null);
     this.setSfen(
       this.getSfen({
         board: Board.empty(),
@@ -337,8 +331,7 @@ export default class EditorCtrl {
   }
 
   setHands(hands: Hands): void {
-    if (this.shogiground)
-      this.shogiground.set({ sfen: { hands: makeHandsSfen(this.rules, hands) } });
+    this.shogiground.set({ sfen: { hands: makeHandsSfen(this.rules, hands) } });
     this.onChange();
   }
 
@@ -427,7 +420,6 @@ export default class EditorCtrl {
   }
 
   setOrientation(o: Color): void {
-    this.options.orientation = o;
     if (this.shogiground.state.orientation !== o) this.shogiground.toggleOrientation();
     // undo entries don't hold the orientation, so a flip isn't one
     this.onChange(true);
