@@ -5,14 +5,15 @@ import { h, type VNode } from 'snabbdom';
 import * as control from './control';
 import type AnalyseCtrl from './ctrl';
 
-const preventing = (f: () => void) => (e: MouseEvent) => {
-  e.preventDefault();
-  f();
-};
-
 export function bind(ctrl: AnalyseCtrl): void {
   if (!window.lishogi.mousetrap) return;
   const kbd = window.lishogi.mousetrap;
+  const preventing = (f: () => void) => (e: MouseEvent) => {
+    // the board editor in the new chapter form has its own shortcuts
+    if (ctrl.study?.chapters.newForm.vm.editor) return;
+    e.preventDefault();
+    f();
+  };
   kbd.bind(
     ['left', 'j'],
     preventing(() => {

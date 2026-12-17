@@ -16,8 +16,13 @@
   padding-bottom: 1em;
   border-bottom: theme.$border;
 
-  .spinner {
+  .spinner,
+  .load-failed {
     padding-top: 90px;
+  }
+
+  .load-failed {
+    text-align: center;
   }
 
   @include breakpoint.breakpoint(local.$mq-col2) {

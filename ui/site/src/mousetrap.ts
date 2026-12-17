@@ -178,6 +178,15 @@ class Mousetrap {
     return this;
   };
 
+  /**
+   * Removes every binding of this callback.
+   */
+  unbind = (callback: Callback): Mousetrap => {
+    for (const key in this.bindings)
+      this.bindings[key] = this.bindings[key].filter(binding => binding.callback !== callback);
+    return this;
+  };
+
   private bindMultiple = (combinations: string[], callback: Callback, action?: Action) => {
     for (const combination of combinations) this.bindSingle(combination, callback, action);
   };

@@ -40,6 +40,8 @@ export default class EditorCtrl {
   currentBeforeStack: HistoryEntry;
   forwardStack: HistoryEntry[] = [];
 
+  private unbinds: (() => void)[] = [];
+
   constructor(
     public data: EditorData,
     public redraw: Redraw,
@@ -61,17 +63,19 @@ export default class EditorCtrl {
 
   bind(): void {
     if (!window.lishogi.mousetrap) return;
-    const preventing = (f: () => void) => (e: MouseEvent) => {
-      e.preventDefault();
-      f();
+    const kbd = window.lishogi.mousetrap;
+    const preventing = (f: () => void) => {
+      const callback = (e: KeyboardEvent) => {
+        e.preventDefault();
+        f();
+      };
+      this.unbinds.push(() => kbd.unbind(callback));
+      return callback;
     };
 
-    const kbd = window.lishogi.mousetrap;
     kbd.bind(
       ['f'],
-      preventing(() => {
-        if (this.shogiground) this.setOrientation(opposite(this.shogiground.state.orientation));
-      }),
+      preventing(() => this.setOrientation(opposite(this.bottomColor()))),
     );
     kbd.bind(
       ['left', 'k', 'mod+z'],
@@ -102,10 +106,18 @@ export default class EditorCtrl {
       }),
     );
 
-    document.addEventListener('touchmove', e => {
+    const onTouchMove = (e: TouchEvent) => {
       this.lastTouchMovePos = eventPosition(e);
       if (!this.initTouchMovePos) this.initTouchMovePos = this.lastTouchMovePos;
-    });
+    };
+    document.addEventListener('touchmove', onTouchMove);
+    this.unbinds.push(() => document.removeEventListener('touchmove', onTouchMove));
+  }
+
+  // whoever removes the editor from a page that stays open has to call this
+  destroy(): void {
+    for (const unbind of this.unbinds) unbind();
+    this.shogiground.destroy();
   }
 
   updateUrl(pushState = false): void {
@@ -146,6 +158,9 @@ export default class EditorCtrl {
   }
 
   onChange(history = false, pushState = false): void {
+    // shogiground calls back with a delay, the editor may be gone by then
+    if (this.shogiground.state.dom.destroyed) return;
+
     // a click that moved or dropped a piece can't start a double click
     this.lastClick = undefined;
 
