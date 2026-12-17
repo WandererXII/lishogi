@@ -50,8 +50,8 @@ object ratingDistribution {
               lila.user.Stat.percentile(data, rating) match {
                 case (under, sum) =>
                   div(
-                    trans
-                      .nbPerfTypePlayersThisMonth(strong(sum.localize), perfType.trans),
+                    trans.nbPerfTypePlayersThisMonth
+                      .plural(sum, strong(sum.localize), perfType.trans),
                     br,
                     trans.yourPerfTypeRatingIsRating(perfType.trans, strong(rating)),
                     br,

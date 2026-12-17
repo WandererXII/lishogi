@@ -20,10 +20,12 @@ final class Relation(
 
   val api = env.relation.api
 
-  private def getRelations(userId: String)(implicit ctx: Context) =
+  private def getRelations(username: String)(implicit ctx: Context) = {
+    val userId = UserModel normalize username
     (ctx.userId ?? { api.fetchRelation(_, userId) }) zip
       (ctx.isAuth ?? { env.pref.api followable userId }) zip
       (ctx.userId ?? { api.fetchBlocks(userId, _) })
+  }
 
   private def renderActions(userId: String, mini: Boolean)(implicit ctx: Context) =
     negotiate(

@@ -77,7 +77,11 @@ final class User(
         )
       }
     }
-  private def renderShow(u: UserModel, status: Results.Status = Results.Ok)(implicit ctx: Context) =
+  private def renderShow(
+      u: UserModel,
+      status: Results.Status = Results.Ok,
+      rejectedNote: Option[Form[_]] = none,
+  )(implicit ctx: Context) =
     if (HTTPRequest.isSynchronousHttp(ctx.req)) {
       for {
         as     <- env.activity.read.recent(u)
@@ -86,7 +90,7 @@ final class User(
         social <- env.socialInfo(u, ctx)
       } yield status {
         lila.mon.chronoSync(_.user segment "renderSync") {
-          html.user.show.page.activity(u, as, info, social)
+          html.user.show.page.activity(u, as, info, social, rejectedNote)
         }
       }
     } else
@@ -447,7 +451,7 @@ final class User(
   def writeNote(username: String) =
     AuthBody { implicit ctx => me =>
       doWriteNote(username, me)(
-        err = _ => user => renderShow(user, Results.BadRequest),
+        err = form => user => renderShow(user, Results.BadRequest, form.some),
         suc = Redirect(routes.User.show(username).url + "?note").flashSuccess,
       )(ctx.body)
     }

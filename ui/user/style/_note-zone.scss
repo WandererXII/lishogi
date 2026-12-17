@@ -11,6 +11,10 @@
     height: 5em;
   }
 
+  .error {
+    color: theme.$c-bad;
+  }
+
   .note {
     @extend %flex-between-nowrap, %break-word;
 

@@ -10,56 +10,60 @@ window.lishogi.ready.then(() => {
 
   $('.user-show .note-zone-toggle').each(function (this: HTMLElement) {
     $(this).on('click', () => {
-      $('.user-show .note-zone').toggle();
+      const $zone = $('.user-show .note-zone').toggle();
+      this.setAttribute('aria-expanded', String($zone.is(':visible')));
     });
     if (location.search.includes('note')) $(this).trigger('click');
-  });
-
-  $('.user-show .claim_title_zone').each(function () {
-    const $zone = $(this);
-    $zone.find('.actions a').on('click', function (this: HTMLAnchorElement) {
-      window.lishogi.xhr.text('POST', this.href);
-      $zone.remove();
-      return false;
-    });
   });
 
   $('.user-show .angles').each(function () {
     const $angles = $(this);
     const $content = $('.angle-content');
-    function browseTo(path: string) {
-      const node = document.querySelector('.angle-content .infinitescroll');
-      if (node) {
-        const infScroll = domData.get<any>(node, 'infinite-scroll');
-        infScroll?.destroy();
-      }
+    const activeLinks = () => $('.user-show').find('.angles .active, #games .active');
+    const select = ($links: JQuery) => {
+      activeLinks().removeClass('active');
+      $links.addClass('active');
+    };
+    // search replaces the header too, it can only be entered and left with a full page load
+    const isSearch = () => $('#games .to-search').hasClass('active');
 
-      window.lishogi.xhr.text('GET', path).then(html => {
-        $content.html(html);
-        window.lishogi.pubsub.emit('content_loaded');
-        history.replaceState({}, '', path);
-        window.lishogi.loadInfiniteScroll('.angle-content .infinitescroll');
-      });
+    let $loadedLinks = activeLinks(); // match the visible content
+    let lastRequest = 0;
+
+    function browseTo(path: string, $links: JQuery) {
+      const request = ++lastRequest;
+      select($links);
+
+      window.lishogi.xhr.text('GET', path).then(
+        html => {
+          if (request !== lastRequest) return;
+
+          const node = document.querySelector('.angle-content .infinitescroll');
+          if (node) domData.get<any>(node, 'infinite-scroll')?.destroy();
+
+          $content.html(html);
+          $loadedLinks = activeLinks();
+          window.lishogi.pubsub.emit('content_loaded');
+          history.replaceState({}, '', path);
+          window.lishogi.loadInfiniteScroll('.angle-content .infinitescroll');
+        },
+        () => {
+          if (request !== lastRequest) return;
+
+          select($loadedLinks);
+          window.lishogi.announce({ msg: 'Failed to load the page. Please try again.' });
+        },
+      );
     }
     $angles.on('click', 'a', function (this: HTMLAnchorElement) {
-      $angles.find('.active').removeClass('active');
-      $(this).addClass('active');
-      browseTo(this.href);
+      if (isSearch()) return true;
+      browseTo(this.href, $loadedLinks.filter('#games a').add(this));
       return false;
     });
     $('.user-show').on('click', '#games a', function (this: HTMLAnchorElement) {
-      if ($('#games .to-search').hasClass('active') || $(this).hasClass('to-search')) return true;
-      $(this).addClass('active');
-      browseTo(this.href);
+      if (isSearch() || $(this).hasClass('to-search')) return true;
+      browseTo(this.href, $angles.find('.to-games').add(this));
       return false;
     });
-  });
-});
-
-$('button.report-block').one('click', function () {
-  const $button = $(this);
-  $button.find('span').text('Blocking...');
-  window.lishogi.xhr.text('POST', $button.data('action')).then(() => {
-    $button.find('span').text('Blocked!');
   });
 });

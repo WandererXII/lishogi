@@ -55,7 +55,7 @@
     color: theme.$c-bad;
   }
 
-  &__content [title] {
+  .perf-stat__content [title] {
     border-bottom: 1px dashed theme.$c-primary;
     cursor: help;
   }

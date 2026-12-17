@@ -10,20 +10,23 @@ window.lishogi.ready.then(() => {
   const $exists = $form.find('.username-exists');
   const $username = $form
     .find<HTMLInputElement>('input[name="username"]')
-    .on('change keyup paste', () => {
+    .on('input change', () => {
       $exists.hide();
       usernameCheck();
     });
 
+  const currentName = () => ($username.val() || '').trim();
+
   const usernameCheck = debounce(() => {
-    const name = $username.val();
-    if (name && name.length >= 3)
+    const name = currentName();
+    if (name.length >= 2)
       window.lishogi.xhr
         .json('GET', '/api/player/autocomplete', {
           url: { term: name, exists: true },
         })
         .then(res => {
-          $exists.toggle(res);
+          // the name may have changed since
+          if (name === currentName()) $exists.toggle(res);
         });
   }, 300);
 
