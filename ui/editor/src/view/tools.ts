@@ -4,7 +4,7 @@ import { colorName } from 'shogi/color-name';
 import { roleName } from 'shogi/notation';
 import { colors } from 'shogiground/constants';
 import { RULES } from 'shogiops/constants';
-import { findHandicaps, isHandicap } from 'shogiops/handicaps';
+import { findHandicap, findHandicaps, isHandicap } from 'shogiops/handicaps';
 import { initialSfen, parseSfen } from 'shogiops/sfen';
 import type { Handicap, Role, Rules } from 'shogiops/types';
 import { h, type VNode } from 'snabbdom';
@@ -52,7 +52,7 @@ function variants(ctrl: EditorCtrl): VNode {
 }
 
 function colorTurn(ctrl: EditorCtrl, state: EditorState): VNode {
-  const handicap = isHandicap({ rules: ctrl.data.variant, sfen: state.sfen });
+  const handicap = isHandicap({ rules: ctrl.rules, sfen: state.sfen });
   return h(
     'div.color-turn',
     h(
@@ -83,13 +83,14 @@ function colorTurn(ctrl: EditorCtrl, state: EditorState): VNode {
 }
 
 function positions(ctrl: EditorCtrl, state: EditorState): VNode {
+  const selectedSfen = findHandicap({ rules: ctrl.rules, sfen: state.sfen })?.sfen ?? '';
   const position2option = (handicap: Omit<Handicap, 'rules'>): VNode =>
     h(
       'option',
       {
         attrs: {
           value: handicap.sfen,
-          selected: state.sfen === handicap.sfen,
+          selected: selectedSfen === handicap.sfen,
         },
       },
       `${handicap.japaneseName} (${handicap.englishName})`,
@@ -101,9 +102,7 @@ function positions(ctrl: EditorCtrl, state: EditorState): VNode {
       {
         key: ctrl.rules, // the value can only be set once the variant's options exist
         props: {
-          value: isHandicap({ sfen: state.sfen, rules: ctrl.rules })
-            ? state.sfen.split(' ').slice(0, 4).join(' ')
-            : '',
+          value: selectedSfen,
         },
         on: {
           change(e) {
