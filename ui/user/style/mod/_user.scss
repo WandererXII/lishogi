@@ -11,10 +11,6 @@
   &.none {
     display: none;
   }
-
-  .spinner {
-    margin: 100px auto;
-  }
 }
 
 #mz_actions {
@@ -198,6 +194,7 @@
 
     .blocked {
       a,
+      td:first-child,
       .button {
         color: theme.$c-bad;
       }
@@ -217,13 +214,17 @@
     }
 
     &.spy_filter {
+      td:first-child {
+        font-family: monospace;
+      }
+
       tbody tr:hover {
         background: theme.$m-brag_bg-box_mix_15;
       }
     }
   }
 
-  .spy_ips a {
+  .spy_ips td:first-child {
     letter-spacing: -1px;
   }
 

@@ -121,8 +121,12 @@ final class Report(
     }
 
   def xfiles(id: String) =
-    Secure(_.SeeReport) { _ => _ =>
-      api.moveToXfiles(id) inject Redirect(routes.Report.list)
+    SecureBody(_.SeeReport) { implicit ctx => me =>
+      api byId id flatMap { inquiry =>
+        // already there: the next report of that room could be this one again
+        val movedFrom = inquiry.filter(_.room != Room.Xfiles)
+        api.moveToXfiles(id) >> onInquiryClose(movedFrom, me, none, force = true)
+      }
     }
 
   def currentCheatInquiry(username: String) =

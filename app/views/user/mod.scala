@@ -1,7 +1,6 @@
 package views.html.user
 
 import controllers.routes
-import play.api.i18n.Lang
 
 import lila.api.Context
 import lila.app.templating.Environment._
@@ -258,7 +257,7 @@ object mod {
     }
 
   def modLog(history: List[lila.mod.Modlog], appeal: Option[lila.appeal.Appeal])(implicit
-      lang: Lang,
+      ctx: Context,
   ) =
     mzSection("mod_log")(
       div(cls := "mod_log mod_log--history")(
@@ -284,14 +283,14 @@ object mod {
         ),
       ),
       appeal map { a =>
+        val status = strong(cls := "text", dataIcon := Icons.warning)(
+          "Appeal status: ",
+          a.status.toString,
+        )
         frag(
           div(cls := "mod_log mod_log--appeal")(
-            st.a(href := routes.Appeal.show(a.id))(
-              strong(cls := "text", dataIcon := Icons.warning)(
-                "Appeal status: ",
-                a.status.toString,
-              ),
-            ),
+            if (isGranted(_.Appeals)) st.a(href := routes.Appeal.show(a.id))(status)
+            else status,
             br,
             a.msgs.lastOption.map(m => p(shorten(m.text, 140))),
             a.msgs.sizeIs > 1 option frag("and ", pluralize("earlier message", a.msgs.size - 1)),
@@ -300,7 +299,24 @@ object mod {
       },
     )
 
-  def reportLog(u: User)(reports: lila.report.Report.ByAndAbout)(implicit lang: Lang) =
+  def reportLog(u: User)(reports: lila.report.Report.ByAndAbout)(implicit ctx: Context) = {
+    // Starting an inquiry on a comm report opens the private comms
+    def canInquire(r: lila.report.Report) =
+      isGranted(_.SeeReport) &&
+        (r.room != lila.report.Room.Comm || isGranted(_.ViewPrivateComms))
+    def reportEntry(r: lila.report.Report)(content: Frag*) =
+      if (canInquire(r))
+        postForm(action := routes.Report.inquiry(r.id))(
+          submitButton(reportScore(r.score), " ", strong(r.reason.name)),
+          content,
+        )
+      else
+        div(
+          reportScore(r.score),
+          " ",
+          strong(cls := "inline")(r.reason.name),
+          content,
+        )
     mzSection("reports")(
       div(cls := "mz_reports mz_reports--out")(
         strong(cls := "text", dataIcon := Icons.warning)(
@@ -309,8 +325,7 @@ object mod {
         ),
         reports.by.map { r =>
           r.atomBy(lila.report.ReporterId(u.id)).map { atom =>
-            postForm(action := routes.Report.inquiry(r.id))(
-              submitButton(reportScore(r.score), " ", strong(r.reason.name)),
+            reportEntry(r)(
               " ",
               showUsernameById(r.user.some),
               " ",
@@ -329,8 +344,7 @@ object mod {
           reports.about.isEmpty option ": nothing to show.",
         ),
         reports.about.map { r =>
-          postForm(action := routes.Report.inquiry(r.id))(
-            submitButton(reportScore(r.score), " ", strong(r.reason.name)),
+          reportEntry(r)(
             div(cls := "atoms")(
               r.bestAtoms(3).map { atom =>
                 div(cls := "atom")(
@@ -350,6 +364,7 @@ object mod {
         },
       ),
     )
+  }
 
   def assessments(pag: lila.evaluation.PlayerAggregateAssessment.WithGames)(implicit
       ctx: Context,
@@ -663,7 +678,10 @@ object mod {
           tbody(
             spy.ips.sortBy(-_.alts.score).map { ip =>
               tr(cls := ip.blocked option "blocked")(
-                td(a(href := routes.Mod.singleIp(ip.ip.value.value))(ip.ip.value)),
+                td(
+                  if (canIpBan) a(href := routes.Mod.singleIp(ip.ip.value.value))(ip.ip.value)
+                  else frag(ip.ip.value),
+                ),
                 td(dataSort := ip.alts.score)(altMarks(ip.alts)),
                 td(dataSort := ip.ip.date.getMillis)(momentFromNowServer(ip.ip.date)),
                 canIpBan option td(dataSort := (9999 - ip.alts.cleans))(
@@ -693,7 +711,10 @@ object mod {
           tbody(
             spy.prints.sortBy(-_.alts.score).map { fp =>
               tr(cls := fp.banned option "blocked")(
-                td(a(href := routes.Mod.print(fp.fp.value.value))(fp.fp.value)),
+                td(
+                  if (canFpBan) a(href := routes.Mod.print(fp.fp.value.value))(fp.fp.value)
+                  else frag(fp.fp.value),
+                ),
                 td(dataSort := fp.alts.score)(altMarks(fp.alts)),
                 td(dataSort := fp.fp.date.getMillis)(momentFromNowServer(fp.fp.date)),
                 canFpBan option td(dataSort := (9999 - fp.alts.cleans))(

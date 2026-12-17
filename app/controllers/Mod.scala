@@ -355,9 +355,11 @@ final class Mod(
     }
 
   def printBan(v: Boolean, fh: String) =
-    Secure(_.PrintBan) { _ => _ =>
-      env.security.printBan.toggle(FingerHash(fh), v) inject
-        Redirect(routes.Mod.print(fh))
+    Secure(_.PrintBan) { ctx => _ =>
+      env.security.printBan.toggle(FingerHash(fh), v) inject {
+        if (HTTPRequest isXhr ctx.req) jsonOkResult
+        else Redirect(routes.Mod.print(fh))
+      }
     }
 
   def singleIp(ip: String) =
@@ -374,12 +376,15 @@ final class Mod(
     }
 
   def singleIpBan(v: Boolean, ip: String) =
-    Secure(_.IpBan) { _ => _ =>
+    Secure(_.IpBan) { ctx => _ =>
       val address = IpAddress(ip)
       val op =
         if (v) env.security.firewall.blockIps _
         else env.security.firewall.unblockIps _
-      op(List(address)) inject Redirect(routes.Mod.singleIp(ip)).flashSuccess
+      op(List(address)) inject {
+        if (HTTPRequest isXhr ctx.req) jsonOkResult
+        else Redirect(routes.Mod.singleIp(ip)).flashSuccess
+      }
     }
 
   def chatUser(username: String) =

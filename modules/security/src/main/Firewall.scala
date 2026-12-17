@@ -42,7 +42,7 @@ final class Firewall(
     }.sequenceFu >> loadFromDb
 
   def unblockIps(ips: Iterable[IpAddress]): Funit =
-    coll.delete.one($inIds(ips.filter(validIp))).void >>- loadFromDb.unit
+    coll.delete.one($inIds(ips.filter(validIp))).void >> loadFromDb
 
   private def loadFromDb: Funit =
     coll.distinctEasy[String, Set]("_id", $empty, ReadPreference.secondaryPreferred).map { ips =>
