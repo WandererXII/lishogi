@@ -279,9 +279,9 @@ object header {
             frag(
               div(cls := "ps-personal")(
                 strong(cls := "name text", dataIcon := Icons.person)(
-                  raw(profile.nonEmptyRealName(u.realLang).getOrElse(u.username)),
+                  u.realNameOrUsername,
                 ),
-                profile.nonEmptyLocation.ifTrue(ctx.noKid) map { l =>
+                profile.nonEmptyLocation map { l =>
                   span(cls := "location text", dataIcon := Icons.pin)(
                     l,
                   )
