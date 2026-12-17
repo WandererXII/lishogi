@@ -51,7 +51,11 @@ object pref {
       val booleanChoices = Seq(0 -> trans.no.txt(), 1 -> trans.yes.txt())
       div(cls := "account box box-pad")(
         h1(bits.categName(categ)),
-        postForm(cls := "autosubmit", action := routes.Pref.formApply)(
+        postForm(
+          cls          := "autosubmit",
+          action       := routes.Pref.formApply,
+          autocomplete := "off",
+        )(
           categFieldset(PrefCateg.GameDisplay, categ)(
             setting(
               pieceAnimation(),

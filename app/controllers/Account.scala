@@ -372,7 +372,8 @@ final class Account(
           Redirect(routes.Account.security).flashSuccess
       else
         env.security.store.closeUserAndSessionId(me.id, sessionId) >>
-          env.push.webSubscriptionApi.unsubscribeBySession(sessionId)
+          env.push.webSubscriptionApi.unsubscribeBySession(sessionId) >>
+          negotiate(html = Ok("ok").fuccess, json = jsonOkResult.fuccess)
     }
 
   def reopen =
