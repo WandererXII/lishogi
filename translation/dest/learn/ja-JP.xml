@@ -12,13 +12,9 @@
 	<string name="introBasics">基本を学びましょう</string>
 	<string name="introIntro">あなたの旅はここから始まります。</string>
 	<string name="clickHereAfterYouveChosen">好きな駒デザインを選択したら、ここをクリックしてください。</string>
-	<string name="tellYourPiecesApart">駒の区別がつくことが大切なので、自分が気に入った駒のデザインを選択しましょう。</string>
-	<string name="howToSelectPieceSet">駒を選ぶ方法は？</string>
 	<string name="choosePieceDesign">駒の区別がつくことが大切なので、自分が気に入った駒のデザインを選択しましょう。そのために右上にある歯車かユーザ名をクリックし、そこから「駒のデザイン」をクリックします。</string>
-	<string name="choosePieceDesignShort">駒の区別がつくことが大切なので、自分が気に入った駒のデザインを選択しましょう。</string>
 	<string name="promotionZone">いくつかの駒は相手の陣地 3 列内に入り、または出たときに、成ることを選択して強くすることができます。</string>
 	<string name="senteGoesFirst">将棋では最初に指す人を先手と呼び、次に指す人を後手と呼びます。先手は黒で、後手は白で表されることがあります。続けるには先手として好きな手を指してください。</string>
-	<string name="introComplete">これで基本的なことは分かったと思いますが、チュートリアルのこの部分はまだ作成中です。今のところは、個々の駒がどのように動くかを学んでください。</string>
 	<string name="introCompleteTwo">基本を学習しました！それぞれの駒の動かし方を学びましょう。</string>
 	<string name="theRook">飛車</string>
 	<string name="itMovesInStraightLines">タテヨコに動く</string>
@@ -27,7 +23,6 @@
 	<string name="grabAllTheStarsRemember">すべての星をつかんでください！盤の外を見ることも忘れないように。</string>
 	<string name="rookPromotion">飛車は強力な竜に成ることができます。相手の陣地から出るときも駒が成れることを忘れないでください。</string>
 	<string name="rookSummary">飛車は、上下、左右ならどこまでも動くことができます。</string>
-	<string name="dragonSummary">成っていない飛車と同じように動けるだけでなく、どの斜め方向にも1マス移動できるので、かなり強力になります。</string>
 	<string name="dragonSummaryTwo">竜は成っていない飛車と同じように動けるだけでなく、どの斜め方向にも1マス移動できるので、とても強力になります。</string>
 	<string name="grabAllTheStars">星印を全部集めて！</string>
 	<string name="theFewerMoves">手数が少ないほど高ポイントです！</string>
@@ -50,7 +45,6 @@
 	<string name="itMovesInAnLShape">L 字型に動きますが、前方のみです！</string>
 	<string name="knightIntro">ここでもう1つの課題があります。桂馬は......扱いにくい駒です。</string>
 	<string name="knightsHaveAFancyWay">桂馬は面白い動きで盤上を跳ね回ります！</string>
-	<string name="knightsCanJumpOverObstacles">桂馬は障害物を飛び越えることができます！</string>
 	<string name="knightSummary">桂馬は前方に L 字型にジャンプすることができますが、前方に 2 マス、横に 1 マスしかジャンプできません。桂馬の動きは他の駒に制限されず、飛び越えることができます。</string>
 	<string name="pknightSummary">成桂の動きは桂馬とは全く異なります。しかし、金将と同じ動きをするのが分かると思いますので、そちらをしっかりと確認してください。</string>
 	<string name="knightPromotion">桂馬は成ることもできます。その後、動きが大きく変化するので注意してください。</string>
@@ -69,7 +63,6 @@
 	<string name="lancesAreStraighforward">動けるだけ好きに前へ動くだけです。簡単なはずです。</string>
 	<string name="lancePromotion">香車が成った後、異なる動きをします。しかし、どこかで既に見たことがあります。金将と同じです。</string>
 	<string name="lanceSummary">前に進む、本当に簡単です。</string>
-	<string name="planceSummary">金将と同じです。</string>
 	<string name="planceSummaryTwo">成香は金と同じように動きます。</string>
 	<string name="lanceComplete">よくやった！</string>
 	<string name="theGold">金将</string>
@@ -86,9 +79,6 @@
 	<string name="psilverSummary">金将と同じように、よく見かけるようになります。</string>
 	<string name="silverComplete">おめでとうございます！いい調子です。</string>
 	<string name="promotion">この駒は成ることができます。</string>
-	<string name="yourPieceReachedThePromotionZone">駒が成れるところに来ました！</string>
-	<string name="itNowPromotesToAStrongerPiece">その駒は今や成ることによってより強い駒になることができます。</string>
-	<string name="selectThePieceYouWant">好きな駒を選んでください！</string>
 	<string name="fundamentals">基本</string>
 	<string name="capture">つかまえる</string>
 	<string name="takeTheEnemyPieces">相手の駒を取る</string>
@@ -115,10 +105,6 @@
 	<string name="dontForgetYouCanDropToDefend">守りのために駒を打つことができることを忘れないでください！</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">どの駒もただで
 取られないように！</string>
-	<string name="combat">攻防</string>
-	<string name="captureAndDefendPieces">駒を取り、駒を守る</string>
-	<string name="combatIntro">すぐれた戦士は攻撃と防御、両方を使いこなす！</string>
-	<string name="combatComplete">おめでとうございます！どうやって将棋の駒を戦わせるかを覚えました！</string>
 	<string name="checkInOne">1 手で王手</string>
 	<string name="attackTheOpponentsKing">相手の王将/玉将を攻撃する</string>
 	<string name="checkInOneIntro">王手するには相手の王将/玉将を攻撃します。相手は防ぐしかありません。</string>
@@ -133,12 +119,8 @@
 	<string name="theKingCannotEscapeButBlock">駒の利きを他の駒でブロックすることを「合駒」といいます。
 逃げ道がない場合は、合駒を使って王手から逃れましょう！</string>
 	<string name="youCanGetOutOfCheckByTaking">相手の駒を取ることでも王手から逃れることができます。</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">桂馬は守りの駒を跳びこえて
-王手してくる！</string>
 	<string name="getOutOfCheck">王手から抜け出してください！</string>
 	<string name="watchOutForYourOpponentsReply">相手の応手に気を付けてください！</string>
-	<string name="escapeOrBlock">王将/玉将を逃がすか
-合駒で防いでください！</string>
 	<string name="outOfCheckComplete">おめでとうございます！王将/玉将を取られたらおしまいなので、王手が来たら必ず防ぐこと！</string>
 	<string name="mateInOne">1 手で詰み</string>
 	<string name="defeatTheOpponentsKing">相手の王将/玉将を詰ませる</string>
@@ -178,9 +160,6 @@
 	<string name="evaluatePieceStrength">駒の価値を数字で</string>
 	<string name="pieceValueIntroNew">機動力の高い駒ほどより価値が高いです。
 王将/玉将は何よりも大切です。これを取られることは敗北を意味します。</string>
-	<string name="queenOverBishop">いちばん価値の大きい
-駒を取ってください。
-クイーン ＞ ビショップ</string>
 	<string name="pawnsAreTheLeastValuable">歩兵は最も価値の低い駒で、香車は歩兵の次に価値が高く、桂馬は香車の次に価値が高いです。
 最も価値の高い駒を取りましょう。</string>
 	<string name="knightSilverGold">桂馬 &lt; 銀将 &lt; 金将
@@ -193,26 +172,14 @@
 	<string name="yourKingsValueIsInfinite">飛車と比較すると、王将/玉将の価値は無限です。最善手は何でしょう？</string>
 	<string name="twoGeneralsAreBetter">2つの金将/銀将は1つの大駒よりも価値があることがあります。桂馬と香車は金将/銀将より強い場合もあります。角行を犠牲にし、2つの金将/銀将を取る方法を見つけましょう。</string>
 	<string name="rememberWhichPieceIsTheMostValuable">どの駒が最も価値があるか覚えていますか？</string>
-	<string name="takeThePieceWithTheHighestValue">いちばん価値の大きい
-駒を取ってください。</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">王将/玉将は他のどの駒よりも大切です。相手の王将/玉将を攻撃するために駒を犠牲にしてもいいかもしれません。自分の王将/玉将を守ることを忘れないでください！</string>
-	<string name="checkInTwo">３手で王手する</string>
-	<string name="twoMovesToGiveCheck">２手動かして王手する</string>
-	<string name="checkInTwoIntro">相手の王将/玉将を王手する３手の組み合わせを考えてください。</string>
-	<string name="checkInTwoGoal">２手動かして相手の王将/玉将を
-狙ってください！</string>
-	<string name="checkInTwoComplete">おめでとうございます！相手の王将/玉将を王手して、防ぐ手を指させました！</string>
 	<string name="whatNext">その次は？</string>
 	<string name="youKnowHowToPlayShogi">おめでとう！あなたは将棋のルールを覚えました。もっと強くなりたいですか？</string>
 	<string name="register">登録</string>
 	<string name="getAFreeLishogiAccount">Lishogi の無料アカウントを作る</string>
-	<string name="practice">練習</string>
-	<string name="learnCommonShogiPositions">将棋のよくある局面を知る</string>
 	<string name="exerciseYourTacticalSkills">戦術の技を磨く</string>
 	<string name="shogiResources">英語圏向けの将棋資料</string>
 	<string name="curatedShogiResources">厳選された将棋資料一覧をご覧ください</string>
-	<string name="videos">動画</string>
-	<string name="watchInstructiveShogiVideos">将棋の教材動画を見る</string>
 	<string name="playPeople">対人戦</string>
 	<string name="opponentsFromAroundTheWorld">世界中に相手がいます</string>
 	<string name="playMachine">マシンと対局</string>
@@ -230,9 +197,10 @@
 	<string name="nailedIt">正解！</string>
 	<string name="rightOn">そのとおり！</string>
 	<string name="stageXComplete">ステージ %s 完了</string>
-	<string name="yourScore">あなたの得点</string>
 	<string name="next">次</string>
 	<string name="backToMenu">メニューに戻る</string>
 	<string name="puzzleFailed">失敗！</string>
 	<string name="retry">もう一度</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>
