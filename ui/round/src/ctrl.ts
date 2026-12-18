@@ -170,7 +170,7 @@ export default class RoundController {
 
     setTimeout(this.showExpiration, 350);
 
-    if (!document.referrer || document.referrer.indexOf('/service-worker.js') === -1)
+    if (!document.referrer.includes('lishogi.service-worker'))
       setTimeout(this.showYourMoveNotification, 500);
 
     // at the end:
