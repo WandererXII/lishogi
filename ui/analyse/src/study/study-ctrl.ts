@@ -175,7 +175,11 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     li.pubsub.emit('palantir.toggle', data.features.chat && !!members.myMember() && !noPalantir);
     const computer: boolean =
       !isGamebookPlay() && !!(data.chapter.features.computer || data.chapter.practice);
-    if (!computer) ctrl.getCeval().enabled(false);
+    if (!computer) {
+      ctrl.getCeval().stop();
+      ctrl.getCeval().enabled(false);
+      ctrl.threatMode(false);
+    }
     ctrl.getCeval().allowed(computer);
   }
   configureAnalysis();

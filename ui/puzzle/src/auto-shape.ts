@@ -72,19 +72,14 @@ export default function (opts: Opts): DrawShape[] {
     }
   }
   if (opts.ceval.enabled() && opts.threatMode && n.threat) {
-    if (n.threat.pvs[1]) {
-      shapes = shapes.concat(
-        makeAutoShapesFromUsi(n.threat.pvs[0].moves[0], turnColor, 'engineThreat'),
-      );
-      n.threat.pvs.slice(1).forEach(pv => {
-        const shift = winningChances.povDiff(opposite(color as Color), pv, n.threat!.pvs[0]);
-        if (shift > 0.2 || isNaN(shift) || shift < 0) return;
-        shapes = shapes.concat(makeAutoShapesFromUsi(pv.moves[0], turnColor, 'engineThreatAlt'));
-      });
-    } else
-      shapes = shapes.concat(
-        makeAutoShapesFromUsi(n.threat.pvs[0].moves[0], turnColor, 'engineThreat'),
-      );
+    const threatColor = opposite(turnColor);
+    const [pv0, ...pv1s] = n.threat.pvs;
+    shapes = shapes.concat(makeAutoShapesFromUsi(pv0.moves[0], threatColor, 'engineThreat'));
+    pv1s.forEach(pv => {
+      const shift = winningChances.povDiff(threatColor, pv0, pv);
+      if (shift > 0.2 || isNaN(shift) || shift < 0) return;
+      shapes = shapes.concat(makeAutoShapesFromUsi(pv.moves[0], threatColor, 'engineThreatAlt'));
+    });
   }
   if (opts.ceval.showMoveAnnotation() && opts.vm.showComputer()) shapes.push(...moveAnnotation(n));
   return shapes;

@@ -98,13 +98,13 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
       }
     }
   }
-  if (instance.enabled() && ctrl.threatMode() && nThreat) {
+  if (instance.enabled() && ctrl.threatMode() && nThreat && ctrl.showComputer()) {
     const [pv0, ...pv1s] = nThreat.pvs;
 
     shapes = shapes.concat(makeShapesFromUsi(rcolor, pv0.moves[0], 'engineThreat'));
 
     pv1s.forEach(pv => {
-      const shift = winningChances.povDiff(rcolor, pv, pv0);
+      const shift = winningChances.povDiff(rcolor, pv0, pv);
       if (shift >= 0 && shift < 0.2) {
         shapes = shapes.concat(makeShapesFromUsi(rcolor, pv.moves[0], 'engineThreatAlt'));
       }

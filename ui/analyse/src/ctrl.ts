@@ -749,7 +749,8 @@ export default class AnalyseCtrl {
           if (this.retro) this.retro.onCeval();
           if (this.practice) this.practice.onCeval();
           this.evalCache.onCeval();
-          if (ev.cloud && ev.depth >= this.ceval.effectiveMaxDepth()) this.ceval.stop();
+          if (ev.cloud && !this.threatMode() && ev.depth >= this.ceval.effectiveMaxDepth())
+            this.ceval.stop();
         }
         this.redraw();
       }
