@@ -54,6 +54,7 @@
 	<string name="joinTheGame">対局に参加する</string>
 	<string name="registeredJoinTheGame">登録ユーザー同士のみ対局に参加できます。</string>
 	<string name="outsideYourRating">あなたのレーティングは、この対局の許可範囲外です。</string>
+	<string name="gameWasNotCreated" comment="Shown when a quick pairing or new opponent request is refused">Game was not created</string>
 	<string name="gamesOutsideYourRatingRange">レーティング範囲外の対局を表示</string>
 	<string name="xPlays" comment="%s - sente(black)/gote(white)">%s番です</string>
 	<plurals name="opponentLeftCounter">
