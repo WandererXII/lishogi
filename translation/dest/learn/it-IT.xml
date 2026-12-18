@@ -12,14 +12,10 @@
 	<string name="introBasics">Impariamo alcune basi.</string>
 	<string name="introIntro">Il tuo viaggio inizia qui.</string>
 	<string name="clickHereAfterYouveChosen">Clicca qui dopo aver scelto il set di pezzi che ti piace.</string>
-	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
-	<string name="howToSelectPieceSet">How to select your piece set?</string>
 	<string name="choosePieceDesign">È importante che tu possa distinguere i tuoi pezzi, quindi assicurati di scegliere il giusto set di pezzi.
 Per far ciò, clicca sulla rotella a ingranaggio o sul tuo nome utente (angolo in alto a destra) e poi clicca su \'set di pezzi\'.</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">Quando alcuni dei tuoi pezzi raggiungono o lasciano i primi tre ranghi nel territorio del tuo avversario puoi scegliere di promuovere il tuo pezzo e renderlo più forte.</string>
 	<string name="senteGoesFirst">Nello Shogi il giocatore che va per primo è chiamato \"Sente\" e il giocatore che va secondo è chiamato \"Gote\". Sente è talvolta rappresentato dal colore nero e Gote dal colore bianco. Fai una mossa qualsiasi come Sente per continuare.</string>
-	<string name="introComplete">Ora conosci alcune basi, ma questa parte del tutorial è ancora in costruzione. Per ora impara come si muovono i singoli pezzi.</string>
 	<string name="introCompleteTwo">Ora conosci alcune basi! Ora impara come si muovono i singoli pezzi.</string>
 	<string name="theRook">La torre</string>
 	<string name="itMovesInStraightLines">Si muove in linea retta</string>
@@ -28,7 +24,6 @@ Per far ciò, clicca sulla rotella a ingranaggio o sul tuo nome utente (angolo i
 	<string name="grabAllTheStarsRemember">Afferra tutte le stelle! Ricorda di guardare fuori dalla scacchiera.</string>
 	<string name="rookPromotion">La torre viene promossa al potente dragone. Non dimenticare che puoi anche promuovere il tuo pezzo quando lasci la zona di promozione.</string>
 	<string name="rookSummary">La torre si muove in alto, in basso, a destra o a sinistra quanto vuole.</string>
-	<string name="dragonSummary">Si muove come la torre non promossa, ma anche di uno spazio in ogni direzione diagonale, rendendolo più forte.</string>
 	<string name="dragonSummaryTwo">Il dragone si muove come la torre non promossa, ma anche in uno spazio in ogni direzione diagonale, rendendolo più forte.</string>
 	<string name="grabAllTheStars">Raccogli tutte le stelle!</string>
 	<string name="theFewerMoves">Meno mosse fai, più punti ottieni!</string>
@@ -51,7 +46,6 @@ Per far ciò, clicca sulla rotella a ingranaggio o sul tuo nome utente (angolo i
 	<string name="itMovesInAnLShape">Si muove a forma di L, ma solo in avanti!</string>
 	<string name="knightIntro">Ecco un\'altra sfida per te. Il cavaliere è... un pezzo particolare.</string>
 	<string name="knightsHaveAFancyWay">I cavalieri hanno un modo particolare di saltare in giro.</string>
-	<string name="knightsCanJumpOverObstacles">I cavalieri possono saltare gli ostacoli!</string>
 	<string name="knightSummary">Il cavaliere salta il avanti a forma di L, ma solo di due spazi in avanti e uno laterale. Il suo movimento non è limitato da altri pezzi - semplicemente ci salterà oltre.</string>
 	<string name="pknightSummary">Il cavaliere promosso su muove in modo completamente diverso da quello non promosso, ma puoi notare che si muove esattamente come il generale d\'oro, per cui assicurati di studiarlo bene.</string>
 	<string name="knightPromotion">Il cavaliere può essere promosso. Il suo movimento cambia molto dopo ciò, per cui fai attenzione.</string>
@@ -70,7 +64,6 @@ Per far ciò, clicca sulla rotella a ingranaggio o sul tuo nome utente (angolo i
 	<string name="lancesAreStraighforward">Si muove in avanti quanto vuole, dovrebbe essere abbastanza semplice.</string>
 	<string name="lancePromotion">Dopo che la lancia viene promossa, si muove diversamente, ma lo hai già visto da qualche parte - esattamente come il generale d\'oro.</string>
 	<string name="lanceSummary">Si muove in avanti, è molto semplice.</string>
-	<string name="planceSummary">Esattamente come il generale d\'oro.</string>
 	<string name="planceSummaryTwo">La lancia promossa si muove come il generale d\'oro.</string>
 	<string name="lanceComplete">Ottimo lavoro!</string>
 	<string name="theGold">Il generale d\'oro</string>
@@ -87,9 +80,6 @@ Per far ciò, clicca sulla rotella a ingranaggio o sul tuo nome utente (angolo i
 	<string name="psilverSummary">Come il generale d\'oro, ne vedrai parecchi così.</string>
 	<string name="silverComplete">Congratulazioni! Stai andando forte!</string>
 	<string name="promotion">Questo pezzo può essere promosso.</string>
-	<string name="yourPieceReachedThePromotionZone">Il tuo pezzo ha raggiunto la zona di promozione!</string>
-	<string name="itNowPromotesToAStrongerPiece">Ora può essere promosso ad un pezzo più forte.</string>
-	<string name="selectThePieceYouWant">Scegli il pezzo che vuoi!</string>
 	<string name="fundamentals">Fondamenti</string>
 	<string name="capture">Le catture</string>
 	<string name="takeTheEnemyPieces">Cattura i pezzi nemici</string>
@@ -115,10 +105,6 @@ Sfuggi alla minaccia!</string>
 	<string name="dontForgetYouCanDropToDefend">Non dimenticarti che puoi posizionare dei pezzi per difenderti!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Non lasciar conquistare 
 nessun pezzo!</string>
-	<string name="combat">Il combattimento</string>
-	<string name="captureAndDefendPieces">Cattura e difendi i pezzi</string>
-	<string name="combatIntro">Un buon guerriero comprende sia l\'attacco che la difesa!</string>
-	<string name="combatComplete">Congratulazioni! Ora sai come combattere con i pezzi dello Shogi!</string>
 	<string name="checkInOne">Scacco</string>
 	<string name="attackTheOpponentsKing">Attacca il re dell\'avversario</string>
 	<string name="checkInOneIntro">Per dare scacco attacca il re. L\'avversario dovrà difenderlo!</string>
@@ -134,12 +120,8 @@ in una sola mossa!</string>
 ma puoi parare l\'attacco!</string>
 	<string name="youCanGetOutOfCheckByTaking">Puoi parare lo scacco
 catturando il pezzo che sta attaccando.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Il cavallo sta dando scacco
-nonostante la tua difesa!</string>
 	<string name="getOutOfCheck">Fuggi dallo scacco!</string>
 	<string name="watchOutForYourOpponentsReply">Attento alla risposta dell\'avversario!</string>
-	<string name="escapeOrBlock">Fuggi con il re
-o para l\'attacco!</string>
 	<string name="outOfCheckComplete">Congratulazioni! Il tuo re non verrà mai catturato, assicurati di poter difenderdelo da uno scacco!</string>
 	<string name="mateInOne">Matto in una mossa</string>
 	<string name="defeatTheOpponentsKing">Sconfiggi il re avversario</string>
@@ -181,9 +163,6 @@ Il tuo avversario userà il metodo Itou (伊藤).</string>
 	<string name="evaluatePieceStrength">Valuta la forza del pezzo</string>
 	<string name="pieceValueIntroNew">I pezzi con alta mobilità hanno un valore più alto.
 Il re è inestimabile! Perderlo significa perdere la partita.</string>
-	<string name="queenOverBishop">Cattura il pezzo
-con il più alto valore!
-Regina &gt; Alfiere</string>
 	<string name="pawnsAreTheLeastValuable">I pedoni sono i pezzi che valgono meno, seguiti dalle lance. I cavalieri valgono poco più delle lance.
 Prendi il pezzo più prezioso.</string>
 	<string name="knightSilverGold">Cavaliere &lt; Argento &lt; Oro
@@ -196,26 +175,14 @@ Prendi il pezzo con più valore.</string>
 	<string name="yourKingsValueIsInfinite">Il valore del re è infinito, paragonato alla torre. Qual è la miglior mossa qui?</string>
 	<string name="twoGeneralsAreBetter">Due generali possono valere più di un pezzo importante. Un cavaliere e una lancia possono essere meglio di un generale. Trova un modo per sacrificare l\'alfiere e vincere due generali.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Ti ricordi quale pezzo vale di più?</string>
-	<string name="takeThePieceWithTheHighestValue">Cattura il pezzo 
-con il valore più alto!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">Il re vale più di tutti gli altri pezzi insieme. Può essere una buona strategia sacrificare dei pezzi per attaccare il re avversario. Basta non dimenticarsi della sicurezza del tuo re!</string>
-	<string name="checkInTwo">Scacco in due mosse</string>
-	<string name="twoMovesToGiveCheck">Due mosse per dare uno scacco</string>
-	<string name="checkInTwoIntro">Trova la combinazione di due mosse che dia scacco al re avversario!</string>
-	<string name="checkInTwoGoal">Minaccia il re avversario
-in due mosse!</string>
-	<string name="checkInTwoComplete">Congratulazioni! Hai dato scacco al tuo avversario costringendolo a difendere il re!</string>
 	<string name="whatNext">E ora?</string>
 	<string name="youKnowHowToPlayShogi">Congratulazioni, sai come giocare a Shogi! Vuoi diventare un giocatore più forte?</string>
 	<string name="register">Registrati</string>
 	<string name="getAFreeLishogiAccount">Crea un account Lishogi gratuito</string>
-	<string name="practice">Allenamento</string>
-	<string name="learnCommonShogiPositions">Impara le posizioni comuni dello Shogi</string>
 	<string name="exerciseYourTacticalSkills">Allenati nelle tattiche scacchistiche</string>
 	<string name="shogiResources">Risorse dello Shogi</string>
 	<string name="curatedShogiResources">Guarda la nostra lista dedicata delle risorse dello Shogi</string>
-	<string name="videos">Video</string>
-	<string name="watchInstructiveShogiVideos">Guarda i video istruttivi sullo Shogi</string>
 	<string name="playPeople">Sfide!</string>
 	<string name="opponentsFromAroundTheWorld">Avversari da tutto il mondo</string>
 	<string name="playMachine">Gioca contro il computer</string>
@@ -233,9 +200,10 @@ in due mosse!</string>
 	<string name="nailedIt">Azzeccato.</string>
 	<string name="rightOn">Giusto!</string>
 	<string name="stageXComplete">Fase %s completata</string>
-	<string name="yourScore">Il tuo punteggio</string>
 	<string name="next">Successivo</string>
 	<string name="backToMenu">Torna al menù</string>
 	<string name="puzzleFailed">Puzzle sbagliato!</string>
 	<string name="retry">Riprova</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>
