@@ -12,14 +12,10 @@
 	<string name="introBasics">Давайте вивчимо деякі основи.</string>
 	<string name="introIntro">Your journey begins here.</string>
 	<string name="clickHereAfterYouveChosen">Click here or make a move after you\'ve chosen the piece design you like.</string>
-	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
-	<string name="howToSelectPieceSet">How to select your piece set?</string>
 	<string name="choosePieceDesign">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.
 To do that click on the cog wheel or your username (top right corner) and then click on \'piece set\'.</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.</string>
 	<string name="senteGoesFirst">In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.</string>
-	<string name="introComplete">You now know some basics, but this part of tutorial is still under construction. For now learn how individual pieces move.</string>
 	<string name="introCompleteTwo">You now know some basics! Now learn how individual pieces move.</string>
 	<string name="theRook">Тура</string>
 	<string name="itMovesInStraightLines">Рухається прямими лініями</string>
@@ -28,7 +24,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="grabAllTheStarsRemember">Grab all the stars! Remember, look outside of the board.</string>
 	<string name="rookPromotion">The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.</string>
 	<string name="rookSummary">The rook can go up, down, left or right as much as it wants.</string>
-	<string name="dragonSummary">It can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
 	<string name="dragonSummaryTwo">The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
 	<string name="grabAllTheStars">Зберіть всі зірки!</string>
 	<string name="theFewerMoves">The fewer moves you make, the more points you win!</string>
@@ -51,7 +46,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="itMovesInAnLShape">It moves in an L shape, but only FORWARD!</string>
 	<string name="knightIntro">Here\'s another challenge for you. The knight is... a tricky piece.</string>
 	<string name="knightsHaveAFancyWay">Knights have a fancy way of jumping around!</string>
-	<string name="knightsCanJumpOverObstacles">Knights can jump over obstacles!</string>
 	<string name="knightSummary">The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.</string>
 	<string name="pknightSummary">Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.</string>
 	<string name="knightPromotion">The knight can also be promoted. His movements change a lot after that, so pay attention.</string>
@@ -70,7 +64,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="lancesAreStraighforward">Just move forward as much as you can, this should be easy for you.</string>
 	<string name="lancePromotion">After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.</string>
 	<string name="lanceSummary">Moves forward, this is really easy.</string>
-	<string name="planceSummary">It\'s the same as the gold general.</string>
 	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
 	<string name="lanceComplete">Great job!</string>
 	<string name="theGold">Золотий генерал</string>
@@ -87,9 +80,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="psilverSummary">Same as the gold general, you will see this a lot.</string>
 	<string name="silverComplete">Congratulations! You are on a roll.</string>
 	<string name="promotion">This piece can be promoted.</string>
-	<string name="yourPieceReachedThePromotionZone">Your piece reached the promotion zone!</string>
-	<string name="itNowPromotesToAStrongerPiece">It can now be promoted to a stronger piece.</string>
-	<string name="selectThePieceYouWant">Оберіть фігуру, яку захочете!</string>
 	<string name="fundamentals">Основи</string>
 	<string name="capture">Взяття</string>
 	<string name="takeTheEnemyPieces">З\'їжте фігури противника</string>
@@ -115,10 +105,6 @@ Take the enemy pieces!</string>
 	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Не дозвольте їм з\'їсти
 будь-яку незахищену фігуру!</string>
-	<string name="combat">Битва</string>
-	<string name="captureAndDefendPieces">Взяття та захист фігур</string>
-	<string name="combatIntro">Хороший воїн знає як атаку, так і захист!</string>
-	<string name="combatComplete">Congratulations! You know how to fight with shogi pieces!</string>
 	<string name="checkInOne">Шах</string>
 	<string name="attackTheOpponentsKing">Атака на короля</string>
 	<string name="checkInOneIntro">Щоб оголосити шах, атакуйте короля суперника. Він має захищатися!</string>
@@ -133,12 +119,8 @@ Take the enemy pieces!</string>
 	<string name="theKingCannotEscapeButBlock">Король не може врятуватись, але ви можете блокувати атаку!</string>
 	<string name="youCanGetOutOfCheckByTaking">Ви можете піти від шаха,
 з\'ївши атакуючу фігуру.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Цей кінь ставить шах,
-минаючи твій захист!</string>
 	<string name="getOutOfCheck">Get out of check!</string>
 	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
-	<string name="escapeOrBlock">Виведіть короля
-або закрийтеся!</string>
 	<string name="outOfCheckComplete">Вітаємо! Ваш король не зможе бути взято, переконайтеся, що ви можете захистити його від шаха!</string>
 	<string name="mateInOne">Мат в один хід</string>
 	<string name="defeatTheOpponentsKing">Поразка короля противника</string>
@@ -179,8 +161,6 @@ Make any move to continue.</string>
 	<string name="evaluatePieceStrength">Оцініть силу фігури</string>
 	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
 The king is priceless! Losing it means losing the game.</string>
-	<string name="queenOverBishop">Атакуйте фігури з найбільшою цінністю!
-Ферзь &gt; Слон</string>
 	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
 Take the most valuable piece.</string>
 	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
@@ -193,24 +173,14 @@ Take the most valuable piece.</string>
 	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
 	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
-	<string name="takeThePieceWithTheHighestValue">Атакуйте фігури з найбільшою цінністю!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
-	<string name="checkInTwo">Шах в 2 ходи</string>
-	<string name="twoMovesToGiveCheck">Два ходи на те, щоб зробити шах</string>
-	<string name="checkInTwoIntro">Знайдіть комбінацію в два ходи, щоб поставити шах королю супротивника!</string>
-	<string name="checkInTwoGoal">Створіть загрозу королю противника в два ходи!</string>
-	<string name="checkInTwoComplete">Вітаємо! Ви поставили шах вашому противникові, змусивши його захищати свого короля!</string>
 	<string name="whatNext">Що далі?</string>
 	<string name="youKnowHowToPlayShogi">Ви знаєте, як грати в шьоґі, вітаємо! Бажаєте стати сильним гравцем?</string>
 	<string name="register">Реєстрація</string>
 	<string name="getAFreeLishogiAccount">Створити безкоштовний акаунт</string>
-	<string name="practice">Практика</string>
-	<string name="learnCommonShogiPositions">Вчити розповсюджені позиції шьоґі</string>
 	<string name="exerciseYourTacticalSkills">Тренуйте свої тактичні навички</string>
 	<string name="shogiResources">Ресурси по шьоґі</string>
 	<string name="curatedShogiResources">Переглянути підбірку ресурсів по шьоґі</string>
-	<string name="videos">Відео</string>
-	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
 	<string name="playPeople">Гра онлайн</string>
 	<string name="opponentsFromAroundTheWorld">Противники зі всього світу</string>
 	<string name="playMachine">Гра з ботом</string>
@@ -228,9 +198,10 @@ Take the most valuable piece.</string>
 	<string name="nailedIt">Успіх.</string>
 	<string name="rightOn">Правильно!</string>
 	<string name="stageXComplete">Етап %s завершено</string>
-	<string name="yourScore">Ваш результат</string>
 	<string name="next">Далі</string>
 	<string name="backToMenu">Повернутися до меню</string>
 	<string name="puzzleFailed">Задачу не вирішено!</string>
 	<string name="retry">Ще раз</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>
