@@ -9,7 +9,8 @@ export type State =
   | 'answering'
   | 'getting-stream'
   | 'on'
-  | 'stopping';
+  | 'stopping'
+  | 'failed';
 
 export interface PalantirOpts {
   uid: string;
