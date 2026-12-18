@@ -12,14 +12,10 @@
 	<string name="introBasics">Let\'s learn some basics.</string>
 	<string name="introIntro">Your journey begins here.</string>
 	<string name="clickHereAfterYouveChosen">Click here or make a move after you\'ve chosen the piece design you like.</string>
-	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
-	<string name="howToSelectPieceSet">How to select your piece set?</string>
 	<string name="choosePieceDesign">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.
 To do that click on the cog wheel or your username (top right corner) and then click on \'piece set\'.</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.</string>
 	<string name="senteGoesFirst">In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.</string>
-	<string name="introComplete">You now know some basics, but this part of tutorial is still under construction. For now learn how individual pieces move.</string>
 	<string name="introCompleteTwo">You now know some basics! Now learn how individual pieces move.</string>
 	<string name="theRook">เรือ</string>
 	<string name="itMovesInStraightLines">มันเดินตามแนวตรง</string>
@@ -29,7 +25,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="grabAllTheStarsRemember">Grab all the stars! Remember, look outside of the board.</string>
 	<string name="rookPromotion">The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.</string>
 	<string name="rookSummary">The rook can go up, down, left or right as much as it wants.</string>
-	<string name="dragonSummary">It can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
 	<string name="dragonSummaryTwo">The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
 	<string name="grabAllTheStars">คว้าดาวทั้งหมด!</string>
 	<string name="theFewerMoves">ยิ่งคุณใช้การเดินน้อย
@@ -53,8 +48,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="itMovesInAnLShape">มันจะเดินแนวรูปตัว L</string>
 	<string name="knightIntro">นี่คือความท้าทายสำหรับคุณ อัศวินคือ... ชิ้นส่วนเล่ห์เหลี่ยม</string>
 	<string name="knightsHaveAFancyWay">อัศวินมีวิธีการกระโดดไปรอบๆอย่างแพรวพราว!</string>
-	<string name="knightsCanJumpOverObstacles">อัศวินสามารถกระโดดข้ามอุปสรรค!
-หลบหนีและพิชิตดวงดาว!</string>
 	<string name="knightSummary">The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.</string>
 	<string name="pknightSummary">Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.</string>
 	<string name="knightPromotion">The knight can also be promoted. His movements change a lot after that, so pay attention.</string>
@@ -74,7 +67,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="lancesAreStraighforward">Just move forward as much as you can, this should be easy for you.</string>
 	<string name="lancePromotion">After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.</string>
 	<string name="lanceSummary">Moves forward, this is really easy.</string>
-	<string name="planceSummary">It\'s the same as the gold general.</string>
 	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
 	<string name="lanceComplete">Great job!</string>
 	<string name="theGold">The gold general</string>
@@ -91,9 +83,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="psilverSummary">Same as the gold general, you will see this a lot.</string>
 	<string name="silverComplete">Congratulations! You are on a roll.</string>
 	<string name="promotion">This piece can be promoted.</string>
-	<string name="yourPieceReachedThePromotionZone">Your piece reached the promotion zone!</string>
-	<string name="itNowPromotesToAStrongerPiece">ตอนนี้มันได้เลื่อนขั้นเป็นหมากที่แข็งแกร่งขึ้น</string>
-	<string name="selectThePieceYouWant">เลือกหมากที่คุณต้องการ!</string>
 	<string name="fundamentals">ความรู้พื้นฐาน</string>
 	<string name="capture">การจับกิน</string>
 	<string name="takeTheEnemyPieces">ยึดหมากของศัตรู</string>
@@ -120,10 +109,6 @@ Take the enemy pieces!</string>
 	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">อย่าให้พวกเขา
 ยึดหมากที่ไม่ได้ปกป้องไป!</string>
-	<string name="combat">การต่อสู้</string>
-	<string name="captureAndDefendPieces">จับกินและปกป้องหมาก</string>
-	<string name="combatIntro">นักรบที่ดีย่อมรู้ทั้งการโจมตีและปกป้อง!</string>
-	<string name="combatComplete">ยินดีด้วย! คุณรู้วิธีสู้ด้วยตัวหมากรุกแล้ว!</string>
 	<string name="checkInOne">รุกในหนึ่งครั้ง</string>
 	<string name="attackTheOpponentsKing">โจมตีคิงของคู่แข่ง</string>
 	<string name="checkInOneIntro">เพื่อรุกคู่แข่งของคุณ ให้โจมตีคิงของพวกเขา พวกเขาจะต้องปกป้องมัน!</string>
@@ -139,12 +124,8 @@ Take the enemy pieces!</string>
 แต่คุณสามารถกีดกันการโจมตี!</string>
 	<string name="youCanGetOutOfCheckByTaking">คุณสามารถพ้นจากการถูกรุก
 โดยการยึดหมากที่กำลังโจมตี</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">อัศวินนี้กำลังรุก
-ผ่านการป้องกันของคุณ!</string>
 	<string name="getOutOfCheck">Get out of check!</string>
 	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
-	<string name="escapeOrBlock">จงหลีกหนีด้วยคิง
-หรือกีดกันการโจมตี!</string>
 	<string name="outOfCheckComplete">ยินดีด้วย! คิงของคุณไม่ถูกยึด มั่นใจว่าคุณสามารถป้องกันการรุกได้!</string>
 	<string name="mateInOne">จนในหนึ่งครั้ง</string>
 	<string name="defeatTheOpponentsKing">ปราบคิงของคู่แข่ง</string>
@@ -186,9 +167,6 @@ Take the enemy pieces!</string>
 	<string name="evaluatePieceStrength">ประเมินความแกร่งของหมาก</string>
 	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
 The king is priceless! Losing it means losing the game.</string>
-	<string name="queenOverBishop">จงกินหมาก
-ที่มีค่าสูงสุด!
-ควีน &gt; บิชอป</string>
 	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
 Take the most valuable piece.</string>
 	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
@@ -201,26 +179,14 @@ Take the most valuable piece.</string>
 	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
 	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
-	<string name="takeThePieceWithTheHighestValue">จงกินหมาก
-ที่มีค่าสูงสุด!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
-	<string name="checkInTwo">รุกในสองครั้ง</string>
-	<string name="twoMovesToGiveCheck">เดินสองครั้งเพื่อรุก</string>
-	<string name="checkInTwoIntro">หาวิธีผสมผสานที่ถูกต้องในการเดินสองครั้ง เพื่อรุกคิงของคู่แข่ง</string>
-	<string name="checkInTwoGoal">คุกคามคิงของคู่แข่ง
-โดยเดินสองครั้ง!</string>
-	<string name="checkInTwoComplete">ยินดีด้วย! คุณได้รุกคู่แข่งของคุณ บังคับให้พวกเขาปกป้องคิงของพวกเขา!</string>
 	<string name="whatNext">มีอะไรต่อ?</string>
 	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
 	<string name="register">ลงทะเบียน</string>
 	<string name="getAFreeLishogiAccount">รับบัญชี Lishogi ฟรี</string>
-	<string name="practice">ฝึกหัด</string>
-	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
 	<string name="exerciseYourTacticalSkills">ฝึกทักษะกลยุทธ์ของคุณ</string>
 	<string name="shogiResources">Shogi resources</string>
 	<string name="curatedShogiResources">See our curated list of shogi resources</string>
-	<string name="videos">วิดีโอ</string>
-	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
 	<string name="playPeople">เล่นกับผู้คน</string>
 	<string name="opponentsFromAroundTheWorld">คู่แข่งจากทั่วโลก</string>
 	<string name="playMachine">เล่นกับจักรกล</string>
@@ -238,9 +204,10 @@ Take the most valuable piece.</string>
 	<string name="nailedIt">เป๊ะเลย</string>
 	<string name="rightOn">ถูกต้องเลย!</string>
 	<string name="stageXComplete">ขั้นที่ %s สมบูรณ์</string>
-	<string name="yourScore">Your score</string>
 	<string name="next">ถัดไป</string>
 	<string name="backToMenu">กลับสู่เมนู</string>
 	<string name="puzzleFailed">แก้ปริศนาล้มเหลว!</string>
 	<string name="retry">ลองใหม่</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>
