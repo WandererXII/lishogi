@@ -23,7 +23,6 @@ object index {
           Json.obj(
             "data" -> data,
             "pref" -> Json.obj(
-              "coords"             -> pref.coords,
               "moveEvent"          -> pref.moveEvent,
               "highlightLastDests" -> pref.highlightLastDests,
               "highlightCheck"     -> pref.highlightCheck,

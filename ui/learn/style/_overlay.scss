@@ -36,10 +36,6 @@
     animation: slide-in 2s cubic-bezier(0.37, 0.82, 0.2, 1);
   }
 
-  > :nth-child(5) {
-    animation: slide-in 2s cubic-bezier(0.37, 0.82, 0.2, 1);
-  }
-
   .stars {
     margin-bottom: 20px;
 
@@ -119,21 +115,6 @@
 
     &.categ-shogiPieces svg {
       margin-bottom: 8%;
-    }
-  }
-
-  .score {
-    text-transform: uppercase;
-    color: #0288d1;
-    font-size: 0.85em;
-    display: block;
-    letter-spacing: 1px;
-    margin-bottom: 17px;
-
-    span {
-      font-weight: bold;
-      font-family: monospace;
-      font-size: 1rem;
     }
   }
 

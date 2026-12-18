@@ -13,15 +13,11 @@ export function createScenario(usis: Usi[], color: Color = 'sente', switchColor 
   });
 }
 
-export function currentPosition(
-  level: Level,
-  usiCList: UsiWithColor[] = [],
-  ignoreObstacles = false,
-): Position {
+export function currentPosition(level: Level, usiCList: UsiWithColor[] = []): Position {
   let shogi = parseSfen('standard', level.sfen, false).unwrap();
   const obstacles = level.obstacles;
 
-  if (!ignoreObstacles && obstacles)
+  if (obstacles)
     for (const obstacle of obstacles) {
       shogi = shogi.update({
         board: shogi.board.withPieceAt(parseSquareName(obstacle), {

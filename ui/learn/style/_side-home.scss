@@ -69,26 +69,6 @@
     }
   }
 
-  @keyframes animated-background {
-    from {
-      background-position: 0 0;
-    }
-
-    to {
-      background-position: 0 1000%;
-    }
-  }
-
-  @keyframes animated-bar {
-    from {
-      transform: translateX(-100px);
-    }
-
-    to {
-      transform: translateX(0);
-    }
-  }
-
   .progress .text {
     position: absolute;
     top: 0;
