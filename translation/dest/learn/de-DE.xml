@@ -12,14 +12,10 @@
 	<string name="introBasics">Lass uns ein paar Grundlagen lernen.</string>
 	<string name="introIntro">Deine Reise beginnt hier.</string>
 	<string name="clickHereAfterYouveChosen">Klicke hier, nachdem du dein gewünschtes Figurendesign ausgewählt hast</string>
-	<string name="tellYourPiecesApart">Es ist wichtig die Figuren voneinander unterscheiden zu können. Also such dir das richtige Figurenset aus.</string>
-	<string name="howToSelectPieceSet">Wie wähle ich ein Figurenset aus?</string>
 	<string name="choosePieceDesign">Es ist wichtig, dass du deine Figuren voneinander unterscheiden kannst, also stell sicher, dass du den richtigen Figurenstil wählst.
 Um das zu tun, klicke auf das Zahnrad oder deinen Benutzernamen (oben rechts) und klicke dann auf \'Figurenstil\'.</string>
-	<string name="choosePieceDesignShort">Es ist wichtig die Figuren auseinanderhalten zu können, wähle daher das passende Figurenset aus.</string>
 	<string name="promotionZone">Wenn einige deiner Figuren eine der ersten drei Reihen im Territorium deines Gegners erreichen oder verlassen, kannst die gezogene Figur befördern und sie somit stärker machen.</string>
 	<string name="senteGoesFirst">In Shogi nennt man den Spieler, der zuerst zieht, Sente und den Spieler, der als Zweites zieht, Gote. Der Sente wird manchmal durch die Farbe Schwarz dargestellt und Gote durch Weiß. Mache einen beliebigen Zug um fortzufahren.</string>
-	<string name="introComplete">Du kennst jetzt einige Grundlagen, aber dieser Teil des Tutorials ist noch im Aufbau. Lerne erstmal wie die einzelnen Figuren ziehen.</string>
 	<string name="introCompleteTwo">Du kennst jetzt einige Grundlagen! Jetzt lernst du, wie sich die einzelnen Figuren bewegen</string>
 	<string name="theRook">Der Turm</string>
 	<string name="itMovesInStraightLines">Er bewegt sich in geraden Linien</string>
@@ -28,7 +24,6 @@ Um das zu tun, klicke auf das Zahnrad oder deinen Benutzernamen (oben rechts) un
 	<string name="grabAllTheStarsRemember">Sammle alle Sterne ein! Denke daran, schaue auch außerhalb des Bretts.</string>
 	<string name="rookPromotion">Der Turm wird zu dem mächtigen Drachen befördert. Vergiss nicht, dass du deine Figur auch befördern kannst, wenn sie die Beförderungszone verlässt.</string>
 	<string name="rookSummary">Der Turm kann nach oben, unten, links oder rechts so weit ziehen, wie er möchte.</string>
-	<string name="dragonSummary">Er kann sich genauso bewegen wie der unbeförderte Turm oder ein Feld in diagonaler Richtung. Dadurch ist er deutlich stärker.</string>
 	<string name="dragonSummaryTwo">Der Drache kann sich genauso bewegen, wie der Turm oder jeweils ein Feld in diagonaler Richtung. Dadurch ist er deutlich stärker.</string>
 	<string name="grabAllTheStars">Schnappe dir alle Sterne!</string>
 	<string name="theFewerMoves">Je weniger Züge du machst, desto mehr Punkte gewinnst du!</string>
@@ -51,7 +46,6 @@ Um das zu tun, klicke auf das Zahnrad oder deinen Benutzernamen (oben rechts) un
 	<string name="itMovesInAnLShape">Er läuft in einer L-Form, aber nur VORWÄRTS!</string>
 	<string name="knightIntro">Hier ist eine Herausforderung für dich. Der Springer ist... eine knifflige Figur.</string>
 	<string name="knightsHaveAFancyWay">Springer haben eine raffinierte Art herumzuhüpfen!</string>
-	<string name="knightsCanJumpOverObstacles">Springer können über Hindernisse springen!</string>
 	<string name="knightSummary">Der Springer kann in einer L-Form nach vorne springen, allerdings nur zwei Felder nach vorne und ein Feld zur Seite. Seine Bewegung wird auch nicht durch andere Figuren eingeschränkt - er springt einfach über darüber.</string>
 	<string name="pknightSummary">Beförderte Springer bewegen sich komplett anders als unbeförderte, aber du kannst sehen, dass sie sich genau so bewegen wie der Goldgeneral. Merk dir ihren Zug deshalb gut.</string>
 	<string name="knightPromotion">Der Springer kann auch befördert werden. Seine Bewegungen ändern sich dadurch stark, also pass gut auf.</string>
@@ -70,7 +64,6 @@ Um das zu tun, klicke auf das Zahnrad oder deinen Benutzernamen (oben rechts) un
 	<string name="lancesAreStraighforward">Zieh einfach so weit nach vorne wie du kannst. Das sollte einfach für dich sein.</string>
 	<string name="lancePromotion">Nachdem die Lanze befördert wurde, bewegt sie sich anders, aber du hast das schon irgendwo gesehen - beim Goldgeneral.</string>
 	<string name="lanceSummary">Sie bewegt sich geradeaus. Wirklich einfach.</string>
-	<string name="planceSummary">Wie beim Goldgeneral.</string>
 	<string name="planceSummaryTwo">Die beförderte Lanze bewegt sich genauso, wie ein Goldgeneral.</string>
 	<string name="lanceComplete">Gute Arbeit!</string>
 	<string name="theGold">Der Goldgeneral</string>
@@ -87,9 +80,6 @@ Um das zu tun, klicke auf das Zahnrad oder deinen Benutzernamen (oben rechts) un
 	<string name="psilverSummary">Wie beim Goldgeneral, du wirst das noch oft sehen.</string>
 	<string name="silverComplete">Herzlichen Glückwunsch! Du hast einen Lauf.</string>
 	<string name="promotion">Diese Figur kann befördert werden.</string>
-	<string name="yourPieceReachedThePromotionZone">Deine Figur hat die Beförderungszone erreicht.</string>
-	<string name="itNowPromotesToAStrongerPiece">Er kann jetzt in eine stärkere Figur umgewandelt werden.</string>
-	<string name="selectThePieceYouWant">Wähle die gewünschte Figur aus!</string>
 	<string name="fundamentals">Grundlagen</string>
 	<string name="capture">Schlagen</string>
 	<string name="takeTheEnemyPieces">Schlage die gegnerischen Figuren</string>
@@ -111,10 +101,6 @@ Um das zu tun, klicke auf das Zahnrad oder deinen Benutzernamen (oben rechts) un
 	<string name="makeSureAllSafe">Stelle sicher, dass alle deine Figuren sicher sind!</string>
 	<string name="dontForgetYouCanDropToDefend">Vergiss nicht, du kannst Figuren einsetzen, um andere Figuren zu verteidigen!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Lasse nicht zu, dass eine ungedeckte Figur geschlagen wird!</string>
-	<string name="combat">Kampf</string>
-	<string name="captureAndDefendPieces">Schlage und verteidige die Figuren</string>
-	<string name="combatIntro">Ein guter Krieger beherrscht Angriff und Verteidigung gleichermaßen!</string>
-	<string name="combatComplete">Herzlichen Glückwunsch! Du weißt jetzt wie man mit Shogi-Figuren kämpft!</string>
 	<string name="checkInOne">Schach in 1</string>
 	<string name="attackTheOpponentsKing">Greife den gegnerischen König an</string>
 	<string name="checkInOneIntro">Um deinen Gegner Schach zu setzen, greife seinen König an. Er muss ihn verteidigen!</string>
@@ -127,10 +113,8 @@ Um das zu tun, klicke auf das Zahnrad oder deinen Benutzernamen (oben rechts) un
 	<string name="escapeWithTheKing">Entkomme mit dem König!</string>
 	<string name="theKingCannotEscapeButBlock">Der König kann nicht entkommen, aber du kannst den Angriff blocken!</string>
 	<string name="youCanGetOutOfCheckByTaking">Du kannst dem Schach entkommen, indem du die angreifende Figur schlägst.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Dieser Springer bietet durch deine Verteidigung hindurch Schach!</string>
 	<string name="getOutOfCheck">Geh aus dem Schach!</string>
 	<string name="watchOutForYourOpponentsReply">Achte auf die Antwort deines Gegners!</string>
-	<string name="escapeOrBlock">Entkomme mit dem König oder blocke den Angriff!</string>
 	<string name="outOfCheckComplete">Herzlichen Glückwunsch! Dein König kann nie geschlagen werden, stelle deshalb sicher, dass du dich gegen ein Schach verteidigen kannst!</string>
 	<string name="mateInOne">Matt in einem Zug</string>
 	<string name="defeatTheOpponentsKing">Besiege den gegnerischen König</string>
@@ -169,9 +153,6 @@ Um das zu tun, klicke auf das Zahnrad oder deinen Benutzernamen (oben rechts) un
 	<string name="evaluatePieceStrength">Bewerte die Stärke der Figuren</string>
 	<string name="pieceValueIntroNew">Figuren mit höherer Mobilität haben einen höheren Wert.
 Der König ist unendlich viel wert! Wenn du ihn verlierst, verlierst du das Spiel.</string>
-	<string name="queenOverBishop">Schlage die Figur
-mit dem höchsten Wert!
-Dame &gt; Läufer</string>
 	<string name="pawnsAreTheLeastValuable">Bauern sind am wenigsten wert. Danach kommen die Lanzen. Springer sind etwas mehr wert als Lanzen.
 Schlage die wertvollste Figur.</string>
 	<string name="knightSilverGold">Springer &lt; Silbergeneral &lt; Goldgeneral
@@ -184,25 +165,14 @@ Nimm die wertvollsten Figuren.</string>
 	<string name="yourKingsValueIsInfinite">Im Vergleich zum Turm ist der Wert des Königs unendlich. Welcher Zug ist hier am besten?</string>
 	<string name="twoGeneralsAreBetter">Zwei Generäle können mehr wert sein als eine Schwerfigur. Ein Springer und eine Lanze können besser sein als ein General. Finde also einen Weg den Läufer zu opfern und zwei Generäle zu gewinnen!</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Erinnerst du dich noch, welche Figur die wertvollste ist?</string>
-	<string name="takeThePieceWithTheHighestValue">Schlage die Figur 
-mit dem höchsten Wert!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">Der König ist wertvoller als alle anderen Figuren zusammen. Es ist in Ordnung, Figuren zu opfern, um den gegnerischen König anzugreifen. Aber vergiss die Sicherheit deines eigenen Königs nicht!</string>
-	<string name="checkInTwo">Schach in zwei Zügen</string>
-	<string name="twoMovesToGiveCheck">Zwei Züge um Schach zu bieten</string>
-	<string name="checkInTwoIntro">Finde die richtige Kombination von zwei Zügen, die den gegnerischen König Schach setzt!</string>
-	<string name="checkInTwoGoal">Bedrohe den gegnerischen König in zwei Zügen!</string>
-	<string name="checkInTwoComplete">Herzlichen Glückwunsch! Du hast deinen Gegner Schach gesetzt und ihn zur Verteidigung seines Königs gezwungen!</string>
 	<string name="whatNext">Wie geht es weiter?</string>
 	<string name="youKnowHowToPlayShogi">Glückwunsch, du weißt jetzt, wie man Shogi spielt! Möchtest du ein stärkerer Spieler werden?</string>
 	<string name="register">Registrieren</string>
 	<string name="getAFreeLishogiAccount">Erhalte ein kostenloses Benutzerkonto bei Lishogi</string>
-	<string name="practice">Üben</string>
-	<string name="learnCommonShogiPositions">Häufige Motive lernen</string>
 	<string name="exerciseYourTacticalSkills">Trainiere deine taktischen Fähigkeiten</string>
 	<string name="shogiResources">Shogi-Ressourcen</string>
 	<string name="curatedShogiResources">Schau dir unsere Liste mit Shogi Lernmaterialien an</string>
-	<string name="videos">Videos</string>
-	<string name="watchInstructiveShogiVideos">Sieh dir lehrreiche Shogi-Videos an</string>
 	<string name="playPeople">Online spielen</string>
 	<string name="opponentsFromAroundTheWorld">Gegner aus der ganzen Welt</string>
 	<string name="playMachine">Computerschach</string>
@@ -220,9 +190,10 @@ mit dem höchsten Wert!</string>
 	<string name="nailedIt">Du hast den Nagel auf den Kopf getroffen.</string>
 	<string name="rightOn">Auf den Punkt!</string>
 	<string name="stageXComplete">Level %s beendet</string>
-	<string name="yourScore">Deine Punktzahl</string>
 	<string name="next">Als Nächstes</string>
 	<string name="backToMenu">Zurück zum Menü</string>
 	<string name="puzzleFailed">Aufgabe misslungen!</string>
 	<string name="retry">Erneut versuchen</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>
