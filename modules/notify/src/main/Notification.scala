@@ -5,25 +5,13 @@ import org.joda.time.DateTime
 import lila.common.paginator.Paginator
 import lila.notify.MentionedInThread.PostId
 
-case class NewNotification(notification: Notification, unreadNotifications: Int)
-
 case class Notification(
     _id: String,
     notifies: Notification.Notifies,
     content: NotificationContent,
     read: Notification.NotificationRead,
     createdAt: DateTime,
-) {
-  def id = _id
-
-  def unread = !read.value
-
-  def isMsg =
-    content match {
-      case _: PrivateMessage => true
-      case _                 => false
-    }
-}
+)
 
 object Notification {
 
