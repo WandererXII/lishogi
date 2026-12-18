@@ -1643,13 +1643,17 @@ object I18nKeys {
     val `pieces` = new I18nKey("nvui:pieces")
     val `board` = new I18nKey("nvui:board")
     val `hands` = new I18nKey("nvui:hands")
-    val `none` = new I18nKey("nvui:none")
     val `moves` = new I18nKey("nvui:moves")
     val `currentPosition` = new I18nKey("nvui:currentPosition")
     val `moveForm` = new I18nKey("nvui:moveForm")
     val `commandInput` = new I18nKey("nvui:commandInput")
     val `commands` = new I18nKey("nvui:commands")
     val `useArrowKeys` = new I18nKey("nvui:useArrowKeys")
+    val `gamePaused` = new I18nKey("nvui:gamePaused")
+    val `acplPending` = new I18nKey("nvui:acplPending")
+    val `acplUnavailable` = new I18nKey("nvui:acplUnavailable")
+    val `selectAMove` = new I18nKey("nvui:selectAMove")
+    val `nbByoyomiPeriodsLeft` = new I18nKey("nvui:nbByoyomiPeriodsLeft")
 }
 
   object patron {
