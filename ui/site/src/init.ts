@@ -237,7 +237,7 @@ export function init(): void {
 
     loadInfiniteScroll('.infinitescroll');
 
-    $('#top').on('click', 'a.toggle, .dasher > button.toggle', function (this: HTMLElement) {
+    $('#top').on('click', 'a.toggle, button.toggle', function (this: HTMLElement) {
       const $p = $(this).parent();
       $p.toggleClass('shown');
       $p.siblings('.shown')

@@ -24,7 +24,8 @@
     position: relative;
     height: 67px;
 
-    &:hover {
+    &:hover,
+    &:focus-within {
       transition-delay: 0ms;
       height: 103px;
 
@@ -51,7 +52,8 @@
       transition-delay: 0ms;
     }
 
-    &:hover .buttons {
+    &:hover .buttons,
+    &:focus-within .buttons {
       opacity: 1;
       transition-delay: 100ms;
     }
@@ -91,19 +93,21 @@
       line-height: 42px;
     }
 
-    .owner .view,
-    .owner:hover .waiting {
-      display: none;
-    }
-
-    .owner:hover .view {
-      display: block;
+    .owner .view {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
       background: theme.$c-primary;
       color: theme.$c-primary-over;
 
       &::before {
         vertical-align: middle;
       }
+    }
+
+    .owner:hover .view,
+    .owner .view:focus-visible {
+      opacity: 1;
     }
 
     button::before {
@@ -115,12 +119,14 @@
       border-right: none;
     }
 
-    button:hover {
+    button:hover,
+    button:focus-visible {
       background: theme.$c-good;
       color: theme.$c-good-over;
     }
 
-    button.decline:hover {
+    button.decline:hover,
+    button.decline:focus-visible {
       background: theme.$c-bad;
     }
 

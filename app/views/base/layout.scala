@@ -159,9 +159,11 @@ object layout {
         ),
       ),
       div(
-        a(
-          id  := "challenge-toggle",
-          cls := "toggle link",
+        button(
+          id                    := "challenge-toggle",
+          cls                   := "toggle link",
+          attr("aria-label")    := trans.challenges.txt(),
+          attr("aria-expanded") := "false",
         )(
           span(
             title     := trans.challenges.txt(),
