@@ -603,6 +603,12 @@
 	<string name="reply">Reply</string>
 	<string name="message">Message</string>
 	<string name="xIsTyping" comment="Username is typing...">%s is typing...</string>
+	<string name="loadMore" comment="Button loading older messages">Load more</string>
+	<string name="thisConversationIsBlocked">This conversation is blocked.</string>
+	<string name="xDoesNotAcceptNewMessages">%s doesn't accept new messages.</string>
+	<string name="messageTooLong">The message is too long.</string>
+	<string name="messageNotSent">Your message was not sent.</string>
+	<string name="tooManyMessagesNotSent">You are sending too many messages. Your message was not sent.</string>
 	<string name="createTheTopic">Create the topic</string>
 	<string name="reportAUser">Report a user</string>
 	<string name="user">User</string>

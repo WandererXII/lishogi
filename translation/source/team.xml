@@ -52,6 +52,7 @@ Players who don't like receiving your messages might leave the team.</string>
   <string name="cannotJoinTeam">Cannot join the team</string>
   <string name="tooManyTeamsJoined">You have already joined too many teams.</string>
   <string name="subscribeToMessages">Subscribe to team messages</string>
+  <string name="unsubscribeFromMessages" comment="Button under a message sent to all team members">Unsubscribe from these messages</string>
   <string name="messageAllLimit">Your message was not sent, because you have messaged team members too often. Please try again later.</string>
   <string name="teamChat">Team chat</string>
   <string name="noChat" comment="Option of the team chat setting">No chat</string>

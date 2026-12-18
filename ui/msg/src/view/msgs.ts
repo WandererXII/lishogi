@@ -33,7 +33,7 @@ export default function renderMsgs(ctrl: MsgCtrl, convo: Convo): VNode {
                   ctrl.getMore();
                 }),
               },
-              'Load more',
+              i18n('loadMore'),
             )
           : null,
         ...contentMsgs(ctrl, convo.msgs),
