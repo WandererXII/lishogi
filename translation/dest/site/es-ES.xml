@@ -54,6 +54,7 @@
 	<string name="joinTheGame">Unirse a la partida</string>
 	<string name="registeredJoinTheGame">Solo los jugadores registrados pueden unirse a las partidas de otros jugadores registrados.</string>
 	<string name="outsideYourRating">Tu puntuación está fuera del rango admitido para este juego</string>
+	<string name="gameWasNotCreated" comment="Shown when a quick pairing or new opponent request is refused">Game was not created</string>
 	<string name="gamesOutsideYourRatingRange">Mostrar juegos fuera de tu rango de puntuación</string>
 	<string name="xPlays" comment="%s - sente(black)/gote(white)">Juega %s</string>
 	<plurals name="opponentLeftCounter">
