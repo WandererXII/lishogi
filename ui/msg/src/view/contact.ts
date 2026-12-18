@@ -1,9 +1,8 @@
 import { icons } from 'common/icons';
-import { hookMobileMousedown } from 'common/mobile';
 import { h, type VNode } from 'snabbdom';
 import type MsgCtrl from '../ctrl';
 import type { Contact, LastMsg } from '../interfaces';
-import { userIcon, userName } from './util';
+import { hookSelect, selectAttrs, userIcon, userName } from './util';
 
 export default function renderContact(ctrl: MsgCtrl, contact: Contact, active?: string): VNode {
   const user = contact.user;
@@ -14,7 +13,8 @@ export default function renderContact(ctrl: MsgCtrl, contact: Contact, active?: 
     {
       key: user.id,
       class: { active: active == user.id },
-      hook: hookMobileMousedown(_ => ctrl.openConvo(user.id)),
+      attrs: selectAttrs,
+      hook: hookSelect(() => ctrl.openConvo(user.id)),
     },
     [
       userIcon(user, 'msg-app__side__contact__icon'),
