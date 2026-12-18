@@ -343,11 +343,6 @@ export function init(): void {
       });
   });
 
-  pubsub.on('socket.in.new_notification', (e: any) => {
-    $('#notify-toggle').attr('data-count', e.unread || 0);
-    window.lishogi.sound.playOnce('new-pm');
-  });
-
   if ('serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window) {
     try {
       const workerUrl = new URL(

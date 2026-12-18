@@ -360,6 +360,7 @@ POST  /challenge/tournament/$tourId<\w{8}>/:arrId controllers.Challenge.tourname
 # Notify
 GET  /notify                           controllers.Notify.recent(page: Int ?= 1)
 POST /notify/clear                     controllers.Notify.clear
+POST /notify/read                      controllers.Notify.read(until: Long)
 
 # I18n
 POST  /translation/select              controllers.I18n.select

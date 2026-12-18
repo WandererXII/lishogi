@@ -10,7 +10,6 @@ import io.lettuce.core._
 final class Env(
     appConfig: Configuration,
     shutdown: CoordinatedShutdown,
-    notification: lila.hub.actors.Notification,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     akka: ActorSystem,

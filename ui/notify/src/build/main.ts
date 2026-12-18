@@ -15,7 +15,7 @@ function main(opts: NotifyOpts): Ctrl {
     vnode = patch(vnode, view(ctrl));
   }
 
-  if (opts.data) ctrl.update(opts.data, opts.incoming);
+  if (opts.data) ctrl.update(opts.data, !!opts.incoming);
   else {
     opts.initiated = Date.now();
     ctrl.loadPage(1);

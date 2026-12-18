@@ -16,11 +16,8 @@ final private class NotificationRepo(val coll: Coll)(implicit
   def remove(notifies: Notification.Notifies, selector: Bdoc): Funit =
     coll.delete.one(userNotificationsQuery(notifies) ++ selector).void
 
-  def markAllRead(notifies: Notification.Notifies): Funit =
-    markManyRead(unreadOnlyQuery(notifies))
-
-  def markAllRead(notifies: Iterable[Notification.Notifies]): Funit =
-    markManyRead(unreadOnlyQuery(notifies))
+  def markAllReadUntil(notifies: Notification.Notifies, until: DateTime): Funit =
+    markManyRead(unreadOnlyQuery(notifies) ++ $doc("createdAt" $lte until))
 
   def markManyRead(doc: Bdoc): Funit =
     coll.update.one(doc, $set("read" -> true), multi = true).void
@@ -76,16 +73,11 @@ final private class NotificationRepo(val coll: Coll)(implicit
       ) ++ hasOld,
     )
 
-  def exists(notifies: Notification.Notifies, selector: Bdoc): Fu[Boolean] =
-    coll.exists(userNotificationsQuery(notifies) ++ selector)
-
   val recentSort = $sort desc "createdAt"
 
   def userNotificationsQuery(userId: Notification.Notifies) = $doc("notifies" -> userId)
 
   private def unreadOnlyQuery(userId: Notification.Notifies) =
     $doc("notifies" -> userId, "read" -> false)
-  private def unreadOnlyQuery(userIds: Iterable[Notification.Notifies]) =
-    $doc("notifies" $in userIds, "read" -> false)
 
 }

@@ -9,12 +9,42 @@ export default function ctrl(opts: NotifyOpts, redraw: Redraw): Ctrl {
   let data: NotifyData | undefined;
   let initiating = true;
   let scrolling = false;
+  let recountedFor: string | undefined;
+  // responses to older requests, or from before a live update or clear, are dropped
+  let requestId = 0;
+  let loadingPage: number | undefined;
 
   const readAllStorage = li.storage.make('notify-read-all');
 
-  readAllStorage.listen(_ => {
-    if (data) {
-      data.unread = 0;
+  // alerts newer than what the other tab acknowledged stay unread
+  readAllStorage.listen(e => {
+    if (!data) return;
+    const until = Number(e.value);
+    if (data.pager.currentPage !== 1) {
+      loadPage(data.pager.currentPage);
+      return;
+    }
+    data.pager.currentPageResults.forEach(n => {
+      if (n.date <= until) n.read = true;
+    });
+    data.unread = data.pager.currentPageResults.filter(n => !n.read).length;
+    opts.setCount(data.unread);
+    redraw();
+  });
+
+  // a dropdown left open in a background tab is not seen
+  function acknowledge(): boolean {
+    if (data?.pager.currentPage !== 1 || !data.unread) return false;
+    if (document.visibilityState === 'hidden' || !opts.isVisible()) return false;
+    const until = Math.max(0, ...data.pager.currentPageResults.map(n => n.date));
+    opts.setNotified(until);
+    data.unread = 0;
+    readAllStorage.fire(`${until}`);
+    return true;
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (acknowledge()) {
       opts.setCount(0);
       redraw();
     }
@@ -22,11 +52,12 @@ export default function ctrl(opts: NotifyOpts, redraw: Redraw): Ctrl {
 
   function update(d: NotifyData, incoming: boolean) {
     data = d;
-    if (data.pager.currentPage === 1 && data.unread && opts.isVisible()) {
-      opts.setNotified();
-      data.unread = 0;
-      readAllStorage.fire();
+    if (incoming) {
+      recountedFor = undefined;
+      requestId++;
+      loadingPage = undefined;
     }
+    acknowledge();
     initiating = false;
     scrolling = false;
     opts.setCount(data.unread);
@@ -38,21 +69,34 @@ export default function ctrl(opts: NotifyOpts, redraw: Redraw): Ctrl {
     if (data?.pager.currentPage !== 1) return;
     const notif = data.pager.currentPageResults.find(n => !n.read);
     if (!notif) return;
-    opts.pulse();
     if (!li.quietMode) li.sound.playOnce('new-pm');
     const text = asText(notif);
     // only these also reach the user as a web push (gameEnd: correspondence games)
     const pushed =
       ['privateMessage', 'corresAlarm', 'gameEnd'].includes(notif.type) &&
       Number.parseInt(li.storage.get('push-subscribed2') || '0', 10) + 86400000 >= Date.now(); // 24h
-    if (!pushed && text) notify(text);
+    if (!pushed && text)
+      notify(text, notif.type === 'privateMessage' ? `pm-${notif.content.user.id}` : undefined);
   }
 
   function loadPage(page: number) {
-    return window.lishogi.xhr
-      .json('GET', '/notify', { url: { page: page || 1 } })
-      .then((d: any) => update(d, false))
-      .catch(() => window.lishogi.announce({ msg: i18n('failedToLoadNotifications') }));
+    const id = ++requestId;
+    loadingPage = page || 1;
+    return window.lishogi.xhr.json('GET', '/notify', { url: { page: loadingPage } }).then(
+      (d: any) => {
+        if (id !== requestId) return;
+        loadingPage = undefined;
+        update(d, false);
+      },
+      () => {
+        if (id !== requestId) return;
+        loadingPage = undefined;
+        initiating = false;
+        scrolling = false;
+        redraw();
+        window.lishogi.announce({ msg: i18n('failedToLoadNotifications') });
+      },
+    );
   }
 
   function nextPage() {
@@ -70,6 +114,7 @@ export default function ctrl(opts: NotifyOpts, redraw: Redraw): Ctrl {
   }
 
   function setVisible() {
+    if (loadingPage === 1) return;
     if (
       !data ||
       (data.pager.currentPage === 1 &&
@@ -79,14 +124,25 @@ export default function ctrl(opts: NotifyOpts, redraw: Redraw): Ctrl {
   }
 
   function setMsgRead(user: string) {
-    if (data)
-      data.pager.currentPageResults.forEach(n => {
-        if (n.type == 'privateMessage' && n.content.user.id == user && !n.read) {
-          n.read = true;
-          data!.unread = Math.max(0, data!.unread - 1);
-          opts.setCount(data!.unread);
-        }
-      });
+    if (!data) return;
+    const results = data.pager.currentPageResults;
+    const found = results.filter(
+      n => n.type == 'privateMessage' && n.content.user.id == user && !n.read,
+    );
+    found.forEach(n => {
+      n.read = true;
+      data!.unread = Math.max(0, data!.unread - 1);
+      opts.setCount(data!.unread);
+    });
+    // the sender's preview may be unread outside the cached page: let the server recount
+    if (
+      !found.length &&
+      recountedFor !== user &&
+      data.unread > results.filter(n => !n.read).length
+    ) {
+      recountedFor = user;
+      loadPage(data.pager.currentPage);
+    }
   }
 
   const emptyNotifyData = {
@@ -102,7 +158,11 @@ export default function ctrl(opts: NotifyOpts, redraw: Redraw): Ctrl {
 
   function clear() {
     window.lishogi.xhr.text('POST', '/notify/clear').then(
-      _ => update(emptyNotifyData, false),
+      _ => {
+        requestId++;
+        loadingPage = undefined;
+        update(emptyNotifyData, false);
+      },
       _ => window.lishogi.announce({ msg: i18n('failedToClearNotifications') }),
     );
   }

@@ -32,7 +32,6 @@ import lila.socket.Socket.Sri
 
 final class RemoteSocket(
     redisClient: RedisClient,
-    notification: lila.hub.actors.Notification,
     shutdown: CoordinatedShutdown,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
@@ -78,7 +77,6 @@ final class RemoteSocket(
     case In.DisconnectUsers(userIds) =>
       recentlyDisconnected.putAll(userIds)
       onlineUserIds.getAndUpdate(_ -- userIds).unit
-    case In.NotifiedBatch(userIds) => notification ! lila.hub.actorApi.notify.NotifiedBatch(userIds)
     case In.Lags(lags) =>
       lags foreach (UserLagCache.put _).tupled
       // this shouldn't be necessary... ensure that users are known to be online
@@ -216,7 +214,6 @@ object RemoteSocket {
       case class DisconnectUsers(userId: Iterable[String])                             extends In
       case class ConnectSris(cons: Iterable[(Sri, Option[String])])                    extends In
       case class DisconnectSris(sris: Iterable[Sri])                                   extends In
-      case class NotifiedBatch(userIds: Iterable[String])                              extends In
       case class Lag(userId: String, lag: Centis)                                      extends In
       case class Lags(lags: Map[String, Centis])                                       extends In
       case class TellSri(sri: Sri, userId: Option[String], typ: String, msg: JsObject) extends In
@@ -234,7 +231,6 @@ object RemoteSocket {
               }
             }.some
           case "disconnect/sris" => DisconnectSris(commas(raw.args) map Sri.apply).some
-          case "notified/batch"  => NotifiedBatch(commas(raw.args)).some
           case "lag" =>
             raw.all pipe { s =>
               s lift 1 flatMap (_.toIntOption) map Centis.apply map { Lag(s(0), _) }

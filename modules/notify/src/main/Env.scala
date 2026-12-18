@@ -40,22 +40,19 @@ final class Env(
   Bus.subscribe(
     system.actorOf(
       Props(new Actor {
-        def receive = {
-          case lila.hub.actorApi.notify.NotifiedBatch(userIds) =>
-            api.markAllRead(userIds.map(Notification.Notifies.apply)).unit
-          case lila.game.actorApi.CorresAlarmEvent(pov) =>
-            pov.player.userId ?? { userId =>
-              lila.game.Namer
-                .playerText(pov.opponent)(getLightUser, lila.i18n.defaultLang) foreach { opponent =>
-                api addNotification Notification.make(
-                  Notification.Notifies(userId),
-                  CorresAlarm(
-                    gameId = pov.gameId,
-                    opponent = opponent,
-                  ),
-                )
-              }
+        def receive = { case lila.game.actorApi.CorresAlarmEvent(pov) =>
+          pov.player.userId ?? { userId =>
+            lila.game.Namer
+              .playerText(pov.opponent)(getLightUser, lila.i18n.defaultLang) foreach { opponent =>
+              api addNotification Notification.make(
+                Notification.Notifies(userId),
+                CorresAlarm(
+                  gameId = pov.gameId,
+                  opponent = opponent,
+                ),
+              )
             }
+          }
         }
       }),
       name = config.actorName,
