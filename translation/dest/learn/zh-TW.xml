@@ -12,13 +12,9 @@
 	<string name="introBasics">讓我們從基礎開始。</string>
 	<string name="introIntro">您的旅程從這裡開始</string>
 	<string name="clickHereAfterYouveChosen">Click here or make a move after you\'ve chosen the piece design you like.</string>
-	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
-	<string name="howToSelectPieceSet">How to select your piece set?</string>
 	<string name="choosePieceDesign">可以分辨不同的棋子是很重要的，所以請確認您使用適合的「棋子」外觀。如果要調整，請點選您的用戶名稱以及齒輪圖案，然後再點選「棋子」。</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">當您的某些棋子走到，或離開棋盤前三行的範圍（又稱作敵陣）時，您可以選擇升級它們，使它們變得更強。</string>
 	<string name="senteGoesFirst">一場將棋對局中，先走的一方稱為「先手」，而讓先的一方稱為「後手」。先手有時會以「黑方」表示，而後手以「白方」表示。以「先手」方走棋吧。</string>
-	<string name="introComplete">您現在知道一些基礎知識了，但這部分的教學還沒結束。現在學一下各種棋子的走法吧！</string>
 	<string name="introCompleteTwo">You now know some basics! Now learn how individual pieces move.</string>
 	<string name="theRook">飛車</string>
 	<string name="itMovesInStraightLines">以直線移動</string>
@@ -27,7 +23,6 @@
 	<string name="grabAllTheStarsRemember">Grab all the stars! Remember, look outside of the board.</string>
 	<string name="rookPromotion">飛車升變會變成強大的龍王。別忘記您也可以將棋子移出敵陣後同時升變</string>
 	<string name="rookSummary">飛車可以前後左右直衝無限格</string>
-	<string name="dragonSummary">它的走法跟飛車很像，但更強，因為它也可以任何方向斜走一格</string>
 	<string name="dragonSummaryTwo">The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
 	<string name="grabAllTheStars">吃掉所有的星星！</string>
 	<string name="theFewerMoves">花的手數越少，可以更高分喔！</string>
@@ -50,7 +45,6 @@
 	<string name="itMovesInAnLShape">它以L字形行走，但只能前進!</string>
 	<string name="knightIntro">給你一個小挑戰，桂馬是一個…比較特別的棋子。</string>
 	<string name="knightsHaveAFancyWay">桂馬有著特別酷的跳法！</string>
-	<string name="knightsCanJumpOverObstacles">桂馬可以跳過任何棋子！</string>
 	<string name="knightSummary">桂馬可以以L字形向前跳躍，但只能向前兩格並左或右一格。桂馬的走法不受其他棋子限制，因為它可以從它們頭上跳過去。</string>
 	<string name="pknightSummary">成桂走法跟未升變的桂馬完全不同，但是跟金將完全一模一樣。所以請牢記金將的走法。</string>
 	<string name="knightPromotion">桂馬也可以升變，但它的走法變得完全不同，請特別留意</string>
@@ -69,7 +63,6 @@
 	<string name="lancesAreStraighforward">它可以向前衝無限格，很簡單對吧?</string>
 	<string name="lancePromotion">香車升變之後，走法完全不同。沒錯，走法跟金將一樣</string>
 	<string name="lanceSummary">向前衝，有夠簡單的啦</string>
-	<string name="planceSummary">跟金將一樣。</string>
 	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
 	<string name="lanceComplete">太棒了！</string>
 	<string name="theGold">金將</string>
@@ -86,9 +79,6 @@
 	<string name="psilverSummary">走法跟金將一樣。您會看到一樣的很多次</string>
 	<string name="silverComplete">恭喜！您做得很順利。</string>
 	<string name="promotion">這個棋子可以升變</string>
-	<string name="yourPieceReachedThePromotionZone">您的棋子達到升變區了！</string>
-	<string name="itNowPromotesToAStrongerPiece">它現在可以升變成更強的棋子了。</string>
-	<string name="selectThePieceYouWant">選擇您要的棋子。</string>
 	<string name="fundamentals">基礎</string>
 	<string name="capture">吃子</string>
 	<string name="takeTheEnemyPieces">吃掉敵方的棋子</string>
@@ -115,10 +105,6 @@ Take the enemy pieces!</string>
 	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">別讓對手吃掉
 任何未受保護的棋子！</string>
-	<string name="combat">攻防</string>
-	<string name="captureAndDefendPieces">吃子與防禦</string>
-	<string name="combatIntro">優秀的戰士會知道如何同時攻擊和防禦！</string>
-	<string name="combatComplete">恭喜！你現在懂得使用各種棋子了！</string>
 	<string name="checkInOne">一步將</string>
 	<string name="attackTheOpponentsKing">攻擊敵王</string>
 	<string name="checkInOneIntro">攻擊對手的王將來將軍對方，對手一定要防守！</string>
@@ -131,10 +117,8 @@ Take the enemy pieces!</string>
 	<string name="escapeWithTheKing">讓你的王將逃跑！</string>
 	<string name="theKingCannotEscapeButBlock">王將逃不掉了，但你可以阻擋攻擊！</string>
 	<string name="youCanGetOutOfCheckByTaking">你可以藉由吃掉攻擊的棋子來應將。</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">騎士越過了你的防線來將你軍了！</string>
 	<string name="getOutOfCheck">Get out of check!</string>
 	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
-	<string name="escapeOrBlock">讓王將逃跑，或是阻擋攻擊！</string>
 	<string name="outOfCheckComplete">恭喜！你的王將永遠不會被吃掉，但請確保你不會被王手！</string>
 	<string name="mateInOne">一步將死</string>
 	<string name="defeatTheOpponentsKing">攻擊敵方的王將</string>
@@ -174,8 +158,6 @@ Take the enemy pieces!</string>
 	<string name="evaluatePieceStrength">對棋子的價值進行評估</string>
 	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
 The king is priceless! Losing it means losing the game.</string>
-	<string name="queenOverBishop">吃掉價值高的棋子！
-皇后　&gt;　主教</string>
 	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
 Take the most valuable piece.</string>
 	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
@@ -188,24 +170,14 @@ Take the most valuable piece.</string>
 	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
 	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
-	<string name="takeThePieceWithTheHighestValue">吃掉價值高的棋子！</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
-	<string name="checkInTwo">兩步將</string>
-	<string name="twoMovesToGiveCheck">走兩步棋並將軍對方</string>
-	<string name="checkInTwoIntro">找出可以兩步將軍對手的正確組合！</string>
-	<string name="checkInTwoGoal">二步將軍敵方的王！</string>
-	<string name="checkInTwoComplete">恭喜！你將軍了你的對手，迫使對手應將！</string>
 	<string name="whatNext">下一步</string>
 	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
 	<string name="register">註冊</string>
 	<string name="getAFreeLishogiAccount">創建一個免費帳戶</string>
-	<string name="practice">練習</string>
-	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
 	<string name="exerciseYourTacticalSkills">練習您的戰術</string>
 	<string name="shogiResources">將棋資源</string>
 	<string name="curatedShogiResources">看看我們特別列舉的將棋資源吧！</string>
-	<string name="videos">影片</string>
-	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
 	<string name="playPeople">與玩家對弈</string>
 	<string name="opponentsFromAroundTheWorld">世界各地的對手</string>
 	<string name="playMachine">與電腦下棋</string>
@@ -223,9 +195,10 @@ Take the most valuable piece.</string>
 	<string name="nailedIt">正確！</string>
 	<string name="rightOn">很不錯！</string>
 	<string name="stageXComplete">階段 %s 成功</string>
-	<string name="yourScore">您的分數</string>
 	<string name="next">下一手…</string>
 	<string name="backToMenu">回到選單</string>
 	<string name="puzzleFailed">解題失敗！</string>
 	<string name="retry">重試</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>
