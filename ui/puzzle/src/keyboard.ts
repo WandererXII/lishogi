@@ -36,13 +36,13 @@ export default function (ctrl: KeyboardController): void {
     .bind(
       'l',
       preventing(() => {
-        ctrl.toggleCeval;
+        ctrl.toggleCeval();
       }),
     )
     .bind(
       'x',
       preventing(() => {
-        ctrl.toggleThreatMode;
+        ctrl.toggleThreatMode();
       }),
     )
     .bind(
