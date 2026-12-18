@@ -35,8 +35,6 @@ private object BsonHandlers {
       )
   }
 
-  implicit val msgIdHandler: BSONHandler[Msg.Id] =
-    stringAnyValHandler[Msg.Id](_.value, Msg.Id.apply)
   implicit val msgHandler: BSONDocumentHandler[Msg] = Macros.handler[Msg]
 
   def writeMsg(msg: Msg, threadId: MsgThread.Id): Bdoc =
