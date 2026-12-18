@@ -47,7 +47,7 @@ function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
               attrs: { 'data-href': `/@/${username}` },
               class: {
                 long: username.length > 15,
-                veryLong: username.length > 18,
+                'very-long': username.length > 18,
               },
             },
             usernameVNodes({
@@ -150,7 +150,7 @@ export function render(
     ...variantsJoinable.map(render),
     ...variantsNotJoinable.map(render),
   ];
-  if (mine) renderedHss.unshift(...mine.map(render));
+  renderedHss.unshift(...mine.map(render));
   return h('table.hooks__list', [
     h(
       'thead',

@@ -26,6 +26,7 @@ export interface Hook {
   c?: Color;
   cc?: string; // coutnry code
   variant: VariantKey; // default set in hook-repo
+  handicap?: string; // sfen
   disabled?: boolean;
   action: Action; // set in hook-repo
 }
@@ -42,6 +43,7 @@ export interface Seek {
   days?: number;
   provisional?: boolean;
   variant: VariantKey; // default set in seek-repo
+  handicap?: string; // sfen
   action: Action; // set in seek-repo
 }
 

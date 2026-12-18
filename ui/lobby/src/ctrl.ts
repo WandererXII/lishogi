@@ -189,7 +189,7 @@ export default class LobbyController {
   setTab = (tab: Tab, store = true, loadSeeks = true): void => {
     if (tab !== this.tab) {
       if (tab === 'seeks' && loadSeeks) this.seeksNow();
-      else if (hookRepo.tabs.includes(tab) && !hookRepo.tabs.includes(this.tab))
+      if (hookRepo.tabs.includes(tab) && !hookRepo.tabs.includes(this.tab))
         this.socket.realTimeIn();
       else if (hookRepo.tabs.includes(this.tab) && !hookRepo.tabs.includes(tab)) {
         this.socket.realTimeOut();
@@ -233,8 +233,7 @@ export default class LobbyController {
     const seek = seekRepo.find(this, id);
     if (!seek || seek.action === 'unjoinable' || this.redirecting) return;
 
-    if (this.isAnon) window.location.href = '/signup';
-    else if (seek.action === 'cancel' || variantConfirm(seek.variant))
+    if (seek.action === 'cancel' || variantConfirm(seek.variant))
       this.socket.send(`${seek.action}Seek`, seek.id);
   };
 

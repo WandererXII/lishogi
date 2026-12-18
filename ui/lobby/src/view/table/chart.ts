@@ -77,7 +77,9 @@ function xCoord(hs: Hook | Seek) {
     return Math.max(Math.min(left, 95), 0);
   } else {
     const oneSlice = 100 / (xMarksSeek.length + 1);
-    const index = (xMarksSeek.findIndex(x => x == hs.days) || 14) + 1;
+    // unlimited (or unknown) days go past the last label
+    const found = hs.days ? xMarksSeek.indexOf(hs.days) : -1;
+    const index = found >= 0 ? found + 1 : xMarksSeek.length + 1;
     return Math.min(oneSlice * index - 2, 95);
   }
 }
@@ -159,7 +161,16 @@ export function render(
   if (tab === 'seeks') {
     const seen: string[] = [];
     hss = (hss as Seek[]).filter(h => {
-      const hash = (h.days || 'INF') + h.mode.toString() + h.rating;
+      const hash = [
+        h.days || 'INF',
+        h.mode,
+        h.rating,
+        h.handicap,
+        h.action,
+        h.variant,
+        h.color,
+        h.username,
+      ].join('|');
       if (seen.includes(hash)) return false;
       seen.push(hash);
       return true;

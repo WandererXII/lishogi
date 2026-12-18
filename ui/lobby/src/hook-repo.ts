@@ -29,6 +29,9 @@ function init(ctrl: LobbyController, hook: Hook): void {
   if (!hook.variant) hook.variant = 'standard';
 
   if (hook.sri === window.lishogi.sri) hook.action = 'cancel';
+  // own account's hook from another tab: the server won't pair a player with themselves
+  else if (hook.u && hook.u.toLowerCase() === ctrl.data.me?.username.toLowerCase())
+    hook.action = 'unjoinable';
   else {
     const isAuth = !!hook.u;
     const perfRating = ctrl.ratings?.[hook.perf];

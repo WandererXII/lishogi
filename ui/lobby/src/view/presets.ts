@@ -132,24 +132,31 @@ function presetButton(p: Preset, ctrl: LobbyController): VNode {
   );
 }
 
+// mirrors the server matching (Hook/Seek.compatibleWith): auth, mode, handicap and mutual ratings
 function isSameSeek(p: Preset, s: Seek, ctrl: LobbyController): boolean {
   return (
     s.variant === 'standard' &&
+    !s.handicap &&
     s.days === p.days &&
     s.mode === 1 &&
-    ctrl.data.me &&
+    !!ctrl.data.me &&
     s.username !== ctrl.data.me.username &&
     ratingInRange('correspondence', s.rr, s.rating, ctrl.presetOpts)
   );
 }
 
 function isSameHook(h: Hook, clk: string, perf: Perf, ctrl: LobbyController): boolean {
+  // presets post rated hooks for signed-in players and casual ones for guests
+  const isAuth = !ctrl.isAnon;
   return (
     h.variant === 'standard' &&
+    !h.handicap &&
     h.clock === clk &&
-    (h.ra === 1 || ctrl.isAnon) &&
+    !!h.u === isAuth &&
+    (h.ra === 1) === isAuth &&
     h.sri !== window.lishogi.sri &&
-    ratingInRange(perf, h.rr, h.rating, ctrl.presetOpts)
+    (!isAuth || h.u !== ctrl.data.me?.username) &&
+    (!isAuth || ratingInRange(perf, h.rr, h.rating, ctrl.presetOpts))
   );
 }
 
@@ -159,17 +166,18 @@ function ratingInRange(
   theirRating: number | undefined,
   opts: PresetOpts,
 ): boolean {
-  const myPerf = opts.ratings?.[perf];
-  const myRating = myPerf && !myPerf.clueless ? myPerf.rating : undefined;
-  if (myRating && range) {
+  // the preset POST sends a range around the rating even when it is clueless
+  const myRating = opts.ratings?.[perf]?.rating;
+  if (!myRating) return true;
+  const diff = Number.parseInt(opts.ratingDiff());
+  const inTheirRange = (() => {
+    if (!range) return true;
     const parsed = range.split('-').map(s => Number.parseInt(s));
-    if (parsed.length !== 2) return true;
-    return (
-      myRating >= parsed[0] &&
-      myRating <= parsed[1] &&
-      (!theirRating ||
-        (theirRating >= myRating - Number.parseInt(opts.ratingDiff()) &&
-          theirRating <= myRating + Number.parseInt(opts.ratingDiff())))
-    );
-  } else return true;
+    if (parsed.length !== 2 || parsed.some(isNaN)) return true;
+    return myRating >= parsed[0] && myRating <= parsed[1];
+  })();
+  return (
+    inTheirRange &&
+    (!theirRating || (theirRating >= myRating - diff && theirRating <= myRating + diff))
+  );
 }
