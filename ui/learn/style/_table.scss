@@ -93,8 +93,7 @@
       animation: text-shadow-glow 1s 1;
     }
 
-    &.failed h2,
-    &.next h2 {
+    &.failed h2 {
       margin-top: 15px;
     }
 
@@ -142,20 +141,6 @@
         color: theme.$c-bad;
         background: theme.$c-bad-over;
       }
-    }
-
-    @keyframes go-home {
-      from {
-        opacity: 1;
-      }
-
-      to {
-        opacity: 0.1;
-      }
-    }
-
-    &.completed:not(.no-go-home) piece {
-      animation: 0.7s ease-in-out 0.7s go-home;
     }
   }
 

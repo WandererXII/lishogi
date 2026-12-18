@@ -2,7 +2,9 @@ import { icons } from 'common/icons';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type LearnCtrl from '../ctrl';
+import { focusBoard } from '../ground';
 import type { Level } from '../interfaces';
+import { keyboardClick } from '../util';
 import congrats from './congrats';
 import completed from './overlays/completed';
 import starting from './overlays/starting';
@@ -27,10 +29,13 @@ function progress(ctrl: LearnCtrl) {
       return h(
         `a.${status}`,
         {
+          attrs: { href: `/learn#/${vm.stage.id}/${level.id}` },
           on: {
-            click: () => {
+            click: e => {
+              e.preventDefault();
               ctrl.setLesson(vm.stage.id, level.id);
               ctrl.redraw();
+              focusBoard(ctrl);
             },
           },
         },
@@ -47,7 +52,6 @@ function renderFailed(ctrl: LearnCtrl) {
       on: {
         click: () => {
           ctrl.restartLevel();
-          ctrl.redraw();
         },
       },
     },
@@ -57,9 +61,10 @@ function renderFailed(ctrl: LearnCtrl) {
         'button',
         {
           on: {
-            click: () => {
+            click: e => {
+              e.stopPropagation();
               ctrl.restartLevel();
-              ctrl.redraw();
+              focusBoard(ctrl);
             },
           },
         },
@@ -83,14 +88,17 @@ function renderCompleted(ctrl: LearnCtrl) {
     },
     [
       h('h2', congrats()),
-      vm.level.nextButton || vm.stageState === 'end'
+      vm.stageState === 'end'
         ? h(
             'button',
             {
               on: {
-                click: () => {
-                  ctrl.completeLevel();
+                click: e => {
+                  // the level is already completed, the panel would advance a second time
+                  e.stopPropagation();
+                  ctrl.nextLesson();
                   ctrl.redraw();
+                  focusBoard(ctrl);
                 },
               },
             },
@@ -101,24 +109,19 @@ function renderCompleted(ctrl: LearnCtrl) {
   );
 }
 
-function renderInfo(ctrl: LearnCtrl) {
+function renderInfo(ctrl: LearnCtrl, inert: boolean) {
   if (!ctrl.vm?.level.text) return null;
-  return h(
-    'a.info-text',
-    {
-      on: {
-        click: e => {
-          e.stopPropagation();
-          ctrl.completeLevel();
-        },
-      },
-    },
-    ctrl.vm.level.text,
-  );
+  const data = keyboardClick(e => {
+    e.stopPropagation();
+    ctrl.completeLevel();
+  });
+  data.attrs = { ...data.attrs, inert };
+  return h('a.info-text', data, ctrl.vm.level.text);
 }
 
-function shogigroundBoard(ctrl: LearnCtrl): VNode {
+function shogigroundBoard(ctrl: LearnCtrl, inert: boolean): VNode {
   return h('div.sg-wrap', {
+    attrs: { inert },
     hook: {
       insert: (vnode: VNode) => {
         ctrl.shogiground.attach({ board: vnode.elm as HTMLElement });
@@ -137,33 +140,25 @@ export default function (ctrl: LearnCtrl): VNode {
   const stageStarting = vm.stageState === 'init';
   const stageEnding = vm.stageState === 'completed';
 
-  return h(
-    'div.main.learn learn--run',
-    {
-      class: {
-        starting: stageStarting,
-        completed: stageEnding && !level.nextButton,
-      },
-    },
-    [
-      h('div.learn__side', side(ctrl)),
-      h('div.learn__main.main-board', [
-        stageStarting ? starting(ctrl) : null,
-        stageEnding ? completed(ctrl) : null,
-        shogigroundBoard(ctrl),
-        renderInfo(ctrl),
+  const covered = stageStarting || stageEnding;
+  return h('div.main.learn learn--run', [
+    h('div.learn__side', side(ctrl)),
+    h('div.learn__main.main-board', [
+      stageStarting ? starting(ctrl) : null,
+      stageEnding ? completed(ctrl) : null,
+      shogigroundBoard(ctrl, covered),
+      renderInfo(ctrl, covered),
+    ]),
+    h('div.learn__table', [
+      h('div.wrap', [
+        h('div.title', [h('h2', stage.title), h('p.subtitle', stage.subtitle)]),
+        vm.levelState === 'fail'
+          ? renderFailed(ctrl)
+          : vm.levelState === 'completed'
+            ? renderCompleted(ctrl)
+            : h('div.goal', level.goal),
+        progress(ctrl),
       ]),
-      h('div.learn__table', [
-        h('div.wrap', [
-          h('div.title', [h('h2', stage.title), h('p.subtitle', stage.subtitle)]),
-          vm.levelState === 'fail'
-            ? renderFailed(ctrl)
-            : vm.levelState === 'completed'
-              ? renderCompleted(ctrl)
-              : h('div.goal', level.goal),
-          progress(ctrl),
-        ]),
-      ]),
-    ],
-  );
+    ]),
+  ]);
 }

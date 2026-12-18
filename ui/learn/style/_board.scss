@@ -46,6 +46,20 @@
     }
   }
 
+  // shogiground's keyboard cursor, shown only while the board has keyboard focus
+  .sg-wrap:has(sg-board:focus-visible) {
+    sq.keyboard-cursor,
+    sg-hp-wrap.keyboard-cursor,
+    sg-promotion piece.keyboard-cursor {
+      outline: 3px solid theme.$c-primary;
+      outline-offset: -3px;
+    }
+
+    sg-hp-wrap.keyboard-cursor {
+      opacity: 1;
+    }
+  }
+
   .info-text {
     position: absolute;
     background: white;

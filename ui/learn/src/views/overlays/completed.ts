@@ -1,9 +1,9 @@
-import type { MaybeVNode } from 'common/snabbdom';
 import { i18n, i18nFormat } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import { nextStage } from '../../categories';
 import type LearnCtrl from '../../ctrl';
-import { average } from '../../util';
+import { focusBoard } from '../../ground';
+import { average, backToMenu, trapFocus } from '../../util';
 
 function makeStars(score: number): VNode[] {
   const stars = [];
@@ -11,19 +11,25 @@ function makeStars(score: number): VNode[] {
   return stars;
 }
 
-export default function (ctrl: LearnCtrl): MaybeVNode {
-  if (!ctrl.vm) return;
-  const stage = ctrl.vm.stage;
+export default function (ctrl: LearnCtrl): VNode {
+  const stage = ctrl.vm!.stage;
   const next = nextStage(stage.id);
   const stars = Math.floor(average(ctrl.progress.get(stage.key)));
   return h(
     'div.learn__screen-overlay.completed',
     {
+      attrs: { role: 'dialog', 'aria-modal': 'true' },
       on: {
+        keydown: trapFocus,
         click: () => {
-          if (ctrl.vm) ctrl.vm.stageState = 'end';
+          // the Next button's click bubbles here after it opened the next stage
+          if (ctrl.vm?.stageState === 'completed') ctrl.vm.stageState = 'end';
           ctrl.redraw();
         },
+      },
+      // the overlay covers the board, move keyboard focus onto its actions
+      hook: {
+        insert: vnode => (vnode.elm as HTMLElement).querySelector('button')?.focus(),
       },
     },
     h('div.learn__screen', [
@@ -39,6 +45,7 @@ export default function (ctrl: LearnCtrl): MaybeVNode {
                   click: () => {
                     ctrl.nextLesson();
                     ctrl.redraw();
+                    focusBoard(ctrl);
                   },
                 },
               },
@@ -49,10 +56,7 @@ export default function (ctrl: LearnCtrl): MaybeVNode {
           'button.button.button-red',
           {
             on: {
-              click: () => {
-                ctrl.setHome();
-                ctrl.redraw();
-              },
+              click: () => backToMenu(ctrl),
             },
           },
           i18n('learn:backToMenu'),

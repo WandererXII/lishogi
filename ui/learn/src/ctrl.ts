@@ -100,7 +100,8 @@ export default class LearnCtrl {
   nextLesson(): void {
     this.clearTimetouts();
     if (this.vm) {
-      if (this.vm.level.id < this.vm.stage.levels.length)
+      const stageDone = this.vm.stageState === 'completed' || this.vm.stageState === 'end';
+      if (!stageDone && this.vm.level.id < this.vm.stage.levels.length)
         this.setLesson(this.vm.stage.id, this.vm.level.id + 1);
       else if (this.vm.stage.id < categories.stages.length) this.setLesson(this.vm.stage.id + 1);
       else this.setHome();
@@ -116,14 +117,18 @@ export default class LearnCtrl {
 
   completeLevel(): void {
     if (this.vm) {
-      if (this.vm.level.id === this.vm.stage.levels.length) {
+      const stage = this.vm.stage;
+      const allSolved = () => stage.levels.every(l => this.progress.get(stage.key)[l.id - 1] > 0);
+      const wasDone = allSolved();
+      this.vm.levelState = 'completed';
+      this.vm.score = calcScore(this.vm.level, this.vm.usiCList);
+      this.progress.saveScore(stage.key, this.vm.level.id, this.vm.score);
+      // the stage ends when its last missing level is solved, or on replaying the last level
+      if (allSolved() && (!wasDone || this.vm.level.id === stage.levels.length)) {
         this.vm.stageState = 'completed';
         window.lishogi.sound.play('learn/koto-end', 'misc', 0.3);
       }
-      this.vm.levelState = 'completed';
-      this.vm.score = calcScore(this.vm.level, this.vm.usiCList);
-      this.progress.saveScore(this.vm.stage.key, this.vm.level.id, this.vm.score);
-      if (this.vm.stageState !== 'completed' && !this.vm.level.nextButton) {
+      if (this.vm.stageState !== 'completed') {
         this.clearTimetouts();
         this.timeouts.push(
           setTimeout(() => {
