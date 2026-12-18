@@ -108,7 +108,8 @@ export function createSound(): SoundI {
       else set = defaultSoundSet;
     }
 
-    window.Howler.volume(volumeOverride || volume());
+    // an override can only lower the user's volume
+    window.Howler.volume(volumeOverride ? Math.min(volumeOverride, volume()) : volume());
 
     const howl = loadSound(name, categ, set);
     if (howl) {
