@@ -54,6 +54,7 @@
 	<string name="joinTheGame">Oyuna katıl</string>
 	<string name="registeredJoinTheGame">Sadece kayıtlı kullanıcılar, diğer kayıtlı kullanıcıların oyunlarına katılabilir.</string>
 	<string name="outsideYourRating">Ratinginiz, bu oyundaki izin verilen aralığın dışında.</string>
+	<string name="gameWasNotCreated" comment="Shown when a quick pairing or new opponent request is refused">Game was not created</string>
 	<string name="gamesOutsideYourRatingRange">Rating aralığınızın dışındaki oyunları göster</string>
 	<string name="xPlays" comment="%s - sente(black)/gote(white)">%s oynar</string>
 	<plurals name="opponentLeftCounter">
