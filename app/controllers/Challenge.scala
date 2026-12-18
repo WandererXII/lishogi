@@ -147,7 +147,7 @@ final class Challenge(
   def decline(id: String) =
     Auth { implicit ctx => me =>
       OptionFuResult(api byId id) { c =>
-        if (c.destUserId has me.id) api decline c
+        if (c.destUserId has me.id) okWhenDone(api decline c)
         else notFound
       }
     }
@@ -166,10 +166,13 @@ final class Challenge(
   def cancel(id: String) =
     Open { implicit ctx =>
       OptionFuResult(api byId id) { c =>
-        if (isMine(c)) api cancel c
+        if (isMine(c)) okWhenDone(api cancel c)
         else notFound
       }
     }
+
+  private def okWhenDone(fu: Funit)(implicit ctx: Context): Fu[Result] =
+    fu >> negotiate(html = fuccess(Ok("ok")), json = fuccess(jsonOkResult))
 
   private val ChallengeIpRateLimit = new lila.memo.RateLimit[IpAddress](
     100,
@@ -203,11 +206,16 @@ final class Challenge(
             ),
           ).bindFromRequest()
             .fold(
-              _ => funit,
+              err =>
+                err("username").value
+                  .filter(_.trim.nonEmpty)
+                  .fold(
+                    Redirect(routes.Challenge.show(c.id)).fuccess,
+                  )(cannotInvite(c, _)),
               username =>
                 ChallengeIpRateLimit(HTTPRequest lastRemoteAddress req) {
                   env.user.repo enabledNamed username flatMap {
-                    case None                       => Redirect(routes.Challenge.show(c.id)).fuccess
+                    case None                       => cannotInvite(c, username)
                     case Some(dest) if ctx.is(dest) => Redirect(routes.Challenge.show(c.id)).fuccess
                     case Some(dest) =>
                       env.challenge.granter(ctx.me, dest, c.perfType) flatMap {
@@ -233,6 +241,9 @@ final class Challenge(
             )
       }
     }
+
+  private def cannotInvite(c: ChallengeModel, username: String)(implicit ctx: Context) =
+    showChallenge(c, lila.i18n.I18nKeys.youCannotChallengeX.txt(username).some)
 
   def tournament(tourId: lila.tournament.Tournament.ID, arrId: lila.tournament.Arrangement.ID) =
     AuthBody { implicit ctx => me =>

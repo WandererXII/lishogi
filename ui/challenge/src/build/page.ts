@@ -1,28 +1,33 @@
 import { wsConnect, wsSend } from 'common/ws';
+import { i18n } from 'i18n';
 
 function main(opts: any): void {
   let accepting: boolean;
+  let reloadId = 0;
   const selector = '.challenge-page';
 
   wsConnect(`/challenge/${opts.data.challenge.id}/socket/v5`, opts.data.socketVersion, {
     options: { reloadOnResume: true },
-    events: {
-      reload: () => {
-        if (!accepting)
-          window.lishogi.xhr
-            .text('GET', opts.xhrUrl)
-            .then(html => {
-              $(selector).replaceWith($(html).find(selector));
-              init();
-              window.lishogi.pubsub.emit('content_loaded');
-            })
-            .catch(() => {
-              setTimeout(window.lishogi.reload, 1500);
-            });
-        accepting = false;
-      },
-    },
+    events: { reload },
   });
+
+  function reload() {
+    const id = ++reloadId;
+    if (!accepting)
+      window.lishogi.xhr
+        .text('GET', opts.xhrUrl)
+        .then(html => {
+          // an older response must not replace a newer page
+          if (id !== reloadId) return;
+          $(selector).replaceWith($(html).find(selector));
+          init();
+          window.lishogi.pubsub.emit('content_loaded');
+        })
+        .catch(() => {
+          if (id === reloadId) setTimeout(window.lishogi.reload, 1500);
+        });
+    accepting = false;
+  }
 
   function init() {
     $<HTMLAnchorElement>('#challenge-redirect').each(function (this: HTMLAnchorElement) {
@@ -38,8 +43,13 @@ function main(opts: any): void {
       .find<HTMLFormElement>('form.xhr')
       .on('submit', function (this: HTMLFormElement, e) {
         e.preventDefault();
-        window.lishogi.xhr.formToXhr(this);
-        $(this).html('<span class="ddloader"></span>');
+        const $form = $(this);
+        const content = $form.html();
+        window.lishogi.xhr.formToXhr(this).then(reload, () => {
+          $form.html(content);
+          window.lishogi.announce({ msg: i18n('failedToCancelChallenge') });
+        });
+        $form.html('<span class="ddloader"></span>');
       });
     $(selector)
       .find<HTMLInputElement>('input.friend-autocomplete')

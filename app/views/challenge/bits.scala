@@ -13,7 +13,6 @@ object bits {
   def js(
       c: Challenge,
       json: play.api.libs.json.JsObject,
-      owner: Boolean,
       color: Option[shogi.Color] = None,
   )(implicit
       ctx: Context,
@@ -23,7 +22,6 @@ object bits {
         "challenge.page",
         Json.obj(
           "xhrUrl" -> routes.Challenge.show(c.id, color.map(_.name)).url,
-          "owner"  -> owner,
           "data"   -> json,
         ),
       ),
