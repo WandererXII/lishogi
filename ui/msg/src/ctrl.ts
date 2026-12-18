@@ -163,7 +163,7 @@ export default class MsgCtrl {
     this.data.convo && this.findContact(this.data.convo.user.id);
 
   private notify = (contact: Contact, msg: Msg) => {
-    notify(() => `${contact.user.name}: ${msg.text}`);
+    notify(() => `${contact.user.name}: ${msg.text}`, `pm-${contact.user.id}`);
   };
 
   searchInput = (q: string): void => {
