@@ -77,7 +77,7 @@ export interface Vm {
 }
 
 export interface LearnOpts {
-  data?: LearnProgress;
+  data?: LearnProgress | null; // null for anonymous users
   pref: any;
 }
 

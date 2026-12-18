@@ -28,7 +28,7 @@ export default class LearnCtrl {
 
   vm?: Vm; // active lesson, if active
 
-  timeouts: number[] = [];
+  timeouts: Timeout[] = [];
   progress: ProgressStorage;
   pref: any;
 
@@ -41,13 +41,17 @@ export default class LearnCtrl {
     this.categories = categories.categories;
     this.stages = categories.stages;
 
-    this.progress = new ProgressStorage(this.opts);
+    this.progress = new ProgressStorage(this.opts, this.redraw);
 
     this.shogiground = Shogiground(ground.initConfig(this));
 
     const hash = window.location.hash.split('/').filter(c => c !== '#' && c !== '');
     if (hash.length > 0) {
-      this.setLesson(Number.parseInt(hash[0]), Number.parseInt(hash[1]));
+      // a stage-only link resumes the stage
+      this.setLesson(
+        Number.parseInt(hash[0]),
+        hash.length > 1 ? Number.parseInt(hash[1]) : undefined,
+      );
     }
   }
 
@@ -57,9 +61,14 @@ export default class LearnCtrl {
     window.history.replaceState('', '', '/learn');
   }
 
-  setLesson(stageId: number, levelId = 1): void {
+  // without a level, opens the first unsolved one (or the first, if all are solved)
+  setLesson(stageId: number, levelId?: number): void {
     const category = this.categories.find(c => c.stages.some(s => s.id === stageId));
     const stage = category?.stages.find(s => s.id === stageId);
+    if (stage && levelId === undefined) {
+      const scores = this.progress.get(stage.key);
+      levelId = (stage.levels.find(l => !(scores[l.id - 1] > 0)) || stage.levels[0]).id;
+    }
     const level = stage?.levels.find(l => l.id === levelId);
 
     if (category && stage && level) {

@@ -1627,11 +1627,12 @@ object I18nKeys {
     val `nailedIt` = new I18nKey("learn:nailedIt")
     val `rightOn` = new I18nKey("learn:rightOn")
     val `stageXComplete` = new I18nKey("learn:stageXComplete")
-    val `yourScore` = new I18nKey("learn:yourScore")
     val `next` = new I18nKey("learn:next")
     val `backToMenu` = new I18nKey("learn:backToMenu")
     val `puzzleFailed` = new I18nKey("learn:puzzleFailed")
     val `retry` = new I18nKey("learn:retry")
+    val `failedToSaveScore` = new I18nKey("learn:failedToSaveScore")
+    val `failedToResetProgress` = new I18nKey("learn:failedToResetProgress")
 }
 
   object nvui {
