@@ -59,13 +59,22 @@ function contentMsgs(ctrl: MsgCtrl, msgs: Msg[]): VNode[] {
 // the translator attaches its UI next to these nodes
 const msgKey = (msg: Msg): string => `${msg.user}:${msg.date.getTime()}`;
 
+// a group grows at either end (older pages, live messages): it keeps the key it was first rendered with
+const groupKeys = new WeakMap<Msg, string>();
+function groupKey(group: Msg[]): string {
+  const key = group.map(m => groupKeys.get(m)).find(k => k) || `group:${msgKey(group[0])}`;
+  for (const m of group) groupKeys.set(m, key);
+  return key;
+}
+
 function renderDaily(ctrl: MsgCtrl, daily: Daily): VNode[] {
+  const now = new Date();
   return [
-    h('day', { key: `day:${renderFullDate(daily.date)}` }, renderDate(daily.date)),
+    h('day', { key: `day:${renderFullDate(daily.date)}` }, renderDate(daily.date, now)),
     ...daily.msgs.map(group =>
       h(
         'group',
-        { key: `group:${msgKey(group[0])}` },
+        { key: groupKey(group) },
         group.map(msg => renderMsg(ctrl, msg)),
       ),
     ),
@@ -104,11 +113,9 @@ function groupMsgs(msgs: Msg[]): Daily[] {
   return dailies;
 }
 
-const today = new Date();
-const yesterday = new Date();
-yesterday.setDate(yesterday.getDate() - 1);
-
-function renderDate(date: Date) {
+function renderDate(date: Date, today: Date) {
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
   if (sameDay(date, today)) return i18n('today').toUpperCase();
   if (sameDay(date, yesterday)) return i18n('yesterday').toUpperCase();
   return renderFullDate(date);
