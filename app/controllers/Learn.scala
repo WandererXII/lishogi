@@ -34,7 +34,12 @@ final class Learn(env: Env) extends LilaController(env) {
         .bindFromRequest()
         .fold(
           jsonFormError,
-          scores => env.learn.api.setScore(me, scores) inject Ok(Json.obj("ok" -> true)),
+          entry =>
+            env.learn.api.setScore(me, entry) map {
+              case Some(progress) =>
+                Ok(Json.obj("ok" -> true, "stage" -> progress.stages.get(entry.stage)))
+              case None => BadRequest(jsonError(tooManyStages))
+            },
         )
     }
 
@@ -45,9 +50,15 @@ final class Learn(env: Env) extends LilaController(env) {
         .bindFromRequest()
         .fold(
           jsonFormError,
-          scores => env.learn.api.setScores(me, scores) inject Ok(Json.obj("ok" -> true)),
+          scores =>
+            env.learn.api.setScores(me, scores) map {
+              case Some(_) => Ok(Json.obj("ok" -> true))
+              case None    => BadRequest(jsonError(tooManyStages))
+            },
         )
     }
+
+  private val tooManyStages = s"Too many stages, the limit is ${lila.learn.LearnProgress.maxStages}"
 
   def reset =
     AuthBody { _ => me =>

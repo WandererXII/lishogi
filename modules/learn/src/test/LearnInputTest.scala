@@ -29,6 +29,17 @@ class LearnInputTest extends Specification {
       full.stages.size must_== LearnProgress.maxStages
       full.withScore(ScoreEntry("s1", 2, 3)).stages("s1").scores must_== Vector(Score(1), Score(3))
     }
+    "always accept current stages" in {
+      val full = (1 to 60).foldLeft(LearnProgress.empty(LearnProgress.Id("u"))) { (p, i) =>
+        p.withScore(ScoreEntry(s"s$i", 1, 1))
+      }
+      val withAll = LearnProgress.stageKeys.foldLeft(full) { (p, k) =>
+        p.withScore(ScoreEntry(k, 1, 2))
+      }
+      (LearnProgress.stageKeys.forall(withAll.stages.contains) must beTrue) and
+        (withAll.stages.size must_== LearnProgress.maxStages + LearnProgress.stageKeys.size) and
+        (withAll.withScore(ScoreEntry("s99", 1, 1)).stages.contains("s99") must beFalse)
+    }
   }
 
   "score form" should {
