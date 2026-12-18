@@ -73,8 +73,6 @@ export function createSound(): SoundI {
   }
 
   function loadGameSounds(clock = false): void {
-    if (!enabled) return;
-
     if (state.soundSet !== 'speech') {
       ['move', 'capture'].forEach(s => {
         loadSound(s, 'system');
