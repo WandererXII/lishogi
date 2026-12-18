@@ -54,6 +54,7 @@
 	<string name="joinTheGame">Připojit se ke hře</string>
 	<string name="registeredJoinTheGame">Pouze registrovaní uživatelé se mohou připojit ke hrám od ostatních registrovaných uživatelů</string>
 	<string name="outsideYourRating">Vaše hodnocení je mimo povolený rozsah této hry</string>
+	<string name="gameWasNotCreated" comment="Shown when a quick pairing or new opponent request is refused">Game was not created</string>
 	<string name="gamesOutsideYourRatingRange">Zobrazit hry mimo rozsah vašeho hodnocení</string>
 	<string name="xPlays" comment="%s - sente(black)/gote(white)">%s je na tahu</string>
 	<plurals name="opponentLeftCounter">
