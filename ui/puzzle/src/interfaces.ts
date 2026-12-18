@@ -61,7 +61,6 @@ export interface Controller extends KeyboardController {
   disableThreatMode?: Prop<boolean>;
   outcome(): Outcome | undefined;
   isImpasse(): boolean;
-  mandatoryCeval?: Prop<boolean>;
   showEvalGauge: Prop<boolean>;
   currentEvals(): NodeEvals;
   ongoing: boolean;

@@ -845,10 +845,6 @@ export default class AnalyseCtrl {
     return !!this.practice;
   };
 
-  mandatoryCeval = (): boolean => {
-    return false;
-  };
-
   showEvalGauge(): boolean {
     return (
       this.hasAnyComputerAnalysis() &&

@@ -123,7 +123,6 @@ export class Protocol {
         (depth < minDepth && !isMate) ||
         !defined(nodes) ||
         !defined(elapsedMs) ||
-        !defined(isMate) ||
         !defined(povEv)
       )
         return;
@@ -139,7 +138,6 @@ export class Protocol {
         moves,
         cp: isMate ? undefined : ev,
         mate: isMate ? ev : undefined,
-        depth,
       };
 
       if (multiPv === 1) {

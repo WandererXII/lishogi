@@ -223,7 +223,6 @@ export function view(ctrl: AnalyseCtrl): VNode {
             name: i18n('computerAnalysis'),
             title: 'Z',
             checked: ctrl.showComputer(),
-            disabled: ctrl.mandatoryCeval(),
             change: ctrl.toggleComputer,
           },
           ctrl.redraw,

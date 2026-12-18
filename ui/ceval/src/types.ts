@@ -110,8 +110,6 @@ export interface CevalCtrl {
   hovering: Prop<Hovering | null>;
   pvBoard: Prop<PvBoard | null>;
   toggle(): void;
-  curDepth(): number;
-  isDeeper(): boolean;
   destroy(): void;
   redraw(): void;
 }
@@ -124,11 +122,9 @@ export interface ParentCtrl {
   toggleCeval(): void;
   outcome(): Outcome | undefined;
   isImpasse(): boolean;
-  mandatoryCeval?: Prop<boolean>;
   showEvalGauge: Prop<boolean>;
   currentEvals(): NodeEvals;
   ongoing: boolean;
-  playUsi(usi: string): void;
   playUsiList(usiList: string[]): void;
   getOrientation(): Color;
   threatMode(): boolean;
@@ -145,7 +141,6 @@ export interface Step {
   ply: number;
   sfen: string;
   usi?: string;
-  notation?: string;
   threat?: Tree.ClientEval;
   ceval?: Tree.ClientEval;
 }

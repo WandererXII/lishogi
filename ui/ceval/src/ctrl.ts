@@ -394,10 +394,8 @@ export default function (opts: CevalOpts): CevalCtrl {
         enabled(false);
       }
     },
-    curDepth,
     effectiveMaxDepth,
     variant: opts.variant,
-    isDeeper,
     goDeeper,
     get model(): EngineModel {
       return technology === 'nnue' ? getNnueNet(nnueEngine()).value : 'fairy';

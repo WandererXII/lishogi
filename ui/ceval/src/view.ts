@@ -130,7 +130,6 @@ export function renderGauge(ctrl: ParentCtrl): VNode | undefined {
     'div.eval-gauge',
     {
       class: {
-        empty: ev === null,
         reverse: ctrl.getOrientation() === 'gote',
       },
     },
@@ -224,8 +223,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
         pearl ? h('pearl', [pearl]) : null,
       ];
 
-  const disabled =
-    !!ctrl.mandatoryCeval?.() || instance.technology === 'none' || (!analysable && !enabled);
+  const disabled = instance.technology === 'none' || (!analysable && !enabled);
   const switchButton: VNode = h(
     'div.switch',
     {
