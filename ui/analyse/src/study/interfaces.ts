@@ -115,6 +115,7 @@ export interface StudyData {
   topics?: Topic[];
   admin: boolean;
   adminMember?: boolean; // entered as admin
+  noPalantir?: boolean; // may not use voice chat (kid/troll)
 }
 
 export type Topic = string;

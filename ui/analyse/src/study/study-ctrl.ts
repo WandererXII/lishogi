@@ -76,6 +76,8 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
 
   if (vm.toolTab() === 'glyphs' && !members.canContribute()) vm.toolTab('tags');
 
+  const noPalantir = !!data.noPalantir;
+
   const chapters = chapterCtrl(
     data.chapters,
     send,
@@ -170,7 +172,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       local: canContribute,
       localProtected: Object.keys(members.dict()), // members can't be timed out locally
     });
-    li.pubsub.emit('palantir.toggle', data.features.chat && !!members.myMember());
+    li.pubsub.emit('palantir.toggle', data.features.chat && !!members.myMember() && !noPalantir);
     const computer: boolean =
       !isGamebookPlay() && !!(data.chapter.features.computer || data.chapter.practice);
     if (!computer) ctrl.getCeval().enabled(false);
