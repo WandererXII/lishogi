@@ -54,6 +54,7 @@
 	<string name="joinTheGame">Ikuti permainan</string>
 	<string name="registeredJoinTheGame">Only registered users can join games from other registered users</string>
 	<string name="outsideYourRating">Your rating is outside the allowed range for this game</string>
+	<string name="gameWasNotCreated" comment="Shown when a quick pairing or new opponent request is refused">Game was not created</string>
 	<string name="gamesOutsideYourRatingRange">Show games outside your rating range</string>
 	<string name="xPlays" comment="%s - sente(black)/gote(white)">%s to play</string>
 	<plurals name="opponentLeftCounter">
