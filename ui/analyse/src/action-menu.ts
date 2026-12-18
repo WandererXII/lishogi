@@ -280,6 +280,9 @@ export function continueWithModal(ctrl: AnalyseCtrl): VNode {
       h(
         'a.button',
         {
+          class: {
+            disabled: ['chushogi', 'annanshogi'].includes(ctrl.data.game.variant.key),
+          },
           attrs: {
             href: d.userAnalysis
               ? setup('/', ctrl.data.game.variant.key, ctrl.node.sfen, 'ai')
