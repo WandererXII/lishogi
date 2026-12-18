@@ -54,6 +54,7 @@
 	<string name="joinTheGame">Rejoindre la partie</string>
 	<string name="registeredJoinTheGame">Seuls les utilisateurs enregistrés peuvent rejoindre les parties d\'autres utilisateurs enregistrés</string>
 	<string name="outsideYourRating">Votre classement est en dehors de la fourchette autorisée pour cette partie</string>
+	<string name="gameWasNotCreated" comment="Shown when a quick pairing or new opponent request is refused">Game was not created</string>
 	<string name="gamesOutsideYourRatingRange">Afficher les parties en dehors de votre intervalle de classement</string>
 	<string name="xPlays" comment="%s - sente(black)/gote(white)">Trait à %s</string>
 	<plurals name="opponentLeftCounter">
