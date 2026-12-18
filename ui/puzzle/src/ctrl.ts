@@ -65,6 +65,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   let keyboardMove: KeyboardMove | undefined;
 
   function initiate(fromData: PuzzleData): void {
+    cancelPlayback();
     data = fromData;
     tree = data.game.moves
       ? treeBuild(usiToTree(data.game.moves.split(' ')))
@@ -162,12 +163,23 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     sendMoveOrDrop(parseUsi(usi)!);
   }
 
+  let playback: number[] = [];
+  function cancelPlayback(): void {
+    playback.forEach(clearTimeout);
+    playback = [];
+  }
+
   function playUsiList(usiList: Usi[]): void {
     const delay = 300;
-
-    usiList.forEach((usi, i) => {
-      setTimeout(() => playUsi(usi), i * delay);
-    });
+    cancelPlayback();
+    let path = vm.path;
+    playback = usiList.map((usi, i) =>
+      setTimeout(() => {
+        if (vm.path !== path) return cancelPlayback();
+        playUsi(usi);
+        path = vm.path;
+      }, i * delay),
+    );
   }
 
   function playUserMove(orig: Key, dest: Key, promotion: boolean): void {

@@ -98,7 +98,8 @@ function engineName(ctrl: CevalCtrl): VNode {
     : h('span.no-engine', 'No engine supported');
 }
 
-const serverNodes = 4e6;
+// shoginet.analysis.nodes in conf/base.conf
+const serverNodes = 1.25e6;
 
 export function getBestEval(evs: NodeEvals): Eval | undefined {
   const serverEv = evs.server;
@@ -321,7 +322,7 @@ export function renderPvs(ctrl: ParentCtrl): VNode | undefined {
       position = position.map(pos =>
         pos.update({
           turn: opposite(pos.turn),
-          moveNumber: pos.moveNumber + (pos.turn === 'gote' ? 1 : 0),
+          moveNumber: pos.moveNumber + 1,
         }),
       );
     }
@@ -363,8 +364,13 @@ export function renderPvs(ctrl: ParentCtrl): VNode | undefined {
           for (const event of ['touchstart', 'mousedown'] as const) {
             el.addEventListener(event, (e: TouchEvent | MouseEvent) => {
               const usiList = getElUsiList(e);
-              if (usiList.length > (pvIndex ?? 0) && !ctrl.threatMode()) {
-                ctrl.playUsiList(usiList.slice(0, (pvIndex ?? 0) + 1));
+              // touch has no hover or wheel preview, take the tapped move
+              const index =
+                e.type === 'touchstart'
+                  ? Number((e.target as HTMLElement).dataset?.moveIndex ?? 0)
+                  : (pvIndex ?? 0);
+              if (usiList.length > index && !ctrl.threatMode()) {
+                ctrl.playUsiList(usiList.slice(0, index + 1));
                 e.preventDefault();
               }
             });
