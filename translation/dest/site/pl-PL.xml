@@ -54,6 +54,7 @@
 	<string name="joinTheGame">Dołącz do gry</string>
 	<string name="registeredJoinTheGame">Tylko zarejestrowani użytkownicy mogą dołączyć do gier innych zarejestrowanych użytkowników</string>
 	<string name="outsideYourRating">Twój ranking jest poza dozwolonym zakresem dla tej gry</string>
+	<string name="gameWasNotCreated" comment="Shown when a quick pairing or new opponent request is refused">Game was not created</string>
 	<string name="gamesOutsideYourRatingRange">Pokaż gry spoza swojego zakresu rankingowego</string>
 	<string name="xPlays" comment="%s - sente(black)/gote(white)">Ruch %s</string>
 	<plurals name="opponentLeftCounter">
