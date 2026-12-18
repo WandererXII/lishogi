@@ -29,10 +29,10 @@ export class Protocol {
   connected(send: (cmd: string) => void): void {
     this.send = send;
 
-    this.options = new Map([
-      ['Threads', '1'],
-      ['MultiPV', '1'],
-    ]);
+    // Threads is always sent on usiok, engine defaults differ
+    this.options = new Map([['MultiPV', '1']]);
+    // hold work until the startup readyok, like an option handshake
+    this.reloading = true;
     this.send('usi');
   }
 
@@ -197,7 +197,11 @@ export class Protocol {
       this.currentEval = undefined;
       this.expectedPvs = 1;
 
-      if (this.work.variant !== 'standard') this.setOption('USI_Variant', this.work.variant);
+      if (this.work.variant !== 'standard' || this.options.has('USI_Variant'))
+        this.setOption(
+          'USI_Variant',
+          this.work.variant === 'standard' ? 'shogi' : this.work.variant,
+        );
 
       const enteringKingRule = this.isYaneuraOu()
         ? this.work.enteringKingRule
@@ -241,6 +245,11 @@ export class Protocol {
 
   compute(nextWork: Work | undefined): void {
     this.nextWork = nextWork;
+    // go not sent yet, so no bestmove will come; the pending readyok picks up nextWork
+    if (this.reloading) {
+      this.work = undefined;
+      return;
+    }
     this.stop();
     this.swapWork();
   }
