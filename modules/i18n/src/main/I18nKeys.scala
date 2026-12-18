@@ -56,6 +56,7 @@ object I18nKeys {
   val `joinTheGame` = new I18nKey("joinTheGame")
   val `registeredJoinTheGame` = new I18nKey("registeredJoinTheGame")
   val `outsideYourRating` = new I18nKey("outsideYourRating")
+  val `gameWasNotCreated` = new I18nKey("gameWasNotCreated")
   val `gamesOutsideYourRatingRange` = new I18nKey("gamesOutsideYourRatingRange")
   val `xPlays` = new I18nKey("xPlays")
   val `opponentLeftChoices` = new I18nKey("opponentLeftChoices")

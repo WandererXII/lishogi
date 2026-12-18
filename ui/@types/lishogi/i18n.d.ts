@@ -368,6 +368,7 @@ declare global {
     | 'joinTheGame'
     | 'registeredJoinTheGame'
     | 'outsideYourRating'
+    | 'gameWasNotCreated'
     | 'gamesOutsideYourRatingRange'
     | 'opponentLeftChoices'
     | 'makeYourOpponentResign'

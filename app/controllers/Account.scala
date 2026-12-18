@@ -109,7 +109,12 @@ final class Account(
   private def doNowPlaying(me: lila.user.User, req: RequestHeader) =
     env.round.proxyRepo.urgentGames(me) map { povs =>
       val nb = (getInt("nb", req) | 9) atMost 50
-      Ok(Json.obj("nowPlaying" -> JsArray(povs take nb map env.api.lobbyApi.nowPlaying)))
+      Ok(
+        Json.obj(
+          "nowPlaying"   -> JsArray(povs take nb map env.api.lobbyApi.nowPlaying),
+          "nbNowPlaying" -> povs.size,
+        ),
+      )
     }
 
   def passwd =

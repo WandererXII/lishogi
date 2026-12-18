@@ -5,6 +5,7 @@ import { wsOnOpen } from 'common/ws';
 import Filter from './filter';
 import * as hookRepo from './hook-repo';
 import type {
+  Game,
   Hook,
   LobbyData,
   LobbyOpts,
@@ -54,6 +55,7 @@ export default class LobbyController {
   ) {
     this.data = opts.data;
     this.data.hooks = [];
+    this.setDeadlines(this.data.nowPlaying);
     this.playban = opts.playban;
     this.isBot = opts.data.me?.isBot;
     this.isAnon = !opts.data.me;
@@ -109,16 +111,28 @@ export default class LobbyController {
             if (res.hook.seek) this.setTab('seeks', false);
             else this.setTab('real_time', false);
             this.redraw();
-          });
+          })
+          .catch(xhr.announceFailure);
         history.replaceState(null, '', '/');
       }
     });
 
+    let opened = false;
     wsOnOpen(() => {
       if (hookRepo.tabs.includes(this.tab)) {
         this.data.hooks = [];
         this.socket.realTimeIn();
       }
+      if (opened) {
+        // the server dropped the old connection's game watches, and we may have missed events
+        this.alreadyWatching = [];
+        this.startWatching();
+        if (this.data.me) this.refreshNowPlaying();
+        if (this.tab === 'seeks') this.seeksNow();
+        else if (this.tab === 'presets') this.seeksEventually();
+        else this.reloadSeeks = true;
+      }
+      opened = true;
     });
   }
 
@@ -232,7 +246,20 @@ export default class LobbyController {
   );
 
   clickPreset = (preset: Preset): void => {
-    xhr.setupFromPreset(preset, this.presetOpts);
+    const fromTab = this.tab;
+    const toTab: Tab | undefined = preset.ai
+      ? undefined
+      : preset.timeMode === 2
+        ? 'seeks'
+        : 'real_time';
+    xhr.setupFromPreset(preset, this.presetOpts).catch(err => {
+      // nothing was created: put the player back where they can try again
+      if (this.currentPresetId === preset.id) this.currentPresetId = undefined;
+      this.redirecting = false;
+      if (this.tab === toTab) this.setTab(fromTab, false);
+      xhr.announceFailure(err);
+      this.redraw();
+    });
     if (preset.ai) {
       this.setRedirecting();
     } else {
@@ -245,14 +272,32 @@ export default class LobbyController {
   };
 
   gameActivity = (gameId: string): void => {
-    if (this.data.nowPlaying.find(p => p.gameId === gameId))
-      xhr.nowPlaying().then(povs => {
-        this.data.nowPlaying = povs;
-        this.updatePieceThemes();
-        this.startWatching();
-        this.redraw();
-      });
+    if (this.data.nowPlaying.find(p => p.gameId === gameId)) this.refreshNowPlaying();
   };
+
+  // one of my games ended, maybe without a move (resign, abort, timeout)
+  gameFinish = (): void => {
+    if (this.data.me) this.refreshNowPlaying();
+  };
+
+  private refreshNowPlaying() {
+    xhr.nowPlaying().then(res => {
+      this.data.nowPlaying = this.setDeadlines(res.nowPlaying);
+      if (res.nbNowPlaying !== undefined) this.data.nbNowPlaying = res.nbNowPlaying;
+      this.updatePieceThemes();
+      this.startWatching();
+      this.redraw();
+    });
+  }
+
+  // the server gives the time left when it answered; keep the deadline fixed from then on
+  private setDeadlines(povs: Game[]): Game[] {
+    const now = Date.now();
+    povs.forEach(p => {
+      if (p.secondsLeft !== undefined) p.deadline = now + p.secondsLeft * 1000;
+    });
+    return povs;
+  }
 
   private updatePieceThemes() {
     loadPieceSpriteByVariants(this.data.nowPlaying.map(pov => pov.variant.key));

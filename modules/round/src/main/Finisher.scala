@@ -178,6 +178,12 @@ final private class Finisher(
                 game.userIds foreach { userId =>
                   Bus.publish(newFinish, s"userFinishGame:$userId")
                 }
+                // lets an open lobby drop the game from "now playing", even without a final move
+                if (game.userIds.nonEmpty)
+                  Bus.publish(
+                    lila.hub.actorApi.socket.SendTos(game.userIds.toSet, "finishedGame", game.id),
+                    "socketUsers",
+                  )
               }
               List(lila.game.Event.EndData(game, afterPerfDataOpt))
             }

@@ -43,12 +43,11 @@ export default function boot(
         ctrl?.setRedirecting();
         window.lishogi.redirect(e);
       },
-      tournaments: (data: string) => {
-        $('#enterable_tournaments').html(data);
-        window.lishogi.pubsub.emit('content_loaded');
-      },
       sfen: (e: any) => {
         ctrl?.gameActivity(e.id);
+      },
+      finishedGame: () => {
+        ctrl?.gameFinish();
       },
     },
   }).send;

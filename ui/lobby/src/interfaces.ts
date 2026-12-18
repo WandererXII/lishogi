@@ -81,6 +81,7 @@ export interface Game {
   };
   isMyTurn: boolean;
   secondsLeft?: number;
+  deadline?: number; // client side, from secondsLeft
   tournamentId?: string;
   winner?: string;
 }
