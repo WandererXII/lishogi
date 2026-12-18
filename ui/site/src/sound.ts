@@ -17,8 +17,24 @@ export function createSound(): SoundI {
     baseUrl: assetUrl('sound', { noVersion: false }),
   };
 
-  if (state.soundSet === 'speech' && !window.speechSynthesis?.getVoices().length)
-    state.soundSet = defaultSoundSet;
+  // without voices, play normal sounds (in memory only, the saved setting is kept);
+  // Chromium loads voices asynchronously, so give them time and switch back if they come late
+  let noVoicesFallback = false;
+  if (state.soundSet === 'speech') {
+    if (!window.speechSynthesis) state.soundSet = defaultSoundSet;
+    else if (!speechSynthesis.getVoices().length)
+      setTimeout(() => {
+        if (state.soundSet !== 'speech' || speechSynthesis.getVoices().length) return;
+        state.soundSet = defaultSoundSet;
+        noVoicesFallback = true;
+        speechSynthesis.addEventListener?.('voiceschanged', () => {
+          if (noVoicesFallback && speechSynthesis.getVoices().length) {
+            state.soundSet = 'speech';
+            noVoicesFallback = false;
+          }
+        });
+      }, 3000);
+  }
 
   function enabled(categ: SoundCateg) {
     return (
@@ -36,7 +52,10 @@ export function createSound(): SoundI {
   }
 
   function soundSet(s?: SoundSet): SoundSet {
-    if (s) state.soundSet = s;
+    if (s) {
+      state.soundSet = s;
+      noVoicesFallback = false;
+    }
     return state.soundSet;
   }
 
