@@ -26,12 +26,15 @@ declare global {
 
     interface ServerEval {
       best?: Usi;
+      cp?: number;
+      mate?: number;
+    }
+
+    interface CloudEvalHit {
       sfen: Sfen;
       knodes: number;
       depth: number;
       pvs: PvDataServer[];
-      cp?: number;
-      mate?: number;
       path: string;
     }
 

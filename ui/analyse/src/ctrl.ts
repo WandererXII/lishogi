@@ -950,6 +950,8 @@ export default class AnalyseCtrl {
       getNode: () => this.node,
       send: this.opts.socketSend,
       receive: this.onNewCeval,
+      multiPv: () => Number.parseInt(this.ceval.multiPv()),
+      enteringKingRule: () => this.ceval.enteringKingRule(),
     });
   }
 

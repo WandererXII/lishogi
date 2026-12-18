@@ -65,7 +65,7 @@ export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
     analysisProgress(data: ServerEvalData) {
       ctrl.mergeAnalysisData(data);
     },
-    evalHit(e: Tree.ServerEval) {
+    evalHit(e: Tree.CloudEvalHit) {
       ctrl.evalCache.onCloudEval(e);
     },
     crowd(d: any) {
