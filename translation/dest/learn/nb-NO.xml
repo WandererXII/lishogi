@@ -12,13 +12,9 @@
 	<string name="introBasics">La oss lære litt grunleggende.</string>
 	<string name="introIntro">Your journey begins here.</string>
 	<string name="clickHereAfterYouveChosen">Trykk her etter å ha valgt brikken du liker best.</string>
-	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
-	<string name="howToSelectPieceSet">How to select your piece set?</string>
 	<string name="choosePieceDesign">Det er viktig å skille mellom brikkene dine, så hver sikker på at du valgte det riktige brikkesettet. For å velge et, trykk på tannhjulet eller på brukernavnet (øverste høyre hjørnet) og velg \"brikkeset\".</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">Noen av brikkene kan man velge å forvandle for å bli sterkere når de kommer inn i eller går ut av fiendes tre første linjer.</string>
 	<string name="senteGoesFirst">I shogi, så er spilleren som går først kallt Sente og den andre - Gote. Sente kan bli representert av fargen sort, og Gote av hvit. Gjør et trekk for å gå videre.</string>
-	<string name="introComplete">You now know some basics, but this part of tutorial is still under construction. For now learn how individual pieces move.</string>
 	<string name="introCompleteTwo">Nå vet du litt grunnlegende! Nå kan du lære hva hver brikke gjør.</string>
 	<string name="theRook">Tårnet</string>
 	<string name="itMovesInStraightLines">Flyttes i rette linjer</string>
@@ -27,7 +23,6 @@
 	<string name="grabAllTheStarsRemember">Ta alle stjernene! Husk å se utenfor brettet.</string>
 	<string name="rookPromotion">Tårnet kan bli forvandlet til den mektige drage. Ikke glem at du kan også forvandle når du går ut av forvandlingssona.</string>
 	<string name="rookSummary">Tårnet kan gå opp, ned, venstre og høyre så mye den vil.</string>
-	<string name="dragonSummary">Den kan flytte akkurat som et vanlig tårn, men også et steg i hver diagonell retning, som gjør den mye sterkere.</string>
 	<string name="dragonSummaryTwo">Dragen kan flytte akkurat som et vanlig tårn, men også et steg i hver diagonell retning, som gjør den mye sterkere.</string>
 	<string name="grabAllTheStars">Ta alle stjernene!</string>
 	<string name="theFewerMoves">Jo færre trekk du gjør, desto fler poeng vinner du!</string>
@@ -50,8 +45,6 @@
 	<string name="itMovesInAnLShape">Den flyttes i en L-form, men bare FRAM!</string>
 	<string name="knightIntro">Dette blir en utfordring. Springeren er en... vanskelig brikke.</string>
 	<string name="knightsHaveAFancyWay">Springere har en fancy måte å hoppe rundt på!</string>
-	<string name="knightsCanJumpOverObstacles">Springere kan hoppe over hindringer! 
-Flykt og beseire stjernene!</string>
 	<string name="knightSummary">Springeren hopper fram to felter og en sidelengs. Den hopper over brikker i veien.</string>
 	<string name="pknightSummary">En forvandlet springer flytter man helt annerledes fra en valig en, men du kan merke at den flyttes akkurat som gull-generalen, så ikke glem hvordan den går.</string>
 	<string name="knightPromotion">Springeren kan også forvandles. Legg merke til at han går helt annerledes etter forvandling.</string>
@@ -72,7 +65,6 @@ blir de en sterkere brikke!</string>
 	<string name="lancesAreStraighforward">Bare fram, dette burde være lett.</string>
 	<string name="lancePromotion">Etter at lansen blir forvandlet, flytter man den annerledes, men du har allerede sett det før - samme som gull-generalen.</string>
 	<string name="lanceSummary">Flyttes fram, dette er veldig enkelt.</string>
-	<string name="planceSummary">Samme som gull-generalen.</string>
 	<string name="planceSummaryTwo">En forvandlet lanse flytter som gull-generalen</string>
 	<string name="lanceComplete">Bra jobba!</string>
 	<string name="theGold">Gull-generalen</string>
@@ -89,9 +81,6 @@ blir de en sterkere brikke!</string>
 	<string name="psilverSummary">Samme som gull-generalen. Du vil se dette ofte.</string>
 	<string name="silverComplete">Gratulerer! Du går i riktig retning.</string>
 	<string name="promotion">Denne brikken kan bli forvandlet.</string>
-	<string name="yourPieceReachedThePromotionZone">Din brikke har nådd forvandlingssona!</string>
-	<string name="itNowPromotesToAStrongerPiece">Nå kan den forvandles til en sterkere brikke.</string>
-	<string name="selectThePieceYouWant">Velg hvilken brikke du vil ha!</string>
 	<string name="fundamentals">Grunnleggende</string>
 	<string name="capture">Slå ut brikker</string>
 	<string name="takeTheEnemyPieces">Slå ut motstanderens brikker</string>
@@ -117,10 +106,6 @@ men du kan forsvare!</string>
 	<string name="makeSureAllSafe">Hver sikker på at alle brikker er trygge!</string>
 	<string name="dontForgetYouCanDropToDefend">Ikke glem at du kan sette ut brikker for å forsvare!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">La ikke motstanderen ta en udekket brikke!</string>
-	<string name="combat">Kamp</string>
-	<string name="captureAndDefendPieces">Slå ut og forsvar brikker</string>
-	<string name="combatIntro">En god kriger mestrer både angrep og forsvar!</string>
-	<string name="combatComplete">Gratulerer! Du kjenner til hvordan en kjemper med shogi-brikker!</string>
 	<string name="checkInOne">Sjakk i ett trekk</string>
 	<string name="attackTheOpponentsKing">Angrip motspillerens konge</string>
 	<string name="checkInOneIntro">Angrip og sjakk motspillerens konge, for den må forsvares!</string>
@@ -133,10 +118,8 @@ men du kan forsvare!</string>
 	<string name="escapeWithTheKing">Få kongen vekk!</string>
 	<string name="theKingCannotEscapeButBlock">Kongen kommer ikke unna, men du kan blokkere angrepet!</string>
 	<string name="youCanGetOutOfCheckByTaking">Du kan komme unna sjakken ved å slå ut den angripende brikken.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Denne springeren sjakker rett gjennom forsvarsverket ditt!</string>
 	<string name="getOutOfCheck">Gå ut av sjakk!</string>
 	<string name="watchOutForYourOpponentsReply">Se på motstanderens svar!</string>
-	<string name="escapeOrBlock">Få kongen vekk eller blokker angrepet!</string>
 	<string name="outOfCheckComplete">Gratulerer! Kongen din kan ikke tas, pass på at du kan forsvare deg mot å bli satt sjakk!</string>
 	<string name="mateInOne">Matt i ett trekk</string>
 	<string name="defeatTheOpponentsKing">Beseire motspillerens konge</string>
@@ -174,9 +157,6 @@ men du kan forsvare!</string>
 	<string name="evaluatePieceStrength">Vurdering av brikkestyrken</string>
 	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
 The king is priceless! Losing it means losing the game.</string>
-	<string name="queenOverBishop">Slå ut brikken 
-med høyest verdi!
-Dronning &gt; løper</string>
 	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
 Take the most valuable piece.</string>
 	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
@@ -189,25 +169,14 @@ Take the most valuable piece.</string>
 	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
 	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
-	<string name="takeThePieceWithTheHighestValue">Slå ut brikken
-med høyest verdi!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
-	<string name="checkInTwo">Sjakk i to trekk</string>
-	<string name="twoMovesToGiveCheck">To trekk for å sette sjakk</string>
-	<string name="checkInTwoIntro">Finn den rette to-trekks-kombinasjonen som sjakker motspillerens konge!</string>
-	<string name="checkInTwoGoal">Du kan nå true motspillerens konge i to trekk!</string>
-	<string name="checkInTwoComplete">Gratulerer! Du satte motspilleren i sjakk og tvang fram et kongeforsvar!</string>
 	<string name="whatNext">Hva kommer nå?</string>
 	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
 	<string name="register">Registrer deg</string>
 	<string name="getAFreeLishogiAccount">Få en gratis Lishogi-konto</string>
-	<string name="practice">Øv</string>
-	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
 	<string name="exerciseYourTacticalSkills">Øv opp dine taktiske ferdigheter</string>
 	<string name="shogiResources">Shogi resources</string>
 	<string name="curatedShogiResources">See our curated list of shogi resources</string>
-	<string name="videos">Videoer</string>
-	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
 	<string name="playPeople">Spill mot andre</string>
 	<string name="opponentsFromAroundTheWorld">Motspillere fra hele verden</string>
 	<string name="playMachine">Spill mot maskinen</string>
@@ -225,9 +194,10 @@ med høyest verdi!</string>
 	<string name="nailedIt">Du traff spikeren på hodet.</string>
 	<string name="rightOn">Midt i blinken!</string>
 	<string name="stageXComplete">Nivå %s er fullført</string>
-	<string name="yourScore">Your score</string>
 	<string name="next">Neste</string>
 	<string name="backToMenu">Tilbake til menyen</string>
 	<string name="puzzleFailed">Feilaktig løsning!</string>
 	<string name="retry">Forsøk på nytt</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>
