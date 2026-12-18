@@ -99,15 +99,14 @@ export default function (opts: CevalOpts): CevalCtrl {
     typeof WebAssembly.validate === 'function' &&
     WebAssembly.validate(Uint8Array.from([0, 97, 115, 109, 1, 0, 0, 0]))
   ) {
-    const sharedMem = sharedMemoryTest();
-    if (sharedMem) {
+    const sourceWithSimd = Uint8Array.from([
+      0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 7, 8, 1, 4, 116, 101, 115,
+      116, 0, 0, 10, 15, 1, 13, 0, 65, 0, 253, 17, 65, 0, 253, 17, 253, 186, 1, 11,
+    ]);
+    // Every shipped engine binary, Fairy included, uses SIMD.
+    if (sharedMemoryTest() && WebAssembly.validate(sourceWithSimd)) {
       technology = 'hce';
-
-      const sourceWithSimd = Uint8Array.from([
-        0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 7, 8, 1, 4, 116, 101, 115,
-        116, 0, 0, 10, 15, 1, 13, 0, 65, 0, 253, 17, 65, 0, 253, 17, 253, 186, 1, 11,
-      ]);
-      supportsNnue = useYaneuraou && WebAssembly.validate(sourceWithSimd);
+      supportsNnue = useYaneuraou;
       if (supportsNnue && enableNnue()) technology = 'nnue';
     }
   }
@@ -170,8 +169,14 @@ export default function (opts: CevalOpts): CevalCtrl {
 
   let worker: AbstractWorker<unknown> | undefined;
 
+  let destroyed = false;
   let lastEmitSfen: string | null = null;
   const onEmit = throttle(200, (ev: Tree.LocalEval, work: Work) => {
+    // the engine is shared, a replaced controller's search still reports
+    if (destroyed) return;
+    // a search stopped by a settings change still reports on bestmove
+    if (work.multiPv !== Number.parseInt(multiPv()) || work.enteringKingRule !== enteringKingRule())
+      return;
     sortPvsInPlace(ev.pvs, work.ply % 2 === (work.threatMode ? 1 : 0) ? 'sente' : 'gote');
     curEval = ev;
     opts.emit(ev, work);
@@ -198,6 +203,7 @@ export default function (opts: CevalOpts): CevalCtrl {
     const impassePosition = isImpasse(opts.variant.key, step.sfen, steps[0].sfen);
 
     if (
+      technology === 'none' ||
       !enabled() ||
       !opts.possible ||
       !enabledAfterDisable() ||
@@ -210,6 +216,8 @@ export default function (opts: CevalOpts): CevalCtrl {
 
     const existing = threatMode ? step.threat : step.ceval;
     if (existing && existing.depth >= maxDepth) {
+      // a search for the other mode may still be running
+      stop();
       lastStarted = {
         path,
         steps,
@@ -233,7 +241,7 @@ export default function (opts: CevalOpts): CevalCtrl {
       multiPv: Number.parseInt(multiPv()),
       threatMode,
       emit(ev: Tree.LocalEval) {
-        if (enabled()) onEmit(ev, work);
+        if (enabled() && !destroyed) onEmit(ev, work);
       },
     };
 
@@ -329,7 +337,7 @@ export default function (opts: CevalOpts): CevalCtrl {
   }
 
   function stop() {
-    if (!enabled() || !running) return;
+    if (!running) return;
     worker?.stop();
     running = false;
   }
@@ -362,6 +370,7 @@ export default function (opts: CevalOpts): CevalCtrl {
     restart(clearEvals = false) {
       stop();
       if (clearEvals) {
+        curEval = null;
         opts.clearEvals();
         opts.setAutoShapes();
       }
@@ -400,7 +409,7 @@ export default function (opts: CevalOpts): CevalCtrl {
       opts.redraw();
     },
     toggle() {
-      if (!opts.possible || !allowed()) return;
+      if (!opts.possible || !allowed() || (technology === 'none' && !enabled())) return;
       stop();
       if (!enabled() && !document.hidden) {
         const disable = window.lishogi.storage.get('ceval.disable') || cevalDisabledSentinel;
@@ -434,7 +443,10 @@ export default function (opts: CevalOpts): CevalCtrl {
       !isDeeper() &&
       ((!infinite() && !worker?.isComputing()) || showingCloud()),
     isComputing: () => !!running && !!worker?.isComputing(),
-    destroy: () => worker?.destroy(),
+    destroy: () => {
+      destroyed = true;
+      worker?.destroy();
+    },
     redraw: opts.redraw,
     get cachable() {
       return technology === 'nnue' || (!useYaneuraou && technology === 'hce');

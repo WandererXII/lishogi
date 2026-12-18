@@ -102,7 +102,6 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
 
     if (opts.pref.keyboardMove) instanciateKeyboard();
     instanciateCeval();
-    cevalRestarter();
   }
 
   function position(): Shogi {
@@ -412,7 +411,8 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   const doStartCeval = throttle(800, () => {
-    ceval.start(vm.path, vm.nodeList, threatMode());
+    // may run late, after leaving review or on the next puzzle
+    if (ceval.enabled() && canUseCeval()) ceval.start(vm.path, vm.nodeList, threatMode());
   });
 
   function nextNodeBest() {
@@ -535,6 +535,9 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     }
   };
   initiate(opts.data);
+  cevalRestarter(() => {
+    if (ceval.enabled()) toggleCeval();
+  });
 
   function playBestMove(): void {
     const usi = nextNodeBest() || vm.node.ceval?.pvs[0].moves[0];

@@ -178,7 +178,9 @@ export default class AnalyseCtrl {
     this.shogiground = Shogiground();
     this.onToggleComputer();
     this.startCeval();
-    cevalRestarter();
+    cevalRestarter(() => {
+      if (this.ceval.enabled()) this.toggleCeval();
+    });
     const evalParam = params.get('evaluation') || params.get('eval');
     if (evalParam !== null) {
       requestIdleCallbackWithFallback(() => this.ensureCevalState(evalParam === '1'));
