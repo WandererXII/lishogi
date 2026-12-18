@@ -12,14 +12,10 @@
 	<string name="introBasics">쇼기의 기초를 배워봅시다</string>
 	<string name="introIntro">당신의 여정은 지금부터 시작입니다</string>
 	<string name="clickHereAfterYouveChosen">마음에 드는 기물 디자인을 선택한 후, 여기를 클릭하거나 기물을 움직이세요.</string>
-	<string name="tellYourPiecesApart">기물을 서로 구분할 수 있도록 자신에게 맞는 기물 세트를 선택하세요.</string>
-	<string name="howToSelectPieceSet">기물 세트는 어떻게 선택하나요?</string>
 	<string name="choosePieceDesign">자신의 기물을 구분할 수 있는 것이 중요하므로 반드시 자신에게 맞는 기물을 골라보세요.
 톱니바퀴 또는 사용자 이름(오른쪽 상단 모서리)을 클릭한 다음 \'기물 세트\'를 클릭합니다.</string>
-	<string name="choosePieceDesignShort">기물을 서로 구분할 수 있도록 자신에게 맞는 기물 세트를 선택하세요.</string>
 	<string name="promotionZone">당신의 말중 몇 종류는 상대편 진영의 3줄 안에 들어갔을때, 말을 승급시켜서 더 강하게 만들 수 있습니다.</string>
 	<string name="senteGoesFirst">쇼기에서는 처음에 두는 사람을 \'선수[先手]\'라고 부르고, 다음에 두는 사람을 \'후수[後手]\'라고 합니다. \'선수\'는 흑, \'후수\'는 백이라고 할 수 있습니다. 계속하시려면 \'선수\'로 원하는 수를 둬주세요.</string>
-	<string name="introComplete">이것으로 기본적인 것은 아셨다고 생각합니다만, 튜토리얼의 이 부분은 아직 작성 중입니다. 지금은 각각의 말이 어떤식으로 움직이는지를 배우세요.</string>
 	<string name="introCompleteTwo">기본을 익혔습니다! 이제 각 기물의 이동 방법을 배워봅시다.</string>
 	<string name="theRook">\'비차[飛車]\'</string>
 	<string name="itMovesInStraightLines">이 말은 직선으로 움직입니다</string>
@@ -28,7 +24,6 @@
 	<string name="grabAllTheStarsRemember">별을 모두 획득하세요! 보드 바깥을 살피는 것도 잊지마세요.</string>
 	<string name="rookPromotion">\'비차[飛車]\'는 강력한 \'용[竜]\'이 될 수 있습니다. 말이 승급된 채로 상대방의 진지에서 나왔을때도 승급된 상태를 유지할 수 있음을 잊지 마세요.</string>
 	<string name="rookSummary">\'비차[飛車]\'는 상하좌우를 자유자재로 움직일 수 있는 말입니다.</string>
-	<string name="dragonSummary">\'용[竜]\'은, 승급시키지 않은 \'비차[飛車]\'와 상하좌우 똑같은 방향으로 움직일 수 있을 뿐만 아니라, 대각선 방향으로도 1칸을 이동하는 것이 가능하기 때문에 매우 강력해집니다.</string>
 	<string name="dragonSummaryTwo">용[竜]은 비차[飛車]처럼 움직일 수 있으며, 대각선으로도 한 칸씩 이동할 수 있어 더욱 강력합니다.</string>
 	<string name="grabAllTheStars">모든 별을 잡아봅시다!</string>
 	<string name="theFewerMoves">움직임이 적을수록 더 많은 점수를 획득합니다!</string>
@@ -51,7 +46,6 @@
 	<string name="itMovesInAnLShape">\'계마[桂馬]\'는 L자로 움직입니다. 하지만 전진만 할 수 있습니다.</string>
 	<string name="knightIntro">여기서 또 하나 과제가 있습니다. \'계마[桂馬]\'는 다루기 까다로운 말입니다.</string>
 	<string name="knightsHaveAFancyWay">\'계마[桂馬]\'는 재미있는 방향으로 쇼기판 위를 뛰어다닙니다!</string>
-	<string name="knightsCanJumpOverObstacles">\'계마[桂馬]\'는 장애물 넘듯이 말들 위로 점프해서 움직일 수 있습니다!</string>
 	<string name="knightSummary">\'계마[桂馬]\'는 앞쪽으로 L자형으로 점프할 수 있지만 앞으로 2칸, 옆으로 1칸밖에 점프 못합니다. 하지만 다른 말들이 막고 있으면 점프해서 넘어다닐 수 있습니다.</string>
 	<string name="pknightSummary">\'성계[成桂, 승급한 계마]\'의 움직임은 계마와는 전혀 다릅니다. 하지만 금장과 같은 움직임을 취하는 것을 아실 수 있을 겁니다. 그 점을 잘 공부해보시기 바랍니다.</string>
 	<string name="knightPromotion">계마[桂馬]는 승급을 할 수도 있습니다. 승급한 계마의 움직임은 기존과는 다르니 주의하세요.</string>
@@ -70,7 +64,6 @@
 	<string name="lancesAreStraighforward">이 말은 그냥 원하시는 만큼 앞으로 움직일 수 있습니다. 참 쉽죠?</string>
 	<string name="lancePromotion">향차는 승급한 후엔 기존과는 다르게 움직입니다. 하지만 어디선가 많이 본 움직임이죠? 그렇습니다. 금장[金将]과 똑같습니다.</string>
 	<string name="lanceSummary">그냥 앞으로 움직이세요. 정말 쉽습니다.</string>
-	<string name="planceSummary">움직임이 금장[金将]과 똑같습니다.</string>
 	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
 	<string name="lanceComplete">훌륭합니다!</string>
 	<string name="theGold">\'금장[金将]\'</string>
@@ -87,9 +80,6 @@
 	<string name="psilverSummary">금장과 똑같은 이동법으로, 다른 말들에게서도 많이 볼 수 있는 이동법입니다</string>
 	<string name="silverComplete">축하합니다! 잘하고 있어요</string>
 	<string name="promotion">이 말을 승급시킬 수 있습니다</string>
-	<string name="yourPieceReachedThePromotionZone">당신의 말이 승급이 가능한 영역에 위치해있습니다</string>
-	<string name="itNowPromotesToAStrongerPiece">그 말은 이제 승급시키면 더 강한 말이 될 수 있습니다</string>
-	<string name="selectThePieceYouWant">원하는 말을 고르세요!</string>
 	<string name="fundamentals">기본</string>
 	<string name="capture">공격</string>
 	<string name="takeTheEnemyPieces">상대방의 말을 잡으세요</string>
@@ -114,10 +104,6 @@ Take the enemy pieces!</string>
 	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
 	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">상대한테서 그 어떤 말도 그냥 뺏기지 않도록 하세요!</string>
-	<string name="combat">전투</string>
-	<string name="captureAndDefendPieces">공격하면서 방어하세요</string>
-	<string name="combatIntro">훌륭한 전사는 공격과 방어 둘다 잘하기 마련입니다</string>
-	<string name="combatComplete">축하합니다! 쇼기 말을 두는 법을 배웠습니다!</string>
 	<string name="checkInOne">한 수 안에 체크하기</string>
 	<string name="attackTheOpponentsKing">상대의 \'왕장/옥장[王将/玉将]\'을 공격해라</string>
 	<string name="checkInOneIntro">상대의 왕을 공격하세요. 상대는 어쩔 수 없이 방어할 겁니다!</string>
@@ -132,10 +118,8 @@ Take the enemy pieces!</string>
 다른 말로 공격을 막을 수는 있습니다!</string>
 	<string name="youCanGetOutOfCheckByTaking">최선의 방어는 공격입니다.
 왕을 공격하는 말을 공격하세요!</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">\'계마[桂馬]\'가 당신의 방어를 뚫고 체크합니다!</string>
 	<string name="getOutOfCheck">Get out of check!</string>
 	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
-	<string name="escapeOrBlock">왕을 피신시키거나 공격을 막으세요!</string>
 	<string name="outOfCheckComplete">축하합니다! 체크당하면 꼭 벗어나야 함을 명심하세요!</string>
 	<string name="mateInOne">한 수 안에 \'체크메이트[詰み]\'하기</string>
 	<string name="defeatTheOpponentsKing">상대의 왕을 굴복시키세요</string>
@@ -175,9 +159,6 @@ Take the enemy pieces!</string>
 	<string name="evaluatePieceStrength">말의 강함을 대략 평가해봅시다</string>
 	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
 The king is priceless! Losing it means losing the game.</string>
-	<string name="queenOverBishop">가장 높은 가치가 있는 말을 잡으세요!
-힌트: 
-금장/은장[金将/銀将] &gt; 각행[角行]</string>
 	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
 Take the most valuable piece.</string>
 	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
@@ -190,24 +171,14 @@ Take the most valuable piece.</string>
 	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
 	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
-	<string name="takeThePieceWithTheHighestValue">가장 높은 가치가 있는 말을 잡으세요!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
-	<string name="checkInTwo">두 수 안에 체크하기</string>
-	<string name="twoMovesToGiveCheck">두 수 만에 위협하기</string>
-	<string name="checkInTwoIntro">두 수 만에 상대의 왕을 체크시킬 방법을 찾아내세요!</string>
-	<string name="checkInTwoGoal">두 수 안에 킹을 위협하세요!</string>
-	<string name="checkInTwoComplete">축하합니다! 상대방을 체크시키면 상대가 둘 수는 제한적으로 변합니다!</string>
 	<string name="whatNext">더 나아가기</string>
 	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
 	<string name="register">회원가입</string>
 	<string name="getAFreeLishogiAccount">무료로 Lishogi 계정을 만들어보세요</string>
-	<string name="practice">연습</string>
-	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
 	<string name="exerciseYourTacticalSkills">대처능력을 길러보세요</string>
 	<string name="shogiResources">쇼기 자료</string>
 	<string name="curatedShogiResources">다양한 쇼기 자료를 볼 수 있습니다</string>
-	<string name="videos">동영상</string>
-	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
 	<string name="playPeople">다른 사람과 대국</string>
 	<string name="opponentsFromAroundTheWorld">전세계 사람들과 대국해보세요</string>
 	<string name="playMachine">컴퓨터와 대국</string>
@@ -225,9 +196,10 @@ Take the most valuable piece.</string>
 	<string name="nailedIt">바로 그거에요</string>
 	<string name="rightOn">맞습니다!</string>
 	<string name="stageXComplete">%s번 스테이지 완료</string>
-	<string name="yourScore">당신의 점수</string>
 	<string name="next">다음</string>
 	<string name="backToMenu">메뉴로 돌아가기</string>
 	<string name="puzzleFailed">잘못된 수입니다</string>
 	<string name="retry">다시</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>
