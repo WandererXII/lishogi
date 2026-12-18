@@ -12,9 +12,16 @@ export default function boot(
   let ctrl: LobbyController | undefined;
   const nbRoundSpread = spreadNumber('#nb_games_in_play > strong', 8);
   const nbUserSpread = spreadNumber('#nb_connected_players > strong', 10);
+  const safeDecode = (s: string | undefined): string => {
+    try {
+      return decodeURIComponent(s ?? '');
+    } catch {
+      return '';
+    }
+  };
   const getParameterByName = <T extends string>(name: string): T | undefined => {
     const match = RegExp(`[?&]${name}=([^&]*)`).exec(location.search);
-    return match ? (decodeURIComponent(match[1]) as T) : undefined;
+    return match ? ((safeDecode(match[1]) || undefined) as T | undefined) : undefined;
   };
 
   opts.socketSend = wsConnect('/lobby/socket/v4', false, {
@@ -84,12 +91,11 @@ export default function boot(
           .slice(1)
           .split('&')
           .map(p => p.split('='))
-          .reduce((obj, [key, value]) => ({ ...obj, [key]: decodeURIComponent(value) }), {})
+          .reduce((obj, [key, value]) => ({ ...obj, [key]: safeDecode(value) }), {})
       : {};
 
     if (setupData.sfen) {
       setupData.position = Position.fromPosition.toString();
-      setupData.handicap = '';
     } else {
       setupData.position = Position.initial.toString();
     }

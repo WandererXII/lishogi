@@ -25,6 +25,7 @@ import {
   fieldId,
   formatMinutes,
   incChoices,
+  Mode,
   maxRatingChoices,
   minRatingChoices,
   modeChoicesTranslated,
@@ -177,8 +178,8 @@ function sfenInput(ctrl: SetupCtrl): VNode {
       failure: ctrl.invalidSfen,
     },
     hook: {
-      ...bind('keyup', e => {
-        const sfen = (e.target as HTMLSelectElement).value;
+      ...bind('input', e => {
+        const sfen = (e.target as HTMLInputElement).value;
         ctrl.set('sfen', sfen);
       }),
       postpatch: (_, vnode) => {
@@ -266,12 +267,12 @@ function timeControlExtra(ctrl: SetupCtrl): VNode {
 function mode(ctrl: SetupCtrl): VNode {
   return h('div.setup-mode.section', [
     radioGroup(ctrl, 'mode', modeChoicesTranslated, ctrl.canBeRated() ? undefined : 1),
-    ctrl.key === 'hook'
+    ctrl.key === 'hook' && !ctrl.isAnon()
       ? h('div.setup-rating-range', [
           h('div.label', [i18n('ratingRange')]),
           h('div.small-sliders', [
             slider(ctrl, 'ratingMin', minRatingChoices),
-            h('div.rating-values', [
+            h('div.rating-values', { class: { failure: !ctrl.validRatingRange() } }, [
               h('strong.right', `-${ctrl.data.ratingMin}`),
               ' / ',
               h('strong', `+${ctrl.data.ratingMax}`),
@@ -374,7 +375,14 @@ function innerModalNvui(ctrl: SetupCtrl): MaybeVNodes {
             : undefined,
         ])
       : undefined,
-    selectNvui(ctrl, i18n('timeControl'), 'timeMode', timeModeChoicesTranslated),
+    selectNvui(
+      ctrl,
+      i18n('timeControl'),
+      'timeMode',
+      ctrl.isAnon()
+        ? timeModeChoicesTranslated.filter(t => t[0] !== TimeMode.Corres)
+        : timeModeChoicesTranslated,
+    ),
     ctrl.isCorres()
       ? h('div', [
           selectNvui(
@@ -390,7 +398,16 @@ function innerModalNvui(ctrl: SetupCtrl): MaybeVNodes {
           selectNvui(ctrl, i18n('periods'), 'periods', periodChoices),
           selectNvui(ctrl, i18n('incrementInSeconds'), 'increment', incChoices),
         ]),
-    ctrl.key !== 'ai' ? selectNvui(ctrl, i18n('mode'), 'mode', modeChoicesTranslated) : undefined,
+    ctrl.key !== 'ai'
+      ? selectNvui(
+          ctrl,
+          i18n('mode'),
+          'mode',
+          ctrl.canBeRated()
+            ? modeChoicesTranslated
+            : modeChoicesTranslated.filter(m => m[0] !== Mode.Rated),
+        )
+      : undefined,
     ctrl.key === 'ai' ? selectNvui(ctrl, i18n('level'), 'level', aiLevelChoices) : undefined,
     h('div.color-submit', [
       h('label', { attrs: { for: 'ls-color-submit' } }, i18n('side')),
@@ -416,13 +433,17 @@ function innerModalNvui(ctrl: SetupCtrl): MaybeVNodes {
       h(
         'button',
         {
-          attrs: { type: 'submit' },
+          attrs: { type: 'submit', disabled: !ctrl.canSubmit() },
           hook: bind('click', () => {
             ctrl.submit(color);
           }),
         },
         i18n('createAGame'),
       ),
+    ]),
+    h('div', { attrs: { role: 'status' } }, [
+      ctrl.submitted ? i18n('waiting') : null,
+      ctrl.error ? h('div.setup-error', { attrs: { role: 'alert' } }, ctrl.error) : null,
     ]),
     rating(ctrl),
   ];

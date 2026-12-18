@@ -89,7 +89,7 @@ final class Setup(
                 json = jsonFormError(err),
               ),
             config =>
-              userId.filter(_.nonEmpty) ?? env.user.repo.enabledById flatMap { destUser =>
+              userId.filter(_.nonEmpty) ?? env.user.repo.enabledNamed flatMap { destUser =>
                 destUser ?? { env.challenge.granter(ctx.me, _, config.perfType) } flatMap {
                   case _ if userId.exists(_.nonEmpty) && destUser.isEmpty =>
                     negotiate(

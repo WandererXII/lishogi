@@ -45,7 +45,8 @@ export function setupFromPreset(preset: Preset, opts: PresetOpts): Promise<any> 
     mode: (opts.isAnon ? 0 : 1).toString(),
     ratingRange: rating
       ? [
-          rating.rating - Number.parseInt(opts.ratingDiff()),
+          // the server rejects negative numbers; its rating floor is 400
+          Math.max(rating.rating - Number.parseInt(opts.ratingDiff()), 400),
           rating.rating + Number.parseInt(opts.ratingDiff()),
         ].join('-')
       : '',
@@ -61,7 +62,6 @@ export function setupFromPreset(preset: Preset, opts: PresetOpts): Promise<any> 
           ...data,
           sfen: '',
           level: preset.ai.toString(),
-          position: 'default',
         },
       })
       .then(data => {
