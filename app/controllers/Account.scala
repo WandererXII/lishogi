@@ -331,7 +331,7 @@ final class Account(
                   json = BadRequest(errorsAsJson(err)).fuccess,
                 ),
               _ =>
-                env.user.repo.setKid(me, getBool("v")) >>
+                setKid(me, getBool("v")) >>
                   negotiate(
                     html = Redirect(routes.Account.kid).flashSuccess.fuccess,
                     json = jsonOkResult.fuccess,
@@ -343,8 +343,14 @@ final class Account(
 
   def apiKidPost =
     Scoped(_.Preference.Write) { req => me =>
-      env.user.repo.setKid(me, getBool("v", req)) inject jsonOkResult
+      setKid(me, getBool("v", req)) inject jsonOkResult
     }
+
+  private def setKid(me: UserModel, kid: Boolean): Funit =
+    env.user.repo.setKid(me, kid) >>
+      (kid ?? env.notifyM.api.removePrivateMessagesFromPlayers(
+        lila.notify.Notification.Notifies(me.id),
+      ))
 
   private def currentSessionId(implicit ctx: Context) =
     ~lila.common.HTTPRequest.userSessionId(ctx.req)

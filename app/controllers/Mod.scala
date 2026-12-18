@@ -118,7 +118,10 @@ final class Mod(
 
   def kid(username: String) =
     OAuthMod(_.SetKidMode) { _ => me =>
-      modApi.setKid(me.id, username) map some
+      modApi.setKid(me.id, username) >>
+        env.notifyM.api.removePrivateMessagesFromPlayers(
+          lila.notify.Notification.Notifies(UserModel.normalize(username)),
+        ) map some
     }(actionResult(username))
 
   def deletePmsAndChats(username: String) =

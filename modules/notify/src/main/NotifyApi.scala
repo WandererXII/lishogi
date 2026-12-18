@@ -80,7 +80,12 @@ final class NotifyApi(
     repo.markManyRead(selector ++ $doc("notifies" -> notifies, "read" -> false)) >>-
       unreadCountCache.invalidate(notifies)
 
-  def exists = repo.exists _
+  // kids can only open their thread with lishogi
+  def removePrivateMessagesFromPlayers(notifies: Notification.Notifies): Funit =
+    remove(
+      notifies,
+      $doc("content.type" -> "privateMessage", "content.user" $ne lila.user.User.lishogiId),
+    )
 
   private def shouldSkip(notification: Notification) =
     // kids only get private message notifications from lishogi (the only thread they can open)
