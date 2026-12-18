@@ -169,10 +169,18 @@ export default class MsgCtrl {
   searchInput = (q: string): void => {
     this.search.input = q;
     if (q[1])
-      network.search(q).then((res: SearchResult) => {
-        this.search.result = this.search.input[1] ? res : undefined;
-        this.redraw();
-      });
+      network.search(q).then(
+        (res: SearchResult) => {
+          if (this.search.input !== q) return;
+          this.search.result = res;
+          this.redraw();
+        },
+        () => {
+          if (this.search.input !== q) return;
+          this.search.result = undefined;
+          this.redraw();
+        },
+      );
     else {
       this.search.result = undefined;
       this.redraw();

@@ -25,10 +25,17 @@ export function renderInput(ctrl: MsgCtrl): VNode {
               );
               input.addEventListener('blur', () =>
                 setTimeout(() => {
+                  const active = document.activeElement;
+                  if (active === input || input.closest('.msg-app__side')?.contains(active)) return;
                   input.value = '';
                   ctrl.searchInput('');
                 }, 500),
               );
+            },
+            postpatch(_, vnode) {
+              const input = vnode.elm as HTMLInputElement;
+              if (!ctrl.search.input && input.value && document.activeElement !== input)
+                input.value = '';
             },
           },
         }),
