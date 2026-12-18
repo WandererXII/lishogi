@@ -1,4 +1,5 @@
 import type { Hands, Pieces } from 'shogiground/types';
+import { dimensions } from 'shogiops/position/util';
 import { renderPieceKeys, renderPiecesOn, type Style } from './shogi';
 
 export const commands = {
@@ -12,8 +13,16 @@ export const commands = {
   },
   scan: {
     help: 's: Read pieces on a rank or file. Example: s 1, scan a.',
-    apply(c: string, pieces: Pieces, style: Style): string | undefined {
-      return tryC(c, /^s ([1-9a-i][a-i]?)$/i, p => renderPiecesOn(pieces, p, style));
+    apply(c: string, pieces: Pieces, style: Style, variant: VariantKey): string | undefined {
+      const dims = dimensions(variant);
+      return tryC(c, /^s(?:can)? ([1-9][a-i]?|[a-i])$/i, p => {
+        const q = p.toLowerCase();
+        const file = q.match(/[1-9]/)?.[0];
+        const rank = q.match(/[a-i]/)?.[0];
+        if ((file && Number(file) > dims.files) || (rank && rank.charCodeAt(0) - 97 >= dims.ranks))
+          return undefined;
+        return renderPiecesOn(pieces, q, style);
+      });
     },
   },
 };

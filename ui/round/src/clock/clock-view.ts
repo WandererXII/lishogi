@@ -2,6 +2,7 @@ import { icons } from 'common/icons';
 import * as game from 'game';
 import type { Player } from 'game/interfaces';
 import { ids } from 'game/status';
+import { i18nPluralSame } from 'i18n';
 import { type Hooks, h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import type { Position } from '../interfaces';
@@ -54,6 +55,12 @@ export function renderClock(ctrl: RoundController, player: Player, position: Pos
               attrs: { role: 'timer' },
               hook: timeHook,
             }),
+            clock.byoyomi && !ctrl.goneBerserk[player.color]
+              ? h(
+                  'span.periods',
+                  `, ${i18nPluralSame('nvui:nbByoyomiPeriodsLeft', clock.totalPeriods - clock.curPeriods[player.color])}`,
+                )
+              : null,
           ]),
         ]
       : [

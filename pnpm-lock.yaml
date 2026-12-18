@@ -817,6 +817,9 @@ importers:
       common:
         specifier: workspace:*
         version: link:../common
+      i18n:
+        specifier: workspace:*
+        version: link:../i18n
       keyboard-move:
         specifier: workspace:*
         version: link:../keyboard-move

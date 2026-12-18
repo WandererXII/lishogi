@@ -133,8 +133,8 @@ function main(redraw: Redraw) {
             'pre.hand',
             renderHand(
               'top',
-              opposite(ctrl.data.player.color),
-              ctrl.shogiground.state.hands.handMap.get(opposite(ctrl.data.player.color)),
+              ctrl.bottomColor(),
+              ctrl.shogiground.state.hands.handMap,
               ctrl.data.game.variant.key,
               style,
             ),
@@ -143,7 +143,7 @@ function main(redraw: Redraw) {
             'pre.board',
             renderBoard(
               ctrl.shogiground.state.pieces,
-              ctrl.data.player.color,
+              ctrl.bottomColor(),
               ctrl.data.game.variant.key,
               style,
             ),
@@ -152,8 +152,8 @@ function main(redraw: Redraw) {
             'pre.hand',
             renderHand(
               'bottom',
-              ctrl.data.player.color,
-              ctrl.shogiground.state.hands.handMap.get(ctrl.data.player.color),
+              ctrl.bottomColor(),
+              ctrl.shogiground.state.hands.handMap,
               ctrl.data.game.variant.key,
               style,
             ),
@@ -206,10 +206,10 @@ function onSubmit(
   };
 }
 
-const shortCommands = ['p', 's'];
+const shortCommands = ['p', 's', 'scan'];
 
 function isShortCommand(input: string): boolean {
-  return shortCommands.includes(input.split(' ')[0]);
+  return shortCommands.includes(input.split(' ')[0].toLowerCase());
 }
 
 function onCommand(
@@ -222,7 +222,7 @@ function onCommand(
   const hands = ctrl.shogiground.state.hands.handMap;
   notify(
     commands.piece.apply(c, pieces, hands, style) ||
-      commands.scan.apply(c, pieces, style) ||
+      commands.scan.apply(c, pieces, style, ctrl.data.game.variant.key) ||
       `Invalid command: ${c}`,
   );
 }
