@@ -1,5 +1,5 @@
 export interface LishogiModules {
-  challenge?: (opts: any) => { update: (d: any) => any };
+  challenge?: (opts: any) => { update: (d: any) => any; reload: () => void; retry: () => void };
   dasher?: () => Promise<any>;
   editor?: (opts: any) => any;
   keyboardMove?: (opts: any) => any;

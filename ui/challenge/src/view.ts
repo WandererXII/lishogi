@@ -17,67 +17,60 @@ import type {
 export function loaded(ctrl: Ctrl): VNode {
   return ctrl.redirecting()
     ? h('div#challenge-app.dropdown', h('div.initiating', spinner()))
-    : h('div#challenge-app.links.dropdown.rendered', renderContent(ctrl));
-}
-
-export function loading(): VNode {
-  return h('div#challenge-app.links.dropdown.rendered', [h('div.empty.loading', '-')]);
+    : h('div#challenge-app.links.dropdown', renderContent(ctrl));
 }
 
 function renderContent(ctrl: Ctrl): VNode[] {
   const d = ctrl.data();
-  const nb = d.in.length + d.out.length;
-  return nb ? [allChallenges(ctrl, d, nb)] : [empty()];
+  return d.in.length + d.out.length ? [allChallenges(ctrl, d)] : [empty()];
 }
 
-function allChallenges(ctrl: Ctrl, d: ChallengeData, nb: number): VNode {
+function allChallenges(ctrl: Ctrl, d: ChallengeData): VNode {
   return h(
     'div.challenges',
-    {
-      class: { many: nb > 3 },
-    },
     d.in.map(challenge(ctrl, 'in')).concat(d.out.map(challenge(ctrl, 'out'))),
   );
 }
 
 function challenge(ctrl: Ctrl, dir: ChallengeDirection) {
   return (c: Challenge) => {
-    return h(
-      `div.challenge.${dir}.c-${c.id}${c.tourInfo ? '.tour-info' : ''}`,
-      {
-        class: {
-          declined: !!c.declined,
-        },
-      },
-      [
-        h('div.content', [
-          h('div.head', renderUser(dir === 'in' ? c.challenger : c.destUser)),
-          h(
-            'div.desc',
-            c.tourInfo
-              ? h(
-                  'a',
-                  { attrs: { href: `/tournament/${c.tourInfo.tourId}` } },
-                  [
-                    c.tourInfo.tourName || i18n('tournament'),
-                    c.tourInfo.arrName || timeControl(c.timeControl),
-                  ]
-                    .filter(s => s)
-                    .join(' - '),
-                )
-              : [
-                  c.rated ? i18n('rated') : i18n('casual'),
-                  timeControl(c.timeControl),
-                  i18nVariant(c.variant.key),
-                ].join(' - '),
-          ),
+    return h(`div.challenge.${dir}.c-${c.id}${c.tourInfo ? '.tour-info' : ''}`, [
+      h('div.content', [
+        h('div.head', renderUser(dir === 'in' ? c.challenger : c.destUser)),
+        h('div.desc', [
+          c.proMode
+            ? h('span.pro-mode', {
+                attrs: {
+                  'data-icon': icons.crown,
+                  title: i18n('proMode'),
+                  role: 'img',
+                  'aria-label': i18n('proMode'),
+                },
+              })
+            : null,
+          c.tourInfo
+            ? h(
+                'a',
+                { attrs: { href: `/tournament/${c.tourInfo.tourId}` } },
+                [
+                  c.tourInfo.tourName || i18n('tournament'),
+                  c.tourInfo.arrName || timeControl(c.timeControl),
+                ]
+                  .filter(s => s)
+                  .join(' - '),
+              )
+            : [
+                c.rated ? i18n('rated') : i18n('casual'),
+                timeControl(c.timeControl),
+                i18nVariant(c.variant.key),
+              ].join(' - '),
         ]),
-        h('i', {
-          attrs: { 'data-icon': c.tourInfo ? icons.trophy : c.perf.icon },
-        }),
-        h('div.buttons', (dir === 'in' ? inButtons : outButtons)(ctrl, c)),
-      ],
-    );
+      ]),
+      h('i', {
+        attrs: { 'data-icon': c.tourInfo ? icons.trophy : c.perf.icon },
+      }),
+      h('div.buttons', (dir === 'in' ? inButtons : outButtons)(ctrl, c)),
+    ]);
   };
 }
 
@@ -146,8 +139,8 @@ function timeControl(c: TimeControl): string {
   }
 }
 
-function renderUser(u?: ChallengeUser): VNode {
-  if (!u) return h('span', 'Open challenge');
+function renderUser(u?: ChallengeUser | null): VNode {
+  if (!u) return h('span', i18n('openChallenge'));
   return h(
     'a.ulpt.user-link',
     {
@@ -159,7 +152,7 @@ function renderUser(u?: ChallengeUser): VNode {
       ...usernameVNodes({
         username: u.name,
         rank: !u.provisional ? rankFromRating(u.rating) : undefined,
-        title: u.title,
+        title: u.title || undefined,
         countryCode: u.countryCode,
       }),
       h(

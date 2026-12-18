@@ -34,12 +34,6 @@
       }
     }
 
-    &.declined {
-      height: 0;
-      padding: 0;
-      opacity: 0;
-    }
-
     .buttons {
       position: absolute;
       opacity: 0;
@@ -151,6 +145,11 @@
       display: block;
       width: 196px;
       text-align: left;
+    }
+
+    .desc .pro-mode {
+      color: theme.$c-brag;
+      margin-right: 0.3em;
     }
 
     .head {

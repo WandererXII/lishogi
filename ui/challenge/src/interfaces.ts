@@ -2,7 +2,6 @@ export interface ChallengeOpts {
   data?: ChallengeData;
   show(): void;
   setCount(nb: number): void;
-  pulse(): void;
 }
 
 export interface Ctrl {
@@ -21,7 +20,7 @@ export interface ChallengeUser {
   name: string;
   rating: number;
   provisional?: boolean;
-  title?: string;
+  title?: string | null;
   online?: boolean;
   patron?: boolean;
   countryCode?: string;
@@ -32,26 +31,26 @@ export interface TimeControl {
   type: 'clock' | 'correspondence' | 'unlimited';
   show?: string;
   daysPerTurn?: number;
-  limit: number;
-  increment: number;
+  limit?: number;
+  increment?: number;
 }
 
 export interface Challenge {
   id: string;
   direction: ChallengeDirection;
   status: ChallengeStatus;
-  challenger?: ChallengeUser;
-  destUser?: ChallengeUser;
+  challenger?: ChallengeUser | null;
+  destUser?: ChallengeUser | null;
   variant: Variant;
-  initialSfen: Sfen;
+  initialSfen?: Sfen;
   rated: boolean;
+  proMode?: boolean;
   timeControl: TimeControl;
-  color: Color;
+  color: Color | 'random';
   perf: {
     icon: string;
     name: string;
   };
-  declined?: boolean;
   tourInfo?: {
     tourId: string;
     tourName?: string;
