@@ -58,8 +58,15 @@ export function report(name: string, text: string): Promise<any> {
   });
 }
 
-export function post(dest: string, text: string): void {
-  window.lishogi.pubsub.emit('socket.send', 'msgSend', { dest, text });
+const maxFrameBytes = 8192; // lila-ws maxFramePayloadLength, larger frames are dropped
+
+// false if the message is too big to be sent
+export function post(dest: string, text: string, id: string): boolean {
+  const d = { dest, text, id };
+  if (new TextEncoder().encode(JSON.stringify({ t: 'msgSend', d })).length > maxFrameBytes)
+    return false;
+  window.lishogi.pubsub.emit('socket.send', 'msgSend', d);
+  return true;
 }
 
 export function setRead(dest: string): void {
@@ -78,7 +85,7 @@ export function websocketHandler(ctrl: MsgCtrl) {
       read: false,
     });
   });
-  listen('socket.in.msgType', ctrl.receiveTyping);
+  listen('socket.in.msgType', (userId: string) => ctrl.receiveTyping(userId));
   listen('socket.in.msgReject', ctrl.receiveReject);
   listen('socket.in.blockedBy', ctrl.changeBlockBy);
   listen('socket.in.unblockedBy', ctrl.changeBlockBy);

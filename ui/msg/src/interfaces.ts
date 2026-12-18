@@ -14,12 +14,12 @@ export interface User {
   id: string;
   name: string;
   title?: string;
-  patron: boolean;
-  online: boolean;
+  patron?: boolean;
+  online?: boolean;
   countryCode?: string;
 }
 interface Me extends User {
-  kid: boolean;
+  kid?: boolean;
 }
 export interface Msg {
   user: string;
@@ -57,7 +57,6 @@ export interface SearchResult {
 }
 
 export interface Typing {
-  user: string;
   timeout: number;
 }
 
