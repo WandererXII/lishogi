@@ -31,6 +31,7 @@ declare global {
     YaneuraOu_K_P?: WasmEngineModule;
     YaneuraOu_K_P_Micro?: WasmEngineModule;
     Nagisa?: WasmEngineModule;
+    P2Shogi?: WasmEngineModule;
     Fairy?: WasmEngineModule;
   }
 }
@@ -92,12 +93,14 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
     YaneuraOu_K_P: new Protocol(),
     YaneuraOu_K_P_Micro: new Protocol(),
     Nagisa: new Protocol(),
+    P2Shogi: new Protocol(),
     Stockfish: new Protocol(),
   };
   private static engine: {
     YaneuraOu_K_P?: Engine;
     YaneuraOu_K_P_Micro?: Engine;
     Nagisa?: Engine;
+    P2Shogi?: Engine;
     Stockfish?: Engine;
   } = {};
 

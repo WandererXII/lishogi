@@ -5,7 +5,7 @@ import type { Outcome } from 'shogiops/types';
 export type CevalTechnology = 'hce' | 'nnue' | 'none'; // at least show cloud analysis for none
 
 /** NNUE engine variants shipped with the client. */
-export type NnueEngine = 'yaneuraou-mini' | 'yaneuraou-micro' | 'nagisa';
+export type NnueEngine = 'yaneuraou-mini' | 'yaneuraou-micro' | 'nagisa' | 'p2shogi';
 
 export interface Eval {
   cp?: number;

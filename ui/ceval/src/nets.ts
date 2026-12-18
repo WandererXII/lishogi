@@ -1,6 +1,6 @@
 import type { NnueEngine } from './types';
 
-export type NnueModule = 'YaneuraOu_K_P' | 'YaneuraOu_K_P_Micro' | 'Nagisa';
+export type NnueModule = 'YaneuraOu_K_P' | 'YaneuraOu_K_P_Micro' | 'Nagisa' | 'P2Shogi';
 
 /**
  * Registry of the NNUE engines shipped with the client.
@@ -63,6 +63,17 @@ export const nnueNets: NnueNet[] = [
     version: 'nagisa-v4',
     evalFiles: ['nn.bin', 'progress.bin', 'eval_options.txt'],
     minMemoryPages: 16384,
+    maxThreads: 1,
+  },
+  {
+    value: 'p2shogi',
+    nameJa: 'p2shogi v9',
+    name: 'p2shogi v9',
+    dir: 'yaneuraou.p2nnue',
+    module: 'P2Shogi',
+    version: 'p2shogi-v9',
+    evalFiles: ['nn.bin', 'opn.bin', 'kh.bin', 'kh.bin.json', 'progress.bin'],
+    minMemoryPages: 20480,
     maxThreads: 1,
   },
 ];

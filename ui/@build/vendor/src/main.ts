@@ -35,6 +35,7 @@ async function main(): Promise<void> {
       'yaneuraou.k-p',
       'yaneuraou.k-p-micro',
       'yaneuraou.nagisa',
+      'yaneuraou.p2nnue',
       'typeahead',
     ];
 
