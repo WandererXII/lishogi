@@ -67,21 +67,29 @@ export default function boot(
   const $startButtons = $('.lobby__start');
   const clickEvent = opts.blindMode ? 'click' : 'mousedown';
 
+  const openSetup = (el: HTMLElement) => {
+    $(el).addClass('active').siblings().removeClass('active');
+    const cls = el.classList;
+    const sKey = cls.contains('config_hook')
+      ? 'hook'
+      : cls.contains('config_friend')
+        ? 'friend'
+        : 'ai';
+    ctrl.setupCtrl.open(sKey);
+    ctrl.redraw();
+  };
+
   $startButtons
     .find('button:not(.disabled)')
     .on(clickEvent, function (this: HTMLElement) {
-      $(this).addClass('active').siblings().removeClass('active');
-      const cls = this.classList;
-      const sKey = cls.contains('config_hook')
-        ? 'hook'
-        : cls.contains('config_friend')
-          ? 'friend'
-          : 'ai';
-      ctrl.setupCtrl.open(sKey);
-      ctrl.redraw();
+      openSetup(this);
       return false;
     })
-    .on('click', () => false);
+    .on('click', function (this: HTMLElement, e: Event) {
+      // Enter/Space fire a click with no pointer (detail 0); mousedown already handled pointer clicks
+      if (!opts.blindMode && (e as MouseEvent).detail === 0) openSetup(this);
+      return false;
+    });
 
   const hash = location.hash;
 

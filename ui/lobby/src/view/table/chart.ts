@@ -1,16 +1,21 @@
 import { icons } from 'common/icons';
 import { getPerfIcon } from 'common/perf-icons';
-import { bind } from 'common/snabbdom';
 import { i18n, i18nPluralSame } from 'i18n';
 import { i18nPerf } from 'i18n/perf';
 import { rankFromRating, rankTagHtml } from 'shogi/rank';
 import { h, type VNode } from 'snabbdom';
 import type LobbyController from '../../ctrl';
 import type { Hook, Seek } from '../../interfaces';
-import { isHook } from '../../util';
+import { handicapText, isHook } from '../../util';
+import { bindActivate } from '../util';
 
 function percents(v: number) {
   return `${v}%`;
+}
+
+function clickPlot(ctrl: LobbyController, hs: Hook | Seek): void {
+  if (isHook(hs)) ctrl.clickHook(hs.id);
+  else ctrl.clickSeek(hs.id);
 }
 
 function renderPlot(ctrl: LobbyController, hs: Hook | Seek): VNode {
@@ -24,14 +29,16 @@ function renderPlot(ctrl: LobbyController, hs: Hook | Seek): VNode {
     attrs: {
       'data-icon': getPerfIcon(hs.perf),
       style: `bottom:${percents(bottom)};left:${percents(left)}`,
+      role: 'button',
+      tabindex: hs.action === 'unjoinable' ? -1 : 0,
     },
     hook: {
       insert(vnode) {
         window.lishogi.hookTooltip(vnode.elm as HTMLElement, popup => {
-          popup.innerHTML = renderTooltip(hs);
+          popup.innerHTML = renderTooltip(hs, ctrl.isAnon);
           popup
             .querySelector('.inner-clickable')
-            ?.addEventListener('click', () => ctrl.clickHook(hs.id));
+            ?.addEventListener('click', () => clickPlot(ctrl, hs));
         });
         setTimeout(() => {
           (vnode.elm as HTMLElement).classList.remove('new');
@@ -41,7 +48,7 @@ function renderPlot(ctrl: LobbyController, hs: Hook | Seek): VNode {
   });
 }
 
-function renderTooltip(hs: Hook | Seek): string {
+function renderTooltip(hs: Hook | Seek, isAnon: boolean): string {
   const usr = isHook(hs) ? hs.u : hs.username;
   const prov = isHook(hs) ? hs.prov : hs.provisional;
   const color = (isHook(hs) ? hs.c : hs.color) || 'random';
@@ -60,8 +67,10 @@ function renderTooltip(hs: Hook | Seek): string {
   html += `<div>${isHook(hs) ? hs.clock : hs.days ? i18nPluralSame('nbDays', hs.days) : '∞'}</div>`;
   html += `<div>${i18nPerf(hs.perf)}</div>`;
   html += `<div>${(isHook(hs) ? hs.ra : hs.mode) ? i18n('rated') : i18n('casual')}</div>`;
+  const handicap = handicapText(hs);
+  if (handicap) html += `<div class="handicap">${handicap}</div>`;
   if (hs.action === 'unjoinable')
-    html += `<div class="not-allowed">${usr ? i18n('outsideYourRating') : i18n('registeredJoinTheGame')}</div>`;
+    html += `<div class="not-allowed">${isAnon ? i18n('registeredJoinTheGame') : i18n('outsideYourRating')}</div>`;
 
   html += '</div>';
   html += '</div>';
@@ -147,8 +156,8 @@ function renderYAxis() {
 export function toggle(ctrl: LobbyController): VNode {
   return h('i.toggle', {
     key: 'set-mode-list',
-    attrs: { title: i18n('list'), 'data-icon': icons.list },
-    hook: bind('mousedown', _ => ctrl.setMode('list'), ctrl.redraw),
+    attrs: { title: i18n('list'), 'data-icon': icons.list, tabindex: 0, role: 'button' },
+    hook: bindActivate('mousedown', () => ctrl.setMode('list'), ctrl.redraw),
   });
 }
 
@@ -180,11 +189,12 @@ export function render(
     h(
       'div.canvas',
       {
-        hook: bind(
+        hook: bindActivate(
           'click',
-          e => {
-            if ((e.target as HTMLElement).classList.contains('plot'))
-              ctrl.clickHook((e.target as HTMLElement).id);
+          el => {
+            if (!el.classList.contains('plot')) return;
+            if (tab === 'seeks') ctrl.clickSeek(el.id);
+            else ctrl.clickHook(el.id);
           },
           ctrl.redraw,
         ),

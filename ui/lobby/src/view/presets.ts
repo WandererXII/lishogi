@@ -1,7 +1,6 @@
 import { clockShow } from 'common/clock';
 import { useJapanese } from 'common/common';
 import { icons } from 'common/icons';
-import { bind } from 'common/snabbdom';
 import { i18n, i18nFormat, i18nPluralSame } from 'i18n';
 import { i18nPerf } from 'i18n/perf';
 import { colonSymbol } from 'i18n/util';
@@ -9,6 +8,7 @@ import { engineName } from 'shogi/engine-name';
 import { type Hooks, h, type VNode, type VNodes } from 'snabbdom';
 import type LobbyController from '../ctrl';
 import type { Hook, Preset, PresetOpts, Seek } from '../interfaces';
+import { bindActivate } from './util';
 
 export function render(ctrl: LobbyController): VNodes {
   return ctrl.allPresets
@@ -58,17 +58,14 @@ function slider(ctrl: LobbyController, options: number[]): VNode {
 }
 
 export function presetHooks(ctrl: LobbyController): Hooks {
-  return bind(
+  return bindActivate(
     'click',
-    e => {
-      const id =
-        (e.target as HTMLElement).getAttribute('data-id') ||
-        ((e.target as HTMLElement).parentNode as HTMLElement).getAttribute('data-id');
-      if (id === 'custom') $('.config_hook').trigger('mousedown');
-      else {
-        const preset = ctrl.allPresets.find(p => p.id === id);
-        if (preset) ctrl.clickPreset(preset);
-      }
+    target => {
+      const el = target.closest<HTMLElement>('[data-id]');
+      if (!el || el.classList.contains('disabled')) return;
+      const id = el.getAttribute('data-id');
+      const preset = ctrl.allPresets.find(p => p.id === id);
+      if (preset) ctrl.clickPreset(preset);
     },
     ctrl.redraw,
   );
@@ -103,8 +100,12 @@ function presetButton(p: Preset, ctrl: LobbyController): VNode {
     (p.timeMode == 2
       ? ctrl.data.seeks.some(s => isSameSeek(p, s, ctrl))
       : ctrl.data.hooks.some(h => isSameHook(h, clock, perf, ctrl)));
-  const attrs: Record<string, string> = {
+  const disabled = ctrl.currentPresetId === p.id || (p.timeMode === 2 && !ctrl.data.me);
+  const attrs: Record<string, string | number | boolean> = {
     'data-id': p.id,
+    role: 'button',
+    tabindex: disabled ? -1 : 0,
+    'aria-disabled': disabled,
   };
   if (p.ai) attrs.title = engineName('standard', undefined, p.ai);
 
@@ -114,7 +115,7 @@ function presetButton(p: Preset, ctrl: LobbyController): VNode {
       attrs,
       class: {
         highlight: p.ai === 1 && ctrl.presetOpts.isNewPlayer,
-        disabled: ctrl.currentPresetId === p.id || (p.timeMode === 2 && !ctrl.data.me),
+        disabled,
       },
     },
     [

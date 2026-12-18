@@ -1,8 +1,8 @@
 import { icons } from 'common/icons';
-import { bind } from 'common/snabbdom';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type LobbyController from '../../ctrl';
+import { bindActivate } from '../util';
 
 function initialize(ctrl: LobbyController, el: HTMLElement) {
   const f = ctrl.filter.data?.form;
@@ -11,9 +11,11 @@ function initialize(ctrl: LobbyController, el: HTMLElement) {
 
   if (f)
     Object.keys(f).forEach(k => {
-      const input = $div.find(`input[name="${k}"]`)[0] as HTMLInputElement;
-      if (input.type == 'checkbox') input.checked = true;
-      else input.value = f[k];
+      const input = $div.find(`input[name="${k}"]`)[0] as HTMLInputElement | undefined;
+      // keys saved while signed in (mode, anonymous) are not in the guest form
+      if (!input) return;
+      // the filter form only has checkboxes
+      input.checked = true;
     });
   else $div.find('input').prop('checked', true);
 
@@ -48,8 +50,10 @@ export function toggle(ctrl: LobbyController, nbFiltered: number): VNode {
     'i.toggle.toggle-filter',
     {
       class: { 'games-filtered': hasFiltered, active: filter.open },
-      hook: bind('mousedown', filter.toggle, ctrl.redraw),
+      hook: bindActivate('mousedown', filter.toggle, ctrl.redraw),
       attrs: {
+        tabindex: 0,
+        role: 'button',
         'data-icon': filter.open ? icons.cancel : icons.filter,
         title: hasFiltered
           ? `${i18n('filterGames')}: ${nbFiltered}`
@@ -62,21 +66,15 @@ export function toggle(ctrl: LobbyController, nbFiltered: number): VNode {
   );
 }
 
-interface FilterNode extends HTMLElement {
-  filterLoaded?: boolean;
-}
-
 export function render(ctrl: LobbyController): VNode {
   return h('div.hook__filters', {
     hook: {
       insert(vnode) {
-        const el = vnode.elm as FilterNode;
-        if (el.filterLoaded) return;
+        const el = vnode.elm as HTMLElement;
         window.lishogi.xhr
           .text('GET', '/setup/filter', undefined, { cache: 'default' })
           .then(html => {
             el.innerHTML = html;
-            el.filterLoaded = true;
             initialize(ctrl, el);
           });
       },

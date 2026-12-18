@@ -6,6 +6,10 @@
   table-layout: fixed;
   width: 100%;
 
+  .handicap {
+    font-size: 0.85em;
+  }
+
   tr {
     &.disabled {
       opacity: 0.4;
