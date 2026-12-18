@@ -89,6 +89,7 @@ object I18nKeys {
   val `serverAnalysis` = new I18nKey("serverAnalysis")
   val `usingServerAnalysis` = new I18nKey("usingServerAnalysis")
   val `loadingEngine` = new I18nKey("loadingEngine")
+  val `engineFailedToLoad` = new I18nKey("engineFailedToLoad")
   val `cloudAnalysis` = new I18nKey("cloudAnalysis")
   val `localAnalysis` = new I18nKey("localAnalysis")
   val `goDeeper` = new I18nKey("goDeeper")

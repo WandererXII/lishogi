@@ -28,6 +28,7 @@ function localEvalInfo(ctrl: ParentCtrl, evs: NodeEvals): MaybeVNodes {
   const ceval = ctrl.getCeval();
   if (!evs.client) {
     if (!ceval.analysable(ctrl.getNode().sfen)) return ['Cannot analyze this position'];
+    if (ceval.failed() && !(evs.server && ctrl.nextNodeBest())) return [i18n('engineFailedToLoad')];
 
     const mb = ceval.downloadProgress() / 1024 / 1024;
     return [
@@ -66,8 +67,8 @@ function localEvalInfo(ctrl: ParentCtrl, evs: NodeEvals): MaybeVNodes {
   return t;
 }
 
-function threatInfo(threat?: Tree.LocalEval | false): string {
-  if (!threat) return i18n('loadingEngine');
+function threatInfo(ceval: CevalCtrl, threat?: Tree.LocalEval | false): string {
+  if (!threat) return ceval.failed() ? i18n('engineFailedToLoad') : i18n('loadingEngine');
   let t = i18nFormat('depthX', `${threat.depth || 0}/${threat.maxDepth}`);
   if (threat.knps) t += `, ${Math.round(threat.knps)}k nodes/s`;
   return t;
@@ -163,7 +164,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
     pearl = '-';
     percent = 0;
   } else {
-    pearl = enabled ? h('i.ddloader') : h('i');
+    pearl = enabled && !instance.failed() ? h('i.ddloader') : h('i');
     percent = 0;
   }
   if (threatMode) {
@@ -202,7 +203,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
             ctrl.outcome() || isImpasseOutcome
               ? [i18n('gameOver')]
               : threatMode
-                ? [threatInfo(threat)]
+                ? [threatInfo(instance, threat)]
                 : localEvalInfo(ctrl, evs),
           ),
         ]),

@@ -78,6 +78,7 @@ export interface CevalCtrl {
   effectiveMaxDepth(): number;
   technology: CevalTechnology;
   downloadProgress: Prop<number>;
+  failed: Prop<boolean>;
   allowed: Prop<boolean>;
   enabled: Prop<boolean>;
   possible: boolean;

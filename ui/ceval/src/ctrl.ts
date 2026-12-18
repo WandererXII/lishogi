@@ -32,7 +32,7 @@ const sharedWasmMemory = (lo: number, hi = 32767): WebAssembly.Memory => {
       return new WebAssembly.Memory({ shared: true, initial: lo, maximum: hi });
     } catch (e) {
       console.error(`Failed to create memory, lo: ${lo}, hi: ${hi}`);
-      if (hi < lo || !(e instanceof RangeError)) throw e;
+      if (hi <= lo || !(e instanceof RangeError)) throw e;
       hi = Math.max(lo, Math.ceil(hi - hi / shrink));
       shrink = shrink === 4 ? 3 : 4;
     }
@@ -161,6 +161,7 @@ export default function (opts: CevalOpts): CevalCtrl {
     technology !== 'none' && opts.possible && analysable && allowed() && enabledAfterDisable(),
   );
   const downloadProgress = prop(0);
+  const failed = prop(false);
   let running = false;
   let lastStarted: Started | false = false; // last started object (for going deeper even if stopped)
   const hovering = prop<Hovering | null>(null);
@@ -248,47 +249,62 @@ export default function (opts: CevalOpts): CevalCtrl {
       }
     }
 
+    failed(false);
+    const onBootFailure = () => {
+      failed(true);
+      running = false;
+      opts.redraw();
+    };
+
+    if (!worker) {
+      try {
+        if (technology == 'nnue') {
+          const minMemory = 2048;
+          const maxMemory = maxWasmPages(minMemory);
+          const net = getNnueNet(nnueEngine());
+          worker = new ThreadedWasmWorker({
+            baseName: net.dir,
+            baseUrl: `vendors/${net.dir}/lib/`,
+            module: net.module,
+            downloadProgress: throttle(200, mb => {
+              downloadProgress(mb);
+              opts.redraw();
+            }),
+            onBootFailure,
+            version: net.version,
+            wasmMemory: sharedWasmMemory(minMemory, maxMemory),
+            // The nets are shipped as external eval files, not embedded.
+            evalFiles: [
+              { url: `vendors/${net.dir}/eval/nn.bin`, fsPath: '/eval/nn.bin' },
+              { url: `vendors/${net.dir}/eval/progress.bin`, fsPath: '/eval/progress.bin' },
+            ],
+            cache: window.indexedDB && new Cache('ceval-wasm-cache'),
+          });
+        } else if (technology == 'hce') {
+          const minMemory = 2048;
+          const maxMemory = maxWasmPages(minMemory);
+          worker = new ThreadedWasmWorker({
+            baseName: 'stockfish',
+            baseUrl: 'vendors/fairy-stockfish-nnue.wasm/',
+            module: 'Stockfish',
+            onBootFailure,
+            version: '4d4b393',
+            wasmMemory: sharedWasmMemory(minMemory, maxMemory),
+          });
+        }
+      } catch (e) {
+        console.error('ceval: failed to create engine', e);
+        onBootFailure();
+        return;
+      }
+    }
+
     // Notify all other tabs to disable ceval.
     window.lishogi.storage.fire('ceval.disable');
     window.lishogi.tempStorage.set(
       'ceval.enabled-after',
       window.lishogi.storage.get('ceval.disable')!,
     );
-
-    if (!worker) {
-      if (technology == 'nnue') {
-        const minMemory = 2048;
-        const maxMemory = maxWasmPages(minMemory);
-        const net = getNnueNet(nnueEngine());
-        worker = new ThreadedWasmWorker({
-          baseName: net.dir,
-          baseUrl: `vendors/${net.dir}/lib/`,
-          module: net.module,
-          downloadProgress: throttle(200, mb => {
-            downloadProgress(mb);
-            opts.redraw();
-          }),
-          version: net.version,
-          wasmMemory: sharedWasmMemory(minMemory, maxMemory),
-          // The nets are shipped as external eval files, not embedded.
-          evalFiles: [
-            { url: `vendors/${net.dir}/eval/nn.bin`, fsPath: '/eval/nn.bin' },
-            { url: `vendors/${net.dir}/eval/progress.bin`, fsPath: '/eval/progress.bin' },
-          ],
-          cache: window.indexedDB && new Cache('ceval-wasm-cache'),
-        });
-      } else if (technology == 'hce') {
-        const minMemory = 2048;
-        const maxMemory = maxWasmPages(minMemory);
-        worker = new ThreadedWasmWorker({
-          baseName: 'stockfish',
-          baseUrl: 'vendors/fairy-stockfish-nnue.wasm/',
-          module: 'Stockfish',
-          version: '4d4b393',
-          wasmMemory: sharedWasmMemory(minMemory, maxMemory),
-        });
-      }
-    }
 
     if (worker) worker.start(work);
 
@@ -337,6 +353,7 @@ export default function (opts: CevalOpts): CevalCtrl {
     possible: opts.possible,
     enabled,
     downloadProgress,
+    failed,
     settingsMenu: createDropdownMenu(opts.redraw),
     showAutoShapes: storedProp('analyse.show-auto-shapes', true),
     showGauge: storedProp('analyse.show-gauge', true),

@@ -390,6 +390,7 @@ declare global {
     | 'serverAnalysis'
     | 'usingServerAnalysis'
     | 'loadingEngine'
+    | 'engineFailedToLoad'
     | 'cloudAnalysis'
     | 'localAnalysis'
     | 'goDeeper'

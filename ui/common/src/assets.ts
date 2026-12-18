@@ -1,7 +1,6 @@
 interface AssetUrlOpts {
   sameDomain?: boolean;
   noVersion?: boolean;
-  version?: string;
 }
 
 export const assetUrl = (path: string, opts?: AssetUrlOpts): string => {

@@ -29,7 +29,7 @@ declare global {
   interface Window {
     YaneuraOu_K_P?: WasmEngineModule;
     YaneuraOu_K_P_Micro?: WasmEngineModule;
-    Fairy?: WasmEngineModule;
+    Stockfish?: WasmEngineModule;
   }
 }
 
@@ -40,8 +40,12 @@ export abstract class AbstractWorker<T> {
 
   start(work: Work): void {
     if (!this.booted) {
-      this.boot({ threads: work.threads, hashSize: work.hashSize });
       this.booted = true;
+      this.boot({ threads: work.threads, hashSize: work.hashSize }).catch(e => {
+        console.error('ceval: engine boot failed', e);
+        this.booted = false;
+        this.onBootFailure(e);
+      });
     }
     this.getProtocol().compute(work);
   }
@@ -55,7 +59,8 @@ export abstract class AbstractWorker<T> {
   }
 
   protected abstract getProtocol(): Protocol;
-  protected abstract boot(cfg: Config): void;
+  protected abstract boot(cfg: Config): Promise<void>;
+  protected abstract onBootFailure(e: unknown): void;
   abstract destroy(): void;
 }
 
@@ -66,6 +71,7 @@ interface ThreadedWasmWorkerOpts {
   version: string;
   wasmMemory: WebAssembly.Memory;
   downloadProgress?: (mb: number) => void;
+  onBootFailure?: (e: unknown) => void;
   cache?: Cache;
   /** Eval files to place in the engine's virtual filesystem before boot. */
   evalFiles?: EvalFile[];
@@ -86,6 +92,10 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
 
   protected getProtocol(): Protocol {
     return ThreadedWasmWorker.protocols[this.opts.module];
+  }
+
+  protected onBootFailure(e: unknown): void {
+    this.opts.onBootFailure?.(e);
   }
 
   /**
@@ -109,7 +119,7 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
 
     const data: ArrayBuffer = await new Promise((resolve, reject) => {
       const req = new XMLHttpRequest();
-      req.open('GET', assetUrl(url, { version }), true);
+      req.open('GET', assetUrl(url), true);
       req.responseType = 'arraybuffer';
       req.onerror = event => reject(event);
       req.onprogress = event => onProgress(event.loaded);
@@ -149,7 +159,9 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
 
     // Report one running total over all files rather than restarting per file.
     const loaded = new Map<string, number>();
+    let finished = false;
     const progress = (url: string) => (bytes: number) => {
+      if (finished) return;
       loaded.set(url, bytes);
       let total = 0;
       for (const n of loaded.values()) total += n;
@@ -175,20 +187,17 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
 
       // Load Emscripten module.
       await loadScript(
-        assetUrl(`${this.opts.baseUrl + this.opts.baseName}.js`, { version, sameDomain: true }),
+        assetUrl(`${this.opts.baseUrl + this.opts.baseName}.js`, { sameDomain: true }),
       );
-      engine = await (window as any)[this.opts.module]!({
+      engine = await window[this.opts.module]!({
         wasmBinary,
-        locateFile: (path: string) =>
-          assetUrl(this.opts.baseUrl + path, {
-            version: version,
-            sameDomain: true,
-          }),
+        locateFile: (path: string) => assetUrl(this.opts.baseUrl + path, { sameDomain: true }),
         wasmMemory: this.opts.wasmMemory,
       });
 
       evalData = await evalDownloads;
     } finally {
+      finished = true;
       this.opts.downloadProgress?.(0);
     }
 

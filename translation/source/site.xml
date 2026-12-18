@@ -91,6 +91,7 @@
 	<string name="serverAnalysis">Server analysis</string>
 	<string name="usingServerAnalysis">Using server analysis</string>
 	<string name="loadingEngine">Loading engine ...</string>
+	<string name="engineFailedToLoad">Engine failed to load</string>
 	<string name="cloudAnalysis">Cloud analysis</string>
 	<string name="localAnalysis">Local analysis</string>
 	<string name="goDeeper" comment="Engine depth">Go deeper</string>
