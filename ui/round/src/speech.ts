@@ -12,9 +12,7 @@ export function setup(ctrl: RoundController): void {
 
 function onSpeechChange(ctrl: RoundController) {
   return (enabled: boolean) => {
-    if (!window.lishogi.modules.speech && enabled)
-      loadLishogiScript('speech').then(() => status(ctrl));
-    else if (window.lishogi.modules.speech && !enabled) window.lishogi.modules.speech = undefined;
+    if (enabled) loadLishogiScript('speech').then(() => status(ctrl));
   };
 }
 
@@ -29,20 +27,26 @@ export function status(ctrl: RoundController): void {
     ctrl.data.game.winner,
     handicap,
   );
-  if (ctrl.data.game.status.name === 'started') notation(ctrl.stepAt(ctrl.ply)?.notation);
+  if (ctrl.data.game.status.name === 'started')
+    notation(ctrl.stepAt(ctrl.ply)?.notation, ctrl.data.game.variant.key);
   else if (window.lishogi.modules.speech) {
-    window.lishogi.sound.say({ en: s, ja: s }, false);
+    window.lishogi.sound.say({ translated: s }, false);
     const w = ctrl.data.game.winner;
     const text = w && i18nFormatCapitalized('xIsVictorious', colorName(w, handicap));
-    if (text) window.lishogi.sound.say({ en: text, ja: text }, false);
+    if (text) window.lishogi.sound.say({ translated: text }, false);
   }
 }
 
 export function userJump(ctrl: RoundController, ply: Ply): void {
   if (window.lishogi.modules.speech)
-    window.lishogi.modules.speech({ notation: ctrl.stepAt(ply)?.notation, cut: true });
+    window.lishogi.modules.speech({
+      notation: ctrl.stepAt(ply)?.notation,
+      cut: true,
+      variant: ctrl.data.game.variant.key,
+    });
 }
 
-export function notation(notation: string | undefined): void {
-  if (window.lishogi.modules.speech) window.lishogi.modules.speech({ notation, cut: false });
+export function notation(notation: string | undefined, variant: VariantKey): void {
+  if (window.lishogi.modules.speech)
+    window.lishogi.modules.speech({ notation, cut: false, variant });
 }

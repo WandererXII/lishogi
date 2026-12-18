@@ -651,7 +651,7 @@ export default class RoundController {
         sfen: step.sfen,
         lastSquare: this.stepDest(step),
       });
-    speech.notation(step.notation);
+    speech.notation(step.notation, this.data.game.variant.key);
   };
 
   reload = (d: RoundData): void => {

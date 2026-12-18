@@ -406,7 +406,7 @@ export default class AnalyseCtrl {
       this.threatMode(false);
       this.ceval.stop();
       this.startCeval();
-      speech.node(this.node);
+      speech.node(this.node, this.data.game.variant.key);
     }
     this.justPlayedUsi = undefined;
     this.updateHref();

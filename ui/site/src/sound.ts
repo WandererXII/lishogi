@@ -172,13 +172,22 @@ export function createSound(): SoundI {
     }
   }
 
-  function say(texts: { en?: string; ja?: string }, cut = false, force = false) {
+  // `translated`: text already in the page language, spoken with a voice for that language
+  function say(
+    texts: { en?: string; ja?: string; translated?: string },
+    cut = false,
+    force = false,
+  ) {
     try {
       if ((state.soundSet !== 'speech' && !force) || volume() === 0) return false;
 
       const useJa = !!texts.ja && useJapanese();
-      const text = useJa ? texts.ja : texts.en;
-      const lang = useJa ? 'ja-JP' : 'en-US';
+      const text = texts.translated || (useJa ? texts.ja : texts.en);
+      const lang = texts.translated
+        ? document.documentElement.lang || 'en-US'
+        : useJa
+          ? 'ja-JP'
+          : 'en-US';
 
       const msg = new SpeechSynthesisUtterance(text);
       msg.volume = volume();
