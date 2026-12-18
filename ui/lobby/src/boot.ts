@@ -110,7 +110,8 @@ export default function boot(
 }
 
 function spreadNumber(selector: string, nbSteps: number) {
-  const el = document.querySelector(selector) as HTMLElement;
+  const el = document.querySelector<HTMLElement>(selector);
+  if (!el) return (_nb: number) => {};
   let previous = Number.parseInt(el.getAttribute('data-count')!);
   const display = (prev: number, cur: number, it: number) => {
     el.textContent = numberFormat(
@@ -118,9 +119,8 @@ function spreadNumber(selector: string, nbSteps: number) {
     );
   };
   let timeouts: number[] = [];
-  return (nb: number, overrideNbSteps?: number) => {
-    if (!el || (!nb && nb !== 0)) return;
-    if (overrideNbSteps) nbSteps = Math.abs(overrideNbSteps);
+  return (nb: number) => {
+    if (!nb && nb !== 0) return;
     timeouts.forEach(clearTimeout);
     timeouts = [];
     const interv = Math.abs(wsPingInterval() / nbSteps);

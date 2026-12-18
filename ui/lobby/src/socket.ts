@@ -61,11 +61,7 @@ export default class LobbySocket {
     this.send('hookOut');
   }
 
-  receive = (type: string, data: any): boolean => {
-    if (this.handlers[type]) {
-      this.handlers[type](data);
-      return true;
-    }
-    return false;
+  receive = (type: string, data: any): void => {
+    if (this.handlers[type]) this.handlers[type](data);
   };
 }

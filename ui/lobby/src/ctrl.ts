@@ -26,7 +26,7 @@ const li = window.lishogi;
 
 export default class LobbyController {
   data: LobbyData;
-  playban: { minutes: number; remainingSeconds: number } | undefined;
+  playban: { remainingSeconds: number } | undefined;
   isAnon: boolean;
   isBot: boolean;
   socket: LobbySocket;

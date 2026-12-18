@@ -17,7 +17,6 @@ export interface Hook {
   t: number; // time
   i: number; // increment
   b: number; // byoyomi
-  p: number; // periods
   perf: Perf;
   prov?: boolean;
   u?: string; // username
@@ -51,7 +50,6 @@ export type RatingsRecord = Record<Perf, { rating: number; clueless?: boolean } 
 export interface LobbyOpts extends Untyped {
   socketSend: Socket.Send;
   blindMode: boolean;
-  friendUser?: string;
   hookLike?: string;
 }
 

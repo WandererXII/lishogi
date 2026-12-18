@@ -25,7 +25,6 @@ object home {
             "data" -> data,
             "playban" -> playban.map { pb =>
               Json.obj(
-                "minutes"          -> pb.mins,
                 "remainingSeconds" -> (pb.remainingSeconds + 3),
               )
             },
