@@ -41,4 +41,10 @@
   <string name="weekday">Weekday</string>
   <string name="timeOfDay" comment="Morning,afternoon, evening, night">Time of day</string>
   <string name="earlyBishopExchange" comment="Were bishops exchanged by the players early in the game">Early bishop exchange</string>
+  <string name="morning" comment="Time of day">Morning</string>
+  <string name="afternoon" comment="Time of day">Afternoon</string>
+  <string name="evening" comment="Time of day">Evening</string>
+  <string name="night" comment="Time of day">Night</string>
+  <string name="yByX" comment="Custom chart axes, %1$s and %2$s are dropdowns. Example: Accuracy by Weekday">%1$s by %2$s</string>
+  <string name="notAvailable">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
 </resources>

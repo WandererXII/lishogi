@@ -1430,6 +1430,12 @@ object I18nKeys {
     val `weekday` = new I18nKey("insights:weekday")
     val `timeOfDay` = new I18nKey("insights:timeOfDay")
     val `earlyBishopExchange` = new I18nKey("insights:earlyBishopExchange")
+    val `morning` = new I18nKey("insights:morning")
+    val `afternoon` = new I18nKey("insights:afternoon")
+    val `evening` = new I18nKey("insights:evening")
+    val `night` = new I18nKey("insights:night")
+    val `yByX` = new I18nKey("insights:yByX")
+    val `notAvailable` = new I18nKey("insights:notAvailable")
 }
 
   object lag {
