@@ -90,7 +90,7 @@ const renderHistory = (ctrl: StormCtrl): VNode => {
             },
             hook: onInsert(e => e.addEventListener('click', ctrl.toggleFilterFailed)),
           },
-          'Failed puzzles',
+          i18n('storm:failedPuzzles'),
         ),
         h(
           'button.storm--end__history__filter.button',
@@ -101,7 +101,7 @@ const renderHistory = (ctrl: StormCtrl): VNode => {
             },
             hook: onInsert(e => e.addEventListener('click', ctrl.toggleFilterSlow)),
           },
-          'Slow puzzles',
+          i18n('storm:slowPuzzles'),
         ),
       ]),
     ]),

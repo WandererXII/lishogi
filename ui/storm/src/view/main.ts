@@ -93,6 +93,6 @@ const renderReload = (msg: string) =>
       {
         attrs: { href: '/storm' },
       },
-      'Click to reload',
+      i18n('storm:clickToReload'),
     ),
   ]);

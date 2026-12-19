@@ -45,18 +45,18 @@ object storm {
           )
         },
         div(cls := "storm__about__link")(
-          a(href := routes.Article.page("storm"))("About Tsume Storm"),
+          a(href := routes.Article.page("storm"))(trans.aboutX("Tsume Storm")),
         ),
       )
     }
 
-  private def renderHigh(high: StormHigh) =
+  private def renderHigh(high: StormHigh)(implicit ctx: Context) =
     frag(
       List(
-        (high.allTime, "All-time"),
-        (high.month, "This month"),
-        (high.week, "This week"),
-        (high.day, "Today"),
+        (high.allTime, trans.storm.allTime()),
+        (high.month, trans.storm.thisMonth()),
+        (high.week, trans.storm.thisWeek()),
+        (high.day, trans.today()),
       ).map { case (value, name) =>
         div(cls := "storm-dashboard__high__period")(
           strong(value),
