@@ -205,6 +205,6 @@ Captura a peza de maior valor.</string>
 	<string name="backToMenu">Volver ao menú</string>
 	<string name="puzzleFailed">Crebacabezas fallado!</string>
 	<string name="retry">Tentar de novo</string>
-	<string name="failedToSaveScore">Failed to save your score</string>
-	<string name="failedToResetProgress">Failed to reset your progress</string>
+	<string name="failedToSaveScore">Erro ó gardar a túa puntuación</string>
+	<string name="failedToResetProgress">Erro ó reiniciar o teu progreso</string>
 </resources>
