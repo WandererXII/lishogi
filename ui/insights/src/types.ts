@@ -8,7 +8,6 @@ export interface InsightOpts {
   usernameHash: string;
   endpoint: string;
   isBot: boolean;
-  pref: any;
 }
 
 export interface InsightFilter {
@@ -59,18 +58,12 @@ export interface OutcomeResult extends Result {
 export interface MovesResult extends Result {
   nbOfMoves: number;
   nbOfDrops: number;
-  nbOfCaptures: number;
-  nbOfPromotions: number;
   nbOfMovesByRole: CounterObj<Role>;
   nbOfDropsByRole: CounterObj<Role>;
   nbOfCapturesByRole: CounterObj<Role>;
   winrateByFirstMove: {
     sente: Record<string, WinRate>;
     gote: Record<string, WinRate>;
-  };
-  winrateByEarlyBishopExchange: {
-    yes: WinRate;
-    no: WinRate;
   };
 }
 export interface OpponentResult extends Result {
@@ -81,8 +74,6 @@ export interface OpponentResult extends Result {
 export interface TimesResult extends Result {
   totalTime: number;
   avgTimePerMoveAndDrop: number;
-  avgTimePerMove: number;
-  avgTimePerDrop: number;
   avgTimePerGame: number;
   sumOfTimesByMoveRole: PartialRecord<Role, Centis>;
   sumOfTimesByDropRole: PartialRecord<Role, Centis>;
@@ -92,7 +83,6 @@ export interface TimesResult extends Result {
 export interface AnalysisResult extends Result {
   accuracy: Accuracy;
   accuracyByOutcome: [Accuracy, Accuracy, Accuracy];
-  accuracyByOutcomeCount: [number, number, number];
   accuracyByMoveNumber: Record<number, Accuracy>;
   accuracyByMoveNumberCount: CounterObj<number>;
   accuracyByMoveRole: PartialRecord<Role, Accuracy>;

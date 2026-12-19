@@ -1,6 +1,5 @@
-import { bind } from 'common/snabbdom';
 import spinner from 'common/spinner';
-import { i18nPluralSame } from 'i18n';
+import { i18n, i18nPluralSame } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type InsightCtrl from '../ctrl';
 import { type Result, type Tab, tabs } from '../types';
@@ -11,6 +10,7 @@ import { moves } from './tabs/moves';
 import { opponents } from './tabs/opponents';
 import { outcomes } from './tabs/outcomes';
 import { times } from './tabs/times';
+import { bindActivate } from './util';
 
 export default function (ctrl: InsightCtrl): VNode {
   return h('div.page-menu', [
@@ -35,13 +35,33 @@ function tabsView(ctrl: InsightCtrl): VNode {
           },
           attrs: {
             'data-tab': tab,
+            tabindex: 0,
+            role: 'button',
+            'aria-pressed': ctrl.activeTab === tab ? 'true' : 'false',
           },
-          hook: bind('click', () => ctrl.changeTab(tab), ctrl.redraw),
+          hook: bindActivate(() => ctrl.changeTab(tab), ctrl.redraw),
         },
-        tab,
+        tabName(tab),
       ),
     ),
   );
+}
+
+function tabName(tab: Tab): string {
+  switch (tab) {
+    case 'outcomes':
+      return i18n('insights:outcomes');
+    case 'moves':
+      return i18n('insights:moves');
+    case 'times':
+      return i18n('insights:times');
+    case 'analysis':
+      return i18n('search:analysis');
+    case 'opponents':
+      return i18n('insights:opponents');
+    case 'custom':
+      return i18n('custom');
+  }
 }
 
 function content(ctrl: InsightCtrl, tab: Tab): VNode {
@@ -49,12 +69,7 @@ function content(ctrl: InsightCtrl, tab: Tab): VNode {
   if (!data)
     return h(
       'div.angle-content.loading',
-      ctrl.isError
-        ? h(
-            'p',
-            'Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.',
-          )
-        : spinner(),
+      ctrl.errors[tab] ? h('p', i18n('insights:notAvailable')) : spinner(),
     );
 
   const res =
