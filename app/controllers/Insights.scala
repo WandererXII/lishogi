@@ -1,5 +1,7 @@
 package controllers
 
+import scala.annotation.nowarn
+
 import views.html
 
 import lila.app._
@@ -11,7 +13,7 @@ final class Insights(env: Env) extends LilaController(env) {
       fuccess(Redirect(routes.Insights.user(me.username, "")))
     }
 
-  def user(username: String, path: String) =
+  def user(username: String, @nowarn("cat=unused") path: String) =
     Auth { implicit ctx => me =>
       pageHit
       val normalized = lila.user.User.normalize(username)
@@ -21,7 +23,7 @@ final class Insights(env: Env) extends LilaController(env) {
           if (isMe || isGranted(_.SeeInsights)) fuccess(true)
           else env.pref.api.getPref(user.id, pref => pref.insightsShare)
         shareFu map { share =>
-          if (share) Ok(html.insights(user, path))
+          if (share) Ok(html.insights(user))
           else Ok(html.insights.privated(user))
         }
       }

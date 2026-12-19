@@ -12,7 +12,7 @@ import lila.user.User
 
 object insights {
 
-  def apply(user: User, path: String)(implicit ctx: Context) =
+  def apply(user: User)(implicit ctx: Context) =
     views.html.base.layout(
       title = s"${user.username} - ${trans.insights.insights.txt()}",
       moreCss = cssTag("insights"),
@@ -30,7 +30,6 @@ object insights {
               .map("%02x".format(_))
               .mkString,
             "isBot"    -> user.isBot,
-            "path"     -> path,
             "endpoint" -> env.insightsEndpoint,
           ),
         ),
