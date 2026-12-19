@@ -1,4 +1,3 @@
-import { bind } from 'common/snabbdom';
 import { i18n } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { makeNotationLine } from 'shogi/notation';
@@ -11,7 +10,7 @@ import type { InsightFilter, MovesResult, WinRate } from '../../types';
 import { toPercentage } from '../../util';
 import { barChart } from '../charts';
 import { accent, primary, total } from '../colors';
-import { horizontalBar, section, translateRole, winrateTable } from '../util';
+import { bindActivate, horizontalBar, section, translateRole, winrateTable } from '../util';
 
 export function moves(ctrl: InsightCtrl, data: MovesResult): VNode {
   return h('div.moves', [
@@ -154,10 +153,16 @@ function colorChoice(ctrl: InsightCtrl, color: Color): VNode {
     `a.${color}`,
     {
       class: { selected: ctrl.mostPlayedMovesColor === color, disabled: disabled },
-      hook: bind('click', () => {
+      attrs: {
+        tabindex: disabled ? -1 : 0,
+        role: 'button',
+        'aria-pressed': ctrl.mostPlayedMovesColor === color ? 'true' : 'false',
+        'aria-disabled': disabled ? 'true' : 'false',
+      },
+      hook: bindActivate(() => {
+        if (ctrl.filter.color !== 'both' && ctrl.filter.color !== color) return;
         ctrl.mostPlayedMovesColor = color;
-        ctrl.redraw();
-      }),
+      }, ctrl.redraw),
     },
     colorName(color, false),
   );
