@@ -11,8 +11,9 @@ import type StormCtrl from '../ctrl';
 import renderEnd from './end';
 
 export default function (ctrl: StormCtrl): VNode {
-  if (ctrl.vm.dupTab) return renderReload('This run was opened in another tab!');
-  if (ctrl.vm.lateStart) return renderReload('This run has expired!');
+  if (ctrl.vm.dupTab) return renderReload(i18n('storm:thisRunWasOpenedInAnotherTab'));
+  if (ctrl.vm.savedInOtherTab) return renderReload(i18n('storm:runFromAnotherTabSaved'));
+  if (ctrl.vm.lateStart) return renderReload(i18n('storm:thisRunHasExpired'));
   if (!ctrl.run.endAt)
     return h(
       'div.storm.storm-app.storm--play',
