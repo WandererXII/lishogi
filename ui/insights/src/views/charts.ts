@@ -11,19 +11,21 @@ import { h, type VNode } from 'snabbdom';
 import { fixed } from '../util';
 import { bg, fontClear, fontDimmer } from './colors';
 
-function chart<T extends 'line' | 'bar' | 'doughnut'>(
+function chart<T extends 'line' | 'bar'>(
   id: string,
   key: string,
-  full: boolean,
-  opts: ChartConfiguration<T, number[] | Record<string | number, number>>,
+  opts: ChartConfiguration<T, (number | null)[] | Record<string | number, number>>,
 ): VNode {
   return h(
-    `div.canvas-wrap.${id}${full ? '.full' : ''}`,
+    `div.canvas-wrap.${id}.full`,
     h(`canvas#${id}.chart`, {
       key: key,
       hook: {
         insert: vnode => {
           new Chart(vnode.elm as HTMLCanvasElement, opts);
+        },
+        destroy: vnode => {
+          Chart.getChart(vnode.elm as HTMLCanvasElement)?.destroy();
         },
       },
     }),
@@ -41,7 +43,7 @@ export interface MyChartDataset {
   label: string;
   borderColor?: string;
   backgroundColor: string;
-  data: number[];
+  data: (number | null)[];
   hidden?: boolean;
   tooltip: {
     valueMap: (value: number | string) => string; // 'Average: 12.3'
@@ -59,7 +61,7 @@ interface MyChartOptions {
 
 export function barChart(id: string, key: string, data: MyChartData): VNode {
   const labelsLength = data.labels?.length || 0;
-  return chart<'bar'>(id, key, true, {
+  return chart<'bar'>(id, key, {
     type: 'bar',
     data: barData(data),
     plugins: [ChartDataLabels],
@@ -77,7 +79,7 @@ export function barChart(id: string, key: string, data: MyChartData): VNode {
 }
 
 export function lineChart(id: string, key: string, data: MyChartData): VNode {
-  return chart(id, key, true, {
+  return chart(id, key, {
     type: 'line',
     data: lineData(data),
     options: {
@@ -91,7 +93,7 @@ export function lineChart(id: string, key: string, data: MyChartData): VNode {
   });
 }
 
-function barData(data: MyChartData): ChartData<'bar', number[]> {
+function barData(data: MyChartData): ChartData<'bar', (number | null)[]> {
   return {
     labels: data.labels,
     datasets: data.datasets.map(d => ({
@@ -114,7 +116,7 @@ function barData(data: MyChartData): ChartData<'bar', number[]> {
   };
 }
 
-function lineData(data: MyChartData): ChartData<'line', number[]> {
+function lineData(data: MyChartData): ChartData<'line', (number | null)[]> {
   return {
     labels: data.labels,
     datasets: data.datasets.map(d => ({
@@ -235,7 +237,7 @@ function tooltip<T extends 'bar' | 'line'>(
         const res: string[] = [];
         const dataset = data.datasets[context.datasetIndex];
         const index = context.dataIndex;
-        const d = fixed(dataset.data[index], 2);
+        const d = fixed(dataset.data[index] ?? undefined, 2);
 
         const dWithAffix = d + (data.opts.valueAffix || (data.opts.percentage ? '%' : ''));
         res.push(dataset.tooltip.valueMap(dWithAffix));

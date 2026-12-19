@@ -47,8 +47,12 @@ function verticalBar(name: string, numbers: number[], cls: string[] = []): VNode
 
 function accuracyByMoveNumber(data: AnalysisResult, flt: InsightFilter): VNode {
   const d = data.accuracyByMoveNumber;
-  const maxKey = Object.keys(d).reduce((a, b) => Math.max(a, Number.parseInt(b) || 0), 0);
-  const labels = [...Array(maxKey).keys()];
+  const keys = Object.keys(d)
+    .map(k => Number.parseInt(k))
+    .filter(k => !Number.isNaN(k));
+  const minKey = keys.length ? Math.min(...keys) : 0;
+  const maxKey = keys.length ? Math.max(...keys) : -1;
+  const labels = Array.from({ length: maxKey - minKey + 1 }, (_, i) => minKey + i);
   return lineChart('line-by-move-number-chart', JSON.stringify(flt), {
     labels: labels.map(n => n.toString()),
     datasets: [
@@ -56,7 +60,7 @@ function accuracyByMoveNumber(data: AnalysisResult, flt: InsightFilter): VNode {
         label: i18n('insights:accuracy'),
         borderColor: accuracy,
         backgroundColor: `${accuracy}55`,
-        data: labels.map(key => fixed(d[key])),
+        data: labels.map(key => (d[key] === undefined ? null : fixed(d[key]))),
         tooltip: {
           valueMap: value => `${i18n('insights:average')}: ${value}`,
           counts: labels.map(key => data.accuracyByMoveNumberCount[key] || 0),
@@ -81,7 +85,7 @@ function accuracyByRoleChart(data: AnalysisResult, flt: InsightFilter): VNode {
       {
         label: i18n('insights:moves'),
         backgroundColor: primary,
-        data: roles.map(key => fixed(moves[key]), 3),
+        data: roles.map(key => fixed(moves[key], 3)),
         tooltip: {
           valueMap,
           counts: roles.map(key => data.accuracyByMoveRoleCount[key] || 0),

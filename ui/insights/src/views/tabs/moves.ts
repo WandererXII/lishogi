@@ -103,13 +103,11 @@ function movesAndDropByRoleChart(data: MovesResult, flt: InsightFilter): VNode {
 function capturesByRoleChart(data: MovesResult, flt: InsightFilter): VNode {
   const variant = flt.variant;
   const captures = data.nbOfCapturesByRole;
-  const roles = allRoles(variant);
+  const roles = allRoles(variant).filter(role => variant === 'chushogi' || role !== 'king');
   const totalCaptures = roles.reduce((a, b) => a + (captures[b] || 0), 0);
 
   return barChart('captures-by-role', JSON.stringify(flt), {
-    labels: roles
-      .filter(role => variant === 'chushogi' || role !== 'king')
-      .map(role => translateRole(role).split(' ')),
+    labels: roles.map(role => translateRole(role).split(' ')),
     datasets: [
       {
         label: i18n('insights:capturesByPiece'),

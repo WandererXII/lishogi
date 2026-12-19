@@ -20,12 +20,13 @@ aside {
       background: theme.$c-bg-box;
       width: 50%;
 
+      &.small {
+        @include fluid-size.fluid-size('font-size', 10px, 24px);
+      }
+
       a {
         text-align: center;
-
-        &.small {
-          @include fluid-size.fluid-size('font-size', 10px, 24px);
-        }
+        overflow-wrap: anywhere;
       }
 
       @include breakpoint.breakpoint(media-queries.$mq-small) {
