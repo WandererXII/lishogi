@@ -54,7 +54,7 @@
 	<string name="joinTheGame">Unirse á partida</string>
 	<string name="registeredJoinTheGame">Tes que rexistrarte pra poderte unir ás partidas doutros usuarios rexistrados</string>
 	<string name="outsideYourRating">A túa puntuación está fóra do rango permitido para esta partida</string>
-	<string name="gameWasNotCreated" comment="Shown when a quick pairing or new opponent request is refused">Game was not created</string>
+	<string name="gameWasNotCreated" comment="Shown when a quick pairing or new opponent request is refused">A partida non se creou</string>
 	<string name="gamesOutsideYourRatingRange">Amosar partidas fóra do teu rango de puntuación</string>
 	<string name="xPlays" comment="%s - sente(black)/gote(white)">Xoga %s</string>
 	<plurals name="opponentLeftCounter">
