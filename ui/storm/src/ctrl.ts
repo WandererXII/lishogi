@@ -101,7 +101,12 @@ export default class StormCtrl {
   };
 
   private finishMoveOrDrop(md: MoveOrDrop) {
+    if (this.run.endAt) return;
     this.run.clock.start();
+    if (this.run.clock.flag()) {
+      this.endNow();
+      return;
+    }
     this.run.moves++;
 
     const puzzle = this.run.current;
@@ -118,9 +123,10 @@ export default class StormCtrl {
 
     const outcome = pos.outcome()?.result;
     const winResult: Result[] = ['checkmate', 'stalemate'];
+    const terminalWin = !!outcome && winResult.includes(outcome);
 
     if (
-      (outcome && winResult.includes(outcome)) ||
+      terminalWin ||
       usi == puzzle.expectedMove() ||
       (!isDrop(md) && this.isSameMove(usi, puzzle.expectedMove(), turn, role))
     ) {
@@ -132,13 +138,13 @@ export default class StormCtrl {
         this.run.modifier.bonus = bonus;
         this.run.clock.addSeconds(bonus.seconds);
       }
-      if (puzzle.isOver()) {
+      if (terminalWin || puzzle.isOver()) {
         this.pushToHistory(true);
         if (!this.incPuzzle()) this.end();
       } else {
-        puzzle.moveIndex++;
         captureSound =
           captureSound || pos.board.occupied.has(parseUsi(puzzle.line[puzzle.moveIndex])!.to);
+        puzzle.moveIndex++;
       }
       window.lishogi.sound.move(captureSound);
     } else {
@@ -184,7 +190,8 @@ export default class StormCtrl {
     this.run.history.push({
       puzzle: this.run.current.puzzle,
       win,
-      millis: this.run.history.length ? getNow() - this.run.current.startAt : 0, // first one is free
+      // the first puzzle is timed from the clock start, not from page load
+      millis: getNow() - Math.max(this.run.current.startAt, this.run.clock.startAt!),
     });
 
   private incPuzzle = (): boolean => {
