@@ -22,12 +22,12 @@ final class StormSign(secret: Secret, cacheApi: CacheApi) {
 
   def getPrev(user: User): String = store get user.id
 
+  // after a restart the client keys are unknown, so unsigned runs are accepted for a while,
+  // but only a valid signature becomes the next key
   def check(user: User, signed: String): Boolean = signed != "undefined" && {
-    val correct =
-      !Uptime.startedSinceMinutes(5) || {
-        signer.sha1(store.get(user.id)) hash_= signed
-      }
-    if (correct) store.put(user.id, signed)
-    correct
+    val prev = store.get(user.id)
+    // compare-and-set, so that concurrent requests cannot both use the same key
+    val valid = (signer.sha1(prev) hash_= signed) && store.asMap().replace(user.id, prev, signed)
+    valid || !Uptime.startedSinceMinutes(5)
   }
 }
