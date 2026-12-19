@@ -5,11 +5,8 @@ export class Clock {
   startAt: number | undefined;
   initialMillis: number;
 
-  public constructor(
-    readonly config: Config,
-    startedMillisAgo = 0,
-  ) {
-    this.initialMillis = config.clock.initial * 1000 - (startedMillisAgo || 0);
+  public constructor(config: Config) {
+    this.initialMillis = config.clock.initial * 1000;
   }
 
   start = (): void => {

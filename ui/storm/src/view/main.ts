@@ -43,32 +43,15 @@ const shogigroundBoard = (ctrl: StormCtrl): VNode =>
     },
   });
 
-const shogigroundHand = (ctrl: StormCtrl, pos: 'top' | 'bottom'): VNode => {
-  return h(`div.sg-hand-wrap.hand-${pos}`, {
-    hook: {
-      insert: vnode => {
-        ctrl.shogiground.attach({
-          hands: {
-            top: pos === 'top' ? (vnode.elm as HTMLElement) : undefined,
-            bottom: pos === 'bottom' ? (vnode.elm as HTMLElement) : undefined,
-          },
-        });
-      },
-    },
-  });
-};
-
 const renderBonus = (bonus: number) => `${bonus}s`;
 
 const renderPlay = (ctrl: StormCtrl): VNode[] => [
   h('div.puz-board.main-board', shogigroundBoard(ctrl)),
-  shogigroundHand(ctrl, 'top'),
   h('div.puz-side', [
     ctrl.run.clock.startAt ? renderSolved(ctrl) : renderStart(),
-    renderClock(ctrl.run, ctrl.endNow, true),
+    renderClock(ctrl.run, ctrl.endNow),
     h('div.puz-side__table', [renderControls(ctrl), renderCombo(config, renderBonus)(ctrl.run)]),
   ]),
-  shogigroundHand(ctrl, 'bottom'),
 ];
 
 const renderSolved = (ctrl: StormCtrl): VNode =>

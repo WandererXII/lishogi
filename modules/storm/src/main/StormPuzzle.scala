@@ -16,15 +16,4 @@ case class StormPuzzle(
     line: NonEmptyList[Usi],
     rating: Int,
     lastUsi: Option[Usi],
-) {
-  // ply after "initial move" when we start solving
-  def initialPly: Int =
-    sfen.stepNumber ?? { mn =>
-      mn - 1
-    }
-
-  lazy val sfenAfterInitialMove: Sfen = sfen
-
-  def color: shogi.Color =
-    sfen.color.getOrElse(shogi.Sente)
-}
+)
