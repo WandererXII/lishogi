@@ -23,6 +23,9 @@ final private class TvBroadcast extends Actor {
   // last `featured` message, sent to new subscribers so they know which game the moves belong to
   private var featuredMsg = none[JsObject]
 
+  // last move of the featured game, so new subscribers don't stay on the board rendered at selection
+  private var lastMoveMsg = none[JsObject]
+
   Bus.subscribe(self, "changeFeaturedGame")
 
   implicit def system: ExecutionContextExecutor = context.dispatcher
@@ -47,6 +50,7 @@ final private class TvBroadcast extends Actor {
     case Add(queue) =>
       queues = queues + queue
       featuredMsg foreach queue.offer
+      lastMoveMsg foreach queue.offer
     case Remove(queue) => queues = queues - queue
 
     case ChangeFeatured(id, msg, _) =>
@@ -54,9 +58,10 @@ final private class TvBroadcast extends Actor {
       Bus.subscribe(self, MoveGameEvent makeChan id)
       featuredId = id.some
       featuredMsg = msg.some
+      lastMoveMsg = none
       queues.foreach(_ offer msg)
 
-    case MoveGameEvent(_, sfen, move) if queues.nonEmpty =>
+    case MoveGameEvent(_, sfen, move) =>
       val msg = makeMessage(
         "sfen",
         Json.obj(
@@ -64,6 +69,7 @@ final private class TvBroadcast extends Actor {
           "lm"   -> move,
         ),
       )
+      lastMoveMsg = msg.some
       queues.foreach(_ offer msg)
   }
 
