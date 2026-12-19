@@ -46,6 +46,7 @@
   <string name="onlyContributorsCanRequestAnalysis">コンピューター解析をリクエストできるのは投稿参加者だけです。</string>
   <string name="getAFullComputerAnalysis">主手順についてサーバー上でのコンピューター解析を行なう。</string>
   <string name="makeSureTheChapterIsComplete">章が完成したか確認してください。解析の要請は 1 回だけです。</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">同期したメンバーは同じ局面に留まります</string>
   <string name="shareChanges">変更を観戦者と共有し、サーバーに保存する</string>
   <string name="playing">プレイ中</string>
@@ -159,4 +160,21 @@
   <string name="hintOnDemand" comment="Interactive study lesson">任意の、プレイヤー向けの必要時ヒント：</string>
   <string name="playerTip" comment="Interactive study lesson">プレイヤーが正しい手を見つけられるようにヒントを与えてください。</string>
   <string name="playQuestion" comment="Interactive study lesson">この局面であなたならどの手を指しますか？</string>
+  <string name="interestingMove" comment="Study move/position annotation">Interesting move</string>
+  <string name="dubiousMove" comment="Study move/position annotation">Dubious move</string>
+  <string name="onlyMove" comment="Study move/position annotation">Only move</string>
+  <string name="zugzwang" comment="Study move/position annotation">Zugzwang</string>
+  <string name="equalPosition" comment="Study move/position annotation">Equal position</string>
+  <string name="unclearPosition" comment="Study move/position annotation">Unclear position</string>
+  <string name="xIsSlightlyBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is slightly better</string>
+  <string name="xIsBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is better</string>
+  <string name="xIsWinning" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is winning</string>
+  <string name="novelty" comment="Study move/position annotation">Novelty</string>
+  <string name="development" comment="Study move/position annotation">Development</string>
+  <string name="initiative" comment="Study move/position annotation">Initiative</string>
+  <string name="attack" comment="Study move/position annotation">Attack</string>
+  <string name="counterplay" comment="Study move/position annotation">Counterplay</string>
+  <string name="timeTrouble" comment="Study move/position annotation">Time trouble</string>
+  <string name="withCompensation" comment="Study move/position annotation">With compensation</string>
+  <string name="withTheIdea" comment="Study move/position annotation">With the idea</string>
 </resources>

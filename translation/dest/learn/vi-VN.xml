@@ -12,14 +12,10 @@
 	<string name="introBasics">Hãy học những thứ cơ bản.</string>
 	<string name="introIntro">Cuộc hành trình của bạn bắt đầu từ đây</string>
 	<string name="clickHereAfterYouveChosen">Click here after you\'ve chosen the piece design you like</string>
-	<string name="tellYourPiecesApart">Điều quan trọng là bạn có thể phân biệt các quân của mình, vì vậy hãy đảm bảo bạn chọn đúng bộ cờ.</string>
-	<string name="howToSelectPieceSet">Làm thế nào để chọn bộ cờ của bạn?</string>
 	<string name="choosePieceDesign">Việc bạn nhớ mặt quân rất quan trọng, nên hãy chắc chắn bạn chọn bộ cờ phù hợp.
 Để làm điều đó, nhấn vào hình bánh răng cưa hoặc vào tên người dùng của bạn ở góc trên phải rồi chọn bộ cờ.</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">Khi một quân của bạn chạm tới hoặc rời khỏi ba hàng đầu trong phần sân của đối phương, bạn có thể lựa chọn phong cấp quân và khiến chúng mạnh hơn.</string>
 	<string name="senteGoesFirst">Trong Shogi, người đi trước được gọi là Tiên thủ, đi sau gọi là Hậu thủ. Tiên thủ đôi khi được biểu diễn là Đen, Hậu thủ là Trắng. Thực hiện nước đi dưới vai trò Tiên thủ để tiếp tục.</string>
-	<string name="introComplete">Bạn có thể đã biết vài điều cơ bản, nhưng phần này của cơ bản vẫn đang trong quá trình xây dựng. Từ giờ, hãy học cách mà các quân cờ di chuyển.</string>
 	<string name="introCompleteTwo">Bây giờ bạn đã biết một số điều cơ bản! Bây giờ hãy tìm hiểu cách các quân cờ riêng lẻ di chuyển.</string>
 	<string name="theRook">Quân xe</string>
 	<string name="itMovesInStraightLines">Nó đi theo các đường thẳng</string>
@@ -28,7 +24,6 @@
 	<string name="grabAllTheStarsRemember">Lấy tất cả các ngôi sao! Hãy nhớ, nhìn ra bên ngoài bàn cờ.</string>
 	<string name="rookPromotion">Phi Xa sẽ phong cấp trở thành Long Vương mạnh mẽ. Đừng quên rằng bạn cũng có thể phong cấp quân khi rời khỏi vùng phong cấp.</string>
 	<string name="rookSummary">Phi Xa có thể lên, xuống, sang trái phải bao nhiêu tùy thích.</string>
-	<string name="dragonSummary">Nó có thể di chuyển như quân Phi Xa chưa phong cấp, nhưng thêm một ô tại hướng chéo tùy ý, khiến nó trở nên mạnh hơn.</string>
 	<string name="dragonSummaryTwo">Long Vương di chuyển như quân Phi Xa chưa phong cấp, nhưng thêm một ô tại hướng chéo tùy ý, khiến nó trở nên mạnh hơn.</string>
 	<string name="grabAllTheStars">Lấy tất cả các ngôi sao!</string>
 	<string name="theFewerMoves">Bạn đi càng ít nước đi thì bạn sẽ càng được nhiều điểm!</string>
@@ -44,14 +39,13 @@
 	<string name="theKing">Quân vua</string>
 	<string name="theMostImportantPiece">Quân cờ quan trọng nhất</string>
 	<string name="kingIntro">Bạn là quân vua. Nếu bạn bị ăn thì sẽ thua ván cờ.</string>
-	<string name="theKingIsSlow">Quân Vua thì hơi chậm.</string>
+	<string name="theKingIsSlow">Chỉ huy của Tiên thủ được gọi là Ngọc Tướng, của Hậu thủ được gọi là Vương Tướng. Ngọc/Vương Tướng có hơi chậm.</string>
 	<string name="kingSummary">Quân Vua có thể di chuyển mọi hướng, nhưng chỉ một ô.</string>
 	<string name="kingComplete">Bây giờ bạn có thể chỉ huy người chỉ huy!</string>
 	<string name="theKnight">Quân mã</string>
 	<string name="itMovesInAnLShape">Nó di chuyển hình chữ L, nhưng chỉ có thể tiến lên!</string>
 	<string name="knightIntro">Đây là một thử thách cho bạn. Quân Mã là... một quân phức tạp đấy.</string>
 	<string name="knightsHaveAFancyWay">Quân Mã có thể nhảy vòng quanh!</string>
-	<string name="knightsCanJumpOverObstacles">Quân Mã cũng có thể nhảy qua các quân khác!</string>
 	<string name="knightSummary">Quân Mã có thể nhảy hình chữ L, 2 ô thẳng một ô bên cạnh. Nó cũng không bị cản bởi những quân khác, nhảy qua nó thôi!</string>
 	<string name="pknightSummary">Quế Mã phong cấp di chuyển hoàn toàn khác bản gốc, nhưng bạn có thể nhận ra nó di chuyển như Kim Tướng!</string>
 	<string name="knightPromotion">Quân Mã cũng có thể phong cấp. Cách nó di chuyển sẽ thay đổi, nên nhìn ảo thuật này.</string>
@@ -71,7 +65,6 @@ Bạn đã nắm mọi bí mật của quân Tốt.</string>
 	<string name="lancesAreStraighforward">Đi thẳng bao nhiêu tùy ý bạn, chắc cũng không khó đâu!</string>
 	<string name="lancePromotion">Sau khi Hương Xa được phong cấp, nó nước đi thật sự khác, nhưng trông nó quen quen - giống như Kim Tướng.</string>
 	<string name="lanceSummary">Đi thẳng, dễ lắm đấy.</string>
-	<string name="planceSummary">Giống y hệt Kim Tướng.</string>
 	<string name="planceSummaryTwo">Hương Xa phong cấp di chuyển giống như Kim Tướng.</string>
 	<string name="lanceComplete">Làm tốt lắm!</string>
 	<string name="theGold">Kim Tướng</string>
@@ -88,9 +81,6 @@ Bạn đã nắm mọi bí mật của quân Tốt.</string>
 	<string name="psilverSummary">Cũng giống với Kim Tướng, bạn sẽ lại gặp lại nó thôi.</string>
 	<string name="silverComplete">Chúc mừng! Bạn đang dần tiến bộ.</string>
 	<string name="promotion">Quân này có thể được phong cấp.</string>
-	<string name="yourPieceReachedThePromotionZone">Quân của bạn đã đến vùng phong cấp!</string>
-	<string name="itNowPromotesToAStrongerPiece">Bây giờ nó có thể được phong cấp lên một con quân mạnh hơn.</string>
-	<string name="selectThePieceYouWant">Hãy chọn con quân mà bạn muốn!</string>
 	<string name="fundamentals">Nguyên tắc cơ bản</string>
 	<string name="capture">Ăn quân</string>
 	<string name="takeTheEnemyPieces">Ăn quân của đối thủ</string>
@@ -115,10 +105,6 @@ Hãy thoát khỏi mối đe dọa đó!</string>
 	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
 	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Đừng để họ bắt bất kỳ quân nào không được bảo vệ!</string>
-	<string name="combat">Giao chiến</string>
-	<string name="captureAndDefendPieces">Ăn và bảo vệ quân</string>
-	<string name="combatIntro">Một chiến binh giỏi phải biết cả tấn công lẫn phòng thủ!</string>
-	<string name="combatComplete">Chúc mừng! Bạn đã biết làm sao để chiến đấu với các quân cờ!</string>
 	<string name="checkInOne">Chiếu trong 1 nước</string>
 	<string name="attackTheOpponentsKing">Tấn công Vua đối phương</string>
 	<string name="checkInOneIntro">Để chiếu đối thủ, hãy tấn công quân Vua. Họ sẽ phải phòng thủ!</string>
@@ -131,10 +117,8 @@ Hãy thoát khỏi mối đe dọa đó!</string>
 	<string name="escapeWithTheKing">Chạy Vua khỏi bị chiếu!</string>
 	<string name="theKingCannotEscapeButBlock">Quân Vua không thể thoát chiếu, nhưng bạn có thể chặn nước chiếu!</string>
 	<string name="youCanGetOutOfCheckByTaking">Bạn có thể thoát chiếu tướng bằng cách ăn quân đang chiếu.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Quân mã này đang chiếu tướng!</string>
 	<string name="getOutOfCheck">Thoát chiếu tướng!</string>
 	<string name="watchOutForYourOpponentsReply">Hãy chú ý đến câu trả lời của đối thủ!</string>
-	<string name="escapeOrBlock">Chạy quân Vua hoặc chặn nước chiếu!</string>
 	<string name="outOfCheckComplete">Chúc mừng! Quân Vua có thể không bao giờ bị bắt, hãy đảm bảo bạn có thể phòng thủ nước chiếu!</string>
 	<string name="mateInOne">Chiếu hết trong 1 nước</string>
 	<string name="defeatTheOpponentsKing">Đánh bại Vua đối phương</string>
@@ -156,7 +140,7 @@ Hãy đi nước bất kỳ để tiếp tục.</string>
 </string>
 	<string name="dropAGold">Đặt một Kim Tướng vào bên trái Vua, sau đó đặt Kim Tướng còn lại vào bên phải.</string>
 	<string name="thenPlaceASilver">Sau đó đặt Ngân Tướng bên cạnh Kim Tướng bên trái và Ngân Tướng còn lại bên cạnh Kim Tướng bên phải.</string>
-	<string name="dropTheKnights">Thả các quân Mã giống như cách bạn đặt quân Ngân Tướng. Đối thủ của bạn sẽ thực hiện phong cách Itou (伊藤).</string>
+	<string name="dropTheKnights">Thả các Quế Mã giống như cách bạn đặt quân Ngân Tướng. Đối thủ của bạn sẽ thực hiện phong cách Itou (伊藤).</string>
 	<string name="dropTheLances">Đặt Hương Xa. Đối thủ của bạn sẽ bắt đầu đặt các quân tốt từ trái sang phải trước các quân Hương Xa. Đây là phong cách Itou.</string>
 	<string name="placeTheBishopThenRook">Đặt quân Tượng phía trên quân mã bên trái, sau đó đặt quân Xe lên trên quân mã bên phải. Tất nhiên, trong ván cờ thực, bạn không cần phải đồng bộ với đối thủ trong quá trình thiết lập.</string>
 	<string name="placeThePawns">Cuối cùng, ở hàng thứ 3, thả quân Tốt giống như cách bạn đặt quân hàng sau. Vòng tròn sẽ là người hướng dẫn bạn.</string>
@@ -174,8 +158,6 @@ Hãy đi nước bất kỳ để tiếp tục.</string>
 	<string name="evaluatePieceStrength">Đánh giá sức mạnh của quân</string>
 	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
 The king is priceless! Losing it means losing the game.</string>
-	<string name="queenOverBishop">Chọn quân cờ giá trị cao nhất!
-Hậu &gt; Tượng</string>
 	<string name="pawnsAreTheLeastValuable">Tốt là quân có giá trị thấp nhất, tiếp theo là tượng. Mã có giá trị hơn một chút so với tượng.
 Ăn quân có giá trị nhất.</string>
 	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
@@ -188,25 +170,14 @@ Take the most valuable piece.</string>
 	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
 	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Bạn có nhớ quân nào có giá trị nhất không?</string>
-	<string name="takeThePieceWithTheHighestValue">Hãy ăn quân
-với giá trị cao nhất!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
-	<string name="checkInTwo">Chiếu trong hai nước</string>
-	<string name="twoMovesToGiveCheck">Hai nước để chiếu</string>
-	<string name="checkInTwoIntro">Tìm sự kết hợp chính xác 2 nước đi để chiếu Vua đối phương!</string>
-	<string name="checkInTwoGoal">Đe dọa Vua đối phương trong 2 nước!</string>
-	<string name="checkInTwoComplete">Chúc mừng! Bạn đang chiếu tướng, bắt buộc đối thủ phải phòng thủ quân Vua!</string>
 	<string name="whatNext">Bước tiếp theo?</string>
 	<string name="youKnowHowToPlayShogi">Bạn biết cách chơi cờ Shogi rồi đấy, xin chúc mừng! Bạn có muốn trở thành một người chơi tốt hơn?</string>
 	<string name="register">Đăng kí</string>
 	<string name="getAFreeLishogiAccount">Tạo một tài khoản Lishogi miễn phí</string>
-	<string name="practice">Tập luyện</string>
-	<string name="learnCommonShogiPositions">Học các thế cờ cơ bản</string>
 	<string name="exerciseYourTacticalSkills">Luyện tập các kĩ năng chiến thuật của bạn</string>
 	<string name="shogiResources">Tài nguyên về Shogi</string>
 	<string name="curatedShogiResources">Xem danh sách về tài nguyên Shogi</string>
-	<string name="videos">Video</string>
-	<string name="watchInstructiveShogiVideos">Xem những video hướng dẫn</string>
 	<string name="playPeople">Đấu với người</string>
 	<string name="opponentsFromAroundTheWorld">Các đối thủ từ khắp nơi trên thế giới</string>
 	<string name="playMachine">Đấu với máy</string>
@@ -224,9 +195,10 @@ với giá trị cao nhất!</string>
 	<string name="nailedIt">Luyện tập tốt.</string>
 	<string name="rightOn">Chính xác, tuyệt vời!</string>
 	<string name="stageXComplete">Hoàn thành chặng %s</string>
-	<string name="yourScore">Điểm của bạn</string>
 	<string name="next">Tiếp</string>
 	<string name="backToMenu">Quay trở lại mục lục</string>
 	<string name="puzzleFailed">Giải đố thất bại!</string>
 	<string name="retry">Thử lại</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>

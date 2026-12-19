@@ -71,4 +71,6 @@ Namun, Penyokong mendapatkan hak dengan ikon profil baru yang keren.</string>
 	<string name="donationPolicy">Donation policy</string>
 	<string name="expired">Patron account expired</string>
 	<string name="considerRenewing">Please consider renewing it!</string>
+	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
+	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
 </resources>

@@ -66,4 +66,5 @@
   <string name="submittedByX">Задачи предоставленные %s</string>
   <string name="searchPuzzles">Искать задачи</string>
   <string name="fromXGamesFound">%1$s задач найдено в %2$s партиях</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>

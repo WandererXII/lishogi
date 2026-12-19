@@ -66,4 +66,5 @@
   <string name="submittedByX">Puzzle od %s</string>
   <string name="searchPuzzles">Hledat puzzle</string>
   <string name="fromXGamesFound">%1$s puzzle v %2$s partiích</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>

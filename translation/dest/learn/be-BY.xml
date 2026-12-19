@@ -12,14 +12,10 @@
 	<string name="introBasics">Давайце вывучым некалькі асноў</string>
 	<string name="introIntro">Ваша падарожжа пачынаецца тут</string>
 	<string name="clickHereAfterYouveChosen">Націсніце тут пасля таго, як вы выбралі дызайн, які вам падабаецца</string>
-	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
-	<string name="howToSelectPieceSet">How to select your piece set?</string>
 	<string name="choosePieceDesign">Важна, каб вы маглі адрозніць свае фігуры, таму пераканайцеся, што вы выбралі правільны набор дэталяў.
 Каб зрабіць гэта, націсніце на зубчастае кола або ваша імя карыстальніка (правы верхні вугал), а затым націсніце на «набор частак»</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">Калі некаторыя з вашых фігур дасягаюць або пакідаюць першыя тры шэрагі на тэрыторыі суперніка, вы можаце выбраць прасоўванне сваёй фігуры і зрабіць яе мацнейшай.</string>
 	<string name="senteGoesFirst">У сёгі гулец, які ідзе першым, называецца сентэ, а гулец, які ідзе другім, - готэ. Сентэ часам прадстаўлены чорным колерам, а готэ - белым. Каб працягнуць, зрабіце любы рух за сентэ</string>
-	<string name="introComplete">Цяпер вы ведаеце некаторыя асновы, але гэтая частка падручніка яшчэ распрацоўваецца. А пакуль даведайцеся, як рухаюцца асобныя часткі.</string>
 	<string name="introCompleteTwo">Цяпер вы ведаеце некаторыя асновы! А пакуль даведайцеся , як рухаюцца асобныя часткі</string>
 	<string name="theRook">Ладдзя</string>
 	<string name="itMovesInStraightLines">Рухаецца па простых лініях</string>
@@ -28,7 +24,6 @@
 	<string name="grabAllTheStarsRemember">Хапай усе зоркі! Памятайце, каб глядзець за мяжы дошкі</string>
 	<string name="rookPromotion">Ладдзя павышаецца да магутнага дракона. Не забывайце, што вы таксама можаце прасоўваць сваю фігуру, калі пакідаеце зону прасоўвання.</string>
 	<string name="rookSummary">Ладдзя можа пайсці ўверх, уніз, налева альбо направа</string>
-	<string name="dragonSummary">Яна можа рухацца гэтак жа, як і звычайная ладдзя, але таксама на адно поле ў любым дыяганальным кірунку, што робіць яе значна мацнейшай.</string>
 	<string name="dragonSummaryTwo">Яна можа рухацца гэтак жа, як і звычайная ладдзя, але таксама на адно поле ў любым дыяганальным кірунку, што робіць яе значна мацнейшай.</string>
 	<string name="grabAllTheStars">Збярыце ўсе зоркі!</string>
 	<string name="theFewerMoves">Чым менш хадоў вы зробіце,
@@ -52,8 +47,6 @@
 	<string name="itMovesInAnLShape">Xодзіць літарай \"Г\"</string>
 	<string name="knightIntro">Асвоіць каня не так проста, бо ён — хітрая фігура.</string>
 	<string name="knightsHaveAFancyWay">Коні маюць мудрагелісты спосаб пераскокваць!</string>
-	<string name="knightsCanJumpOverObstacles">Коні могуць скакаць праз перашкоды!
-Выберацеся і збярыце ўсе зоркі!</string>
 	<string name="knightSummary">Конь можа рухацца літарай Г, але толькі на два наперад і на адну налева або направа. Яго рух не блакуецца іншымі фігурамі.</string>
 	<string name="pknightSummary">Перавернуты конь ходзіць зусім не так, як звычайны конь, але вы можаце заўважыць, што ён ходзіць аналагічна золату</string>
 	<string name="knightPromotion">Конь таксама можа быць перавернуты. Але будзьце ўважлівыя: яго хады моцна мяняюцца</string>
@@ -72,7 +65,6 @@
 	<string name="lancesAreStraighforward">Проста рухайцеся наперад, гэта проста.</string>
 	<string name="lancePromotion">Пасля таго як дзіда пераварочваецца, яна ходзіць па-іншаму, але вы ўжо недзе гэта бачылі: яно ходзіць як залаты генерал.</string>
 	<string name="lanceSummary">Ходзіць уперад, вельмі проста.</string>
-	<string name="planceSummary">Ходзіць гэтак жа, як залаты генерал</string>
 	<string name="planceSummaryTwo">Падвышаная дзіда рухаецца гэтак жа, як і залаты генерал.</string>
 	<string name="lanceComplete">Малайчына!</string>
 	<string name="theGold">Залаты генерал</string>
@@ -89,9 +81,6 @@
 	<string name="psilverSummary">Гэтак сама, як залаты генэрал.</string>
 	<string name="silverComplete">Віншуем. Вы на кані!</string>
 	<string name="promotion">Гэту фігуру можна перавярнуць.</string>
-	<string name="yourPieceReachedThePromotionZone">Ваша фігура дасягнула зоны ператварэння!</string>
-	<string name="itNowPromotesToAStrongerPiece">Цяпер яна можа стаць любой іншай фігурай.</string>
-	<string name="selectThePieceYouWant">Абярыце якую захочаце!</string>
 	<string name="fundamentals">Асновы</string>
 	<string name="capture">Узяцце</string>
 	<string name="takeTheEnemyPieces">Забярыце фігуры суперніка</string>
@@ -116,10 +105,6 @@
 	<string name="dontForgetYouCanDropToDefend">Не забывайце, што вы можаце скінуць фігуры для абароны!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Не дайце ім забраць
 ніводнай неабароненай фігуры!</string>
-	<string name="combat">Бой</string>
-	<string name="captureAndDefendPieces">Узяцце і абарона фігур</string>
-	<string name="combatIntro">Добры ваяр ведае і як нападаць, і як абараняцца!</string>
-	<string name="combatComplete">Віншуем! Цяпер вы ведаеце, як ідзе бой у шахматах!</string>
 	<string name="checkInOne">Шах у адзін ход</string>
 	<string name="attackTheOpponentsKing">Атакуйце караля суперніка</string>
 	<string name="checkInOneIntro">Каб абвясціць шах, нападайце на караля суперніка. Ён вымушаны будзе бараніцца!</string>
@@ -133,12 +118,8 @@
 	<string name="escapeWithTheKing">Адводзьце свайго караля!</string>
 	<string name="theKingCannotEscapeButBlock">Каралю няма куды бегчы, але можна абараніцца!</string>
 	<string name="youCanGetOutOfCheckByTaking">Вы можаце забраць фігуру, якая ставіць шах.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Гэты конь ставіць шах,
-абыходзячы вашую абарону!</string>
 	<string name="getOutOfCheck">Адыдзіце ад шаха!</string>
 	<string name="watchOutForYourOpponentsReply">Сцеражыцеся адказу апанента!</string>
-	<string name="escapeOrBlock">Адвядзіце караля
-ці бараніцеся!</string>
 	<string name="outOfCheckComplete">Віншуем! Цяпер вы ведаеце, як абараніць свайго караля ад шаха!</string>
 	<string name="mateInOne">Мат у адзін ход</string>
 	<string name="defeatTheOpponentsKing">Вазьміце верх над каралём суперніка</string>
@@ -177,8 +158,6 @@
 	<string name="evaluatePieceStrength">Ацаніце сілу фігуры</string>
 	<string name="pieceValueIntroNew">Фігуры з высокай мабільнасцю маюць больш высокую каштоўнасць.
 Кароль бясцэнны ! Страціць караля азначае прайграць гульню.</string>
-	<string name="queenOverBishop">Атакуйце фігуры з больш высокай каштоўнасцю!
-Ферзь &gt; Слон</string>
 	<string name="pawnsAreTheLeastValuable">Пешкі - найменш каштоўныя фігуры, за імі ідуць дзіды. Коні трохі больш каштоўныя, чым дзіды.
 Вазьміце самую каштоўную фігуру.</string>
 	<string name="knightSilverGold">Конь &lt; Срэбра &lt; Золата
@@ -191,25 +170,14 @@
 	<string name="yourKingsValueIsInfinite">Каштоўнасць караля бясцэнная ў параўнанні з ладдзёй. Які найлепшы ход тут?</string>
 	<string name="twoGeneralsAreBetter">Два генералы могуць каштаваць больш, чым адна буйная фігура. Конь з дзідай можа быць лепш, чым генерал. Знайдзіце спосаб ахвяраваць сланом і выйграць двух генералаў.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Памятаеш, якая фігура найбольш каштоўная?</string>
-	<string name="takeThePieceWithTheHighestValue">Вазьміце найкаштоўнейшую фігуру!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">Кароль больш каштоўны, чым усе астатнія фігуры разам узятыя. Магчыма, гэта нармальна - ахвяраваць фігурамі, каб атакаваць караля праціўніка. Толькі не забывайце таксама пра бяспеку вашага ўласнага караля!</string>
-	<string name="checkInTwo">Шах у 2 хады</string>
-	<string name="twoMovesToGiveCheck">Два хады на тое, каб зрабіць шах</string>
-	<string name="checkInTwoIntro">Знайдзіце камбінацыю ў два хады, каб паставіць шах каралю суперніка!</string>
-	<string name="checkInTwoGoal">Стварыце пагрозу каралю суперніка
-ў два хады!</string>
-	<string name="checkInTwoComplete">Віншуем! Вы паставілі шах вашаму суперніку, вымусіўшы яго бараніць свайго караля!</string>
 	<string name="whatNext">Што далей?</string>
 	<string name="youKnowHowToPlayShogi">Вы ўмееце гуляць у сёгі, віншуем! Вы хочаце стаць мацнейшым гульцом?</string>
 	<string name="register">Рэгістрацыя</string>
 	<string name="getAFreeLishogiAccount">Стварыце бясплатны ўліковы запіс</string>
-	<string name="practice">Практыка</string>
-	<string name="learnCommonShogiPositions">Вучыце асноўныя пазіцыі</string>
 	<string name="exerciseYourTacticalSkills">Патрэніруйце свае тактычныя навыкі</string>
 	<string name="shogiResources">Рэсурсы па сёгі</string>
 	<string name="curatedShogiResources">Паглядзіце на наш спіс рэсурсаў па сёгі</string>
-	<string name="videos">Відэа</string>
-	<string name="watchInstructiveShogiVideos">Глядзець навучальныя відэа па сёгі</string>
 	<string name="playPeople">Гульня анлайн</string>
 	<string name="opponentsFromAroundTheWorld">Супернікі з усяго свету</string>
 	<string name="playMachine">Гульня з ботам</string>
@@ -227,9 +195,10 @@
 	<string name="nailedIt">Усё так!</string>
 	<string name="rightOn">Слушна!</string>
 	<string name="stageXComplete">Этап %s завершаны</string>
-	<string name="yourScore">Ваш лік</string>
 	<string name="next">Далей</string>
 	<string name="backToMenu">Вярнуцца ў меню</string>
 	<string name="puzzleFailed">Задача не вырашана!</string>
 	<string name="retry">Яшчэ раз</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>

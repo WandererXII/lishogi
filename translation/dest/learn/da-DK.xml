@@ -12,14 +12,10 @@
 	<string name="introBasics">Let\'s learn some basics.</string>
 	<string name="introIntro">Your journey begins here.</string>
 	<string name="clickHereAfterYouveChosen">Click here or make a move after you\'ve chosen the piece design you like.</string>
-	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
-	<string name="howToSelectPieceSet">How to select your piece set?</string>
 	<string name="choosePieceDesign">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.
 To do that click on the cog wheel or your username (top right corner) and then click on \'piece set\'.</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.</string>
 	<string name="senteGoesFirst">In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.</string>
-	<string name="introComplete">You now know some basics, but this part of tutorial is still under construction. For now learn how individual pieces move.</string>
 	<string name="introCompleteTwo">You now know some basics! Now learn how individual pieces move.</string>
 	<string name="theRook">Tårnet</string>
 	<string name="itMovesInStraightLines">Det bevæger sig i lige linjer</string>
@@ -28,7 +24,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="grabAllTheStarsRemember">Grab all the stars! Remember, look outside of the board.</string>
 	<string name="rookPromotion">The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.</string>
 	<string name="rookSummary">The rook can go up, down, left or right as much as it wants.</string>
-	<string name="dragonSummary">It can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
 	<string name="dragonSummaryTwo">The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
 	<string name="grabAllTheStars">Fang alle stjernerne!</string>
 	<string name="theFewerMoves">The fewer moves you make, the more points you win!</string>
@@ -51,7 +46,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="itMovesInAnLShape">It moves in an L shape, but only FORWARD!</string>
 	<string name="knightIntro">Here\'s another challenge for you. The knight is... a tricky piece.</string>
 	<string name="knightsHaveAFancyWay">Knights have a fancy way of jumping around!</string>
-	<string name="knightsCanJumpOverObstacles">Knights can jump over obstacles!</string>
 	<string name="knightSummary">The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.</string>
 	<string name="pknightSummary">Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.</string>
 	<string name="knightPromotion">The knight can also be promoted. His movements change a lot after that, so pay attention.</string>
@@ -70,7 +64,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="lancesAreStraighforward">Just move forward as much as you can, this should be easy for you.</string>
 	<string name="lancePromotion">After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.</string>
 	<string name="lanceSummary">Moves forward, this is really easy.</string>
-	<string name="planceSummary">It\'s the same as the gold general.</string>
 	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
 	<string name="lanceComplete">Great job!</string>
 	<string name="theGold">The gold general</string>
@@ -87,9 +80,6 @@ To do that click on the cog wheel or your username (top right corner) and then c
 	<string name="psilverSummary">Same as the gold general, you will see this a lot.</string>
 	<string name="silverComplete">Congratulations! You are on a roll.</string>
 	<string name="promotion">This piece can be promoted.</string>
-	<string name="yourPieceReachedThePromotionZone">Your piece reached the promotion zone!</string>
-	<string name="itNowPromotesToAStrongerPiece">It can now be promoted to a stronger piece.</string>
-	<string name="selectThePieceYouWant">Vælg den brik du vil have!</string>
 	<string name="fundamentals">Grundlæggende</string>
 	<string name="capture">Erobr</string>
 	<string name="takeTheEnemyPieces">Tag fjendens brikker</string>
@@ -113,10 +103,6 @@ Take the enemy pieces!</string>
 	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
 	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Lad dem ikke tage enhver ubeskyttet brik!</string>
-	<string name="combat">Kamp</string>
-	<string name="captureAndDefendPieces">Erobr og forsvar brikker</string>
-	<string name="combatIntro">En god kriger kender både angreb og forsvar!</string>
-	<string name="combatComplete">Congratulations! You know how to fight with shogi pieces!</string>
 	<string name="checkInOne">Skak i ét</string>
 	<string name="attackTheOpponentsKing">Angrib modstanderens konge</string>
 	<string name="checkInOneIntro">Angrib kongen for at sætte din modstander skak. De er nødt til at forsvare den!</string>
@@ -129,10 +115,8 @@ Take the enemy pieces!</string>
 	<string name="escapeWithTheKing">Undslip med kongen!</string>
 	<string name="theKingCannotEscapeButBlock">Kongen kan ikke undslippe, men du kan blokere angrebet!</string>
 	<string name="youCanGetOutOfCheckByTaking">Du kan komme ud af skak ved at tage den angribende brik.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Springeren stiller skak gennem dit forsvar!</string>
 	<string name="getOutOfCheck">Get out of check!</string>
 	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
-	<string name="escapeOrBlock">Undslip med kongen eller bloker angrebet!</string>
 	<string name="outOfCheckComplete">Tillykke! Din konge må aldrig tages, vær sikker på du kan forsvare mod skak!</string>
 	<string name="mateInOne">Mat i ét</string>
 	<string name="defeatTheOpponentsKing">Nedkæmp modstanderens konge</string>
@@ -173,7 +157,6 @@ Make any move to continue.</string>
 	<string name="evaluatePieceStrength">Vurder brikstyrke</string>
 	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
 The king is priceless! Losing it means losing the game.</string>
-	<string name="queenOverBishop">Snup brikken med den højeste værdi! Dronning &gt; løber</string>
 	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
 Take the most valuable piece.</string>
 	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
@@ -186,24 +169,14 @@ Take the most valuable piece.</string>
 	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
 	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
-	<string name="takeThePieceWithTheHighestValue">Tag brikken med den højeste værdi!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
-	<string name="checkInTwo">Skak i to</string>
-	<string name="twoMovesToGiveCheck">To træk til at sætte skak</string>
-	<string name="checkInTwoIntro">Find den rette kombination af to træk, der sætter modstanderens konge skak!</string>
-	<string name="checkInTwoGoal">True modstanderens konge i to træk!</string>
-	<string name="checkInTwoComplete">Tillykke! Du stillede din modstander skak og tvang dem til at forsvare deres konge!</string>
 	<string name="whatNext">Hvad er næste skridt?</string>
 	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
 	<string name="register">Registrer</string>
 	<string name="getAFreeLishogiAccount">Get a free Lishogi account</string>
-	<string name="practice">Øvelser</string>
-	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
 	<string name="exerciseYourTacticalSkills">Træn dine taktiske evner</string>
 	<string name="shogiResources">Shogi resources</string>
 	<string name="curatedShogiResources">See our curated list of shogi resources</string>
-	<string name="videos">Videoer</string>
-	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
 	<string name="playPeople">Spil mod mennesker</string>
 	<string name="opponentsFromAroundTheWorld">Modstandere fra hele verden</string>
 	<string name="playMachine">Spil mod maskine</string>
@@ -221,9 +194,10 @@ Take the most valuable piece.</string>
 	<string name="nailedIt">Lige i skabet.</string>
 	<string name="rightOn">Sådan!</string>
 	<string name="stageXComplete">Niveau %s fuldført</string>
-	<string name="yourScore">Din score</string>
 	<string name="next">Næste</string>
 	<string name="backToMenu">Tilbage til menu</string>
 	<string name="puzzleFailed">Øvelse mislykkedes!</string>
 	<string name="retry">Prøv igen</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>

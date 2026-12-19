@@ -45,4 +45,27 @@ Os xogadores que non gosten de recibiren mensaxes poden abandonar o equipo.</str
   <string name="upcomingTourns">Vindeiros torneos</string>
   <string name="completedTourns">Torneos finalizados</string>
   <string name="teamPage">Páxina do equipo</string>
+  <string name="teamClosed" comment="Shown next to the name of a closed team">PECHADO</string>
+  <string name="teamAlreadyExists">Este equipo xa existe</string>
+  <string name="cannotCreateTeam">Non se pode crear o equipo</string>
+  <string name="tooManyTeamsCreated">Creaches demasiados equipos durante esta semana.</string>
+  <string name="cannotJoinTeam">Non podes unirte ó equipo</string>
+  <string name="tooManyTeamsJoined">Unícheste a demasiados equipos.</string>
+  <string name="subscribeToMessages">Subscribirse ás mensaxes do equipo</string>
+  <string name="messageAllLimit">A túa mensaxe non se enviou debido a que enviaches demasiadas mensaxes de equipo. Por favor, téntao máis tarde.</string>
+  <string name="teamChat">Sala de conversa do equipo</string>
+  <string name="noChat" comment="Option of the team chat setting">Sen sala de conversa</string>
+  <string name="teamMembers" comment="Option of the team chat setting">Membros do equipo</string>
+  <string name="closeTeamHelp">Pecha o equipo pra sempre.</string>
+  <string name="deleteTeamHelp">Borra o equipo e os seus membros. Non se pode reverter!</string>
+  <string name="onlyInviteTrustedLeaders">Invita soamente a líderes nos que teñas plena confianza. Os líderes de equipo poden expulsar ós membros e ós outros líderes.</string>
+  <string name="leadersSavedWithoutNonMembers">Salvado, sen os usuarios que non son membros do equipo.</string>
+  <string name="leadersNotChanged">Non se puideron modificar os líderes de equipo.</string>
+  <string name="userNotInTeam">Este usuario non é un membro do equipo.</string>
+  <string name="cannotKickCreator">Non podes expulsar ó creador do equipo.</string>
+  <string name="userJoinedTooManyTeams">Este usuario xa se uniu a demasiados equipos.</string>
+  <plurals name="xTeamsBattle" comment="%s is the number of teams in a team battle">
+    <item quantity="one">Batalla de %s equipo</item>
+    <item quantity="other">Batalla de %s equipos</item>
+  </plurals>
 </resources>

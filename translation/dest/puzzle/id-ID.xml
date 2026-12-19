@@ -60,4 +60,5 @@
   <string name="submittedByX">Puzzles submitted by %s</string>
   <string name="searchPuzzles">Search puzzles</string>
   <string name="fromXGamesFound">%1$s puzzles found in %2$s games</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>

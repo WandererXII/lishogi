@@ -60,4 +60,5 @@
   <string name="submittedByX">%s 投稿の次の一手</string>
   <string name="searchPuzzles">次の一手を検索</string>
   <string name="fromXGamesFound">%2$s 対局で %1$s 問の次の一手が見つかりました</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>

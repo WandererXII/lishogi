@@ -12,13 +12,9 @@
 	<string name="introBasics">Išmokime pradmenis</string>
 	<string name="introIntro">Jūsų kelionė prasideda čia.</string>
 	<string name="clickHereAfterYouveChosen">Paspauskite čia, kai jau būsite išsirinkę mėgstamą figūrų dizainą.</string>
-	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
-	<string name="howToSelectPieceSet">How to select your piece set?</string>
 	<string name="choosePieceDesign">Svarbu, kad gebėtumėte atskirti figūras viena nuo kitos. Dėl to išsirinkite tinkamą figūrų rinkinį. Kad tą padaryti, paspauskite ant savo vardo (viršuj dešinėj) ir tada paspauskit ten kur parašyta „figūrų rinkinys“.</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.</string>
 	<string name="senteGoesFirst">In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.</string>
-	<string name="introComplete">You now know some basics, but this part of tutorial is still under construction. For now learn how individual pieces move.</string>
 	<string name="introCompleteTwo">You now know some basics! Now learn how individual pieces move.</string>
 	<string name="theRook">Bokštas</string>
 	<string name="itMovesInStraightLines">Juda tiesiomis linijomis</string>
@@ -28,7 +24,6 @@ kad perkeltumėte jį ant žvaigždės!</string>
 	<string name="grabAllTheStarsRemember">Grab all the stars! Remember, look outside of the board.</string>
 	<string name="rookPromotion">The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.</string>
 	<string name="rookSummary">The rook can go up, down, left or right as much as it wants.</string>
-	<string name="dragonSummary">It can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
 	<string name="dragonSummaryTwo">The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
 	<string name="grabAllTheStars">Surinkite visas žvaigždes!</string>
 	<string name="theFewerMoves">Kuo mažiau ėjimų atliksite,
@@ -54,8 +49,6 @@ kaip reikia judėti rikiu!</string>
 	<string name="knightIntro">Štai jums iššūkis. Žirgas yra... sudėtinga figūra.</string>
 	<string name="knightsHaveAFancyWay">Žirgai geba šokinėti 
 po lentą įdomiu būdu!</string>
-	<string name="knightsCanJumpOverObstacles">Žirgai geba šokinėti per kliūtis!
-Ištrūkite ir nugalėkite žvaigždes!</string>
 	<string name="knightSummary">The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.</string>
 	<string name="pknightSummary">Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.</string>
 	<string name="knightPromotion">The knight can also be promoted. His movements change a lot after that, so pay attention.</string>
@@ -75,7 +68,6 @@ Tačiau pasiekę kitą lentos pusę, jie tampa stipresnėmis figūromis!</string
 	<string name="lancesAreStraighforward">Just move forward as much as you can, this should be easy for you.</string>
 	<string name="lancePromotion">After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.</string>
 	<string name="lanceSummary">Moves forward, this is really easy.</string>
-	<string name="planceSummary">It\'s the same as the gold general.</string>
 	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
 	<string name="lanceComplete">Great job!</string>
 	<string name="theGold">The gold general</string>
@@ -92,9 +84,6 @@ Tačiau pasiekę kitą lentos pusę, jie tampa stipresnėmis figūromis!</string
 	<string name="psilverSummary">Same as the gold general, you will see this a lot.</string>
 	<string name="silverComplete">Congratulations! You are on a roll.</string>
 	<string name="promotion">This piece can be promoted.</string>
-	<string name="yourPieceReachedThePromotionZone">Your piece reached the promotion zone!</string>
-	<string name="itNowPromotesToAStrongerPiece">Jis dabar paaukštinamas į stipresnę figūrą.</string>
-	<string name="selectThePieceYouWant">Pasirink, kurios figūros nori!</string>
 	<string name="fundamentals">Pagrindai</string>
 	<string name="capture">Kirtimas</string>
 	<string name="takeTheEnemyPieces">Kirsti priešo figūras</string>
@@ -118,10 +107,6 @@ Take the enemy pieces!</string>
 	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
 	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Neleiskite jiems nukirsti neapgintų figūrų!</string>
-	<string name="combat">Mūšis</string>
-	<string name="captureAndDefendPieces">Nukirskite ir apsaugokite figūras</string>
-	<string name="combatIntro">Geras karys moka ir pulti, ir gintis!</string>
-	<string name="combatComplete">Sveikiname. Jūs žinote kaip kautis su šachmatų figūromis!</string>
 	<string name="checkInOne">Šachas vienu ėjimu</string>
 	<string name="attackTheOpponentsKing">Atakuokite priešo karalių</string>
 	<string name="checkInOneIntro">Tam, kad šachuoti priešo karalių, atakuokite jo karalių. Jie privalės gintis!</string>
@@ -134,10 +119,8 @@ Take the enemy pieces!</string>
 	<string name="escapeWithTheKing">Pabėkite su karaliumi!</string>
 	<string name="theKingCannotEscapeButBlock">Karalius negali pabėgti, bet jūs galite blokuoti ataką!</string>
 	<string name="youCanGetOutOfCheckByTaking">Jūs galite išvengti šacho nukirsdami šachuojančią figūrą.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Žirgas šachuoja kiaurai per jūsų gynybą!</string>
 	<string name="getOutOfCheck">Get out of check!</string>
 	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
-	<string name="escapeOrBlock">Pabėkite su karaliumi arba blokuokite ataką!</string>
 	<string name="outOfCheckComplete">Sveikiname. Jūsų karalius negali būti nukirstas, todėl ginkites nuo šacho!</string>
 	<string name="mateInOne">Matas vienu ėjimu</string>
 	<string name="defeatTheOpponentsKing">Nugalėkite priešo karalių</string>
@@ -177,9 +160,6 @@ Norėdami pradėti padarykite ėjimą.</string>
 	<string name="evaluatePieceStrength">Įvertink figūrų galią</string>
 	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
 The king is priceless! Losing it means losing the game.</string>
-	<string name="queenOverBishop">Nukirsk didžiausios
-vertės figūrą!
-Valdovė &gt; Rikis</string>
 	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
 Take the most valuable piece.</string>
 	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
@@ -192,26 +172,14 @@ Take the most valuable piece.</string>
 	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
 	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
-	<string name="takeThePieceWithTheHighestValue">Nukirsk didžiausios
-vertės figūrą!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
-	<string name="checkInTwo">Šachas dviem ėjimais</string>
-	<string name="twoMovesToGiveCheck">Du ėjimai duoti šachą</string>
-	<string name="checkInTwoIntro">Surask teisingą dviejų ėjimų seką kuri duoda šachą varžovo karaliui!</string>
-	<string name="checkInTwoGoal">Pagrasink varžovo karaliui
-dviem ėjimais!</string>
-	<string name="checkInTwoComplete">Sveikiname! Davei šachą savo varžovui ir privertei jį ginti savo karalių!</string>
 	<string name="whatNext">Kas toliau?</string>
 	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
 	<string name="register">Užsiregistruok</string>
 	<string name="getAFreeLishogiAccount">Susikurk nemokamą Lishogi paskyrą</string>
-	<string name="practice">Treniruokis</string>
-	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
 	<string name="exerciseYourTacticalSkills">Tobulink savo taktinį matymą</string>
 	<string name="shogiResources">Shogi resources</string>
 	<string name="curatedShogiResources">See our curated list of shogi resources</string>
-	<string name="videos">Vaizdo įrašai</string>
-	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
 	<string name="playPeople">Žaisti su žmonėmis</string>
 	<string name="opponentsFromAroundTheWorld">Varžovai iš viso pasaulio</string>
 	<string name="playMachine">Žaisti su kompiuteriu</string>
@@ -229,9 +197,10 @@ dviem ėjimais!</string>
 	<string name="nailedIt">Tiesiai į dešimtuką.</string>
 	<string name="rightOn">Tiksliai!</string>
 	<string name="stageXComplete">%s lygis baigtas</string>
-	<string name="yourScore">Your score</string>
 	<string name="next">Sekantis</string>
 	<string name="backToMenu">Grįžti į meniu</string>
 	<string name="puzzleFailed">Suklydote užduotyje!</string>
 	<string name="retry">Bandykite dar kartą</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>

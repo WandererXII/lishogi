@@ -60,4 +60,5 @@
   <string name="submittedByX">Câu đố được gửi bởi %s</string>
   <string name="searchPuzzles">Tìm câu đố</string>
   <string name="fromXGamesFound">%1$s tìm được trong %2$s ván đấu</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>

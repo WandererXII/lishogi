@@ -12,14 +12,10 @@
 	<string name="introBasics">Nauczmy się podstaw.</string>
 	<string name="introIntro">Twoja podróż zaczyna się tutaj.</string>
 	<string name="clickHereAfterYouveChosen">Kliknij tutaj po wybraniu zestawu bierek, który Ci się podoba.</string>
-	<string name="tellYourPiecesApart">Ważne jest, byś mógł rozróżniać swoje bierki, więc upewnij się, że wybrałeś prawidłowy zestaw bierek.</string>
-	<string name="howToSelectPieceSet">Jak wybrać zestaw bierek?</string>
 	<string name="choosePieceDesign">Ważne jest, byś mógł rozróżniać swoje bierki, więc upewnij się, że wybrałeś prawidłowy zestaw bierek,
 Aby to zrobić, kliknij na zębatkę lub swoją nazwę użytkownika (w górnym prawym rogu), a następnie kliknij \"zestaw bierek\".</string>
-	<string name="choosePieceDesignShort">Ważne jest, byś mógł rozróżniać swoje bierki, więc upewnij się, że wybrałeś odpowiedni zestaw bierek.</string>
 	<string name="promotionZone">Kiedy Twoje bierki osiągną lub opuszczą trzy pierwsze rzędy w terytorium przeciwnika, możesz wybrać, czy chcesz promować bierkę i uczynić ją silniejszą.</string>
 	<string name="senteGoesFirst">W shogi, gracz, który wykonuje ruch jako pierwszy, jest nazywany sente, a gracz, który wykonuje ruch jako drugi, jest nazywany gote. Sente jest czasami oznaczany kolorem czarnym, a gote białym. Wykonaj dowolny ruch jako sente, by kontynuować.</string>
-	<string name="introComplete">Znasz teraz kilka podstaw, ale ta część samouczka jest wciąż w budowie. Na razie możesz dowiedzieć się, jak poruszają się poszczególne bierki.</string>
 	<string name="introCompleteTwo">Poznałeś właśnie nieco podstaw! Teraz pora nauczyć się, jak poruszają się poszczególne bierki.</string>
 	<string name="theRook">Wieża</string>
 	<string name="itMovesInStraightLines">Porusza się po liniach prostych</string>
@@ -28,7 +24,6 @@ Aby to zrobić, kliknij na zębatkę lub swoją nazwę użytkownika (w górnym p
 	<string name="grabAllTheStarsRemember">Zbierz wszystkie gwiazdki! Pamiętaj, patrz poza szachownicę.</string>
 	<string name="rookPromotion">Wieża jest promowana na potężnego smoka. Nie zapomnij, że możesz też promować swoją bierkę, gdy opuszczasz strefę promocji.</string>
 	<string name="rookSummary">Wieża może poruszać się do przodu, do tyłu, w lewo lub prawo, ile tylko chce.</string>
-	<string name="dragonSummary">Smok może poruszać się jak niepromowana wieża, ale także o jedno pole na ukos w dowolnym kierunku, co czyni go znacznie silniejszym.</string>
 	<string name="dragonSummaryTwo">Smok może poruszać się jak niepromowana wieża, ale także o jedno pole na ukos w dowolnym kierunku, co czyni go znacznie silniejszym.</string>
 	<string name="grabAllTheStars">Zbierz wszystkie gwiazdki!</string>
 	<string name="theFewerMoves">Im mniej ruchów zrobisz, tym więcej punktów zdobędziesz!</string>
@@ -51,7 +46,6 @@ Aby to zrobić, kliknij na zębatkę lub swoją nazwę użytkownika (w górnym p
 	<string name="itMovesInAnLShape">Ma ruch w kształcie litery L, ale tylko DO PRZODU!</string>
 	<string name="knightIntro">Oto wyzwanie dla Ciebie. Skoczek jest... podstępną bierką.</string>
 	<string name="knightsHaveAFancyWay">Skoczki mają nietypowy sposób poruszania się!</string>
-	<string name="knightsCanJumpOverObstacles">Skoczki mogą przeskakiwać nad przeszkodami!</string>
 	<string name="knightSummary">Skoczek skacze w kształcie litery L, ale tylko o dwa pola naprzód i jedno w bok. Jego ruch nie jest też ograniczony przez inne bierki – po prostu nad nimi przeskakuje.</string>
 	<string name="pknightSummary">Ruchy promowanego skoczka są zupełnie różne od niepromowanego, ale możesz zauważyć, że porusza się tak samo jak złoty generał, więc postaraj się dokładnie go przestudiować.</string>
 	<string name="knightPromotion">Skoczek również może być promowany. Jego ruchy znacząco się zmieniają, więc zwróć na to uwagę.</string>
@@ -70,7 +64,6 @@ Aby to zrobić, kliknij na zębatkę lub swoją nazwę użytkownika (w górnym p
 	<string name="lancesAreStraighforward">Po prostu rusz do przodu tak daleko, jak tylko możesz, to powinno być proste.</string>
 	<string name="lancePromotion">Po promowaniu lancy, porusza się ona inaczej, ale widziałeś już to wcześniej – tak samo jak złoty generał.</string>
 	<string name="lanceSummary">Porusza się do przodu, to naprawdę proste.</string>
-	<string name="planceSummary">Porusza się tak samo jak złoty generał.</string>
 	<string name="planceSummaryTwo">Promowana lanca porusza się tak samo, jak złoty generał.</string>
 	<string name="lanceComplete">Świetna robota!</string>
 	<string name="theGold">Złoty generał</string>
@@ -87,9 +80,6 @@ Aby to zrobić, kliknij na zębatkę lub swoją nazwę użytkownika (w górnym p
 	<string name="psilverSummary">Tak samo jak złoty generał, ujrzysz to jeszcze nie raz.</string>
 	<string name="silverComplete">Gratulacje! Idzie Ci świetnie.</string>
 	<string name="promotion">Ta bierka może być promowana.</string>
-	<string name="yourPieceReachedThePromotionZone">Ta bierka dotarła do strefy promocji!</string>
-	<string name="itNowPromotesToAStrongerPiece">Może być teraz promowana na silniejszą bierkę.</string>
-	<string name="selectThePieceYouWant">Wybierz figurę, którą chcesz!</string>
 	<string name="fundamentals">Podstawy</string>
 	<string name="capture">Bicie</string>
 	<string name="takeTheEnemyPieces">Zbij bierki przeciwnika</string>
@@ -113,10 +103,6 @@ Zbij bierki przeciwnika!</string>
 	<string name="makeSureAllSafe">Upewnij się, że wszystkie Twoje bierki są bezpieczne!</string>
 	<string name="dontForgetYouCanDropToDefend">Nie zapomnij, że możesz wstawiać bierki dla obrony!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Nie pozwól, aby zbito niebronione figury!</string>
-	<string name="combat">Walka</string>
-	<string name="captureAndDefendPieces">Bicie i obrona figur</string>
-	<string name="combatIntro">Dobry wojownik wie jak atakować i jak bronić!</string>
-	<string name="combatComplete">Gratulacje! Wiesz jak rozprawić się z bierkami przeciwnika!</string>
 	<string name="checkInOne">Szach w 1 ruchu</string>
 	<string name="attackTheOpponentsKing">Zaatakuj króla przeciwnika</string>
 	<string name="checkInOneIntro">Aby zaszachować swojego przeciwnika, zaatakuj jego króla. Będzie musiał go obronić!</string>
@@ -129,10 +115,8 @@ Zbij bierki przeciwnika!</string>
 	<string name="escapeWithTheKing">Uciekaj królem!</string>
 	<string name="theKingCannotEscapeButBlock">Król nie może uciec, ale możesz zablokować atak!</string>
 	<string name="youCanGetOutOfCheckByTaking">Możesz obronić się przed szachem zbijając bierkę atakującą króla.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Ten skoczek szachuje króla poprzez Twoją obronę!</string>
 	<string name="getOutOfCheck">Ucieknij spod szacha!</string>
 	<string name="watchOutForYourOpponentsReply">Uważaj na odpowiedź przeciwnika!</string>
-	<string name="escapeOrBlock">Ucieknij królem lub odeprzyj atak!</string>
 	<string name="outOfCheckComplete">Gratulacje! Twój król jest niepokonany, sprawdź czy potrafisz bronić się przed szachem!</string>
 	<string name="mateInOne">Mat w 1 ruchu</string>
 	<string name="defeatTheOpponentsKing">Pokonaj króla przeciwnika</string>
@@ -173,8 +157,6 @@ Wykonaj dowolny ruch, aby kontynuować.</string>
 	<string name="evaluatePieceStrength">Oceń siłę bierek</string>
 	<string name="pieceValueIntroNew">Bierki z dużą mobilnością mają większą wartość.
 Król jest bezcenny! Jego utrata oznacza porażkę w całej grze.</string>
-	<string name="queenOverBishop">Zbij figurę o największej wartości!
-hetman &gt; goniec</string>
 	<string name="pawnsAreTheLeastValuable">Pionki są najmniej wartościowymi bierkami, drugie są lance. Skoczki mają nieco wyższą wartość niż lance.
 Zbij najbardziej wartościową bierkę.</string>
 	<string name="knightSilverGold">Skoczek &lt; Srebrny &lt; Złoty
@@ -187,24 +169,14 @@ Zbij najbardziej wartościową bierkę.</string>
 	<string name="yourKingsValueIsInfinite">Wartość króla jest nieskończenie wyższa niż wieży. Jaki jest najlepszy ruch w tej sytuacji?</string>
 	<string name="twoGeneralsAreBetter">Dwaj generałowie mogą być warci więcej, niż jedna ciężka figura. Skoczek i lanca mogą być lepsi, niż generał. Znajdź sposób na poświęcenie gońca w zamian za dwóch generałów.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Czy pamiętasz, która bierka jest najbardziej wartościowa?</string>
-	<string name="takeThePieceWithTheHighestValue">Zbij figurę o najwyższej wartości!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">Król jest bardziej wartościowy niż wszystkie inne bierki razem. Czasami warto poświęcić bierki, by zaatakować króla przeciwnika. Tylko nie zapomnij też o ochronie własnego króla!</string>
-	<string name="checkInTwo">Szach w 2 ruchach</string>
-	<string name="twoMovesToGiveCheck">Dwa ruchy aby dać szacha</string>
-	<string name="checkInTwoIntro">Znajdź właściwą kombinację dwóch ruchów, tak aby zaszachować króla przeciwnika!</string>
-	<string name="checkInTwoGoal">Zaatakuj króla przeciwnika w dwóch ruchach!</string>
-	<string name="checkInTwoComplete">Gratulacje! Zaszachowałeś przeciwnika zmuszając go do obrony króla!</string>
 	<string name="whatNext">Co dalej?</string>
 	<string name="youKnowHowToPlayShogi">Gratulacje! Wiesz już, jak grać w shogi. Czy chcesz stać się silniejszym graczem?</string>
 	<string name="register">Rejestracja</string>
 	<string name="getAFreeLishogiAccount">Załóż darmowe konto Lishogi</string>
-	<string name="practice">Ćwiczenia</string>
-	<string name="learnCommonShogiPositions">Poznaj częste pozycje shogi</string>
 	<string name="exerciseYourTacticalSkills">Ćwicz umiejętności taktyczne</string>
 	<string name="shogiResources">Materiały o shogi</string>
 	<string name="curatedShogiResources">Zobacz nasz wyselekcjonowany zbiór materiałów o shogi</string>
-	<string name="videos">Filmy</string>
-	<string name="watchInstructiveShogiVideos">Oglądaj filmy instruktażowe</string>
 	<string name="playPeople">Graj z innymi</string>
 	<string name="opponentsFromAroundTheWorld">Przeciwnicy z całego świata</string>
 	<string name="playMachine">Graj z maszyną</string>
@@ -222,9 +194,10 @@ Zbij najbardziej wartościową bierkę.</string>
 	<string name="nailedIt">Brawo.</string>
 	<string name="rightOn">Tak jest!</string>
 	<string name="stageXComplete">Etap %s kompletny</string>
-	<string name="yourScore">Twój wynik</string>
 	<string name="next">Następne</string>
 	<string name="backToMenu">Powrót do menu</string>
 	<string name="puzzleFailed">To zły ruch!</string>
 	<string name="retry">Spróbuj jeszcze raz</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>

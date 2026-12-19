@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="private">Gizli</string>
+  <string name="private">Özel</string>
   <string name="myStudies">Benim çalışmalarım</string>
   <string name="studiesIContributeTo">Katkıda bulunduğum çalışmalar</string>
   <string name="myPublicStudies">Paylaştığım çalışmalar</string>
@@ -49,6 +49,7 @@
   <string name="onlyContributorsCanRequestAnalysis">Sadece katılımcılar bilgisayar analizi isteyebilir.</string>
   <string name="getAFullComputerAnalysis">Bu varyant için ayrıntılı bir sunucu analizi yapın.</string>
   <string name="makeSureTheChapterIsComplete">Bu bölümü tamamladığınızdan emin olun. Sadece bir kez bilgisayar analizi talep edebilirsiniz.</string>
+  <string name="analysisRequestDeclined">Bilgisayar analizi isteği reddedildi. Günlük limitinize ulaşmış olabilirsiniz ya da devam eden başka bir analiziniz olabilir.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Senkronize edilen bütün üyeler aynı pozisyonda kalır</string>
   <string name="shareChanges">Değişiklikleri izleyiciler ile paylaşın ve sunucuya kaydedin</string>
   <string name="playing">Oynanıyor</string>
@@ -135,7 +136,7 @@
   <string name="endTag" comment="Tags for kif and csa">Bitiş</string>
   <string name="siteTag" comment="Tags for kif and csa">Site</string>
   <string name="eventTag" comment="Tags for kif and csa">Olay</string>
-  <string name="timeControlTag" comment="Tags for kif and csa">Zaman kontrolü</string>
+  <string name="timeControlTag" comment="Tags for kif and csa">Süre ayarı</string>
   <string name="xEloTag" comment="Tags for kif and csa; Sente/Gote">%s Ukd</string>
   <string name="xTitleTag" comment="Tags for kif and csa; Sente/Gote">%s rütbe</string>
   <string name="xTeamTag" comment="Tags for kif and csa; Sente/Gote">%s takım</string>
@@ -162,4 +163,21 @@
   <string name="hintOnDemand" comment="Interactive study lesson">Oyuncu için isteğe bağlı, anlık ipucu:</string>
   <string name="playerTip" comment="Interactive study lesson">Oyuncuya doğru hamleyi bulabilmesi için bir ipucu verin.</string>
   <string name="playQuestion" comment="Interactive study lesson">Burada hangi hamleyi yapardınız?</string>
+  <string name="interestingMove" comment="Study move/position annotation">Interesting move</string>
+  <string name="dubiousMove" comment="Study move/position annotation">Dubious move</string>
+  <string name="onlyMove" comment="Study move/position annotation">Only move</string>
+  <string name="zugzwang" comment="Study move/position annotation">Zugzwang</string>
+  <string name="equalPosition" comment="Study move/position annotation">Equal position</string>
+  <string name="unclearPosition" comment="Study move/position annotation">Unclear position</string>
+  <string name="xIsSlightlyBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is slightly better</string>
+  <string name="xIsBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is better</string>
+  <string name="xIsWinning" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is winning</string>
+  <string name="novelty" comment="Study move/position annotation">Novelty</string>
+  <string name="development" comment="Study move/position annotation">Development</string>
+  <string name="initiative" comment="Study move/position annotation">Initiative</string>
+  <string name="attack" comment="Study move/position annotation">Attack</string>
+  <string name="counterplay" comment="Study move/position annotation">Counterplay</string>
+  <string name="timeTrouble" comment="Study move/position annotation">Time trouble</string>
+  <string name="withCompensation" comment="Study move/position annotation">With compensation</string>
+  <string name="withTheIdea" comment="Study move/position annotation">With the idea</string>
 </resources>

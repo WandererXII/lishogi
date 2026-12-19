@@ -72,4 +72,6 @@ Tuy nhiên, Patron được quyền khoe khoang với một huy hiệu mới.</s
 	<string name="donationPolicy">Chính sách quyên góp</string>
 	<string name="expired">Patron account expired</string>
 	<string name="considerRenewing">Please consider renewing it!</string>
+	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
+	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
 </resources>

@@ -12,14 +12,10 @@
 	<string name="introBasics">Давайте изучим основы.</string>
 	<string name="introIntro">Ваше путешествие начинается здесь.</string>
 	<string name="clickHereAfterYouveChosen">Нажмите здесь после выбора понравившегося дизайна.</string>
-	<string name="tellYourPiecesApart">Важно отличать набор фигур, так что убедитесь, что вы выбрали нужный набор фигур</string>
-	<string name="howToSelectPieceSet">Как выбрать набор фигур?</string>
 	<string name="choosePieceDesign">Важно уметь различать фигуры, поэтому убедитесь, что вы выбрали правильный набор.
 Чтобы выбрать, кликните на шестерне или вашем имени пользователя (в верхнем правом углу), затем нажмите на \'Набор фигур\'.</string>
-	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
 	<string name="promotionZone">Когда некоторые ваши фигуры входят в зону первых трёх строк территории вашего противника (или выходят из неё), вы можете перевернуть их и сделать сильнее.</string>
 	<string name="senteGoesFirst">В сёги игрок, который ходит первым, называется сэнтэ, а игрок, ходящий вторым, готэ. Сэнтэ иногда обозначается черным цветом, а готэ белым. Сделайте любой ход за сэнтэ, чтобы продолжить.</string>
-	<string name="introComplete">Теперь вы знаете некоторые основы, но эта часть обучения всё ещё находится в стадии разработки. Давайте изучим, как ходят фигуры.</string>
 	<string name="introCompleteTwo">Теперь вы частично знаете основы! Теперь давайте изучим как ходит каждая фигура.</string>
 	<string name="theRook">Ладья</string>
 	<string name="itMovesInStraightLines">Движется по прямой</string>
@@ -28,7 +24,6 @@
 	<string name="grabAllTheStarsRemember">Заполучите все звезды! Помните смотреть и вне доски.</string>
 	<string name="rookPromotion">Перевернувшись, ладья становится могучим драконом. Не забывайте, что вы можете перевернуть фигуру, выходя из зоны противника</string>
 	<string name="rookSummary">Ладья может ходить вверх, вниз, влево или вправо на сколько угодно клеток.</string>
-	<string name="dragonSummary">Она может двигаться точно так же, как и неперевёрнутая ладья, но также на одну клетку в любом направлении по диагонали, что делает её намного сильнее.</string>
 	<string name="dragonSummaryTwo">Дракон может ходить точно так же как и неповышенная ладья, однако он также двигается на одну клетку по диагонали в любую сторону, что делает его намного сильнее.</string>
 	<string name="grabAllTheStars">Соберите все звёзды!</string>
 	<string name="theFewerMoves">Чем меньше ходов вы сделаете, тем больше очков получите!</string>
@@ -51,7 +46,6 @@
 	<string name="itMovesInAnLShape">Он двигается буквой Г, но только ВПЕРЁД!</string>
 	<string name="knightIntro">Вот ещё одно задание для тебя. Конь... хитрая фигура.</string>
 	<string name="knightsHaveAFancyWay">Конь прыгает довольно причудливо!</string>
-	<string name="knightsCanJumpOverObstacles">Кони могут прыгать через препятствия!</string>
 	<string name="knightSummary">Конь может двигаться буквой Г, но только на два вперёд и на одну влево или вправо. Его движение не блокируется другими фигурами</string>
 	<string name="pknightSummary">Перевёрнутый конь ходит совершенно не так, как обычный конь, но вы можете заметить, что он ходит аналогично золоту</string>
 	<string name="knightPromotion">Конь тоже может быть перевёрнут. Но будьте внимательны: его ходы сильно меняются</string>
@@ -70,7 +64,6 @@
 	<string name="lancesAreStraighforward">Просто двигайтесь вперёд, это просто.</string>
 	<string name="lancePromotion">После того как копьё переворачивается, оно ходит по-другому, но вы уже где-то это видели: оно ходит как золотой генерал.</string>
 	<string name="lanceSummary">Ходит вперёд, очень просто.</string>
-	<string name="planceSummary">Ходит так же, как золотой генерал</string>
 	<string name="planceSummaryTwo">Повышенное копье двигается так же, как и золотой генерал.</string>
 	<string name="lanceComplete">Отлично!</string>
 	<string name="theGold">Золотой генерал</string>
@@ -87,9 +80,6 @@
 	<string name="psilverSummary">Точно так же, как золотой генерал</string>
 	<string name="silverComplete">Поздравляем. Вы на коне!</string>
 	<string name="promotion">Эту фигуру нельзя перевернуть.</string>
-	<string name="yourPieceReachedThePromotionZone">Ваша фигура достигла зоны превращения!</string>
-	<string name="itNowPromotesToAStrongerPiece">Сейчас её можно превратить в сильную фигуру.</string>
-	<string name="selectThePieceYouWant">Выберите фигуру, какую захотите!</string>
 	<string name="fundamentals">Базовый уровень</string>
 	<string name="capture">Взятие</string>
 	<string name="takeTheEnemyPieces">Съешьте фигуры противника</string>
@@ -116,10 +106,6 @@
 	<string name="dontForgetYouCanDropToDefend">Не забывайте что вы можете сбросить фигуры для защиты!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Не позвольте побить ни одну
 незащищённую фигуру!</string>
-	<string name="combat">Сражение</string>
-	<string name="captureAndDefendPieces">Бейте и защищайте фигуры</string>
-	<string name="combatIntro">Хороший воин знает как атаку, так и защиту!</string>
-	<string name="combatComplete">Поздравляем! Теперь вы знаете, как сражаться фигурами сёги!</string>
 	<string name="checkInOne">Шах</string>
 	<string name="attackTheOpponentsKing">Атакуйте вражеского короля</string>
 	<string name="checkInOneIntro">Чтобы объявить шах, нападите на короля противника. Он должен будет защищаться!</string>
@@ -135,12 +121,8 @@
 но вы можете защитить его!</string>
 	<string name="youCanGetOutOfCheckByTaking">Вы можете избавиться от шаха,
 съев атакующую фигуру.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Конь ставит шах королю
-сквозь его оборону!</string>
 	<string name="getOutOfCheck">Уйдите от шаха!</string>
 	<string name="watchOutForYourOpponentsReply">Остерегайтесь ответа оппонента!</string>
-	<string name="escapeOrBlock">Уведите короля из-под атаки
-или защитите его!</string>
 	<string name="outOfCheckComplete">Поздравляем! Вашего короля невозможно взять, но убедитесь, что вы можете защитить его от шаха!</string>
 	<string name="mateInOne">Мат</string>
 	<string name="defeatTheOpponentsKing">Разгромите короля противника</string>
@@ -179,8 +161,6 @@
 	<string name="pieceValue">Ценность фигур</string>
 	<string name="evaluatePieceStrength">Оцените силу фигуры</string>
 	<string name="pieceValueIntroNew">Фигуры с большей подвижностью больше стóят. Король безгранично дорог! Его потеря = проигрыш.</string>
-	<string name="queenOverBishop">Атакуйте фигуры с более высокой ценностью!
-Ладья &gt; Слон</string>
 	<string name="pawnsAreTheLeastValuable">Пешки — самые дешёвые, после копий. Кони стоят чуточку дороже.
 Ешьте самую ценную фигуру.</string>
 	<string name="knightSilverGold">Конь &lt; Серебро &lt; Золото
@@ -193,24 +173,14 @@
 	<string name="yourKingsValueIsInfinite">Цена короля бесконечна в сравнении с ладьей. Каким будет наилучший ход здесь?</string>
 	<string name="twoGeneralsAreBetter">Два генерала иногда значат больше, чем одна мощная фигура, в то время как конь с копьём вкупе иногда лучше одного генерала. Найдите способ пожертвовать слоном ради двух генералов.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Помните ли вы, какая фигура самая ценная?</string>
-	<string name="takeThePieceWithTheHighestValue">Атакуйте фигуры с более высокой ценностью!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">Но король ценнее всех фигур, вместе взятых! Бывает ОТЛИЧНО жертвовать войсками для нападения на вражьего короля. Только про безопасность своего почаще вспоминайте!</string>
-	<string name="checkInTwo">Шах в два хода</string>
-	<string name="twoMovesToGiveCheck">Два хода на то, чтобы поставить шах</string>
-	<string name="checkInTwoIntro">Найдите комбинацию в два хода, чтобы поставить шах королю противника!</string>
-	<string name="checkInTwoGoal">Создайте угрозу королю противника за два хода!</string>
-	<string name="checkInTwoComplete">Поздравляем! Вы поставили шах вашему противнику, вынудив его защищать своего короля!</string>
 	<string name="whatNext">Что дальше?</string>
 	<string name="youKnowHowToPlayShogi">Поздравляем, вы узнали, как играть в сёги! Хотите ли вы стать более сильным игроком?</string>
 	<string name="register">Регистрация</string>
 	<string name="getAFreeLishogiAccount">Создать новый аккаунт в Lishogi</string>
-	<string name="practice">Упражнения</string>
-	<string name="learnCommonShogiPositions">Изучайте основные позиции в сёги</string>
 	<string name="exerciseYourTacticalSkills">Тренируйте свои тактические навыки</string>
 	<string name="shogiResources">Ресурсы по сёги</string>
 	<string name="curatedShogiResources">Посмотрите наш список ресурсов по сёги</string>
-	<string name="videos">Видео</string>
-	<string name="watchInstructiveShogiVideos">Посмотрите обучающие видеозаписи по сёги</string>
 	<string name="playPeople">Игроки</string>
 	<string name="opponentsFromAroundTheWorld">Сражайтесь с людьми со всего мира</string>
 	<string name="playMachine">Компьютер</string>
@@ -228,9 +198,10 @@
 	<string name="nailedIt">Получилось!</string>
 	<string name="rightOn">Именно так!</string>
 	<string name="stageXComplete">Урок %s усвоен</string>
-	<string name="yourScore">Ваш результат</string>
 	<string name="next">Далее</string>
 	<string name="backToMenu">Вернуться в меню</string>
 	<string name="puzzleFailed">Задание провалено!</string>
 	<string name="retry">Ещё раз</string>
+	<string name="failedToSaveScore">Failed to save your score</string>
+	<string name="failedToResetProgress">Failed to reset your progress</string>
 </resources>

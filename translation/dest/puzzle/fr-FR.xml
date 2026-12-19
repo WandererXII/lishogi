@@ -62,4 +62,5 @@
   <string name="submittedByX">Problèmes soumis par %s</string>
   <string name="searchPuzzles">Rechercher des problèmes</string>
   <string name="fromXGamesFound">%1$s Problèmes trouvés dans %2$s parties</string>
+  <string name="markedForDeletion">This puzzle is marked for deletion</string>
 </resources>

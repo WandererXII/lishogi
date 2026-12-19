@@ -72,4 +72,6 @@
 	<string name="donationPolicy">寄付のポリシー</string>
 	<string name="expired">Lishogi パトロンの有効期限が切れました</string>
 	<string name="considerRenewing">ぜひ更新をご検討ください！</string>
+	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
+	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
 </resources>

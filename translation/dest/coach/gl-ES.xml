@@ -42,4 +42,12 @@
 	<string name="publicStudiesHelp">Ata 6 URLs de estudos de Lishogi, un por liña</string>
 	<string name="youtubeChannelUrl">URL da túa canle de YouTube</string>
 	<string name="youtubeVideosHelp">Ata 6 URLs de vídeos de YouTube, un por liña</string>
+	<string name="lastLogin">Último inicio de sesión</string>
+	<string name="lishogiRating">Puntuación en Lishogi</string>
+	<string name="alphabetical">Alfabética</string>
+	<string name="thisPageIsNowPublic">Agora a páxina é pública.</string>
+	<string name="thisPageIsNotPublicYet">A páxina aínda non é pública.</string>
+	<string name="headlineHelp">Unha soa frase para que os estudantes decidan elixirte a ti (5 a 170 caracteres)</string>
+	<string name="defaultCoachPicture">Imaxe por defecto de adestrador en Lishogi</string>
+	<string name="youtubeChannelUrlInvalid">Introduce o URL da canle de YouTube, por exemplo https://www.youtube.com/@atúacanle</string>
 </resources>

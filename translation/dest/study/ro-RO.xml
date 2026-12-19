@@ -52,6 +52,7 @@
   <string name="onlyContributorsCanRequestAnalysis">Numai contribuitorii studiului pot solicita o analiză a computerului.</string>
   <string name="getAFullComputerAnalysis">Obțineți o întreagă analiză server-side a computerului a variației principale.</string>
   <string name="makeSureTheChapterIsComplete">Asigurați-vă că acest capitol este complet. Puteți solicita o analiză doar o singură dată.</string>
+  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Toți membri sincronizați rămân la aceeași poziție</string>
   <string name="shareChanges">Împărtășește modificările cu spectatorii și salvează-le pe server</string>
   <string name="playing">În desfășurare</string>
@@ -165,4 +166,21 @@
   <string name="hintOnDemand" comment="Interactive study lesson">Optional, on-demand hint for the player:</string>
   <string name="playerTip" comment="Interactive study lesson">Give the player a tip so they can find the right move</string>
   <string name="playQuestion" comment="Interactive study lesson">What would you play in this position?</string>
+  <string name="interestingMove" comment="Study move/position annotation">Interesting move</string>
+  <string name="dubiousMove" comment="Study move/position annotation">Dubious move</string>
+  <string name="onlyMove" comment="Study move/position annotation">Only move</string>
+  <string name="zugzwang" comment="Study move/position annotation">Zugzwang</string>
+  <string name="equalPosition" comment="Study move/position annotation">Equal position</string>
+  <string name="unclearPosition" comment="Study move/position annotation">Unclear position</string>
+  <string name="xIsSlightlyBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is slightly better</string>
+  <string name="xIsBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is better</string>
+  <string name="xIsWinning" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is winning</string>
+  <string name="novelty" comment="Study move/position annotation">Novelty</string>
+  <string name="development" comment="Study move/position annotation">Development</string>
+  <string name="initiative" comment="Study move/position annotation">Initiative</string>
+  <string name="attack" comment="Study move/position annotation">Attack</string>
+  <string name="counterplay" comment="Study move/position annotation">Counterplay</string>
+  <string name="timeTrouble" comment="Study move/position annotation">Time trouble</string>
+  <string name="withCompensation" comment="Study move/position annotation">With compensation</string>
+  <string name="withTheIdea" comment="Study move/position annotation">With the idea</string>
 </resources>

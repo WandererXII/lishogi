@@ -12,14 +12,10 @@
 	<string name="introBasics">Aprendamos algúns conceptos básicos.</string>
 	<string name="introIntro">A túa viaxe comeza aquí.</string>
 	<string name="clickHereAfterYouveChosen">Preme aquí ou fai un movemento despois de elixir o deseño de pezas que che guste.</string>
-	<string name="tellYourPiecesApart">É importante que saibas distinguir as pezas, así que asegúrate de escoller o estilo de pezas axeitado.</string>
-	<string name="howToSelectPieceSet">Como escoller o estilo das pezas?</string>
 	<string name="choosePieceDesign">É importante que saibas distinguir as pezas, así que asegúrate de escoller o conxunto de pezas axeitado.
 Para facelo, preme na engrenaxe ou no teu nome de usuario (recanto superior dereito) e logo pulsa en \"Estilo das pezas\".</string>
-	<string name="choosePieceDesignShort">É importante que saibas distinguir as pezas, así que asegúrate de escoller o estilo de pezas axeitado.</string>
 	<string name="promotionZone">Cando algunha das túas pezas entra ou sae das tres primeiras ringleiras do territorio do teu rival, podes escoller coroala e facela máis forte.</string>
 	<string name="senteGoesFirst">No shogi o xogador que move primeiro chámase sente e o que move segundo, gote. Sente ás veces represéntase coa cor negra e gote coa cor branca. Fai calquera xogada con sente para continuar.</string>
-	<string name="introComplete">Xa sabes os conceptos básicos, pero este titorial aínda está en construción. Polo de agora aprende como moven as pezas individuais.</string>
 	<string name="introCompleteTwo">Xa sabes os conceptos básicos! Agora aprende como moven as pezas individuais.</string>
 	<string name="theRook">A torre</string>
 	<string name="itMovesInStraightLines">Move en liña recta</string>
@@ -28,7 +24,6 @@ Para facelo, preme na engrenaxe ou no teu nome de usuario (recanto superior dere
 	<string name="grabAllTheStarsRemember">Recolle todas as estrelas! Lembra mirar fóra do taboleiro.</string>
 	<string name="rookPromotion">A torre coroa como o poderoso dragón. Non esquezas que tamén podes coroar as pezas que saen da zona de promoción</string>
 	<string name="rookSummary">A torre pode mover cara arriba, abaixo, dereita ou esquerda todo o que queira.</string>
-	<string name="dragonSummary">Móvese igual cá torre sen coroar, pero tamén un cadro en calquera diagonal, facendo que sexa moito máis forte.</string>
 	<string name="dragonSummaryTwo">O dragón móvese igual cá torre sen coroar, pero tamén un cadro en calquera diagonal, facendo que sexa moito máis forte.</string>
 	<string name="grabAllTheStars">Recolle todas as estrelas!</string>
 	<string name="theFewerMoves">Cantos menos movementos fagas, máis puntos gañas!</string>
@@ -52,7 +47,6 @@ Para facelo, preme na engrenaxe ou no teu nome de usuario (recanto superior dere
 	<string name="knightIntro">Velaquí tes outro reto. O cabaleiro é... unha peza complicada.</string>
 	<string name="knightsHaveAFancyWay">Os cabaleiros teñen unha forma extravagante
 de ir dando chimpos!</string>
-	<string name="knightsCanJumpOverObstacles">Os cabaleiros poden saltar por riba dos obstáculos!</string>
 	<string name="knightSummary">O cabaleiro pode saltar en forma de L, pero só dúas casas cara diante e unha casa de lado. O seu movemento non está restrinxido polas outras pezas — simplemente chimpa sobre elas.</string>
 	<string name="pknightSummary">O cabaleiro coroado move de xeito completamente distinto. Repara en que se despraza igual có xeneral de ouro, así que estuda en profundidade os movementos desta última peza.</string>
 	<string name="knightPromotion">O cabaleiro tamén pode coroar. Os seus movementos cambian moito tras facelo, polo que debes prestar atención.</string>
@@ -71,7 +65,6 @@ de ir dando chimpos!</string>
 	<string name="lancesAreStraighforward">Só tes que movela cara diante tanto como queiras. Isto ten que ser fácil para ti.</string>
 	<string name="lancePromotion">Unha vez que a lanza coroa, cambian os seus movementos; claro que xa oíches falar disto — move igual ca un xeneral de ouro.</string>
 	<string name="lanceSummary">Move cara diante. Isto é moi fácil.</string>
-	<string name="planceSummary">É o mesmo có xeneral de ouro.</string>
 	<string name="planceSummaryTwo">A lanza coroada move igual có xeneral de ouro.</string>
 	<string name="lanceComplete">Bo traballo!</string>
 	<string name="theGold">O xeneral de ouro</string>
@@ -88,9 +81,6 @@ de ir dando chimpos!</string>
 	<string name="psilverSummary">Ó mesmo có xeneral de ouro, é algo moi común.</string>
 	<string name="silverComplete">Parabéns! Tes a sorte de cara.</string>
 	<string name="promotion">Esta peza pode coroar.</string>
-	<string name="yourPieceReachedThePromotionZone">A túa peza entrou na zona de promoción!</string>
-	<string name="itNowPromotesToAStrongerPiece">Agora pode coroar e converterse nunha peza máis forte.</string>
-	<string name="selectThePieceYouWant">Selecciona a peza que queiras!</string>
 	<string name="fundamentals">Fundamentos</string>
 	<string name="capture">Captura</string>
 	<string name="takeTheEnemyPieces">Captura as pezas inimigas</string>
@@ -117,10 +107,6 @@ pero podes defenderte!</string>
 	<string name="dontForgetYouCanDropToDefend">Non esquezas que podes guindar pezas para defender!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Non permitas que capturen
 ningunha peza indefensa!</string>
-	<string name="combat">Combate</string>
-	<string name="captureAndDefendPieces">Capturar e defender pezas</string>
-	<string name="combatIntro">Un bo guerreiro sabe atacar e máis defender!</string>
-	<string name="combatComplete">Parabéns! Xa sabes como loitar coas pezas do shogi!</string>
 	<string name="checkInOne">Xaque nunha</string>
 	<string name="attackTheOpponentsKing">Ataca o rei rival</string>
 	<string name="checkInOneIntro">Para poñer en xaque ao teu rival, ataca o seu rei. Debe defendelo!</string>
@@ -136,12 +122,8 @@ nun movemento!</string>
 pero podes bloquear o ataque!</string>
 	<string name="youCanGetOutOfCheckByTaking">Podes saír do xaque
 tomando a peza atacante.</string>
-	<string name="thisKnightIsCheckingThroughYourDefenses">Este cabalo está dando xaque
-a través das túas defensas!</string>
 	<string name="getOutOfCheck">Escapa do xaque!</string>
 	<string name="watchOutForYourOpponentsReply">Coidado coa resposta do teu opoñente!</string>
-	<string name="escapeOrBlock">Escapa co rei
-ou bloquea o ataque!</string>
 	<string name="outOfCheckComplete">Parabéns! O teu rei nunca pode ser capturado, asegúrate de que podes defendelo contra un xaque!</string>
 	<string name="mateInOne">Mate nunha</string>
 	<string name="defeatTheOpponentsKing">Derrota o rei rival</string>
@@ -183,9 +165,6 @@ Fai calquera movemento para continuar.</string>
 	<string name="evaluatePieceStrength">Avalía a forza das pezas</string>
 	<string name="pieceValueIntroNew">As pezas con maior mobilidade teñen máis valor!
 O rei ten un valor incalculable! Perdelo significa perder a partida.</string>
-	<string name="queenOverBishop">Captura a peza
-de maior valor!
-Dama &gt; Bispo</string>
 	<string name="pawnsAreTheLeastValuable">Os peóns son as pezas de menor valor, seguidos polas lanzas. Os cabaleiros valen algo máis cás lanzas. Captura a peza máis valiosa.</string>
 	<string name="knightSilverGold">Cabaleiro &lt; Prata &lt; Ouro
 Captura a peza de máis valor sen perder a túa.</string>
@@ -197,26 +176,14 @@ Captura a peza de maior valor.</string>
 	<string name="yourKingsValueIsInfinite">O valor do rei é infinito comparado co da torre. Cal é a mellor xogada nesta posición?</string>
 	<string name="twoGeneralsAreBetter">Dous xenerais poden valer máis ca unha peza maior. Un cabaleiro e unha lanza poden ser mellores ca un xeneral. Encontra unha maneira de sacrificar o alfil e gañar dous xenerais.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Lembras que peza ten maior valor?</string>
-	<string name="takeThePieceWithTheHighestValue">Captura a peza
-máis valiosa!</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">O rei é máis valioso có resto das pezas xuntas. Pode ser correcto sacrificar pezas para atacar o rei rival. Só que non debes esquecer a seguranza do teu propio rei!</string>
-	<string name="checkInTwo">Xaque en dúas</string>
-	<string name="twoMovesToGiveCheck">Dúas xogadas para dar un xaque</string>
-	<string name="checkInTwoIntro">Atopa a combinación correcta de dúas xogadas que dá xaque ó rei rival!</string>
-	<string name="checkInTwoGoal">Ameaza o rei rival
-en dúas xogadas!</string>
-	<string name="checkInTwoComplete">Parabéns! Décheslle xaque ó rival, forzándoo a defender o seu rei!</string>
 	<string name="whatNext">E agora que?</string>
 	<string name="youKnowHowToPlayShogi">Parabéns, xa sabes xogar ó shogi! Queres converterte nun xogador aínda máis forte?</string>
 	<string name="register">Rexistrarse</string>
 	<string name="getAFreeLishogiAccount">Consegue unha conta gratuíta en Lishogi</string>
-	<string name="practice">Practicar</string>
-	<string name="learnCommonShogiPositions">Aprende posicións comúns do shogi</string>
 	<string name="exerciseYourTacticalSkills">Exercita as túas habilidades tácticas</string>
 	<string name="shogiResources">Recursos sobre shogi</string>
 	<string name="curatedShogiResources">Mira a nosa lista seleccionada de recursos</string>
-	<string name="videos">Vídeos</string>
-	<string name="watchInstructiveShogiVideos">Ve vídeos instrutivos sobre shogi</string>
 	<string name="playPeople">Xogar con xente</string>
 	<string name="opponentsFromAroundTheWorld">Rivais de todas as partes do mundo</string>
 	<string name="playMachine">Xogar contra a máquina</string>
@@ -234,9 +201,10 @@ en dúas xogadas!</string>
 	<string name="nailedIt">Craváchelo.</string>
 	<string name="rightOn">Exactamente!</string>
 	<string name="stageXComplete">Nivel %s completado</string>
-	<string name="yourScore">A túa puntuación</string>
 	<string name="next">Seguinte</string>
 	<string name="backToMenu">Volver ao menú</string>
 	<string name="puzzleFailed">Crebacabezas fallado!</string>
 	<string name="retry">Tentar de novo</string>
+	<string name="failedToSaveScore">Erro ó gardar a túa puntuación</string>
+	<string name="failedToResetProgress">Erro ó reiniciar o teu progreso</string>
 </resources>
