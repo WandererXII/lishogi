@@ -214,6 +214,21 @@ final class JsonView(
 
       }
 
+  def embedJson(pov: Pov) =
+    Json.obj(
+      "game" -> Json
+        .obj(
+          "id"            -> pov.gameId,
+          "variant"       -> pov.game.variant,
+          "initialSfen"   -> (pov.game.initialSfen | pov.game.variant.initialSfen),
+          "startedAtStep" -> pov.game.position.startedAtStep,
+          "startedAtPly"  -> pov.game.position.startedAtPly,
+          "status"        -> pov.game.status,
+        )
+        .add("winner" -> pov.game.winnerColor.map(_.name)),
+      "orientation" -> pov.color.name,
+    )
+
   def userAnalysisJson(
       pov: Pov,
       pref: Pref,

@@ -105,21 +105,14 @@ final private[api] class RoundApi(
       pov: Pov,
       analysis: Option[Analysis] = None,
       withFlags: WithFlags,
-  ): Fu[JsObject] = {
-    jsonView.watcherJson(
-      pov,
-      Pref.default,
-      none,
-      none,
-      withFlags = withFlags,
-    ) map { json =>
+  ): Fu[JsObject] =
+    fuccess {
       (
         withTree(pov, analysis, withFlags) _ compose
           withAnalysis(pov.game, analysis) _
-      )(json)
+      )(jsonView.embedJson(pov))
     }
-  }
-    .mon(_.round.api.embed)
+      .mon(_.round.api.embed)
 
   def userAnalysisJson(
       pov: Pov,
