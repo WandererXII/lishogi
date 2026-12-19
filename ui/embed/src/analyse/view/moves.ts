@@ -14,6 +14,7 @@ import { renderInlineCommentsOf, renderMainlineCommentsOf } from './comment';
 
 interface Ctx {
   ctrl: AnalyseCtrl;
+  offset: number;
 }
 
 interface RenderOpts {
@@ -31,8 +32,8 @@ const autoScroll = throttle(150, (ctrl: AnalyseCtrl, el) => {
   cont.scrollTop = target.offsetTop - cont.offsetHeight / 2 + target.offsetHeight;
 });
 
-function renderIndex(ply: number, withDots: boolean): VNode {
-  return h('index', ply + (withDots ? '.' : ''));
+function renderIndex(ctx: Ctx, ply: number, withDots: boolean): VNode {
+  return h('index', ply - (ctx.offset % 2) + (withDots ? '.' : ''));
 }
 
 function renderChildrenOf(ctx: Ctx, node: Tree.Node, opts: RenderOpts): MaybeVNodes {
@@ -44,32 +45,32 @@ function renderChildrenOf(ctx: Ctx, node: Tree.Node, opts: RenderOpts): MaybeVNo
       main,
       ctx.ctrl.tree.nodeAtPath(opts.parentPath),
       ctx.ctrl.data.game.variant.key,
-    ).filter(c => !!c);
-    if (!cs[1] && isEmpty(commentTags))
+    );
+    if (!cs[1] && isEmpty(commentTags) && !main.forceVariation)
       return [
-        renderIndex(main.ply, false),
+        renderIndex(ctx, main.ply, false),
         ...renderMoveAndChildrenOf(ctx, main, {
           parentPath: opts.parentPath,
           isMainline: true,
         }),
       ];
-    const mainChildren = renderChildrenOf(ctx, main, {
-      parentPath: opts.parentPath + main.id,
-      isMainline: true,
-    });
-    const passOpts = {
-      parentPath: opts.parentPath,
-      isMainline: true,
-    };
+    const mainChildren = main.forceVariation
+      ? []
+      : renderChildrenOf(ctx, main, {
+          parentPath: opts.parentPath + main.id,
+          isMainline: true,
+        });
     return [
-      renderIndex(main.ply, false),
-      renderMoveOf(ctx, main, passOpts),
+      renderIndex(ctx, main.ply, false),
+      main.forceVariation
+        ? h('move.empty', '')
+        : renderMoveOf(ctx, main, { parentPath: opts.parentPath, isMainline: true }),
       h(
         'interrupt.inlined',
         commentTags.concat(
-          renderLines(ctx, cs.slice(1), {
+          renderLines(ctx, main.forceVariation ? cs : cs.slice(1), {
             parentPath: opts.parentPath,
-            isMainline: true,
+            isMainline: !main.forceVariation,
           }),
         ),
       ),
@@ -83,7 +84,7 @@ function renderLines(ctx: Ctx, nodes: Tree.Node[], opts: RenderOpts): VNode {
   return h(
     'lines',
     {
-      class: { single: !!nodes[1] },
+      class: { single: !nodes[1] },
     },
     nodes.map(n =>
       h(
@@ -151,7 +152,7 @@ function normalizeEval(e: number): string {
 }
 
 function renderMove(node: Tree.Node): MaybeVNodes {
-  const ev = node.eval || node.ceval;
+  const ev = node.eval;
   return [
     renderNotation(node),
     renderGlyphs(node.glyphs || []),
@@ -172,7 +173,7 @@ function renderVariationMoveOf(ctx: Ctx, node: Tree.Node, opts: RenderOpts): VNo
       attrs: { p: path },
       class: classes,
     },
-    [renderIndex(node.ply, true), renderNotation(node), renderGlyphs(node.glyphs || [])],
+    [renderIndex(ctx, node.ply, true), renderNotation(node), renderGlyphs(node.glyphs || [])],
   );
 }
 
@@ -207,16 +208,17 @@ function eventPath(e: Event): Tree.Path | null {
 
 export function renderMoves(ctrl: AnalyseCtrl): VNode {
   const root = ctrl.tree.root;
+  const game = ctrl.data.game;
   const ctx = {
     ctrl: ctrl,
-    showComputer: false,
+    offset: (game.startedAtPly ?? 0) - ((game.startedAtStep ?? 1) - 1),
   };
   const commentTags = renderMainlineCommentsOf(
     root,
     undefined,
     ctx.ctrl.data.game.variant.key,
     false,
-  ).filter(c => !!c);
+  );
   return h(
     'div.analyse__tools',
     h('div.analyse__moves.areplay', [
