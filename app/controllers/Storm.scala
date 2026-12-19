@@ -17,6 +17,7 @@ final class Storm(env: Env) extends LilaController(env) {
                 env.storm.json(puzzles, ctx.me),
                 env.storm.json.pref(ctx.pref),
                 high,
+                puzzles.nonEmpty,
               ),
             ).noCache
           }
