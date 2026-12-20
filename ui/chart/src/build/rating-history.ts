@@ -2,8 +2,6 @@ import type { ChartConfiguration, ChartDataset, Point, PointStyle } from 'chart.
 import zoomPlugin from 'chartjs-plugin-zoom';
 import { capitalize } from 'common/string';
 import dayjs from 'dayjs';
-import dayOfYear from 'dayjs/plugin/dayOfYear';
-import duration from 'dayjs/plugin/duration';
 import utc from 'dayjs/plugin/utc';
 import { i18n } from 'i18n';
 import { i18nPerf } from 'i18n/perf';
@@ -30,8 +28,6 @@ type ChartPerf = {
 type TimeButton = 'all' | '1y' | 'YTD' | '6m' | '3m' | '1m';
 
 window.Chart.defaults.font = fontFamily();
-dayjs.extend(duration);
-dayjs.extend(dayOfYear);
 dayjs.extend(utc);
 
 const tinyDash = [1];
@@ -61,7 +57,7 @@ const oneDay = 24 * 60 * 60 * 1000;
 // points are UTC midnights of the server's calendar day
 const dateFormat = (d: Date) => d.toLocaleDateString(undefined, { timeZone: 'UTC' });
 
-function main(ratingHistoryOpts: { data: string; singlePerfKey: string }): void {
+function main(ratingHistoryOpts: { data: string; singlePerfKey?: string }): void {
   $('.spinner').remove();
 
   const $el = $('canvas.rating-history');
@@ -166,32 +162,27 @@ function main(ratingHistoryOpts: { data: string; singlePerfKey: string }): void 
   };
   const chart = new window.Chart($el[0] as HTMLCanvasElement, config);
 
-  const activeIfDuration = (d: duration.Duration) =>
-    initial.isSame(endDate.subtract(d)) ? 'active' : '';
-  const timeBtn = (b: { t: TimeButton; duration: duration.Duration }) =>
-    `<button class = "btn-rack__btn ${activeIfDuration(b.duration)}">${b.t}</button>`;
-
-  const buttons: { t: TimeButton; duration: duration.Duration }[] = [
-    { t: '1m', duration: dayjs.duration(1, 'months') },
-    { t: '3m', duration: dayjs.duration(3, 'months') },
-    { t: '6m', duration: dayjs.duration(6, 'months') },
-    { t: 'YTD', duration: dayjs.duration(endDate.dayOfYear(), 'd') },
-    { t: '1y', duration: dayjs.duration(1, 'y') },
-    { t: 'all', duration: dayjs.duration(endDate.diff(startDate, 'd'), 'd') },
+  const buttons: { t: TimeButton; start: dayjs.Dayjs }[] = [
+    { t: '1m', start: endDate.subtract(1, 'M') },
+    { t: '3m', start: endDate.subtract(3, 'M') },
+    { t: '6m', start: endDate.subtract(6, 'M') },
+    { t: 'YTD', start: endDate.startOf('year') },
+    { t: '1y', start: endDate.subtract(1, 'y') },
+    { t: 'all', start: startDate },
   ];
+  const timeBtn = (b: { t: TimeButton; start: dayjs.Dayjs }) =>
+    `<button class = "btn-rack__btn ${initial.isSame(b.start) ? 'active' : ''}">${b.t}</button>`;
   $('.time-selector-buttons').html(
     buttons
-      .filter(b => startDate.isBefore(endDate.subtract(b.duration)) || b.t === 'all')
+      .filter(b => startDate.isBefore(b.start) || b.t === 'all')
       .map(b => timeBtn(b))
       .join(''),
   );
-  const btnClick = (min: number) => {
+  $('.time-selector-buttons').on('click', 'button', function (this: HTMLButtonElement) {
+    const b = buttons.find(b => b.t === this.textContent);
+    if (!b) return;
     $('.time-selector-buttons button').removeClass('active');
-    chart.zoomScale('x', { min: min, max: endDate.valueOf() });
-  };
-  $('.time-selector-buttons').on('mousedown', 'button', function (this: HTMLButtonElement) {
-    const min = buttons.find(b => b.t === this.textContent);
-    if (min) btnClick(Math.max(startDate.valueOf(), endDate.subtract(min.duration).valueOf()));
+    chart.zoomScale('x', { min: b.start.valueOf(), max: endDate.valueOf() });
     this.classList.add('active');
   });
   chart.zoomScale('x', { min: initial.valueOf(), max: endDate.valueOf() });
