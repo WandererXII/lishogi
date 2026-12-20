@@ -193,10 +193,16 @@ final class Simul(
   ) =
     form.fill(setup).withError("team", "error.unknown")
 
-  // offer the host's teams, so a mod editing someone else's simul keeps the host's team
+  // offer the host's teams (also to a mod editing someone else's simul),
+  // plus the current team even if the host has left it, so an unrelated edit keeps it
   private def hostTeams(simul: Sim, me: lila.user.User): Fu[List[lila.hub.LightTeam]] =
-    if (simul.hostId == me.id) apiC.teamsIBelongTo(me)
-    else env.user.repo.byId(simul.hostId) flatMap { _ ?? apiC.teamsIBelongTo }
+    (if (simul.hostId == me.id) apiC.teamsIBelongTo(me)
+     else env.user.repo.byId(simul.hostId) flatMap { _ ?? apiC.teamsIBelongTo }) flatMap { teams =>
+      simul.team.filterNot(id => teams.exists(_.id == id)) match {
+        case Some(id) => env.team.api.light(id) dmap { teams ::: _.toList }
+        case None     => fuccess(teams)
+      }
+    }
 
   def join(id: String, variant: String) =
     Auth { implicit ctx => implicit me =>

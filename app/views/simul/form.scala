@@ -71,7 +71,7 @@ object form {
           small(cls := "form-help")(trans.inappropriateNameWarning()),
         )
       },
-      form3.group(form("variants"), trans.simulVariantsHint()) { f =>
+      form3.group(form("variants"), trans.simulVariantsHint()) { _ =>
         frag(
           div(cls := "variants")(
             views.html.setup.filter.renderCheckboxes(
@@ -85,7 +85,6 @@ object form {
                 .toSet,
             ),
           ),
-          errMsg(f),
         )
       },
       form3.split(
