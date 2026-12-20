@@ -120,7 +120,6 @@ declare global {
 
     getVersion(): number | false;
     getLastVersionTime(): number;
-    getAverageLag(): number;
     getPingInterval(): number;
   }
 

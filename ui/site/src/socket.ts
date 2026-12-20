@@ -352,7 +352,6 @@ export class StrongSocket implements IStrongSocket {
 
   getVersion = (): number | false => this.version;
   getLastVersionTime = (): number => this.lastVersionTime;
-  getAverageLag = (): number => this.averageLag;
   getPingInterval = (): number => this.computePingDelay() + this.averageLag;
 }
 
