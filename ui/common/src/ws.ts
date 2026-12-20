@@ -39,10 +39,6 @@ export function wsPingInterval(): number {
   return window.lishogi.socket?.getPingInterval() ?? 0;
 }
 
-export function wsAverageLag(): number {
-  return window.lishogi.socket?.getAverageLag() ?? 0;
-}
-
 // function called on every reconnection
 export function wsOnOpen(f: () => void): void {
   if (window.lishogi.socket?.isReady()) f();
