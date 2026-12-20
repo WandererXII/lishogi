@@ -502,9 +502,6 @@ importers:
       '@ctrl/tinycolor':
         specifier: ^4.3.2
         version: 4.3.2
-      '@juggle/resize-observer':
-        specifier: ^3.4.0
-        version: 3.4.0
       breakpoint-sass:
         specifier: 'catalog:'
         version: https://codeload.github.com/WandererXII/breakpoint/tar.gz/ec62164affacb6a0ed084b17ec22fe091baf2e47
@@ -1471,9 +1468,6 @@ packages:
   '@isaacs/fs-minipass@4.0.1':
     resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
     engines: {node: '>=18.0.0'}
-
-  '@juggle/resize-observer@3.4.0':
-    resolution: {integrity: sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==}
 
   '@kurkle/color@0.6.6':
     resolution: {integrity: sha512-Bd1NjGyoe27ExXRIBu13YymFP6k/wFxpUkX97Z3RlofLFV43nECB2G8vETZzcZzz2Ct2oRzwYElX65lxyi5UNg==}
@@ -5213,8 +5207,6 @@ snapshots:
   '@isaacs/fs-minipass@4.0.1':
     dependencies:
       minipass: 7.1.3
-
-  '@juggle/resize-observer@3.4.0': {}
 
   '@kurkle/color@0.6.6': {}
 

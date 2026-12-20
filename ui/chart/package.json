@@ -5,7 +5,6 @@
   "type": "module",
   "dependencies": {
     "@ctrl/tinycolor": "^4.3.2",
-    "@juggle/resize-observer": "^3.4.0",
     "breakpoint-sass": "catalog:",
     "ceval": "workspace:*",
     "chart.js": "^4.6.3",
