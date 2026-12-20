@@ -1,7 +1,7 @@
 import { loadLishogiScript } from 'common/assets';
 import { requestIdleCallbackWithFallback } from 'common/common';
 import { icons } from 'common/icons';
-import { bind, onInsert } from 'common/snabbdom';
+import { bind } from 'common/snabbdom';
 import spinner from 'common/spinner';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
@@ -44,20 +44,30 @@ export function view(ctrl: ServerEval): VNode {
   if (!analysis) return ctrl.requested ? requested() : requestButton(ctrl);
   const mainline = ctrl.requested ? ctrl.root.data.treeParts : ctrl.analysedMainline();
   const chart = h(`canvas.study__server-eval.ready.${analysis.id}`, {
-    hook: onInsert((el: HTMLCanvasElement) => {
-      requestIdleCallbackWithFallback(() => {
-        loadLishogiScript('chart').then(() => {
-          loadLishogiScript('chart.acpl').then(() => {
-            ctrl.chart = window.lishogi.modules.chartAcpl!(
-              el,
-              ctrl.root.data,
-              mainline,
-              ctrl.root.plyOffset(),
-            );
+    hook: {
+      insert: vnode => {
+        const el = vnode.elm as HTMLCanvasElement;
+        requestIdleCallbackWithFallback(() => {
+          loadLishogiScript('chart').then(() => {
+            loadLishogiScript('chart.acpl').then(() => {
+              if (!el.isConnected) return;
+              ctrl.chart = window.lishogi.modules.chartAcpl!(
+                el,
+                ctrl.root.data,
+                mainline,
+                ctrl.root.node.ply,
+              );
+            });
           });
-        });
-      }, 800);
-    }),
+        }, 800);
+      },
+      destroy: vnode => {
+        if (ctrl.chart && ctrl.chart.canvas === vnode.elm) {
+          ctrl.chart.destroy();
+          ctrl.chart = undefined;
+        }
+      },
+    },
   });
 
   const loading =
