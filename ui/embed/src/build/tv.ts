@@ -54,17 +54,19 @@ window.lishogi.ready.then(() => {
   source.addEventListener(
     'message',
     e => {
-      const data = JSON.parse(e.data);
-      if (data.t === 'featured') {
-        featuredEl.innerHTML = data.d.html;
+      const msg = JSON.parse(e.data);
+      if (msg.t === 'featured') {
+        data.get<Api>(board(), 'shogiground')?.destroy();
+        featuredEl.innerHTML = msg.d.html;
         featuredEl.querySelectorAll('a').forEach(anchor => {
           anchor.setAttribute('target', '_blank');
         });
         parseSfen(board());
-      } else if (data.t == 'sfen') {
+        resize(featuredEl);
+      } else if (msg.t == 'sfen') {
         const boardEl = board();
-        boardEl.dataset.sfen = data.d.sfen;
-        boardEl.dataset.lastmove = data.d.lm;
+        boardEl.dataset.sfen = msg.d.sfen;
+        boardEl.dataset.lastmove = msg.d.lm;
         parseSfen(boardEl);
       }
     },
