@@ -37,6 +37,7 @@ final class TeamApi(
     timeline: lila.hub.actors.Timeline,
     indexer: lila.hub.actors.TeamSearch,
     modLog: ModlogApi,
+    chatApi: lila.chat.ChatApi,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import BSONHandlers._
@@ -70,6 +71,9 @@ final class TeamApi(
   def update(team: Team, edit: TeamEdit, me: User): Funit =
     edit.trim pipe { e =>
       teamRepo.update(team.id, e) >>
+        lostChat(team, e.chat).map { kickFromChat(team.id, _) } >>
+        // the old lines were only written for leaders
+        (team.isChatFor(_.LEADERS) && e.chat != team.chat) ?? deleteChat(team.id) >>
         !team.leaders(me.id) ?? {
           modLog.teamEdit(me.id, team.createdBy, team.name)
         } >>
@@ -77,6 +81,28 @@ final class TeamApi(
         teamRepo.enabled(team.id).map {
           _ foreach { team => indexer ! InsertTeam(team) }
         }
+    }
+
+  private def lostChat(team: Team, chat: Team.ChatFor): Fu[Iterable[User.ID]] =
+    if (chat == team.chat) fuccess(Nil)
+    else if (chat == Team.ChatFor.NONE)
+      memberRepo.userIdsByTeam(team.id).dmap(_.toSet ++ team.leaders)
+    else if (chat == Team.ChatFor.LEADERS && team.isChatFor(_.MEMBERS))
+      memberRepo.userIdsByTeam(team.id).dmap(_ filterNot team.leaders)
+    else fuccess(Nil)
+
+  // lila-ws only checks the chat access when the page connects
+  private def kickFromChat(teamId: Team.ID, userIds: Iterable[User.ID]): Unit =
+    if (userIds.nonEmpty) Bus.publish(ChatKick(teamId, userIds), "teamChatKick")
+
+  private def deleteChat(teamId: Team.ID): Funit = {
+    val chatId = lila.chat.Chat.Id(teamId)
+    chatApi.deleteChat(chatId) >>- chatApi.cached.invalidate(chatId)
+  }
+
+  def kickFromChats(userId: User.ID): Funit =
+    cached.teamIdsList(userId) map {
+      _ foreach { kickFromChat(_, List(userId)) }
     }
 
   def mine(me: User): Fu[List[Team]] =
@@ -212,7 +238,8 @@ final class TeamApi(
     memberRepo.remove(team.id, userId) flatMap { res =>
       if (res.n == 1) teamRepo.incMembers(team.id, -1)
       cached.invalidateTeamIds(userId)
-      removeLeader(team.id, userId) inject (res.n == 1)
+      removeLeader(team.id, userId) >>-
+        kickFromChat(team.id, List(userId)) inject (res.n == 1)
     }
 
   private def removeLeader(teamId: Team.ID, userId: User.ID): Funit =
@@ -228,7 +255,8 @@ final class TeamApi(
         teamIds.map { teamRepo.incMembers(_, -1) }.sequenceFu.void >>
         teamRepo.teamIdsByLeader(userId).flatMap {
           _.map { removeLeader(_, userId) }.sequenceFu.void
-        }
+        } >>-
+        teamIds.foreach { kickFromChat(_, List(userId)) }
     }
 
   // only mods can kick the creator of the team
@@ -279,8 +307,10 @@ final class TeamApi(
         ) {
           cached.leaders.put(team.id, fuccess(ids))
           logger.info(s"valid setLeaders ${team.id}: ${ids mkString ", "} by @${by.id}")
-          teamRepo.setLeaders(team.id, ids) >>-
-            (team.leaders ++ ids).foreach(cached.nbRequests.invalidate) inject
+          teamRepo.setLeaders(team.id, ids) >>- {
+            (team.leaders ++ ids).foreach(cached.nbRequests.invalidate)
+            if (team.isChatFor(_.LEADERS)) kickFromChat(team.id, team.leaders diff ids)
+          } inject
             (leaders diff ids).some
         } else {
           logger.info(s"invalid setLeaders ${team.id}: ${ids mkString ", "} by @${by.id}")
@@ -309,6 +339,8 @@ final class TeamApi(
 
   def enable(team: Team): Funit =
     teamRepo.enable(team).void >>
+      // memberships of closed accounts are removed without updating closed teams
+      recomputeNbMembers(team.id) >>
       memberRepo.userIdsByTeam(team.id).map {
         _ foreach cached.invalidateTeamIds
       } >>-
@@ -316,8 +348,9 @@ final class TeamApi(
 
   def disable(team: Team): Funit =
     teamRepo.disable(team).void >>
-      memberRepo.userIdsByTeam(team.id).map {
-        _ foreach cached.invalidateTeamIds
+      memberRepo.userIdsByTeam(team.id).map { userIds =>
+        userIds foreach cached.invalidateTeamIds
+        kickFromChat(team.id, userIds.toSet ++ team.leaders)
       } >>
       requestRepo.removeByTeam(team.id) >>
       invalidateNbRequests(team.id) >>-
@@ -328,7 +361,8 @@ final class TeamApi(
     memberRepo.userIdsByTeam(team.id) flatMap { userIds =>
       teamRepo.coll.delete.one($id(team.id)) >>
         memberRepo.removeByteam(team.id) >>
-        requestRepo.removeByTeam(team.id).void >>- {
+        requestRepo.removeByTeam(team.id).void >>
+        deleteChat(team.id) >>- {
           userIds foreach cached.invalidateTeamIds
           team.leaders foreach cached.nbRequests.invalidate
           indexer ! RemoveTeam(team.id)

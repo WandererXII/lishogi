@@ -2356,6 +2356,7 @@ object I18nKeys {
     val `unsubscribeFromMessages` = new I18nKey("team:unsubscribeFromMessages")
     val `messageAllLimit` = new I18nKey("team:messageAllLimit")
     val `teamChat` = new I18nKey("team:teamChat")
+    val `leadersChatHistoryHelp` = new I18nKey("team:leadersChatHistoryHelp")
     val `noChat` = new I18nKey("team:noChat")
     val `teamMembers` = new I18nKey("team:teamMembers")
     val `closeTeamHelp` = new I18nKey("team:closeTeamHelp")

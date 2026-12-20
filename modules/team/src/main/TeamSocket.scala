@@ -1,8 +1,8 @@
 package lila.team
 
-import lila.hub.actorApi.team.KickFromTeam
 import lila.room.RoomSocket.{ Protocol => RP, _ }
 import lila.socket.RemoteSocket.{ Protocol => P, _ }
+import lila.team.actorApi.ChatKick
 
 final private class TeamSocket(
     remoteSocketApi: lila.socket.RemoteSocket,
@@ -18,8 +18,8 @@ final private class TeamSocket(
   subscribeChat(rooms, _.Team)
 
   // lila-ws then checks the access again when the page reconnects
-  lila.common.Bus.subscribeFun("teamKick") { case KickFromTeam(teamId, userId) =>
-    send(RP.Out.kick(RoomId(teamId), userId))
+  lila.common.Bus.subscribeFun("teamChatKick") { case ChatKick(teamId, userIds) =>
+    userIds foreach { userId => send(RP.Out.kick(RoomId(teamId), userId)) }
   }
 
   // lila-ws only checks the access when the page connects

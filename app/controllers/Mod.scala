@@ -121,7 +121,8 @@ final class Mod(
       modApi.setKid(me.id, username) >>
         env.notifyM.api.removePrivateMessagesFromPlayers(
           lila.notify.Notification.Notifies(UserModel.normalize(username)),
-        ) map some
+        ) >>
+        env.team.api.kickFromChats(UserModel.normalize(username)) map some
     }(actionResult(username))
 
   def deletePmsAndChats(username: String) =

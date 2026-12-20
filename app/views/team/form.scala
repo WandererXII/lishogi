@@ -63,7 +63,11 @@ object form {
             },
             form3.group(form("location"), trans.location())(form3.input(_)),
             form3.group(form("description"), trans.description())(form3.textarea(_)(rows := 10)),
-            form3.group(form("chat"), teamChat()) { f =>
+            form3.group(
+              form("chat"),
+              teamChat(),
+              help = t.isChatFor(_.LEADERS) option leadersChatHistoryHelp(),
+            ) { f =>
               form3.select(
                 f,
                 Seq(

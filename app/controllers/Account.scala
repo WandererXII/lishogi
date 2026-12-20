@@ -350,7 +350,8 @@ final class Account(
     env.user.repo.setKid(me, kid) >>
       (kid ?? env.notifyM.api.removePrivateMessagesFromPlayers(
         lila.notify.Notification.Notifies(me.id),
-      ))
+      )) >>
+      (kid ?? env.team.api.kickFromChats(me.id))
 
   private def currentSessionId(implicit ctx: Context) =
     ~lila.common.HTTPRequest.userSessionId(ctx.req)
