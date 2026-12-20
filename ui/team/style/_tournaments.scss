@@ -15,7 +15,7 @@
 
     & > div {
       flex: 1 0 50%;
-      min-width: 60ch;
+      min-width: min(60ch, 100%);
 
       &:last-child .slist {
         border-left: theme.$border;
