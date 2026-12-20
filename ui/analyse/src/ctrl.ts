@@ -896,7 +896,7 @@ export default class AnalyseCtrl {
     if (!this.showComputer()) this.tree.removeComputerVariations();
     this.data.analysis = data.analysis;
     if (data.analysis)
-      data.analysis.partial = !!treeOps.findInMainline(
+      data.analysis.partial ??= !!treeOps.findInMainline(
         data.tree,
         n => n !== data.tree && this.partialAnalysisCallback(n),
       );

@@ -54,7 +54,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
   }
   function startAdvantageChart() {
     if (advChart || li.modules.analyseNvui) return;
-    const loading = !data.treeParts[0].eval || !Object.keys(data.treeParts[0].eval).length;
+    const loading = !data.analysis || !!data.analysis.partial;
     const $panel = $panels.filter('.computer-analysis');
     if (!$('#acpl-chart-container').length)
       $panel.html(

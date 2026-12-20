@@ -213,7 +213,8 @@ final private[round] class RoundDuct(
             makeMessage(
               "analysisProgress",
               Json.obj(
-                "analysis" -> lila.analyse.JsonView.bothPlayers(a.game, a.analysis),
+                "analysis" -> (lila.analyse.JsonView.bothPlayers(a.game, a.analysis) ++
+                  Json.obj("partial" -> !a.complete)),
                 "tree" -> lila.tree.Node.minimalNodeJsonWriter.writes {
                   TreeBuilder(
                     a.game,

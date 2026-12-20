@@ -9,6 +9,7 @@ case class AnalysisProgress(
     game: Game,
     variant: shogi.variant.Variant,
     analysis: Analysis,
+    complete: Boolean,
 )
 
 case class StudyAnalysisProgress(analysis: Analysis, complete: Boolean)
