@@ -1,10 +1,9 @@
 export interface SimulOpts {
   data: SimulData;
-  userId?: string;
+  userId: string | null;
   $side: JQuery;
   socketVersion: number;
   chat: any;
-  socketSend: Socket.Send;
 }
 
 export interface SimulData {

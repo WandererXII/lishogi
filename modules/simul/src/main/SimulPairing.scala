@@ -13,8 +13,7 @@ final case class SimulPairing(
   def finished = status >= shogi.Status.Aborted
   def ongoing  = !finished
 
-  def is(userId: String): Boolean     = player is userId
-  def is(other: SimulPlayer): Boolean = player is other
+  def is(userId: String): Boolean = player is userId
 
   def finish(s: shogi.Status, w: Option[String]) =
     copy(

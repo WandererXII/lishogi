@@ -13,12 +13,13 @@ export default class SimulCtrl {
     readonly redraw: Redraw,
   ) {
     this.data = opts.data;
-    this.socket = makeSocket(opts.socketSend, this);
+    this.socket = makeSocket(this);
     if (this.createdByMe() && this.data.isCreated) this.setupCreatedHost();
   }
 
   private setupCreatedHost = () => {
-    window.lishogi.storage.set('lishogi.move_on', '1'); // hideous hack :D
+    // turn on round's auto-switch for the host, unless it was set either way before
+    if (window.lishogi.storage.get('move-on') === null) window.lishogi.storage.set('move-on', '1');
     let hostIsAround = true;
     idleTimer(
       15 * 60 * 1000,
