@@ -67,17 +67,35 @@ export class AnalyseCtrl {
     if (child) this.jump(this.path + child.id);
   };
 
-  private captureRegex = /[a-z]/gi;
+  first = (): void => {
+    this.jump(treePath.root);
+  };
+
+  last = (): void => {
+    this.jump(treePath.fromNodeList(treeOps.mainlineNodeList(this.tree.root)));
+  };
+
+  enterVariation = (): void => {
+    const child = this.node.children[1];
+    if (child) this.jump(this.path + child.id);
+  };
+
+  exitVariation = (): void => {
+    if (this.tree.pathIsMainline(this.path)) return;
+    let found: Tree.Path | undefined;
+    let path = treePath.root;
+    for (const n of this.nodeList.slice(1, -1)) {
+      path += n.id;
+      if (n.children[1]) found = path;
+    }
+    if (found) this.jump(found);
+  };
+
   private initNotation = (): void => {
     const variant = this.data.game.variant.key;
-    const captureRegex = this.captureRegex;
     function update(node: Tree.Node, prev?: Tree.Node) {
-      if (prev && node.usi && !node.notation) {
+      if (prev && node.usi && !node.notation)
         node.notation = makeNotation(prev.sfen, variant, node.usi, prev.usi);
-        node.capture =
-          (prev.sfen.split(' ')[0].match(captureRegex) || []).length >
-          (node.sfen.split(' ')[0].match(captureRegex) || []).length;
-      }
       node.children.forEach(c => {
         update(c, node);
       });
