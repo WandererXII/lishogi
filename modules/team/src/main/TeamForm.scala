@@ -57,7 +57,7 @@ final private[team] class TeamForm(
       chat = team.chat,
     )
 
-  val request = Form(
+  def request(implicit lang: play.api.i18n.Lang) = Form(
     mapping(
       "message" -> cleanText(minLength = 30, maxLength = 2000),
       Fields.gameId,
@@ -65,7 +65,7 @@ final private[team] class TeamForm(
     )(RequestSetup.apply)(RequestSetup.unapply)
       .verifying(captchaFailMessage, validateCaptcha _),
   ) fill RequestSetup(
-    message = "Hello, I would like to join the team!",
+    message = lila.i18n.I18nKeys.team.joinRequestDefaultMessage.txt(),
     gameId = "",
     move = "",
   )

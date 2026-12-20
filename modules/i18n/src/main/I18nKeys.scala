@@ -2329,6 +2329,7 @@ object I18nKeys {
     val `teamRecentMembers` = new I18nKey("team:teamRecentMembers")
     val `kickSomeone` = new I18nKey("team:kickSomeone")
     val `whoToKick` = new I18nKey("team:whoToKick")
+    val `joinRequestDefaultMessage` = new I18nKey("team:joinRequestDefaultMessage")
     val `willBeReviewed` = new I18nKey("team:willBeReviewed")
     val `beingReviewed` = new I18nKey("team:beingReviewed")
     val `teamBattle` = new I18nKey("team:teamBattle")

@@ -27,6 +27,7 @@
     <item quantity="one">%s join request</item>
     <item quantity="other">%s join requests</item>
   </plurals>
+  <string name="joinRequestDefaultMessage" comment="Prefilled text of a join request; must be at least 30 characters long">Hello, I would like to join the team!</string>
   <string name="willBeReviewed">Your join request will be reviewed by the team leader.</string>
   <string name="beingReviewed">Your join request is being reviewed by the team leader.</string>
   <string name="teamBattle">Team Battle</string>
