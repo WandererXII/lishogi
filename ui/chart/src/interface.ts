@@ -2,7 +2,7 @@ import type { Chart } from 'chart.js';
 import type { AnalyseGame } from 'game/interfaces';
 
 export interface PlyChart extends Chart<'line'> {
-  selectPly(ply: number, isMainline: boolean): void;
+  selectPly(ply: number): void;
 }
 
 export interface AcplChart extends PlyChart {

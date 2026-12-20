@@ -94,9 +94,9 @@ export function plyLine(
   };
 }
 
-export function selectPly(this: Chart<'line'>, ply: number, onMainline: boolean): void {
+export function selectPly(this: Chart<'line'>, ply: number): void {
   const index = this.data.datasets.findIndex(dataset => dataset.label === 'ply');
-  const line = plyLine(ply, onMainline);
+  const line = plyLine(ply);
   this.data.datasets[index] = line;
   this.update('none');
 }

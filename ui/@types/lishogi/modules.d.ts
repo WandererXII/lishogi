@@ -16,15 +16,17 @@ export interface LishogiModules {
     ply: number,
   ) => {
     updateData: (data: any, mainline: Tree.Node[]) => void;
-    selectPly: (ply: number, isMainline: boolean) => void;
+    selectPly: (ply: number) => void;
   };
   chartMovetime?: (
     el: HTMLCanvasElement,
     data: any,
     ply: number,
-  ) => {
-    selectPly: (ply: number, isMainline: boolean) => void;
-  };
+  ) =>
+    | {
+        selectPly: (ply: number) => void;
+      }
+    | undefined;
   analyseNvui?: LishogiNvui;
   roundNvui?: LishogiNvui;
 }
