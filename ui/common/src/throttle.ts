@@ -5,7 +5,7 @@ export default function throttle(
   callback: (...args: any[]) => void,
 ): (...args: any[]) => void {
   let timer: number | undefined;
-  let lastExec = 0;
+  let lastExec = Number.NEGATIVE_INFINITY;
 
   return function (this: any, ...args: any[]): void {
     const self: any = this;
