@@ -552,6 +552,7 @@ final class Team(
         msg =>
           Right {
             PmAllLimitPerUser[Boolean](me.id) {
+              // kept in English: ui/msg enhance.ts replaces it with a translated unsubscribe button
               val url = s"${env.net.baseUrl}${routes.Team.show(team.id)}"
               val full = s"""$msg
 ---
