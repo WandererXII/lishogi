@@ -54,12 +54,7 @@ object show {
       canonicalPath = lila.common.CanonicalPath(routes.Team.show(t.id)).some,
     ) {
       val enabledOrLeader = t.enabled || info.ledByMe || isGranted(_.ManageTeam)
-      main(
-        cls := "team-show box",
-        socketVersion.map { v =>
-          data("socket-version") := v.value
-        },
-      )(
+      main(cls := "team-show box")(
         div(cls := "box__top")(
           h1(cls := "text", dataIcon := Icons.banner)(t.name),
           div(

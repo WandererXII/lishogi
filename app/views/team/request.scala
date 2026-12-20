@@ -58,7 +58,7 @@ object request {
   private[team] def list(requests: List[lila.team.RequestWithUser], t: Option[lila.team.Team])(
       implicit ctx: Context,
   ) =
-    table(cls := "slist requests @if(t.isEmpty){all}else{for-team} datatable")(
+    table(cls := "slist requests")(
       tbody(
         requests.map { request =>
           tr(

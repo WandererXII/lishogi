@@ -134,7 +134,6 @@ $section-margin-more: 5vh;
     margin-bottom: 1rem;
   }
 
-  .userlist > li,
   .userlist > div.paginated {
     padding: 5px 0 5px 25px;
   }
@@ -159,10 +158,6 @@ $section-margin-more: 5vh;
 
       &:hover {
         background: theme.$m-primary_bg-box_mix_10;
-
-        span {
-          color: theme.$c-font;
-        }
       }
 
       strong {

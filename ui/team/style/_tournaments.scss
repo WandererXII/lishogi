@@ -26,10 +26,6 @@
   .slist {
     td {
       padding: 0.5rem 1rem;
-
-      &.duration {
-        white-space: nowrap;
-      }
     }
 
     .header {
@@ -61,18 +57,6 @@
 
     .icon {
       text-align: center;
-
-      i {
-        font-size: 2em;
-        opacity: 0.6;
-      }
-    }
-
-    .enterable {
-      .icon i {
-        color: theme.$c-brag;
-        opacity: 1;
-      }
     }
 
     .soon {

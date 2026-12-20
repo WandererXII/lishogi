@@ -84,7 +84,7 @@ object form {
               submitButton(
                 dataIcon := Icons.cancel,
                 cls      := "text button button-empty button-red confirm",
-                st.title := closeTeamHelp.txt(), // can actually be reverted
+                st.title := closeTeamHelp.txt(),
               )(trans.close()),
             ),
             isGranted(_.ManageTeam) option

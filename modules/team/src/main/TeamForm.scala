@@ -85,8 +85,6 @@ final private[team] class TeamForm(
     ),
   )
 
-  def createWithCaptcha = withCaptcha(create)
-
   val pmAll = Form(
     single("message" -> cleanText(minLength = 3, maxLength = 9000)),
   )
