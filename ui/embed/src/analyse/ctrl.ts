@@ -1,6 +1,9 @@
+import * as domData from 'common/data';
 import { update } from 'common/mini-board';
-import type { Source, Status } from 'game/interfaces';
+import type { Status } from 'game/interfaces';
 import { makeNotation } from 'shogi/notation';
+import type { Api as SgApi } from 'shogiground/api';
+import type { DrawShape } from 'shogiground/draw';
 import { build as makeTree, type TreeWrapper, ops as treeOps, path as treePath } from 'tree';
 
 export class AnalyseCtrl {
@@ -38,7 +41,21 @@ export class AnalyseCtrl {
     this.node = treeOps.last(this.nodeList)!;
     this.autoScrollRequested = true;
 
-    if (this.groundElement) update(this.groundElement, this.node.sfen, this.node.usi);
+    if (this.groundElement) {
+      update(this.groundElement, this.node.sfen, this.node.usi);
+      this.setShapes();
+    }
+  };
+
+  setGround = (el: HTMLElement): void => {
+    this.groundElement = el;
+    domData.get<SgApi>(el, 'shogiground')?.set({ drawable: { visible: true } });
+    this.setShapes();
+  };
+
+  private setShapes = (): void => {
+    const sg = this.groundElement && domData.get<SgApi>(this.groundElement, 'shogiground');
+    sg?.setShapes((this.node.shapes || []) as DrawShape[]);
   };
 
   prev = (): void => {
@@ -73,31 +90,16 @@ export interface AnalyseData {
   treeParts: Tree.Node[];
   game: Game;
   orientation: Color;
-  opponent: Player;
-  player: Player;
-}
-
-interface Player {
-  id: string;
-  name: string;
-  color: Color;
 }
 
 interface Game {
   id: string;
   status: Status;
-  player: Color;
-  plies: number;
   startedAtPly: number;
   startedAtStep: number;
-  source: Source;
   variant: Variant;
   winner?: Color;
-  moveCentis?: number[];
   initialSfen?: string;
-  importedBy?: string;
-  perf: string;
-  rated?: boolean;
 }
 
 export interface StudyData {
