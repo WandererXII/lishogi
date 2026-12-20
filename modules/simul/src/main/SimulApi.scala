@@ -266,10 +266,10 @@ final class SimulApi(
       pairingAndNumber: (SimulPairing, Int),
   ): Fu[(Game, shogi.Color)] =
     pairingAndNumber match {
-      case (pairing, number) =>
+      case (pairing, _) =>
         for {
           user <- userRepo byId pairing.player.user orFail s"No user with id ${pairing.player.user}"
-          hostColor = simul.hostColor | shogi.Color.fromSente(number % 2 == 0)
+          hostColor = pairing.hostColor
           senteUser = hostColor.fold(host, user)
           goteUser  = hostColor.fold(user, host)
           position  = shogi.Position(simul.position, pairing.player.variant)
