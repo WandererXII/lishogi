@@ -25,18 +25,13 @@ export interface AnalyseData {
     partial?: boolean;
   };
   clock?: {
-    running: boolean;
     initial: number;
-    increment: number;
-    byoyomi: number;
   };
 }
 
 export interface DistributionData {
   freq: number[];
   myRating: number | null;
-  otherPlayer: string | null;
-  otherRating: number | null;
 }
 
 export interface PerfRatingHistory {

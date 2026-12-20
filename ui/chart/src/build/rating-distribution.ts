@@ -7,7 +7,6 @@ import {
   fontClearColor,
   primaryColor,
   secondaryColor,
-  shadeColor,
   tooltipConfig,
 } from '../common';
 import type { DistributionData } from '../interface';
@@ -70,13 +69,6 @@ function main(data: DistributionData): void {
       });
     if (data.myRating && data.myRating <= maxRating)
       pushLine(bragColor(), data.myRating, `${i18n('yourRating')} (${data.myRating})`);
-    if (data.otherRating && data.otherPlayer) {
-      pushLine(
-        shadeColor(),
-        Math.min(data.otherRating, maxRating),
-        `${data.otherPlayer} (${data.otherRating})`,
-      );
-    }
     datasets.push({
       ...seriesCommonData(mainColor),
       data: data.freq,
