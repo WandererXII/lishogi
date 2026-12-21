@@ -42,5 +42,4 @@
   <string name="articleUnderReview">Makale, yayınlanmadan önce inceleniyor.</string>
   <string name="shortTOS">Makalelerin içeriği shogi ile ilgili olmalı, uygunsuz veya AI ile oluşturulmuş metin ya da görseller içermemelidir. Ayrıca kullanılan tüm görsel ve metinlerin haklarına sahip olmalı veya bunları kullanmak için izniniz bulunmalıdır.</string>
   <string name="articlePublished">Makaleniz yayınlandı.</string>
-  <string name="Read the article here">Makaleniz yayınlandı.</string>
 </resources>
