@@ -1140,6 +1140,9 @@
 	<string name="failedToLoadChallenges">Failed to load challenges</string>
 	<string name="failedToDeclineChallenge">Failed to decline the challenge</string>
 	<string name="failedToCancelChallenge">Failed to cancel the challenge</string>
+	<string name="failedToUpdateSubscription" comment="Forum topic notifications">Failed to update the subscription</string>
+	<string name="failedToSaveCategories" comment="Article categories">Failed to save categories</string>
+	<string name="imageStillUploading">The image is still uploading, please wait before saving.</string>
 	<string name="copyUrl" comment="Tooltip on a button that copies a link">Copy URL</string>
 	<string name="orInviteLishogiUser">Or invite a Lishogi user</string>
 	<string name="website">Website</string>
