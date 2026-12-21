@@ -247,6 +247,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     const progress = moveTest(vm, data.puzzle);
     if (progress) applyProgress(progress);
     reorderChildren(path);
+    vm.mainline = treeOps.mainlineNodeList(tree.root);
     redraw();
     if (progress === 'fail') speech.failure();
     else speech.node(node, false);
@@ -502,21 +503,14 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     setPath(path);
     shogiground.set(makeSgOpts());
     if (pathChanged) {
-      if (isForwardStep) {
-        // initial position
-        if (!vm.node.usi) window.lishogi.sound.move();
-        else window.lishogi.sound.move(vm.node.capture);
-      }
+      if (isForwardStep) window.lishogi.sound.move(vm.node.capture);
       threatMode(false);
       ceval.stop();
       startCeval();
+      setAutoShapes();
     }
     vm.autoScrollRequested = true;
-    if (keyboardMove) {
-      const lastMove = vm.node.usi ? parseUsi(vm.node.usi) : undefined;
-      keyboardMove.update({ sfen: vm.node.sfen, lastSquare: lastMove?.to });
-    }
-    window.lishogi.pubsub.emit('ply', vm.node.ply);
+    updateKeyboard();
   }
 
   function userJump(path: Tree.Path): void {
@@ -528,15 +522,18 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
 
   function userJumpPlyDelta(plyDelta: Ply) {
     // ensure we are jumping to a valid ply
-    let maxValidPly = vm.mainline.length - 1;
-    if (last(vm.mainline)?.puzzle == 'fail' && vm.mode != 'view') maxValidPly -= 1;
-    const newPly = Math.min(Math.max(vm.node.ply + plyDelta, 0), maxValidPly);
-    userJump(fromNodeList(vm.mainline.slice(0, newPly + 1)));
+    let maxValidIndex = vm.mainline.length - 1;
+    if (last(vm.mainline)?.puzzle == 'fail' && vm.mode != 'view') maxValidIndex -= 1;
+    const index = vm.node.ply - vm.mainline[0].ply + plyDelta;
+    const newIndex = Math.min(Math.max(index, 0), maxValidIndex);
+    userJump(fromNodeList(vm.mainline.slice(0, newIndex + 1)));
   }
 
   function viewSolution(): void {
     sendResult(false);
     vm.mode = 'view';
+    clearTimeout(revertTimer);
+    if (vm.node.puzzle === 'fail') setPath(treePath.init(vm.path));
     mergeSolution(tree, vm.initialPath, data.puzzle.solution, vm.pov);
     reorderChildren(vm.initialPath, true);
 
@@ -544,7 +541,8 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     const next = vm.node.children[0];
     if (next && next.puzzle === 'good') userJump(vm.path + next.id);
     else {
-      const firstGoodPath = treeOps.takePathWhile(vm.mainline, node => node.puzzle != 'good');
+      const mainline = treeOps.mainlineNodeList(tree.root);
+      const firstGoodPath = treeOps.takePathWhile(mainline, node => node.puzzle != 'good');
       if (firstGoodPath) userJump(firstGoodPath + tree.nodeAtPath(firstGoodPath).children[0].id);
     }
 
