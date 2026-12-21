@@ -7,13 +7,9 @@
   <string name="total" comment="Usually in chart legend or tooltip summing other bars">总计</string>
   <string name="count" comment="Example: Count: 11 moves">计数</string>
   <string name="average">平均</string>
-  <string name="percentage">百分比</string>
   <string name="outcomes" comment="win/draw/loss">输出</string>
   <string name="color" comment="Meaning sente or gote">颜色</string>
   <string name="termination" comment="Checkmate, repetition, timeout, etc">终止</string>
-  <string name="resign" comment="Game termination status">Resignation</string>
-  <string name="noStart" comment="Game termination status - game didn't start">No start</string>
-  <string name="speed" comment="Bulltet, blitz, rapid, etc.">速度</string>
   <string name="game">棋局</string>
   <string name="opponents">对手</string>
   <string name="averageOpponentRating">对手平均等级分</string>
@@ -21,7 +17,6 @@
   <string name="mostPlayedOpponents">最常对弈的对手</string>
   <string name="averageAccuracy">平均精度</string>
   <string name="wins">胜</string>
-  <string name="draws">平</string>
   <string name="losses">负</string>
   <string name="accuracyByMoveNumber">每局精度</string>
   <string name="accuracyByPiece">每驹精度</string>
@@ -32,10 +27,8 @@
   <string name="timeSpentThinkingByPiece">每驹思考时间</string>
   <string name="movesAndDropsByPiece">每驹的打出或走子数</string>
   <string name="capturesByPiece">已捕获的棋驹</string>
-  <string name="promotionsByPiece">已升变的棋驹</string>
   <string name="mostPlayedOpenings">最常使用的开局</string>
   <string name="openingMoves">开局走法</string>
-  <string name="insightsUpdate">洞察每隔几小时就会刷新</string>
   <string name="accuracy">精度</string>
   <string name="nbOfMovesAndDrops">打出数或走子数</string>
   <string name="nbOfMovesAndDropsPerGame">每局的打出数或走子数</string>
@@ -48,4 +41,10 @@
   <string name="weekday">平日</string>
   <string name="timeOfDay" comment="Morning,afternoon, evening, night">当前时间</string>
   <string name="earlyBishopExchange" comment="Were bishops exchanged by the players early in the game">前期角行交换</string>
+  <string name="morning" comment="Time of day">Morning</string>
+  <string name="afternoon" comment="Time of day">Afternoon</string>
+  <string name="evening" comment="Time of day">Evening</string>
+  <string name="night" comment="Time of day">Night</string>
+  <string name="yByX" comment="Custom chart axes, %1$s and %2$s are dropdowns. Example: Accuracy by Weekday">%1$s by %2$s</string>
+  <string name="notAvailable">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
 </resources>
