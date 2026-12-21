@@ -7,8 +7,6 @@ import views._
 
 import lila.api.Context
 import lila.app._
-import lila.common.EmailAddress
-import lila.user.{ User => UserModel }
 
 final class Plan(env: Env)(implicit system: akka.actor.ActorSystem) extends LilaController(env) {
 
@@ -20,12 +18,8 @@ final class Plan(env: Env)(implicit system: akka.actor.ActorSystem) extends Lila
       ctx.me.fold(indexAnon) { me =>
         import lila.plan.PlanApi.SyncResult._
         env.plan.api.sync(me) flatMap {
-          case ReloadUser => Redirect(routes.Plan.index).fuccess
-          case Synced(Some(patron)) =>
-            env.user.repo email me.id flatMap { email =>
-              renderIndex(email, patron.some)
-            }
-          case Synced(_) => indexFreeUser(me)
+          case ReloadUser     => Redirect(routes.Plan.index).fuccess
+          case Synced(patron) => renderIndex(patron)
         }
       }
     }
@@ -36,20 +30,15 @@ final class Plan(env: Env)(implicit system: akka.actor.ActorSystem) extends Lila
         import lila.plan.PlanApi.SyncResult._
         env.plan.api.sync(me) flatMap {
           case ReloadUser      => Redirect(routes.Plan.list).fuccess
-          case Synced(Some(_)) => indexFreeUser(me)
+          case Synced(Some(_)) => renderIndex(patron = none)
           case _               => Redirect(routes.Plan.index).fuccess
         }
       }
     }
 
-  private def indexAnon(implicit ctx: Context) = renderIndex(email = none, patron = none)
+  private def indexAnon(implicit ctx: Context) = renderIndex(patron = none)
 
-  private def indexFreeUser(me: UserModel)(implicit ctx: Context) =
-    env.user.repo email me.id flatMap { email =>
-      renderIndex(email, patron = none)
-    }
-
-  private def renderIndex(email: Option[EmailAddress], patron: Option[lila.plan.Patron])(implicit
+  private def renderIndex(patron: Option[lila.plan.Patron])(implicit
       ctx: Context,
   ): Fu[Result] =
     for {
@@ -58,7 +47,6 @@ final class Plan(env: Env)(implicit system: akka.actor.ActorSystem) extends Lila
       _         <- env.user.lightUserApi preloadMany { recentIds ::: bestIds }
     } yield Ok(
       html.plan.index(
-        email = email,
         patron = patron,
         recentIds = recentIds,
         bestIds = bestIds,

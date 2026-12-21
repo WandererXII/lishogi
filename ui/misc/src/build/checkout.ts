@@ -2,10 +2,7 @@ import { ddloaderHtml } from 'common/spinner';
 
 window.lishogi.ready.then(() => {
   const $checkout = $('div.plan_checkout');
-  const lifetime = {
-    cents: Number.parseInt($checkout.data('lifetime-cents')),
-    usd: $checkout.data('lifetime-usd'),
-  };
+  const lifetimeCents = Number.parseInt($checkout.data('lifetime-cents'));
   const min = 100;
   const max = 100 * 100000;
 
@@ -48,16 +45,25 @@ window.lishogi.ready.then(() => {
     else if (cents > max) cents = max;
     const usd = `$${cents / 100}`;
     $(this).text(usd);
-    $(this).siblings('input').data('amount', cents).data('usd', usd);
+    $(this).siblings('input').data('amount', cents);
 
     return true;
   });
 
+  const $policy = $('.confirm-policy input');
+  const policyOk = () => !$policy.length || $policy.is(':checked');
+  const syncPolicy = () => {
+    const ok = policyOk();
+    $('.service button').toggleClass('disabled', !ok).prop('disabled', !ok);
+  };
+  syncPolicy();
+
   $checkout.find('button.paypal').on('click', () => {
+    if (!policyOk()) return;
     const freq = getFreq();
     let cents: number;
     if (freq == 'lifetime') {
-      cents = lifetime.cents;
+      cents = lifetimeCents;
     } else {
       cents = Number.parseInt($checkout.find('group.amount input:checked').data('amount'));
     }
@@ -70,7 +76,5 @@ window.lishogi.ready.then(() => {
     $checkout.find('.service').html(ddloaderHtml);
   });
 
-  $('.confirm-policy input').on('change', () => {
-    $('.service button').toggleClass('disabled');
-  });
+  $policy.on('change', syncPolicy);
 });
