@@ -5,11 +5,20 @@
   <string name="pieces">Bierki</string>
   <string name="board">Plansza</string>
   <string name="hands">Ręce</string>
-  <string name="none" comment="No pieces in hand">Brak</string>
   <string name="moves" comment="Followed by list of moves">Posunięcia</string>
   <string name="currentPosition">Bieżąca pozycja</string>
   <string name="moveForm">Move form</string>
   <string name="commandInput">Command input</string>
   <string name="commands">Polecenia</string>
-  <string name="useArrowKeys">Use arrow keys to navigate in the game</string>
+  <string name="useArrowKeys">Use arrow keys to navigate in the game. From the command input, press Escape first.</string>
+  <string name="gamePaused">Game paused.</string>
+  <string name="acplPending" comment="ACPL: average centipawn loss. The computer analysis is not finished yet">ACPL pending</string>
+  <string name="acplUnavailable" comment="ACPL: average centipawn loss">ACPL unavailable</string>
+  <string name="selectAMove" comment="First entry of a list of moves">Select a move</string>
+  <plurals name="nbByoyomiPeriodsLeft">
+    <item quantity="one">%s byoyomi period left</item>
+    <item quantity="few">%s byoyomi periods left</item>
+    <item quantity="many">%s byoyomi periods left</item>
+    <item quantity="other">%s byoyomi periods left</item>
+  </plurals>
 </resources>
