@@ -17,7 +17,8 @@
 
 type Action = 'keypress' | 'keydown' | 'keyup';
 
-type Callback = (e: KeyboardEvent) => void;
+// returning false cancels the browser default and stops propagation
+type Callback = (e: KeyboardEvent) => unknown;
 
 interface KeyInfo {
   key: string;
@@ -213,12 +214,12 @@ class Mousetrap {
         (el.tagName != 'INPUT' &&
           el.tagName != 'SELECT' &&
           el.tagName != 'TEXTAREA' &&
-          !el.isContentEditable &&
-          !el.hasAttribute('trap-bypass'))
+          !el.isContentEditable)
       ) {
-        binding.callback(e);
-        e.preventDefault();
-        e.stopPropagation();
+        if (binding.callback(e) === false) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
       }
     }
   };

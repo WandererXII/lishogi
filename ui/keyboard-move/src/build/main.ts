@@ -200,7 +200,10 @@ let initiated = false; // so that enter keydown to focus, doesn't trigger keyup 
 const isComposing = (e: KeyboardEvent) => e.isComposing || e.keyCode === 229;
 function makeBindings(opts: any, submit: Submit, clear: () => void) {
   let composing = false; // last keydown was part of an IME composition
-  window.lishogi.mousetrap.bind('enter', () => opts.input.focus());
+  window.lishogi.mousetrap.bind('enter', (e: KeyboardEvent) => {
+    // a focused button or link keeps its Enter
+    if (!(e.target as Element).closest('a, button, summary, [role="button"]')) opts.input.focus();
+  });
   opts.input.addEventListener('keyup', (e: KeyboardEvent) => {
     if (!e.isTrusted) return;
     const v = (e.target as HTMLInputElement).value;
