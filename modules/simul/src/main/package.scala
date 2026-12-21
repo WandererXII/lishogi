@@ -7,5 +7,5 @@ package object simul extends PackageObject {
 }
 
 package simul {
-  case class SimulTeam(id: String, name: String, isIn: Boolean)
+  case class SimulTeam(name: String, isIn: Boolean)
 }
