@@ -559,23 +559,40 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   const vote = (v: boolean) => {
-    if (!vm.voteDisabled) {
-      xhr.vote(data.puzzle.id, v);
-      nextPuzzle();
-    }
+    if (vm.voteDisabled || voting) return;
+    voting = true;
+    const id = data.puzzle.id;
+    completion
+      .then(stored => (stored && data.user && !data.casual ? xhr.vote(id, v) : undefined))
+      .then(
+        () => {
+          if (id === data.puzzle.id) nextPuzzle();
+        },
+        err => {
+          if (id !== data.puzzle.id) return;
+          voting = false;
+          alert(err instanceof Response ? `${err.statusText} - ${err.status}` : String(err));
+        },
+      );
   };
 
   const voteTheme = (theme: ThemeKey, v: boolean) => {
     if (vm.round && !data.casual) {
       vm.round.themes = vm.round.themes || ({} as RoundThemes);
-      if (v === vm.round.themes[theme]) {
-        delete vm.round.themes[theme];
-        xhr.voteTheme(data.puzzle.id, theme, undefined);
-      } else {
-        if (v || data.puzzle.themes.includes(theme)) vm.round.themes[theme] = v;
-        else delete vm.round.themes[theme];
-        xhr.voteTheme(data.puzzle.id, theme, v);
-      }
+      const themes = vm.round.themes;
+      const prev = themes[theme];
+      const sent = v === prev ? undefined : v;
+      if (sent !== undefined && (v || data.puzzle.themes.includes(theme))) themes[theme] = v;
+      else delete themes[theme];
+      const shown = themes[theme];
+      xhr.voteTheme(data.puzzle.id, theme, sent).catch(err => {
+        // revert unless a later click already changed it
+        if (themes[theme] !== shown) return;
+        if (prev === undefined) delete themes[theme];
+        else themes[theme] = prev;
+        redraw();
+        alert(err instanceof Response ? `${err.statusText} - ${err.status}` : String(err));
+      });
       redraw();
     }
   };

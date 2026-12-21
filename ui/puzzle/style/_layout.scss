@@ -44,9 +44,14 @@
   }
 
   &__controls {
-    @extend %zen;
-
     grid-area: controls;
+
+    // the only reveal and vote controls in one column
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      .zen & {
+        display: none;
+      }
+    }
   }
 
   &__session {

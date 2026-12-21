@@ -148,7 +148,7 @@ export default function (ctrl: Controller): VNode {
             })
           : undefined,
       ]),
-      ctrl.getData().user
+      data.user && !data.casual
         ? h(
             'a',
             {
