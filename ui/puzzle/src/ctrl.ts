@@ -42,9 +42,7 @@ import * as speech from './speech';
 import * as xhr from './xhr';
 
 export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
-  const vm: Vm = {
-    next: defer<PuzzleData>(),
-  } as Vm;
+  const vm = {} as Vm;
   let data: PuzzleData;
   let tree: TreeWrapper;
   let ceval: CevalCtrl;
@@ -63,9 +61,25 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   let keyboardMove: KeyboardMove | undefined;
+  // resolves to whether the server stored this puzzle's result
+  let completion: Promise<boolean> = Promise.resolve(false);
+  let voting = false;
+  // decided once on solving, not by later preference changes
+  let autoNexting = false;
+
+  // cleared when the next puzzle starts
+  let puzzleTimers: Timeout[] = [];
+  function puzzleTimeout(f: () => void, ms: number): Timeout {
+    const t = setTimeout(f, ms);
+    puzzleTimers.push(t);
+    return t;
+  }
+  let revertTimer: Timeout | undefined;
 
   function initiate(fromData: PuzzleData): void {
     cancelPlayback();
+    puzzleTimers.forEach(clearTimeout);
+    puzzleTimers = [];
     data = fromData;
     tree = data.game.moves
       ? treeBuild(usiToTree(data.game.moves.split(' ')))
@@ -75,23 +89,27 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     vm.next = defer();
     vm.round = undefined;
     vm.resultSent = false;
+    completion = Promise.resolve(false);
+    voting = false;
+    autoNexting = false;
     vm.lastFeedback = 'init';
     vm.initialPath = initialPath;
     vm.initialNode = tree.nodeAtPath(initialPath);
     vm.pov = plyColor(vm.initialNode.ply);
-    data.player = { color: vm.pov };
     vm.reported = false;
 
-    setPath(treePath.init(initialPath));
+    const startPath = treePath.init(initialPath);
+    setPath(startPath);
     if (data.game.id)
-      setTimeout(() => {
+      puzzleTimeout(() => {
+        if (vm.path !== startPath) return;
         jump(initialPath);
         redraw();
       }, 500);
 
     // just to delay button display
     vm.canViewSolution = false;
-    setTimeout(() => {
+    puzzleTimeout(() => {
       vm.canViewSolution = true;
       redraw();
     }, 4000);
@@ -249,14 +267,14 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function revertUserMove(): void {
-    setTimeout(() => {
+    revertTimer = puzzleTimeout(() => {
       shogiground.cancelPremove();
       userJump(treePath.init(vm.path));
       redraw();
     }, 100);
   }
 
-  function applyProgress(progress: undefined | 'fail' | 'win' | MoveTest): void {
+  function applyProgress(progress: 'fail' | 'win' | MoveTest): void {
     if (progress === 'fail') {
       vm.lastFeedback = 'fail';
       revertUserMove();
@@ -268,14 +286,23 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     } else if (progress == 'win') {
       vm.lastFeedback = 'win';
       if (vm.mode != 'view') {
-        const sent = vm.mode == 'play' ? sendResult(true) : Promise.resolve();
+        const sent = vm.mode == 'play' ? sendResult(true) : Promise.resolve(true);
         vm.mode = 'view';
         shogiground.set(makeSgOpts());
-        sent.then(_ => (autoNext() ? nextPuzzle() : startCeval()));
+        updateKeyboard();
+        autoNexting = autoNext();
+        sent.then(ok => {
+          if (autoNexting && ok) nextPuzzle();
+          else {
+            autoNexting = false;
+            startCeval();
+            redraw();
+          }
+        });
       }
     } else if (progress) {
       vm.lastFeedback = 'good';
-      setTimeout(
+      puzzleTimeout(
         () => {
           const pos = parseSfen('standard', progress.sfen, false).unwrap() as Shogi;
           sendMoveOrDropAt(progress.path, pos, progress.move);
@@ -285,13 +312,21 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     }
   }
 
-  function sendResult(win: boolean): Promise<void> {
-    if (vm.resultSent) return Promise.resolve();
+  function sendResult(win: boolean): Promise<boolean> {
+    if (vm.resultSent) return completion;
     vm.resultSent = true;
     vm.result = win ? 'win' : 'fail';
     session.complete(data.puzzle.id, win);
-    return xhr.complete(data.puzzle.id, data.theme.key, win, data.replay).then(res => {
-      if (!res) return;
+    const failed = (err?: unknown): boolean => {
+      console.warn('puzzle completion failed', err);
+      // not retried: the result may already be stored, nextPuzzle reloads instead
+      vm.next.reject('completion failed');
+      vm.next.promise.catch(() => {});
+      redraw();
+      return false;
+    };
+    completion = xhr.complete(data.puzzle.id, data.theme.key, win, data.replay).then(res => {
+      if (!res) return failed();
       const next = res.next && 'game' in res.next ? res.next : undefined;
       if (data.user && res.round) {
         if (next?.user) {
@@ -299,7 +334,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
           data.user.provisional = next.user.provisional;
         } else data.user.rating += res.round.ratingDiff;
         vm.round = res.round;
-        if (res.round.ratingDiff) session.setRatingDiff(data.puzzle.id, res.round.ratingDiff);
+        session.setRatingDiff(data.puzzle.id, res.round.ratingDiff);
       }
       if (win) speech.success();
       if (next) vm.next.resolve(next);
@@ -308,12 +343,17 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
         vm.next.promise.catch(() => {}); // handled in nextPuzzle
       }
       redraw();
-    });
+      return true;
+    }, failed);
+    return completion;
   }
 
   function nextPuzzle(): void {
     ceval.stop();
-    vm.next.promise.then(initiate).then(redraw).catch(redirectAway);
+    vm.next.promise
+      .then(initiate)
+      .then(redraw)
+      .catch(err => (err === 'completion failed' ? window.lishogi.reload() : redirectAway()));
 
     if (!data.replay) {
       const path = `/training/${data.theme.key}`;
@@ -339,15 +379,20 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
           shogiground,
           redraw: redraw,
           userJumpPlyDelta,
-          next: nextPuzzle,
-          vote,
+          // ignored during play and retry, so a mistake can't trigger them
+          next: () => vm.mode === 'view' && nextPuzzle(),
+          vote: (v: boolean) => vm.mode === 'view' && vote(v),
         },
         { sfen: vm.node.sfen, lastSquare: lastMove?.to },
       );
       requestAnimationFrame(() => redraw());
-    } else {
-      keyboardMove.update({ sfen: vm.node.sfen, lastSquare: lastMove?.to });
-    }
+    } else updateKeyboard();
+  }
+
+  function updateKeyboard(): void {
+    if (!keyboardMove) return;
+    const lastMove = vm.node.usi ? parseUsi(vm.node.usi) : undefined;
+    keyboardMove.update({ sfen: vm.node.sfen, lastSquare: lastMove?.to });
   }
 
   function instanciateCeval(): void {
@@ -593,7 +638,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     difficulty: opts.difficulty,
     curator: !!opts.curator,
     autoNext,
-    autoNexting: () => vm.lastFeedback == 'win' && autoNext(),
+    autoNexting: () => autoNexting,
     outcome,
     isImpasse,
     toggleCeval,
