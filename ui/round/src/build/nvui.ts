@@ -23,15 +23,15 @@ import {
   impasseNecessaryGoteScore,
   impasseNecessarySenteScore,
 } from 'shogi/impasse';
-import { Shogiground } from 'shogiground';
 import { h, type VNode } from 'snabbdom';
-import { renderClock } from '../clock/clock-view';
+import { goBerserk, renderClock } from '../clock/clock-view';
 import renderCorresClock from '../corres-clock/corres-clock-view';
 import type RoundController from '../ctrl';
-import { makeConfig as makeSgConfig } from '../ground';
 import type { Position, Step } from '../interfaces';
 import { plyStep } from '../round';
 import { onInsert } from '../util';
+import { moretime } from '../view/button';
+import { expirationText } from '../view/expiration';
 import { renderResult } from '../view/replay';
 import { renderTableEnd, renderTablePlay, renderTableWatch } from '../view/table';
 
@@ -53,14 +53,6 @@ function main(redraw: Redraw) {
       const variantNope =
         !supportedVariant(d.game.variant.key) &&
         'Sorry, this variant is not supported in blind mode.';
-      if (!ctrl.shogiground) {
-        ctrl.shogiground = Shogiground({
-          ...makeSgConfig(ctrl),
-          animation: { enabled: false },
-          drawable: { enabled: false },
-          coordinates: { enabled: false },
-        });
-      }
       if (variantNope && !variantWarned) {
         variantWarned = true;
         setTimeout(() => notify.set(variantNope), 3000);
@@ -68,7 +60,7 @@ function main(redraw: Redraw) {
       return h(
         'div.nvui',
         {
-          hook: onInsert(_ => setTimeout(() => notify.set(gameText(ctrl)), 2000)),
+          hook: onInsert(_ => setTimeout(() => notify.set(introText(ctrl)), 2000)),
         },
         [
           h('h1', gameText(ctrl)),
@@ -146,11 +138,13 @@ function main(redraw: Redraw) {
               ]
             : []),
           h('h2', 'Your clock'),
-          h('div.botc', anyClock(ctrl, 'bottom')),
+          h('div.botc', [anyClock(ctrl, 'bottom'), expiration(ctrl, 'bottom', notify.set)]),
           h('h2', 'Opponent clock'),
-          h('div.topc', anyClock(ctrl, 'top')),
+          h('div.topc', [anyClock(ctrl, 'top'), expiration(ctrl, 'top', notify.set)]),
           notify.render(),
           h('h2', 'Actions'),
+          goBerserk(ctrl),
+          moretime(ctrl),
           ...(ctrl.data.player.spectator
             ? renderTableWatch(ctrl)
             : game.playableEvenPaused(ctrl.data)
@@ -319,6 +313,12 @@ function anyClock(ctrl: RoundController, position: Position) {
   );
 }
 
+function expiration(ctrl: RoundController, position: Position, notify: (txt: string) => void) {
+  if (ctrl.playerAt(position).color !== ctrl.data.game.player) return;
+  const text = expirationText(ctrl, () => notify(expirationText(ctrl)!));
+  return text && h('span.deadline', { attrs: { role: 'timer' } }, `, ${text}`);
+}
+
 function renderMoves(steps: Step[], offset: number, variant: VariantKey, style: Style) {
   const res: Array<string | VNode> = [];
   steps.forEach(s => {
@@ -359,6 +359,11 @@ function playerText(ctrl: RoundController, player: Player) {
   const rating = player.rating ? player.rating : perf?.rating;
   if (!user) return 'Anonymous';
   return `${user.title || ''} ${user.username} rated ${rating || 'unknown'}`;
+}
+
+function introText(ctrl: RoundController) {
+  const deadline = game.isPlayerTurn(ctrl.data) && expirationText(ctrl);
+  return deadline ? `${gameText(ctrl)}. ${deadline}` : gameText(ctrl);
 }
 
 function gameText(ctrl: RoundController) {
