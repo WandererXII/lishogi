@@ -55,8 +55,5 @@ export default class SimulCtrl {
   acceptedContainsMe = (): boolean => this.accepted().some(a => a.player.id === this.opts.userId);
   applicantsContainsMe = (): boolean =>
     this.candidates().some(a => a.player.id === this.opts.userId);
-  containsMe = (): boolean =>
-    !!this.opts.userId &&
-    (this.applicantsContainsMe() || this.acceptedContainsMe() || this.pairingsContainMe());
-  pairingsContainMe = (): boolean => this.data.pairings.some(a => a.player.id === this.opts.userId);
+  containsMe = (): boolean => this.applicantsContainsMe() || this.acceptedContainsMe();
 }
