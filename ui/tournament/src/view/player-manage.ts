@@ -27,13 +27,25 @@ function playerManagement(ctrl: TournamentController): VNode {
         h(
           'div.search',
           h('input', {
+            on: {
+              input() {
+                if (toKick) {
+                  toKick = '';
+                  ctrl.redraw();
+                }
+              },
+            },
             hook: {
+              destroy() {
+                toKick = '';
+              },
               insert(vnode) {
                 requestAnimationFrame(() => {
                   const el = vnode.elm as HTMLInputElement;
                   window.lishogi.userAutocomplete(el, {
                     tour: ctrl.data.id,
                     focus: false,
+                    selectExactOnEnter: true,
                     onSelect(v) {
                       toKick = v.id;
                       ctrl.redraw();
@@ -47,6 +59,7 @@ function playerManagement(ctrl: TournamentController): VNode {
         h(
           'button.button.button-red',
           {
+            attrs: { disabled: !toKick },
             class: {
               disabled: !toKick,
             },

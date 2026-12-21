@@ -913,30 +913,34 @@ final class TournamentApi(
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       (tour.createdBy == by && !tour.denied.contains(userId)) ?? {
-        kickOrRemove(tour, userId) >> {
-          if (tour.isStarted) {
-            if (tour.isArena)
-              pairingRepo.findPlaying(tour.id, userId).map {
-                _ foreach { currentPairing =>
-                  tellRound(currentPairing.gameId, AbortForce)
-                }
+        playerRepo.exists(tour.id, userId) flatMap { exists =>
+          exists ?? {
+            kickOrRemove(tour, userId) >> {
+              if (tour.isStarted) {
+                if (tour.isArena)
+                  pairingRepo.findPlaying(tour.id, userId).map {
+                    _ foreach { currentPairing =>
+                      tellRound(currentPairing.gameId, AbortForce)
+                    }
+                  }
+                else
+                  arrangementRepo.findPlaying(tour.id, userId) map { curArrangements =>
+                    curArrangements foreach { curArrangement =>
+                      curArrangement.gameId foreach { tellRound(_, AbortForce) }
+                    }
+                  }
+              } else updateNbPlayers(tour.id)
+            } >>
+              tournamentRepo.setDenied(tour.id, userId :: tour.denied) >>- {
+                Bus.publish(
+                  lila.hub.actorApi.round.TourPlayerRemoved(tour.id, userId),
+                  "tourPlayerRemoved",
+                )
+                if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
+                socket.foreach(_.reload(tour.id))
               }
-            else
-              arrangementRepo.findPlaying(tour.id, userId) map { curArrangements =>
-                curArrangements foreach { curArrangement =>
-                  curArrangement.gameId foreach { tellRound(_, AbortForce) }
-                }
-              }
-          } else updateNbPlayers(tour.id)
-        } >>
-          tournamentRepo.setDenied(tour.id, userId :: tour.denied) >>- {
-            Bus.publish(
-              lila.hub.actorApi.round.TourPlayerRemoved(tour.id, userId),
-              "tourPlayerRemoved",
-            )
-            if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
-            socket.foreach(_.reload(tour.id))
           }
+        }
       }
     }
 

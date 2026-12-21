@@ -48,6 +48,7 @@ export async function userAutocomplete(
   const focused = document.activeElement === input;
   let request: AbortController | undefined;
   let players: Player[] = [];
+  let pendingEnter = false;
   input.autocomplete = 'off';
   const complete = new autoComplete({
     selector: () => input,
@@ -74,6 +75,10 @@ export async function userAutocomplete(
             if (complete.isOpen && complete.cursor >= 0) {
               e.preventDefault();
               complete.select(complete.cursor);
+            } else if (e.key === 'Enter' && opts.selectExactOnEnter && complete.isOpen) {
+              e.preventDefault();
+              pendingEnter = true;
+              selectExact();
             } else if (e.key === 'Enter' && opts.onEnter) {
               e.preventDefault();
               close();
@@ -99,12 +104,24 @@ export async function userAutocomplete(
   });
 
   function close() {
+    pendingEnter = false;
     request?.abort();
     complete.close();
   }
 
+  function selectExact() {
+    const id = input.value.trim().toLowerCase();
+    const user = players.find(player => player.id === id);
+    if (!user) return false;
+    close();
+    input.value = user.name;
+    opts.onSelect?.(user);
+    return true;
+  }
+
   async function search() {
     close();
+    players = [];
     const term = input.value.trim();
     if (!/^[a-z0-9][\w-]{2,29}$/i.test(term)) return;
     request = new AbortController();
@@ -121,6 +138,7 @@ export async function userAutocomplete(
       );
       if (signal.aborted || !input.isConnected) return;
       players = result;
+      if (pendingEnter && selectExact()) return;
       complete.start(term);
     } catch {
       if (!signal.aborted) close();

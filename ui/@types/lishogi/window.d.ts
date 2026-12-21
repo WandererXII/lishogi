@@ -13,6 +13,7 @@ declare global {
     focus?: boolean;
     friend?: boolean;
     tour?: string;
+    selectExactOnEnter?: boolean;
     onSelect?: (user: LightUser) => void;
     onEnter?: (value: string) => void;
   }
