@@ -71,6 +71,11 @@
       td.date {
         display: none;
       }
+
+      &.arrangements thead th:nth-child(2),
+      &.arrangements td.date {
+        display: table-cell;
+      }
     }
   }
 

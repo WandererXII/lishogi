@@ -1,7 +1,6 @@
 import { svgSprite } from 'common/icon-selector';
 import { addDays } from 'date-fns/addDays';
 import { areIntervalsOverlapping } from 'date-fns/areIntervalsOverlapping';
-import { differenceInMinutes } from 'date-fns/differenceInMinutes';
 import { eachDayOfInterval } from 'date-fns/eachDayOfInterval';
 import { format } from 'date-fns/format';
 import { getHours } from 'date-fns/getHours';
@@ -13,8 +12,6 @@ import type { Ctrl, Lanes, Tournament } from './interfaces';
 
 function tournamentClass(tour: Tournament, day: Date) {
   const classes: Record<string, boolean> = {
-    rated: tour.rated,
-    casual: !tour.rated,
     'max-rating': tour.hasMaxRating,
     yesterday: tour.bounds.start < day,
   };
@@ -27,8 +24,11 @@ function renderTournament(tour: Tournament, day: Date) {
   const dayEnd = addDays(day, 1);
   const start = max([tour.bounds.start, day]);
   const end = min([tour.bounds.end, dayEnd]);
-  const left = start > day ? ((getHours(start) + getMinutes(start) / 60) / 24) * 100 : 0;
-  const width = (differenceInMinutes(end, start) / 60 / 24) * 100;
+  // wall-clock positions, to match the timeline on clock change days
+  const position = (d: Date) => ((getHours(d) + getMinutes(d) / 60) / 24) * 100;
+  const left = start > day ? position(start) : 0;
+  const right = end < dayEnd ? position(end) : 100;
+  const width = Math.max(right - left, 0);
 
   return h(
     'a.tournament',
@@ -138,10 +138,13 @@ function makeGroups(days: Date[]): Date[][] {
 }
 
 export default function (ctrl: any): VNode {
-  const days = eachDayOfInterval({
-    start: new Date(ctrl.data.since),
-    end: new Date(ctrl.data.to),
-  });
+  const days =
+    ctrl.data.since && ctrl.data.to
+      ? eachDayOfInterval({
+          start: new Date(ctrl.data.since),
+          end: new Date(ctrl.data.to),
+        })
+      : [];
   const groups = makeGroups(days);
   return h('div#tournament-calendar', h('groups', groups.map(renderGroup(ctrl))));
 }

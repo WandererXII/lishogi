@@ -25,9 +25,11 @@ object faq {
           h1(trans.faq.faqAbbreviation()),
           div(cls := "format-selector")(
             lila.tournament.Format.all.map(f =>
-              div(
+              a(
                 cls              := s"format-button${(f.key == format.key) ?? " selected"}",
+                href             := s"${routes.Tournament.help}?format=${f.key}",
                 attr("data-key") := f.key,
+                (f.key == format.key) option (attr("aria-current") := "page"),
               )(f.trans),
             ),
           ),
