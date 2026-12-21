@@ -51,9 +51,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    overflow-x: auto;
+
     .tour-winners {
+      position: static;
+      min-width: 0;
+      width: max-content;
       animation: none;
-      overflow-x: auto;
     }
   }
 }
@@ -100,7 +104,6 @@
     }
   }
 
-  .new-study,
   .mselect {
     height: $top-height;
     margin-left: 1rem;
@@ -109,14 +112,5 @@
 
   .mselect__label {
     height: 100%;
-  }
-
-  .new-study .button {
-    height: $top-height;
-    padding: 0 1em;
-
-    &::before {
-      font-size: 2em;
-    }
   }
 }

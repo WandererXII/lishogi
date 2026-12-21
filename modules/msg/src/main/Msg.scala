@@ -21,16 +21,12 @@ case class Msg(
 
 object Msg {
 
-  case class Id(value: String) extends AnyVal
-
   case class Last(
       text: String,
       user: User.ID,
       date: DateTime,
       read: Boolean,
-  ) {
-    def unreadBy(userId: User.ID) = !read && user != userId
-  }
+  )
 
   def make(text: String, user: User.ID): Option[Msg] = {
     val cleanText = text.trim

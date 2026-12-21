@@ -1,6 +1,7 @@
 package views.html.user.show
 
 import controllers.routes
+import play.api.data.Form
 
 import lila.api.Context
 import lila.app.mashup.UserInfo.Angle
@@ -10,9 +11,6 @@ import lila.common.String.html.richText
 import lila.user.User
 
 object header {
-
-  private val dataToints = attr("data-toints")
-  private val dataTab    = attr("data-tab")
 
   private def buttonRack(
       u: User,
@@ -40,7 +38,7 @@ object header {
         )(trans.blocked())
     })
 
-    val more = div(cls := "none click-menu")(
+    val more = div(cls := "none dropdown-menu")(
       if (ctx is u)
         frag(
           a(
@@ -66,7 +64,8 @@ object header {
         )
       else
         frag(
-          a(
+          // kids can only open their lishogi thread
+          (ctx.noKid || isSystem) option a(
             href     := routes.Msg.convo(u.id),
             dataIcon := Icons.talk,
           )(trans.composeMessage()),
@@ -106,9 +105,11 @@ object header {
           dataIcon := Icons.challenge,
         )(trans.challengeToPlay()),
       followUnfollowUnblock,
-      a(
-        cls      := "btn-rack__btn click-menu-open",
+      button(
+        tpe      := "button",
+        cls      := "btn-rack__btn dropdown-menu-open",
         dataIcon := Icons.ellipsis,
+        ariaTitle(trans.menu.txt()),
       ),
       more,
     )
@@ -156,9 +157,8 @@ object header {
     div(cls := "user-show__sub-header")(
       div(cls := "number-menu")(
         u.noBot option a(
-          href       := routes.UserTournament.ofPlayer("recent", u.username.some),
-          cls        := "nm-item tournament_stats",
-          dataToints := u.toints,
+          href := routes.UserTournament.ofPlayer("recent", u.username.some),
+          cls  := "nm-item tournament_stats",
         )(
           splitNumber(trans.nbTournamentPoints.pluralSame(u.toints)),
         ),
@@ -172,7 +172,13 @@ object header {
           splitNumber(trans.nbForumPosts.pluralSame(info.nbPosts)),
         ),
         (ctx.isAuth && ctx.noKid && !ctx.is(u)) option
-          a(cls := "nm-item note-zone-toggle")(splitNumber(s"${social.notes.size} Notes")),
+          button(
+            tpe                   := "button",
+            cls                   := "nm-item note-zone-toggle",
+            attr("aria-expanded") := "false",
+          )(
+            splitNumber(frag(social.notes.size, " ", trans.notes())),
+          ),
       ),
       buttonRack(u, social),
     )
@@ -180,22 +186,35 @@ object header {
   def notes(
       u: User,
       social: lila.app.mashup.UserInfo.Social,
+      rejected: Option[Form[_]],
   )(implicit ctx: Context) =
     (ctx.noKid && !ctx.is(u)) option div(cls := "note-zone")(
       postForm(action := s"${routes.User.writeNote(u.username)}?note")(
         textarea(
           name        := "text",
           placeholder := trans.writeAPrivateNoteAboutThisUser.txt(),
-        ),
+          required,
+          minlength := 3,
+        )(rejected.flatMap(_("text").value)),
+        rejected.map(form => errMsg(form)),
         if (isGranted(_.ModNote))
           div(cls := "mod-note")(
             submitButton(cls := "button")(trans.send()),
             div(
-              div(form3.cmnToggle("note-mod", "mod", checked = true)),
+              div(
+                form3.cmnToggle(
+                  "note-mod",
+                  "mod",
+                  checked = rejected.fold(true)(_("mod").value.has("true")),
+                ),
+              ),
               label(`for` := "note-mod")("For moderators only"),
             ),
             isGranted(_.Doxing) option div(
-              div(form3.cmnToggle("note-dox", "dox", checked = false)),
+              div(
+                form3
+                  .cmnToggle("note-dox", "dox", checked = rejected.??(_("dox").value.has("true"))),
+              ),
               label(`for` := "note-dox")("Doxing info"),
             ),
           )
@@ -207,11 +226,6 @@ object header {
       ),
       social.notes.isEmpty option div(trans.noNoteYet()),
       social.notes
-        .filter { n =>
-          ctx.me.exists(n.isFrom) ||
-          isGranted(_.Doxing) ||
-          (!n.dox && isGranted(_.ModNote))
-        }
         .map { note =>
           div(cls := "note")(
             p(cls := "note__text")(richText(note.text)),
@@ -279,9 +293,9 @@ object header {
             frag(
               div(cls := "ps-personal")(
                 strong(cls := "name text", dataIcon := Icons.person)(
-                  raw(profile.nonEmptyRealName(u.realLang).getOrElse(u.username)),
+                  u.realNameOrUsername,
                 ),
-                profile.nonEmptyLocation.ifTrue(ctx.noKid) map { l =>
+                profile.nonEmptyLocation map { l =>
                   span(cls := "location text", dataIcon := Icons.pin)(
                     l,
                   )
@@ -329,6 +343,7 @@ object header {
       info: lila.app.mashup.UserInfo,
       angle: lila.app.mashup.UserInfo.Angle,
       social: lila.app.mashup.UserInfo.Social,
+      rejectedNote: Option[Form[_]] = none,
   )(implicit ctx: Context) = {
     val isSystem = u.id == User.lishogiId
 
@@ -342,7 +357,7 @@ object header {
               u,
               withLink = false,
               withOnline = true,
-              withPowerTip = false,
+              withTooltip = false,
               withFlag = false,
             ),
             u.title
@@ -368,7 +383,7 @@ object header {
         u.disabled option span(cls := "closed")("CLOSED"),
       ),
       subHeader(u, info, social),
-      notes(u, social),
+      notes(u, social, rejectedNote),
       ((ctx is u) && u.perfs.bestStandardRating > 2500 && !u.hasTitle && !u.isBot && !ctx.pref.hasSeenVerifyTitle) option
         views.html.user.bits.claimTitle,
       isGranted(_.UserSpy) option div(cls := "mod-zone none"),
@@ -379,7 +394,6 @@ object header {
       !isSystem option stats(u, info),
       div(cls := "angles number-menu number-menu--tabs menu-box-pop")(
         a(
-          dataTab := "activity",
           cls := List(
             "nm-item to-activity" -> true,
             "active"              -> (angle == Angle.Activity),
@@ -387,7 +401,6 @@ object header {
           href := routes.User.show(u.username),
         )(trans.activity.activity()),
         !isSystem option a(
-          dataTab := "games",
           cls := List(
             "nm-item to-games" -> true,
             "active"           -> (angle.key == "games"),

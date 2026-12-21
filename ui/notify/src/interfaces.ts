@@ -2,12 +2,11 @@ import type { VNode } from 'snabbdom';
 
 export interface NotifyOpts {
   data?: NotifyData;
-  incoming: boolean;
+  incoming?: boolean;
   initiated?: number;
   isVisible(): boolean;
   setCount(nb: number): void;
-  setNotified(): void;
-  pulse(): void;
+  setNotified(until: number): void;
 }
 
 export interface NotifyData {

@@ -27,7 +27,7 @@ object post {
             span(cls := "post_topic")(shorten(p.topicName, 30)),
             ctx.isAuth option span(cls := "post_text")(shorten(p.text, 70)),
           ),
-          showUsernameById(p.userId, withOnline = false, withPowerTip = false),
+          showUsernameById(p.userId, withOnline = false, withTooltip = false),
         )
       },
     )
@@ -65,7 +65,9 @@ object post {
             cls      := "mod delete button button-empty button-red",
             href     := routes.ForumPost.delete(categ.slug, post.id),
             dataIcon := Icons.trashBin,
-            title    := "Delete",
+            title    := (if (post.number == 1) "Delete topic" else "Delete"),
+            (post.number == 1) option
+              (data("confirm") := "Delete the whole topic with all its replies?"),
           ),
         ),
         a(cls := "anchor", href := url)(s"#${post.number}"),

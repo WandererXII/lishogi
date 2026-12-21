@@ -12,9 +12,16 @@ export default function boot(
   let ctrl: LobbyController | undefined;
   const nbRoundSpread = spreadNumber('#nb_games_in_play > strong', 8);
   const nbUserSpread = spreadNumber('#nb_connected_players > strong', 10);
+  const safeDecode = (s: string | undefined): string => {
+    try {
+      return decodeURIComponent(s ?? '');
+    } catch {
+      return '';
+    }
+  };
   const getParameterByName = <T extends string>(name: string): T | undefined => {
     const match = RegExp(`[?&]${name}=([^&]*)`).exec(location.search);
-    return match ? (decodeURIComponent(match[1]) as T) : undefined;
+    return match ? ((safeDecode(match[1]) || undefined) as T | undefined) : undefined;
   };
 
   opts.socketSend = wsConnect('/lobby/socket/v4', false, {
@@ -43,12 +50,11 @@ export default function boot(
         ctrl?.setRedirecting();
         window.lishogi.redirect(e);
       },
-      tournaments: (data: string) => {
-        $('#enterable_tournaments').html(data);
-        window.lishogi.pubsub.emit('content_loaded');
-      },
       sfen: (e: any) => {
         ctrl?.gameActivity(e.id);
+      },
+      finishedGame: () => {
+        ctrl?.gameFinish();
       },
     },
   }).send;
@@ -61,21 +67,29 @@ export default function boot(
   const $startButtons = $('.lobby__start');
   const clickEvent = opts.blindMode ? 'click' : 'mousedown';
 
+  const openSetup = (el: HTMLElement) => {
+    $(el).addClass('active').siblings().removeClass('active');
+    const cls = el.classList;
+    const sKey = cls.contains('config_hook')
+      ? 'hook'
+      : cls.contains('config_friend')
+        ? 'friend'
+        : 'ai';
+    ctrl.setupCtrl.open(sKey);
+    ctrl.redraw();
+  };
+
   $startButtons
     .find('button:not(.disabled)')
     .on(clickEvent, function (this: HTMLElement) {
-      $(this).addClass('active').siblings().removeClass('active');
-      const cls = this.classList;
-      const sKey = cls.contains('config_hook')
-        ? 'hook'
-        : cls.contains('config_friend')
-          ? 'friend'
-          : 'ai';
-      ctrl.setupCtrl.open(sKey);
-      ctrl.redraw();
+      openSetup(this);
       return false;
     })
-    .on('click', () => false);
+    .on('click', function (this: HTMLElement, e: Event) {
+      // Enter/Space fire a click with no pointer (detail 0); mousedown already handled pointer clicks
+      if (!opts.blindMode && (e as MouseEvent).detail === 0) openSetup(this);
+      return false;
+    });
 
   const hash = location.hash;
 
@@ -85,12 +99,11 @@ export default function boot(
           .slice(1)
           .split('&')
           .map(p => p.split('='))
-          .reduce((obj, [key, value]) => ({ ...obj, [key]: decodeURIComponent(value) }), {})
+          .reduce((obj, [key, value]) => ({ ...obj, [key]: safeDecode(value) }), {})
       : {};
 
     if (setupData.sfen) {
       setupData.position = Position.fromPosition.toString();
-      setupData.handicap = '';
     } else {
       setupData.position = Position.initial.toString();
     }
@@ -110,7 +123,8 @@ export default function boot(
 }
 
 function spreadNumber(selector: string, nbSteps: number) {
-  const el = document.querySelector(selector) as HTMLElement;
+  const el = document.querySelector<HTMLElement>(selector);
+  if (!el) return (_nb: number) => {};
   let previous = Number.parseInt(el.getAttribute('data-count')!);
   const display = (prev: number, cur: number, it: number) => {
     el.textContent = numberFormat(
@@ -118,9 +132,8 @@ function spreadNumber(selector: string, nbSteps: number) {
     );
   };
   let timeouts: number[] = [];
-  return (nb: number, overrideNbSteps?: number) => {
-    if (!el || (!nb && nb !== 0)) return;
-    if (overrideNbSteps) nbSteps = Math.abs(overrideNbSteps);
+  return (nb: number) => {
+    if (!nb && nb !== 0) return;
     timeouts.forEach(clearTimeout);
     timeouts = [];
     const interv = Math.abs(wsPingInterval() / nbSteps);

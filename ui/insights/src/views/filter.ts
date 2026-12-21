@@ -1,12 +1,13 @@
 import { icons } from 'common/icons';
-import { bind, dataIcon } from 'common/snabbdom';
+import { dataIcon } from 'common/snabbdom';
 import { i18n, i18nPluralSame } from 'i18n';
 import { i18nVariant } from 'i18n/variant';
 import { colorName } from 'shogi/color-name';
 import { h, type VNode } from 'snabbdom';
 import type InsightCtrl from '../ctrl';
 import { allOptions } from '../filter';
-import type { InsightFilter } from '../types';
+import type { InsightFilterWithoutCustom } from '../types';
+import { bindActivate } from './util';
 
 export function filter(ctrl: InsightCtrl): VNode {
   return h('div.filter', [
@@ -20,13 +21,14 @@ export function filter(ctrl: InsightCtrl): VNode {
       h(
         'div',
         {
-          hook: bind(
-            'click',
-            () => {
-              ctrl.filterToggle = !ctrl.filterToggle;
-            },
-            ctrl.redraw,
-          ),
+          attrs: {
+            tabindex: 0,
+            role: 'button',
+            'aria-expanded': ctrl.filterToggle ? 'true' : 'false',
+          },
+          hook: bindActivate(() => {
+            ctrl.filterToggle = !ctrl.filterToggle;
+          }, ctrl.redraw),
         },
         [
           i18n('filterGames'),
@@ -63,7 +65,7 @@ export function filter(ctrl: InsightCtrl): VNode {
 
 function options<T extends string>(
   ctrl: InsightCtrl,
-  key: keyof InsightFilter,
+  key: keyof InsightFilterWithoutCustom,
   values: T[],
   display: (value: T) => string,
 ): VNode {
@@ -98,11 +100,10 @@ function options<T extends string>(
   ]);
 }
 
-const i18ns: Record<keyof InsightFilter, string> = {
+const i18ns: Record<keyof InsightFilterWithoutCustom, string> = {
   since: i18n('search:from'),
   variant: i18n('variant'),
   color: i18n('insights:color'),
   rated: i18n('rated'),
   computer: i18n('computer'),
-  custom: i18n('custom'),
 };

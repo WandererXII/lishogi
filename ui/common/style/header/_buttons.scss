@@ -57,6 +57,12 @@
     }
   }
 
+  .dasher > button,
+  #challenge-toggle {
+    background: none;
+    border: 0;
+  }
+
   .toggle {
     @extend %top-icon;
   }

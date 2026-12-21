@@ -8,7 +8,7 @@ import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../../ctrl';
 import type { NewArrangement } from '../../../interfaces';
 import header from '../../header';
-import { arrangementHasUser, backControl, flatpickrConfig } from '../../util';
+import { arrangementHasUser, arrangementMinDate, backControl, flatpickrConfig } from '../../util';
 import { renderGames } from '../arrangements';
 
 let fInstance: any = null;
@@ -40,9 +40,10 @@ function arrangementFormWrap(ctrl: TournamentController): MaybeVNode {
 const arrangementForm = (ctrl: TournamentController, state: NewArrangement): MaybeVNode => {
   const points = state.points;
 
-  // modules/tournament/src/main/Format.scala
-  const canSubmit = ctrl.data.standing.arrangements.length < 350;
   const isNew = !state.id;
+  const canSubmit =
+    !ctrl.data.isFinished &&
+    (!isNew || ctrl.data.standing.arrangements.length < ctrl.data.maxGames!);
   const hasGame = !!state.gameId;
 
   const user1Id = state.user1?.id;
@@ -66,16 +67,15 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
     key: K,
     value: NewArrangement[K],
     elm: HTMLInputElement,
-    redraw = false,
   ) => {
     if (elm.checkValidity()) updateState(key, value);
-
-    if (redraw) ctrl.redraw();
   };
   const updatePoints = (key: 'w' | 'd' | 'l', elm: HTMLInputElement) => {
-    const p = state.points || ctrl.defaultArrangementPoints;
-    if (elm.checkValidity()) p[key] = Number.parseInt(elm.value) || 0;
-    else elm.value = p[key].toString() || '';
+    const p = state.points || { ...ctrl.defaultArrangementPoints };
+    const v = Number.parseInt(elm.value) || 0;
+    // Arrangement.Points.max
+    if (elm.checkValidity() && v <= 100) p[key] = v;
+    else elm.value = p[key].toString();
     state.points = p;
   };
 
@@ -91,7 +91,6 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
     };
     ctrl.newArrangementSettings({
       points: state.points,
-      scheduledAt: undefined,
     });
     ctrl.socket.send('arrangement-organizer', arrangement);
     ctrl.showOrganizerArrangement(undefined);
@@ -100,7 +99,6 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
   const handleDelete = () => {
     ctrl.socket.send('arrangement-delete', {
       id: state.id,
-      users: `${state.user1?.id};${state.user2?.id}`,
     });
     ctrl.showOrganizerArrangement(undefined);
   };
@@ -144,7 +142,8 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
             },
             on: {
               change: (e: Event) => {
-                updateState('user1', { id: (e.target as HTMLInputElement).value }, true);
+                const id = (e.target as HTMLInputElement).value;
+                updateState('user1', id ? { id } : undefined, true);
               },
             },
           },
@@ -161,7 +160,8 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
             },
             on: {
               change: (e: Event) => {
-                updateState('user2', { id: (e.target as HTMLInputElement).value }, true);
+                const id = (e.target as HTMLInputElement).value;
+                updateState('user2', id ? { id } : undefined, true);
               },
             },
           },
@@ -229,7 +229,7 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
             disabled: hasGame,
             inputmode: 'numberic',
             pattern: '[0-9]*',
-            value: points?.w || ctrl.defaultArrangementPoints.w,
+            value: points?.w ?? ctrl.defaultArrangementPoints.w,
           },
           on: { input: (e: Event) => updatePoints('w', e.target as HTMLInputElement) },
         }),
@@ -242,7 +242,7 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
             disabled: hasGame,
             inputmode: 'numberic',
             pattern: '[0-9]*',
-            value: points?.d || ctrl.defaultArrangementPoints.d,
+            value: points?.d ?? ctrl.defaultArrangementPoints.d,
           },
           on: { input: (e: Event) => updatePoints('d', e.target as HTMLInputElement) },
         }),
@@ -255,7 +255,7 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
             disabled: hasGame,
             inputmode: 'numberic',
             pattern: '[0-9]*',
-            value: points?.l || ctrl.defaultArrangementPoints.l,
+            value: points?.l ?? ctrl.defaultArrangementPoints.l,
           },
           on: { input: (e: Event) => updatePoints('l', e.target as HTMLInputElement) },
         }),
@@ -276,9 +276,10 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
             flatpickr().then(() => {
               fInstance = window.flatpickr(node.elm as HTMLInputElement, {
                 ...flatpickrConfig,
+                minDate: arrangementMinDate(ctrl),
                 maxDate: ctrl.dateToFinish,
                 onChange: dates => {
-                  state.scheduledAt = dates[0].getTime();
+                  state.scheduledAt = dates[0]?.getTime();
                   ctrl.redraw();
                 },
               });
@@ -317,6 +318,7 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
                   confirm(`${i18n('tourArrangements:annulResults')} - ${i18n('notReversible')}`)
                 ) {
                   ctrl.annulGame(state.id!, state.gameId);
+                  ctrl.showOrganizerArrangement(undefined);
                 }
               }),
             },
@@ -375,7 +377,7 @@ function playerOptions(
           attrs: {
             value: player.id,
             selected: player.id === selectedUserId,
-            disabled: player.id === otherUserId,
+            disabled: player.id === otherUserId || !!player.withdraw,
           },
         },
         player.name,

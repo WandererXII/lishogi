@@ -27,8 +27,7 @@ $chat-optimal-size: calc(
   }
 
   &__table,
-  &__stats,
-  &__player {
+  &__stats {
     grid-area: table;
   }
 

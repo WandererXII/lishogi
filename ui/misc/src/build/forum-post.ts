@@ -1,21 +1,39 @@
 import { Textcomplete } from '@textcomplete/core';
 import { TextareaEditor } from '@textcomplete/textarea';
+import { i18n } from 'i18n';
 import { setupTranslator } from 'i18n/translator';
 
 window.lishogi.ready.then(() => {
   $('.forum')
     .on('click', 'a.delete', function (this: HTMLAnchorElement) {
-      window.lishogi.xhr.text('POST', this.href);
-      $(this).closest('.forum-post').hide();
+      const $post = $(this).closest('.forum-post');
+      if ($post.hasClass('deleting')) return false;
+      $post.addClass('deleting');
+      window.lishogi.xhr
+        .json('POST', this.href)
+        .then(res => {
+          if (res.redirect) window.lishogi.redirect(res.redirect);
+          else $post.hide();
+        })
+        .catch(() => {
+          $post.removeClass('deleting');
+          window.lishogi.announce({ msg: 'Failed to delete the post' });
+        });
       return false;
     })
     .on('click', 'form.unsub button', function (this: HTMLButtonElement) {
-      const form = $(this).parent().toggleClass('on off')[0] as HTMLFormElement;
-      window.lishogi.xhr.text('POST', form.action, {
-        url: {
-          unsub: this.dataset.unsub,
-        },
-      });
+      const $form = $(this).parent();
+      if ($form.hasClass('loading')) return false;
+      $form.addClass('loading');
+      window.lishogi.xhr
+        .text('POST', ($form[0] as HTMLFormElement).action, {
+          url: {
+            unsub: this.dataset.unsub,
+          },
+        })
+        .then(() => $form.toggleClass('on off'))
+        .catch(() => window.lishogi.announce({ msg: i18n('failedToUpdateSubscription') }))
+        .finally(() => $form.removeClass('loading'));
       return false;
     });
 
@@ -45,7 +63,15 @@ window.lishogi.ready.then(() => {
     // We only ask the server for the thread participants once the user has clicked the text box as most hits to the
     // forums will be only to read the thread. So the 'thread participants' starts out empty until the post text area
     // is focused.
-    const threadParticipants = window.lishogi.xhr.json('GET', `/forum/participants/${topicId}`);
+    let threadParticipants: Promise<string[]> | undefined;
+    const loadParticipants = (): Promise<string[]> =>
+      (threadParticipants ||= window.lishogi.xhr
+        .json('GET', `/forum/participants/${topicId}`)
+        .catch(() => {
+          threadParticipants = undefined;
+          return [];
+        }));
+    loadParticipants();
 
     new Textcomplete(new TextareaEditor(this), [
       {
@@ -54,7 +80,7 @@ window.lishogi.ready.then(() => {
         search: (term: string, callback: (names: string[]) => void) => {
           // Initially we only autocomplete by participants in the thread. As the user types more,
           // we can autocomplete against all users on the site.
-          threadParticipants.then(participants => {
+          loadParticipants().then(participants => {
             const forumParticipantCandidates = searchCandidates(term, participants);
 
             if (forumParticipantCandidates.length != 0) {

@@ -1,6 +1,14 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/component/markdown';
+@use 'pkg:common/shogiground/coords';
 @use 'pkg:common/theme';
+
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
 
 .intro {
   font-weight: bold;

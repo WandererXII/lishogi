@@ -1,14 +1,23 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/uniboard';
+
+$moves-min-height: 5rem;
+$moves-min-width: 10rem;
+// portrait: board height left after controls, footer and a minimal move list
+$board-height: calc(100vh - 6rem - #{$moves-min-height});
 
 .analyse {
   display: grid;
+  height: 100vh;
   grid-template-areas:
     'board'
     'tools'
     'controls'
     'footer';
-  grid-template-columns: auto;
-  grid-template-rows: auto calc(100vh - 6rem - (100vw / 9 * 12 + #{uniboard.$hands-gap})) 3rem 3rem;
+  // the column narrows until the board leaves room for the move list
+  grid-template-columns: min(100%, calc((#{$board-height} - #{uniboard.$hands-gap}) / 4 * 3));
+  grid-template-rows: auto minmax(0, 1fr) 3rem 3rem;
+  justify-content: center;
 
   &__board {
     grid-area: board;
@@ -30,13 +39,14 @@
 
   &.main-v-minishogi,
   &.main-v-kyotoshogi {
-    grid-template-rows:
-      auto calc(100vh - 6rem - (100vw / 5 * 7 / 11 * 12 + #{uniboard.$hands-gap}))
-      3rem 3rem;
+    grid-template-columns: min(
+      100%,
+      calc((#{$board-height} - #{uniboard.$hands-gap}) / 12 * 11 / 7 * 5)
+    );
   }
 
   &.main-v-chushogi {
-    grid-template-rows: auto calc(100vh - 6rem - 7px - (100vw / 11 * 12)) 3rem 3rem;
+    grid-template-columns: min(100%, calc((#{$board-height} - 7px) / 12 * 11));
 
     .analyse__board {
       margin-top: 7px;
@@ -44,9 +54,7 @@
   }
 
   &.main-v-dobutsu {
-    grid-template-rows:
-      auto calc(100vh - 6rem - (100vw / 4 * 6 / 11 * 12 + #{uniboard.$hands-gap}))
-      3rem 3rem;
+    grid-template-columns: min(100%, calc((#{$board-height} - #{uniboard.$hands-gap}) / 16 * 11));
 
     .mini-board.v-dobutsu {
       width: calc(100% / 3 * 2);
@@ -55,21 +63,50 @@
     }
   }
 
-  @media (min-aspect-ratio: 1 / 1) {
-    grid-template-columns: calc((100vh - 3rem) / 12 * 11 / 9 * 11 + #{uniboard.$hands-gap}) 1fr;
+  // where the shared board puts hands at the sides, the mini-board paddings must not apply
+  @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
+    .analyse__board.main-board {
+      &.v-minishogi,
+      &.v-kyotoshogi {
+        padding-bottom: calc((100% - #{uniboard.$hands-gap}) / 7 * 5 / 11 * 12);
+      }
+
+      &.v-dobutsu {
+        width: 100%;
+        padding-bottom: calc((100% - #{uniboard.$hands-gap}) / 5 * 4 / 11 * 12);
+      }
+    }
+  }
+
+  // same orientation test as the shared board, so square frames stay portrait
+  @media (orientation: landscape) {
+    grid-template-columns:
+      min(
+        calc((100vh - 3rem) / 12 * 11 / 9 * 11 + #{uniboard.$hands-gap}),
+        calc(100% - #{uniboard.$hand-gap} - #{$moves-min-width})
+      )
+      1fr;
     grid-template-rows: calc(100vh - 6rem) 3rem 3rem;
     column-gap: uniboard.$hand-gap;
     padding-left: uniboard.$hand-gap;
 
     &.main-v-minishogi,
     &.main-v-kyotoshogi {
-      grid-template-columns: calc((100vh - 3rem) / 12 * 11 / 5 * 7 + 4vmin) 1fr;
-      grid-template-rows: calc(100vh - 6rem) 3rem 3rem;
+      grid-template-columns:
+        min(
+          calc((100vh - 3rem) / 12 * 11 / 5 * 7 + #{uniboard.$hands-gap}),
+          calc(100% - #{uniboard.$hand-gap} - #{$moves-min-width})
+        )
+        1fr;
     }
 
     &.main-v-chushogi {
-      grid-template-columns: calc((100vh - 3rem) / 12 * 11) 1fr;
-      grid-template-rows: calc(100vh - 6rem) 3rem 3rem;
+      grid-template-columns:
+        min(
+          calc((100vh - 3rem) / 12 * 11),
+          calc(100% - #{uniboard.$hand-gap} - #{$moves-min-width})
+        )
+        1fr;
 
       .analyse__board {
         margin-top: unset;
@@ -77,13 +114,12 @@
     }
 
     &.main-v-dobutsu {
-      grid-template-columns: calc((100vh - 3rem) / 12 * 11 / 4 * 5 + 4vmin) 1fr;
-      grid-template-rows: calc(100vh - 6rem) 3rem 3rem;
-
-      .main-board.v-dobutsu {
-        width: 100%;
-        padding-bottom: calc((100% - #{uniboard.$hands-gap}) / 5 * 4 / 11 * 12);
-      }
+      grid-template-columns:
+        min(
+          calc((100vh - 3rem) / 12 * 11 / 4 * 5 + #{uniboard.$hands-gap}),
+          calc(100% - #{uniboard.$hand-gap} - #{$moves-min-width})
+        )
+        1fr;
     }
 
     grid-template-areas:

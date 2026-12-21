@@ -74,5 +74,5 @@ export default function renderActions(ctrl: MsgCtrl, convo: Convo): VNode[] {
 }
 
 const withConfirm = (f: () => void) => (e: Event) => {
-  if (confirm(`${(e.target as HTMLElement).getAttribute('title') || 'Confirm'}?`)) f();
+  if (confirm(`${(e.target as HTMLElement).getAttribute('title') || i18n('confirm')}?`)) f();
 };

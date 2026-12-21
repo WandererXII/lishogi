@@ -1,7 +1,6 @@
 package lila.app
 
 import scala.concurrent.ExecutionContext
-import scala.concurrent.Future
 import scala.concurrent.duration._
 
 import play.api.Configuration
@@ -127,15 +126,6 @@ final class Env(
   lazy val teamInfo      = wire[mashup.TeamInfoApi]
   lazy val gamePaginator = wire[mashup.GameFilterMenu.PaginatorBuilder]
   lazy val pageCache     = wire[http.PageCache]
-
-  private val tryDailyPuzzle: lila.puzzle.DailyPuzzle.Try = () =>
-    Future {
-      puzzle.daily.get
-    }.flatMap(identity)
-      .withTimeoutDefault(50.millis, none) recover { case e: Exception =>
-      lila.log("preloader").warn("daily puzzle", e)
-      none
-    }
 
   def scheduler = system.scheduler
 

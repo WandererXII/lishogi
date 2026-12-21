@@ -5,6 +5,11 @@
 @use '../abstract/z-index' as z;
 @use '../theme/generated/theme';
 
+#server-announce ~ #announce {
+  display: none;
+}
+
+#server-announce,
 #announce {
   @extend %flex-between, %popup-shadow;
 

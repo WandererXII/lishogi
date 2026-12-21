@@ -19,6 +19,13 @@ final class Notify(env: Env) extends LilaController(env) {
       }
     }
 
+  def read(until: Long) =
+    Auth { implicit ctx => me =>
+      XhrOrRedirectHome {
+        env.notifyM.api.markAllReadUntil(Notifies(me.id), new org.joda.time.DateTime(until))
+      }
+    }
+
   def clear =
     Auth { implicit ctx => me =>
       XhrOrRedirectHome { (env.notifyM.api.remove(Notifies(me.id))) }

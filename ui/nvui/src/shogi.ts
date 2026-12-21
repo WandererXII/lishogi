@@ -3,7 +3,7 @@ import { roleToForsyth } from 'common/shogiops';
 import { toMoveOrDrop } from 'keyboard-move/util';
 import { allKeys, files, ranks } from 'shogiground/constants';
 import { boardToSfen } from 'shogiground/sfen';
-import type { Hand, Hands, Pieces } from 'shogiground/types';
+import type { Hands, Pieces } from 'shogiground/types';
 import { opposite } from 'shogiground/util';
 import { makeKifBoard } from 'shogiops/notation/game/kif';
 import { toKanjiDigit } from 'shogiops/notation/util';
@@ -140,13 +140,14 @@ export function renderPiecesOn(pieces: Pieces, rankOrFileOrBoth: string, style: 
 export function renderHand(
   position: 'top' | 'bottom',
   pov: Color,
-  hand: Hand | undefined,
+  hands: Hands,
   variant: VariantKey,
   style: Style,
 ): string {
   let handStr = '';
-  let color = position === 'top' ? opposite(pov) : pov;
-  if (style === 'japanese') color = position === 'top' ? 'gote' : 'sente';
+  const bottom = style === 'japanese' ? 'sente' : pov;
+  const color = position === 'top' ? opposite(bottom) : bottom;
+  const hand = hands.get(color);
   if (!hand) return '-';
   for (const role of handRoles(variant)) {
     const forsyth = pieceToForsyth(variant)({ color, role });
@@ -246,11 +247,8 @@ const rolesJP: { [letter: string]: string } = {
   lance: '香',
   tokin: 'と',
   promotedsilver: '成銀',
-  'promoted silver': '成銀',
   promotedknight: '成桂',
-  'promoted knight': '成桂',
   promotedlance: '成香',
-  'promoted lance': '成香',
   horse: '馬',
   dragon: '龍',
 };

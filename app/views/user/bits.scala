@@ -30,7 +30,7 @@ object bits {
 
   def miniClosed(u: User)(implicit ctx: Context) =
     frag(
-      div(cls := "title")(showUsername(u, withPowerTip = false)),
+      div(cls := "title")(showUsername(u, withTooltip = false)),
       div(style := "padding: 20px 8px; text-align: center")(trans.settings.thisAccountIsClosed()),
     )
 

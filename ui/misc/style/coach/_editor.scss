@@ -1,33 +1,6 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
-@use 'pkg:common/abstract/extends';
-@use 'pkg:common/theme';
-@use 'local';
-
 .coach-edit {
-  .top {
-    display: flex;
-    background: theme.$c-bg-zebra;
-    border-bottom: theme.$border;
-    padding: 1rem;
-    margin-bottom: 1rem;
-
-    h1 {
-      @extend %roboto;
-
-      margin: 0;
-      margin-left: 1rem;
-    }
-  }
-
   form {
     padding-bottom: 1rem;
-  }
-
-  .overview {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
   }
 
   .tagify {

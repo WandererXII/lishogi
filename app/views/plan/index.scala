@@ -11,7 +11,6 @@ object index {
   import trans.patron._
 
   def apply(
-      email: Option[lila.common.EmailAddress],
       patron: Option[lila.plan.Patron],
       recentIds: List[String],
       bestIds: List[String],
@@ -81,8 +80,6 @@ object index {
               div(cls := "content")(
                 div(
                   cls                         := "plan_checkout",
-                  attr("data-email")          := email.map(_.value),
-                  attr("data-lifetime-usd")   := lila.plan.Cents.lifetime.usd.toString,
                   attr("data-lifetime-cents") := lila.plan.Cents.lifetime.value,
                 )(
                   raw(s"""
@@ -188,7 +185,6 @@ object index {
                             st.id := id,
                             cents.usd.value == 10 option checked,
                             value               := cents.value,
-                            attr("data-usd")    := cents.usd.toString,
                             attr("data-amount") := cents.value,
                           ),
                           label(`for` := id)(cents.usd.toString),

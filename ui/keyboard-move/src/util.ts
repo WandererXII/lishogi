@@ -10,8 +10,8 @@ import { parseSquareName } from 'shogiops/util';
 
 const fileR: RegExp = /(?:[１２３４５６７８９]|[一二三四五六七八九]|[1-9])/;
 const rankR: RegExp = /(?:[１２３４５６７８９]|[一二三四五六七八九]|[1-9]|[a-i])/;
-const keyR: RegExp = new RegExp(`${fileR.source}${rankR.source}`, 'g');
-const japaneseAmbiguitiesR: RegExp = /左|右|上|行|引|寄|直/;
+export const keyR: RegExp = new RegExp(`${fileR.source}${rankR.source}`, 'g');
+const japaneseAmbiguitiesR: RegExp = /[左右中上行引寄直跳]/g;
 
 export const allRolesR: RegExp =
   /fu|kyou|kyoo|kyo|ky|kei|ke|gin|gi|kin|ki|kaku|ka|hi|to|ny|nk|ng|uma|um|ryuu|ryu|ry|gyoku|ou|p|l|n|s|g|b|r|k|\+p|\+l|\+n|\+s|\+b|\+r|歩|香|桂|銀|金|角|飛|と|成香|成桂|成銀|馬|龍|王|玉|d|h|t|o/;
@@ -49,32 +49,29 @@ export function toMoveOrDrop(str: string, pos: Position): MoveOrDrop | undefined
       const role = roleChar && toRole(pos.rules, roleChar[0]);
 
       if (role) {
-        const candidates = allCandidates(sqs[0], role, pos);
         const piece = { color: pos.turn, role };
-        if ((forceDrop || candidates.isEmpty()) && pos.dropDests(piece).has(sqs[0])) {
+        const moves = Array.from(allCandidates(sqs[0], role, pos), c => ({
+          from: c,
+          to: sqs[0],
+          promotion: pieceCanPromote(pos.rules)(piece, c, sqs[0], undefined) && !unpromotion,
+        }));
+        const legalMoves = moves.filter(m => pos.isLegal(m));
+        if ((forceDrop || !legalMoves.length) && pos.dropDests(piece).has(sqs[0])) {
           const drop = { role, to: sqs[0] };
           return pos.isLegal(drop) ? drop : undefined;
-        } else if (candidates.isSingleSquare())
-          return {
-            from: candidates.first()!,
-            to: sqs[0],
-            promotion:
-              pieceCanPromote(pos.rules)(piece, candidates.first()!, sqs[0], undefined) &&
-              !unpromotion,
-          };
-        else if (japaneseAmbiguitiesR.test(str)) {
-          const amb = str.match(japaneseAmbiguitiesR)!;
-
-          for (const c of candidates) {
-            const jpMove = makeJapaneseMoveOrDrop(pos, { from: c, to: sqs[0] })!;
-            if (amb.every(a => jpMove.includes(a)))
-              return {
-                from: c,
-                to: sqs[0],
-                promotion: pieceCanPromote(pos.rules)(piece, c, sqs[0], undefined) && !unpromotion,
-              };
+        }
+        if (forceDrop) return;
+        const amb = str.match(japaneseAmbiguitiesR);
+        if (moves.length > 1 && amb) {
+          const matching = moves.filter(m =>
+            amb.every(a => makeJapaneseMoveOrDrop(pos, { from: m.from, to: m.to })!.includes(a)),
+          );
+          if (matching.length) {
+            const legal = matching.filter(m => pos.isLegal(m));
+            return legal.length === 1 ? legal[0] : undefined;
           }
         }
+        if (legalMoves.length === 1) return legalMoves[0];
       }
     }
   }
@@ -141,7 +138,7 @@ export function toRole(variant: VariantKey, str: string): Role | undefined {
     }
   } else if (str.length === 1) {
     str = str.replace('h', '+b').replace('d', '+r').replace('o', 'k');
-    if (variant !== 'kyotoshogi') str.replace('t', '+p');
+    if (variant !== 'kyotoshogi') str = str.replace('t', '+p');
   }
   return forsythToRole(variant)(str) || kanjiToRole(str)[0] || csaToRole(str.toUpperCase());
 }

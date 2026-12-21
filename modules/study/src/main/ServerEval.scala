@@ -173,6 +173,7 @@ object ServerEval {
                       chapterId = chapter.id,
                       root = chapter.root,
                       analysis = toJson(chapter, analysisWithStart),
+                      serverEval = chapter.serverEval,
                     ),
                   )
                 }
@@ -259,6 +260,7 @@ object ServerEval {
       chapterId: Chapter.Id,
       root: Node.Root,
       analysis: JsObject,
+      serverEval: Option[Chapter.ServerEval],
   )
 
   def toJson(chapter: Chapter, analysis: Analysis) =

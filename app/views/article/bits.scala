@@ -117,7 +117,7 @@ object bits {
       article: Article,
       langCode: Article.Lang.Code,
   )(implicit ctx: Context) =
-    isGranted(_.ArticleMod) option frag(
+    isGranted(_.ArticleMod) option div(cls := "article-actions")(
       a(
         cls   := "button",
         href  := routes.Article.translate(article.id, langCode),

@@ -128,7 +128,7 @@ trait GameHelper {
       withRating = false,
       withDiff = false,
       withOnline = false,
-      withPowerTip = false,
+      withTooltip = false,
       withFlag = withFlag,
       withLink = withLink,
       withModLink = false,
@@ -141,7 +141,7 @@ trait GameHelper {
       withRating: Boolean = true,
       withDiff: Boolean = true,
       withOnline: Boolean = true,
-      withPowerTip: Boolean = true,
+      withTooltip: Boolean = true,
       withFlag: Boolean = true,
       withLink: Boolean = true,
       withModLink: Boolean = false,
@@ -155,7 +155,7 @@ trait GameHelper {
             .fold(player.name.map(span(_)).getOrElse(anonSpan))(ec => engineSpan(ec)),
         )
       } { user =>
-        val userCls = userClass(user.name, withOnline, withPowerTip)
+        val userCls = userClass(user.name, withOnline, withTooltip)
         val tag =
           if (withLink) a(cls := userCls, href     := userUrl(user.name, mod = withModLink))
           else span(cls       := userCls, dataHref := userUrl(user.name, mod = withModLink))

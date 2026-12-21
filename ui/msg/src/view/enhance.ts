@@ -39,8 +39,18 @@ const expandTeamMessage = (html: string) =>
     (_: string, url: string) =>
       `${expandLink(
         url,
-      )} <form action="${url}/subscribe" class="unsub" method="post"><button type="submit" class="button button-empty button-thin button-red">${i18n('unsubscribe')} from these messages</button></form>`,
+      )} <form action="${url}/subscribe" class="unsub" method="post"><button type="submit" class="button button-empty button-thin button-red">${i18n('team:unsubscribeFromMessages')}</button></form>`,
   );
 
+// a URL may contain @name, it must not become a mention
+const expandMentionsOutsideLinks = (html: string) =>
+  html
+    .split(/(<a\b[^>]*>.*?<\/a>)/)
+    .map((part, i) => (i % 2 ? part : expandMentions(part)))
+    .join('');
+
 export const msgEnhance = (str: string): string =>
-  expandTeamMessage(expandMentions(expandUrls(escapeHtml(str)))).replace(newLineRegex, '<br>');
+  expandTeamMessage(expandMentionsOutsideLinks(expandUrls(escapeHtml(str)))).replace(
+    newLineRegex,
+    '<br>',
+  );

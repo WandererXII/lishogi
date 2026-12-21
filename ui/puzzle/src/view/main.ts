@@ -26,6 +26,7 @@ function controls(ctrl: Controller): VNode {
   const nextNode = node.children[0];
   const goNext =
     ctrl.vm.mode == 'play' && nextNode && nextNode.puzzle != 'fail' && ctrl.vm.canViewSolution;
+  const canViewSolution = ctrl.vm.canViewSolution || ctrl.curator;
 
   function setLoading(): void {
     clearTimeout(loading);
@@ -52,20 +53,23 @@ function controls(ctrl: Controller): VNode {
                 {
                   act: 'solution',
                   text: i18n('viewTheSolution'),
+                  cls: { disabled: !canViewSolution },
                 },
               ]
-            : [
-                {
-                  act: 'vote-up',
-                  icon: icons.thumbsUp,
-                  cls: { 'vote-up': true },
-                },
-                {
-                  act: 'vote-down',
-                  icon: icons.thumbsUp,
-                  cls: { 'vote-down': true },
-                },
-              ]),
+            : !ctrl.getData().user || ctrl.getData().casual
+              ? []
+              : [
+                  {
+                    act: 'vote-up',
+                    icon: icons.thumbsUp,
+                    cls: { 'vote-up': true },
+                  },
+                  {
+                    act: 'vote-down',
+                    icon: icons.thumbsUp,
+                    cls: { 'vote-down': true },
+                  },
+                ]),
       ],
       col2: {
         left: {
@@ -85,7 +89,7 @@ function controls(ctrl: Controller): VNode {
         },
       },
       onClick(act) {
-        if (act === 'solution') {
+        if (act === 'solution' && canViewSolution) {
           setLoading();
           ctrl.viewSolution();
         } else if (act === 'vote-up') {
@@ -233,8 +237,11 @@ function session(ctrl: Controller) {
       : h('a.result-cursor.current', {
           key: current,
           attrs: {
-            // the session serves the current puzzle again; a direct link would make it casual
-            href: `/training/${ctrl.session.theme}`,
+            // the page's own route serves this puzzle again with the same rated status
+            // (session, replay, daily, direct); anonymous theme routes pick a random one
+            href: ctrl.getData().user
+              ? location.pathname
+              : `/training/${ctrl.session.theme}/${current}`,
           },
         }),
   ]);

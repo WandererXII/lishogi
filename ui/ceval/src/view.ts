@@ -1,4 +1,4 @@
-import { defined, notNull, requestIdleCallbackWithFallback, useJapanese } from 'common/common';
+import { defined, notNull, requestIdleCallbackWithFallback } from 'common/common';
 import { icons } from 'common/icons';
 import { roleToForsyth } from 'common/shogiops';
 import type { MaybeVNodes } from 'common/snabbdom';
@@ -13,8 +13,9 @@ import { forsythToRole, makeSfen, parseSfen } from 'shogiops/sfen';
 import type { MoveOrDrop } from 'shogiops/types';
 import { makeUsi, opposite, parseUsi } from 'shogiops/util';
 import { h, type VNode } from 'snabbdom';
-import { getNnueNet, nnueNetLabel, nnueNets } from './nets';
-import type { CevalCtrl, Eval, NnueEngine, NodeEvals, ParentCtrl } from './types';
+import { modelLabel } from './nets';
+import { settings } from './settings';
+import type { CevalCtrl, Eval, NodeEvals, ParentCtrl } from './types';
 import { renderEval, unsupportedVariants } from './util';
 import * as winningChances from './winning-chances';
 
@@ -27,6 +28,7 @@ function localEvalInfo(ctrl: ParentCtrl, evs: NodeEvals): MaybeVNodes {
   const ceval = ctrl.getCeval();
   if (!evs.client) {
     if (!ceval.analysable(ctrl.getNode().sfen)) return ['Cannot analyze this position'];
+    if (ceval.failed() && !(evs.server && ctrl.nextNodeBest())) return [i18n('engineFailedToLoad')];
 
     const mb = ceval.downloadProgress() / 1024 / 1024;
     return [
@@ -65,8 +67,8 @@ function localEvalInfo(ctrl: ParentCtrl, evs: NodeEvals): MaybeVNodes {
   return t;
 }
 
-function threatInfo(threat?: Tree.LocalEval | false): string {
-  if (!threat) return i18n('loadingEngine');
+function threatInfo(ceval: CevalCtrl, threat?: Tree.LocalEval | false): string {
+  if (!threat) return ceval.failed() ? i18n('engineFailedToLoad') : i18n('loadingEngine');
   let t = i18nFormat('depthX', `${threat.depth || 0}/${threat.maxDepth}`);
   if (threat.knps) t += `, ${Math.round(threat.knps)}k nodes/s`;
   return t;
@@ -89,148 +91,15 @@ function threatButton(ctrl: ParentCtrl): VNode | null {
   });
 }
 
-function nnueNetSelector(ctrl: CevalCtrl): VNode {
-  const label = () => nnueNetLabel(getNnueNet(ctrl.nnueEngine()), useJapanese());
-
-  return h(
-    'span.engine-picker',
-    {
-      hook: {
-        insert: vnode => {
-          const root = vnode.elm as HTMLElement;
-          const toggle = root.querySelector('button') as HTMLButtonElement;
-          let list: HTMLElement | undefined;
-          let scrollTimer: number | undefined;
-
-          const close = () => {
-            if (scrollTimer !== undefined) window.clearTimeout(scrollTimer);
-            scrollTimer = undefined;
-            document.removeEventListener('click', onOutsideClick, true);
-            document.removeEventListener('keydown', onKeyDown, true);
-            window.removeEventListener('scroll', onScroll, true);
-            if (!list) return;
-            list.remove();
-            list = undefined;
-            toggle.setAttribute('aria-expanded', 'false');
-          };
-
-          const onOutsideClick = (e: MouseEvent) => {
-            const target = e.target as Node;
-            if (list && !list.contains(target) && !root.contains(target)) close();
-          };
-          const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') close();
-          };
-          const onScroll = () => close();
-
-          const pick = (value: NnueEngine) => {
-            if (value === ctrl.nnueEngine()) return close();
-            ctrl.nnueEngine(value);
-            location.reload();
-          };
-
-          const open = () => {
-            const current = ctrl.nnueEngine();
-            list = document.createElement('div');
-            list.className = 'engine-picker__list';
-            list.setAttribute('role', 'listbox');
-            const rect = toggle.getBoundingClientRect();
-            list.style.top = `${Math.round(rect.bottom + 3)}px`;
-            list.style.left = `${Math.round(rect.left)}px`;
-
-            for (const net of nnueNets) {
-              const item = document.createElement('button');
-              item.type = 'button';
-              item.setAttribute('role', 'option');
-              item.setAttribute('aria-selected', String(net.value === current));
-              item.className = net.value === current ? 'current' : '';
-              item.textContent = nnueNetLabel(net, useJapanese());
-              item.addEventListener('click', () => pick(net.value));
-              list.appendChild(item);
-            }
-
-            document.body.appendChild(list);
-            toggle.setAttribute('aria-expanded', 'true');
-            document.addEventListener('click', onOutsideClick, true);
-            document.addEventListener('keydown', onKeyDown, true);
-            // Delay this so the focus-induced scroll on open cannot close the list.
-            scrollTimer = window.setTimeout(
-              () => window.addEventListener('scroll', onScroll, true),
-              120,
-            );
-            list.querySelector<HTMLElement>('.current')?.focus({ preventScroll: true });
-          };
-
-          toggle.addEventListener('click', () => (list ? close() : open()));
-          vnode.data!.closePicker = close;
-        },
-        destroy: vnode => {
-          (vnode.data as { closePicker?: () => void }).closePicker?.();
-        },
-        update: vnode => {
-          const toggle = (vnode.elm as HTMLElement).querySelector('button');
-          if (toggle) toggle.textContent = label();
-        },
-      },
-    },
-    h(
-      'button.engine-picker__toggle',
-      {
-        attrs: {
-          type: 'button',
-          'aria-haspopup': 'listbox',
-          'aria-expanded': 'false',
-          'aria-label': 'NNUE net',
-          title: 'NNUE net (page reload required after change)',
-        },
-      },
-      label(),
-    ),
-  );
+function engineName(ctrl: CevalCtrl): VNode {
+  if (ctrl.technology !== 'none') return h('span', modelLabel(ctrl.model));
+  return unsupportedVariants.includes(ctrl.variant.key)
+    ? h('span', '-')
+    : h('span.no-engine', 'No engine supported');
 }
 
-function engineName(ctrl: CevalCtrl, selectable = false): VNode[] {
-  // Switching is only offered before analysis starts (engine off); while analysing
-  // we just show which net is in use.
-  const canPick = ctrl.technology == 'nnue' && ctrl.supportsNnue;
-  const current = ctrl.nnueEngine();
-  return [
-    canPick
-      ? selectable
-        ? nnueNetSelector(ctrl)
-        : h('span', nnueNetLabel(getNnueNet(current), useJapanese()))
-      : h('span', ctrl.engineName),
-    ctrl.technology == 'nnue'
-      ? h(
-          'span.technology.good',
-          {
-            attrs: {
-              title: 'Multi-threaded WebAssembly with SIMD (efficiently updatable neural network)',
-            },
-          },
-          'NNUE',
-        )
-      : ctrl.technology == 'hce'
-        ? h(
-            'span.technology.good',
-            { attrs: { title: 'Multi-threaded WebAssembly (classical hand crafted evaluation)' } },
-            'HCE',
-          )
-        : unsupportedVariants.includes(ctrl.variant.key)
-          ? h(`span.technology.not.${ctrl.variant.key}`, '-')
-          : h(
-              `span.technology.bad.${ctrl.variant.key}`,
-              {
-                attrs: {
-                  title: 'Unfortunately local analysis is not available for this device or browser',
-                },
-              },
-              'No engine supported',
-            ),
-  ];
-}
-
-const serverNodes = 4e6;
+// shoginet.analysis.nodes in conf/base.conf
+const serverNodes = 1.25e6;
 
 export function getBestEval(evs: NodeEvals): Eval | undefined {
   const serverEv = evs.server;
@@ -263,7 +132,6 @@ export function renderGauge(ctrl: ParentCtrl): VNode | undefined {
     'div.eval-gauge',
     {
       class: {
-        empty: ev === null,
         reverse: ctrl.getOrientation() === 'gote',
       },
     },
@@ -297,7 +165,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
     pearl = '-';
     percent = 0;
   } else {
-    pearl = enabled ? h('i.ddloader') : h('i');
+    pearl = enabled && !instance.failed() ? h('i.ddloader') : h('i');
     percent = 0;
   }
   if (threatMode) {
@@ -330,13 +198,13 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
   const body: Array<VNode | null> = enabled
     ? [
         h('div.engine', [
-          ...(threatMode ? [i18n('showThreat')] : engineName(instance)),
+          threatMode ? i18n('showThreat') : engineName(instance),
           h(
             'span.info',
             ctrl.outcome() || isImpasseOutcome
               ? [i18n('gameOver')]
               : threatMode
-                ? [threatInfo(threat)]
+                ? [threatInfo(instance, threat)]
                 : localEvalInfo(ctrl, evs),
           ),
         ]),
@@ -344,38 +212,34 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
       ]
     : [
         h('help', [
-          ...engineName(instance, true),
+          engineName(instance),
           h('span', [
             h('br'),
-            instance.bootFailed()
-              ? 'The engine failed to start. This device may not have enough memory, or the engine files could not be downloaded: pick a smaller net or reload the page.'
-              : analysable
-                ? i18n('inLocalBrowser')
-                : unsupportedVariants.includes(instance.variant.key)
-                  ? i18n('variantNotSupported')
-                  : 'Cannot analyse this position',
+            analysable
+              ? i18n('inLocalBrowser')
+              : unsupportedVariants.includes(instance.variant.key)
+                ? i18n('variantNotSupported')
+                : 'Cannot analyse this position',
           ]),
         ]),
         pearl ? h('pearl', [pearl]) : null,
       ];
 
+  const disabled = instance.technology === 'none' || (!analysable && !enabled);
   const switchButton: VNode = h(
     'div.switch',
     {
-      class: {
-        disabled: instance.bootFailed() || ctrl.mandatoryCeval?.() || (!analysable && !enabled),
-      },
+      class: { disabled },
       attrs: {
         title: !analysable ? '' : `${i18n('toggleLocalEvaluation')} (l)`,
       },
     },
     [
       h('input#analyse-toggle-ceval.cmn-toggle.cmn-toggle--subtle', {
-        key: instance.bootFailed() ? 'failed' : undefined,
         attrs: {
           type: 'checkbox',
           checked: enabled,
-          disabled: instance.bootFailed() || (!analysable && !enabled),
+          disabled,
         },
         hook: {
           insert: vnode => (vnode.elm as HTMLElement).addEventListener('change', ctrl.toggleCeval),
@@ -386,13 +250,14 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
   );
 
   return h(
-    `div.ceval${enabled ? '.enabled' : ''}`,
+    'div.ceval',
     {
       class: {
+        enabled,
         computing: percent < 100 && instance.isComputing(),
       },
     },
-    [switchButton, progressBar, ...body, threatButton(ctrl)],
+    [switchButton, progressBar, ...body, threatButton(ctrl), ...settings(instance)],
   );
 }
 
@@ -436,7 +301,8 @@ function checkHover(el: HTMLElement, instance: CevalCtrl): void {
 
 export function renderPvs(ctrl: ParentCtrl): VNode | undefined {
   const instance = ctrl.getCeval();
-  if (!instance.allowed() || !instance.possible || !instance.enabled()) return;
+  if (!instance.allowed() || !instance.possible || !ctrl.showComputer() || !instance.enabled())
+    return;
   const multiPv = Number.parseInt(instance.multiPv());
   const node = ctrl.getNode();
   let position = parseSfen(instance.variant.key, node.sfen, false);
@@ -456,7 +322,7 @@ export function renderPvs(ctrl: ParentCtrl): VNode | undefined {
       position = position.map(pos =>
         pos.update({
           turn: opposite(pos.turn),
-          moveNumber: pos.moveNumber + (pos.turn === 'gote' ? 1 : 0),
+          moveNumber: pos.moveNumber + 1,
         }),
       );
     }
@@ -498,8 +364,13 @@ export function renderPvs(ctrl: ParentCtrl): VNode | undefined {
           for (const event of ['touchstart', 'mousedown'] as const) {
             el.addEventListener(event, (e: TouchEvent | MouseEvent) => {
               const usiList = getElUsiList(e);
-              if (usiList.length > (pvIndex ?? 0) && !ctrl.threatMode()) {
-                ctrl.playUsiList(usiList.slice(0, (pvIndex ?? 0) + 1));
+              // touch has no hover or wheel preview, take the tapped move
+              const index =
+                e.type === 'touchstart'
+                  ? Number((e.target as HTMLElement).dataset?.moveIndex ?? 0)
+                  : (pvIndex ?? 0);
+              if (usiList.length > index && !ctrl.threatMode()) {
+                ctrl.playUsiList(usiList.slice(0, index + 1));
                 e.preventDefault();
               }
             });

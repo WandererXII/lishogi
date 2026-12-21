@@ -25,9 +25,9 @@ export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
       send('startWatching', ctrl.data.game.id);
     }, 1000);
 
+  // chapter on the board, vm.chapterId is already the next one while it loads
   function currentChapterId(): string | undefined {
-    if (ctrl.study) return ctrl.study.vm.chapterId;
-    return undefined;
+    return ctrl.study?.data.chapter.id;
   }
 
   function addStudyData(req: any, isWrite = false): void {
@@ -45,8 +45,9 @@ export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
   const handlers: Handlers = {
     node(data: any) {
       clearTimeout(anaUsiTimeout);
+      const ch = currentChapterId();
       // no strict equality here!
-      if (data.ch == currentChapterId()) ctrl.addNode(data.node, data.path);
+      if (data.ch == ch && ctrl.study?.vm.chapterId === ch) ctrl.addNode(data.node, data.path);
       else console.log('socket handler node got wrong chapter id', data);
     },
     stepFailure() {
@@ -65,13 +66,19 @@ export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
     analysisProgress(data: ServerEvalData) {
       ctrl.mergeAnalysisData(data);
     },
-    evalHit(e: Tree.ServerEval) {
+    evalHit(e: Tree.CloudEvalHit) {
       ctrl.evalCache.onCloudEval(e);
     },
+    rematchOffer(by: Color | null) {
+      ctrl.offeringRematch = by === ctrl.data.player.color;
+      ctrl.redraw();
+    },
     crowd(d: any) {
-      ctrl.evalCache.upgradable(d.nb > 2);
-      if (d.analysis) {
-        ctrl.onlineUsers = d.analysis.users || [];
+      ctrl.evalCache.upgradable((d.watchers ?? d).nb > 2);
+      if ('sente' in d) {
+        ctrl.onlineUsers = [ctrl.data.player, ctrl.data.opponent].flatMap(p =>
+          d[p.color] && p.user ? [p.user.username] : [],
+        );
         ctrl.redraw();
       }
     },
@@ -82,11 +89,20 @@ export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
   }
 
   function sendAnaUsi(req: any) {
-    clearTimeout(anaUsiTimeout);
     withoutStandardVariant(req);
     addStudyData(req, true);
+    sendWithRetry(req);
+  }
+
+  function sendWithRetry(req: any) {
+    clearTimeout(anaUsiTimeout);
     send('anaUsi', req);
-    anaUsiTimeout = setTimeout(() => sendAnaUsi(req), 3000);
+    anaUsiTimeout = setTimeout(() => {
+      // don't pull synced members back to a chapter that was left
+      if (ctrl.study && (!ctrl.study.vm.mode.sticky || req.ch !== currentChapterId()))
+        req.sticky = false;
+      sendWithRetry(req);
+    }, 3000);
   }
 
   return {

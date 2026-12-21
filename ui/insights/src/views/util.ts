@@ -1,9 +1,28 @@
 import { capitalize } from 'common/string';
 import { i18n, i18nFormat } from 'i18n';
 import type { Role } from 'shogiops/types';
-import { h, type VNode } from 'snabbdom';
+import { type Hooks, h, type VNode } from 'snabbdom';
 import { type StatusId, type StatusKey, StatusObject, type WinRate } from '../types';
 import { toPercentage } from '../util';
+
+// click plus Enter/Space; the element needs a tabindex to get focus
+export function bindActivate(f: () => void, redraw: () => void): Hooks {
+  return {
+    insert: vnode => {
+      const el = vnode.elm as HTMLElement;
+      el.addEventListener('click', () => {
+        f();
+        redraw();
+      });
+      el.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        f();
+        redraw();
+      });
+    },
+  };
+}
 
 export function section(title: string, content: VNode | VNode[] | string): VNode {
   return h('section.with-title', [h('h2', title), h('div.section-container', content)]);

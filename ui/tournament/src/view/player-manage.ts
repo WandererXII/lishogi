@@ -27,16 +27,26 @@ function playerManagement(ctrl: TournamentController): VNode {
         h(
           'div.search',
           h('input', {
+            on: {
+              input() {
+                if (toKick) {
+                  toKick = '';
+                  ctrl.redraw();
+                }
+              },
+            },
             hook: {
+              destroy() {
+                toKick = '';
+              },
               insert(vnode) {
                 requestAnimationFrame(() => {
                   const el = vnode.elm as HTMLInputElement;
-                  window.lishogi.userAutocomplete($(el), {
-                    tag: 'span',
+                  window.lishogi.userAutocomplete(el, {
                     tour: ctrl.data.id,
                     focus: false,
-                    minLength: 3,
-                    onSelect(v: any) {
+                    selectExactOnEnter: true,
+                    onSelect(v) {
                       toKick = v.id;
                       ctrl.redraw();
                     },
@@ -49,6 +59,7 @@ function playerManagement(ctrl: TournamentController): VNode {
         h(
           'button.button.button-red',
           {
+            attrs: { disabled: !toKick },
             class: {
               disabled: !toKick,
             },
@@ -113,7 +124,11 @@ function renderCandidates(ctrl: TournamentController): MaybeVNode {
                   h(
                     'button.button.text',
                     {
-                      attrs: { 'data-icon': icons.correct, title: i18n('accept') },
+                      attrs: {
+                        'data-icon': icons.correct,
+                        title: i18n('accept'),
+                        disabled: !!ctrl.data.isFull,
+                      },
                       on: {
                         click: () => {
                           ctrl.processCandidate(c.id, true);
@@ -183,9 +198,6 @@ function renderUser(user: LightUser) {
     'a.ulpt.user-link',
     {
       attrs: { href: `/@/${user.name}` },
-      hook: {
-        destroy: vnode => $.powerTip.destroy(vnode.elm as HTMLElement),
-      },
     },
     user.name,
   );

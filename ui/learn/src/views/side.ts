@@ -1,7 +1,9 @@
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type LearnCtrl from '../ctrl';
+import { focusBoard } from '../ground';
 import { samuraiHelmet, stages } from '../svg';
+import { backToMenu, keyboardClick } from '../util';
 
 export default function (ctrl: LearnCtrl): VNode {
   return h('div.learn__side-map', [
@@ -9,10 +11,11 @@ export default function (ctrl: LearnCtrl): VNode {
       h(
         'a.back',
         {
+          attrs: { href: '/learn' },
           on: {
-            click: () => {
-              ctrl.setHome();
-              ctrl.redraw();
+            click: e => {
+              e.preventDefault();
+              backToMenu(ctrl);
             },
           },
         },
@@ -27,16 +30,12 @@ export default function (ctrl: LearnCtrl): VNode {
           [
             h(
               'h2',
-              {
-                on: {
-                  click: () => {
-                    if (ctrl.vm) {
-                      ctrl.vm.sideCategory = categ.key;
-                      ctrl.redraw();
-                    }
-                  },
-                },
-              },
+              keyboardClick(() => {
+                if (ctrl.vm) {
+                  ctrl.vm.sideCategory = categ.key;
+                  ctrl.redraw();
+                }
+              }),
               categ.name,
             ),
             h(
@@ -48,10 +47,13 @@ export default function (ctrl: LearnCtrl): VNode {
                 return h(
                   `a.stage.${status}`,
                   {
+                    attrs: { href: `/learn#/${s.id}` },
                     on: {
-                      click: () => {
+                      click: e => {
+                        e.preventDefault();
                         ctrl.setLesson(s.id);
                         ctrl.redraw();
+                        focusBoard(ctrl);
                       },
                     },
                   },

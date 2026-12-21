@@ -85,22 +85,20 @@
 
   .pager {
     display: block;
+    width: 100%;
     padding: 0.5rem;
     min-height: 33px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font: inherit;
     text-align: center;
+    cursor: pointer;
+    color: theme.$c-primary;
 
-    &.disabled::before {
-      opacity: 0.3;
-    }
+    @include mixins.transition;
 
-    &:not(.disabled) {
-      cursor: pointer;
-      color: theme.$c-primary;
-
-      @include mixins.transition;
-    }
-
-    &:not(.disabled):hover {
+    &:hover {
       background: theme.$c-primary;
       color: theme.$c-primary-over;
     }

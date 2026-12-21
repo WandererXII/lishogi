@@ -1,5 +1,6 @@
 import { randomNumber } from 'common/common';
 import throttle from 'common/throttle';
+import { i18n } from 'i18n';
 import type TournamentController from './ctrl';
 import type { Arrangement } from './interfaces';
 
@@ -15,13 +16,15 @@ function join(ctrl: TournamentController, password?: string, team?: string) {
         team: team || null,
       },
     })
-    .then(res => {
-      if (!res.ok)
-        res.json().then((t: any) => {
-          if (t.error) alert(t.error);
-          else window.lishogi.reload();
-        });
-    }, onFail);
+    .catch(async err => {
+      if (!(err instanceof Response)) return onFail();
+      ctrl.joinSpinner = false;
+      ctrl.redraw();
+      const t = await err.json().catch(() => ({}));
+      if (t.error) alert(t.error);
+      else if (password) alert(i18n('incorrectPassword'));
+      else reload(ctrl);
+    });
 }
 
 function withdraw(ctrl: TournamentController): Promise<any> {
@@ -55,6 +58,8 @@ function loadPage(ctrl: TournamentController, p: number): Promise<void> {
     .json('GET', `/tournament/${ctrl.data.id}/standing/${p}`)
     .then(data => {
       ctrl.loadPage(data);
+      // the server clamps pages that no longer exist
+      if (ctrl.page === p) ctrl.page = data.page;
       ctrl.redraw();
     })
     .catch(onFail);
@@ -80,9 +85,25 @@ function reload(ctrl: TournamentController, partial = true): Promise<void> {
       .then(data => {
         ctrl.reload(data);
         ctrl.redraw();
-        const extraDelay = Math.floor(ctrl.nbWatchers) * (data.me ? 1 : 3);
-        return new Promise(resolve => setTimeout(resolve, extraDelay));
       }, onFail);
+}
+
+const challenges = (ctrl: TournamentController): Promise<void> =>
+  window.lishogi.xhr
+    .json('GET', '/challenge')
+    .then(ctrl.setChallenges)
+    .catch(() => {});
+
+// a queued ordinary reload must not replace a queued full one
+let fullReloadPending = false;
+const throttledReloadSoon = throttle(4000, (ctrl: TournamentController) => {
+  const partial = !fullReloadPending;
+  fullReloadPending = false;
+  return reload(ctrl, partial);
+});
+function reloadSoon(ctrl: TournamentController, partial = true): void {
+  if (!partial) fullReloadPending = true;
+  throttledReloadSoon(ctrl);
 }
 
 const playerInfo = (ctrl: TournamentController, userId: string): Promise<void> =>
@@ -107,6 +128,7 @@ interface Xhr {
   reloadNow: (...args: any[]) => void;
   playerInfo: typeof playerInfo;
   teamInfo: typeof teamInfo;
+  challenges: typeof challenges;
 }
 
 const xhrFunctions: Xhr = {
@@ -115,10 +137,11 @@ const xhrFunctions: Xhr = {
   challenge: throttle(1000, challenge),
   loadPage: throttle(1000, loadPage),
   loadPageOf: loadPageOf,
-  reloadSoon: throttle(4000, reload),
+  reloadSoon,
   reloadNow: throttle(500, reload),
   playerInfo: playerInfo,
   teamInfo: teamInfo,
+  challenges,
 };
 
 export default xhrFunctions;

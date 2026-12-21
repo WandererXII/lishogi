@@ -84,7 +84,7 @@ final class Team(
   private def canHaveChat(team: TeamModel, info: lila.app.mashup.TeamInfo)(implicit
       ctx: Context,
   ): Boolean =
-    !team.isChatFor(_.NONE) && ctx.noKid && HTTPRequest.isHuman(ctx.req) && {
+    team.enabled && !team.isChatFor(_.NONE) && ctx.noKid && HTTPRequest.isHuman(ctx.req) && {
       (team.isChatFor(_.LEADERS) && ctx.userId.exists(team.leaders)) ||
       (team.isChatFor(_.MEMBERS) && info.mine) ||
       isGranted(_.ChatTimeout)
@@ -552,6 +552,7 @@ final class Team(
         msg =>
           Right {
             PmAllLimitPerUser[Boolean](me.id) {
+              // kept in English: ui/msg enhance.ts replaces it with a translated unsubscribe button
               val url = s"${env.net.baseUrl}${routes.Team.show(team.id)}"
               val full = s"""$msg
 ---

@@ -17,7 +17,8 @@
 
 type Action = 'keypress' | 'keydown' | 'keyup';
 
-type Callback = (e: KeyboardEvent) => void;
+// returning false cancels the browser default and stops propagation
+type Callback = (e: KeyboardEvent) => unknown;
 
 interface KeyInfo {
   key: string;
@@ -178,6 +179,15 @@ class Mousetrap {
     return this;
   };
 
+  /**
+   * Removes every binding of this callback.
+   */
+  unbind = (callback: Callback): Mousetrap => {
+    for (const key in this.bindings)
+      this.bindings[key] = this.bindings[key].filter(binding => binding.callback !== callback);
+    return this;
+  };
+
   private bindMultiple = (combinations: string[], callback: Callback, action?: Action) => {
     for (const combination of combinations) this.bindSingle(combination, callback, action);
   };
@@ -204,12 +214,12 @@ class Mousetrap {
         (el.tagName != 'INPUT' &&
           el.tagName != 'SELECT' &&
           el.tagName != 'TEXTAREA' &&
-          !el.isContentEditable &&
-          !el.hasAttribute('trap-bypass'))
+          !el.isContentEditable)
       ) {
-        binding.callback(e);
-        e.preventDefault();
-        e.stopPropagation();
+        if (binding.callback(e) === false) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
       }
     }
   };

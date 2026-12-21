@@ -9,7 +9,6 @@ import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
-import lila.memo.Syncache
 import lila.notify.Notification
 import lila.user.User
 
@@ -278,21 +277,14 @@ final class ArticleApi(
       .expireAfterWrite(5 minutes)
       .build[(Article.ID, Article.Lang.Code, DateTime), String]()
 
-  def lobby(lang: Lang): List[Article.Preview] = {
+  def lobby(lang: Lang): Fu[List[Article.Preview]] = {
     val l = Article.Lang.toLangCode(lang)
-    if (l == lila.i18n.jaLang.language)
-      lobbyCache.sync(l)
-    else lobbyCache.sync("")
+    lobbyCache.get(if (l == lila.i18n.jaLang.language) l else "")
   }
 
-  private val lobbyCache = cacheApi.sync[String, List[Article.Preview]](
-    name = "article.lobby",
-    initialCapacity = 2,
-    compute = key => fetchForLobby(key),
-    default = _ => Nil,
-    strategy = Syncache.NeverWait,
-    lifetime = Syncache.RefreshAfterWrite(10 minutes),
-  )
+  private val lobbyCache = cacheApi[String, List[Article.Preview]](2, "article.lobby") {
+    _.refreshAfterWrite(10 minutes).buildAsyncFuture(fetchForLobby)
+  }
 
   private val maxShown = 3
   private def fetchForLobby(langKey: String): Fu[List[Article.Preview]] =

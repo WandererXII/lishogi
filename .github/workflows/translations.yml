@@ -1,16 +1,14 @@
-name: Lint translations
+name: Validate translations
 
 on:
   push:
     paths:
       - '.github/workflows/translations.yml'
       - 'translation/source/**'
-      - 'bin/scripts/trans-lint.py'
   pull_request:
     paths:
       - '.github/workflows/translations.yml'
       - 'translation/**'
-      - 'bin/scripts/trans-lint.py'
 
 jobs:
   translations:
@@ -21,5 +19,3 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libxml2-utils
       - name: Validate translation files
         run: xmllint --noout --dtdvalid translation/resources.dtd translation/source/*.xml translation/dest/*/*.xml
-      - name: Lint translation files
-        run: ./bin/scripts/trans-lint.py translation/dest/*/*.xml

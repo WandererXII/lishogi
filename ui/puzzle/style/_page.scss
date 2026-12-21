@@ -106,12 +106,6 @@
       }
     }
   }
-
-  &__db {
-    @extend %box-padding;
-
-    text-align: center;
-  }
 }
 
 .puzzle-of-player {
@@ -171,7 +165,7 @@
     }
   }
 
-  .form3 .twitter-typeahead {
+  .form3 .autoComplete_wrapper {
     width: unset;
   }
 

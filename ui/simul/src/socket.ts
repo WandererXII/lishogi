@@ -2,11 +2,10 @@ import type SimulCtrl from './ctrl';
 import type { SimulData } from './interfaces';
 
 export interface SimulSocket {
-  send: Socket.Send;
   receive(tpe: string, data: any): void;
 }
 
-export function makeSocket(send: Socket.Send, ctrl: SimulCtrl): SimulSocket {
+export function makeSocket(ctrl: SimulCtrl): SimulSocket {
   const handlers: any = {
     reload(data: SimulData) {
       ctrl.reload(data);
@@ -21,7 +20,6 @@ export function makeSocket(send: Socket.Send, ctrl: SimulCtrl): SimulSocket {
   };
 
   return {
-    send,
     receive(tpe: string, data: any) {
       if (handlers[tpe]) return handlers[tpe](data);
       return false;

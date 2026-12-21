@@ -52,17 +52,5 @@ export function fillJquery(): void {
       // no animations to stop
       return this;
     };
-    $.fn.animate = function (prop, _speed, _easing, callback) {
-      $.fn.css(prop);
-      if ($.isFunction(callback)) callback();
-      return this;
-    };
-    $.fn.position = function () {
-      return {
-        left: this.offsetLeft,
-        top: this.offsetTop,
-      };
-    };
-    $.isArray = Array.isArray; // for ui-slider
   })($);
 }

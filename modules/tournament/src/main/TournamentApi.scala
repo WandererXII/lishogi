@@ -101,54 +101,72 @@ final class TournamentApi(
     } inject tour
   }
 
-  def update(old: Tournament, data: TournamentSetup, myTeams: List[LightTeam]): Funit = {
-    val tour = old
-      .copy(
-        name = data.name | old.name,
-        timeControl = if (old.isCreated) data.timeControlSetup.convert else old.timeControl,
-        minutes = data.realMinutes,
-        mode = data.realMode,
-        variant = if (old.isCreated) data.realVariant else old.variant,
-        startsAt = data.startDate | old.startsAt,
-        password = data.password,
-        candidatesOnly = ~data.candidatesOnly,
-        maxPlayers = data.maxPlayers,
-        position =
-          if (old.isCreated) data.position
-          else old.position,
-        noBerserk = !(~data.berserkable),
-        noStreak = !(~data.streakable),
-        proMode = ~data.proMode,
-        teamBattle = old.teamBattle,
-        description = data.description,
-        icon = data.icon.flatMap(lila.common.String.iconSanityCheck),
-        hasChat = data.hasChat | true,
-      ) pipe { tour =>
-      tour.copy(
-        conditions = data.conditions
-          .convert(myTeams.view.map(_.pair).toMap)
-          .copy(teamMember = old.conditions.teamMember), // can't change that
-        mode = if (tour.position.isDefined) shogi.Mode.Casual else tour.mode,
-      )
+  // `old` is what the form was validated against; apply the edit to a fresh read,
+  // in sequence with joins and finish, so their writes are not overwritten
+  def update(old: Tournament, data: TournamentSetup, myTeams: List[LightTeam]): Funit =
+    Sequencing(old.id)(tournamentRepo.byId) { fresh =>
+      val joinedSince = fresh.nbPlayers > 0 && old.nbPlayers == 0
+      val startsAt    = if (fresh.isCreated) data.startDate | fresh.startsAt else fresh.startsAt
+      // the entered finish date holds even if the tournament started in the meantime
+      def minutes = data.finishDate.ifTrue(fresh.hasArrangements).fold(data.realMinutes) { fd =>
+        ((fd.getMillis - startsAt.getMillis) / 60000).toInt
+      }
+      val keepPosition = !fresh.isCreated ||
+        (joinedSince && (fresh.mode.rated || data.realVariant != fresh.variant))
+      val tour = fresh
+        .copy(
+          name = data.name | fresh.name,
+          timeControl =
+            if (fresh.isCreated && !joinedSince) data.timeControlSetup.convert
+            else fresh.timeControl,
+          minutes = if (fresh.isFinished && !old.isFinished) fresh.minutes else minutes,
+          mode = if (joinedSince) fresh.mode else data.realMode,
+          variant = if (fresh.isCreated && !joinedSince) data.realVariant else fresh.variant,
+          startsAt = startsAt,
+          password = data.password,
+          candidatesOnly =
+            ~data.candidatesOnly || (fresh.candidatesOnly && fresh.candidates.nonEmpty),
+          maxPlayers = data.maxPlayers,
+          position = if (keepPosition) fresh.position else data.position,
+          noBerserk = !(~data.berserkable),
+          noStreak = !(~data.streakable),
+          proMode = if (joinedSince) fresh.proMode else ~data.proMode,
+          description = data.description,
+          icon = data.icon.flatMap(lila.common.String.iconSanityCheck),
+          hasChat = data.hasChat | true,
+        ) pipe { tour =>
+        tour.copy(
+          conditions = data.conditions
+            .convert(myTeams.view.map(_.pair).toMap)
+            .copy(teamMember = fresh.conditions.teamMember), // can't change that
+          position = tour.position.filterNot(_.initialOf(tour.variant)),
+          mode =
+            if (tour.position.exists(!_.initialOf(tour.variant))) shogi.Mode.Casual else tour.mode,
+        )
+      }
+      tournamentRepo.update(tour).void >>- {
+        cached.invalidateName(tour.id)
+        socket.foreach(_.reloadFull(tour.id))
+      }
     }
-    tournamentRepo.update(tour).void >>- {
-      cached.invalidateName(tour.id)
-      socket.foreach(_.reloadFull(tour.id))
-    }
-  }
 
   def teamBattleUpdate(
       tour: Tournament,
       data: TeamBattle.DataForm.Setup,
       filterExistingTeamIds: Set[TeamID] => Fu[Set[TeamID]],
   ): Fu[Boolean] =
-    (tour.isTeamBattle && tour.isArena) ?? filterExistingTeamIds(data.potentialTeamIds).flatMap {
-      teamIds =>
+    (tour.isTeamBattle && tour.isArena) ?? filterExistingTeamIds(data.potentialTeamIds)
+      .zip(
+        playerRepo.teamIds(tour.id),
+      )
+      .flatMap { case (submitted, joined) =>
+        // teams players already joined with can't be removed
+        val teamIds = submitted ++ joined
         (teamIds.sizeIs > 1) ?? {
           tournamentRepo.setTeamBattle(tour.id, TeamBattle(teamIds, data.nbLeaders)) >>-
             socket.foreach(_.reloadFull(tour.id)) inject true
         }
-    }
+      }
 
   def teamBattleTeamInfo(tour: Tournament, teamId: TeamID): Fu[Option[TeamBattle.TeamInfo]] =
     tour.teamBattle.exists(_ teams teamId) ?? cached.teamInfo.get(tour.id -> teamId)
@@ -320,44 +338,48 @@ final class TournamentApi(
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       val askedToJoin = tour.candidates.contains(userId) || tour.denied.contains(userId)
-      (tour.createdBy == by && askedToJoin && (!accept || tour.notFull)) ?? {
-        userRepo.byId(userId) flatMap {
-          _ ?? { user =>
-            val updatedCandidates = tour.candidates.filterNot(_ == user.id)
-            def canPlay =
-              if (user.disabled || user.lame || user.isBot) fuFalse
-              else !playbanApi.hasCurrentBan(user.id)
-            if (accept) canPlay flatMap {
-              case false =>
+      // a kicked player still has a document, so readmitting them takes no extra place
+      def hasRoom = if (!accept || tour.notFull) fuTrue else playerRepo.exists(tour.id, userId)
+      (tour.createdBy == by && askedToJoin) ?? hasRoom.flatMap {
+        case false => fuccess(socket.foreach(_.reloadUsers(tour.id, List(by))))
+        case true =>
+          userRepo.byId(userId) flatMap {
+            _ ?? { user =>
+              val updatedCandidates = tour.candidates.filterNot(_ == user.id)
+              def canPlay =
+                if (user.disabled || user.lame || user.isBot) fuFalse
+                else !playbanApi.hasCurrentBan(user.id)
+              if (accept) canPlay flatMap {
+                case false =>
+                  tournamentRepo.setProcessedCandidate(
+                    tour.id,
+                    candidates = updatedCandidates,
+                    denied = tour.denied,
+                  ) >>- socket.foreach(_.reloadUsers(tour.id, List(userId, by)))
+                case true =>
+                  playerRepo.join(
+                    tour.id,
+                    user,
+                    tour.perfType,
+                    none,
+                    useOrder = tour.isRobin,
+                  ) >> tournamentRepo.setProcessedCandidate(
+                    tour.id,
+                    candidates = updatedCandidates,
+                    denied = tour.denied.filterNot(_ == user.id),
+                  ) >> updateNbPlayers(tour.id) >>- {
+                    if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
+                    socket.foreach(_.reload(tour.id))
+                  }
+              }
+              else
                 tournamentRepo.setProcessedCandidate(
                   tour.id,
                   candidates = updatedCandidates,
-                  denied = tour.denied,
+                  denied = if (tour.denied.contains(userId)) tour.denied else userId :: tour.denied,
                 ) >>- socket.foreach(_.reloadUsers(tour.id, List(userId, by)))
-              case true =>
-                playerRepo.join(
-                  tour.id,
-                  user,
-                  tour.perfType,
-                  none,
-                  useOrder = tour.isRobin,
-                ) >> tournamentRepo.setProcessedCandidate(
-                  tour.id,
-                  candidates = updatedCandidates,
-                  denied = tour.denied.filterNot(_ == user.id),
-                ) >> updateNbPlayers(tour.id) >>- {
-                  if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
-                  socket.foreach(_.reload(tour.id))
-                }
             }
-            else
-              tournamentRepo.setProcessedCandidate(
-                tour.id,
-                candidates = updatedCandidates,
-                denied = if (tour.denied.contains(userId)) tour.denied else userId :: tour.denied,
-              ) >>- socket.foreach(_.reloadUsers(tour.id, List(userId, by)))
           }
-        }
       }
     }
 
@@ -515,7 +537,8 @@ final class TournamentApi(
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       getArrangementById(tour, arrId) flatMap {
         _ ?? { arr =>
-          (arr.hasUser(userId) && !arr.hasGame && !arr.lockedScheduledAt) ?? {
+          (arr.hasUser(userId) && !arr.hasGame && !arr.lockedScheduledAt &&
+            !dateTime.exists(_ isBefore tour.startsAt)) ?? {
             val updated      = arr.setScheduledAt(userId, dateTime)
             val scheduledSet = arr.scheduledAt.isEmpty && updated.scheduledAt.isDefined
             arrangementRepo.update(updated) >>- cached.arrangement.invalidateArrangements(
@@ -557,12 +580,18 @@ final class TournamentApi(
           }
         } { arrangementRepo.byIdAndTour(_, tour.id) }) flatMap {
           _ ?? { arr =>
-            (fuccess(settings.userIds.isEmpty) >>| playerRepo.existsActiveAll(
-              tourId,
-              settings.userIds,
-            )) flatMap { playersExist =>
+            val newUserIds = settings.userIds.filterNot(arr.hasUser)
+            (fuccess(settings.userIds.distinct == settings.userIds) >>&
+              (fuccess(newUserIds.isEmpty) >>| playerRepo.existsActiveAll(
+                tourId,
+                newUserIds,
+              ))) flatMap { playersExist =>
               (playersExist) ?? {
-                val updated = arr.setSettings(settings)
+                val updated = arr.setSettings(
+                  settings.copy(scheduledAt =
+                    settings.scheduledAt.filterNot(_ isBefore tour.startsAt),
+                  ),
+                )
                 arrangementRepo.update(updated) >>- cached.arrangement.invalidateArrangements(
                   tourId,
                 ) >>- cached.arrangementNameCache.invalidate(updated.id) >>- socket
@@ -913,30 +942,34 @@ final class TournamentApi(
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       (tour.createdBy == by && !tour.denied.contains(userId)) ?? {
-        kickOrRemove(tour, userId) >> {
-          if (tour.isStarted) {
-            if (tour.isArena)
-              pairingRepo.findPlaying(tour.id, userId).map {
-                _ foreach { currentPairing =>
-                  tellRound(currentPairing.gameId, AbortForce)
-                }
+        playerRepo.exists(tour.id, userId) flatMap { exists =>
+          exists ?? {
+            kickOrRemove(tour, userId) >> {
+              if (tour.isStarted) {
+                if (tour.isArena)
+                  pairingRepo.findPlaying(tour.id, userId).map {
+                    _ foreach { currentPairing =>
+                      tellRound(currentPairing.gameId, AbortForce)
+                    }
+                  }
+                else
+                  arrangementRepo.findPlaying(tour.id, userId) map { curArrangements =>
+                    curArrangements foreach { curArrangement =>
+                      curArrangement.gameId foreach { tellRound(_, AbortForce) }
+                    }
+                  }
+              } else updateNbPlayers(tour.id)
+            } >>
+              tournamentRepo.setDenied(tour.id, userId :: tour.denied) >>- {
+                Bus.publish(
+                  lila.hub.actorApi.round.TourPlayerRemoved(tour.id, userId),
+                  "tourPlayerRemoved",
+                )
+                if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
+                socket.foreach(_.reload(tour.id))
               }
-            else
-              arrangementRepo.findPlaying(tour.id, userId) map { curArrangements =>
-                curArrangements foreach { curArrangement =>
-                  curArrangement.gameId foreach { tellRound(_, AbortForce) }
-                }
-              }
-          } else updateNbPlayers(tour.id)
-        } >>
-          tournamentRepo.setDenied(tour.id, userId :: tour.denied) >>- {
-            Bus.publish(
-              lila.hub.actorApi.round.TourPlayerRemoved(tour.id, userId),
-              "tourPlayerRemoved",
-            )
-            if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
-            socket.foreach(_.reload(tour.id))
           }
+        }
       }
     }
 
@@ -1083,8 +1116,13 @@ final class TournamentApi(
   def playerInfo(tour: Tournament, userId: User.ID): Fu[Option[PlayerInfoExt]] =
     playerRepo.find(tour.id, userId) flatMap {
       _ ?? { player =>
-        playerPovs(tour, userId, 50) map { povs =>
-          PlayerInfoExt(userId, player, povs).some
+        playerPovs(tour, userId, 50) zip {
+          (!tour.isArena) ?? arrangementRepo.find(tour.id, userId).dmap { arrs =>
+            val played = arrs.filter(_.hasGame)
+            (played.size, played.count(_.winner contains userId)).some
+          }
+        } map { case (povs, totals) =>
+          PlayerInfoExt(userId, player, povs, totals).some
         }
       }
     }

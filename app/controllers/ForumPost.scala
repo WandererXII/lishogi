@@ -2,6 +2,7 @@ package controllers
 
 import scala.concurrent.duration._
 
+import play.api.libs.json.Json
 import views._
 
 import lila.app._
@@ -112,7 +113,12 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
   def delete(categSlug: String, id: String) =
     Auth { implicit ctx => me =>
       CategGrantMod(categSlug) {
-        postApi.delete(categSlug, id, me) map { Ok(_) }
+        postApi.delete(categSlug, id, me) map { topicDeleted =>
+          Ok(
+            if (topicDeleted) Json.obj("redirect" -> routes.ForumCateg.show(categSlug).url)
+            else Json.obj(),
+          )
+        }
       }
     }
 

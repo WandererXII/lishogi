@@ -29,8 +29,10 @@ export class Protocol {
   connected(send: (cmd: string) => void): void {
     this.send = send;
 
-    // Engine defaults can differ from the requested thread count (NAGISA defaults to four).
+    // Threads is always sent on usiok, engine defaults differ
     this.options = new Map([['MultiPV', '1']]);
+    // hold work until the startup readyok, like an option handshake
+    this.reloading = true;
     this.send('usi');
   }
 
@@ -121,7 +123,6 @@ export class Protocol {
         (depth < minDepth && !isMate) ||
         !defined(nodes) ||
         !defined(elapsedMs) ||
-        !defined(isMate) ||
         !defined(povEv)
       )
         return;
@@ -137,7 +138,6 @@ export class Protocol {
         moves,
         cp: isMate ? undefined : ev,
         mate: isMate ? ev : undefined,
-        depth,
       };
 
       if (multiPv === 1) {
@@ -197,7 +197,11 @@ export class Protocol {
       this.currentEval = undefined;
       this.expectedPvs = 1;
 
-      if (this.work.variant !== 'standard') this.setOption('USI_Variant', this.work.variant);
+      if (this.work.variant !== 'standard' || this.options.has('USI_Variant'))
+        this.setOption(
+          'USI_Variant',
+          this.work.variant === 'standard' ? 'shogi' : this.work.variant,
+        );
 
       const enteringKingRule = this.isYaneuraOu()
         ? this.work.enteringKingRule
@@ -236,11 +240,16 @@ export class Protocol {
   }
 
   isYaneuraOu(): boolean {
-    return /^(YaneuraOu|NAGISA_V4\b)/.test(this.engineName ?? '');
+    return /^(YaneuraOu|NAGISA_V4\b|p2shogi\b)/.test(this.engineName ?? '');
   }
 
   compute(nextWork: Work | undefined): void {
     this.nextWork = nextWork;
+    // go not sent yet, so no bestmove will come; the pending readyok picks up nextWork
+    if (this.reloading) {
+      this.work = undefined;
+      return;
+    }
     this.stop();
     this.swapWork();
   }

@@ -27,19 +27,19 @@ final class Preload(
     tourWinners: lila.tournament.WinnersApi,
     entryApi: lila.timeline.EntryApi,
     liveStreamApi: lila.streamer.LiveStreamApi,
-    dailyPuzzle: lila.puzzle.DailyPuzzle.Try,
     lobbyApi: lila.api.LobbyApi,
     lobbySocket: lila.lobby.LobbySocket,
     playbanApi: lila.playban.PlaybanApi,
     lightUserApi: LightUserApi,
     roundProxy: lila.round.GameProxyRepo,
     simulIsFeaturable: SimulIsFeaturable,
-    articleApi: lila.article.ArticleApi,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import Preload._
 
   def apply(
+      puzzle: Fu[Option[lila.puzzle.DailyPuzzle.WithHtml]],
+      articles: Fu[List[lila.article.Article.Preview]],
       posts: Fu[List[MiniForumPost]],
       tours: Fu[List[Tournament]],
       simuls: Fu[List[Simul]],
@@ -55,14 +55,15 @@ final class Preload(
       (ctx.userId ?? entryApi.userEntries).mon(_.lobby segment "timeline") zip
       userCached.topMonth.mon(_.lobby segment "userTopMonth") zip
       tourWinners.all.dmap(_.top).mon(_.lobby segment "tourWinners") zip
-      (ctx.noBot ?? dailyPuzzle()).mon(_.lobby segment "puzzle") zip
+      puzzle.mon(_.lobby segment "puzzle") zip
+      articles.mon(_.lobby segment "articles") zip
       (ctx.noKid ?? liveStreamApi.all
         .dmap(_.homepage(streamerSpots))
         .mon(_.lobby segment "streams")) zip
       (ctx.userId ?? playbanApi.currentBan).mon(_.lobby segment "playban") zip
       (ctx.blind ?? ctx.me ?? roundProxy.urgentGames) flatMap {
         // format: off
-        case (((((((((((((data, povs), posts), tours), simuls), studies), feat), entries), lead), tWinners), puzzle), streams), playban), blindGames) =>
+        case ((((((((((((((data, povs), posts), tours), simuls), studies), feat), entries), lead), tWinners), puzzle), articles), streams), playban), blindGames) =>
         // format: on
           (ctx.me ?? { me => currentGameMyTurn(povs, lightUserApi.sync)(me)(ctx.lang) })
             .mon(_.lobby segment "currentGame") zip
@@ -84,7 +85,7 @@ final class Preload(
                 tWinners,
                 puzzle,
                 streams,
-                articleApi.lobby(ctx.lang),
+                articles,
                 playban,
                 currentGame,
                 simulIsFeaturable,

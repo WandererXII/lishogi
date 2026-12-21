@@ -2,7 +2,9 @@ import { TinyColor } from '@ctrl/tinycolor';
 import { bragColor, fontClearColor, fontDimColor, tooltipConfig } from '../common';
 
 function main(data: any): void {
-  const canvas = document.querySelector('.puzzle-dashboard__radar') as HTMLCanvasElement;
+  // sparse dashboards render no radar
+  const canvas = document.querySelector<HTMLCanvasElement>('.puzzle-dashboard__radar');
+  if (!canvas) return;
   const d = data.radar;
   d.datasets[0] = {
     ...d.datasets[0],

@@ -7,6 +7,7 @@ import com.softwaremill.macwire._
 
 @Module
 final class Env(
+    cacheApi: lila.memo.CacheApi,
     gameRepo: lila.game.GameRepo,
     renderer: lila.hub.actors.Renderer,
     lightUserApi: lila.user.LightUserApi,

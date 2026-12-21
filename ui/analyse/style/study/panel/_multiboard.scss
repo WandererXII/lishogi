@@ -36,15 +36,6 @@
     padding: 0.6em 1em;
   }
 
-  .playing {
-    cursor: pointer;
-  }
-
-  .playing input {
-    vertical-align: middle;
-    margin-right: 3px;
-  }
-
   .now-playing {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

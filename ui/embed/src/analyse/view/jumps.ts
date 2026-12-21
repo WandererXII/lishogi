@@ -1,6 +1,6 @@
 import { icons } from 'common/icons';
-import { bindMobileMousedown } from 'common/mobile';
 import { onInsert } from 'common/snabbdom';
+import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type { AnalyseCtrl } from '../ctrl';
 
@@ -13,15 +13,13 @@ export function renderJumps(ctrl: AnalyseCtrl): VNode {
       'div.jumps',
       {
         hook: onInsert(el => {
-          bindMobileMousedown(
-            el,
-            e => {
-              const action = dataAct(e);
-              if (action === 'prev') ctrl.prev();
-              else if (action === 'next') ctrl.next();
-            },
-            ctrl.redraw,
-          );
+          el.addEventListener('click', e => {
+            const action = dataAct(e);
+            if (action === 'prev') ctrl.prev();
+            else if (action === 'next') ctrl.next();
+            else return;
+            ctrl.redraw();
+          });
         }),
       },
       [jumpButton(icons.prev, 'prev', canJumpPrev), jumpButton(icons.next, 'next', canJumpNext)],
@@ -30,9 +28,16 @@ export function renderJumps(ctrl: AnalyseCtrl): VNode {
 }
 
 function jumpButton(icon: string, effect: 'prev' | 'next', enabled: boolean): VNode {
+  const label = i18n(effect);
   return h('button.fbt', {
     class: { disabled: !enabled },
-    attrs: { 'data-act': effect, 'data-icon': icon },
+    attrs: {
+      'data-act': effect,
+      'data-icon': icon,
+      title: label,
+      'aria-label': label,
+      'aria-disabled': String(!enabled),
+    },
   });
 }
 

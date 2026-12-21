@@ -74,7 +74,8 @@
 
       cursor: pointer;
 
-      &:hover {
+      &:hover,
+      &:focus-visible {
         background: theme.$m-secondary_bg-box_mix_15;
       }
 

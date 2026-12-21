@@ -3,12 +3,12 @@ import { loadInfiniteScroll } from '../infinite-scroll';
 import { init, initSocket } from '../init';
 import { mousetrap } from '../mousetrap';
 import { redirect, reload } from '../navigation';
-import { powertip } from '../powertip';
 import { pubsub } from '../pubsub';
 import { StrongSocket } from '../socket';
 import { createSound } from '../sound';
 import { storage, tempStorage } from '../storage';
-import { absolute as tAbsolute, format as tFormat, render as tRender } from '../timeago';
+import { format as tFormat, render as tRender } from '../timeago';
+import { hookTooltip } from '../tooltip';
 import { userAutocomplete } from '../user-autocomplete';
 import { generateSri } from '../util';
 import { formToXhr, json, text, urlWithParams } from '../xhr';
@@ -38,11 +38,10 @@ lishogi.sound = createSound();
 
 lishogi.timeago = {
   render: tRender,
-  absolute: tAbsolute,
   format: tFormat,
 };
 
-lishogi.powertip = powertip;
+lishogi.hookTooltip = hookTooltip;
 
 lishogi.loadInfiniteScroll = loadInfiniteScroll;
 

@@ -11,11 +11,10 @@ final class JSONHandlers(getLightUser: LightUser.GetterSync) {
 
     private def writeBody(notificationContent: NotificationContent) = {
       notificationContent match {
-        case MentionedInThread(mentionedBy, topic, _, category, postId) =>
+        case MentionedInThread(mentionedBy, topic, _, _, postId) =>
           Json.obj(
             "mentionedBy" -> getLightUser(mentionedBy.value),
             "topic"       -> topic.value,
-            "category"    -> category.value,
             "postId"      -> postId.value,
           )
         case InvitedToStudy(invitedBy, studyName, studyId) =>
@@ -109,13 +108,4 @@ final class JSONHandlers(getLightUser: LightUser.GetterSync) {
       JsNumber(v.value)
   }
   implicit val andUnreadWrites: Writes[Notification.AndUnread] = Json.writes[Notification.AndUnread]
-
-  implicit val newNotificationWrites: Writes[NewNotification] = new Writes[NewNotification] {
-
-    def writes(newNotification: NewNotification) =
-      Json.obj(
-        "notification" -> newNotification.notification,
-        "unread"       -> newNotification.unreadNotifications,
-      )
-  }
 }

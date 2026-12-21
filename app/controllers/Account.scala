@@ -29,13 +29,19 @@ final class Account(
   def profileApply =
     AuthBody { implicit ctx => me =>
       implicit val req: Request[_] = ctx.body
-      FormFuResult(env.user.forms.profile) { err =>
-        fuccess(html.account.profile(me, err))
-      } { profile =>
-        env.user.repo.setProfile(me.id, profile) >>-
-          env.user.lightUserApi.invalidate(me.id) inject
-          Redirect(routes.User show me.username).flashSuccess
-      }
+      val form                     = env.user.forms.profile.bindFromRequest()
+      form.fold(
+        err => BadRequest(html.account.profile(me, err)).fuccess,
+        data => {
+          // The bio field is not rendered in kid mode, keep the saved one then
+          val profile =
+            if (form.data contains "bio") data
+            else data.copy(bio = me.profileOrDefault.bio)
+          env.user.repo.setProfile(me.id, profile) >>-
+            env.user.lightUserApi.invalidate(me.id) inject
+            Redirect(routes.User show me.username).flashSuccess
+        },
+      )
     }
 
   def usernameApply =
@@ -103,7 +109,12 @@ final class Account(
   private def doNowPlaying(me: lila.user.User, req: RequestHeader) =
     env.round.proxyRepo.urgentGames(me) map { povs =>
       val nb = (getInt("nb", req) | 9) atMost 50
-      Ok(Json.obj("nowPlaying" -> JsArray(povs take nb map env.api.lobbyApi.nowPlaying)))
+      Ok(
+        Json.obj(
+          "nowPlaying"   -> JsArray(povs take nb map env.api.lobbyApi.nowPlaying),
+          "nbNowPlaying" -> povs.size,
+        ),
+      )
     }
 
   def passwd =
@@ -320,7 +331,7 @@ final class Account(
                   json = BadRequest(errorsAsJson(err)).fuccess,
                 ),
               _ =>
-                env.user.repo.setKid(me, getBool("v")) >>
+                setKid(me, getBool("v")) >>
                   negotiate(
                     html = Redirect(routes.Account.kid).flashSuccess.fuccess,
                     json = jsonOkResult.fuccess,
@@ -332,8 +343,15 @@ final class Account(
 
   def apiKidPost =
     Scoped(_.Preference.Write) { req => me =>
-      env.user.repo.setKid(me, getBool("v", req)) inject jsonOkResult
+      setKid(me, getBool("v", req)) inject jsonOkResult
     }
+
+  private def setKid(me: UserModel, kid: Boolean): Funit =
+    env.user.repo.setKid(me, kid) >>
+      (kid ?? env.notifyM.api.removePrivateMessagesFromPlayers(
+        lila.notify.Notification.Notifies(me.id),
+      )) >>
+      (kid ?? env.team.api.kickFromChats(me.id))
 
   private def currentSessionId(implicit ctx: Context) =
     ~lila.common.HTTPRequest.userSessionId(ctx.req)
@@ -366,7 +384,8 @@ final class Account(
           Redirect(routes.Account.security).flashSuccess
       else
         env.security.store.closeUserAndSessionId(me.id, sessionId) >>
-          env.push.webSubscriptionApi.unsubscribeBySession(sessionId)
+          env.push.webSubscriptionApi.unsubscribeBySession(sessionId) >>
+          negotiate(html = Ok("ok").fuccess, json = jsonOkResult.fuccess)
     }
 
   def reopen =

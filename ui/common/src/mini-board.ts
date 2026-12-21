@@ -126,12 +126,21 @@ const parseNode = (node: HTMLElement): MiniBoardState | undefined => {
   };
 };
 
+const pendingWatch = new Set<string>();
+
 const startWatching = (ids: string[]) => {
   // embeds could use this
   if (window.lishogi.StrongSocket) {
+    const scheduled = pendingWatch.size > 0;
+    for (const id of ids) pendingWatch.add(id);
+    if (scheduled) return;
     // do not start watch again after disconnecting, games are probably dead anyways
     window.lishogi.StrongSocket.initiated.then(() => {
-      wsSend('startWatching', ids.join(' '));
+      const all = Array.from(pendingWatch);
+      pendingWatch.clear();
+      // lila-ws reads at most 16 ids per message
+      for (let i = 0; i < all.length; i += 16)
+        wsSend('startWatching', all.slice(i, i + 16).join(' '));
     });
   }
 };

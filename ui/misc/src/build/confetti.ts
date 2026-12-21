@@ -11,7 +11,7 @@ function main(canvas: HTMLCanvasElement): void {
   const interval = setInterval(() => {
     const timeLeft = endAt - Date.now();
 
-    if (timeLeft <= 0) {
+    if (timeLeft <= 0 || !canvas.isConnected) {
       return clearInterval(interval);
     }
 

@@ -1,17 +1,31 @@
-function buildStorage(storage: Storage): LishogiStorageHelper {
+// storage can throw when it is full, blocked or unavailable
+function safe<T>(f: () => T, fallback: T): T {
+  try {
+    return f();
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function buildStorage(getStorage: () => Storage): LishogiStorageHelper {
+  const storage = safe<Storage | undefined>(getStorage, undefined);
   const api: LishogiStorageHelper = {
-    get: k => storage.getItem(k),
-    set: (k, v) => storage.setItem(k, v),
+    get: k => safe(() => storage!.getItem(k), null),
+    set: (k, v) => safe(() => storage!.setItem(k, v), undefined),
     fire: (k, v) =>
-      storage.setItem(
-        k,
-        JSON.stringify({
-          sri: window.lishogi.sri,
-          nonce: Math.random(), // ensure item changes
-          value: v,
-        }),
+      safe(
+        () =>
+          storage!.setItem(
+            k,
+            JSON.stringify({
+              sri: window.lishogi.sri,
+              nonce: Math.random(), // ensure item changes
+              value: v,
+            }),
+          ),
+        undefined,
       ),
-    remove: k => storage.removeItem(k),
+    remove: k => safe(() => storage!.removeItem(k), undefined),
     make: k => ({
       get: () => api.get(k),
       set: v => api.set(k, v),
@@ -40,5 +54,5 @@ function buildStorage(storage: Storage): LishogiStorageHelper {
   return api;
 }
 
-export const storage: LishogiStorageHelper = buildStorage(window.localStorage);
-export const tempStorage: LishogiStorageHelper = buildStorage(window.sessionStorage);
+export const storage: LishogiStorageHelper = buildStorage(() => window.localStorage);
+export const tempStorage: LishogiStorageHelper = buildStorage(() => window.sessionStorage);

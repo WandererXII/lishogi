@@ -237,6 +237,8 @@ function drawTime(n: Notification) {
   return h(
     'time.timeago',
     {
+      // the shared timeago renderer caches each node's date
+      key: n.date,
       attrs: {
         title: date.toLocaleString(),
         datetime: n.date,

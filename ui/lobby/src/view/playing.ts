@@ -6,8 +6,7 @@ import { usernameVNodes } from 'shogi/username';
 import { h, type VNode } from 'snabbdom';
 import type LobbyController from '../ctrl';
 
-function timer(secondsLeft: number) {
-  const date = Date.now() + secondsLeft * 1000;
+function timer(date: number) {
   return h(
     'time.timeago',
     {
@@ -68,8 +67,8 @@ export default function (ctrl: LobbyController): VNode {
             h(
               'span.indicator',
               pov.isMyTurn
-                ? pov.secondsLeft && pov.hasMoved
-                  ? timer(pov.secondsLeft)
+                ? pov.secondsLeft && pov.deadline && pov.hasMoved
+                  ? timer(pov.deadline)
                   : [i18n('yourTurn')]
                 : h('span', '\xa0'),
             ),

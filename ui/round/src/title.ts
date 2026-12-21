@@ -36,20 +36,21 @@ export function init(): void {
   window.addEventListener('focus', resetTicker);
 }
 
-export function set(ctrl: RoundController, text?: string): void {
+export function set(ctrl: RoundController): void {
   if (ctrl.data.player.spectator) return;
-  if (!text) {
-    if (aborted(ctrl.data) || finished(ctrl.data)) {
-      text = i18n('gameOver');
-    } else if (paused(ctrl.data)) {
-      text = i18n('gameAdjourned');
-    } else if (isPlayerTurn(ctrl.data)) {
-      text = i18n('yourTurn');
-      if (!document.hasFocus()) startTicker();
-    } else {
-      text = i18n('waitingForOpponent');
-      resetTicker();
-    }
+  let text: string;
+  if (aborted(ctrl.data) || finished(ctrl.data)) {
+    text = i18n('gameOver');
+    resetTicker();
+  } else if (paused(ctrl.data)) {
+    text = i18n('gameAdjourned');
+    resetTicker();
+  } else if (isPlayerTurn(ctrl.data)) {
+    text = i18n('yourTurn');
+    if (!document.hasFocus()) startTicker();
+  } else {
+    text = i18n('waitingForOpponent');
+    resetTicker();
   }
   document.title = `${text} - ${initialTitle}`;
 }

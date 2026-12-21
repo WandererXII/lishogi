@@ -1,5 +1,5 @@
 import { icons } from 'common/icons';
-import { destroy, initOneWithState } from 'common/mini-board';
+import { destroy, initOneWithState, update } from 'common/mini-board';
 import { numberFormat } from 'common/number';
 import { bind, dataIcon, type MaybeVNode, type MaybeVNodes, proverb } from 'common/snabbdom';
 import { i18n } from 'i18n';
@@ -14,6 +14,7 @@ export function miniBoard(game: Featured): VNode {
     `a.mini-board.v-${game.variant}.mini-board-${game.id}`,
     {
       key: game.id,
+      sfen: game.sfen,
       attrs: {
         href: `/${game.id}${game.color === 'sente' ? '' : '/gote'}`,
       },
@@ -24,7 +25,12 @@ export function miniBoard(game: Featured): VNode {
             sfen: game.sfen,
             orientation: game.color,
             lastMove: game.lastMove,
+            live: game.id,
           });
+        },
+        postpatch(old, vnode) {
+          if (old.data?.sfen !== game.sfen)
+            update(vnode.elm as HTMLElement, game.sfen, game.lastMove);
         },
         destroy: vnode => destroy(vnode.elm as HTMLElement),
       },
@@ -69,9 +75,6 @@ export function player(
             href: `/@/${p.name}`,
           }
         : { 'data-href': `/@/${p.name}`, 'data-user-title': p.title || '' },
-      hook: {
-        destroy: vnode => $.powerTip.destroy(vnode.elm as HTMLElement),
-      },
     },
     [
       config.status ? h(`i.line${p.patron ? '.patron' : ''}`) : null,
@@ -101,17 +104,11 @@ export function numberRow(name: string, value: any, typ?: string): VNode {
   ]);
 }
 
-export function preloadUserTips(el: HTMLElement): void {
-  window.lishogi.powertip.manualUserIn(el);
-}
-
 export function arrangementHasUser(a: Arrangement, userId: string): boolean {
   return a.user1?.id === userId || a.user2?.id === userId;
 }
 
 export const flatpickrConfig: Parameters<(typeof window)['flatpickr']>[1] = {
-  minDate: 'today',
-  maxDate: new Date(Date.now() + 1000 * 3600 * 24 * 31 * 3),
   dateFormat: 'U',
   altInput: true,
   altFormat: 'Z',
@@ -130,6 +127,11 @@ export const flatpickrConfig: Parameters<(typeof window)['flatpickr']>[1] = {
   disableMobile: true,
   locale: document.documentElement.lang as any,
 };
+
+export function arrangementMinDate(ctrl: TournamentController): Date | 'today' {
+  const start = new Date(ctrl.data.startsAt);
+  return start.getTime() > Date.now() ? start : 'today';
+}
 
 export function proverbWrap(ctrl: TournamentController): MaybeVNode {
   return ctrl.data.proverb ? proverb(ctrl.data.proverb) : null;

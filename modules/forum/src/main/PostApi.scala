@@ -248,7 +248,7 @@ final class PostApi(
       .runWith(Sink.ignore)
       .void
 
-  def delete(categSlug: String, postId: String, mod: User): Funit =
+  def delete(categSlug: String, postId: String, mod: User): Fu[Boolean] =
     env.postRepo.unsafe.byCategAndId(categSlug, postId) flatMap {
       _ ?? { post =>
         viewOf(post) flatMap {
@@ -259,17 +259,17 @@ final class PostApi(
       }
     }
 
-  def deletePostView(view: PostView, mod: User) =
+  def deletePostView(view: PostView, mod: User): Fu[Boolean] =
     (for {
-      _ <- env.sequencer(view.categ.id) {
+      first <- env.sequencer(view.categ.id) {
         env.postRepo.unsafe.isFirstPost(view.topic.id, view.post.id) flatMap { first =>
-          if (first) env.topicApi.delete(view.categ, view.topic)
-          else
-            env.postRepo.coll.delete.one($id(view.post.id)) >>
-              (env.topicApi denormalize view.topic) >>
-              (env.categApi denormalize view.categ) >>-
-              env.recent.invalidate() >>-
-              (indexer ! RemovePost(view.post.id))
+          (if (first) env.topicApi.delete(view.categ, view.topic)
+           else
+             env.postRepo.coll.delete.one($id(view.post.id)) >>
+               (env.topicApi denormalize view.topic) >>
+               (env.categApi denormalize view.categ) >>-
+               env.recent.invalidate() >>-
+               (indexer ! RemovePost(view.post.id))) inject first
         }
       }
       _ <- MasterGranter(_.ModerateForum)(mod) ?? modLog
@@ -279,7 +279,7 @@ final class PostApi(
           view.post.author,
           text = "%s / %s / %s".format(view.categ.name, view.topic.name, view.post.text),
         )
-    } yield ())
+    } yield first)
 
   def allUserIds(topicId: Topic.ID, forUser: Option[User]) =
     env.postRepo.forUser(forUser) allUserIdsByTopicId topicId

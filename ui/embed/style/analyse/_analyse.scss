@@ -7,8 +7,6 @@
 @use 'footer';
 @use 'not-found';
 
-$mq-col1: 9999px; // todo
-
 html {
   overflow: hidden;
 }
@@ -21,15 +19,6 @@ body {
   ::-webkit-scrollbar-corner {
     background: theme.$c-bg-zebra;
   }
-}
-
-.chapter-name {
-  @extend %roboto;
-
-  padding: 0.3em;
-  border-bottom: theme.$border;
-  background: theme.$c-bg-zebra;
-  text-align: center;
 }
 
 .analyse__tools {

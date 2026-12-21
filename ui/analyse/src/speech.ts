@@ -6,12 +6,10 @@ export function setup(): void {
 }
 
 function onSpeechChange(enabled: boolean) {
-  if (!window.lishogi.modules.speech && enabled) loadLishogiScript('speech');
-  else if (window.lishogi.modules.speech && !enabled)
-    (window.lishogi.modules.speech as any) = undefined;
+  if (enabled) loadLishogiScript('speech');
 }
 
-export function node(n: Tree.Node): void {
+export function node(n: Tree.Node, variant: VariantKey): void {
   if (window.lishogi.modules.speech)
-    window.lishogi.modules.speech({ notation: n.notation, cut: true });
+    window.lishogi.modules.speech({ notation: n.notation, cut: true, variant });
 }

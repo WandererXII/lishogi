@@ -2,21 +2,16 @@ import { rankFromRating } from 'shogi/rank';
 import { usernameVNodes } from 'shogi/username';
 import { h, type VNode } from 'snabbdom';
 import type SimulCtrl from '../ctrl';
-import type { Player } from '../interfaces';
+import type { SimulUser } from '../interfaces';
 
-export function player(p: Player, ctrl: SimulCtrl): VNode {
+export function player(p: SimulUser, ctrl: SimulCtrl): VNode {
   const isHost = ctrl.data.host.id === p.id;
   return h(
-    'a.ulpt.user-link.online',
+    'a.ulpt.user-link',
     {
       attrs: {
         href: `/@/${p.id}`,
         'data-user-title': p.title || '',
-      },
-      hook: {
-        destroy(vnode) {
-          $.powerTip.destroy(vnode.elm as HTMLElement);
-        },
       },
     },
     [
@@ -34,6 +29,6 @@ export function player(p: Player, ctrl: SimulCtrl): VNode {
 export const title = (ctrl: SimulCtrl): VNode => {
   return h('div', [
     h('h1', { attrs: { title: ctrl.data.name } }, ctrl.data.name),
-    h('span.author', player(ctrl.data.host as Player, ctrl)),
+    h('span.author', player(ctrl.data.host, ctrl)),
   ]);
 };

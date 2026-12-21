@@ -1,13 +1,38 @@
 import { i18n } from 'i18n';
-import { parseSquareName, parseUsi } from 'shogiops/util';
-import { colorOn, extinct, not, pieceOn, scenarioFailure, scenarioSuccess } from '../assert';
-import type { IncompleteLevel, IncompleteStage, Level, UsiWithColor } from '../interfaces';
+import { isDrop, makeSquareName, parseSquareName, parseUsi } from 'shogiops/util';
+import {
+  and,
+  colorOn,
+  extinct,
+  not,
+  or,
+  pieceOn,
+  scenarioFailure,
+  scenarioSuccess,
+} from '../assert';
+import type {
+  Assertion,
+  IncompleteLevel,
+  IncompleteStage,
+  Level,
+  Scenario,
+  UsiWithColor,
+} from '../interfaces';
 import { createLevel } from '../level';
-import { arrow, circle, initial, onFailure } from '../shapes';
+import { arrow, circle, initial } from '../shapes';
 import { findRandomMove } from '../shogi';
-import { createScenario, currentPosition, toPiece } from '../util';
+import { createScenario, currentPosition } from '../util';
 
 const notSuccess = () => true;
+
+// evaluate an assertion against an alternative scenario
+const withScenario =
+  (assert: Assertion, scenario: Scenario): Assertion =>
+  (level, usiCList) =>
+    assert({ ...level, scenario }, usiCList);
+
+// the final silver capture completes the exchange with or without promotion
+const twoGeneralsAlt = createScenario(['7f4c+', '3b4c', 'S*3b', '2a2b', '3b4c'], 'sente', true);
 
 const levels: IncompleteLevel[] = [
   {
@@ -57,12 +82,10 @@ const levels: IncompleteLevel[] = [
   {
     goal: i18n('learn:theOpponentJustGaveAway'),
     sfen: '7k1/3r5/6+P+P+P/9/P3n4/2N6/2P6/2K6/L8 b 2g 1',
-    color: 'sente',
     nbMoves: 2,
     success: scenarioSuccess,
     failure: scenarioFailure,
     scenario: createScenario(['6b6h+', '7h8g'], 'gote', true),
-    drawShapes: onFailure([circle(toPiece('g'))]),
     showFailureMove: (_, usiCList) => {
       const lastUsiC = usiCList[usiCList.length - 1];
       if (lastUsiC?.usi === '7h6h') return 'G*6g';
@@ -75,7 +98,19 @@ const levels: IncompleteLevel[] = [
     nbMoves: 1,
     success: pieceOn({ role: 'tokin', color: 'sente' }, '2b'),
     failure: not(pieceOn({ role: 'tokin', color: 'sente' }, '2b')),
-    drawShapes: onFailure([arrow(toPiece('g'), '8f')]),
+    // show the reply that was actually played - a king escape after a check, otherwise the gold drop
+    drawShapes: (level, usiCList) => {
+      const lastUsiC = usiCList[usiCList.length - 1];
+      if (!lastUsiC || lastUsiC.color === level.color || !level.failure?.(level, usiCList))
+        return [];
+      const reply = parseUsi(lastUsiC.usi)!;
+      return [
+        arrow(
+          isDrop(reply) ? { role: reply.role, color: lastUsiC.color } : makeSquareName(reply.from),
+          makeSquareName(reply.to),
+        ),
+      ];
+    },
     showFailureMove: (level, usiCList: UsiWithColor[]) => {
       const lastUsiC = usiCList[usiCList.length - 1];
       if (['3c3b', '2c3b', '2c1b', '1c1b'].includes(lastUsiC?.usi)) {
@@ -88,8 +123,8 @@ const levels: IncompleteLevel[] = [
     goal: i18n('learn:twoGeneralsAreBetter'),
     sfen: 'l6rl/2k3g2/2ppps3/pp3pp2/2P4pp/P1BP1P3/1P2P1PPP/2S4R1/L1K2G2L b b 1',
     nbMoves: 3,
-    success: scenarioSuccess,
-    failure: scenarioFailure,
+    success: or(scenarioSuccess, withScenario(scenarioSuccess, twoGeneralsAlt)),
+    failure: and(scenarioFailure, withScenario(scenarioFailure, twoGeneralsAlt)),
     scenario: createScenario(['7f4c+', '3b4c', 'S*3b', '2a2b', '3b4c+'], 'sente', true),
   },
   {

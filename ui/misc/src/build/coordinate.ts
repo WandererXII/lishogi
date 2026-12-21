@@ -5,7 +5,7 @@ import { COLORS } from 'shogiops/constants';
 import { handRoles } from 'shogiops/position/util';
 
 interface CoordinatesOpts {
-  scoreUrl: string;
+  scoreUrl: string | null;
 }
 
 type ColorPref = Color | 'random';
@@ -134,7 +134,6 @@ function main(opts: CoordinatesOpts): void {
   };
 
   const advanceCoords = () => {
-    $('#next_coord0').removeClass('nope');
     const lastElement = $coords.shift()!;
     $.each($coords, (i, e) => {
       e.attr('id', `next_coord${i}`);

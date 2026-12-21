@@ -63,7 +63,11 @@ object form {
             },
             form3.group(form("location"), trans.location())(form3.input(_)),
             form3.group(form("description"), trans.description())(form3.textarea(_)(rows := 10)),
-            form3.group(form("chat"), teamChat()) { f =>
+            form3.group(
+              form("chat"),
+              teamChat(),
+              help = t.isChatFor(_.LEADERS) option leadersChatHistoryHelp(),
+            ) { f =>
               form3.select(
                 f,
                 Seq(
@@ -84,7 +88,7 @@ object form {
               submitButton(
                 dataIcon := Icons.cancel,
                 cls      := "text button button-empty button-red confirm",
-                st.title := closeTeamHelp.txt(), // can actually be reverted
+                st.title := closeTeamHelp.txt(),
               )(trans.close()),
             ),
             isGranted(_.ManageTeam) option

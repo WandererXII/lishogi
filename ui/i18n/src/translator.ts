@@ -76,6 +76,7 @@ export async function setupTranslator(
     const textElement = options?.textSelector
       ? el.querySelector<HTMLElement>(options.textSelector) || el
       : el;
+    // biome-ignore lint/performance/useDomNodeTextContent: Translate visible text with rendered line breaks.
     return textElement.innerText.trim();
   }
 

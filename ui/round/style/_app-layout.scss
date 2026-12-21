@@ -172,13 +172,11 @@
         line-height: unset;
       }
 
-      .rclock-top,
-      .empty__clock-top {
+      .rclock-top {
         grid-area: 1 / 1 / 2 / 2;
       }
 
-      .rclock-bottom,
-      .empty__clock-bottom {
+      .rclock-bottom {
         grid-area: 5 / 1 / 6 / 2;
       }
 
@@ -303,29 +301,6 @@
 
       .main-v-chushogi & {
         margin: 0 auto;
-      }
-    }
-  }
-
-  .main-board.v-minishogi &.compact-layout,
-  .main-board.v-kyotoshogi &.compact-layout {
-    @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
-      padding-bottom: calc((100% - #{uniboard.$hands-gap}) / 11 * 9 / 11 * 12);
-
-      .sg-wrap {
-        height: calc(100% / 9 * 5 / 7 * 11);
-        top: calc(100% / 9 * 5 / 7);
-      }
-    }
-  }
-
-  .main-board.v-dobutsu &.compact-layout {
-    @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
-      padding-bottom: calc((100% - #{uniboard.$hands-gap}) / 11 * 9 / 11 * 12);
-
-      .sg-wrap {
-        height: calc(100% / 9 * 3 / 5 * 11);
-        top: calc(100% / 9 * 3 / 5);
       }
     }
   }

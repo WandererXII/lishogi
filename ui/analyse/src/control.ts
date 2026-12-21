@@ -24,16 +24,16 @@ export function first(ctrl: AnalyseCtrl): void {
 
 export function enterVariation(ctrl: AnalyseCtrl): void {
   const child = ctrl.node.children[1];
-  if (child) ctrl.userJump(ctrl.path + child.id);
+  if (child) ctrl.userJumpIfRevealed(ctrl.path + child.id);
 }
 
 export function exitVariation(ctrl: AnalyseCtrl): void {
   if (ctrl.onMainline) return;
   let found: string | undefined;
   let path = treePath.root;
-  ctrl.nodeList.slice(1, -1).forEach((n: Tree.Node) => {
+  ctrl.nodeList.slice(0, -1).forEach((n: Tree.Node) => {
     path += n.id;
     if (n.children[1]) found = path;
   });
-  if (found) ctrl.userJump(found);
+  if (found !== undefined) ctrl.userJump(found);
 }

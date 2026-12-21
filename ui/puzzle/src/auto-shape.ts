@@ -1,3 +1,4 @@
+import { moveAnnotation } from 'ceval/move-annotation';
 import type { CevalCtrl } from 'ceval/types';
 import * as winningChances from 'ceval/winning-chances';
 import type { Api as SgApi } from 'shogiground/api';
@@ -10,7 +11,6 @@ interface Opts {
   vm: Vm;
   ceval: CevalCtrl;
   ground: SgApi;
-  nextNodeBest?: Usi;
   threatMode: boolean;
 }
 
@@ -49,15 +49,10 @@ export default function (opts: Opts): DrawShape[] {
   let shapes: DrawShape[] = [];
   if (hovering && hovering.sfen === n.sfen)
     shapes = shapes.concat(makeAutoShapesFromUsi(hovering.usi, turnColor, 'engine'));
-  if (opts.vm.showAutoShapes() && opts.vm.showComputer()) {
-    if (n.eval) shapes = shapes.concat(makeAutoShapesFromUsi(n.eval.best!, turnColor, 'engine'));
-    if (!hovering) {
-      const useCur = !opts.nextNodeBest && opts.ceval.enabled();
-      const nextBest = useCur && n.ceval ? n.ceval.pvs[0].moves[0] : opts.nextNodeBest;
-      if (nextBest)
-        shapes = shapes.concat(
-          makeAutoShapesFromUsi(nextBest, turnColor, useCur && n.ceval ? 'engine' : 'engineThreat'),
-        );
+  if (opts.ceval.showAutoShapes() && opts.vm.showComputer()) {
+    if (!hovering && Number(opts.ceval.multiPv())) {
+      const nextBest = opts.ceval.enabled() && n.ceval ? n.ceval.pvs[0].moves[0] : undefined;
+      if (nextBest) shapes = shapes.concat(makeAutoShapesFromUsi(nextBest, turnColor, 'engine'));
       if (opts.ceval.enabled() && n.ceval?.pvs?.[1] && !(opts.threatMode && n.threat?.pvs[2])) {
         n.ceval.pvs.forEach((pv, i) => {
           if (pv.moves[0] === nextBest) return;
@@ -71,19 +66,15 @@ export default function (opts: Opts): DrawShape[] {
     }
   }
   if (opts.ceval.enabled() && opts.threatMode && n.threat) {
-    if (n.threat.pvs[1]) {
-      shapes = shapes.concat(
-        makeAutoShapesFromUsi(n.threat.pvs[0].moves[0], turnColor, 'engineThreat'),
-      );
-      n.threat.pvs.slice(1).forEach(pv => {
-        const shift = winningChances.povDiff(opposite(color as Color), pv, n.threat!.pvs[0]);
-        if (shift > 0.2 || isNaN(shift) || shift < 0) return;
-        shapes = shapes.concat(makeAutoShapesFromUsi(pv.moves[0], turnColor, 'engineThreatAlt'));
-      });
-    } else
-      shapes = shapes.concat(
-        makeAutoShapesFromUsi(n.threat.pvs[0].moves[0], turnColor, 'engineThreat'),
-      );
+    const threatColor = opposite(turnColor);
+    const [pv0, ...pv1s] = n.threat.pvs;
+    shapes = shapes.concat(makeAutoShapesFromUsi(pv0.moves[0], threatColor, 'engineThreat'));
+    pv1s.forEach(pv => {
+      const shift = winningChances.povDiff(threatColor, pv0, pv);
+      if (shift > 0.2 || isNaN(shift) || shift < 0) return;
+      shapes = shapes.concat(makeAutoShapesFromUsi(pv.moves[0], threatColor, 'engineThreatAlt'));
+    });
   }
+  if (opts.ceval.showMoveAnnotation() && opts.vm.showComputer()) shapes.push(...moveAnnotation(n));
   return shapes;
 }

@@ -1,6 +1,8 @@
 package lila.notify
 
 import scala.concurrent.duration._
+import scala.util.Failure
+import scala.util.Success
 
 import lila.common.Bus
 import lila.common.config.MaxPerPage
@@ -42,12 +44,10 @@ final class NotifyApi(
       userId,
     ) dmap (Notification.AndUnread.apply _).tupled
 
-  def markAllRead(userId: Notification.Notifies) =
-    repo.markAllRead(userId) >>- unreadCountCache.put(userId, fuccess(0))
-
-  def markAllRead(userIds: Iterable[Notification.Notifies]) =
-    repo.markAllRead(userIds) >>- userIds.foreach {
-      unreadCountCache.put(_, fuccess(0))
+  // alerts that arrived after the acknowledged snapshot stay unread
+  def markAllReadUntil(userId: Notification.Notifies, until: org.joda.time.DateTime): Funit =
+    repo.markAllReadUntil(userId, until) andThen { case _ =>
+      unreadCountCache.invalidate(userId)
     }
 
   private val unreadCountCache =
@@ -68,7 +68,10 @@ final class NotifyApi(
     }
 
   def addNotificationWithoutSkipOrEvent(notification: Notification): Funit =
-    repo.insert(notification) >>- unreadCountCache.update(notification.notifies, _ + 1)
+    repo.insert(notification) andThen {
+      case Success(_) => unreadCountCache.update(notification.notifies, _ + 1)
+      case Failure(_) => unreadCountCache.invalidate(notification.notifies)
+    }
 
   def addNotifications(notifications: List[Notification]): Funit =
     notifications.map(addNotification).sequenceFu.void
@@ -80,7 +83,12 @@ final class NotifyApi(
     repo.markManyRead(selector ++ $doc("notifies" -> notifies, "read" -> false)) >>-
       unreadCountCache.invalidate(notifies)
 
-  def exists = repo.exists _
+  // kids can only open their thread with lishogi
+  def removePrivateMessagesFromPlayers(notifies: Notification.Notifies): Funit =
+    remove(
+      notifies,
+      $doc("content.type" -> "privateMessage", "content.user" $ne lila.user.User.lishogiId),
+    )
 
   private def shouldSkip(notification: Notification) =
     // kids only get private message notifications from lishogi (the only thread they can open)

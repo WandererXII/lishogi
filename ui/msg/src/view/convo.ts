@@ -1,12 +1,12 @@
 import { icons } from 'common/icons';
-import { hookMobileMousedown } from 'common/mobile';
+import { i18n, i18nFormat } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type MsgCtrl from '../ctrl';
 import type { Convo } from '../interfaces';
 import renderActions from './actions';
 import renderInteract from './interact';
 import renderMsgs from './msgs';
-import { userName } from './util';
+import { hookSelect, selectAttrs, userName } from './util';
 
 export default function renderConvo(ctrl: MsgCtrl, convo: Convo): VNode {
   const user = convo.user;
@@ -19,8 +19,8 @@ export default function renderConvo(ctrl: MsgCtrl, convo: Convo): VNode {
       h('div.msg-app__convo__head', [
         h('div.msg-app__convo__head__left', [
           h('span.msg-app__convo__head__back', {
-            attrs: { 'data-icon': icons.left },
-            hook: hookMobileMousedown(ctrl.showSide),
+            attrs: { 'data-icon': icons.left, title: i18n('back'), ...selectAttrs },
+            hook: hookSelect(ctrl.showSide),
           }),
           h(
             'a.user-link.ulpt',
@@ -30,7 +30,7 @@ export default function renderConvo(ctrl: MsgCtrl, convo: Convo): VNode {
                 'data-user-title': user.title || '',
               },
               class: {
-                online: user.online,
+                online: !!user.online,
                 offline: !user.online,
               },
             },
@@ -50,7 +50,7 @@ export default function renderConvo(ctrl: MsgCtrl, convo: Convo): VNode {
               {
                 attrs: { 'data-icon': icons.forbidden },
               },
-              'This conversation is blocked.',
+              i18n('thisConversationIsBlocked'),
             )
           : convo.postable
             ? renderInteract(ctrl, user)
@@ -59,7 +59,7 @@ export default function renderConvo(ctrl: MsgCtrl, convo: Convo): VNode {
                 {
                   attrs: { 'data-icon': icons.forbidden },
                 },
-                `${user.name} doesn't accept new messages.`,
+                i18nFormat('xDoesNotAcceptNewMessages', user.name),
               ),
       ]),
     ],

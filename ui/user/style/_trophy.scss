@@ -49,28 +49,8 @@
   }
 }
 
-.stacked {
-  height: 40px;
-  display: flex;
-  align-items: flex-end;
-}
-
-.stacked .trophy {
-  width: 65px;
-  height: 65px;
-  font-size: 65px;
-}
-
 .packed .trophy {
   margin-right: -8px;
-}
-
-.packed .stacked {
-  margin-right: 30px;
-}
-
-.packed .stacked .trophy {
-  margin-right: -30px;
 }
 
 .trophy.icon3d {

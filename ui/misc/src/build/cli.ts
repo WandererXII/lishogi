@@ -3,16 +3,19 @@ import { modalJs } from 'common/modal';
 import { escapeHtml } from 'common/string';
 
 function main(opts: { $wrap: JQuery; toggle: () => void }): void {
-  const $input = opts.$wrap.find('input');
+  const $input = opts.$wrap.find<HTMLInputElement>('input');
+  function submit(query: string) {
+    $input.val('').trigger('blur');
+    execute(query);
+    $('body').hasClass('clinput') && opts.toggle();
+  }
   window.lishogi
-    .userAutocomplete($input, {
+    .userAutocomplete($input[0], {
+      tag: 'a',
       focus: true,
       friend: true,
-      onSelect(q: any) {
-        $input.val('').trigger('blur');
-        execute(q.name || q.trim());
-        $('body').hasClass('clinput') && opts.toggle();
-      },
+      onSelect: user => submit(user.name),
+      onEnter: submit,
     })
     .then(() => {
       $input.on('blur', e => {
@@ -70,9 +73,7 @@ function help() {
 
 function getDasher(cb: (dasher: any) => void) {
   loadLishogiScript('dasher').then(() => {
-    window.lishogi.modules.dasher!({
-      playing: $('body').hasClass('playing'),
-    }).then(cb);
+    window.lishogi.modules.dasher!().then(cb);
   });
 }
 

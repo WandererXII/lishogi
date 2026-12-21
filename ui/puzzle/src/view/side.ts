@@ -148,7 +148,7 @@ export function userBox(ctrl: Controller): VNode {
   if (!data.user)
     return h('div.puzzle__side__user', [
       h('p', i18n('puzzle:toGetPersonalizedPuzzles')),
-      h('button.button', { attrs: { href: '/signup' } }, i18n('signUp')),
+      h('a.button', { attrs: { href: '/signup' } }, i18n('signUp')),
     ]);
   const diff = ctrl.vm.round?.ratingDiff;
   return h('div.puzzle__side__user', [

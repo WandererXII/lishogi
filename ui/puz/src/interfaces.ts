@@ -27,7 +27,6 @@ export interface Puzzle {
 }
 
 export interface Run {
-  pov: Color;
   moves: number;
   errors: number;
   current: CurrentPuzzle;

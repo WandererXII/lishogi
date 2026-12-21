@@ -1,7 +1,7 @@
 import { icons } from 'common/icons';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { bind, header, type Open } from './util';
+import { bind, header, isProMode, type Open, savePref } from './util';
 
 type ThemeKey = string;
 type Theme = {
@@ -28,19 +28,17 @@ export function ctrl(data: ThemeData, redraw: Redraw, open: Open): ThemeCtrl {
     set(key: ThemeKey) {
       data.current = key;
       applyTheme(key, data.list);
-      window.lishogi.xhr
-        .text('POST', '/pref/theme', { formData: { theme: key } })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save theme preference' }));
+      savePref('theme', { theme: key }).catch(() =>
+        window.lishogi.announce({ msg: 'Failed to save theme preference' }),
+      );
       redraw();
     },
     setThickGrid(isThick: boolean) {
       data.thickGrid = isThick;
       applyThickGrid(isThick);
-      window.lishogi.xhr
-        .text('POST', '/pref/thickGrid', {
-          formData: { thickGrid: isThick ? 1 : 0 },
-        })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save preference' }));
+      savePref('thickGrid', { thickGrid: isThick ? 1 : 0 }).catch(() =>
+        window.lishogi.announce({ msg: 'Failed to save preference' }),
+      );
       redraw();
     },
     open,
@@ -65,13 +63,16 @@ export function view(ctrl: ThemeCtrl): VNode {
 
 function themeView(ctrl: ThemeCtrl, t: Theme | 'thickGrid') {
   if (t === 'thickGrid') return thickGrid(ctrl);
-  else if (t.key === 'custom') return customThemeView(ctrl);
+  else if (t.key === 'custom') return document.body.dataset.user ? customThemeView(ctrl) : null;
   else
     return h(
-      'a',
+      'button',
       {
         hook: bind('click', () => ctrl.set(t.key)),
-        attrs: { title: t.name },
+        attrs: {
+          title: t.name,
+          disabled: ['blue', 'gray'].includes(t.key) && isProMode(),
+        },
         class: { active: ctrl.data.current === t.key },
       },
       h(`span.${t.key}`),
@@ -80,30 +81,29 @@ function themeView(ctrl: ThemeCtrl, t: Theme | 'thickGrid') {
 
 function thickGrid(ctrl: ThemeCtrl): VNode {
   const title = i18n('gridThick');
-  return h(
-    `div.thick-switch${['blue', 'gray', 'dobutsu'].includes(ctrl.data.current) ? '.disabled' : ''}`,
-    [
-      h('label', { attrs: { for: 'thickGrid' } }, title),
-      h('div.switch', [
-        h('input#thickGrid.cmn-toggle', {
-          attrs: {
-            type: 'checkbox',
-            title: title,
-            checked: ctrl.data.thickGrid,
-          },
-          hook: bind('change', (e: Event) =>
-            ctrl.setThickGrid((e.target as HTMLInputElement).checked),
-          ),
-        }),
-        h('label', { attrs: { for: 'thickGrid' } }),
-      ]),
-    ],
-  );
+  const disabled = ['blue', 'gray', 'dobutsu'].includes(ctrl.data.current);
+  return h(`div.thick-switch${disabled ? '.disabled' : ''}`, [
+    h('label', { attrs: { for: 'thickGrid' } }, title),
+    h('div.switch', [
+      h('input#thickGrid.cmn-toggle', {
+        attrs: {
+          type: 'checkbox',
+          title: title,
+          checked: ctrl.data.thickGrid,
+          disabled,
+        },
+        hook: bind('change', (e: Event) =>
+          ctrl.setThickGrid((e.target as HTMLInputElement).checked),
+        ),
+      }),
+      h('label', { attrs: { for: 'thickGrid' } }),
+    ]),
+  ]);
 }
 
 function customThemeView(ctrl: ThemeCtrl): VNode {
   return h(
-    'a.custom',
+    'button.custom',
     {
       hook: bind('click', () => {
         ctrl.set('custom');
@@ -124,5 +124,6 @@ function applyTheme(key: ThemeKey, list: Theme[]) {
   document.querySelectorAll('body').forEach(el => {
     el.classList.remove(...list.map(t => t.key));
     el.classList.add(key);
+    el.dataset.boardTheme = key;
   });
 }

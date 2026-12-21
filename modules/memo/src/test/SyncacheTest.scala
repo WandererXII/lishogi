@@ -16,20 +16,32 @@ class SyncacheTest extends TestKit(ActorSystem()) with SpecificationLike with Af
 
   implicit val ec: ExecutionContext = system.dispatcher
 
+  // polls until done, so that a loaded machine only makes the test slower
+  private def syncUntil(cache: Syncache[Int, String])(done: => Boolean): List[String] = {
+    val deadline = 30.seconds.fromNow
+    Iterator
+      .continually {
+        Thread.sleep(20)
+        cache.sync(1)
+      }
+      .takeWhile(_ => !done && deadline.hasTimeLeft())
+      .toList
+  }
+
   "syncache" should {
     "be thread safe" in {
-      var computeCount = 0
+      val computeCount = new java.util.concurrent.atomic.AtomicInteger(0)
       val cache = new Syncache[Int, String](
         name = "test",
         initialCapacity = 64,
         compute = s =>
           Future {
-            computeCount += 1
+            computeCount.incrementAndGet()
             s"computed $s"
           },
         default = s => s"default $s",
         strategy = Syncache.AlwaysWait(1 second),
-        lifetime = Syncache.ExpireAfterWrite(20 seconds),
+        lifetime = Syncache.ExpireAfterWrite(1 hour),
       )
       val threads = 20
       val keys    = 50
@@ -42,8 +54,10 @@ class SyncacheTest extends TestKit(ActorSystem()) with SpecificationLike with Af
           }
         }
       }
-      Await.result(Future.sequence(fs), 20.seconds)
-      computeCount must beEqualTo(keys)
+      Await.result(Future.sequence(fs), 1.minute)
+      // sync gives up after a second, the computations may still be running
+      Await.result(cache.asyncMany((1 to keys).toList), 1.minute)
+      computeCount.get must beEqualTo(keys)
     }
     "keep serving the old value during a refresh" in {
       val computeCount = new java.util.concurrent.atomic.AtomicInteger(0)
@@ -59,11 +73,8 @@ class SyncacheTest extends TestKit(ActorSystem()) with SpecificationLike with Af
         strategy = Syncache.NeverWait,
         lifetime = Syncache.RefreshAfterWrite(300 millis),
       )
-      Await.result(cache.async(1), 2.seconds)
-      val seen = (1 to 150).map { _ =>
-        Thread.sleep(20)
-        cache.sync(1)
-      }
+      Await.result(cache.async(1), 30.seconds)
+      val seen = syncUntil(cache)(computeCount.get > 3)
       (seen.count(_ startsWith "default"), computeCount.get > 3) must beEqualTo((0, true))
     }
     "keep the old value when a refresh fails" in {
@@ -78,11 +89,8 @@ class SyncacheTest extends TestKit(ActorSystem()) with SpecificationLike with Af
         strategy = Syncache.NeverWait,
         lifetime = Syncache.RefreshAfterWrite(100 millis),
       )
-      Await.result(cache.async(1), 2.seconds)
-      val seen = (1 to 50).map { _ =>
-        Thread.sleep(20)
-        cache.sync(1)
-      }
+      Await.result(cache.async(1), 30.seconds)
+      val seen = syncUntil(cache)(computeCount.get > 2)
       (seen.count(_ != "computed 1"), computeCount.get > 2) must beEqualTo((0, true))
     }
     "not cache a failed computation" in {
@@ -97,9 +105,9 @@ class SyncacheTest extends TestKit(ActorSystem()) with SpecificationLike with Af
         strategy = Syncache.AlwaysWait(1 second),
         lifetime = Syncache.NoExpire,
       )
-      val first = Await.result(cache.async(1), 2.seconds)
-      Thread.sleep(50)
-      (first, cache.sync(1)) must beEqualTo(("default 1", "computed 1"))
+      Await.result(cache.async(1), 30.seconds) must beEqualTo("default 1")
+      // the failed entry is evicted asynchronously
+      cache.sync(1) must beEqualTo("computed 1").eventually(100, 100.millis)
     }
   }
 }

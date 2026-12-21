@@ -59,6 +59,8 @@ export default class Filter {
   filter = (hooks: Hook[]): Filtered => {
     if (!this.data) return { visible: hooks, hidden: 0 };
     const f = this.data.filter;
+    // the guest form has no mode/anonymous rows: guests only play casual games against anons
+    const isAnon = this.root.isAnon;
     const visible: Hook[] = [];
     let hidden = 0;
     hooks.forEach(hook => {
@@ -66,10 +68,10 @@ export default class Filter {
       else {
         if (
           !f.variant?.includes(hook.variant) ||
-          (f.mode?.length == 1 && f.mode[0] != (hook.ra || 0).toString()) ||
+          (!isAnon && f.mode?.length == 1 && f.mode[0] != (hook.ra || 0).toString()) ||
           (f.increment?.length == 1 && f.increment[0] != hook.i.toString()) ||
           (f.byoyomi?.length == 1 && f.byoyomi[0] != hook.b.toString()) ||
-          (!hook.u && (!f.anonymous || f.anonymous.length == 0)) ||
+          (!isAnon && !hook.u && (!f.anonymous || f.anonymous.length == 0)) ||
           (!f.outsideRange && hook.action === 'unjoinable')
         ) {
           if (hook.action === 'join') hidden++;
@@ -87,6 +89,7 @@ export default class Filter {
   filterSeeks = (seeks: Seek[]): FilteredSeeks => {
     if (!this.data) return { visible: seeks, hidden: 0 };
     const f = this.data.filter;
+    const isAnon = this.root.isAnon;
     const visible: Seek[] = [];
     let hidden = 0;
 
@@ -95,7 +98,7 @@ export default class Filter {
       else {
         if (
           !f.variant?.includes(seek.variant) ||
-          (f.mode?.length == 1 && f.mode[0] != (seek.mode || 0).toString()) ||
+          (!isAnon && f.mode?.length == 1 && f.mode[0] != (seek.mode || 0).toString()) ||
           (seek.days && !f.days?.includes(seek.days.toString())) ||
           (!f.outsideRange && seek.action === 'unjoinable')
         ) {

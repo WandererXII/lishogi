@@ -5,14 +5,15 @@ import { h, type VNode } from 'snabbdom';
 import * as control from './control';
 import type AnalyseCtrl from './ctrl';
 
-const preventing = (f: () => void) => (e: MouseEvent) => {
-  e.preventDefault();
-  f();
-};
-
 export function bind(ctrl: AnalyseCtrl): void {
   if (!window.lishogi.mousetrap) return;
   const kbd = window.lishogi.mousetrap;
+  const preventing = (f: () => void) => (e: MouseEvent) => {
+    // the board editor in the new chapter form has its own shortcuts
+    if (ctrl.study?.chapters.newForm.vm.editor) return;
+    e.preventDefault();
+    f();
+  };
   kbd.bind(
     ['left', 'j'],
     preventing(() => {
@@ -78,8 +79,6 @@ export function bind(ctrl: AnalyseCtrl): void {
     }),
   );
 
-  if (ctrl.embed) return;
-
   kbd.bind(
     'space',
     preventing(() => {
@@ -102,7 +101,8 @@ export function bind(ctrl: AnalyseCtrl): void {
   kbd.bind(
     'a',
     preventing(() => {
-      ctrl.toggleAutoShapes(!ctrl.showAutoShapes());
+      ctrl.ceval.showAutoShapes(!ctrl.ceval.showAutoShapes());
+      ctrl.setAutoShapes();
       ctrl.redraw();
     }),
   );
@@ -126,7 +126,7 @@ export function bind(ctrl: AnalyseCtrl): void {
       't',
       preventing(() => {
         // same conditions as the "To study" action menu button
-        if (ctrl.study || ctrl.ongoing || ctrl.embed || !document.body.dataset.user) return;
+        if (ctrl.study || ctrl.ongoing || !document.body.dataset.user) return;
         ctrl.studyModal(true);
         ctrl.redraw();
       }),

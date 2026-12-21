@@ -55,7 +55,7 @@
   .profile-side {
     @extend %flex-column;
 
-    flex: 1 0 350px;
+    flex: 1 1 350px;
     max-height: 350px;
     background: theme.$c-bg-box;
     overflow: hidden;
@@ -69,6 +69,8 @@
       overflow: auto;
 
       .ps-personal {
+        @extend %break-word;
+
         *::before {
           color: theme.$c-font-dimmer;
         }
@@ -171,10 +173,6 @@
       display: block;
       font-weight: normal;
       font-size: 1.5em;
-    }
-
-    em {
-      display: block;
     }
 
     &::before {

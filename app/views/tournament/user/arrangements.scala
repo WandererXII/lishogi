@@ -45,7 +45,7 @@ object arrangements {
               p(trans.study.noneYet()),
             )
           else
-            table(cls := "slist")(
+            table(cls := "slist arrangements")(
               thead(
                 tr(
                   th(colspan := 3)(),

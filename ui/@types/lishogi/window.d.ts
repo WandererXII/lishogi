@@ -2,11 +2,22 @@ import type { Chart } from 'chart.js/auto';
 import type flatpickr from 'flatpickr';
 import type { Howl, Howler } from 'howler';
 import type { Shogiground } from 'shogiground';
+import type Spectrum from 'spectrum-vanilla';
 import type Tagify from 'yaireo__tagify';
 import type { InfiniteScroll } from './infinite-scroll';
 import type { LishogiModules } from './modules';
 
 declare global {
+  interface UserCompleteOpts {
+    tag?: 'a' | 'span';
+    focus?: boolean;
+    friend?: boolean;
+    tour?: string;
+    selectExactOnEnter?: boolean;
+    onSelect?: (user: LightUser) => void;
+    onEnter?: (value: string) => void;
+  }
+
   interface Window {
     lishogi: {
       sri: string;
@@ -53,7 +64,6 @@ declare global {
       timeago: {
         render(nodes: HTMLElement | HTMLElement[]): void;
         format(date: number | Date): string;
-        absolute(date: number | Date): string;
       };
 
       // file://./../../site/src/challenge.ts
@@ -81,8 +91,8 @@ declare global {
       properReload?: boolean;
       quietMode?: boolean;
 
-      userAutocomplete: ($input: JQuery, opts: any) => Promise<any>;
-      powertip: any;
+      userAutocomplete: (input: HTMLInputElement, opts: UserCompleteOpts) => Promise<void>;
+      hookTooltip: (el: HTMLElement, render: (popup: HTMLElement) => void) => void;
       mousetrap: any;
     };
 
@@ -95,6 +105,7 @@ declare global {
     Tagify: Tagify;
     Chart: typeof Chart;
     InfiniteScroll: typeof InfiniteScroll;
+    Spectrum: typeof Spectrum;
   }
 
   // handled by esbuild
@@ -109,7 +120,6 @@ declare global {
 
     getVersion(): number | false;
     getLastVersionTime(): number;
-    getAverageLag(): number;
     getPingInterval(): number;
   }
 
@@ -120,6 +130,7 @@ declare global {
   interface LishogiAnnouncement {
     tpe?: 'failure' | 'success';
     msg?: string;
+    date?: string;
   }
 
   interface LishogiStorageEvent {

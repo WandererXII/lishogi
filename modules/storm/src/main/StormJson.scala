@@ -30,10 +30,10 @@ final class StormJson(sign: StormSign) {
       "resizeHandle"       -> p.resizeHandle,
     )
 
-  def newHigh(n: Option[StormHigh.NewHigh]) =
+  def recorded(saved: Option[Option[StormHigh.NewHigh]]) =
     Json
-      .obj()
-      .add("newHigh" -> n.map { nh =>
+      .obj("saved" -> saved.isDefined)
+      .add("newHigh" -> saved.flatten.map { nh =>
         Json.obj(
           "key"  -> nh.key,
           "prev" -> nh.previous,

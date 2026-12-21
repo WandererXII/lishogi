@@ -14,6 +14,7 @@ export interface State {
 
 export default class GamebookPlayCtrl {
   state!: State;
+  private autoTimer?: number;
 
   constructor(
     readonly root: AnalyseCtrl,
@@ -40,26 +41,33 @@ export default class GamebookPlayCtrl {
     };
     const parPath = treePath.init(this.root.path);
     const parNode = this.root.tree.nodeAtPath(parPath);
-    if (!this.root.onMainline && !this.root.tree.pathIsMainline(parPath)) return;
     if (this.root.onMainline && !node.children[0]) {
       state.feedback = 'end';
-    } else if (this.isMyMove()) {
+    } else if (this.root.onMainline && this.isMyMove()) {
       state.feedback = 'play';
       state.hint = node.gamebook?.hint;
     } else if (this.root.onMainline) {
       state.feedback = 'good';
     } else {
       state.feedback = 'bad';
-      if (!state.comment) {
-        state.comment = parNode.children[0].gamebook!.deviation;
+      if (!state.comment && this.root.tree.pathIsMainline(parPath)) {
+        state.comment = parNode.children[0].gamebook?.deviation;
       }
     }
     this.state = state as State;
+    clearTimeout(this.autoTimer);
     if (!state.comment) {
-      if (state.feedback === 'good') setTimeout(this.next, this.root.path ? 1000 : 300);
-      else if (state.feedback === 'bad') setTimeout(this.retry, 800);
+      if (state.feedback === 'good')
+        this.autoTimer = this.later(this.next, this.root.path ? 1000 : 300);
+      else if (state.feedback === 'bad') this.autoTimer = this.later(this.retry, 800);
     }
   };
+
+  // does nothing once this lesson has been left
+  private later = (f: () => void, delay: number): number =>
+    setTimeout(() => {
+      if (this.root.gamebookPlay() === this) f();
+    }, delay);
 
   isMyMove = (): boolean => this.root.turnColor() === this.root.data.orientation;
 
@@ -119,7 +127,7 @@ export default class GamebookPlayCtrl {
   onJump = (): void => {
     this.makeState();
     // wait for the root ctrl to make the move
-    setTimeout(() => this.root.shogiground.playPremove(), 100);
+    this.later(() => this.root.shogiground.playPremove(), 100);
   };
 
   onShapeChange = (shapes: Tree.Shape[]): void => {

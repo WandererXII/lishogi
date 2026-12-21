@@ -10,6 +10,7 @@ import type { Controller } from '../interfaces';
 
 interface Ctx {
   ctrl: Controller;
+  showComputer: boolean;
 }
 
 interface RenderOpts {
@@ -106,7 +107,7 @@ function renderMainlineMoveOf(ctx: Ctx, node: Tree.Node, opts: RenderOpts): VNod
       attrs: { p: path, title: puzzleTitle(node) },
       class: classes,
     },
-    renderMove(node),
+    renderMove(ctx, node),
   );
 }
 
@@ -122,8 +123,8 @@ function puzzleTitle(node: Tree.Node): string | false {
   }
 }
 
-function renderMove(node: Tree.Node): MaybeVNodes {
-  const ev = node.eval || node.ceval;
+function renderMove(ctx: Ctx, node: Tree.Node): MaybeVNodes {
+  const ev = ctx.showComputer ? node.ceval : undefined;
   return [
     renderNotation(node),
     ev &&
@@ -180,7 +181,7 @@ export function render(ctrl: Controller): VNode {
   const root = ctrl.getTree().root;
   const ctx = {
     ctrl: ctrl,
-    showComputer: false,
+    showComputer: ctrl.showComputer(),
   };
   return h(
     'div.tview2.tview2-column',
@@ -188,7 +189,7 @@ export function render(ctrl: Controller): VNode {
       hook: {
         insert: vnode => {
           const el = vnode.elm as HTMLElement;
-          if (ctrl.path !== treePath.root) autoScroll(ctrl, el);
+          autoScroll(ctrl, el);
           el.addEventListener('mousedown', (e: MouseEvent) => {
             if (defined(e.button) && e.button !== 0) return; // only touch or left click
             const path = eventPath(e);
@@ -200,7 +201,6 @@ export function render(ctrl: Controller): VNode {
           if (ctrl.vm.autoScrollNow) {
             autoScroll(ctrl, vnode.elm as HTMLElement);
             ctrl.vm.autoScrollNow = false;
-            ctrl.autoScrollRequested = false;
           } else if (ctrl.vm.autoScrollRequested) {
             if (ctrl.vm.path !== treePath.root) autoScroll(ctrl, vnode.elm as HTMLElement);
             ctrl.vm.autoScrollRequested = false;

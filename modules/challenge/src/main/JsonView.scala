@@ -99,6 +99,7 @@ final class JsonView(
       )
       .add("direction" -> direction.map(_.name))
       .add("rematchOf" -> c.rematchOf)
+      .add("proMode" -> c.proMode)
       .add("initialSfen" -> c.initialSfen)
 
   private def icon(c: Challenge) =

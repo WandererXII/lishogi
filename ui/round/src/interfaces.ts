@@ -2,7 +2,6 @@ import type { ChatPlugin } from 'chat/interfaces';
 import type { PrefTypes } from 'common/prefs';
 import type { GameData, Status } from 'game/interfaces';
 import type { MoveMetadata as SgMoveMetadata } from 'shogiground/types';
-import type { Role } from 'shogiops/types';
 import type { VNode } from 'snabbdom';
 import type { Centis, ClockData, Seconds } from './clock/clock-ctrl';
 import type { CorresClockData } from './corres-clock/corres-clock-ctrl';
@@ -48,7 +47,6 @@ interface Expiration {
 
 interface Tv {
   channel: string;
-  flip: boolean;
 }
 
 export interface RoundOpts {
@@ -58,7 +56,6 @@ export interface RoundOpts {
   socketSend: Socket.Send;
   onChange(d: RoundData): void;
   klasses: string[];
-  crosstableEl: HTMLElement;
   chat?: Chat;
 }
 
@@ -88,16 +85,8 @@ export interface ApiUsi extends Step {
     gPer: number;
     lag?: Centis;
   };
-  status: Status;
+  status?: Status;
   winner?: Color;
-  check: boolean;
-  sDraw: boolean;
-  gDraw: boolean;
-  role?: Role;
-  drops?: string;
-  promotion?: boolean;
-  isMove?: true;
-  isDrop?: true;
 }
 
 export interface ApiEnd {

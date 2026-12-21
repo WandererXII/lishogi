@@ -1,6 +1,4 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/mixins';
-@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
@@ -16,6 +14,24 @@
   width: 225px;
   overflow: hidden;
   border-radius: variables.$box-radius-size 0 variables.$box-radius-size variables.$box-radius-size;
+
+  button {
+    border: 0;
+    padding: 0;
+    background: none;
+    text-align: left;
+  }
+
+  .head,
+  .subs .sub,
+  .selector button {
+    width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: -2px;
+  }
 
   .spinner {
     margin: 20px auto;
@@ -105,7 +121,7 @@
   .selector {
     flex: 1 1 100%;
 
-    a {
+    button {
       display: block;
       position: relative;
       padding: 0.7rem 1rem;
@@ -122,6 +138,14 @@
         display: inline-block;
       }
 
+      &:hover {
+        background: local.$c-dasher-light;
+      }
+    }
+
+    .sound-choice {
+      position: relative;
+
       .credit-link {
         position: absolute;
         display: flex;
@@ -133,13 +157,13 @@
         opacity: 0;
       }
 
-      &:hover {
-        background: local.$c-dasher-light;
-
+      &:hover,
+      &:focus-within {
         .credit-link {
           opacity: 0.5;
 
-          &:hover {
+          &:hover,
+          &:focus-visible {
             background: none;
             opacity: 1;
           }
@@ -147,7 +171,7 @@
       }
     }
 
-    &.large a {
+    &.large button {
       padding: 1rem;
     }
   }
@@ -157,7 +181,7 @@
     justify-content: space-around;
     border-bottom: theme.$border;
 
-    div {
+    button {
       flex: 1;
       padding: 0.5rem 0;
       text-align: center;
@@ -182,11 +206,11 @@
   }
 
   .zen {
-    a::before {
+    button::before {
       opacity: 0.5;
     }
 
-    &:hover a::before {
+    &:hover button::before {
       opacity: 1;
     }
   }
@@ -211,20 +235,6 @@
     background: theme.$c-bg-zebra;
     border-top: theme.$border;
     padding: 0.5rem;
-  }
-
-  .board .zoom {
-    display: none;
-    border-top: theme.$border;
-    padding: 1.5rem;
-
-    @include breakpoint.breakpoint(uniboard.$mq-board-resizable) {
-      display: block;
-    }
-  }
-
-  .board .slider {
-    margin-top: 1rem;
   }
 
   .custom-theme {
@@ -281,6 +291,15 @@
     & > * {
       flex-grow: 1;
     }
+  }
+
+  .url-error {
+    display: none;
+    color: theme.$c-bad;
+  }
+
+  input:invalid + .url-error {
+    display: block;
   }
 
   .url-wrap input {

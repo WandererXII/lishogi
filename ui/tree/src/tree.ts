@@ -26,12 +26,16 @@ export interface TreeWrapper {
   getCurrentNodesAfterPly(nodeList: Tree.Node[], mainline: Tree.Node[], ply: number): Tree.Node[];
   merge(tree: Tree.Node): void;
   removeCeval(): void;
-  removeComputerVariations(): void;
+  hideComputerVariations(): void;
+  showComputerVariations(): void;
   parentNode(path: Tree.Path): Tree.Node;
   getParentClock(node: Tree.Node, path: Tree.Path): Tree.Clock | undefined;
 }
 
 export function build(root: Tree.Node): TreeWrapper {
+  // computer variations taken out of the tree, by parent
+  const hidden = new Map<Tree.Node, { node: Tree.Node; index: number }[]>();
+
   function lastNode(): Tree.Node {
     return ops.findInMainline(root, (node: Tree.Node) => !node.children.length)!;
   }
@@ -196,13 +200,7 @@ export function build(root: Tree.Node): TreeWrapper {
   }
 
   function getParentClock(node: Tree.Node, path: Tree.Path): Tree.Clock | undefined {
-    if (!('parentClock' in node)) {
-      const par = path && parentNode(path);
-      if (!par) node.parentClock = node.clock;
-      else if (!('clock' in par)) node.parentClock = undefined;
-      else node.parentClock = par.clock;
-    }
-    return node.parentClock;
+    return path ? parentNode(path).clock : node.clock;
   }
 
   return {
@@ -247,15 +245,41 @@ export function build(root: Tree.Node): TreeWrapper {
       ops.merge(root, tree);
     },
     removeCeval() {
-      ops.updateAll(root, n => {
+      const remove = (n: Tree.Node) => {
         delete n.ceval;
         delete n.threat;
+      };
+      ops.updateAll(root, remove);
+      hidden.forEach(lines => {
+        lines.forEach(l => {
+          ops.updateAll(l.node, remove);
+        });
       });
     },
-    removeComputerVariations() {
-      ops.mainlineNodeList(root).forEach(n => {
-        n.children = n.children.filter(c => !c.comp);
+    hideComputerVariations() {
+      for (let parent: Tree.Node | undefined = root; parent; parent = parent.children[0]) {
+        const lines = hidden.get(parent) || [];
+        parent.children.forEach((node, index) => {
+          if (!node.comp) return;
+          const existing = lines.find(l => l.node.id === node.id);
+          if (existing) ops.merge(existing.node, node);
+          else lines.push({ node, index });
+        });
+        if (lines.length) {
+          hidden.set(parent, lines);
+          parent.children = parent.children.filter(c => !c.comp);
+        }
+      }
+    },
+    showComputerVariations() {
+      hidden.forEach((lines, parent) => {
+        lines.forEach(({ node, index }) => {
+          const existing = ops.childById(parent, node.id);
+          if (existing) ops.mergeLocal(existing, node);
+          else parent.children.splice(index, 0, node);
+        });
       });
+      hidden.clear();
     },
     parentNode,
     getParentClock,

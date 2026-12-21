@@ -47,7 +47,7 @@ final private class MsgNotify(
         notifyApi
           .remove(
             lila.notify.Notification.Notifies(thread other user),
-            $doc("content.user" -> user.id),
+            $doc("content.type" -> "privateMessage", "content.user" -> user.id),
           )
           .void
       }

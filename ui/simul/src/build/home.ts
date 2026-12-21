@@ -5,11 +5,19 @@ function main(): void {
     params: { flag: 'simul' },
   });
 
+  let requested = 0;
+  let shown = 0;
   window.lishogi.pubsub.on('socket.in.reload', async () => {
-    const rsp = await fetch('/simul/reload');
-    const html = await rsp.text();
-    $('.simul-list__content').html(html);
-    window.lishogi.pubsub.emit('content_loaded');
+    const id = ++requested;
+    try {
+      const rsp = await fetch('/simul/reload');
+      if (!rsp.ok) return;
+      const html = await rsp.text();
+      if (id < shown) return;
+      shown = id;
+      $('.simul-list__content').html(html);
+      window.lishogi.pubsub.emit('content_loaded');
+    } catch (_) {}
   });
 }
 

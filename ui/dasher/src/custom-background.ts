@@ -1,11 +1,17 @@
-import { spectrum } from 'common/assets';
 import { onInsert } from 'common/snabbdom';
-import spinner from 'common/spinner';
 import { camelToKebab } from 'common/string';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { header, type Open, urlInput, validateUrl } from './util';
+import {
+  colorPicker,
+  header,
+  type Open,
+  type PickerCtrl,
+  pickerLoading,
+  updateMetaThemeColor,
+  urlInput,
+} from './util';
 
 export interface CustomBackgroundData {
   light: boolean;
@@ -36,30 +42,20 @@ export const colors: ColorKey[] = [
   'red',
 ];
 
-const colorInputs = new Map<ColorKey, any>();
-
-export interface CustomBackgroundCtrl {
+export interface CustomBackgroundCtrl extends PickerCtrl {
   set: (cbd: CustomBackgroundData) => void;
   setBgColor: (value: string, isLight: boolean) => void;
   setColor: <K extends ColorKey>(key: K, value: CustomBackgroundData[K]) => void;
-  // setShading: (isLight: boolean) => void;
   setImage: (url: string) => void;
   data: CustomBackgroundData;
-  redraw: Redraw;
   open: Open;
-  loading?: 'loading' | 'done'; // load spectrum only once
 }
-
-const announceFail = (validUrl: boolean) =>
-  window.lishogi.announce({
-    msg: `Failed to save custom background${validUrl ? '' : ': URL should start with https'}`,
-  });
 
 const saveCustomTheme: (data: CustomBackgroundData) => void = debounce(
   (data: CustomBackgroundData) => {
     window.lishogi.xhr
       .text('POST', '/pref/customBackground', { formData: data })
-      .catch(() => announceFail(validateUrl(data.bgImg)));
+      .catch(() => window.lishogi.announce({ msg: 'Failed to save custom background' }));
   },
   750,
 );
@@ -76,24 +72,18 @@ export function ctrl(
     data[c] = dataInit?.[c] || customPresets[0].preset[c];
   });
 
-  const emitChange = debounce(() => {
-    window.lishogi.pubsub.emit('background-change');
-  }, 2500);
-
   return {
     set: (cbd: CustomBackgroundData) => {
       Object.assign(data, cbd);
       applyEverything(data);
       redraw();
       saveCustomTheme(data);
-      emitChange();
     },
     setColor: <K extends ColorKey>(key: K, value: CustomBackgroundData[K]) => {
       data[key] = value;
       applyCustomColor(key, value);
       redraw();
       saveCustomTheme(data);
-      emitChange();
     },
     setBgColor: (value: string, isLight: boolean) => {
       data.bgPage = value;
@@ -104,14 +94,12 @@ export function ctrl(
       }
       redraw();
       saveCustomTheme(data);
-      emitChange();
     },
     setImage: (url: string) => {
       data.bgImg = url;
       applyImage(url);
       redraw();
       saveCustomTheme(data);
-      emitChange();
     },
     data,
     redraw,
@@ -140,36 +128,25 @@ export function view(ctrl: CustomBackgroundCtrl): VNode {
           colorInput('brag', ctrl, `${i18n('patron:lishogiPatron')}:`),
           colorInput('green', ctrl, `${i18n('success')}:`),
           colorInput('red', ctrl, `${i18n('error.unknown')}:`),
-          urlInput(
-            'bgImg',
-            ctrl.data.bgImg,
-            (_, url) => ctrl.setImage(url),
-            i18n('backgroundImageUrl'),
-          ),
+          urlInput(ctrl.data.bgImg, ctrl.setImage),
         ]),
       ],
     );
   } else {
-    if (!ctrl.loading) {
-      ctrl.loading = 'loading';
-      spectrum().then(() => {
-        ctrl.loading = 'done';
-        ctrl.redraw();
-      });
-    }
     return h('div.sub.custom-background.loading', [
       header(i18n('back'), () => ctrl.open('background')),
-      spinner(),
+      pickerLoading(ctrl),
     ]);
   }
 }
 
 function colorInput(key: ColorKey, ctrl: CustomBackgroundCtrl, title: string): VNode {
-  const id = `#col-pick-${key}`;
-  return h('div.color-wrap', [
-    h('p', title),
-    h(`input${id}`, { hook: { insert: () => makeColorPicker(ctrl, id, key) } }),
-  ]);
+  const options = { color: ctrl.data[key], showAlpha: key === 'bgPage', id: `col-pick-${key}` };
+  return colorPicker(title, options, ({ hex, light }) => {
+    if (hex === ctrl.data[key]) return;
+    if (key === 'bgPage') ctrl.setBgColor(hex, light);
+    else ctrl.setColor(key, hex);
+  });
 }
 
 function presetSelection(ctrl: CustomBackgroundCtrl): VNode {
@@ -186,9 +163,12 @@ function presetSelection(ctrl: CustomBackgroundCtrl): VNode {
           el.addEventListener('change', e => {
             const preset = customPresets[Number.parseInt((e.target as HTMLSelectElement).value)];
             ctrl.set(preset.preset);
+            // Changing the value attribute alone leaves a manually edited input dirty.
+            const image = el.closest('.list')!.querySelector<HTMLInputElement>('.url-wrap input')!;
+            image.value = preset.preset.bgImg;
+            image.setCustomValidity('');
             colors.forEach(c => {
-              const sp = colorInputs.get(c);
-              sp.set(preset.preset[c]);
+              window.Spectrum.getInstance(`#col-pick-${c}`).set(preset.preset[c]);
             });
           });
         }),
@@ -211,33 +191,6 @@ function presetSelection(ctrl: CustomBackgroundCtrl): VNode {
   ]);
 }
 
-function makeColorPicker(ctrl: CustomBackgroundCtrl, id: string, key: ColorKey) {
-  const move = (e: any) => {
-    const color = e.detail.color;
-    const hexColor = key === 'bgPage' ? color.toHex8String() : color.toHexString();
-
-    const prevColor = ctrl.data[key] || '';
-
-    if (hexColor === prevColor) return;
-
-    if (key === 'bgPage') ctrl.setBgColor(hexColor, color.isLight());
-    else ctrl.setColor(key, hexColor);
-  };
-
-  const sp = (window as any).Spectrum.create(id, {
-    type: 'component',
-    color: ctrl.data[key],
-    preferredFormat: key === 'bgPage' ? 'hex8' : 'hex',
-    showAlpha: key === 'bgPage',
-    showPalette: false,
-    showButtons: false,
-    allowEmpty: false,
-    top: '37px',
-    move: debounce(move, 20),
-  });
-  colorInputs.set(key, sp);
-}
-
 export function cssVariableName(key: Key): string {
   return `--custom-${camelToKebab(key)}`;
 }
@@ -247,6 +200,7 @@ function applyCustomColor(key: ColorKey, value: string | undefined) {
 }
 
 function applyShading(isLight: boolean) {
+  updateMetaThemeColor(isLight);
   document.documentElement.classList.remove('custom-dark', 'custom-light');
   document.documentElement.classList.add(isLight ? 'custom-light' : 'custom-dark');
 }

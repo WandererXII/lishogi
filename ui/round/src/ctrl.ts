@@ -107,7 +107,6 @@ export default class RoundController {
   challengeRematched = false;
   shouldSendMoveTime = false;
   openStudyModal = false;
-  lastDrawOfferAtPly?: Ply;
   lastPauseOfferAtTime?: number;
   nvui?: NvuiPlugin;
   simulPlayerMoved?: boolean;
@@ -170,11 +169,12 @@ export default class RoundController {
 
     setTimeout(this.showExpiration, 350);
 
-    if (!document.referrer || document.referrer.indexOf('/service-worker.js') === -1)
+    if (!document.referrer.includes('lishogi.service-worker'))
       setTimeout(this.showYourMoveNotification, 500);
 
     // at the end:
     li.pubsub.on('jump', ply => {
+      this.cancelMoveOrDrop();
       this.jump(Number.parseInt(ply));
       this.redraw();
     });
@@ -372,11 +372,15 @@ export default class RoundController {
   replaying = (): boolean => this.ply !== round.lastPly(this.data);
 
   userJump = (ply: Ply): void => {
+    const unsentMove = !!this.usiToSubmit || !!this.lionFirstMove;
     this.cancelMoveOrDrop();
     this.lionFirstMove = undefined;
     this.shogiground.selectSquare(null);
     if (ply != this.ply && this.jump(ply)) speech.userJump(this, this.ply);
-    else this.redraw();
+    else {
+      if (unsentMove) this.jump(this.ply);
+      this.redraw();
+    }
   };
 
   userJumpPlyDelta = (plyDelta: Ply): void => this.userJump(this.ply + plyDelta);
@@ -461,7 +465,7 @@ export default class RoundController {
       ackable: true,
     };
     if (this.clock) {
-      socketOpts.withLag = !this.shouldSendMoveTime || !this.clock.isRunning;
+      socketOpts.withLag = !this.shouldSendMoveTime || !this.clock.isRunning();
       if (meta.premade && this.shouldSendMoveTime) {
         this.clock.hardStopClock();
         socketOpts.millis = 0;
@@ -534,6 +538,12 @@ export default class RoundController {
     // if we already somehow have this step ignore it
     if (lastStep.ply === o.ply && lastStep.usi === o.usi) return;
 
+    // played from another tab while a move was staged here
+    if (this.usiToSubmit || this.lionFirstMove) {
+      this.cancelMoveOrDrop();
+      this.jump(this.ply);
+    }
+
     const playing = this.isPlaying();
 
     d.game.plies = o.ply;
@@ -544,8 +554,6 @@ export default class RoundController {
 
     if (o.status) d.game.status = o.status;
     if (o.winner) d.game.winner = o.winner;
-    this.playerByColor('sente').offeringDraw = o.sDraw;
-    this.playerByColor('gote').offeringDraw = o.gDraw;
     this.setTitle();
 
     const move = parseUsi(o.usi!)!;
@@ -649,9 +657,9 @@ export default class RoundController {
     if (this.keyboardMove)
       this.keyboardMove.update({
         sfen: step.sfen,
-        lastSquare: lastStep?.usi ? parseUsi(lastStep.usi)?.to : undefined,
+        lastSquare: this.stepDest(step),
       });
-    speech.notation(step.notation);
+    speech.notation(step.notation, this.data.game.variant.key);
   };
 
   reload = (d: RoundData): void => {
@@ -666,6 +674,7 @@ export default class RoundController {
     this.data = d;
     this.initNotation();
     this.shouldSendMoveTime = false;
+    this.cancelMoveOrDrop();
     this.lionFirstMove = undefined;
     if (this.clock)
       this.clock.setClock(d, d.clock!.sente, d.clock!.gote, d.clock!.sPeriods, d.clock!.gPeriods);
@@ -675,6 +684,7 @@ export default class RoundController {
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();
+    this.initPlaying();
     this.redraw();
     this.autoScroll();
     this.onChange();
@@ -682,7 +692,7 @@ export default class RoundController {
     if (this.keyboardMove)
       this.keyboardMove.update({
         sfen: d.steps[d.steps.length - 1].sfen,
-        lastSquare: this.stepDest(d.steps[d.steps.length - 2]),
+        lastSquare: this.stepDest(d.steps[d.steps.length - 1]),
       });
   };
 
@@ -692,6 +702,7 @@ export default class RoundController {
     d.game.status = o.status;
     d.game.boosted = o.boosted;
     d.game.illegalUsi = o.illegalUsi;
+    d.expiration = undefined;
 
     // To force user jump reload
     if (o.status.name === 'illegalMove') this.ply = this.ply + 1;
@@ -719,17 +730,8 @@ export default class RoundController {
           o.provisionals?.[d.player.color],
         );
     }
-    if (
-      (!d.player.spectator || d.pref.clockAudible === prefs.clockAudible.ALL) &&
-      d.game.plies > 1
-    ) {
-      const isPlayerWinner = d.player.color === o.winner;
-      const play = () => {
-        if (!d.player.spectator)
-          li.sound.play(o.winner ? (isPlayerWinner ? 'victory' : 'defeat') : 'draw');
-      };
-      play();
-    }
+    if (!d.player.spectator && d.game.plies > 1)
+      li.sound.play(o.winner ? (d.player.color === o.winner ? 'victory' : 'defeat') : 'draw');
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();
@@ -798,7 +800,10 @@ export default class RoundController {
   };
 
   private corresClockTick = (): void => {
-    if (this.corresClock && game.playable(this.data)) this.corresClock.tick(this.data.game.player);
+    if (this.corresClock && game.playable(this.data)) {
+      this.corresClock.tick(this.data.game.player);
+      this.redraw();
+    }
   };
 
   private setQuietMode = () => {
@@ -919,10 +924,8 @@ export default class RoundController {
   };
 
   canOfferDraw = (): boolean => {
-    return (
-      game.drawable(this.data) &&
-      (!this.lastDrawOfferAtPly || this.lastDrawOfferAtPly < this.ply - 20)
-    );
+    const lastOffer = this.data.player.lastDrawOffer;
+    return game.drawable(this.data) && (!lastOffer || lastOffer < this.data.game.plies - 20);
   };
 
   offerDraw = (v: boolean): void => {
@@ -943,7 +946,6 @@ export default class RoundController {
   };
 
   private doOfferDraw = () => {
-    this.lastDrawOfferAtPly = this.ply;
     this.socket.sendLoading('draw-yes', null);
   };
 
@@ -993,7 +995,7 @@ export default class RoundController {
     if (this.data.pref.keyboardMove && this.data.game.variant.key !== 'chushogi') {
       this.keyboardMove = makeKeyboardMove(this, {
         sfen: this.stepAt(this.ply).sfen,
-        lastSquare: this.stepDest(this.stepAt(this.ply - 1)),
+        lastSquare: this.stepDest(this.stepAt(this.ply)),
       });
       requestAnimationFrame(() => this.redraw());
     }
@@ -1032,43 +1034,52 @@ export default class RoundController {
     }
   };
 
+  // on page load, or on resumption if the page was opened while adjourned
+  private playingInitiated = false;
+  private initPlaying = () => {
+    if (this.playingInitiated || !this.isPlaying()) return;
+    this.playingInitiated = true;
+    const d = this.data;
+    if (!d.simul) blur.init(d.steps.length > 2);
+
+    title.init();
+    this.setTitle();
+
+    window.addEventListener('beforeunload', e => {
+      const d = this.data;
+      if (
+        window.lishogi.properReload ||
+        this.nvui ||
+        !game.playable(d) ||
+        !d.clock ||
+        game.hasAi(d) ||
+        this.isSimulHost()
+      )
+        return;
+      this.socket.send('bye2');
+      const msg = 'There is a game in progress!';
+      (e || window.event).returnValue = msg;
+      return msg;
+    });
+
+    if (!this.nvui && d.pref.submitMove) {
+      window.lishogi.mousetrap.bind('esc', () => {
+        this.submitUsi(false);
+        this.shogiground.cancelMoveOrDrop();
+      });
+      window.lishogi.mousetrap.bind('return', (e: KeyboardEvent) => {
+        if (!(e.target as Element).closest('a, button, summary, [role="button"]'))
+          this.submitUsi(true);
+      });
+    }
+    cevalSub.subscribe(this);
+  };
+
   private delayedInit = () => {
     this.playInitSound(true);
 
     requestIdleCallbackWithFallback(() => {
-      const d = this.data;
-      if (this.isPlaying()) {
-        if (!d.simul) blur.init(d.steps.length > 2);
-
-        title.init();
-        this.setTitle();
-
-        window.addEventListener('beforeunload', e => {
-          const d = this.data;
-          if (
-            window.lishogi.properReload ||
-            this.nvui ||
-            !game.playable(d) ||
-            !d.clock ||
-            game.hasAi(d) ||
-            this.isSimulHost()
-          )
-            return;
-          this.socket.send('bye2');
-          const msg = 'There is a game in progress!';
-          (e || window.event).returnValue = msg;
-          return msg;
-        });
-
-        if (!this.nvui && d.pref.submitMove) {
-          window.lishogi.mousetrap.bind('esc', () => {
-            this.submitUsi(false);
-            this.shogiground.cancelMoveOrDrop();
-          });
-          window.lishogi.mousetrap.bind('return', () => this.submitUsi(true));
-        }
-        cevalSub.subscribe(this);
-      }
+      this.initPlaying();
 
       if (!this.nvui) keyboard.init(this);
 

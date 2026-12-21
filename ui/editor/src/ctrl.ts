@@ -1,14 +1,15 @@
 import { loadPieceSpriteByVariant } from 'common/assets';
 import { defined, type Prop, prop } from 'common/common';
 import { analysis, editor } from 'common/links';
-import { roleToForsyth } from 'common/shogiops';
+import { promote, roleToForsyth, unpromote } from 'common/shogiops';
 import { Shogiground } from 'shogiground';
 import type { Api as SgApi } from 'shogiground/api';
 import type { NumberPair, Piece } from 'shogiground/types';
 import { eventPosition, opposite } from 'shogiground/util';
 import { Board } from 'shogiops/board';
-import { Hand, Hands } from 'shogiops/hands';
-import { handRoles, promotableRoles, promote, unpromote } from 'shogiops/position/util';
+import { RULES } from 'shogiops/constants';
+import { Hands } from 'shogiops/hands';
+import { allRoles, handRoles, promotableRoles, unpromoteForHand } from 'shogiops/position/util';
 import {
   forsythToRole,
   initialSfen,
@@ -19,9 +20,9 @@ import {
   parseHands,
   parseSfen,
 } from 'shogiops/sfen';
-import type { Role, Rules, Setup } from 'shogiops/types';
-import { toBW, toColor } from 'shogiops/util';
-import type { EditorData, EditorOptions, EditorState, Selected } from './interfaces';
+import type { Role, Rules, Setup, Square } from 'shogiops/types';
+import { makeSquareName, parseSquareName, toBW, toColor } from 'shogiops/util';
+import type { EditorData, EditorOptions, EditorState, HistoryEntry, Selected } from './interfaces';
 import { makeConfig } from './shogiground';
 
 export default class EditorCtrl {
@@ -35,10 +36,14 @@ export default class EditorCtrl {
   turn!: Color;
   rules: Rules;
   moveNumber!: number;
+  // Chu Shogi: where the last move took a lion, only true for the board and turn it was loaded with
+  private lionCapture: { square: Square; board: string; turn: Color } | undefined;
 
-  backStack: string[] = [];
-  currentBeforeStack: string;
-  forwardStack: string[] = [];
+  backStack: HistoryEntry[] = [];
+  currentBeforeStack: HistoryEntry;
+  forwardStack: HistoryEntry[] = [];
+
+  private unbinds: (() => void)[] = [];
 
   constructor(
     public data: EditorData,
@@ -52,26 +57,29 @@ export default class EditorCtrl {
     this.selected = prop<Selected>('pointer');
 
     this.bind();
+    if (!this.data.embed) this.bindBrowserHistory();
 
     this.setShogiground(this.data.sfen);
-    this.currentBeforeStack = this.data.sfen;
+    this.currentBeforeStack = { rules: this.rules, sfen: this.getSfen() };
 
     this.updateUrl();
   }
 
   bind(): void {
     if (!window.lishogi.mousetrap) return;
-    const preventing = (f: () => void) => (e: MouseEvent) => {
-      e.preventDefault();
-      f();
+    const kbd = window.lishogi.mousetrap;
+    const preventing = (f: () => void) => {
+      const callback = (e: KeyboardEvent) => {
+        e.preventDefault();
+        f();
+      };
+      this.unbinds.push(() => kbd.unbind(callback));
+      return callback;
     };
 
-    const kbd = window.lishogi.mousetrap;
     kbd.bind(
       ['f'],
-      preventing(() => {
-        if (this.shogiground) this.setOrientation(opposite(this.shogiground.state.orientation));
-      }),
+      preventing(() => this.setOrientation(opposite(this.bottomColor()))),
     );
     kbd.bind(
       ['left', 'k', 'mod+z'],
@@ -102,10 +110,33 @@ export default class EditorCtrl {
       }),
     );
 
-    document.addEventListener('touchmove', e => {
+    const onTouchMove = (e: TouchEvent) => {
       this.lastTouchMovePos = eventPosition(e);
       if (!this.initTouchMovePos) this.initTouchMovePos = this.lastTouchMovePos;
-    });
+    };
+    document.addEventListener('touchmove', onTouchMove);
+    this.unbinds.push(() => document.removeEventListener('touchmove', onTouchMove));
+  }
+
+  private bindBrowserHistory(): void {
+    const onPopState = () => {
+      const { rules, sfen, orientation } = this.readEditorUrl();
+      const turned = orientation !== this.bottomColor();
+      // following an anchor also ends up here
+      if (rules === this.rules && sfen === this.getSfen() && !turned) return;
+
+      // not `setOrientation`, it would save the old position under the new address
+      if (turned) this.shogiground.toggleOrientation();
+      this.setSfen(sfen, rules);
+    };
+    window.addEventListener('popstate', onPopState);
+    this.unbinds.push(() => window.removeEventListener('popstate', onPopState));
+  }
+
+  // whoever removes the editor from a page that stays open has to call this
+  destroy(): void {
+    for (const unbind of this.unbinds) unbind();
+    this.shogiground.destroy();
   }
 
   updateUrl(pushState = false): void {
@@ -117,14 +148,14 @@ export default class EditorCtrl {
     }
   }
 
-  lastClick: number | undefined;
+  lastClick: { key: Key; time: number } | undefined;
   doubleClickPieceUpdate(key: Key): void {
     if (this.selected() !== 'pointer') return;
 
     const now = Date.now();
     const doubleClickSpeed = 350;
 
-    if (this.lastClick && now - this.lastClick < doubleClickSpeed) {
+    if (this.lastClick?.key === key && now - this.lastClick.time < doubleClickSpeed) {
       const piece = this.shogiground.state.pieces.get(key);
       if (piece) {
         const promoted = promote(this.rules)(piece.role as Role);
@@ -141,20 +172,27 @@ export default class EditorCtrl {
 
       this.lastClick = undefined;
     } else {
-      this.lastClick = now;
+      this.lastClick = { key, time: now };
     }
   }
 
   onChange(history = false, pushState = false): void {
-    const sfen = this.getSfen();
-    this.data.sfen = sfen;
+    // shogiground calls back with a delay, the editor may be gone by then
+    if (this.shogiground.state.dom.destroyed) return;
 
-    if (!history) {
-      if (this.currentBeforeStack) {
-        this.forwardStack = [];
-        this.backStack.push(this.currentBeforeStack);
-      }
-      this.currentBeforeStack = sfen;
+    // a click that moved or dropped a piece can't start a double click
+    this.lastClick = undefined;
+
+    if (!defined(this.lastLionCapture())) this.lionCapture = undefined;
+
+    const sfen = this.getSfen();
+
+    const before = this.currentBeforeStack;
+    // clicking a spare also ends up here, without changing anything
+    if (!history && (before.sfen !== sfen || before.rules !== this.rules)) {
+      this.forwardStack = [];
+      this.backStack.push(before);
+      this.currentBeforeStack = { rules: this.rules, sfen };
     }
 
     this.updateUrl(pushState);
@@ -163,7 +201,7 @@ export default class EditorCtrl {
     const curPiece =
       typeof cur !== 'string' ? ({ color: cur[0], role: cur[1] } as Piece) : undefined;
 
-    if (curPiece && this.shogiground && !this.shogiground.state.selectedPiece)
+    if (curPiece && !this.shogiground.state.selectedPiece)
       this.shogiground.selectPiece(curPiece, true, true);
 
     this.options.onChange?.(sfen, this.rules, this.bottomColor());
@@ -173,55 +211,59 @@ export default class EditorCtrl {
 
   forward(): void {
     if (this.forwardStack.length) {
-      const sfen = this.forwardStack.pop()!;
+      const entry = this.forwardStack.pop()!;
       this.backStack.push(this.currentBeforeStack);
-      this.currentBeforeStack = sfen;
-      this.setSfen(sfen, true);
+      this.currentBeforeStack = entry;
+      this.setSfen(entry.sfen, entry.rules, true);
     }
   }
 
   backward(): void {
     if (this.backStack.length) {
-      const sfen = this.backStack.pop()!;
+      const entry = this.backStack.pop()!;
       this.forwardStack.push(this.currentBeforeStack);
-      this.currentBeforeStack = sfen;
-      this.setSfen(sfen, true);
+      this.currentBeforeStack = entry;
+      this.setSfen(entry.sfen, entry.rules, true);
     }
   }
 
   last(): void {
     if (this.forwardStack.length) {
       this.forwardStack.reverse();
-      const sfen = this.forwardStack.pop()!;
+      const entry = this.forwardStack.pop()!;
       this.backStack.push(this.currentBeforeStack);
       this.backStack = this.backStack.concat(this.forwardStack);
       this.forwardStack = [];
-      this.currentBeforeStack = sfen;
-      this.setSfen(sfen, true);
+      this.currentBeforeStack = entry;
+      this.setSfen(entry.sfen, entry.rules, true);
     }
   }
 
   first(): void {
     if (this.backStack.length) {
       this.backStack.reverse();
-      const sfen = this.backStack.pop()!;
+      const entry = this.backStack.pop()!;
       this.forwardStack.push(this.currentBeforeStack);
       this.forwardStack = this.forwardStack.concat(this.backStack);
       this.backStack = [];
-      this.currentBeforeStack = sfen;
-      this.setSfen(sfen, true);
+      this.currentBeforeStack = entry;
+      this.setSfen(entry.sfen, entry.rules, true);
     }
   }
 
+  private lastLionCapture(): Square | undefined {
+    const last = this.lionCapture;
+    return last?.turn === this.turn && last.board === this.shogiground.getBoardSfen()
+      ? last.square
+      : undefined;
+  }
+
   private getSetup(): Setup {
-    const splitSfen = this.data.sfen.split(' ');
-    const boardSfen = this.shogiground ? this.shogiground.getBoardSfen() : splitSfen[0] || '';
-    const board = parseBoardSfen(this.rules, boardSfen).unwrap(
+    const board = parseBoardSfen(this.rules, this.shogiground.getBoardSfen()).unwrap(
       b => b,
       _ => Board.empty(),
     );
-    const handsSfen = this.shogiground ? this.shogiground.getHandsSfen() : splitSfen[2] || '';
-    const hands = parseHands(this.rules, handsSfen).unwrap(
+    const hands = parseHands(this.rules, this.shogiground.getHandsSfen()).unwrap(
       b => b,
       _ => Hands.empty(),
     );
@@ -230,6 +272,7 @@ export default class EditorCtrl {
       hands: hands,
       turn: this.turn,
       moveNumber: this.reasonableMoveNumber(),
+      lastLionCapture: this.lastLionCapture(),
     };
   }
 
@@ -238,8 +281,10 @@ export default class EditorCtrl {
     return [
       makeBoardSfen(this.rules, setup.board),
       toBW(setup.turn),
-      makeHandsSfen(this.rules, setup.hands),
-      this.reasonableMoveNumber(),
+      defined(setup.lastLionCapture)
+        ? makeSquareName(setup.lastLionCapture)
+        : makeHandsSfen(this.rules, setup.hands),
+      setup.moveNumber,
     ].join(' ');
   }
 
@@ -260,7 +305,7 @@ export default class EditorCtrl {
     };
   }
 
-  makeAnalysisUrl(sfen: Sfen, orientation: Color = 'sente'): string {
+  makeAnalysisUrl(sfen: Sfen, orientation: Color): string {
     return analysis(this.rules, sfen, undefined, orientation);
   }
 
@@ -268,10 +313,21 @@ export default class EditorCtrl {
     return this.data.baseUrl + editor(this.rules, sfen, this.bottomColor());
   }
 
+  // the opposite of `makeEditorUrl`
+  private readEditorUrl(): HistoryEntry & { orientation: Color } {
+    const path = window.location.pathname.split('/').slice(2);
+    const rules = RULES.find(r => r === path[0]);
+    const sfen = path.slice(rules ? 1 : 0).join('/');
+    const orientation = new URLSearchParams(window.location.search).get('orientation');
+    return {
+      rules: rules || 'standard',
+      sfen: sfen.replace(/_/g, ' ') || initialSfen(rules || 'standard'),
+      orientation: orientation === 'gote' ? 'gote' : 'sente',
+    };
+  }
+
   bottomColor(): Color {
-    return this.shogiground
-      ? this.shogiground.state.orientation
-      : this.options.orientation || 'sente';
+    return this.shogiground.state.orientation;
   }
 
   reasonableMoveNumber(): number {
@@ -288,8 +344,8 @@ export default class EditorCtrl {
   }
 
   clearBoard(): void {
-    this.shogiground?.selectSquare(null);
-    this.shogiground?.selectPiece(null);
+    this.shogiground.selectSquare(null);
+    this.shogiground.selectPiece(null);
     this.setSfen(
       this.getSfen({
         board: Board.empty(),
@@ -300,24 +356,56 @@ export default class EditorCtrl {
     );
   }
 
-  setShogiground(sfen: Sfen): void {
+  setShogiground(sfen: Sfen, rules: Rules = this.rules): void {
     const splitSfen = sfen.split(' ');
-    if (this.shogiground)
-      this.shogiground.set({ sfen: { board: splitSfen[0], hands: splitSfen[2] } });
+    const newRules = rules !== this.rules;
+    const lionCapture = rules === 'chushogi' ? parseSquareName(splitSfen[2] || '') : undefined;
+    this.rules = rules;
+    this.shogiground.set(
+      {
+        sfen: { board: splitSfen[0], hands: defined(lionCapture) ? '-' : splitSfen[2] },
+        ...(newRules && {
+          hands: {
+            roles: handRoles(rules),
+            inlined: rules !== 'chushogi',
+          },
+          forsyth: {
+            fromForsyth: forsythToRole(rules),
+            toForsyth: roleToForsyth(rules),
+          },
+          promotion: {
+            promotesTo: promote(rules),
+            unpromotesTo: unpromote(rules),
+          },
+        }),
+      },
+      newRules,
+    );
+    if (newRules) {
+      loadPieceSpriteByVariant(rules);
+      const tool = this.selected();
+      // a spare the new variant doesn't have, `onChange` would select it again
+      if (typeof tool !== 'string' && !allRoles(rules).includes(tool[1])) {
+        this.selected('pointer');
+        this.shogiground.selectPiece(null);
+      }
+    }
     this.turn = toColor(splitSfen[1]);
+    this.lionCapture = defined(lionCapture)
+      ? { square: lionCapture, board: this.shogiground.getBoardSfen(), turn: this.turn }
+      : undefined;
 
     this.moveNumber = Number.parseInt(splitSfen[3]) || 1;
   }
 
-  setSfen(sfen: Sfen, history = false): void {
-    this.setShogiground(sfen);
+  setSfen(sfen: Sfen, rules: Rules = this.rules, history = false): void {
+    this.setShogiground(sfen, rules);
 
     this.onChange(history);
   }
 
   setHands(hands: Hands): void {
-    if (this.shogiground)
-      this.shogiground.set({ sfen: { hands: makeHandsSfen(this.rules, hands) } });
+    this.shogiground.set({ sfen: { hands: makeHandsSfen(this.rules, hands) } });
     this.onChange();
   }
 
@@ -325,13 +413,9 @@ export default class EditorCtrl {
     const setup = this.getSetup();
     const startingBoard = parseSfen(this.rules, initialSfen(this.rules), false).unwrap().board;
     return (
-      this.countPieces('pawn', setup) <= startingBoard.byRole('pawn').size() &&
-      this.countPieces('lance', setup) <= startingBoard.byRole('lance').size() &&
-      this.countPieces('knight', setup) <= startingBoard.byRole('knight').size() &&
-      this.countPieces('silver', setup) <= startingBoard.byRole('silver').size() &&
-      this.countPieces('gold', setup) <= startingBoard.byRole('gold').size() &&
-      this.countPieces('bishop', setup) <= startingBoard.byRole('bishop').size() &&
-      this.countPieces('rook', setup) <= startingBoard.byRole('rook').size() &&
+      handRoles(this.rules).every(
+        role => this.countPieces(role, setup) <= startingBoard.byRole(role).size(),
+      ) &&
       setup.board.occupied.size() + setup.hands.count() <
         startingBoard.occupied.size() - 2 + this.countPieces('king', setup)
     );
@@ -339,7 +423,8 @@ export default class EditorCtrl {
 
   countPieces(role: Role, setup?: Setup): number {
     if (!defined(setup)) setup = this.getSetup();
-    role = unpromote(this.rules)(role) || role;
+    // both faces of a Kyoto piece unpromote to each other, only one of them can be in hand
+    role = unpromoteForHand(this.rules)(role) || unpromote(this.rules)(role) || role;
     return (
       setup.board.byRole(role).size() +
       (handRoles(this.rules).includes(role)
@@ -353,82 +438,25 @@ export default class EditorCtrl {
 
   fillGotesHand(): void {
     const setup = this.getSetup();
-    const board = setup.board;
-    const senteHand = setup.hands.color('sente');
     const startingBoard = parseSfen(this.rules, initialSfen(this.rules)).unwrap().board;
+    let goteHand = setup.hands.color('gote');
 
-    const pieceCounts: { [index: string]: number } = {
-      lance:
-        startingBoard.byRole('lance').size() -
-        board.byRole('lance').size() -
-        board.byRole('promotedlance').size() -
-        senteHand.get('lance'),
-      knight:
-        startingBoard.byRole('knight').size() -
-        board.byRole('knight').size() -
-        board.byRole('promotedknight').size() -
-        senteHand.get('knight'),
-      silver:
-        startingBoard.byRole('silver').size() -
-        board.byRole('silver').size() -
-        board.byRole('promotedsilver').size() -
-        senteHand.get('silver'),
-      gold:
-        startingBoard.byRole('gold').size() - board.byRole('gold').size() - senteHand.get('gold'),
-      pawn:
-        startingBoard.byRole('pawn').size() -
-        board.byRole('pawn').size() -
-        board.byRole('tokin').size() -
-        senteHand.get('pawn'),
-      bishop:
-        startingBoard.byRole('bishop').size() -
-        board.byRole('bishop').size() -
-        board.byRole('horse').size() -
-        senteHand.get('bishop'),
-      rook:
-        startingBoard.byRole('rook').size() -
-        board.byRole('rook').size() -
-        board.byRole('dragon').size() -
-        senteHand.get('rook'),
-    };
-    let goteHand = Hand.empty();
-
-    for (const p in pieceCounts) {
-      if (pieceCounts[p] > 0) goteHand = goteHand.with(p as Role, pieceCounts[p]);
+    for (const role of handRoles(this.rules)) {
+      const missing = startingBoard.byRole(role).size() - this.countPieces(role, setup);
+      if (missing > 0) goteHand = goteHand.with(role, goteHand.get(role) + missing);
     }
 
-    this.setHands(Hands.from(senteHand, goteHand));
+    this.setHands(Hands.from(setup.hands.color('sente'), goteHand));
   }
 
   setRules(rules: Rules): void {
-    this.rules = rules;
-    this.turn = 'sente';
-    const sfen = initialSfen(rules);
-    const splitSfen = sfen.split(' ');
-    this.shogiground.set(
-      {
-        sfen: {
-          board: splitSfen[0],
-          hands: splitSfen[2],
-        },
-        hands: {
-          roles: handRoles(rules),
-          inlined: rules !== 'chushogi',
-        },
-        forsyth: {
-          fromForsyth: forsythToRole(rules),
-          toForsyth: roleToForsyth(rules),
-        },
-      },
-      true,
-    );
-    loadPieceSpriteByVariant(rules);
+    this.setShogiground(initialSfen(rules), rules);
     this.onChange(false, true);
   }
 
   setOrientation(o: Color): void {
-    this.options.orientation = o;
     if (this.shogiground.state.orientation !== o) this.shogiground.toggleOrientation();
-    this.onChange();
+    // undo entries don't hold the orientation, so a flip isn't one
+    this.onChange(true);
   }
 }

@@ -1,6 +1,6 @@
 import notify from 'common/notification';
 import { once } from 'common/storage';
-import { i18nFormat } from 'i18n';
+import { i18n, i18nFormat } from 'i18n';
 import type { ChallengeData, ChallengeOpts, ChallengeUser, Ctrl } from './interfaces';
 
 const li = window.lishogi;
@@ -10,12 +10,8 @@ export default function (opts: ChallengeOpts, data: ChallengeData, redraw: () =>
 
   function update(d: ChallengeData) {
     data = d;
-    opts.setCount(countActiveIn());
+    opts.setCount(data.in.length);
     notifyNew();
-  }
-
-  function countActiveIn() {
-    return data.in.filter(c => !c.declined).length;
   }
 
   function notifyNew() {
@@ -30,7 +26,6 @@ export default function (opts: ChallengeOpts, data: ChallengeData, redraw: () =>
           c.timeControl.type !== 'clock' &&
           Number.parseInt(li.storage.get('push-subscribed2') || '0', 10) + 86400000 >= Date.now(); // 24h
         !pushed && c.challenger && notify(i18nFormat('challengeFromX', showUser(c.challenger)));
-        opts.pulse();
       }
     });
   }
@@ -48,10 +43,9 @@ export default function (opts: ChallengeOpts, data: ChallengeData, redraw: () =>
     decline(id) {
       data.in.forEach(c => {
         if (c.id === id) {
-          c.declined = true;
           window.lishogi.xhr.text('POST', `/challenge/${id}/decline`).catch(() =>
             window.lishogi.announce({
-              msg: 'Failed to send challenge decline',
+              msg: i18n('failedToDeclineChallenge'),
             }),
           );
         }
@@ -60,10 +54,9 @@ export default function (opts: ChallengeOpts, data: ChallengeData, redraw: () =>
     cancel(id) {
       data.out.forEach(c => {
         if (c.id === id) {
-          c.declined = true;
           window.lishogi.xhr.text('POST', `/challenge/${id}/cancel`).catch(() =>
             window.lishogi.announce({
-              msg: 'Failed to send challenge cancellation',
+              msg: i18n('failedToCancelChallenge'),
             }),
           );
         }

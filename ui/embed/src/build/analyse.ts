@@ -7,6 +7,7 @@ import {
   styleModule,
 } from 'snabbdom';
 import { AnalyseCtrl, type AnalyseData, type StudyData } from '../analyse/ctrl';
+import { bindKeyboard } from '../analyse/keyboard';
 import { view } from '../analyse/view/main';
 
 const patch = init([classModule, attributesModule, styleModule, propsModule, eventListenersModule]);
@@ -19,6 +20,7 @@ window.lishogi.ready.then(() => {
 
   el.innerHTML = '';
   let vnode = patch(el, view(ctrl));
+  bindKeyboard(ctrl);
 
   function redraw() {
     vnode = patch(vnode, view(ctrl));

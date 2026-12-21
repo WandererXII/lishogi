@@ -1,8 +1,9 @@
 import { bind } from 'common/snabbdom';
-import { i18n } from 'i18n';
+import { i18n, i18nVdom } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { h, type VNode } from 'snabbdom';
 import type InsightCtrl from '../../ctrl';
+import { customAxes } from '../../filter';
 import type { CustomResult, InsightCustom } from '../../types';
 import { barChart, type MyChartDataset } from '../charts';
 import { accent, accuracy, bright, green, primary, red, total } from '../colors';
@@ -26,12 +27,22 @@ export function custom(ctrl: InsightCtrl, res: CustomResult): VNode {
         ),
       ]),
       h('div.section-container', [
-        data ? groupChart(data, custom, key) : h('div.no-data', `No data - ${res.error}`),
-        h('div.custom-select-by', [
-          select(ctrl, 'y', mappingsByType(custom.type)),
-          h('span', 'by'),
-          select(ctrl, 'x', domainByType(custom.type)),
-        ]),
+        data
+          ? groupChart(data, custom, key)
+          : h(
+              'div.no-data',
+              res.error ? `${i18n('error.unknown')}: ${res.error}` : i18n('noGameFound'),
+            ),
+        h(
+          'div.custom-select-by',
+          i18nVdom(
+            'insights:yByX',
+            select(ctrl, 'y', mappingsByType(custom.type)),
+            select(ctrl, 'x', domainByType(custom.type)),
+          )
+            .filter(s => typeof s !== 'string' || s.trim())
+            .map(s => (typeof s === 'string' ? h('span', s.trim()) : s)),
+        ),
       ]),
     ]),
   );
@@ -52,64 +63,38 @@ function select(ctrl: InsightCtrl, key: 'x' | 'y' | 'type', options: string[][])
 }
 
 function domainByType(type: 'game' | 'moves'): string[][] {
-  if (type === 'game') return gameDomain;
-  else return moveDomain;
+  return customAxes[type].x.map(k => [k, axisNames[k]]);
 }
 function mappingsByType(type: 'game' | 'moves'): string[][] {
-  if (type === 'game') return gameMappings;
-  else return moveMappings;
+  return customAxes[type].y.map(k => [k, axisNames[k]]);
 }
 
-const gameDomain = [
-  ['color', i18n('insights:color')],
-  ['outcomes', i18n('insights:outcomes')],
-  ['status', i18n('search:result')],
-  ['rated', i18n('rated')],
-  ['weekday', i18n('insights:weekday')],
-  ['timeOfDay', i18n('insights:timeOfDay')],
-  ['accuracy', i18n('insights:accuracy')],
-  ['earlyBishopExchange', i18n('insights:earlyBishopExchange')],
-];
-const gameMappings = [
-  ['accuracy', i18n('insights:accuracy')],
-  ['nbOfMovesAndDrops', i18n('insights:nbOfMovesAndDrops')],
-  ['nbOfCaptures', i18n('insights:nbOfCaptures')],
-  ['nbOfPromotions', i18n('insights:nbOfPromotions')],
-  ['opponentRating', i18n('insights:opponentRating')],
-  ['opponentRatingDiff', i18n('insights:opponentRatingDiff')],
-  ['totalTimeOfMovesAndDrops', i18n('insights:totalTimeOfMovesAndDrops')],
-  ['outcomes', i18n('insights:outcomes')],
-  ['nbOfGames', i18n('insights:nbOfGames')],
-];
+const axisNames: Record<string, string> = {
+  color: i18n('insights:color'),
+  outcomes: i18n('insights:outcomes'),
+  status: i18n('search:result'),
+  rated: i18n('rated'),
+  weekday: i18n('insights:weekday'),
+  timeOfDay: i18n('insights:timeOfDay'),
+  accuracy: i18n('insights:accuracy'),
+  earlyBishopExchange: i18n('insights:earlyBishopExchange'),
+  nbOfMovesAndDrops: i18n('insights:nbOfMovesAndDrops'),
+  nbOfCaptures: i18n('insights:nbOfCaptures'),
+  nbOfPromotions: i18n('insights:nbOfPromotions'),
+  opponentRating: i18n('insights:opponentRating'),
+  opponentRatingDiff: i18n('insights:opponentRatingDiff'),
+  totalTimeOfMovesAndDrops: i18n('insights:totalTimeOfMovesAndDrops'),
+  nbOfGames: i18n('insights:nbOfGames'),
+  roles: i18n('nvui:pieces'),
+  times: i18n('insights:times'),
+  capture: i18n('capture'),
+  promotion: i18n('learn:promotion'),
+  movesAndDrops: i18n('insights:movesAndDrops'),
+};
 
-const moveDomain = [
-  ['roles', i18n('nvui:pieces')],
-  ['times', i18n('insights:times')],
-  ['accuracy', i18n('insights:accuracy')],
-  ['capture', i18n('capture')],
-  ['promotion', i18n('learn:promotion')],
-  ['movesAndDrops', i18n('insights:movesAndDrops')],
-];
-const moveMappings = [
-  ['accuracy', i18n('insights:accuracy')],
-  ['totalTimeOfMovesAndDrops', i18n('insights:totalTimeOfMovesAndDrops')],
-  ['nbOfCaptures', i18n('insights:nbOfCaptures')],
-  ['nbOfPromotions', i18n('insights:nbOfPromotions')],
-  ['nbOfMovesAndDrops', i18n('insights:nbOfMovesAndDrops')],
-];
-
-const percentageMappings = ['accuracy', i18n('insights:accuracy')];
+const percentageMappings = ['accuracy'];
 // mappings where we want to display the count, since the main value is averaged or percentage
-const countMapping = [
-  ['accuracy', i18n('insights:accuracy')],
-  ['opponentRating', i18n('insights:opponentRating')],
-  ['opponentRatingDiff', i18n('insights:opponentRatingDiff')],
-];
-const countMappingKeys = countMapping.map(el => toKey(el));
-
-function toKey(el: string[]): string {
-  return el[0];
-}
+const countMappingKeys = ['accuracy', 'opponentRating', 'opponentRatingDiff'];
 
 function groupChart(
   data: {
@@ -210,10 +195,13 @@ function labelTranslate(k: string): string {
     case 'sunday':
       return translateWeekday(k);
     case 'morning':
+      return i18n('insights:morning');
     case 'afternoon':
+      return i18n('insights:afternoon');
     case 'evening':
+      return i18n('insights:evening');
     case 'night':
-      return k;
+      return i18n('insights:night');
     case 'yes':
       return i18n('yes');
     case 'no':

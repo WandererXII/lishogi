@@ -85,7 +85,7 @@ trait UserHelper {
       userIdOption: Option[String],
       rating: Option[Int] = none,
       withOnline: Boolean = true,
-      withPowerTip: Boolean = true,
+      withTooltip: Boolean = true,
       withFlag: Boolean = true,
       withLink: Boolean = true,
       withModLink: Boolean = false,
@@ -95,7 +95,7 @@ trait UserHelper {
         user,
         rating = rating,
         withOnline = withOnline,
-        withPowerTip = withPowerTip,
+        withTooltip = withTooltip,
         withFlag = withFlag,
         withLink = withLink,
         withModLink = withModLink,
@@ -106,7 +106,7 @@ trait UserHelper {
       user: LightUser,
       rating: Option[Int] = none,
       withOnline: Boolean = true,
-      withPowerTip: Boolean = true,
+      withTooltip: Boolean = true,
       withFlag: Boolean = true,
       withLink: Boolean = true,
       withModLink: Boolean = false,
@@ -118,7 +118,7 @@ trait UserHelper {
       rating = rating,
       flag = user.countryCode,
       withOnline = withOnline,
-      withPowerTip = withPowerTip,
+      withTooltip = withTooltip,
       withFlag = withFlag,
       withLink = withLink,
       withModLink = withModLink,
@@ -128,7 +128,7 @@ trait UserHelper {
       user: User,
       rating: Option[Int] = none,
       withOnline: Boolean = true,
-      withPowerTip: Boolean = true,
+      withTooltip: Boolean = true,
       withFlag: Boolean = true,
       withLink: Boolean = true,
       withModLink: Boolean = false,
@@ -140,7 +140,7 @@ trait UserHelper {
       rating = rating,
       flag = user.countryCode,
       withOnline = withOnline,
-      withPowerTip = withPowerTip,
+      withTooltip = withTooltip,
       withFlag = withFlag,
       withLink = withLink,
       withModLink = withModLink,
@@ -153,12 +153,12 @@ trait UserHelper {
       rating: Option[Int],
       flag: Option[String],
       withOnline: Boolean,
-      withPowerTip: Boolean,
+      withTooltip: Boolean,
       withFlag: Boolean,
       withLink: Boolean,
       withModLink: Boolean,
   )(implicit lang: Lang): Tag = {
-    val userCls = userClass(username, withOnline, withPowerTip)
+    val userCls = userClass(username, withOnline, withTooltip)
     val isBot   = title has lila.user.Title.BOT.value
     val tag =
       if (withLink)
@@ -184,13 +184,13 @@ trait UserHelper {
   protected def userClass(
       username: String,
       withOnline: Boolean,
-      withPowerTip: Boolean = true,
+      withTooltip: Boolean = true,
   ): List[(String, Boolean)] =
     (withOnline ?? List(
       (if (isOnline(User.normalize(username))) "online" else "offline") -> true,
     )) ::: List(
       "user-link" -> true,
-      "ulpt"      -> withPowerTip,
+      "ulpt"      -> withTooltip,
     )
 
   def userGameFilterTitle(u: User, nbs: UserInfo.NbGames, filter: GameFilter)(implicit

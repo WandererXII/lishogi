@@ -1,5 +1,7 @@
 package controllers
 
+import scala.concurrent.duration._
+
 import play.api.mvc._
 import views._
 
@@ -11,6 +13,9 @@ import lila.memo.CacheApi._
 
 final class KeyPages(env: Env)(implicit ec: scala.concurrent.ExecutionContext) {
 
+  implicit private val system: akka.actor.ActorSystem = env.system
+  private val widgetTimeout                           = 2.seconds
+
   def home(status: Results.Status)(implicit ctx: Context): Fu[Result] =
     homeHtml
       .dmap { html =>
@@ -20,6 +25,8 @@ final class KeyPages(env: Env)(implicit ec: scala.concurrent.ExecutionContext) {
   def homeHtml(implicit ctx: Context): Fu[Frag] =
     env
       .preloader(
+        puzzle = ctx.noBot ?? env.puzzle.daily.get.withTimeoutDefault(widgetTimeout, none),
+        articles = env.article.api.lobby(ctx.lang).withTimeoutDefault(widgetTimeout, Nil).nevermind,
         posts = env.forum.recent(ctx.me, env.team.cached.teamIdsList).nevermind,
         tours = env.tournament.pager.Featured.getHomepage.nevermind,
         simuls = env.simul.allCreatedFeaturable.get {}.nevermind,

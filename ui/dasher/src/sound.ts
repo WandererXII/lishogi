@@ -3,7 +3,7 @@ import { icons } from 'common/icons';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { bind, type Close, header } from './util';
+import { bind, type Close, header, savePref } from './util';
 
 interface Sound {
   key: SoundSet | ClockSoundSet;
@@ -47,9 +47,9 @@ export function ctrl(soundData: SoundData, redraw: Redraw, close: Close): SoundC
         soundApi.say({ en: 'Speech synthesis ready', ja: '音声合成の準備が整いました' });
       else soundApi.move();
 
-      window.lishogi.xhr
-        .text('POST', '/pref/soundSet', { formData: { set: key } })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save sound preference' }));
+      savePref('soundSet', { set: key }).catch(() =>
+        window.lishogi.announce({ msg: 'Failed to save sound preference' }),
+      );
 
       redraw();
     },
@@ -58,15 +58,16 @@ export function ctrl(soundData: SoundData, redraw: Redraw, close: Close): SoundC
 
       soundApi.play('low-time', 'clock');
 
-      window.lishogi.xhr
-        .text('POST', '/pref/clockSoundSet', { formData: { set: key } })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save sound preference' }));
+      savePref('clockSoundSet', { set: key }).catch(() =>
+        window.lishogi.announce({ msg: 'Failed to save sound preference' }),
+      );
 
       redraw();
     },
     volume(v: number) {
       soundApi.volume(v);
-      if (soundApi.soundSet() === 'speech')
+      if (this.activeTab === 'clock') soundApi.play('low-time', 'clock');
+      else if (soundApi.soundSet() === 'speech')
         soundApi.say({ en: 'Volume set', ja: '音量が設定されました' });
       else soundApi.move();
     },
@@ -84,8 +85,9 @@ export function view(ctrl: SoundCtrl): VNode {
       : ctrl.data.clock;
 
   return h(
-    `div.sub.sound.${soundApi.soundSet()}`,
+    'div.sub.sound',
     {
+      class: { silent: current === 'silent' },
       hook: {
         insert() {
           if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = ctrl.redraw;
@@ -95,16 +97,16 @@ export function view(ctrl: SoundCtrl): VNode {
     [
       header(i18n('sound'), ctrl.close),
       h(
-        'a.categ-tabs',
+        'div.categ-tabs',
         {
           hook: bind('click', e => {
-            const tab = ((e.target as HTMLElement).dataset.tab || 'standard') as Tab;
-            ctrl.setActiveTab(tab);
+            const tab = (e.target as HTMLElement).dataset.tab;
+            if (tab === 'system' || tab === 'clock') ctrl.setActiveTab(tab);
           }),
         },
         (['system', 'clock'] as const).map(v =>
           h(
-            'div',
+            'button',
             { attrs: { 'data-tab': v }, class: { active: ctrl.activeTab === v } },
             v === 'system' ? i18n('preferences:systemSound') : i18n('clock'),
           ),
@@ -132,7 +134,7 @@ function slider(ctrl: SoundCtrl): VNode {
       hook: {
         insert: vnode => {
           const el = vnode.elm as HTMLInputElement;
-          const setVolume = debounce(ctrl.volume, 300);
+          const setVolume = debounce(ctrl.volume.bind(ctrl), 300);
 
           el.value = soundApi.volume().toString();
           el.addEventListener('input', _ => {
@@ -155,31 +157,28 @@ const credits: Partial<Record<SoundSet | ClockSoundSet, string>> = {
 
 function soundView(ctrl: SoundCtrl, current: string) {
   return (s: Sound) =>
-    h(
-      'a.text',
-      {
-        hook: bind('click', () =>
-          ctrl.activeTab === 'system'
-            ? ctrl.set(s.key as SoundSet)
-            : ctrl.setClock(s.key as ClockSoundSet),
-        ),
-        class: { active: current === s.key },
-      },
-      [
+    h('div.sound-choice', { key: s.key }, [
+      h(
+        'button.text',
+        {
+          hook: bind('click', () =>
+            ctrl.activeTab === 'system'
+              ? ctrl.set(s.key as SoundSet)
+              : ctrl.setClock(s.key as ClockSoundSet),
+          ),
+          class: { active: current === s.key },
+        },
         useJapanese() ? s.ja : s.en,
-        credits[s.key]
-          ? h('a.credit-link', {
-              hook: bind('click', e => {
-                e.stopPropagation();
-              }),
-              attrs: {
-                'data-icon': icons.link,
-                title: credits[s.key]!,
-                href: credits[s.key]!,
-                target: '_blank',
-              },
-            })
-          : undefined,
-      ],
-    );
+      ),
+      credits[s.key]
+        ? h('a.credit-link', {
+            attrs: {
+              'data-icon': icons.link,
+              title: credits[s.key]!,
+              href: credits[s.key]!,
+              target: '_blank',
+            },
+          })
+        : undefined,
+    ]);
 }

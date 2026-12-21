@@ -26,12 +26,15 @@ declare global {
 
     interface ServerEval {
       best?: Usi;
+      cp?: number;
+      mate?: number;
+    }
+
+    interface CloudEvalHit {
       sfen: Sfen;
       knodes: number;
       depth: number;
       pvs: PvDataServer[];
-      cp?: number;
-      mate?: number;
       path: string;
     }
 
@@ -45,11 +48,6 @@ declare global {
       moves: string[];
       mate?: number;
       cp?: number;
-    }
-
-    interface TablebaseHit {
-      winner: Color | undefined;
-      best?: Usi;
     }
 
     interface Node {
@@ -66,10 +64,8 @@ declare global {
       threat?: LocalEval;
       ceval?: ClientEval;
       eval?: ServerEval;
-      tbhit?: TablebaseHit | null;
       glyphs?: Glyph[];
       clock?: Clock;
-      parentClock?: Clock;
       forceVariation?: boolean;
       shapes?: Shape[];
       comp?: boolean;

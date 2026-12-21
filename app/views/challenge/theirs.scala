@@ -19,7 +19,7 @@ object theirs {
     views.html.base.layout(
       title = challengeTitle(c),
       openGraph = challengeOpenGraph(c).some,
-      moreJs = bits.js(c, json, owner = false, color),
+      moreJs = bits.js(c, json, color),
       moreCss = cssTag("challenge.page"),
     ) {
       main(cls := "page-small challenge-page challenge-theirs box box-pad")(
@@ -75,7 +75,10 @@ object theirs {
                     p(
                       a(
                         cls := "button",
-                        href := s"${routes.Auth.login}?referrer=${routes.Round.gameOrChallengeDefault(c.id)}",
+                        href := s"${routes.Auth.login}?referrer=${urlencode(
+                            s"${routes.Round.gameOrChallengeDefault(c.id)}${color
+                                .??(cl => s"?color=${cl.name}")}",
+                          )}",
                       )(trans.signIn()),
                     ),
                   ),

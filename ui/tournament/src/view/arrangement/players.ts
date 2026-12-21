@@ -3,12 +3,12 @@ import { i18n, i18nPluralSame } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
 import type { ArrangementPlayer } from '../../interfaces';
-import { preloadUserTips, player as renderPlayer } from '../util';
+import { player as renderPlayer } from '../util';
 
 const maxlength = 15;
 
 let expanded = false;
-export function players(ctrl: TournamentController, klass?: string): VNode {
+export function players(ctrl: TournamentController): VNode {
   const players = ctrl.data.standing.players;
   const trimPlayers = players.length > maxlength && !expanded;
   const trimmedPlayers = (
@@ -17,7 +17,7 @@ export function players(ctrl: TournamentController, klass?: string): VNode {
 
   return h('div.slist-wrap', [
     trimmedPlayers.length
-      ? renderPlayers(ctrl, trimmedPlayers, klass)
+      ? renderPlayers(ctrl, trimmedPlayers)
       : h(
           'div.text.empty-tab',
           {
@@ -44,23 +44,11 @@ export function players(ctrl: TournamentController, klass?: string): VNode {
   ]);
 }
 
-function renderPlayers(
-  ctrl: TournamentController,
-  players: ArrangementPlayer[],
-  klass?: string,
-): VNode {
+function renderPlayers(ctrl: TournamentController, players: ArrangementPlayer[]): VNode {
   return h(
-    `table.slist.slist-clean.tour__standing${klass ? `.${klass}` : ''}`,
+    'table.slist.slist-clean.tour__standing',
     h(
       'tbody',
-      {
-        hook: {
-          insert: vnode => preloadUserTips(vnode.elm as HTMLElement),
-          update(_, vnode) {
-            preloadUserTips(vnode.elm as HTMLElement);
-          },
-        },
-      },
       players.map((p, i) => playerTr(ctrl, p as ArrangementPlayer, i + 1)),
     ),
   );

@@ -40,21 +40,19 @@ export function renderInlineCommentsOf(
   variant: VariantKey,
 ): MaybeVNodes {
   if (isEmpty(node.comments)) return [];
-  return node
-    .comments!.map(comment => {
-      const by = node.comments![1]
-        ? `<span class="by">${escapeHtml(authorText(comment.by))}</span>`
-        : '';
-      const truncated = truncateComment(comment.text, 150);
-      return h('comment', {
-        hook: innerHTML(
-          truncated,
-          text =>
-            by + enrichText(usiToNotation(node, parentNode, variant, replaceI18nPatterns(text))),
-        ),
-      });
-    })
-    .filter(c => !!c);
+  return node.comments!.map(comment => {
+    const by = node.comments![1]
+      ? `<span class="by">${escapeHtml(authorText(comment.by))}</span>`
+      : '';
+    const truncated = truncateComment(comment.text, 150);
+    return h('comment', {
+      hook: innerHTML(
+        truncated,
+        text =>
+          by + enrichText(usiToNotation(node, parentNode, variant, replaceI18nPatterns(text))),
+      ),
+    });
+  });
 }
 
 function authorText(author: Tree.CommentAuthor): string {

@@ -1,10 +1,11 @@
 import { defined, type Prop, prop } from 'common/common';
 import throttle from 'common/throttle';
+import { parseSfen } from 'shogiops/sfen';
 
 export interface EvalCache {
   onCeval(): void;
   fetch(path: Tree.Path, multiPv: number): void;
-  onCloudEval(serverEval: Tree.ServerEval): void;
+  onCloudEval(serverEval: Tree.CloudEvalHit): void;
   upgradable: Prop<boolean>;
 }
 
@@ -38,24 +39,25 @@ function toPutData(variant: VariantKey, ev: Tree.ClientEval) {
 }
 
 // from server eval to client eval
-function toCeval(e: Tree.ServerEval) {
-  const res: any = {
+function toCeval(e: Tree.CloudEvalHit): Tree.CloudEval {
+  const res: Tree.CloudEval = {
     sfen: e.sfen,
     nodes: e.knodes * 1000,
     depth: e.depth,
     pvs: e.pvs.map(from => {
       const to: Tree.PvData = {
-        moves: typeof from.moves === 'string' ? from.moves.split(' ') : from.moves,
+        moves: from.moves.split(' '),
       };
       if (defined(from.cp)) to.cp = from.cp;
       else to.mate = from.mate;
       return to;
     }),
     cloud: true,
+    maxDepth: undefined,
+    millis: undefined,
   };
   if (defined(res.pvs[0].cp)) res.cp = res.pvs[0].cp;
   else res.mate = res.pvs[0].mate;
-  res.cloud = true;
   return res;
 }
 
@@ -66,11 +68,38 @@ interface Opts {
   getNode: () => Tree.Node;
   send: Socket.Send;
   receive: (ev: Tree.ClientEval, path: Tree.Path, isThreat: boolean) => void;
+  multiPv: () => number;
+  enteringKingRule: () => boolean;
+}
+
+function legalMoveCount(variant: VariantKey, sfen: Sfen): number {
+  return parseSfen(variant, sfen, false).unwrap(
+    pos => {
+      let n = 0;
+      for (const dests of pos.allMoveDests().values()) n += dests.size();
+      for (const dests of pos.allDropDests().values()) n += dests.size();
+      return n;
+    },
+    _ => 0,
+  );
 }
 
 export function make(opts: Opts): EvalCache {
-  const fetchedBySfen: Record<string, Tree.ServerEval | undefined> = {};
+  const fetchedBySfen: Record<string, Tree.CloudEvalHit | undefined> = {};
+  const requestedMultiPv: Record<string, number> = {};
   const upgradable = prop(false);
+  // cloud evals are computed with the entering-king rule, and the server sends fewer lines
+  // than asked only when the position has fewer legal moves
+  const deliver = (serverEval: Tree.CloudEvalHit, path: Tree.Path) => {
+    if (!opts.enteringKingRule()) return;
+    const multiPv = opts.multiPv();
+    if (
+      serverEval.pvs.length < multiPv &&
+      serverEval.pvs.length < legalMoveCount(opts.variant, serverEval.sfen)
+    )
+      return;
+    opts.receive(toCeval(serverEval), path, false);
+  };
   return {
     onCeval: throttle(1000, () => {
       const node = opts.getNode();
@@ -90,14 +119,15 @@ export function make(opts: Opts): EvalCache {
     }),
     fetch(path: Tree.Path, multiPv: number): void {
       const node = opts.getNode();
-      if (node.ceval?.cloud || !opts.canGet()) return;
-      const serverEval = fetchedBySfen[node.sfen];
-      if (serverEval) {
-        opts.receive(toCeval(serverEval), path, false);
+      if (node.ceval?.cloud || !opts.canGet() || !opts.enteringKingRule()) return;
+      if (node.sfen in fetchedBySfen && requestedMultiPv[node.sfen] >= multiPv) {
+        const serverEval = fetchedBySfen[node.sfen];
+        if (serverEval) deliver(serverEval, path);
         return;
-      } else if (node.sfen in fetchedBySfen) return;
-      // waiting for response
-      else fetchedBySfen[node.sfen] = undefined; // mark as waiting
+      }
+      // keep an earlier eval, if any, for evalPut
+      if (!(node.sfen in fetchedBySfen)) fetchedBySfen[node.sfen] = undefined;
+      requestedMultiPv[node.sfen] = multiPv;
       const obj: any = {
         sfen: node.sfen,
         path,
@@ -109,7 +139,7 @@ export function make(opts: Opts): EvalCache {
     },
     onCloudEval(serverEval) {
       fetchedBySfen[serverEval.sfen] = serverEval;
-      opts.receive(toCeval(serverEval), serverEval.path, false);
+      deliver(serverEval, serverEval.path);
     },
     upgradable,
   };

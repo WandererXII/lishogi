@@ -403,12 +403,13 @@ final class Article(env: Env) extends LilaController(env) {
   def documentation(key: String) =
     Open { implicit ctx =>
       pageHit
-      OptionOk(api.bySystemKey(s"doc-$key")) {
-        case art => {
+      api.bySystemKey(s"doc-$key") flatMap {
+        case Some(art) =>
           val lang = ArticleModel.Lang.resolve(art.langCodes, ctx.lang)
           val r    = api.renderMarkdown(art, lang)
-          views.html.site.documentation.article(key, art, r, lang)
-        }
+          Ok(views.html.site.documentation.article(key, art, r, lang)).fuccess
+        case None if key == "rules" => Ok(views.html.site.documentation.emptyRules).fuccess
+        case None                   => notFound
       }
     }
 

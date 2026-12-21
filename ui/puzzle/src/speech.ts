@@ -6,8 +6,7 @@ export function setup(): void {
 }
 
 function onSpeechChange(enabled: boolean): void {
-  if (!window.lishogi.modules.speech && enabled) loadLishogiScript('speech');
-  else if (window.lishogi.modules.speech && !enabled) window.lishogi.modules.speech = undefined;
+  if (enabled) loadLishogiScript('speech');
 }
 
 export function node(n: Tree.Node, cut: boolean): void {

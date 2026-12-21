@@ -43,7 +43,8 @@ function podiumPosition(p: ArrangementPlayer, pos: string, games: Arrangement[])
 }
 
 export function arrangementPodium(ctrl: TournamentController): VNode {
-  const p = ([...ctrl.data.standing.players] as ArrangementPlayer[])
+  const p = (ctrl.data.standing.players as ArrangementPlayer[])
+    .filter(p => !p.kicked)
     .sort((a, b) => b.magicScore - a.magicScore)
     .slice(0, 3);
   const games = ctrl.data.standing.arrangements.filter(a => !!a.gameId);

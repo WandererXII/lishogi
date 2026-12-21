@@ -21,7 +21,6 @@ export interface ArenaPlayer extends BasePlayer {
 
 export interface ArrangementPlayer extends BasePlayer {
   id: string;
-  order: number;
   score: number;
   magicScore: number;
   kicked?: boolean;
@@ -31,21 +30,21 @@ export interface ArrangementPlayer extends BasePlayer {
 export type TourPlayer = ArenaPlayer | ArrangementPlayer;
 
 interface Sheet {
-  scores: number[];
+  scores: (number | [number, number])[];
   total: number;
   fire?: boolean;
 }
 
 export interface Standing {
   failed?: boolean;
-  page: number;
+  page?: number;
   players: ArenaPlayer[] | ArrangementPlayer[];
   arrangements: Arrangement[];
 }
 
 export interface TournamentOpts {
   data: TournamentDataFull;
-  userId: string;
+  userId: string | null;
   chat: any;
   challenges?: ChallengeData;
   classes: string;
@@ -59,6 +58,7 @@ export interface TournamentOpts {
 
 export interface TournamentDataBase {
   nbPlayers: number;
+  nbActivePlayers?: number;
   duels: any[];
   standing: Standing;
   isStarted?: boolean;
@@ -89,7 +89,7 @@ export interface TournamentDataBase {
 
 export interface Podium extends ArenaPlayer {
   nb: SheetData;
-  performance: string;
+  performance?: number;
 }
 
 interface SheetData {
@@ -122,27 +122,18 @@ export interface TournamentDataFull extends TournamentDataBase {
   minutes: number;
   perf: {
     icon: string;
-    name: string;
   };
   clock: TimeControl;
-  variant: VariantKey;
-  rated: boolean;
-  spotlight: Spotlight;
   berserkable?: boolean;
   maxGames?: number;
-  position?: {
-    name: string;
-    sfen: string;
-  };
   verdicts?: any;
   schedule?: {
     freq: string;
-    speed: string;
   };
   private?: boolean;
   proverb?: Proverb;
   defender?: string; // shield
-  animal: {
+  animal?: {
     name: string;
     url: string;
   };
@@ -151,7 +142,7 @@ export interface TournamentDataFull extends TournamentDataBase {
 
 interface TCRealTime {
   limit: number;
-  byoymi: number;
+  byoyomi: number;
   increment: number;
 }
 
@@ -161,16 +152,12 @@ interface TCCorres {
 
 type TimeControl = TCRealTime | TCCorres;
 
-interface Spotlight {
-  headline: string;
-  description: string;
-}
-
 export interface TeamBattle {
   teams: {
     [id: string]: string;
   };
-  joinWith: string[];
+  joinWith?: string[];
+  nbLeaders: number;
   hasMoreThanTenTeams?: boolean;
 }
 
@@ -178,17 +165,17 @@ export interface RankedTeam {
   id: string;
   rank: number;
   score: number;
-  players: TeamPlayer[];
+  players: {
+    user: LightUser;
+    score: number;
+  }[];
 }
 
-interface TeamPlayer {
-  user: {
-    name: string;
-  };
+interface TeamInfoPlayer {
   name: string;
   rating: number;
   score: number;
-  fire: boolean;
+  fire?: boolean;
   title?: string;
 }
 
@@ -199,8 +186,6 @@ export interface Pages {
 }
 
 export interface PageData {
-  currentPage: number;
-  maxPerPage: number;
   from: number;
   to: number;
   currentPageResults: Page;
@@ -219,7 +204,7 @@ export interface TeamInfo {
   rating: number;
   perf: number;
   score: number;
-  topPlayers: TeamPlayer[];
+  topPlayers: TeamInfoPlayer[];
 }
 
 export interface Duel {
@@ -249,7 +234,6 @@ export interface Arrangement {
   startedAt?: number;
   status?: StatusId;
   winner?: string;
-  plies?: number;
   scheduledAt?: number;
   locked?: boolean;
 }
@@ -269,5 +253,4 @@ export type NewArrangement = Partial<Arrangement> & { origin?: Partial<Arrangeme
 
 export interface NewArrangementSettings {
   points?: Points;
-  scheduledAt?: number;
 }

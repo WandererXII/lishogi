@@ -7,6 +7,7 @@ import * as status from 'game/status';
 import { studyModal } from 'game/view/post-game-study';
 import { i18n, i18nPluralSame, i18nVdomPlural } from 'i18n';
 import { isHandicap } from 'shogiops/handicaps';
+import { initialSfen } from 'shogiops/sfen';
 import { type Hooks, h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import type { RoundData } from '../interfaces';
@@ -141,6 +142,13 @@ function rematchUrl(d: RoundData): string {
   return gameRoute(d.game.rematch!, (handicap ? d.player : d.opponent).color);
 }
 
+function canRematch(d: RoundData): boolean {
+  return (
+    d.opponent.onGame ||
+    (!d.clock && !!((d.player.user && d.opponent.user) || d.opponent.offeringRematch))
+  );
+}
+
 function rematchButtons(ctrl: RoundController): MaybeVNodes {
   const d = ctrl.data;
   const me = !!d.player.offeringRematch;
@@ -168,7 +176,7 @@ function rematchButtons(ctrl: RoundController): MaybeVNodes {
           me,
           glowing: them,
           'rubber-band': them,
-          disabled: !me && !(d.opponent.onGame || (!d.clock && d.player.user && d.opponent.user)),
+          disabled: !me && !canRematch(d),
         },
         attrs: {
           'data-icon': icons.challenge,
@@ -180,7 +188,7 @@ function rematchButtons(ctrl: RoundController): MaybeVNodes {
         },
         hook: util.bind(
           'click',
-          e => {
+          () => {
             const d = ctrl.data;
             if (d.game.rematch) location.href = rematchUrl(d);
             else if (d.player.offeringRematch) {
@@ -189,8 +197,7 @@ function rematchButtons(ctrl: RoundController): MaybeVNodes {
             } else if (d.opponent.onGame || (!d.clock && d.opponent.offeringRematch)) {
               d.player.offeringRematch = true;
               ctrl.socket.send('rematch-yes');
-            } else if (!(e.target as HTMLElement).classList.contains('disabled'))
-              ctrl.challengeRematch();
+            } else if (canRematch(d)) ctrl.challengeRematch();
           },
           ctrl.redraw,
         ),
@@ -406,7 +413,16 @@ export function cancelDrawOffer(ctrl: RoundController): MaybeVNode {
         {
           hook: util.onInsert(ctrl.autoScroll),
         },
-        [h('p', i18n('drawOfferSent'))],
+        [
+          h('p', i18n('drawOfferSent')),
+          h(
+            'button.button',
+            {
+              hook: util.bind('click', () => ctrl.socket.sendLoading('draw-no')),
+            },
+            i18n('cancel'),
+          ),
+        ],
       )
     : null;
 }
@@ -418,7 +434,16 @@ export function cancelPauseOffer(ctrl: RoundController): MaybeVNode {
         {
           hook: util.onInsert(ctrl.autoScroll),
         },
-        [h('p', i18n('adjournmentOfferSent'))],
+        [
+          h('p', i18n('adjournmentOfferSent')),
+          h(
+            'button.button',
+            {
+              hook: util.bind('click', () => ctrl.socket.sendLoading('pause-no')),
+            },
+            i18n('cancel'),
+          ),
+        ],
       )
     : null;
 }
@@ -579,17 +604,29 @@ export function backToTournament(ctrl: RoundController): VNode | undefined {
 }
 
 export function moretime(ctrl: RoundController): MaybeVNode {
-  return game.moretimeable(ctrl.data)
-    ? h('a.moretime', {
-        attrs: {
-          title: ctrl.data.clock
-            ? i18nPluralSame('giveNbSeconds', ctrl.data.clock.moretime)
-            : i18n('preferences:giveMoreTime'),
-          'data-icon': icons.createNew,
-        },
-        hook: util.bind('click', ctrl.socket.moreTime),
-      })
-    : null;
+  if (
+    !game.moretimeable(ctrl.data) ||
+    (ctrl.clock && !ctrl.clock.canReceiveTime(ctrl.data.opponent.color))
+  )
+    return null;
+  const title = ctrl.data.clock
+    ? i18nPluralSame('giveNbSeconds', ctrl.data.clock.moretime)
+    : i18n('preferences:giveMoreTime');
+  const hook = util.bind('click', ctrl.socket.moreTime);
+  return ctrl.nvui
+    ? h('button.moretime', { hook }, title)
+    : h('a.moretime', { attrs: { title, 'data-icon': icons.createNew }, hook });
+}
+
+// same as playerCouldRematch in modules/game/src/main/Game.scala
+function isShortCustomAiGame(d: RoundData): boolean {
+  return (
+    game.hasAi(d) &&
+    !!d.clock &&
+    d.clock.initial < 60 &&
+    !!d.game.initialSfen &&
+    d.game.initialSfen !== initialSfen(d.game.variant.key)
+  );
 }
 
 export function followUp(ctrl: RoundController): VNode {
@@ -599,7 +636,8 @@ export function followUp(ctrl: RoundController): VNode {
     (status.finished(d) || status.aborted(d)) &&
     !d.tournament &&
     !d.simul &&
-    !d.game.boosted;
+    !d.game.boosted &&
+    !isShortCustomAiGame(d);
   const newable = (status.finished(d) || status.aborted(d)) && d.game.source === 'lobby';
   const rematchZone = ctrl.challengeRematched
     ? [

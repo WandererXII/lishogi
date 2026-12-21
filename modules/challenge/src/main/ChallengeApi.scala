@@ -142,9 +142,10 @@ final class ChallengeApi(
       // challenge was read before the queue, it may have been canceled, declined or joined since
       repo.byId(challenge.id).dmap(_.filter(c => c.active && c.canJoin(user, sid))) flatMap {
         _ ?? { c =>
-          if (c.challengerIsOpen)
-            repo.setChallenger(c.setChallenger(user, sid), color) inject none
-          else
+          if (c.challengerIsOpen) {
+            val joined = c.setChallenger(user, sid)
+            repo.setChallenger(joined, color) >>- uncacheAndNotify(joined) inject none
+          } else
             joiner(c, user, color).flatMap {
               _ ?? { pov =>
                 (repo accept c) >>- {

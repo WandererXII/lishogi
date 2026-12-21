@@ -218,7 +218,7 @@ object replay {
                 ),
               ),
               div(cls := "analyse__acpl"),
-              views.html.chat.membersGame,
+              views.html.chat.members,
             ),
         ),
       ),

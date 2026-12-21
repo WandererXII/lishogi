@@ -2,7 +2,7 @@ import { i18n } from 'i18n';
 import { check, not } from '../assert';
 import type { IncompleteLevel, IncompleteStage } from '../interfaces';
 import { createLevel } from '../level';
-import { arrow, checkShapes, concat, initial } from '../shapes';
+import { arrow, initial } from '../shapes';
 
 const levels: IncompleteLevel[] = [
   {
@@ -11,7 +11,7 @@ const levels: IncompleteLevel[] = [
     nbMoves: 1,
     success: check('gote'),
     failure: not(check('gote')),
-    drawShapes: concat(initial([arrow('4a', '2a')]), checkShapes),
+    drawShapes: initial([arrow('4a', '2a')]),
   },
   {
     goal: i18n('learn:checkInOneGoal'),
@@ -19,7 +19,6 @@ const levels: IncompleteLevel[] = [
     nbMoves: 1,
     success: check('gote'),
     failure: not(check('gote')),
-    drawShapes: checkShapes,
   },
   {
     goal: i18n('learn:checkInOneGoal'),
@@ -27,7 +26,6 @@ const levels: IncompleteLevel[] = [
     nbMoves: 1,
     success: check('gote'),
     failure: not(check('gote')),
-    drawShapes: checkShapes,
   },
   {
     goal: i18n('learn:checkInOneGoal'),

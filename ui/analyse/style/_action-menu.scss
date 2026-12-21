@@ -1,17 +1,29 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/variables';
+@use 'pkg:common/component/dropdown-menu';
 @use 'pkg:common/theme';
 @use 'local';
 
-.action-menu {
-  flex: 1 1 0; // 0 size forces vertical scrollbar
-  display: flex;
-  flex-flow: column;
-  overflow: auto;
+.analyse__controls {
+  position: relative;
+}
+
+.dropdown-menu.action-menu {
+  align-items: stretch;
+  width: 21em;
+  max-width: 100%;
+  max-height: 75vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: variables.$block-gap;
-  border-top: 3px solid theme.$c-secondary;
-  border-bottom: 3px solid theme.$c-secondary;
+  font-size: 0.9em;
+
+  @include breakpoint.breakpoint(local.$mq-col1) {
+    // The scrollable toolbar occupies the first two thirds of the mobile controls.
+    right: auto;
+    left: max(0px, calc(66.6667% - 21em));
+  }
 
   h2 {
     font-size: 1em;
@@ -41,7 +53,7 @@
     }
   }
 
-  &__tools {
+  .action-menu__tools {
     flex: 0 0 auto;
     display: flex;
     flex-flow: row wrap;
@@ -98,28 +110,12 @@
     flex: 0 0 auto;
     margin-top: variables.$block-gap;
     display: flex;
+    align-items: center;
+    gap: 0.5em;
 
     label {
       flex: 4 1 auto;
       cursor: pointer;
-      white-space: nowrap;
-    }
-
-    input[type='range'] {
-      flex: 1 4 auto;
-      padding: 0 1em;
-      height: 1.6em;
-      width: 100%;
-    }
-
-    &[min='0'] {
-      padding: 0;
-    }
-
-    .range_value {
-      flex: 0 0 auto;
-      display: block;
-      text-align: right;
     }
   }
 }

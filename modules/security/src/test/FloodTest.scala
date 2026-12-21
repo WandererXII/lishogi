@@ -1,5 +1,7 @@
 package lila.security
 
+import scala.concurrent.duration._
+
 import org.joda.time.Instant
 import org.specs2.mutable.Specification
 
@@ -34,6 +36,19 @@ class FloodTest extends Specification {
 
       isDup(m("hey"), List(m(s"hey!"))) must beTrue
       isDup(m("hey"), List(m(s"hey!!"))) must beFalse
+    }
+  }
+
+  "allowMessage" should {
+    "still reject the 6th quick message and duplicates" in {
+      val f = new Flood(1.minute)
+      List("alpha one", "bravo two two", "charlie three!!", "delta 4444 x", "echo zzzzzzzzzz").map(
+        f.allowMessage("u", _),
+      ) must_== List.fill(5)(true)
+      f.allowMessage("u", "completely different text xyz") must beFalse
+      val g = new Flood(1.minute)
+      g.allowMessage("v", "hello there") must beTrue
+      g.allowMessage("v", "hello there") must beFalse
     }
   }
 }

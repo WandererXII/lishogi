@@ -7,6 +7,7 @@ import { bind } from './util';
 
 export default function (ctrl: DasherCtrl): VNode {
   const d = ctrl.data;
+  const playing = document.body.classList.contains('playing');
 
   function userLinks(): VNode | null {
     return d.user
@@ -24,7 +25,7 @@ export default function (ctrl: DasherCtrl): VNode {
             linkCfg(
               '/account/preferences/game-display',
               icons.gear,
-              ctrl.opts.playing ? { target: '_blank' } : undefined,
+              playing ? { target: '_blank' } : undefined,
             ),
             i18n('preferences:preferences'),
           ),
@@ -34,7 +35,7 @@ export default function (ctrl: DasherCtrl): VNode {
             linkCfg(
               `/insights/${d.user.name}`,
               icons.target,
-              ctrl.opts.playing ? { target: '_blank' } : undefined,
+              playing ? { target: '_blank' } : undefined,
             ),
             i18n('insights:insights'),
           ),
@@ -67,22 +68,22 @@ export default function (ctrl: DasherCtrl): VNode {
       : null;
   }
 
-  const langs = h('a.sub', modeCfg(ctrl, 'langs'), i18n('language'));
+  const langs = h('button.sub', modeCfg(ctrl, 'langs'), i18n('language'));
 
-  const sound = h('a.sub', modeCfg(ctrl, 'sound'), i18n('sound'));
+  const sound = h('button.sub', modeCfg(ctrl, 'sound'), i18n('sound'));
 
-  const background = h('a.sub', modeCfg(ctrl, 'background'), i18n('background'));
+  const background = h('button.sub', modeCfg(ctrl, 'background'), i18n('background'));
 
-  const theme = h('a.sub', modeCfg(ctrl, 'theme'), i18n('boardTheme'));
+  const theme = h('button.sub', modeCfg(ctrl, 'theme'), i18n('boardTheme'));
 
-  const piece = h('a.sub', modeCfg(ctrl, 'piece'), i18n('pieceSet'));
+  const piece = h('button.sub', modeCfg(ctrl, 'piece'), i18n('pieceSet'));
 
-  const notation = h('a.sub', modeCfg(ctrl, 'notation'), i18n('notationSystem'));
+  const notation = h('button.sub', modeCfg(ctrl, 'notation'), i18n('notationSystem'));
 
-  const zenToggle = ctrl.opts.playing
+  const zenToggle = playing
     ? h('div.zen.selector', [
         h(
-          'a.text',
+          'button.text',
           {
             attrs: {
               'data-icon': icons.correct,
@@ -116,6 +117,6 @@ function linkCfg(href: string, icon: string, more: any = undefined): any {
 function modeCfg(ctrl: DasherCtrl, m: Mode): any {
   return {
     hook: bind('click', () => ctrl.setMode(m)),
-    attrs: { 'data-icon': icons.right },
+    attrs: { 'data-icon': icons.right, 'data-mode': m },
   };
 }

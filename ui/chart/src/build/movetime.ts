@@ -1,4 +1,4 @@
-import type { Chart, ChartDataset, PointStyle } from 'chart.js';
+import type { Chart, ChartDataset } from 'chart.js';
 import { cssVar } from 'common/styles';
 import { plyOffset } from 'game/game';
 import { i18nPluralSame } from 'i18n';
@@ -38,8 +38,6 @@ function movetime(
   };
   const labels: string[] = [];
   const colors = ['sente', 'gote'] as const;
-  const pointStyles: { sente: PointStyle[]; gote: PointStyle[] } = { sente: [], gote: [] };
-  const pointRadius: { sente: number[]; gote: number[] } = { sente: [], gote: [] };
 
   const tree = data.treeParts;
   const firstPly = tree[0].ply;
@@ -72,14 +70,7 @@ function movetime(
       y: color ? y : -y,
     };
 
-    if (blurs[color].shift() === '1') {
-      pointStyles[colorName].push('rect');
-      pointRadius[colorName].push(4.5);
-      label += ' [blur]';
-    } else {
-      pointStyles[colorName].push('circle');
-      pointRadius[colorName].push(0);
-    }
+    if (blurs[color].shift() === '1') label += ' [blur]';
 
     const seconds = (centis / 100).toFixed(centis >= 200 ? 1 : 2);
     label += `\n${i18nPluralSame('nbSeconds', Number(seconds))}`;
@@ -90,7 +81,7 @@ function movetime(
       if (data.game.status.name === 'outoftime') clock = 0;
       else if (data.clock) {
         const prevClock = tree[x - 1].clock;
-        if (prevClock) clock = prevClock + data.clock.increment - centis;
+        if (prevClock) clock = prevClock - centis;
       }
     }
     if (clock) {
@@ -144,7 +135,6 @@ function movetime(
     data: moveSeriesPlot[color].map(point => ({ x: point.x, y: point.y / moveSeriesMax })),
     maxBarThickness: 75,
     backgroundColor: color === 'sente' ? cssVar('--c-sente2') : cssVar('--c-gote2'),
-    hitRadius: 200,
     grouped: false,
     categoryPercentage: 2,
     barPercentage: 1,
@@ -154,11 +144,12 @@ function movetime(
     datalabels: { display: false },
   }));
   const datasets: ChartDataset<any>[] = [];
-  if (labels.length > 8) {
+  const showClocks = data.clock?.initial !== 0 && totalSeriesMax > 0;
+  if (labels.length > 8 || !showClocks) {
     datasets.push(...moveSeriesSet);
   }
 
-  if (data.clock?.initial !== 0) {
+  if (showClocks) {
     datasets.push(...lineBuilder(totalSeriesPlot, false));
     datasets.push(...lineBuilder(totalSeriesPlot, true));
   }
@@ -167,7 +158,7 @@ function movetime(
   if (byoEntry?.sente)
     datasets.push(plyLine(byoEntry.sente * 2 - 1, false, { borderColor: senteColor() }));
   if (byoEntry?.gote)
-    datasets.push(plyLine(byoEntry.gote * 2 - 1, false, { borderColor: goteColor() }));
+    datasets.push(plyLine(byoEntry.gote * 2, false, { borderColor: goteColor() }));
 
   const config: Chart['config'] = {
     type: 'line' /* Needed for compat. with plyline.
@@ -198,16 +189,16 @@ function movetime(
         tooltip: {
           ...tooltipConfig,
           callbacks: {
-            title: (items: any) =>
-              labels[items[0].dataset.label === 'bar' ? items[0].parsed.x * 2 : items[0].parsed.x],
+            title: (items: any) => labels[items[0].parsed.x],
             label: () => '',
           },
         },
       },
-      onClick(_event, elements, _chart) {
-        let blackOffset = elements[0].datasetIndex & 1;
-        if ((firstPly & 1) !== 0) blackOffset = blackOffset ^ 1;
-        window.lishogi.pubsub.emit('analysis.chart.click', elements[0].index * 2 + blackOffset);
+      onClick(_event, elements, chart) {
+        const el = elements.find(e => chart.data.datasets[e.datasetIndex].label !== 'ply');
+        if (!el) return;
+        const point = chart.data.datasets[el.datasetIndex].data[el.index] as MovePoint;
+        window.lishogi.pubsub.emit('analysis.chart.click', point.x - firstPly - 1);
       },
     },
   };

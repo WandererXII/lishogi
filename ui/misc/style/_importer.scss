@@ -35,16 +35,6 @@ main.importer {
       }
     }
 
-    label.notation {
-      display: block;
-      margin-bottom: 1em;
-    }
-
-    label.notation span {
-      display: block;
-      margin-bottom: 1em;
-    }
-
     textarea {
       width: 98%;
       height: 50vh !important;
@@ -58,15 +48,6 @@ main.importer {
     .form-check > small {
       display: flex;
       justify-content: center;
-    }
-
-    .analyse > span {
-      float: left;
-      margin-right: 10px;
-    }
-
-    .analyse > label {
-      cursor: pointer;
     }
 
     .upload input {
@@ -86,10 +67,6 @@ main.importer {
     pre.error {
       max-width: 90vw;
       overflow-x: auto;
-    }
-
-    .wait {
-      display: none;
     }
   }
 }

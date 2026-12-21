@@ -4,6 +4,7 @@ import { bind, type MaybeVNodes, onInsert } from './snabbdom';
 
 interface Modal {
   class?: string;
+  key?: string; // set when several modals can replace each other in the same parent
   content: MaybeVNodes;
   onInsert?: (el: HTMLElement) => void;
   onClose(): void;
@@ -13,6 +14,7 @@ export function modal(d: Modal): VNode {
   return h(
     'div#modal-overlay',
     {
+      key: d.key,
       hook: bind('mousedown', d.onClose),
     },
     [

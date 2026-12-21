@@ -10,7 +10,6 @@ export interface CorresClockData {
 
 export interface CorresClockController {
   root: RoundController;
-  data: CorresClockData;
   update(sente: Seconds, gote: Seconds): void;
   tick(color: Color): void;
   millisOf(color: Color): Millis;
@@ -29,12 +28,21 @@ export function ctrl(
 ): CorresClockController {
   let times: Times;
 
+  // the gift eligibility is read from the game data
+  function syncData(): void {
+    const d = root.data.correspondence;
+    if (!d) return;
+    d.sente = times.sente / 1000;
+    d.gote = times.gote / 1000;
+  }
+
   function update(sente: Seconds, gote: Seconds): void {
     times = {
       sente: sente * 1000,
       gote: gote * 1000,
       lastUpdate: performance.now(),
     };
+    syncData();
   }
   update(data.sente, data.gote);
 
@@ -42,6 +50,7 @@ export function ctrl(
     const now = performance.now();
     times[color] -= now - times.lastUpdate;
     times.lastUpdate = now;
+    syncData();
     if (times[color] <= 0) onFlag();
   }
 
@@ -51,7 +60,6 @@ export function ctrl(
 
   return {
     root,
-    data,
     millisOf,
     update,
     tick,

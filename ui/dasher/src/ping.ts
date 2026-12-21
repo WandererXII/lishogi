@@ -1,4 +1,5 @@
 import { defined } from 'common/common';
+import { wsOnOpen, wsSend } from 'common/ws';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 
@@ -19,7 +20,13 @@ export function ctrl(redraw: Redraw): PingCtrl {
 
   const hub = window.lishogi.pubsub;
 
-  hub.emit('socket.send', 'moveLat', true);
+  wsOnOpen(() => {
+    if (data.server !== undefined) {
+      data.server = undefined;
+      redraw();
+    }
+    wsSend('moveLat', true);
+  });
   hub.on('socket.lag', lag => {
     data.ping = Math.round(lag);
     redraw();

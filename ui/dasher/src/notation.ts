@@ -1,7 +1,7 @@
 import { type PrefTypes, prefs } from 'common/prefs';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { bind, type Close, header } from './util';
+import { bind, type Close, header, savePref } from './util';
 
 type Notation = PrefTypes['notation'];
 
@@ -13,7 +13,6 @@ export interface NotationData {
 export interface NotationCtrl {
   set(n: Notation): void;
   data: NotationData;
-  redraw: Redraw;
   close: Close;
 }
 
@@ -21,7 +20,7 @@ export function ctrl(data: NotationData, redraw: Redraw, close: Close): Notation
   return {
     set(n: Notation) {
       data.current = n;
-      window.lishogi.xhr.text('POST', '/pref/notation', { formData: { notation: n } }).then(
+      savePref('notation', { notation: n }).then(
         () => {
           if (confirm(i18n('pageReload'))) {
             window.lishogi.reload();
@@ -32,7 +31,6 @@ export function ctrl(data: NotationData, redraw: Redraw, close: Close): Notation
       redraw();
     },
     data,
-    redraw,
     close,
   };
 }
@@ -49,7 +47,7 @@ export function view(ctrl: NotationCtrl): VNode {
 function notationView(ctrl: NotationCtrl, current: Notation) {
   return (n: Notation) =>
     h(
-      'a.text',
+      'button.text',
       {
         hook: bind('click', () => ctrl.set(n)),
         class: { active: current === n },

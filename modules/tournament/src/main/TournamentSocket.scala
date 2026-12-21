@@ -162,8 +162,8 @@ final private class TournamentSocket(
             d      <- o obj "d"
             arrId   = d.str("id")
             name    = d.str("name").map(_.take(32)).filter(_.nonEmpty)
-            userId1 = d.str("user1").map(User.normalize)
-            userId2 = d.str("user2").map(User.normalize)
+            userId1 = d.str("user1").map(User.normalize).filter(_.nonEmpty)
+            userId2 = d.str("user2").map(User.normalize).filter(_.nonEmpty)
             color   = d.boolean("color").map(shogi.Color.fromSente)
             points = d
               .str("points")

@@ -27,14 +27,18 @@ final class NoteApi(
   import reactivemongo.api.bson._
   implicit private val noteBSONHandler: BSONDocumentHandler[Note] = Macros.handler[Note]
 
-  def get(user: User, me: User, isMod: Boolean): Fu[List[Note]] =
+  // Restricted notes are left out in the query, so that they don't use up the limit
+  private def modNotes(withDox: Boolean) =
+    $doc("mod" -> true) ++ (!withDox ?? $doc("dox" -> false))
+
+  def get(user: User, me: User, isMod: Boolean, withDox: Boolean): Fu[List[Note]] =
     coll
       .find(
         $doc("to" -> user.id) ++ {
           if (isMod)
             $or(
               $doc("from" -> me.id),
-              $doc("mod"  -> true),
+              modNotes(withDox),
             )
           else $doc("from" -> me.id)
         },
@@ -43,9 +47,9 @@ final class NoteApi(
       .cursor[Note]()
       .list(20)
 
-  def forMod(id: User.ID): Fu[List[Note]] =
+  def forMod(id: User.ID, withDox: Boolean): Fu[List[Note]] =
     coll
-      .find($doc("to" -> id, "mod" -> true))
+      .find($doc("to" -> id) ++ modNotes(withDox))
       .sort($sort desc "date")
       .cursor[Note]()
       .list(20)

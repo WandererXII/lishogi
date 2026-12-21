@@ -34,7 +34,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
         );
       }, 50);
     });
-    li.pubsub.on('analysis.change', (sfen: Sfen, _) => {
+    li.pubsub.on('analysis.change', (sfen: Sfen) => {
       const nextInputHash = sfen;
       if (sfen && nextInputHash !== lastInputHash) {
         inputSfen.value = sfen;
@@ -54,7 +54,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
   }
   function startAdvantageChart() {
     if (advChart || li.modules.analyseNvui) return;
-    const loading = !data.treeParts[0].eval || !Object.keys(data.treeParts[0].eval).length;
+    const loading = !data.analysis || !!data.analysis.partial;
     const $panel = $panels.filter('.computer-analysis');
     if (!$('#acpl-chart-container').length)
       $panel.html(
@@ -127,8 +127,8 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
   }
 
   $panels.on('click', '.embed-howto', function (this: HTMLElement) {
-    const url = `${baseUrl()}/embed/${data.game.id}${location.hash}`;
-    const iframe = `<iframe src="${url}?theme=auto&bg=auto"\nwidth="600" height="371" frameborder="0"></iframe>`;
+    const url = `${baseUrl()}/embed/${data.game.id}?theme=auto&bg=auto${location.hash}`;
+    const iframe = `<iframe src="${url}"\nwidth="600" height="371" frameborder="0"></iframe>`;
     modalJs({
       class: 'modal-embed',
       content: `<strong style="font-size:1.5em">${$(this).html()}</strong>
@@ -165,7 +165,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
 
     checkboxes.forEach(checkbox => {
       const param = checkbox.value;
-      const stored = localStorage.getItem(`game-export.notation-${param}`);
+      const stored = window.lishogi.storage.get(`game-export.notation-${param}`);
       const enabled = stored !== null ? stored === 'true' : param === 'clocks';
 
       checkbox.checked = enabled;

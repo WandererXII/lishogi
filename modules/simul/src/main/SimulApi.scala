@@ -42,9 +42,16 @@ final class SimulApi(
       name = "simulApi",
     )
 
+  @volatile private var featuredIds = Set.empty[Simul.ID]
+
   val allCreatedFeaturable = cacheApi.unit[List[Simul]] {
     _.refreshAfterWrite(30 seconds)
-      .buildAsyncFuture(_ => repo.allCreatedFeaturable)
+      .buildAsyncFuture { _ =>
+        repo.allCreatedFeaturable map { simuls =>
+          featuredIds = simuls.view.map(_.id).toSet
+          simuls
+        }
+      }
   }
 
   def currentHostIds: Fu[Set[String]] = currentHostIdsCache.get {}
@@ -131,7 +138,7 @@ final class SimulApi(
   private val joinPropagated = new lila.memo.ExpireSetMemo(1 day)
 
   private def withApplicant(simul: Simul, user: User, variantKey: String): Simul =
-    if (simul.nbAccepted >= Game.maxPlayingRealtime) simul
+    if (simul.isFull) simul
     else {
       val updated = Variant(variantKey).filter(simul.variants.contains).fold(simul) { variant =>
         simul addApplicant SimulApplicant.make(
@@ -159,7 +166,7 @@ final class SimulApi(
     userRepo byId userId flatMap {
       _ ?? { user =>
         WithSimul(repo.findCreated, simulId) { simul =>
-          if (accepted && simul.nbAccepted >= Game.maxPlayingRealtime) simul
+          if (accepted && simul.isFull) simul
           else simul.accept(user.id, accepted)
         }
       }
@@ -266,10 +273,10 @@ final class SimulApi(
       pairingAndNumber: (SimulPairing, Int),
   ): Fu[(Game, shogi.Color)] =
     pairingAndNumber match {
-      case (pairing, number) =>
+      case (pairing, _) =>
         for {
           user <- userRepo byId pairing.player.user orFail s"No user with id ${pairing.player.user}"
-          hostColor = simul.hostColor | shogi.Color.fromSente(number % 2 == 0)
+          hostColor = pairing.hostColor
           senteUser = hostColor.fold(host, user)
           goteUser  = hostColor.fold(user, host)
           position  = shogi.Position(simul.position, pairing.player.variant)
@@ -321,6 +328,17 @@ final class SimulApi(
       ),
     )
     def apply(): Unit = { debouncer ! Debouncer.Nothing }
+  }
+
+  // host presence expires without an event, so open lists are told when the featured set changes
+  system.scheduler.scheduleWithFixedDelay(20 seconds, 15 seconds) { () =>
+    repo.allCreatedFeaturable foreach { simuls =>
+      val ids = simuls.view.map(_.id).toSet
+      if (ids != featuredIds) {
+        featuredIds = ids
+        publish()
+      }
+    }
   }
 
   private def WithSimul(

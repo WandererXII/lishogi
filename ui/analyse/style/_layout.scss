@@ -75,8 +75,7 @@
     margin: variables.$block-gap;
   }
 
-  &__board,
-  .intro {
+  &__board {
     margin: auto;
     grid-area: board;
   }

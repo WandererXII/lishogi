@@ -4,6 +4,7 @@ import { i18nFormat } from 'i18n';
 import { anim } from 'shogiground/anim';
 import type { Api as SgApi } from 'shogiground/api';
 import { userDrop, userMove } from 'shogiground/board';
+import { unpromoteForHand } from 'shogiops/position/util';
 import type { Role, Square } from 'shogiops/types';
 import { h, type VNode } from 'snabbdom';
 
@@ -25,9 +26,7 @@ export interface KeyboardMove {
   registerHandler(h: KeyboardMoveHandler | undefined): void;
   hasFocus(): boolean;
   setFocus(v: boolean): void;
-  select(key: Key): void;
   confirmMove(): void;
-  usedMove: boolean;
   jump(delta: number): void;
   clock(): ClockController | undefined;
   draw(): void;
@@ -44,7 +43,8 @@ interface RootController {
   shogiground: SgApi;
   clock?: ClockController;
   data: RootData;
-  offerDraw?: (v: boolean, immediately?: boolean) => void;
+  offerDraw?: (v: boolean) => void;
+  showDrawButton?: () => boolean;
   resign?: (v: boolean, force?: boolean) => void;
   submitUsi?: (v: boolean) => void;
   userJumpPlyDelta?: (plyDelta: Ply) => void;
@@ -62,21 +62,22 @@ export function ctrl(root: RootController, step: Step): KeyboardMove {
   let handler: KeyboardMoveHandler | undefined;
   let preHandlerBuffer = step;
   const sgState = root.shogiground.state;
-  const select = (key: Key, prom?: boolean): void => {
-    if (sgState.selected === key) root.shogiground.cancelMoveOrDrop();
-    else root.shogiground.selectSquare(key, prom, true);
-  };
-  let usedMove = false;
   return {
     move(orig, dest, prom) {
-      usedMove = true;
       root.shogiground.cancelMoveOrDrop();
       anim(state => userMove(state, orig, dest, prom), root.shogiground.state);
     },
     drop(key, role) {
-      const color = root.data.player.color;
+      // live side from shogiground: the puzzle root's player.color goes stale
+      const active = sgState.activeColor;
+      const color = active === 'both' ? sgState.turnColor : (active ?? root.data.player.color);
+      // kyoto: a flipped drop names the promoted side; shogiground wants the hand role + prom
+      const handRole = unpromoteForHand(root.data.game.variant.key)(role) || role;
       root.shogiground.cancelMoveOrDrop();
-      anim(state => userDrop(state, { role, color }, key), root.shogiground.state);
+      anim(
+        state => userDrop(state, { role: handRole, color }, key, handRole !== role),
+        root.shogiground.state,
+      );
     },
     sg: root.shogiground,
     update(step) {
@@ -104,15 +105,13 @@ export function ctrl(root: RootController, step: Step): KeyboardMove {
       focus = v;
       root.redraw();
     },
-    select,
     confirmMove: () => root.submitUsi?.(true),
-    usedMove,
     jump(plyDelta: number) {
       root.userJumpPlyDelta?.(plyDelta);
       root.redraw();
     },
     clock: () => root.clock,
-    draw: () => (root.offerDraw ? root.offerDraw(true, true) : null),
+    draw: () => (root.showDrawButton?.() ? root.offerDraw?.(true) : null),
     resign: v => (root.resign ? root.resign(v, true) : null),
     next: () => root.next?.(),
     vote: (v: boolean) => root.vote?.(v),

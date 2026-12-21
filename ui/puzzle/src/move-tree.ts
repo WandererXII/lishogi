@@ -37,6 +37,7 @@ export function sfenToTree(sfen: string): Tree.Node {
     ply: startPly + offset,
     id: '',
     sfen: sfen,
+    check: parseSfen('standard', sfen, false).unwrap().isCheck(),
     children: [],
   } as Tree.Node;
 }

@@ -1,4 +1,4 @@
-import { type StoredProp, storedProp } from 'common/storage';
+import { storedProp } from 'common/storage';
 import type { VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
 import type { ConcealOf } from '../interfaces';
@@ -8,14 +8,13 @@ import inline from './inline-view';
 type TreeViewKey = 'column' | 'inline';
 
 export interface TreeView {
-  get: StoredProp<TreeViewKey>;
   set(inline: boolean): void;
   toggle(): void;
   inline(): boolean;
 }
 
-export function ctrl(initialValue: TreeViewKey = 'column'): TreeView {
-  const value = storedProp<TreeViewKey>('analyse.treeView', initialValue);
+export function ctrl(): TreeView {
+  const value = storedProp<TreeViewKey>('analyse.treeView', 'column');
   function inline() {
     return value() === 'inline';
   }
@@ -23,7 +22,6 @@ export function ctrl(initialValue: TreeViewKey = 'column'): TreeView {
     value(i ? 'inline' : 'column');
   }
   return {
-    get: value,
     set,
     toggle() {
       set(!inline());

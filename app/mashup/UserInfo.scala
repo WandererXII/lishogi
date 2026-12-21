@@ -16,10 +16,8 @@ import lila.user.User
 case class UserInfo(
     user: User,
     ranks: lila.rating.UserRankMap,
-    hasSimul: Boolean,
     ratingChart: Option[String],
     nbs: UserInfo.NbGames,
-    nbBlockers: Option[Int],
     nbPosts: Int,
     nbStudies: Int,
     trophies: Trophies,
@@ -31,8 +29,6 @@ case class UserInfo(
     insightsVisible: Boolean,
     completionRate: Option[Double],
 ) {
-
-  def crosstable = nbs.crosstable
 
   def completionRatePercent =
     completionRate.map { cr =>
@@ -48,7 +44,6 @@ object UserInfo {
   object Angle {
     case object Activity                          extends Angle("activity")
     case class Games(searchForm: Option[Form[_]]) extends Angle("games")
-    case object Other                             extends Angle("other")
   }
 
   case class Social(
@@ -69,7 +64,7 @@ object UserInfo {
       } zip
         ctx.me.?? { me =>
           noteApi
-            .get(u, me, Granter(_.ModNote)(me))
+            .get(u, me, isMod = Granter(_.ModNote)(me), withDox = Granter(_.Doxing)(me))
             .mon(_.user segment "notes")
         } zip
         ctx.isAuth.?? {
@@ -117,7 +112,6 @@ object UserInfo {
   }
 
   final class UserInfoApi(
-      relationApi: RelationApi,
       trophyApi: TrophyApi,
       shieldApi: lila.tournament.TournamentShieldApi,
       revolutionApi: lila.tournament.RevolutionApi,
@@ -125,7 +119,6 @@ object UserInfo {
       studyRepo: lila.study.StudyRepo,
       ratingChartApi: lila.history.RatingChartApi,
       userCached: lila.user.Cached,
-      isHostingSimul: lila.round.IsSimulHost,
       streamerApi: lila.streamer.StreamerApi,
       teamCached: lila.team.Cached,
       coachApi: lila.coach.CoachApi,
@@ -134,8 +127,6 @@ object UserInfo {
   )(implicit ec: scala.concurrent.ExecutionContext) {
     def apply(user: User, nbs: NbGames, ctx: Context): Fu[UserInfo] =
       (ctx.noBlind ?? ratingChartApi(user)).mon(_.user segment "ratingChart") zip
-        (ctx.me ?? Granter(_.UserSpy) ?? { relationApi.countBlockers(user.id) dmap some })
-          .mon(_.user segment "nbBlockers") zip
         postApi.nbByUser(user.id).mon(_.user segment "nbPosts") zip
         studyRepo.countByOwner(user.id).mon(_.user segment "nbStudies") zip
         trophyApi.findByUser(user).mon(_.user segment "trophy") zip
@@ -150,18 +141,15 @@ object UserInfo {
             else prefApi.getPref(user.id, _.insightsShare),
           ) zip
         playbanApi.completionRate(user.id).mon(_.user segment "completion") zip
-        (nbs.playing > 0) ?? isHostingSimul(user.id).mon(_.user segment "simul") zip
         userCached.rankingsOf(user.id) map {
           // format: off
-          case (((((((((((((ratingChart, nbBlockers), nbPosts), nbStudies), trophies), shields), revols), teamIds), isCoach), isStreamer), insightsVisible), completionRate), hasSimul), ranks) =>
+          case (((((((((((ratingChart, nbPosts), nbStudies), trophies), shields), revols), teamIds), isCoach), isStreamer), insightsVisible), completionRate), ranks) =>
           // format: on
             new UserInfo(
               user = user,
               ranks = ranks,
               nbs = nbs,
-              hasSimul = hasSimul,
               ratingChart = ratingChart,
-              nbBlockers = nbBlockers,
               nbPosts = nbPosts,
               nbStudies = nbStudies,
               trophies = trophies ::: trophyApi.roleBasedTrophies(

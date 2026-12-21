@@ -95,6 +95,7 @@ export function renderGames(
     return h(
       'tr',
       {
+        key: a.id,
         attrs: {
           'data-key': a.id,
         },
@@ -124,7 +125,7 @@ export function renderGames(
           date
             ? h(
                 'time.timeago',
-                { attrs: { datetime: date.getTime() } },
+                { key: date.getTime(), attrs: { datetime: date.getTime() } },
                 window.lishogi.timeago.format(date),
               )
             : null,

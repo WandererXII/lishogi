@@ -27,11 +27,16 @@ declare global {
     clockSoundJapanese: () => boolean;
     loadGameSounds: (clock?: boolean) => void;
     loadSound: (name: string, categ: SoundCateg, set?: string) => void;
-    say: (texts: { en?: string; ja?: string }, cut?: boolean, force?: boolean) => boolean;
+    say: (
+      texts: { en?: string; ja?: string; translated?: string },
+      cut?: boolean,
+      force?: boolean,
+    ) => boolean;
   }
 
   interface LishogiSpeech {
     notation: string | undefined;
     cut: boolean;
+    variant?: VariantKey; // standard if missing
   }
 }

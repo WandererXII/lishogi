@@ -53,7 +53,7 @@ object editor {
       orientation: shogi.Color,
   )(implicit ctx: Context) =
     Json.obj(
-      "sfen"    -> position.toSfen.truncate.value,
+      "sfen"    -> position.toSfen.value,
       "variant" -> position.variant.key,
       "baseUrl" -> netBaseUrl,
       "options" -> Json.obj(
@@ -62,7 +62,6 @@ object editor {
       "pref" -> Json
         .obj(
           "animation"          -> ctx.pref.animationMillis,
-          "coords"             -> ctx.pref.coords,
           "moveEvent"          -> ctx.pref.moveEvent,
           "resizeHandle"       -> ctx.pref.resizeHandle,
           "highlightLastDests" -> ctx.pref.highlightLastDests,

@@ -1,10 +1,9 @@
-import { spectrum } from 'common/assets';
-import spinner from 'common/spinner';
+import { onInsert } from 'common/snabbdom';
 import { camelToKebab } from 'common/string';
 import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { header, type Open, urlInput, validateUrl } from './util';
+import { colorPicker, header, type Open, type PickerCtrl, pickerLoading, urlInput } from './util';
 
 export interface CustomThemeData {
   boardColor: string;
@@ -18,21 +17,14 @@ export interface CustomThemeData {
 type Key = keyof CustomThemeData;
 type ColorKey = Key & ('gridColor' | 'boardColor' | 'handsColor');
 
-export interface CustomThemeCtrl {
+export interface CustomThemeCtrl extends PickerCtrl {
   set: <K extends Key>(key: K, value: CustomThemeData[K]) => void;
   data: CustomThemeData;
-  redraw: Redraw;
   open: Open;
-  loading?: 'loading' | 'done'; // load spectrum only once
 }
 
-const announceFail = (validUrl: boolean) =>
-  window.lishogi.announce({
-    msg: `Failed to save custom preferences${validUrl ? '' : ': URL should start with https'}`,
-  });
-
 export function ctrl(data: CustomThemeData, redraw: Redraw, open: Open): CustomThemeCtrl {
-  const saveTheme = debounce(function (this: HTMLElement) {
+  const saveTheme = debounce(function (this: HTMLSelectElement) {
     // once anything changes we lock in the values
     const posInitials: ColorKey[] = ['gridColor', 'boardColor', 'handsColor'];
     posInitials.forEach(key => {
@@ -43,7 +35,7 @@ export function ctrl(data: CustomThemeData, redraw: Redraw, open: Open): CustomT
     });
     window.lishogi.xhr
       .text('POST', '/pref/customTheme', { formData: data })
-      .catch(() => announceFail(validateUrl(data.boardImg) && validateUrl(data.handsImg)));
+      .catch(() => window.lishogi.announce({ msg: 'Failed to save custom preferences' }));
   }, 500);
 
   return {
@@ -72,7 +64,7 @@ export function view(ctrl: CustomThemeCtrl): VNode {
         h('div.board', [
           h('div.title', i18n('board')),
           colorInput('boardColor', ctrl, i18n('backgroundColor')),
-          urlInput<Key>('boardImg', ctrl.data.boardImg, ctrl.set, i18n('backgroundImageUrl')),
+          urlInput(ctrl.data.boardImg, url => ctrl.set('boardImg', url)),
         ]),
         h('div.grid', [
           h('div.title', i18n('grid')),
@@ -87,30 +79,27 @@ export function view(ctrl: CustomThemeCtrl): VNode {
         h('div.hands', [
           h('div.title', i18n('hands')),
           colorInput('handsColor', ctrl, i18n('backgroundColor')),
-          urlInput('handsImg', ctrl.data.handsImg, ctrl.set, i18n('backgroundImageUrl')),
+          urlInput(ctrl.data.handsImg, url => ctrl.set('handsImg', url)),
         ]),
       ],
     );
   } else {
-    if (!ctrl.loading) {
-      ctrl.loading = 'loading';
-      spectrum().then(() => {
-        ctrl.loading = 'done';
-        ctrl.redraw();
-      });
-    }
     return h('div.sub.custom-theme.loading', [
       header(i18n('customTheme'), () => ctrl.open('theme')),
-      spinner(),
+      pickerLoading(ctrl),
     ]);
   }
 }
 
-function colorInput(key: Key, ctrl: CustomThemeCtrl, title: string): VNode {
-  return h('div.color-wrap', [
-    h('p', title),
-    h('input', { hook: { insert: vn => makeColorPicker(key, ctrl, vn) } }),
-  ]);
+function colorInput(key: ColorKey, ctrl: CustomThemeCtrl, title: string): VNode {
+  const color = ctrl.data[key] === 'initial' ? defaultColor(key) : ctrl.data[key];
+  return colorPicker(title, { color, showAlpha: true }, ({ hex, container }) => {
+    const previous = ctrl.data[key];
+    if (hex === previous) return;
+    const highlight = hex.endsWith('00') && previous.slice(1, -2) !== hex.slice(1, -2);
+    container.querySelector('.sp-alpha-handle')?.classList.toggle('highlight', highlight);
+    ctrl.set(key, hex);
+  });
 }
 
 function gridWidthSelection(ctrl: CustomThemeCtrl, name: string, options: string[]): VNode {
@@ -119,12 +108,9 @@ function gridWidthSelection(ctrl: CustomThemeCtrl, name: string, options: string
     h(
       'select',
       {
-        hook: {
-          insert: vm =>
-            $(vm.elm as HTMLElement).on('change', function (this: HTMLElement) {
-              ctrl.set('gridWidth', $(this).val() as number);
-            }),
-        },
+        hook: onInsert<HTMLSelectElement>(select => {
+          select.addEventListener('change', () => ctrl.set('gridWidth', Number(select.value)));
+        }),
       },
       options.map((o, i) =>
         h(
@@ -132,7 +118,7 @@ function gridWidthSelection(ctrl: CustomThemeCtrl, name: string, options: string
           {
             attrs: {
               value: i,
-              selected: ctrl.data.gridWidth == i,
+              selected: ctrl.data.gridWidth === i,
             },
           },
           o,
@@ -142,37 +128,20 @@ function gridWidthSelection(ctrl: CustomThemeCtrl, name: string, options: string
   ]);
 }
 
-function makeColorPicker(key: Key, ctrl: CustomThemeCtrl, vnode: VNode) {
-  const move = (e: any) => {
-    const color = e.detail.color;
-    const hexColor = color.toHex8String();
-    const prevColor = ctrl.data[key] as string;
-    if (hexColor === prevColor) return;
-    if (hexColor.slice(-2) === '00' && prevColor.slice(1, -2) !== hexColor.slice(1, -2))
-      $('.sp-container:not(.sp-hidden) .sp-alpha-handle').addClass('highlight');
-    else if (prevColor.slice(-2) === '00')
-      $('.sp-container:not(.sp-hidden) .sp-alpha-handle').removeClass('highlight');
-    ctrl.set(key, hexColor);
-  };
-
-  $(vnode.elm as HTMLElement).spectrum({
-    type: 'component',
-    color: ctrl.data[key] === 'initial' ? defaultColor(key as ColorKey) : ctrl.data[key],
-    preferredFormat: 'hex8',
-    showPalette: false,
-    showButtons: false,
-    allowEmpty: false,
-    top: '37px',
-    move: debounce(move, 20),
-  });
-}
-
 function defaultColor(key: ColorKey): string {
   const kls = document.documentElement.classList;
-  const isDark = kls.contains('dark') || kls.contains('custom-dark');
-  const isTransp = kls.contains('transp');
-  if (key === 'gridColor') return isTransp ? '#cccccc' : isDark ? '#bababa' : '#4d4d4d';
-  else return isTransp ? '#00000099' : isDark ? '#262421' : '#ffffff';
+  // Match each theme's $c-font (grid) and $c-bg-box (board and hands).
+  const grid = key === 'gridColor';
+  if (kls.contains('transp')) return grid ? '#cccccc' : '#00000099';
+  if (kls.contains('dark-new')) return grid ? '#d2c0a2' : '#1d2021';
+  if (kls.contains('light-new')) return grid ? '#3a322e' : '#faf7e0';
+  if (
+    kls.contains('dark') ||
+    kls.contains('custom-dark') ||
+    (kls.contains('system') && !window.matchMedia('(prefers-color-scheme: light)').matches)
+  )
+    return grid ? '#bfbfbf' : '#262421';
+  return grid ? '#474747' : '#ffffff';
 }
 
 function cssVariableName(key: keyof Omit<CustomThemeData, 'gridWidth'>): string {
@@ -183,7 +152,7 @@ function applyCustomTheme(key: Key, value: string | number) {
   if (key === 'gridWidth') {
     const kls = ['grid-width-0', 'grid-width-1', 'grid-width-2', 'grid-width-3'];
     document.body.classList.remove(...kls);
-    document.body.classList.add(kls[value as number]);
+    document.body.classList.add(`grid-width-${value}`);
   } else {
     if (key === 'boardImg' || key === 'handsImg') value = value ? `url(${value})` : 'none';
     document.documentElement.style.setProperty(cssVariableName(key), value as string);

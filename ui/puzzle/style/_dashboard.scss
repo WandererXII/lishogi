@@ -1,6 +1,5 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/fluid-size';
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/mixins';
 @use 'pkg:common/theme';
@@ -172,19 +171,6 @@
 
     .puzzle-dashboard__radar {
       max-width: 100%;
-    }
-  }
-
-  &__themes {
-    margin-top: 6vh;
-
-    &__title {
-      font-size: 1.2em;
-      margin-bottom: 4vh;
-
-      h2 {
-        @include fluid-size.fluid-size('font-size', 20px, 40px);
-      }
     }
   }
 

@@ -2,7 +2,7 @@ import type { Chart } from 'chart.js';
 import type { AnalyseGame } from 'game/interfaces';
 
 export interface PlyChart extends Chart<'line'> {
-  selectPly(ply: number, isMainline: boolean): void;
+  selectPly(ply: number): void;
 }
 
 export interface AcplChart extends PlyChart {
@@ -25,18 +25,13 @@ export interface AnalyseData {
     partial?: boolean;
   };
   clock?: {
-    running: boolean;
     initial: number;
-    increment: number;
-    byoyomi: number;
   };
 }
 
 export interface DistributionData {
   freq: number[];
   myRating: number | null;
-  otherPlayer: string | null;
-  otherRating: number | null;
 }
 
 export interface PerfRatingHistory {

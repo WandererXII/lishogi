@@ -8,6 +8,7 @@ import type LobbyController from '../ctrl';
 import { type FormStore, makeStore } from '../form';
 import {
   aiLevelChoices,
+  aiVariantChoicesTranslated,
   byoChoices,
   dayChoices,
   dayExtraChoices,
@@ -24,6 +25,9 @@ import {
   timeModeChoices,
 } from './util';
 
+const minRating = 400;
+const maxRating = 4000;
+
 export default class SetupCtrl {
   key!: SetupKey;
   data!: SetupData;
@@ -37,6 +41,8 @@ export default class SetupCtrl {
   isOpen = false;
   isExtraOpen = false;
   submitted = false;
+  // bumped on every open, so a late response can tell its form is gone
+  private formId = 0;
 
   invalidSfen = false;
   error: string | undefined;
@@ -77,6 +83,8 @@ export default class SetupCtrl {
 
     this.data[key] = value;
 
+    if (key === 'position') this.validateSfen();
+
     this.updateData();
 
     this.redraw();
@@ -111,6 +119,9 @@ export default class SetupCtrl {
         this.invalidSfen = true;
         this.redraw();
       }
+    } else if (this.invalidSfen) {
+      this.invalidSfen = false;
+      this.redraw();
     }
   }, 300);
 
@@ -129,11 +140,11 @@ export default class SetupCtrl {
 
   canBeRated(): boolean {
     return !(
+      this.isAnon() ||
       this.hasSfen() ||
-      (this.key === 'hook' && this.data.timeMode == TimeMode.Unlimited) ||
       (this.data.timeMode == TimeMode.RealTime &&
         (this.data.periods > 1 || (this.data.increment > 0 && this.data.byoyomi > 0))) ||
-      (this.data.variant == 3 && this.timeSum() < 250)
+      (this.data.timeMode == TimeMode.RealTime && this.data.variant == 3 && this.timeSum() < 250)
     );
   }
 
@@ -163,9 +174,10 @@ export default class SetupCtrl {
       this.data.time >= 1 ||
       this.data.byoyomi >= 10 ||
       this.data.increment >= 5;
-    const sfenOk = this.data.position === Position.initial || !this.invalidSfen;
+    const sfenOk = !this.hasSfen() || !this.invalidSfen;
+    const rangeOk = this.key !== 'hook' || this.validRatingRange();
 
-    return !this.submitted && !this.invalidSfen && timeOk && ratedOk && aiOk && sfenOk;
+    return !this.submitted && timeOk && ratedOk && aiOk && sfenOk && rangeOk;
   }
 
   perf(): Perf | undefined {
@@ -184,20 +196,37 @@ export default class SetupCtrl {
     return p ? this.root.ratings[p]?.rating : undefined;
   }
 
-  ratingRange(): string | undefined {
+  // clamped to the server's rating bounds (lila.rating.Glicko), which reject negative numbers
+  private ratingBounds(): [number, number] | undefined {
     const rating = this.rating();
-    if (rating) return `${rating - this.data.ratingMin}-${rating + this.data.ratingMax}`;
+    if (rating)
+      return [
+        Math.max(rating - this.data.ratingMin, minRating),
+        Math.min(rating + this.data.ratingMax, maxRating),
+      ];
     else return;
+  }
+
+  ratingRange(): string | undefined {
+    return this.ratingBounds()?.join('-');
+  }
+
+  // the server only accepts a range with distinct ordered ends
+  validRatingRange(): boolean {
+    const bounds = this.ratingBounds();
+    return !bounds || bounds[0] < bounds[1];
   }
 
   initData(key: SetupKey, extraData?: Record<string, string>): void {
     this.key = key;
+    this.invalidSfen = false;
 
     const store = this.stores[this.key]?.get() || {};
 
     const getNumber = (k: keyof SetupData, options: number[]): number => {
-      const extra = extraData?.[k] ? Number.parseInt(extraData[k]) : undefined;
-      const saved = extra ?? Number.parseInt(store[k]);
+      // parseFloat: fractional minutes (0.25, 0.5, 0.75, 1.5) are valid times
+      const extra = extraData?.[k] ? Number.parseFloat(extraData[k]) : undefined;
+      const saved = extra ?? Number.parseFloat(store[k]);
       if (saved !== null && saved !== undefined && !isNaN(saved) && options.includes(saved))
         return saved;
       else return SetupCtrl.defaultData[k] as number;
@@ -214,7 +243,7 @@ export default class SetupCtrl {
     try {
       const variantId = getNumber(
         'variant',
-        RULES.map(r => variantToId(r)),
+        key === 'ai' ? aiVariantChoicesTranslated.map(v => v[0]) : RULES.map(r => variantToId(r)),
       );
       const timeMode = this.isAnon() ? TimeMode.RealTime : getNumber('timeMode', timeModeChoices);
 
@@ -258,6 +287,7 @@ export default class SetupCtrl {
   open(key: SetupKey, extraData?: Record<string, string>): void {
     this.initData(key, extraData);
 
+    this.formId++;
     this.isOpen = true;
     this.error = undefined;
     this.submitted = false;
@@ -289,6 +319,10 @@ export default class SetupCtrl {
   };
 
   submit = (color: Color | 'random'): void => {
+    if (!this.canSubmit()) return;
+    const key = this.key;
+    const formId = this.formId;
+    const isCurrent = () => this.isOpen && this.formId === formId;
     this.error = undefined;
     this.submitted = true;
     this.redraw();
@@ -310,35 +344,38 @@ export default class SetupCtrl {
       color: color,
     };
 
-    let url = `/setup/${this.key}`;
-    if (this.key === 'hook') url += `/${window.lishogi.sri}`;
+    let url = `/setup/${key}`;
+    if (key === 'hook') url += `/${window.lishogi.sri}`;
 
     window.lishogi.xhr
       .json('POST', url, {
         url: {
           redirect: true,
-          user: this.data.user && this.key === 'friend' ? this.data.user : undefined,
+          user: this.data.user && key === 'friend' ? this.data.user : undefined,
         },
         formData: postData,
       })
       .then(data => {
-        if (this.key === 'hook') {
-          this.root.setTab(this.isCorres() ? 'seeks' : 'real_time');
-          this.close();
-        } else if (this.key === 'friend' || this.key === 'ai') window.lishogi.redirect(data);
+        if (key === 'hook') {
+          this.root.setTab(postData.timeMode !== TimeMode.RealTime ? 'seeks' : 'real_time');
+          if (isCurrent()) this.close();
+        } else window.lishogi.redirect(data);
       })
       .catch(error => {
+        if (!isCurrent()) return;
         this.submitted = false;
         try {
           const res = error as Response;
           res
             .json()
             .then((body: any) => {
+              if (!isCurrent()) return;
               this.error = JSON.stringify(body.error?.global || body.error);
               this.redraw();
             })
             .catch(() => {
               console.error('Error parsing:', res);
+              if (!isCurrent()) return;
               this.error = res.statusText;
               this.redraw();
             });

@@ -404,10 +404,15 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   def randomStandard: Fu[Option[Game]] =
     coll
-      .find(Query.variantStandard)
-      .sort(Query.sortCreated)
-      .skip(ThreadLocalRandom nextInt 1000)
-      .one[Game]
+      .aggregateOne() { framework =>
+        import framework._
+        Match(Query.variantStandard ++ Query.finished) -> List(
+          Sort(Descending(F.createdAt)),
+          Limit(1000),
+          Sample(1),
+        )
+      }
+      .dmap(_.map(gameBSONHandler.read))
 
   def findNotationImport(notation: String): Fu[Option[Game]] =
     coll.one[Game](

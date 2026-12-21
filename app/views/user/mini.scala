@@ -22,7 +22,7 @@ object mini {
       div(cls := "upt__info")(
         div(cls := "upt__info__top")(
           div(cls := "left")(
-            showUsername(u, withPowerTip = false),
+            showUsername(u, withTooltip = false),
             u.title
               .ifTrue(u.noBot)
               .map(t => frag(" - ", span(cls := "official-title")(lila.user.Title.trans(t)))),
@@ -48,7 +48,8 @@ object mini {
               href     := routes.User.tv(u.username),
             ),
             !blocked option frag(
-              a(
+              // kids can only open their lishogi thread
+              (ctx.noKid || u.id == lila.user.User.lishogiId) option a(
                 dataIcon := Icons.talk,
                 cls      := "btn-rack__btn",
                 title    := trans.chat.txt(),

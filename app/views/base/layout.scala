@@ -130,9 +130,10 @@ object layout {
   private def dasher(me: lila.user.User) =
     div(
       cls := "dasher",
-      a(
-        id  := "user_tag",
-        cls := "toggle link",
+      button(
+        id                    := "user_tag",
+        cls                   := "toggle link",
+        attr("aria-expanded") := "false",
       )(me.username),
       div(
         id  := "dasher_app",
@@ -158,9 +159,11 @@ object layout {
         ),
       ),
       div(
-        a(
-          id  := "challenge-toggle",
-          cls := "toggle link",
+        button(
+          id                    := "challenge-toggle",
+          cls                   := "toggle link",
+          attr("aria-label")    := trans.challenges.txt(),
+          attr("aria-expanded") := "false",
         )(
           span(
             title     := trans.challenges.txt(),
@@ -211,7 +214,11 @@ object layout {
         )(trans.signIn.txt()),
       ),
       div(cls := "dasher")(
-        a(cls := "toggle link anon")(
+        button(
+          cls                   := "toggle link anon",
+          attr("aria-label")    := trans.preferences.preferences.txt(),
+          attr("aria-expanded") := "false",
+        )(
           span(
             title    := trans.preferences.preferences.txt(),
             dataIcon := Icons.gear,
@@ -282,7 +289,6 @@ object layout {
   private val vendorSiteJs = frag(
     jQueryTag,
     howlerTag,
-    powertipTag,
   )
 
   private val spaceRegex              = """\s{2,}+""".r

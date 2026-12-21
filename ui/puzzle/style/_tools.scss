@@ -6,7 +6,7 @@
 @use 'local';
 
 .puzzle__tools {
-  @extend %box-neat-force, %flex-column;
+  @extend %box-neat, %flex-column;
 
   background: theme.$c-bg-box;
 

@@ -18,8 +18,6 @@ import {
 } from '../common';
 import type { AcplChart, AnalyseData, Player } from '../interface';
 
-const blursEnabled = true;
-
 function main(
   el: HTMLCanvasElement,
   data: AnalyseData,
@@ -67,9 +65,7 @@ function main(
       let annotation = '';
       if (advice) annotation = ` [${i18n(advice)}]`;
       const isBlur =
-        blursEnabled &&
-        blurs[isSente ? 1 : 0][Math.floor((node.ply - (d.game.startedAtStep || 0) - 1) / 2)] ===
-          '1';
+        blurs[isSente ? 1 : 0][Math.floor((node.ply - mainline[0].ply - 1) / 2)] === '1';
       if (isBlur) annotation = ' [blur]';
       moveLabels.push(label + annotation);
       pointStyles.push(isBlur ? 'rect' : 'circle');
@@ -108,7 +104,7 @@ function main(
 
   const dataset = makeDataset(data, mainline);
   const acpl = dataset.acpl;
-  const moveLabels = dataset.moveLabels;
+  let moveLabels = dataset.moveLabels;
   let adviceHoverColors = dataset.adviceHoverColors;
   const config: ChartConfiguration<'line'> = {
     type: 'line',
@@ -116,6 +112,12 @@ function main(
       labels: moveLabels.map((_, index) => index),
       datasets: [acpl, plyLineChart],
     },
+    plugins: [
+      {
+        id: 'plyUnsubscribe',
+        afterDestroy: () => window.lishogi.pubsub.off('ply', acplChart.selectPly),
+      },
+    ],
     options: {
       clip: false,
       interaction: {
@@ -173,6 +175,7 @@ function main(
   acplChart.updateData = (d: AnalyseData, mainline: Tree.Node[]) => {
     const dataset = makeDataset(d, mainline);
     adviceHoverColors = dataset.adviceHoverColors;
+    moveLabels = dataset.moveLabels;
     const acpl = dataset.acpl;
     acplChart.data.datasets[0].data = acpl.data;
     if (!isPartial(data)) christmasTree(acplChart, mainline, adviceHoverColors);
@@ -197,7 +200,8 @@ const glyphProperties = (node: Tree.Node): { advice?: Advice; color?: string } =
 const toBlurArray = (player: Player) => player.blurs?.bits?.split('') ?? [];
 
 function christmasTree(chart: AcplChart, mainline: Tree.Node[], hoverColors: string[]) {
-  $('div.advice-summary').on('mouseenter', 'tr.symbol', function (this: HTMLElement) {
+  $('div.advice-summary').off('.christmasTree');
+  $('div.advice-summary').on('mouseenter.christmasTree', 'tr.symbol', function (this: HTMLElement) {
     const symbol = this.getAttribute('data-symbol');
     const playerColorBit = this.getAttribute('data-color') === 'sente' ? 1 : 0;
     const acplDataset = chart.data.datasets[0];
@@ -214,7 +218,7 @@ function christmasTree(chart: AcplChart, mainline: Tree.Node[], hoverColors: str
       chart.update('none');
     }
   });
-  $('div.advice-summary').on('mouseleave', 'tr.symbol', function (this: HTMLElement) {
+  $('div.advice-summary').on('mouseleave.christmasTree', 'tr.symbol', function (this: HTMLElement) {
     chart.setActiveElements([]);
     chart.data.datasets[0].pointHoverBackgroundColor = accentColor();
     chart.update('none');

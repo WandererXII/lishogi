@@ -1,16 +1,17 @@
 import type { DrawShape } from 'shogiground/draw';
 import { Board } from 'shogiops/board';
 import type { Position } from 'shogiops/position/position';
-import { unpromote } from 'shogiops/position/util';
+import { unpromoteForHand } from 'shogiops/position/util';
 import { parseSfen } from 'shogiops/sfen';
 import { SquareSet } from 'shogiops/square-set';
-import type { Role, Square } from 'shogiops/types';
+import type { Color, Role, Square } from 'shogiops/types';
 import { isDrop, makeSquareName, opposite } from 'shogiops/util';
 import type { KeyboardMove, KeyboardMoveHandler } from '../ctrl';
 import {
   allCandidates,
   allRolesR,
   KKlastDestR,
+  keyR,
   regexMatchAllSquares,
   toMoveOrDrop,
   toRole,
@@ -35,7 +36,6 @@ interface Opts {
 
 interface SubmitOpts {
   submitCommand: boolean;
-  isTrusted?: boolean;
 }
 type Submit = (v: string, submitOpts: SubmitOpts) => void;
 
@@ -45,11 +45,10 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
   let pos: Position | null = null;
   let lastKey: Key | null | undefined;
   let canPlay: boolean | undefined;
+  let drewHints = false; // only clear auto-shapes we drew - others belong to the host page
 
   const submit: Submit = (v: string, submitOpts: SubmitOpts) => {
     opts.input.classList.remove('wrong');
-
-    if (!submitOpts.isTrusted) return;
     v = v.toLowerCase().replace(/\s/g, '');
 
     if (v === '' && submitOpts.submitCommand) {
@@ -69,9 +68,9 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
       if (move) {
         if (isDrop(move))
           shapes.push({
-            orig: { color: pos!.turn, role: move.role },
+            orig: { color: pos!.turn, role: unpromoteForHand(pos!.rules)(move.role) || move.role },
             dest: makeSquareName(move.to),
-            brush: 'confirm',
+            brush: `${!canPlay ? 'pre-' : ''}confirm`,
           });
         else
           shapes.push({
@@ -82,7 +81,8 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
           });
       } else if (pos) {
         const sqs = regexMatchAllSquares(v);
-        const m = v.match(allRolesR)?.[0] || '';
+        // strip the square first - rank letters b/d/g/h are also role letters
+        const m = (sqs.length === 1 ? v.replace(keyR, '') : v).match(allRolesR)?.[0] || '';
         const forceDrop = v.includes('*') || v.includes('打');
         const role = toRole(pos.rules, m);
         const brush = `${!canPlay ? 'pre-' : ''}suggest`;
@@ -98,13 +98,13 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
             for (const piece of pieces)
               shapes.push({ orig: makeSquareName(piece), dest: makeSquareName(piece), brush });
           }
-          if (
-            pos.hands.color(pos.turn).get(role) > 0 ||
-            pos.hands.color(pos.turn).get(unpromote(pos.rules)(role) || role) > 0
-          )
+          // kyoto: the flipped side of a hand piece is dropped from the hand piece
+          const handRole =
+            (pos.rules === 'kyotoshogi' && unpromoteForHand(pos.rules)(role)) || role;
+          if (pos.hands.color(pos.turn).get(handRole) > 0)
             shapes.push({
-              orig: { color: pos.turn, role },
-              dest: { color: pos.turn, role },
+              orig: { color: pos.turn, role: handRole },
+              dest: { color: pos.turn, role: handRole },
               brush,
             });
         }
@@ -127,7 +127,8 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
         }
       } else if (v.length > 0 && 'who'.startsWith(v)) {
         if ('who' === v) {
-          readOpponentName();
+          const { activeColor, orientation } = opts.ctrl.sg.state;
+          readOpponentName(activeColor, orientation);
           clear();
         }
       } else if (v.length > 0 && 'draw'.startsWith(v)) {
@@ -156,7 +157,10 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
         opts.input.classList.toggle('wrong', wrong);
       }
     }
-    if (!opts.input.classList.contains('wrong')) opts.ctrl.sg.setAutoShapes(shapes);
+    if (!opts.input.classList.contains('wrong') && (shapes.length || drewHints)) {
+      opts.ctrl.sg.setAutoShapes(shapes);
+      drewHints = shapes.length > 0;
+    }
   };
   const clear = () => {
     opts.input.value = '';
@@ -187,29 +191,28 @@ function main(opts: Opts): KeyboardMoveHandler | undefined {
       });
     }
 
-    submit(opts.input.value, {
-      submitCommand: false,
-      isTrusted: true,
-    });
+    submit(opts.input.value, { submitCommand: false });
   };
 }
 
 let initiated = false; // so that enter keydown to focus, doesn't trigger keyup to submit
+// IME: the Enter confirming a conversion has a composing keydown (isComposing/229), plain keyup
+const isComposing = (e: KeyboardEvent) => e.isComposing || e.keyCode === 229;
 function makeBindings(opts: any, submit: Submit, clear: () => void) {
-  window.lishogi.mousetrap.bind('enter', () => opts.input.focus());
+  let composing = false; // last keydown was part of an IME composition
+  window.lishogi.mousetrap.bind('enter', (e: KeyboardEvent) => {
+    // a focused button or link keeps its Enter
+    if (!(e.target as Element).closest('a, button, summary, [role="button"]')) opts.input.focus();
+  });
   opts.input.addEventListener('keyup', (e: KeyboardEvent) => {
     if (!e.isTrusted) return;
     const v = (e.target as HTMLInputElement).value;
-    const submitCommand = e.which === 13 && initiated;
+    const submitCommand = e.which === 13 && initiated && !composing && !isComposing(e);
 
     if (v.includes('/')) {
       focusChat();
       clear();
-    } else
-      submit(v, {
-        submitCommand: submitCommand,
-        isTrusted: e.isTrusted,
-      });
+    } else submit(v, { submitCommand });
   });
   opts.input.addEventListener('focus', () => opts.ctrl.setFocus(true));
   opts.input.addEventListener('blur', () => {
@@ -219,7 +222,8 @@ function makeBindings(opts: any, submit: Submit, clear: () => void) {
   // prevent default on arrow keys: they only replay moves
   opts.input.addEventListener('keydown', (e: KeyboardEvent) => {
     initiated = true;
-    if (e.which > 36 && e.which < 41) {
+    composing = isComposing(e);
+    if (!composing && e.which > 36 && e.which < 41) {
       if (e.which === 37) opts.ctrl.jump(-1);
       else if (e.which === 38) opts.ctrl.jump(-999);
       else if (e.which === 39) opts.ctrl.jump(1);
@@ -245,9 +249,12 @@ function readClocks(clockCtrl: any | undefined) {
   window.lishogi.sound.say({ en: msgs.join('. ') });
 }
 
-function readOpponentName(): void {
-  const opponentName = document.querySelector('.ruser-top name') as HTMLInputElement;
-  window.lishogi.sound.say({ en: opponentName.innerText.split('\n')[0] });
+function readOpponentName(activeColor: Color | 'both' | undefined, orientation: Color): void {
+  // a player sees the opponent on top unless the board is flipped
+  const flipped =
+    (activeColor === 'sente' || activeColor === 'gote') && orientation !== activeColor;
+  const name = document.querySelector(`.ruser-${flipped ? 'bottom' : 'top'} .name`)?.textContent;
+  if (name) window.lishogi.sound.say({ en: name });
 }
 
 function simplePlural(nb: number, word: string) {

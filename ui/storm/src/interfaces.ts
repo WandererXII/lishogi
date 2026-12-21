@@ -12,12 +12,13 @@ export interface StormData {
   puzzles: Puzzle[];
   notAnExploit: string;
   key?: string;
-  signed?: string;
 }
 
 export interface StormVm {
   response?: RunResponse;
+  saveFailed?: boolean;
   dupTab?: boolean;
+  savedInOtherTab?: boolean;
   signed: Prop<string | undefined>;
   lateStart: boolean;
   filterFailed: boolean;
@@ -36,6 +37,7 @@ export interface StormRecap {
 }
 
 export interface RunResponse {
+  saved: boolean;
   newHigh?: NewHigh;
 }
 

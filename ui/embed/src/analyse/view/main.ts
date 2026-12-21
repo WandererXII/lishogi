@@ -14,8 +14,9 @@ export function view(ctrl: AnalyseCtrl): VNode {
             variant: ctrl.data.game.variant.key,
             sfen: ctrl.node.sfen,
             orientation: ctrl.data.orientation,
+            lastMove: ctrl.node.usi,
           });
-          ctrl.groundElement = vnode.elm as HTMLElement;
+          ctrl.setGround(vnode.elm as HTMLElement);
         },
         destroy: vnode => destroy(vnode.elm as HTMLElement),
       },

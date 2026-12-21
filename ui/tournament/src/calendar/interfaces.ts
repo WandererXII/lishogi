@@ -3,8 +3,8 @@ export interface Tournament {
 }
 export interface Ctrl {
   data: {
-    since: number;
-    to: number;
+    since: number | null;
+    to: number | null;
     tournaments: Tournament[];
   };
 }

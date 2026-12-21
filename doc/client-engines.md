@@ -65,11 +65,10 @@ available the shared wasm memory cap scales with the reported RAM (2 GiB at 4 GB
 1 GiB at 2 GB, 512 MiB at 1 GB, 256 MiB below that), so a 4 GB device can load NAGISA; on browsers
 without that API the per platform caps stay (2 GiB desktop, 512 MiB Android and iPad,
 256 MiB iOS). If the engine still cannot allocate its memory or aborts, the analysis
-panel turns itself off and says the engine failed to start, and the user can pick a
-smaller net.
+panel says the engine failed to load, and the user can pick a smaller net.
 
-| Vendored directory | Edition                                                | Net                              |
-| ------------------ | ------------------------------------------------------ | -------------------------------- |
+| Vendored directory | Edition                                                | Net                               |
+| ------------------ | ------------------------------------------------------ | --------------------------------- |
 | `yaneuraou.nagisa` | `YANEURAOU_ENGINE_SFNN_halfkahm2_2304_15_64_progress8` | 172 MiB, reads `eval_options.txt` |
 
 It is built from the author's 9.80 tree (`keinoda/YaneuraOu`, branch `nagisa-wasm`),
@@ -123,12 +122,12 @@ The nets are 250 MiB in total (`nn.bin` 158 MiB, `opn.bin` 92 MiB), so `eval/` u
 `yaneuraou.p2nnue` is gitignored and fetched by `sh bin/scripts/fetch-nnue-nets.sh` from the
 p2shogi v9 release, next to the NAGISA files.
 
-| File                                    | Size      | SHA-256 (first 32 hex digits)      |
-| --------------------------------------- | --------- | ---------------------------------- |
-| `yaneuraou.p2nnue/eval/nn.bin`          | 158137927 | `a83bf75edf0db2bea08ede4b92ac721b` |
-| `yaneuraou.p2nnue/eval/opn.bin`         | 92115232  | `e8ecccd6aa2d64f4347a1222fcc265ce` |
-| `yaneuraou.p2nnue/eval/kh.bin`          | 36352     | `4186aba33a1fe47849761fca5c369aa6` |
-| `yaneuraou.p2nnue/eval/kh.bin.json`     | 530       | `2559e4af9dbd3c5230b2ea6a1ec0a99b` |
-| `yaneuraou.p2nnue/eval/progress.bin`    | 1003104   | `e7ed0eef88868335f9a46c58a121dccb` |
+| File                                 | Size      | SHA-256 (first 32 hex digits)      |
+| ------------------------------------ | --------- | ---------------------------------- |
+| `yaneuraou.p2nnue/eval/nn.bin`       | 158137927 | `a83bf75edf0db2bea08ede4b92ac721b` |
+| `yaneuraou.p2nnue/eval/opn.bin`      | 92115232  | `e8ecccd6aa2d64f4347a1222fcc265ce` |
+| `yaneuraou.p2nnue/eval/kh.bin`       | 36352     | `4186aba33a1fe47849761fca5c369aa6` |
+| `yaneuraou.p2nnue/eval/kh.bin.json`  | 530       | `2559e4af9dbd3c5230b2ea6a1ec0a99b` |
+| `yaneuraou.p2nnue/eval/progress.bin` | 1003104   | `e7ed0eef88868335f9a46c58a121dccb` |
 
 The engine is GPLv3 and its nets are distributed with the release.

@@ -2,6 +2,7 @@ import * as game from 'game';
 import type { Player } from 'game/interfaces';
 import * as status from 'game/status';
 import { i18n } from 'i18n';
+import { renderTimeControl } from 'nvui/clock';
 import { commands } from 'nvui/command';
 import { Notify } from 'nvui/notify';
 import { renderSetting } from 'nvui/setting';
@@ -16,22 +17,28 @@ import {
   validUsi,
 } from 'nvui/shogi';
 import { engineNameFromCode } from 'shogi/engine-name';
-import { Shogiground } from 'shogiground';
-import { opposite } from 'shogiground/util';
+import {
+  impasseInfo,
+  impasseNecessaryEnteredPieces,
+  impasseNecessaryGoteScore,
+  impasseNecessarySenteScore,
+} from 'shogi/impasse';
 import { h, type VNode } from 'snabbdom';
-import { renderClock } from '../clock/clock-view';
+import { goBerserk, renderClock } from '../clock/clock-view';
 import renderCorresClock from '../corres-clock/corres-clock-view';
 import type RoundController from '../ctrl';
-import { makeConfig as makeSgConfig } from '../ground';
 import type { Position, Step } from '../interfaces';
 import { plyStep } from '../round';
 import { onInsert } from '../util';
+import { moretime } from '../view/button';
+import { expirationText } from '../view/expiration';
 import { renderResult } from '../view/replay';
 import { renderTableEnd, renderTablePlay, renderTableWatch } from '../view/table';
 
 function main(redraw: Redraw) {
   const notify = new Notify(redraw);
   const moveStyle = styleSetting();
+  let variantWarned = false;
 
   window.lishogi.pubsub.on('socket.in.message', line => {
     if (line.u === 'lishogi') notify.set(line.t);
@@ -46,33 +53,24 @@ function main(redraw: Redraw) {
       const variantNope =
         !supportedVariant(d.game.variant.key) &&
         'Sorry, this variant is not supported in blind mode.';
-      if (!ctrl.shogiground) {
-        ctrl.shogiground = Shogiground({
-          ...makeSgConfig(ctrl),
-          animation: { enabled: false },
-          drawable: { enabled: false },
-          coordinates: { enabled: false },
-        });
+      if (variantNope && !variantWarned) {
+        variantWarned = true;
+        setTimeout(() => notify.set(variantNope), 3000);
       }
-      if (variantNope) setTimeout(() => notify.set(variantNope), 3000);
       return h(
         'div.nvui',
         {
-          hook: onInsert(_ => setTimeout(() => notify.set(gameText(ctrl)), 2000)),
+          hook: onInsert(_ => setTimeout(() => notify.set(introText(ctrl)), 2000)),
         },
         [
           h('h1', gameText(ctrl)),
+          variantNope ? h('p', variantNope) : null,
           h('h2', i18n('nvui:gameInfo')),
           ...(['sente', 'gote'] as const).map(color =>
             h('p', [`${color} player: `, playerHtml(ctrl, ctrl.playerByColor(color))]),
           ),
           h('p', `${d.game.rated ? i18n('rated') : i18n('casual')} ${d.game.perf}`),
-          d.clock
-            ? h(
-                'p',
-                `${i18n('clock')}: ${d.clock.initial / 60} + ${d.clock.increment} | ${d.clock.byoyomi})`,
-              )
-            : null,
+          d.clock ? h('p', `${i18n('clock')}: ${renderTimeControl(d.clock)}`) : null,
           h('h2', i18n('nvui:moves')),
           h(
             'p.moves',
@@ -82,7 +80,7 @@ function main(redraw: Redraw) {
                 'aria-live': 'off',
               },
             },
-            renderMoves(d.steps.slice(1), ctrl.data.game.variant.key, style),
+            renderMoves(d.steps.slice(1), game.plyOffset(d), ctrl.data.game.variant.key, style),
           ),
           h('h2', i18n('nvui:pieces')),
           h('div.pieces', renderPieces(ctrl.shogiground.state.pieces, style)),
@@ -96,7 +94,7 @@ function main(redraw: Redraw) {
                 'aria-atomic': 'true',
               },
             },
-            [status.started(ctrl.data) ? 'Playing' : renderResult(ctrl)],
+            [d.game.status.id === status.ids.started ? 'Playing' : renderResult(ctrl)],
           ),
           h('h2', 'Last move'),
           h(
@@ -124,7 +122,7 @@ function main(redraw: Redraw) {
                   [
                     h('label', [
                       d.player.color === d.game.player ? 'Your move' : 'Waiting',
-                      h('input.move.mousetrap', {
+                      h('input.move', {
                         attrs: {
                           name: 'move',
                           type: 'text',
@@ -140,23 +138,26 @@ function main(redraw: Redraw) {
               ]
             : []),
           h('h2', 'Your clock'),
-          h('div.botc', anyClock(ctrl, 'bottom')),
+          h('div.botc', [anyClock(ctrl, 'bottom'), expiration(ctrl, 'bottom', notify.set)]),
           h('h2', 'Opponent clock'),
-          h('div.topc', anyClock(ctrl, 'top')),
+          h('div.topc', [anyClock(ctrl, 'top'), expiration(ctrl, 'top', notify.set)]),
           notify.render(),
           h('h2', 'Actions'),
+          goBerserk(ctrl),
+          moretime(ctrl),
           ...(ctrl.data.player.spectator
             ? renderTableWatch(ctrl)
             : game.playableEvenPaused(ctrl.data)
               ? renderTablePlay(ctrl)
               : renderTableEnd(ctrl)),
+          ctrl.impasseHelp ? renderImpasse(ctrl) : null,
           h('h2', [i18n('nvui:board'), ' & ', i18n('nvui:hands')]),
           h(
             'pre.hand',
             renderHand(
               'top',
-              opposite(ctrl.data.player.color),
-              ctrl.shogiground.state.hands.handMap.get(opposite(ctrl.data.player.color)),
+              ctrl.data.player.color,
+              ctrl.shogiground.state.hands.handMap,
               ctrl.data.game.variant.key,
               style,
             ),
@@ -175,34 +176,37 @@ function main(redraw: Redraw) {
             renderHand(
               'bottom',
               ctrl.data.player.color,
-              ctrl.shogiground.state.hands.handMap.get(ctrl.data.player.color),
+              ctrl.shogiground.state.hands.handMap,
               ctrl.data.game.variant.key,
               style,
             ),
           ),
           h('h2', i18n('settings:settings')),
           h('label', [i18n('notationSystem'), renderSetting(moveStyle, ctrl.redraw)]),
-          h('h2', i18n('nvui:commands')),
-          h('p', [
-            'Type these commands in the move input.',
-            h('br'),
-            'c: Read clocks.',
-            h('br'),
-            'l: Read last move.',
-            h('br'),
-            commands.piece.help,
-            h('br'),
-            commands.scan.help,
-            h('br'),
-            'abort: Abort game.',
-            h('br'),
-            'resign: Resign game.',
-            h('br'),
-            'draw: Offer or accept draw.',
-            h('br'),
-            'takeback: Offer or accept take back.',
-            h('br'),
-          ]),
+          ...(ctrl.isPlaying()
+            ? [
+                h('h2', i18n('nvui:commands')),
+                h('p', [
+                  'Type these commands in the move input.',
+                  h('br'),
+                  'c: Read clocks.',
+                  h('br'),
+                  'l: Read last move.',
+                  h('br'),
+                  commands.piece.help,
+                  h('br'),
+                  commands.scan.help,
+                  h('br'),
+                  'abort: Abort game.',
+                  h('br'),
+                  'resign: Resign game.',
+                  h('br'),
+                  ...(ctrl.showDrawButton() ? ['draw: Offer or accept draw.', h('br')] : []),
+                  'takeback: Offer or accept take back.',
+                  h('br'),
+                ]),
+              ]
+            : []),
         ],
       );
     },
@@ -217,20 +221,18 @@ function onSubmit(
 ) {
   return () => {
     let input = $input.val()?.trim();
-    if (!input) return;
+    if (!input) return false;
 
     if (isShortCommand(input)) input = `/${input}`;
     if (input[0] === '/') onCommand(ctrl, notify, input.slice(1), style());
     else {
       const d = ctrl.data;
-      const usi = validUsi(input, plyStep(d, ctrl.ply).sfen, ctrl.data.game.variant.key);
-
-      if (usi)
-        ctrl.sendUsiData({
-          u: usi,
-        });
-      else
-        notify(d.player.color === d.game.player ? `Invalid move/drop: ${input}` : 'Not your turn');
+      if (!game.isPlayerTurn(d)) notify('Not your turn');
+      else {
+        const usi = validUsi(input, plyStep(d, ctrl.ply).sfen, d.game.variant.key);
+        if (usi) ctrl.sendUsiData({ u: usi });
+        else notify(`Invalid move/drop: ${input}`);
+      }
     }
     $input.val('');
     return false;
@@ -248,6 +250,7 @@ const shortCommands = [
   'takeback',
   'p',
   's',
+  'scan',
   'o',
   'opponent',
 ];
@@ -271,10 +274,32 @@ function onCommand(ctrl: RoundController, notify: (txt: string) => void, c: stri
     const hands = ctrl.shogiground.state.hands.handMap;
     notify(
       commands.piece.apply(c, pieces, hands, style) ||
-        commands.scan.apply(c, pieces, style) ||
+        commands.scan.apply(c, pieces, style, ctrl.data.game.variant.key) ||
         `Invalid command: ${c}`,
     );
   }
+}
+
+function renderImpasse(ctrl: RoundController): VNode | null {
+  const d = ctrl.data;
+  const info = impasseInfo(
+    d.game.variant.key,
+    d.steps[d.steps.length - 1].sfen,
+    d.game.initialSfen,
+  );
+  if (!info) return null;
+  const yesNo = (b: boolean) => (b ? i18n('yes') : i18n('no'));
+  return h('div.impasse', [
+    h('h2', i18n('impasse')),
+    ...(['sente', 'gote'] as const).map(color => {
+      const c = info[color];
+      const score = color === 'sente' ? impasseNecessarySenteScore : impasseNecessaryGoteScore;
+      return h(
+        'p',
+        `${color}: ${i18n('enteringKing')}: ${yesNo(c.king)}. ${i18n('invadingPieces')}: ${c.nbOfPieces}/${impasseNecessaryEnteredPieces}. ${i18n('totalImpasseValue')}: ${c.pieceValue}/${score}.`,
+      );
+    }),
+  ]);
 }
 
 function anyClock(ctrl: RoundController, position: Position) {
@@ -288,11 +313,16 @@ function anyClock(ctrl: RoundController, position: Position) {
   );
 }
 
-function renderMoves(steps: Step[], variant: VariantKey, style: Style) {
+function expiration(ctrl: RoundController, position: Position, notify: (txt: string) => void) {
+  if (ctrl.playerAt(position).color !== ctrl.data.game.player) return;
+  const text = expirationText(ctrl, () => notify(expirationText(ctrl)!));
+  return text && h('span.deadline', { attrs: { role: 'timer' } }, `, ${text}`);
+}
+
+function renderMoves(steps: Step[], offset: number, variant: VariantKey, style: Style) {
   const res: Array<string | VNode> = [];
   steps.forEach(s => {
-    if (s.ply & 1) res.push(`${Math.ceil(s.ply / 2)} `);
-    res.push(`${renderMove(s.usi, s.sfen, variant, style)}, `);
+    res.push(`${s.ply - offset} ${renderMove(s.usi, s.sfen, variant, style)}, `);
     if (s.ply % 2 === 0) res.push(h('br'));
   });
   return res;
@@ -331,16 +361,23 @@ function playerText(ctrl: RoundController, player: Player) {
   return `${user.title || ''} ${user.username} rated ${rating || 'unknown'}`;
 }
 
+function introText(ctrl: RoundController) {
+  const deadline = game.isPlayerTurn(ctrl.data) && expirationText(ctrl);
+  return deadline ? `${gameText(ctrl)}. ${deadline}` : gameText(ctrl);
+}
+
 function gameText(ctrl: RoundController) {
   const d = ctrl.data;
   return [
-    status.started(d)
+    d.game.status.id === status.ids.started
       ? ctrl.isPlaying()
         ? `You play the ${ctrl.data.player.color} pieces.`
         : 'Spectating.'
-      : 'Game over.',
+      : status.paused(d)
+        ? i18n('nvui:gamePaused')
+        : 'Game over.',
     d.game.rated ? 'Rated' : 'Casual',
-    d.clock ? `${d.clock.initial / 60} + ${d.clock.increment}` : '',
+    d.clock ? `${renderTimeControl(d.clock)},` : '',
     d.game.perf,
     'game versus',
     playerText(ctrl, ctrl.data.opponent),

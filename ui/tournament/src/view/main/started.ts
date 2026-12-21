@@ -28,7 +28,7 @@ function joinTheGame(gameId: string) {
 
 function notice(ctrl: TournamentController): VNode {
   if (tour.willBePaired(ctrl)) {
-    const isPairing = ctrl.data.standing.players.filter(p => !p.withdraw).length > 1;
+    const isPairing = (ctrl.data.nbActivePlayers ?? ctrl.data.nbPlayers) > 1;
     return h('div.tour__notice', [
       isPairing ? i18nFormat('standByX', ctrl.data.me.username) : i18n('waitingForPlayersToPair'),
     ]);

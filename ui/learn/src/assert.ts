@@ -20,10 +20,9 @@ export function or(...asserts: Assertion[]): Assertion {
 }
 
 export function obstaclesCaptured(level: Level, usiCList: UsiWithColor[]): boolean {
-  const obstacles = level.obstacles;
-  if (!obstacles) return true;
-
-  return obstacles.every(ob => usiCList.some(uc => parseUsi(uc.usi)!.to === parseSquareName(ob)!));
+  return !!level.obstacles?.every(ob =>
+    usiCList.some(uc => parseUsi(uc.usi)!.to === parseSquareName(ob)!),
+  );
 }
 
 export function scenarioSuccess(level: Level, usiCList: UsiWithColor[]): boolean {

@@ -32,19 +32,6 @@ export function sparePieces(ctrl: EditorCtrl, color: Color, position: 'top' | 'b
   }
   return h(
     `div.spare.spare-${position}.spare-${color}.v-${ctrl.rules}`,
-    {
-      // so we don't force redraw because of class change
-      hook: {
-        update(_oldVNode: VNode, vnode: VNode) {
-          const active = ctrl.shogiground.state.selectedPiece?.color === color;
-          const elm = vnode.elm as HTMLElement;
-          elm.classList.toggle('active', active);
-          if (ctrl.shogiground.state.selectedPiece && !active)
-            elm.classList.toggle('inactive', !active);
-          else elm.classList.remove('inactive');
-        },
-      },
-    },
     ctrl.rules === 'chushogi'
       ? [
           h('div.outer', h('div.inner', sparesVNodes(ctrl, baseRoles.slice(0, 12), color))),
@@ -75,9 +62,9 @@ function sparesVNodes(
     };
 
     if (typeof sel !== 'string') {
-      attrs['data-color'] = s[0];
-      attrs['data-role'] = s[1];
-      attrs.title = roleName(ctrl.rules, s[1] as Role);
+      attrs['data-color'] = sel[0];
+      attrs['data-role'] = sel[1];
+      attrs.title = roleName(ctrl.rules, sel[1]);
     }
 
     const selectableNode =
@@ -117,22 +104,28 @@ function selectedToClass(s: Selected): string {
 
 let initSpareEvent: Selected | undefined;
 let prevSelected: Selected | undefined;
+
+function clearSparePress(): void {
+  initSpareEvent = undefined;
+  prevSelected = undefined;
+}
+
 function selectSPStart(ctrl: EditorCtrl, s: Selected): (e: MouchEvent) => void {
   return (e: MouchEvent): void => {
     initSpareEvent = s;
+    // A mouse drag released over the board never reaches the spare's mouseup handler.
+    if (e.type === 'mousedown')
+      document.addEventListener('mouseup', clearSparePress, { once: true });
     e.preventDefault();
     ctrl.shogiground.selectPiece(null);
     prevSelected = ctrl.selected();
     ctrl.selected('pointer');
-    ctrl.initTouchMovePos = ctrl.lastTouchMovePos = undefined;
-    if (typeof s !== 'string') {
-      const piece = {
-        color: s[0],
-        role: s[1],
-      };
-      if (ctrl.shogiground.state.draggable.enabled) ctrl.shogiground.dragNewPiece(piece, e, true);
-      else ctrl.shogiground.selectPiece(piece, true, true);
-    }
+    ctrl.shogiground.state.selectable.deleteOnTouch = false;
+    ctrl.initTouchMovePos = e.type === 'touchstart' ? eventPosition(e) : undefined;
+    ctrl.lastTouchMovePos = undefined;
+    // without dragging the piece is selected on release, which may never come
+    if (typeof s !== 'string' && ctrl.shogiground.state.draggable.enabled)
+      ctrl.shogiground.dragNewPiece({ color: s[0], role: s[1] }, e, true);
     ctrl.redraw();
   };
 }
@@ -142,31 +135,37 @@ function selectSPEnd(ctrl: EditorCtrl, s: Selected): (e: MouchEvent) => void {
     if (!initSpareEvent) return;
 
     e.preventDefault();
+    const isTouch = e.type === 'touchend';
     const pos = eventPosition(e) || ctrl.lastTouchMovePos;
+    const moved =
+      !!pos &&
+      !!ctrl.initTouchMovePos &&
+      (Math.abs(pos[0] - ctrl.initTouchMovePos[0]) >= 20 ||
+        Math.abs(pos[1] - ctrl.initTouchMovePos[1]) >= 20);
     const isDraggable = ctrl.shogiground.state.draggable.enabled;
-    const dragged = (
-      isDraggable
-        ? ctrl.shogiground.state.draggable.current?.piece
-        : ctrl.shogiground.state.selectedPiece
-    ) as Piece | undefined;
+    const dragged = ctrl.shogiground.state.draggable.current?.piece as Piece | undefined;
+    const pressed: Selected = dragged ? [dragged.color, dragged.role] : initSpareEvent;
 
-    if (isDraggable) ctrl.shogiground.selectPiece(null);
+    // touchend always targets the spare, even when released over the board,
+    // shogiground's document listener runs next and needs the piece to finish the drag
+    const isTouchDrag = isTouch && isDraggable && !!dragged && moved;
+
+    if (isDraggable && !isTouchDrag) {
+      if (isTouch) ctrl.shogiground.cancelMoveOrDrop();
+      else ctrl.shogiground.selectPiece(null);
+    }
 
     // back to pointer if we click on selected
     if (prevSelected && compareSelected(prevSelected, s)) {
       ctrl.selected('pointer');
-    } else if (
-      (!dragged || compareSelected([dragged.color, dragged.role], s)) &&
-      (!pos ||
-        !ctrl.initTouchMovePos ||
-        (Math.abs(pos[0] - ctrl.initTouchMovePos[0]) < 20 &&
-          Math.abs(pos[1] - ctrl.initTouchMovePos[1]) < 20))
-    ) {
+    } else if (compareSelected(pressed, s) && !moved) {
       ctrl.selected(s);
       ctrl.shogiground.state.selectable.deleteOnTouch = s === 'trash';
       ctrl.shogiground.selectSquare(null);
+      if ((isTouch || !isDraggable) && typeof s !== 'string')
+        ctrl.shogiground.selectPiece({ color: s[0], role: s[1] }, true, true);
     }
-    initSpareEvent = undefined;
+    clearSparePress();
     ctrl.redraw();
   };
 }

@@ -20,6 +20,7 @@ object page {
       activities: Vector[lila.activity.ActivityView],
       info: UserInfo,
       social: lila.app.mashup.UserInfo.Social,
+      rejectedNote: Option[Form[_]] = none,
   )(implicit ctx: Context) =
     views.html.base.layout(
       title = s"${u.username} : ${trans.activity.activity.txt()}",
@@ -38,10 +39,10 @@ object page {
       robots = u.count.game >= 10,
       canonicalPath = lila.common.CanonicalPath(routes.User.show(u.username)).some,
     ) {
-      main(cls := "page-menu", dataUsername := u.username)(
+      main(cls := "page-menu")(
         st.aside(cls := "page-menu__menu")(side(u, info.ranks, none)),
         div(cls := "page-menu__content box user-show")(
-          views.html.user.show.header(u, info, Angle.Activity, social),
+          views.html.user.show.header(u, info, Angle.Activity, social, rejectedNote),
           div(cls := "angle-content")(views.html.activity(u, activities)),
         ),
       )
@@ -69,7 +70,7 @@ object page {
       robots = u.count.game >= 10,
       canonicalPath = lila.common.CanonicalPath(routes.User.games(u.username, "all")).some,
     ) {
-      main(cls := "page-menu", dataUsername := u.username)(
+      main(cls := "page-menu")(
         st.aside(cls := "page-menu__menu")(side(u, info.ranks, none)),
         div(cls := "page-menu__content box user-show")(
           views.html.user.show.header(u, info, Angle.Games(searchForm), social),
@@ -101,6 +102,4 @@ object page {
         p(trans.settings.thisAccountIsClosed()),
       )
     }
-
-  private val dataUsername = attr("data-username")
 }

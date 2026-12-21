@@ -52,22 +52,20 @@ final class Simul(
 
   def show(id: String) =
     Open { implicit ctx =>
-      env.simul.repo find id flatMap {
-        _.fold(simulNotFound.fuccess) { sim =>
+      // get the version before reading the simul, so the page replays room events after the read
+      env.simul.repo.hostId(id) flatMap {
+        _ ?? { _ =>
+          env.simul.version(id) flatMap { v => env.simul.repo find id dmap2 { v -> _ } }
+        }
+      } flatMap [Result] {
+        case None => simulNotFound.fuccess
+        case Some((version, sim)) =>
           for {
-            team    <- sim.team ?? env.team.api.team
-            version <- env.simul.version(sim.id)
+            team <- sim.team ?? env.team.api.team
+            isIn <- team ?? { t => ctx.userId ?? { env.team.api.belongsTo(t.id, _) } }
             json <- env.simul.jsonView(
               sim,
-              team.map { t =>
-                lila.simul.SimulTeam(
-                  t.id,
-                  t.name,
-                  ctx.userId exists {
-                    env.team.api.syncBelongsTo(t.id, _)
-                  },
-                )
-              },
+              team.map { t => lila.simul.SimulTeam(t.name, isIn) },
             )
             chat <- canHaveChat ?? env.chat.api.cached
               .findMine(Chat.Id(sim.id), ctx.me)
@@ -77,7 +75,6 @@ final class Simul(
             }
             stream <- env.streamer.liveStreamApi one sim.hostId
           } yield html.simul.show(sim, version, json, chat, stream, team)
-        }
       } dmap (_.noCache)
     }
 
@@ -193,10 +190,16 @@ final class Simul(
   ) =
     form.fill(setup).withError("team", "error.unknown")
 
-  // offer the host's teams, so a mod editing someone else's simul keeps the host's team
+  // offer the host's teams (also to a mod editing someone else's simul),
+  // plus the current team even if the host has left it, so an unrelated edit keeps it
   private def hostTeams(simul: Sim, me: lila.user.User): Fu[List[lila.hub.LightTeam]] =
-    if (simul.hostId == me.id) apiC.teamsIBelongTo(me)
-    else env.user.repo.byId(simul.hostId) flatMap { _ ?? apiC.teamsIBelongTo }
+    (if (simul.hostId == me.id) apiC.teamsIBelongTo(me)
+     else env.user.repo.byId(simul.hostId) flatMap { _ ?? apiC.teamsIBelongTo }) flatMap { teams =>
+      simul.team.filterNot(id => teams.exists(_.id == id)) match {
+        case Some(id) => env.team.api.light(id) dmap { teams ::: _.toList }
+        case None     => fuccess(teams)
+      }
+    }
 
   def join(id: String, variant: String) =
     Auth { implicit ctx => implicit me =>

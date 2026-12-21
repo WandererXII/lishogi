@@ -1,6 +1,7 @@
 import type { Challenge, ChallengeData } from 'challenge/interfaces';
 import { randomNumber } from 'common/common';
 import { type StoredJsonProp, type StoredProp, storedJsonProp, storedProp } from 'common/storage';
+import { wsSend } from 'common/ws';
 import { ids } from 'game/status';
 import type {
   Arrangement,
@@ -27,6 +28,18 @@ interface CtrlTeamInfo {
   loaded?: TeamInfo;
 }
 
+const fullOptionalKeys = [
+  'berserkable',
+  'maxGames',
+  'verdicts',
+  'schedule',
+  'private',
+  'proverb',
+  'defender',
+  'animal',
+  'teamBattle',
+] as const;
+
 export default class TournamentController {
   opts: TournamentOpts;
   data: TournamentDataFull;
@@ -34,7 +47,6 @@ export default class TournamentController {
   socket: TournamentSocket;
   page: number;
   pages: Pages = {};
-  lastPageDisplayed: number | undefined;
   joinSpinner = false;
   tourRedirect = false;
   playerInfo: PlayerInfo = {};
@@ -49,11 +61,11 @@ export default class TournamentController {
   disableClicks = true;
   searching = false;
   joinWithTeamSelector = false;
+  private joinPassword: string | undefined;
   dateToFinish: Date | undefined;
   reloading: string | undefined;
   lastReloaded: number | undefined = Date.now();
   redraw: () => void;
-  nbWatchers = 0;
 
   private lastStorage = window.lishogi.storage.make('last-redirect');
 
@@ -99,27 +111,35 @@ export default class TournamentController {
     window.addEventListener('hashchange', () => {
       this.hashChange(true);
     });
-    // reload on reconnection
+    // reload on reconnection: missed room broadcasts and challenge snapshots aren't replayed
+    let disconnected = false;
+    window.lishogi.pubsub.on('socket.close', () => {
+      disconnected = true;
+    });
     window.lishogi.pubsub.on('socket.open', () => {
-      if (this.lastReloaded && Date.now() - this.lastReloaded > 10000) {
+      const reconnected = disconnected;
+      disconnected = false;
+      if (reconnected && this.opts.userId && !this.isArena()) xhr.challenges(this);
+      // the server forgets watched games on disconnect
+      if (reconnected && this.data.featured) wsSend('startWatching', this.data.featured.id);
+      if (reconnected || (this.lastReloaded && Date.now() - this.lastReloaded > 10000)) {
         this.lastReloaded = Date.now();
         this.askReload();
       }
     });
-    window.lishogi.pubsub.on('socket.in.crowd', data => {
-      this.nbWatchers = data.nb;
-    });
-    window.lishogi.pubsub.on('socket.in.challenges', (data: ChallengeData) => {
-      const filter: (c: Challenge) => boolean = (c: Challenge) => {
-        return !!c.tourInfo && c.tourInfo.tourId === this.data.id;
-      };
-      this.challengeData = {
-        in: data.in.filter(filter),
-        out: data.out.filter(filter),
-      };
-      this.redraw();
-    });
+    window.lishogi.pubsub.on('socket.in.challenges', this.setChallenges);
   }
+
+  setChallenges = (data: ChallengeData): void => {
+    const filter: (c: Challenge) => boolean = (c: Challenge) => {
+      return !!c.tourInfo && c.tourInfo.tourId === this.data.id;
+    };
+    this.challengeData = {
+      in: data.in.filter(filter),
+      out: data.out.filter(filter),
+    };
+    this.redraw();
+  };
 
   hashChange = (redraw = false): void => {
     const hash = window.location.hash.slice(1);
@@ -127,7 +147,8 @@ export default class TournamentController {
     if (this.data.system === 'robin') {
       const id = userIds.length === 2 ? this.makeRobinId(userIds as [string, string]) : undefined;
       if (id) this.arrangement = this.findOrCreateArrangement(id);
-    } else if (hash.length === 8) this.arrangement = this.findArrangement(hash);
+    } else if (this.isOrganized() && hash.length === 8)
+      this.arrangement = this.findArrangement(hash);
     if (redraw) this.redraw();
   };
 
@@ -151,12 +172,16 @@ export default class TournamentController {
     this.data = { ...this.data, ...data };
     // could be undefined so we need to overwrite manually
     this.data.me = data.me;
+    this.data.nbActivePlayers = data.nbActivePlayers;
     this.data.isCandidate = data.isCandidate;
     this.data.isDenied = data.isDenied;
     this.data.isClosed = data.isClosed;
     this.data.isFull = data.isFull;
     this.data.candidatesOnly = data.candidatesOnly;
     this.data.candidatesFull = data.candidatesFull;
+    // full json omits unset settings, so drop the ones no longer sent
+    if ('startsAt' in data)
+      for (const k of fullOptionalKeys) (this.data as any)[k] = (data as any)[k];
 
     if (data.playerInfo && data.playerInfo.player.id === this.playerInfo.id)
       this.playerInfo.data = data.playerInfo;
@@ -165,8 +190,16 @@ export default class TournamentController {
       this.dateToFinish = new Date(Date.now() + this.data.secondsToFinish * 1000);
 
     this.loadPage(data.standing);
+    if (this.isArena()) this.page = Math.min(this.page, Math.max(1, players(this).nbPages));
+
+    if (this.arrangement) {
+      const arr = this.findOrCreateArrangement(this.arrangement.id);
+      if (arr) this.arrangement = arr;
+      else this.showArrangement(undefined);
+    }
 
     if (this.activeTab?.() === 'challenges' && data.isFinished) this.activeTab('games');
+    if (data.isFinished) this.playerManagement = false;
 
     sound.end(this.data);
     sound.countDown(this.data);
@@ -223,7 +256,7 @@ export default class TournamentController {
 
   loadPage = (data: Standing): void => {
     if (this.isArena()) {
-      if (!data.failed || !this.pages[data.page]) this.pages[data.page] = data.players;
+      if (!data.failed || !this.pages[data.page!]) this.pages[data.page!] = data.players;
     }
   };
 
@@ -233,19 +266,23 @@ export default class TournamentController {
     else this.redraw();
   };
 
-  jumpToPageOf = (name: string): void => {
+  jumpToPageOf = (name: string): Promise<boolean> => {
     const userId = name.toLowerCase();
-    if (this.isArena()) {
-      xhr.loadPageOf(this, userId).then(data => {
+    this.redraw();
+    if (!this.isArena()) return Promise.resolve(false);
+    return xhr.loadPageOf(this, userId).then(
+      data => {
         this.loadPage(data);
         this.page = data.page;
         this.searching = false;
         this.pages[this.page]
           .filter(p => p.name.toLowerCase() == userId)
           .forEach(this.showPlayerInfo);
-      });
-    }
-    this.redraw();
+        this.redraw();
+        return true;
+      },
+      () => false,
+    );
   };
 
   userSetPage = (page: number): void => {
@@ -268,9 +305,10 @@ export default class TournamentController {
         if (v.verdict !== 'ok') alert(v.verdict);
       });
     else if (this.data.teamBattle && !team && !this.data.me) {
+      this.joinPassword = password;
       this.joinWithTeamSelector = true;
     } else {
-      xhr.join(this, password, team);
+      xhr.join(this, password ?? this.joinPassword, team);
       this.joinSpinner = true;
     }
   };
@@ -392,6 +430,7 @@ export default class TournamentController {
               id: arr.user2.id,
             }
           : undefined,
+        points: arr.points ? { ...arr.points } : undefined,
         origin: arr,
       };
     else this.newArrangement = undefined;
@@ -412,10 +451,8 @@ export default class TournamentController {
   };
 
   unshowPlayerInfo = (): void => {
-    if (this.playerInfo) {
-      this.playerInfo.id = undefined;
-      this.redraw();
-    }
+    this.playerInfo.id = undefined;
+    this.redraw();
   };
 
   setPlayerInfoData = (data: PlayerInfo): void => {

@@ -1,4 +1,5 @@
 import type { Prop } from 'common/common';
+import type { createDropdownMenu } from 'common/dropdown-menu';
 import type { StoredBooleanProp, StoredProp } from 'common/storage';
 import type { Outcome } from 'shogiops/types';
 
@@ -6,6 +7,8 @@ export type CevalTechnology = 'hce' | 'nnue' | 'none'; // at least show cloud an
 
 /** NNUE engine variants shipped with the client. */
 export type NnueEngine = 'yaneuraou-mini' | 'yaneuraou-micro' | 'nagisa' | 'p2shogi';
+
+export type EngineModel = NnueEngine | 'fairy';
 
 export interface Eval {
   cp?: number;
@@ -48,6 +51,9 @@ export interface CevalOpts {
   initialSfen: string | undefined;
   emit: (ev: Tree.LocalEval, meta: EvalMeta) => void;
   setAutoShapes: () => void;
+  clearEvals: () => void;
+  startCeval: () => void;
+  confirmReload?: () => boolean;
   redraw: () => void;
 }
 
@@ -73,39 +79,39 @@ export interface CevalCtrl {
   effectiveMaxDepth(): number;
   technology: CevalTechnology;
   downloadProgress: Prop<number>;
+  failed: Prop<boolean>;
   allowed: Prop<boolean>;
   enabled: Prop<boolean>;
   possible: boolean;
   analysable(sfen: string): boolean;
   cachable: boolean;
   isComputing(): boolean;
-  engineName: string | undefined;
   variant: Variant;
   setHovering: (sfen: string, usi?: string) => void;
   setPvBoard: (pvBoard: PvBoard | null) => void;
+  settingsMenu: ReturnType<typeof createDropdownMenu>;
+  showAutoShapes: StoredBooleanProp;
+  showGauge: StoredBooleanProp;
+  showMoveAnnotation: StoredBooleanProp;
+  setAutoShapes(): void;
+  restart(clearEvals?: boolean): void;
   multiPv: StoredProp<number>;
   enteringKingRule: StoredBooleanProp;
-  fixedMemory: StoredBooleanProp;
   start: (path: string, steps: Step[], threatMode?: boolean) => void;
   stop(): void;
   threads(): number;
   setThreads(threads: number): void;
-  maxThreads: number;
-  /** True when the engine failed to load or aborted, most likely for lack of memory. */
-  bootFailed: Prop<boolean>;
+  readonly maxThreads: number;
   hashSize(): number;
   setHashSize(hash: number): void;
   maxHashSize: number;
   infinite: StoredBooleanProp;
   supportsNnue: boolean;
-  shouldUseYaneuraou: boolean;
-  enableNnue: StoredBooleanProp;
-  nnueEngine: StoredProp<NnueEngine>;
+  readonly model: EngineModel;
+  selectModel(value: EngineModel): boolean; // whether it was changed
   hovering: Prop<Hovering | null>;
   pvBoard: Prop<PvBoard | null>;
   toggle(): void;
-  curDepth(): number;
-  isDeeper(): boolean;
   destroy(): void;
   redraw(): void;
 }
@@ -118,11 +124,9 @@ export interface ParentCtrl {
   toggleCeval(): void;
   outcome(): Outcome | undefined;
   isImpasse(): boolean;
-  mandatoryCeval?: Prop<boolean>;
   showEvalGauge: Prop<boolean>;
   currentEvals(): NodeEvals;
   ongoing: boolean;
-  playUsi(usi: string): void;
   playUsiList(usiList: string[]): void;
   getOrientation(): Color;
   threatMode(): boolean;
@@ -139,7 +143,6 @@ export interface Step {
   ply: number;
   sfen: string;
   usi?: string;
-  notation?: string;
   threat?: Tree.ClientEval;
   ceval?: Tree.ClientEval;
 }

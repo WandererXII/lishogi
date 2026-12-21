@@ -130,14 +130,12 @@
       transform: rotate(0.5turn);
     }
 
-    &:hover,
-    &.active {
+    &:hover {
       background: theme.$c-good;
       color: theme.$c-good-over;
     }
 
-    &.vote-down:hover,
-    &.vote-down.active {
+    &.vote-down:hover {
       background: theme.$c-bad;
     }
   }

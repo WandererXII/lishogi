@@ -1,5 +1,4 @@
-import { debounce } from 'common/timings';
-import { defaultFilter, filterOptions } from './filter';
+import { customAxes, defaultFilter, filterOptions } from './filter';
 import {
   type InsightData,
   type InsightFilter,
@@ -17,7 +16,9 @@ export default class InsightCtrl {
   endpoint: string;
   isBot: boolean;
 
-  isError: boolean;
+  errors: Partial<Record<Tab, boolean>> = {};
+  private requests: Partial<Record<Tab, number>> = {};
+  private lastRequest = 0;
 
   activeTab: Tab;
   mostPlayedMovesColor: Color;
@@ -26,8 +27,6 @@ export default class InsightCtrl {
 
   data!: InsightData;
   filter!: InsightFilter;
-
-  pref: any;
 
   constructor(
     opts: InsightOpts,
@@ -38,19 +37,17 @@ export default class InsightCtrl {
     this.usernameHash = opts.usernameHash;
     this.endpoint = opts.endpoint;
     this.isBot = opts.isBot;
-    this.pref = opts.pref;
 
     const params = new URL(self.location.href).searchParams;
     this.processFilter(params);
 
-    this.isError = false;
-
     if (this.filter.color === 'gote') this.mostPlayedMovesColor = 'gote';
     else this.mostPlayedMovesColor = 'sente';
 
-    const path = window.location.pathname.split('/').filter(c => c !== '');
-    if (path[path.length - 1] && tabs.includes(path[path.length - 1] as Tab)) {
-      this.activeTab = path[path.length - 1] as Tab;
+    // /insights/:username/:tab
+    const tab = window.location.pathname.split('/').filter(c => c !== '')[2];
+    if (tab && tabs.includes(tab as Tab)) {
+      this.activeTab = tab as Tab;
     } else {
       this.activeTab = 'outcomes';
     }
@@ -74,7 +71,6 @@ export default class InsightCtrl {
     this.activeTab = tab;
     this.updateUrl();
     if (!this.data[tab]) this.fetchData(tab);
-    this.redraw();
   }
 
   processFilter(params: URLSearchParams): void {
@@ -85,8 +81,7 @@ export default class InsightCtrl {
     for (const key of keys) {
       let val: any = params.get(key);
       if (val) {
-        if (key === 'since') val = Number.parseInt(val);
-        else if (key === 'variant') val = variants[(Number.parseInt(val) || 1) - 1];
+        if (key === 'variant') val = variants[(Number.parseInt(val) || 1) - 1];
         val = val || flt[key] || df[key];
         if (key !== 'custom') {
           const opt = filterOptions(key);
@@ -96,17 +91,22 @@ export default class InsightCtrl {
     }
 
     const customType = params.get('customType') === 'moves' ? 'moves' : 'game';
+    const axes = customAxes[customType];
+    const xKey = params.get('xKey');
+    const yKey = params.get('yKey');
     flt.custom = {
       type: customType,
-      x: params.get('xKey') || (customType === 'game' ? 'color' : 'roles'),
-      y: params.get('yKey') || (customType === 'game' ? 'nbOfMovesAndDrops' : 'nbOfMovesAndDrops'),
+      x: xKey && axes.x.includes(xKey) ? xKey : axes.x[0],
+      y: yKey && axes.y.includes(yKey) ? yKey : 'nbOfMovesAndDrops',
     };
 
     this.filter = flt as InsightFilter;
   }
 
   fetchData(tab: Tab): void {
-    this.isError = false;
+    const id = ++this.lastRequest;
+    this.requests[tab] = id;
+    this.errors[tab] = false;
     const queryString = this.queryString(tab, true);
     const path = `${this.endpoint}/${tab}${queryString ? `?${queryString}` : ''}`;
     fetch(path, {
@@ -116,23 +116,26 @@ export default class InsightCtrl {
       },
     })
       .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       })
       .then(data => {
+        if (this.requests[tab] !== id) return;
         console.info(data);
         this.data[tab] = data;
         this.redraw();
       })
       .catch(err => {
+        if (this.requests[tab] !== id) return;
         console.error(err);
-        this.isError = true;
+        this.errors[tab] = true;
         this.redraw();
       });
   }
 
   queryString(tab: Tab, forApi: boolean): string {
     const params: Record<string, string> = {};
-    const df = defaultFilter(false);
+    const df = defaultFilter(this.isBot);
     if (forApi) {
       params.u = this.userId;
       params.tmz =
@@ -141,7 +144,7 @@ export default class InsightCtrl {
           : 'UTC';
     }
 
-    if (this.filter.since !== df.since) params.since = this.filter.since;
+    if (forApi || this.filter.since !== df.since) params.since = this.filter.since;
     if (this.filter.variant !== df.variant)
       params.variant = idFromVariant(this.filter.variant).toString();
     if (this.filter.color !== df.color) params.color = this.filter.color;
@@ -160,28 +163,29 @@ export default class InsightCtrl {
   updateCustom(key: 'x' | 'y' | 'type', value: string): void {
     if (key === 'type') {
       this.filter.custom.type = value as any;
-      this.filter.custom.x = value === 'game' ? 'color' : 'roles';
-      this.filter.custom.y = value === 'game' ? 'nbOfMovesAndDrops' : 'nbOfMovesAndDrops';
+      this.filter.custom.x = customAxes[this.filter.custom.type].x[0];
+      this.filter.custom.y = 'nbOfMovesAndDrops';
     } else this.filter.custom[key] = value;
 
     this.updateUrl();
     this.data.custom = undefined;
-    this.redraw();
     this.fetchData('custom');
+    this.redraw();
   }
 
-  updateFilter(flt: Partial<InsightFilter>, toDebounce = false): void {
+  updateFilter(flt: Partial<InsightFilter>): void {
     if (flt.color && flt.color !== 'both') this.mostPlayedMovesColor = flt.color;
 
     Object.assign(this.filter, flt);
     this.updateUrl();
     this.resetData();
     this.redraw();
-    if (toDebounce) debounce(() => this.fetchData(this.activeTab), 1500)();
-    else this.fetchData(this.activeTab);
+    this.fetchData(this.activeTab);
   }
 
   resetData(): void {
+    this.requests = {};
+    this.errors = {};
     this.data = {
       outcomes: undefined,
       moves: undefined,

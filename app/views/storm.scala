@@ -13,10 +13,12 @@ import lila.user.User
 
 object storm {
 
-  def home(data: JsObject, pref: JsObject, high: Option[StormHigh])(implicit ctx: Context) =
+  def home(data: JsObject, pref: JsObject, high: Option[StormHigh], available: Boolean)(implicit
+      ctx: Context,
+  ) =
     views.html.base.layout(
       moreCss = cssTag("storm"),
-      moreJs = moduleJsTag(
+      moreJs = available option moduleJsTag(
         "storm",
         Json.obj(
           "data" -> data,
@@ -29,10 +31,17 @@ object storm {
       withHrefLangs = lila.i18n.LangList.All.some,
     ) {
       main(
-        div(cls := "storm storm-app storm--play")(
-          div(cls := "storm__board main-board"),
-          div(cls := "storm__side"),
-        ),
+        if (available)
+          div(cls := "storm storm-app storm--play")(
+            div(cls := "storm__board main-board"),
+            div(cls := "storm__side"),
+          )
+        else
+          div(cls := "storm storm--reload box box-pad")(
+            i(dataIcon := Icons.storm),
+            p(trans.storm.noPuzzlesAvailable()),
+            a(cls := "button", href := routes.Storm.home)(trans.retry()),
+          ),
         high map { h =>
           frag(
             div(cls := "storm-play-scores")(
@@ -45,18 +54,18 @@ object storm {
           )
         },
         div(cls := "storm__about__link")(
-          a(href := routes.Article.page("storm"))("About Tsume Storm"),
+          a(href := routes.Article.page("storm"))(trans.aboutX("Tsume Storm")),
         ),
       )
     }
 
-  private def renderHigh(high: StormHigh) =
+  private def renderHigh(high: StormHigh)(implicit ctx: Context) =
     frag(
       List(
-        (high.allTime, "All-time"),
-        (high.month, "This month"),
-        (high.week, "This week"),
-        (high.day, "Today"),
+        (high.allTime, trans.storm.allTime()),
+        (high.month, trans.storm.thisMonth()),
+        (high.week, trans.storm.thisWeek()),
+        (high.day, trans.today()),
       ).map { case (value, name) =>
         div(cls := "storm-dashboard__high__period")(
           strong(value),

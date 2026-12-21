@@ -75,6 +75,8 @@ case class Simul(
 
   def nbAccepted = applicants.count(_.accepted)
 
+  def isFull = nbAccepted >= lila.game.Game.maxPlayingRealtime
+
   def startable = isCreated && nbAccepted > 1
 
   def popular = nbAccepted >= 3
@@ -86,8 +88,15 @@ case class Simul(
       status = SimulStatus.Started,
       startedAt = DateTime.now.some,
       applicants = Nil,
-      pairings = applicants collect {
-        case a if a.accepted => SimulPairing(a.player)
+      pairings = {
+        val accepted = applicants.filter(_.accepted)
+        // random: colors are balanced, but shuffled so they don't follow the application order
+        val colors = hostColor.fold(
+          scala.util.Random.shuffle(
+            accepted.indices.toList.map(i => shogi.Color.fromSente(i % 2 == 0)),
+          ),
+        )(c => accepted.map(_ => c))
+        accepted.zip(colors) map { case (a, c) => SimulPairing(a.player).copy(hostColor = c) }
       },
       hostSeenAt = none,
     )

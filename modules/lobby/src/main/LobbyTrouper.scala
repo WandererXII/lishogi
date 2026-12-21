@@ -151,7 +151,8 @@ final private class LobbyTrouper(
   }
 
   private def biteHook(hookId: String, sri: Sri, user: Option[LobbyUser]) =
-    HookRepo byId hookId foreach { hook =>
+    // check before removing anything, so a rejected join leaves the offer open
+    HookRepo byId hookId filter { biter.canJoin(_, user) } foreach { hook =>
       remove(hook)
       HookRepo bySri sri foreach remove
       biter(hook, sri, user) foreach this.!

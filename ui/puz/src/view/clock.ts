@@ -8,7 +8,7 @@ type OnFlag = () => void;
 let refreshInterval: Timeout;
 let lastText: string;
 
-export default function renderClock(run: Run, onFlag: OnFlag, withBonus: boolean): VNode {
+export default function renderClock(run: Run, onFlag: OnFlag): VNode {
   const malus = run.modifier.malus;
   const bonus = run.modifier.bonus;
   return h('div.puz-clock', [
@@ -16,37 +16,27 @@ export default function renderClock(run: Run, onFlag: OnFlag, withBonus: boolean
       hook: {
         insert(node) {
           const el = node.elm as HTMLDivElement;
-          el.innerText = formatMs(run.clock.millis());
-          refreshInterval = setInterval(() => renderIn(run, onFlag, el, withBonus), 100);
+          el.textContent = formatMs(run.clock.millis());
+          refreshInterval = setInterval(() => renderIn(run, onFlag, el), 100);
         },
         destroy() {
           if (refreshInterval) clearInterval(refreshInterval);
         },
       },
     }),
-    ...(withBonus
-      ? [
-          malus && malus.at > getNow() - 900
-            ? h('div.puz-clock__malus', `-${malus.seconds}`)
-            : null,
-          bonus && bonus.at > getNow() - 900
-            ? h('div.puz-clock__bonus', `+${bonus.seconds}`)
-            : null,
-        ]
-      : []),
+    malus && malus.at > getNow() - 900 ? h('div.puz-clock__malus', `-${malus.seconds}`) : null,
+    bonus && bonus.at > getNow() - 900 ? h('div.puz-clock__bonus', `+${bonus.seconds}`) : null,
   ]);
 }
 
-function renderIn(run: Run, onFlag: OnFlag, el: HTMLElement, withBonus: boolean) {
+function renderIn(run: Run, onFlag: OnFlag, el: HTMLElement) {
   if (!run.clock.startAt) return;
   const mods = run.modifier;
   const now = getNow();
   const millis = run.clock.millis();
-  const diffs = withBonus
-    ? computeModifierDiff(now, mods.bonus) - computeModifierDiff(now, mods.malus)
-    : 0;
+  const diffs = computeModifierDiff(now, mods.bonus) - computeModifierDiff(now, mods.malus);
   const text = formatMs(millis - diffs);
-  if (text != lastText) el.innerText = text;
+  if (text != lastText) el.textContent = text;
   lastText = text;
   if (millis < 1 && !run.endAt) onFlag();
 }

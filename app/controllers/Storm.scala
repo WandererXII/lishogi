@@ -17,6 +17,7 @@ final class Storm(env: Env) extends LilaController(env) {
                 env.storm.json(puzzles, ctx.me),
                 env.storm.json.pref(ctx.pref),
                 high,
+                puzzles.nonEmpty,
               ),
             ).noCache
           }
@@ -33,7 +34,7 @@ final class Storm(env: Env) extends LilaController(env) {
           .fold(
             _ => fuccess(none),
             data => env.storm.dayApi.addRun(data, ctx.me),
-          ) map env.storm.json.newHigh map { json =>
+          ) map env.storm.json.recorded map { json =>
           Ok(json) as JSON
         }
       }

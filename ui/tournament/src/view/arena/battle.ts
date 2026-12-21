@@ -34,7 +34,7 @@ export function joinWithTeamSelector(ctrl: TournamentController): VNode {
           h('div.team-picker', [
             h('h2', 'Pick your team'),
             h('br'),
-            ...(tb.joinWith.length
+            ...(tb.joinWith?.length
               ? [
                   h('p', 'Which team will you represent in this battle?'),
                   ...tb.joinWith.map(id =>
@@ -131,9 +131,6 @@ function teamTr(ctrl: TournamentController, battle: TeamBattle, team: RankedTeam
           class: { top: i === 0 },
           attrs: {
             'data-href': `/@/${p.user.name}`,
-          },
-          hook: {
-            destroy: vnode => $.powerTip.destroy(vnode.elm as HTMLElement),
           },
         },
         [...(i === 0 ? [h('username', playerName(p.user)), ' '] : []), `${p.score}`],

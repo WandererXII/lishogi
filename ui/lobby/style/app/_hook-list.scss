@@ -6,6 +6,10 @@
   table-layout: fixed;
   width: 100%;
 
+  .handicap {
+    font-size: 0.85em;
+  }
+
   tr {
     &.disabled {
       opacity: 0.4;
@@ -113,10 +117,6 @@
 
     &.sort .is::before {
       opacity: 0.7;
-    }
-
-    &.player {
-      width: 110px;
     }
   }
 

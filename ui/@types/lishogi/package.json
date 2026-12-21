@@ -6,10 +6,12 @@
   "types": "index.d.ts",
   "devDependencies": {
     "@types/howler": "^2.2.13",
+    "@types/tinycolor2": "1.4.6",
     "@types/yaireo__tagify": "^4.27.0",
     "chart.js": "^4.6.3",
     "flatpickr": "^4.6.13",
     "shogiground": "catalog:",
-    "shogiops": "catalog:"
+    "shogiops": "catalog:",
+    "spectrum-vanilla": "^1.1.2"
   }
 }

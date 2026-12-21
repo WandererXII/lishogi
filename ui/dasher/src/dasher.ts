@@ -14,7 +14,7 @@ import { type SoundCtrl, type SoundData, ctrl as soundCtrl } from './sound';
 import { type ThemeCtrl, type ThemeData, ctrl as themeCtrl } from './theme';
 
 interface DasherData {
-  user?: LightUser;
+  user: Pick<LightUser, 'name' | 'patron'> | null;
   lang: LangsData;
   notation: NotationData;
   sound: SoundData;
@@ -34,7 +34,6 @@ export type Mode =
   | 'sound'
   | 'background'
   | 'customBackground'
-  | 'board'
   | 'notation'
   | 'theme'
   | 'customTheme'
@@ -57,17 +56,15 @@ export interface DasherCtrl {
     customTheme: CustomThemeCtrl;
     piece: PieceCtrl;
   };
-  opts: DasherOpts;
 }
 
-export interface DasherOpts {
-  playing: boolean;
-}
-
-export function makeCtrl(opts: DasherOpts, data: DasherData, redraw: Redraw): DasherCtrl {
+export function makeCtrl(data: DasherData, redraw: Redraw): DasherCtrl {
   const mode: Prop<Mode> = prop(defaultMode as Mode);
 
   function setMode(m: Mode) {
+    if (m !== mode() && (m === 'customTheme' || m === 'customBackground')) {
+      if (subs[m].loading === 'failed') subs[m].loading = undefined;
+    }
     mode(m);
     redraw();
   }
@@ -87,6 +84,8 @@ export function makeCtrl(opts: DasherOpts, data: DasherData, redraw: Redraw): Da
     notation: notationCtrl(data.notation, redraw, close),
     piece: pieceCtrl(data.piece, data.chuPiece, data.kyoPiece, redraw, close),
   };
+  // Reapply the editor's current shading and image when switching back to Custom.
+  data.background.customBackground = subs.customBackground.data;
 
   window.lishogi.pubsub.on('top.toggle.user_tag', () => setMode(defaultMode));
 
@@ -96,6 +95,5 @@ export function makeCtrl(opts: DasherOpts, data: DasherData, redraw: Redraw): Da
     data,
     ping,
     subs,
-    opts,
   };
 }

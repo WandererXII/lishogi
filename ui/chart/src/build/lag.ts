@@ -1,6 +1,6 @@
 import type { ArcElement, ChartConfiguration, ChartDataset, ChartType } from 'chart.js';
 import { cssVar } from 'common/styles';
-import { wsAverageLag, wsOnOpen, wsSend } from 'common/ws';
+import { wsOnOpen, wsSend } from 'common/ws';
 import { borderColor, fontClearColor, fontFamily } from '../common';
 
 declare module 'chart.js' {
@@ -105,23 +105,23 @@ function main(): void {
       ],
     };
     const chart = new window.Chart(this, config);
-    if (index === 0)
-      window.lishogi.pubsub.on('socket.in.mlat', (d: number) => {
-        v.server = d;
-        if (v.server < 0) return;
-        chart.options.plugins!.needle!.value = Math.min(750, v.server);
-        chart.options.plugins!.title!.text = makeTitle(index, v.server);
-        updateAnswer();
-      });
-    else {
-      setInterval(() => {
-        v.network = Math.round(wsAverageLag());
-        if (v.network < 0) return;
-        chart.options.plugins!.needle!.value = Math.min(750, v.network);
-        chart.options.plugins!.title!.text = makeTitle(index, v.network);
-        updateAnswer();
-      }, 1000);
-    }
+    const pubsub = window.lishogi.pubsub;
+    const setLat = (lat: number) => {
+      if (index) v.network = lat;
+      else v.server = lat;
+      chart.options.plugins!.needle!.value = Math.min(750, lat);
+      chart.options.plugins!.title!.text = lat < 0 ? '' : makeTitle(index, lat);
+    };
+    pubsub.on(index ? 'socket.lag' : 'socket.in.mlat', (d: number) => {
+      if (d < 0) return;
+      setLat(Math.round(d));
+      updateAnswer();
+    });
+    pubsub.on('socket.close', () => {
+      setLat(-1);
+      $('.lag .answer span').addClass('none').filter('.waiting').removeClass('none');
+      chart.update();
+    });
     const updateAnswer = () => {
       if (v.server === -1 || v.network === -1) return;
       const c =

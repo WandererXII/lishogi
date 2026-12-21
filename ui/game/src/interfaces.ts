@@ -95,6 +95,7 @@ export interface Player {
   proposingTakeback?: boolean;
   offeringRematch?: boolean;
   offeringDraw?: boolean;
+  lastDrawOffer?: number; // ply, only for the player
   offeringPause?: boolean;
   offeringResume?: boolean;
   sealedUsi?: Usi; // only for the player who played it

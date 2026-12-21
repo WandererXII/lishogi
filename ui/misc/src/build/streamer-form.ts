@@ -6,5 +6,6 @@ window.lishogi.ready.then(() => {
     selector: '#image-editor',
     inputSelector: '#form3-picturePath',
     label: i18n('chooseFileOrDrag'),
+    stillUploading: i18n('imageStillUploading'),
   });
 });

@@ -57,7 +57,7 @@ object topnav {
             if (shouldSeeStudy) learnGroupLink else studyGroupLink,
             a(href := langHref(routes.Coordinate.home))(trans.coordinates.coordinates()),
             a(href := routes.Coach.all(1))(trans.coaches()),
-            a(href := routes.Article.documentation("kif"))(trans.documentation()),
+            a(href := routes.Article.documentation("rules"))(trans.documentation()),
           ),
         )
       },

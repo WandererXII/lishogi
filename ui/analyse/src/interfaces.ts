@@ -2,6 +2,7 @@ import type { AnalyseGame, Clock, Player } from 'game/interfaces';
 import type { VNode } from 'snabbdom';
 import type AnalyseController from './ctrl';
 import type { ForecastData } from './forecast/interfaces';
+import type { StudyChapterServerEval } from './study/interfaces';
 
 export interface NvuiPlugin {
   render(ctrl: AnalyseController): VNode;
@@ -14,10 +15,10 @@ export interface AnalyseData {
   opponent: Player;
   orientation: Color;
   spectator?: boolean; // for compat with GameData, for game functions
-  takebackable: boolean;
-  moretimeable: boolean;
+  takebackable?: boolean;
+  moretimeable?: boolean;
   analysis?: Analysis;
-  userAnalysis: boolean;
+  userAnalysis?: boolean;
   forecast?: ForecastData;
   treeParts: Tree.Node[];
   evalPut?: boolean;
@@ -30,9 +31,10 @@ export interface AnalyseData {
 }
 
 export interface ServerEvalData {
-  ch: string;
+  ch?: string; // only in studies
   analysis?: Analysis;
   tree: Tree.Node;
+  serverEval?: StudyChapterServerEval;
 }
 
 interface Analysis {
@@ -43,7 +45,7 @@ interface Analysis {
 }
 
 interface AnalysisSide {
-  acpl: number;
+  acpl?: number;
   inaccuracy: number;
   mistake: number;
   blunder: number;
@@ -51,16 +53,15 @@ interface AnalysisSide {
 
 export interface AnalyseOpts {
   data: AnalyseData;
-  initialPly?: number | string;
   userId: string | null;
   mode: 'replay' | 'study' | 'analyse';
-  embed: boolean;
   socketSend: Socket.Send;
   study?: any;
   tagTypes?: string;
   $side?: JQuery;
   $meta?: JQuery; // separated to prevent chat layout shift
   $streamers?: JQuery;
+  $buttons?: JQuery;
   $underboard?: JQuery;
   chat: any;
   socketVersion: number;

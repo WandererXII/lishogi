@@ -3,17 +3,16 @@ import type { AnalyseData } from '../interfaces';
 import type { ForecastCtrl, ForecastData, ForecastStep } from './interfaces';
 
 export function make(cfg: ForecastData, data: AnalyseData, redraw: () => void): ForecastCtrl {
-  const saveUrl = `/${data.game.id}${data.player.id}/forecasts`;
+  const saveUrl = `/${data.game.id}/forecasts`;
 
   let forecasts = cfg.steps || [];
   const loading = prop(false);
 
-  function keyOf(fc: ForecastStep[]): string {
-    return fc.map(node => `${node.ply}:${node.usi}`).join(',');
-  }
-
   function contains(fc1: ForecastStep[], fc2: ForecastStep[]): boolean {
-    return fc1.length >= fc2.length && keyOf(fc1).startsWith(keyOf(fc2));
+    return (
+      fc1.length >= fc2.length &&
+      fc2.every((node, i) => node.ply === fc1[i].ply && node.usi === fc1[i].usi)
+    );
   }
 
   function findStartingWithNode(node: ForecastStep): ForecastStep[][] {
@@ -31,9 +30,10 @@ export function make(cfg: ForecastData, data: AnalyseData, redraw: () => void): 
   }
 
   function truncate(fc: ForecastStep[]): ForecastStep[] {
-    if (cfg.onMyTurn) return (fc.length % 2 !== 1 ? fc.slice(0, -1) : fc).slice(0, 30);
+    // server keeps 30 moves per line, not counting the one played right away
+    const capped = fc.slice(0, cfg.onMyTurn ? 31 : 30);
     // must end with player move
-    return (fc.length % 2 !== 0 ? fc.slice(0, -1) : fc).slice(0, 30);
+    return capped.length % 2 !== (cfg.onMyTurn ? 1 : 0) ? capped.slice(0, -1) : capped;
   }
 
   function isLongEnough(fc: ForecastStep[]): boolean {
@@ -52,6 +52,7 @@ export function make(cfg: ForecastData, data: AnalyseData, redraw: () => void): 
   }
 
   fixAll();
+  let savedForecasts = forecasts;
 
   function reloadToLastPly() {
     loading(true);
@@ -76,14 +77,24 @@ export function make(cfg: ForecastData, data: AnalyseData, redraw: () => void): 
       .json('POST', saveUrl, {
         json: forecasts,
       })
-      .then(data => {
-        if (data.reload) reloadToLastPly();
-        else {
+      .then(
+        data => {
+          if (data.reload) reloadToLastPly();
+          else {
+            loading(false);
+            forecasts = savedForecasts = data.steps || [];
+          }
+          redraw();
+        },
+        () => {
           loading(false);
-          forecasts = data.steps || [];
-        }
-        redraw();
-      });
+          forecasts = savedForecasts;
+          window.lishogi.announce({
+            msg: 'Failed to save conditional premoves. Reload the page to check the saved ones.',
+          });
+          redraw();
+        },
+      );
   }
 
   function encodeUsi(usi: string): string {
@@ -115,7 +126,7 @@ export function make(cfg: ForecastData, data: AnalyseData, redraw: () => void): 
     addNodes(fc: ForecastStep[]): void {
       fc = truncate(fc);
       if (!isCandidate(fc)) return;
-      forecasts.push(fc);
+      forecasts = [...forecasts, fc];
       fixAll();
       save();
     },

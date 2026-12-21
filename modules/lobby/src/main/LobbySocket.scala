@@ -247,9 +247,7 @@ private object LobbySocket {
   type SriStr = String
 
   case class Member(sri: Sri, user: Option[LobbyUser]) {
-    def bot    = user.exists(_.bot)
-    def userId = user.map(_.id)
-    def isAuth = userId.isDefined
+    def bot = user.exists(_.bot)
   }
 
   object Protocol {
@@ -266,7 +264,6 @@ private object LobbySocket {
         }
     }
     object Out {
-      def tellLobby(payload: JsObject)       = s"tell/lobby ${Json stringify payload}"
       def tellLobbyActive(payload: JsObject) = s"tell/lobby/active ${Json stringify payload}"
       def tellLobbyUsers(userIds: Iterable[User.ID], payload: JsObject) =
         s"tell/lobby/users ${P.Out.commas(userIds)} ${Json stringify payload}"

@@ -16,6 +16,7 @@ export class MultiBoardCtrl {
   loading = false;
   page = 1;
   pager?: Paginator<ChapterPreview>;
+  private lastRequest = 0;
 
   constructor(
     readonly studyId: string,
@@ -26,7 +27,7 @@ export class MultiBoardCtrl {
     const cp = this.pager?.currentPageResults.find(cp => cp.id == pos.chapterId);
     if (cp?.playing) {
       cp.sfen = node.sfen;
-      cp.lastMove = node.usi;
+      cp.lastUsi = node.usi;
       this.redraw();
     }
   }
@@ -36,15 +37,25 @@ export class MultiBoardCtrl {
       this.loading = true;
       this.redraw();
     }
-    xhrLoad(this.studyId, this.page).then(p => {
-      this.pager = p;
-      if (p.nbPages < this.page) {
-        if (!p.nbPages) this.page = 1;
-        else this.setPage(p.nbPages);
-      }
-      this.loading = false;
-      this.redraw();
-    });
+    const request = ++this.lastRequest;
+    xhrLoad(this.studyId, this.page).then(
+      p => {
+        if (request !== this.lastRequest) return;
+        this.loading = false;
+        this.pager = p;
+        if (p.nbPages < this.page) {
+          if (!p.nbPages) this.page = 1;
+          else this.setPage(p.nbPages);
+        }
+        this.redraw();
+      },
+      () => {
+        if (request !== this.lastRequest) return;
+        this.loading = false;
+        if (this.pager) this.page = this.pager.currentPage;
+        this.redraw();
+      },
+    );
   }
 
   setPage = (page: number): void => {
@@ -159,7 +170,7 @@ function makeSg(preview: ChapterPreview): VNode {
                 inlined: variant !== 'chushogi',
                 roles: handRoles(variant),
               },
-              lastDests: usiToLastMove(preview.lastMove),
+              lastDests: usiToLastMove(preview.lastUsi),
               forsyth: {
                 fromForsyth: forsythToRole(variant),
                 toForsyth: roleToForsyth(variant),
@@ -179,7 +190,7 @@ function makeSg(preview: ChapterPreview): VNode {
                     ? preview.sfen.split(' ')[2]
                     : '',
               },
-              lastDests: usiToLastMove(preview.lastMove),
+              lastDests: usiToLastMove(preview.lastUsi),
             });
             old.data!.cp.sfen = preview.sfen;
           }

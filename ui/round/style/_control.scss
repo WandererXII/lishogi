@@ -199,17 +199,6 @@
     }
   }
 
-  .analysis {
-    display: none;
-
-    @include breakpoint.breakpoint(local.$mq-col1) {
-      &:not(.disabled) {
-        display: block;
-        margin-left: 2em;
-      }
-    }
-  }
-
   .draw {
     p {
       order: 2;
@@ -269,8 +258,9 @@
     justify-content: center;
     position: absolute;
     top: 0;
-    right: -25px;
-    width: 25px;
+    right: 0;
+    z-index: 3; // above the rubber-band text
+    width: 3.5rem;
     height: 5.5rem;
     margin-top: 1px;
     border: 0;
@@ -279,10 +269,10 @@
 
     @include mixins.transition;
 
-    display: none;
-
     @include breakpoint.breakpoint(local.$mq-col2) {
       display: block;
+      right: -25px;
+      width: 25px;
     }
 
     &:hover {

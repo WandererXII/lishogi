@@ -106,7 +106,9 @@ case class Arrangement(
         color = settings.color,
         points = settings.points,
         scheduledAt = settings.scheduledAt,
-        lockedScheduledAt = settings.scheduledAt.isDefined,
+        lockedScheduledAt = settings.scheduledAt.exists { sa =>
+          lockedScheduledAt || !scheduledAt.exists(_.getMillis == sa.getMillis)
+        },
       )
 
   def hasGame = gameId.isDefined

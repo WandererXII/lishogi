@@ -28,7 +28,8 @@ object show {
             "mode" -> "study",
             "study" -> data.study
               .add("admin" -> isGranted(_.StudyAdmin))
-              .add("adminMember" -> adminMember),
+              .add("adminMember" -> adminMember)
+              .add("noPalantir" -> ctx.me.exists(!_.canPalantir)),
             "data"     -> data.analysis,
             "tagTypes" -> lila.study.StudyTags.typesToString,
             "userId"   -> ctx.userId,
@@ -39,7 +40,7 @@ object show {
                 timeout = c.timeout,
                 writeable = ctx.userId exists sc.study.canChat,
                 resourceId = lila.chat.Chat.ResourceId(s"study/${c.chat.id}"),
-                palantir = ctx.userId exists sc.study.isMember,
+                palantir = ctx.me.exists(u => u.canPalantir && sc.study.isMember(u.id)),
                 localMod = ctx.userId exists sc.study.canContribute,
                 localProtected = sc.study.members.ids,
               )

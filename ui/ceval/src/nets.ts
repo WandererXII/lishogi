@@ -1,4 +1,6 @@
-import type { NnueEngine } from './types';
+import { useJapanese } from 'common/common';
+import { EngineCode, engineNameFromCode } from 'shogi/engine-name';
+import type { EngineModel, NnueEngine } from './types';
 
 export type NnueModule = 'YaneuraOu_K_P' | 'YaneuraOu_K_P_Micro' | 'Nagisa' | 'P2Shogi';
 
@@ -84,6 +86,10 @@ export function getNnueNet(value: string): NnueNet {
   return nnueNets.find(net => net.value === value) ?? defaultNnueNet;
 }
 
-export function nnueNetLabel(net: NnueNet, japanese: boolean): string {
-  return japanese ? net.nameJa : net.name;
+export const engineModels: EngineModel[] = [...nnueNets.map(net => net.value), 'fairy'];
+
+export function modelLabel(model: EngineModel): string {
+  if (model === 'fairy') return engineNameFromCode(EngineCode.Fairy);
+  const net = getNnueNet(model);
+  return useJapanese() ? net.nameJa : net.name;
 }

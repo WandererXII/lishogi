@@ -226,7 +226,6 @@ export function render(ctrl: RoundController): VNode | undefined {
           if (col1) {
             ctrl.autoScroll = () => autoScroll(el, ctrl);
             ctrl.autoScroll();
-            window.addEventListener('load', ctrl.autoScroll);
           }
         }),
       },
@@ -256,7 +255,6 @@ export function render(ctrl: RoundController): VNode | undefined {
                         if (!col1) {
                           ctrl.autoScroll = () => autoScroll(el, ctrl);
                           ctrl.autoScroll();
-                          window.addEventListener('load', ctrl.autoScroll);
                         }
                       }),
                     },

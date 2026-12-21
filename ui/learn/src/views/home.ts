@@ -3,17 +3,24 @@ import { i18n, i18nFormat } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import { categories } from '../categories';
 import type LearnCtrl from '../ctrl';
+import { focusBoard } from '../ground';
 import type { Stage } from '../interfaces';
 import { other, samuraiHelmet, stages } from '../svg';
-import { average } from '../util';
+import { average, keyboardClick } from '../util';
 
-function calcPercentage(ctrl: LearnCtrl): number {
+function calcStars(ctrl: LearnCtrl): { total: number; max: number } {
   const max = ctrl.stages.map(s => s.levels.length).reduce((a, b) => a + b, 0) * 3;
   const total: number = ctrl.stages
     .map(s => ctrl.progress.get(s.key).reduce((a, b) => a + b, 0))
     .reduce((a, b) => a + b, 0);
+  return { total, max };
+}
 
-  return Math.min(100, Math.round((total / max) * 100));
+// 0% and 100% only for no and all stars
+function calcPercentage(total: number, max: number): number {
+  if (total <= 0) return 0;
+  if (total >= max) return 100;
+  return Math.min(99, Math.max(1, Math.round((total / max) * 100)));
 }
 
 function makeStars(start: number) {
@@ -39,8 +46,9 @@ function ribbon(s: Stage, status: string, res: number[]) {
 }
 
 function side(ctrl: LearnCtrl) {
-  const progress = calcPercentage(ctrl);
-  return h(`div.learn__side-home${progress === 100 ? '.done' : ''}`, [
+  const { total, max } = calcStars(ctrl);
+  const progress = calcPercentage(total, max);
+  return h(`div.learn__side-home${total >= max ? '.done' : ''}`, [
     h('div.fat', {
       props: {
         innerHTML: samuraiHelmet,
@@ -57,16 +65,12 @@ function side(ctrl: LearnCtrl) {
       }),
     ]),
     h('div.actions', [
-      progress > 0
+      total > 0
         ? h(
             'a.confirm',
-            {
-              on: {
-                click: () => {
-                  if (confirm(i18n('learn:youWillLoseAllYourProgress'))) ctrl.reset();
-                },
-              },
-            },
+            keyboardClick(() => {
+              if (confirm(i18n('learn:youWillLoseAllYourProgress'))) ctrl.reset();
+            }),
             i18n('learn:resetMyProgress'),
           )
         : null,
@@ -83,7 +87,7 @@ function whatNext(ctrl: LearnCtrl) {
     done?: boolean,
   ) => {
     return h(
-      `a.stage${titleVerbosityClass(title)}${done ? '.done' : ''}`,
+      `a.stage${done ? '.done' : ''}`,
       {
         attrs: {
           href: href,
@@ -120,7 +124,7 @@ function whatNext(ctrl: LearnCtrl) {
             i18n('learn:getAFreeLishogiAccount'),
           ),
       makeStage(
-        '/resources',
+        '/friendly-sites',
         stages.king,
         i18n('learn:shogiResources'),
         i18n('learn:curatedShogiResources'),
@@ -148,7 +152,7 @@ function whatNext(ctrl: LearnCtrl) {
 }
 
 function titleVerbosityClass(title: string) {
-  return title.length > 13 ? (title.length > 18 ? '.vvv' : '.vv') : '';
+  return title.length > 18 ? '.vvv' : '';
 }
 
 export default function (ctrl: LearnCtrl): VNode {
@@ -174,15 +178,16 @@ export default function (ctrl: LearnCtrl): VNode {
               }
               return h(
                 `a.stage.${status}${
-                  s.id === 1 && Object.keys(ctrl.progress.progress.stages).length === 0
-                    ? '.first'
-                    : ''
+                  s.id === 1 && !ctrl.stages.some(st => ctrl.progress.has(st.key)) ? '.first' : ''
                 }`,
                 {
+                  attrs: { href: `/learn#/${s.id}` },
                   on: {
-                    click: () => {
+                    click: e => {
+                      e.preventDefault();
                       ctrl.setLesson(s.id);
                       ctrl.redraw();
+                      focusBoard(ctrl);
                     },
                   },
                 },
@@ -190,7 +195,7 @@ export default function (ctrl: LearnCtrl): VNode {
                   ribbon(s, status, res),
                   h('div.stage-img', {
                     props: {
-                      innerHTML: stages[s.key] || 'lol',
+                      innerHTML: stages[s.key],
                     },
                   }),
                   h(`div.text${titleVerbosityClass(s.title)}`, [

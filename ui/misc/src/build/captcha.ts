@@ -93,20 +93,25 @@ window.lishogi.ready.then(() => {
                 );
               }
               sg.stop();
-            } else
-              setTimeout(() => {
-                sg.set({
-                  sfen: {
-                    board: sfen,
-                  },
-                  turnColor: sg.state.orientation,
-                  movable: {
-                    dests: dests,
-                  },
-                });
-                sg.setSquareHighlights([{ key: hint, className: 'help' }]);
-              }, 300);
+            } else setTimeout(reset, 300);
+          })
+          .catch(() => {
+            input.value = '';
+            reset();
           });
+      };
+
+      const reset = () => {
+        sg.set({
+          sfen: {
+            board: sfen,
+          },
+          turnColor: sg.state.orientation,
+          movable: {
+            dests: dests,
+          },
+        });
+        sg.setSquareHighlights([{ key: hint, className: 'help' }]);
       };
     });
   });

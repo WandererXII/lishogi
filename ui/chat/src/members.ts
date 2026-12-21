@@ -1,27 +1,11 @@
 import { icons } from 'common/icons';
-import { dataIcon, onInsert } from 'common/snabbdom';
+import { dataIcon } from 'common/snabbdom';
 import { h, type VNode } from 'snabbdom';
 
-export function gameMembers(): VNode {
-  return h(
-    'div.chat__members.none',
-    {
-      hook: onInsert(el => $(el).watchers()),
-      attrs: { 'aria-live': 'off' },
-    },
-    [line('game', icons.randomColor), line('analysis', icons.microscope)],
-  );
-}
-
 export function members(): VNode {
-  return h(
-    'div.chat__members.none',
-    {
-      hook: onInsert(el => $(el).watchers()),
-      attrs: { 'aria-live': 'off' },
-    },
-    [line('default', icons.person)],
-  );
+  return h('div.chat__members.none', { attrs: { 'aria-live': 'off' } }, [
+    line('default', icons.person),
+  ]);
 }
 
 const line = (cls: string, icon: string) =>

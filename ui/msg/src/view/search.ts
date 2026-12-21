@@ -1,11 +1,10 @@
-import { hookMobileMousedown } from 'common/mobile';
 import throttle from 'common/throttle';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type MsgCtrl from '../ctrl';
 import type { SearchResult, User } from '../interfaces';
 import renderContacts from './contact';
-import { userIcon, userName } from './util';
+import { hookSelect, selectAttrs, userIcon, userName } from './util';
 
 export function renderInput(ctrl: MsgCtrl): VNode {
   return h('div.msg-app__side__search', [
@@ -25,10 +24,17 @@ export function renderInput(ctrl: MsgCtrl): VNode {
               );
               input.addEventListener('blur', () =>
                 setTimeout(() => {
+                  const active = document.activeElement;
+                  if (active === input || input.closest('.msg-app__side')?.contains(active)) return;
                   input.value = '';
                   ctrl.searchInput('');
                 }, 500),
               );
+            },
+            postpatch(_, vnode) {
+              const input = vnode.elm as HTMLInputElement;
+              if (!ctrl.search.input && input.value && document.activeElement !== input)
+                input.value = '';
             },
           },
         }),
@@ -69,7 +75,8 @@ function renderUser(ctrl: MsgCtrl, user: User): VNode {
     'div.msg-app__side__contact',
     {
       key: user.id,
-      hook: hookMobileMousedown(_ => ctrl.openConvo(user.id)),
+      attrs: selectAttrs,
+      hook: hookSelect(() => ctrl.openConvo(user.id)),
     },
     [
       userIcon(user, 'msg-app__side__contact__icon'),

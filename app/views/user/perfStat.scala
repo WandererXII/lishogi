@@ -28,19 +28,16 @@ object perfStat {
       title = s"${u.username} - ${perfStats.txt(perfType.trans)}",
       robots = false,
       moreCss = cssTag("user.perf-stat"),
-      moreJs = frag(
-        jsTag("user"),
-        ratingChart map { rc =>
-          frag(
-            chartTag,
-            moduleJsTag(
-              "chart.rating-history",
-              Json
-                .obj("data" -> rc, "singlePerfKey" -> perfType.key),
-            ),
-          )
-        },
-      ),
+      moreJs = ratingChart map { rc =>
+        frag(
+          chartTag,
+          moduleJsTag(
+            "chart.rating-history",
+            Json
+              .obj("data" -> rc, "singlePerfKey" -> perfType.key),
+          ),
+        )
+      },
     ) {
       main(cls := s"page-menu")(
         st.aside(cls := "page-menu__menu")(show.side(u, rankMap, perfType.some)),

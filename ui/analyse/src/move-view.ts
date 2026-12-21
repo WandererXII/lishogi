@@ -7,7 +7,6 @@ import { h, type VNode } from 'snabbdom';
 import { renderTime } from './clocks';
 
 interface Ctx {
-  variant: VariantKey;
   withDots?: boolean;
   showEval: boolean;
   showGlyphs?: boolean;

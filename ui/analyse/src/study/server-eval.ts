@@ -1,7 +1,7 @@
 import { loadLishogiScript } from 'common/assets';
 import { requestIdleCallbackWithFallback } from 'common/common';
 import { icons } from 'common/icons';
-import { bind, onInsert } from 'common/snabbdom';
+import { bind } from 'common/snabbdom';
 import spinner from 'common/spinner';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
@@ -30,11 +30,11 @@ export class ServerEval {
 
   updateChart = (d: AnalyseData): any => this.chart?.updateData(d, this.analysedMainline());
 
-  analysedMainline = (): Tree.Node[] =>
-    this.root.mainline.slice(
-      0,
-      (this.root.study?.data.chapter?.serverEval?.path?.length || 999) / 2 + 1,
-    );
+  // the server analyses a fixed path, which may no longer be the main line
+  analysedMainline = (): Tree.Node[] => {
+    const path = this.root.study?.data.chapter.serverEval?.path;
+    return path ? this.root.tree.getNodeList(path) : this.root.mainline;
+  };
 }
 
 export function view(ctrl: ServerEval): VNode {
@@ -42,22 +42,32 @@ export function view(ctrl: ServerEval): VNode {
 
   if (!ctrl.root.showComputer()) return disabled();
   if (!analysis) return ctrl.requested ? requested() : requestButton(ctrl);
-  const mainline = ctrl.requested ? ctrl.root.data.treeParts : ctrl.analysedMainline();
+  const mainline = ctrl.analysedMainline();
   const chart = h(`canvas.study__server-eval.ready.${analysis.id}`, {
-    hook: onInsert((el: HTMLCanvasElement) => {
-      requestIdleCallbackWithFallback(() => {
-        loadLishogiScript('chart').then(() => {
-          loadLishogiScript('chart.acpl').then(() => {
-            ctrl.chart = window.lishogi.modules.chartAcpl!(
-              el,
-              ctrl.root.data,
-              mainline,
-              ctrl.root.plyOffset(),
-            );
+    hook: {
+      insert: vnode => {
+        const el = vnode.elm as HTMLCanvasElement;
+        requestIdleCallbackWithFallback(() => {
+          loadLishogiScript('chart').then(() => {
+            loadLishogiScript('chart.acpl').then(() => {
+              if (!el.isConnected) return;
+              ctrl.chart = window.lishogi.modules.chartAcpl!(
+                el,
+                ctrl.root.data,
+                mainline,
+                ctrl.root.node.ply,
+              );
+            });
           });
-        });
-      }, 800);
-    }),
+        }, 800);
+      },
+      destroy: vnode => {
+        if (ctrl.chart && ctrl.chart.canvas === vnode.elm) {
+          ctrl.chart.destroy();
+          ctrl.chart = undefined;
+        }
+      },
+    },
   });
 
   const loading =
@@ -93,7 +103,6 @@ function requestButton(ctrl: ServerEval) {
               {
                 attrs: {
                   'data-icon': icons.barChart,
-                  disabled: root.mainline.length < 5,
                 },
                 hook: bind('click', ctrl.request, root.redraw),
               },

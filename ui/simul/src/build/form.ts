@@ -22,6 +22,7 @@ window.lishogi.ready.then(() => {
     const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
     const moreThanOne = checkedCount > 1;
     posWrap.classList.toggle('disabled', moreThanOne);
+    posInput.disabled = moreThanOne;
     if (moreThanOne) posInput.value = '';
   };
 

@@ -32,7 +32,6 @@ export function currentComments(ctrl: AnalyseCtrl, includingMine: boolean): VNod
   if (!ctrl.node.comments) return;
   const node = ctrl.node;
   const study: StudyCtrl = ctrl.study!;
-  const chapter = study.currentChapter();
   const comments = node.comments!;
   if (!comments.length) return;
   return h(
@@ -53,7 +52,7 @@ export function currentComments(ctrl: AnalyseCtrl, includingMine: boolean): VNod
                 'click',
                 _ => {
                   if (confirm(`Delete ${authorText(by)}'s comment?`))
-                    study.commentForm.delete(chapter.id, ctrl.path, comment.id);
+                    study.commentForm.delete(study.data.chapter.id, ctrl.path, comment.id);
                 },
                 ctrl.redraw,
               ),

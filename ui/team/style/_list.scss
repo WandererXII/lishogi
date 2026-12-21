@@ -13,6 +13,29 @@
     &:last-child {
       white-space: nowrap;
     }
+
+    &.process {
+      white-space: normal;
+    }
+  }
+
+  .process-request {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5em;
+  }
+
+  &.requests tr {
+    @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+
+      td.process {
+        margin-left: auto;
+      }
+    }
   }
 
   .team-name {

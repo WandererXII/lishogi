@@ -331,7 +331,7 @@ function report(ctrl: ChatCtrl, line: HTMLElement) {
 
   if (!userA || !tNode) return;
 
-  const text = tNode.innerText;
+  const text = tNode.textContent;
   const userId = userA.href.split('/')[4];
   if (userId && confirm(`${i18nFormat('reportXToModerators', userId)}\n\n"${text}"`)) {
     flag(ctrl.data.resourceId, userId, text).catch(() => alert(i18n('error.unknown')));

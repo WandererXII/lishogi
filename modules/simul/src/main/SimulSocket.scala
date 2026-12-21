@@ -20,14 +20,18 @@ final private class SimulSocket(
   def hostIsOn(simulId: Simul.ID, gameId: Game.ID): Unit =
     rooms.tell(simulId, NotifyVersion("hostGame", gameId))
 
-  def reload(simulId: Simul.ID): Unit =
-    repo find simulId foreach {
-      _ foreach { simul =>
-        jsonView(simul, none) foreach { obj =>
-          rooms.tell(simulId, NotifyVersion("reload", obj))
-        }
-      }
+  // snapshots are built asynchronously, so drop one that completes after a newer one was requested
+  private val reloadSeq     = new java.util.concurrent.atomic.AtomicLong
+  private val latestReloads = new java.util.concurrent.ConcurrentHashMap[Simul.ID, Long]
+
+  def reload(simulId: Simul.ID): Unit = {
+    val seq = reloadSeq.incrementAndGet()
+    latestReloads.put(simulId, seq)
+    repo find simulId flatMap { _ ?? { jsonView(_, none) dmap some } } foreach { obj =>
+      if (latestReloads.remove(simulId, seq))
+        obj foreach { o => rooms.tell(simulId, NotifyVersion("reload", o)) }
     }
+  }
 
   // open pages reload in full, as the side panel and team are server-rendered
   def edited(simulId: Simul.ID): Unit =

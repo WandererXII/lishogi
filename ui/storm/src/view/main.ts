@@ -11,8 +11,9 @@ import type StormCtrl from '../ctrl';
 import renderEnd from './end';
 
 export default function (ctrl: StormCtrl): VNode {
-  if (ctrl.vm.dupTab) return renderReload('This run was opened in another tab!');
-  if (ctrl.vm.lateStart) return renderReload('This run has expired!');
+  if (ctrl.vm.dupTab) return renderReload(i18n('storm:thisRunWasOpenedInAnotherTab'));
+  if (ctrl.vm.savedInOtherTab) return renderReload(i18n('storm:runFromAnotherTabSaved'));
+  if (ctrl.vm.lateStart) return renderReload(i18n('storm:thisRunHasExpired'));
   if (!ctrl.run.endAt)
     return h(
       'div.storm.storm-app.storm--play',
@@ -43,32 +44,15 @@ const shogigroundBoard = (ctrl: StormCtrl): VNode =>
     },
   });
 
-const shogigroundHand = (ctrl: StormCtrl, pos: 'top' | 'bottom'): VNode => {
-  return h(`div.sg-hand-wrap.hand-${pos}`, {
-    hook: {
-      insert: vnode => {
-        ctrl.shogiground.attach({
-          hands: {
-            top: pos === 'top' ? (vnode.elm as HTMLElement) : undefined,
-            bottom: pos === 'bottom' ? (vnode.elm as HTMLElement) : undefined,
-          },
-        });
-      },
-    },
-  });
-};
-
 const renderBonus = (bonus: number) => `${bonus}s`;
 
 const renderPlay = (ctrl: StormCtrl): VNode[] => [
   h('div.puz-board.main-board', shogigroundBoard(ctrl)),
-  shogigroundHand(ctrl, 'top'),
   h('div.puz-side', [
     ctrl.run.clock.startAt ? renderSolved(ctrl) : renderStart(),
-    renderClock(ctrl.run, ctrl.endNow, true),
+    renderClock(ctrl.run, ctrl.endNow),
     h('div.puz-side__table', [renderControls(ctrl), renderCombo(config, renderBonus)(ctrl.run)]),
   ]),
-  shogigroundHand(ctrl, 'bottom'),
 ];
 
 const renderSolved = (ctrl: StormCtrl): VNode =>
@@ -110,6 +94,6 @@ const renderReload = (msg: string) =>
       {
         attrs: { href: '/storm' },
       },
-      'Click to reload',
+      i18n('storm:clickToReload'),
     ),
   ]);

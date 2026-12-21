@@ -12,8 +12,8 @@ export const makeSgOpts = (run: Run, canMove: boolean): SgConfig => {
   const lastMove = cur.lastMove();
   return {
     sfen: { board: splitSfen[0], hands: splitSfen[2] },
-    activeColor: run.pov,
-    orientation: run.pov,
+    activeColor: cur.pov,
+    orientation: cur.pov,
     turnColor: pos.turn,
     movable: {
       dests: canMove ? shogigroundMoveDests(pos) : undefined,

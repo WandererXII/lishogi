@@ -7,7 +7,6 @@ import type { KeyboardMove } from 'keyboard-move';
 import type { EngineCode } from 'shogi/engine-name';
 import type { Api as SgApi } from 'shogiground/api';
 import type { Config as SgConfig } from 'shogiground/config';
-import type { Shogi } from 'shogiops/position/rules/shogi';
 import type { MoveOrDrop, Outcome, Piece } from 'shogiops/types';
 import type { TreeWrapper } from 'tree';
 import type PuzzleSession from './session';
@@ -58,19 +57,15 @@ export type PuzzleDifficulty = 'easiest' | 'easier' | 'normal' | 'harder' | 'har
 
 export interface Controller extends KeyboardController {
   nextNodeBest(): string | undefined;
-  disableThreatMode?: Prop<boolean>;
   outcome(): Outcome | undefined;
   isImpasse(): boolean;
-  mandatoryCeval?: Prop<boolean>;
   showEvalGauge: Prop<boolean>;
   currentEvals(): NodeEvals;
   ongoing: boolean;
-  playUsi(usi: string): void;
   playUsiList(usiList: string[]): void;
   getOrientation(): Color;
   threatMode: Prop<boolean>;
   getNode(): Tree.Node;
-  position(): Shogi;
   showComputer(): boolean;
   getData(): PuzzleData;
   getTree(): TreeWrapper;
@@ -84,15 +79,12 @@ export interface Controller extends KeyboardController {
   difficulty?: PuzzleDifficulty;
   curator: boolean;
   userMove(orig: Key, dest: Key, prom: boolean): void;
-  userDrop(piece: Piece, dest: Key, prom: boolean): void;
+  userDrop(piece: Piece, dest: Key): void;
   autoNext: StoredBooleanProp;
   autoNexting: () => boolean;
   session: PuzzleSession;
   allThemes?: AllThemes;
   keyboardMove?: KeyboardMove;
-
-  path?: Tree.Path;
-  autoScrollRequested?: boolean;
 }
 
 export interface Vm {
@@ -115,7 +107,6 @@ export interface Vm {
   voteDisabled?: boolean;
   reported?: boolean;
   showComputer(): boolean;
-  showAutoShapes(): boolean;
 }
 
 export interface PuzzleOpts {
@@ -148,7 +139,6 @@ interface Theme {
   key: ThemeKey;
   name: string;
   desc: string;
-  chapter?: string;
 }
 
 export interface PuzzleData {
@@ -157,7 +147,6 @@ export interface PuzzleData {
   game: PuzzleGame;
   user: PuzzleUser | undefined;
   replay?: PuzzleReplay;
-  player: { color: Color };
   casual?: boolean;
 }
 
@@ -175,7 +164,6 @@ export interface PuzzleGame {
     icon: string;
     name: string;
   };
-  rated?: boolean;
   players?: [PuzzlePlayer, PuzzlePlayer];
   moves?: string;
   clock?: string;
@@ -221,7 +209,6 @@ export interface PuzzleResult {
 export type RoundThemes = Record<ThemeKey, boolean>;
 
 interface PuzzleRound {
-  win: boolean;
   ratingDiff: number;
   themes?: RoundThemes;
 }

@@ -1,5 +1,4 @@
 import type { Prop } from 'common/common';
-import type { StoredSet } from 'common/storage';
 import type { Status } from 'game/interfaces';
 import type { AnalyseData } from '../interfaces';
 import type { CommentForm } from './comment-form';
@@ -33,8 +32,8 @@ export interface StudyCtrl {
   toggleLike(): void;
   isChapterOwner(): boolean;
   canJumpTo(path: Tree.Path): boolean;
+  isRevealed(path: Tree.Path): boolean;
   onJump(): void;
-  withPosition(obj: any): any;
   setPath(path: Tree.Path, node: Tree.Node): void;
   deleteNode(path: Tree.Path): void;
   promote(path: Tree.Path, toMainline: boolean): void;
@@ -45,7 +44,6 @@ export interface StudyCtrl {
   isWriting(): boolean;
   makeChange(t: string, d: any): boolean;
   userJump(path: Tree.Path): void;
-  currentNode(): Tree.Node;
   gamebookPlay(): GamebookPlayCtrl | undefined;
   nextChapter(): StudyChapterMeta | undefined;
   mutateSgConfig(config: any): void;
@@ -98,10 +96,6 @@ export interface StudyData {
       sente: GamePlayer;
       gote: GamePlayer;
     };
-    rematches: {
-      sente: boolean;
-      gote: boolean;
-    };
     withOpponent: boolean;
   };
   likes: number;
@@ -115,6 +109,7 @@ export interface StudyData {
   topics?: Topic[];
   admin: boolean;
   adminMember?: boolean; // entered as admin
+  noPalantir?: boolean; // may not use voice chat (kid/troll)
 }
 
 export type Topic = string;
@@ -175,7 +170,7 @@ export interface StudyChapter {
   serverEval?: StudyChapterServerEval;
 }
 
-interface StudyChapterServerEval {
+export interface StudyChapterServerEval {
   done: boolean;
   path?: string;
 }
@@ -252,7 +247,7 @@ export interface ChapterPreview {
   orientation: Color;
   variant: Variant;
   sfen: string;
-  lastMove?: string;
+  lastUsi?: string;
   playing: boolean;
 }
 
@@ -269,19 +264,17 @@ interface GamePlayer {
 export interface StudyInviteFormCtrl {
   open: Prop<boolean>;
   candidates(): string[];
-  members: Prop<StudyMemberMap>;
   setSpectators: (usernames: string[]) => void;
   setFollowings: (usernames: string[]) => void;
-  delFollowing: (username: string) => void;
+  delFollowing: (userId: string) => void;
   addFollowing: (username: string) => void;
   toggle(): void;
   invite: (titleName: string) => void;
-  previouslyInvited: StoredSet<string>;
   redraw: () => void;
 }
 
 export interface StudyTagsCtrl {
-  submit(name: string): (value: string) => void;
+  submit(chapterId: string, name: string): (value: string) => void;
   getChapter: () => StudyChapter;
   types: TagTypes;
 }

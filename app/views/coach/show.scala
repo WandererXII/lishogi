@@ -64,7 +64,7 @@ object show {
               ),
             )
           else
-            a(
+            ctx.noKid option a(
               cls      := "text button button-empty",
               dataIcon := Icons.talk,
               href     := s"${routes.Msg.convo(c.user.username)}",

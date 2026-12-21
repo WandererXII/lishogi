@@ -40,21 +40,19 @@ export function view(study: StudyCtrl): VNode | undefined {
     contrib && !isEmpty
       ? h('div.contrib', [
           h('span', descTitle()),
-          isEmpty
-            ? null
-            : h('a', {
-                attrs: {
-                  'data-icon': icons.pencil,
-                  title: 'Edit',
-                },
-                hook: bind(
-                  'click',
-                  _ => {
-                    desc.edit = true;
-                  },
-                  desc.redraw,
-                ),
-              }),
+          h('a', {
+            attrs: {
+              'data-icon': icons.pencil,
+              title: 'Edit',
+            },
+            hook: bind(
+              'click',
+              _ => {
+                desc.edit = true;
+              },
+              desc.redraw,
+            ),
+          }),
           h('a', {
             attrs: {
               'data-icon': icons.trashBin,
@@ -108,7 +106,7 @@ function edit(ctrl: DescriptionCtrl, id: string): VNode {
           attrs: { maxlength: 2500 },
           hook: onInsert<HTMLInputElement>(el => {
             el.value = ctrl.text === '-' ? '' : ctrl.text || '';
-            el.onkeyup = el.onpaste = () => {
+            el.oninput = () => {
               ctrl.save(el.value.trim());
             };
             el.focus();

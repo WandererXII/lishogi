@@ -1,13 +1,15 @@
 import { icons } from 'common/icons';
+import type { MaybeVNode } from 'common/snabbdom';
 import * as game from 'game';
 import type { Player } from 'game/interfaces';
 import { ids } from 'game/status';
+import { i18nPluralSame } from 'i18n';
 import { type Hooks, h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import type { Position } from '../interfaces';
 import { bind, justIcon } from '../util';
 import * as button from '../view/button';
-import type { ClockController, ClockElements, Millis, Seconds } from './clock-ctrl';
+import type { ClockController, ClockData, ClockElements, Millis, Seconds } from './clock-ctrl';
 
 export function renderClock(ctrl: RoundController, player: Player, position: Position): VNode {
   const clock = ctrl.clock!;
@@ -54,6 +56,12 @@ export function renderClock(ctrl: RoundController, player: Player, position: Pos
               attrs: { role: 'timer' },
               hook: timeHook,
             }),
+            clock.byoyomi && !ctrl.goneBerserk[player.color]
+              ? h(
+                  'span.periods',
+                  `, ${i18nPluralSame('nvui:nbByoyomiPeriodsLeft', clock.totalPeriods - clock.curPeriods[player.color])}`,
+                )
+              : null,
           ]),
         ]
       : [
@@ -152,16 +160,31 @@ function renderBerserk(ctrl: RoundController, color: Color, position: Position) 
   return showBerserk(ctrl, color) ? h(`div.berserked.${position}`, justIcon(icons.berserk)) : null;
 }
 
-function goBerserk(ctrl: RoundController) {
+// same as berserkPenalty in modules/game/src/main/clock/Clock.scala
+function berserkTitle({ initial, increment, byoyomi }: ClockData): string {
+  const halved = initial >= 60 * increment && initial >= 25 * byoyomi;
+  return [
+    `GO BERSERK! ${halved ? 'Half the time' : 'Full main time'}`,
+    increment ? 'no increment' : '',
+    byoyomi ? 'no byoyomi' : '',
+    'bonus point',
+  ]
+    .filter(s => s)
+    .join(', ');
+}
+
+export function goBerserk(ctrl: RoundController): MaybeVNode {
   if (!game.berserkableBy(ctrl.data)) return;
   if (ctrl.goneBerserk[ctrl.data.player.color]) return;
-  return h('button.fbt.go-berserk', {
-    attrs: {
-      title: 'GO BERSERK! Half the time, no increment, no byoyomi, bonus point',
-      'data-icon': icons.berserk,
+  const title = berserkTitle(ctrl.clock!.data);
+  return h(
+    'button.fbt.go-berserk',
+    {
+      attrs: ctrl.nvui ? {} : { title, 'data-icon': icons.berserk },
+      hook: bind('click', ctrl.goBerserk),
     },
-    hook: bind('click', ctrl.goBerserk),
-  });
+    ctrl.nvui ? title : undefined,
+  );
 }
 
 function tourRank(ctrl: RoundController, color: Color, position: Position) {

@@ -4,13 +4,6 @@ import { i18n } from 'i18n';
 window.lishogi.ready.then(() => {
   const $editor = $('.coach-edit');
 
-  $editor.find('.tabs > div').on('click', function () {
-    $editor.find('.tabs > div').removeClass('active');
-    $(this).addClass('active');
-    $editor.find('.panel').removeClass('active');
-    $editor.find(`.panel.${$(this).data('tab')}`).addClass('active');
-  });
-
   const langInput = document.getElementById('form3-languages') as HTMLInputElement;
   if (langInput) {
     const whitelistJson = langInput.getAttribute('data-all');
@@ -46,5 +39,6 @@ window.lishogi.ready.then(() => {
     selector: '#image-editor',
     inputSelector: '#form3-picturePath',
     label: i18n('chooseFileOrDrag'),
+    stillUploading: i18n('imageStillUploading'),
   });
 });

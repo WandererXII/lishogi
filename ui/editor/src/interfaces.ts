@@ -1,13 +1,14 @@
 import type { Role, Rules } from 'shogiops/types';
 
 export interface EditorData {
-  element: HTMLElement | undefined;
   baseUrl: string;
   sfen: string;
   variant: Rules;
   options: EditorOptions;
   pref: any;
-  embed: boolean;
+  // only from the study chapter form
+  element?: HTMLElement;
+  embed?: boolean;
 }
 
 export interface EditorOptions {
@@ -18,6 +19,11 @@ export interface EditorOptions {
 export interface EditorState {
   sfen: string;
   playableSfen: string | undefined;
+}
+
+export interface HistoryEntry {
+  rules: Rules;
+  sfen: Sfen;
 }
 
 export type SpecialSelected = 'pointer' | 'trash';

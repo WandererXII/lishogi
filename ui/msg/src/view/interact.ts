@@ -2,6 +2,7 @@ import { icons } from 'common/icons';
 import { hasTouchEvents } from 'common/mobile';
 import { bindSubmit } from 'common/snabbdom';
 import throttle from 'common/throttle';
+import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type MsgCtrl from '../ctrl';
 import type { User } from '../interfaces';
@@ -56,8 +57,7 @@ function setupTextarea(area: HTMLTextAreaElement, contact: string, ctrl: MsgCtrl
     if (prev > now - 1000 || !ctrl.connected()) return;
     prev = now;
     const txt = area.value.trim();
-    if (txt.length > 8000) return alert('The message is too long.');
-    if (txt) ctrl.post(txt);
+    if (txt.length > 8000 || (txt && !ctrl.post(txt))) return alert(i18n('messageTooLong'));
     area.value = '';
     area.dispatchEvent(new Event('input')); // resize the textarea
     storage.remove();

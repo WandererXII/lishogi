@@ -13,7 +13,7 @@ object embed {
 
   def apply(pov: lila.game.Pov, data: JsObject)(implicit config: EmbedConfig) =
     views.html.base.embed(
-      title = s"${trans.noGameFound.txt()}",
+      title = replay titleOf pov,
       moreCss = cssTag("embed.analyse"),
       moreJs = frag(
         i18nJsTag("core"),

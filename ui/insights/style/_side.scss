@@ -20,12 +20,13 @@ aside {
       background: theme.$c-bg-box;
       width: 50%;
 
+      &.small {
+        @include fluid-size.fluid-size('font-size', 10px, 24px);
+      }
+
       a {
         text-align: center;
-
-        &.small {
-          @include fluid-size.fluid-size('font-size', 10px, 24px);
-        }
+        overflow-wrap: anywhere;
       }
 
       @include breakpoint.breakpoint(media-queries.$mq-small) {
@@ -81,44 +82,6 @@ aside {
         select {
           width: 100%;
         }
-      }
-    }
-
-    .options.key-speed {
-      padding-bottom: 2rem;
-
-      .speed-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-
-        label {
-          display: flex;
-          align-items: center;
-
-          input {
-            @extend %checkbox;
-
-            margin-right: 0.25rem;
-          }
-        }
-      }
-    }
-
-    .ms-choice {
-      height: 38px;
-      line-height: 38px;
-      background-color: theme.$c-bg-input;
-
-      & > div {
-        width: 7px;
-        height: 7px;
-        background: none;
-        border-right: 2.5px solid theme.$c-font;
-        border-bottom: 2.5px solid theme.$c-font;
-        transform: rotate(45deg);
-        right: 5px;
-        top: 13px;
       }
     }
   }

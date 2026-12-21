@@ -1,5 +1,6 @@
 import { makeChat } from 'chat';
 import type { ChatCtrl, ChatOpts } from 'chat/interfaces';
+import { startCountdown } from 'common/clock';
 import { wsConnect } from 'common/ws';
 import { playableEvenPaused } from 'game/game';
 import type { TourPlayer } from 'game/interfaces';
@@ -21,19 +22,18 @@ export function boot(
   let chat: ChatCtrl | undefined;
   if (data.tournament) $('body').data('tournament-id', data.tournament.id);
 
-  // not ideal - flashes blue/grey board
+  // not ideal - flashes blue/gray board
   const bodyCls = document.body.classList;
-  if ((data.game.isProMode && bodyCls.contains('blue')) || bodyCls.contains('gray')) {
-    bodyCls.remove('blue', 'grey');
+  if (data.game.isProMode && (bodyCls.contains('blue') || bodyCls.contains('gray'))) {
+    bodyCls.remove('blue', 'gray');
     bodyCls.add('wood');
   }
 
   function startTournamentClock() {
     if (data.tournament)
-      $('.game__tournament-clock .clock').each(function (this: HTMLElement) {
-        $(this).clock({
-          time: Number.parseFloat($(this).data('time')),
-        });
+      document.querySelectorAll<HTMLElement>('.game__tournament-clock .clock').forEach(clock => {
+        const time = clock.querySelector('.time');
+        if (time) startCountdown(time, Number(clock.dataset.time));
       });
   }
   // In a live game, players don't see spectators' lines, and spectators are told so.
@@ -138,11 +138,11 @@ export function boot(
   startTournamentClock();
   $('.round__now-playing .move-on input')
     .on('change', ctrl.moveOn.toggle)
-    .prop('checked', ctrl.moveOn.get())
-    .on('click', 'a', () => {
-      window.lishogi.properReload = true;
-      return true;
-    });
+    .prop('checked', ctrl.moveOn.get());
+  $('.round__now-playing .now-playing').on('click', 'a', e => {
+    // no leave warning when switching to another game
+    if (!e.ctrlKey && !e.metaKey && !e.shiftKey) li.properReload = true;
+  });
   if (location.pathname.lastIndexOf('/round-next/', 0) === 0)
     history.replaceState(null, '', `/${data.game.id}`);
 

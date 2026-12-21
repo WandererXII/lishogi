@@ -40,6 +40,9 @@ interface Times {
   lastUpdate: Millis;
 }
 
+// same as moretimeable in modules/game/src/main/clock/Clock.scala
+const moretimeCap: Millis = 2 * 3600 * 1000;
+
 type ColorMap<T> = { [C in Color]: T };
 
 export interface ClockElements {
@@ -92,6 +95,7 @@ export class ClockController {
   goneBerserk = {} as ColorMap<boolean>;
 
   private tickCallback?: number;
+  private wasOverCap = false;
 
   constructor(
     d: RoundData,
@@ -122,7 +126,7 @@ export class ClockController {
 
     this.isSpectator = !!d.player.spectator;
     this.playerColor = d.player.color;
-    this.emergMs = 1000 * Math.min(60, Math.max(10, this.data.initial * 0.125));
+    this.emergMs = 1000 * this.data.emerg;
 
     this.setClock(d, this.data.sente, this.data.gote, this.data.sPeriods, this.data.gPeriods);
   }
@@ -150,11 +154,17 @@ export class ClockController {
     this.curPeriods.sente = sPer;
     this.curPeriods.gote = gPer;
 
-    if (isClockRunning) this.scheduleTick(this.times[d.game.player], d.game.player, delayMs);
+    if (isClockRunning) {
+      this.wasOverCap = !this.canReceiveTime(d.game.player);
+      this.scheduleTick(this.times[d.game.player], d.game.player, delayMs);
+    }
   };
 
-  addTime = (color: Color, time: Centis): void => {
-    this.times[color] += time * 10;
+  // periods - spent according to the server, the gift can cover some we already counted
+  addTime = (color: Color, time: Centis, periods: number = this.curPeriods[color]): void => {
+    this.times[color] += time * 10 + (periods - this.curPeriods[color]) * this.byoyomi * 1000;
+    this.curPeriods[color] = periods;
+    if (color === this.times.activeColor) this.wasOverCap = !this.canReceiveTime(color);
     this.resetByoTicks();
   };
 
@@ -235,7 +245,10 @@ export class ClockController {
       this.nextPeriod(color);
       this.opts.redraw();
     } else if (millis === 0) this.opts.onFlag();
-    else updateElements(this, this.elements[color], millis, color);
+    else if (this.wasOverCap && millis < moretimeCap) {
+      this.wasOverCap = false;
+      this.opts.redraw();
+    } else updateElements(this, this.elements[color], millis, color);
 
     if (this.canPlaySound(color)) {
       if (this.data.pref.lowClockSound && this.emergSound.playable[color]) {
@@ -288,6 +301,8 @@ export class ClockController {
     this.times.activeColor === color
       ? Math.max(0, this.times[color] - this.elapsed())
       : this.times[color];
+
+  canReceiveTime = (color: Color): boolean => this.millisOf(color) < moretimeCap;
 
   isRunning = (): boolean => this.times.activeColor !== undefined;
 }

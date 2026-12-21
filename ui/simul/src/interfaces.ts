@@ -1,10 +1,9 @@
 export interface SimulOpts {
   data: SimulData;
-  userId?: string;
+  userId: string | null;
   $side: JQuery;
   socketVersion: number;
   chat: any;
-  socketSend: Socket.Send;
 }
 
 export interface SimulData {
@@ -20,23 +19,25 @@ export interface SimulData {
   pairings: Pairing[];
   proverb?: Proverb;
   team?: Team;
+  isFull?: boolean;
 }
 
 interface Team {
-  id: string;
   name: string;
   isIn: boolean;
 }
 
-export interface Player extends LightUser {
-  variant: VariantKey;
+export interface SimulUser extends LightUser {
   rating: number;
   provisional?: boolean;
-  countryCode: string;
+  countryCode?: string;
 }
 
-interface Host extends LightUser {
-  rating: number;
+export interface Player extends SimulUser {
+  variant: VariantKey;
+}
+
+interface Host extends SimulUser {
   gameId?: string;
 }
 
@@ -46,7 +47,7 @@ export interface Applicant {
 }
 
 export interface Pairing {
-  player: Player;
+  player: { name: string };
   hostColor: Color;
   game: Game;
 }
@@ -59,5 +60,4 @@ interface Game {
   lastMove: string;
   orient: Color;
   winner?: Color;
-  played?: boolean;
 }

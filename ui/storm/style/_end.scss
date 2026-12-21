@@ -63,6 +63,16 @@
     }
   }
 
+  &__not-saved {
+    @extend %box-neat;
+
+    grid-area: high;
+    padding: 1em 1.5em;
+    background: theme.$c-bad;
+    color: theme.$c-bad-over;
+    text-align: center;
+  }
+
   &__stats {
     @extend %flex-center;
 

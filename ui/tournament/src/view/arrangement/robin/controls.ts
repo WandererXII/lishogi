@@ -1,5 +1,4 @@
 import { icons } from 'common/icons';
-import type { MaybeVNode } from 'common/snabbdom';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../../ctrl';
@@ -12,6 +11,10 @@ export function robinControls(ctrl: TournamentController): VNode {
       hook: {
         insert: () => {
           robinArrowControls(ctrl);
+        },
+        // players joining or leaving change the grid width without a scroll or resize
+        postpatch: () => {
+          requestAnimationFrame(() => refreshArrows?.());
         },
         destroy: () => {
           cleanupRobinArrowControls();
@@ -31,6 +34,7 @@ export function robinControls(ctrl: TournamentController): VNode {
 }
 
 let listeners: (() => void)[] = [];
+let refreshArrows: (() => void) | undefined;
 function robinArrowControls(ctrl: TournamentController) {
   const container = document.querySelector('.r-table-wrap-arrs') as HTMLElement;
   const table = container.querySelector('table') as HTMLElement;
@@ -91,10 +95,18 @@ function robinArrowControls(ctrl: TournamentController) {
     attachListener(window, 'resize', updateArrowState),
   ];
 
+  refreshArrows = () => {
+    if (container.isConnected) updateArrowState();
+    else {
+      cleanupRobinArrowControls();
+      robinArrowControls(ctrl);
+    }
+  };
   updateArrowState();
 }
 
 function cleanupRobinArrowControls() {
+  refreshArrows = undefined;
   listeners.forEach(unbind => {
     unbind();
   });
@@ -106,15 +118,11 @@ function attachListener(el: HTMLElement | Window, event: string, handler: EventL
   return () => el.removeEventListener(event, handler);
 }
 
-function controlButton(text: string, icon: string, cls: string, el: MaybeVNode = undefined): VNode {
-  return h(
-    `button.fbt.is.${cls}`,
-    {
-      attrs: {
-        'data-icon': icon,
-        title: text,
-      },
+function controlButton(text: string, icon: string, cls: string): VNode {
+  return h(`button.fbt.is.${cls}`, {
+    attrs: {
+      'data-icon': icon,
+      title: text,
     },
-    el,
-  );
+  });
 }

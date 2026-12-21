@@ -99,12 +99,6 @@
       display: none;
     }
 
-    .result {
-      margin: 0;
-      font-weight: bold;
-      font-size: 1.1em;
-    }
-
     .message {
       flex: 0 0 local.$col1-moves-height;
       display: flex;
@@ -130,7 +124,9 @@
     }
 
     .status {
-      display: none;
+      margin: 0;
+      font-weight: bold;
+      font-size: 1.1em;
     }
   }
 }

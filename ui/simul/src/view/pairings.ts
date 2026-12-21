@@ -1,4 +1,4 @@
-import { destroy, initOneWithState } from 'common/mini-board';
+import { destroy, initOneWithState, update } from 'common/mini-board';
 import * as status from 'game/status';
 import { i18n, i18nFormat, i18nVdom } from 'i18n';
 import { h, type VNode } from 'snabbdom';
@@ -12,7 +12,8 @@ export default function (ctrl: SimulCtrl): VNode {
 const miniPairing = (ctrl: SimulCtrl) => (pairing: Pairing) => {
   const game = pairing.game;
   const player = pairing.player;
-  const isOver = pairing.game.status >= status.ids.mate;
+  const isAborted = pairing.game.status === status.ids.aborted;
+  const isOver = pairing.game.status >= status.ids.aborted;
   const resultFirstLine = isOver
     ? i18nVdom('xPlayedY', ctrl.data.host.name, h('strong', player.name))
     : i18nVdom('xIsPlayingY', ctrl.data.host.name, h('strong', player.name));
@@ -21,7 +22,9 @@ const miniPairing = (ctrl: SimulCtrl) => (pairing: Pairing) => {
       ? pairing.game.winner === pairing.hostColor
         ? i18nFormat('xWon', ctrl.data.host.name)
         : i18nFormat('xLost', ctrl.data.host.name)
-      : i18n('draw')
+      : isAborted
+        ? i18n('gameAborted')
+        : i18n('draw')
     : undefined;
   const hostOutcomeKls = pairing.game.winner
     ? pairing.game.winner === pairing.hostColor
@@ -43,12 +46,7 @@ const miniPairing = (ctrl: SimulCtrl) => (pairing: Pairing) => {
       h(
         `span.mini-board.mini-board-${game.id}.parse-sfen.v-${game.variant}`,
         {
-          props: {
-            'data-color': game.orient,
-            'data-sfen': game.sfen,
-            'data-lastmove': game.lastMove,
-            'data-variant': game.variant,
-          },
+          game,
           hook: {
             insert: vnode => {
               initOneWithState(vnode.elm as HTMLElement, {
@@ -56,7 +54,13 @@ const miniPairing = (ctrl: SimulCtrl) => (pairing: Pairing) => {
                 orientation: game.orient,
                 lastMove: game.lastMove,
                 variant: game.variant,
+                live: isOver ? undefined : game.id,
               });
+            },
+            // room reloads can carry a newer position than the board shows
+            postpatch: (old, vnode) => {
+              if (old.data?.game.sfen !== game.sfen)
+                update(vnode.elm as HTMLElement, game.sfen, game.lastMove || undefined);
             },
             destroy: vnode => destroy(vnode.elm as HTMLElement),
           },

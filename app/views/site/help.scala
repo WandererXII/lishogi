@@ -126,7 +126,7 @@ object help {
         div(cls := "box box-pad developers body") {
           val args = """style="width: 600px; height: 397px;" frameborder="0""""
           frag(
-            h2("Embed a shogi game in your site"),
+            h2(id := "embed-game")("Embed a shogi game in your site"),
             raw(s"""<iframe src="/embed/sFbJtorq?bg=auto&theme=auto" $args></iframe>"""),
             p(
               raw(

@@ -21,7 +21,7 @@ object mine {
     views.html.base.layout(
       title = challengeTitle(c),
       openGraph = challengeOpenGraph(c).some,
-      moreJs = bits.js(c, json, owner = true),
+      moreJs = bits.js(c, json),
       moreCss = cssTag("challenge.page"),
     ) {
       val challengeLink = s"$netBaseUrl${routes.Round.gameOrChallengeDefault(c.id)}"
@@ -57,7 +57,7 @@ object mine {
                           value := challengeLink,
                         ),
                         button(
-                          title    := "Copy URL",
+                          title    := trans.copyUrl.txt(),
                           cls      := "copy button",
                           dataRel  := "challenge-id",
                           dataIcon := Icons.copy,
@@ -66,7 +66,7 @@ object mine {
                       p(trans.theFirstPersonToComeOnThisUrlWillPlayWithYou()),
                     ),
                     ctx.isAuth option div(
-                      h2(cls := "ninja-title", "Or invite a Lishogi user:"),
+                      h2(cls := "ninja-title", trans.orInviteLishogiUser(), ":"),
                       br,
                       postForm(cls := "user-invite", action := routes.Challenge.toFriend(c.id))(
                         input(

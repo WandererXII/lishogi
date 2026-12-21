@@ -1,6 +1,5 @@
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/mixins';
-@use 'pkg:common/abstract/z-index' as z;
+@use 'pkg:common/component/dropdown-menu';
 @use 'pkg:common/abstract/functions';
 @use 'pkg:common/theme';
 
@@ -12,7 +11,6 @@
   display: flex;
   align-items: stretch;
   column-gap: 6px;
-  overflow: hidden;
   padding: 2px 0;
 
   &.enabled {
@@ -22,7 +20,7 @@
     }
   }
 
-  .switch {
+  > .switch {
     @extend %flex-center;
 
     flex: 0 0 40px;
@@ -86,20 +84,8 @@
     }
   }
 
-  .technology {
-    margin-left: 5px;
-
-    &.bad {
-      &:not(.chushogi):not(.annanshogi):not(.checkshogi) {
-        color: theme.$c-bad;
-      }
-
-      margin-left: 0;
-    }
-
-    &.good {
-      color: theme.$c-good;
-    }
+  .no-engine {
+    color: theme.$c-bad;
   }
 
   .bar {
@@ -142,7 +128,6 @@
     flex: 0 0 18px;
     color: theme.$c-font-dim;
     font-size: 14px;
-    margin-right: 6px;
     overflow: hidden;
     opacity: 0.3;
     pointer-events: none;
@@ -159,81 +144,68 @@
   }
 }
 
-.engine-picker {
-  display: inline-block;
+.ceval .dropdown-menu-open {
+  @extend %button-none;
 
-  &__toggle {
-    display: inline-flex;
+  flex: 0 0 28px;
+  color: theme.$c-font-dim;
+  margin-right: 3px;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    color: theme.$c-primary;
+  }
+}
+
+.dropdown-menu.ceval-settings {
+  align-items: stretch;
+  width: 20em;
+  max-width: calc(100vw - 1rem);
+  max-height: 75vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.4em 1em;
+  color: theme.$c-font;
+
+  .setting {
+    // Inside <details>, Chrome inherits content-box from the disclosure's shadow DOM.
+    box-sizing: border-box;
+    display: flex;
     align-items: center;
-    gap: 5px;
-    max-width: 100%;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    line-height: inherit;
-    white-space: nowrap;
-    cursor: pointer;
-
-    &::after {
-      content: '';
-      width: 0;
-      height: 0;
-      border-inline: 3px solid transparent;
-      border-top: 4px solid currentColor;
-      opacity: 0.7;
-    }
-
-    &:hover,
-    &:focus-visible {
-      color: theme.$c-primary;
-    }
-
-    &:focus-visible {
-      outline: 1px dotted currentColor;
-      outline-offset: 2px;
-    }
+    justify-content: space-between;
+    gap: 0.6em;
+    min-height: 2.8em;
   }
 
-  &__list {
-    @extend %box-radius;
+  label,
+  summary {
+    cursor: pointer;
+  }
 
-    @include mixins.box-shadow;
+  select {
+    font: inherit;
+    max-width: 75%;
+    padding: 0.3em;
+  }
 
-    position: fixed;
-    z-index: z.get('dropdown');
-    display: flex;
-    flex-direction: column;
-    min-width: 7em;
-    background: theme.$c-bg-popup;
-    border: theme.$border;
-    font-size: 12px;
-    line-height: 16px;
+  input[type='range'] {
+    flex: 1;
+    min-width: 2em;
+    width: 0;
+  }
 
-    button {
-      border: 0;
-      padding: 5px 10px;
-      background: transparent;
-      color: theme.$c-font;
-      font: inherit;
-      text-align: start;
-      white-space: nowrap;
-      cursor: pointer;
+  .range-value {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
 
-      &:hover {
-        @extend %metal-hover;
-      }
+  details {
+    border-top: theme.$border;
+    margin-top: 0.3em;
+  }
 
-      &.current {
-        background: theme.$c-primary;
-        color: theme.$c-primary-over;
-      }
-
-      &:focus-visible {
-        outline: 1px dotted currentColor;
-        outline-offset: -3px;
-      }
-    }
+  summary {
+    padding: 0.7em 0;
+    color: theme.$c-primary;
   }
 }

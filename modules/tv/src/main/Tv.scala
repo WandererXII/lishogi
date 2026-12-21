@@ -1,13 +1,17 @@
 package lila.tv
 
+import scala.concurrent.duration._
+
 import lila.common.Icons
 import lila.common.LightUser
 import lila.game.Game
 import lila.game.GameRepo
 import lila.game.Pov
 import lila.hub.Trouper
+import lila.memo.CacheApi._
 
 final class Tv(
+    cacheApi: lila.memo.CacheApi,
     gameRepo: GameRepo,
     trouper: Trouper,
     gameProxyRepo: lila.round.GameProxyRepo,
@@ -18,14 +22,26 @@ final class Tv(
 
   private def roundProxyGame = gameProxyRepo.game _
 
+  private val fallback = cacheApi.unit[Option[Game]] {
+    _.expireAfterWrite(1 minute).buildAsyncFuture(_ => gameRepo.randomStandard)
+  }
+
+  private def currentGame(channel: Channel, id: Option[Game.ID]): Fu[Option[Game]] = {
+    val game = id ?? roundProxyGame
+    if (channel == Channel.Standard) game.dmap(_.filter(isActive)) orElse fallback.getUnit
+    else game
+  }
+
   def getGame(channel: Tv.Channel): Fu[Option[Game]] =
-    trouper.ask[Option[Game.ID]](TvTrouper.GetGameId(channel, _)) flatMap { _ ?? roundProxyGame }
+    trouper.ask[Option[Game.ID]](TvTrouper.GetGameId(channel, _)) flatMap {
+      currentGame(channel, _)
+    }
 
   def getGameAndHistory(channel: Tv.Channel): Fu[Option[(Game, List[Pov])]] = {
     trouper.ask[GameIdAndHistory](TvTrouper.GetGameIdAndHistory(channel, _)) flatMap {
       case GameIdAndHistory(gameId, historyIds) => {
         for {
-          game <- gameId ?? roundProxyGame
+          game <- currentGame(channel, gameId)
           games <-
             historyIds
               .map { id =>
@@ -47,7 +63,7 @@ final class Tv(
   def getGameIds(channel: Tv.Channel, max: Int): Fu[List[Game.ID]] =
     trouper.ask[List[Game.ID]](TvTrouper.GetGameIds(channel, max, _))
 
-  def getBestGame = getGame(Tv.Channel.Standard) orElse gameRepo.randomStandard
+  def getBestGame = getGame(Tv.Channel.Standard)
 
   def getChampions: Fu[Champions] =
     trouper.ask[Champions](TvTrouper.GetChampions.apply)

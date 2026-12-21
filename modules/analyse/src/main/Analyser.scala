@@ -79,6 +79,7 @@ final class Analyser(
                   game = game,
                   variant = game.variant,
                   analysis = analysis withDefaultStartEval game,
+                  complete = complete,
                 ),
               ),
               "roundSocket",

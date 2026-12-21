@@ -32,6 +32,7 @@ export interface StudyChapterNewFormCtrl {
     initial: Prop<boolean>;
     tab: StoredProp<string>;
     editor: any;
+    editorFailed: boolean;
     editorSfen: Prop<Sfen | null>;
     editorVariant: Prop<VariantKey | null>;
     editorOrientation: Prop<Color | null>;
@@ -55,6 +56,7 @@ export function ctrl(
     initial: prop(false),
     tab: storedProp('study.form.tab', 'init'),
     editor: null,
+    editorFailed: false,
     editorSfen: prop<Sfen | null>(null),
     editorVariant: prop<VariantKey | null>(null),
     editorOrientation: prop<Color | null>(null),
@@ -130,6 +132,7 @@ export function view(ctrl: StudyChapterNewFormCtrl): VNode {
         'form.form3',
         {
           hook: bindSubmit(e => {
+            if (editorMissing(ctrl)) return;
             const o: any = {
               sfen:
                 fieldValue(e, 'sfen') || (ctrl.vm.tab() === 'edit' ? ctrl.vm.editorSfen() : null),
@@ -182,7 +185,8 @@ export function view(ctrl: StudyChapterNewFormCtrl): VNode {
             makeTab('sfen', 'SFEN', i18n('study:loadAPositionFromSfen')),
             makeTab('notation', 'KIF/CSA', 'KIF/CSA'),
           ]),
-          activeTab === 'edit'
+          activeTab === 'edit' && ctrl.vm.editorFailed ? editorFailedView(ctrl) : null,
+          activeTab === 'edit' && !ctrl.vm.editorFailed
             ? h('div.board-editor-wrap', {
                 hook: {
                   insert(vnode) {
@@ -192,26 +196,40 @@ export function view(ctrl: StudyChapterNewFormCtrl): VNode {
                     Promise.all([
                       loadLishogiScript('editor'),
                       window.lishogi.xhr.json('GET', '/editor.json', {
-                        url: { sfen: ctrl.root.node.sfen },
-                      }),
-                    ]).then(([_, data]) => {
-                      data.embed = true;
-                      data.options = {
-                        orientation: currentChapter.setup.orientation,
-                        onChange: (sfen: string, variant: VariantKey, orientation: Color) => {
-                          ctrl.vm.editorSfen(sfen);
-                          ctrl.vm.editorVariant(variant);
-                          ctrl.vm.editorOrientation(orientation);
+                        url: {
+                          sfen: ctrl.root.node.sfen,
+                          variant: currentChapter.setup.variant.key,
                         },
-                      };
-                      ctrl.vm.editor = window.lishogi.modules.editor?.({
-                        element: container,
-                        ...data,
-                      });
-                      ctrl.vm.editorSfen(ctrl.vm.editor.getSfen());
-                    });
+                      }),
+                    ])
+                      .then(([_, data]) => {
+                        // closed or switched to another tab in the meantime
+                        if (!container.isConnected) return;
+                        data.embed = true;
+                        data.options = {
+                          orientation: currentChapter.setup.orientation,
+                          onChange: (sfen: string, variant: VariantKey, orientation: Color) => {
+                            ctrl.vm.editorSfen(sfen);
+                            ctrl.vm.editorVariant(variant);
+                            ctrl.vm.editorOrientation(orientation);
+                          },
+                        };
+                        ctrl.vm.editor = window.lishogi.modules.editor?.({
+                          element: container,
+                          ...data,
+                        });
+                        ctrl.vm.editorSfen(ctrl.vm.editor.getSfen());
+                        ctrl.vm.editorVariant(ctrl.vm.editor.rules);
+                        ctrl.vm.editorOrientation(ctrl.vm.editor.bottomColor());
+                      })
+                      .catch(err => {
+                        console.error(err);
+                        if (container.isConnected) ctrl.vm.editorFailed = true;
+                      })
+                      .then(ctrl.redraw);
                   },
                   destroy: _ => {
+                    ctrl.vm.editor?.destroy();
                     ctrl.vm.editor = null;
                   },
                 },
@@ -333,9 +351,29 @@ export function view(ctrl: StudyChapterNewFormCtrl): VNode {
               modeChoices.map(c => option(c[0], mode, c[1])),
             ),
           ]),
-          formButton(i18n('study:createChapter')),
+          formButton(i18n('study:createChapter'), editorMissing(ctrl)),
         ],
       ),
     ],
   });
 }
+
+// the editor tab has no position to submit while the editor is loading or failed to load
+const editorMissing = (ctrl: StudyChapterNewFormCtrl): boolean =>
+  ctrl.vm.tab() === 'edit' && !ctrl.vm.editor;
+
+const editorFailedView = (ctrl: StudyChapterNewFormCtrl): VNode => {
+  const reset = () => {
+    ctrl.vm.editorFailed = false;
+  };
+  return h('div.board-editor-wrap', { key: 'failed', hook: { destroy: reset } }, [
+    h('div.load-failed', [
+      h('p', i18n('error.unknown')),
+      h(
+        'button.button',
+        { attrs: { type: 'button' }, hook: bind('click', reset, ctrl.redraw) },
+        i18n('retry'),
+      ),
+    ]),
+  ]);
+};

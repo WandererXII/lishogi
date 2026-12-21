@@ -15,13 +15,14 @@ import { notifyApp } from './notify';
 import { pubsub } from './pubsub';
 import { storage } from './storage';
 import * as timeago from './timeago';
+import { initTooltips } from './tooltip';
 import { userAutocomplete } from './user-autocomplete';
 import { initiatingHtml } from './util';
-import { initWidgets } from './widget';
+import { updateWatchers } from './watchers';
 
 export function init(): void {
   fillJquery();
-  initWidgets();
+  pubsub.on('socket.in.crowd', updateWatchers);
 
   requestAnimationFrame(() => {
     initMiniBoards();
@@ -60,6 +61,7 @@ export function init(): void {
           const fp = window.flatpickr(el, {
             enableTime: !el.classList.contains('flatpickr--no-time'),
             time_24hr: true,
+            locale: document.documentElement.lang as any,
           });
           if (el.classList.contains('flatpickr--disabled')) fp._input.disabled = true;
         });
@@ -72,8 +74,6 @@ export function init(): void {
   setTimeout(() => {
     announce($('body').data('announce')); // server announcment
     pubsub.on('socket.in.announce', announce);
-
-    $('.chat__members').watchers();
 
     $('#main-wrap').on('pointerdown', '.autoselect', function (e) {
       if (this === document.activeElement) return;
@@ -122,20 +122,7 @@ export function init(): void {
       return false;
     });
 
-    $('.mselect .button').on('click', function (this: HTMLElement) {
-      const $p = $(this).parent();
-      $p.toggleClass('shown');
-      setTimeout(() => {
-        const handler = (e: JQuery.ClickEvent) => {
-          if ($.contains($p[0], e.target)) return;
-          $p.removeClass('shown');
-          $('html').off('click', handler);
-        };
-        $('html').on('click', handler);
-      }, 10);
-    });
-
-    document.body.addEventListener('mouseover', window.lishogi.powertip.mouseover);
+    initTooltips();
 
     window.addEventListener('resize', () =>
       document.body.dispatchEvent(new Event('shogiground.resize')),
@@ -156,18 +143,40 @@ export function init(): void {
     {
       let booted = false;
 
-      $('#top .dasher .toggle').one('mouseover click', () => {
+      $('#top .dasher').on('keydown', function (this: HTMLElement, e) {
+        if (
+          e.key !== 'Escape' ||
+          !this.classList.contains('shown') ||
+          $('.sp-container:not(.sp-hidden)').length
+        )
+          return;
+        e.stopPropagation();
+        const toggle = this.querySelector<HTMLButtonElement>('.toggle')!;
+        toggle.focus();
+        toggle.click();
+      });
+
+      const boot = () => {
         if (booted) return;
         booted = true;
         const $dasher = $('#dasher_app');
-        $dasher.html(initiatingHtml);
-        const playing = $('body').hasClass('playing');
+        if ($dasher.is(':empty') || $dasher.find('.retry').length) $dasher.html(initiatingHtml);
         loadCssPath('dasher');
-        loadLishogiScript('dasher').then(() => {
-          $dasher.empty();
-          window.lishogi.modules.dasher!({ playing });
-        });
-      });
+        loadLishogiScript('dasher')
+          .then(() => window.lishogi.modules.dasher!())
+          .catch(() => {
+            booted = false;
+            $dasher.empty().append(
+              $('<button class="retry">')
+                .text(`${i18n('error.unknown')} — ${i18n('retry')}`)
+                .on('click', e => {
+                  e.stopPropagation();
+                  boot();
+                }),
+            );
+          });
+      };
+      $('#top .dasher .toggle').on('mouseover click', boot);
     }
 
     // cli
@@ -198,18 +207,16 @@ export function init(): void {
       if ($('body').hasClass('blind-mode')) $input.one('focus', () => toggle());
     }
 
-    $('.user-autocomplete').each(function (this: HTMLElement) {
-      const opts = {
-        focus: true,
-        friend: $(this).data('friend'),
-        tag: $(this).data('tag'),
-      };
-      if ($(this).attr('autofocus')) userAutocomplete($(this), opts);
-      else
-        $(this).one('focus', function (this: HTMLElement) {
-          userAutocomplete($(this), opts);
+    for (const input of document.querySelectorAll<HTMLInputElement>('.user-autocomplete')) {
+      const init = () =>
+        userAutocomplete(input, {
+          focus: input.autofocus,
+          friend: $(input).data('friend'),
+          tag: input.dataset.tag === 'span' ? 'span' : 'a',
         });
-    });
+      if (input.autofocus || input === document.activeElement) init();
+      else input.addEventListener('focus', init, { once: true });
+    }
 
     $('#tn-tg').on('change', e => {
       const el = e.target as HTMLInputElement;
@@ -218,11 +225,17 @@ export function init(): void {
 
     loadInfiniteScroll('.infinitescroll');
 
-    $('#top').on('click', 'a.toggle', function (this: HTMLElement) {
+    $('#top').on('click', 'a.toggle, button.toggle', function (this: HTMLElement) {
       const $p = $(this).parent();
       $p.toggleClass('shown');
-      $p.siblings('.shown').removeClass('shown');
-      window.lishogi.pubsub.emit(`top.toggle.${$(this).attr('id')}`);
+      $p.siblings('.shown')
+        .removeClass('shown')
+        .children('.toggle[aria-expanded]')
+        .attr('aria-expanded', 'false');
+      if (this.hasAttribute('aria-expanded'))
+        this.setAttribute('aria-expanded', String($p.hasClass('shown')));
+      const id = $p.hasClass('dasher') ? 'user_tag' : $(this).attr('id');
+      window.lishogi.pubsub.emit(`top.toggle.${id}`);
       setTimeout(() => {
         const handler: (e: JQuery.ClickEvent) => void = (e: JQuery.ClickEvent) => {
           if (
@@ -230,14 +243,16 @@ export function init(): void {
             $('.sp-container:not(.sp-hidden)').length
           )
             return;
-          $p.removeClass('shown');
+          $p.removeClass('shown').children('.toggle[aria-expanded]').attr('aria-expanded', 'false');
           $('html').off('click', handler);
         };
         $('html').on('click', handler);
       }, 10);
       return false;
     });
-    $('a.delete, input.delete').on('click', () => confirm(i18n('delete')));
+    $('a.delete, input.delete').on('click', function (this: HTMLElement) {
+      return confirm(this.dataset.confirm || i18n('delete'));
+    });
     $('body').on('click', 'input.confirm, button.confirm', function (this: HTMLElement) {
       return confirm($(this).attr('title') || i18n('confirm'));
     });
@@ -302,10 +317,10 @@ export function init(): void {
           </a>
           <div class="actions">
             <a class="withdraw text" href="${url}/withdraw" data-icon="${icons.pause}">
-              Pause
+              ${i18n('pause')}
             </a>
             <a class="text" href="${url}" data-icon="${icons.play}">
-              Resume
+              ${i18n('backToTournament')}
             </a>
           </div>
         </div>`,
@@ -316,11 +331,6 @@ export function init(): void {
         $('#announce').remove();
         return false;
       });
-  });
-
-  pubsub.on('socket.in.new_notification', (e: any) => {
-    $('#notify-toggle').attr('data-count', e.unread || 0);
-    window.lishogi.sound.playOnce('new-pm');
   });
 
   if ('serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window) {

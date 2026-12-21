@@ -1,8 +1,9 @@
 import { prop } from 'common/common';
+import { createDropdownMenu } from 'common/dropdown-menu';
 import { isAndroid, isIOS, isIPad } from 'common/mobile';
 import { storedProp } from 'common/storage';
 import throttle from 'common/throttle';
-import { EngineCode, engineCode, engineNameFromCode } from 'shogi/engine-name';
+import { EngineCode, engineCode } from 'shogi/engine-name';
 import { isImpasse } from 'shogi/impasse';
 import { initialSfen, parseSfen } from 'shogiops/sfen';
 import { Cache } from './cache';
@@ -11,6 +12,7 @@ import type {
   CevalCtrl,
   CevalOpts,
   CevalTechnology,
+  EngineModel,
   Hovering,
   NnueEngine,
   PvBoard,
@@ -80,7 +82,8 @@ export default function (opts: CevalOpts): CevalCtrl {
     return opts.storageKeyPrefix ? `${opts.storageKeyPrefix}.${k}` : k;
   };
   const enableNnue = storedProp('ceval.enable-nnue', true);
-  const nnueEngine = storedProp<NnueEngine>(storageKey('ceval.nnue-engine'), defaultNnueNet.value);
+  // Shared by every page (analysis, puzzles, practice), like ceval.enable-nnue.
+  const nnueEngine = storedProp<NnueEngine>('ceval.nnue-engine', defaultNnueNet.value);
 
   // check root position
   const analysable = isAnalysable(opts.variant.key, opts.initialSfen);
@@ -88,37 +91,35 @@ export default function (opts: CevalOpts): CevalCtrl {
   // select nnue > hce > none
   const useYaneuraou =
     analysable && engineCode(opts.variant.key, opts.initialSfen) === EngineCode.YaneuraOu;
-  const fairySupports = analysable && !useYaneuraou;
   let supportsNnue = false;
   let technology: CevalTechnology = 'none';
   if (
-    (useYaneuraou || fairySupports) &&
+    analysable &&
     typeof WebAssembly === 'object' &&
     typeof WebAssembly.validate === 'function' &&
     WebAssembly.validate(Uint8Array.from([0, 97, 115, 109, 1, 0, 0, 0]))
   ) {
-    const sharedMem = sharedMemoryTest();
-    if (sharedMem) {
+    const sourceWithSimd = Uint8Array.from([
+      0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 7, 8, 1, 4, 116, 101, 115,
+      116, 0, 0, 10, 15, 1, 13, 0, 65, 0, 253, 17, 65, 0, 253, 17, 253, 186, 1, 11,
+    ]);
+    // Every shipped engine binary, Fairy included, uses SIMD.
+    if (sharedMemoryTest() && WebAssembly.validate(sourceWithSimd)) {
       technology = 'hce';
-
-      const sourceWithSimd = Uint8Array.from([
-        0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 7, 8, 1, 4, 116, 101, 115,
-        116, 0, 0, 10, 15, 1, 13, 0, 65, 0, 253, 17, 65, 0, 253, 17, 253, 186, 1, 11,
-      ]);
-      supportsNnue = WebAssembly.validate(sourceWithSimd);
-      if (useYaneuraou && enableNnue()) technology = 'nnue';
+      supportsNnue = useYaneuraou;
+      if (supportsNnue && enableNnue()) technology = 'nnue';
     }
   }
 
-  const net = getNnueNet(nnueEngine());
-
-  const hardwareThreads = Math.max((navigator.hardwareConcurrency || 1) - 1, 1);
-  const netThreadCap = technology === 'nnue' ? net.maxThreads : undefined;
-  const maxThreads = netThreadCap ? Math.min(hardwareThreads, netThreadCap) : hardwareThreads;
+  const maxThreads = () => {
+    const hardwareThreads = Math.max((navigator.hardwareConcurrency || 1) - 1, 1);
+    const netCap = technology === 'nnue' ? getNnueNet(nnueEngine()).maxThreads : undefined;
+    return Math.min(hardwareThreads, netCap ?? hardwareThreads);
+  };
   const threads = () => {
     const stored = window.lishogi.storage.get(storageKey('ceval.threads'));
     return Math.min(
-      maxThreads,
+      maxThreads(),
       stored ? Number.parseInt(stored, 10) : Math.ceil((navigator.hardwareConcurrency || 1) / 4),
     );
   };
@@ -162,14 +163,13 @@ export default function (opts: CevalOpts): CevalCtrl {
   const multiPv = storedProp(storageKey('ceval.multipv'), opts.multiPvDefault || 1);
   const enteringKingRule = storedProp(storageKey('ceval.enteringKingRule'), true);
   const infinite = storedProp('ceval.infinite', false);
-  const fixedMemory = storedProp('ceval.fixedMemory', false);
   let curEval: Tree.LocalEval | null = null;
   const allowed = prop(true);
   const enabled = prop(
     technology !== 'none' && opts.possible && analysable && allowed() && enabledAfterDisable(),
   );
   const downloadProgress = prop(0);
-  const bootFailed = prop(false);
+  const failed = prop(false);
   let running = false;
   let lastStarted: Started | false = false; // last started object (for going deeper even if stopped)
   const hovering = prop<Hovering | null>(null);
@@ -178,8 +178,14 @@ export default function (opts: CevalOpts): CevalCtrl {
 
   let worker: AbstractWorker<unknown> | undefined;
 
+  let destroyed = false;
   let lastEmitSfen: string | null = null;
   const onEmit = throttle(200, (ev: Tree.LocalEval, work: Work) => {
+    // the engine is shared, a replaced controller's search still reports
+    if (destroyed) return;
+    // a search stopped by a settings change still reports on bestmove
+    if (work.multiPv !== Number.parseInt(multiPv()) || work.enteringKingRule !== enteringKingRule())
+      return;
     sortPvsInPlace(ev.pvs, work.ply % 2 === (work.threatMode ? 1 : 0) ? 'sente' : 'gote');
     curEval = ev;
     opts.emit(ev, work);
@@ -206,6 +212,7 @@ export default function (opts: CevalOpts): CevalCtrl {
     const impassePosition = isImpasse(opts.variant.key, step.sfen, steps[0].sfen);
 
     if (
+      technology === 'none' ||
       !enabled() ||
       !opts.possible ||
       !enabledAfterDisable() ||
@@ -218,6 +225,8 @@ export default function (opts: CevalOpts): CevalCtrl {
 
     const existing = threatMode ? step.threat : step.ceval;
     if (existing && existing.depth >= maxDepth) {
+      // a search for the other mode may still be running
+      stop();
       lastStarted = {
         path,
         steps,
@@ -241,7 +250,7 @@ export default function (opts: CevalOpts): CevalCtrl {
       multiPv: Number.parseInt(multiPv()),
       threatMode,
       emit(ev: Tree.LocalEval) {
-        if (enabled()) onEmit(ev, work);
+        if (enabled() && !destroyed) onEmit(ev, work);
       },
     };
 
@@ -257,24 +266,17 @@ export default function (opts: CevalOpts): CevalCtrl {
       }
     }
 
-    // Notify all other tabs to disable ceval.
-    window.lishogi.storage.fire('ceval.disable');
-    window.lishogi.tempStorage.set(
-      'ceval.enabled-after',
-      window.lishogi.storage.get('ceval.disable')!,
-    );
-
-    const onWorkerError = (err: unknown) => {
-      console.error('ceval: engine failed to start', err);
+    failed(false);
+    const onBootFailure = () => {
+      failed(true);
       running = false;
-      bootFailed(true);
-      enabled(false);
       opts.redraw();
     };
 
     if (!worker) {
       try {
         if (technology == 'nnue') {
+          const net = getNnueNet(nnueEngine());
           const minMemory = net.minMemoryPages;
           const maxMemory = maxWasmPages(minMemory);
           worker = new ThreadedWasmWorker({
@@ -285,15 +287,15 @@ export default function (opts: CevalOpts): CevalCtrl {
               downloadProgress(mb);
               opts.redraw();
             }),
+            onBootFailure,
             version: net.version,
-            wasmMemory: () => sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
+            wasmMemory: () => sharedWasmMemory(minMemory, maxMemory),
             // The nets are shipped as external eval files, not embedded.
             evalFiles: net.evalFiles.map(file => ({
               url: `vendors/${net.dir}/eval/${file}`,
               fsPath: `/eval/${file}`,
             })),
             cache: window.indexedDB && new Cache('ceval-wasm-cache'),
-            onError: onWorkerError,
           });
         } else if (technology == 'hce') {
           const minMemory = 2048;
@@ -302,19 +304,28 @@ export default function (opts: CevalOpts): CevalCtrl {
             baseName: 'stockfish',
             baseUrl: 'vendors/fairy-stockfish-nnue.wasm/',
             module: 'Stockfish',
+            onBootFailure,
             version: '4d4b393',
-            wasmMemory: () => sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
-            onError: onWorkerError,
+            wasmMemory: () => sharedWasmMemory(minMemory, maxMemory),
           });
         }
       } catch (e) {
-        onWorkerError(e);
+        console.error('ceval: failed to create engine', e);
+        onBootFailure();
         return;
       }
     }
 
-    running = true;
+    // Notify all other tabs to disable ceval.
+    window.lishogi.storage.fire('ceval.disable');
+    window.lishogi.tempStorage.set(
+      'ceval.enabled-after',
+      window.lishogi.storage.get('ceval.disable')!,
+    );
+
     if (worker) worker.start(work);
+
+    running = true;
     lastStarted = {
       path,
       steps,
@@ -335,7 +346,7 @@ export default function (opts: CevalOpts): CevalCtrl {
   }
 
   function stop() {
-    if (!enabled() || !running) return;
+    if (!running) return;
     worker?.stop();
     running = false;
   }
@@ -347,7 +358,9 @@ export default function (opts: CevalOpts): CevalCtrl {
   };
 
   return {
-    technology,
+    get technology() {
+      return technology;
+    },
     start: (path, steps, threadMode) => {
       isDeeper(false);
       start(path, steps, !!threadMode);
@@ -357,14 +370,31 @@ export default function (opts: CevalOpts): CevalCtrl {
     possible: opts.possible,
     enabled,
     downloadProgress,
+    failed,
+    settingsMenu: createDropdownMenu(opts.redraw),
+    showAutoShapes: storedProp('analyse.show-auto-shapes', true),
+    showGauge: storedProp('analyse.show-gauge', true),
+    showMoveAnnotation: storedProp('analyse.show-move-annotation', true),
+    setAutoShapes: opts.setAutoShapes,
+    restart(clearEvals = false) {
+      stop();
+      if (clearEvals) {
+        curEval = null;
+        opts.clearEvals();
+        opts.setAutoShapes();
+      }
+      if (enabled()) opts.startCeval();
+      opts.redraw();
+    },
     multiPv,
     enteringKingRule,
-    fixedMemory,
     threads,
     setThreads(threads: number) {
       window.lishogi.storage.set(storageKey('ceval.threads'), threads.toString());
     },
-    maxThreads,
+    get maxThreads() {
+      return maxThreads();
+    },
     hashSize,
     setHashSize(hash: number) {
       window.lishogi.storage.set(storageKey('ceval.hash-size'), hash.toString());
@@ -372,7 +402,6 @@ export default function (opts: CevalOpts): CevalCtrl {
     maxHashSize,
     infinite,
     supportsNnue,
-    enableNnue,
     hovering,
     setHovering(sfen: Sfen, usi?: Usi) {
       hovering(
@@ -391,12 +420,12 @@ export default function (opts: CevalOpts): CevalCtrl {
       opts.redraw();
     },
     toggle() {
-      if (!opts.possible || !allowed() || bootFailed()) return;
+      if (!opts.possible || !allowed() || (technology === 'none' && !enabled())) return;
       stop();
       if (!enabled() && !document.hidden) {
         const disable = window.lishogi.storage.get('ceval.disable') || cevalDisabledSentinel;
         if (disable) window.lishogi.tempStorage.set('ceval.enabled-after', disable);
-        // Keep the cached net (up to 172 MB) from being evicted under storage pressure.
+        // Keep the cached net from being evicted under storage pressure.
         if (technology === 'nnue') void navigator.storage?.persist?.();
         enabled(true);
       } else {
@@ -404,29 +433,39 @@ export default function (opts: CevalOpts): CevalCtrl {
         enabled(false);
       }
     },
-    curDepth,
     effectiveMaxDepth,
     variant: opts.variant,
-    isDeeper,
     goDeeper,
-    nnueEngine,
-    bootFailed,
+    get model(): EngineModel {
+      return technology === 'nnue' ? getNnueNet(nnueEngine()).value : 'fairy';
+    },
+    selectModel(value: EngineModel) {
+      if (!supportsNnue || value === this.model) return false;
+      if (worker && opts.confirmReload && !opts.confirmReload()) return false;
+      enableNnue(value !== 'fairy');
+      if (value !== 'fairy') nnueEngine(value);
+      // A loaded WASM engine cannot release its memory, so swap it via a reload.
+      if (worker) location.reload();
+      else {
+        technology = value === 'fairy' ? 'hce' : 'nnue';
+        opts.redraw();
+      }
+      return true;
+    },
     canGoDeeper: () =>
       technology !== 'none' &&
       curDepth() < 99 &&
       !isDeeper() &&
       ((!infinite() && !worker?.isComputing()) || showingCloud()),
     isComputing: () => !!running && !!worker?.isComputing(),
-    engineName:
-      technology !== 'none'
-        ? technology === 'hce'
-          ? engineNameFromCode(EngineCode.Fairy)
-          : engineNameFromCode(EngineCode.YaneuraOu)
-        : undefined,
-    destroy: () => worker?.destroy(),
+    destroy: () => {
+      destroyed = true;
+      worker?.destroy();
+    },
     redraw: opts.redraw,
-    shouldUseYaneuraou: useYaneuraou,
-    cachable: technology === 'nnue' || (!useYaneuraou && technology === 'hce'),
+    get cachable() {
+      return technology === 'nnue' || (!useYaneuraou && technology === 'hce');
+    },
     analysable: (sfen: Sfen) => isAnalysable(opts.variant.key, sfen),
   };
 }

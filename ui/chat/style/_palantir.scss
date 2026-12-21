@@ -38,6 +38,11 @@
     animation: none;
   }
 
+  &-failed {
+    color: theme.$c-bad;
+    animation: none;
+  }
+
   &-on {
     background: theme.$c-good;
     color: theme.$c-good-over;

@@ -7,13 +7,9 @@
   <string name="total" comment="Usually in chart legend or tooltip summing other bars">Total</string>
   <string name="count" comment="Example: Count: 11 moves">Count</string>
   <string name="average">Average</string>
-  <string name="percentage">Percentage</string>
   <string name="outcomes" comment="win/draw/loss">Outcomes</string>
   <string name="color" comment="Meaning sente or gote">Color</string>
   <string name="termination" comment="Checkmate, repetition, timeout, etc">Termination</string>
-  <string name="resign" comment="Game termination status">Resignation</string>
-  <string name="noStart" comment="Game termination status - game didn't start">No start</string>
-  <string name="speed" comment="Bulltet, blitz, rapid, etc.">Speed</string>
   <string name="game">Game</string>
   <string name="opponents">Opponents</string>
   <string name="averageOpponentRating">Average opponent rating</string>
@@ -21,7 +17,6 @@
   <string name="mostPlayedOpponents">Most played opponents</string>
   <string name="averageAccuracy">Average accuracy</string>
   <string name="wins">Wins</string>
-  <string name="draws">Draws</string>
   <string name="losses">Losses</string>
   <string name="accuracyByMoveNumber">Accuracy by game turn</string>
   <string name="accuracyByPiece">Accuracy by piece</string>
@@ -32,10 +27,8 @@
   <string name="timeSpentThinkingByPiece">Time spent by piece</string>
   <string name="movesAndDropsByPiece">Moves and drops by piece</string>
   <string name="capturesByPiece">Captured pieces</string>
-  <string name="promotionsByPiece">Promoted pieces</string>
   <string name="mostPlayedOpenings">Most played openings</string>
   <string name="openingMoves">Opening moves</string>
-  <string name="insightsUpdate">Insights are refreshed every few hours.</string>
   <string name="accuracy">Accuracy</string>
   <string name="nbOfMovesAndDrops">Number of moves and drops made by player</string>
   <string name="nbOfMovesAndDropsPerGame">Number of moves and drops made by player per game</string>
@@ -48,4 +41,10 @@
   <string name="weekday">Weekday</string>
   <string name="timeOfDay" comment="Morning,afternoon, evening, night">Time of day</string>
   <string name="earlyBishopExchange" comment="Were bishops exchanged by the players early in the game">Early bishop exchange</string>
+  <string name="morning" comment="Time of day">Morning</string>
+  <string name="afternoon" comment="Time of day">Afternoon</string>
+  <string name="evening" comment="Time of day">Evening</string>
+  <string name="night" comment="Time of day">Night</string>
+  <string name="yByX" comment="Custom chart axes, %1$s and %2$s are dropdowns. Example: Accuracy by Weekday">%1$s by %2$s</string>
+  <string name="notAvailable">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
 </resources>

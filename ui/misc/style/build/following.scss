@@ -27,17 +27,29 @@
     border-bottom: theme.$border;
     position: relative;
 
-    a.following-user {
-      @extend %nowrap-hidden;
-
-      padding: 0.75rem;
-      flex: 0 1 100%;
+    .following-row {
+      display: flex;
       border-bottom: theme.$border;
+    }
+
+    a.following-user,
+    a.following-tv {
+      padding: 0.75rem;
 
       &:hover {
         color: theme.$c-font-clear;
         background-color: theme.$c-bg-zebra2;
       }
+    }
+
+    a.following-user {
+      @extend %nowrap-hidden;
+
+      flex: 1 1 100%;
+    }
+
+    a.following-tv {
+      flex: 0 0 auto;
     }
 
     .no-online {

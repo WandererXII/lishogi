@@ -118,7 +118,11 @@ final class Mod(
 
   def kid(username: String) =
     OAuthMod(_.SetKidMode) { _ => me =>
-      modApi.setKid(me.id, username) map some
+      modApi.setKid(me.id, username) >>
+        env.notifyM.api.removePrivateMessagesFromPlayers(
+          lila.notify.Notification.Notifies(UserModel.normalize(username)),
+        ) >>
+        env.team.api.kickFromChats(UserModel.normalize(username)) map some
     }(actionResult(username))
 
   def deletePmsAndChats(username: String) =
@@ -250,7 +254,7 @@ final class Mod(
               (env.shutup.api getPublicLines user.id)
                 .mon(_.mod.comm.segment("publicChats")) zip
               env.user.noteApi
-                .forMod(user.id)
+                .forMod(user.id, withDox = isGranted(_.Doxing))
                 .mon(_.mod.comm.segment("notes")) zip
               env.mod.logApi
                 .userHistory(user.id)
@@ -355,9 +359,11 @@ final class Mod(
     }
 
   def printBan(v: Boolean, fh: String) =
-    Secure(_.PrintBan) { _ => _ =>
-      env.security.printBan.toggle(FingerHash(fh), v) inject
-        Redirect(routes.Mod.print(fh))
+    Secure(_.PrintBan) { ctx => _ =>
+      env.security.printBan.toggle(FingerHash(fh), v) inject {
+        if (HTTPRequest isXhr ctx.req) jsonOkResult
+        else Redirect(routes.Mod.print(fh))
+      }
     }
 
   def singleIp(ip: String) =
@@ -374,12 +380,15 @@ final class Mod(
     }
 
   def singleIpBan(v: Boolean, ip: String) =
-    Secure(_.IpBan) { _ => _ =>
+    Secure(_.IpBan) { ctx => _ =>
       val address = IpAddress(ip)
       val op =
         if (v) env.security.firewall.blockIps _
         else env.security.firewall.unblockIps _
-      op(List(address)) inject Redirect(routes.Mod.singleIp(ip)).flashSuccess
+      op(List(address)) inject {
+        if (HTTPRequest isXhr ctx.req) jsonOkResult
+        else Redirect(routes.Mod.singleIp(ip)).flashSuccess
+      }
     }
 
   def chatUser(username: String) =

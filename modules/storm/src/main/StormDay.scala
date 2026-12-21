@@ -28,19 +28,6 @@ case class StormDay(
     runs: Int,
 ) {
 
-  def add(run: StormForm.RunData) = {
-    if (run.score > score)
-      copy(
-        score = run.score,
-        moves = run.moves,
-        errors = run.errors,
-        combo = run.combo,
-        time = run.time,
-        highest = run.highest,
-      )
-    else this
-  }.copy(runs = runs + 1)
-
   def accuracyPercent: Float = 100 * (moves - errors) / moves.toFloat
 }
 
@@ -64,9 +51,6 @@ object StormDay {
 
   private[storm] def byUserAndDay(userId: User.ID, day: Day): Bdoc =
     byUser(userId) ++ $doc(BSONFields.day -> day.value)
-
-  def empty(userId: User.ID, day: Day) =
-    StormDay(lila.common.ThreadLocalRandom nextString 8, userId, day, 0, 0, 0, 0, 0, 0, 0)
 }
 
 final class StormDayApi(coll: Coll, highApi: StormHighApi, userRepo: UserRepo, sign: StormSign)(
@@ -76,7 +60,11 @@ final class StormDayApi(coll: Coll, highApi: StormHighApi, userRepo: UserRepo, s
   import StormBsonHandlers._
   import StormDay._
 
-  def addRun(data: StormForm.RunData, user: Option[User]): Fu[Option[StormHigh.NewHigh]] = {
+  // none when the run was not saved
+  def addRun(
+      data: StormForm.RunData,
+      user: Option[User],
+  ): Fu[Option[Option[StormHigh.NewHigh]]] = {
     lila.mon.storm.run.score(user.isDefined).record(data.score)
     user ?? { u =>
       if (sign.check(u, ~data.signed)) {
@@ -84,20 +72,41 @@ final class StormDayApi(coll: Coll, highApi: StormHighApi, userRepo: UserRepo, s
         // one day for the whole run, so a run around midnight is stored and cached consistently
         val today = Day.today
         highApi.get(u.id, today) flatMap { prevHigh =>
-          coll
-            .one[StormDay](byUserAndDay(u.id, today))
-            .map {
-              _.getOrElse(StormDay.empty(u.id, today)) add data
-            }
-            .flatMap { day =>
-              coll.update.one($id(day._id), day, upsert = true)
+          // atomic updates, so that overlapping runs neither lose a count nor a better score
+          val sel = byUserAndDay(u.id, today)
+          coll.update
+            .one(
+              sel,
+              $inc(BSONFields.runs -> 1) ++ $setOnInsert(
+                BSONFields.id      -> lila.common.ThreadLocalRandom.nextString(8),
+                BSONFields.score   -> 0,
+                BSONFields.moves   -> 0,
+                BSONFields.errors  -> 0,
+                BSONFields.combo   -> 0,
+                BSONFields.time    -> 0,
+                BSONFields.highest -> 0,
+              ),
+              upsert = true,
+            )
+            .flatMap { _ =>
+              coll.update.one(
+                sel ++ $doc(BSONFields.score $lt data.score),
+                $set(
+                  BSONFields.score   -> data.score,
+                  BSONFields.moves   -> data.moves,
+                  BSONFields.errors  -> data.errors,
+                  BSONFields.combo   -> data.combo,
+                  BSONFields.time    -> data.time,
+                  BSONFields.highest -> data.highest,
+                ),
+              )
             }
             .flatMap { _ =>
               val (high, newHigh) = highApi.update(u.id, today, prevHigh, data.score)
               userRepo.addStormRun(
                 u.id,
                 high.allTime.some.filter(prevHigh.allTime <),
-              ) inject newHigh
+              ) inject newHigh.some
             }
         }
       } else {

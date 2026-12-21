@@ -1,12 +1,13 @@
 import { h, type VNode } from 'snabbdom';
 
-export function formButton(name: string): VNode {
+export function formButton(name: string, disabled = false): VNode {
   return h(
     'div.form-actions.full',
     h(
       'button.button',
       {
-        attrs: { type: 'submit' },
+        class: { disabled },
+        attrs: { type: 'submit', disabled },
       },
       name,
     ),

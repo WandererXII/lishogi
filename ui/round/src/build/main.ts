@@ -22,6 +22,7 @@ function start(element: HTMLElement, opts: RoundOpts): RoundController {
   }
 
   window.addEventListener('resize', redraw); // col1 / col2+ transition
+  window.addEventListener('load', () => ctrl.autoScroll());
 
   if (ctrl.isPlaying()) menuSlowdown();
 

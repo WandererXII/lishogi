@@ -49,7 +49,7 @@ object inquiry {
       )
 
     def renderNote(r: lila.user.Note) =
-      (!r.dox || isGranted(_.Doxing)) option div(cls := "doc note")(
+      div(cls := "doc note")(
         h3("by ", showUsernameById(r.from.some, withOnline = false), ", ", momentFromNow(r.date)),
         p(richText(r.text)),
       )
@@ -114,8 +114,13 @@ object inquiry {
               cls    := "note",
               action := s"${routes.User.writeNote(in.user.username)}?note",
             )(
-              textarea(name := "text", placeholder := "Write a mod note"),
-              input(tpe     := "hidden", name      := "mod", value := "true"),
+              textarea(
+                name        := "text",
+                placeholder := "Write a mod note",
+                required,
+                minlength := 3,
+              ),
+              input(tpe := "hidden", name := "mod", value := "true"),
               div(cls := "submission")(
                 submitButton(cls := "button thin")("SEND"),
               ),

@@ -180,6 +180,10 @@
       flex: 1;
       display: flex;
       justify-content: space-evenly;
+
+      &.failure {
+        color: theme.$c-bad;
+      }
     }
   }
 

@@ -293,7 +293,7 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
           tour.hasChat option "chat",
           tour.password.isEmpty option "password",
           tour.conditions.list.isEmpty option "conditions",
-          tour.maxPlayers.isEmpty option "maxPlayers",
+          tour.maxPlayers.forall(_ == Format.maxPlayers(tour.format)) option "maxPlayers",
           tour.position.isEmpty option "sfen",
           tour.variant.standard option "variant",
           tour.candidates.isEmpty option "candidates",

@@ -1,6 +1,6 @@
 export interface LishogiModules {
-  challenge?: (opts: any) => { update: (d: any) => any };
-  dasher?: (opts: { playing: boolean }) => Promise<any>;
+  challenge?: (opts: any) => { update: (d: any) => any; reload: () => void; retry: () => void };
+  dasher?: () => Promise<any>;
   editor?: (opts: any) => any;
   keyboardMove?: (opts: any) => any;
   miscCli?: (opts: { $wrap: JQuery; toggle: () => void }) => any;
@@ -16,15 +16,17 @@ export interface LishogiModules {
     ply: number,
   ) => {
     updateData: (data: any, mainline: Tree.Node[]) => void;
-    selectPly: (ply: number, isMainline: boolean) => void;
+    selectPly: (ply: number) => void;
   };
   chartMovetime?: (
     el: HTMLCanvasElement,
     data: any,
     ply: number,
-  ) => {
-    selectPly: (ply: number, isMainline: boolean) => void;
-  };
+  ) =>
+    | {
+        selectPly: (ply: number) => void;
+      }
+    | undefined;
   analyseNvui?: LishogiNvui;
   roundNvui?: LishogiNvui;
 }

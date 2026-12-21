@@ -1,9 +1,10 @@
 import { prefs } from 'common/prefs';
-import { promote } from 'common/shogiops';
+import { promote, unpromote } from 'common/shogiops';
 import { notationFiles, notationRanks } from 'shogi/notation';
 import resizeHandle from 'shogi/resize';
 import type { Config } from 'shogiground/config';
 import type { Drawable, SquareHighlight } from 'shogiground/draw';
+import { focusBoard as sgFocusBoard } from 'shogiground/keyboard';
 import { shogigroundDropDests, shogigroundMoveDests } from 'shogiops/compat';
 import { pieceCanPromote, pieceForcePromote } from 'shogiops/position/util';
 import type { Piece } from 'shogiops/types';
@@ -29,6 +30,7 @@ export function initConfig(ctrl: LearnCtrl): Config {
     },
     promotion: {
       promotesTo: promote('standard'),
+      unpromotesTo: unpromote('standard'),
       movePromotionDialog: (orig: Key, dest: Key) => {
         const piece = ctrl.shogiground.state.pieces.get(orig) as Piece;
         return (
@@ -87,6 +89,12 @@ export function initConfig(ctrl: LearnCtrl): Config {
   };
 }
 
+// after choosing what to play, unless a stage overlay covers the board
+export function focusBoard(ctrl: LearnCtrl): void {
+  const state = ctrl.vm?.stageState;
+  if (state === 'running' || state === 'end') sgFocusBoard(ctrl.shogiground.state);
+}
+
 export function initLevelConfig(level: Level): Config {
   const splitSfen = level.sfen.split(' ');
   return {
@@ -130,8 +138,9 @@ export function createDrawable(level: Level, usiCList: UsiWithColor[] = []): Par
       if (!dests.includes(o)) obastacles.push({ key: o, className: 'star' });
     });
 
+  // autoShapes, so that lesson guides are not erased when a piece is selected
   return {
-    shapes: drawShapes || [],
+    autoShapes: drawShapes || [],
     squares: (squares || []).concat(obastacles),
   };
 }

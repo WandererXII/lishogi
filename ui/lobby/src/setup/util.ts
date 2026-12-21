@@ -110,7 +110,10 @@ export function select(
       hook: onInsert(el => {
         if (key === 'variant') el.focus();
         el.addEventListener('change', e => {
-          ctrl.set(key, (e.target as HTMLSelectElement).value);
+          const value = (e.target as HTMLSelectElement).value;
+          // keep the option's type: numeric fields must not become strings
+          const option = options.find(o => `${o[0]}` === value);
+          ctrl.set(key, option ? option[0] : value);
           ctrl.save();
         });
       }),

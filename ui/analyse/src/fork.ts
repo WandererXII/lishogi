@@ -61,7 +61,7 @@ export function make(root: AnalyseCtrl): ForkCtrl {
 }
 
 export function view(root: AnalyseCtrl, concealOf?: ConcealOf): MaybeVNode {
-  if (root.embed || root.retro) return;
+  if (root.retro) return;
   const state = root.fork.state();
   if (!state.displayed) return;
   const isMainline = concealOf && root.onMainline;
@@ -70,13 +70,9 @@ export function view(root: AnalyseCtrl, concealOf?: ConcealOf): MaybeVNode {
     {
       hook: onInsert(el => {
         el.addEventListener('click', e => {
-          const target = e.target as HTMLElement;
-          const it = Number.parseInt(
-            (target.parentNode as HTMLElement).getAttribute('data-it') ||
-              target.getAttribute('data-it') ||
-              '',
-          );
-          root.fork.proceed(it);
+          const move = (e.target as HTMLElement).closest('[data-it]');
+          if (!move) return;
+          root.fork.proceed(Number.parseInt(move.getAttribute('data-it')!));
           root.redraw();
         });
       }),
@@ -92,7 +88,6 @@ export function view(root: AnalyseCtrl, concealOf?: ConcealOf): MaybeVNode {
           },
           renderIndexAndMove(
             {
-              variant: root.data.game.variant.key,
               withDots: true,
               showEval: root.showComputer(),
               showGlyphs: root.showComputer(),

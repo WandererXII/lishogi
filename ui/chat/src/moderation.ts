@@ -19,7 +19,7 @@ export function moderationCtrl(opts: ModerationOpts): ModerationCtrl {
 
   const open = (line: HTMLElement) => {
     const userA = line.querySelector('a.user-link') as HTMLLinkElement;
-    const text = (line.querySelector('t') as HTMLElement).innerText;
+    const text = (line.querySelector('t') as HTMLElement).textContent;
     const id = userA.href.split('/')[4];
     if (opts.permissions.timeout) {
       loading = true;

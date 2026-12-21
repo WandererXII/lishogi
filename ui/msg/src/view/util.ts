@@ -1,6 +1,7 @@
+import { hookMobileMousedown } from 'common/mobile';
 import type { MaybeVNodes } from 'common/snabbdom';
 import { usernameVNodes } from 'shogi/username';
-import { h, type VNode } from 'snabbdom';
+import { type Hooks, h, type VNode } from 'snabbdom';
 import type { User } from '../interfaces';
 
 export function userIcon(user: User, cls: string): VNode {
@@ -26,3 +27,20 @@ export function userName(user: User): MaybeVNodes {
     countryCode: user.countryCode,
   });
 }
+
+// pointer or keyboard activation, for non-button elements with tabindex and role=button
+export function hookSelect(f: () => void): Hooks {
+  return {
+    insert(vnode) {
+      hookMobileMousedown(f).insert!(vnode);
+      (vnode.elm as HTMLElement).addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          f();
+        }
+      });
+    },
+  };
+}
+
+export const selectAttrs = { tabindex: 0, role: 'button' };

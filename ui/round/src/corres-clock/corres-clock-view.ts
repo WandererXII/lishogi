@@ -65,7 +65,7 @@ export default function (
           postpatch: (_, vnode) => update(vnode.elm as HTMLElement),
         },
       }),
-      isPlayer ? null : moretime(ctrl.root),
+      isPlayer || ctrl.root.nvui ? null : moretime(ctrl.root),
     ],
   );
 }

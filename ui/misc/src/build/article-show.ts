@@ -1,5 +1,5 @@
 import { icons } from 'common/icons';
-import { debounce } from 'common/timings';
+import { i18n } from 'i18n';
 
 const defaultMaxCategs = 3;
 
@@ -13,9 +13,11 @@ window.lishogi.ready.then(() => {
   if (chipList) {
     const maxCategs = Number(chipList.dataset.max) || defaultMaxCategs;
     const chips = Array.from(chipList.querySelectorAll<HTMLElement>('.chip'));
-    const selected = new Set<string>(
+    const keys = new Set(chips.map(chip => chip.dataset.categ!));
+    let selected = new Set<string>(
       chips.filter(chip => chip.classList.contains('selected')).map(chip => chip.dataset.categ!),
     );
+    let saved = new Set(selected);
 
     function updateFullState() {
       if (selected.size >= maxCategs) chipList!.classList.add('full');
@@ -23,16 +25,55 @@ window.lishogi.ready.then(() => {
     }
     updateFullState();
 
-    function sync() {
-      const categs = [...selected].join(',');
-      window.lishogi.xhr.text('POST', `/article/categories/${id}`, {
-        url: {
-          categs: categs,
-        },
+    function render() {
+      chips.forEach(chip => {
+        chip.classList.toggle('selected', selected.has(chip.dataset.categ!));
       });
+      updateFullState();
     }
 
-    const update = debounce(sync, 1000);
+    let timer: Timeout | undefined;
+    let inflight = false;
+    let dirty = false;
+
+    // one request at a time; the server's list wins unless the user changed something meanwhile
+    async function sync() {
+      clearTimeout(timer);
+      timer = undefined;
+      if (inflight || !dirty) return;
+      dirty = false;
+      inflight = true;
+      try {
+        const res: string[] = await window.lishogi.xhr.json('POST', chipList!.dataset.url!, {
+          url: {
+            categs: [...selected].join(','),
+          },
+        });
+        saved = new Set(res.filter(c => keys.has(c)));
+      } catch (_) {
+        if (!dirty)
+          window.lishogi.announce({ tpe: 'failure', msg: i18n('failedToSaveCategories') });
+      }
+      inflight = false;
+      if (dirty) {
+        if (!timer) sync();
+      } else {
+        selected = new Set(saved);
+        render();
+      }
+    }
+
+    function update() {
+      dirty = true;
+      clearTimeout(timer);
+      timer = setTimeout(sync, 1000);
+    }
+
+    window.addEventListener('beforeunload', e => {
+      if (!dirty && !inflight) return;
+      if (timer) sync();
+      e.preventDefault();
+    });
 
     chips.forEach(chip => {
       chip.addEventListener('click', () => {

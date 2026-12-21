@@ -24,6 +24,7 @@ import {
 
 interface Ctx extends BaseCtx {
   concealOf: ConcealOf;
+  showEval: boolean;
 }
 interface Opts extends BaseOpts {
   conceal?: Conceal;
@@ -75,7 +76,6 @@ function renderChildrenOf(ctx: Ctx, node: Tree.Node, opts: Opts): MaybeVNodes | 
           ),
         ),
       ] as MaybeVNodes)
-      .concat(mainChildren ? [] : [])
       .concat(mainChildren || []);
   }
   if (!cs[1]) return renderMoveAndChildrenOf(ctx, main, opts);
@@ -242,11 +242,10 @@ export default function (ctrl: AnalyseCtrl, concealOf?: ConcealOf): VNode {
   const root = ctrl.tree.root;
   const ctx: Ctx = {
     ctrl,
-    truncateComments: !ctrl.embed,
+    truncateComments: true,
     concealOf: concealOf || emptyConcealOf,
     showComputer: ctrl.showComputer() && !ctrl.retro,
     showGlyphs: !!ctrl.study || ctrl.showComputer(),
-    variant: ctrl.data.game.variant.key,
     showEval: ctrl.showComputer(),
     currentPath: findCurrentPath(ctrl),
     offset: ctrl.plyOffset(),

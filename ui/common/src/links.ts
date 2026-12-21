@@ -12,13 +12,15 @@ export function analysis(
 ): string {
   const variantPath = variant !== 'standard' ? `/${variant}` : '';
   const sfenPath = sfen === initialSfen(variant) ? '' : `/${encodeSfen(sfen)}`;
+  // without a color the server puts the side to move at the bottom
+  const senteByDefault = sfen.split(' ')[1] !== 'w';
   const hash = defined(moveNumber) ? `#${moveNumber}` : '';
 
   return (
     window.lishogi.xhr.urlWithParams(`/analysis${variantPath}${sfenPath}`, {
       moves: usis?.length ? usis.join('_') : undefined,
       evaluation,
-      color: color !== 'sente' ? color : undefined,
+      color: color === 'sente' && senteByDefault ? undefined : color,
     }) + hash
   );
 }

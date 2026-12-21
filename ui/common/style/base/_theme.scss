@@ -52,7 +52,7 @@ html.transp {
   .crosstable,
   .game__meta,
   .subnav > a,
-  #powerTip {
+  #userTooltip {
     backdrop-filter: blur(10px);
   }
 
@@ -80,7 +80,7 @@ html.transp {
     background-color: var(--c-bg-box);
   }
 
-  .analyse__tools .action-menu__tools .button {
+  .analyse__controls .action-menu__tools .button {
     backdrop-filter: unset;
   }
 }

@@ -17,8 +17,24 @@ export function createSound(): SoundI {
     baseUrl: assetUrl('sound', { noVersion: false }),
   };
 
-  if (state.soundSet === 'speech' && !window.speechSynthesis?.getVoices().length)
-    state.soundSet = defaultSoundSet;
+  // without voices, play normal sounds (in memory only, the saved setting is kept);
+  // Chromium loads voices asynchronously, so give them time and switch back if they come late
+  let noVoicesFallback = false;
+  if (state.soundSet === 'speech') {
+    if (!window.speechSynthesis) state.soundSet = defaultSoundSet;
+    else if (!speechSynthesis.getVoices().length)
+      setTimeout(() => {
+        if (state.soundSet !== 'speech' || speechSynthesis.getVoices().length) return;
+        state.soundSet = defaultSoundSet;
+        noVoicesFallback = true;
+        speechSynthesis.addEventListener?.('voiceschanged', () => {
+          if (noVoicesFallback && speechSynthesis.getVoices().length) {
+            state.soundSet = 'speech';
+            noVoicesFallback = false;
+          }
+        });
+      }, 3000);
+  }
 
   function enabled(categ: SoundCateg) {
     return (
@@ -36,7 +52,10 @@ export function createSound(): SoundI {
   }
 
   function soundSet(s?: SoundSet): SoundSet {
-    if (s) state.soundSet = s;
+    if (s) {
+      state.soundSet = s;
+      noVoicesFallback = false;
+    }
     return state.soundSet;
   }
 
@@ -73,8 +92,6 @@ export function createSound(): SoundI {
   }
 
   function loadGameSounds(clock = false): void {
-    if (!enabled) return;
-
     if (state.soundSet !== 'speech') {
       ['move', 'capture'].forEach(s => {
         loadSound(s, 'system');
@@ -108,7 +125,8 @@ export function createSound(): SoundI {
       else set = defaultSoundSet;
     }
 
-    window.Howler.volume(volumeOverride || volume());
+    // an override can only lower the user's volume
+    window.Howler.volume(volumeOverride ? Math.min(volumeOverride, volume()) : volume());
 
     const howl = loadSound(name, categ, set);
     if (howl) {
@@ -154,13 +172,22 @@ export function createSound(): SoundI {
     }
   }
 
-  function say(texts: { en?: string; ja?: string }, cut = false, force = false) {
+  // `translated`: text already in the page language, spoken with a voice for that language
+  function say(
+    texts: { en?: string; ja?: string; translated?: string },
+    cut = false,
+    force = false,
+  ) {
     try {
       if ((state.soundSet !== 'speech' && !force) || volume() === 0) return false;
 
       const useJa = !!texts.ja && useJapanese();
-      const text = useJa ? texts.ja : texts.en;
-      const lang = useJa ? 'ja-JP' : 'en-US';
+      const text = texts.translated || (useJa ? texts.ja : texts.en);
+      const lang = texts.translated
+        ? document.documentElement.lang || 'en-US'
+        : useJa
+          ? 'ja-JP'
+          : 'en-US';
 
       const msg = new SpeechSynthesisUtterance(text);
       msg.volume = volume();

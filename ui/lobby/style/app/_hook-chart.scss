@@ -1,6 +1,5 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/mixins';
-@use 'pkg:common/abstract/z-index' as z;
 @use 'pkg:common/theme';
 
 .hooks__chart {
@@ -88,10 +87,7 @@
 #hook {
   @extend %box-radius-force, %popup-shadow;
 
-  display: none;
   background: theme.$c-bg-box;
-  position: absolute;
-  z-index: z.get('powertip');
 
   .inner {
     @extend %flex-column;

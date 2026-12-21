@@ -49,7 +49,7 @@
     }
   }
 
-  .loading tbody {
+  &.loading tbody {
     opacity: 0.6;
 
     @include mixins.transition(opacity, 0.3s);

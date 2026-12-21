@@ -15,19 +15,18 @@ interface StudyShareCtrl {
   onMainline: () => boolean;
   withPlyUrl: Prop<boolean>;
   withPlyEmbed: Prop<boolean>;
-  cloneable: boolean;
-  offset: number;
-  gameId?: string;
+  cloneable: () => boolean;
+  offset: () => number;
+  gameId: () => string | undefined;
   redraw: () => void;
 }
 
 function fromPly(ctrl: StudyShareCtrl, prop: Prop<boolean>): VNode {
   const renderedMove = renderIndexAndMove(
     {
-      variant: ctrl.chapter().variant,
       withDots: true,
       showEval: false,
-      offset: ctrl.offset,
+      offset: ctrl.offset(),
     },
     ctrl.currentNode(),
   );
@@ -59,7 +58,7 @@ export function ctrl(
   currentNode: () => Tree.Node,
   onMainline: () => boolean,
   redraw: () => void,
-  offset: number,
+  offset: () => number,
 ): StudyShareCtrl {
   const withPlyUrl = prop(false);
   const withPlyEmbed = prop(false);
@@ -73,16 +72,17 @@ export function ctrl(
     onMainline,
     withPlyUrl,
     withPlyEmbed,
-    cloneable: data.features.cloneable,
+    cloneable: () => data.features.cloneable,
     redraw,
     offset,
-    gameId: data.chapter.gameLength ? data.chapter.setup.gameId : undefined,
+    gameId: () => (data.chapter.gameLength ? data.chapter.setup.gameId : undefined),
   };
 }
 
 export function view(ctrl: StudyShareCtrl): VNode {
   const studyId = ctrl.studyId;
   const chapter = ctrl.chapter();
+  const gameId = ctrl.gameId();
   let fullUrl = `${baseUrl()}/study/${studyId}/${chapter.id}`;
   let embedUrl = `${baseUrl()}/study/embed/${studyId}/${chapter.id}`;
   const isPrivate = ctrl.isPrivate();
@@ -121,13 +121,13 @@ export function view(ctrl: StudyShareCtrl): VNode {
             )
           : null,
       ]),
-      ctrl.gameId
+      gameId
         ? h('div.form-group', [
             h('label.form-label', i18n('study:currentGameUrl')),
             h('input.form-control.autoselect', {
               attrs: {
                 readonly: true,
-                value: `${baseUrl()}/${ctrl.gameId}`,
+                value: `${baseUrl()}/${gameId}`,
               },
             }),
           ])
@@ -212,7 +212,7 @@ export function view(ctrl: StudyShareCtrl): VNode {
             'GIF',
           )
         : null,
-      ctrl.cloneable
+      ctrl.cloneable()
         ? h(
             'a.button.text',
             {

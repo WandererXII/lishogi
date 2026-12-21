@@ -57,6 +57,7 @@ final class Env(
         obj  <- msg obj "d"
         dest <- obj str "dest" map User.normalize
         text <- obj str "text"
+        id = obj str "id" map (_ take 16) // lets the sender's client tell which message was refused
       } api
         .post(userId, dest, text)
         .logFailure(logger)
@@ -70,10 +71,12 @@ final class Env(
                 userId,
                 lila.socket.Socket.makeMessage(
                   "msgReject",
-                  play.api.libs.json.Json.obj(
-                    "dest"   -> dest,
-                    "reason" -> (if (res == MsgApi.PostResult.Limited) "limit" else "reject"),
-                  ),
+                  play.api.libs.json.Json
+                    .obj(
+                      "dest"   -> dest,
+                      "reason" -> (if (res == MsgApi.PostResult.Limited) "limit" else "reject"),
+                    )
+                    .add("id" -> id),
                 ),
               ),
               "socketUsers",

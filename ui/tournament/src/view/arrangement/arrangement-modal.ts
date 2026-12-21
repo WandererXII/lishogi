@@ -11,12 +11,13 @@ import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
 import type { Arrangement, ArrangementUser } from '../../interfaces';
 import xhr from '../../xhr';
-import { flatpickrConfig, playerName, preloadUserTips, player as renderPlayer } from '../util';
+import { arrangementMinDate, flatpickrConfig, playerName, player as renderPlayer } from '../util';
 
 let fInstance: any = null;
 let showCalendar = false;
 
 let interval: number | undefined;
+let visibilityListener: (() => void) | undefined;
 const onlineCache = new Map<string, boolean>();
 
 export function arrangementModal(ctrl: TournamentController): MaybeVNode {
@@ -30,24 +31,38 @@ export function arrangementModal(ctrl: TournamentController): MaybeVNode {
 
   return modal({
     class: 'arrangement__modal',
-    onInsert(el) {
-      preloadUserTips(el);
-
-      document.addEventListener('visibilitychange', maybeLoadOnlineStatus);
+    key: 'arrangement',
+    onInsert() {
+      stopOnlinePolling();
+      visibilityListener = maybeLoadOnlineStatus;
+      document.addEventListener('visibilitychange', visibilityListener);
       interval = setInterval(maybeLoadOnlineStatus, 35000);
       loadOnlineStatus(ctrl);
     },
     onClose() {
-      document.removeEventListener('visibilitychange', maybeLoadOnlineStatus);
-      clearInterval(interval);
+      stopOnlinePolling();
 
       showCalendar = false;
       ctrl.showArrangement(undefined);
 
       ctrl.redraw();
     },
-    content: [h('div.arr-modal', [header(ctrl, a), users(ctrl, a), totalSection(ctrl, a)])],
+    content: [
+      h('div.arr-modal', { hook: { destroy: stopOnlinePolling } }, [
+        header(ctrl, a),
+        users(ctrl, a),
+        totalSection(ctrl, a),
+      ]),
+    ],
   });
+}
+
+// the modal can also be dismissed without onClose (edit, annul)
+function stopOnlinePolling(): void {
+  if (visibilityListener) document.removeEventListener('visibilitychange', visibilityListener);
+  visibilityListener = undefined;
+  clearInterval(interval);
+  interval = undefined;
 }
 
 function loadOnlineStatus(ctrl: TournamentController): void {
@@ -76,7 +91,7 @@ function loadOnlineStatus(ctrl: TournamentController): void {
 
 function header(ctrl: TournamentController, a: Arrangement): VNode {
   return h('div.arr-header', [
-    ctrl.isCreator() && ctrl.isOrganized()
+    ctrl.isCreator() && ctrl.isOrganized() && !ctrl.data.isFinished
       ? h(
           'a.edit-icon',
           {
@@ -237,7 +252,6 @@ function myTimeInput(ctrl: TournamentController, a: Arrangement, user: Arrangeme
             title: user.scheduledAt
               ? i18n('tourArrangements:suggestDifferentTime')
               : i18n('tourArrangements:suggestedTime'),
-            disabled: !!ctrl.data.isFinished || !!a.gameId,
             placeholder: i18n('tourArrangements:suggestTime'),
           },
           hook: {
@@ -246,6 +260,7 @@ function myTimeInput(ctrl: TournamentController, a: Arrangement, user: Arrangeme
                 fInstance = window.flatpickr(node.elm as HTMLInputElement, {
                   ...flatpickrConfig,
                   inline: true,
+                  minDate: arrangementMinDate(ctrl),
                   maxDate: ctrl.dateToFinish,
                   onChange: () => {
                     ctrl.redraw();
@@ -300,10 +315,10 @@ function points(ctrl: TournamentController, a: Arrangement, user: ArrangementUse
 
 function colors(a: Arrangement, user: ArrangementUser): MaybeVNode {
   if (!a.gameId && a.color) {
-    const isColorPlayer = a.user1?.id === user.id;
-    return h(`div.color-icon.${isColorPlayer ? a.color : opposite(a.color)}`, {
+    const color = a.user1?.id === user.id ? a.color : opposite(a.color);
+    return h(`div.color-icon.${color}`, {
       attrs: {
-        title: colorName(a.color, false),
+        title: colorName(color, false),
       },
     });
   } else return;

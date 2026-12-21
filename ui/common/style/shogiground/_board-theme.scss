@@ -390,7 +390,7 @@ sg-squares {
 
 .natural {
   sg-board,
-  dasher_app .piece .list {
+  #dasher_app .piece .list {
     background-color: #ffd890;
   }
 
@@ -403,7 +403,7 @@ sg-squares {
 
 .orange {
   sg-board,
-  dasher_app .piece .list {
+  #dasher_app .piece .list {
     background-color: #f4bf57;
   }
 

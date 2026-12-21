@@ -14,6 +14,7 @@ export function playerInfoModal(ctrl: TournamentController): MaybeVNode {
   return ctrl.playerInfo.id
     ? modal({
         class: 'actor-info-modal',
+        key: 'player-info',
         content: [playerInfo(ctrl)],
         onClose: () => ctrl.unshowPlayerInfo(),
       })
@@ -116,9 +117,6 @@ function playerInfo(ctrl: TournamentController): VNode {
             {
               key: p.id,
               attrs: { 'data-href': `/${p.id}/${p.color}` },
-              hook: {
-                destroy: vnode => $.powerTip.destroy(vnode.elm as HTMLElement),
-              },
             },
             [
               h('th', `${Math.max(nb.game, poaLen) - i}`),

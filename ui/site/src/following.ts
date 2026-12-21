@@ -1,6 +1,6 @@
 import { loadCssPath } from 'common/assets';
 import { icons } from 'common/icons';
-import { wsSend } from 'common/ws';
+import { wsOnOpen, wsSend } from 'common/ws';
 import { i18n } from 'i18n';
 import { pubsub } from './pubsub';
 import { initiatingHtml } from './util';
@@ -10,7 +10,6 @@ interface UserData {
   name: string;
   patron?: boolean;
   playing?: boolean;
-  isBot?: boolean;
 }
 
 export function initFollowingApp(): void {
@@ -22,7 +21,6 @@ export function initFollowingApp(): void {
   if (!toggleEl || !app) return;
 
   const redraw = () => {
-    console.log(users);
     const values = Object.values(users);
     app.innerHTML = `
       <div class="following-wrap">
@@ -30,32 +28,36 @@ export function initFollowingApp(): void {
           values.length
             ? values
                 .map(user => {
-                  const titleTag = user.isBot ? `<span class="bot-tag">BOT</span>&nbsp;` : '';
                   const url = `/@/${user.name}`;
 
+                  const tvLink = user.playing
+                    ? `<a class="following-tv" data-icon="${icons.television}" href="${url}/tv" title="${i18n('playingRightNow')}"></a>`
+                    : '';
+
                   return `
-            <a class="following-user" data-pt-pos="s" href="${url}">
-              <span class="user-link ulpt" data-href="${url}">
-              <i class="line${user.patron ? ' patron' : ''}"></i>${titleTag} ${user.name}
-              </span>
-            </a>`;
+            <div class="following-row">
+              <a class="following-user" data-pt-pos="s" href="${url}">
+                <span class="user-link ulpt" data-href="${url}">
+                <i class="line${user.patron ? ' patron' : ''}"></i> ${user.name}
+                </span>
+              </a>${tvLink}
+            </div>`;
                 })
                 .join('')
-            : `<span class="no-online text" data-icon="${icons.infoCircle}">Nobody is online</span>`
+            : `<span class="no-online text" data-icon="${icons.infoCircle}">${i18n('noFriendsOnline')}</span>`
         }
           <a class="more text is-after" data-icon="${icons.right}" href="/@/${document.body.dataset.user}/following">${i18n('allYouFollow')}</a>
       </div>
     `;
   };
 
-  const add = (name: string, patron: boolean | undefined, isBot: boolean | undefined): UserData => {
+  const add = (name: string, patron: boolean | undefined): UserData => {
     const id = name.toLowerCase();
     if (!users[id])
       users[id] = {
         id,
         name,
         patron,
-        isBot,
       };
 
     return users[id];
@@ -66,30 +68,37 @@ export function initFollowingApp(): void {
 
   const setupListeners = () => {
     pubsub.on('socket.in.following_onlines', (_, d: any) => {
-      console.log('dddd', d);
-
       users = {};
       const names: string[] = d.d || [];
+      const playing: string[] = d.playing || [];
       const patrons: string[] = d.patrons || [];
-      const bots: string[] = d.bots || [];
 
       names.forEach(name => {
-        add(name, patrons.includes(name), bots.includes(name));
+        const id = name.toLowerCase();
+        add(name, patrons.includes(id)).playing = playing.includes(id);
       });
 
       redraw();
     });
     pubsub.on('socket.in.following_enters', (_: unknown, d: any) => {
-      add(d.d, d.patron, d.bot);
+      add(d.d, d.patron);
 
       redraw();
     });
     pubsub.on('socket.in.following_leaves', name => {
-      console.log('following_leaves', name);
       remove(name);
 
       redraw();
     });
+    const setPlaying = (id: string, playing: boolean) => {
+      const user = users[id.toLowerCase()];
+      if (user) {
+        user.playing = playing;
+        redraw();
+      }
+    };
+    pubsub.on('socket.in.following_playing', id => setPlaying(id, true));
+    pubsub.on('socket.in.following_stopped_playing', id => setPlaying(id, false));
   };
 
   const handleToggleClick = () => {
@@ -98,7 +107,8 @@ export function initFollowingApp(): void {
     app.innerHTML = initiatingHtml;
     setupListeners();
     loadCssPath('misc.following').then(() => {
-      wsSend('following_onlines');
+      // resubscribe on every reconnect, lila-ws subscribes per connection
+      wsOnOpen(() => wsSend('following_onlines'));
     });
   };
 

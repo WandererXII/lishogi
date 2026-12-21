@@ -1,9 +1,16 @@
 import { loadCssPath, removeCssPath } from 'common/assets';
-import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import { type CustomBackgroundData, colors, cssVariableName } from './custom-background';
-import { bind, type Close, header, type Open, validateUrl } from './util';
+import {
+  bind,
+  type Close,
+  header,
+  type Open,
+  savePref,
+  updateMetaThemeColor,
+  urlInput,
+} from './util';
 
 type Key = 'system' | 'dark' | 'light' | 'dark-new' | 'light-new' | 'transp' | 'custom';
 
@@ -12,7 +19,7 @@ export interface BackgroundCtrl {
   set(k: Key): void;
   get(): Key;
   getImage(): string;
-  setImage(i: string, after?: Promise<unknown>): void;
+  setImage(i: string): void;
   close: Close;
 }
 
@@ -25,6 +32,14 @@ export interface BackgroundData {
 interface Background {
   key: Key;
   name: string;
+}
+
+function supportsCustom(): boolean {
+  return (
+    typeof CSS !== 'undefined' &&
+    CSS.supports('color', 'oklch(0.5 0.2 240)') &&
+    CSS.supports('color', 'color-mix(in srgb, red, blue)')
+  );
 }
 
 export function ctrl(
@@ -45,21 +60,18 @@ export function ctrl(
     { key: 'light-new', name: `${i18n('light')} (BETA)` },
   );
 
-  const announceFail = (validUrl: boolean) =>
-    window.lishogi.announce({
-      msg: `Failed to save background preference${validUrl ? '' : ': URL should start with https'}`,
-    });
+  const announceFail = () =>
+    window.lishogi.announce({ msg: 'Failed to save background preference' });
 
   return {
     list,
     get: () => data.current,
     set(c: Key) {
+      if (c === 'custom' && !supportsCustom()) return;
       data.current = c;
       redraw();
 
-      const bgSaved = window.lishogi.xhr
-        .text('POST', '/pref/bg', { formData: { bg: c } })
-        .catch(() => announceFail(false));
+      savePref('bg', { bg: c }).catch(announceFail);
 
       if (c === 'dark-new' || c === 'light-new') {
         removeCssPath('common.variables');
@@ -70,22 +82,18 @@ export function ctrl(
       }
 
       if (c === 'transp' && !data.image) {
-        // wait for the bg response, so its session cookie isn't overwritten by the bgImg one
-        this.setImage(this.getImage(), bgSaved);
+        this.setImage(this.getImage());
       } else if (c === 'custom') {
         loadCssPath('common.custom');
         open('customBackground');
       }
 
       applyBackground(data, list);
-      window.lishogi.pubsub.emit('background-change');
     },
     getImage: () => data.image || '//lishogi1.org/assets/images/background/nature.jpg',
-    setImage(i: string, after: Promise<unknown> = Promise.resolve()) {
+    setImage(i: string) {
       data.image = i;
-      after
-        .then(() => window.lishogi.xhr.text('POST', '/pref/bgImg', { formData: { bgImg: i } }))
-        .catch(() => announceFail(validateUrl(data.image)));
+      savePref('bgImg', { bgImg: i }).catch(announceFail);
       applyBackground(data, list);
       redraw();
     },
@@ -95,59 +103,32 @@ export function ctrl(
 
 export function view(ctrl: BackgroundCtrl): VNode {
   const cur = ctrl.get();
-  const supportsCustom =
-    CSS.supports('color', 'oklch(0.5 0.2 240)') &&
-    CSS.supports('color', 'color-mix(in srgb, red, blue)');
 
   return h('div.sub.background', [
     header(i18n('background'), ctrl.close),
     h('div.selector.large', [
       ...ctrl.list.map(bg => {
         return h(
-          'a.text',
+          'button.text',
           {
             class: { active: cur === bg.key, half: bg.key.endsWith('-new') },
             hook: bind('click', () => ctrl.set(bg.key)),
-            disabled: bg.key === 'custom' && !supportsCustom,
-            title:
-              bg.key === 'custom' && !supportsCustom
-                ? 'Your browser does not support this'
+            attrs:
+              bg.key === 'custom' && !supportsCustom()
+                ? { disabled: true, title: 'Your browser does not support this' }
                 : undefined,
           },
           bg.name,
         );
       }),
     ]),
-    cur === 'transp' ? imageInput(ctrl) : null,
-  ]);
-}
-
-function imageInput(ctrl: BackgroundCtrl) {
-  return h('div.image', [
-    h('p', i18n('backgroundImageUrl')),
-    h('input', {
-      attrs: {
-        type: 'text',
-        placeholder: 'https://',
-        value: ctrl.getImage(),
-      },
-      hook: {
-        insert: vnode => {
-          $(vnode.elm as HTMLElement).on(
-            'change keyup paste',
-            debounce(function (this: HTMLElement) {
-              const url = ($(this).val() as string).trim();
-              if (validateUrl(url)) ctrl.setImage(url);
-            }, 300),
-          );
-        },
-      },
-    }),
+    cur === 'transp' ? urlInput(ctrl.getImage(), ctrl.setImage, 'transp') : null,
   ]);
 }
 
 function applyBackground(data: BackgroundData, list: Background[]) {
   const key = data.current;
+  document.body.dataset.theme = key;
 
   if (key !== 'custom')
     colors
@@ -177,32 +158,7 @@ function applyBackground(data: BackgroundData, list: Background[]) {
   }
 
   updateMetaThemeColor(
-    key,
     key === 'light' || key === 'light-new' || (key === 'custom' && !!data.customBackground?.light),
+    key === 'system',
   );
 }
-
-function updateMetaThemeColor(background: Key, isLight: boolean): void {
-  document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
-    meta.remove();
-  });
-
-  const createMeta = (scheme: 'dark' | 'light', media?: string) => {
-    const meta = document.createElement('meta');
-    meta.name = 'theme-color';
-    meta.content = scheme === 'light' ? '#dbd7d1' : '#2e2a24';
-    if (media) meta.media = media;
-    document.head.appendChild(meta);
-  };
-
-  if (background === 'system') {
-    createMeta('light', '(prefers-color-scheme: light)');
-    createMeta('dark', '(prefers-color-scheme: dark)');
-  } else {
-    createMeta(isLight ? 'light' : 'dark');
-  }
-}
-
-// function reloadAllTheThings() {
-//   if (window.Chart && confirm('Page will be reloaded')) window.lishogi.reload();
-// }

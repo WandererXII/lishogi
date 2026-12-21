@@ -1,22 +1,36 @@
 window.lishogi.ready.then(() => {
   const allButtons = document.querySelectorAll<HTMLElement>('.format-button');
   const allFaq = document.querySelectorAll('.body > div');
-  allButtons.forEach((el: HTMLElement) => {
-    el.addEventListener('click', () => {
-      allButtons.forEach(el => {
-        el.classList.remove('selected');
-      });
-      el.classList.add('selected');
 
-      const key = el.dataset.key;
-      allFaq.forEach(faqEl => {
-        faqEl.classList.add('none');
-      });
-      document.querySelector(`.body > .${key}`)!.classList.remove('none');
+  const select = (key: string) => {
+    allButtons.forEach(el => {
+      const selected = el.dataset.key === key;
+      el.classList.toggle('selected', selected);
+      if (selected) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
+    });
+    allFaq.forEach(faqEl => {
+      faqEl.classList.toggle('none', !faqEl.classList.contains(key));
+    });
+  };
+
+  allButtons.forEach((el: HTMLElement) => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      const key = el.dataset.key || '';
+      select(key);
 
       const url = new URL(window.location.href);
-      url.searchParams.set('format', key || '');
+      if (url.searchParams.get('format') === key) return;
+      url.searchParams.set('format', key);
       history.pushState(null, '', url.toString());
     });
+  });
+
+  window.addEventListener('popstate', () => {
+    const key = new URL(window.location.href).searchParams.get('format');
+    const fallback = allButtons[0]?.dataset.key;
+    const valid = Array.from(allButtons).some(el => el.dataset.key === key);
+    select((valid ? key : fallback) || '');
   });
 });

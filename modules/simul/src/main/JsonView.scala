@@ -41,6 +41,7 @@ final class JsonView(
         "pairings"   -> pairings,
       )
       .add("team", team)
+      .add("isFull" -> (simul.isCreated && simul.isFull))
       .add("proverb" -> simul.isCreated.option(lila.common.Proverb.one(simul.id)))
 
   def apiJson(simul: Simul): Fu[JsObject] =
@@ -133,16 +134,15 @@ final class JsonView(
         "orient"   -> g.playerByUserId(hostId).map(_.color),
       )
       .add("winner" -> g.winnerColor.map(_.name))
-      .add("played" -> g.isBeingPlayed)
 
   private def pairingJson(games: List[Game], hostId: String)(
       p: SimulPairing,
   ): Fu[Option[JsObject]] =
     games.find(_.id == p.gameId) ?? { game =>
-      playerJson(p.player) map { player =>
+      getLightUser(p.player.user) map { light =>
         Json
           .obj(
-            "player"    -> player,
+            "player"    -> Json.obj("name" -> light.fold(p.player.user)(_.name)),
             "hostColor" -> p.hostColor,
             "game"      -> gameJson(hostId, game),
           )

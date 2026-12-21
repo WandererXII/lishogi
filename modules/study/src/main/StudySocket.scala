@@ -47,18 +47,20 @@ final private class StudySocket(
 
   def onServerEval(studyId: Study.Id, eval: ServerEval.Progress): Unit =
     eval match {
-      case ServerEval.Progress(chapterId, root, analysis) =>
+      case ServerEval.Progress(chapterId, root, analysis, serverEval) =>
         import JsonView._
         send(
           RP.Out.tellRoom(
             studyId,
             makeMessage(
               "analysisProgress",
-              Json.obj(
-                "analysis" -> analysis,
-                "ch"       -> chapterId,
-                "tree"     -> JsonView.defaultNodeJsonWriter.writes(root),
-              ),
+              Json
+                .obj(
+                  "analysis" -> analysis,
+                  "ch"       -> chapterId,
+                  "tree"     -> JsonView.defaultNodeJsonWriter.writes(root),
+                )
+                .add("serverEval" -> serverEval),
             ),
           ),
         )

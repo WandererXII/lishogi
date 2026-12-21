@@ -6,6 +6,7 @@ import { getNow } from 'puz/util';
 import { toColor } from 'shogiops/util';
 import { h, type VNode } from 'snabbdom';
 import type StormCtrl from '../ctrl';
+import type { StormRecap } from '../interfaces';
 
 const renderEnd = (ctrl: StormCtrl): VNode[] => [...renderSummary(ctrl), renderHistory(ctrl)];
 
@@ -21,11 +22,14 @@ const renderSummary = (ctrl: StormCtrl): VNode[] => {
   const high = ctrl.vm.response?.newHigh;
   const accuracy = (100 * (run.moves - run.errors)) / run.moves;
   const scoreSteps = Math.min(run.score, 50);
+  const notSaved = ctrl.isSignedIn() && run.score > 0 && notSavedMessage(ctrl, run);
   return [
+    ...(notSaved ? [h('div.storm--end__not-saved', notSaved)] : []),
     ...(high
       ? [
           h(
             'div.storm--end__high.storm--end__high-daily.bar-glider',
+            { hook: onInsert(() => updateHighs(run.score)) },
             h('div.storm--end__high__content', [
               h('div.storm--end__high__text', [
                 h('strong', newHighI18n[high.key]),
@@ -75,6 +79,19 @@ const renderSummary = (ctrl: StormCtrl): VNode[] => {
   ];
 };
 
+// the highs are rendered by the server outside the app; every period includes this run
+const updateHighs = (score: number): void =>
+  document.querySelectorAll('.storm-dashboard__high__period strong').forEach(el => {
+    if (score > Number(el.textContent)) el.textContent = String(score);
+  });
+
+const notSavedMessage = (ctrl: StormCtrl, run: StormRecap): string | undefined => {
+  if (ctrl.vm.saveFailed) return i18n('storm:runMayNotBeSaved');
+  if (ctrl.vm.response?.saved === false)
+    return run.signed ? i18n('storm:runNotSaved') : i18n('storm:runNotSavedNotVerified');
+  return undefined;
+};
+
 const renderHistory = (ctrl: StormCtrl): VNode => {
   const slowIds = slowPuzzleIds(ctrl);
   return h('div.storm--end__history.box.box-pad', [
@@ -90,7 +107,7 @@ const renderHistory = (ctrl: StormCtrl): VNode => {
             },
             hook: onInsert(e => e.addEventListener('click', ctrl.toggleFilterFailed)),
           },
-          'Failed puzzles',
+          i18n('storm:failedPuzzles'),
         ),
         h(
           'button.storm--end__history__filter.button',
@@ -101,7 +118,7 @@ const renderHistory = (ctrl: StormCtrl): VNode => {
             },
             hook: onInsert(e => e.addEventListener('click', ctrl.toggleFilterSlow)),
           },
-          'Slow puzzles',
+          i18n('storm:slowPuzzles'),
         ),
       ]),
     ]),

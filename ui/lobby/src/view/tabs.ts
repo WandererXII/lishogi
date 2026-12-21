@@ -1,8 +1,9 @@
-import { bind, type MaybeVNodes } from 'common/snabbdom';
+import type { MaybeVNodes } from 'common/snabbdom';
 import { i18n, i18nPluralSame } from 'i18n';
 import { h } from 'snabbdom';
 import type LobbyController from '../ctrl';
 import type { Tab } from '../interfaces';
+import { bindActivate } from './util';
 
 function tab(ctrl: LobbyController, key: Tab, active: Tab, content: MaybeVNodes) {
   return h(
@@ -11,7 +12,8 @@ function tab(ctrl: LobbyController, key: Tab, active: Tab, content: MaybeVNodes)
       class: {
         active: key === active,
       },
-      hook: bind('mousedown', _ => ctrl.setTab(key), ctrl.redraw),
+      attrs: { tabindex: 0, role: 'button' },
+      hook: bindActivate('mousedown', () => ctrl.setTab(key), ctrl.redraw),
     },
     content,
   );

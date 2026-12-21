@@ -17,7 +17,6 @@ export interface Hook {
   t: number; // time
   i: number; // increment
   b: number; // byoyomi
-  p: number; // periods
   perf: Perf;
   prov?: boolean;
   u?: string; // username
@@ -27,6 +26,7 @@ export interface Hook {
   c?: Color;
   cc?: string; // coutnry code
   variant: VariantKey; // default set in hook-repo
+  handicap?: string; // sfen
   disabled?: boolean;
   action: Action; // set in hook-repo
 }
@@ -43,6 +43,7 @@ export interface Seek {
   days?: number;
   provisional?: boolean;
   variant: VariantKey; // default set in seek-repo
+  handicap?: string; // sfen
   action: Action; // set in seek-repo
 }
 
@@ -51,7 +52,6 @@ export type RatingsRecord = Record<Perf, { rating: number; clueless?: boolean } 
 export interface LobbyOpts extends Untyped {
   socketSend: Socket.Send;
   blindMode: boolean;
-  friendUser?: string;
   hookLike?: string;
 }
 
@@ -83,6 +83,7 @@ export interface Game {
   };
   isMyTurn: boolean;
   secondsLeft?: number;
+  deadline?: number; // client side, from secondsLeft
   tournamentId?: string;
   winner?: string;
 }

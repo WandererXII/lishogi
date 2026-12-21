@@ -10,7 +10,7 @@ export default function (ctrl: Ctrl): VNode {
 
   return h(
     'div#notify-app.links.dropdown',
-    d && !ctrl.initiating() ? renderContent(ctrl, d) : [h('div.initiating', spinner())],
+    d ? renderContent(ctrl, d) : ctrl.initiating() ? [h('div.initiating', spinner())] : [],
   );
 }
 
@@ -22,8 +22,13 @@ function renderContent(ctrl: Ctrl, d: NotifyData): VNode[] {
 
   if (pager.previousPage)
     nodes.push(
-      h('div.pager.prev', {
-        attrs: { 'data-icon': icons.up },
+      h('button.pager.prev', {
+        attrs: {
+          type: 'button',
+          'data-icon': icons.up,
+          title: i18n('study:previous'),
+          'aria-label': i18n('study:previous'),
+        },
         hook: clickHook(ctrl.previousPage),
       }),
     );
@@ -45,8 +50,13 @@ function renderContent(ctrl: Ctrl, d: NotifyData): VNode[] {
 
   if (pager.nextPage)
     nodes.push(
-      h('div.pager.next', {
-        attrs: { 'data-icon': icons.down },
+      h('button.pager.next', {
+        attrs: {
+          type: 'button',
+          'data-icon': icons.down,
+          title: i18n('study:next'),
+          'aria-label': i18n('study:next'),
+        },
         hook: clickHook(ctrl.nextPage),
       }),
     );

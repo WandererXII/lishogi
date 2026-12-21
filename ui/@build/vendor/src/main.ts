@@ -10,9 +10,9 @@ const vendorsJs: [string, string[]][] = [
   ['spectrum-vanilla', ['dist/spectrum.min.js', 'dist/spectrum.min.css']],
   ['fairy-stockfish-nnue.wasm', ['stockfish.js', 'stockfish.wasm', 'stockfish.worker.js']],
   ['shogiground', ['dist/shogiground.min.js']],
-  ['jquery-powertip', ['dist/jquery.powertip.min.js']],
   ['infinite-scroll', ['dist/infinite-scroll.pkgd.min.js']],
   ['sortablejs', ['Sortable.min.js']],
+  ['@tarekraafat/autocomplete.js', ['dist/autoComplete.min.js']],
   ['@yaireo/tagify', ['dist/tagify.js']],
 ];
 
@@ -36,7 +36,6 @@ async function main(): Promise<void> {
       'yaneuraou.k-p-micro',
       'yaneuraou.nagisa',
       'yaneuraou.p2nnue',
-      'typeahead',
     ];
 
     await Promise.all(localJs.map(pkg => copyLocalPackage(pkg, baseDestFolder)));

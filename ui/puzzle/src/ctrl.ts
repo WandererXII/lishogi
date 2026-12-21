@@ -42,9 +42,7 @@ import * as speech from './speech';
 import * as xhr from './xhr';
 
 export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
-  const vm: Vm = {
-    next: defer<PuzzleData>(),
-  } as Vm;
+  const vm = {} as Vm;
   let data: PuzzleData;
   let tree: TreeWrapper;
   let ceval: CevalCtrl;
@@ -53,9 +51,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   const threatMode = prop(false);
   const session = new PuzzleSession(opts.data.theme.key, opts.data.user?.id);
 
-  // required by ceval
   vm.showComputer = () => vm.mode === 'view';
-  vm.showAutoShapes = () => true;
 
   function setPath(path: Tree.Path): void {
     vm.path = path;
@@ -65,8 +61,25 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   let keyboardMove: KeyboardMove | undefined;
+  // resolves to whether the server stored this puzzle's result
+  let completion: Promise<boolean> = Promise.resolve(false);
+  let voting = false;
+  // decided once on solving, not by later preference changes
+  let autoNexting = false;
+
+  // cleared when the next puzzle starts
+  let puzzleTimers: Timeout[] = [];
+  function puzzleTimeout(f: () => void, ms: number): Timeout {
+    const t = setTimeout(f, ms);
+    puzzleTimers.push(t);
+    return t;
+  }
+  let revertTimer: Timeout | undefined;
 
   function initiate(fromData: PuzzleData): void {
+    cancelPlayback();
+    puzzleTimers.forEach(clearTimeout);
+    puzzleTimers = [];
     data = fromData;
     tree = data.game.moves
       ? treeBuild(usiToTree(data.game.moves.split(' ')))
@@ -76,23 +89,27 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     vm.next = defer();
     vm.round = undefined;
     vm.resultSent = false;
+    completion = Promise.resolve(false);
+    voting = false;
+    autoNexting = false;
     vm.lastFeedback = 'init';
     vm.initialPath = initialPath;
     vm.initialNode = tree.nodeAtPath(initialPath);
     vm.pov = plyColor(vm.initialNode.ply);
-    data.player = { color: vm.pov };
     vm.reported = false;
 
-    setPath(treePath.init(initialPath));
+    const startPath = treePath.init(initialPath);
+    setPath(startPath);
     if (data.game.id)
-      setTimeout(() => {
+      puzzleTimeout(() => {
+        if (vm.path !== startPath) return;
         jump(initialPath);
         redraw();
       }, 500);
 
     // just to delay button display
     vm.canViewSolution = false;
-    setTimeout(() => {
+    puzzleTimeout(() => {
       vm.canViewSolution = true;
       redraw();
     }, 4000);
@@ -103,7 +120,6 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
 
     if (opts.pref.keyboardMove) instanciateKeyboard();
     instanciateCeval();
-    cevalRestarter();
   }
 
   function position(): Shogi {
@@ -156,7 +172,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     playUserMove(orig, dest, prom);
   }
 
-  function userDrop(piece: Piece, dest: Key, _prom: boolean): void {
+  function userDrop(piece: Piece, dest: Key): void {
     playUserDrop(piece, dest);
   }
 
@@ -164,12 +180,23 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     sendMoveOrDrop(parseUsi(usi)!);
   }
 
+  let playback: number[] = [];
+  function cancelPlayback(): void {
+    playback.forEach(clearTimeout);
+    playback = [];
+  }
+
   function playUsiList(usiList: Usi[]): void {
     const delay = 300;
-
-    usiList.forEach((usi, i) => {
-      setTimeout(() => playUsi(usi), i * delay);
-    });
+    cancelPlayback();
+    let path = vm.path;
+    playback = usiList.map((usi, i) =>
+      setTimeout(() => {
+        if (vm.path !== path) return cancelPlayback();
+        playUsi(usi);
+        path = vm.path;
+      }, i * delay),
+    );
   }
 
   function playUserMove(orig: Key, dest: Key, promotion: boolean): void {
@@ -220,6 +247,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     const progress = moveTest(vm, data.puzzle);
     if (progress) applyProgress(progress);
     reorderChildren(path);
+    vm.mainline = treeOps.mainlineNodeList(tree.root);
     redraw();
     if (progress === 'fail') speech.failure();
     else speech.node(node, false);
@@ -240,14 +268,14 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function revertUserMove(): void {
-    setTimeout(() => {
+    revertTimer = puzzleTimeout(() => {
       shogiground.cancelPremove();
       userJump(treePath.init(vm.path));
       redraw();
     }, 100);
   }
 
-  function applyProgress(progress: undefined | 'fail' | 'win' | MoveTest): void {
+  function applyProgress(progress: 'fail' | 'win' | MoveTest): void {
     if (progress === 'fail') {
       vm.lastFeedback = 'fail';
       revertUserMove();
@@ -259,14 +287,23 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     } else if (progress == 'win') {
       vm.lastFeedback = 'win';
       if (vm.mode != 'view') {
-        const sent = vm.mode == 'play' ? sendResult(true) : Promise.resolve();
+        const sent = vm.mode == 'play' ? sendResult(true) : Promise.resolve(true);
         vm.mode = 'view';
         shogiground.set(makeSgOpts());
-        sent.then(_ => (autoNext() ? nextPuzzle() : startCeval()));
+        updateKeyboard();
+        autoNexting = autoNext();
+        sent.then(ok => {
+          if (autoNexting && ok) nextPuzzle();
+          else {
+            autoNexting = false;
+            startCeval();
+            redraw();
+          }
+        });
       }
     } else if (progress) {
       vm.lastFeedback = 'good';
-      setTimeout(
+      puzzleTimeout(
         () => {
           const pos = parseSfen('standard', progress.sfen, false).unwrap() as Shogi;
           sendMoveOrDropAt(progress.path, pos, progress.move);
@@ -276,13 +313,21 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     }
   }
 
-  function sendResult(win: boolean): Promise<void> {
-    if (vm.resultSent) return Promise.resolve();
+  function sendResult(win: boolean): Promise<boolean> {
+    if (vm.resultSent) return completion;
     vm.resultSent = true;
     vm.result = win ? 'win' : 'fail';
     session.complete(data.puzzle.id, win);
-    return xhr.complete(data.puzzle.id, data.theme.key, win, data.replay).then(res => {
-      if (!res) return;
+    const failed = (err?: unknown): boolean => {
+      console.warn('puzzle completion failed', err);
+      // not retried: the result may already be stored, nextPuzzle reloads instead
+      vm.next.reject('completion failed');
+      vm.next.promise.catch(() => {});
+      redraw();
+      return false;
+    };
+    completion = xhr.complete(data.puzzle.id, data.theme.key, win, data.replay).then(res => {
+      if (!res) return failed();
       const next = res.next && 'game' in res.next ? res.next : undefined;
       if (data.user && res.round) {
         if (next?.user) {
@@ -290,7 +335,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
           data.user.provisional = next.user.provisional;
         } else data.user.rating += res.round.ratingDiff;
         vm.round = res.round;
-        if (res.round.ratingDiff) session.setRatingDiff(data.puzzle.id, res.round.ratingDiff);
+        session.setRatingDiff(data.puzzle.id, res.round.ratingDiff);
       }
       if (win) speech.success();
       if (next) vm.next.resolve(next);
@@ -299,12 +344,17 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
         vm.next.promise.catch(() => {}); // handled in nextPuzzle
       }
       redraw();
-    });
+      return true;
+    }, failed);
+    return completion;
   }
 
   function nextPuzzle(): void {
     ceval.stop();
-    vm.next.promise.then(initiate).then(redraw).catch(redirectAway);
+    vm.next.promise
+      .then(initiate)
+      .then(redraw)
+      .catch(err => (err === 'completion failed' ? window.lishogi.reload() : redirectAway()));
 
     if (!data.replay) {
       const path = `/training/${data.theme.key}`;
@@ -318,8 +368,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function instanciateKeyboard(): void {
-    const parent = tree.parentNode(vm.path);
-    const lastMove = parent.usi ? parseUsi(parent.usi) : undefined;
+    const lastMove = vm.node.usi ? parseUsi(vm.node.usi) : undefined;
 
     if (!keyboardMove) {
       keyboardMove = makeKeyboardMove(
@@ -331,15 +380,20 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
           shogiground,
           redraw: redraw,
           userJumpPlyDelta,
-          next: nextPuzzle,
-          vote,
+          // ignored during play and retry, so a mistake can't trigger them
+          next: () => vm.mode === 'view' && nextPuzzle(),
+          vote: (v: boolean) => vm.mode === 'view' && vote(v),
         },
         { sfen: vm.node.sfen, lastSquare: lastMove?.to },
       );
       requestAnimationFrame(() => redraw());
-    } else {
-      keyboardMove.update({ sfen: vm.node.sfen, lastSquare: lastMove?.to });
-    }
+    } else updateKeyboard();
+  }
+
+  function updateKeyboard(): void {
+    if (!keyboardMove) return;
+    const lastMove = vm.node.usi ? parseUsi(vm.node.usi) : undefined;
+    keyboardMove.update({ sfen: vm.node.sfen, lastSquare: lastMove?.to });
   }
 
   function instanciateCeval(): void {
@@ -376,7 +430,9 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
           }
         });
       },
-      setAutoShapes: setAutoShapes,
+      setAutoShapes,
+      clearEvals: () => tree.removeCeval(),
+      startCeval,
     });
   }
 
@@ -387,13 +443,12 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
         ceval: ceval,
         ground: shogiground,
         threatMode: threatMode(),
-        nextNodeBest: nextNodeBest(),
       }),
     );
   }
 
   function canUseCeval(): boolean {
-    return vm.mode === 'view' && !outcome();
+    return vm.showComputer() && !outcome();
   }
 
   function startCeval(): void {
@@ -401,7 +456,8 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   const doStartCeval = throttle(800, () => {
-    ceval.start(vm.path, vm.nodeList, threatMode());
+    // may run late, after leaving review or on the next puzzle
+    if (ceval.enabled() && canUseCeval()) ceval.start(vm.path, vm.nodeList, threatMode());
   });
 
   function nextNodeBest() {
@@ -413,6 +469,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function toggleCeval(): void {
+    if (!vm.showComputer() || ceval.technology === 'none') return;
     ceval.toggle();
     setAutoShapes();
     startCeval();
@@ -422,7 +479,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function toggleThreatMode(): void {
-    if (vm.node.check) return;
+    if (!vm.showComputer() || vm.node.check) return;
     if (!ceval.enabled()) ceval.toggle();
     if (!ceval.enabled()) return;
     threatMode(!threatMode());
@@ -445,22 +502,14 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     setPath(path);
     shogiground.set(makeSgOpts());
     if (pathChanged) {
-      if (isForwardStep) {
-        // initial position
-        if (!vm.node.usi) window.lishogi.sound.move();
-        else window.lishogi.sound.move(vm.node.capture);
-      }
+      if (isForwardStep) window.lishogi.sound.move(vm.node.capture);
       threatMode(false);
       ceval.stop();
       startCeval();
+      setAutoShapes();
     }
     vm.autoScrollRequested = true;
-    if (keyboardMove) {
-      const parent = tree.parentNode(vm.path);
-      const lastMove = parent.usi ? parseUsi(parent.usi) : undefined;
-      keyboardMove.update({ sfen: vm.node.sfen, lastSquare: lastMove?.to });
-    }
-    window.lishogi.pubsub.emit('ply', vm.node.ply);
+    updateKeyboard();
   }
 
   function userJump(path: Tree.Path): void {
@@ -472,15 +521,18 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
 
   function userJumpPlyDelta(plyDelta: Ply) {
     // ensure we are jumping to a valid ply
-    let maxValidPly = vm.mainline.length - 1;
-    if (last(vm.mainline)?.puzzle == 'fail' && vm.mode != 'view') maxValidPly -= 1;
-    const newPly = Math.min(Math.max(vm.node.ply + plyDelta, 0), maxValidPly);
-    userJump(fromNodeList(vm.mainline.slice(0, newPly + 1)));
+    let maxValidIndex = vm.mainline.length - 1;
+    if (last(vm.mainline)?.puzzle == 'fail' && vm.mode != 'view') maxValidIndex -= 1;
+    const index = vm.node.ply - vm.mainline[0].ply + plyDelta;
+    const newIndex = Math.min(Math.max(index, 0), maxValidIndex);
+    userJump(fromNodeList(vm.mainline.slice(0, newIndex + 1)));
   }
 
   function viewSolution(): void {
     sendResult(false);
     vm.mode = 'view';
+    clearTimeout(revertTimer);
+    if (vm.node.puzzle === 'fail') setPath(treePath.init(vm.path));
     mergeSolution(tree, vm.initialPath, data.puzzle.solution, vm.pov);
     reorderChildren(vm.initialPath, true);
 
@@ -488,7 +540,8 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     const next = vm.node.children[0];
     if (next && next.puzzle === 'good') userJump(vm.path + next.id);
     else {
-      const firstGoodPath = treeOps.takePathWhile(vm.mainline, node => node.puzzle != 'good');
+      const mainline = treeOps.mainlineNodeList(tree.root);
+      const firstGoodPath = treeOps.takePathWhile(mainline, node => node.puzzle != 'good');
       if (firstGoodPath) userJump(firstGoodPath + tree.nodeAtPath(firstGoodPath).children[0].id);
     }
 
@@ -503,30 +556,50 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   const vote = (v: boolean) => {
-    if (!vm.voteDisabled) {
-      xhr.vote(data.puzzle.id, v);
-      nextPuzzle();
-    }
+    if (vm.voteDisabled || voting) return;
+    voting = true;
+    const id = data.puzzle.id;
+    completion
+      .then(stored => (stored && data.user && !data.casual ? xhr.vote(id, v) : undefined))
+      .then(
+        () => {
+          if (id === data.puzzle.id) nextPuzzle();
+        },
+        err => {
+          if (id !== data.puzzle.id) return;
+          voting = false;
+          alert(err instanceof Response ? `${err.statusText} - ${err.status}` : String(err));
+        },
+      );
   };
 
   const voteTheme = (theme: ThemeKey, v: boolean) => {
     if (vm.round && !data.casual) {
       vm.round.themes = vm.round.themes || ({} as RoundThemes);
-      if (v === vm.round.themes[theme]) {
-        delete vm.round.themes[theme];
-        xhr.voteTheme(data.puzzle.id, theme, undefined);
-      } else {
-        if (v || data.puzzle.themes.includes(theme)) vm.round.themes[theme] = v;
-        else delete vm.round.themes[theme];
-        xhr.voteTheme(data.puzzle.id, theme, v);
-      }
+      const themes = vm.round.themes;
+      const prev = themes[theme];
+      const sent = v === prev ? undefined : v;
+      if (sent !== undefined && (v || data.puzzle.themes.includes(theme))) themes[theme] = v;
+      else delete themes[theme];
+      const shown = themes[theme];
+      xhr.voteTheme(data.puzzle.id, theme, sent).catch(err => {
+        // revert unless a later click already changed it
+        if (themes[theme] !== shown) return;
+        if (prev === undefined) delete themes[theme];
+        else themes[theme] = prev;
+        redraw();
+        alert(err instanceof Response ? `${err.statusText} - ${err.status}` : String(err));
+      });
       redraw();
     }
   };
   initiate(opts.data);
+  cevalRestarter(() => {
+    if (ceval.enabled()) toggleCeval();
+  });
 
   function playBestMove(): void {
-    const usi = nextNodeBest() || vm.node.ceval?.pvs[0].moves[0];
+    const usi = vm.node.ceval?.pvs[0].moves[0];
     if (usi) playUsi(usi);
   }
 
@@ -579,7 +652,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     difficulty: opts.difficulty,
     curator: !!opts.curator,
     autoNext,
-    autoNexting: () => vm.lastFeedback == 'win' && autoNext(),
+    autoNexting: () => autoNexting,
     outcome,
     isImpasse,
     toggleCeval,
@@ -591,10 +664,9 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     nextNodeBest,
     userMove,
     userDrop,
-    playUsi,
     playUsiList,
     showEvalGauge() {
-      return vm.showComputer() && ceval.enabled();
+      return vm.showComputer() && ceval.showGauge() && ceval.enabled();
     },
     getOrientation() {
       return shogiground.state.orientation;
@@ -602,7 +674,6 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     getNode() {
       return vm.node;
     },
-    position,
     showComputer: vm.showComputer,
     redraw,
     ongoing: false,

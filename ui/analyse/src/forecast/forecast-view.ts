@@ -18,6 +18,7 @@ function onMyTurn(fctrl: ForecastCtrl, cNodes: ForecastStep[]): VNode | undefine
   return h(
     'button.on-my-turn.button.text',
     {
+      key: firstNode.usi,
       attrs: dataIcon(icons.correct),
       hook: bind('click', _ => fctrl.playAndSave(firstNode)),
     },

@@ -2,24 +2,41 @@
 @use '../abstract/mixins';
 @use '../theme/generated/theme';
 
-.tt-menu {
+.autoComplete_wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.autoComplete_wrapper > ul {
   @extend %box-radius, %popup-shadow;
 
+  position: absolute;
+  z-index: 100;
+  top: 100%;
+  left: 0;
   width: 14em;
+  max-height: 50vh;
+  overflow-y: auto;
+  text-align: left;
   background-color: theme.$c-bg-box;
 }
 
-.tt-menu .empty {
+.autoComplete_wrapper > ul .empty {
   padding: 0.5em 0 0.5em 1em;
 }
 
-.tt-menu .spinner {
+.autoComplete_wrapper > ul .spinner {
   margin: 10px auto;
   width: 20px;
   height: 20px;
 }
 
-.tt-suggestion {
+.autoComplete_wrapper > ul > li {
+  .user-link {
+    display: block;
+    color: inherit;
+  }
+
   color: theme.$c-font;
   padding: 0.4em 0 0.4em 0.4em;
   display: block;
@@ -27,13 +44,9 @@
 
   @include mixins.transition;
 
-  &.tt-cursor,
+  &[aria-selected='true'],
   &:hover {
     color: theme.$c-font-clear !important;
     background: theme.$m-primary_bg-box_mix_20;
   }
-}
-
-.tt-hint {
-  color: theme.$c-font-dimmer;
 }

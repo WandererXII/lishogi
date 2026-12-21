@@ -194,10 +194,6 @@ package tv {
   case class TvSelect(gameId: String, data: JsObject)
 }
 
-package notify {
-  case class NotifiedBatch(userIds: Iterable[String])
-}
-
 package team {
   case class CreateTeam(id: String, name: String, userId: String)
   case class JoinTeam(id: String, userId: String)

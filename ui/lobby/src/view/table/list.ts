@@ -1,6 +1,5 @@
 import { icons } from 'common/icons';
 import { getPerfIcon } from 'common/perf-icons';
-import { bind } from 'common/snabbdom';
 import { i18n, i18nPluralSame } from 'i18n';
 import { i18nPerf } from 'i18n/perf';
 import { rankFromRating } from 'shogi/rank';
@@ -10,8 +9,8 @@ import type LobbyController from '../../ctrl';
 import * as hookRepo from '../../hook-repo';
 import type { Hook, Seek } from '../../interfaces';
 import * as seekRepo from '../../seek-repo';
-import { isHook } from '../../util';
-import { tds } from '../util';
+import { handicapText, isHook } from '../../util';
+import { bindActivate, tds } from '../util';
 
 function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
   const disabled = isHook(hs) && !!hs.disabled;
@@ -19,6 +18,8 @@ function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
   const isRated = isHook(hs) ? hs.ra : hs.mode === 1;
   const provisionalRating = isHook(hs) ? hs.prov : hs.provisional;
   const rank = hs.rating && !provisionalRating ? rankFromRating(hs.rating) : undefined;
+  const handicap = handicapText(hs);
+  const active = !disabled && hs.action !== 'unjoinable';
   const title = disabled
     ? ''
     : hs.action === 'join'
@@ -36,6 +37,9 @@ function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
       attrs: {
         title,
         'data-id': hs.id,
+        role: 'button',
+        tabindex: active ? 0 : -1,
+        'aria-disabled': !active,
       },
     },
     tds([
@@ -47,7 +51,7 @@ function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
               attrs: { 'data-href': `/@/${username}` },
               class: {
                 long: username.length > 15,
-                veryLong: username.length > 18,
+                'very-long': username.length > 18,
               },
             },
             usernameVNodes({
@@ -64,7 +68,7 @@ function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
         {
           attrs: { 'data-icon': getPerfIcon(hs.perf) },
         },
-        isRated ? i18n('rated') : i18n('casual'),
+        [isRated ? i18n('rated') : i18n('casual'), handicap ? h('div.handicap', handicap) : null],
       ),
     ]),
   );
@@ -93,8 +97,8 @@ function isNotMine(hs: Hook | Seek) {
 export function toggle(ctrl: LobbyController): VNode {
   return h('i.toggle', {
     key: 'set-mode-chart',
-    attrs: { title: i18n('graph'), 'data-icon': icons.chartLine },
-    hook: bind('mousedown', _ => ctrl.setMode('chart'), ctrl.redraw),
+    attrs: { title: i18n('graph'), 'data-icon': icons.chartLine, tabindex: 0, role: 'button' },
+    hook: bindActivate('mousedown', () => ctrl.setMode('chart'), ctrl.redraw),
   });
 }
 
@@ -150,7 +154,7 @@ export function render(
     ...variantsJoinable.map(render),
     ...variantsNotJoinable.map(render),
   ];
-  if (mine) renderedHss.unshift(...mine.map(render));
+  renderedHss.unshift(...mine.map(render));
   return h('table.hooks__list', [
     h(
       'thead',
@@ -165,7 +169,8 @@ export function render(
               sort: ctrl.sort.startsWith('rating'),
               reverse: ctrl.sort === 'rating-reverse',
             },
-            hook: bind('click', _ => ctrl.setSort('rating'), ctrl.redraw),
+            attrs: { tabindex: 0, role: 'button' },
+            hook: bindActivate('click', () => ctrl.setSort('rating'), ctrl.redraw),
           },
           [h('i.is'), i18n('rating')],
         ),
@@ -177,7 +182,8 @@ export function render(
               sort: ctrl.sort.startsWith('time'),
               reverse: ctrl.sort === 'time-reverse',
             },
-            hook: bind('click', _ => ctrl.setSort('time'), ctrl.redraw),
+            attrs: { tabindex: 0, role: 'button' },
+            hook: bindActivate('click', () => ctrl.setSort('time'), ctrl.redraw),
           },
           [h('i.is'), i18n('time')],
         ),
@@ -188,18 +194,13 @@ export function render(
       'tbody',
       {
         class: { stepping: ctrl.tab === 'real_time' && ctrl.stepping },
-        hook: bind(
+        hook: bindActivate(
           'click',
-          e => {
-            let el = e.target as HTMLElement;
-            do {
-              el = el.parentNode as HTMLElement;
-              if (el.nodeName === 'TR') {
-                const elId = el.getAttribute('data-id')!;
-                if (ctrl.tab === 'seeks') return ctrl.clickSeek(elId);
-                return ctrl.clickHook(elId);
-              }
-            } while (el.nodeName !== 'TABLE');
+          target => {
+            const elId = target.closest('tr')?.getAttribute('data-id');
+            if (!elId) return;
+            if (ctrl.tab === 'seeks') ctrl.clickSeek(elId);
+            else ctrl.clickHook(elId);
           },
           ctrl.redraw,
         ),

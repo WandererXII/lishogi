@@ -5,7 +5,7 @@ import CurrentPuzzle from 'puz/current';
 import type { Run } from 'puz/interfaces';
 import { makeSgOpts } from 'puz/run';
 import sign from 'puz/sign';
-import { getNow, puzzlePov } from 'puz/util';
+import { getNow } from 'puz/util';
 import { Shogiground } from 'shogiground';
 import type { Api as SgApi } from 'shogiground/api';
 import { pieceForcePromote } from 'shogiops/position/util';
@@ -22,14 +22,15 @@ export default class StormCtrl {
   run: Run;
   vm: StormVm;
   shogiground: SgApi;
+  private signing?: Promise<unknown>;
+  private savedMsg = window.lishogi.storage.make('storm.saved');
 
-  constructor(opts: StormOpts, redraw: (data: StormData) => void) {
+  constructor(opts: StormOpts, redraw: () => void) {
     this.data = opts.data;
     this.pref = opts.pref;
-    this.redraw = () => redraw(this.data);
+    this.redraw = redraw;
     this.shogiground = Shogiground();
     this.run = {
-      pov: puzzlePov(this.data.puzzles[0]),
       moves: 0,
       errors: 0,
       current: new CurrentPuzzle(0, this.data.puzzles[0]),
@@ -47,11 +48,16 @@ export default class StormCtrl {
       filterSlow: false,
     };
     this.checkDupTab();
+    this.listenOtherTabSaves();
     setTimeout(this.hotkeys, 1000);
-    if (this.data.key) setTimeout(() => sign(this.data.key!).then(this.vm.signed), 1000 * 40);
+    if (this.data.key)
+      setTimeout(() => {
+        this.signing = sign(this.data.key!).then(this.vm.signed);
+      }, 1000 * 40);
     setTimeout(() => {
       if (!this.run.clock.startAt) {
         this.vm.lateStart = true;
+        this.unbindHotkeys();
         this.redraw();
       }
     }, config.timeToStart + 1000);
@@ -64,12 +70,25 @@ export default class StormCtrl {
     if (!this.canEnd()) return;
     this.run.history.reverse();
     this.run.endAt = getNow();
+    this.unbindHotkeys();
     this.redraw();
     window.lishogi.sound.play('storm/end', 'misc');
-    xhr.record(this.runStats(), this.data.notAnExploit).then(res => {
-      this.vm.response = res;
-      this.redraw();
-    });
+    // a signature already on its way is worth a short wait
+    const signed = this.vm.signed()
+      ? undefined
+      : this.signing && Promise.race([this.signing, new Promise(r => setTimeout(r, 3000))]);
+    Promise.resolve(signed)
+      .then(() => xhr.record(this.runStats(), this.data.notAnExploit))
+      .then(
+        res => {
+          this.vm.response = res;
+          if (res.saved) this.savedMsg.fire('1');
+        },
+        () => {
+          this.vm.saveFailed = true;
+        },
+      )
+      .then(this.redraw);
     this.redrawSlow();
   };
 
@@ -101,7 +120,12 @@ export default class StormCtrl {
   };
 
   private finishMoveOrDrop(md: MoveOrDrop) {
+    if (this.run.endAt) return;
     this.run.clock.start();
+    if (this.run.clock.flag()) {
+      this.endNow();
+      return;
+    }
     this.run.moves++;
 
     const puzzle = this.run.current;
@@ -118,9 +142,10 @@ export default class StormCtrl {
 
     const outcome = pos.outcome()?.result;
     const winResult: Result[] = ['checkmate', 'stalemate'];
+    const terminalWin = !!outcome && winResult.includes(outcome);
 
     if (
-      (outcome && winResult.includes(outcome)) ||
+      terminalWin ||
       usi == puzzle.expectedMove() ||
       (!isDrop(md) && this.isSameMove(usi, puzzle.expectedMove(), turn, role))
     ) {
@@ -132,13 +157,13 @@ export default class StormCtrl {
         this.run.modifier.bonus = bonus;
         this.run.clock.addSeconds(bonus.seconds);
       }
-      if (puzzle.isOver()) {
+      if (terminalWin || puzzle.isOver()) {
         this.pushToHistory(true);
         if (!this.incPuzzle()) this.end();
       } else {
-        puzzle.moveIndex++;
         captureSound =
           captureSound || pos.board.occupied.has(parseUsi(puzzle.line[puzzle.moveIndex])!.to);
+        puzzle.moveIndex++;
       }
       window.lishogi.sound.move(captureSound);
     } else {
@@ -166,9 +191,7 @@ export default class StormCtrl {
   private isSameMove(u1: string, u2: string, turn: Color, role?: Role): boolean {
     const usi1 = parseUsi(u1)!;
     const usi2 = parseUsi(u2)!;
-    if (isDrop(usi1) && isDrop(usi2)) {
-      return usi1.role === usi2.role && usi1.to === usi2.to;
-    } else if (isMove(usi1) && isMove(usi2)) {
+    if (isMove(usi1) && isMove(usi2)) {
       return (
         usi1.from === usi2.from &&
         usi1.to === usi2.to &&
@@ -186,7 +209,8 @@ export default class StormCtrl {
     this.run.history.push({
       puzzle: this.run.current.puzzle,
       win,
-      millis: this.run.history.length ? getNow() - this.run.current.startAt : 0, // first one is free
+      // the first puzzle is timed from the clock start, not from page load
+      millis: getNow() - Math.max(this.run.current.startAt, this.run.clock.startAt!),
     });
 
   private incPuzzle = (): boolean => {
@@ -197,6 +221,8 @@ export default class StormCtrl {
     }
     return false;
   };
+
+  isSignedIn = (): boolean => !!this.data.key;
 
   countWins = (): number => this.run.history.reduce((c, r) => c + (r.win ? 1 : 0), 0);
 
@@ -224,17 +250,35 @@ export default class StormCtrl {
     this.redraw();
   };
 
+  // a run saved in another tab rotates the signing key, so this run can no longer be saved
+  private listenOtherTabSaves = () =>
+    this.savedMsg.listen(() => {
+      if (this.data.key && !this.run.endAt) {
+        this.vm.savedInOtherTab = true;
+        this.unbindHotkeys();
+        this.redraw();
+      }
+    });
+
   private checkDupTab = () => {
     const dupTabMsg = window.lishogi.storage.make('storm.tab');
     dupTabMsg.fire(this.data.puzzles[0].id);
     dupTabMsg.listen(ev => {
       if (!this.run.clock.startAt && ev.value == this.data.puzzles[0].id) {
         this.vm.dupTab = true;
+        this.unbindHotkeys();
         this.redraw();
       }
     });
   };
 
-  private hotkeys = () =>
-    window.lishogi.mousetrap.bind('space', () => location.reload()).bind('return', this.endNow);
+  private reload = () => location.reload();
+
+  // play shortcuts only: on other screens they would block focused buttons and links
+  private hotkeys = () => {
+    if (this.run.endAt || this.vm.lateStart || this.vm.dupTab || this.vm.savedInOtherTab) return;
+    window.lishogi.mousetrap.bind('space', this.reload).bind('return', this.endNow);
+  };
+
+  private unbindHotkeys = () => window.lishogi.mousetrap.unbind(this.reload).unbind(this.endNow);
 }

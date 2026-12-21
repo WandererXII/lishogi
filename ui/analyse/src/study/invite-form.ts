@@ -37,15 +37,16 @@ export function makeCtrl(
         })
         .sort();
     },
-    members,
     setSpectators(usernames: string[]) {
       spectators = usernames;
     },
     setFollowings(usernames: string[]) {
       updateFollowings((_: string[]) => usernames);
     },
-    delFollowing(username: string) {
-      updateFollowings((prevs: string[]) => prevs.filter((u: string) => username !== u));
+    delFollowing(userId: string) {
+      updateFollowings((prevs: string[]) =>
+        prevs.filter((u: string) => titleNameToId(u) !== userId),
+      );
     },
     addFollowing(username: string) {
       updateFollowings((prevs: string[]) => prevs.concat([username]));
@@ -60,7 +61,6 @@ export function makeCtrl(
       setTimeout(() => previouslyInvited(userId), 1000);
       setTab();
     },
-    previouslyInvited,
     redraw,
   };
 }
@@ -81,18 +81,17 @@ export function view(ctrl: StudyInviteFormCtrl): VNode {
         i18n('study:pleaseOnlyInvitePeopleYouKnow'),
       ),
       h('div.input-wrapper', [
-        // because typeahead messes up with snabbdom
         h('input', {
           attrs: { placeholder: i18n('study:searchByUsername') },
           hook: onInsert<HTMLInputElement>(el => {
-            window.lishogi.userAutocomplete($(el), {
-              tag: 'span',
-              onSelect(v: any) {
-                ctrl.invite(v.name);
-                $(el).typeahead('close');
-                el.value = '';
-                ctrl.redraw();
-              },
+            function invite(name: string) {
+              ctrl.invite(name);
+              el.value = '';
+              ctrl.redraw();
+            }
+            window.lishogi.userAutocomplete(el, {
+              onSelect: user => invite(user.name),
+              onEnter: invite,
             });
           }),
         }),

@@ -8,12 +8,12 @@ import view from '../view/view';
 const patch = init([classModule, attributesModule, propsModule, eventListenersModule]);
 
 function main(data: EditorData): EditorCtrl {
-  data.element = data.element || document.querySelector<HTMLElement>('.board-editor')!;
+  const element = data.element || document.querySelector<HTMLElement>('.board-editor-wrap')!;
 
   const ctrl = new EditorCtrl(data, redraw);
 
-  data.element.innerHTML = '';
-  let vnode = patch(data.element, view(ctrl));
+  element.innerHTML = '';
+  let vnode = patch(element, view(ctrl));
   function redraw() {
     vnode = patch(vnode, view(ctrl));
   }

@@ -39,7 +39,8 @@ final class StormHighApi(coll: Coll, cacheApi: CacheApi)(implicit ctx: Execution
   def get(userId: User.ID, day: lila.common.Day = lila.common.Day.today): Fu[StormHigh] =
     cache.get(userId -> day.value)
 
-  // `day` must be the one `prev` was read with, so the result is cached under the same key
+  // `day` must be the one `prev` was read with; the changed high is recomputed on the next read,
+  // so that overlapping runs cannot cache a lower value
   def update(
       userId: User.ID,
       day: lila.common.Day,
@@ -49,7 +50,7 @@ final class StormHighApi(coll: Coll, cacheApi: CacheApi)(implicit ctx: Execution
     val newHigh = prev update score
     newHigh -> {
       (newHigh != prev) ?? {
-        cache.put(userId -> day.value, fuccess(newHigh))
+        cache.synchronous().invalidate(userId -> day.value)
         import NewHigh._
         if (newHigh.allTime > prev.allTime) AllTime(prev.allTime).some
         else if (newHigh.month > prev.month) Month(prev.month).some
@@ -77,9 +78,10 @@ final class StormHighApi(coll: Coll, cacheApi: CacheApi)(implicit ctx: Execution
           Sort(Descending(BSONFields.day)),
           Facet(
             List(
-              "day"     -> List(Limit(1), matchSince(0)),
-              "week"    -> List(Limit(7), matchSince(7), scoreSort, Limit(1)),
-              "month"   -> List(Limit(30), matchSince(30), scoreSort, Limit(1)),
+              "day" -> List(Limit(1), matchSince(0)),
+              // rolling periods of 7 and 30 days, including today
+              "week"    -> List(matchSince(6), scoreSort, Limit(1)),
+              "month"   -> List(matchSince(29), scoreSort, Limit(1)),
               "allTime" -> List(scoreSort, Limit(1)),
             ),
           ),

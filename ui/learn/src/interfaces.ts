@@ -37,7 +37,6 @@ export interface Level {
   squareHighlights?: VmEvaluation<SquareHighlight[]>;
 
   text?: string; // helping text displayed on the board
-  nextButton?: boolean; // wait for user to click next - allows user to review the solution
   offerIllegalDests?: boolean;
   showFailureMove?: 'random' | 'capture' | 'unprotected' | VmEvaluation<Usi | undefined>; // played after failure
 }
@@ -77,7 +76,7 @@ export interface Vm {
 }
 
 export interface LearnOpts {
-  data?: LearnProgress;
+  data?: LearnProgress | null; // null for anonymous users
   pref: any;
 }
 

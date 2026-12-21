@@ -1,4 +1,5 @@
 import {
+  type InsightCustom,
   type InsightFilter,
   type InsightFilterOptions,
   type InsightFilterWithoutCustom,
@@ -31,4 +32,41 @@ export const allOptions: InsightFilterOptions = {
   color: ['both', 'sente', 'gote'],
   rated: ['both', 'yes', 'no'],
   computer: ['both', 'yes', 'no'],
+};
+
+// first x is the default
+export const customAxes: Record<InsightCustom['type'], { x: string[]; y: string[] }> = {
+  game: {
+    x: [
+      'color',
+      'outcomes',
+      'status',
+      'rated',
+      'weekday',
+      'timeOfDay',
+      'accuracy',
+      'earlyBishopExchange',
+    ],
+    y: [
+      'accuracy',
+      'nbOfMovesAndDrops',
+      'nbOfCaptures',
+      'nbOfPromotions',
+      'opponentRating',
+      'opponentRatingDiff',
+      'totalTimeOfMovesAndDrops',
+      'outcomes',
+      'nbOfGames',
+    ],
+  },
+  moves: {
+    x: ['roles', 'times', 'accuracy', 'capture', 'promotion', 'movesAndDrops'],
+    y: [
+      'accuracy',
+      'totalTimeOfMovesAndDrops',
+      'nbOfCaptures',
+      'nbOfPromotions',
+      'nbOfMovesAndDrops',
+    ],
+  },
 };

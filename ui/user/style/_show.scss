@@ -1,3 +1,4 @@
+@use 'pkg:common/component/dropdown-menu';
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/uniboard';
@@ -18,7 +19,6 @@
 .user-show {
   overflow: hidden; /* this fixes profile overflow, but cuts out the trophies */
 
-  &__numbers,
   &__sub-header {
     @extend %flex-between;
 
@@ -26,6 +26,11 @@
 
     .number-menu {
       margin: 0 0 0.2em 1em;
+    }
+
+    .note-zone-toggle {
+      background: none;
+      border: none;
     }
 
     .user-actions {
@@ -77,30 +82,6 @@
     width: auto;
   }
 
-  .new-player {
-    padding: 1.5em 3.5em;
-    overflow-y: scroll;
-    background: theme.$c-bg-box;
-
-    h2 {
-      font-size: 1.5em;
-    }
-
-    p {
-      margin: 1em 0;
-    }
-
-    li {
-      list-style: disc inside;
-      line-height: 1.5em;
-    }
-
-    @include breakpoint.breakpoint(uniboard.$mq-col1-uniboard) {
-      width: 100%;
-      padding: 0.8em;
-    }
-  }
-
   .number-menu .to-games.active,
   #games.number-menu {
     background: theme.$c-bg-low !important;
@@ -126,35 +107,5 @@
 
   .activity {
     margin-bottom: 2em;
-  }
-}
-
-.click-menu {
-  @extend %box-neat-force;
-
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  top: calc(100% + 3px);
-  right: 0;
-  z-index: 100;
-  background-color: theme.$c-bg-zebra;
-  border: theme.$border;
-
-  a {
-    width: 100%;
-    padding: 1rem;
-    color: theme.$c-font;
-
-    &::before {
-      margin-right: 0.4em;
-    }
-
-    &:hover {
-      @extend %metal-hover;
-
-      color: theme.$c-font;
-    }
   }
 }

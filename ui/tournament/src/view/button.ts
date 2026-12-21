@@ -40,19 +40,21 @@ function join(ctrl: TournamentController): MaybeVNode {
   return orJoinSpinner(ctrl, () => {
     const askToJoin = ctrl.data.candidatesOnly && !ctrl.data.me;
     const delay = ctrl.data.me?.pauseDelay;
+    // the server lets existing players back in even when full or closed
+    const blocked = !ctrl.data.me && (ctrl.data.isFull || ctrl.data.isClosed);
     const joinable =
       ctrl.data.verdicts.accepted &&
       !delay &&
       !ctrl.data.isBot &&
-      !ctrl.data.isFull &&
-      !ctrl.data.isClosed;
+      !blocked &&
+      !(askToJoin && ctrl.data.candidatesFull);
     const highlightable = joinable && !ctrl.isCreator();
     const button = h(
       `button.fbt.text${highlightable ? '.highlight' : ''}`,
       {
         attrs: {
           disabled: !joinable,
-          'data-icon': ctrl.data.isFull || ctrl.data.isClosed ? icons.cancel : icons.play,
+          'data-icon': blocked ? icons.cancel : icons.play,
         },
         hook: bind(
           'click',
@@ -67,9 +69,9 @@ function join(ctrl: TournamentController): MaybeVNode {
       },
       askToJoin
         ? i18n('askToJoin')
-        : ctrl.data.isFull
+        : blocked && ctrl.data.isFull
           ? 'Full'
-          : ctrl.data.isClosed
+          : blocked
             ? i18n('tourClosed')
             : i18n('join'),
     );
@@ -88,7 +90,7 @@ function join(ctrl: TournamentController): MaybeVNode {
                     const el = vnode.elm as HTMLElement;
                     el.style.animation = `tour-delay ${delay}s linear`;
                     setTimeout(() => {
-                      if (delay === ctrl.data.me.pauseDelay) {
+                      if (el.isConnected && ctrl.data.me?.pauseDelay) {
                         ctrl.data.me.pauseDelay = 0;
                         ctrl.redraw();
                       }
