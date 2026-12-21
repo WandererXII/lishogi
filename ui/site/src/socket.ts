@@ -25,7 +25,7 @@ export class StrongSocket implements IStrongSocket {
   private connectionAttempt = 0;
   private networkElementStatus: 'online' | 'reconnected' | 'offline' | undefined;
 
-  private ackable: Ackable = new Ackable((t, d, o) => this.send(t, d, o));
+  private ackable: Ackable = new Ackable((t, d, o) => this.send(t, d, o, true));
 
   private storage: LishogiStorage = makeStorage.make('surl8');
   private heartbeat = browserTaskQueueMonitor(1000);
@@ -94,6 +94,12 @@ export class StrongSocket implements IStrongSocket {
   };
 
   send = (t: string, d: any, o: any = {}, noRetry = false): void => {
+    // Register the acknowledgement only when the queued message is actually sent.
+    if (this.ws?.readyState !== WebSocket.OPEN) {
+      if (!noRetry) this.resendWhenOpen.push([t, d, o]);
+      return;
+    }
+
     const msg: Partial<Socket.MsgOut> = { t };
     if (d !== undefined) {
       if (o.withLag) d.l = Math.round(this.averageLag);
@@ -108,9 +114,7 @@ export class StrongSocket implements IStrongSocket {
     const message = JSON.stringify(msg);
 
     this.debug(`send ${message}`);
-    if (!this.ws || this.ws.readyState === WebSocket.CONNECTING) {
-      if (!noRetry) this.resendWhenOpen.push([t, msg.d, o]);
-    } else this.ws.send(message);
+    this.ws.send(message);
   };
 
   private scheduleConnect = (delay: number): void => {
@@ -290,16 +294,26 @@ export class StrongSocket implements IStrongSocket {
     StrongSocket.resolveInitiated();
 
     let disconnectTimeout: Timeout | undefined;
+    let idleDestroyed = false;
     idleTimer(
       10 * 60 * 1000,
       () => {
         this.options.idle = true;
-        disconnectTimeout = setTimeout(this.destroy, 2 * 60 * 60 * 1000);
+        disconnectTimeout = setTimeout(
+          () => {
+            idleDestroyed = true;
+            this.destroy();
+          },
+          2 * 60 * 60 * 1000,
+        );
       },
       () => {
         this.options.idle = false;
-        if (this.ws) clearTimeout(disconnectTimeout);
-        else if (this.options.reloadOnResume) location.reload();
+        clearTimeout(disconnectTimeout);
+        if (!idleDestroyed) return;
+        idleDestroyed = false;
+        if (this.options.reloadOnResume) location.reload();
+        else this.connect();
       },
     );
   };
