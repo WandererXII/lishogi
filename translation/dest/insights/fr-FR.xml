@@ -7,13 +7,9 @@
   <string name="total" comment="Usually in chart legend or tooltip summing other bars">Total</string>
   <string name="count" comment="Example: Count: 11 moves">Nombre</string>
   <string name="average">Moyen</string>
-  <string name="percentage">Pourcentage</string>
   <string name="outcomes" comment="win/draw/loss">Résultats</string>
   <string name="color" comment="Meaning sente or gote">Couleur </string>
   <string name="termination" comment="Checkmate, repetition, timeout, etc">Fin</string>
-  <string name="resign" comment="Game termination status">Démission</string>
-  <string name="noStart" comment="Game termination status - game didn't start">Aucun départ</string>
-  <string name="speed" comment="Bulltet, blitz, rapid, etc.">Vitesse</string>
   <string name="game">Partie</string>
   <string name="opponents">Adversaires</string>
   <string name="averageOpponentRating">Classement moyen des adversaires</string>
@@ -21,7 +17,6 @@
   <string name="mostPlayedOpponents">Adversaires les plus joués</string>
   <string name="averageAccuracy">Précision moyenne</string>
   <string name="wins">Victoires</string>
-  <string name="draws">Parties nulles</string>
   <string name="losses">Défaites</string>
   <string name="accuracyByMoveNumber">Précision par tour de partie</string>
   <string name="accuracyByPiece">Précision par pièce</string>
@@ -32,10 +27,8 @@
   <string name="timeSpentThinkingByPiece">Temps passé par pièce</string>
   <string name="movesAndDropsByPiece">Coups par pièce</string>
   <string name="capturesByPiece">Pièces capturées</string>
-  <string name="promotionsByPiece">Pièces promues</string>
   <string name="mostPlayedOpenings">Ouvertures les plus jouées</string>
   <string name="openingMoves">Coups d\'ouverture</string>
-  <string name="insightsUpdate">Les aperçus sont actualisés à un intervalle de quelques heures.</string>
   <string name="accuracy">Précision</string>
   <string name="nbOfMovesAndDrops">Nombre de coups et de parachutages faits par le joueur</string>
   <string name="nbOfMovesAndDropsPerGame">Nombre de coups et de parachutages faits par le joueur par partie</string>
@@ -48,4 +41,10 @@
   <string name="weekday">Jour de la semaine</string>
   <string name="timeOfDay" comment="Morning,afternoon, evening, night">Heure</string>
   <string name="earlyBishopExchange" comment="Were bishops exchanged by the players early in the game">Échange du fou tôt</string>
+  <string name="morning" comment="Time of day">Morning</string>
+  <string name="afternoon" comment="Time of day">Afternoon</string>
+  <string name="evening" comment="Time of day">Evening</string>
+  <string name="night" comment="Time of day">Night</string>
+  <string name="yByX" comment="Custom chart axes, %1$s and %2$s are dropdowns. Example: Accuracy by Weekday">%1$s by %2$s</string>
+  <string name="notAvailable">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
 </resources>
