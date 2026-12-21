@@ -1,5 +1,6 @@
 import * as domData from 'common/data';
 import { spinnerHtml } from 'common/spinner';
+import { i18n } from 'i18n';
 
 export function loadInfiniteScroll(sel: string | HTMLElement): void {
   const elements = typeof sel === 'string' ? document.querySelectorAll<HTMLElement>(sel) : [sel];
@@ -34,10 +35,6 @@ export function loadInfiniteScroll(sel: string | HTMLElement): void {
       }
     };
 
-    infScroll.on('error', () => {
-      document.getElementById('infscr-loading')?.remove();
-    });
-
     infScroll.on('append', () => {
       window.lishogi.pubsub.emit('content_loaded');
       const ids: string[] = [];
@@ -55,9 +52,16 @@ export function loadInfiniteScroll(sel: string | HTMLElement): void {
       moreButton.className = 'inf-more button button-empty';
       moreButton.textContent = '…';
       moreButton.addEventListener('click', () => {
+        // the vendor stops loading after an error
+        (infScroll as any).canLoad = true;
+        moreButton.textContent = '…';
         infScroll.loadNextPage();
       });
       parent.appendChild(moreButton);
+      infScroll.on('last', () => moreButton.remove());
+      infScroll.on('error', () => {
+        moreButton.textContent = `${i18n('error.unknown')} — ${i18n('retry')}`;
+      });
     }
 
     fillScreen();
