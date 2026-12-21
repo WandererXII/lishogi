@@ -338,44 +338,48 @@ final class TournamentApi(
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       val askedToJoin = tour.candidates.contains(userId) || tour.denied.contains(userId)
-      (tour.createdBy == by && askedToJoin && (!accept || tour.notFull)) ?? {
-        userRepo.byId(userId) flatMap {
-          _ ?? { user =>
-            val updatedCandidates = tour.candidates.filterNot(_ == user.id)
-            def canPlay =
-              if (user.disabled || user.lame || user.isBot) fuFalse
-              else !playbanApi.hasCurrentBan(user.id)
-            if (accept) canPlay flatMap {
-              case false =>
+      // a kicked player still has a document, so readmitting them takes no extra place
+      def hasRoom = if (!accept || tour.notFull) fuTrue else playerRepo.exists(tour.id, userId)
+      (tour.createdBy == by && askedToJoin) ?? hasRoom.flatMap {
+        case false => fuccess(socket.foreach(_.reloadUsers(tour.id, List(by))))
+        case true =>
+          userRepo.byId(userId) flatMap {
+            _ ?? { user =>
+              val updatedCandidates = tour.candidates.filterNot(_ == user.id)
+              def canPlay =
+                if (user.disabled || user.lame || user.isBot) fuFalse
+                else !playbanApi.hasCurrentBan(user.id)
+              if (accept) canPlay flatMap {
+                case false =>
+                  tournamentRepo.setProcessedCandidate(
+                    tour.id,
+                    candidates = updatedCandidates,
+                    denied = tour.denied,
+                  ) >>- socket.foreach(_.reloadUsers(tour.id, List(userId, by)))
+                case true =>
+                  playerRepo.join(
+                    tour.id,
+                    user,
+                    tour.perfType,
+                    none,
+                    useOrder = tour.isRobin,
+                  ) >> tournamentRepo.setProcessedCandidate(
+                    tour.id,
+                    candidates = updatedCandidates,
+                    denied = tour.denied.filterNot(_ == user.id),
+                  ) >> updateNbPlayers(tour.id) >>- {
+                    if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
+                    socket.foreach(_.reload(tour.id))
+                  }
+              }
+              else
                 tournamentRepo.setProcessedCandidate(
                   tour.id,
                   candidates = updatedCandidates,
-                  denied = tour.denied,
+                  denied = if (tour.denied.contains(userId)) tour.denied else userId :: tour.denied,
                 ) >>- socket.foreach(_.reloadUsers(tour.id, List(userId, by)))
-              case true =>
-                playerRepo.join(
-                  tour.id,
-                  user,
-                  tour.perfType,
-                  none,
-                  useOrder = tour.isRobin,
-                ) >> tournamentRepo.setProcessedCandidate(
-                  tour.id,
-                  candidates = updatedCandidates,
-                  denied = tour.denied.filterNot(_ == user.id),
-                ) >> updateNbPlayers(tour.id) >>- {
-                  if (tour.hasArrangements) cached.arrangement.invalidatePlayers(tour.id)
-                  socket.foreach(_.reload(tour.id))
-                }
             }
-            else
-              tournamentRepo.setProcessedCandidate(
-                tour.id,
-                candidates = updatedCandidates,
-                denied = if (tour.denied.contains(userId)) tour.denied else userId :: tour.denied,
-              ) >>- socket.foreach(_.reloadUsers(tour.id, List(userId, by)))
           }
-        }
       }
     }
 

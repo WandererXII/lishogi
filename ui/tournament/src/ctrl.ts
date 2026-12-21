@@ -60,6 +60,7 @@ export default class TournamentController {
   disableClicks = true;
   searching = false;
   joinWithTeamSelector = false;
+  private joinPassword: string | undefined;
   dateToFinish: Date | undefined;
   reloading: string | undefined;
   lastReloaded: number | undefined = Date.now();
@@ -283,9 +284,10 @@ export default class TournamentController {
         if (v.verdict !== 'ok') alert(v.verdict);
       });
     else if (this.data.teamBattle && !team && !this.data.me) {
+      this.joinPassword = password;
       this.joinWithTeamSelector = true;
     } else {
-      xhr.join(this, password, team);
+      xhr.join(this, password ?? this.joinPassword, team);
       this.joinSpinner = true;
     }
   };

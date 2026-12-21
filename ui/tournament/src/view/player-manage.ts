@@ -124,7 +124,11 @@ function renderCandidates(ctrl: TournamentController): MaybeVNode {
                   h(
                     'button.button.text',
                     {
-                      attrs: { 'data-icon': icons.correct, title: i18n('accept') },
+                      attrs: {
+                        'data-icon': icons.correct,
+                        title: i18n('accept'),
+                        disabled: !!ctrl.data.isFull,
+                      },
                       on: {
                         click: () => {
                           ctrl.processCandidate(c.id, true);

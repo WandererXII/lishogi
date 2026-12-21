@@ -61,7 +61,7 @@ object Pause {
         pausedAt = DateTime.now,
       )
   }
-  val newRecord = Record(1, DateTime.now)
+  def newRecord = Record(1, DateTime.now)
 
   // pause counter of a player
   case class Delay(seconds: Int) extends AnyVal

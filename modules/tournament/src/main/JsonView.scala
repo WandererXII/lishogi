@@ -170,6 +170,7 @@ final class JsonView(
                 "teams" -> JsObject(battle.sortedTeamIds.map { id =>
                   id -> JsString(getTeamName(id).getOrElse(id))
                 }),
+                "nbLeaders" -> battle.nbLeaders,
               )
               .add("joinWith" -> me.isDefined.option(teamsToJoinWith.sorted))
           })

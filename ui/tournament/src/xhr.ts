@@ -1,5 +1,6 @@
 import { randomNumber } from 'common/common';
 import throttle from 'common/throttle';
+import { i18n } from 'i18n';
 import type TournamentController from './ctrl';
 import type { Arrangement } from './interfaces';
 
@@ -15,13 +16,15 @@ function join(ctrl: TournamentController, password?: string, team?: string) {
         team: team || null,
       },
     })
-    .then(res => {
-      if (!res.ok)
-        res.json().then((t: any) => {
-          if (t.error) alert(t.error);
-          else window.lishogi.reload();
-        });
-    }, onFail);
+    .catch(async err => {
+      if (!(err instanceof Response)) return onFail();
+      ctrl.joinSpinner = false;
+      ctrl.redraw();
+      const t = await err.json().catch(() => ({}));
+      if (t.error) alert(t.error);
+      else if (password) alert(i18n('incorrectPassword'));
+      else reload(ctrl);
+    });
 }
 
 function withdraw(ctrl: TournamentController): Promise<any> {
