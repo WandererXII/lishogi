@@ -122,6 +122,7 @@ export function make(send: Socket.Send, ctrl: RoundController): RoundSocket {
     drawOffer(by: Color | null) {
       ctrl.data.player.offeringDraw = by === ctrl.data.player.color;
       ctrl.data.opponent.offeringDraw = by === ctrl.data.opponent.color;
+      if (ctrl.data.player.offeringDraw) ctrl.data.player.lastDrawOffer = ctrl.data.game.plies;
       if (ctrl.data.opponent.offeringDraw) notify(i18n('yourOpponentOffersADraw'));
       ctrl.redraw();
     },

@@ -107,7 +107,6 @@ export default class RoundController {
   challengeRematched = false;
   shouldSendMoveTime = false;
   openStudyModal = false;
-  lastDrawOfferAtPly?: Ply;
   lastPauseOfferAtTime?: number;
   nvui?: NvuiPlugin;
   simulPlayerMoved?: boolean;
@@ -555,8 +554,6 @@ export default class RoundController {
 
     if (o.status) d.game.status = o.status;
     if (o.winner) d.game.winner = o.winner;
-    this.playerByColor('sente').offeringDraw = o.sDraw;
-    this.playerByColor('gote').offeringDraw = o.gDraw;
     this.setTitle();
 
     const move = parseUsi(o.usi!)!;
@@ -922,10 +919,8 @@ export default class RoundController {
   };
 
   canOfferDraw = (): boolean => {
-    return (
-      game.drawable(this.data) &&
-      (!this.lastDrawOfferAtPly || this.lastDrawOfferAtPly < this.ply - 20)
-    );
+    const lastOffer = this.data.player.lastDrawOffer;
+    return game.drawable(this.data) && (!lastOffer || lastOffer < this.data.game.plies - 20);
   };
 
   offerDraw = (v: boolean): void => {
@@ -946,7 +941,6 @@ export default class RoundController {
   };
 
   private doOfferDraw = () => {
-    this.lastDrawOfferAtPly = this.ply;
     this.socket.sendLoading('draw-yes', null);
   };
 

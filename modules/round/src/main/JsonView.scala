@@ -76,6 +76,7 @@ final class JsonView(
                 )
               }
                 .add("onGame" -> (player.isAi || socket.onGame(player.color)))
+                .add("lastDrawOffer" -> player.lastDrawOffer)
                 .add(
                   "sealedUsi" -> (pov.game.paused && player.color == pov.game.turnColor) ?? pov.game.sealedUsi
                     .map(_.usi),
