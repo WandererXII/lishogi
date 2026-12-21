@@ -1123,7 +1123,6 @@ object I18nKeys {
     val `articleUnderReview` = new I18nKey("article:articleUnderReview")
     val `shortTOS` = new I18nKey("article:shortTOS")
     val `articlePublished` = new I18nKey("article:articlePublished")
-    val `Read the article here` = new I18nKey("article:Read the article here")
 }
 
   object broadcast {

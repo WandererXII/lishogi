@@ -1233,7 +1233,6 @@ declare global {
     | 'article:articleUnderReview'
     | 'article:shortTOS'
     | 'article:articlePublished'
-    | 'article:Read the article here'
     | 'broadcast:broadcasts'
     | 'broadcast:liveBroadcasts'
     | 'broadcast:newBroadcast'

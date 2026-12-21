@@ -43,7 +43,6 @@
     "ui:type-check": "pnpm -F './ui/*' -F './ui/@build/*' -F './bin' exec sh -c 'pwd && tsc --noEmit'",
     "ui:format": "biome format && prettier --cache --check .",
     "ui:format:fix": "biome format --write && prettier --cache --write .",
-    "i18n:lint": "pnpm -F @bin/utils run trans:lint",
     "server:run": "./lila.sh",
     "server:i18n": "pnpm -F @bin/utils run trans:dump",
     "server:icons": "pnpm -F @bin/utils run icons:dump",
