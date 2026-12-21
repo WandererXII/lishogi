@@ -12,8 +12,9 @@ function hasFreq(freq: string, d: TournamentDataFull) {
   return d.schedule && d.schedule.freq === freq;
 }
 
-function countdown(selector: string, seconds: number): VNode {
-  return h(selector, { hook: onInsert(el => startCountdown(el, seconds)) });
+// keyed by the schedule so an edited start or duration gets a fresh countdown
+function countdown(selector: string, seconds: number, key: string): VNode {
+  return h(selector, { key, hook: onInsert(el => startCountdown(el, seconds)) });
 }
 
 function clock(ctrl: TournamentController): MaybeVNode {
@@ -28,7 +29,7 @@ function clock(ctrl: TournamentController): MaybeVNode {
     else
       return h('div.clock.clock-title', [
         h('span.shy', i18n('ending')),
-        countdown('div.time', d.secondsToFinish),
+        countdown('div.time', d.secondsToFinish, `${d.startsAt}/${d.minutes}`),
       ]);
   }
   if (d.secondsToStart) {
@@ -36,6 +37,7 @@ function clock(ctrl: TournamentController): MaybeVNode {
       return h('div.clock.clock-title', [
         h('span.shy', `${i18n('starting')} `),
         h('time.timeago', {
+          key: d.startsAt,
           attrs: {
             title: new Date(d.startsAt).toLocaleString(),
             datetime: Date.now() + d.secondsToStart * 1000,
@@ -53,7 +55,7 @@ function clock(ctrl: TournamentController): MaybeVNode {
     else
       return h('div.clock.clock-title', [
         h('span.shy', i18n('starting')),
-        countdown('span.time.text', d.secondsToStart),
+        countdown('span.time.text', d.secondsToStart, d.startsAt),
       ]);
   } else return;
 }

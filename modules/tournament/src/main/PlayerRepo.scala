@@ -191,6 +191,9 @@ final class PlayerRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCo
 
   def count(tourId: Tournament.ID): Fu[Int] = coll.countSel(selectTour(tourId))
 
+  private[tournament] def teamIds(tourId: Tournament.ID): Fu[Set[TeamID]] =
+    coll.distinctEasy[TeamID, Set]("t", selectTour(tourId))
+
   def removeByTour(tourId: Tournament.ID) = coll.delete.one(selectTour(tourId)).void
 
   def remove(tourId: Tournament.ID, userId: User.ID) =

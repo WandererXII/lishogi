@@ -85,22 +85,14 @@ final class TournamentForm {
 
   private def form(user: User, prev: Option[Tournament]) =
     Form {
-      makeMapping(user) pipe { m =>
+      makeMapping(user, prev) pipe { m =>
         prev.fold(
-          m.verifying(
-            "Finish date needs to be in the future",
-            _.finishDate.fold(true)(_.isAfter(DateTime.now)),
-          ),
+          m.verifying("Finish date needs to be in the future", _.validFutureFinish),
         ) { tour =>
           m
-            // the start date can't move once the tournament has started (the input is disabled)
-            .transform[TournamentSetup](
-              s => if (tour.isCreated) s else s.copy(startDate = tour.startsAt.some),
-              identity,
-            )
             .verifying(
               "Finish date needs to be in the future",
-              tour.isFinished || _.finishDate.fold(true)(_.isAfter(DateTime.now)),
+              tour.isFinished || _.validFutureFinish,
             )
             .verifying(
               "Can't change variant after players have joined",
@@ -134,7 +126,7 @@ final class TournamentForm {
       }
     }
 
-  private def makeMapping(user: User) =
+  private def makeMapping(user: User, prev: Option[Tournament]) =
     mapping(
       "name"             -> optional(nameType),
       "format"           -> optional(stringIn(Format.all.map(_.key).toSet)),
@@ -157,6 +149,17 @@ final class TournamentForm {
       "icon"             -> optional(cleanNonEmptyText(maxLength = 32)),
       "hasChat"          -> optional(boolean),
     )(TournamentSetup.apply)(TournamentSetup.unapply)
+      .transform[TournamentSetup](
+        // keep the start once started (the input is disabled), or when cleared on edit;
+        // the start position can't change once started either
+        s =>
+          prev.fold(s) { tour =>
+            if (tour.isCreated && s.startDate.isDefined) s
+            else if (tour.isCreated) s.copy(startDate = tour.startsAt.some)
+            else s.copy(startDate = tour.startsAt.some, position = tour.position)
+          },
+        identity,
+      )
       .verifying("Invalid starting position", _.validPosition)
       .verifying(
         "Provide valid duration",
@@ -239,6 +242,10 @@ private[tournament] case class TournamentSetup(
 
   def validMinutes(granted: Boolean) =
     realFormat != Format.Arena || (~minutes.map(m => granted || TournamentForm.minutes.contains(m)))
+
+  def validFutureFinish =
+    if (realFormat == Format.Arena) realStartDate.plusMinutes(realMinutes).isAfterNow
+    else finishDate.fold(true)(_.isAfterNow)
 
   def validFinishDate =
     realFormat == Format.Arena || finishDate.exists(_.minusMinutes(19) isAfter realStartDate)

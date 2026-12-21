@@ -58,6 +58,7 @@ export interface TournamentOpts {
 
 export interface TournamentDataBase {
   nbPlayers: number;
+  nbActivePlayers?: number;
   duels: any[];
   standing: Standing;
   isStarted?: boolean;

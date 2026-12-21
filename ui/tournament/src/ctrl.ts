@@ -27,6 +27,18 @@ interface CtrlTeamInfo {
   loaded?: TeamInfo;
 }
 
+const fullOptionalKeys = [
+  'berserkable',
+  'maxGames',
+  'verdicts',
+  'schedule',
+  'private',
+  'proverb',
+  'defender',
+  'animal',
+  'teamBattle',
+] as const;
+
 export default class TournamentController {
   opts: TournamentOpts;
   data: TournamentDataFull;
@@ -150,12 +162,16 @@ export default class TournamentController {
     this.data = { ...this.data, ...data };
     // could be undefined so we need to overwrite manually
     this.data.me = data.me;
+    this.data.nbActivePlayers = data.nbActivePlayers;
     this.data.isCandidate = data.isCandidate;
     this.data.isDenied = data.isDenied;
     this.data.isClosed = data.isClosed;
     this.data.isFull = data.isFull;
     this.data.candidatesOnly = data.candidatesOnly;
     this.data.candidatesFull = data.candidatesFull;
+    // full json omits unset settings, so drop the ones no longer sent
+    if ('startsAt' in data)
+      for (const k of fullOptionalKeys) (this.data as any)[k] = (data as any)[k];
 
     if (data.playerInfo && data.playerInfo.player.id === this.playerInfo.id)
       this.playerInfo.data = data.playerInfo;

@@ -101,54 +101,72 @@ final class TournamentApi(
     } inject tour
   }
 
-  def update(old: Tournament, data: TournamentSetup, myTeams: List[LightTeam]): Funit = {
-    val tour = old
-      .copy(
-        name = data.name | old.name,
-        timeControl = if (old.isCreated) data.timeControlSetup.convert else old.timeControl,
-        minutes = data.realMinutes,
-        mode = data.realMode,
-        variant = if (old.isCreated) data.realVariant else old.variant,
-        startsAt = data.startDate | old.startsAt,
-        password = data.password,
-        candidatesOnly = ~data.candidatesOnly,
-        maxPlayers = data.maxPlayers,
-        position =
-          if (old.isCreated) data.position
-          else old.position,
-        noBerserk = !(~data.berserkable),
-        noStreak = !(~data.streakable),
-        proMode = ~data.proMode,
-        teamBattle = old.teamBattle,
-        description = data.description,
-        icon = data.icon.flatMap(lila.common.String.iconSanityCheck),
-        hasChat = data.hasChat | true,
-      ) pipe { tour =>
-      tour.copy(
-        conditions = data.conditions
-          .convert(myTeams.view.map(_.pair).toMap)
-          .copy(teamMember = old.conditions.teamMember), // can't change that
-        mode = if (tour.position.isDefined) shogi.Mode.Casual else tour.mode,
-      )
+  // `old` is what the form was validated against; apply the edit to a fresh read,
+  // in sequence with joins and finish, so their writes are not overwritten
+  def update(old: Tournament, data: TournamentSetup, myTeams: List[LightTeam]): Funit =
+    Sequencing(old.id)(tournamentRepo.byId) { fresh =>
+      val joinedSince = fresh.nbPlayers > 0 && old.nbPlayers == 0
+      val startsAt    = if (fresh.isCreated) data.startDate | fresh.startsAt else fresh.startsAt
+      // the entered finish date holds even if the tournament started in the meantime
+      def minutes = data.finishDate.ifTrue(fresh.hasArrangements).fold(data.realMinutes) { fd =>
+        ((fd.getMillis - startsAt.getMillis) / 60000).toInt
+      }
+      val keepPosition = !fresh.isCreated ||
+        (joinedSince && (fresh.mode.rated || data.realVariant != fresh.variant))
+      val tour = fresh
+        .copy(
+          name = data.name | fresh.name,
+          timeControl =
+            if (fresh.isCreated && !joinedSince) data.timeControlSetup.convert
+            else fresh.timeControl,
+          minutes = if (fresh.isFinished && !old.isFinished) fresh.minutes else minutes,
+          mode = if (joinedSince) fresh.mode else data.realMode,
+          variant = if (fresh.isCreated && !joinedSince) data.realVariant else fresh.variant,
+          startsAt = startsAt,
+          password = data.password,
+          candidatesOnly =
+            ~data.candidatesOnly || (fresh.candidatesOnly && fresh.candidates.nonEmpty),
+          maxPlayers = data.maxPlayers,
+          position = if (keepPosition) fresh.position else data.position,
+          noBerserk = !(~data.berserkable),
+          noStreak = !(~data.streakable),
+          proMode = if (joinedSince) fresh.proMode else ~data.proMode,
+          description = data.description,
+          icon = data.icon.flatMap(lila.common.String.iconSanityCheck),
+          hasChat = data.hasChat | true,
+        ) pipe { tour =>
+        tour.copy(
+          conditions = data.conditions
+            .convert(myTeams.view.map(_.pair).toMap)
+            .copy(teamMember = fresh.conditions.teamMember), // can't change that
+          position = tour.position.filterNot(_.initialOf(tour.variant)),
+          mode =
+            if (tour.position.exists(!_.initialOf(tour.variant))) shogi.Mode.Casual else tour.mode,
+        )
+      }
+      tournamentRepo.update(tour).void >>- {
+        cached.invalidateName(tour.id)
+        socket.foreach(_.reloadFull(tour.id))
+      }
     }
-    tournamentRepo.update(tour).void >>- {
-      cached.invalidateName(tour.id)
-      socket.foreach(_.reloadFull(tour.id))
-    }
-  }
 
   def teamBattleUpdate(
       tour: Tournament,
       data: TeamBattle.DataForm.Setup,
       filterExistingTeamIds: Set[TeamID] => Fu[Set[TeamID]],
   ): Fu[Boolean] =
-    (tour.isTeamBattle && tour.isArena) ?? filterExistingTeamIds(data.potentialTeamIds).flatMap {
-      teamIds =>
+    (tour.isTeamBattle && tour.isArena) ?? filterExistingTeamIds(data.potentialTeamIds)
+      .zip(
+        playerRepo.teamIds(tour.id),
+      )
+      .flatMap { case (submitted, joined) =>
+        // teams players already joined with can't be removed
+        val teamIds = submitted ++ joined
         (teamIds.sizeIs > 1) ?? {
           tournamentRepo.setTeamBattle(tour.id, TeamBattle(teamIds, data.nbLeaders)) >>-
             socket.foreach(_.reloadFull(tour.id)) inject true
         }
-    }
+      }
 
   def teamBattleTeamInfo(tour: Tournament, teamId: TeamID): Fu[Option[TeamBattle.TeamInfo]] =
     tour.teamBattle.exists(_ teams teamId) ?? cached.teamInfo.get(tour.id -> teamId)

@@ -131,11 +131,12 @@ object form {
   )(implicit ctx: Context) =
     form3.fieldset(
       "Entry conditions",
-      toggle = tour
-        .exists(t =>
-          t.conditions.list.nonEmpty || t.candidatesOnly || t.maxPlayers.isDefined || t.isPrivate,
-        )
-        .some,
+      toggle = (tour.exists(t =>
+        t.conditions.list.nonEmpty || t.candidatesOnly || t.maxPlayers.isDefined || t.isPrivate,
+      ) || form.errors.exists(e =>
+        List("conditions", "candidatesOnly", "password", "maxPlayers")
+          .exists(k => e.key == k || e.key.startsWith(s"$k.")),
+      )).some,
     )(
       errMsg(form("conditions")),
       form3.split(
@@ -245,7 +246,7 @@ object form {
 
   def startingPosition(field: Field, tour: Option[Tournament]) =
     form3.input(field)(
-      tour.exists(t => !t.isCreated && t.position.isEmpty).option(disabled := true),
+      tour.exists(!_.isCreated).option(disabled := true),
     )
 
   val positionInputHelp = frag(
@@ -369,7 +370,7 @@ final private class TourFields(form: Form[_], tour: Option[Tournament])(implicit
           form3.select(
             _,
             TimeControl.DataForm.clockTimes.map { ct =>
-              if (ct < 1) (ct, trans.nbSeconds.pluralSameTxt(ct * 60 toInt))
+              if (ct < 1 || !ct.isWhole) (ct, trans.nbSeconds.pluralSameTxt(ct * 60 toInt))
               else (ct, trans.nbMinutes.pluralSameTxt(ct.toInt))
             },
             disabled = disabledAfterStart,
