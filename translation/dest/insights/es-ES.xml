@@ -7,13 +7,9 @@
   <string name="total" comment="Usually in chart legend or tooltip summing other bars">Total</string>
   <string name="count" comment="Example: Count: 11 moves">Recuento</string>
   <string name="average">Media</string>
-  <string name="percentage">Porcentaje</string>
   <string name="outcomes" comment="win/draw/loss">Resultados</string>
   <string name="color" comment="Meaning sente or gote">Color</string>
   <string name="termination" comment="Checkmate, repetition, timeout, etc">Terminación</string>
-  <string name="resign" comment="Game termination status">Abandono</string>
-  <string name="noStart" comment="Game termination status - game didn't start">La partida no comenzó</string>
-  <string name="speed" comment="Bulltet, blitz, rapid, etc.">Control de tiempo</string>
   <string name="game">Partida</string>
   <string name="opponents">Adversarios</string>
   <string name="averageOpponentRating">Puntuación media de los adversarios</string>
@@ -21,7 +17,6 @@
   <string name="mostPlayedOpponents">Adversarios con los que más juegas</string>
   <string name="averageAccuracy">Precisión media</string>
   <string name="wins">Victorias</string>
-  <string name="draws">Tablas</string>
   <string name="losses">Derrotas</string>
   <string name="accuracyByMoveNumber">Precisión por turno de juego</string>
   <string name="accuracyByPiece">Precisión por pieza</string>
@@ -32,10 +27,8 @@
   <string name="timeSpentThinkingByPiece">Tiempo empleado por pieza</string>
   <string name="movesAndDropsByPiece">Movimientos y reintroducciones por pieza</string>
   <string name="capturesByPiece">Piezas capturadas</string>
-  <string name="promotionsByPiece">Piezas coronadas</string>
   <string name="mostPlayedOpenings">Aperturas más jugadas</string>
   <string name="openingMoves">Movimientos en la apertura</string>
-  <string name="insightsUpdate">Las estadísticas se actualizan cada pocas horas.</string>
   <string name="accuracy">Precisión</string>
   <string name="nbOfMovesAndDrops">Número de movimientos y reintroducciones hechos por jugador</string>
   <string name="nbOfMovesAndDropsPerGame">Número de movimientos y reintroducciones hechos por el jugador por partida</string>
@@ -48,4 +41,10 @@
   <string name="weekday">Día de la semana</string>
   <string name="timeOfDay" comment="Morning,afternoon, evening, night">Hora del día</string>
   <string name="earlyBishopExchange" comment="Were bishops exchanged by the players early in the game">Intercambio de alfiles temprano</string>
+  <string name="morning" comment="Time of day">Morning</string>
+  <string name="afternoon" comment="Time of day">Afternoon</string>
+  <string name="evening" comment="Time of day">Evening</string>
+  <string name="night" comment="Time of day">Night</string>
+  <string name="yByX" comment="Custom chart axes, %1$s and %2$s are dropdowns. Example: Accuracy by Weekday">%1$s by %2$s</string>
+  <string name="notAvailable">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
 </resources>
