@@ -39,7 +39,6 @@ export interface PracticeCtrl {
   commentShape(enable: boolean): void;
   hint(): void;
   currentNode(): Tree.Node;
-  bottomColor(): Color;
   redraw: Redraw;
 }
 
@@ -57,7 +56,7 @@ export function make(root: AnalyseCtrl, playableDepth: number): PracticeCtrl {
   }
 
   function commentable(node: Tree.Node, bonus = 0): boolean {
-    if (node.tbhit || root.outcome(node)) return true;
+    if (root.outcome(node)) return true;
     const ceval = node.ceval;
     return ceval
       ? ceval.depth + bonus >= 15 || (ceval.depth >= 13 && !ceval.cloud && ceval.millis > 3000)
@@ -72,38 +71,22 @@ export function make(root: AnalyseCtrl, playableDepth: number): PracticeCtrl {
       : false;
   }
 
-  function tbhitToEval(hit: Tree.TablebaseHit | undefined | null) {
-    return (
-      hit &&
-      (hit.winner
-        ? {
-            mate: hit.winner === 'sente' ? 10 : -10,
-          }
-        : { cp: 0 })
-    );
-  }
   function nodeBestUsi(node: Tree.Node): Usi | undefined {
-    const usi = node.tbhit?.best || node.ceval?.pvs[0].moves[0];
-    return usi;
+    return node.ceval?.pvs[0].moves[0];
   }
 
-  function makeComment(prev: Tree.Node, node: Tree.Node, path: Tree.Path): Comment {
+  function makeComment(prev: Tree.Node, node: Tree.Node, path: Tree.Path, best?: Usi): Comment {
     let verdict: Verdict;
-    let best: Usi | undefined;
     const outcome = root.outcome(node);
 
     if (outcome?.winner) verdict = 'goodMove';
     else {
       const nodeEval: Eval =
-        tbhitToEval(node.tbhit) ||
-        (node.fourfold || (outcome && !outcome.winner) ? { cp: 0 } : (node.ceval as Eval));
-      const prevEval: Eval = tbhitToEval(prev.tbhit) || prev.ceval!;
+        node.fourfold || (outcome && !outcome.winner) ? { cp: 0 } : (node.ceval as Eval);
+      const prevEval: Eval = prev.ceval!;
       const shift = -winningChances.povDiff(root.bottomColor(), nodeEval, prevEval);
 
-      best = nodeBestUsi(prev)!;
-      if (best === node.usi) best = undefined;
-
-      if (!best) verdict = 'goodMove';
+      if (best === node.usi) verdict = 'goodMove';
       else if (shift < 0.025) verdict = 'goodMove';
       else if (shift < 0.06) verdict = 'inaccuracy';
       else if (shift < 0.14) verdict = 'mistake';
@@ -114,11 +97,12 @@ export function make(root: AnalyseCtrl, playableDepth: number): PracticeCtrl {
       node,
       path,
       verdict,
-      best: best
-        ? {
-            usi: best,
-          }
-        : undefined,
+      best:
+        best && best !== node.usi && !outcome?.winner
+          ? {
+              usi: best,
+            }
+          : undefined,
     };
   }
 
@@ -143,7 +127,8 @@ export function make(root: AnalyseCtrl, playableDepth: number): PracticeCtrl {
       comment(null);
       if (node.usi && commentable(node)) {
         const parentNode = root.tree.parentNode(root.path);
-        if (commentable(parentNode, +1)) comment(makeComment(parentNode, node, root.path));
+        if (commentable(parentNode, +1))
+          comment(makeComment(parentNode, node, root.path, nodeBestUsi(parentNode)));
         else {
           /*
            * Looks like the parent node didn't get enough analysis time
@@ -151,6 +136,7 @@ export function make(root: AnalyseCtrl, playableDepth: number): PracticeCtrl {
            * or just makes a move before the position is sufficiently analysed.
            * In this case, fall back to comparing to the position before,
            * Since computer moves are supposed to preserve eval anyway.
+           * Its best move was for the other side, so there is none to suggest.
            */
           const olderNode = root.tree.parentNode(treePath.init(root.path));
           if (commentable(olderNode, +1)) comment(makeComment(olderNode, node, root.path));
@@ -224,7 +210,6 @@ export function make(root: AnalyseCtrl, playableDepth: number): PracticeCtrl {
       root.setAutoShapes();
     },
     currentNode: () => root.node,
-    bottomColor: root.bottomColor,
     redraw: root.redraw,
   };
 }

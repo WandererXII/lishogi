@@ -109,11 +109,8 @@ function inputs(ctrl: AnalyseCtrl): VNode | undefined {
             });
             el.addEventListener('input', _ => {
               ctrl.sfenInput = el.value;
-              el.addEventListener('input', _ => {
-                ctrl.sfenInput = el.value;
-                const position = parseSfen(ctrl.data.game.variant.key, el.value.trim(), false);
-                el.setCustomValidity(position.isOk ? '' : 'Invalid SFEN');
-              });
+              const position = parseSfen(ctrl.data.game.variant.key, el.value.trim(), false);
+              el.setCustomValidity(position.isOk ? '' : 'Invalid SFEN');
             });
           },
           postpatch: (_, vnode) => {
@@ -237,7 +234,7 @@ function inputs(ctrl: AnalyseCtrl): VNode | undefined {
           },
           [
             i18n('shareMainlineUrl'),
-            ctrl.mainline.length > 300
+            ctrl.mainline.length - 1 > 300
               ? h('span.error', `MAX: ${i18nPluralSame('nbMoves', 300)}`)
               : null,
           ],

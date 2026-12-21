@@ -37,15 +37,16 @@ export function makeCtrl(
         })
         .sort();
     },
-    members,
     setSpectators(usernames: string[]) {
       spectators = usernames;
     },
     setFollowings(usernames: string[]) {
       updateFollowings((_: string[]) => usernames);
     },
-    delFollowing(username: string) {
-      updateFollowings((prevs: string[]) => prevs.filter((u: string) => username !== u));
+    delFollowing(userId: string) {
+      updateFollowings((prevs: string[]) =>
+        prevs.filter((u: string) => titleNameToId(u) !== userId),
+      );
     },
     addFollowing(username: string) {
       updateFollowings((prevs: string[]) => prevs.concat([username]));
@@ -60,7 +61,6 @@ export function makeCtrl(
       setTimeout(() => previouslyInvited(userId), 1000);
       setTab();
     },
-    previouslyInvited,
     redraw,
   };
 }

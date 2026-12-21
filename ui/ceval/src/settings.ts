@@ -32,9 +32,10 @@ function model(ceval: CevalCtrl): VNode {
     h(
       'select',
       {
-        hook: bind('change', e =>
-          ceval.selectModel(engineModels[(e.target as HTMLSelectElement).selectedIndex]),
-        ),
+        hook: bind('change', e => {
+          const select = e.target as HTMLSelectElement;
+          if (!ceval.selectModel(engineModels[select.selectedIndex])) select.value = ceval.model;
+        }),
       },
       engineModels.map(value =>
         h(

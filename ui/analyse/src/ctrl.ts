@@ -3,7 +3,13 @@ import { cevalRestarter } from 'ceval/restarter';
 import type { CevalCtrl, EvalMeta, NodeEvals } from 'ceval/types';
 import { isEvalBetter } from 'ceval/util';
 import { loadPieceSpriteByVariant } from 'common/assets';
-import { defined, type Prop, prop, requestIdleCallbackWithFallback } from 'common/common';
+import {
+  defined,
+  type Prop,
+  prop,
+  requestIdleCallbackWithFallback,
+  useJapanese,
+} from 'common/common';
 import { analysis } from 'common/links';
 import { getPerfIcon } from 'common/perf-icons';
 import { type StoredBooleanProp, storedProp } from 'common/storage';
@@ -120,6 +126,7 @@ export default class AnalyseCtrl {
 
   // other paths
   initialPath: Tree.Path;
+  plyRequested = false; // by the url, even if it is the initial position
   contextMenuPath?: Tree.Path;
   gamePath?: Tree.Path;
 
@@ -128,7 +135,8 @@ export default class AnalyseCtrl {
   onlineUsers?: string[]; // from crowd
   offeringRematch = false;
 
-  pvUsiQueue: Usi[] = [];
+  pvUsiQueue: Usi[] = []; // starts with the move waiting for a reply
+  localWork = false; // moves that a page reload would lose
 
   constructor(
     readonly opts: AnalyseOpts,
@@ -151,28 +159,25 @@ export default class AnalyseCtrl {
     this.initialPath = treePath.root;
 
     const params = new URLSearchParams(window.location.search);
-    if (opts.initialPly) {
-      const loc = window.location;
-      const intHash =
-        loc.hash === '#last' ? this.tree.lastPly() : Number.parseInt(loc.hash.slice(1));
-      const plyStr = opts.initialPly === 'url' ? intHash || '' : opts.initialPly;
-      // remove location hash - http://stackoverflow.com/questions/1397329/how-to-remove-the-hash-from-window-location-with-javascript-without-page-refresh/5298684#5298684
-      // and remove moves query param
-      if (intHash || params.has('moves')) {
-        params.delete('moves');
-        window.history.replaceState(
-          '',
-          document.title,
-          loc.pathname + (params.size ? '?' : '') + params.toString(),
-        );
-      }
-      const mainline = treeOps.mainlineNodeList(this.tree.root);
-      if (plyStr === 'last') this.initialPath = treePath.fromNodeList(mainline);
-      else {
-        const ply = Number.parseInt(plyStr as string);
-        if (ply) this.initialPath = treeOps.takePathWhile(mainline, n => n.ply <= ply);
-      }
+    const loc = window.location;
+    const intHash = loc.hash === '#last' ? this.tree.lastPly() : Number.parseInt(loc.hash.slice(1));
+    this.plyRequested = !Number.isNaN(intHash);
+    // remove location hash - http://stackoverflow.com/questions/1397329/how-to-remove-the-hash-from-window-location-with-javascript-without-page-refresh/5298684#5298684
+    // and remove moves query param
+    if (intHash || params.has('moves')) {
+      if (params.has('moves')) this.localWork = true;
+      params.delete('moves');
+      window.history.replaceState(
+        '',
+        document.title,
+        loc.pathname + (params.size ? '?' : '') + params.toString(),
+      );
     }
+    if (intHash)
+      this.initialPath = treeOps.takePathWhile(
+        treeOps.mainlineNodeList(this.tree.root),
+        n => n.ply <= intHash,
+      );
 
     this.setPath(this.initialPath);
 
@@ -228,6 +233,7 @@ export default class AnalyseCtrl {
     this.initNotation();
 
     this.actionMenu = new ActionMenuCtrl();
+    this.autoplay?.stop();
     this.autoplay = new Autoplay(this);
     if (!this.socket) this.socket = makeSocket(this.opts.socketSend, this);
     this.gamePath =
@@ -274,7 +280,11 @@ export default class AnalyseCtrl {
     if (this.practice) this.restartPractice();
     flipMetaPlayers(this.bottomColor());
     if (this.opts.mode === 'replay')
-      history.replaceState(null, '', `/${this.data.game.id}/${this.bottomColor()}`);
+      history.replaceState(
+        null,
+        '',
+        `/${this.data.game.id}/${this.bottomColor()}${location.search}#${this.node.ply}`,
+      );
     this.redraw();
   };
 
@@ -333,10 +343,11 @@ export default class AnalyseCtrl {
     const posRes = this.position(this.node);
     const dests = this.getMoveDests(posRes);
     const drops = this.getDropDests(posRes);
-    const movableColor =
-      this.practice || this.gamebookPlay()
+    const movableColor = this.gamebookPlay()
+      ? this.data.orientation
+      : this.practice
         ? this.bottomColor()
-        : !this.embed && (dests.size > 0 || drops.size > 0)
+        : dests.size > 0 || drops.size > 0
           ? color
           : undefined;
     const splitSfen = node.sfen.split(' ');
@@ -393,8 +404,9 @@ export default class AnalyseCtrl {
   playedLastMoveMyself = (): boolean =>
     !!this.justPlayedUsi && this.node.usi === this.justPlayedUsi;
 
-  jump(path: Tree.Path): void {
+  jump(path: Tree.Path, keepUsiQueue = false): void {
     const pathChanged = path !== this.path;
+    if (pathChanged && !keepUsiQueue) this.pvUsiQueue = [];
     const isForwardStep = pathChanged && path.length == this.path.length + 2;
     this.setPath(path);
     this.showGround();
@@ -441,27 +453,43 @@ export default class AnalyseCtrl {
     if (this.canJumpTo(path)) this.userJump(path);
   }
 
+  // for jumps that contributors can make anywhere
+  userJumpIfRevealed(path: Tree.Path): void {
+    if (!this.study || this.study.isRevealed(path)) this.userJump(path);
+  }
+
   mainlinePathToPly(ply: Ply): Tree.Path {
     return treeOps.takePathWhile(this.mainline, n => n.ply <= ply);
   }
 
   jumpToMain = (ply: Ply): void => {
-    this.userJump(this.mainlinePathToPly(ply));
+    this.userJumpIfRevealed(this.mainlinePathToPly(ply));
   };
 
+  private analysedMainline(): Tree.Node[] {
+    return this.study?.serverEval.analysedMainline() || this.mainline;
+  }
+
+  private jumpToAnalysed(index: number): void {
+    this.userJumpIfRevealed(treePath.fromNodeList(this.analysedMainline().slice(0, index + 1)));
+  }
+
   jumpToIndex = (index: number): void => {
-    this.jumpToMain(index + 1 + this.tree.root.ply);
+    this.jumpToAnalysed(index + 1);
   };
 
   jumpToGlyphSymbol(color: Color, symbol: string): void {
-    const node = nextGlyphSymbol(color, symbol, this.mainline, this.node.ply);
-    if (node) this.jumpToMain(node.ply);
+    const line = this.analysedMainline();
+    const node = nextGlyphSymbol(color, symbol, line, this.node.ply);
+    if (node) this.jumpToAnalysed(line.indexOf(node));
     this.redraw();
   }
 
   reloadData(data: AnalyseData, merge: boolean): void {
     this.initialize(data, merge);
     this.redirecting = false;
+    this.pvUsiQueue = [];
+    if (!merge) this.localWork = false;
     this.setPath(treePath.root);
     this.instanciateCeval();
     this.instanciateEvalCache();
@@ -474,6 +502,7 @@ export default class AnalyseCtrl {
       .json('POST', '/analysis/notation', { formData: { notation } })
       .then((data: AnalyseData) => {
         this.reloadData(data, false);
+        this.localWork = true;
         const $selSpan = $('.mselect__label span');
         const icon = getPerfIcon(data.game.variant.key);
         $selSpan.attr('data-icon', icon);
@@ -550,7 +579,8 @@ export default class AnalyseCtrl {
     this.sendUsi(usi);
   };
 
-  sendUsi = (usi: string): void => {
+  sendUsi = (usi: string, usiQueue: Usi[] = [usi]): void => {
+    this.pvUsiQueue = usiQueue;
     const socUsi: any = {
       usi: usi,
       variant: this.data.game.variant.key,
@@ -622,11 +652,13 @@ export default class AnalyseCtrl {
   };
 
   addNode(node: Tree.Node, path: Tree.Path): void {
+    const isNew = !this.tree.pathExists(path + node.id);
     const newPath = this.tree.addNode(node, path);
     if (!newPath) {
       this.redraw();
       return;
     }
+    if (isNew && !this.study?.isWriting()) this.localWork = true;
     const parent = this.tree.nodeAtPath(path);
     if (node.usi) {
       node.notation = makeNotation(parent.sfen, this.data.game.variant.key, node.usi, parent.usi);
@@ -634,10 +666,16 @@ export default class AnalyseCtrl {
         (parent.sfen.split(' ')[0].match(this.captureRegex) || []).length >
         (node.sfen.split(' ')[0].match(this.captureRegex) || []).length;
     }
-    this.jump(newPath);
+    const queue = this.pvUsiQueue;
+    const onLine = path === this.path && node.usi === queue[0];
+    if (onLine) queue.shift();
+    this.jump(newPath, onLine);
     this.redraw();
-    const queuedUsi = this.pvUsiQueue.shift();
-    if (queuedUsi) setTimeout(() => this.playUsi(queuedUsi, this.pvUsiQueue), 100);
+    // the queue is replaced once the line is left
+    if (onLine && queue.length)
+      setTimeout(() => {
+        if (this.pvUsiQueue === queue) this.playUsiList(queue);
+      }, 100);
     else this.shogiground.playPremove();
   }
 
@@ -671,6 +709,7 @@ export default class AnalyseCtrl {
   }
 
   reset(): void {
+    this.pvUsiQueue = [];
     this.showGround();
     this.justPlayedUsi = undefined;
     this.redraw();
@@ -765,13 +804,20 @@ export default class AnalyseCtrl {
     this.ceval = cevalCtrl({
       variant: this.data.game.variant,
       initialSfen: this.data.game.initialSfen,
-      possible: !this.embed && (this.synthetic || !game.playable(this.data)),
+      possible: this.synthetic || !game.playable(this.data),
       emit: (ev: Tree.ClientEval, work: EvalMeta) => {
         this.onNewCeval(ev, work.path, work.threatMode);
       },
       setAutoShapes: this.setAutoShapes,
       clearEvals: () => this.tree.removeCeval(),
       startCeval: this.startCeval,
+      confirmReload: () =>
+        !this.localWork ||
+        confirm(
+          useJapanese()
+            ? 'エンジンを変更するとページが再読み込みされ、保存されていない手や注釈は失われます。'
+            : 'Changing the engine reloads the page. Unsaved moves and annotations will be lost.',
+        ),
       redraw: this.redraw,
       ...(this.opts.study
         ? {
@@ -869,10 +915,13 @@ export default class AnalyseCtrl {
 
   private onToggleComputer() {
     if (!this.showComputer()) {
-      this.tree.removeComputerVariations();
+      this.tree.hideComputerVariations();
       if (this.ceval.enabled()) this.toggleCeval();
       this.shogiground.setAutoShapes([]);
-    } else this.setAutoShapes();
+    } else {
+      this.tree.showComputerVariations();
+      this.setAutoShapes();
+    }
   }
 
   toggleComputer = (): void => {
@@ -881,6 +930,8 @@ export default class AnalyseCtrl {
     this.showComputer(value);
     if (!value && this.practice) this.togglePractice();
     this.onToggleComputer();
+    // the cursor may have been in a line that is now hidden
+    this.jump(this.tree.longestValidPath(this.path));
     li.pubsub.emit('analysis.comp.toggle', value);
   };
 
@@ -894,13 +945,16 @@ export default class AnalyseCtrl {
     if (this.study && this.study.data.chapter.id !== data.ch) return;
     this.tree.merge(data.tree);
     this.initNotation();
-    if (!this.showComputer()) this.tree.removeComputerVariations();
+    if (!this.showComputer()) this.tree.hideComputerVariations();
     this.data.analysis = data.analysis;
+    if (this.study && data.serverEval) this.study.data.chapter.serverEval = data.serverEval;
     if (data.analysis)
-      data.analysis.partial ??= !!treeOps.findInMainline(
-        data.tree,
-        n => n !== data.tree && this.partialAnalysisCallback(n),
-      );
+      data.analysis.partial ??= data.serverEval
+        ? !data.serverEval.done
+        : !!treeOps.findInMainline(
+            data.tree,
+            n => n !== data.tree && this.partialAnalysisCallback(n),
+          );
     if (this.retro) this.retro.onMergeAnalysisData();
     li.pubsub.emit('analysis.server.progress', this.data);
     this.redraw();
@@ -910,15 +964,12 @@ export default class AnalyseCtrl {
     return !n.eval && !!n.children.length && n.ply <= 200 && n.ply > 0;
   }
 
-  playUsi(usi: Usi, usiQueue?: Usi[]): void {
-    this.pvUsiQueue = usiQueue ?? [];
+  playUsi(usi: Usi): void {
     this.sendUsi(usi);
   }
 
   playUsiList(usiList: Usi[]): void {
-    this.pvUsiQueue = usiList;
-    const firstUsi = this.pvUsiQueue.shift();
-    if (firstUsi) this.playUsi(firstUsi, this.pvUsiQueue);
+    if (usiList[0]) this.sendUsi(usiList[0], usiList);
   }
 
   playBestMove(): void {
@@ -941,6 +992,7 @@ export default class AnalyseCtrl {
   }
 
   instanciateEvalCache(): void {
+    const upgradable = !!this.evalCache?.upgradable();
     this.evalCache = makeEvalCache({
       variant: this.data.game.variant.key,
       canGet: () => this.canEvalGet(),
@@ -956,6 +1008,7 @@ export default class AnalyseCtrl {
       multiPv: () => Number.parseInt(this.ceval.multiPv()),
       enteringKingRule: () => this.ceval.enteringKingRule(),
     });
+    this.evalCache.upgradable(upgradable);
   }
 
   toggleRetro = (): void => {

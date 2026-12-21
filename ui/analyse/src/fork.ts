@@ -70,13 +70,9 @@ export function view(root: AnalyseCtrl, concealOf?: ConcealOf): MaybeVNode {
     {
       hook: onInsert(el => {
         el.addEventListener('click', e => {
-          const target = e.target as HTMLElement;
-          const it = Number.parseInt(
-            (target.parentNode as HTMLElement).getAttribute('data-it') ||
-              target.getAttribute('data-it') ||
-              '',
-          );
-          root.fork.proceed(it);
+          const move = (e.target as HTMLElement).closest('[data-it]');
+          if (!move) return;
+          root.fork.proceed(Number.parseInt(move.getAttribute('data-it')!));
           root.redraw();
         });
       }),

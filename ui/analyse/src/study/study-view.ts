@@ -84,7 +84,7 @@ function buttons(root: AnalyseCtrl): VNode {
         hint: i18n('study:commentThisPosition'),
         icon: iconTag(icons.talk),
         onClick() {
-          ctrl.commentForm.start(ctrl.vm.chapterId, root.path, root.node);
+          ctrl.commentForm.start(ctrl.data.chapter.id, root.path, root.node);
         },
         count: (root.node.comments || []).length,
       }),
@@ -178,7 +178,7 @@ function info(ctrl: StudyCtrl): VNode {
             [owner.patron ? h('i.line.patron') : undefined, owner.name],
           ),
         ),
-        h('li', i18nPluralSame('study:nbChapters', ctrl.data.chapters.length)),
+        h('li', i18nPluralSame('study:nbChapters', ctrl.chapters.list().length)),
         ctrl.data.lang ? h('li', allLangs[ctrl.data.lang] || ctrl.data.lang) : undefined,
         h(
           'li',
@@ -276,7 +276,7 @@ export function contextMenu(ctrl: StudyCtrl, path: Tree.Path, node: Tree.Node): 
             attrs: dataIcon(icons.talk),
             hook: bind('click', () => {
               ctrl.vm.toolTab('comments');
-              ctrl.commentForm.start(ctrl.currentChapter()!.id, path, node);
+              ctrl.commentForm.start(ctrl.data.chapter.id, path, node);
             }),
           },
           i18n('study:commentThisMove'),

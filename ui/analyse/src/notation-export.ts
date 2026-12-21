@@ -63,7 +63,7 @@ function makeKifNodes(node: Tree.Node, pos: Position, offset: number): string[] 
     const newPos = parseSfen(pos.rules, m.sfen, false);
     if (newPos.isOk) {
       for (const m2 of m.children.slice(1)) {
-        res.push(`\n変化：${m2.ply}手`);
+        res.push(`\n変化：${m2.ply - offset}手`);
         res.push(...makeKifNodes(m2, newPos.value, offset));
       }
     }

@@ -15,17 +15,22 @@ export class CommentForm {
   opening: Prop<boolean> = prop(false);
   constructor(readonly root: AnalyseCtrl) {}
 
+  // one throttle per position, with the target and REC state taken when typing
+  private savers: Record<string, (text: string) => void> = {};
+
   submit = (text: string): void => {
-    this.current() && this.doSubmit(text);
+    const cur = this.current();
+    if (!cur || !this.root.study!.isWriting()) return;
+    const { chapterId: ch, path } = cur;
+    const key = `${ch} ${path}`;
+    this.savers[key] ??= throttle(500, (text: string) =>
+      this.root.socket.send('setComment', { ch, path, text }),
+    );
+    this.savers[key](text);
   };
 
-  doSubmit: (...args: any[]) => void = throttle(500, (text: string) => {
-    const cur = this.current();
-    if (cur) this.root.study!.makeChange('setComment', { ch: cur.chapterId, path: cur.path, text });
-  });
-
-  start = (chapterId: string, path: Tree.Path, node: Tree.Node, opening = true): void => {
-    this.opening(opening);
+  start = (chapterId: string, path: Tree.Path, node: Tree.Node): void => {
+    this.opening(true);
     this.current({ chapterId, path, node });
     this.root.userJump(path);
   };
@@ -76,7 +81,7 @@ export function view(root: AnalyseCtrl): VNode {
           insert(vnode) {
             setupTextarea(vnode);
             const el = vnode.elm as HTMLInputElement;
-            el.oninput = () => setTimeout(() => ctrl.submit(el.value), 50);
+            el.oninput = () => ctrl.submit(el.value);
             const heightStore = window.lishogi.storage.make('study.comment.height');
             el.onmouseup = () => heightStore.set(`${el.offsetHeight}`);
             el.style.height = `${Number.parseInt(heightStore.get() || '80')}px`;

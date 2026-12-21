@@ -4,7 +4,7 @@ import { debounce } from 'common/timings';
 import { i18n } from 'i18n';
 import { makeNotation } from 'shogi/notation';
 import type { Config } from 'shogiground/config';
-import { path as treePath } from 'tree';
+import { ops as treeOps, path as treePath } from 'tree';
 import type AnalyseCtrl from '../ctrl';
 import { CommentForm } from './comment-form';
 import { DescriptionCtrl } from './description';
@@ -40,7 +40,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
 
   const vm: StudyVm = (() => {
     const isManualChapter = data.chapter.id !== data.position.chapterId;
-    const sticked = data.features.sticky && !ctrl.initialPath && !isManualChapter;
+    const sticked = data.features.sticky && !ctrl.plyRequested && !isManualChapter;
     return {
       loading: false,
       toolTab: prop<ToolTab>('study'),
@@ -73,8 +73,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     adminMember: !!data.adminMember,
     redraw,
   });
-
-  if (vm.toolTab() === 'glyphs' && !members.canContribute()) vm.toolTab('tags');
 
   const noPalantir = !!data.noPalantir;
 
@@ -130,12 +128,12 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     data.chapter.description,
     t => {
       data.chapter.description = t;
-      send('descChapter', { id: vm.chapterId, desc: t });
+      if (vm.mode.write) send('descChapter', { id: data.chapter.id, desc: t });
     },
     redraw,
   );
 
-  const serverEval = new ServerEval(ctrl, () => vm.chapterId);
+  const serverEval = new ServerEval(ctrl, () => data.chapter.id);
 
   const topics: TopicsCtrl = topicsCtrl(
     topics => send('setTopics', topics),
@@ -144,7 +142,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
   );
 
   function addChapterId(req: any) {
-    req.ch = vm.chapterId;
+    req.ch = data.chapter.id;
     return req;
   }
 
@@ -158,12 +156,15 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
 
   if (vm.mode.sticky && !isGamebookPlay()) {
     ctrl.userJump(data.position.path);
+  } else if (ctrl.path && !members.canContribute()) {
+    // the url can ask for a hidden move
+    const conceal = data.chapter.conceal;
+    if (isGamebookPlay()) ctrl.userJump(treePath.root);
+    else if (conceal !== undefined && !isChapterOwner())
+      ctrl.userJump(treeOps.takePathWhile(ctrl.nodeList, n => n.ply <= conceal));
   }
-  if (vm.toolTab() === 'comments' && !commentForm.opening())
-    commentForm.start(vm.chapterId, ctrl.path, ctrl.node, false);
 
   function configureAnalysis() {
-    if (ctrl.embed) return;
     const canContribute = members.canContribute();
     // unwrite if member lost privileges
     vm.mode.write = vm.mode.write && canContribute;
@@ -179,6 +180,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       ctrl.getCeval().stop();
       ctrl.getCeval().enabled(false);
       ctrl.threatMode(false);
+      ctrl.practice = undefined;
     }
     ctrl.getCeval().allowed(computer);
   }
@@ -190,6 +192,8 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
 
   function onReload(d: ReloadData) {
     const s = d.study!;
+
+    if (ctrl.practice && data.chapter.practice && !s.chapter.practice) ctrl.togglePractice();
 
     const prevPath = ctrl.path;
     const sameChapter = data.chapter.id === s.chapter.id;
@@ -224,13 +228,13 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     if (vm.gamebookOverride !== 'play' || !data.chapter.gamebook) vm.gamebookOverride = undefined;
     configureAnalysis();
     vm.loading = false;
+    vm.chapterId = data.chapter.id;
 
     instanciateGamebookPlay();
 
     let nextPath: Tree.Path;
 
     if (vm.mode.sticky) {
-      vm.chapterId = data.position.chapterId;
       nextPath =
         (vm.justSetChapterId === vm.chapterId && chapters.localPaths[vm.chapterId]) ||
         data.position.path;
@@ -252,21 +256,39 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     ctrl.startCeval();
   }
 
-  const xhrReload = throttle(700, () => {
+  // chapter of the last reload asked for, undefined for the synced one
+  let wantedChapterId: string | undefined;
+  let lastRequest = 0;
+  let lastLoaded = 0;
+
+  const throttledReload = throttle(700, () => {
     vm.loading = true;
-    return xhr
-      .reload('study', data.id, vm.mode.sticky ? undefined : vm.chapterId)
-      .then(onReload, li.reload);
+    const chapterId = vm.mode.sticky ? undefined : vm.chapterId;
+    wantedChapterId = chapterId;
+    const request = ++lastRequest;
+    const stale = () => request < lastLoaded || chapterId !== wantedChapterId;
+    return xhr.reload('study', data.id, chapterId).then(
+      d => {
+        if (stale()) return;
+        lastLoaded = request;
+        onReload(d);
+        // sync was just turned on, the synced chapter can be another one
+        if (chapterId && vm.mode.sticky && data.position.chapterId !== data.chapter.id) xhrReload();
+      },
+      () => {
+        if (!stale()) li.reload();
+      },
+    );
   });
 
-  const onSetPath = throttle(300, (path: Tree.Path) => {
-    if (vm.mode.sticky && path !== data.position.path)
-      makeChange(
-        'setPath',
-        addChapterId({
-          path,
-        }),
-      );
+  function xhrReload() {
+    wantedChapterId = vm.mode.sticky ? undefined : vm.chapterId;
+    throttledReload();
+  }
+
+  const onSetPath = throttle(300, (path: Tree.Path, ch: string) => {
+    if (vm.mode.sticky && ch === data.chapter.id && path !== data.position.path)
+      makeChange('setPath', { path, ch });
   });
 
   if (members.canContribute()) form.openIfNew();
@@ -274,7 +296,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
   const currentNode = () => ctrl.node;
   const onMainline = () => ctrl.tree.pathIsMainline(ctrl.path);
 
-  const share = shareCtrl(data, currentChapter, currentNode, onMainline, redraw, ctrl.plyOffset());
+  const share = shareCtrl(data, currentChapter, currentNode, onMainline, redraw, ctrl.plyOffset);
 
   function updateUrl(chapterId: string) {
     window.history.replaceState(null, '', `/study/${data.id}/${chapterId}`);
@@ -288,10 +310,9 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       gamebookPlay = undefined;
       return;
     }
-    if (gamebookPlay && gamebookPlay.chapterId === vm.chapterId) return;
-    gamebookPlay = new GamebookPlayCtrl(ctrl, vm.chapterId, redraw);
     vm.mode.sticky = false;
-    return undefined;
+    if (gamebookPlay && gamebookPlay.chapterId === data.chapter.id) return;
+    gamebookPlay = new GamebookPlayCtrl(ctrl, data.chapter.id, redraw);
   }
   instanciateGamebookPlay();
 
@@ -312,12 +333,24 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
   }
 
   function wrongChapter(serverData: any) {
-    if (serverData.p.chapterId !== vm.chapterId) {
-      // sticky should really be on the same chapter
-      if (vm.mode.sticky && serverData.sticky) xhrReload();
+    if (serverData.p.chapterId !== data.chapter.id) {
+      // sticky should really be on the same chapter,
+      // and a chapter being loaded may have been read before this change
+      if ((vm.mode.sticky && serverData.sticky) || serverData.p.chapterId === vm.chapterId)
+        xhrReload();
       return true;
     }
     return undefined;
+  }
+
+  // after a remote change of the tree
+  function refreshCursor() {
+    const path = ctrl.tree.longestValidPath(ctrl.path);
+    if (path !== ctrl.path) ctrl.userJump(path);
+    else {
+      ctrl.jump(path);
+      gamebookPlay?.onJump();
+    }
   }
 
   function setMemberActive(who?: { u: string }) {
@@ -325,10 +358,19 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     vm.updatedAt = Date.now();
   }
 
-  function withPosition(obj: any) {
-    obj.ch = vm.chapterId;
-    obj.path = ctrl.path;
-    return obj;
+  function canJumpTo(path: Tree.Path): boolean {
+    if (gamebookPlay) return gamebookPlay.canJumpTo(path);
+    const conceal = data.chapter.conceal;
+    if (conceal === undefined || isChapterOwner()) return true;
+    if (treePath.contains(ctrl.path, path)) return true; // can always go back
+    const lastMain = ctrl.tree.lastMainlineNode(path);
+    if (lastMain.ply > conceal) return false;
+    return (
+      members.canContribute() ||
+      ctrl.tree.pathIsMainline(path) ||
+      (!ctrl.onMainline && treePath.contains(path, ctrl.path)) ||
+      lastMain.children[0].ply <= conceal // variations are hidden along with the main move
+    );
   }
 
   const likeToggler = debounce(() => send('like', { liked: data.liked }), 1000);
@@ -382,6 +424,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
         (position.path === ctrl.path && position.path === treePath.fromNodeList(ctrl.mainline))
       )
         ctrl.jump(newPath);
+      else ctrl.mainline = treeOps.mainlineNodeList(ctrl.tree.root);
       redraw();
     },
     deleteNode(d: any) {
@@ -393,7 +436,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       if (who && who.s === li.sri) return;
       if (!ctrl.tree.pathExists(d.p.path)) return xhrReload();
       ctrl.tree.deleteNodeAt(position.path);
-      if (vm.mode.sticky) ctrl.jump(ctrl.path);
+      refreshCursor();
       redraw();
     },
     promote(d: any) {
@@ -404,7 +447,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       if (who && who.s === li.sri) return;
       if (!ctrl.tree.pathExists(d.p.path)) return xhrReload();
       ctrl.tree.promoteAt(position.path, d.toMainline);
-      if (vm.mode.sticky) ctrl.jump(ctrl.path);
+      refreshCursor();
       redraw();
     },
     reload: xhrReload,
@@ -473,7 +516,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       alert(d.error);
     },
     serverEvalDeclined(d: { chapterId: string }) {
-      if (d.chapterId !== vm.chapterId) return;
+      if (d.chapterId !== data.chapter.id) return;
       serverEval.reset();
       redraw();
       alert(i18n('study:analysisRequestDeclined'));
@@ -503,7 +546,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     },
     setTags(d: any) {
       setMemberActive(d.w);
-      if (d.chapterId !== vm.chapterId) return;
+      if (wrongChapter({ p: d })) return;
       data.chapter.tags = d.tags;
       redraw();
     },
@@ -529,7 +572,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       const who = d.w;
       setMemberActive(who);
       if (wrongChapter(d)) return;
-      ctrl.tree.setClockAt(d.c, position.path);
+      ctrl.tree.setClockAt(d.c ?? undefined, position.path);
       redraw();
     },
     forceVariation(d: any) {
@@ -542,7 +585,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     },
     conceal(d: any) {
       if (wrongChapter(d)) return;
-      data.chapter.conceal = d.ply;
+      data.chapter.conceal = d.ply ?? undefined;
       redraw();
     },
     liking(d: any) {
@@ -590,29 +633,25 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       return Date.now() - vm.updatedAt < 300 * 1000;
     },
     toggleLike() {
+      if (!ctrl.opts.userId) {
+        if (confirm(i18n('youNeedAnAccountToDoThat'))) location.href = '/signup';
+        return;
+      }
       data.liked = !data.liked;
       redraw();
       likeToggler();
     },
     currentChapter,
     isChapterOwner,
-    canJumpTo(path: Tree.Path) {
-      if (gamebookPlay) return gamebookPlay.canJumpTo(path);
-      return (
-        data.chapter.conceal === undefined ||
-        isChapterOwner() ||
-        treePath.contains(ctrl.path, path) || // can always go back
-        ctrl.tree.lastMainlineNode(path).ply <= data.chapter.conceal!
-      );
-    },
+    canJumpTo,
+    isRevealed: path => members.canContribute() || canJumpTo(path),
     onJump() {
       if (gamebookPlay) gamebookPlay.onJump();
-      else chapters.localPaths[vm.chapterId] = ctrl.path; // don't remember position on gamebook
+      else chapters.localPaths[data.chapter.id] = ctrl.path; // don't remember position on gamebook
     },
-    withPosition,
     setPath(path, node) {
-      onSetPath(path);
-      commentForm.onSetPath(vm.chapterId, path, node);
+      onSetPath(path, data.chapter.id);
+      commentForm.onSetPath(data.chapter.id, path, node);
     },
     deleteNode(path) {
       makeChange(
@@ -666,14 +705,11 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     isWriting,
     makeChange,
     userJump: ctrl.userJump,
-    currentNode,
     gamebookPlay: () => gamebookPlay,
     nextChapter(): StudyChapterMeta | undefined {
-      const chapters = data.chapters;
-      const currentId = currentChapter().id;
-      for (const i in chapters)
-        if (chapters[i].id === currentId) return chapters[Number.parseInt(i) + 1];
-      return undefined;
+      const list = chapters.list();
+      const index = list.findIndex(c => c.id === data.chapter.id);
+      return index < 0 ? undefined : list[index + 1];
     },
     setGamebookOverride(o) {
       vm.gamebookOverride = o;

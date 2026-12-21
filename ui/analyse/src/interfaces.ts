@@ -2,6 +2,7 @@ import type { AnalyseGame, Clock, Player } from 'game/interfaces';
 import type { VNode } from 'snabbdom';
 import type AnalyseController from './ctrl';
 import type { ForecastData } from './forecast/interfaces';
+import type { StudyChapterServerEval } from './study/interfaces';
 
 export interface NvuiPlugin {
   render(ctrl: AnalyseController): VNode;
@@ -30,9 +31,10 @@ export interface AnalyseData {
 }
 
 export interface ServerEvalData {
-  ch: string;
+  ch?: string; // only in studies
   analysis?: Analysis;
   tree: Tree.Node;
+  serverEval?: StudyChapterServerEval;
 }
 
 interface Analysis {

@@ -29,7 +29,7 @@ export function render(ctrl: AnalyseCtrl): VNode {
   const commentHook: Hooks = bind(
     'click',
     () => {
-      study.commentForm.start(study.vm.chapterId, ctrl.path, ctrl.node);
+      study.commentForm.start(study.data.chapter.id, ctrl.path, ctrl.node);
       study.vm.toolTab('comments');
       requestIdleCallbackWithFallback(() => $('#comment-text').trigger('focus'));
     },
@@ -151,14 +151,19 @@ function renderHint(ctrl: AnalyseCtrl): VNode {
 const savers: Record<string, (gamebook: Tree.Gamebook) => void> = {};
 
 function saveNode(ctrl: AnalyseCtrl, gamebook: Tree.Gamebook): void {
+  const study = ctrl.study!;
+  if (!study.isWriting()) {
+    ctrl.redraw();
+    return;
+  }
   const path = ctrl.path;
-  const ch = ctrl.study!.vm.chapterId;
+  const ch = study.data.chapter.id;
   const key = `${ch} ${path}`;
   savers[key] ??= throttle(500, (gamebook: Tree.Gamebook) => {
     ctrl.socket.send('setGamebook', { path, ch, gamebook });
     ctrl.redraw();
   });
-  savers[key](gamebook);
+  savers[key]({ ...gamebook });
 }
 
 function nodeGamebookValue(node: Tree.Node, field: 'deviation' | 'hint'): string {
@@ -171,7 +176,7 @@ function textareaHook(ctrl: AnalyseCtrl, field: 'deviation' | 'hint'): Hooks {
     insert(vnode: VNode) {
       const el = vnode.elm as HTMLInputElement;
       el.value = value;
-      el.onkeyup = el.onpaste = () => {
+      el.oninput = () => {
         const node = ctrl.node;
         node.gamebook = node.gamebook || {};
         node.gamebook[field] = el.value.trim();

@@ -1,5 +1,4 @@
 import { onInsert } from 'common/snabbdom';
-import throttle from 'common/throttle';
 import { i18n, i18nFormatCapitalized } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { isHandicap } from 'shogiops/handicaps';
@@ -42,7 +41,10 @@ function renderTags(chapter: StudyChapter, submit: any, types: string[]): VNode 
   const wantedTags = chapter.tags.filter(t => !unwantedTags.includes(t[0]));
   const handicap = isHandicap({ rules: chapter.setup.variant.key, sfen: chapter.initialSfen });
   rows = rows.concat(
-    wantedTags.map(tag => [tag[0], submit ? editable(tag[1], submit(tag[0])) : fixed(tag[1])]),
+    wantedTags.map(tag => [
+      tag[0],
+      submit ? editable(tag[1], submit(chapter.id, tag[0])) : fixed(tag[1]),
+    ]),
   );
   if (submit) {
     const existingTypes = wantedTags.map(t => t[0]);
@@ -65,7 +67,7 @@ function renderTags(chapter: StudyChapter, submit: any, types: string[]): VNode 
           },
         },
         [
-          h('option', i18n('study:newTag')),
+          option('', undefined, i18n('study:newTag')),
           ...types
             .filter(t => !unwantedTags.includes(t))
             .map(t => {
@@ -76,7 +78,7 @@ function renderTags(chapter: StudyChapter, submit: any, types: string[]): VNode 
       ),
       editable('', (value, el) => {
         if (selectedType) {
-          submit(selectedType)(value);
+          submit(chapter.id, selectedType)(value);
           el.value = '';
         }
       }),
@@ -118,17 +120,10 @@ export function ctrl(
   getChapter: () => StudyChapter,
   types: TagTypes,
 ): StudyTagsCtrl {
-  const submit = throttle(500, (name, value) => {
-    root.study!.makeChange('setTag', {
-      chapterId: getChapter().id,
-      name,
-      value: value.slice(0, 140),
-    });
-  });
-
   return {
-    submit(name) {
-      return value => submit(name, value);
+    submit(chapterId, name) {
+      return value =>
+        root.study!.makeChange('setTag', { chapterId, name, value: value.slice(0, 140) });
     },
     getChapter,
     types,

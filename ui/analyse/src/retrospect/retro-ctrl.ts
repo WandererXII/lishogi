@@ -18,7 +18,6 @@ export type Feedback = 'find' | 'eval' | 'win' | 'fail' | 'view';
 
 export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
   let candidateNodes: Tree.Node[] = [];
-  const explorerCancelPlies: number[] = [];
   let solvedPlies: number[] = [];
   const current = prop<any>(null);
   const feedback = prop<Feedback>('find');
@@ -31,10 +30,7 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
 
   function findNextNode(): Tree.Node | undefined {
     const colorModulo = color == 'sente' ? 1 : 0;
-    candidateNodes = evalSwings(
-      root.mainline,
-      n => n.ply % 2 === colorModulo && !explorerCancelPlies.includes(n.ply),
-    );
+    candidateNodes = evalSwings(root.mainline, n => n.ply % 2 === colorModulo);
     return candidateNodes.find(n => !isPlySolved(n.ply));
   }
 
@@ -63,26 +59,23 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
         node: solutionNode,
         path: prevPath + solutionNode!.id,
       },
-      openingUsis: [],
     });
     root.userJump(prev.path);
     redraw();
   }
 
+  // a move played from the position of the exercise
+  function isAttempt(): boolean {
+    return root.path !== '' && treePath.init(root.path) === current().prev.path;
+  }
+
   function onJump(): void {
     const node = root.node;
-    const fb = feedback();
     const cur = current();
     if (!cur) return;
-    if (fb === 'eval' && cur.fault.node.ply !== node.ply) {
-      feedback('find');
-      root.setAutoShapes();
-      return;
-    }
-    if (isSolving() && cur.fault.node.ply === node.ply) {
-      if (cur.openingUsis.includes(node.usi)) onWin();
-      // found in opening explorer
-      else if (node.comp) onWin();
+    if (feedback() === 'eval') feedback('find');
+    if (isSolving() && isAttempt()) {
+      if (node.comp) onWin();
       // the computer solution line
       else if (node.eval) onFail();
       // the move that was played in the game
@@ -104,7 +97,7 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
   function checkCeval(): void {
     const node = root.node;
     const cur = current();
-    if (!cur || feedback() !== 'eval' || cur.fault.node.ply !== node.ply) return;
+    if (!cur || feedback() !== 'eval' || !isAttempt()) return;
     if (isCevalReady(node)) {
       const diff = winningChances.povDiff(color, node.ceval!, cur.prev.node.eval);
       if (diff > -0.035) onWin();
@@ -169,7 +162,6 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
   return {
     current,
     color,
-    isPlySolved,
     onJump,
     jumpToNext,
     skip,
@@ -189,7 +181,6 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
       root.retro = make(root, opposite(color));
       redraw();
     },
-    close: root.toggleRetro,
     node: () => root.node,
     redraw,
     variant: root.data.game.variant.key,

@@ -3,7 +3,7 @@ import { bind, onInsert } from 'common/snabbdom';
 import { i18n } from 'i18n';
 import { baseGlyphs } from 'shogi/glyphs';
 import { h, type VNode } from 'snabbdom';
-import type { TreeWrapper } from 'tree';
+import { type TreeWrapper, path as treePath } from 'tree';
 import type AnalyseCtrl from '../ctrl';
 import patch from '../patch';
 import * as studyView from '../study/study-view';
@@ -47,14 +47,14 @@ function getPosition(e: MouseEvent | TouchEvent): Coords | null {
 function positionMenu(menu: HTMLElement, coords: Coords): void {
   const menuWidth = menu.offsetWidth + 4;
   const menuHeight = menu.offsetHeight + 4;
-  const windowWidth = window.innerWidth;
-  const windowHeight = window.innerHeight;
+  // page coordinates
+  const minX = window.scrollX;
+  const minY = window.scrollY;
+  const maxX = minX + window.innerWidth - menuWidth;
+  const maxY = minY + window.innerHeight - menuHeight;
 
-  menu.style.left =
-    windowWidth - coords.x < menuWidth ? `${windowWidth - menuWidth}px` : `${coords.x}px`;
-
-  menu.style.top =
-    windowHeight - coords.y < menuHeight ? `${windowHeight - menuHeight}px` : `${coords.y}px`;
+  menu.style.left = `${Math.max(minX, Math.min(coords.x, maxX))}px`;
+  menu.style.top = `${Math.max(minY, Math.min(coords.y, maxY))}px`;
 }
 
 function isNestedInsideNested(tree: TreeWrapper, path: Tree.Path): boolean {
@@ -85,7 +85,12 @@ function view(opts: Opts, coords: Coords): VNode {
   const node = ctrl.tree.nodeAtPath(opts.path);
   const onMainline =
     ctrl.tree.pathIsMainline(opts.path) && !ctrl.tree.pathIsForcedVariation(opts.path);
-  const cantChangeMainline = !!ctrl.study?.data.chapter.gameLength;
+  const gameLength = ctrl.study?.data.chapter.gameLength;
+  const gamePath = gameLength
+    ? treePath.fromNodeList(ctrl.mainline.slice(0, gameLength + 1))
+    : treePath.root;
+  const isGameMove = !!gameLength && treePath.contains(gamePath, opts.path);
+  const leavesGame = !treePath.contains(opts.path, gamePath);
   return h(
     `div#${elementId}.visible`,
     {
@@ -111,8 +116,7 @@ function view(opts: Opts, coords: Coords): VNode {
                 class: { active },
                 attrs: { 'data-symbol': glyph.symbol, type: 'button', title: glyph.name },
                 hook: bind('click', () => {
-                  if (ctrl.study) ctrl.study.glyphForm.toggleGlyph(glyph.id);
-                  else ctrl.setGlyph(opts.path, glyph);
+                  ctrl.study!.glyphForm.toggleGlyph(glyph.id, opts.path);
                 }),
               });
             }),
@@ -121,16 +125,16 @@ function view(opts: Opts, coords: Coords): VNode {
       onMainline || !isNestedInsideNested(ctrl.tree, opts.path)
         ? null
         : action(icons.up, i18n('promoteVariation'), () => ctrl.promote(opts.path, false)),
-      onMainline || cantChangeMainline
+      onMainline || leavesGame
         ? null
         : action(icons.right, i18n('makeMainLine'), () => ctrl.promote(opts.path, true)),
-      onMainline && cantChangeMainline
+      isGameMove
         ? null
         : action(icons.trashBin, i18n('deleteFromHere'), () => ctrl.deleteNode(opts.path)),
     ]
       .concat(ctrl.study ? studyView.contextMenu(ctrl.study, opts.path, node) : [])
       .concat([
-        onMainline && !cantChangeMainline
+        onMainline && !isGameMove
           ? action(icons.exit, i18n('forceVariation'), () => ctrl.forceVariation(opts.path, true))
           : null,
       ]),

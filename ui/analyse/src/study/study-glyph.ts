@@ -1,12 +1,11 @@
 import { bind } from 'common/snabbdom';
-import throttle from 'common/throttle';
 import { allGlyphs, positionGlyphs } from 'shogi/glyphs';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
 
 export interface GlyphCtrl {
   root: AnalyseCtrl;
-  toggleGlyph(id: Tree.GlyphId): void;
+  toggleGlyph(id: Tree.GlyphId, path: Tree.Path): void;
   redraw(): void;
 }
 
@@ -34,7 +33,7 @@ function renderGlyph(ctrl: GlyphCtrl, node: Tree.Node) {
     h(
       `button.g-${glyphClass(glyph.id)}`,
       {
-        hook: bind('click', _ => ctrl.toggleGlyph(glyph.id), ctrl.redraw),
+        hook: bind('click', _ => ctrl.toggleGlyph(glyph.id, ctrl.root.path), ctrl.redraw),
         attrs: { 'data-symbol': glyph.symbol, type: 'button' },
         class: {
           active: !!node.glyphs && !!node.glyphs.find(g => g.id === glyph.id),
@@ -45,18 +44,12 @@ function renderGlyph(ctrl: GlyphCtrl, node: Tree.Node) {
 }
 
 export function ctrl(root: AnalyseCtrl): GlyphCtrl {
-  const toggleGlyph = throttle(500, (id: string) => {
-    root.study!.makeChange(
-      'toggleGlyph',
-      root.study!.withPosition({
-        id,
-      }),
-    );
-  });
-
   return {
     root,
-    toggleGlyph,
+    // not throttled: every toggle counts
+    toggleGlyph(id, path) {
+      root.study!.makeChange('toggleGlyph', { id, ch: root.study!.data.chapter.id, path });
+    },
     redraw: root.redraw,
   };
 }

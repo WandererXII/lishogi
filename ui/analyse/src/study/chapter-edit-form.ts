@@ -12,7 +12,6 @@ import { formButton } from './util';
 
 interface StudyChapterEditFormCtrl {
   current: Prop<StudyChapterMeta | StudyChapterConfig | null>;
-  open(data: StudyChapterMeta): void;
   toggle(data: StudyChapterMeta): void;
   submit(data: any): void;
   delete(id: string): void;
@@ -30,15 +29,18 @@ export function ctrl(
   const current = prop<StudyChapterMeta | StudyChapterConfig | null>(null);
 
   function open(data: StudyChapterMeta) {
-    current({
+    const loading: StudyChapterMeta = {
       id: data.id,
       name: data.name,
       variant: data.variant,
-    });
-    chapterConfig(data.id).then(d => {
-      current(d!);
+    };
+    const onLoad = (d: StudyChapterConfig | null) => {
+      if (current() !== loading) return;
+      current(d);
       redraw();
-    });
+    };
+    current(loading);
+    chapterConfig(data.id).then(onLoad, () => onLoad(null));
   }
 
   function isEditing(id: string) {
@@ -47,7 +49,6 @@ export function ctrl(
   }
 
   return {
-    open,
     toggle(data) {
       if (isEditing(data.id)) current(null);
       else open(data);

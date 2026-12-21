@@ -37,7 +37,7 @@ export class Autoplay {
       return time * 10 + 130 || 2000;
     } else if (this.delay === 'cpl') {
       const slowDown = 30;
-      if (this.ctrl.node.ply >= this.ctrl.mainline.length - 1) return 0;
+      if (!this.ctrl.node.children.length) return 0;
       const currPlyCp = this.evalToCp(this.ctrl.node);
       const nextPlyCp = this.evalToCp(this.ctrl.node.children[0]);
       return Math.max(500, Math.min(10000, Math.abs(currPlyCp - nextPlyCp) * slowDown));

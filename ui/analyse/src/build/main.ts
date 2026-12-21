@@ -1,5 +1,6 @@
 import menuSlowdown from 'common/menu-slowdown';
 import { Shogiground } from 'shogiground';
+import type { VNode } from 'snabbdom';
 import { analysis, replay, study } from '../boot';
 import type AnalyseCtrl from '../ctrl';
 import makeCtrl from '../ctrl';
@@ -21,13 +22,15 @@ function main(opts: AnalyseOpts): AnalyseCtrl {
 function start(opts: AnalyseOpts): AnalyseCtrl {
   const element = document.querySelector('main.analyse') as HTMLElement;
 
+  let vnode: VNode | undefined;
   const ctrl = new makeCtrl(opts, redraw);
 
   element.innerHTML = '';
-  let vnode = patch(element, makeView(ctrl));
+  vnode = patch(element, makeView(ctrl));
 
   function redraw() {
-    vnode = patch(vnode, makeView(ctrl));
+    // the controller can redraw while it is being constructed
+    if (vnode) vnode = patch(vnode, makeView(ctrl));
   }
 
   menuSlowdown();

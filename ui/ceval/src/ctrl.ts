@@ -427,7 +427,8 @@ export default function (opts: CevalOpts): CevalCtrl {
       return technology === 'nnue' ? getNnueNet(nnueEngine()).value : 'fairy';
     },
     selectModel(value: EngineModel) {
-      if (!supportsNnue || value === this.model) return;
+      if (!supportsNnue || value === this.model) return false;
+      if (worker && opts.confirmReload && !opts.confirmReload()) return false;
       enableNnue(value !== 'fairy');
       if (value !== 'fairy') nnueEngine(value);
       // A loaded WASM engine cannot release its memory, so swap it via a reload.
@@ -436,6 +437,7 @@ export default function (opts: CevalOpts): CevalCtrl {
         technology = value === 'fairy' ? 'hce' : 'nnue';
         opts.redraw();
       }
+      return true;
     },
     canGoDeeper: () =>
       technology !== 'none' &&

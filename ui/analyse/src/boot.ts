@@ -28,7 +28,11 @@ export function replay(opts: AnalyseOpts, start: (opts: AnalyseOpts) => AnalyseC
   }).send;
 
   if (location.pathname.length === 9 && data.player.user)
-    history.replaceState(null, '', `/${data.game.id}/${data.player.color}`);
+    history.replaceState(
+      null,
+      '',
+      `/${data.game.id}/${data.player.color}${location.search}${location.hash}`,
+    );
 
   ctrl = start(opts);
 

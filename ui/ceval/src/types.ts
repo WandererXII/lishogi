@@ -53,6 +53,7 @@ export interface CevalOpts {
   setAutoShapes: () => void;
   clearEvals: () => void;
   startCeval: () => void;
+  confirmReload?: () => boolean;
   redraw: () => void;
 }
 
@@ -107,7 +108,7 @@ export interface CevalCtrl {
   infinite: StoredBooleanProp;
   supportsNnue: boolean;
   readonly model: EngineModel;
-  selectModel(value: EngineModel): void;
+  selectModel(value: EngineModel): boolean; // whether it was changed
   hovering: Prop<Hovering | null>;
   pvBoard: Prop<PvBoard | null>;
   toggle(): void;
