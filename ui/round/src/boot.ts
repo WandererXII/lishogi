@@ -138,11 +138,11 @@ export function boot(
   startTournamentClock();
   $('.round__now-playing .move-on input')
     .on('change', ctrl.moveOn.toggle)
-    .prop('checked', ctrl.moveOn.get())
-    .on('click', 'a', () => {
-      window.lishogi.properReload = true;
-      return true;
-    });
+    .prop('checked', ctrl.moveOn.get());
+  $('.round__now-playing .now-playing').on('click', 'a', e => {
+    // no leave warning when switching to another game
+    if (!e.ctrlKey && !e.metaKey && !e.shiftKey) li.properReload = true;
+  });
   if (location.pathname.lastIndexOf('/round-next/', 0) === 0)
     history.replaceState(null, '', `/${data.game.id}`);
 

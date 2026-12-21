@@ -684,6 +684,7 @@ export default class RoundController {
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();
+    this.initPlaying();
     this.redraw();
     this.autoScroll();
     this.onChange();
@@ -701,6 +702,7 @@ export default class RoundController {
     d.game.status = o.status;
     d.game.boosted = o.boosted;
     d.game.illegalUsi = o.illegalUsi;
+    d.expiration = undefined;
 
     // To force user jump reload
     if (o.status.name === 'illegalMove') this.ply = this.ply + 1;
@@ -1032,43 +1034,52 @@ export default class RoundController {
     }
   };
 
+  // on page load, or on resumption if the page was opened while adjourned
+  private playingInitiated = false;
+  private initPlaying = () => {
+    if (this.playingInitiated || !this.isPlaying()) return;
+    this.playingInitiated = true;
+    const d = this.data;
+    if (!d.simul) blur.init(d.steps.length > 2);
+
+    title.init();
+    this.setTitle();
+
+    window.addEventListener('beforeunload', e => {
+      const d = this.data;
+      if (
+        window.lishogi.properReload ||
+        this.nvui ||
+        !game.playable(d) ||
+        !d.clock ||
+        game.hasAi(d) ||
+        this.isSimulHost()
+      )
+        return;
+      this.socket.send('bye2');
+      const msg = 'There is a game in progress!';
+      (e || window.event).returnValue = msg;
+      return msg;
+    });
+
+    if (!this.nvui && d.pref.submitMove) {
+      window.lishogi.mousetrap.bind('esc', () => {
+        this.submitUsi(false);
+        this.shogiground.cancelMoveOrDrop();
+      });
+      window.lishogi.mousetrap.bind('return', (e: KeyboardEvent) => {
+        if (!(e.target as Element).closest('a, button, summary, [role="button"]'))
+          this.submitUsi(true);
+      });
+    }
+    cevalSub.subscribe(this);
+  };
+
   private delayedInit = () => {
     this.playInitSound(true);
 
     requestIdleCallbackWithFallback(() => {
-      const d = this.data;
-      if (this.isPlaying()) {
-        if (!d.simul) blur.init(d.steps.length > 2);
-
-        title.init();
-        this.setTitle();
-
-        window.addEventListener('beforeunload', e => {
-          const d = this.data;
-          if (
-            window.lishogi.properReload ||
-            this.nvui ||
-            !game.playable(d) ||
-            !d.clock ||
-            game.hasAi(d) ||
-            this.isSimulHost()
-          )
-            return;
-          this.socket.send('bye2');
-          const msg = 'There is a game in progress!';
-          (e || window.event).returnValue = msg;
-          return msg;
-        });
-
-        if (!this.nvui && d.pref.submitMove) {
-          window.lishogi.mousetrap.bind('esc', () => {
-            this.submitUsi(false);
-            this.shogiground.cancelMoveOrDrop();
-          });
-          window.lishogi.mousetrap.bind('return', () => this.submitUsi(true));
-        }
-        cevalSub.subscribe(this);
-      }
+      this.initPlaying();
 
       if (!this.nvui) keyboard.init(this);
 
