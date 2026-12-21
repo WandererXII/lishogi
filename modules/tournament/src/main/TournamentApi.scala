@@ -537,7 +537,8 @@ final class TournamentApi(
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       getArrangementById(tour, arrId) flatMap {
         _ ?? { arr =>
-          (arr.hasUser(userId) && !arr.hasGame && !arr.lockedScheduledAt) ?? {
+          (arr.hasUser(userId) && !arr.hasGame && !arr.lockedScheduledAt &&
+            !dateTime.exists(_ isBefore tour.startsAt)) ?? {
             val updated      = arr.setScheduledAt(userId, dateTime)
             val scheduledSet = arr.scheduledAt.isEmpty && updated.scheduledAt.isDefined
             arrangementRepo.update(updated) >>- cached.arrangement.invalidateArrangements(
@@ -579,12 +580,18 @@ final class TournamentApi(
           }
         } { arrangementRepo.byIdAndTour(_, tour.id) }) flatMap {
           _ ?? { arr =>
-            (fuccess(settings.userIds.isEmpty) >>| playerRepo.existsActiveAll(
-              tourId,
-              settings.userIds,
-            )) flatMap { playersExist =>
+            val newUserIds = settings.userIds.filterNot(arr.hasUser)
+            (fuccess(settings.userIds.distinct == settings.userIds) >>&
+              (fuccess(newUserIds.isEmpty) >>| playerRepo.existsActiveAll(
+                tourId,
+                newUserIds,
+              ))) flatMap { playersExist =>
               (playersExist) ?? {
-                val updated = arr.setSettings(settings)
+                val updated = arr.setSettings(
+                  settings.copy(scheduledAt =
+                    settings.scheduledAt.filterNot(_ isBefore tour.startsAt),
+                  ),
+                )
                 arrangementRepo.update(updated) >>- cached.arrangement.invalidateArrangements(
                   tourId,
                 ) >>- cached.arrangementNameCache.invalidate(updated.id) >>- socket

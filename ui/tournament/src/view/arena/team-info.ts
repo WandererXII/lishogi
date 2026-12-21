@@ -12,6 +12,7 @@ export function teamInfoModal(ctrl: TournamentController): MaybeVNode {
   return ctrl.teamInfo.requested
     ? modal({
         class: 'actor-info-modal',
+        key: 'team-info',
         content: [teamInfo(ctrl)],
         onClose: () => ctrl.unshowTeamInfo(),
       })

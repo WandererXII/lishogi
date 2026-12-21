@@ -103,8 +103,6 @@ export function arrangementHasUser(a: Arrangement, userId: string): boolean {
 }
 
 export const flatpickrConfig: Parameters<(typeof window)['flatpickr']>[1] = {
-  minDate: 'today',
-  maxDate: new Date(Date.now() + 1000 * 3600 * 24 * 31 * 3),
   dateFormat: 'U',
   altInput: true,
   altFormat: 'Z',
@@ -123,6 +121,11 @@ export const flatpickrConfig: Parameters<(typeof window)['flatpickr']>[1] = {
   disableMobile: true,
   locale: document.documentElement.lang as any,
 };
+
+export function arrangementMinDate(ctrl: TournamentController): Date | 'today' {
+  const start = new Date(ctrl.data.startsAt);
+  return start.getTime() > Date.now() ? start : 'today';
+}
 
 export function proverbWrap(ctrl: TournamentController): MaybeVNode {
   return ctrl.data.proverb ? proverb(ctrl.data.proverb) : null;

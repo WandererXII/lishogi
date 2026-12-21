@@ -409,6 +409,7 @@ export default class TournamentController {
               id: arr.user2.id,
             }
           : undefined,
+        points: arr.points ? { ...arr.points } : undefined,
         origin: arr,
       };
     else this.newArrangement = undefined;

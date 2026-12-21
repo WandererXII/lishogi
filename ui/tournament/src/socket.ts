@@ -20,21 +20,13 @@ export default function (send: Socket.Send, ctrl: TournamentController): Tournam
       return true;
     },
     arrangement(arr: Arrangement) {
-      const users = [arr.user1?.id, arr.user2?.id];
       const index = ctrl.data.standing.arrangements.findIndex(a => a.id === arr.id);
 
       if (index !== -1) {
         ctrl.data.standing.arrangements[index] = arr;
       } else ctrl.data.standing.arrangements.push(arr);
 
-      if (
-        (ctrl.arrangement &&
-          !ctrl.arrangement.id &&
-          users.includes(ctrl.arrangement.user2?.id) &&
-          users.includes(ctrl.arrangement.user1?.id)) ||
-        (ctrl.arrangement && ctrl.arrangement.id === arr.id)
-      )
-        ctrl.arrangement = arr;
+      if (ctrl.arrangement?.id === arr.id) ctrl.arrangement = arr;
 
       ctrl.redraw();
     },
