@@ -61,6 +61,7 @@ export interface AnalyseOpts {
   $side?: JQuery;
   $meta?: JQuery; // separated to prevent chat layout shift
   $streamers?: JQuery;
+  $buttons?: JQuery;
   $underboard?: JQuery;
   chat: any;
   socketVersion: number;

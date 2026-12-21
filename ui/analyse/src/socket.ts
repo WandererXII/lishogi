@@ -68,8 +68,12 @@ export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
     evalHit(e: Tree.CloudEvalHit) {
       ctrl.evalCache.onCloudEval(e);
     },
+    rematchOffer(by: Color | null) {
+      ctrl.offeringRematch = by === ctrl.data.player.color;
+      ctrl.redraw();
+    },
     crowd(d: any) {
-      ctrl.evalCache.upgradable(d.nb > 2);
+      ctrl.evalCache.upgradable((d.watchers ?? d).nb > 2);
       if ('sente' in d) {
         ctrl.onlineUsers = [ctrl.data.player, ctrl.data.opponent].flatMap(p =>
           d[p.color] && p.user ? [p.user.username] : [],

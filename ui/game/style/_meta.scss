@@ -16,26 +16,6 @@
     &:not(:last-child) {
       border-bottom: theme.$border;
     }
-
-    &.game__links {
-      display: flex;
-      padding: 0;
-
-      a,
-      button {
-        font-weight: normal;
-        color: theme.$c-font;
-        border-radius: 0;
-
-        &:last-child {
-          flex: 1;
-        }
-
-        &:nth-child(2) {
-          border-left: theme.$border;
-        }
-      }
-    }
   }
 
   &__infos {
@@ -95,6 +75,33 @@
     @extend %nowrap-ellipsis;
 
     font-size: 1.2em;
+  }
+}
+
+.game__buttons {
+  @extend %box-neat-force;
+
+  display: flex;
+  background: theme.$c-bg-box;
+  margin-top: variables.$block-gap;
+
+  &:empty {
+    display: none;
+  }
+
+  a,
+  button {
+    font-weight: normal;
+    color: theme.$c-font;
+    border-radius: 0;
+
+    &:last-child {
+      flex: 1;
+    }
+
+    &:not(:first-child) {
+      border-left: theme.$border;
+    }
   }
 }
 

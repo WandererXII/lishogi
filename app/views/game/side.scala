@@ -157,7 +157,7 @@ object side {
               href     := s"/?hook_like=${pov.game.id}",
               title    := trans.newOpponent.txt(),
             ),
-            button(
+            pov.game.playerCouldRematch option button(
               cls      := "button button-empty rematch text",
               dataIcon := Icons.challenge,
             )(trans.rematch()),

@@ -4,7 +4,7 @@
 @use 'pkg:common/theme';
 
 @include breakpoint.breakpoint(uniboard.$mq-col1-uniboard) {
-  .study__side {
+  .study__side .chapter__side {
     display: none;
   }
 
@@ -14,11 +14,12 @@
     }
   }
 
-  .study__info {
-    .study__title .actions {
-      display: none !important;
-    }
+  // the mobile controls have them, except in lesson play
+  .study__buttons:not(.gamebook-buttons) ~ .study__info .study__title .actions {
+    display: none !important;
+  }
 
+  .study__info {
     .study__chapters {
       display: block !important;
 

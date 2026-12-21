@@ -126,6 +126,7 @@ export default class AnalyseCtrl {
   // misc
   nvui?: NvuiPlugin;
   onlineUsers?: string[]; // from crowd
+  offeringRematch = false;
 
   pvUsiQueue: Usi[] = [];
 
@@ -964,6 +965,13 @@ export default class AnalyseCtrl {
       if (this.practice) this.togglePractice();
     }
     this.setAutoShapes();
+  };
+
+  // the server only renders the button if the game can have a rematch
+  canRematch = (): boolean => !!this.opts.playerId && !!this.opts.$buttons?.find('.rematch').length;
+
+  toggleRematch = (): void => {
+    this.socket.send(this.offeringRematch ? 'rematch-no' : 'rematch-yes');
   };
 
   togglePractice = (): void => {

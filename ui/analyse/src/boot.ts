@@ -9,6 +9,7 @@ export function replay(opts: AnalyseOpts, start: (opts: AnalyseOpts) => AnalyseC
 
   opts.$meta = $('.analyse__side .game__meta').clone();
   opts.$streamers = $('.analyse__side .context-streamers').clone();
+  opts.$buttons = $('.analyse__side .game__buttons').clone();
   opts.$underboard = $('.analyse__underboard').clone();
   opts.initialPly = 'url';
 

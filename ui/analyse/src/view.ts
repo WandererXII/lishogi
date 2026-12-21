@@ -254,6 +254,10 @@ function controls(ctrl: AnalyseCtrl) {
   ]);
 }
 
+function scrollToElement(selector: string) {
+  document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 function allControls(ctrl: AnalyseCtrl) {
   const menu = {
     act: 'menu',
@@ -265,6 +269,17 @@ function allControls(ctrl: AnalyseCtrl) {
   const canJumpPrev = ctrl.path !== '';
   const canJumpNext = !!ctrl.node.children[0];
 
+  const canPractice = ctrl.ceval.possible && ctrl.ceval.allowed() && !ctrl.isGamebook();
+  const practice = ctrl.forecast
+    ? undefined
+    : {
+        title: i18n('practiceWithComputer'),
+        act: 'practice',
+        icon: icons.bullseye,
+        cls: { active: !!ctrl.practice, disabled: !canPractice },
+      };
+  const study = ctrl.study;
+
   return boardControls({
     col1:
       ctrl.opts.mode === 'analyse'
@@ -275,65 +290,69 @@ function allControls(ctrl: AnalyseCtrl) {
               text: i18nVariant(ctrl.data.game.variant.key),
               cls: { 'variant-selector': true, text: true },
             },
-            {
-              act: 'practice',
-              icon: icons.bullseye,
-            },
+            practice,
             menu,
           ]
         : [
-            {
-              text: 'Shared',
-              icon: icons.people,
-              act: 'shared',
-            },
-            ctrl.opts.mode === 'replay'
+            study
               ? {
-                  icon: icons.challenge,
-                  act: 'rematch',
+                  title: i18n('study:members'),
+                  icon: icons.people,
+                  act: 'members',
                 }
               : undefined,
-            {
-              icon: icons.talk,
-              act: 'chat',
-            },
-            ctrl.study
+            ctrl.canRematch()
               ? {
-                  icon: ctrl.study.data.liked ? icons.heartFull : icons.heartOutline,
+                  title: i18n('rematch'),
+                  icon: icons.challenge,
+                  act: 'rematch',
+                  cls: { active: ctrl.offeringRematch },
+                }
+              : undefined,
+            ctrl.opts.chat
+              ? {
+                  title: i18n('chatRoom'),
+                  icon: icons.talk,
+                  act: 'chat',
+                }
+              : undefined,
+            study
+              ? {
+                  title: i18n('study:like'),
+                  icon: study.data.liked ? icons.heartFull : icons.heartOutline,
                   act: 'like',
                 }
               : undefined,
-            ctrl.study
+            study?.members.isOwner()
               ? {
+                  title: i18n('study:editStudy'),
                   icon: icons.gear,
                   act: 'settings',
                 }
               : undefined,
+            canPractice ? practice : undefined,
             menu,
           ],
-    col2: {
-      left:
-        ctrl.embed || ctrl.forecast
-          ? undefined
-          : {
-              title: i18n('practiceWithComputer'),
-              act: 'practice',
-              icon: icons.bullseye,
-              cls: {
-                active: !!ctrl.practice,
-                disabled: !(ctrl.ceval.possible && ctrl.ceval.allowed() && !ctrl.isGamebook()),
-              },
-            },
-      right: menu,
-    },
+    col2: { left: practice, right: menu },
     onClick(act) {
       if (act === 'menu') {
         ctrl.actionMenu.toggle();
         ctrl.redraw();
       } else if (act === 'practice') {
         ctrl.togglePractice();
+        ctrl.redraw();
       } else if (act === 'variant-selector') {
         document.querySelector<HTMLElement>('.mselect__label')?.click();
+      } else if (act === 'members') {
+        ctrl.study?.vm.toolTab('members');
+        ctrl.redraw();
+        scrollToElement('.study__members');
+      } else if (act === 'chat') scrollToElement('.mchat');
+      else if (act === 'rematch') ctrl.toggleRematch();
+      else if (act === 'like') ctrl.study?.toggleLike();
+      else if (act === 'settings') {
+        ctrl.study?.form.open(true);
+        ctrl.redraw();
       }
     },
     jumps: {
@@ -471,93 +490,93 @@ export default function (ctrl: AnalyseCtrl): VNode {
           retroView(ctrl) || practiceView(ctrl),
         ]),
       gamebookPlayView ? null : controls(ctrl),
-      ctrl.embed
-        ? null
-        : h(
-            'div.analyse__underboard',
-            {
-              hook:
-                ctrl.synthetic || playable(ctrl.data)
-                  ? undefined
-                  : onInsert(elm => serverSideUnderboard(elm, ctrl)),
-            },
-            study ? studyView.underboard(ctrl) : [inputs(ctrl)],
-          ),
+      h(
+        'div.analyse__underboard',
+        {
+          hook:
+            ctrl.synthetic || playable(ctrl.data)
+              ? undefined
+              : onInsert(elm => serverSideUnderboard(elm, ctrl)),
+        },
+        study ? studyView.underboard(ctrl) : [inputs(ctrl)],
+      ),
       acplView(ctrl),
-      ctrl.embed
-        ? null
-        : h(
-            'aside.analyse__side',
-            {
-              hook: onInsert(elm => {
-                ctrl.opts.$side?.length && $(elm).replaceWith(ctrl.opts.$side);
-              }),
-            },
-            (study
-              ? [studyView.side(study)]
-              : [
-                  ctrl.forecast ? forecastView(ctrl, ctrl.forecast) : null,
-                  !ctrl.synthetic && playable(ctrl.data)
-                    ? h(
-                        'div.back-to-game',
-                        h(
-                          'a.button.button-empty.text',
-                          {
-                            attrs: {
-                              href: router.game(ctrl.data, ctrl.data.player.color),
-                              'data-icon': icons.back,
-                            },
-                          },
-                          i18n('backToGame'),
-                        ),
-                      )
-                    : null,
-                ]
-            ).concat(
-              ctrl.opts.$meta
-                ? h('div.meta', {
-                    hook: onInsert(el => {
-                      $(el).replaceWith(ctrl.opts.$meta!);
+      h(
+        'aside.analyse__side',
+        {
+          hook: onInsert(elm => {
+            ctrl.opts.$side?.length && $(elm).replaceWith(ctrl.opts.$side);
+          }),
+        },
+        (study
+          ? [studyView.side(study)]
+          : [
+              ctrl.forecast ? forecastView(ctrl, ctrl.forecast) : null,
+              !ctrl.synthetic && playable(ctrl.data)
+                ? h(
+                    'div.back-to-game',
+                    h(
+                      'a.button.button-empty.text',
+                      {
+                        attrs: {
+                          href: router.game(ctrl.data, ctrl.data.player.color),
+                          'data-icon': icons.back,
+                        },
+                      },
+                      i18n('backToGame'),
+                    ),
+                  )
+                : null,
+            ]
+        ).concat(
+          ctrl.opts.$meta
+            ? h('div.meta', {
+                hook: onInsert(el => {
+                  $(el).replaceWith(ctrl.opts.$meta!);
+                }),
+              })
+            : null,
+          ctrl.opts.$streamers
+            ? h('div.context-streamers', {
+                hook: onInsert(el => {
+                  $(el).replaceWith(ctrl.opts.$streamers!.removeClass('none'));
+                }),
+              })
+            : null,
+          ctrl.opts.$buttons
+            ? h('section.game__buttons', {
+                hook: onInsert(el => {
+                  const $buttons = ctrl.opts.$buttons!;
+                  const $rematch = $buttons.find('.rematch');
+                  if (ctrl.canRematch()) $rematch.on('click', ctrl.toggleRematch);
+                  else $rematch.remove();
+                  $(el).replaceWith($buttons);
+                }),
+              })
+            : null,
+          ctrl.opts.chat
+            ? h('section.mchat', {
+                hook: onInsert(_ => {
+                  if (ctrl.opts.chat.instance) ctrl.opts.chat.instance.destroy();
+                  ctrl.opts.chat.parseMoves = true;
+                  const live = playing(ctrl.data);
+                  ctrl.opts.chat.playerFilter = live && !ctrl.data.player.spectator;
+                  ctrl.opts.chat.spectatorNote = live && !!ctrl.data.player.spectator;
 
-                      const rematchButton = document.querySelector('.game__links .button.rematch');
-                      rematchButton?.addEventListener('click', () => {
-                        ctrl.socket.send('rematch-yes');
-                        rematchButton.classList.toggle('sent');
-                      });
-                    }),
-                  })
-                : null,
-              ctrl.opts.$streamers
-                ? h('div.context-streamers', {
-                    hook: onInsert(el => {
-                      $(el).replaceWith(ctrl.opts.$streamers!.removeClass('none'));
-                    }),
-                  })
-                : null,
-              ctrl.opts.chat
-                ? h('section.mchat', {
-                    hook: onInsert(_ => {
-                      if (ctrl.opts.chat.instance) ctrl.opts.chat.instance.destroy();
-                      ctrl.opts.chat.parseMoves = true;
-                      const live = playing(ctrl.data);
-                      ctrl.opts.chat.playerFilter = live && !ctrl.data.player.spectator;
-                      ctrl.opts.chat.spectatorNote = live && !!ctrl.data.player.spectator;
-
-                      const data = ctrl.opts.data;
-                      const sentePlayer =
-                        data.player.color === 'sente' ? data.player : data.opponent;
-                      const gotePlayer = data.player.color === 'gote' ? data.player : data.opponent;
-                      ctrl.opts.chat.players = {
-                        sente: sentePlayer.user?.id,
-                        gote: gotePlayer.user?.id,
-                      };
-                      ctrl.opts.chat.instance = makeChat(ctrl.opts.chat);
-                    }),
-                  })
-                : null,
-            ),
-          ),
-      ctrl.embed ? null : chatMembers(),
+                  const data = ctrl.opts.data;
+                  const sentePlayer = data.player.color === 'sente' ? data.player : data.opponent;
+                  const gotePlayer = data.player.color === 'gote' ? data.player : data.opponent;
+                  ctrl.opts.chat.players = {
+                    sente: sentePlayer.user?.id,
+                    gote: gotePlayer.user?.id,
+                  };
+                  ctrl.opts.chat.instance = makeChat(ctrl.opts.chat);
+                }),
+              })
+            : null,
+        ),
+      ),
+      chatMembers(),
     ],
   );
 }
