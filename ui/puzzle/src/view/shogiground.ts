@@ -77,7 +77,7 @@ function makeConfig(ctrl: Controller): SgConfig {
     },
     events: {
       move: ctrl.userMove,
-      drop: (piece, dest, prom) => ctrl.userDrop(piece as Piece, dest, prom),
+      drop: (piece, dest) => ctrl.userDrop(piece as Piece, dest),
       insert(elements) {
         if (elements) resizeHandle(elements, ctrl.pref.resizeHandle, { visible: () => true });
       },

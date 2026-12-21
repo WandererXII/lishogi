@@ -112,14 +112,6 @@
     .rp {
       font-size: 1.3rem;
       margin-left: 1ch;
-
-      &.up {
-        color: theme.$c-good;
-      }
-
-      &.down {
-        color: theme.$c-bad;
-      }
     }
   }
 
@@ -306,9 +298,5 @@
 
   &__selector {
     margin: 1em 0;
-  }
-
-  &__study {
-    display: block;
   }
 }

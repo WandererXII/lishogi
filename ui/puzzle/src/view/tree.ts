@@ -124,7 +124,7 @@ function puzzleTitle(node: Tree.Node): string | false {
 }
 
 function renderMove(ctx: Ctx, node: Tree.Node): MaybeVNodes {
-  const ev = ctx.showComputer ? node.eval || node.ceval : undefined;
+  const ev = ctx.showComputer ? node.ceval : undefined;
   return [
     renderNotation(node),
     ev &&
@@ -189,7 +189,7 @@ export function render(ctrl: Controller): VNode {
       hook: {
         insert: vnode => {
           const el = vnode.elm as HTMLElement;
-          if (ctrl.path !== treePath.root) autoScroll(ctrl, el);
+          autoScroll(ctrl, el);
           el.addEventListener('mousedown', (e: MouseEvent) => {
             if (defined(e.button) && e.button !== 0) return; // only touch or left click
             const path = eventPath(e);
@@ -201,7 +201,6 @@ export function render(ctrl: Controller): VNode {
           if (ctrl.vm.autoScrollNow) {
             autoScroll(ctrl, vnode.elm as HTMLElement);
             ctrl.vm.autoScrollNow = false;
-            ctrl.autoScrollRequested = false;
           } else if (ctrl.vm.autoScrollRequested) {
             if (ctrl.vm.path !== treePath.root) autoScroll(ctrl, vnode.elm as HTMLElement);
             ctrl.vm.autoScrollRequested = false;

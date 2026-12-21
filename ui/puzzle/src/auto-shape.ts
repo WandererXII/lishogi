@@ -11,7 +11,6 @@ interface Opts {
   vm: Vm;
   ceval: CevalCtrl;
   ground: SgApi;
-  nextNodeBest?: Usi;
   threatMode: boolean;
 }
 
@@ -51,14 +50,9 @@ export default function (opts: Opts): DrawShape[] {
   if (hovering && hovering.sfen === n.sfen)
     shapes = shapes.concat(makeAutoShapesFromUsi(hovering.usi, turnColor, 'engine'));
   if (opts.ceval.showAutoShapes() && opts.vm.showComputer()) {
-    if (n.eval) shapes = shapes.concat(makeAutoShapesFromUsi(n.eval.best!, turnColor, 'engine'));
     if (!hovering && Number(opts.ceval.multiPv())) {
-      const useCur = !opts.nextNodeBest && opts.ceval.enabled();
-      const nextBest = useCur && n.ceval ? n.ceval.pvs[0].moves[0] : opts.nextNodeBest;
-      if (nextBest)
-        shapes = shapes.concat(
-          makeAutoShapesFromUsi(nextBest, turnColor, useCur && n.ceval ? 'engine' : 'engineThreat'),
-        );
+      const nextBest = opts.ceval.enabled() && n.ceval ? n.ceval.pvs[0].moves[0] : undefined;
+      if (nextBest) shapes = shapes.concat(makeAutoShapesFromUsi(nextBest, turnColor, 'engine'));
       if (opts.ceval.enabled() && n.ceval?.pvs?.[1] && !(opts.threatMode && n.threat?.pvs[2])) {
         n.ceval.pvs.forEach((pv, i) => {
           if (pv.moves[0] === nextBest) return;

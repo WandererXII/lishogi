@@ -172,7 +172,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     playUserMove(orig, dest, prom);
   }
 
-  function userDrop(piece: Piece, dest: Key, _prom: boolean): void {
+  function userDrop(piece: Piece, dest: Key): void {
     playUserDrop(piece, dest);
   }
 
@@ -443,7 +443,6 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
         ceval: ceval,
         ground: shogiground,
         threatMode: threatMode(),
-        nextNodeBest: nextNodeBest(),
       }),
     );
   }
@@ -600,7 +599,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   });
 
   function playBestMove(): void {
-    const usi = nextNodeBest() || vm.node.ceval?.pvs[0].moves[0];
+    const usi = vm.node.ceval?.pvs[0].moves[0];
     if (usi) playUsi(usi);
   }
 
@@ -665,7 +664,6 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     nextNodeBest,
     userMove,
     userDrop,
-    playUsi,
     playUsiList,
     showEvalGauge() {
       return vm.showComputer() && ceval.showGauge() && ceval.enabled();
@@ -676,7 +674,6 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     getNode() {
       return vm.node;
     },
-    position,
     showComputer: vm.showComputer,
     redraw,
     ongoing: false,
