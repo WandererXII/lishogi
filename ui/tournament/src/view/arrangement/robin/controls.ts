@@ -12,6 +12,10 @@ export function robinControls(ctrl: TournamentController): VNode {
         insert: () => {
           robinArrowControls(ctrl);
         },
+        // players joining or leaving change the grid width without a scroll or resize
+        postpatch: () => {
+          requestAnimationFrame(() => refreshArrows?.());
+        },
         destroy: () => {
           cleanupRobinArrowControls();
         },
@@ -30,6 +34,7 @@ export function robinControls(ctrl: TournamentController): VNode {
 }
 
 let listeners: (() => void)[] = [];
+let refreshArrows: (() => void) | undefined;
 function robinArrowControls(ctrl: TournamentController) {
   const container = document.querySelector('.r-table-wrap-arrs') as HTMLElement;
   const table = container.querySelector('table') as HTMLElement;
@@ -90,10 +95,18 @@ function robinArrowControls(ctrl: TournamentController) {
     attachListener(window, 'resize', updateArrowState),
   ];
 
+  refreshArrows = () => {
+    if (container.isConnected) updateArrowState();
+    else {
+      cleanupRobinArrowControls();
+      robinArrowControls(ctrl);
+    }
+  };
   updateArrowState();
 }
 
 function cleanupRobinArrowControls() {
+  refreshArrows = undefined;
   listeners.forEach(unbind => {
     unbind();
   });

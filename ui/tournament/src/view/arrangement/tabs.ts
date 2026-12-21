@@ -8,8 +8,13 @@ import { arrangements } from './arrangements';
 import { challenges } from './challenges';
 import { players } from './players';
 
-const allTabs = ['games', 'players', 'challenges'] as const;
-export type Tab = (typeof allTabs)[number];
+export type Tab = 'games' | 'players' | 'challenges';
+
+// a stored selection may point to the challenges tab while it is unavailable here
+function shownTab(ctrl: TournamentController): string | undefined {
+  const t = ctrl.activeTab?.();
+  return t === 'challenges' && (!isIn(ctrl) || ctrl.data.isFinished) ? 'games' : t;
+}
 
 function tab(
   ctrl: TournamentController,
@@ -17,17 +22,25 @@ function tab(
   content: MaybeVNodes,
   kls: Record<string, boolean> = {},
 ): VNode {
+  const select = () => {
+    ctrl.activeTab?.(tab);
+    ctrl.redraw();
+  };
   return h(
     'span',
     {
       class: {
-        active: tab === ctrl.activeTab?.(),
+        active: tab === shownTab(ctrl),
         ...kls,
       },
+      attrs: { role: 'button', tabindex: kls.hidden || kls.disabled ? -1 : 0 },
       on: {
-        mousedown: () => {
-          ctrl.activeTab?.(tab);
-          ctrl.redraw();
+        mousedown: select,
+        keydown: (e: KeyboardEvent) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            select();
+          }
         },
       },
     },
@@ -46,26 +59,21 @@ function tabs(ctrl: TournamentController, usedTabs: Tab[], asControls = false): 
     },
     [
       ...usedTabs.map(t => {
-        switch (t) {
-          case 'players':
-            return tab(ctrl, 'players', [i18n('players')]);
-          case 'games':
-            return tab(ctrl, 'games', [i18n('games')]);
-          case 'challenges':
-            return tab(
-              ctrl,
-              'challenges',
-              [i18n('challenges'), challengesLength > 0 ? ` (${challengesLength})` : undefined],
-              {
-                hidden: !isIn(ctrl) && !ctrl.data.isFinished && asControls,
-                disabled: !isIn(ctrl) || !!ctrl.data.isFinished,
-              },
-            );
-          default:
-            return null;
-        }
+        if (t === 'players') return tab(ctrl, 'players', [i18n('players')]);
+        if (t === 'games') return tab(ctrl, 'games', [i18n('games')]);
+        return tab(
+          ctrl,
+          'challenges',
+          [i18n('challenges'), challengesLength > 0 ? ` (${challengesLength})` : undefined],
+          {
+            hidden: !isIn(ctrl) && !ctrl.data.isFinished && asControls,
+            disabled: !isIn(ctrl) || !!ctrl.data.isFinished,
+          },
+        );
       }),
-      !isIn(ctrl) && asControls ? h('div.right', joinWithdraw(ctrl)) : undefined,
+      (!isIn(ctrl) || !ctrl.data.isStarted) && asControls
+        ? h('div.right', joinWithdraw(ctrl))
+        : undefined,
     ],
   );
 }
@@ -77,9 +85,9 @@ export function tabulatedView(
 ): VNode {
   return h('div.tabs-wrap', [
     tabs(ctrl, usedTabs, asControls),
-    ctrl.activeTab?.() === 'players'
+    shownTab(ctrl) === 'players'
       ? players(ctrl)
-      : ctrl.activeTab?.() === 'challenges'
+      : shownTab(ctrl) === 'challenges'
         ? challenges(ctrl)
         : arrangements(ctrl),
   ]);

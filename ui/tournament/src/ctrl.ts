@@ -1,6 +1,7 @@
 import type { Challenge, ChallengeData } from 'challenge/interfaces';
 import { randomNumber } from 'common/common';
 import { type StoredJsonProp, type StoredProp, storedJsonProp, storedProp } from 'common/storage';
+import { wsSend } from 'common/ws';
 import { ids } from 'game/status';
 import type {
   Arrangement,
@@ -65,7 +66,6 @@ export default class TournamentController {
   reloading: string | undefined;
   lastReloaded: number | undefined = Date.now();
   redraw: () => void;
-  nbWatchers = 0;
 
   private lastStorage = window.lishogi.storage.make('last-redirect');
 
@@ -111,27 +111,35 @@ export default class TournamentController {
     window.addEventListener('hashchange', () => {
       this.hashChange(true);
     });
-    // reload on reconnection
+    // reload on reconnection: missed room broadcasts and challenge snapshots aren't replayed
+    let disconnected = false;
+    window.lishogi.pubsub.on('socket.close', () => {
+      disconnected = true;
+    });
     window.lishogi.pubsub.on('socket.open', () => {
-      if (this.lastReloaded && Date.now() - this.lastReloaded > 10000) {
+      const reconnected = disconnected;
+      disconnected = false;
+      if (reconnected && this.opts.userId && !this.isArena()) xhr.challenges(this);
+      // the server forgets watched games on disconnect
+      if (reconnected && this.data.featured) wsSend('startWatching', this.data.featured.id);
+      if (reconnected || (this.lastReloaded && Date.now() - this.lastReloaded > 10000)) {
         this.lastReloaded = Date.now();
         this.askReload();
       }
     });
-    window.lishogi.pubsub.on('socket.in.crowd', data => {
-      this.nbWatchers = data.nb;
-    });
-    window.lishogi.pubsub.on('socket.in.challenges', (data: ChallengeData) => {
-      const filter: (c: Challenge) => boolean = (c: Challenge) => {
-        return !!c.tourInfo && c.tourInfo.tourId === this.data.id;
-      };
-      this.challengeData = {
-        in: data.in.filter(filter),
-        out: data.out.filter(filter),
-      };
-      this.redraw();
-    });
+    window.lishogi.pubsub.on('socket.in.challenges', this.setChallenges);
   }
+
+  setChallenges = (data: ChallengeData): void => {
+    const filter: (c: Challenge) => boolean = (c: Challenge) => {
+      return !!c.tourInfo && c.tourInfo.tourId === this.data.id;
+    };
+    this.challengeData = {
+      in: data.in.filter(filter),
+      out: data.out.filter(filter),
+    };
+    this.redraw();
+  };
 
   hashChange = (redraw = false): void => {
     const hash = window.location.hash.slice(1);
@@ -139,7 +147,8 @@ export default class TournamentController {
     if (this.data.system === 'robin') {
       const id = userIds.length === 2 ? this.makeRobinId(userIds as [string, string]) : undefined;
       if (id) this.arrangement = this.findOrCreateArrangement(id);
-    } else if (hash.length === 8) this.arrangement = this.findArrangement(hash);
+    } else if (this.isOrganized() && hash.length === 8)
+      this.arrangement = this.findArrangement(hash);
     if (redraw) this.redraw();
   };
 

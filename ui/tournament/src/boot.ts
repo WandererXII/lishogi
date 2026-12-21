@@ -17,7 +17,7 @@ export function boot(
 
   if (opts.playerManagementButton) {
     opts.playerManagementButton.addEventListener('click', () => {
-      ctrl.playerManagement = !ctrl.playerManagement;
+      ctrl.playerManagement = !ctrl.playerManagement && !ctrl.data.isFinished;
       ctrl.redraw();
     });
   }

@@ -1,5 +1,5 @@
 import { icons } from 'common/icons';
-import { bind } from 'common/snabbdom';
+import { bindNonPassive } from 'common/snabbdom';
 import { rankFromRating, rankTag } from 'shogi/rank';
 import { opposite } from 'shogiground/util';
 import { h, type VNode } from 'snabbdom';
@@ -70,21 +70,19 @@ function renderDuel(battle?: TeamBattle, duelTeams?: DuelTeams) {
     );
 }
 
-export default function (ctrl: TournamentController): VNode | undefined {
-  return ctrl.isRobin() || ctrl.isOrganized()
-    ? undefined
-    : h('div.tour__table', [
-        ctrl.data.featured ? featured(ctrl.data.featured) : null,
-        ctrl.data.duels.length
-          ? h(
-              'section.tour__duels',
-              {
-                hook: bind('click', _ => !ctrl.disableClicks),
-              },
-              [h('h2', 'Top games')].concat(
-                ctrl.data.duels.map(renderDuel(ctrl.data.teamBattle, ctrl.data.duelTeams)),
-              ),
-            )
-          : null,
-      ]);
+export default function (ctrl: TournamentController): VNode {
+  return h('div.tour__table', [
+    ctrl.data.featured ? featured(ctrl.data.featured) : null,
+    ctrl.data.duels.length
+      ? h(
+          'section.tour__duels',
+          {
+            hook: bindNonPassive('click', _ => !ctrl.disableClicks),
+          },
+          [h('h2', 'Top games')].concat(
+            ctrl.data.duels.map(renderDuel(ctrl.data.teamBattle, ctrl.data.duelTeams)),
+          ),
+        )
+      : null,
+  ]);
 }

@@ -85,9 +85,25 @@ function reload(ctrl: TournamentController, partial = true): Promise<void> {
       .then(data => {
         ctrl.reload(data);
         ctrl.redraw();
-        const extraDelay = Math.floor(ctrl.nbWatchers) * (data.me ? 1 : 3);
-        return new Promise(resolve => setTimeout(resolve, extraDelay));
       }, onFail);
+}
+
+const challenges = (ctrl: TournamentController): Promise<void> =>
+  window.lishogi.xhr
+    .json('GET', '/challenge')
+    .then(ctrl.setChallenges)
+    .catch(() => {});
+
+// a queued ordinary reload must not replace a queued full one
+let fullReloadPending = false;
+const throttledReloadSoon = throttle(4000, (ctrl: TournamentController) => {
+  const partial = !fullReloadPending;
+  fullReloadPending = false;
+  return reload(ctrl, partial);
+});
+function reloadSoon(ctrl: TournamentController, partial = true): void {
+  if (!partial) fullReloadPending = true;
+  throttledReloadSoon(ctrl);
 }
 
 const playerInfo = (ctrl: TournamentController, userId: string): Promise<void> =>
@@ -112,6 +128,7 @@ interface Xhr {
   reloadNow: (...args: any[]) => void;
   playerInfo: typeof playerInfo;
   teamInfo: typeof teamInfo;
+  challenges: typeof challenges;
 }
 
 const xhrFunctions: Xhr = {
@@ -120,10 +137,11 @@ const xhrFunctions: Xhr = {
   challenge: throttle(1000, challenge),
   loadPage: throttle(1000, loadPage),
   loadPageOf: loadPageOf,
-  reloadSoon: throttle(4000, reload),
+  reloadSoon,
   reloadNow: throttle(500, reload),
   playerInfo: playerInfo,
   teamInfo: teamInfo,
+  challenges,
 };
 
 export default xhrFunctions;

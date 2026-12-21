@@ -1,5 +1,5 @@
 import { icons } from 'common/icons';
-import { destroy, initOneWithState } from 'common/mini-board';
+import { destroy, initOneWithState, update } from 'common/mini-board';
 import { numberFormat } from 'common/number';
 import { bind, dataIcon, type MaybeVNode, type MaybeVNodes, proverb } from 'common/snabbdom';
 import { i18n } from 'i18n';
@@ -14,6 +14,7 @@ export function miniBoard(game: Featured): VNode {
     `a.mini-board.v-${game.variant}.mini-board-${game.id}`,
     {
       key: game.id,
+      sfen: game.sfen,
       attrs: {
         href: `/${game.id}${game.color === 'sente' ? '' : '/gote'}`,
       },
@@ -24,7 +25,12 @@ export function miniBoard(game: Featured): VNode {
             sfen: game.sfen,
             orientation: game.color,
             lastMove: game.lastMove,
+            live: game.id,
           });
+        },
+        postpatch(old, vnode) {
+          if (old.data?.sfen !== game.sfen)
+            update(vnode.elm as HTMLElement, game.sfen, game.lastMove);
         },
         destroy: vnode => destroy(vnode.elm as HTMLElement),
       },
