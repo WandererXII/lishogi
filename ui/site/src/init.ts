@@ -122,19 +122,6 @@ export function init(): void {
       return false;
     });
 
-    $('.mselect .button').on('click', function (this: HTMLElement) {
-      const $p = $(this).parent();
-      $p.toggleClass('shown');
-      setTimeout(() => {
-        const handler = (e: JQuery.ClickEvent) => {
-          if ($.contains($p[0], e.target)) return;
-          $p.removeClass('shown');
-          $('html').off('click', handler);
-        };
-        $('html').on('click', handler);
-      }, 10);
-    });
-
     initTooltips();
 
     window.addEventListener('resize', () =>

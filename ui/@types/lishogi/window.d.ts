@@ -63,7 +63,6 @@ declare global {
       timeago: {
         render(nodes: HTMLElement | HTMLElement[]): void;
         format(date: number | Date): string;
-        absolute(date: number | Date): string;
       };
 
       // file://./../../site/src/challenge.ts

@@ -83,6 +83,3 @@ export function render(nodes: HTMLElement[]): void {
 export function format(date: Date): string {
   return formatDiff((Date.now() - toDate(date).getTime()) / 1000);
 }
-export function absolute(date: Date): string {
-  return formatter()(toDate(date));
-}

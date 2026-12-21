@@ -7,7 +7,7 @@ import { pubsub } from '../pubsub';
 import { StrongSocket } from '../socket';
 import { createSound } from '../sound';
 import { storage, tempStorage } from '../storage';
-import { absolute as tAbsolute, format as tFormat, render as tRender } from '../timeago';
+import { format as tFormat, render as tRender } from '../timeago';
 import { hookTooltip } from '../tooltip';
 import { userAutocomplete } from '../user-autocomplete';
 import { generateSri } from '../util';
@@ -38,7 +38,6 @@ lishogi.sound = createSound();
 
 lishogi.timeago = {
   render: tRender,
-  absolute: tAbsolute,
   format: tFormat,
 };
 
