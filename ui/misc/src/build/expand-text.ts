@@ -36,11 +36,11 @@ function toYouTubeEmbedUrl(url: string | undefined): Parsed | undefined {
   if (!m) return;
   let start = 0;
   m[2].split('&').forEach(p => {
-    const s = p.split('=');
-    if (s[0] === 't' || s[0] === 'start') {
-      if (s[1].match(/^\d+$/)) start = Number.parseInt(s[1]);
+    const [k, v = ''] = p.split('=');
+    if (k === 't' || k === 'start') {
+      if (v.match(/^\d+$/)) start = Number.parseInt(v);
       else {
-        const n = s[1].match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/);
+        const n = v.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/);
         start = n
           ? (Number.parseInt(n[1]) || 0) * 3600 +
             (Number.parseInt(n[2]) || 0) * 60 +
@@ -66,9 +66,9 @@ function toTwitterEmbedUrl(url: string | undefined): Parsed | undefined {
     : undefined;
 }
 
-const domain = window.location.host;
+const siteUrl = `^https?://(?:www\\.)?${window.location.host.replace(/\./g, '\\.')}/`;
 
-// list of urls that get matched as game, because their length is 8
+// site routes that look like game ids, because their length is 8
 const denyList = [
   'training',
   'features',
@@ -77,24 +77,21 @@ const denyList = [
   'practice',
   'streamer',
   'analysis',
-].map(p => `${domain}/${p}`);
-function shouldSkipUrl(url: string) {
-  return denyList.some(p => url.includes(p));
-}
+];
 
 function toStudyEmbedUrl(url: string | undefined): Parsed | undefined {
-  const studyRegex = new RegExp(`${domain}/study/(?:embed/)?(\\w{8})/(\\w{8})(#\\d+)?\\b`, 'i');
+  const studyRegex = new RegExp(`${siteUrl}study/(?:embed/)?(\\w{8})/(\\w{8})(#\\d+)?\\b`, 'i');
   const m = url?.match(studyRegex);
   return m ? { type: 'study', src: `/study/embed/${m[1]}/${m[2]}${m[3] || ''}` } : undefined;
 }
 
 function toGameEmbedUrl(url: string | undefined): Parsed | undefined {
   const gameRegex = new RegExp(
-    `${domain}/(?:embed/)?(\\w{8})(?:(?:/(sente|gote))|\\w{4}|)(#\\d+)?\\b`,
+    `${siteUrl}(?:embed/)?(\\w{8})(?:/(sente|gote)|\\w{4})?/?(?:\\?[^#]*)?(#\\d+)?$`,
     'i',
   );
   const m = url?.match(gameRegex);
-  if (!m || !url || shouldSkipUrl(url)) return;
+  if (!m || denyList.includes(m[1].toLowerCase())) return;
 
   let src = `/embed/${m[1]}`;
   if (m[2]) src += `/${m[2]}`; // orientation
@@ -276,7 +273,7 @@ function parseShape(s: string, variant: VariantKey): DrawShape | undefined {
 
   // 1a1b, 2a3b+
   const usiMove = parseUsi(token);
-  if (usiMove && 'from' in usiMove && usiMove.to) {
+  if (usiMove && 'from' in usiMove && defined(usiMove.to)) {
     return {
       orig: makeSquareName(usiMove.from),
       dest: makeSquareName(usiMove.to),
