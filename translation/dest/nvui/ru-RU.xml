@@ -5,11 +5,20 @@
   <string name="pieces">Фигуры</string>
   <string name="board">Доска</string>
   <string name="hands">Фигуры на руках</string>
-  <string name="none" comment="No pieces in hand">Отсутствуют</string>
   <string name="moves" comment="Followed by list of moves">Ходы</string>
   <string name="currentPosition">Текущая позиция</string>
   <string name="moveForm">Ввод хода</string>
   <string name="commandInput">Ввод команды</string>
   <string name="commands">Команды</string>
   <string name="useArrowKeys">Используйте стрелки для навигации по игре</string>
+  <string name="gamePaused">Game paused.</string>
+  <string name="acplPending" comment="ACPL: average centipawn loss. The computer analysis is not finished yet">ACPL pending</string>
+  <string name="acplUnavailable" comment="ACPL: average centipawn loss">ACPL unavailable</string>
+  <string name="selectAMove" comment="First entry of a list of moves">Select a move</string>
+  <plurals name="nbByoyomiPeriodsLeft">
+    <item quantity="one">%s byoyomi period left</item>
+    <item quantity="few">%s byoyomi periods left</item>
+    <item quantity="many">%s byoyomi periods left</item>
+    <item quantity="other">%s byoyomi periods left</item>
+  </plurals>
 </resources>
