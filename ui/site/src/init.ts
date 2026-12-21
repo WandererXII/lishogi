@@ -263,7 +263,9 @@ export function init(): void {
       }, 10);
       return false;
     });
-    $('a.delete, input.delete').on('click', () => confirm(i18n('delete')));
+    $('a.delete, input.delete').on('click', function (this: HTMLElement) {
+      return confirm(this.dataset.confirm || i18n('delete'));
+    });
     $('body').on('click', 'input.confirm, button.confirm', function (this: HTMLElement) {
       return confirm($(this).attr('title') || i18n('confirm'));
     });
