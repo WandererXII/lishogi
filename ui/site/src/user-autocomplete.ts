@@ -1,6 +1,7 @@
 import { flagUrl, loadCssPath, loadVendorScript } from 'common/assets';
 import { spinnerHtml } from 'common/spinner';
 import { escapeHtml } from 'common/string';
+import { i18n } from 'i18n';
 import { pubsub } from './pubsub';
 import { json } from './xhr';
 
@@ -57,7 +58,7 @@ export async function userAutocomplete(
       maxResults: 10,
       noResults: true,
       element(list) {
-        if (!players.length) list.innerHTML = '<div class="empty">No player found</div>';
+        if (!players.length) list.innerHTML = `<div class="empty">${i18n('noPlayerFound')}</div>`;
         pubsub.emit('content_loaded');
       },
     },

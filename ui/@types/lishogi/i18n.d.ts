@@ -1163,6 +1163,7 @@ declare global {
     | 'orInviteLishogiUser'
     | 'website'
     | 'dragToResize'
+    | 'noPlayerFound'
     | 'activity:activity'
     | 'activity:hostedALiveStream'
     | 'activity:signedUp'

@@ -330,10 +330,10 @@ export function init(): void {
           </a>
           <div class="actions">
             <a class="withdraw text" href="${url}/withdraw" data-icon="${icons.pause}">
-              Pause
+              ${i18n('pause')}
             </a>
             <a class="text" href="${url}" data-icon="${icons.play}">
-              Resume
+              ${i18n('backToTournament')}
             </a>
           </div>
         </div>`,

@@ -1147,4 +1147,5 @@
 	<string name="orInviteLishogiUser">Or invite a Lishogi user</string>
 	<string name="website">Website</string>
 	<string name="dragToResize" comment="Tooltip on the board resize handle">Drag to resize</string>
+	<string name="noPlayerFound" comment="User search returned no match">No player found</string>
 </resources>

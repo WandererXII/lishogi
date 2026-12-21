@@ -977,6 +977,7 @@ object I18nKeys {
   val `orInviteLishogiUser` = new I18nKey("orInviteLishogiUser")
   val `website` = new I18nKey("website")
   val `dragToResize` = new I18nKey("dragToResize")
+  val `noPlayerFound` = new I18nKey("noPlayerFound")
   val `opponentLeftCounter` = new I18nKey("opponentLeftCounter")
   val `nbMoves` = new I18nKey("nbMoves")
   val `nbPlayers` = new I18nKey("nbPlayers")
