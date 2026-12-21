@@ -75,6 +75,8 @@ case class Simul(
 
   def nbAccepted = applicants.count(_.accepted)
 
+  def isFull = nbAccepted >= lila.game.Game.maxPlayingRealtime
+
   def startable = isCreated && nbAccepted > 1
 
   def popular = nbAccepted >= 3

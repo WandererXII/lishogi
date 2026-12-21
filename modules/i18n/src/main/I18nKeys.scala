@@ -906,6 +906,7 @@ object I18nKeys {
   val `pageReload` = new I18nKey("pageReload")
   val `acceptPlayersStartSimul` = new I18nKey("acceptPlayersStartSimul")
   val `acceptRandomCandidate` = new I18nKey("acceptRandomCandidate")
+  val `simulIsFull` = new I18nKey("simulIsFull")
   val `exploreSiteAndHaveFun` = new I18nKey("exploreSiteAndHaveFun")
   val `hakoiriMusumeExplanation` = new I18nKey("hakoiriMusumeExplanation")
   val `startDate` = new I18nKey("startDate")

@@ -138,7 +138,7 @@ final class SimulApi(
   private val joinPropagated = new lila.memo.ExpireSetMemo(1 day)
 
   private def withApplicant(simul: Simul, user: User, variantKey: String): Simul =
-    if (simul.nbAccepted >= Game.maxPlayingRealtime) simul
+    if (simul.isFull) simul
     else {
       val updated = Variant(variantKey).filter(simul.variants.contains).fold(simul) { variant =>
         simul addApplicant SimulApplicant.make(
@@ -166,7 +166,7 @@ final class SimulApi(
     userRepo byId userId flatMap {
       _ ?? { user =>
         WithSimul(repo.findCreated, simulId) { simul =>
-          if (accepted && simul.nbAccepted >= Game.maxPlayingRealtime) simul
+          if (accepted && simul.isFull) simul
           else simul.accept(user.id, accepted)
         }
       }

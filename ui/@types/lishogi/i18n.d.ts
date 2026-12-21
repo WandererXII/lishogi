@@ -1101,6 +1101,7 @@ declare global {
     | 'pageReload'
     | 'acceptPlayersStartSimul'
     | 'acceptRandomCandidate'
+    | 'simulIsFull'
     | 'exploreSiteAndHaveFun'
     | 'hakoiriMusumeExplanation'
     | 'startDate'

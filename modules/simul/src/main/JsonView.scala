@@ -41,6 +41,7 @@ final class JsonView(
         "pairings"   -> pairings,
       )
       .add("team", team)
+      .add("isFull" -> (simul.isCreated && simul.isFull))
       .add("proverb" -> simul.isCreated.option(lila.common.Proverb.one(simul.id)))
 
   def apiJson(simul: Simul): Fu[JsObject] =

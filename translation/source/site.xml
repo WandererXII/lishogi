@@ -1076,6 +1076,7 @@
 	</plurals>
 	<string name="acceptPlayersStartSimul">Once you've accepted two or more players, you can start the simul.</string>
 	<string name="acceptRandomCandidate">Accept random candidate</string>
+	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation" comment="Mini game on 404 pages">Help the king escape through the bottom opening of the board by sliding the pieces.</string>
 	<string name="startDate">Start date</string>

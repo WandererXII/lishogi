@@ -90,10 +90,11 @@ export default function (ctrl: SimulCtrl): MaybeVNodes {
                     'td.action',
                     isHost
                       ? [
-                          h('a.button', {
+                          h('button.button', {
                             attrs: {
                               'data-icon': icons.right,
                               title: i18n('accept'),
+                              disabled: !!ctrl.data.isFull,
                             },
                             hook: bind('click', () =>
                               xhr.accept(applicant.player.id)(ctrl.data.id),
@@ -140,7 +141,7 @@ export default function (ctrl: SimulCtrl): MaybeVNodes {
                     'td.action',
                     isHost
                       ? [
-                          h('a.button.button-red', {
+                          h('button.button.button-red', {
                             attrs: {
                               'data-icon': icons.cancel,
                               title: i18n('decline'),
@@ -198,16 +199,18 @@ export default function (ctrl: SimulCtrl): MaybeVNodes {
   ];
 }
 
-const joinButton = (ctrl: SimulCtrl) =>
-  ctrl.loader === 'join'
+const joinButton = (ctrl: SimulCtrl) => {
+  const blocked = ctrl.teamBlock() || !!ctrl.data.isFull;
+  return ctrl.loader === 'join'
     ? ddloader()
     : h(
-        `a.button.text${ctrl.teamBlock() ? '.disabled' : ''}`,
+        `button.button.text${blocked ? '.disabled' : ''}`,
         {
           attrs: {
-            'data-icon': icons.play,
+            'data-icon': ctrl.data.isFull ? icons.cancel : icons.play,
+            disabled: blocked,
           },
-          hook: ctrl.teamBlock()
+          hook: blocked
             ? {}
             : bind('click', () => {
                 if (ctrl.data.variants.length === 1) {
@@ -220,16 +223,19 @@ const joinButton = (ctrl: SimulCtrl) =>
                 }
               }),
         },
-        ctrl.teamBlock() && ctrl.data.team
-          ? i18nFormat('mustBeInTeam', ctrl.data.team.name)
-          : i18n('join'),
+        ctrl.data.isFull
+          ? i18n('simulIsFull')
+          : ctrl.teamBlock() && ctrl.data.team
+            ? i18nFormat('mustBeInTeam', ctrl.data.team.name)
+            : i18n('join'),
       );
+};
 
 const withdrawButton = (ctrl: SimulCtrl) =>
   ctrl.loader === 'withdraw'
     ? ddloader()
     : h(
-        'a.button',
+        'button.button',
         {
           hook: bind('click', () => {
             ctrl.loader = 'withdraw';
@@ -244,10 +250,11 @@ const byName = (a: Applicant, b: Applicant) => (a.player.name > b.player.name ? 
 
 const randomButton = (ctrl: SimulCtrl) =>
   h(
-    'a.button.text.random-accept',
+    `button.button.text.random-accept${ctrl.data.isFull ? '.disabled' : ''}`,
     {
       attrs: {
         'data-icon': icons.correct,
+        disabled: !!ctrl.data.isFull,
       },
       hook: bind('click', () => {
         const candidates = ctrl.candidates();
@@ -255,7 +262,7 @@ const randomButton = (ctrl: SimulCtrl) =>
         xhr.accept(randomCandidate.player.id)(ctrl.data.id);
       }),
     },
-    i18n('acceptRandomCandidate'),
+    ctrl.data.isFull ? i18n('simulIsFull') : i18n('acceptRandomCandidate'),
   );
 
 const hostButtons = (ctrl: SimulCtrl, accepted: Applicant[]) => [
