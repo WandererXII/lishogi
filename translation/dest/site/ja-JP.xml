@@ -90,6 +90,7 @@
 	<string name="serverAnalysis">サーバー解析</string>
 	<string name="usingServerAnalysis">サーバー解析を使用</string>
 	<string name="loadingEngine">エンジン読み込み中…</string>
+	<string name="engineFailedToLoad">Engine failed to load</string>
 	<string name="cloudAnalysis">クラウド解析</string>
 	<string name="localAnalysis">ローカル解析</string>
 	<string name="goDeeper" comment="Engine depth">もっと深く</string>
@@ -572,6 +573,12 @@
 	<string name="reply">返信</string>
 	<string name="message">メッセージ</string>
 	<string name="xIsTyping" comment="Username is typing...">%s が入力中...</string>
+	<string name="loadMore" comment="Button loading older messages">Load more</string>
+	<string name="thisConversationIsBlocked">This conversation is blocked.</string>
+	<string name="xDoesNotAcceptNewMessages">%s doesn\'t accept new messages.</string>
+	<string name="messageTooLong">The message is too long.</string>
+	<string name="messageNotSent">Your message was not sent.</string>
+	<string name="tooManyMessagesNotSent">You are sending too many messages. Your message was not sent.</string>
 	<string name="createTheTopic">トピックを作成</string>
 	<string name="reportAUser">プレイヤーの報告</string>
 	<string name="user">プレイヤー</string>
@@ -1027,6 +1034,7 @@
 	</plurals>
 	<string name="acceptPlayersStartSimul">2人以上の対局者を承認したら、多面指しを開始できます。</string>
 	<string name="acceptRandomCandidate">ランダムな参加希望者を承認する</string>
+	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">サイトを探索して楽しんでください :)</string>
 	<string name="hakoiriMusumeExplanation" comment="Mini game on 404 pages">駒をスライドさせて、王様を盤の下の出口から脱出させよう。</string>
 	<string name="startDate">開始日</string>
@@ -1087,6 +1095,15 @@
 	<string name="notificationPopupsDisabled">Notification popups disabled by browser setting</string>
 	<string name="failedToLoadNotifications">Failed to load notifications</string>
 	<string name="failedToClearNotifications">Failed to clear notifications</string>
+	<string name="failedToLoadChallenges">Failed to load challenges</string>
+	<string name="failedToDeclineChallenge">Failed to decline the challenge</string>
+	<string name="failedToCancelChallenge">Failed to cancel the challenge</string>
+	<string name="failedToUpdateSubscription" comment="Forum topic notifications">Failed to update the subscription</string>
+	<string name="failedToSaveCategories" comment="Article categories">Failed to save categories</string>
+	<string name="imageStillUploading">The image is still uploading, please wait before saving.</string>
+	<string name="copyUrl" comment="Tooltip on a button that copies a link">Copy URL</string>
+	<string name="orInviteLishogiUser">Or invite a Lishogi user</string>
 	<string name="website">Website</string>
 	<string name="dragToResize" comment="Tooltip on the board resize handle">Drag to resize</string>
+	<string name="noPlayerFound" comment="User search returned no match">No player found</string>
 </resources>
