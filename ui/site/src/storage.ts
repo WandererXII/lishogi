@@ -7,14 +7,15 @@ function safe<T>(f: () => T, fallback: T): T {
   }
 }
 
-function buildStorage(storage: Storage): LishogiStorageHelper {
+function buildStorage(getStorage: () => Storage): LishogiStorageHelper {
+  const storage = safe<Storage | undefined>(getStorage, undefined);
   const api: LishogiStorageHelper = {
-    get: k => safe(() => storage.getItem(k), null),
-    set: (k, v) => safe(() => storage.setItem(k, v), undefined),
+    get: k => safe(() => storage!.getItem(k), null),
+    set: (k, v) => safe(() => storage!.setItem(k, v), undefined),
     fire: (k, v) =>
       safe(
         () =>
-          storage.setItem(
+          storage!.setItem(
             k,
             JSON.stringify({
               sri: window.lishogi.sri,
@@ -24,7 +25,7 @@ function buildStorage(storage: Storage): LishogiStorageHelper {
           ),
         undefined,
       ),
-    remove: k => safe(() => storage.removeItem(k), undefined),
+    remove: k => safe(() => storage!.removeItem(k), undefined),
     make: k => ({
       get: () => api.get(k),
       set: v => api.set(k, v),
@@ -53,5 +54,5 @@ function buildStorage(storage: Storage): LishogiStorageHelper {
   return api;
 }
 
-export const storage: LishogiStorageHelper = buildStorage(window.localStorage);
-export const tempStorage: LishogiStorageHelper = buildStorage(window.sessionStorage);
+export const storage: LishogiStorageHelper = buildStorage(() => window.localStorage);
+export const tempStorage: LishogiStorageHelper = buildStorage(() => window.sessionStorage);

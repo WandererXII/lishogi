@@ -165,7 +165,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
 
     checkboxes.forEach(checkbox => {
       const param = checkbox.value;
-      const stored = localStorage.getItem(`game-export.notation-${param}`);
+      const stored = window.lishogi.storage.get(`game-export.notation-${param}`);
       const enabled = stored !== null ? stored === 'true' : param === 'clocks';
 
       checkbox.checked = enabled;
