@@ -20,8 +20,14 @@ import header from '../header';
 import type { ViewHandler } from '../main';
 import { numberRow } from '../util';
 
+let confettiFor: string | undefined;
+
 function confetti(data: TournamentDataFull): MaybeVNode {
-  if (data.me && data.isRecentlyFinished && once(`tournament.end.canvas.${data.id}`))
+  if (
+    confettiFor === data.id ||
+    (data.me && data.isRecentlyFinished && once(`tournament.end.canvas.${data.id}`))
+  ) {
+    confettiFor = data.id;
     return h('canvas#confetti', {
       hook: {
         insert: vnode =>
@@ -30,7 +36,7 @@ function confetti(data: TournamentDataFull): MaybeVNode {
           }),
       },
     });
-  else return null;
+  } else return null;
 }
 
 function stats(data: TournamentDataFull): VNode {

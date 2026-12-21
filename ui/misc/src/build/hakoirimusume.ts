@@ -1,4 +1,5 @@
 import { SlidingPuzzles } from '@liskadan/sliding-puzzles';
+import type { Api } from '@liskadan/sliding-puzzles/api';
 import type { Situation } from '@liskadan/sliding-puzzles/situations';
 import { i18nPluralSame } from 'i18n';
 
@@ -23,10 +24,13 @@ function move(s: Situation): void {
   updateMoveCnt(s.moves);
 }
 
+let puzzle: Api | undefined;
+
 function startPuzzle(): void {
   updateMoveCnt(0);
 
-  SlidingPuzzles(
+  puzzle?.destroy();
+  puzzle = SlidingPuzzles(
     document.getElementById('game')!,
     'G1 K K G2/G1 K K G2/B S S R/B N L R/ P1 . . P2',
     {
