@@ -79,8 +79,6 @@ export function bind(ctrl: AnalyseCtrl): void {
     }),
   );
 
-  if (ctrl.embed) return;
-
   kbd.bind(
     'space',
     preventing(() => {
@@ -128,7 +126,7 @@ export function bind(ctrl: AnalyseCtrl): void {
       't',
       preventing(() => {
         // same conditions as the "To study" action menu button
-        if (ctrl.study || ctrl.ongoing || ctrl.embed || !document.body.dataset.user) return;
+        if (ctrl.study || ctrl.ongoing || !document.body.dataset.user) return;
         ctrl.studyModal(true);
         ctrl.redraw();
       }),

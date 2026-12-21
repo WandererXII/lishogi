@@ -160,10 +160,6 @@ function i18nColorTag(tag: string, handicap: boolean): string {
   const xTag = `${tag.replace(/^(Sente|Gote)/, 'x')}Tag`;
   const color = tag.startsWith('Sente') ? 'sente' : 'gote';
   switch (xTag) {
-    case 'xEloTag':
-      return i18nFormatCapitalized('study:xEloTag', colorName(color, handicap));
-    case 'xTitleTag':
-      return i18nFormatCapitalized('study:xTitleTag', colorName(color, handicap));
     case 'xTeamTag':
       return i18nFormatCapitalized('study:xTeamTag', colorName(color, handicap));
     default:
@@ -178,7 +174,6 @@ const tagI18n: Record<string, string> = {
   eventTag: i18n('study:eventTag'),
   timeControlTag: i18n('study:timeControlTag'),
   openingTag: i18n('study:openingTag'),
-  resultTag: i18n('study:resultTag'),
   problemNameTag: i18n('study:problemNameTag'),
   problemIdTag: i18n('study:problemIdTag'),
   dateOfPublicationTag: i18n('study:dateOfPublicationTag'),

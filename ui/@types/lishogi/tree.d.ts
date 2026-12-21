@@ -50,11 +50,6 @@ declare global {
       cp?: number;
     }
 
-    interface TablebaseHit {
-      winner: Color | undefined;
-      best?: Usi;
-    }
-
     interface Node {
       id: string;
       ply: Ply;
@@ -69,10 +64,8 @@ declare global {
       threat?: LocalEval;
       ceval?: ClientEval;
       eval?: ServerEval;
-      tbhit?: TablebaseHit | null;
       glyphs?: Glyph[];
       clock?: Clock;
-      parentClock?: Clock;
       forceVariation?: boolean;
       shapes?: Shape[];
       comp?: boolean;

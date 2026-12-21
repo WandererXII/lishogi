@@ -54,7 +54,7 @@ export function makeConfig(ctrl: AnalyseCtrl): SgConfig {
     lastDests: opts.lastDests,
     lastPiece: opts.lastPiece,
     orientation: ctrl.bottomColor(),
-    viewOnly: !!ctrl.embed,
+    viewOnly: false,
     hands: {
       roles: handRoles(variant),
       inlined: variant !== 'chushogi',
@@ -70,7 +70,7 @@ export function makeConfig(ctrl: AnalyseCtrl): SgConfig {
       showDests: pref.dropDestination && pref.destination,
     },
     coordinates: {
-      enabled: pref.coords !== prefs.coords.NONE && !ctrl.embed,
+      enabled: pref.coords !== prefs.coords.NONE,
       files: notationFiles(),
       ranks: notationRanks(),
     },
@@ -94,7 +94,7 @@ export function makeConfig(ctrl: AnalyseCtrl): SgConfig {
         }
       },
       insert(boardEls?: sg.BoardElements, _handEls?: sg.HandElements) {
-        if (!ctrl.embed && boardEls)
+        if (boardEls)
           resizeHandle(boardEls, ctrl.data.pref.resizeHandle, {
             ply: ctrl.node.ply,
             initialPly: ctrl.mainline[0].ply,
@@ -115,7 +115,7 @@ export function makeConfig(ctrl: AnalyseCtrl): SgConfig {
       showDests: pref.dropDestination && pref.destination,
     },
     drawable: {
-      enabled: !ctrl.embed,
+      enabled: true,
       eraseOnClick: !ctrl.opts.study,
     },
     promotion: {

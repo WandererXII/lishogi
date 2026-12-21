@@ -96,10 +96,6 @@ export interface StudyData {
       sente: GamePlayer;
       gote: GamePlayer;
     };
-    rematches: {
-      sente: boolean;
-      gote: boolean;
-    };
     withOpponent: boolean;
   };
   likes: number;

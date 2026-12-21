@@ -24,7 +24,6 @@ interface StudyShareCtrl {
 function fromPly(ctrl: StudyShareCtrl, prop: Prop<boolean>): VNode {
   const renderedMove = renderIndexAndMove(
     {
-      variant: ctrl.chapter().variant,
       withDots: true,
       showEval: false,
       offset: ctrl.offset(),

@@ -112,9 +112,7 @@ function doRender(ctrl: AnalyseCtrl): VNode {
   );
 }
 
-export function render(ctrl: AnalyseCtrl): VNode | undefined {
-  if (ctrl.embed) return;
-
+export function render(ctrl: AnalyseCtrl): VNode {
   if (
     !ctrl.data.analysis ||
     !ctrl.showComputer() ||

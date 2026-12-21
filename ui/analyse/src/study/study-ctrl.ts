@@ -599,13 +599,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     crowd(d: any) {
       members.setSpectators(d.users);
     },
-    rematchOffer(d: any) {
-      if (data.postGameStudy) {
-        if (d.by) data.postGameStudy.rematches[d.by as Color] = true;
-        else data.postGameStudy.rematches.sente = data.postGameStudy.rematches.gote = false;
-      }
-      redraw();
-    },
     rematch(d: any) {
       window.lishogi.redirect(d.g);
     },

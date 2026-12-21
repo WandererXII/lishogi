@@ -15,10 +15,10 @@ export interface AnalyseData {
   opponent: Player;
   orientation: Color;
   spectator?: boolean; // for compat with GameData, for game functions
-  takebackable: boolean;
-  moretimeable: boolean;
+  takebackable?: boolean;
+  moretimeable?: boolean;
   analysis?: Analysis;
-  userAnalysis: boolean;
+  userAnalysis?: boolean;
   forecast?: ForecastData;
   treeParts: Tree.Node[];
   evalPut?: boolean;
@@ -45,7 +45,7 @@ interface Analysis {
 }
 
 interface AnalysisSide {
-  acpl: number;
+  acpl?: number;
   inaccuracy: number;
   mistake: number;
   blunder: number;
@@ -53,10 +53,8 @@ interface AnalysisSide {
 
 export interface AnalyseOpts {
   data: AnalyseData;
-  initialPly?: number | string;
   userId: string | null;
   mode: 'replay' | 'study' | 'analyse';
-  embed: boolean;
   socketSend: Socket.Send;
   study?: any;
   tagTypes?: string;

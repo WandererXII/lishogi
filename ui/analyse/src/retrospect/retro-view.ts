@@ -71,7 +71,6 @@ const feedback = {
                 'move',
                 renderIndexAndMove(
                   {
-                    variant: ctrl.variant,
                     withDots: true,
                     showGlyphs: true,
                     showEval: false,
@@ -160,7 +159,6 @@ const feedback = {
                   'strong.inlined',
                   renderIndexAndMove(
                     {
-                      variant: ctrl.variant,
                       withDots: true,
                       showEval: false,
                       offset: ctrl.offset,

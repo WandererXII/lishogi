@@ -305,7 +305,6 @@ export function overboard(ctrl: StudyCtrl): MaybeVNode {
 }
 
 export function underboard(ctrl: AnalyseCtrl): MaybeVNodes {
-  if (ctrl.embed) return [];
   const study = ctrl.study!;
   const toolTab = study.vm.toolTab();
   if (study.gamebookPlay()) return [descView(study), gbPlayButtons(ctrl), info(study)];

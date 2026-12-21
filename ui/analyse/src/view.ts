@@ -84,11 +84,7 @@ function makeConcealOf(ctrl: AnalyseCtrl): ConcealOf | undefined {
 }
 
 function renderAnalyseMoves(ctrl: AnalyseCtrl, concealOf?: ConcealOf) {
-  return h('div.analyse__moves.areplay', [
-    ctrl.embed && ctrl.study ? h('div.chapter-name', ctrl.study.currentChapter().name) : null,
-    renderTreeView(ctrl, concealOf),
-    renderResult(ctrl),
-  ]);
+  return h('div.analyse__moves.areplay', [renderTreeView(ctrl, concealOf), renderResult(ctrl)]);
 }
 
 function inputs(ctrl: AnalyseCtrl): VNode | undefined {

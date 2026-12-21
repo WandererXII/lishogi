@@ -18,8 +18,6 @@ export interface Ctx {
   ctrl: AnalyseCtrl;
   showComputer: boolean;
   showGlyphs: boolean;
-  variant: VariantKey;
-  showEval: boolean;
   truncateComments: boolean;
   currentPath: Tree.Path | undefined;
   offset: number;

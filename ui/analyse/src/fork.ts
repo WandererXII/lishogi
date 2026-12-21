@@ -61,7 +61,7 @@ export function make(root: AnalyseCtrl): ForkCtrl {
 }
 
 export function view(root: AnalyseCtrl, concealOf?: ConcealOf): MaybeVNode {
-  if (root.embed || root.retro) return;
+  if (root.retro) return;
   const state = root.fork.state();
   if (!state.displayed) return;
   const isMainline = concealOf && root.onMainline;
@@ -88,7 +88,6 @@ export function view(root: AnalyseCtrl, concealOf?: ConcealOf): MaybeVNode {
           },
           renderIndexAndMove(
             {
-              variant: root.data.game.variant.key,
               withDots: true,
               showEval: root.showComputer(),
               showGlyphs: root.showComputer(),

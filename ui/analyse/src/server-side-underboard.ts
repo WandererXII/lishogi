@@ -34,7 +34,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
         );
       }, 50);
     });
-    li.pubsub.on('analysis.change', (sfen: Sfen, _) => {
+    li.pubsub.on('analysis.change', (sfen: Sfen) => {
       const nextInputHash = sfen;
       if (sfen && nextInputHash !== lastInputHash) {
         inputSfen.value = sfen;

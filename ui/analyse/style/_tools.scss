@@ -41,17 +41,9 @@
     overflow-x: hidden; // else a scrollbar appears sometimes
     border-top: theme.$border;
     position: relative; /* required so line::before scrolls along the moves! */
-    .result,
     .status {
       border-top: theme.$border;
       text-align: center;
-    }
-
-    .result {
-      border-top: theme.$border;
-      font-weight: bold;
-      font-size: 1.2em;
-      padding: 5px 0 3px 0;
     }
 
     .status {

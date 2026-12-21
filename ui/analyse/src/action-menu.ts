@@ -95,19 +95,7 @@ function hiddenInput(name: string, value: string) {
 }
 
 function studyButton(ctrl: AnalyseCtrl) {
-  if (ctrl.study && ctrl.embed && !ctrl.ongoing)
-    return h(
-      'a.button.button-empty',
-      {
-        attrs: {
-          href: `/study/${ctrl.study.data.id}#${ctrl.study.currentChapter().id}`,
-          target: '_blank',
-          'data-icon': icons.study,
-        },
-      },
-      i18n('openStudy'),
-    );
-  if (ctrl.study || ctrl.ongoing || ctrl.embed) return;
+  if (ctrl.study || ctrl.ongoing) return;
   else if (!ctrl.synthetic)
     return h(
       'button.button.button-empty',
@@ -140,7 +128,7 @@ function studyButton(ctrl: AnalyseCtrl) {
         }),
       },
       [
-        !ctrl.synthetic ? hiddenInput('gameId', ctrl.data.game.id) : hiddenInput('notation', ''),
+        hiddenInput('notation', ''),
         hiddenInput('orientation', ctrl.shogiground.state.orientation),
         hiddenInput('variant', ctrl.data.game.variant.key),
         hiddenInput('sfen', ctrl.tree.root.sfen),
@@ -169,7 +157,7 @@ export class Ctrl {
 
 export function view(ctrl: AnalyseCtrl): VNode {
   const d = ctrl.data;
-  const canContinue = !ctrl.ongoing && !ctrl.embed;
+  const canContinue = !ctrl.ongoing;
   const tools: MaybeVNodes = [
     h('div.action-menu__tools', [
       h(
@@ -190,7 +178,6 @@ export function view(ctrl: AnalyseCtrl): VNode {
                   ? editor(d.game.variant.key, ctrl.node.sfen, ctrl.shogiground.state.orientation)
                   : `/${d.game.id}/edit?sfen=${encodeSfen(ctrl.node.sfen, true)}&orientation=${ctrl.bottomColor()}`,
                 rel: 'nofollow',
-                target: ctrl.embed ? '_blank' : '',
                 'data-icon': icons.pencil,
               },
             },

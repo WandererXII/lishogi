@@ -20,11 +20,9 @@ import {
 import { replaceI18nPatterns } from 'shogi/advice';
 import { engineNameFromCode } from 'shogi/engine-name';
 import { usiToNotation } from 'shogi/notation';
-import { Shogiground } from 'shogiground';
 import { h, type VNode } from 'snabbdom';
 import { path as treePath } from 'tree';
 import type AnalyseController from '../ctrl';
-import { makeConfig as makeSgConfig } from '../ground';
 import type { AnalyseData } from '../interfaces';
 import type GamebookPlayCtrl from '../study/gamebook/gamebook-play-ctrl';
 import type { Feedback, State as GamebookState } from '../study/gamebook/gamebook-play-ctrl';
@@ -49,15 +47,6 @@ function main(redraw: Redraw) {
       const variantNope =
         !supportedVariant(d.game.variant.key) &&
         'Sorry, this variant is not supported in blind mode.';
-      if (!ctrl.shogiground)
-        ctrl.shogiground = Shogiground({
-          ...makeSgConfig(ctrl),
-          animation: { enabled: false },
-          drawable: { enabled: false },
-          coordinates: {
-            enabled: false,
-          },
-        });
       const chapter = ctrl.study?.currentChapter();
       if (chapter && lastChapterId && chapter.id !== lastChapterId)
         setTimeout(() => notify.set(i18nFormat('study:chapterX', chapter.name)), 0);

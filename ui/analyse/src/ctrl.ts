@@ -19,7 +19,6 @@ import * as game from 'game';
 import { i18n, i18nPluralSame } from 'i18n';
 import { i18nVariant } from 'i18n/variant';
 import { flipMetaPlayers, plyColor, usiToRole } from 'shogi/common';
-import { baseGlyphs } from 'shogi/glyphs';
 import { isImpasse as impasse } from 'shogi/impasse';
 import { makeNotation } from 'shogi/notation';
 import { Shogiground } from 'shogiground';
@@ -109,7 +108,6 @@ export default class AnalyseCtrl {
 
   // display flags
   flipped = false;
-  embed: boolean;
   showComments = true; // whether to display comments in the move tree
   showComputer: StoredBooleanProp = storedProp('analyse.show-computer', true);
   keyboardHelp: boolean = location.hash === '#keyboard';
@@ -143,8 +141,7 @@ export default class AnalyseCtrl {
     readonly redraw: Redraw,
   ) {
     this.data = opts.data;
-    this.embed = opts.embed;
-    this.treeView = treeViewCtrl(opts.embed ? 'inline' : 'column');
+    this.treeView = treeViewCtrl();
 
     if (this.data.forecast) this.forecast = makeForecast(this.data.forecast, this.data, redraw);
 
@@ -210,7 +207,6 @@ export default class AnalyseCtrl {
       this.redraw();
     });
 
-    li.pubsub.on('analysis.change.trigger', this.onChange);
     li.pubsub.on('analysis.chart.click', index => {
       this.jumpToIndex(index);
       this.redraw();
@@ -321,16 +317,13 @@ export default class AnalyseCtrl {
 
   // allows moving after game end - use pos.isEnd, if needed
   private getMoveDests(posRes: Result<Position>): sg.MoveDests {
-    if (this.embed) return new Map();
-    else
-      return posRes.unwrap(
-        pos => shogigroundMoveDests(pos),
-        _ => new Map(),
-      );
+    return posRes.unwrap(
+      pos => shogigroundMoveDests(pos),
+      _ => new Map(),
+    );
   }
 
   private getDropDests(posRes: Result<Position>): sg.DropDests {
-    if (this.embed) return new Map();
     return posRes.unwrap(
       pos => shogigroundDropDests(pos),
       _ => new Map(),
@@ -358,12 +351,12 @@ export default class AnalyseCtrl {
         hands: splitSfen[2],
       },
       turnColor: color,
-      activeColor: this.embed ? undefined : movableColor,
+      activeColor: movableColor,
       movable: {
-        dests: this.embed || movableColor !== color ? new Map() : dests,
+        dests: movableColor !== color ? new Map() : dests,
       },
       droppable: {
-        dests: this.embed || movableColor !== color ? new Map() : drops,
+        dests: movableColor !== color ? new Map() : drops,
       },
       checks: node.check,
       lastDests: node.usi ? usiToSquareNames(node.usi) : [],
@@ -384,12 +377,7 @@ export default class AnalyseCtrl {
   private captureRegex = /[a-z]/gi;
 
   private onChange: () => void = throttle(300, () => {
-    li.pubsub.emit(
-      'analysis.change',
-      this.node.sfen,
-      this.path,
-      this.onMainline ? this.node.ply : false,
-    );
+    li.pubsub.emit('analysis.change', this.node.sfen);
   });
 
   private updateHref: () => void = debounce(() => {
@@ -735,20 +723,6 @@ export default class AnalyseCtrl {
 
   setShapes = (shapes?: DrawShape[]): void => {
     if (shapes) this.shogiground.setShapes(shapes);
-  };
-
-  setGlyph = (path: string, glyph: Tree.Glyph): void => {
-    const node = this.tree.nodeAtPath(path);
-    if (!node) return;
-
-    const glyphs = node.glyphs || [];
-
-    // unset glyph or add one unique base glyph
-    node.glyphs = glyphs.some(g => g.id === glyph.id)
-      ? glyphs.filter(g => g.id !== glyph.id)
-      : [...glyphs.filter(g => !baseGlyphs.some(bg => bg.id === g.id)), glyph];
-
-    this.redraw();
   };
 
   private initNotation = (): void => {
