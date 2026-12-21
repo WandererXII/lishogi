@@ -27,6 +27,7 @@
     <item quantity="one">%s solilcitude de ingreso</item>
     <item quantity="other">%s solilcitudes de ingreso</item>
   </plurals>
+  <string name="joinRequestDefaultMessage" comment="Prefilled text of a join request; must be at least 30 characters long">Hello, I would like to join the team!</string>
   <string name="willBeReviewed">O líder do equipo revisará a túa solicitude de ingreso.</string>
   <string name="beingReviewed">O líder do equipo está a revisar a túa solicitude de ingreso.</string>
   <string name="teamBattle">Batalla por equipos</string>
@@ -52,8 +53,10 @@ Os xogadores que non gosten de recibiren mensaxes poden abandonar o equipo.</str
   <string name="cannotJoinTeam">Non podes unirte ó equipo</string>
   <string name="tooManyTeamsJoined">Unícheste a demasiados equipos.</string>
   <string name="subscribeToMessages">Subscribirse ás mensaxes do equipo</string>
+  <string name="unsubscribeFromMessages" comment="Button under a message sent to all team members">Unsubscribe from these messages</string>
   <string name="messageAllLimit">A túa mensaxe non se enviou debido a que enviaches demasiadas mensaxes de equipo. Por favor, téntao máis tarde.</string>
   <string name="teamChat">Sala de conversa do equipo</string>
+  <string name="leadersChatHistoryHelp" comment="Help below the team chat setting, shown while only leaders can chat">Changing this setting deletes the leaders chat history.</string>
   <string name="noChat" comment="Option of the team chat setting">Sen sala de conversa</string>
   <string name="teamMembers" comment="Option of the team chat setting">Membros do equipo</string>
   <string name="closeTeamHelp">Pecha o equipo pra sempre.</string>
