@@ -42,9 +42,16 @@ final class SimulApi(
       name = "simulApi",
     )
 
+  @volatile private var featuredIds = Set.empty[Simul.ID]
+
   val allCreatedFeaturable = cacheApi.unit[List[Simul]] {
     _.refreshAfterWrite(30 seconds)
-      .buildAsyncFuture(_ => repo.allCreatedFeaturable)
+      .buildAsyncFuture { _ =>
+        repo.allCreatedFeaturable map { simuls =>
+          featuredIds = simuls.view.map(_.id).toSet
+          simuls
+        }
+      }
   }
 
   def currentHostIds: Fu[Set[String]] = currentHostIdsCache.get {}
@@ -321,6 +328,17 @@ final class SimulApi(
       ),
     )
     def apply(): Unit = { debouncer ! Debouncer.Nothing }
+  }
+
+  // host presence expires without an event, so open lists are told when the featured set changes
+  system.scheduler.scheduleWithFixedDelay(20 seconds, 15 seconds) { () =>
+    repo.allCreatedFeaturable foreach { simuls =>
+      val ids = simuls.view.map(_.id).toSet
+      if (ids != featuredIds) {
+        featuredIds = ids
+        publish()
+      }
+    }
   }
 
   private def WithSimul(
