@@ -203,12 +203,6 @@ main.robin {
                 background-color: theme.$m-bad_font_mix_80;
               }
 
-              & .ready {
-                width: 100%;
-                height: 100%;
-                background: theme.$c-primary !important;
-              }
-
               &:first-child {
                 border-left: none;
               }

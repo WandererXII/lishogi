@@ -32,44 +32,6 @@
     }
   }
 
-  img {
-    flex: 0 0 60px;
-    display: block;
-    width: 60px;
-    height: 60px;
-    padding: 6px;
-  }
-
-  .img {
-    margin-right: 1rem;
-  }
-
-  i::before {
-    font-size: 2.2rem;
-  }
-
-  .tour-shed & h1 {
-    letter-spacing: 2px;
-  }
-
-  .tour-shed-weekly & i::before {
-    font-size: 35px;
-  }
-
-  .tour-shed-monthly & i::before,
-  .tour-shed-weekend & i::before {
-    font-size: 40px;
-  }
-
-  .tour-shed-yearly & i::before {
-    font-size: 45px;
-  }
-
-  .tour-shed-weekend & h1,
-  .tour-shed-yearly & h1 {
-    letter-spacing: 3px;
-  }
-
   .clock {
     flex: 0 0 auto;
     font-weight: bold;

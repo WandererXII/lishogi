@@ -80,18 +80,14 @@ function main(ctrl: TournamentController): MaybeVNodes {
     ];
   else if (ctrl.isRobin())
     return [
-      ...(teamS
-        ? [header(ctrl), teamS]
-        : [h('div.big_top', [confetti(ctrl.data), header(ctrl), arrangementPodium(ctrl)])]),
+      h('div.big_top', [confetti(ctrl.data), header(ctrl), arrangementPodium(ctrl)]),
       robinControls(ctrl),
       robinTable(ctrl, 'finished'),
       robinList(ctrl),
     ];
   else
     return [
-      ...(teamS
-        ? [header(ctrl), teamS]
-        : [h('div.big_top', [confetti(ctrl.data), header(ctrl), arrangementPodium(ctrl)])]),
+      h('div.big_top', [confetti(ctrl.data), header(ctrl), arrangementPodium(ctrl)]),
       organizedList(ctrl),
     ];
 }

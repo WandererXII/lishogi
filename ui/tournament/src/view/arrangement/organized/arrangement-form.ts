@@ -91,7 +91,6 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
     };
     ctrl.newArrangementSettings({
       points: state.points,
-      scheduledAt: undefined,
     });
     ctrl.socket.send('arrangement-organizer', arrangement);
     ctrl.showOrganizerArrangement(undefined);
@@ -100,7 +99,6 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
   const handleDelete = () => {
     ctrl.socket.send('arrangement-delete', {
       id: state.id,
-      users: `${state.user1?.id};${state.user2?.id}`,
     });
     ctrl.showOrganizerArrangement(undefined);
   };

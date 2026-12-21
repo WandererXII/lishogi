@@ -63,8 +63,6 @@ export function players(ctrl: TournamentController): PageData {
   const from = (page - 1) * maxPerPage;
   const to = Math.min(nbResults, page * maxPerPage);
   return {
-    currentPage: page,
-    maxPerPage,
     from,
     to,
     currentPageResults: ctrl.pages[page],

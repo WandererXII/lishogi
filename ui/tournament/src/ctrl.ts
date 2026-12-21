@@ -34,7 +34,6 @@ export default class TournamentController {
   socket: TournamentSocket;
   page: number;
   pages: Pages = {};
-  lastPageDisplayed: number | undefined;
   joinSpinner = false;
   tourRedirect = false;
   playerInfo: PlayerInfo = {};
@@ -223,7 +222,7 @@ export default class TournamentController {
 
   loadPage = (data: Standing): void => {
     if (this.isArena()) {
-      if (!data.failed || !this.pages[data.page]) this.pages[data.page] = data.players;
+      if (!data.failed || !this.pages[data.page!]) this.pages[data.page!] = data.players;
     }
   };
 
@@ -412,10 +411,8 @@ export default class TournamentController {
   };
 
   unshowPlayerInfo = (): void => {
-    if (this.playerInfo) {
-      this.playerInfo.id = undefined;
-      this.redraw();
-    }
+    this.playerInfo.id = undefined;
+    this.redraw();
   };
 
   setPlayerInfoData = (data: PlayerInfo): void => {

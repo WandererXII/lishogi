@@ -93,11 +93,6 @@
           .color-icon {
             margin-left: auto;
           }
-
-          .action-wrap {
-            font-size: 1rem;
-            margin-left: auto;
-          }
         }
 
         .suggested-time-wrap {
@@ -144,10 +139,6 @@
               &.button-green {
                 flex: 4;
               }
-
-              &.button-red {
-                flex: 1;
-              }
             }
           }
 
@@ -156,20 +147,6 @@
             .calendar-button-wrap {
               display: none;
             }
-          }
-        }
-
-        .actions {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.5rem;
-
-          input {
-            flex-basis: 100%;
-          }
-
-          button {
-            flex: 1;
           }
         }
       }
@@ -239,10 +216,6 @@
           font-size: 0.9rem;
           font-style: italic;
         }
-      }
-
-      .edit-button {
-        margin: 0 1rem 1rem 1rem;
       }
     }
 

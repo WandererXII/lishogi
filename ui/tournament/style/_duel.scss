@@ -35,10 +35,6 @@
 
     @include mixins.transition;
 
-    &:first-child {
-      border-top: none;
-    }
-
     &:nth-child(even) {
       border-left: none;
     }

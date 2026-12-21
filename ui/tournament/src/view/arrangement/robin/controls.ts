@@ -1,5 +1,4 @@
 import { icons } from 'common/icons';
-import type { MaybeVNode } from 'common/snabbdom';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../../ctrl';
@@ -106,15 +105,11 @@ function attachListener(el: HTMLElement | Window, event: string, handler: EventL
   return () => el.removeEventListener(event, handler);
 }
 
-function controlButton(text: string, icon: string, cls: string, el: MaybeVNode = undefined): VNode {
-  return h(
-    `button.fbt.is.${cls}`,
-    {
-      attrs: {
-        'data-icon': icon,
-        title: text,
-      },
+function controlButton(text: string, icon: string, cls: string): VNode {
+  return h(`button.fbt.is.${cls}`, {
+    attrs: {
+      'data-icon': icon,
+      title: text,
     },
-    el,
-  );
+  });
 }
