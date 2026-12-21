@@ -27,6 +27,7 @@
     <item quantity="one">%s Beitrittsanfrage</item>
     <item quantity="other">%s Beitrittsanfragen</item>
   </plurals>
+  <string name="joinRequestDefaultMessage" comment="Prefilled text of a join request; must be at least 30 characters long">Hello, I would like to join the team!</string>
   <string name="willBeReviewed">Deine Beitrittsanfrage wird von einem Teamleiter überprüft werden.</string>
   <string name="beingReviewed">Deine Beitrittsanfrage wird von einem Teamleiter überprüft.</string>
   <string name="teamBattle">Teamkampf</string>
@@ -50,11 +51,13 @@
   <string name="cannotJoinTeam">Cannot join the team</string>
   <string name="tooManyTeamsJoined">You have already joined too many teams.</string>
   <string name="subscribeToMessages">Subscribe to team messages</string>
+  <string name="unsubscribeFromMessages" comment="Button under a message sent to all team members">Unsubscribe from these messages</string>
   <string name="messageAllLimit">Your message was not sent, because you have messaged team members too often. Please try again later.</string>
   <string name="teamChat">Team chat</string>
+  <string name="leadersChatHistoryHelp" comment="Help below the team chat setting, shown while only leaders can chat">Changing this setting deletes the leaders chat history.</string>
   <string name="noChat" comment="Option of the team chat setting">No chat</string>
   <string name="teamMembers" comment="Option of the team chat setting">Team members</string>
-  <string name="closeTeamHelp">Closes the team forever.</string>
+  <string name="closeTeamHelp">Closes the team. Its members are kept, but leaders can no longer manage it. Only moderators can reopen it.</string>
   <string name="deleteTeamHelp">Deletes the team and its memberships. Cannot be reverted!</string>
   <string name="onlyInviteTrustedLeaders">Only invite leaders that you fully trust. Team leaders can kick members and other leaders out of the team.</string>
   <string name="leadersSavedWithoutNonMembers">Saved, without the users who are not members of the team.</string>
