@@ -48,7 +48,6 @@ interface Expiration {
 
 interface Tv {
   channel: string;
-  flip: boolean;
 }
 
 export interface RoundOpts {
@@ -58,7 +57,6 @@ export interface RoundOpts {
   socketSend: Socket.Send;
   onChange(d: RoundData): void;
   klasses: string[];
-  crosstableEl: HTMLElement;
   chat?: Chat;
 }
 

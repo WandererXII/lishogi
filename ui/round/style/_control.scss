@@ -199,17 +199,6 @@
     }
   }
 
-  .analysis {
-    display: none;
-
-    @include breakpoint.breakpoint(local.$mq-col1) {
-      &:not(.disabled) {
-        display: block;
-        margin-left: 2em;
-      }
-    }
-  }
-
   .draw {
     p {
       order: 2;

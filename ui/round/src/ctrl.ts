@@ -731,17 +731,8 @@ export default class RoundController {
           o.provisionals?.[d.player.color],
         );
     }
-    if (
-      (!d.player.spectator || d.pref.clockAudible === prefs.clockAudible.ALL) &&
-      d.game.plies > 1
-    ) {
-      const isPlayerWinner = d.player.color === o.winner;
-      const play = () => {
-        if (!d.player.spectator)
-          li.sound.play(o.winner ? (isPlayerWinner ? 'victory' : 'defeat') : 'draw');
-      };
-      play();
-    }
+    if (!d.player.spectator && d.game.plies > 1)
+      li.sound.play(o.winner ? (d.player.color === o.winner ? 'victory' : 'defeat') : 'draw');
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();
