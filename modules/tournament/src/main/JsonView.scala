@@ -103,12 +103,18 @@ final class JsonView(
       }))
       teamStanding <- getTeamStanding(tour)
       myTeam       <- myInfo.flatMap(_.teamId) ?? { getMyRankedTeam(tour, _) }
+      // larger arenas are paired without counting, like StartedArenaOrganizer
+      nbActivePlayers <-
+        (tour.isArena && tour.isStarted && myInfo.isDefined && tour.nbPlayers < 30) ?? playerRepo
+          .nbActivePlayers(tour.id)
+          .dmap(some)
     } yield Json
       .obj(
         "nbPlayers" -> tour.nbPlayers,
         "duels"     -> data.duels,
         "standing"  -> stand,
       )
+      .add("nbActivePlayers" -> nbActivePlayers)
       .add("isStarted" -> tour.isStarted)
       .add("isFinished" -> tour.isFinished)
       .add("isRecentlyFinished" -> tour.isRecentlyFinished)
@@ -219,7 +225,7 @@ final class JsonView(
       sheet   <- cached.sheet(tour, info.userId)
       user    <- lightUserApi.asyncFallback(info.userId)
     } yield info match {
-      case PlayerInfoExt(_, player, povs) =>
+      case PlayerInfoExt(_, player, povs, _) =>
         val isPlaying = povs.headOption.??(_.game.playable)
         val povScores: List[(LightPov, Option[arena.Sheet.Score])] = povs zip {
           (isPlaying ?? List(none[arena.Sheet.Score])) ::: sheet.scores.map(some)
@@ -261,7 +267,10 @@ final class JsonView(
       ranking <- cached ranking tour
       user    <- lightUserApi.asyncFallback(info.userId)
     } yield info match {
-      case PlayerInfoExt(_, player, povs) =>
+      case PlayerInfoExt(_, player, povs, totals) =>
+        val (nbGame, nbWin) = totals | (
+          povs.size -> povs.count(_.game.winner.exists(_.userId.contains(user.id)))
+        )
         Json.obj(
           "player" -> Json
             .obj(
@@ -271,8 +280,8 @@ final class JsonView(
               "score"  -> player.scoreNotKicked,
               "fire"   -> player.fire,
               "nb" -> Json.obj(
-                "game" -> povs.size,
-                "win"  -> povs.count(_.game.winner.exists(_.userId.contains(user.id))),
+                "game" -> nbGame,
+                "win"  -> nbWin,
               ),
             )
             .add("title" -> user.title)

@@ -33,6 +33,7 @@ case class PlayerInfoExt(
     userId: User.ID,
     player: Player,
     recentPovs: List[lila.game.LightPov],
+    nbGamesAndWins: Option[(Int, Int)] = None,
 )
 
 case class GameRanks(senteRank: Int, goteRank: Int)

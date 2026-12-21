@@ -1116,8 +1116,13 @@ final class TournamentApi(
   def playerInfo(tour: Tournament, userId: User.ID): Fu[Option[PlayerInfoExt]] =
     playerRepo.find(tour.id, userId) flatMap {
       _ ?? { player =>
-        playerPovs(tour, userId, 50) map { povs =>
-          PlayerInfoExt(userId, player, povs).some
+        playerPovs(tour, userId, 50) zip {
+          (!tour.isArena) ?? arrangementRepo.find(tour.id, userId).dmap { arrs =>
+            val played = arrs.filter(_.hasGame)
+            (played.size, played.count(_.winner contains userId)).some
+          }
+        } map { case (povs, totals) =>
+          PlayerInfoExt(userId, player, povs, totals).some
         }
       }
     }

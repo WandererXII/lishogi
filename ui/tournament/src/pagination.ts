@@ -21,40 +21,20 @@ function button(
       disabled: !enable,
       title: text,
     },
-    hook: bind('mousedown', click, ctrl.redraw),
+    hook: bind('click', click, ctrl.redraw),
   });
 }
 
 export function renderPager(ctrl: TournamentController, pag: PageData): MaybeVNodes {
   const enabled = !!pag.currentPageResults;
   const page = ctrl.page;
-  return pag.nbPages > -1
-    ? searchOr(ctrl, [
-        button(
-          i18n('study:first'),
-          icons.first,
-          () => ctrl.userSetPage(1),
-          enabled && page > 1,
-          ctrl,
-        ),
-        button(i18n('study:previous'), icons.prev, ctrl.userPrevPage, enabled && page > 1, ctrl),
-        h('span.page', `${pag.nbResults ? pag.from + 1 : 0}-${pag.to} / ${pag.nbResults}`),
-        button(
-          i18n('study:next'),
-          icons.next,
-          ctrl.userNextPage,
-          enabled && page < pag.nbPages,
-          ctrl,
-        ),
-        button(
-          i18n('study:last'),
-          icons.last,
-          ctrl.userLastPage,
-          enabled && page < pag.nbPages,
-          ctrl,
-        ),
-      ])
-    : [];
+  return searchOr(ctrl, [
+    button(i18n('study:first'), icons.first, () => ctrl.userSetPage(1), enabled && page > 1, ctrl),
+    button(i18n('study:previous'), icons.prev, ctrl.userPrevPage, enabled && page > 1, ctrl),
+    h('span.page', `${pag.nbResults ? pag.from + 1 : 0}-${pag.to} / ${pag.nbResults}`),
+    button(i18n('study:next'), icons.next, ctrl.userNextPage, enabled && page < pag.nbPages, ctrl),
+    button(i18n('study:last'), icons.last, ctrl.userLastPage, enabled && page < pag.nbPages, ctrl),
+  ]);
 }
 
 export function players(ctrl: TournamentController): PageData {

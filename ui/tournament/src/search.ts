@@ -1,5 +1,6 @@
 import { icons } from 'common/icons';
 import { bind, type MaybeVNodes } from 'common/snabbdom';
+import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from './ctrl';
 
@@ -14,7 +15,7 @@ function button(ctrl: TournamentController): VNode {
       'data-icon': ctrl.searching ? icons.cancel : icons.search,
       title: 'Search tournament players',
     },
-    hook: bind('mousedown', ctrl.toggleSearch, ctrl.redraw),
+    hook: bind('click', ctrl.toggleSearch, ctrl.redraw),
   });
 }
 
@@ -26,10 +27,15 @@ function input(ctrl: TournamentController): VNode {
         insert(vnode) {
           requestAnimationFrame(() => {
             const el = vnode.elm as HTMLInputElement;
+            el.addEventListener('input', () => el.setCustomValidity(''));
             function jump(id: string) {
-              ctrl.jumpToPageOf(id);
-              el.value = '';
-              ctrl.redraw();
+              ctrl.jumpToPageOf(id).then(found => {
+                if (found) el.value = '';
+                else {
+                  el.setCustomValidity(i18n('noPlayerFound'));
+                  el.reportValidity();
+                }
+              });
             }
             window.lishogi.userAutocomplete(el, {
               tour: ctrl.data.id,

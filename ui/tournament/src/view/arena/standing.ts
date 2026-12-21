@@ -24,6 +24,7 @@ function playerTr(ctrl: TournamentController, player: ArenaPlayer) {
       key: userId,
       class: {
         me: ctrl.opts.userId === userId,
+        kicked: !!player.kicked,
         long: nbScores > 35,
         xlong: nbScores > 80,
         disabled: !ctrl.data.isStarted && !ctrl.data.isFinished,
@@ -41,8 +42,8 @@ function playerTr(ctrl: TournamentController, player: ArenaPlayer) {
         player.withdraw
           ? h('i', {
               attrs: {
-                'data-icon': icons.pause,
-                title: i18n('pause'),
+                'data-icon': player.kicked ? icons.cancel : icons.pause,
+                title: player.kicked ? i18n('denied') : i18n('pause'),
               },
             })
           : player.rank,
@@ -57,9 +58,11 @@ function playerTr(ctrl: TournamentController, player: ArenaPlayer) {
       ]),
       h('td.sheet', player.sheet.scores.map(scoreTag)),
       h('td.total', [
-        player.sheet.fire && !ctrl.data.isFinished
-          ? h('strong.is-gold', { attrs: dataIcon(icons.streak) }, player.sheet.total)
-          : h('strong', player.sheet.total),
+        player.kicked
+          ? h('strong', '-')
+          : player.sheet.fire && !ctrl.data.isFinished
+            ? h('strong.is-gold', { attrs: dataIcon(icons.streak) }, player.sheet.total)
+            : h('strong', player.sheet.total),
       ]),
     ],
   );

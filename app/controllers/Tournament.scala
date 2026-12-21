@@ -141,7 +141,7 @@ final class Tournament(
             .monSuccess(_.tournament.apiShowPartial(false, HTTPRequest clientName ctx.req)),
           json = tourOption
             .fold(notFoundJson("No such tournament")) { tour =>
-              get("playerInfo").ifTrue(tour.isArena) ?? { api.playerInfo(tour, _) } zip
+              get("playerInfo") ?? { api.playerInfo(tour, _) } zip
                 getBool("socketVersion").??(env.tournament version tour.id dmap some) flatMap {
                   case (playerInfoExt, socketVersion) =>
                     jsonView(

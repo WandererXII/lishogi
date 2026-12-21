@@ -181,8 +181,16 @@ export default class TournamentController {
       this.dateToFinish = new Date(Date.now() + this.data.secondsToFinish * 1000);
 
     this.loadPage(data.standing);
+    if (this.isArena()) this.page = Math.min(this.page, Math.max(1, players(this).nbPages));
+
+    if (this.arrangement) {
+      const arr = this.findOrCreateArrangement(this.arrangement.id);
+      if (arr) this.arrangement = arr;
+      else this.showArrangement(undefined);
+    }
 
     if (this.activeTab?.() === 'challenges' && data.isFinished) this.activeTab('games');
+    if (data.isFinished) this.playerManagement = false;
 
     sound.end(this.data);
     sound.countDown(this.data);
@@ -249,19 +257,23 @@ export default class TournamentController {
     else this.redraw();
   };
 
-  jumpToPageOf = (name: string): void => {
+  jumpToPageOf = (name: string): Promise<boolean> => {
     const userId = name.toLowerCase();
-    if (this.isArena()) {
-      xhr.loadPageOf(this, userId).then(data => {
+    this.redraw();
+    if (!this.isArena()) return Promise.resolve(false);
+    return xhr.loadPageOf(this, userId).then(
+      data => {
         this.loadPage(data);
         this.page = data.page;
         this.searching = false;
         this.pages[this.page]
           .filter(p => p.name.toLowerCase() == userId)
           .forEach(this.showPlayerInfo);
-      });
-    }
-    this.redraw();
+        this.redraw();
+        return true;
+      },
+      () => false,
+    );
   };
 
   userSetPage = (page: number): void => {

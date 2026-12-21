@@ -58,6 +58,8 @@ function loadPage(ctrl: TournamentController, p: number): Promise<void> {
     .json('GET', `/tournament/${ctrl.data.id}/standing/${p}`)
     .then(data => {
       ctrl.loadPage(data);
+      // the server clamps pages that no longer exist
+      if (ctrl.page === p) ctrl.page = data.page;
       ctrl.redraw();
     })
     .catch(onFail);
