@@ -7,13 +7,9 @@
   <string name="total" comment="Usually in chart legend or tooltip summing other bars">Toplam</string>
   <string name="count" comment="Example: Count: 11 moves">Sayım</string>
   <string name="average">Ortalama</string>
-  <string name="percentage">Yüzde</string>
   <string name="outcomes" comment="win/draw/loss">Sonuçlar</string>
   <string name="color" comment="Meaning sente or gote">Renk</string>
   <string name="termination" comment="Checkmate, repetition, timeout, etc">Sonlandırma</string>
-  <string name="resign" comment="Game termination status">Terk</string>
-  <string name="noStart" comment="Game termination status - game didn't start">Başlamadı</string>
-  <string name="speed" comment="Bulltet, blitz, rapid, etc.">Süre ayarı</string>
   <string name="game">Oyun</string>
   <string name="opponents">Rakipler</string>
   <string name="averageOpponentRating">Ortalama rakip ratingi</string>
@@ -21,7 +17,6 @@
   <string name="mostPlayedOpponents">En çok oynanan rakipler</string>
   <string name="averageAccuracy">Ortalama doğruluk</string>
   <string name="wins">Galibiyetler</string>
-  <string name="draws">Beraberlikler</string>
   <string name="losses">Mağlubiyetler</string>
   <string name="accuracyByMoveNumber">Oyun sırasına göre doğruluk</string>
   <string name="accuracyByPiece">Taşa göre doğruluk</string>
@@ -32,10 +27,8 @@
   <string name="timeSpentThinkingByPiece">Taş düşünürken geçirilen zaman</string>
   <string name="movesAndDropsByPiece">Taşdan hareket ve bırakılma</string>
   <string name="capturesByPiece">Alınan taşlar</string>
-  <string name="promotionsByPiece">Terfi edilen taşlar</string>
   <string name="mostPlayedOpenings">En çok oynanan açılışlar</string>
   <string name="openingMoves">Açılış hamleleri</string>
-  <string name="insightsUpdate">İstatistikler, her birkaç saatte yenilenir.</string>
   <string name="accuracy">Doğruluk</string>
   <string name="nbOfMovesAndDrops">Oyuncu tarafından yapılan hamle ve bırakma sayısı</string>
   <string name="nbOfMovesAndDropsPerGame">Oyun başı oyuncu tarafından yapılan hamle ve bırakma sayısı</string>
@@ -48,4 +41,10 @@
   <string name="weekday">Haftaiçi</string>
   <string name="timeOfDay" comment="Morning,afternoon, evening, night">Günün saati</string>
   <string name="earlyBishopExchange" comment="Were bishops exchanged by the players early in the game">Erken fil değişimi</string>
+  <string name="morning" comment="Time of day">Morning</string>
+  <string name="afternoon" comment="Time of day">Afternoon</string>
+  <string name="evening" comment="Time of day">Evening</string>
+  <string name="night" comment="Time of day">Night</string>
+  <string name="yByX" comment="Custom chart axes, %1$s and %2$s are dropdowns. Example: Accuracy by Weekday">%1$s by %2$s</string>
+  <string name="notAvailable">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
 </resources>
