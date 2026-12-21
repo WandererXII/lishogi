@@ -45,7 +45,8 @@ const renderContinue = (ctrl: Controller) =>
     [h('i', { attrs: dataIcon(icons.play) }), i18n('puzzle:continueTraining')],
   );
 
-let showReport = false;
+// the puzzle whose report modal is open
+let showReport: string | undefined;
 export default function (ctrl: Controller): VNode {
   const data = ctrl.getData();
   return h(`div.puzzle__feedback.after.${ctrl.vm.result}`, [
@@ -59,7 +60,7 @@ export default function (ctrl: Controller): VNode {
         ctrl.getData().user
           ? h('a.puzzle-report', {
               hook: bind('click', () => {
-                showReport = true;
+                showReport = data.puzzle.id;
                 ctrl.redraw();
               }),
               attrs: {
@@ -68,7 +69,7 @@ export default function (ctrl: Controller): VNode {
               },
             })
           : undefined,
-        showReport
+        showReport === data.puzzle.id
           ? modal({
               class: 'puzzle-report',
               content: [
@@ -81,20 +82,22 @@ export default function (ctrl: Controller): VNode {
                         hook: onInsert((el: HTMLFormElement) => {
                           el.addEventListener('submit', (e: any) => {
                             e.preventDefault();
+                            const id = data.puzzle.id;
                             window.lishogi.xhr
                               .formToXhr(el)
                               .then(res => res.json())
                               .then(() => {
+                                if (ctrl.getData().puzzle.id !== id) return;
                                 ctrl.vm.reported = true;
                                 ctrl.redraw();
                               })
                               .catch(error => {
-                                try {
-                                  const res = error as Response;
-                                  alert(`${res.statusText} - ${res.status}`);
-                                } catch {
-                                  console.error(error);
-                                }
+                                console.error(error);
+                                alert(
+                                  error instanceof Response
+                                    ? `${error.statusText} - ${error.status}`
+                                    : String(error),
+                                );
                               });
                           });
                         }),
@@ -116,6 +119,7 @@ export default function (ctrl: Controller): VNode {
                             name: 'text',
                             rows: 3,
                             cols: 40,
+                            maxlength: 300,
                           },
                         }),
                         h('button.button', { attrs: { type: 'submit' } }, i18n('reportPuzzle')),
@@ -123,7 +127,7 @@ export default function (ctrl: Controller): VNode {
                     ),
               ],
               onClose: () => {
-                showReport = false;
+                showReport = undefined;
                 ctrl.redraw();
               },
             })

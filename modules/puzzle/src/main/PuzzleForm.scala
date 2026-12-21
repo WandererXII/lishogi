@@ -3,6 +3,7 @@ package lila.puzzle
 import play.api.data.Forms._
 import play.api.data._
 
+import lila.common.Form.cleanText
 import lila.common.Form.numberIn
 import lila.common.Form.stringIn
 
@@ -44,7 +45,7 @@ object PuzzleForm {
   val report = Form(
     mapping(
       "puzzleId" -> nonEmptyText,
-      "text"     -> optional(text(maxLength = 300)),
+      "text"     -> optional(cleanText(maxLength = 300)),
     )(Tuple2.apply)(Tuple2.unapply),
   )
 
