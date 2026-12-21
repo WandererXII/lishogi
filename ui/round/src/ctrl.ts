@@ -175,6 +175,7 @@ export default class RoundController {
 
     // at the end:
     li.pubsub.on('jump', ply => {
+      this.cancelMoveOrDrop();
       this.jump(Number.parseInt(ply));
       this.redraw();
     });
@@ -372,11 +373,15 @@ export default class RoundController {
   replaying = (): boolean => this.ply !== round.lastPly(this.data);
 
   userJump = (ply: Ply): void => {
+    const unsentMove = !!this.usiToSubmit || !!this.lionFirstMove;
     this.cancelMoveOrDrop();
     this.lionFirstMove = undefined;
     this.shogiground.selectSquare(null);
     if (ply != this.ply && this.jump(ply)) speech.userJump(this, this.ply);
-    else this.redraw();
+    else {
+      if (unsentMove) this.jump(this.ply);
+      this.redraw();
+    }
   };
 
   userJumpPlyDelta = (plyDelta: Ply): void => this.userJump(this.ply + plyDelta);
@@ -534,6 +539,12 @@ export default class RoundController {
     // if we already somehow have this step ignore it
     if (lastStep.ply === o.ply && lastStep.usi === o.usi) return;
 
+    // played from another tab while a move was staged here
+    if (this.usiToSubmit || this.lionFirstMove) {
+      this.cancelMoveOrDrop();
+      this.jump(this.ply);
+    }
+
     const playing = this.isPlaying();
 
     d.game.plies = o.ply;
@@ -666,6 +677,7 @@ export default class RoundController {
     this.data = d;
     this.initNotation();
     this.shouldSendMoveTime = false;
+    this.cancelMoveOrDrop();
     this.lionFirstMove = undefined;
     if (this.clock)
       this.clock.setClock(d, d.clock!.sente, d.clock!.gote, d.clock!.sPeriods, d.clock!.gPeriods);
