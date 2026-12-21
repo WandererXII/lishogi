@@ -31,4 +31,17 @@
   <string name="viewBestRuns">En iyi turları göster</string>
   <string name="bestRunOfDay">Günün en iyi turu</string>
   <string name="runs">Turlar</string>
+  <string name="noPuzzlesAvailable">No puzzles are available right now.</string>
+  <string name="allTime">All-time</string>
+  <string name="thisMonth">This month</string>
+  <string name="thisWeek">This week</string>
+  <string name="failedPuzzles">Failed puzzles</string>
+  <string name="slowPuzzles">Slow puzzles</string>
+  <string name="thisRunHasExpired">This run has expired!</string>
+  <string name="thisRunWasOpenedInAnotherTab">This run was opened in another tab!</string>
+  <string name="runFromAnotherTabSaved">A run from another tab was saved, so this run would not count.</string>
+  <string name="clickToReload">Click to reload</string>
+  <string name="runNotSaved">This run was not saved.</string>
+  <string name="runNotSavedNotVerified">This run was not saved: it ended before it could be verified.</string>
+  <string name="runMayNotBeSaved">This run may not be saved: the request to the server failed. Check your connection.</string>
 </resources>
