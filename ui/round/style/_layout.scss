@@ -125,10 +125,8 @@
       display: none;
     }
 
-    .compact-layout & {
-      .mchat {
-        margin-bottom: 25px;
-      }
+    &:has(.compact-layout) .mchat {
+      margin-bottom: 25px;
     }
 
     @include mixins.crosstable-large;

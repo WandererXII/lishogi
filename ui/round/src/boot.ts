@@ -22,10 +22,10 @@ export function boot(
   let chat: ChatCtrl | undefined;
   if (data.tournament) $('body').data('tournament-id', data.tournament.id);
 
-  // not ideal - flashes blue/grey board
+  // not ideal - flashes blue/gray board
   const bodyCls = document.body.classList;
-  if ((data.game.isProMode && bodyCls.contains('blue')) || bodyCls.contains('gray')) {
-    bodyCls.remove('blue', 'grey');
+  if (data.game.isProMode && (bodyCls.contains('blue') || bodyCls.contains('gray'))) {
+    bodyCls.remove('blue', 'gray');
     bodyCls.add('wood');
   }
 
