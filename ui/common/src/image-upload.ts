@@ -4,12 +4,13 @@ interface ImageUploadConfig {
   selector: string;
   inputSelector: string;
   label: string;
+  stillUploading: string;
 }
 
 const maxSize = 8;
 
 export function initImageUpload(config: ImageUploadConfig): void {
-  const { selector, inputSelector, label } = config;
+  const { selector, inputSelector, label, stillUploading } = config;
 
   const container = document.querySelector<HTMLElement>(selector);
 
@@ -68,8 +69,19 @@ export function initImageUpload(config: ImageUploadConfig): void {
     errorEl.textContent = '';
   }
 
+  // newest selection or removal wins over uploads still in flight
+  let current = 0;
+  let uploading = false;
+
+  function setValue(v: string): void {
+    input!.value = v;
+    input!.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
   function reset(): void {
-    input!.value = '';
+    current++;
+    uploading = false;
+    setValue('');
     previewImg.src = '';
     fileInput.value = '';
     dropzone.classList.remove('image-upload__dropzone--over');
@@ -90,6 +102,8 @@ export function initImageUpload(config: ImageUploadConfig): void {
       return;
     }
 
+    const token = ++current;
+    uploading = true;
     showState('progress');
 
     try {
@@ -106,17 +120,22 @@ export function initImageUpload(config: ImageUploadConfig): void {
         },
       );
 
+      if (token !== current) return;
       const uuid: string = response?.uuid;
       if (!uuid) throw new Error('Server returned no UUID');
 
       const fullPath = `${document.body.dataset.user}/${uuid}`;
 
-      input!.value = fullPath;
+      uploading = false;
+      clearError();
+      setValue(fullPath);
 
       previewImg.src = `/image-sign/${fullPath}`;
       showState('preview');
     } catch (err) {
-      showState('idle');
+      if (token !== current) return;
+      uploading = false;
+      showState(input!.value ? 'preview' : 'idle');
       showError(err instanceof Error ? err.message : 'Upload failed. Please try again.');
     }
   }
@@ -129,6 +148,13 @@ export function initImageUpload(config: ImageUploadConfig): void {
   } else {
     showState('idle');
   }
+
+  input.form?.addEventListener('submit', e => {
+    if (!uploading) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    showError(stillUploading);
+  });
 
   dropzone.addEventListener('click', () => fileInput.click());
 
