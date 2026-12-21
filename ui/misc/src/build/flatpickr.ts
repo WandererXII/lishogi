@@ -36,3 +36,14 @@ import 'flatpickr/dist/l10n/uk';
 import 'flatpickr/dist/l10n/vn';
 import 'flatpickr/dist/l10n/zh';
 import 'flatpickr/dist/l10n/zh-tw';
+
+const l10ns = window.flatpickr.l10ns as Record<string, any>;
+const aliases: Record<string, string> = {
+  'zh-Hans': 'zh',
+  'zh-Hant': 'zh_tw',
+  el: 'gr',
+  ca: 'cat',
+  nb: 'no',
+  vi: 'vn',
+};
+for (const [lang, name] of Object.entries(aliases)) l10ns[lang] = l10ns[name];

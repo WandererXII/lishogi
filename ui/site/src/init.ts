@@ -61,6 +61,7 @@ export function init(): void {
           const fp = window.flatpickr(el, {
             enableTime: !el.classList.contains('flatpickr--no-time'),
             time_24hr: true,
+            locale: document.documentElement.lang as any,
           });
           if (el.classList.contains('flatpickr--disabled')) fp._input.disabled = true;
         });
