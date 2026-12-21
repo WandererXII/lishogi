@@ -233,8 +233,11 @@ function session(ctrl: Controller) {
       : h('a.result-cursor.current', {
           key: current,
           attrs: {
-            // the session serves the current puzzle again; a direct link would make it casual
-            href: `/training/${ctrl.session.theme}`,
+            // the page's own route serves this puzzle again with the same rated status
+            // (session, replay, daily, direct); anonymous theme routes pick a random one
+            href: ctrl.getData().user
+              ? location.pathname
+              : `/training/${ctrl.session.theme}/${current}`,
           },
         }),
   ]);

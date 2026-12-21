@@ -32,9 +32,23 @@ export default class PuzzleSession {
     this.default,
   );
 
+  // damaged or incompatible saved history is dropped
+  private read = (): Store | undefined => {
+    try {
+      const s = this.store();
+      return Array.isArray(s?.rounds) && s.rounds.every(r => typeof r?.id === 'string')
+        ? s
+        : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+
   get = (): Store => {
-    const prev = this.store();
-    return prev.theme == this.theme && prev.at > Date.now() - this.maxAge ? prev : this.default();
+    const prev = this.read();
+    return prev && prev.theme == this.theme && prev.at > Date.now() - this.maxAge
+      ? prev
+      : this.default();
   };
 
   update = (f: (s: Store) => Store): Store => this.store(f(this.get()));
@@ -45,7 +59,7 @@ export default class PuzzleSession {
       if (i == -1) {
         s.rounds.push({ id, result });
         if (s.rounds.length > this.maxSize) s.rounds.shift();
-      } else s.rounds[i].result = result;
+      } else s.rounds[i] = { id, result };
       s.at = Date.now();
       return s;
     });
@@ -58,5 +72,5 @@ export default class PuzzleSession {
       return s;
     });
 
-  isNew = (): boolean => this.store().rounds.length < 2;
+  isNew = (): boolean => (this.read()?.rounds.length ?? 0) < 2;
 }
