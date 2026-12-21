@@ -91,6 +91,7 @@
 	<string name="serverAnalysis">Analyse du serveur</string>
 	<string name="usingServerAnalysis">Analyse serveur en cours</string>
 	<string name="loadingEngine">Chargement en cours...</string>
+	<string name="engineFailedToLoad">Engine failed to load</string>
 	<string name="cloudAnalysis">Analyse dans le cloud</string>
 	<string name="localAnalysis">Analyse locale</string>
 	<string name="goDeeper" comment="Engine depth">Analyser plus profondément</string>
@@ -602,6 +603,12 @@
 	<string name="reply">Répondre</string>
 	<string name="message">Message</string>
 	<string name="xIsTyping" comment="Username is typing...">%s est en train d\'écrire...</string>
+	<string name="loadMore" comment="Button loading older messages">Load more</string>
+	<string name="thisConversationIsBlocked">This conversation is blocked.</string>
+	<string name="xDoesNotAcceptNewMessages">%s doesn\'t accept new messages.</string>
+	<string name="messageTooLong">The message is too long.</string>
+	<string name="messageNotSent">Your message was not sent.</string>
+	<string name="tooManyMessagesNotSent">You are sending too many messages. Your message was not sent.</string>
 	<string name="createTheTopic">Créer un sujet</string>
 	<string name="reportAUser">Signaler un utilisateur</string>
 	<string name="user">Utilisateur</string>
@@ -1069,6 +1076,7 @@
 	</plurals>
 	<string name="acceptPlayersStartSimul">Une fois que vous aurez accepté au moins deux joueurs, vous pourrez démarrer la simultanée.</string>
 	<string name="acceptRandomCandidate">Accepter les participants aléatoires</string>
+	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explorez le site et amusez-vous :-)</string>
 	<string name="hakoiriMusumeExplanation" comment="Mini game on 404 pages">Aidez le roi à s\'échapper grâce à une ouverture en bas du plateau en faisant glisser vos pièces.</string>
 	<string name="startDate">Date de début</string>
@@ -1129,6 +1137,15 @@
 	<string name="notificationPopupsDisabled">Notification popups disabled by browser setting</string>
 	<string name="failedToLoadNotifications">Failed to load notifications</string>
 	<string name="failedToClearNotifications">Failed to clear notifications</string>
+	<string name="failedToLoadChallenges">Failed to load challenges</string>
+	<string name="failedToDeclineChallenge">Failed to decline the challenge</string>
+	<string name="failedToCancelChallenge">Failed to cancel the challenge</string>
+	<string name="failedToUpdateSubscription" comment="Forum topic notifications">Failed to update the subscription</string>
+	<string name="failedToSaveCategories" comment="Article categories">Failed to save categories</string>
+	<string name="imageStillUploading">The image is still uploading, please wait before saving.</string>
+	<string name="copyUrl" comment="Tooltip on a button that copies a link">Copy URL</string>
+	<string name="orInviteLishogiUser">Or invite a Lishogi user</string>
 	<string name="website">Website</string>
 	<string name="dragToResize" comment="Tooltip on the board resize handle">Drag to resize</string>
+	<string name="noPlayerFound" comment="User search returned no match">No player found</string>
 </resources>
