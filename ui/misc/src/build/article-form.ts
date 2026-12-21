@@ -83,8 +83,6 @@ function initEditor(selector: string, textareaSelector: string) {
   form.addEventListener('submit', () => {
     textarea.value = editor.getMarkdown();
   });
-
-  return editor;
 }
 
 window.lishogi.ready.then(() => {

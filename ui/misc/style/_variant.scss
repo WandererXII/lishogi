@@ -15,10 +15,6 @@
     font-style: italic;
     margin-bottom: 30px;
   }
-
-  [data-oembed] {
-    @extend %embed;
-  }
 }
 
 .variants {

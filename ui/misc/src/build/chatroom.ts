@@ -7,7 +7,7 @@ function main(data: any) {
   });
   data.chat.withColorTags = true;
   data.chat.alwaysEnabled = true;
-  data.chat && makeChat(data.chat);
+  makeChat(data.chat);
 
   wsOnOpen(() => {
     setTimeout(() => {

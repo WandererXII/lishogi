@@ -217,13 +217,8 @@ $mq-col3: uniboard.$mq-col3-uniboard;
   }
 
   &.play .start,
-  #next_coord,
   &.play form.color {
     display: none;
-  }
-
-  &.play #next_coord {
-    display: block;
   }
 
   &.play .coord-trainer__button .current-color {
@@ -265,8 +260,4 @@ $mq-col3: uniboard.$mq-col3-uniboard;
       margin-bottom: variables.$block-gap;
     }
   }
-}
-
-#jqstooltip {
-  box-sizing: content-box;
 }

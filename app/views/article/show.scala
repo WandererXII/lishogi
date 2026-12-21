@@ -135,7 +135,6 @@ object show {
               !article.isSystemPage option a(
                 cls                := "text like-button",
                 attr("data-liked") := liked.toString,
-                attr("data-url")   := routes.Article.like(article.id),
                 dataIcon           := (if (liked) Icons.heartFull else Icons.heartOutline),
               )(article.likes),
               span(cls := "text", dataIcon := Icons.clock)(
@@ -193,7 +192,6 @@ object show {
               button(
                 cls                := "text button button-red like-button",
                 attr("data-liked") := liked.toString,
-                attr("data-url")   := routes.Article.like(article.id),
                 dataIcon           := (if (liked) Icons.heartFull else Icons.heartOutline),
               )(article.likes),
               a(
