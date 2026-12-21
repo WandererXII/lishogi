@@ -12,38 +12,38 @@ window.lishogi.ready.then(() => {
     return us;
   }
 
-  function userChoices(row: HTMLElement) {
+  const sameUser = (a: string, b: string) => a.trim().toLowerCase() == b.trim().toLowerCase();
+  const reqKeys: Record<string, string> = {
+    winner: 'req-winner',
+    loser: 'req-loser',
+    senteUser: 'req-sente',
+    goteUser: 'req-gote',
+  };
+
+  function userChoices(row: HTMLElement, first: boolean) {
     const options = [new Option('', '')];
-    const isSelected = (
-      row: HTMLElement,
-      rowClassName: string,
-      user: string,
-      dataKey: string,
-    ): boolean => {
-      // not .data(), it converts types
-      const player = $form.attr(`data-${dataKey}`);
-      return row.classList.contains(rowClassName) && !!player && user == player;
-    };
+    const $select = $(row).find('select');
+    const key = Object.keys(reqKeys).find(c => row.classList.contains(c));
+    // not .data(), it converts types
+    const chosen = (first ? key && $form.attr(`data-${reqKeys[key]}`) : $select.val()) || '';
+    let picked = false;
     getUsernames().forEach(user => {
-      const selected =
-        isSelected(row, 'winner', user, 'req-winner') ||
-        isSelected(row, 'loser', user, 'req-loser') ||
-        isSelected(row, 'senteUser', user, 'req-sente') ||
-        isSelected(row, 'goteUser', user, 'req-gote');
+      const selected = !picked && !!chosen && sameUser(user, chosen as string);
+      if (selected) picked = true;
       // names come from the url, they must not be parsed as html
       options.push(new Option(user, user, selected, selected));
     });
-    $(row).find('select').empty().append(options);
+    $select.empty().append(options);
     $(row).toggleNone(options.length > 1);
   }
 
-  function reloadUserChoices() {
+  function reloadUserChoices(first: boolean) {
     $userRows.each(function () {
-      userChoices(this);
+      userChoices(this, first);
     });
   }
-  reloadUserChoices();
-  $usernames.on('input paste', reloadUserChoices);
+  reloadUserChoices(true);
+  $usernames.on('input paste', () => reloadUserChoices(false));
 
   const toggleAiLevel = () => {
     $form.find('.opponent select').each(function () {
@@ -56,14 +56,14 @@ window.lishogi.ready.then(() => {
     });
   };
 
-  const serialize = (all = false) => {
-    const sel = $form.find('input,select');
-    return (all ? sel : sel.not('[type=hidden]'))
+  const serialize = () =>
+    $form
+      .find('input,select')
+      .not('[type=hidden]')
       .filter(function () {
         return !!(this as HTMLInputElement).value;
       })
       .serialize();
-  };
 
   // before the hidden fields are disabled: it has to match the current results
   const serialized = serialize();
