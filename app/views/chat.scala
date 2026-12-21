@@ -93,21 +93,4 @@ object chat {
       ),
     )
 
-  def membersGame =
-    div(
-      cls       := "chat__members none",
-      aria.live := "off",
-    )(
-      div(cls := "line game none")(
-        span(cls := "number", dataIcon := Icons.randomColor)("0"),
-        " ",
-        span(cls := "list"),
-      ),
-      div(cls := "line analysis none")(
-        span(cls := "number", dataIcon := Icons.microscope)("0"),
-        " ",
-        span(cls := "list"),
-      ),
-    )
-
 }

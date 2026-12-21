@@ -1,5 +1,5 @@
 import * as cevalView from 'ceval/view';
-import { chatGameMembers, chatMembers, makeChat } from 'chat';
+import { chatMembers, makeChat } from 'chat';
 import { boardControls } from 'common/board-controls';
 import { defined } from 'common/common';
 import { icons } from 'common/icons';
@@ -557,7 +557,7 @@ export default function (ctrl: AnalyseCtrl): VNode {
                 : null,
             ),
           ),
-      ctrl.embed ? null : ctrl.opts.mode === 'replay' ? chatGameMembers() : chatMembers(),
+      ctrl.embed ? null : chatMembers(),
     ],
   );
 }

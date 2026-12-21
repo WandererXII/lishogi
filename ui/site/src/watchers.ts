@@ -9,16 +9,11 @@ interface Watchers {
 
 interface Crowd extends Watchers {
   watchers?: Watchers;
-  game?: Watchers;
-  analysis?: Watchers;
 }
 
 export function updateWatchers(data: Crowd): void {
   document.querySelectorAll('.chat__members').forEach(members => {
-    const single = data.game || data.analysis ? undefined : (data.watchers ?? data);
-    renderLine(members.querySelector('.line.default'), single);
-    renderLine(members.querySelector('.line.game'), data.game);
-    renderLine(members.querySelector('.line.analysis'), data.analysis);
+    renderLine(members.querySelector('.line.default'), data.watchers ?? data);
     members.classList.toggle('none', !members.querySelector('.line:not(.none)'));
   });
 }

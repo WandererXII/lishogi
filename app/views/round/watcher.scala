@@ -55,7 +55,7 @@ object watcher {
         ),
         bits.roundAppPreload(pov, controls = false),
         div(cls := "round__underboard")(bits.crosstable(cross, pov.game)),
-        div(cls := "round__underchat")(views.html.chat.membersGame),
+        div(cls := "round__underchat")(views.html.chat.members),
       ),
     )
   }

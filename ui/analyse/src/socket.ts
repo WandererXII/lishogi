@@ -70,8 +70,10 @@ export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
     },
     crowd(d: any) {
       ctrl.evalCache.upgradable(d.nb > 2);
-      if (d.analysis) {
-        ctrl.onlineUsers = d.analysis.users || [];
+      if ('sente' in d) {
+        ctrl.onlineUsers = [ctrl.data.player, ctrl.data.opponent].flatMap(p =>
+          d[p.color] && p.user ? [p.user.username] : [],
+        );
         ctrl.redraw();
       }
     },

@@ -81,7 +81,7 @@ object player {
               ),
             )(bits.others(playing, simul)),
         ),
-        div(cls := "round__underchat")(views.html.chat.membersGame),
+        div(cls := "round__underchat")(views.html.chat.members),
       ),
     )
   }
