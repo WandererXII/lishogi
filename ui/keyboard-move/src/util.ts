@@ -11,7 +11,7 @@ import { parseSquareName } from 'shogiops/util';
 const fileR: RegExp = /(?:[１２３４５６７８９]|[一二三四五六七八九]|[1-9])/;
 const rankR: RegExp = /(?:[１２３４５６７８９]|[一二三四五六七八九]|[1-9]|[a-i])/;
 export const keyR: RegExp = new RegExp(`${fileR.source}${rankR.source}`, 'g');
-const japaneseAmbiguitiesR: RegExp = /左|右|上|行|引|寄|直/;
+const japaneseAmbiguitiesR: RegExp = /[左右中上行引寄直跳]/g;
 
 export const allRolesR: RegExp =
   /fu|kyou|kyoo|kyo|ky|kei|ke|gin|gi|kin|ki|kaku|ka|hi|to|ny|nk|ng|uma|um|ryuu|ryu|ry|gyoku|ou|p|l|n|s|g|b|r|k|\+p|\+l|\+n|\+s|\+b|\+r|歩|香|桂|銀|金|角|飛|と|成香|成桂|成銀|馬|龍|王|玉|d|h|t|o/;
@@ -60,12 +60,16 @@ export function toMoveOrDrop(str: string, pos: Position): MoveOrDrop | undefined
           const drop = { role, to: sqs[0] };
           return pos.isLegal(drop) ? drop : undefined;
         }
-        if (moves.length > 1 && japaneseAmbiguitiesR.test(str)) {
-          const amb = str.match(japaneseAmbiguitiesR)!;
-          const m = moves.find(m =>
+        if (forceDrop) return;
+        const amb = str.match(japaneseAmbiguitiesR);
+        if (moves.length > 1 && amb) {
+          const matching = moves.filter(m =>
             amb.every(a => makeJapaneseMoveOrDrop(pos, { from: m.from, to: m.to })!.includes(a)),
           );
-          if (m) return pos.isLegal(m) ? m : undefined;
+          if (matching.length) {
+            const legal = matching.filter(m => pos.isLegal(m));
+            return legal.length === 1 ? legal[0] : undefined;
+          }
         }
         if (legalMoves.length === 1) return legalMoves[0];
       }
