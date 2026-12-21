@@ -93,6 +93,7 @@
 	<string name="serverAnalysis">Serverová analýza</string>
 	<string name="usingServerAnalysis">Používání analýzy serveru</string>
 	<string name="loadingEngine">Načítání AI engine...</string>
+	<string name="engineFailedToLoad">Engine failed to load</string>
 	<string name="cloudAnalysis">Cloudová analýza</string>
 	<string name="localAnalysis">Lokální analýza</string>
 	<string name="goDeeper" comment="Engine depth">Hlouběji</string>
@@ -664,6 +665,12 @@
 	<string name="reply">Odpovědět</string>
 	<string name="message">Zpráva</string>
 	<string name="xIsTyping" comment="Username is typing...">%s píše...</string>
+	<string name="loadMore" comment="Button loading older messages">Load more</string>
+	<string name="thisConversationIsBlocked">This conversation is blocked.</string>
+	<string name="xDoesNotAcceptNewMessages">%s doesn\'t accept new messages.</string>
+	<string name="messageTooLong">The message is too long.</string>
+	<string name="messageNotSent">Your message was not sent.</string>
+	<string name="tooManyMessagesNotSent">You are sending too many messages. Your message was not sent.</string>
 	<string name="createTheTopic">Vytvořit téma</string>
 	<string name="reportAUser">Nahlásit uživatele</string>
 	<string name="user">Uživatel</string>
@@ -1155,6 +1162,7 @@
 	</plurals>
 	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
 	<string name="acceptRandomCandidate">Accept random candidate</string>
+	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation" comment="Mini game on 404 pages">Help the king escape through the bottom opening of the board by sliding the pieces.</string>
 	<string name="startDate">Start date</string>
@@ -1215,6 +1223,15 @@
 	<string name="notificationPopupsDisabled">Notification popups disabled by browser setting</string>
 	<string name="failedToLoadNotifications">Failed to load notifications</string>
 	<string name="failedToClearNotifications">Failed to clear notifications</string>
+	<string name="failedToLoadChallenges">Failed to load challenges</string>
+	<string name="failedToDeclineChallenge">Failed to decline the challenge</string>
+	<string name="failedToCancelChallenge">Failed to cancel the challenge</string>
+	<string name="failedToUpdateSubscription" comment="Forum topic notifications">Failed to update the subscription</string>
+	<string name="failedToSaveCategories" comment="Article categories">Failed to save categories</string>
+	<string name="imageStillUploading">The image is still uploading, please wait before saving.</string>
+	<string name="copyUrl" comment="Tooltip on a button that copies a link">Copy URL</string>
+	<string name="orInviteLishogiUser">Or invite a Lishogi user</string>
 	<string name="website">Website</string>
 	<string name="dragToResize" comment="Tooltip on the board resize handle">Drag to resize</string>
+	<string name="noPlayerFound" comment="User search returned no match">No player found</string>
 </resources>
