@@ -604,17 +604,18 @@ export function backToTournament(ctrl: RoundController): VNode | undefined {
 }
 
 export function moretime(ctrl: RoundController): MaybeVNode {
-  return game.moretimeable(ctrl.data)
-    ? h('a.moretime', {
-        attrs: {
-          title: ctrl.data.clock
-            ? i18nPluralSame('giveNbSeconds', ctrl.data.clock.moretime)
-            : i18n('preferences:giveMoreTime'),
-          'data-icon': icons.createNew,
-        },
-        hook: util.bind('click', ctrl.socket.moreTime),
-      })
-    : null;
+  if (
+    !game.moretimeable(ctrl.data) ||
+    (ctrl.clock && !ctrl.clock.canReceiveTime(ctrl.data.opponent.color))
+  )
+    return null;
+  const title = ctrl.data.clock
+    ? i18nPluralSame('giveNbSeconds', ctrl.data.clock.moretime)
+    : i18n('preferences:giveMoreTime');
+  const hook = util.bind('click', ctrl.socket.moreTime);
+  return ctrl.nvui
+    ? h('button.moretime', { hook }, title)
+    : h('a.moretime', { attrs: { title, 'data-icon': icons.createNew }, hook });
 }
 
 // same as playerCouldRematch in modules/game/src/main/Game.scala

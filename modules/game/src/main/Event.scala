@@ -157,12 +157,13 @@ object Event {
     override def owner = true
   }
 
-  case class ClockInc(color: Color, time: Centis) extends Event {
+  case class ClockInc(color: Color, time: Centis, periods: Int) extends Event {
     def typ = "clockInc"
     def data =
       Json.obj(
-        "color" -> color,
-        "time"  -> time.centis,
+        "color"   -> color,
+        "time"    -> time.centis,
+        "periods" -> periods,
       )
   }
 

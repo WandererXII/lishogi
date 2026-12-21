@@ -54,7 +54,9 @@ final private class Moretimer(
           extra = List(duration.value.toSeconds.toString),
         )
       }
-      (game withClock newClock) ++ colors.map { Event.ClockInc(_, centis) }
+      (game withClock newClock) ++ colors.map { c =>
+        Event.ClockInc(c, centis, newClock.currentClockFor(c).periods)
+      }
     }
 
   private def isAllowedByPrefs(game: Game): Fu[Boolean] =

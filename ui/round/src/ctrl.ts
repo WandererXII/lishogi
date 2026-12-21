@@ -465,7 +465,7 @@ export default class RoundController {
       ackable: true,
     };
     if (this.clock) {
-      socketOpts.withLag = !this.shouldSendMoveTime || !this.clock.isRunning;
+      socketOpts.withLag = !this.shouldSendMoveTime || !this.clock.isRunning();
       if (meta.premade && this.shouldSendMoveTime) {
         this.clock.hardStopClock();
         socketOpts.millis = 0;
@@ -798,7 +798,10 @@ export default class RoundController {
   };
 
   private corresClockTick = (): void => {
-    if (this.corresClock && game.playable(this.data)) this.corresClock.tick(this.data.game.player);
+    if (this.corresClock && game.playable(this.data)) {
+      this.corresClock.tick(this.data.game.player);
+      this.redraw();
+    }
   };
 
   private setQuietMode = () => {

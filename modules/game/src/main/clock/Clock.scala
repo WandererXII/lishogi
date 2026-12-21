@@ -52,7 +52,7 @@ final case class Clock(
     }
   }
 
-  def moretimeable(c: Color) = players(c).remaining.centis < 100 * 60 * 60 * 2
+  def moretimeable(c: Color) = currentClockFor(c).time.centis < 100 * 60 * 60 * 2
 
   def isRunning = timer.isDefined
 
