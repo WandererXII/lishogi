@@ -47,7 +47,6 @@ object StreamerForm {
           "tier"      -> optional(number(min = 0, max = Streamer.maxTier)),
           "requested" -> boolean,
           "ignored"   -> boolean,
-          "chat"      -> boolean,
           "quick" -> optional(
             nonEmptyText.verifying("Invalid quick action", ApprovalData.quickActions.contains _),
           ),
@@ -70,7 +69,6 @@ object StreamerForm {
         tier = streamer.approval.tier.some,
         requested = streamer.approval.requested,
         ignored = streamer.approval.ignored,
-        chat = streamer.approval.chatEnabled,
       ).some,
     )
 
@@ -107,7 +105,6 @@ object StreamerForm {
                 else streamer.approval.requested || m.requested
               },
               ignored = m.ignored && !m.granted,
-              chatEnabled = m.chat,
               lastGrantedAt = m.granted.option(DateTime.now) orElse streamer.approval.lastGrantedAt,
             )
           case _ => streamer.approval
@@ -121,7 +118,6 @@ object StreamerForm {
       tier: Option[Int],
       requested: Boolean,
       ignored: Boolean,
-      chat: Boolean,
       quick: Option[String] = None,
   ) {
     def resolve =

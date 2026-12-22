@@ -14,7 +14,6 @@ class StreamerFormTest extends Specification {
             "approval.granted"   -> "false",
             "approval.requested" -> "true",
             "approval.ignored"   -> "false",
-            "approval.chat"      -> "true",
             "approval.quick"     -> q,
           ),
         )

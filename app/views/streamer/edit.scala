@@ -41,7 +41,6 @@ object edit extends Context.ToLang {
                     button(
                       tpe := "submit",
                       cls := "button",
-                      (!ctx.is(s.user)) option disabled,
                     )(
                       requestReview(),
                     ),
@@ -147,11 +146,6 @@ object edit extends Context.ToLang {
                     ),
                   ),
                   form3.split(
-                    form3.checkbox(
-                      form("approval.chat"),
-                      frag("Embed stream chat too"),
-                      half = true,
-                    ),
                     if (granted)
                       form3.group(
                         form("approval.tier"),
