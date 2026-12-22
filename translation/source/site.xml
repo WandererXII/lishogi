@@ -489,7 +489,6 @@
 	<string name="biography" comment="Field label in the profile form: free text about yourself.">Biography</string>
 	<string name="country" comment="Field label in the profile form (country selection).">Country</string>
 	<string name="socialMediaLinks" comment="Heading on a user profile and field label in profile settings for links to social networks.">Social media links</string>
-	<string name="inlineNotation" comment="Analysis board option and keyboard shortcut description: show the move list as continuous running text.">Inline notation</string>
 	<string name="watchLishogiTV" comment="Link preview title of the Lishogi TV page, followed by a dash and the channel name. Lishogi TV is the live game channel, keep the name.">Watch Lishogi TV</string>
 	<string name="watchLishogiTVDescription" comment="Link preview description of the Lishogi TV page.">Sit back, relax, and watch the best Lishogi players compete on Lishogi TV</string>
 	<string name="previouslyOnLishogiTV" comment="Heading above games recently shown on Lishogi TV.">Previously on Lishogi TV</string>

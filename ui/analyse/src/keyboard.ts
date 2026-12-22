@@ -65,13 +65,6 @@ export function bind(ctrl: AnalyseCtrl): void {
     }),
   );
   kbd.bind(
-    'shift+i',
-    preventing(() => {
-      ctrl.treeView.toggle();
-      ctrl.redraw();
-    }),
-  );
-  kbd.bind(
     'z',
     preventing(() => {
       ctrl.toggleComputer();

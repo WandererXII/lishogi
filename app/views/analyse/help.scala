@@ -33,7 +33,6 @@ object help {
           row(frag(k("shift"), k("←"), or, k("shift"), k("→")), trans.keyEnterOrExitVariation()),
           row(frag(k("shift"), k("J"), or, k("shift"), k("K")), trans.keyEnterOrExitVariation()),
           header(trans.analysisOptions()),
-          row(frag(k("shift"), k("I")), trans.inlineNotation()),
           row(frag(k("l")), trans.toggleLocalAnalysis()),
           row(frag(k("z")), trans.toggleAllAnalysis()),
           row(frag(k("a")), trans.computerArrows()),

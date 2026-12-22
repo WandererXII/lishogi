@@ -38,7 +38,7 @@ import * as gbEdit from './study/gamebook/gamebook-edit';
 import * as gbPlay from './study/gamebook/gamebook-play-view';
 import type { StudyCtrl } from './study/interfaces';
 import * as studyView from './study/study-view';
-import { render as renderTreeView } from './tree-view/tree-view';
+import renderTreeView from './tree-view/column-view';
 
 function renderResult(ctrl: AnalyseCtrl): MaybeVNode {
   const handicap = ctrl.isHandicap();

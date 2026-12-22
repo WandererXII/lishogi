@@ -217,7 +217,7 @@ function renderMainlineCommentsOf(
     const by = withAuthor
       ? `<span class="by">${escapeHtml(commentAuthorText(comment.by))}</span>`
       : '';
-    const truncated = truncateComment(comment.text, 400, ctx);
+    const truncated = truncateComment(comment.text, 400);
     return h(sel, {
       hook: innerHTML(
         by + truncated,
@@ -242,7 +242,6 @@ export default function (ctrl: AnalyseCtrl, concealOf?: ConcealOf): VNode {
   const root = ctrl.tree.root;
   const ctx: Ctx = {
     ctrl,
-    truncateComments: true,
     concealOf: concealOf || emptyConcealOf,
     showComputer: ctrl.showComputer() && !ctrl.retro,
     showGlyphs: !!ctrl.study || ctrl.showComputer(),

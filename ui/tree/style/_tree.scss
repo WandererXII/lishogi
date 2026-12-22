@@ -9,10 +9,6 @@
     @extend %flex-wrap;
   }
 
-  &-inline {
-    padding: 7px 3px 7px 7px;
-  }
-
   @mixin move-hover($bg, $fg) {
     &:not(.empty):hover {
       &,
@@ -76,12 +72,6 @@
     padding: 0 3px;
   }
 
-  &-inline move {
-    padding: 0.2em 0.25em;
-    white-space: nowrap;
-    font-weight: bold;
-  }
-
   comment a {
     vertical-align: top;
   }
@@ -125,7 +115,6 @@
     }
   }
 
-  &-inline move.active,
   line move.active {
     @extend %box-radius;
 
@@ -143,8 +132,7 @@
     color: theme.$c-font;
   }
 
-  interrupt move:hover,
-  &-inline move:hover {
+  interrupt move:hover {
     @extend %box-radius;
   }
 
@@ -174,11 +162,6 @@
 
   &-column move index:first-child {
     padding-left: 0;
-  }
-
-  &-inline move index {
-    padding-right: 0.2em;
-    line-height: 111.11%;
   }
 
   line move {
@@ -260,13 +243,6 @@
 
     display: block;
     padding: 3px 5px;
-  }
-
-  &-inline comment {
-    vertical-align: 45%;
-    word-wrap: break-word;
-    margin: 0 0.2em 0 0.1em;
-    font-size: 0.9em;
   }
 
   comment .by {
@@ -405,11 +381,6 @@
   inline::after {
     content: ')';
     margin-right: 2px;
-  }
-
-  &-inline inline::before,
-  &-inline inline::after {
-    vertical-align: 0.7em;
   }
 
   .conceal {

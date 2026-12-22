@@ -703,7 +703,6 @@ declare global {
     | 'biography'
     | 'country'
     | 'socialMediaLinks'
-    | 'inlineNotation'
     | 'watchLishogiTV'
     | 'watchLishogiTVDescription'
     | 'previouslyOnLishogiTV'

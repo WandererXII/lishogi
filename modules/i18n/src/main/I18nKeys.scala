@@ -387,7 +387,6 @@ object I18nKeys {
   val `biography` = new I18nKey("biography")
   val `country` = new I18nKey("country")
   val `socialMediaLinks` = new I18nKey("socialMediaLinks")
-  val `inlineNotation` = new I18nKey("inlineNotation")
   val `watchLishogiTV` = new I18nKey("watchLishogiTV")
   val `watchLishogiTVDescription` = new I18nKey("watchLishogiTVDescription")
   val `previouslyOnLishogiTV` = new I18nKey("previouslyOnLishogiTV")

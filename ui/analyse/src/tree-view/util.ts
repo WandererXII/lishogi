@@ -18,7 +18,6 @@ export interface Ctx {
   ctrl: AnalyseCtrl;
   showComputer: boolean;
   showGlyphs: boolean;
-  truncateComments: boolean;
   currentPath: Tree.Path | undefined;
   offset: number;
 }
@@ -133,7 +132,7 @@ export function renderInlineCommentsOf(
       const by = node.comments![1]
         ? `<span class="by">${escapeHtml(commentAuthorText(comment.by))}</span>`
         : '';
-      const truncated = truncateComment(comment.text, 300, ctx);
+      const truncated = truncateComment(comment.text, 300);
       return h('comment', {
         hook: innerHTML(
           truncated,
@@ -157,8 +156,8 @@ export function findCurrentPath(c: AnalyseCtrl): Tree.Path | undefined {
   return (!c.synthetic && playable(c.data) && c.initialPath) || c.retro?.current()?.prev.path;
 }
 
-export function truncateComment(text: string, len: number, ctx: Ctx): string {
-  return ctx.truncateComments && text.length > len ? `${text.slice(0, len - 10)} [...]` : text;
+export function truncateComment(text: string, len: number): string {
+  return text.length > len ? `${text.slice(0, len - 10)} [...]` : text;
 }
 
 export function retroLine(ctx: Ctx, node: Tree.Node, opts: Opts): VNode | undefined {

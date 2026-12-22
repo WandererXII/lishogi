@@ -214,19 +214,6 @@ export function view(ctrl: AnalyseCtrl): VNode {
           ctrl.redraw,
         )
       : null,
-    boolSetting(
-      {
-        name: i18n('inlineNotation'),
-        title: 'Shift+I',
-        id: 'inline',
-        checked: ctrl.treeView.inline(),
-        change(v) {
-          ctrl.treeView.set(v);
-          ctrl.actionMenu.toggle();
-        },
-      },
-      ctrl.redraw,
-    ),
   ];
 
   return h(

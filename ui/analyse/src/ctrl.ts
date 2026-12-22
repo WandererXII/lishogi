@@ -67,7 +67,6 @@ import * as speech from './speech';
 import type GamebookPlayCtrl from './study/gamebook/gamebook-play-ctrl';
 import type { StudyCtrl } from './study/interfaces';
 import makeStudy from './study/study-ctrl';
-import { type TreeView, ctrl as treeViewCtrl } from './tree-view/tree-view';
 
 const li = window.lishogi;
 
@@ -113,7 +112,6 @@ export default class AnalyseCtrl {
   continueWith: boolean = location.hash === '#continue-with';
   studyModal: Prop<boolean> = prop(false);
   threatMode: Prop<boolean> = prop(false);
-  treeView: TreeView;
 
   // underboard inputs
   sfenInput?: string;
@@ -140,7 +138,6 @@ export default class AnalyseCtrl {
     readonly redraw: Redraw,
   ) {
     this.data = opts.data;
-    this.treeView = treeViewCtrl();
 
     if (this.data.forecast) this.forecast = makeForecast(this.data.forecast, this.data, redraw);
 
