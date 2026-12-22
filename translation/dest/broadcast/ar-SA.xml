@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="broadcasts">البثوث</string>
-  <string name="liveBroadcasts">بث البطولة المباشرة</string>
-  <string name="newBroadcast">بث مباشر جديد</string>
-  <string name="ongoing">جاري</string>
-  <string name="upcoming">قادم</string>
-  <string name="completed">مكتمل</string>
-  <string name="eventName">اسم الحدث</string>
-  <string name="eventDescription">وصف ملخص للحدث</string>
-  <string name="fullDescription">وصف كامل للحدث</string>
-  <string name="fullDescriptionHelp">الوصف الطويل الاختياري للبث. الترميز %1$s متاح. يجب ألا يزيد الحجم عن %2$s حرف.</string>
-  <string name="sourceUrl">مصدر URL</string>
-  <string name="sourceUrlHelp">URL الذي سيتحقق منه Lishogi للحصول على تحديثات PGN. يجب أن يكون متاحًا للجميع على الإنترنت.</string>
-  <string name="roundNumber">Round number</string>
-  <string name="startDate">تاريخ البداية في منطقتك الزمنية</string>
-  <string name="startDateHelp">اختياري، إن كنت تعرف وقت بَدْء الحدث</string>
-  <string name="credits">اذكر المصدر</string>
-  <string name="cloneBroadcast">استنساخ البث</string>
-  <string name="resetBroadcast">إعادة ضبط البث</string>
+  <string name="broadcasts" comment="Plural noun: name of the game source for games imported from live tournament broadcasts, shown on game pages and in the source selector of game search.">البثوث</string>
+  <string name="upcoming" comment="Adjective: option in the sort menu of the My arranged games page, listing games that are about to be played (describes games, plural).">قادم</string>
 </resources>
