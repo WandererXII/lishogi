@@ -6,7 +6,6 @@ import { editor, encodeSfen, setup } from 'common/links';
 import { modal } from 'common/modal';
 import { bind, bindNonPassive, dataIcon, type MaybeVNodes } from 'common/snabbdom';
 import { imported } from 'game/game';
-import { cont as contRoute } from 'game/router';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type { AutoplayDelay } from './autoplay';
@@ -255,7 +254,6 @@ export function view(ctrl: AnalyseCtrl): VNode {
 }
 
 export function continueWithModal(ctrl: AnalyseCtrl): VNode {
-  const d = ctrl.data;
   return modal({
     class: 'continue-with',
     onClose() {
@@ -270,9 +268,7 @@ export function continueWithModal(ctrl: AnalyseCtrl): VNode {
             disabled: ['chushogi', 'annanshogi'].includes(ctrl.data.game.variant.key),
           },
           attrs: {
-            href: d.userAnalysis
-              ? setup('/', ctrl.data.game.variant.key, ctrl.node.sfen, 'ai')
-              : setup(contRoute(d, 'ai'), ctrl.data.game.variant.key, ctrl.node.sfen),
+            href: setup('/', ctrl.data.game.variant.key, ctrl.node.sfen, 'ai'),
             rel: 'nofollow',
           },
         },
@@ -282,9 +278,7 @@ export function continueWithModal(ctrl: AnalyseCtrl): VNode {
         'a.button',
         {
           attrs: {
-            href: d.userAnalysis
-              ? setup('/', ctrl.data.game.variant.key, ctrl.node.sfen, 'friend')
-              : setup(contRoute(d, 'friend'), ctrl.data.game.variant.key, ctrl.node.sfen),
+            href: setup('/', ctrl.data.game.variant.key, ctrl.node.sfen, 'friend'),
             rel: 'nofollow',
           },
         },

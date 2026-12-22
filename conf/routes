@@ -210,7 +210,6 @@ GET   /streamer/:username/redirect     controllers.Streamer.redirect(username: S
 GET   /$gameId<\w{8}>                            controllers.Round.gameOrChallengeDefault(gameId: String)
 GET   /$gameId<\w{8}>/$color<sente|gote>         controllers.Round.gameOrChallenge(gameId: String, color: String)
 GET   /$gameId<\w{8}>/$color<sente|gote>/sides   controllers.Round.sides(gameId: String, color: String)
-GET   /$gameId<\w{8}>/continue/:mode             controllers.Round.continue(gameId: String, mode: String)
 GET   /$gameId<\w{8}>/note                       controllers.Round.readNote(gameId: String)
 POST  /$gameId<\w{8}>/note                       controllers.Round.writeNote(gameId: String)
 GET   /$gameId<\w{8}>/mini                       controllers.Round.miniDefault(gameId: String)

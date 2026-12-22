@@ -2,7 +2,6 @@ package controllers
 
 import play.api.libs.json._
 import play.api.mvc._
-import views._
 
 import lila.app._
 
@@ -45,12 +44,5 @@ final class Lobby(
           Ok(JsArray(seeks.map(_.render))).withHeaders(CACHE_CONTROL -> s"max-age=10")
         },
       )
-    }
-
-  def timeline =
-    Auth { implicit ctx => me =>
-      env.timeline.entryApi.userEntries(me.id) map { entries =>
-        Ok(html.timeline.entries(entries)).withHeaders(CACHE_CONTROL -> s"max-age=20")
-      }
     }
 }

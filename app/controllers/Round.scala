@@ -263,19 +263,6 @@ final class Round(
       env.round.noteApi.get(gameId, me.id) dmap { Ok(_) }
     }
 
-  def continue(id: String, mode: String) =
-    Open { implicit ctx =>
-      OptionResult(env.game.gameRepo game id) { game =>
-        Redirect(
-          "%s?sfen=%s#%s".format(
-            routes.Lobby.home,
-            get("sfen") | (game.position.toSfen).value,
-            mode,
-          ),
-        )
-      }
-    }
-
   def resignPost(gameId: String) =
     Open { implicit ctx =>
       OptionFuRedirect(env.round.proxyRepo.game(gameId)) { game =>

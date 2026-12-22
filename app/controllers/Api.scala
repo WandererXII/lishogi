@@ -337,10 +337,9 @@ final class Api(
 
   def toHttp(result: ApiResult): Result =
     result match {
-      case Limited        => tooManyRequests
-      case NoData         => notFoundJsonSync()
-      case Custom(result) => result
-      case Data(json)     => Ok(json) as JSON
+      case Limited    => tooManyRequests
+      case NoData     => notFoundJsonSync()
+      case Data(json) => Ok(json) as JSON
     }
 
   def jsonStream(makeSource: => Source[JsValue, _])(implicit req: RequestHeader): Result =
@@ -395,8 +394,7 @@ final class Api(
 private[controllers] object Api {
 
   sealed trait ApiResult
-  case class Data(json: JsValue)    extends ApiResult
-  case object NoData                extends ApiResult
-  case object Limited               extends ApiResult
-  case class Custom(result: Result) extends ApiResult
+  case class Data(json: JsValue) extends ApiResult
+  case object NoData             extends ApiResult
+  case object Limited            extends ApiResult
 }

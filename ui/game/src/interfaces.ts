@@ -187,5 +187,3 @@ interface Blurs {
   nb: number;
   percent: number;
 }
-
-export type ContinueMode = 'friend' | 'ai';

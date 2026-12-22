@@ -286,9 +286,6 @@ abstract private[controllers] class LilaController(val env: Env)
   protected def NoLameOrBot[A <: Result](a: => Fu[A])(implicit ctx: Context): Fu[Result] =
     NoLame(NoBot(a))
 
-  protected def NoShadowban[A <: Result](a: => Fu[A])(implicit ctx: Context): Fu[Result] =
-    if (ctx.me.exists(_.marks.troll)) notFound else a
-
   protected def NoPlayban(a: => Fu[Result])(implicit ctx: Context): Fu[Result] =
     ctx.userId.??(env.playban.api.currentBan) flatMap {
       _.fold(a) { ban =>
@@ -369,17 +366,6 @@ abstract private[controllers] class LilaController(val env: Env)
     fua flatMap { _.fold(notFound(ctx))(a => op(a) map { Ok(_) }) }
 
   protected def OptionFuRedirect[A](fua: Fu[Option[A]])(op: A => Fu[Call])(implicit ctx: Context) =
-    fua flatMap {
-      _.fold(notFound(ctx))(a =>
-        op(a) map { b =>
-          Redirect(b)
-        },
-      )
-    }
-
-  protected def OptionFuRedirectUrl[A](
-      fua: Fu[Option[A]],
-  )(op: A => Fu[String])(implicit ctx: Context) =
     fua flatMap {
       _.fold(notFound(ctx))(a =>
         op(a) map { b =>
