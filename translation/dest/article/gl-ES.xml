@@ -1,45 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="article">Artigo</string>
-  <string name="articles">Artigos</string>
-  <string name="recentArticles">Artigos recentes</string>
-  <string name="bestArticles">Mellores artigos</string>
-  <string name="likedArticles">Artigos que me gustan</string>
-  <string name="myArticles">Os meus artigos</string>
-  <string name="articlesWrittenByX">Artigos escritos por %s</string>
-  <string name="submittedArticles">Artigos enviados</string>
-  <string name="categories">Categorías</string>
-  <string name="draft">Borrador</string>
-  <string name="published">Publicados</string>
-  <string name="drafts">Borradores</string>
-  <string name="author">Autor</string>
-  <string name="translateArticle">Traducir artigo</string>
-  <string name="translator">Tradutor</string>
-  <string name="noneYet">Aínda non hai artigos</string>
-  <string name="newArticle">Novo artigo</string>
-  <string name="newArticleByX">Novo artigo de %s</string>
-  <string name="editArticle">Editar artigo</string>
-  <string name="deleteArticle">Borrar artigo</string>
-  <string name="deleteXLangOfArticle" comment="Example: Delete EN language version of article">Borrar a versión %s do artigo</string>
-  <string name="categoryAll">Todos</string>
-  <string name="categoryOfficial">Oficial</string>
-  <string name="categoryAnalysis">Análise</string>
-  <string name="categoryCulture">Cultura</string>
-  <string name="categoryEvents">Eventos</string>
-  <string name="categoryGuides">Guías</string>
-  <string name="categoryLishogi">Lishogi</string>
-  <string name="categorySoftware">Software</string>
-  <string name="categoryVariants">Variantes</string>
-  <string name="title">Título</string>
-  <string name="coverImage">Imaxe da portada</string>
-  <string name="introText" comment="Introductory sentence or first paragraph of article">Texto introdutorio</string>
-  <string name="introHelp">Frase introdutoria que resume o artigo</string>
-  <string name="bodyText">Corpo do artigo</string>
-  <string name="submitForPublishing">Enviar para ser publicado</string>
-  <string name="saveAsDraft">Gardar como borrador</string>
-  <string name="discuss">Falar do artigo</string>
-  <string name="articleIsADraft">Este artigo aínda é un borrador</string>
-  <string name="articleUnderReview">Este artigo vai ser revisado antes da súa publicación.</string>
-  <string name="shortTOS">O contido dos artigos ten que estar relacionado co shogi e non pode incluír texto ou imaxes desaxeitados ou xerados por IA. Tamén debes posuír os dereitos ou ter permiso para a publicación das imaxes e do texto empregado.</string>
-  <string name="articlePublished">O teu artigo foi publicado</string>
+  <string name="article" comment="Singular noun: bold heading of a site notification about one of your articles.">Artigo</string>
+  <string name="articles" comment="Plural noun: link to the blog-like articles section in the top navigation menu.">Artigos</string>
+  <string name="recentArticles" comment="Side menu link and page title: newest articles.">Artigos recentes</string>
+  <string name="bestArticles" comment="Side menu link and page title: top rated articles.">Mellores artigos</string>
+  <string name="likedArticles" comment="Side menu link and page title: articles that the reader has liked.">Artigos que me gustan</string>
+  <string name="myArticles" comment="Side menu link: articles written by the reader.">Os meus artigos</string>
+  <string name="articlesWrittenByX" comment="Title of an author page. %s is the username, possibly with a player title.">Artigos escritos por %s</string>
+  <string name="submittedArticles" comment="Side menu link and page title for moderators: articles submitted and waiting for review before publishing.">Artigos enviados</string>
+  <string name="draft" comment="Button on an article waiting for review that moves it back to the unpublished draft state.">Borrador</string>
+  <string name="published" comment="Short status text shown to the author above an article: this article is published (adjective).">Publicados</string>
+  <string name="translateArticle" comment="Button and icon tooltip on an article to write a version in another language (verb).">Traducir artigo</string>
+  <string name="translator" comment="Noun for the person who translated an article: label before a username (followed by a colon) and label of a form field.">Tradutor</string>
+  <string name="noneYet" comment="Empty state text in an article list.">Aínda non hai artigos</string>
+  <string name="newArticle" comment="Button to start writing an article, and title of the writing page.">Novo artigo</string>
+  <string name="newArticleByX" comment="Activity timeline entry. %s is the username of the author.">Novo artigo de %s</string>
+  <string name="editArticle" comment="Button and link on an article page to edit it (verb).">Editar artigo</string>
+  <string name="deleteArticle" comment="Red button in the article edit form that deletes the whole article (verb).">Borrar artigo</string>
+  <string name="deleteXLangOfArticle" comment="Red button in the article edit form that deletes only one translation. %s is a language code such as en or ja-JP.">Borrar a versión %s do artigo</string>
+  <string name="categoryAll" comment="Filter chip that shows articles of all categories (plural, refers to categories or articles).">Todos</string>
+  <string name="categoryOfficial" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Adjective: articles published officially by Lishogi.">Oficial</string>
+  <string name="categoryAnalysis" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Noun: game or position analysis.">Análise</string>
+  <string name="categoryCulture" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Noun: shogi culture.">Cultura</string>
+  <string name="categoryEvents" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Plural noun.">Eventos</string>
+  <string name="categoryGuides" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Plural noun: how-to articles.">Guías</string>
+  <string name="categoryLishogi" comment="Article category, shown as a filter chip in the article list and as a tag on articles. The site name; keep as is.">Lishogi</string>
+  <string name="categorySoftware" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Noun: shogi software such as engines and apps.">Software</string>
+  <string name="categoryVariants" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Plural noun: shogi variants.">Variantes</string>
+  <string name="title" comment="Noun: label of the article title field in the article form (not a player title).">Título</string>
+  <string name="coverImage" comment="Label of the header image upload field in the article form.">Imaxe da portada</string>
+  <string name="introText" comment="Label of the article form field for the introductory sentence or first paragraph.">Texto introdutorio</string>
+  <string name="introHelp" comment="Help text under the intro text field in the article form.">Frase introdutoria que resume o artigo</string>
+  <string name="bodyText" comment="Label of the main text field in the article form.">Corpo do artigo</string>
+  <string name="submitForPublishing" comment="Button the author presses to send a draft to moderators for review and publication (verb).">Enviar para ser publicado</string>
+  <string name="saveAsDraft" comment="Submit button of a new article form: save without publishing (verb).">Gardar como borrador</string>
+  <string name="discuss" comment="Button under an article that opens its discussion thread (verb).">Falar do artigo</string>
+  <string name="articleIsADraft" comment="Status text shown above an article to its author.">Este artigo aínda é un borrador</string>
+  <string name="articleUnderReview" comment="Status text shown above a submitted article while moderators check it.">Este artigo vai ser revisado antes da súa publicación.</string>
+  <string name="shortTOS" comment="Small print rules shown above the article writing, editing and translation forms.">O contido dos artigos ten que estar relacionado co shogi e non pode incluír texto ou imaxes desaxeitados ou xerados por IA. Tamén debes posuír os dereitos ou ter permiso para a publicación das imaxes e do texto empregado.</string>
+  <string name="articlePublished" comment="Site notification text telling the reader that their article is now published.">O teu artigo foi publicado</string>
+  <string name="tooManyDrafts" comment="Title of an error page when starting another article.">Too many drafts</string>
+  <plurals name="maxDraftsX" comment="Error page when starting another article. %s is a number.">
+    <item quantity="one">You may have at most %s unpublished draft at the same time.</item>
+    <item quantity="other">You may have at most %s unpublished drafts at the same time.</item>
+  </plurals>
+  <plurals name="maxCategoriesX" comment="Error popup when choosing categories of an article. %s is a number.">
+    <item quantity="one">Max %s category can be set</item>
+    <item quantity="other">Max %s categories can be set</item>
+  </plurals>
+  <string name="failedToSaveLike" comment="Error popup when liking an article fails.">Failed to save your like</string>
 </resources>
