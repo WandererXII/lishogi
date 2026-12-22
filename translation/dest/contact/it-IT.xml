@@ -1,74 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="contact">Contattaci</string>
-  <string name="contactLishogi">Contatta Lishogi</string>
-  <string name="whatCanWeHelpYouWith">In cosa possiamo aiutarti?</string>
-  <string name="visitThisPage">Visita questa pagina per risolvere il problema</string>
-  <string name="iCantLogIn">Non riesco ad accedere</string>
-  <string name="noConfirmationEmail">Non ho ricevuto la mia email di conferma</string>
-  <string name="forgotPassword">Ho dimenticato la password</string>
-  <string name="forgotUsername">Ho dimenticato il mio nome utente</string>
-  <string name="youCanLoginWithEmail">Puoi effettuare l\'accesso con l\'indirizzo email con cui ti sei registrato</string>
-  <string name="lost2FA">Ho perso l\'accesso ai miei codici di autenticazione a due fattori</string>
-  <string name="doPasswordReset">Completa una reimpostazione della password per rimuovere il tuo secondo fattore</string>
-  <string name="accountSupport">Ho bisogno di un supporto per l\'account</string>
-  <string name="wantTitle">Voglio che il mio titolo sia mostrato su Lishogi</string>
-  <string name="visitTitleConfirmation">Per mostrare il tuo titolo sul profilo di Lishogi e partecipare ai tornei riservati ai titolati, visita la pagina per la conferma del tuo titolo</string>
-  <string name="wantCloseAccount">Voglio eliminare il mio account</string>
-  <string name="closeYourAccount">Puoi eliminare il tuo account tramite questa pagina</string>
-  <string name="doNotAskByEmail">Non chiederci via email di eliminare un account, non lo faremo.</string>
-  <string name="wantReopen">Voglio ripristinare il mio account</string>
-  <string name="reopenOnThisPage">Puoi ripristinare il tuo account tramite questa pagina. Funziona solo una volta.</string>
-  <string name="doNotAskByEmailToReopen">Non chiederci via email di ripristinare un account, non lo faremo.</string>
-  <string name="wantChangeUsername">Voglio cambiare il mio nome utente</string>
-  <string name="changeUsernameCase">Visita questa pagina per modificare le maiuscole/minuscole del tuo nome utente</string>
-  <string name="cantChangeMore">Non possiamo cambiare altro oltre alle maiuscole/minuscole. Per motivi tecnici, è assolutamente impossibile.</string>
-  <string name="orCloseAccount">Tuttavia, puoi eliminare il tuo account corrente e crearne uno nuovo.</string>
-  <string name="wantClearHistory">Voglio cancellare la mia cronologia o il mio punteggio</string>
-  <string name="cantClearHistory">Non è possibile cancellare la cronologia delle partite, la cronologia delle tattiche né i punteggi.</string>
-  <string name="wantReport">Voglio segnalare un giocatore</string>
-  <string name="cheating">imbrogliare</string>
-  <string name="sandbagging">Offendere intenzionalmente</string>
-  <string name="trolling">Prendere in giro</string>
-  <string name="insults">insulti</string>
-  <string name="otherReason">altri motivi</string>
-  <string name="toReportAPlayer">Per segnalare un giocatore per %s, utilizza il modulo di segnalazione</string>
-  <string name="youCanAlsoReachReportPage">Puoi raggiungere quella pagina anche cliccando sul pulsante %s segnala in una pagina di profilo.</string>
-  <string name="doNotReportInForum">Non segnalare i giocatori tramite il forum.</string>
-  <string name="doNotSendReportEmails">Non inviarci email di segnalazione.</string>
-  <string name="doNotMessageModerators">Non inviare messaggi diretti ai moderatori.</string>
-  <string name="onlyReports">Solo le segnalazioni tramite il modulo di segnalazione sono efficaci.</string>
-  <string name="wantReportBug">Voglio segnalare un bug</string>
-  <string name="reportBugInForum">Nella sezione Lishogi Feedback del forum</string>
-  <string name="reportWebsiteIssue">Come problema per il sito Lishogi su GitHub</string>
-  <string name="reportMobileIssue">Come problema per il l\'app Lishogi su GitHub</string>
-  <string name="reportBugInDiscord">Nel server Discord di Lishogi</string>
-  <string name="howToReportBug">Descrivi come appare il bug, cosa ti aspettavi invece che accadesse e i passaggi per riprodurre il bug.</string>
-  <string name="insufficientMaterial">Materiale insufficiente per dare scacco matto</string>
-  <string name="noRatingPoints">Nessun punteggio assegnato</string>
-  <string name="ratedGame">Assicurati di aver giocato a un gioco classificato. Le partite occasionali non influenzano il rating dei giocatori.</string>
-  <string name="errorPage">Pagina di errore</string>
-  <string name="reportErrorPage">Se hai riscontrato una pagina di errore, puoi segnalarla:</string>
-  <string name="banAppeal">Reclamo per un ban o una restrizione IP</string>
-  <string name="engineAppeal">Motore o cheat mark</string>
-  <string name="sendAppealTo">Puoi inviare una segnalazione a %s.</string>
-  <string name="falsePositives">Talvolta si verificano falsi positivi, e ce ne dispiace.</string>
-  <string name="ifLegit">Se il tuo ricorso è legittimo, sospenderemo il ban il prima possibile.</string>
-  <string name="accountLost">Tuttavia, se hai effettivamente utilizzato l\'assistenza del motore, anche solo una volta, il tuo account purtroppo va perso.</string>
-  <string name="doNotDeny">Non negare di aver imbrogliato. Se vuoi essere autorizzato a creare un nuovo account, devi solo ammettere ciò che hai fatto, e mostrare che hai capito che era un errore.</string>
-  <string name="otherRestriction">Altre restrizioni</string>
-  <string name="collaboration">Collaborazione, legale, commerciale</string>
-  <string name="monetizing">Monetizzando Lishogi</string>
-  <string name="buyingLishogi">Compra Lishogi</string>
-  <string name="authorizationToUse">Autorizzazione all\'uso di Lishogi</string>
-  <string name="welcomeToUse">Sei invitato a utilizzare Lishogi per la tua attività, anche commerciale.</string>
-  <string name="videosAndBooks">Puoi mostrarlo nei tuoi video e puoi salvare screenshot di Lishogi per i tuoi libri.</string>
-  <string name="creditAppreciated">I credits sono apprezzati, ma non richiesti.</string>
-  <string name="noneOfTheAbove">Nessuno dei precedenti</string>
-  <string name="sendEmailAt">Inviaci una email a %s.</string>
-  <string name="explainYourRequest">Spiega la tua richiesta in modo chiaro e approfondito. Indica il tuo nome utente di Lishogi e tutte le informazioni che potrebbero aiutare.</string>
-  <string name="friendlySites" comment="Sites not associated with lishogi">Siti amichevoli</string>
-  <string name="manyGreatShogiSites">Ci sono molti grandi siti di shogi, club e progetti in tutto il mondo. Ne elenchiamo umilmente alcuni qui.</string>
-  <string name="yourSiteHere">Vorresti che il tuo sito fosse elencato qui?</string>
-  <string name="displayLishogiLogo">Se desideri utilizzare il logo di Lishogi sul tuo sito, puoi scaricare l\'intero set qui.</string>
+  <string name="contact" comment="Noun or verb naming the contact page: footer link, help sidebar link and browser tab title.">Contattaci</string>
+  <string name="contactLishogi" comment="Main heading of the contact page. Imperative or noun phrase such as a page title.">Contatta Lishogi</string>
+  <string name="whatCanWeHelpYouWith" comment="Contact page: heading of the first step, above clickable topics. 'We' is the Lishogi team, 'you' the visitor.">In cosa possiamo aiutarti?</string>
+  <string name="visitThisPage" comment="Contact page: whole link text in answers about a missing confirmation email or a forgotten password; leads to the page that fixes it. A period is added after it.">Visita questa pagina per risolvere il problema</string>
+  <string name="iCantLogIn" comment="Contact page: clickable topic and heading, said by the user (first person).">Non riesco ad accedere</string>
+  <string name="noConfirmationEmail" comment="Contact page: clickable option under the login topic, said by the user. The email confirms a newly registered account.">Non ho ricevuto la mia email di conferma</string>
+  <string name="forgotPassword" comment="Contact page: clickable option under the login topic, said by the user (first person).">Ho dimenticato la password</string>
+  <string name="forgotUsername" comment="Contact page: clickable option under the login topic, said by the user (first person).">Ho dimenticato il mio nome utente</string>
+  <string name="youCanLoginWithEmail" comment="Contact page: answer to 'I forgot my username'. The whole sentence links to the sign-in page and a period is added after it.">Puoi effettuare l\'accesso con l\'indirizzo email con cui ti sei registrato</string>
+  <string name="lost2FA" comment="Contact page: clickable option under the login topic, said by the user. The codes come from their two-factor authentication app.">Ho perso l\'accesso ai miei codici di autenticazione a due fattori</string>
+  <string name="doPasswordReset" comment="Contact page: link text answering the lost two-factor codes question. Resetting the password switches off the second factor. A period is added after it.">Completa una reimpostazione della password per rimuovere il tuo secondo fattore</string>
+  <string name="accountSupport" comment="Contact page: clickable topic and heading, said by the user (first person).">Ho bisogno di un supporto per l\'account</string>
+  <string name="wantTitle" comment="Contact page: clickable option under account support, said by the user. 'Title' is an official player rank or honour shown by their username, not a heading.">Voglio che il mio titolo sia mostrato su Lishogi</string>
+  <string name="visitTitleConfirmation" comment="Contact page: answer to 'I want my title displayed'. 'Title' is a player title; 'Titled Arenas' are tournaments for titled players. A period is added after it, so end without one. Keep the email address.">Per mostrare il tuo titolo sul profilo di Lishogi e partecipare ai tornei riservati ai titolati, visita la pagina per la conferma del tuo titolo</string>
+  <string name="wantCloseAccount" comment="Contact page: clickable option under account support, said by the user (first person).">Voglio eliminare il mio account</string>
+  <string name="closeYourAccount" comment="Contact page: answer to 'I want to close my account'. The whole sentence is a link to the account closing page and a period is added after it, so end without one.">Puoi eliminare il tuo account tramite questa pagina</string>
+  <string name="doNotAskByEmail" comment="Contact page: warning below the link for closing an account. 'We' is the Lishogi team.">Non chiederci via email di eliminare un account, non lo faremo.</string>
+  <string name="wantReopen" comment="Contact page: clickable option under both the login and account topics, said by the user (first person).">Voglio ripristinare il mio account</string>
+  <string name="reopenOnThisPage" comment="Contact page: answer to 'I want to reopen my account'. The whole sentence is a link to the reopening page.">Puoi ripristinare il tuo account tramite questa pagina. Funziona solo una volta.</string>
+  <string name="doNotAskByEmailToReopen" comment="Contact page: warning below the link for reopening an account. 'We' is the Lishogi team.">Non chiederci via email di ripristinare un account, non lo faremo.</string>
+  <string name="wantChangeUsername" comment="Contact page: clickable option under account support, said by the user (first person).">Voglio cambiare il mio nome utente</string>
+  <string name="changeUsernameCase" comment="Contact page: link answering 'I want to change my username'. 'Case' means uppercase or lowercase letters. A period is added after it, so end without one.">Visita questa pagina per modificare le maiuscole/minuscole del tuo nome utente</string>
+  <string name="cantChangeMore" comment="Contact page: answer below the link for changing username letter case. Only upper/lowercase can be changed.">Non possiamo cambiare altro oltre alle maiuscole/minuscole. Per motivi tecnici, è assolutamente impossibile.</string>
+  <string name="orCloseAccount" comment="Contact page: follows a refusal, in the answers about changing username and about clearing history or rating.">Tuttavia, puoi eliminare il tuo account corrente e crearne uno nuovo.</string>
+  <string name="wantClearHistory" comment="Contact page: clickable option under account support, said by the user. 'Clear' is a verb (erase, reset); history is their past games.">Voglio cancellare la mia cronologia o il mio punteggio</string>
+  <string name="cantClearHistory" comment="Contact page: answer to 'I want to clear my history or rating'. Puzzle means tsume shogi style training positions.">Non è possibile cancellare la cronologia delle partite, la cronologia delle tattiche né i punteggi.</string>
+  <string name="wantReport" comment="Contact page: clickable topic and heading, said by the user. 'Report' means flag another user to moderators.">Voglio segnalare un giocatore</string>
+  <string name="cheating" comment="Contact page: lowercase reason for reporting a player, inserted into the sentence 'To report a player for %s, use the report form'. Use the grammatical form that fits there. Means using engine or outside help.">imbrogliare</string>
+  <string name="sandbagging" comment="Contact page: lowercase reason inserted into 'To report a player for %s, use the report form'; use the form that fits there. Means losing on purpose to lower one's rating.">Offendere intenzionalmente</string>
+  <string name="trolling" comment="Contact page: lowercase reason inserted into 'To report a player for %s, use the report form'; use the form that fits there. Means deliberately disruptive behaviour.">Prendere in giro</string>
+  <string name="insults" comment="Contact page: lowercase noun for a reason to report, inserted into 'To report a player for %s, use the report form'; use the form that fits there. Means insulting others.">insulti</string>
+  <string name="otherReason" comment="Contact page: lowercase reason inserted into 'To report a player for %s, use the report form'; use the form that fits there.">altri motivi</string>
+  <string name="toReportAPlayer" comment="Contact page: link to the report form. %s is the translated reason: cheating, sandbagging, trolling, insults or some other reason. A period is added after it.">Per segnalare un giocatore per %s, utilizza il modulo di segnalazione</string>
+  <string name="youCanAlsoReachReportPage" comment="Contact page: follows the report form link. 'That page' is the report form. %s is a small button showing only a warning triangle icon, the report button on user profiles.">Puoi raggiungere quella pagina anche cliccando sul pulsante %s segnala in una pagina di profilo.</string>
+  <string name="doNotReportInForum" comment="Contact page: instruction to the reader in the answer about reporting a player.">Non segnalare i giocatori tramite il forum.</string>
+  <string name="doNotSendReportEmails" comment="Contact page: instruction to the reader about reporting players. 'Report emails' are emails reporting a player.">Non inviarci email di segnalazione.</string>
+  <string name="doNotMessageModerators" comment="Contact page: instruction shown both when reporting a player and in ban appeal answers. Direct messages are private site messages.">Non inviare messaggi diretti ai moderatori.</string>
+  <string name="onlyReports" comment="Contact page: closing line of the player report instructions: only reports sent through the report form get acted on.">Solo le segnalazioni tramite il modulo di segnalazione sono efficaci.</string>
+  <string name="wantReportBug" comment="Contact page: clickable topic and heading, said by the user. A bug is a software fault.">Voglio segnalare un bug</string>
+  <string name="reportBugInForum" comment="Contact page: list item link telling where to report a bug; opens the forum category. Lishogi Feedback is that category's name.">Nella sezione Lishogi Feedback del forum</string>
+  <string name="reportWebsiteIssue" comment="Contact page: list item link telling where to report a bug; opens GitHub. 'Issue' is a GitHub issue (bug ticket).">Come problema per il sito Lishogi su GitHub</string>
+  <string name="howToReportBug" comment="Contact page: instructions shown under the list of places to report a bug.">Descrivi come appare il bug, cosa ti aspettavi invece che accadesse e i passaggi per riprodurre il bug.</string>
+  <string name="noRatingPoints" comment="Contact page: clickable option and heading under bug reports, the complaint that a finished game did not change the rating.">Nessun punteggio assegnato</string>
+  <string name="ratedGame" comment="Contact page: answer to 'No rating points were awarded'. Rated games change ratings, casual games do not.">Assicurati di aver giocato a un gioco classificato. Le partite occasionali non influenzano il rating dei giocatori.</string>
+  <string name="errorPage" comment="Contact page: clickable option and heading under bug reports; a page showing a website error.">Pagina di errore</string>
+  <string name="reportErrorPage" comment="Contact page: answer under 'Error page', followed by a list of places to report it.">Se hai riscontrato una pagina di errore, puoi segnalarla:</string>
+  <string name="banAppeal" comment="Contact page: clickable topic and heading. An appeal is a request to have a ban or IP address restriction lifted.">Reclamo per un ban o una restrizione IP</string>
+  <string name="engineAppeal" comment="Contact page: clickable option under ban appeals, meaning the account was publicly marked for using a shogi engine or cheating.">Motore o cheat mark</string>
+  <string name="sendAppealTo" comment="Contact page, ban appeal answers: %s is a link shown as lishogi.org/appeal.">Puoi inviare una segnalazione a %s.</string>
+  <string name="falsePositives" comment="Contact page, ban appeal answers: false positives are innocent players wrongly marked as cheaters.">Talvolta si verificano falsi positivi, e ce ne dispiace.</string>
+  <string name="ifLegit" comment="Contact page, ban appeal answers: follows the sentence about false positives. 'We' is the moderation team.">Se il tuo ricorso è legittimo, sospenderemo il ban il prima possibile.</string>
+  <string name="accountLost" comment="Contact page: answer to 'Engine or cheat mark'. The reader's account stays closed or marked for good.">Tuttavia, se hai effettivamente utilizzato l\'assistenza del motore, anche solo una volta, il tuo account purtroppo va perso.</string>
+  <string name="doNotDeny" comment="Contact page: advice to a cheater, last part of the answer to 'Engine or cheat mark'.">Non negare di aver imbrogliato. Se vuoi essere autorizzato a creare un nuovo account, devi solo ammettere ciò che hai fatto, e mostrare che hai capito che era un errore.</string>
+  <string name="otherRestriction" comment="Contact page: clickable option and heading under ban appeals, for restrictions other than a cheat mark.">Altre restrizioni</string>
+  <string name="collaboration" comment="Contact page: clickable topic and heading covering partnership, legal and business questions.">Collaborazione, legale, commerciale</string>
+  <string name="authorizationToUse" comment="Contact page: clickable option and heading under collaboration, asking for permission to use Lishogi.">Autorizzazione all\'uso di Lishogi</string>
+  <string name="welcomeToUse" comment="Contact page: first sentence of the answer about permission to use Lishogi.">Sei invitato a utilizzare Lishogi per la tua attività, anche commerciale.</string>
+  <string name="videosAndBooks" comment="Contact page: answer about permission to use Lishogi. 'It' is Lishogi.">Puoi mostrarlo nei tuoi video e puoi salvare screenshot di Lishogi per i tuoi libri.</string>
+  <string name="creditAppreciated" comment="Contact page: last sentence of the answer about using Lishogi; mentioning Lishogi as the source is welcome.">I credits sono apprezzati, ma non richiesti.</string>
+  <string name="noneOfTheAbove" comment="Contact page: clickable option and heading under collaboration, for any other matter.">Nessuno dei precedenti</string>
+  <string name="sendEmailAt" comment="%s is the Lishogi contact email address. Shown on the contact page under 'None of the above' and on the friendly sites page after asking if the reader wants their site listed.">Inviaci una email a %s.</string>
+  <string name="explainYourRequest" comment="Contact page: instruction below the email address under 'None of the above'.">Spiega la tua richiesta in modo chiaro e approfondito. Indica il tuo nome utente di Lishogi e tutte le informazioni che potrebbero aiutare.</string>
+  <string name="friendlySites" comment="Heading, browser tab title, footer and help sidebar link for a page listing other shogi sites not run by or associated with Lishogi.">Siti amichevoli</string>
+  <string name="manyGreatShogiSites" comment="Friendly sites page: introduction above the list of other shogi websites.">Ci sono molti grandi siti di shogi, club e progetti in tutto il mondo. Ne elenchiamo umilmente alcuni qui.</string>
+  <string name="yourSiteHere" comment="Friendly sites page: question to site owners, followed by the line with the contact email address.">Vorresti che il tuo sito fosse elencato qui?</string>
+  <string name="displayLishogiLogo" comment="Download link on the friendly sites and webmasters pages. 'Full set' means an archive of all logo files.">Se desideri utilizzare il logo di Lishogi sul tuo sito, puoi scaricare l\'intero set qui.</string>
+  <string name="cannotReachSite" comment="Contact page: clickable option under the login topic, quoting a browser error.">"This site can't be reached"</string>
+  <string name="cannotReachIntro" comment="Contact page: followed by a list of browser error messages.">If you can\'t reach Lishogi, and your browser says something like:</string>
+  <string name="browserCannotReach" comment="Contact page: error message shown by browsers. Use the wording of browsers in your language.">This site can\'t be reached.</string>
+  <string name="browserNoAddress" comment="Contact page: error message shown by browsers. %s is lishogi.org. Use the wording of browsers in your language.">%s\'s server IP address could not be found.</string>
+  <string name="browserCannotConnect" comment="Contact page: error message shown by browsers. Use the wording of browsers in your language.">We can\'t connect to the server at lishogi.org.</string>
+  <string name="thenYouHaveX" comment="Contact page: conclusion after the browser errors. %s is 'DNS issue'.">Then you have a %s.</string>
+  <string name="dnsIssue" comment="Inserted into 'Then you have a %s.' DNS is the system that finds websites by name.">DNS issue</string>
+  <string name="nothingWeCanDoX" comment="Contact page: about a DNS issue. %s is the link 'here's how you can fix it'.">There\'s nothing we can do about it, but %s.</string>
+  <string name="howToFixDns" comment="Link text inserted into 'There's nothing we can do about it, but %s.'">here\'s how you can fix it</string>
+  <string name="reportPlayerForX" comment="Contact page: clickable option under the report topic. %s is a lowercase reason such as 'cheating' or 'insults'.">Report a player for %s</string>
+  <string name="otherBug" comment="Contact page: clickable option under the bug topic.">Other bug</string>
+  <string name="foundNewBug" comment="Contact page: followed by places to report a bug.">If you found a new bug, you may report it:</string>
+  <string name="gdprDeletion" comment="Contact page: answer about GDPR, the European data protection law.">If you are a European citizen, you may request the deletion of your Lishogi account.</string>
+  <string name="gdprFirstX" comment="Contact page: first step of deleting an account. %s is the link 'close your account'.">First, %s.</string>
+  <string name="gdprCloseAccount" comment="Link text inserted into 'First, %s.'">close your account</string>
+  <string name="gdprThenEmailX" comment="Contact page: second step of deleting an account. %s is a contact email address.">Then send us an email at %s to request the definitive erasure of all data linked to the account.</string>
+  <string name="gdprGamesAreKept" comment="Contact page: last note about deleting an account.">Note that games are facts, not personal information. And as such they are never deleted.</string>
+  <string name="appeal" comment="Noun: browser tab title of the appeal page, where a user contests a sanction on their account.">Appeal</string>
+  <string name="appealModerationDecision" comment="Appeal page: main heading above the form for a new appeal. Imperative verb.">Appeal a moderation decision</string>
+  <string name="ongoingAppeal" comment="Appeal page: heading when the appeal is still open. An appeal is a request to lift a sanction.">Ongoing appeal</string>
+  <string name="closedAppeal" comment="Appeal page: heading when the moderators have closed the appeal.">Closed appeal</string>
+  <string name="appealClosed" comment="Appeal page: status line. 'Below' is the message form.">The appeal is closed. You can write below to reopen it.</string>
+  <string name="appealBeingReviewed" comment="Appeal page: status line while the user waits for a moderator.">The appeal is being reviewed by the moderation team.</string>
+  <string name="appealAwaitingInput" comment="Appeal page: status line after a moderator has answered and the user may reply.">The appeal is open and awaiting your input.</string>
+  <string name="appealOnHold" comment="Appeal page: status line when moderators have paused the appeal.">The appeal is on hold.</string>
+  <string name="appealIfRestricted" comment="Appeal page: first help paragraph. %1$s is the link 'the Lishogi rules' and %2$s is the link 'said rules' (meaning those same rules).">If your account has been restricted for violation of %1$s, and you are absolutely certain that you did not break %2$s, then you may file an appeal here.</string>
+  <string name="appealIfYouBrokeRules" comment="Appeal page: second help paragraph, a warning. %s is the link 'the Lishogi rules'. 'Forgiving' is meant strictly: there are no second chances.">If you did break %s, even once, then your account is lost. We don\'t have the luxury of being forgiving.</string>
+  <string name="appealLishogiRules" comment="Appeal page: link text to the terms of service, inserted into the help sentences as 'violation of the Lishogi rules' and 'did break the Lishogi rules'.">the Lishogi rules</string>
+  <string name="appealSaidRules" comment="Appeal page: link text inserted into 'you did not break said rules', referring back to the Lishogi rules.">said rules</string>
+  <string name="appealDoNotLie" comment="Appeal page: bold warning at the start of the third help paragraph, followed by a full stop and the consequences.">Do not lie in an appeal</string>
+  <string name="appealLyingConsequences" comment="Appeal page: third help paragraph. %s is the bold warning 'Do not lie in an appeal'. 'It' means lying. A ban here means the account is permanently closed or restricted.">%s. It would result in a lifetime ban, and the automatic termination of any future account you make.</string>
+  <string name="createAppeal" comment="Appeal page: label of the text box for writing a new appeal.">Create an appeal</string>
+  <string name="addToAppeal" comment="Appeal page: label of the text box for adding another message to an existing appeal.">Add something to the appeal</string>
+  <string name="appealMessageLimit" comment="Appeal page: form error when the user has reached the maximum number of messages.">You can\'t add more messages to this appeal.</string>
 </resources>
