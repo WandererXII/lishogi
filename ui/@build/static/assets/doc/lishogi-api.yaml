@@ -1167,38 +1167,6 @@ paths:
                   ]
                 }
 
-  /api/stream/game/{id}:
-    get:
-      operationId: streamGame
-      summary: Stream moves of a game
-      description: |
-        Stream positions and moves of any ongoing game, in [ndjson](#section/Introduction/Streaming-with-ND-JSON).
-
-        A description of the game is sent as a first message.
-        Then a message is sent each time a move is played.
-        Finally a description of the game is sent when it finishes, and the stream is closed.
-
-        After move 5, the stream intentionally remains 3 moves behind the game status, as to prevent cheat bots from using this API.
-
-        No more than 8 game streams can be opened at the same time from the same IP address.
-      tags:
-        - Games
-      security: []
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: string
-            example: "LuGQwhBb"
-          required: true
-      responses:
-        "200":
-          description: The stream of the game moves.
-          content:
-            application/x-ndjson:
-              schema:
-                $ref: '#/components/schemas/MoveStream'
-
   /api/tv/channels:
     get:
       operationId: tvChannels
@@ -1843,7 +1811,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/StudyKif'
 
-  /api/study/{studyId}.kif:
+  /study/{studyId}.kif:
     get:
       operationId: studyAllChaptersKif
       summary: Export all chapters
@@ -1894,62 +1862,6 @@ paths:
               schema:
                 type: string
                 default: "'*'"
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/StudyKif'
-
-  /study/by/{username}/export.kif:
-    get:
-      operationId: studyExportAllKif
-      summary: Export all studies of a user
-      description: |
-        Download all chapters of all studies of a user in KIF format.
-
-        If authenticated, then all public, unlisted, and private studies are included.
-
-        If not, only public, listed studies are included.
-      tags:
-        - Studies
-      security:
-        - OAuth2: ["study:read"]
-      parameters:
-        - in: path
-          name: username
-          description: The user whose studies we export
-          required: true
-          schema:
-            type: string
-        - in: query
-          name: clocks
-          description: |
-            Include clock comments in the KIF moves, when available.
-
-            Example: `22   同　玉(51)   (00:02/00:00:13)`
-          schema:
-            type: boolean
-            default: true
-        - in: query
-          name: comments
-          description: |
-            Include analysis and annotator comments in the KIF moves, when available.
-
-            Example: `1   ３六歩(37)  * Good move  * 次に▲35歩で角道を遮る  * [%csl P3d,P2b][%cal P3f3e]`
-          schema:
-            type: boolean
-            default: true
-        - in: query
-          name: variations
-          description: |
-            Include non-mainline moves, when available.
-
-            Example: `7   ４八銀(39)  * [%cal P4h3g,P3g4f,P3f3e]`
-          schema:
-            type: boolean
-            default: true
-      responses:
-        "200":
-          description: The studies of the user.
           content:
             text/plain:
               schema:
@@ -2131,14 +2043,12 @@ paths:
       summary: Get members of a team
       description: |
         Members are sorted by reverse chronological order of joining the team (most recent first).
-        OAuth only required if the list of members is private.
 
         Members are streamed as [ndjson](#section/Introduction/Streaming-with-ND-JSON).
       tags:
         - Users
         - Teams
-      security:
-        - OAuth2: ["team:read"]
+      security: []
       parameters:
         - in: path
           name: teamId
@@ -5527,41 +5437,6 @@ components:
           type: string
       example:
         error: "Not found."
-
-    MoveStream:
-      example: [
-        {
-          "id": "LuGQwhBb",
-          "variant": { "key": "standard", "name": "Standard", "short": "Std" },
-          "speed": "realTime",
-          "perf": "realTime",
-          "rated": true,
-          "initialSfen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-          "sfen": "rnbqkb1r/1p1ppppp/p6n/2p4Q/8/1P2P3/P1PP1PPP/RNB1KBNR w KQkq - 0 4",
-          "player": "sente",
-          "turns": 6,
-          "startedAtTurn": 0,
-          "source": "lobby",
-          "status": { "id": 20, "name": "started" },
-          "createdAt": 1620029815106,
-          "lastMove": "c7c5"
-        },
-        { "sfen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w", "wc": 180, "bc": 180 },
-        { "sfen": "rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b", "lm": "e2e3", "wc": 180, "bc": 180 },
-        { "sfen": "rnbqkb1r/pppppppp/7n/8/8/4P3/PPPP1PPP/RNBQKBNR w", "lm": "g8h6", "wc": 180, "bc": 180 },
-        {
-          "sfen": "rnbqkb1r/pppppppp/7n/8/8/1P2P3/P1PP1PPP/RNBQKBNR b",
-          "lm": "b2b3",
-          "wc": 177,
-          "bc": 180
-        },
-        {
-          "sfen": "rnbqkb1r/1ppppppp/p6n/8/8/1P2P3/P1PP1PPP/RNBQKBNR w",
-          "lm": "a7a6",
-          "wc": 177,
-          "bc": 177
-        }
-      ]
 
   securitySchemes:
     OAuth2:

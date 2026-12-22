@@ -48,7 +48,7 @@ final class Api(
     Action.async(parse.tolerantText) { req =>
       val usernames = req.body.split(',').take(300).toList
       val ip        = HTTPRequest lastRemoteAddress req
-      val cost      = usernames.size / 4
+      val cost      = (usernames.size / 4) max 1
       UsersRateLimitPerIP(ip, cost = cost) {
         lila.mon.api.users.increment(cost.toLong)
         env.user.repo nameds usernames map {
@@ -253,7 +253,9 @@ final class Api(
   def tournamentsByOwner(name: String) =
     Action.async { implicit req =>
       implicit val lang = reqLang
-      (name != "lishogi") ?? env.user.repo.named(name) flatMap {
+      (lila.user.User.normalize(name) != lila.user.User.lishogiId) ?? env.user.repo.named(
+        name,
+      ) flatMap {
         _ ?? { user =>
           val nb = getInt("nb", req) | Int.MaxValue
           jsonStream {

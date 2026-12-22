@@ -13,6 +13,7 @@ import lila.app._
 import lila.common.HTTPRequest
 import lila.common.IpAddress
 import lila.common.config.MaxPerSecond
+import lila.common.paginator.Paginator
 import lila.hub.LightTeam
 import lila.i18n.I18nKeys.{ team => trans }
 import lila.security.Granter
@@ -486,15 +487,16 @@ final class Team(
 
   // API
 
+  private def preloadLeaders(teams: Seq[TeamModel]): Funit =
+    env.user.lightUserApi.preloadMany(teams.flatMap(t => t.leaders + t.createdBy))
+
   def apiAll(page: Int) =
     Action.async {
       import env.team.jsonView._
       import lila.common.paginator.PaginatorJson._
       JsonFuOk {
         paginator popularTeams page flatMap { pager =>
-          env.user.lightUserApi.preloadMany(
-            pager.currentPageResults.flatMap(_.leaders),
-          ) inject pager
+          preloadLeaders(pager.currentPageResults) inject pager
         }
       }
     }
@@ -507,6 +509,7 @@ final class Team(
             for {
               joined    <- ctx.userId.?? { api.belongsTo(id, _) }
               requested <- ctx.userId.ifFalse(joined).?? { env.team.requestRepo.exists(id, _) }
+              _         <- preloadLeaders(List(team))
             } yield {
               env.team.jsonView.teamWrites.writes(team) ++ Json
                 .obj(
@@ -524,10 +527,12 @@ final class Team(
     Action.async { req =>
       import env.team.jsonView._
       import lila.common.paginator.PaginatorJson._
-      if (text.trim.isEmpty) JsonFuOk(paginator popularTeams page)
+      def preloaded(pager: Fu[Paginator[TeamModel]]) =
+        pager flatMap { p => preloadLeaders(p.currentPageResults) inject p }
+      if (text.trim.isEmpty) JsonFuOk(preloaded(paginator popularTeams page))
       else
         SearchRateLimitPerIP(HTTPRequest lastRemoteAddress req) {
-          JsonFuOk(env.teamSearch(text, page))
+          JsonFuOk(preloaded(env.teamSearch(text, page)))
         }(rateLimitedFu)
     }
 
@@ -536,7 +541,7 @@ final class Team(
       import env.team.jsonView._
       JsonFuOk {
         api teamsOf username flatMap { teams =>
-          env.user.lightUserApi.preloadMany(teams.flatMap(_.leaders)) inject teams
+          preloadLeaders(teams) inject teams
         }
       }
     }

@@ -64,7 +64,7 @@ final class User(
 
   private def apiGames(u: UserModel, filter: String, page: Int)(implicit ctx: BodyContext[_]) = {
     userGames(u, filter, page) flatMap env.api.userGameApi.jsPaginator map { res =>
-      Ok(res ++ Json.obj("filter" -> GameFilter.All.name))
+      Ok(res ++ Json.obj("filter" -> GameFilterMenu.currentOf(GameFilterMenu.all, filter).name))
     }
   }
 
