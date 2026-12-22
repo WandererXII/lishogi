@@ -1,51 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="moveToStart">Norėdami pradėti padarykite ėjimą</string>
-  <string name="puzzlesSolved">išspręsta užduočių</string>
-  <string name="newDailyHighscore">Naujas kasdieninis rekordas!</string>
-  <string name="newWeeklyHighscore">Naujas savaitinis rekordas!</string>
-  <string name="newMonthlyHighscore">Naujas mėnesinis rekordas!</string>
-  <string name="newAllTimeHighscore">Naujas visų laikų rekordas!</string>
-  <string name="previousHighscoreWasX">Praėjęs rekordas buvo %s</string>
-  <string name="playAgain">Žaisti dar</string>
-  <plurals name="xRuns">
+  <string name="moveToStart" comment="Text before a Tsume Storm run begins: make your first move and the timer starts. Imperative; not a button. Storm is a timed puzzle minigame.">Norėdami pradėti padarykite ėjimą</string>
+  <string name="puzzlesSolved" comment="Caption under the big score number on the storm result screen (the number stands above it).">išspręsta užduočių</string>
+  <string name="newDailyHighscore" comment="Celebration heading on the storm result screen: best score of the day.">Naujas kasdieninis rekordas!</string>
+  <string name="newWeeklyHighscore" comment="Celebration heading on the storm result screen: best score of the week.">Naujas savaitinis rekordas!</string>
+  <string name="newMonthlyHighscore" comment="Celebration heading on the storm result screen: best score of the month.">Naujas mėnesinis rekordas!</string>
+  <string name="newAllTimeHighscore" comment="Celebration heading on the storm result screen: best score ever for this player.">Naujas visų laikų rekordas!</string>
+  <string name="previousHighscoreWasX" comment="Line under the new highscore heading. %s is the old highscore, a number.">Praėjęs rekordas buvo %s</string>
+  <string name="playAgain" comment="Button (imperative) to start a new Tsume Storm run, on the result and dashboard pages. Also restarts a finished interactive study lesson, so keep it generic.">Žaisti dar</string>
+  <plurals name="xRuns" comment="Number of Tsume Storm runs (attempts) a user has played, on their profile. %s is the number. A run is one timed session.">
     <item quantity="one">1 eilė</item>
     <item quantity="few">%s eilės</item>
     <item quantity="many">%s eilės</item>
     <item quantity="other">%s eilių</item>
   </plurals>
-  <plurals name="playedNbRunsOfPuzzleStorm">
+  <plurals name="playedNbRunsOfPuzzleStorm" comment="Activity feed entry on a user profile. %1$s is the number of runs, %2$s is a link reading Tsume Storm. The subject is that user.">
     <item quantity="one">Žaista viena %2$s eilė</item>
     <item quantity="few">Žaistos %1$s %2$s eilės</item>
     <item quantity="many">Žaista %1$s %2$s eilės</item>
     <item quantity="other">Žaista %1$s %2$s eilių</item>
   </plurals>
-  <string name="highscoreX">Rekordas: %s</string>
-  <string name="score">Taškų</string>
-  <string name="moves">Ėjimų</string>
-  <string name="accuracy">Tikslumas</string>
-  <string name="combo">Iš eilės</string>
-  <string name="time">Laikas</string>
-  <string name="timePerMove">Laiko per ėjimą</string>
-  <string name="highestSolved">Daugiausia išspręsta</string>
-  <string name="puzzlesPlayed">Sužaista galvosūkių</string>
-  <string name="newRun">Nauja eilė (klavišas: tarpas)</string>
-  <string name="endRun">Baigti eilę (klavišas: įvesti)</string>
-  <string name="highscores">Geriausi rezultatai</string>
-  <string name="viewBestRuns">Peržiūrėti geriausias eiles</string>
-  <string name="bestRunOfDay">Geriausia dienos eilė</string>
-  <string name="runs">Eilės</string>
-  <string name="noPuzzlesAvailable">No puzzles are available right now.</string>
-  <string name="allTime">All-time</string>
-  <string name="thisMonth">This month</string>
-  <string name="thisWeek">This week</string>
-  <string name="failedPuzzles">Failed puzzles</string>
-  <string name="slowPuzzles">Slow puzzles</string>
-  <string name="thisRunHasExpired">This run has expired!</string>
-  <string name="thisRunWasOpenedInAnotherTab">This run was opened in another tab!</string>
-  <string name="runFromAnotherTabSaved">A run from another tab was saved, so this run would not count.</string>
-  <string name="clickToReload">Click to reload</string>
-  <string name="runNotSaved">This run was not saved.</string>
-  <string name="runNotSavedNotVerified">This run was not saved: it ended before it could be verified.</string>
-  <string name="runMayNotBeSaved">This run may not be saved: the request to the server failed. Check your connection.</string>
+  <string name="highscoreX" comment="Best storm score, on user profile and activity feed. %s is the number in bold.">Rekordas: %s</string>
+  <string name="score" comment="Noun: column header of the storm best runs table and heading of the score box in the coordinate trainer.">Taškų</string>
+  <string name="moves" comment="Row label and column header: number of moves played in a storm run. Plural noun.">Ėjimų</string>
+  <string name="accuracy" comment="Row label and column header: percentage of correct moves in a storm run.">Tikslumas</string>
+  <string name="combo" comment="Row label and column header: longest streak of consecutive correct moves in a run. Gaming term.">Iš eilės</string>
+  <string name="time" comment="Noun: row label and column header for total time spent in a storm run, shown in seconds.">Laikas</string>
+  <string name="timePerMove" comment="Statistics table on the storm result screen: average seconds per move.">Laiko per ėjimą</string>
+  <string name="highestSolved" comment="Row label and column header on the Tsume Storm best runs table: rating of the hardest puzzle solved. Keep short.">Daugiausia išspręsta</string>
+  <string name="puzzlesPlayed" comment="Heading above the list of puzzle boards from the finished storm run.">Sužaista galvosūkių</string>
+  <string name="newRun" comment="Tooltip of the restart button during a storm run. Space is the keyboard key.">Nauja eilė (klavišas: tarpas)</string>
+  <string name="endRun" comment="Tooltip of the button that ends the current storm run. Imperative; Enter is the keyboard key.">Baigti eilę (klavišas: įvesti)</string>
+  <string name="highscores" comment="Plural noun: heading above best scores on the storm page, and on the dashboard after Tsume Storm -.">Geriausi rezultatai</string>
+  <string name="viewBestRuns" comment="Link (imperative) from the storm page to the table of the player best runs.">Peržiūrėti geriausias eiles</string>
+  <string name="bestRunOfDay" comment="First column header on the Tsume Storm best runs table; each row is one day (the cells show the date) with that day best run. Keep short.">Geriausia dienos eilė</string>
+  <string name="runs" comment="Plural noun: column header on the Tsume Storm best runs table, number of runs played that day. A run is one timed session.">Eilės</string>
+  <string name="noPuzzlesAvailable" comment="Error message on the storm page when no puzzles can be loaded; a retry button follows.">No puzzles are available right now.</string>
+  <string name="allTime" comment="Label under the all-time best storm score, beside labels like 30 days, 7 days and Today.">All-time</string>
+  <string name="failedPuzzles" comment="Toggle button on the storm result screen that shows only the puzzles answered wrong. Keep short.">Failed puzzles</string>
+  <string name="slowPuzzles" comment="Toggle button on the storm result screen that shows only the puzzles that took the player long. Keep short.">Slow puzzles</string>
+  <string name="thisRunHasExpired" comment="Message replacing the storm board when the run was started too late and is no longer valid.">This run has expired!</string>
+  <string name="thisRunWasOpenedInAnotherTab" comment="Message replacing the storm board when the same run is open in another browser tab.">This run was opened in another tab!</string>
+  <string name="runFromAnotherTabSaved" comment="Message replacing the storm board: a run in another browser tab was already saved, so this one is not counted.">A run from another tab was saved, so this run would not count.</string>
+  <string name="clickToReload" comment="Button (imperative) under those storm messages that reloads the page.">Click to reload</string>
+  <string name="runNotSaved" comment="Warning on the storm result screen: the score of this run was not recorded.">This run was not saved.</string>
+  <string name="runNotSavedNotVerified" comment="Warning on the storm result screen. The run ended before the server could confirm it is genuine.">This run was not saved: it ended before it could be verified.</string>
+  <string name="runMayNotBeSaved" comment="Warning on the storm result screen after a network failure; check your connection is addressed to the reader.">This run may not be saved: the request to the server failed. Check your connection.</string>
 </resources>
