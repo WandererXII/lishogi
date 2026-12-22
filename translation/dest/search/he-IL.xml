@@ -1,34 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="search">חיפוש</string>
-	<string name="advancedSearch">חיפוש מתקדם</string>
-	<plurals name="searchInXGames">
+	<string name="search" comment="Search button (verb), search box placeholder and label, and title of search result pages where the query follows in quotes. Used for games, forum, teams, studies and users.">חיפוש</string>
+	<string name="advancedSearch" comment="Noun phrase: heading of the game search page, menu links to it and profile games tab.">חיפוש מתקדם</string>
+	<plurals name="searchInXGames" comment="Game search page title and text below the search button, also in the features table. %s is a formatted number of games.">
 		<item quantity="one">Search in %s shogi game</item>
 		<item quantity="two">Search in %s shogi games</item>
 		<item quantity="other">Search in %s shogi games</item>
 	</plurals>
-	<plurals name="xGamesFound">
+	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
 		<item quantity="one">משחק אחד נמצא</item>
 		<item quantity="two">%s משחקים נמצאו</item>
 		<item quantity="other">%s משחקים נמצאו</item>
 	</plurals>
-	<string name="opponentName">שם היריב</string>
-	<string name="loser">מפסיד</string>
-	<string name="from">מ</string>
-	<string name="to">ל</string>
-	<string name="humanOrComputer">אם היריב של השחקן היה אנושי או מחשב</string>
-	<string name="aiLevel">רמת המנוע</string>
-	<string name="source">מקור</string>
-	<string name="nbTurns">מספר התורות</string>
-	<string name="result">תוצאה</string>
-	<string name="winnerColor">הצבע המנצח</string>
-	<string name="date">תאריך</string>
-	<string name="moves" comment="Sort by number of moves">Moves</string>
-	<string name="sortBy">מיין לפי</string>
-	<string name="analysis">ניתוח</string>
-	<string name="onlyAnalysed">רק משחקים בהם ניתוח המחשב זמין</string>
-	<string name="descending" comment="sort">Descending</string>
-	<string name="ascending" comment="sort">Ascending</string>
-	<string name="permalink" comment="Permanent link to the results of a search">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
+	<string name="opponentName" comment="Row label in the game search form on a user profile.">שם היריב</string>
+	<string name="loser" comment="Row label of a player dropdown in the game search form: the player who lost the game (noun).">מפסיד</string>
+	<string name="from" comment="Label before the lower bound dropdown or date field of a range in the game search form, paired with To (e.g. rating From 1500 To 2000).">מ</string>
+	<string name="to" comment="Label before the upper bound dropdown or date field of a range in the game search form, paired with From.">ל</string>
+	<string name="humanOrComputer" comment="Tooltip explaining the Opponent row in the game search form.">אם היריב של השחקן היה אנושי או מחשב</string>
+	<string name="aiLevel" comment="Row label in the game search form: strength level of the computer opponent.">רמת המנוע</string>
+	<string name="source" comment="Noun, row label in the game search form: where the game came from (lobby, friend challenge, tournament, import and so on).">מקור</string>
+	<string name="nbTurns" comment="Row label in the game search form: number of moves played in the game (shogi move count, single moves).">מספר התורות</string>
+	<string name="result" comment="Noun: how a game ended (checkmate, resignation, time out etc.). Row label in game search and a data dimension in player statistics.">תוצאה</string>
+	<string name="winnerColor" comment="Row label in the game search form: which side won (Sente or Gote).">הצבע המנצח</string>
+	<string name="date" comment="Noun, calendar date: row label and sort option in game search, column heading in tournament lists, placeholder of a date field.">תאריך</string>
+	<string name="moves" comment="Sort option in game search: by number of moves in the game (plural noun).">Moves</string>
+	<string name="sortBy" comment="Label before the sort field and sort order dropdowns in game search.">מיין לפי</string>
+	<string name="analysis" comment="Noun, computer analysis: toggle row in game search, option to include evaluations in a game record export, and tab in player statistics.">ניתוח</string>
+	<string name="onlyAnalysed" comment="Tooltip explaining the Analysis toggle in game search.">רק משחקים בהם ניתוח המחשב זמין</string>
+	<string name="descending" comment="Sort order option in game search: highest or newest first.">Descending</string>
+	<string name="ascending" comment="Sort order option in game search: lowest or oldest first.">Ascending</string>
+	<string name="permalink" comment="Link to the permanent address of the current search results.">Permalink</string>
+	<string name="oneSearchAtATime" comment="Error shown when a user starts a new game search while one is still running.">Please only send one search request at a time.</string>
+	<string name="averageRatingHelp" comment="Tooltip explaining the rating field in game search.">The average rating of both players</string>
 </resources>
