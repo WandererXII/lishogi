@@ -6,16 +6,11 @@ const minFormAge = 3000;
 
 window.lishogi.ready.then(() => {
   const readyAt = performance.now() + minFormAge;
-  const $form = $('#signup_form');
-  const $exists = $form.find('.username-exists');
-  const $username = $form
-    .find<HTMLInputElement>('input[name="username"]')
-    .on('input change', () => {
-      $exists.hide();
-      usernameCheck();
-    });
+  const form = document.querySelector<HTMLFormElement>('#signup_form')!;
+  const exists = form.querySelector('.username-exists')!;
+  const username = form.querySelector<HTMLInputElement>('input[name="username"]')!;
 
-  const currentName = () => ($username.val() || '').trim();
+  const currentName = () => username.value.trim();
 
   const usernameCheck = debounce(() => {
     const name = currentName();
@@ -26,29 +21,34 @@ window.lishogi.ready.then(() => {
         })
         .then(res => {
           // the name may have changed since
-          if (name === currentName()) $exists.toggle(res);
+          if (name === currentName()) exists.classList.toggle('none', !res);
         });
   }, 300);
 
+  for (const event of ['input', 'change'])
+    username.addEventListener(event, () => {
+      exists.classList.add('none');
+      usernameCheck();
+    });
+
   let submitting = false;
-  $form.on('submit', e => {
+  form.addEventListener('submit', e => {
     if (submitting) {
       e.preventDefault();
       return;
     }
     submitting = true;
 
-    $form
-      .find('button.submit')
-      .prop('disabled', true)
-      .removeAttr('data-icon')
-      .addClass('frameless')
-      .html(spinnerHtml);
+    const button = form.querySelector<HTMLButtonElement>('button.submit')!;
+    button.disabled = true;
+    button.removeAttribute('data-icon');
+    button.classList.add('frameless');
+    button.innerHTML = spinnerHtml;
 
     const wait = readyAt - performance.now();
     if (wait > 0) {
       e.preventDefault();
-      setTimeout(() => ($form[0] as HTMLFormElement).submit(), wait);
+      setTimeout(() => form.submit(), wait);
     }
   });
 

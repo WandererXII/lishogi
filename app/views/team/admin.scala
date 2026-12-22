@@ -74,13 +74,7 @@ object admin {
     views.html.base.layout(
       title = title,
       moreCss = cssTag("team"),
-      moreJs = embedJsUnsafe("""
-           |window.lishogi.ready.then(function() {
-           |$('.copy-url-button').on('click', function(e) {
-           |$('#form3-message').val(function(i, x) {return x + (/\S$/.test(x) ? '\n' : '') + $(e.target).data('copyurl') + '\n'})
-           |})
-           |})
-           |""".stripMargin),
+      moreJs = jsTag("team.pm-all"),
     ) {
       main(cls := "page-menu page-small")(
         bits.menu(none),

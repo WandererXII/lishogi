@@ -1,80 +1,80 @@
 import { ddloaderHtml } from 'common/spinner';
 
 window.lishogi.ready.then(() => {
-  const $checkout = $('div.plan_checkout');
-  const lifetimeCents = Number.parseInt($checkout.data('lifetime-cents'));
+  const checkout = document.querySelector<HTMLElement>('div.plan_checkout');
+  if (!checkout) return;
+
+  const lifetimeCents = Number.parseInt(checkout.dataset.lifetimeCents!);
   const min = 100;
   const max = 100 * 100000;
 
-  if (location.hash === '#onetime') $('#freq_onetime').trigger('click');
-  if (location.hash === '#lifetime') $('#freq_lifetime').trigger('click');
+  const clickOn = (id: string) => document.getElementById(id)?.click();
 
-  const getFreq = () => {
-    return $checkout.find('group.freq input:checked').val();
-  };
+  if (location.hash === '#onetime') clickOn('freq_onetime');
+  if (location.hash === '#lifetime') clickOn('freq_lifetime');
+
+  const getFreq = () => checkout.querySelector<HTMLInputElement>('group.freq input:checked')?.value;
+  const getAmount = () =>
+    checkout.querySelector<HTMLInputElement>('.amount_choice group.amount input:checked')?.dataset
+      .amount;
 
   // Other is selected but no amount specified
   // happens with backward button
-  if (!$checkout.find('.amount_choice group.amount input:checked').data('amount'))
-    $checkout.find('#plan_1000').trigger('click');
+  if (!getAmount()) clickOn('plan_1000');
 
   const selectAmountGroup = () => {
-    const freq = getFreq();
-    $checkout.find('.amount_fixed').toggle(freq == 'lifetime');
-    $checkout.find('.amount_choice').toggle(freq != 'lifetime');
+    const isLifetime = getFreq() === 'lifetime';
+    checkout.querySelector('.amount_fixed')!.classList.toggle('none', !isLifetime);
+    checkout.querySelector('.amount_choice')!.classList.toggle('none', isLifetime);
   };
   selectAmountGroup();
 
-  $checkout.find('group.freq input').on('change', selectAmountGroup);
+  checkout.querySelectorAll('group.freq input').forEach(input => {
+    input.addEventListener('change', selectAmountGroup);
+  });
 
-  $checkout.find('group.amount .other label').on('click', function () {
-    const raw = prompt($(this).attr('title'));
-    let amount: number;
-    try {
-      amount = Number.parseFloat(raw!.replace(',', '.').replace(/[^0-9.]/gim, ''));
-    } catch (_e) {
-      return false;
+  const otherLabel = checkout.querySelector<HTMLElement>('group.amount .other label')!;
+  otherLabel.addEventListener('click', e => {
+    const raw = prompt(otherLabel.title);
+    if (raw === null) {
+      e.preventDefault();
+      return;
     }
+    const amount = Number.parseFloat(raw.replace(',', '.').replace(/[^0-9.]/gim, ''));
     let cents = Math.round(amount * 100);
     if (!cents) {
-      $(this).text($(this).data('trans-other'));
-      $checkout.find('#plan_1000').trigger('click');
-      return false;
+      e.preventDefault();
+      otherLabel.textContent = otherLabel.dataset.transOther!;
+      clickOn('plan_1000');
+      return;
     }
     if (cents < min) cents = min;
     else if (cents > max) cents = max;
-    const usd = `$${cents / 100}`;
-    $(this).text(usd);
-    $(this).siblings('input').data('amount', cents);
-
-    return true;
+    otherLabel.textContent = `$${cents / 100}`;
+    checkout.querySelector<HTMLInputElement>('#plan_other')!.dataset.amount = `${cents}`;
   });
 
-  const $policy = $('.confirm-policy input');
-  const policyOk = () => !$policy.length || $policy.is(':checked');
+  const policy = document.querySelector<HTMLInputElement>('.confirm-policy input');
+  const policyOk = () => !policy || policy.checked;
   const syncPolicy = () => {
     const ok = policyOk();
-    $('.service button').toggleClass('disabled', !ok).prop('disabled', !ok);
+    const button = checkout.querySelector<HTMLButtonElement>('.service button');
+    if (!button) return;
+    button.classList.toggle('disabled', !ok);
+    button.disabled = !ok;
   };
   syncPolicy();
 
-  $checkout.find('button.paypal').on('click', () => {
+  checkout.querySelector('button.paypal')!.addEventListener('click', () => {
     if (!policyOk()) return;
     const freq = getFreq();
-    let cents: number;
-    if (freq == 'lifetime') {
-      cents = lifetimeCents;
-    } else {
-      cents = Number.parseInt($checkout.find('group.amount input:checked').data('amount'));
-    }
+    const cents = freq === 'lifetime' ? lifetimeCents : Number.parseInt(getAmount()!);
     if (!cents || cents < min || cents > max) return;
-    const amount = cents / 100;
-    const $form = $checkout.find(`form.paypal_checkout.${getFreq()}`);
-    $form.find('input.amount').val(amount);
-    $form.trigger('submit');
-    $('.service button').hide();
-    $checkout.find('.service').html(ddloaderHtml);
+    const form = checkout.querySelector<HTMLFormElement>(`form.paypal_checkout.${freq}`)!;
+    form.querySelector<HTMLInputElement>('input.amount')!.value = `${cents / 100}`;
+    form.submit();
+    checkout.querySelector('.service')!.innerHTML = ddloaderHtml;
   });
 
-  $policy.on('change', syncPolicy);
+  policy?.addEventListener('change', syncPolicy);
 });

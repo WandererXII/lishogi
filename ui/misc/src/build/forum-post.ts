@@ -1,59 +1,72 @@
 import { Textcomplete } from '@textcomplete/core';
 import { TextareaEditor } from '@textcomplete/textarea';
+import { delegate } from 'common/delegate';
 import { i18n } from 'i18n';
 import { setupTranslator } from 'i18n/translator';
 
 window.lishogi.ready.then(() => {
-  $('.forum')
-    .on('click', 'a.delete', function (this: HTMLAnchorElement) {
-      const $post = $(this).closest('.forum-post');
-      if ($post.hasClass('deleting')) return false;
-      $post.addClass('deleting');
-      window.lishogi.xhr
-        .json('POST', this.href)
-        .then(res => {
-          if (res.redirect) window.lishogi.redirect(res.redirect);
-          else $post.hide();
-        })
-        .catch(() => {
-          $post.removeClass('deleting');
-          window.lishogi.announce({ msg: i18n('failedToDeletePost') });
-        });
-      return false;
-    })
-    .on('click', 'form.unsub button', function (this: HTMLButtonElement) {
-      const $form = $(this).parent();
-      if ($form.hasClass('loading')) return false;
-      $form.addClass('loading');
-      window.lishogi.xhr
-        .text('POST', ($form[0] as HTMLFormElement).action, {
-          url: {
-            unsub: this.dataset.unsub,
-          },
-        })
-        .then(() => $form.toggleClass('on off'))
-        .catch(() => window.lishogi.announce({ msg: i18n('failedToUpdateSubscription') }))
-        .finally(() => $form.removeClass('loading'));
-      return false;
-    });
+  const forum = document.querySelector('.forum');
 
-  $('.edit.button')
-    .add('.edit-post-cancel')
-    .on('click', function (e) {
+  delegate<HTMLAnchorElement>(forum, 'click', 'a.delete', (link, e) => {
+    e.preventDefault();
+    const post = link.closest<HTMLElement>('.forum-post')!;
+    if (post.classList.contains('deleting')) return;
+    post.classList.add('deleting');
+    window.lishogi.xhr
+      .json('POST', link.href)
+      .then(res => {
+        if (res.redirect) window.lishogi.redirect(res.redirect);
+        else post.style.display = 'none';
+      })
+      .catch(() => {
+        post.classList.remove('deleting');
+        window.lishogi.announce({ msg: i18n('failedToDeletePost') });
+      });
+  });
+
+  delegate<HTMLButtonElement>(forum, 'click', 'form.unsub button', (button, e) => {
+    e.preventDefault();
+    const form = button.form!;
+    if (form.classList.contains('loading')) return;
+    form.classList.add('loading');
+    window.lishogi.xhr
+      .text('POST', form.action, {
+        url: {
+          unsub: button.dataset.unsub,
+        },
+      })
+      .then(() => {
+        form.classList.toggle('on');
+        form.classList.toggle('off');
+      })
+      .catch(() => window.lishogi.announce({ msg: i18n('failedToUpdateSubscription') }))
+      .finally(() => form.classList.remove('loading'));
+  });
+
+  document.querySelectorAll('.edit.button, .edit-post-cancel').forEach(button => {
+    button.addEventListener('click', e => {
       e.preventDefault();
 
-      const post = $(this).closest('.forum-post');
-      const message = post.find('.forum-post__message');
-      const height = message.height()!;
-      const form = post.find('form.edit-post-form').toggle();
+      const post = button.closest('.forum-post')!;
+      const message = post.querySelector<HTMLElement>('.forum-post__message')!;
+      const form = post.querySelector<HTMLFormElement>('form.edit-post-form')!;
+      const textarea = form.querySelector('textarea')!;
+      const editing = form.style.display !== 'block';
+      const { height } = getComputedStyle(message);
 
-      (form[0] as HTMLFormElement).reset();
-      message.toggle();
-      form.find('textarea').height(height);
+      form.reset();
+      form.style.display = editing ? 'block' : 'none';
+      message.style.display = editing ? 'none' : 'block';
+      if (editing) {
+        const { paddingTop, paddingBottom } = getComputedStyle(textarea);
+        const borders = textarea.offsetHeight - textarea.clientHeight;
+        textarea.style.height = `calc(${height} + ${paddingTop} + ${paddingBottom} + ${borders}px)`;
+      }
     });
+  });
 
-  $<HTMLTextAreaElement>('.post-text-area').one('focus', function (this: HTMLTextAreaElement) {
-    const topicId = $(this).attr('data-topic');
+  const setupTextcomplete = (textarea: HTMLTextAreaElement) => {
+    const topicId = textarea.getAttribute('data-topic');
 
     if (!topicId) return;
 
@@ -73,7 +86,7 @@ window.lishogi.ready.then(() => {
         }));
     loadParticipants();
 
-    new Textcomplete(new TextareaEditor(this), [
+    new Textcomplete(new TextareaEditor(textarea), [
       {
         index: 2,
         match: /(^|\s)@(|[a-zA-Z_-][\w-]{0,19})$/,
@@ -112,26 +125,28 @@ window.lishogi.ready.then(() => {
         replace: (mention: string) => `$1@${mention} `,
       },
     ]);
+  };
+  document.querySelectorAll<HTMLTextAreaElement>('.post-text-area').forEach(textarea => {
+    textarea.addEventListener('focus', () => setupTextcomplete(textarea), { once: true });
   });
 
-  $('.forum').on('click', '.reactions-auth button', e => {
-    const href = e.target.getAttribute('data-href');
+  delegate(forum, 'click', '.reactions-auth button', button => {
+    const href = button.getAttribute('data-href');
     if (href) {
-      const $rels = $(e.target).parent();
-      if ($rels.hasClass('loading')) return;
-      $rels.addClass('loading');
+      const rels = button.parentElement!;
+      if (rels.classList.contains('loading')) return;
+      rels.classList.add('loading');
       fetch(href, { method: 'post', credentials: 'same-origin' })
         .then(res => {
           if (res.ok) return res.text();
           else throw res.statusText;
         })
         .then(html => {
-          $rels.replaceWith(html);
-          $rels.removeClass('loading');
+          rels.outerHTML = html;
         })
         .catch(() => {
           window.lishogi.announce({ msg: i18n('failedToReact') });
-          $rels.removeClass('loading');
+          rels.classList.remove('loading');
         });
     }
   });

@@ -16,6 +16,7 @@ object checkYourEmail {
     views.html.base.layout(
       title = trans.checkYourEmail.txt(),
       moreCss = cssTag("misc.email-confirm"),
+      moreJs = userEmail.isDefined option jsTag("user.check-your-email"),
     ) {
       main(
         cls := s"page-small box box-pad email-confirm ${if (form.exists(_.hasErrors)) "error"
@@ -41,13 +42,6 @@ object checkYourEmail {
                   data.current := email.value,
                   data.error   := trans.`error.email_different`.txt(),
                 ),
-                embedJsUnsafe("""
-var email = document.getElementById("new-email");
-function checkEmail() {
-email.setCustomValidity(email.value === email.dataset.current ? email.dataset.error : "");
-}
-checkEmail();
-email.addEventListener("input", checkEmail);"""),
                 submitButton(cls := "button")(trans.changeIt()),
                 form.map { f =>
                   errMsg(f("email"))

@@ -1,5 +1,6 @@
 import { assetUrl, lishogiScriptPath, loadCssPath, loadLishogiScript } from 'common/assets';
 import * as domData from 'common/data';
+import { delegate } from 'common/delegate';
 import { icons } from 'common/icons';
 import { initAll as initMiniBoards, update as updateMiniBoard } from 'common/mini-board';
 import { wsConnect, wsConnected } from 'common/ws';
@@ -8,7 +9,6 @@ import { announce } from './announce';
 import { challengeApp } from './challenge';
 import { initFollowingApp } from './following';
 import { loadInfiniteScroll } from './infinite-scroll';
-import { fillJquery } from './jquery';
 import { mousetrap } from './mousetrap';
 import { redirect, reload } from './navigation';
 import { notifyApp } from './notify';
@@ -21,7 +21,6 @@ import { initiatingHtml } from './util';
 import { updateWatchers } from './watchers';
 
 export function init(): void {
-  fillJquery();
   pubsub.on('socket.in.crowd', updateWatchers);
 
   requestAnimationFrame(() => {
@@ -76,30 +75,35 @@ export function init(): void {
     if (serverAnnouncement) announce(JSON.parse(serverAnnouncement));
     pubsub.on('socket.in.announce', announce);
 
-    $('#main-wrap').on('pointerdown', '.autoselect', function (e) {
-      if (this === document.activeElement) return;
-      e.preventDefault();
-      this.focus();
-      $(this).trigger('select');
-    });
-    $('#main-wrap').on('click', 'button.copy', function (this: HTMLElement) {
-      $(`#${$(this).data('rel')}`).trigger('select');
-      const targetId = $(this).data('rel');
-      const textToCopy = $(`#${targetId}`).val() as string;
+    const mainWrap = document.getElementById('main-wrap');
+    delegate<HTMLInputElement | HTMLTextAreaElement>(
+      mainWrap,
+      'pointerdown',
+      '.autoselect',
+      (input, e) => {
+        if (input === document.activeElement) return;
+        e.preventDefault();
+        input.focus();
+        input.select();
+      },
+    );
+    delegate(mainWrap, 'click', 'button.copy', button => {
+      const target = document.getElementById(button.dataset.rel!) as HTMLInputElement;
+      target.select();
       navigator.clipboard
-        .writeText(textToCopy)
+        .writeText(target.value)
         .then(() => {
-          this.classList.add('copied');
+          button.classList.add('copied');
 
-          const prevTimeout = domData.get<number>(this, 'copyTimeout');
+          const prevTimeout = domData.get<number>(button, 'copyTimeout');
           if (prevTimeout) clearTimeout(prevTimeout);
 
           domData.set(
-            this,
+            button,
             'copyTimeout',
             setTimeout(() => {
-              this.classList.remove('copied');
-              domData.set(this, 'copyTimeout', undefined);
+              button.classList.remove('copied');
+              domData.set(button, 'copyTimeout', undefined);
             }, 2000),
           );
         })
@@ -108,19 +112,20 @@ export function init(): void {
         });
     });
 
-    $(document).on('click', 'a.relation-button', function (this: HTMLAnchorElement) {
-      const $a = $(this).addClass('processing').css('opacity', 0.3);
-      const post = window.lishogi.xhr.text('POST', this.href);
-      if ($a.closest('.upt__actions').length) {
+    delegate<HTMLAnchorElement>(document, 'click', 'a.relation-button', (link, e) => {
+      e.preventDefault();
+      link.classList.add('processing');
+      link.style.opacity = '0.3';
+      const post = window.lishogi.xhr.text('POST', link.href);
+      if (link.closest('.upt__actions')) {
         post.then(html => {
-          $a.replaceWith(html);
+          link.outerHTML = html;
         });
       } else {
         post.then(() => {
           reload();
         });
       }
-      return false;
     });
 
     initTooltips();
@@ -140,44 +145,44 @@ export function init(): void {
 
     initFollowingApp();
 
+    const isColorPickerOpen = () => !!document.querySelector('.sp-container:not(.sp-hidden)');
+
     // dasher
     {
       let booted = false;
 
-      $('#top .dasher').on('keydown', function (this: HTMLElement, e) {
-        if (
-          e.key !== 'Escape' ||
-          !this.classList.contains('shown') ||
-          $('.sp-container:not(.sp-hidden)').length
-        )
+      const dasher = document.querySelector<HTMLElement>('#top .dasher');
+      const toggle = dasher?.querySelector<HTMLButtonElement>('.toggle');
+      dasher?.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !dasher.classList.contains('shown') || isColorPickerOpen())
           return;
         e.stopPropagation();
-        const toggle = this.querySelector<HTMLButtonElement>('.toggle')!;
-        toggle.focus();
-        toggle.click();
+        toggle?.focus();
+        toggle?.click();
       });
 
       const boot = () => {
         if (booted) return;
         booted = true;
-        const $dasher = $('#dasher_app');
-        if ($dasher.is(':empty') || $dasher.find('.retry').length) $dasher.html(initiatingHtml);
+        const app = document.getElementById('dasher_app')!;
+        if (app.matches(':empty') || app.querySelector('.retry')) app.innerHTML = initiatingHtml;
         loadCssPath('dasher');
         loadLishogiScript('dasher')
           .then(() => window.lishogi.modules.dasher!())
           .catch(() => {
             booted = false;
-            $dasher.empty().append(
-              $('<button class="retry">')
-                .text(`${i18n('error.unknown')} — ${i18n('retry')}`)
-                .on('click', e => {
-                  e.stopPropagation();
-                  boot();
-                }),
-            );
+            const retry = document.createElement('button');
+            retry.className = 'retry';
+            retry.textContent = `${i18n('error.unknown')} — ${i18n('retry')}`;
+            retry.addEventListener('click', e => {
+              e.stopPropagation();
+              boot();
+            });
+            app.innerHTML = '';
+            app.append(retry);
           });
       };
-      $('#top .dasher .toggle').on('mouseover click', boot);
+      for (const event of ['mouseover', 'click']) toggle?.addEventListener(event, boot);
     }
 
     // cli
@@ -214,7 +219,6 @@ export function init(): void {
       const init = () =>
         userAutocomplete(input, {
           focus: input.autofocus,
-          friend: $(input).data('friend'),
           tag: input.dataset.tag === 'span' ? 'span' : 'a',
         });
       if (input.autofocus || input === document.activeElement) init();
@@ -228,53 +232,57 @@ export function init(): void {
 
     loadInfiniteScroll('.infinitescroll');
 
-    $('#top').on('click', 'a.toggle, button.toggle', function (this: HTMLElement) {
-      const $p = $(this).parent();
-      $p.toggleClass('shown');
-      $p.siblings('.shown')
-        .removeClass('shown')
-        .children('.toggle[aria-expanded]')
-        .attr('aria-expanded', 'false');
-      if (this.hasAttribute('aria-expanded'))
-        this.setAttribute('aria-expanded', String($p.hasClass('shown')));
-      const id = $p.hasClass('dasher') ? 'user_tag' : $(this).attr('id');
+    const closeTopMenu = (menu: Element) => {
+      menu.classList.remove('shown');
+      menu.querySelector(':scope > .toggle[aria-expanded]')?.setAttribute('aria-expanded', 'false');
+    };
+    const stop = (e: Event) => {
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    delegate(document.getElementById('top'), 'click', 'a.toggle, button.toggle', (toggle, e) => {
+      stop(e);
+      const menu = toggle.parentElement!;
+      const shown = menu.classList.toggle('shown');
+      menu.parentElement!.querySelectorAll(':scope > .shown').forEach(el => {
+        if (el !== menu) closeTopMenu(el);
+      });
+      if (toggle.hasAttribute('aria-expanded')) toggle.setAttribute('aria-expanded', `${shown}`);
+      const id = menu.classList.contains('dasher') ? 'user_tag' : toggle.id;
       window.lishogi.pubsub.emit(`top.toggle.${id}`);
       setTimeout(() => {
-        const handler: (e: JQuery.ClickEvent) => void = (e: JQuery.ClickEvent) => {
-          if (
-            $.contains($p[0], e.target as HTMLElement) ||
-            $('.sp-container:not(.sp-hidden)').length
-          )
-            return;
-          $p.removeClass('shown').children('.toggle[aria-expanded]').attr('aria-expanded', 'false');
-          $('html').off('click', handler);
+        const handler = (e: MouseEvent) => {
+          const target = e.target as Node;
+          if ((target !== menu && menu.contains(target)) || isColorPickerOpen()) return;
+          closeTopMenu(menu);
+          document.documentElement.removeEventListener('click', handler);
         };
-        $('html').on('click', handler);
+        document.documentElement.addEventListener('click', handler);
       }, 10);
-      return false;
     });
-    $('a.delete, input.delete').on('click', function (this: HTMLElement) {
-      return confirm(this.dataset.confirm || i18n('delete'));
+    document.querySelectorAll<HTMLElement>('a.delete, input.delete').forEach(el => {
+      el.addEventListener('click', e => {
+        if (!confirm(el.dataset.confirm || i18n('delete'))) stop(e);
+      });
     });
-    $('body').on('click', 'input.confirm, button.confirm', function (this: HTMLElement) {
-      return confirm($(this).attr('title') || i18n('confirm'));
+    delegate(document.body, 'click', 'input.confirm, button.confirm', (button, e) => {
+      if (!confirm(button.title || i18n('confirm'))) stop(e);
     });
 
-    $('#main-wrap').on('click', 'a.bookmark', function (this: HTMLAnchorElement) {
-      const t = $(this).toggleClass('bookmarked');
-      window.lishogi.xhr.text('POST', this.href);
-      const count = (Number.parseInt(t.text(), 10) || 0) + (t.hasClass('bookmarked') ? 1 : -1);
-      t.find('span').html(count > 0 ? count.toString() : '');
-      return false;
+    delegate<HTMLAnchorElement>(mainWrap, 'click', 'a.bookmark', (link, e) => {
+      stop(e);
+      const bookmarked = link.classList.toggle('bookmarked');
+      window.lishogi.xhr.text('POST', link.href);
+      const count = (Number.parseInt(link.textContent!, 10) || 0) + (bookmarked ? 1 : -1);
+      link.querySelector('span')!.textContent = count > 0 ? `${count}` : '';
     });
 
     mousetrap.bind('esc', () => {
-      const $oc = $('#modal-wrap .close');
-      if ($oc.length) $oc.trigger('click');
-      else {
-        const $input = $(':focus');
-        if ($input.length) $input.trigger('blur');
-      }
+      const closeButtons = document.querySelectorAll<HTMLElement>('#modal-wrap .close');
+      closeButtons.forEach(button => {
+        button.click();
+      });
+      if (!closeButtons.length) (document.activeElement as HTMLElement | null)?.blur();
       return false;
     });
 
@@ -284,7 +292,7 @@ export function init(): void {
         else
           window.lishogi.xhr
             .text('GET', assetUrl('oops/browser.html'))
-            .then(html => $('body').prepend(html));
+            .then(html => document.body.insertAdjacentHTML('afterbegin', html));
       }, 3000);
 
     // prevent zoom when keyboard shows on iOS
@@ -313,28 +321,29 @@ export function init(): void {
     if (document.getElementById('announce') || document.body.dataset.tournamentId === data.id)
       return;
     const url = `/tournament/${data.id}`;
-    $('body')
-      .append(
-        `<div id="announce">
-          <a data-icon="${icons.trophy}" class="text" href="${url}">
-            ${data.name}
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      `<div id="announce">
+        <a data-icon="${icons.trophy}" class="text" href="${url}">
+          ${data.name}
+        </a>
+        <div class="actions">
+          <a class="withdraw text" href="${url}/withdraw" data-icon="${icons.pause}">
+            ${i18n('pause')}
           </a>
-          <div class="actions">
-            <a class="withdraw text" href="${url}/withdraw" data-icon="${icons.pause}">
-              ${i18n('pause')}
-            </a>
-            <a class="text" href="${url}" data-icon="${icons.play}">
-              ${i18n('backToTournament')}
-            </a>
-          </div>
-        </div>`,
-      )
-      .find('#announce .withdraw')
-      .on('click', function (this: HTMLAnchorElement) {
-        window.lishogi.xhr.text('POST', this.href);
-        $('#announce').remove();
-        return false;
-      });
+          <a class="text" href="${url}" data-icon="${icons.play}">
+            ${i18n('backToTournament')}
+          </a>
+        </div>
+      </div>`,
+    );
+    const el = document.getElementById('announce')!;
+    const withdraw = el.querySelector<HTMLAnchorElement>('.withdraw')!;
+    withdraw.addEventListener('click', e => {
+      e.preventDefault();
+      window.lishogi.xhr.text('POST', withdraw.href);
+      el.remove();
+    });
   });
 
   if ('serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window) {

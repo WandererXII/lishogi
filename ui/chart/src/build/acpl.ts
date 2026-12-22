@@ -199,11 +199,14 @@ const glyphProperties = (node: Tree.Node): { advice?: Advice; color?: string } =
 
 const toBlurArray = (player: Player) => player.blurs?.bits?.split('') ?? [];
 
+let unbindChristmasTree: (() => void) | undefined;
+
 function christmasTree(chart: AcplChart, mainline: Tree.Node[], hoverColors: string[]) {
-  $('div.advice-summary').off('.christmasTree');
-  $('div.advice-summary').on('mouseenter.christmasTree', 'tr.symbol', function (this: HTMLElement) {
-    const symbol = this.getAttribute('data-symbol');
-    const playerColorBit = this.getAttribute('data-color') === 'sente' ? 1 : 0;
+  unbindChristmasTree?.();
+
+  const onEnter = (row: HTMLElement) => {
+    const symbol = row.getAttribute('data-symbol');
+    const playerColorBit = row.getAttribute('data-color') === 'sente' ? 1 : 0;
     const acplDataset = chart.data.datasets[0];
     if (symbol === '??' || symbol === '?!' || symbol === '?') {
       acplDataset.pointHoverBackgroundColor = hoverColors;
@@ -217,12 +220,36 @@ function christmasTree(chart: AcplChart, mainline: Tree.Node[], hoverColors: str
       chart.setActiveElements(points);
       chart.update('none');
     }
-  });
-  $('div.advice-summary').on('mouseleave.christmasTree', 'tr.symbol', function (this: HTMLElement) {
+  };
+  const onLeave = () => {
     chart.setActiveElements([]);
     chart.data.datasets[0].pointHoverBackgroundColor = accentColor();
     chart.update('none');
+  };
+
+  // the row that the pointer crossed the border of
+  const crossedRow = (e: MouseEvent) => {
+    const row = (e.target as Element).closest<HTMLElement>('tr.symbol');
+    return row?.contains(e.relatedTarget as Node | null) ? null : row;
+  };
+  const onOver = (e: MouseEvent) => {
+    const row = crossedRow(e);
+    if (row) onEnter(row);
+  };
+  const onOut = (e: MouseEvent) => {
+    if (crossedRow(e)) onLeave();
+  };
+
+  const summaries = document.querySelectorAll<HTMLElement>('div.advice-summary');
+  summaries.forEach(el => {
+    el.addEventListener('mouseover', onOver);
+    el.addEventListener('mouseout', onOut);
   });
+  unbindChristmasTree = () =>
+    summaries.forEach(el => {
+      el.removeEventListener('mouseover', onOver);
+      el.removeEventListener('mouseout', onOut);
+    });
 }
 
 window.lishogi.registerModule(__bundlename__, main);

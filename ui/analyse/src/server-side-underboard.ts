@@ -16,8 +16,10 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
   applyNotationPreferences();
 
   const data = ctrl.data;
-  const $panels = $('.analyse__underboard__panels > div');
-  const $menu = $('.analyse__underboard__menu');
+  const panels = document.querySelectorAll('.analyse__underboard__panels > div');
+  const menu = document.querySelector('.analyse__underboard__menu')!;
+  const tabs = Array.from(menu.querySelectorAll<HTMLElement>('span'));
+  const findTab = (panel: string) => tabs.find(tab => tab.dataset.panel === panel);
 
   const inputSfen = document.querySelector('.analyse__underboard__sfen') as HTMLInputElement;
   inputSfen.value = ctrl.node.sfen;
@@ -29,9 +31,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
   if (!li.modules.analyseNvui) {
     li.pubsub.on('analysis.comp.toggle', (v: boolean) => {
       setTimeout(() => {
-        (v ? $menu.find('[data-panel="computer-analysis"]') : $menu.find('span:eq(1)')).trigger(
-          'mousedown',
-        );
+        selectTab(v ? findTab('computer-analysis') : tabs[1]);
       }, 50);
     });
     li.pubsub.on('analysis.change', (sfen: Sfen) => {
@@ -44,7 +44,8 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
     li.pubsub.on('analysis.server.progress', (d: AnalyseData) => {
       if (!advChart) startAdvantageChart();
       else advChart.updateData(d, ctrl.mainline);
-      if (d.analysis && !d.analysis.partial) $('#acpl-chart-container-loader').remove();
+      if (d.analysis && !d.analysis.partial)
+        document.getElementById('acpl-chart-container-loader')?.remove();
     });
   }
 
@@ -55,16 +56,16 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
   function startAdvantageChart() {
     if (advChart || li.modules.analyseNvui) return;
     const loading = !data.analysis || !!data.analysis.partial;
-    const $panel = $panels.filter('.computer-analysis');
-    if (!$('#acpl-chart-container').length)
-      $panel.html(
-        `<div id="acpl-chart-container"><canvas id="acpl-chart"></canvas></div>${loading ? chartLoader() : ''}`,
-      );
-    else if (loading && !$('#acpl-chart-container-loader').length) $panel.append(chartLoader());
+    const panel = document.querySelector('.analyse__underboard__panels > .computer-analysis');
+    if (!panel) return;
+    if (!document.getElementById('acpl-chart-container'))
+      panel.innerHTML = `<div id="acpl-chart-container"><canvas id="acpl-chart"></canvas></div>${loading ? chartLoader() : ''}`;
+    else if (loading && !document.getElementById('acpl-chart-container-loader'))
+      panel.insertAdjacentHTML('beforeend', chartLoader());
     loadLishogiScript('chart').then(() => {
       loadLishogiScript('chart.acpl').then(() => {
         advChart = li.modules.chartAcpl!(
-          $('#acpl-chart')[0] as HTMLCanvasElement,
+          document.getElementById('acpl-chart') as HTMLCanvasElement,
           data,
           ctrl.mainline,
           ctrl.node.ply,
@@ -75,63 +76,64 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
 
   const storage = li.storage.make('analysis.panel');
   const setPanel = (panel: string) => {
-    $menu.children('.active').removeClass('active');
-    $menu.find(`[data-panel="${panel}"]`).addClass('active');
-    $panels.removeClass('active').filter(`.${panel}`).addClass('active');
+    tabs.forEach(tab => {
+      tab.classList.toggle('active', tab.dataset.panel === panel);
+    });
+    panels.forEach(el => {
+      el.classList.toggle('active', el.classList.contains(panel));
+    });
     if (panel == 'move-times' && !timeChartLoaded)
       loadLishogiScript('chart').then(() => {
         loadLishogiScript('chart.movetime').then(() => {
           timeChartLoaded = true;
           li.modules.chartMovetime!(
-            $('#movetimes-chart')[0] as HTMLCanvasElement,
+            document.getElementById('movetimes-chart') as HTMLCanvasElement,
             data,
             ctrl.node.ply,
           );
         });
       });
-    if (panel == 'computer-analysis' && $('#acpl-chart-container').length)
+    if (panel == 'computer-analysis' && document.getElementById('acpl-chart-container'))
       setTimeout(startAdvantageChart, 200);
   };
-  $menu.on('mousedown', 'span', function (this: HTMLElement) {
-    const panel = $(this).data('panel');
+  const selectTab = (tab: HTMLElement | undefined) => {
+    const panel = tab?.dataset.panel;
+    if (!panel) return;
     storage.set(panel);
     setPanel(panel);
+  };
+  tabs.forEach(tab => {
+    tab.addEventListener('mousedown', () => selectTab(tab));
   });
   const stored = storage.get();
-  const foundStored =
-    stored &&
-    $menu.children(`[data-panel="${stored}"]`).filter(function (this: HTMLElement) {
-      const display = window.getComputedStyle(this).display;
-      return !!display && display != 'none';
-    }).length;
-  if (foundStored) setPanel(stored);
-  else {
-    const $menuCt = $menu.children('[data-panel="game-export"]');
-    ($menuCt.length ? $menuCt : $menu.children(':first-child')).trigger('mousedown');
-  }
+  const storedTab = stored ? findTab(stored) : undefined;
+  if (stored && storedTab && getComputedStyle(storedTab).display !== 'none') setPanel(stored);
+  else selectTab(findTab('game-export') ?? tabs[0]);
   if (!data.analysis) {
-    $panels.find('form.future-game-analysis').on('submit', function (this: HTMLFormElement) {
-      if ($(this).hasClass('must-login')) {
+    const form = document.querySelector<HTMLFormElement>('form.future-game-analysis');
+    form?.addEventListener('submit', e => {
+      e.preventDefault();
+      if (form.classList.contains('must-login')) {
         if (confirm(i18n('youNeedAnAccountToDoThat'))) location.href = '/signup';
-        return false;
+        return;
       }
       window.lishogi.xhr
-        .formToXhr(this)
+        .formToXhr(form)
         .then(startAdvantageChart)
         .catch((res: Response) => {
           if (res?.status === 429) alert(i18n('study:analysisRequestDeclined'));
           else li.reload();
         });
-      return false;
     });
   }
 
-  $panels.on('click', '.embed-howto', function (this: HTMLElement) {
+  const embedHowto = document.querySelector('.analyse__underboard__panels .embed-howto');
+  embedHowto?.addEventListener('click', () => {
     const url = `${baseUrl()}/embed/${data.game.id}?theme=auto&bg=auto${location.hash}`;
     const iframe = `<iframe src="${url}"\nwidth="600" height="371" frameborder="0"></iframe>`;
     modalJs({
       class: 'modal-embed',
-      content: `<strong style="font-size:1.5em">${$(this).html()}</strong>
+      content: `<strong style="font-size:1.5em">${embedHowto.innerHTML}</strong>
         <br>
         <br>
         <pre>${escapeHtml(iframe)}</pre>

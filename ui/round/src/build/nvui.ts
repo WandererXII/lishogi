@@ -118,9 +118,14 @@ function main(redraw: Redraw) {
                   'form',
                   {
                     hook: onInsert(el => {
-                      const $form = $(el as HTMLFormElement);
-                      const $input = $form.find<HTMLInputElement>('.move').val('').trigger('focus');
-                      $form.on('submit', onSubmit(ctrl, notify.set, moveStyle.get, $input));
+                      const form = el as HTMLFormElement;
+                      const input = form.querySelector<HTMLInputElement>('.move')!;
+                      input.value = '';
+                      input.focus();
+                      form.addEventListener(
+                        'submit',
+                        onSubmit(ctrl, notify.set, moveStyle.get, input),
+                      );
                     }),
                   },
                   [
@@ -225,25 +230,25 @@ function onSubmit(
   ctrl: RoundController,
   notify: (txt: string) => void,
   style: () => Style,
-  $input: JQuery<HTMLInputElement>,
+  input: HTMLInputElement,
 ) {
-  return () => {
-    let input = $input.val()?.trim();
-    if (!input) return false;
+  return (e: SubmitEvent) => {
+    e.preventDefault();
+    let command = input.value.trim();
+    if (!command) return;
 
-    if (isShortCommand(input)) input = `/${input}`;
-    if (input[0] === '/') onCommand(ctrl, notify, input.slice(1), style());
+    if (isShortCommand(command)) command = `/${command}`;
+    if (command[0] === '/') onCommand(ctrl, notify, command.slice(1), style());
     else {
       const d = ctrl.data;
       if (!game.isPlayerTurn(d)) notify(i18n('nvui:notYourTurn'));
       else {
-        const usi = validUsi(input, plyStep(d, ctrl.ply).sfen, d.game.variant.key);
+        const usi = validUsi(command, plyStep(d, ctrl.ply).sfen, d.game.variant.key);
         if (usi) ctrl.sendUsiData({ u: usi });
-        else notify(i18nFormat('nvui:invalidMoveX', input));
+        else notify(i18nFormat('nvui:invalidMoveX', command));
       }
     }
-    $input.val('');
-    return false;
+    input.value = '';
   };
 }
 
@@ -267,15 +272,19 @@ function isShortCommand(input: string): boolean {
   return shortCommands.includes(input.split(' ')[0].toLowerCase());
 }
 
+const textOf = (selector: string) => document.querySelector(selector)?.textContent ?? '';
+
+const clickOn = (selector: string) => document.querySelector<HTMLElement>(selector)?.click();
+
 function onCommand(ctrl: RoundController, notify: (txt: string) => void, c: string, style: Style) {
   const lowered = c.toLowerCase();
   if (lowered == 'c' || lowered == 'clock')
-    notify(`${$('.nvui .botc').text()}, ${$('.nvui .topc').text()}`);
-  else if (lowered == 'l' || lowered == 'last') notify($('.lastMove').text());
-  else if (lowered == 'abort') $('.nvui button.abort').trigger('click');
-  else if (lowered == 'resign') $('.nvui button.resign-confirm').trigger('click');
-  else if (lowered == 'draw') $('.nvui button.draw-yes').trigger('click');
-  else if (lowered == 'takeback') $('.nvui button.takeback-yes').trigger('click');
+    notify(`${textOf('.nvui .botc')}, ${textOf('.nvui .topc')}`);
+  else if (lowered == 'l' || lowered == 'last') notify(textOf('.lastMove'));
+  else if (lowered == 'abort') clickOn('.nvui button.abort');
+  else if (lowered == 'resign') clickOn('.nvui button.resign-confirm');
+  else if (lowered == 'draw') clickOn('.nvui button.draw-yes');
+  else if (lowered == 'takeback') clickOn('.nvui button.takeback-yes');
   else if (lowered == 'o' || lowered == 'opponent') notify(playerText(ctrl, ctrl.data.opponent));
   else {
     const pieces = ctrl.shogiground.state.pieces;

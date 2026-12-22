@@ -15,9 +15,7 @@ object authorize {
     views.html.base.layout(
       title = "Authorization",
       moreCss = cssTag("user.oauth"),
-      moreJs = embedJsUnsafe(
-        """setTimeout(function(){const el=document.getElementById('oauth-authorize');el.removeAttribute('disabled');}, 2000);""",
-      ),
+      moreJs = jsTag("user.oauth-authorize"),
     ) {
       main(cls := "oauth box box-pad")(
         h1(dataIcon := Icons.lock, cls := "text")("Authorize third party"),

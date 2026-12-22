@@ -17,13 +17,7 @@ object emailConfirm {
     views.html.base.layout(
       title = "Email confirmation",
       moreCss = cssTag("user.mod.misc"),
-      moreJs = embedJsUnsafe("""window.lishogi.ready.then(function() {
-$('.mod-confirm form.search input').on('paste', function() {
-setTimeout(function() { $(this).parent().submit(); }.bind(this), 50);
-}).each(function() {
-this.setSelectionRange(this.value.length, this.value.length);
-});
-});"""),
+      moreJs = jsTag("user.email-confirm"),
     ) {
       main(cls := "page-menu")(
         views.html.mod.menu("email"),

@@ -14,18 +14,17 @@ const duration: number = 30 * 1000;
 const tickDelay: number = 50;
 
 function main(opts: CoordinatesOpts): void {
-  const $trainer = $('#trainer');
-  const $board = $('.coord-trainer__board .sg-wrap');
-  const $side = $('.coord-trainer__side');
-  const $right = $('.coord-trainer__table');
-  const $button = $('.coord-trainer__button');
-  const $currentColor = $button.find('.current-color');
-  const $bar = $trainer.find('.progress_bar');
-  const $coords = [$('#next_coord0'), $('#next_coord1')];
-  const $start = $button.find('.start');
-  const $explanation = $right.find('.explanation');
-  const $score = $('.coord-trainer__score');
-  const $timer = $('.coord-trainer__timer');
+  const trainer = document.getElementById('trainer')!;
+  const find = (selector: string) => trainer.querySelector<HTMLElement>(selector)!;
+  const board = find('.coord-trainer__board .sg-wrap');
+  const side = find('.coord-trainer__side');
+  const currentColor = find('.coord-trainer__button .current-color');
+  const bar = find('.progress_bar');
+  const coords = [find('#next_coord0'), find('#next_coord1')];
+  const start = find('.coord-trainer__button .start');
+  const explanation = find('.coord-trainer__table .explanation');
+  const scoreEl = find('.coord-trainer__score');
+  const timer = find('.coord-trainer__timer');
 
   const scoreUrl = opts.scoreUrl;
   const notationPref = Number.parseInt(document.body.dataset.notation || '0');
@@ -38,7 +37,7 @@ function main(opts: CoordinatesOpts): void {
   let score: number;
   let wrongTimeout: Timeout;
 
-  $board.removeClass('preload');
+  board.classList.remove('preload');
   const showColor = () => {
     const colorPref = colorStorage.get() || 'random';
     const colorWithFallback: ColorPref = (COLORS as readonly string[]).includes(colorPref)
@@ -66,32 +65,23 @@ function main(opts: CoordinatesOpts): void {
           orientation: color,
         },
         {
-          board: $board[0] as HTMLElement,
+          board: board,
         },
       );
     else if (color !== ground.state.orientation) ground.toggleOrientation();
-    $trainer.removeClass('sente gote').addClass(color);
-    $currentColor.text(capitalize(colorName(color, false)));
+    trainer.classList.remove('sente', 'gote');
+    trainer.classList.add(color);
+    currentColor.textContent = capitalize(colorName(color, false));
   };
   showColor();
 
-  $trainer.find<HTMLFormElement>('form.color').each(function (this: HTMLFormElement) {
-    const $form = $(this);
-
-    const stored = colorStorage.get();
-    const map = { sente: 0, random: 1, gote: 2 } as const;
-    const val = map[stored as ColorPref] ?? map.random;
-    $form.find(`input[value="${val}"]`).prop('checked', true);
-
-    $form.find('input').on('change', () => {
-      const selected: string = $form.find<HTMLInputElement>('input:checked').val()!;
-      const c = {
-        0: 'sente',
-        1: 'random',
-        2: 'gote',
-      }[selected]!;
-      colorStorage.set(c);
-      return false;
+  const colorPrefs: ColorPref[] = ['sente', 'random', 'gote'];
+  const storedColor = colorPrefs.indexOf(colorStorage.get() as ColorPref);
+  const checkedColor = storedColor === -1 ? colorPrefs.indexOf('random') : storedColor;
+  trainer.querySelectorAll<HTMLInputElement>('form.color input').forEach(input => {
+    input.checked = input.value === `${checkedColor}`;
+    input.addEventListener('change', () => {
+      colorStorage.set(colorPrefs[Number.parseInt(input.value)]);
     });
   });
 
@@ -101,19 +91,17 @@ function main(opts: CoordinatesOpts): void {
     charts.forEach(c => {
       c.destroy();
     });
-    charts = $side
-      .find<HTMLCanvasElement>('.user_chart')
-      .toArray()
-      .map(canvas => {
-        const data: number[] = JSON.parse(canvas.dataset.points || '[]');
-        return (window.lishogi.modules as any).chartCoordinate(canvas, data);
-      });
+    charts = Array.from(side.querySelectorAll<HTMLCanvasElement>('.user_chart'), canvas => {
+      const data: number[] = JSON.parse(canvas.dataset.points || '[]');
+      return (window.lishogi.modules as any).chartCoordinate(canvas, data);
+    });
   };
   showCharts();
 
   const clearCoords = () => {
-    $.each($coords, (_i, e) => {
-      e.text('').removeAttr('data-key');
+    coords.forEach(el => {
+      el.textContent = '';
+      delete el.dataset.key;
     });
   };
 
@@ -129,25 +117,25 @@ function main(opts: CoordinatesOpts): void {
     );
   };
 
-  const setCoord = ($el: JQuery, key: string) => {
-    $el.attr('data-key', key).text(codeCoords(key));
+  const setCoord = (el: HTMLElement, key: string) => {
+    el.dataset.key = key;
+    el.textContent = codeCoords(key);
   };
 
   const advanceCoords = () => {
-    const lastElement = $coords.shift()!;
-    $.each($coords, (i, e) => {
-      e.attr('id', `next_coord${i}`);
+    const lastElement = coords.shift()!;
+    coords.forEach((el, i) => {
+      el.id = `next_coord${i}`;
     });
-    lastElement.attr('id', `next_coord${$coords.length}`);
-    setCoord(lastElement, newCoord($coords[$coords.length - 1].attr('data-key')));
-    $coords.push(lastElement);
+    lastElement.id = `next_coord${coords.length}`;
+    setCoord(lastElement, newCoord(coords[coords.length - 1].dataset.key));
+    coords.push(lastElement);
   };
 
   const stop = () => {
     clearCoords();
-    $trainer.removeClass('play');
-    $trainer.removeClass('wrong');
-    $currentColor.text('');
+    trainer.classList.remove('play', 'wrong');
+    currentColor.textContent = '';
     ground.set({
       events: {
         select: undefined,
@@ -162,7 +150,8 @@ function main(opts: CoordinatesOpts): void {
           },
         })
         .then(html => {
-          $side.find('.scores').html(html);
+          const scores = side.querySelector('.scores');
+          if (scores) scores.innerHTML = html;
           showCharts();
         });
   };
@@ -171,10 +160,10 @@ function main(opts: CoordinatesOpts): void {
     const spent = Math.min(duration, Date.now() - startAt.getTime());
     const left = ((duration - spent) / 1000).toFixed(1);
     if (+left < 10) {
-      $timer.addClass('hurry');
+      timer.classList.add('hurry');
     }
-    $timer.text(left);
-    $bar.css('width', `${(100 * spent) / duration}%`);
+    timer.textContent = left;
+    bar.style.width = `${(100 * spent) / duration}%`;
     if (spent < duration) setTimeout(tick, tickDelay);
     else stop();
   };
@@ -229,40 +218,40 @@ function main(opts: CoordinatesOpts): void {
     }
   }
 
-  $start.on('click', () => {
-    $explanation.remove();
-    $trainer.addClass('play').removeClass('init');
-    $timer.removeClass('hurry');
+  start.addEventListener('click', () => {
+    explanation.remove();
+    trainer.classList.add('play');
+    trainer.classList.remove('init');
+    timer.classList.remove('hurry');
     showColor();
     clearCoords();
     score = 0;
-    $score.text(score);
-    $bar.css('width', 0);
+    scoreEl.textContent = `${score}`;
+    bar.style.width = '0';
     setTimeout(() => {
       startAt = new Date();
       ground.set({
         events: {
           select: (key: string) => {
-            const hit =
-              key[0] + (key.charCodeAt(1) - 96).toString() === $coords[0].attr('data-key');
+            const hit = key[0] + (key.charCodeAt(1) - 96).toString() === coords[0].dataset.key;
             if (hit) {
               score++;
-              $score.text(score);
+              scoreEl.textContent = `${score}`;
               advanceCoords();
             } else {
               clearTimeout(wrongTimeout);
-              $trainer.addClass('wrong');
+              trainer.classList.add('wrong');
 
               wrongTimeout = setTimeout(() => {
-                $trainer.removeClass('wrong');
+                trainer.classList.remove('wrong');
               }, 500);
             }
           },
         },
       });
-      setCoord($coords[0], newCoord(undefined));
-      for (let i = 1; i < $coords.length; i++)
-        setCoord($coords[i], newCoord($coords[i - 1].attr('data-key')));
+      setCoord(coords[0], newCoord(undefined));
+      for (let i = 1; i < coords.length; i++)
+        setCoord(coords[i], newCoord(coords[i - 1].dataset.key));
       tick();
     }, 1000);
   });

@@ -1,15 +1,11 @@
+type Field = HTMLInputElement | HTMLSelectElement;
+
 window.lishogi.ready.then(() => {
-  const $form = $('.search__form');
-  const $usernames = $form.find('.usernames input');
-  const $userRows = $form.find('.user-row');
+  const form = document.querySelector<HTMLFormElement>('.search__form')!;
+  const usernames = form.querySelectorAll<HTMLInputElement>('.usernames input');
 
   function getUsernames() {
-    const us: string[] = [];
-    $usernames.each(function () {
-      const u = ($(this).val() as string).trim();
-      if (u) us.push(u);
-    });
-    return us;
+    return Array.from(usernames, input => input.value.trim()).filter(u => u);
   }
 
   const sameUser = (a: string, b: string) => a.trim().toLowerCase() == b.trim().toLowerCase();
@@ -20,56 +16,66 @@ window.lishogi.ready.then(() => {
     goteUser: 'req-gote',
   };
 
-  function userChoices(row: HTMLElement, first: boolean) {
+  function userChoices(row: Element, first: boolean) {
     const options = [new Option('', '')];
-    const $select = $(row).find('select');
+    const select = row.querySelector('select')!;
     const key = Object.keys(reqKeys).find(c => row.classList.contains(c));
-    // not .data(), it converts types
-    const chosen = (first ? key && $form.attr(`data-${reqKeys[key]}`) : $select.val()) || '';
+    const chosen = (first ? key && form.getAttribute(`data-${reqKeys[key]}`) : select.value) || '';
     let picked = false;
     getUsernames().forEach(user => {
-      const selected = !picked && !!chosen && sameUser(user, chosen as string);
+      const selected = !picked && !!chosen && sameUser(user, chosen);
       if (selected) picked = true;
       // names come from the url, they must not be parsed as html
       options.push(new Option(user, user, selected, selected));
     });
-    $select.empty().append(options);
-    $(row).toggleNone(options.length > 1);
+    select.innerHTML = '';
+    select.append(...options);
+    row.classList.toggle('none', options.length <= 1);
   }
 
   function reloadUserChoices(first: boolean) {
-    $userRows.each(function () {
-      userChoices(this, first);
+    form.querySelectorAll('.user-row').forEach(row => {
+      userChoices(row, first);
     });
   }
   reloadUserChoices(true);
-  $usernames.on('input paste', () => reloadUserChoices(false));
+  usernames.forEach(input => {
+    input.addEventListener('input', () => reloadUserChoices(false));
+  });
 
-  const toggleAiLevel = () => {
-    $form.find('.opponent select').each(function () {
-      const isAi = $(this).val() == 1;
+  const opponent = form.querySelector<HTMLSelectElement>('.opponent select')!;
+  const toggleFields = (selector: string, show: boolean) => {
+    form.querySelectorAll(selector).forEach(row => {
+      row.classList.toggle('none', !show);
       // hidden fields must not filter, disabled ones are neither serialized nor submitted
-      $form.find('.aiLevel').toggleNone(isAi);
-      $form.find('.aiLevel select').prop('disabled', !isAi);
-      $form.find('.opponentName').toggleNone(!isAi);
-      $form.find('.opponentName input').not('[type=hidden]').prop('disabled', isAi);
+      row.querySelectorAll<Field>('select, input:not([type=hidden])').forEach(field => {
+        field.disabled = !show;
+      });
     });
   };
+  const toggleAiLevel = () => {
+    const isAi = opponent.value === '1';
+    toggleFields('.aiLevel', isAi);
+    toggleFields('.opponentName', !isAi);
+  };
 
-  const serialize = () =>
-    $form
-      .find('input,select')
-      .not('[type=hidden]')
-      .filter(function () {
-        return !!(this as HTMLInputElement).value;
-      })
-      .serialize();
+  const fields = () => Array.from(form.querySelectorAll<Field>('input, select'));
+
+  const serialize = () => {
+    const params = new URLSearchParams();
+    fields().forEach(field => {
+      if (!field.name || !field.value || field.disabled || field.type === 'hidden') return;
+      if (field instanceof HTMLInputElement && field.type === 'checkbox' && !field.checked) return;
+      params.append(field.name, field.value);
+    });
+    return params.toString();
+  };
 
   // before the hidden fields are disabled: it has to match the current results
   const serialized = serialize();
 
   toggleAiLevel();
-  $form.find('.opponent select').on('change', toggleAiLevel);
+  opponent.addEventListener('change', toggleAiLevel);
 
   const result = document.querySelector('.search__result')!;
   const rows = result.querySelectorAll('.search__rows');
@@ -97,7 +103,7 @@ window.lishogi.ready.then(() => {
     });
   });
 
-  $form.on('submit', () => {
+  form.addEventListener('submit', () => {
     const newSerialized = serialize();
 
     // browser doesn't submit the form again, avoid being stuck with spinner
@@ -106,18 +112,15 @@ window.lishogi.ready.then(() => {
         behavior: 'smooth',
         block: 'start',
       });
-      $form.addClass('searching');
+      form.classList.add('searching');
       setTimeout(() => {
-        $form.removeClass('searching');
+        form.classList.remove('searching');
       }, 500);
     } else {
-      $form
-        .find('input,select')
-        .filter(function () {
-          return !(this as HTMLInputElement).value;
-        })
-        .attr('disabled', 'disabled');
-      $form.addClass('searching');
+      fields().forEach(field => {
+        if (!field.value) field.disabled = true;
+      });
+      form.classList.add('searching');
     }
   });
 });

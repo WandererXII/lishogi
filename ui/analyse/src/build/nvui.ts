@@ -123,9 +123,11 @@ function main(redraw: Redraw) {
             {
               hook: {
                 insert(vnode) {
-                  const $form = $(vnode.elm as HTMLFormElement);
-                  const $input = $form.find<HTMLInputElement>('.move').val('').trigger('focus');
-                  $form.on('submit', onSubmit(ctrl, notify.set, moveStyle.get, $input));
+                  const form = vnode.elm as HTMLFormElement;
+                  const input = form.querySelector<HTMLInputElement>('.move')!;
+                  input.value = '';
+                  input.focus();
+                  form.addEventListener('submit', onSubmit(ctrl, notify.set, moveStyle.get, input));
                 },
               },
             },
@@ -181,7 +183,10 @@ function main(redraw: Redraw) {
           h('div.content', {
             hook: {
               insert: vnode => {
-                $(vnode.elm as HTMLElement).append($('.blind-content').removeClass('none'));
+                document.querySelectorAll('.blind-content').forEach(el => {
+                  el.classList.remove('none');
+                  vnode.elm!.appendChild(el);
+                });
               },
             },
           }),
@@ -208,21 +213,21 @@ function onSubmit(
   ctrl: AnalyseController,
   notify: (txt: string) => void,
   style: () => Style,
-  $input: JQuery<HTMLInputElement>,
+  input: HTMLInputElement,
 ) {
-  return () => {
-    let input = $input.val()?.trim();
-    if (!input) return false;
+  return (e: SubmitEvent) => {
+    e.preventDefault();
+    let command = input.value.trim();
+    if (!command) return;
 
-    if (isShortCommand(input)) input = `/${input}`;
-    if (input[0] === '/') onCommand(ctrl, notify, input.slice(1), style());
+    if (isShortCommand(command)) command = `/${command}`;
+    if (command[0] === '/') onCommand(ctrl, notify, command.slice(1), style());
     else {
-      const usi = validUsi(input, ctrl.node.sfen, ctrl.data.game.variant.key);
+      const usi = validUsi(command, ctrl.node.sfen, ctrl.data.game.variant.key);
       if (usi) ctrl.sendUsi(usi);
       else notify(i18n('nvui:invalidCommand'));
     }
-    $input.val('');
-    return false;
+    input.value = '';
   };
 }
 

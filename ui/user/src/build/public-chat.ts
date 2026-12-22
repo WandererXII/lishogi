@@ -2,13 +2,18 @@ window.lishogi.ready.then(() => {
   let autoRefreshEnabled = true;
   let autoRefreshOnHold = false;
 
-  const $button = $('<a id="auto_refresh" class="button">Auto refresh</a>').on('click', () => {
+  const button = document.createElement('a');
+  button.id = 'auto_refresh';
+  button.className = 'button';
+  button.textContent = 'Auto refresh';
+  button.addEventListener('click', () => {
     autoRefreshEnabled = !autoRefreshEnabled;
     renderButton();
   });
 
   const renderButton = () => {
-    $button.toggleClass('active', autoRefreshEnabled).toggleClass('hold', autoRefreshOnHold);
+    button.classList.toggle('active', autoRefreshEnabled);
+    button.classList.toggle('hold', autoRefreshOnHold);
   };
 
   const setHold = (v: boolean) => {
@@ -19,19 +24,17 @@ window.lishogi.ready.then(() => {
   const canRefresh = () =>
     autoRefreshEnabled && !autoRefreshOnHold && document.visibilityState !== 'hidden';
 
-  const scrollChats = () => {
-    $('#communication .chat').each(function () {
-      this.scrollTop = 99999;
+  const setupGrid = (grid: HTMLElement) => {
+    grid.append(button);
+    grid.querySelectorAll('.chat').forEach(chat => {
+      chat.scrollTop = 99999;
+      chat.addEventListener('mouseenter', () => setHold(true));
+      chat.addEventListener('mouseleave', () => setHold(false));
     });
   };
 
   renderButton();
-  $('#communication').append($button);
-  scrollChats();
-
-  $('#comm-wrap')
-    .on('mouseenter', '.chat', () => setHold(true))
-    .on('mouseleave', '.chat', () => setHold(false));
+  setupGrid(document.getElementById('communication')!);
 
   setInterval(() => {
     if (!canRefresh()) return;
@@ -45,9 +48,8 @@ window.lishogi.ready.then(() => {
           .getElementById('communication');
         // A chat may be hovered by now, and an expired session gets another page
         if (!grid || !canRefresh()) return;
-        $(grid).append($button);
-        $('#communication').replaceWith(grid);
-        scrollChats();
+        document.getElementById('communication')!.replaceWith(grid);
+        setupGrid(grid);
       })
       .catch(() => {}); // the next poll tries again
   }, 4000);
