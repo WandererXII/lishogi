@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Beállítások</string>
-  <string name="closeAccount">Fiók zárolása</string>
-  <string name="closingIsDefinitive">A fiók törlése végleges. Nem lehet visszavonni. Biztos benne?</string>
-  <string name="cantOpenSimilarAccount">Nem fog tudni új fiókot nyitni ugyanezzel a névvel, még eltérő kis- és nagybetűkkel sem.</string>
-  <string name="changedMindDoNotCloseAccount">Meggondoltam magam, mégsem zárolom a fiókomat</string>
-  <string name="closeAccountExplanation">Biztos, hogy zárolni akarja a fiókját? A döntés végleges és visszavonhatatlan. Nem fog tudni belépni SOHA TÖBBÉ.</string>
-  <string name="thisAccountIsClosed">Ez a fiók zárolva van.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Beállítások</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Fiók zárolása</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">A fiók törlése végleges. Nem lehet visszavonni. Biztos benne?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Nem fog tudni új fiókot nyitni ugyanezzel a névvel, még eltérő kis- és nagybetűkkel sem.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Meggondoltam magam, mégsem zárolom a fiókomat</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Biztos, hogy zárolni akarja a fiókját? A döntés végleges és visszavonhatatlan. Nem fog tudni belépni SOHA TÖBBÉ.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Ez a fiók zárolva van.</string>
 </resources>
