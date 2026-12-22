@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Настройки</string>
-  <string name="closeAccount">Удалить учётную запись</string>
-  <string name="closingIsDefinitive">Закрытие невозможно будет отменить. Вы уверены?</string>
-  <string name="cantOpenSimilarAccount">Вы не сможете создать новый аккаунт с таким же именем, даже если регистр символов отличается.</string>
-  <string name="changedMindDoNotCloseAccount">Я передумал, не закрывайте мой аккаунт</string>
-  <string name="closeAccountExplanation">Вы уверены, что хотите закрыть свой аккаунт? Закрытие аккаунта необратимо. Вы никогда не сможете войти в него опять.</string>
-  <string name="thisAccountIsClosed">Этот аккаунт закрыт.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Настройки</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Удалить учётную запись</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Закрытие невозможно будет отменить. Вы уверены?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Вы не сможете создать новый аккаунт с таким же именем, даже если регистр символов отличается.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Я передумал, не закрывайте мой аккаунт</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Вы уверены, что хотите закрыть свой аккаунт? Закрытие аккаунта необратимо. Вы никогда не сможете войти в него опять.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Этот аккаунт закрыт.</string>
 </resources>
