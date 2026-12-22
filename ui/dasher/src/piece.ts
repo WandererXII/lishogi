@@ -22,10 +22,14 @@ export interface PieceCtrl {
   chu: PieceSetData;
   kyo: PieceSetData;
   activeTab: Tab;
+  revealed: Record<Tab, number>;
+  reveal(list: Element): void;
   setActiveTab(s: Tab): void;
   set(t: PieceSetKey): void;
   close: Close;
 }
+
+const revealBatch = 5;
 
 export function ctrl(
   std: PieceSetData,
@@ -43,6 +47,18 @@ export function ctrl(
     chu: chu,
     kyo: kyo,
     activeTab: initialTab,
+    revealed: { standard: 0, chushogi: 0, kyotoshogi: 0 },
+    // Parsing every piece image at once blocks the menu from opening
+    reveal(list: Element) {
+      const tab = this.activeTab;
+      const step = () => {
+        if (!list.isConnected || this.revealed[tab] >= list.childElementCount) return;
+        this.revealed[tab] += revealBatch;
+        redraw();
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    },
     setActiveTab(s: Tab) {
       this.activeTab = s;
       loadCssPieces(this.activeTab);
@@ -68,6 +84,7 @@ export function ctrl(
 }
 
 export function view(ctrl: PieceCtrl): VNode {
+  const revealed = ctrl.revealed[ctrl.activeTab];
   return h('div.sub.piece', [
     header(i18n('pieceSet'), () => ctrl.close()),
     h(
@@ -98,26 +115,27 @@ export function view(ctrl: PieceCtrl): VNode {
         `div.list.tab-${ctrl.activeTab}`,
         {
           key: ctrl.activeTab,
+          hook: { insert: vnode => ctrl.reveal(vnode.elm as Element) },
         },
         ctrl.activeTab === 'chushogi'
-          ? ctrl.chu.list.map(pieceView(ctrl.chu.current))
+          ? ctrl.chu.list.map(pieceView(ctrl.chu.current, revealed))
           : ctrl.activeTab === 'kyotoshogi'
-            ? ctrl.kyo.list.map(pieceView(ctrl.kyo.current))
-            : ctrl.std.list.map(pieceView(ctrl.std.current)),
+            ? ctrl.kyo.list.map(pieceView(ctrl.kyo.current, revealed))
+            : ctrl.std.list.map(pieceView(ctrl.std.current, revealed)),
       ),
     ),
   ]);
 }
 
-function pieceView(current: PieceSetKey) {
-  return (p: PieceSet) =>
+function pieceView(current: PieceSetKey, revealed: number) {
+  return (p: PieceSet, i: number) =>
     h(
       'button.no-square',
       {
         attrs: { title: p.name, 'data-value': p.key, disabled: !p.pro && isProMode() },
         class: { active: current === p.key, 'not-pro': !p.pro },
       },
-      h('piece'),
+      i < revealed ? h('piece') : undefined,
     );
 }
 
