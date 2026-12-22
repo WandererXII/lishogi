@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">Potvrďte svůj účet na lishogi.org, %s</string>
-  <string name="emailConfirm_click">Klikněte na tento link pro potvrzení vašeho Lishogi účtu:</string>
-  <string name="emailConfirm_ignore">Pokud jste se neregistroval/a na Lishogi, ignorujte tento e-mail.</string>
-  <string name="passwordReset_subject">Obnovení hesla lishogi.org, %s</string>
-  <string name="passwordReset_intro">Dostali jsme žádost k obnovení hesla k tvému účtu.</string>
-  <string name="passwordReset_clickOrIgnore">Pokud jste provedli tento požadavek, klepněte na odkaz níže. Pokud tomu tak není, můžete ignorovat tento email.</string>
-  <string name="emailChange_subject">Potvrďte emailovou adresu, %s</string>
-  <string name="emailChange_intro">Požádali jste o změnu vašé emailové adresy.</string>
-  <string name="emailChange_click">Pro ověření, zda máte přístup k tomuto e-mailu, klikněte na odkaz níže:</string>
-  <string name="logInToLishogi">Přihlaste se k lishogi.org, %s</string>
-  <string name="common_orPaste">(Odkaz nefunguje? Zkuste jej zkopírovat do vašeho prohlížeče!)</string>
-  <string name="common_note">Tohle je automatický e-mail související s vaším používáním %s.</string>
-  <string name="common_contact">Použij %s k tomu, aby jsi nás kontaktoval.</string>
+  <string name="emailConfirm_subject" comment="Subject of the account confirmation email. %s is the username.">Potvrďte svůj účet na lishogi.org, %s</string>
+  <string name="emailConfirm_click" comment="Text in the account confirmation email, followed by the activation link.">Klikněte na tento link pro potvrzení vašeho Lishogi účtu:</string>
+  <string name="emailConfirm_ignore" comment="Footer sentence of the account confirmation email.">Pokud jste se neregistroval/a na Lishogi, ignorujte tento e-mail.</string>
+  <string name="passwordReset_subject" comment="Subject of the password reset email. %s is the username.">Obnovení hesla lishogi.org, %s</string>
+  <string name="passwordReset_intro" comment="First sentence of the password reset email.">Dostali jsme žádost k obnovení hesla k tvému účtu.</string>
+  <string name="passwordReset_clickOrIgnore" comment="Email text before a link, shared by password reset, passwordless login and account reopening emails, so keep it generic (do not mention passwords).">Pokud jste provedli tento požadavek, klepněte na odkaz níže. Pokud tomu tak není, můžete ignorovat tento email.</string>
+  <string name="emailChange_subject" comment="Subject of the email sent to a new address to confirm it. %s is the username.">Potvrďte emailovou adresu, %s</string>
+  <string name="emailChange_intro" comment="First sentence of the email address change confirmation email.">Požádali jste o změnu vašé emailové adresy.</string>
+  <string name="emailChange_click" comment="Email text followed by the confirmation link.">Pro ověření, zda máte přístup k tomuto e-mailu, klikněte na odkaz níže:</string>
+  <string name="logInToLishogi" comment="Subject of the email with a one-time login link. %s is the username.">Přihlaste se k lishogi.org, %s</string>
+  <string name="common_orPaste" comment="Line shown after the link in account emails, telling the reader to paste the link into the browser if clicking fails.">(Odkaz nefunguje? Zkuste jej zkopírovat do vašeho prohlížeče!)</string>
+  <string name="common_note" comment="Footer of account emails. Service email means an automatic account-related message. %s is the lishogi.org address or link.">Tohle je automatický e-mail související s vaším používáním %s.</string>
+  <string name="common_contact" comment="Footer of account emails, after the service email note. %s is the link to the contact page.">Použij %s k tomu, aby jsi nás kontaktoval.</string>
+  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reopen your lishogi.org account: %s</string>
+  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activate account</string>
 </resources>
