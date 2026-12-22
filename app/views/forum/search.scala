@@ -6,13 +6,10 @@ import lila.api.Context
 import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
 import lila.common.paginator.Paginator
-import lila.team.Team
 
 object search {
 
-  def apply(text: String, pager: Paginator[lila.forum.PostView], myTeamIds: Set[Team.ID])(implicit
-      ctx: Context,
-  ) = {
+  def apply(text: String, pager: Paginator[lila.forum.PostView])(implicit ctx: Context) = {
     val title = s"""${trans.search.search.txt()} "${text.trim}""""
     views.html.base.layout(
       title = title,
@@ -40,25 +37,17 @@ object search {
                     authorLink(view.post),
                   )
                 tr(cls := "paginated")(
-                  if (view.categ.team.forall(myTeamIds.contains))
-                    frag(
-                      td(
-                        a(cls := "post", href := routes.ForumPost.redirect(view.post.id))(
-                          view.categ.translatedName,
-                          " - ",
-                          view.topic.name,
-                          "#",
-                          view.post.number,
-                        ),
-                        p(shorten(view.post.text, 200)),
-                      ),
-                      info,
-                    )
-                  else
-                    frag(
-                      td("[", trans.unauthorizedError(), "]"),
-                      info,
+                  td(
+                    a(cls := "post", href := routes.ForumPost.redirect(view.post.id))(
+                      view.categ.translatedName,
+                      " - ",
+                      view.topic.name,
+                      "#",
+                      view.post.number,
                     ),
+                    p(shorten(view.post.text, 200)),
+                  ),
+                  info,
                 )
               },
             ),

@@ -28,13 +28,12 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
         else
           SearchRateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req) {
             for {
-              teamIds <- ctx.userId ?? env.team.cached.teamIdsSet
-              posts   <- env.forumSearch(text, page, ctx.troll)
+              posts <- env.forumSearch(text, page, ctx.troll)
               // the search of a troll user also finds the posts of other troll users
               visible = posts.withCurrentPageResults(
                 posts.currentPageResults.filter(_.post visibleBy ctx.me),
               )
-            } yield Ok(html.forum.search(text, visible, teamIds))
+            } yield Ok(html.forum.search(text, visible))
           }(rateLimitedFu)
       }
     }
