@@ -1,75 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="advantage">Vantaggio</string>
-  <string name="advantageDescription">Sfrutta la tua occasione per ottenere un vantaggio decisivo.</string>
-  <string name="castling">Arrocco</string>
-  <string name="castlingDescription">Porta il re in sicurezza.</string>
-  <string name="crushing">Schiacciante</string>
-  <string name="crushingDescription">Trova l\'errore grave del tuo avversario per ottenere un vantaggio schiacciante.</string>
-  <string name="equality">Parità</string>
-  <string name="equalityDescription">Recupera una posizione persa e assicurati la patta o una posizione equa.</string>
-  <string name="defensiveMove">Mossa difensiva</string>
-  <string name="defensiveMoveDescription">Una mossa precisa o una sequenza di mosse necessarie ad evitare perdite di materiale o di altri vantaggi.</string>
-  <string name="deflection">Deflessione</string>
-  <string name="deflectionDescription">Una mossa che distrae un pezzo avversario da un compito, come ad esempio difendere una casa chiave. A volte chiamata \"sovraccarico\".</string>
-  <string name="discoveredAttack">Attacco di scoperta</string>
-  <string name="discoveredAttackDescription">Mossa di un pezzo che precedentemente bloccava un attacco di un pezzo a lungo raggio, come ad esempio un cavallo che si sposta da una casa in fronte ad una torre.</string>
-  <string name="doubleCheck">Doppio scacco</string>
-  <string name="doubleCheckDescription">Mettere sotto scacco con due pezzi allo stesso tempo, come risultato di un attacco scoperto dove entrambi i pezzi mossi e il pezzo svelato attaccano il re avversario.</string>
-  <string name="endgame">Fase finale</string>
-  <string name="endgameDescription">Una tattica durante l\'ultima fase della partita.</string>
-  <string name="fork">Biforcazione</string>
-  <string name="forkDescription">Una mossa dove il pezzo mosso attacca due pezzi avversari contemporaneamente.</string>
-  <string name="hangingPiece">Pezzo isolato</string>
-  <string name="hangingPieceDescription">Una tattica che prevede un pezzo avversario indifeso o insufficientemente difeso e disponibile alla cattura.</string>
-  <string name="long">Problema lungo</string>
-  <string name="longDescription">Vittoria in cinque mosse.</string>
-  <string name="mate">Scacco-matto</string>
-  <string name="mateDescription">Vinci la partita con stile.</string>
-  <string name="mateIn1">Matto in 1</string>
-  <string name="mateIn1Description">Dai scacco matto in una mossa.</string>
-  <string name="mateIn2">Matto in 2</string>
-  <string name="mateIn2Description">Dai scacco matto in due mosse.</string>
-  <string name="mateIn3">Matto in 3</string>
-  <string name="mateIn3Description">Dai scacco matto in tre mosse.</string>
-  <string name="mateIn4">Matto in 4</string>
-  <string name="mateIn4Description">Dai scacco matto in quattro mosse.</string>
-  <string name="mateIn5">Matto in 5</string>
-  <string name="mateIn5Description">Dai scacco matto in cinque mosse.</string>
-  <string name="mateIn7">Matto in 7</string>
-  <string name="mateIn7Description">Dai scacco matto in sette mosse.</string>
-  <string name="mateIn9">Matto in 9 o più mosse</string>
-  <string name="mateIn9Description">Trova una lunga sequenza di mosse per dare scacco-matto.</string>
-  <string name="middlegame">Fase intermedia</string>
-  <string name="middlegameDescription">Una tattica durante la seconda fase della partita.</string>
-  <string name="oneMove">Problema da una mossa</string>
-  <string name="oneMoveDescription">Un problema lungo una sola mossa.</string>
-  <string name="opening">Apertura</string>
-  <string name="openingDescription">Una tattica durante la prima fase della partita.</string>
-  <string name="pin">Inchiodatura</string>
-  <string name="pinDescription">Una tattica in cui un pezzo non può muoversi senza scoprire un attacco ad un pezzo di maggior valore.</string>
-  <string name="quietMove">Mossa silenziosa</string>
-  <string name="quietMoveDescription">Una mossa che non dà scacco e non cattura nulla, ma prepara una successiva minaccia inevitabile.</string>
-  <string name="sacrifice">Sacrificio</string>
-  <string name="sacrificeDescription">Una tattica che include la perdita di materiale nel breve termine, per guadagnare un vantaggio dopo una serie di mosse forzate.</string>
-  <string name="short">Problema breve</string>
-  <string name="shortDescription">Vittoria in tre mosse.</string>
-  <string name="healthyMix">Mix generale</string>
-  <string name="healthyMixDescription">Un po\' di tutto. Nessuna aspettativa, cosicché si rimane pronti a tutto! Proprio come nelle partite vere.</string>
-  <string name="tsume">Tsume</string>
-  <string name="tsumeDescription">Il tuo obiettivo è quello di dare scacco-matto al tuo avversario. Ogni mossa che fai deve essere uno scacco.</string>
-  <string name="strikingPawn">Pedone attaccante</string>
-  <string name="strikingPawnDescription">Una tattica che prevede il piazzamento di un pedone di fronte ad un pezzo avversario, attaccandolo.</string>
-  <string name="joiningPawn">Pedone in congiunzione</string>
-  <string name="joiningPawnDescription">Una tattica in cui un pedone è sacrificato piazzandolo di fronte ad un pezzo avversario.</string>
-  <string name="dancingPawns">Pedoni danzanti</string>
-  <string name="dancingPawnsDescription">Una tattica per catturare il generale d\'oro avversario sacrificando un pedone.</string>
-  <string name="edgeAttack">Attacco sul bordo</string>
-  <string name="edgeAttackDescription">Una tattica che prevede l\'attacco all\'avversario nella sua prima o nona fila.</string>
-  <string name="veryLong">Problema molto lungo</string>
-  <string name="veryLongDescription">Vittoria in sette o più mosse.</string>
-  <string name="lishogiGames">Dai giochi Lishogi</string>
-  <string name="lishogiGamesDescription">Problemi generati da partite giocate su Lishogi.</string>
-  <string name="otherSources">Da altre fonti</string>
-  <string name="otherSourcesDescription">Un ringraziamento speciale a coloro che inviano o permettono a Lishogi di usare questi problemi!</string>
+  <string name="advantage" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: a clear but not winning-outright edge the solver reaches.">Vantaggio</string>
+  <string name="advantageDescription" comment="Description of the puzzle theme Advantage, addressed to the solver. A sentence telling them to take the chance to get a decisive advantage.">Sfrutta la tua occasione per ottenere un vantaggio decisivo.</string>
+  <string name="crushing" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category for puzzles that gain an overwhelming advantage; adjective-like, use a short noun or adjective such as overwhelming (Japanese: 圧倒).">Schiacciante</string>
+  <string name="crushingDescription" comment="Description of the puzzle theme Crushing: find the opponent blunder (bad move) and win a huge advantage.">Trova l\'errore grave del tuo avversario per ottenere un vantaggio schiacciante.</string>
+  <string name="equality" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: puzzles where a losing position is saved to a level one (Japanese: 互角).">Parità</string>
+  <string name="equalityDescription" comment="Description of the puzzle theme Equality. Draw means a drawn game (repetition or impasse in shogi); a balanced position is an even one.">Recupera una posizione persa e assicurati la patta o una posizione equa.</string>
+  <string name="endgame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: last phase of a shogi game (Japanese: 終盤). Use the shogi or board game term.">Fase finale</string>
+  <string name="endgameDescription" comment="Description of the puzzle theme Endgame. Tactic means a shogi tactical combination (tesuji).">Una tattica durante l\'ultima fase della partita.</string>
+  <string name="fork" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic of attacking two pieces at once (Japanese: 両取り). Not the eating utensil.">Biforcazione</string>
+  <string name="forkDescription" comment="Description of the puzzle theme Fork: the piece just moved or dropped attacks two enemy pieces.">Una mossa dove il pezzo mosso attacca due pezzi avversari contemporaneamente.</string>
+  <string name="long" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: long puzzles.">Problema lungo</string>
+  <string name="longDescription" comment="Description of the puzzle theme Long puzzle: the win takes five moves, counted with both sides moves included (5-te).">Vittoria in cinque mosse.</string>
+  <string name="mate" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: checkmate puzzles of any length (Japanese: 詰み). Not the noun for a friend or partner.">Scacco-matto</string>
+  <string name="mateDescription" comment="Description of the puzzle theme Mate: an encouraging phrase, win by checkmating elegantly.">Vinci la partita con stile.</string>
+  <string name="mateIn1" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 1手詰). Keep short; use the usual tsume term.">Matto in 1</string>
+  <string name="mateIn1Description" comment="Description of the puzzle theme Mate in 1: the solver checkmates in one move in total, counting the opponent replies.">Dai scacco matto in una mossa.</string>
+  <string name="mateIn3" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 3手詰). Keep short; use the usual tsume term.">Matto in 3</string>
+  <string name="mateIn3Description" comment="Description of the puzzle theme Mate in 3: the solver checkmates in three moves in total, counting the opponent replies.">Dai scacco matto in tre mosse.</string>
+  <string name="mateIn5" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 5手詰). Keep short; use the usual tsume term.">Matto in 5</string>
+  <string name="mateIn5Description" comment="Description of the puzzle theme Mate in 5: the solver checkmates in five moves in total, counting the opponent replies.">Dai scacco matto in cinque mosse.</string>
+  <string name="mateIn7" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 7手詰). Keep short; use the usual tsume term.">Matto in 7</string>
+  <string name="mateIn7Description" comment="Description of the puzzle theme Mate in 7: the solver checkmates in seven moves in total, counting the opponent replies.">Dai scacco matto in sette mosse.</string>
+  <string name="mateIn9" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of nine moves or longer, both sides moves counted (Japanese: 9手詰以上). Keep short.">Matto in 9 o più mosse</string>
+  <string name="mateIn9Description" comment="Description of the puzzle theme Mate in 9 or more: asks the solver to work out a long checkmate sequence.">Trova una lunga sequenza di mosse per dare scacco-matto.</string>
+  <string name="middlegame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: middle phase of a shogi game (Japanese: 中盤).">Fase intermedia</string>
+  <string name="middlegameDescription" comment="Description of the puzzle theme Middlegame. Tactic means a shogi tactical combination.">Una tattica durante la seconda fase della partita.</string>
+  <string name="oneMove" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. A puzzle solved with a single move. Plural-neutral category label.">Problema da una mossa</string>
+  <string name="oneMoveDescription" comment="Description of the puzzle theme One-move puzzle.">Un problema lungo una sola mossa.</string>
+  <string name="opening" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: first phase of a shogi game (Japanese: 序盤), not the verb to open and not a named opening.">Apertura</string>
+  <string name="openingDescription" comment="Description of the puzzle theme Opening (first phase of the game). Tactic means a shogi tactical combination.">Una tattica durante la prima fase della partita.</string>
+  <string name="pin" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic where a piece cannot move without exposing a more valuable one (Japanese: ピン). Not a needle or PIN code.">Inchiodatura</string>
+  <string name="pinDescription" comment="Description of the puzzle theme Pin. Higher value piece means a more important piece behind the pinned one.">Una tattica in cui un pezzo non può muoversi senza scoprire un attacco ad un pezzo di maggior valore.</string>
+  <string name="sacrifice" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: deliberately giving up a piece for a later gain (Japanese: 捨て駒).">Sacrificio</string>
+  <string name="sacrificeDescription" comment="Description of the puzzle theme Sacrifice. Material means pieces; a forced sequence is one the opponent cannot deviate from.">Una tattica che include la perdita di materiale nel breve termine, per guadagnare un vantaggio dopo una serie di mosse forzate.</string>
+  <string name="short" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: short puzzles.">Problema breve</string>
+  <string name="shortDescription" comment="Description of the puzzle theme Short puzzle: the win takes three moves, counted as in shogi with both sides moves included (3-te).">Vittoria in tre mosse.</string>
+  <string name="healthyMix" comment="Name of the default puzzle theme that mixes all kinds of puzzles. Healthy means well-balanced, as in a varied diet, not medical health.">Mix generale</string>
+  <string name="healthyMixDescription" comment="Description of the puzzle theme Healthy mix, addressed to the solver; shown on the themes page and puzzle sidebar.">Un po\' di tutto. Nessuna aspettativa, cosicché si rimane pronti a tutto! Proprio come nelle partite vere.</string>
+  <string name="tsume" comment="Tsume (shogi checkmate problems where every move is check, Japanese: 詰将棋). Theme name, also a link in the top menu and puzzle side menu. Keep the loanword tsume where shogi players use it.">Tsume</string>
+  <string name="tsumeDescription" comment="Description of the puzzle theme Tsume, explaining the rules to the solver: checkmate the opponent and give check with every single move.">Il tuo obiettivo è quello di dare scacco-matto al tuo avversario. Ogni mossa che fai deve essere uno scacco.</string>
+  <string name="strikingPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji of dropping a pawn right in front of an enemy piece (Japanese: 叩きの歩, tataki no fu). Use the established shogi term.">Pedone attaccante</string>
+  <string name="strikingPawnDescription" comment="Description of the puzzle theme Striking pawn: a pawn is dropped (from hand) directly in front of an enemy piece to attack it.">Una tattica che prevede il piazzamento di un pedone di fronte ad un pezzo avversario, attaccandolo.</string>
+  <string name="joiningPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji where follow-up pawns are dropped on the same file after a pawn sacrifice (Japanese: 継ぎ歩, tsugi-fu). Use the established shogi term.">Pedone in congiunzione</string>
+  <string name="joiningPawnDescription" comment="Description of the puzzle theme Joining pawn: a pawn is dropped in front of an enemy piece as a sacrifice.">Una tattica in cui un pedone è sacrificato piazzandolo di fronte ad un pezzo avversario.</string>
+  <string name="edgeAttack" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: attacking along the edge files (Japanese: 端攻め).">Attacco sul bordo</string>
+  <string name="edgeAttackDescription" comment="Description of the puzzle theme Edge attack: attacking on the first or ninth file of the shogi board, on the opponent side.">Una tattica che prevede l\'attacco all\'avversario nella sua prima o nona fila.</string>
+  <string name="veryLong" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: very long puzzles.">Problema molto lungo</string>
+  <string name="veryLongDescription" comment="Description of the puzzle theme Very long puzzle: the win takes seven or more moves, counted with both sides moves included.">Vittoria in sette o più mosse.</string>
+  <string name="lishogiGames" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles taken from games played on Lishogi (site name, keep as is).">Dai giochi Lishogi</string>
+  <string name="lishogiGamesDescription" comment="Description of the puzzle theme From Lishogi games.">Problemi generati da partite giocate su Lishogi.</string>
+  <string name="otherSources" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles not taken from Lishogi games, e.g. submitted by people.">Da altre fonti</string>
+  <string name="otherSourcesDescription" comment="Description of the puzzle theme From other sources: thanks to the people who submitted puzzles or permitted their use.">Un ringraziamento speciale a coloro che inviano o permettono a Lishogi di usare questi problemi!</string>
 </resources>
