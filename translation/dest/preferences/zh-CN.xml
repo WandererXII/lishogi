@@ -1,60 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="preferences">偏好设置</string>
-	<string name="gameDisplay">棋局显示</string>
-	<string name="boardLayout">版面布局</string>
-	<string name="defaultBoardLayout" comment="Default option for the game board layout preference">Default</string>
-	<string name="clearHands">隐藏手中的幽灵棋驹</string>
-	<string name="handsBackground">在手中棋驹之后显示背景图像</string>
-	<string name="pieceAnimation">棋子动画</string>
-	<string name="materialDifference">子力差距</string>
-	<string name="boardHighlightsLastDests">棋盘高亮 - 最近一次移动或打入</string>
-	<string name="boardHighlightsCheck">棋盘高亮 - 王手</string>
-	<string name="pieceDestinations">棋子走到位置（有效着与预先走棋）</string>
-	<string name="dropDestinations">棋子打入位置（有效着与预先走棋）</string>
-	<string name="boardCoordinates">棋盘坐标（A-H, 1-8）</string>
-	<string name="moveListWhilePlaying">对局进行时显示可走着</string>
-	<string name="colorName">人类玩家使用的名称</string>
-	<string name="displayTouchSquareOverlay">在触摸屏设备上，为按钮添加方形高亮</string>
-	<string name="zenMode">禅意模式</string>
-	<string name="displayBoardResizeHandle">展示棋盘大小调整柄</string>
-	<string name="onlyOnInitialPosition">仅初始局面</string>
-	<string name="blindfoldShogi">盲将棋（看不见棋子）</string>
-	<string name="shogiClock">将棋钟</string>
-	<string name="tenthsOfSeconds">显示十分之一秒</string>
-	<string name="whenTimeRemainingLessThanTenSeconds">当剩余时间小于10秒</string>
-	<string name="clockTickingStart">棋钟应该在何时开始</string>
-	<string name="soundWhenTimeGetsCritical">时间不足时声音提醒</string>
-	<string name="giveMoreTime">给对方更多时间</string>
-	<string name="gameBehavior">对局行为</string>
-	<string name="howDoYouMovePieces">您想通过什么方式走棋？</string>
-	<string name="clickTwoSquares">点起始位置和终止位置</string>
-	<string name="dragPiece">拖棋子</string>
-	<string name="bothClicksAndDrag">两者都行</string>
-	<string name="premovesPlayingDuringOpponentTurn">预先走棋（在对手的回合走棋）</string>
-	<string name="takebacksWithOpponentApproval">悔棋（需要对手同意）</string>
-	<string name="inCasualGamesOnly">仅限于无积分对局</string>
-	<string name="whenPremoving">预先走棋时</string>
-	<string name="whenTimeRemainingLessThanThirtySeconds">当剩余时间小于30秒时</string>
-	<string name="moveConfirmation">确认走棋</string>
-	<string name="inCorrespondenceGames">通信棋局</string>
-	<string name="correspondenceAndUnlimited">通信和无限</string>
-	<string name="confirmResignationAndDrawOffers">认输以及提出和棋需要确认</string>
-	<string name="inputMovesWithTheKeyboard">用键盘输入棋步</string>
-	<string name="scrollOnTheBoardToReplayMoves">在棋盘上滚动鼠标滚轮以查看回放</string>
-	<string name="westernNotation">西式记谱法</string>
-	<string name="japaneseNotation">日式记谱法</string>
-	<string name="kitaoKawasakiNotation">北尾—川崎记谱法</string>
-	<string name="kifNotation">Kif 记谱法</string>
-	<string name="yorozuyaNotation">Yorozuya notation</string>
-	<string name="yourPreferencesHaveBeenSaved">您的设置已保存。</string>
-	<string name="smallMoves">Small moves</string>
-	<string name="traditional" comment="Traditional board layout - komadai">Traditional</string>
-	<string name="audibleClocks">Clocks allowed to make sounds</string>
-	<string name="systemSound" comment="General sounds - notifications, moves, etc. Keep short">System</string>
-	<string name="myClock" comment="What clocks should make sound?">My clock</string>
-	<string name="myAndOpponentClock" comment="What clocks should make sound?">My and my opponent\'s clock</string>
-	<string name="allClocks" comment="What clocks should make sound? All clocks (opponent, as watcher. etc)">All clocks</string>
-	<string name="noFlags">Hide all flags</string>
-	<string name="noRanks">Hide all ranks</string>
+	<string name="preferences" comment="Plural noun (user settings): menu link, header gear button tooltip and row title on the new player page.">偏好设置</string>
+	<string name="gameDisplay" comment="Heading and menu link of the preferences category about how games look.">棋局显示</string>
+	<string name="boardLayout" comment="Setting label in display preferences: choice of how the game page is arranged.">版面布局</string>
+	<string name="defaultBoardLayout" comment="Choice for the game board layout setting; adjective describing the layout.">Default</string>
+	<string name="clearHands" comment="Setting label in display preferences (yes/no). Ghosts are the faint outlines shown in the hand (captured pieces area) for piece types you do not currently hold.">隐藏手中的幽灵棋驹</string>
+	<string name="handsBackground" comment="Setting label in display preferences (yes/no). Hand is the area holding captured pieces that can be dropped.">在手中棋驹之后显示背景图像</string>
+	<string name="pieceAnimation" comment="Setting label in display preferences, with speed choices None, Fast, Normal, Slow.">棋子动画</string>
+	<string name="boardHighlightsLastDests" comment="Setting label in display preferences (yes/no): highlight the squares of the last move or drop.">棋盘高亮 - 最近一次移动或打入</string>
+	<string name="boardHighlightsCheck" comment="Setting label in display preferences (yes/no): highlight the king when in check (noun).">棋盘高亮 - 王手</string>
+	<string name="pieceDestinations" comment="Setting label in display preferences (yes/no): mark the squares a selected board piece can move to. Premove is a move entered during the opponent turn.">棋子走到位置（有效着与预先走棋）</string>
+	<string name="dropDestinations" comment="Setting label in display preferences (yes/no): mark the squares where a piece in hand can be dropped. Predrop is a drop entered during the opponent turn.">棋子打入位置（有效着与预先走棋）</string>
+	<string name="boardCoordinates" comment="Setting label in display preferences: where the file and rank labels of the board are shown (none, inside, outside, edge).">棋盘坐标（A-H, 1-8）</string>
+	<string name="moveListWhilePlaying" comment="Setting label in display preferences (never, in slow games, always): whether the list of moves is visible during your game.">对局进行时显示可走着</string>
+	<string name="colorName" comment="Setting label in display preferences: how the two sides are called (Sente/Gote, Black/White and so on).">人类玩家使用的名称</string>
+	<string name="displayTouchSquareOverlay" comment="Setting label in display preferences (yes/no): on touch screens, show a large highlight around the square under your finger.">在触摸屏设备上，为按钮添加方形高亮</string>
+	<string name="zenMode" comment="Name of the distraction-free mode: setting label (yes/no) and toggle link in the user menu.">禅意模式</string>
+	<string name="displayBoardResizeHandle" comment="Setting label in display preferences (never, only on initial position, always): the draggable corner mark that changes the board size.">展示棋盘大小调整柄</string>
+	<string name="onlyOnInitialPosition" comment="Choice for the board resize handle setting: show it only before any move is played.">仅初始局面</string>
+	<string name="shogiClock" comment="Heading and menu link of the preferences category about the game clock (noun).">将棋钟</string>
+	<string name="tenthsOfSeconds" comment="Setting label in clock preferences (never, under 10 seconds, always): whether the clock shows tenths of a second.">显示十分之一秒</string>
+	<string name="whenTimeRemainingLessThanTenSeconds" comment="Choice for the tenths of seconds setting, between Never and Always.">当剩余时间小于10秒</string>
+	<string name="soundWhenTimeGetsCritical" comment="Setting label in clock preferences (yes/no): play a warning when little time is left.">时间不足时声音提醒</string>
+	<string name="giveMoreTime" comment="Adding time to the opponent clock: setting label in clock preferences (never, always, casual only) and tooltip of the button during a game.">给对方更多时间</string>
+	<string name="gameBehavior" comment="Heading and menu link of the preferences category about how you play moves and interact in games.">对局行为</string>
+	<string name="howDoYouMovePieces" comment="Setting label in game behaviour preferences, answered by the choices click two squares, drag a piece, or either.">您想通过什么方式走棋？</string>
+	<string name="clickTwoSquares" comment="Choice answering how you move pieces: click the start square, then the target square.">点起始位置和终止位置</string>
+	<string name="dragPiece" comment="Choice answering how you move pieces: drag and drop with the mouse or finger (drag, not a shogi drop).">拖棋子</string>
+	<string name="bothClicksAndDrag" comment="Third choice answering how you move pieces: both clicking and dragging work.">两者都行</string>
+	<string name="premovesPlayingDuringOpponentTurn" comment="Setting label in game behaviour preferences (yes/no). A premove is entered during the opponent turn and played automatically.">预先走棋（在对手的回合走棋）</string>
+	<string name="takebacksWithOpponentApproval" comment="Setting label in game behaviour preferences (never, always, casual only): whether undoing moves may be requested.">悔棋（需要对手同意）</string>
+	<string name="inCasualGamesOnly" comment="Choice for the takebacks and give more time settings, between Never and Always. Casual means unrated.">仅限于无积分对局</string>
+	<string name="moveConfirmation" comment="Setting label in game behaviour preferences: whether you must confirm a move before it is sent (never, correspondence, always).">确认走棋</string>
+	<string name="inCorrespondenceGames" comment="Choice for move confirmation: only in correspondence games (slow games with days per move).">通信棋局</string>
+	<string name="correspondenceAndUnlimited" comment="Choice for move confirmation: in correspondence games and games without a time limit (refers to games).">通信和无限</string>
+	<string name="confirmResignationAndDrawOffers" comment="Setting label in game behaviour preferences (yes/no): ask again before resigning or offering a draw.">认输以及提出和棋需要确认</string>
+	<string name="inputMovesWithTheKeyboard" comment="Setting label in game behaviour preferences (yes/no).">用键盘输入棋步</string>
+	<string name="scrollOnTheBoardToReplayMoves" comment="Setting label in game behaviour preferences (yes/no): use the mouse wheel over the board to step through moves.">在棋盘上滚动鼠标滚轮以查看回放</string>
+	<string name="westernNotation" comment="Name of a move notation in the notation menu; an example in brackets such as (76) or (7f) is added after it.">西式记谱法</string>
+	<string name="japaneseNotation" comment="Name of a move notation in the notation menu (Japanese characters, e.g. 7六歩).">日式记谱法</string>
+	<string name="kitaoKawasakiNotation" comment="Name of a move notation in the notation menu, named after two people; keep the names.">北尾—川崎记谱法</string>
+	<string name="kifNotation" comment="Name of a move notation in the notation menu. KIF is a Japanese game record format; keep the abbreviation.">Kif 记谱法</string>
+	<string name="yorozuyaNotation" comment="Name of a move notation in the notation menu. Yorozuya (萬屋) is a proper name.">Yorozuya notation</string>
+	<string name="yourPreferencesHaveBeenSaved" comment="Success message popup after changing a setting.">您的设置已保存。</string>
+	<string name="smallMoves" comment="Choice for the game board layout setting: layout with a smaller move list. Keep short.">Small moves</string>
+	<string name="traditional" comment="Choice for the game board layout setting: traditional look with komadai (side stands holding captured pieces). Adjective describing the layout.">Traditional</string>
+	<string name="audibleClocks" comment="Setting label in clock preferences asking which clocks may make sounds (mine, mine and opponent, all).">Clocks allowed to make sounds</string>
+	<string name="systemSound" comment="Tab label in the sound menu next to the Clock tab: general site sounds such as moves and notifications. Keep short.">System</string>
+	<string name="myClock" comment="Choice for which clocks may make sounds: only my own clock.">My clock</string>
+	<string name="myAndOpponentClock" comment="Choice for which clocks may make sounds: both clocks in my own games.">My and my opponent\'s clock</string>
+	<string name="allClocks" comment="Choice for which clocks may make sounds: all, including clocks of games I watch.">All clocks</string>
+	<string name="noFlags" comment="Setting label in display preferences (yes/no): hide country flags next to players.">Hide all flags</string>
+	<string name="noRanks" comment="Setting label in display preferences (yes/no): hide the shogi rank (kyu/dan grade) shown next to players.">Hide all ranks</string>
 </resources>
