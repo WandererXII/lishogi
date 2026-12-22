@@ -1,51 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s phát trực tiếp Shogi</string>
-  <string name="lishogiStreamers">Những Streamer của Lishogi</string>
-  <string name="lishogiStreamer">Streamer của Lishogi</string>
-  <string name="live">TRỰC TIẾP!</string>
-  <string name="offline">NGOẠI TUYẾN</string>
-  <string name="currentlyStreaming">Đang phát trực tiếp: %s</string>
-  <string name="lastStream">Lần phát trực tiếp cuối %s</string>
-  <string name="becomeStreamer">Trở thành một Streamer Lishogi</string>
-  <string name="doYouHaveStream">Bạn có kênh Twitch hoặc Youtube không?</string>
-  <string name="hereWeGo">Bắt đầu nào!</string>
-  <string name="allStreamers">Tất cả các Streamer</string>
-  <string name="editPage">Sửa trang Streamer</string>
-  <string name="yourPage">Trang Streamer của bạn</string>
-  <string name="downloadKit">Tải bộ công cụ cho Streamer</string>
-  <string name="xIsStreaming">%s đang phát trực tiếp</string>
-  <string name="rules">Luật phát trực tiếp</string>
-  <string name="rule1">Dùng từ khóa \"lishogi.org\" ở tên tiêu đề trực tiếp và dùng mục \"Shogi\" khi bạn phát trực tiếp ở Lishogi</string>
-  <string name="rule2">Loại bỏ từ khóa khi bạn phát trực tiếp những thứ không liên quan đến Lishogi</string>
-  <string name="rule3">Lishogi sẽ tự động phát hiện luồng trực tiếp của bạn và kích hoạt những quyền lợi sau:</string>
-  <string name="perks">Những quyền lợi khi Stream với từ khóa</string>
-  <string name="perk1">Nhận được biểu tượng Streamer bốc lửa trong trang cá nhân Lishogi của bạn.</string>
-  <string name="perk2">Được đẩy lên trong danh sách các Streamer.</string>
-  <string name="perk3">Thông báo cho những người theo dõi Lishogi của bạn.</string>
-  <string name="perk4">Hiển thị luồng trực tiếp trong các ván đấu, giải đấu và nghiên cứu của bạn.</string>
-  <string name="youHaveBeenSelectedFrontpage">Bạn đã được lựa chọn để làm gương mặt đại diện!</string>
-  <string name="noteThatOnlyLimited">Chú ý rằng chúng tôi chỉ có thể hiện thị một số lượng Streamer nhất định trên trang chủ, </string>
-  <string name="soYoursMayNotAlwaysAppear">nên đôi khi luồng của bạn sẽ không hiển thị.</string>
-  <string name="approved">Luồng của bạn đã được phê duyệt.</string>
-  <string name="pendingReview">Luồng của bạn đang được quản trị viên đánh giá.</string>
-  <string name="pleaseFillIn">Hãy điền thông tin về Streamer của bạn và tải lên một hình ảnh.</string>
-  <string name="whenReady">Khi bạn đã sẵn sàng trở thành một Streamer của Lishogi, %s</string>
-  <string name="requestReview">yêu cầu quản trị viên đánh giá</string>
-  <string name="twitchUsername">Tên người dùng hoặc URL Twitch của bạn</string>
-  <string name="optionalOrEmpty">Tùy chọn. Bỏ trống nếu không có</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
-  <string name="streamerName">Tên Streamer của bạn trên Lishogi</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s phát trực tiếp Shogi</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Những Streamer của Lishogi</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Streamer của Lishogi</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">TRỰC TIẾP!</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">Đang phát trực tiếp: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">Lần phát trực tiếp cuối %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Trở thành một Streamer Lishogi</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">Bạn có kênh Twitch hoặc Youtube không?</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">Bắt đầu nào!</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">Tất cả các Streamer</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">Sửa trang Streamer</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">Trang Streamer của bạn</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s đang phát trực tiếp</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">Luật phát trực tiếp</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Dùng từ khóa \"lishogi.org\" ở tên tiêu đề trực tiếp và dùng mục \"Shogi\" khi bạn phát trực tiếp ở Lishogi</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">Loại bỏ từ khóa khi bạn phát trực tiếp những thứ không liên quan đến Lishogi</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Lishogi sẽ tự động phát hiện luồng trực tiếp của bạn và kích hoạt những quyền lợi sau:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">Những quyền lợi khi Stream với từ khóa</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">Nhận được biểu tượng Streamer bốc lửa trong trang cá nhân Lishogi của bạn.</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">Được đẩy lên trong danh sách các Streamer.</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">Thông báo cho những người theo dõi Lishogi của bạn.</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">Hiển thị luồng trực tiếp trong các ván đấu, giải đấu và nghiên cứu của bạn.</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">Bạn đã được lựa chọn để làm gương mặt đại diện!</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">Luồng của bạn đã được phê duyệt.</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">Luồng của bạn đang được quản trị viên đánh giá.</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">Hãy điền thông tin về Streamer của bạn và tải lên một hình ảnh.</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">Khi bạn đã sẵn sàng trở thành một Streamer của Lishogi, %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">yêu cầu quản trị viên đánh giá</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">Tên người dùng hoặc URL Twitch của bạn</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">Tùy chọn. Bỏ trống nếu không có</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">Your YouTube channel ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Tên Streamer của bạn trên Lishogi</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="other">Để tên ngắn gọn: tối đa %s ký tự</item>
   </plurals>
-  <string name="visibility">Hiện lên ở trang các Streamer</string>
-  <string name="whenApproved">Khi được quản trị viên xác nhận</string>
-  <string name="headline">Tiêu đề</string>
-  <string name="tellUsAboutTheStream">Giới thiệu về luồng của bạn trong một câu</string>
-  <string name="longDescription">Mô tả chi tiết</string>
-  <string name="maxSize">Kích cỡ tối đa: %s</string>
-  <string name="installBlocker">Cài phần mềm chặn mã độc!</string>
-  <string name="beSafe">Cảnh giác trước quảng cáo và trình tấn công Twitch và YouTube. 
-Lishogi đề xuất uBlock Origin, miễn phí và có mã nguồn mở</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">Hiện lên ở trang các Streamer</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">Khi được quản trị viên xác nhận</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">Tiêu đề</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">Giới thiệu về luồng của bạn trong một câu</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">Mô tả chi tiết</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>
