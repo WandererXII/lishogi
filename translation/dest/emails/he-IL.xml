@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">אשר את חשבון הליצ\'ס שלך, %s</string>
-  <string name="emailConfirm_click">לחץ על הקישור על מנת להפעיל את חשבון הליצ\'ס שלך:</string>
-  <string name="emailConfirm_ignore">אם אינך רשום כחבר בליצ\'ס, התעלם מהודעה זו.</string>
-  <string name="passwordReset_subject">שנה את סיסמת חשבונך, %s</string>
-  <string name="passwordReset_intro">קיבלנו בקשה לשינוי סיסמת חשבונך.</string>
-  <string name="passwordReset_clickOrIgnore">אם אכן זאת היא בקשתך, לחץ על הלינק מתחת. אם לא, אתה יכול להתעלם מהאימייל.</string>
-  <string name="emailChange_subject">אשר את כתובתך החדשה, %s</string>
-  <string name="emailChange_intro">אתה מבקש לשנות את כתובתך.</string>
-  <string name="emailChange_click">הקש על האתר המצורף לאישור נגישות לכתובת זו:</string>
-  <string name="logInToLishogi">להיכנס לlishogi.org, %s</string>
-  <string name="common_orPaste">(אם הקלדה אינה עובדת, נסה הדבקה לתוך הדפדפן!)</string>
-  <string name="common_note">זו הודעת שרות בקשר לשימושך ב-%s.</string>
-  <string name="common_contact">לקשר איתנו השתמש ב-%s.</string>
+  <string name="emailConfirm_subject" comment="Subject of the account confirmation email. %s is the username.">אשר את חשבון הליצ\'ס שלך, %s</string>
+  <string name="emailConfirm_click" comment="Text in the account confirmation email, followed by the activation link.">לחץ על הקישור על מנת להפעיל את חשבון הליצ\'ס שלך:</string>
+  <string name="emailConfirm_ignore" comment="Footer sentence of the account confirmation email.">אם אינך רשום כחבר בליצ\'ס, התעלם מהודעה זו.</string>
+  <string name="passwordReset_subject" comment="Subject of the password reset email. %s is the username.">שנה את סיסמת חשבונך, %s</string>
+  <string name="passwordReset_intro" comment="First sentence of the password reset email.">קיבלנו בקשה לשינוי סיסמת חשבונך.</string>
+  <string name="passwordReset_clickOrIgnore" comment="Email text before a link, shared by password reset, passwordless login and account reopening emails, so keep it generic (do not mention passwords).">אם אכן זאת היא בקשתך, לחץ על הלינק מתחת. אם לא, אתה יכול להתעלם מהאימייל.</string>
+  <string name="emailChange_subject" comment="Subject of the email sent to a new address to confirm it. %s is the username.">אשר את כתובתך החדשה, %s</string>
+  <string name="emailChange_intro" comment="First sentence of the email address change confirmation email.">אתה מבקש לשנות את כתובתך.</string>
+  <string name="emailChange_click" comment="Email text followed by the confirmation link.">הקש על האתר המצורף לאישור נגישות לכתובת זו:</string>
+  <string name="logInToLishogi" comment="Subject of the email with a one-time login link. %s is the username.">להיכנס לlishogi.org, %s</string>
+  <string name="common_orPaste" comment="Line shown after the link in account emails, telling the reader to paste the link into the browser if clicking fails.">(אם הקלדה אינה עובדת, נסה הדבקה לתוך הדפדפן!)</string>
+  <string name="common_note" comment="Footer of account emails. Service email means an automatic account-related message. %s is the lishogi.org address or link.">זו הודעת שרות בקשר לשימושך ב-%s.</string>
+  <string name="common_contact" comment="Footer of account emails, after the service email note. %s is the link to the contact page.">לקשר איתנו השתמש ב-%s.</string>
+  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reopen your lishogi.org account: %s</string>
+  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activate account</string>
 </resources>
