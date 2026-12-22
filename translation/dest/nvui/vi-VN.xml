@@ -5,11 +5,17 @@
   <string name="pieces">Quân cờ</string>
   <string name="board">Bàn cờ</string>
   <string name="hands">Quân trên tay</string>
-  <string name="none" comment="No pieces in hand">Trống</string>
   <string name="moves" comment="Followed by list of moves">Nước đi</string>
   <string name="currentPosition">Thế cờ hiện tại</string>
   <string name="moveForm">Cách đi quân</string>
   <string name="commandInput">Nhập lệnh</string>
   <string name="commands">Các lệnh</string>
   <string name="useArrowKeys">Sử dụng các phím mũi tên để xem các nước đi trong ván cờ</string>
+  <string name="gamePaused">Game paused.</string>
+  <string name="acplPending" comment="ACPL: average centipawn loss. The computer analysis is not finished yet">ACPL pending</string>
+  <string name="acplUnavailable" comment="ACPL: average centipawn loss">ACPL unavailable</string>
+  <string name="selectAMove" comment="First entry of a list of moves">Select a move</string>
+  <plurals name="nbByoyomiPeriodsLeft">
+    <item quantity="other">%s byoyomi periods left</item>
+  </plurals>
 </resources>
