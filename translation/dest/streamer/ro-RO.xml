@@ -1,55 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s streams shogi</string>
-  <string name="lishogiStreamers">Lishogi streamers</string>
-  <string name="lishogiStreamer">Lishogi streamer</string>
-  <string name="live">ÎN DIRECT!</string>
-  <string name="offline">DECONECTAT</string>
-  <string name="currentlyStreaming">Făcând stream în prezent: %s</string>
-  <string name="lastStream">Ultimul stream %s</string>
-  <string name="becomeStreamer">Devino un Lishogi streamer</string>
-  <string name="doYouHaveStream">Ai un stream pe Twitch sau pe Youtube?</string>
-  <string name="hereWeGo">Să-i dăm drumul!</string>
-  <string name="allStreamers">Toți streamerii</string>
-  <string name="editPage">Editează-ți pagina de streamer</string>
-  <string name="yourPage">Pagina ta de streamer</string>
-  <string name="downloadKit">Descarcă kitul de streamer</string>
-  <string name="xIsStreaming">%s face stream</string>
-  <string name="rules">Regulament pentru streaming</string>
-  <string name="rule1">Include cuvântul cheie „lishogi.org” în titlul streamului tău când faci stream pe Lishogi.</string>
-  <string name="rule2">Șterge cuvântul cheie atunci când faci stream legat de lucruri ce nu aparțin de Lishogi.</string>
-  <string name="rule3">Lishogi îți va detecta streamul în mod automat și va activa următoarele beneficii:</string>
-  <string name="perks">Beneficii având un stream cu cuvântul cheie</string>
-  <string name="perk1">Obții iconița de streamer în flăcări pe pagina ta de profil.</string>
-  <string name="perk2">Ești ridicat în vârful listei de streameri.</string>
-  <string name="perk3">Îți notifici următorii de pe Lishogi.</string>
-  <string name="perk4">Îți apare streamul în meciurile, turneele și studiile tale.</string>
-  <string name="youHaveBeenSelectedFrontpage">You have been selected for frontpage featuring!</string>
-  <string name="noteThatOnlyLimited">Note that we can only show a limited number of streams on the homepage, </string>
-  <string name="soYoursMayNotAlwaysAppear">so yours may not always appear.</string>
-  <string name="approved">Streamul tău este aprobat.</string>
-  <string name="pendingReview">Streamul tău este revizuit de moderatori.</string>
-  <string name="pleaseFillIn">Vă rugăm să introduceți informațiile de streamer și să încărcați o imagine.</string>
-  <string name="whenReady">Când ești gata să fii listat ca și Lishogi streamer, %s</string>
-  <string name="requestReview">solicită revizuirea unui moderator</string>
-  <string name="twitchUsername">Numele tău de utilizator Twitch sau URL-ul</string>
-  <string name="optionalOrEmpty">Opțional. Lasă liber dacă niciunul</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
-  <string name="streamerName">Numele tău de streamer pe Lishogi</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s streams shogi</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Lishogi streamers</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Lishogi streamer</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">ÎN DIRECT!</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">Făcând stream în prezent: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">Ultimul stream %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Devino un Lishogi streamer</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">Ai un stream pe Twitch sau pe Youtube?</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">Să-i dăm drumul!</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">Toți streamerii</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">Editează-ți pagina de streamer</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">Pagina ta de streamer</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s face stream</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">Regulament pentru streaming</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Include cuvântul cheie „lishogi.org” în titlul streamului tău când faci stream pe Lishogi.</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">Șterge cuvântul cheie atunci când faci stream legat de lucruri ce nu aparțin de Lishogi.</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Lishogi îți va detecta streamul în mod automat și va activa următoarele beneficii:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">Beneficii având un stream cu cuvântul cheie</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">Obții iconița de streamer în flăcări pe pagina ta de profil.</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">Ești ridicat în vârful listei de streameri.</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">Îți notifici următorii de pe Lishogi.</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">Îți apare streamul în meciurile, turneele și studiile tale.</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">You have been selected for frontpage featuring!</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">Streamul tău este aprobat.</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">Streamul tău este revizuit de moderatori.</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">Vă rugăm să introduceți informațiile de streamer și să încărcați o imagine.</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">Când ești gata să fii listat ca și Lishogi streamer, %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">solicită revizuirea unui moderator</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">Numele tău de utilizator Twitch sau URL-ul</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">Opțional. Lasă liber dacă niciunul</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">Your YouTube channel ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Numele tău de streamer pe Lishogi</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="one">Ține-o scurt: maxim %s caracter</item>
     <item quantity="few">Ține-o scurt: maxim %s caractere</item>
     <item quantity="other">Ține-o scurt: maxim %s caractere</item>
   </plurals>
-  <string name="visibility">Vizibil pe pagina streamerilor</string>
-  <string name="whenApproved">Atunci când este aprobată de moderatori</string>
-  <string name="headline">Titlu</string>
-  <string name="tellUsAboutTheStream">Spune-ne despre streamul tău într-o propoziție</string>
-  <string name="longDescription">Descriere lungă</string>
-  <string name="maxSize">Dimensiune maximă: %s</string>
-  <string name="installBlocker">Instalează un malware blocker!</string>
-  <string name="beSafe">Protejează-te împotriva reclamelor și agenților de urmărire
-care infestează Twitch și Youtube.
-Lishogi recomandă uBlock Origin
-care este gratis și cu sursă deschisă.</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">Vizibil pe pagina streamerilor</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">Atunci când este aprobată de moderatori</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">Titlu</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">Spune-ne despre streamul tău într-o propoziție</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">Descriere lungă</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>
