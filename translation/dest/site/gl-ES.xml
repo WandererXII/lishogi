@@ -91,7 +91,7 @@
 	<string name="serverAnalysis">Análise do servidor</string>
 	<string name="usingServerAnalysis">Usando análise do servidor</string>
 	<string name="loadingEngine">Cargando o motor de análise...</string>
-	<string name="engineFailedToLoad">Engine failed to load</string>
+	<string name="engineFailedToLoad">Erro ó cargar o motor de análise</string>
 	<string name="cloudAnalysis">Análise no servidor</string>
 	<string name="localAnalysis">Análise local</string>
 	<string name="goDeeper" comment="Engine depth">Con máis detalle</string>
@@ -603,12 +603,12 @@
 	<string name="reply">Responder</string>
 	<string name="message">Mensaxe</string>
 	<string name="xIsTyping" comment="Username is typing...">%s está a escreber...</string>
-	<string name="loadMore" comment="Button loading older messages">Load more</string>
-	<string name="thisConversationIsBlocked">This conversation is blocked.</string>
-	<string name="xDoesNotAcceptNewMessages">%s doesn\'t accept new messages.</string>
-	<string name="messageTooLong">The message is too long.</string>
-	<string name="messageNotSent">Your message was not sent.</string>
-	<string name="tooManyMessagesNotSent">You are sending too many messages. Your message was not sent.</string>
+	<string name="loadMore" comment="Button loading older messages">Cargar máis</string>
+	<string name="thisConversationIsBlocked">Esta conversa está bloqueada.</string>
+	<string name="xDoesNotAcceptNewMessages">%s non acepta novas mensaxes.</string>
+	<string name="messageTooLong">Esta mensaxe é demasiado longa.</string>
+	<string name="messageNotSent">A túa mensaxe non se enviou.</string>
+	<string name="tooManyMessagesNotSent">Estás a enviar demasiadas mensaxes. A túa mensaxe non se enviou.</string>
 	<string name="createTheTopic">Crear o tema</string>
 	<string name="reportAUser">Denunciar a un usuario</string>
 	<string name="user">Usuario</string>
@@ -1076,7 +1076,7 @@
 	</plurals>
 	<string name="acceptPlayersStartSimul">Podes comezar as simultáneas cando teñas aceptado a dous ou máis xogadores.</string>
 	<string name="acceptRandomCandidate">Aceptar a un candidato ó chou</string>
-	<string name="simulIsFull">Full</string>
+	<string name="simulIsFull">Completa</string>
 	<string name="exploreSiteAndHaveFun">Explora o sitio e divírtete :)</string>
 	<string name="hakoiriMusumeExplanation" comment="Mini game on 404 pages">Desliza as pezas pra axudar ó rei a escapar pola apertura inferior do taboleiro.</string>
 	<string name="startDate">Data de inicio</string>
@@ -1137,15 +1137,15 @@
 	<string name="notificationPopupsDisabled">As notificacións emerxentes están desactivadas nos axustes do navegador</string>
 	<string name="failedToLoadNotifications">Erro ó cargar as notificacións</string>
 	<string name="failedToClearNotifications">Erro ó limpar as notificacións</string>
-	<string name="failedToLoadChallenges">Failed to load challenges</string>
-	<string name="failedToDeclineChallenge">Failed to decline the challenge</string>
-	<string name="failedToCancelChallenge">Failed to cancel the challenge</string>
-	<string name="failedToUpdateSubscription" comment="Forum topic notifications">Failed to update the subscription</string>
-	<string name="failedToSaveCategories" comment="Article categories">Failed to save categories</string>
-	<string name="imageStillUploading">The image is still uploading, please wait before saving.</string>
-	<string name="copyUrl" comment="Tooltip on a button that copies a link">Copy URL</string>
-	<string name="orInviteLishogiUser">Or invite a Lishogi user</string>
+	<string name="failedToLoadChallenges">Erro ó cargar desafíos</string>
+	<string name="failedToDeclineChallenge">Erro ó rexeitar o desafío</string>
+	<string name="failedToCancelChallenge">Erro ó cancelar o desafío</string>
+	<string name="failedToUpdateSubscription" comment="Forum topic notifications">Erro ó actualizar a subscrición</string>
+	<string name="failedToSaveCategories" comment="Article categories">Erro ó gardar as categorías</string>
+	<string name="imageStillUploading">A imaxe está a subíndose. Por favor, agarda antes de gardar.</string>
+	<string name="copyUrl" comment="Tooltip on a button that copies a link">Copiar o URL</string>
+	<string name="orInviteLishogiUser">Ou invita a un usuario de Lishogi</string>
 	<string name="website">Sitio web</string>
 	<string name="dragToResize" comment="Tooltip on the board resize handle">Arrastrar para redimensionar</string>
-	<string name="noPlayerFound" comment="User search returned no match">No player found</string>
+	<string name="noPlayerFound" comment="User search returned no match">Non se atopou ó xogador</string>
 </resources>
