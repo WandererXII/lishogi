@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">Xác nhận tài khoản lishogi.org của bạn, %s</string>
-  <string name="emailConfirm_click">Nhấn vào liên kết để kích hoạt tài khoản Lishogi của bạn:</string>
-  <string name="emailConfirm_ignore">Nếu bạn chưa đăng ký tài khoản Lishogi, bạn có thể bỏ qua thông báo này.</string>
-  <string name="passwordReset_subject">Đặt lại mật khẩu lishogi.org, %s</string>
-  <string name="passwordReset_intro">Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.</string>
-  <string name="passwordReset_clickOrIgnore">Nếu bạn đã tạo yêu cầu này, nhấn vào liên kết dưới đây. Nếu không, hãy bỏ qua email này.</string>
-  <string name="emailChange_subject">Xác nhận địa chỉ email mới, %s</string>
-  <string name="emailChange_intro">Bạn đã yêu cầu thay đổi địa chỉ email của bạn.</string>
-  <string name="emailChange_click">Để xác nhận bạn có quyền truy cập email này, vui lòng nhấn vào liên kết dưới đây:</string>
-  <string name="logInToLishogi">Đăng nhập vào lishogi.org, %s</string>
-  <string name="common_orPaste">(Không nhấn được? Hãy thử dán vào trình duyệt của bạn!)</string>
-  <string name="common_note">Đây là email dịch vụ liên quan đến việc bạn dùng %s.</string>
-  <string name="common_contact">Để liên hệ chúng tôi, hãy dùng %s.</string>
+  <string name="emailConfirm_subject" comment="Subject of the account confirmation email. %s is the username.">Xác nhận tài khoản lishogi.org của bạn, %s</string>
+  <string name="emailConfirm_click" comment="Text in the account confirmation email, followed by the activation link.">Nhấn vào liên kết để kích hoạt tài khoản Lishogi của bạn:</string>
+  <string name="emailConfirm_ignore" comment="Footer sentence of the account confirmation email.">Nếu bạn chưa đăng ký tài khoản Lishogi, bạn có thể bỏ qua thông báo này.</string>
+  <string name="passwordReset_subject" comment="Subject of the password reset email. %s is the username.">Đặt lại mật khẩu lishogi.org, %s</string>
+  <string name="passwordReset_intro" comment="First sentence of the password reset email.">Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.</string>
+  <string name="passwordReset_clickOrIgnore" comment="Email text before a link, shared by password reset, passwordless login and account reopening emails, so keep it generic (do not mention passwords).">Nếu bạn đã tạo yêu cầu này, nhấn vào liên kết dưới đây. Nếu không, hãy bỏ qua email này.</string>
+  <string name="emailChange_subject" comment="Subject of the email sent to a new address to confirm it. %s is the username.">Xác nhận địa chỉ email mới, %s</string>
+  <string name="emailChange_intro" comment="First sentence of the email address change confirmation email.">Bạn đã yêu cầu thay đổi địa chỉ email của bạn.</string>
+  <string name="emailChange_click" comment="Email text followed by the confirmation link.">Để xác nhận bạn có quyền truy cập email này, vui lòng nhấn vào liên kết dưới đây:</string>
+  <string name="logInToLishogi" comment="Subject of the email with a one-time login link. %s is the username.">Đăng nhập vào lishogi.org, %s</string>
+  <string name="common_orPaste" comment="Line shown after the link in account emails, telling the reader to paste the link into the browser if clicking fails.">(Không nhấn được? Hãy thử dán vào trình duyệt của bạn!)</string>
+  <string name="common_note" comment="Footer of account emails. Service email means an automatic account-related message. %s is the lishogi.org address or link.">Đây là email dịch vụ liên quan đến việc bạn dùng %s.</string>
+  <string name="common_contact" comment="Footer of account emails, after the service email note. %s is the link to the contact page.">Để liên hệ chúng tôi, hãy dùng %s.</string>
+  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reopen your lishogi.org account: %s</string>
+  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activate account</string>
 </resources>
