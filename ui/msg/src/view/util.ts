@@ -9,7 +9,7 @@ export function userIcon(user: User, cls: string): VNode {
     `div.user-link.${cls}`,
     {
       class: {
-        online: user.online,
+        online: !!user.online,
         offline: !user.online,
       },
       attrs: {
