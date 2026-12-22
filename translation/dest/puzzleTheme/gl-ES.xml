@@ -1,75 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="advantage">Vantaxe</string>
-  <string name="advantageDescription">Aproveita a oportunidade de obter unha vantaxe decisiva.</string>
-  <string name="castling">Castelo</string>
-  <string name="castlingDescription">Pon o rei a salvo.</string>
-  <string name="crushing">Vantaxe decisiva</string>
-  <string name="crushingDescription">Detecta a metida de zoca do rival para obter unha vantaxe decisiva.</string>
-  <string name="equality">Igualdade</string>
-  <string name="equalityDescription">Recupérate dunha posición perdedora e asegura unhas táboas ou unha posición igualada.</string>
-  <string name="defensiveMove">Movemento defensivo</string>
-  <string name="defensiveMoveDescription">Un movemento ou unha secuencia de movementos precisos que son necesarios para evitar a perda de material ou outra vantaxe.</string>
-  <string name="deflection">Desviación</string>
-  <string name="deflectionDescription">Un movemento que distrae unha peza rival dunha tarefa que desempeña, coma a protección dunha casa chave. Ás veces denomínase \"sobrecarga\".</string>
-  <string name="discoveredAttack">Ataque descuberto</string>
-  <string name="discoveredAttackDescription">Apartar unha peza que previamente bloqueaba o ataque doutra peza de longo alcance (por exemplo un kei [cabaleiro] fóra do camiño dun hisha [torre]).</string>
-  <string name="doubleCheck">Xaque dobre</string>
-  <string name="doubleCheckDescription">Xaque con dúas pezas á vez, como resultado dun ataque descuberto onde tanto a peza en movemento como a desvelada atacan ao rei do opoñente.</string>
-  <string name="endgame">Final</string>
-  <string name="endgameDescription">Unha táctica durante a derradeira fase do xogo.</string>
-  <string name="fork">Garfo</string>
-  <string name="forkDescription">Unha xogada na que a peza movida ataca a dúas pezas rivais á vez.</string>
-  <string name="hangingPiece">Peza colgada</string>
-  <string name="hangingPieceDescription">Unha táctica que involucra unha peza do opoñente que non está suficientemente defendida e que por tanto se pode capturar.</string>
-  <string name="long">Exercicio longo</string>
-  <string name="longDescription">Gaña en cinco xogadas.</string>
-  <string name="mate">Mate</string>
-  <string name="mateDescription">Gaña a partida con estilo.</string>
-  <string name="mateIn1">Mate en 1</string>
-  <string name="mateIn1Description">Dá xaque mate cun só movemento.</string>
-  <string name="mateIn2">Mate en 2</string>
-  <string name="mateIn2Description">Dá xaque mate en dous movementos.</string>
-  <string name="mateIn3">Mate en 3</string>
-  <string name="mateIn3Description">Dá xaque mate en tres movementos.</string>
-  <string name="mateIn4">Mate en 4</string>
-  <string name="mateIn4Description">Dá xaque mate en catro movementos.</string>
-  <string name="mateIn5">Mate en 5</string>
-  <string name="mateIn5Description">Dá xaque mate en cinco movementos.</string>
-  <string name="mateIn7">Mate en 7</string>
-  <string name="mateIn7Description">Dá xaque mate en sete movementos.</string>
-  <string name="mateIn9">Mate en 9 ou máis</string>
-  <string name="mateIn9Description">Atopa unha secuencia de mate longa.</string>
-  <string name="middlegame">Medio xogo</string>
-  <string name="middlegameDescription">Unha táctica durante a segunda fase do xogo.</string>
-  <string name="oneMove">Crebacabezas dunha soa xogada</string>
-  <string name="oneMoveDescription">Un crebacabezas dunha soa xogada.</string>
-  <string name="opening">Apertura</string>
-  <string name="openingDescription">Unha táctica durante a primeira fase do xogo.</string>
-  <string name="pin">Cravada</string>
-  <string name="pinDescription">Unha táctica que involucra cravadas, onde unha peza non se pode mover sen expoñer ó ataque unha peza de maior valor.</string>
-  <string name="quietMove">Movemento tranquilo</string>
-  <string name="quietMoveDescription">Unha xogada que non dá xaque nin captura, pero que prepara unha ameaza inevitable nun movemento posterior.</string>
-  <string name="sacrifice">Sacrificio</string>
-  <string name="sacrificeDescription">Unha táctica que implica ceder material a curto prazo, para recuperar a vantaxe logo dunha secuencia forzada de xogadas.</string>
-  <string name="short">Crebacabezas curto</string>
-  <string name="shortDescription">Gaña en tres xogadas.</string>
-  <string name="healthyMix">Mestura equilibrada</string>
-  <string name="healthyMixDescription">Un pouco de todo. Non sabes que vai vir, así que prepárate para calquera cousa! Coma nas partidas de verdade.</string>
-  <string name="tsume">Tsume</string>
-  <string name="tsumeDescription">Tes que dar mate ó teu rival. Cada xogada que fagas ten que ser un xaque.</string>
-  <string name="strikingPawn">Mallar cun peón</string>
-  <string name="strikingPawnDescription">Unha táctica que implica guindar un peón en fronte dunha peza rival pra atacala.</string>
-  <string name="joiningPawn">Axuntamento de peón</string>
-  <string name="joiningPawnDescription">Unha táctica (joining pawn ou 継ぎ歩 tsugifu) na que un peón se guinda e sacrifica diante dun peón do rival para forzar o avance deste peón.</string>
-  <string name="dancingPawns">Peóns bailadeiros</string>
-  <string name="dancingPawnsDescription">Unha táctica (ダンスの歩 dansu no fu) na que se guinda e sacrifica un peón diante dun ouro do rival, aproveitando a limitada mobilidade desta peza.</string>
-  <string name="edgeAttack">Ataque no bordo</string>
-  <string name="edgeAttackDescription">Unha táctica na que se ataca na primeira ou na última columna do rival.</string>
-  <string name="veryLong">Crebacabezas moi longo</string>
-  <string name="veryLongDescription">Gaña en sete ou máis xogadas.</string>
-  <string name="lishogiGames">De partidas de Lishogi</string>
-  <string name="lishogiGamesDescription">Crebacabezas xerados a partir de partidas xogadas en Lishogi.</string>
-  <string name="otherSources">Doutras fontes</string>
-  <string name="otherSourcesDescription">Moitas grazas a todos os que enviaron ou permitiron a Lishogi usar os seus crebacabezas!</string>
+  <string name="advantage" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: a clear but not winning-outright edge the solver reaches.">Vantaxe</string>
+  <string name="advantageDescription" comment="Description of the puzzle theme Advantage, addressed to the solver. A sentence telling them to take the chance to get a decisive advantage.">Aproveita a oportunidade de obter unha vantaxe decisiva.</string>
+  <string name="crushing" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category for puzzles that gain an overwhelming advantage; adjective-like, use a short noun or adjective such as overwhelming (Japanese: 圧倒).">Vantaxe decisiva</string>
+  <string name="crushingDescription" comment="Description of the puzzle theme Crushing: find the opponent blunder (bad move) and win a huge advantage.">Detecta a metida de zoca do rival para obter unha vantaxe decisiva.</string>
+  <string name="equality" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: puzzles where a losing position is saved to a level one (Japanese: 互角).">Igualdade</string>
+  <string name="equalityDescription" comment="Description of the puzzle theme Equality. Draw means a drawn game (repetition or impasse in shogi); a balanced position is an even one.">Recupérate dunha posición perdedora e asegura unhas táboas ou unha posición igualada.</string>
+  <string name="endgame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: last phase of a shogi game (Japanese: 終盤). Use the shogi or board game term.">Final</string>
+  <string name="endgameDescription" comment="Description of the puzzle theme Endgame. Tactic means a shogi tactical combination (tesuji).">Unha táctica durante a derradeira fase do xogo.</string>
+  <string name="fork" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic of attacking two pieces at once (Japanese: 両取り). Not the eating utensil.">Garfo</string>
+  <string name="forkDescription" comment="Description of the puzzle theme Fork: the piece just moved or dropped attacks two enemy pieces.">Unha xogada na que a peza movida ataca a dúas pezas rivais á vez.</string>
+  <string name="long" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: long puzzles.">Exercicio longo</string>
+  <string name="longDescription" comment="Description of the puzzle theme Long puzzle: the win takes five moves, counted with both sides moves included (5-te).">Gaña en cinco xogadas.</string>
+  <string name="mate" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: checkmate puzzles of any length (Japanese: 詰み). Not the noun for a friend or partner.">Mate</string>
+  <string name="mateDescription" comment="Description of the puzzle theme Mate: an encouraging phrase, win by checkmating elegantly.">Gaña a partida con estilo.</string>
+  <string name="mateIn1" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 1手詰). Keep short; use the usual tsume term.">Mate en 1</string>
+  <string name="mateIn1Description" comment="Description of the puzzle theme Mate in 1: the solver checkmates in one move in total, counting the opponent replies.">Dá xaque mate cun só movemento.</string>
+  <string name="mateIn3" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 3手詰). Keep short; use the usual tsume term.">Mate en 3</string>
+  <string name="mateIn3Description" comment="Description of the puzzle theme Mate in 3: the solver checkmates in three moves in total, counting the opponent replies.">Dá xaque mate en tres movementos.</string>
+  <string name="mateIn5" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 5手詰). Keep short; use the usual tsume term.">Mate en 5</string>
+  <string name="mateIn5Description" comment="Description of the puzzle theme Mate in 5: the solver checkmates in five moves in total, counting the opponent replies.">Dá xaque mate en cinco movementos.</string>
+  <string name="mateIn7" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 7手詰). Keep short; use the usual tsume term.">Mate en 7</string>
+  <string name="mateIn7Description" comment="Description of the puzzle theme Mate in 7: the solver checkmates in seven moves in total, counting the opponent replies.">Dá xaque mate en sete movementos.</string>
+  <string name="mateIn9" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of nine moves or longer, both sides moves counted (Japanese: 9手詰以上). Keep short.">Mate en 9 ou máis</string>
+  <string name="mateIn9Description" comment="Description of the puzzle theme Mate in 9 or more: asks the solver to work out a long checkmate sequence.">Atopa unha secuencia de mate longa.</string>
+  <string name="middlegame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: middle phase of a shogi game (Japanese: 中盤).">Medio xogo</string>
+  <string name="middlegameDescription" comment="Description of the puzzle theme Middlegame. Tactic means a shogi tactical combination.">Unha táctica durante a segunda fase do xogo.</string>
+  <string name="oneMove" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. A puzzle solved with a single move. Plural-neutral category label.">Crebacabezas dunha soa xogada</string>
+  <string name="oneMoveDescription" comment="Description of the puzzle theme One-move puzzle.">Un crebacabezas dunha soa xogada.</string>
+  <string name="opening" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: first phase of a shogi game (Japanese: 序盤), not the verb to open and not a named opening.">Apertura</string>
+  <string name="openingDescription" comment="Description of the puzzle theme Opening (first phase of the game). Tactic means a shogi tactical combination.">Unha táctica durante a primeira fase do xogo.</string>
+  <string name="pin" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic where a piece cannot move without exposing a more valuable one (Japanese: ピン). Not a needle or PIN code.">Cravada</string>
+  <string name="pinDescription" comment="Description of the puzzle theme Pin. Higher value piece means a more important piece behind the pinned one.">Unha táctica que involucra cravadas, onde unha peza non se pode mover sen expoñer ó ataque unha peza de maior valor.</string>
+  <string name="sacrifice" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: deliberately giving up a piece for a later gain (Japanese: 捨て駒).">Sacrificio</string>
+  <string name="sacrificeDescription" comment="Description of the puzzle theme Sacrifice. Material means pieces; a forced sequence is one the opponent cannot deviate from.">Unha táctica que implica ceder material a curto prazo, para recuperar a vantaxe logo dunha secuencia forzada de xogadas.</string>
+  <string name="short" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: short puzzles.">Crebacabezas curto</string>
+  <string name="shortDescription" comment="Description of the puzzle theme Short puzzle: the win takes three moves, counted as in shogi with both sides moves included (3-te).">Gaña en tres xogadas.</string>
+  <string name="healthyMix" comment="Name of the default puzzle theme that mixes all kinds of puzzles. Healthy means well-balanced, as in a varied diet, not medical health.">Mestura equilibrada</string>
+  <string name="healthyMixDescription" comment="Description of the puzzle theme Healthy mix, addressed to the solver; shown on the themes page and puzzle sidebar.">Un pouco de todo. Non sabes que vai vir, así que prepárate para calquera cousa! Coma nas partidas de verdade.</string>
+  <string name="tsume" comment="Tsume (shogi checkmate problems where every move is check, Japanese: 詰将棋). Theme name, also a link in the top menu and puzzle side menu. Keep the loanword tsume where shogi players use it.">Tsume</string>
+  <string name="tsumeDescription" comment="Description of the puzzle theme Tsume, explaining the rules to the solver: checkmate the opponent and give check with every single move.">Tes que dar mate ó teu rival. Cada xogada que fagas ten que ser un xaque.</string>
+  <string name="strikingPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji of dropping a pawn right in front of an enemy piece (Japanese: 叩きの歩, tataki no fu). Use the established shogi term.">Mallar cun peón</string>
+  <string name="strikingPawnDescription" comment="Description of the puzzle theme Striking pawn: a pawn is dropped (from hand) directly in front of an enemy piece to attack it.">Unha táctica que implica guindar un peón en fronte dunha peza rival pra atacala.</string>
+  <string name="joiningPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji where follow-up pawns are dropped on the same file after a pawn sacrifice (Japanese: 継ぎ歩, tsugi-fu). Use the established shogi term.">Axuntamento de peón</string>
+  <string name="joiningPawnDescription" comment="Description of the puzzle theme Joining pawn: a pawn is dropped in front of an enemy piece as a sacrifice.">Unha táctica (joining pawn ou 継ぎ歩 tsugifu) na que un peón se guinda e sacrifica diante dun peón do rival para forzar o avance deste peón.</string>
+  <string name="edgeAttack" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: attacking along the edge files (Japanese: 端攻め).">Ataque no bordo</string>
+  <string name="edgeAttackDescription" comment="Description of the puzzle theme Edge attack: attacking on the first or ninth file of the shogi board, on the opponent side.">Unha táctica na que se ataca na primeira ou na última columna do rival.</string>
+  <string name="veryLong" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: very long puzzles.">Crebacabezas moi longo</string>
+  <string name="veryLongDescription" comment="Description of the puzzle theme Very long puzzle: the win takes seven or more moves, counted with both sides moves included.">Gaña en sete ou máis xogadas.</string>
+  <string name="lishogiGames" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles taken from games played on Lishogi (site name, keep as is).">De partidas de Lishogi</string>
+  <string name="lishogiGamesDescription" comment="Description of the puzzle theme From Lishogi games.">Crebacabezas xerados a partir de partidas xogadas en Lishogi.</string>
+  <string name="otherSources" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles not taken from Lishogi games, e.g. submitted by people.">Doutras fontes</string>
+  <string name="otherSourcesDescription" comment="Description of the puzzle theme From other sources: thanks to the people who submitted puzzles or permitted their use.">Moitas grazas a todos os que enviaron ou permitiron a Lishogi usar os seus crebacabezas!</string>
 </resources>
