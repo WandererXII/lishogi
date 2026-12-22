@@ -35,7 +35,7 @@ export function ctrl(data: CustomThemeData, redraw: Redraw, open: Open): CustomT
     });
     window.lishogi.xhr
       .text('POST', '/pref/customTheme', { formData: data })
-      .catch(() => window.lishogi.announce({ msg: 'Failed to save custom preferences' }));
+      .catch(() => window.lishogi.announce({ msg: i18n('failedToSavePreference') }));
   }, 500);
 
   return {

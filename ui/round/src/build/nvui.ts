@@ -1,7 +1,7 @@
 import * as game from 'game';
 import type { Player } from 'game/interfaces';
 import * as status from 'game/status';
-import { i18n } from 'i18n';
+import { i18n, i18nFormat } from 'i18n';
 import { renderTimeControl } from 'nvui/clock';
 import { commands } from 'nvui/command';
 import { Notify } from 'nvui/notify';
@@ -16,6 +16,7 @@ import {
   supportedVariant,
   validUsi,
 } from 'nvui/shogi';
+import { colorName } from 'shogi/color-name';
 import { engineNameFromCode } from 'shogi/engine-name';
 import {
   impasseInfo,
@@ -23,6 +24,7 @@ import {
   impasseNecessaryGoteScore,
   impasseNecessarySenteScore,
 } from 'shogi/impasse';
+import { isHandicap } from 'shogiops/handicaps';
 import { h, type VNode } from 'snabbdom';
 import { goBerserk, renderClock } from '../clock/clock-view';
 import renderCorresClock from '../corres-clock/corres-clock-view';
@@ -50,9 +52,8 @@ function main(redraw: Redraw) {
       const d = ctrl.data;
       const step = plyStep(d, ctrl.ply);
       const style = moveStyle.get();
-      const variantNope =
-        !supportedVariant(d.game.variant.key) &&
-        'Sorry, this variant is not supported in blind mode.';
+      const handicap = handicapOf(d);
+      const variantNope = !supportedVariant(d.game.variant.key) && i18n('nvui:variantNotSupported');
       if (variantNope && !variantWarned) {
         variantWarned = true;
         setTimeout(() => notify.set(variantNope), 3000);
@@ -67,7 +68,10 @@ function main(redraw: Redraw) {
           variantNope ? h('p', variantNope) : null,
           h('h2', i18n('nvui:gameInfo')),
           ...(['sente', 'gote'] as const).map(color =>
-            h('p', [`${color} player: `, playerHtml(ctrl, ctrl.playerByColor(color))]),
+            h('p', [
+              `${i18nFormat('nvui:xPlayer', colorName(color, handicap))}: `,
+              playerHtml(ctrl, ctrl.playerByColor(color)),
+            ]),
           ),
           h('p', `${d.game.rated ? i18n('rated') : i18n('casual')} ${d.game.perf}`),
           d.clock ? h('p', `${i18n('clock')}: ${renderTimeControl(d.clock)}`) : null,
@@ -84,7 +88,7 @@ function main(redraw: Redraw) {
           ),
           h('h2', i18n('nvui:pieces')),
           h('div.pieces', renderPieces(ctrl.shogiground.state.pieces, style)),
-          h('h2', 'Game status'),
+          h('h2', i18n('nvui:gameStatus')),
           h(
             'div.status',
             {
@@ -94,9 +98,9 @@ function main(redraw: Redraw) {
                 'aria-atomic': 'true',
               },
             },
-            [d.game.status.id === status.ids.started ? 'Playing' : renderResult(ctrl)],
+            [d.game.status.id === status.ids.started ? i18n('nvui:playing') : renderResult(ctrl)],
           ),
-          h('h2', 'Last move'),
+          h('h2', i18n('nvui:lastMove')),
           h(
             'p.lastMove',
             {
@@ -121,7 +125,7 @@ function main(redraw: Redraw) {
                   },
                   [
                     h('label', [
-                      d.player.color === d.game.player ? 'Your move' : 'Waiting',
+                      d.player.color === d.game.player ? i18n('nvui:yourMove') : i18n('waiting'),
                       h('input.move', {
                         attrs: {
                           name: 'move',
@@ -137,12 +141,12 @@ function main(redraw: Redraw) {
                 ),
               ]
             : []),
-          h('h2', 'Your clock'),
+          h('h2', i18n('nvui:yourClock')),
           h('div.botc', [anyClock(ctrl, 'bottom'), expiration(ctrl, 'bottom', notify.set)]),
-          h('h2', 'Opponent clock'),
+          h('h2', i18n('nvui:opponentClock')),
           h('div.topc', [anyClock(ctrl, 'top'), expiration(ctrl, 'top', notify.set)]),
           notify.render(),
-          h('h2', 'Actions'),
+          h('h2', i18n('nvui:actions')),
           goBerserk(ctrl),
           moretime(ctrl),
           ...(ctrl.data.player.spectator
@@ -187,22 +191,22 @@ function main(redraw: Redraw) {
             ? [
                 h('h2', i18n('nvui:commands')),
                 h('p', [
-                  'Type these commands in the move input.',
+                  i18n('nvui:typeInMoveInput'),
                   h('br'),
-                  'c: Read clocks.',
+                  `c: ${i18n('nvui:readClocks')}`,
                   h('br'),
-                  'l: Read last move.',
+                  `l: ${i18n('nvui:readLastMove')}`,
                   h('br'),
-                  commands.piece.help,
+                  commands.piece.help(),
                   h('br'),
-                  commands.scan.help,
+                  commands.scan.help(),
                   h('br'),
-                  'abort: Abort game.',
+                  `abort: ${i18n('nvui:commandAbort')}`,
                   h('br'),
-                  'resign: Resign game.',
+                  `resign: ${i18n('nvui:commandResign')}`,
                   h('br'),
-                  ...(ctrl.showDrawButton() ? ['draw: Offer or accept draw.', h('br')] : []),
-                  'takeback: Offer or accept take back.',
+                  ...(ctrl.showDrawButton() ? [`draw: ${i18n('nvui:commandDraw')}`, h('br')] : []),
+                  `takeback: ${i18n('nvui:commandTakeback')}`,
                   h('br'),
                 ]),
               ]
@@ -211,6 +215,10 @@ function main(redraw: Redraw) {
       );
     },
   };
+}
+
+function handicapOf(d: RoundController['data']): boolean {
+  return isHandicap({ rules: d.game.variant.key, sfen: d.game.initialSfen });
 }
 
 function onSubmit(
@@ -227,11 +235,11 @@ function onSubmit(
     if (input[0] === '/') onCommand(ctrl, notify, input.slice(1), style());
     else {
       const d = ctrl.data;
-      if (!game.isPlayerTurn(d)) notify('Not your turn');
+      if (!game.isPlayerTurn(d)) notify(i18n('nvui:notYourTurn'));
       else {
         const usi = validUsi(input, plyStep(d, ctrl.ply).sfen, d.game.variant.key);
         if (usi) ctrl.sendUsiData({ u: usi });
-        else notify(`Invalid move/drop: ${input}`);
+        else notify(i18nFormat('nvui:invalidMoveX', input));
       }
     }
     $input.val('');
@@ -275,7 +283,7 @@ function onCommand(ctrl: RoundController, notify: (txt: string) => void, c: stri
     notify(
       commands.piece.apply(c, pieces, hands, style) ||
         commands.scan.apply(c, pieces, style, ctrl.data.game.variant.key) ||
-        `Invalid command: ${c}`,
+        i18nFormat('nvui:invalidCommandX', c),
     );
   }
 }
@@ -296,7 +304,7 @@ function renderImpasse(ctrl: RoundController): VNode | null {
       const score = color === 'sente' ? impasseNecessarySenteScore : impasseNecessaryGoteScore;
       return h(
         'p',
-        `${color}: ${i18n('enteringKing')}: ${yesNo(c.king)}. ${i18n('invadingPieces')}: ${c.nbOfPieces}/${impasseNecessaryEnteredPieces}. ${i18n('totalImpasseValue')}: ${c.pieceValue}/${score}.`,
+        `${colorName(color, handicapOf(d))}: ${i18n('enteringKing')}: ${yesNo(c.king)}. ${i18n('invadingPieces')}: ${c.nbOfPieces}/${impasseNecessaryEnteredPieces}. ${i18n('totalImpasseValue')}: ${c.pieceValue}/${score}.`,
       );
     }),
   ]);
@@ -348,7 +356,7 @@ function playerHtml(ctrl: RoundController, player: Player) {
         rating ? ` ${rating}` : '',
         ` ${ratingDiff}`,
       ])
-    : 'Anonymous';
+    : i18n('anonymousUser');
 }
 
 function playerText(ctrl: RoundController, player: Player) {
@@ -357,8 +365,9 @@ function playerText(ctrl: RoundController, player: Player) {
   const user = player.user;
   const perf = user ? user.perfs[d.game.perf] : null;
   const rating = player.rating ? player.rating : perf?.rating;
-  if (!user) return 'Anonymous';
-  return `${user.title || ''} ${user.username} rated ${rating || 'unknown'}`;
+  if (!user) return i18n('anonymousUser');
+  const name = user.title ? `${user.title} ${user.username}` : user.username;
+  return rating ? i18nFormat('nvui:xRatedY', name, rating) : name;
 }
 
 function introText(ctrl: RoundController) {
@@ -371,16 +380,15 @@ function gameText(ctrl: RoundController) {
   return [
     d.game.status.id === status.ids.started
       ? ctrl.isPlaying()
-        ? `You play the ${ctrl.data.player.color} pieces.`
-        : 'Spectating.'
+        ? `${i18nFormat('youPlayAsX', colorName(d.player.color, handicapOf(d)))}.`
+        : i18n('nvui:spectating')
       : status.paused(d)
         ? i18n('nvui:gamePaused')
-        : 'Game over.',
-    d.game.rated ? 'Rated' : 'Casual',
+        : `${i18n('gameOver')}.`,
+    d.game.rated ? i18n('rated') : i18n('casual'),
     d.clock ? `${renderTimeControl(d.clock)},` : '',
-    d.game.perf,
-    'game versus',
-    playerText(ctrl, ctrl.data.opponent),
+    `${d.game.perf}.`,
+    i18nFormat('gameAgainstX', playerText(ctrl, ctrl.data.opponent)),
   ].join(' ');
 }
 

@@ -21,7 +21,7 @@ object otherTrophies {
       info.revolutions.map { revol =>
         a(
           cls := "revol_trophy combo-trophy",
-          ariaTitle(s"${revol.variant.name} Revolution"),
+          ariaTitle(trans.tourname.xRevolution.txt(transKeyTxt(revol.variant.key))),
           href := routes.Tournament.show(revol.tourId),
         )(revol.icon)
       },

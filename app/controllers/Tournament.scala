@@ -340,7 +340,7 @@ final class Tournament(
                   } {
                     rateLimited(
                       html.tournament.form
-                        .create(form.withGlobalError(creationLimitedMessage), teams),
+                        .create(form.withGlobalError("tooManyTournaments"), teams),
                     ).fuccess
                   },
               ),
@@ -427,7 +427,7 @@ final class Tournament(
                   case false =>
                     BadRequest(
                       html.tournament.teamBattle
-                        .edit(tour, bound.withGlobalError("We need at least 2 teams")),
+                        .edit(tour, bound.withGlobalError("team:atLeastTwoTeams")),
                     )
                 },
             )

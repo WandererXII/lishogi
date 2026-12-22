@@ -8,8 +8,8 @@ import lila.app.ui.ScalatagsTemplate._
 
 object bits {
 
-  def link(simulId: lila.simul.Simul.ID): Frag =
-    a(href := routes.Simul.show(simulId))("Simultaneous exhibition")
+  def link(simulId: lila.simul.Simul.ID)(implicit ctx: Context): Frag =
+    a(href := routes.Simul.show(simulId))(trans.simultaneousExhibition())
 
   def notFound()(implicit ctx: Context) =
     views.html.base.layout(

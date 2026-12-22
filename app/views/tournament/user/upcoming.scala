@@ -18,7 +18,7 @@ object upcoming {
       path = "upcoming",
     ) {
       if (pager.nbResults == 0)
-        div(cls := "box-pad")(user.username, " hasn't joined any tournament yet!")
+        div(cls := "box-pad")(trans.xHasNotJoinedTournaments(user.username))
       else
         div(cls := "tournament-list")(
           table(cls := "slist")(
@@ -26,7 +26,7 @@ object upcoming {
               tr(
                 th(cls := "count")(pager.nbResults),
                 th(colspan := 2)(
-                  h1(showUsername(user, withOnline = true), " upcoming tournaments"),
+                  h1(trans.xUpcomingTournaments(showUsername(user, withOnline = true))),
                 ),
                 th(trans.players()),
               ),

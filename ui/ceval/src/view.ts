@@ -27,7 +27,7 @@ const gaugeTicks: VNode[] = [...Array(7).keys()].map(i =>
 function localEvalInfo(ctrl: ParentCtrl, evs: NodeEvals): MaybeVNodes {
   const ceval = ctrl.getCeval();
   if (!evs.client) {
-    if (!ceval.analysable(ctrl.getNode().sfen)) return ['Cannot analyze this position'];
+    if (!ceval.analysable(ctrl.getNode().sfen)) return [i18n('cannotAnalysePosition')];
     if (ceval.failed() && !(evs.server && ctrl.nextNodeBest())) return [i18n('engineFailedToLoad')];
 
     const mb = ceval.downloadProgress() / 1024 / 1024;
@@ -57,7 +57,7 @@ function localEvalInfo(ctrl: ParentCtrl, evs: NodeEvals): MaybeVNodes {
     ? [
         deeperButton,
         i18nFormat('depthX', depth),
-        h('span.cloud', { attrs: { title: i18n('cloudAnalysis') } }, 'Cloud'),
+        h('span.cloud', { attrs: { title: i18n('cloudAnalysis') } }, i18n('cloud')),
       ]
     : [
         deeperButton,
@@ -95,7 +95,7 @@ function engineName(ctrl: CevalCtrl): VNode {
   if (ctrl.technology !== 'none') return h('span', modelLabel(ctrl.model));
   return unsupportedVariants.includes(ctrl.variant.key)
     ? h('span', '-')
-    : h('span.no-engine', 'No engine supported');
+    : h('span.no-engine', i18n('noEngineSupported'));
 }
 
 // shoginet.analysis.nodes in conf/base.conf
@@ -219,7 +219,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
               ? i18n('inLocalBrowser')
               : unsupportedVariants.includes(instance.variant.key)
                 ? i18n('variantNotSupported')
-                : 'Cannot analyse this position',
+                : i18n('cannotAnalysePosition'),
           ]),
         ]),
         pearl ? h('pearl', [pearl]) : null,

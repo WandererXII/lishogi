@@ -23,7 +23,7 @@ object created {
       moreJs = infiniteScrollTag,
     ) {
       if (pager.nbResults == 0)
-        div(cls := "box-pad")(user.username, " hasn't created any tournament yet!")
+        div(cls := "box-pad")(trans.xHasNotCreatedTournaments(user.username))
       else
         div(cls := "tournament-list")(
           table(cls := "slist")(

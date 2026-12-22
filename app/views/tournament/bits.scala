@@ -54,11 +54,11 @@ object bits {
       },
     )
 
-  def userPrizeDisclaimer =
+  def userPrizeDisclaimer(implicit ctx: Context) =
     div(cls := "tour__prize")(
-      "This tournament is NOT organized by Lishogi.",
+      trans.notOrganizedByLishogi(),
       br,
-      "If it has prizes, Lishogi is NOT responsible for paying them.",
+      trans.notResponsibleForPrizes(),
     )
 
 }

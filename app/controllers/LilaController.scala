@@ -294,7 +294,7 @@ abstract private[controllers] class LilaController(val env: Env)
           json = fuccess {
             Forbidden(
               jsonError(
-                s"Banned from playing for ${ban.remainingMinutes} minutes. Reason: Too many aborts, unplayed games, or rage quits.",
+                lila.i18n.I18nKeys.bannedForXMinutes.pluralSameTxt(ban.remainingMinutes),
               ),
             ) as JSON
           },
@@ -310,7 +310,7 @@ abstract private[controllers] class LilaController(val env: Env)
           json = fuccess {
             Forbidden(
               jsonError(
-                s"You are already playing ${current.opponent}",
+                lila.i18n.I18nKeys.alreadyPlayingX.txt(current.opponent),
               ),
             ) as JSON
           },

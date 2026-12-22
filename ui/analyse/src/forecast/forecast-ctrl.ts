@@ -1,4 +1,5 @@
 import { prop } from 'common/common';
+import { i18n } from 'i18n';
 import type { AnalyseData } from '../interfaces';
 import type { ForecastCtrl, ForecastData, ForecastStep } from './interfaces';
 
@@ -90,7 +91,7 @@ export function make(cfg: ForecastData, data: AnalyseData, redraw: () => void): 
           loading(false);
           forecasts = savedForecasts;
           window.lishogi.announce({
-            msg: 'Failed to save conditional premoves. Reload the page to check the saved ones.',
+            msg: i18n('failedToSavePremoves'),
           });
           redraw();
         },

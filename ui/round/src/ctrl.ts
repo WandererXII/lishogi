@@ -789,7 +789,7 @@ export default class RoundController {
         this.redraw();
         // the body is empty when rate limited
         const error = err instanceof Response && (await err.json().catch(() => null))?.error;
-        li.announce({ msg: error || "Sorry, couldn't create the rematch." });
+        li.announce({ msg: error || i18n('failedToCreateRematch') });
       },
     );
   };
@@ -1057,7 +1057,7 @@ export default class RoundController {
       )
         return;
       this.socket.send('bye2');
-      const msg = 'There is a game in progress!';
+      const msg = i18n('thereIsAGameInProgress');
       (e || window.event).returnValue = msg;
       return msg;
     });

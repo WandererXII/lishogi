@@ -16,7 +16,7 @@ import lila.user.User
 object appeal2 {
 
   def home(appeal: Option[Appeal], textForm: Form[_])(implicit ctx: Context) =
-    layout("Appeal") {
+    layout(trans.contact.appeal.txt()) {
       main(cls := "page-small box box-pad page appeal")(
         appeal match {
           case Some(ap) => renderAppeal(ap, textForm, asMod = false)
@@ -27,7 +27,7 @@ object appeal2 {
 
   def newAppeal(textForm: Form[_])(implicit ctx: Context) =
     frag(
-      h1("Appeal a moderation decision"),
+      h1(trans.contact.appealModerationDecision()),
       renderHelp,
       div(cls := "body")(
         renderForm(textForm, action = routes.Appeal.post.url, isNew = true),
@@ -141,8 +141,14 @@ object appeal2 {
   ) =
     frag(
       h1(
-        if (appeal.isOpen) "Ongoing appeal" else "Closed appeal",
-        asMod option frag(" : ", showUsernameById(appeal.id.some)),
+        if (asMod)
+          frag(
+            if (appeal.isOpen) "Ongoing appeal" else "Closed appeal",
+            " : ",
+            showUsernameById(appeal.id.some),
+          )
+        else if (appeal.isOpen) trans.contact.ongoingAppeal()
+        else trans.contact.closedAppeal(),
       ),
       !asMod option renderHelp,
       div(cls := "body")(
@@ -162,48 +168,49 @@ object appeal2 {
             if (asMod) routes.Appeal.reply(appeal.id).url
             else routes.Appeal.post.url,
           isNew = false,
+          asMod = asMod,
         ),
       ),
     )
 
-  private def renderStatus(appeal: Appeal) =
+  private def renderStatus(appeal: Appeal)(implicit lang: Lang) =
     div(cls := "appeal__status")(
       appeal.status match {
-        case Appeal.Status.Closed => "The appeal is closed. You can write below to reopen it."
-        case Appeal.Status.Unread => "The appeal is being reviewed by the moderation team."
-        case Appeal.Status.Read   => "The appeal is open and awaiting your input."
-        case Appeal.Status.Muted  => "The appeal is on hold."
+        case Appeal.Status.Closed => trans.contact.appealClosed()
+        case Appeal.Status.Unread => trans.contact.appealBeingReviewed()
+        case Appeal.Status.Read   => trans.contact.appealAwaitingInput()
+        case Appeal.Status.Muted  => trans.contact.appealOnHold()
       },
     )
 
-  private def renderHelp =
+  private def renderHelp(implicit lang: Lang) = {
+    def rules(text: Frag) = a(href := routes.Article.tos)(text)
     div(cls := "appeal__help")(
       p(
-        "If your account has been restricted for violation of ",
-        a(href := routes.Article.tos)("the Lishogi rules"),
-        ", and you are absolutely certain that you did not break ",
-        a(href := routes.Article.tos)("said rules"),
-        ", then you may file an appeal here.",
+        trans.contact.appealIfRestricted(
+          rules(trans.contact.appealLishogiRules()),
+          rules(trans.contact.appealSaidRules()),
+        ),
       ),
-      p(
-        "If you did break ",
-        a(href := routes.Article.tos)("the Lishogi rules"),
-        ", even once, then your account is lost. We don't have the luxury of being forgiving.",
-      ),
-      p(
-        strong("Do not lie in an appeal"),
-        ". It would result in a lifetime ban, ",
-        "and the automatic termination of any future account you make.",
-      ),
+      p(trans.contact.appealIfYouBrokeRules(rules(trans.contact.appealLishogiRules()))),
+      p(trans.contact.appealLyingConsequences(strong(trans.contact.appealDoNotLie()))),
     )
+  }
 
   private def renderUser(appeal: Appeal, userId: User.ID)(implicit lang: Lang) =
     showUsernameById((if (appeal isAbout userId) userId else User.lishogiId).some)
 
-  private def renderForm(form: Form[_], action: String, isNew: Boolean)(implicit ctx: Context) =
+  private def renderForm(form: Form[_], action: String, isNew: Boolean, asMod: Boolean = false)(
+      implicit ctx: Context,
+  ) =
     postForm(st.action := action)(
       form3.globalError(form),
-      form3.group(form("text"), if (isNew) "Create an appeal" else "Add something to the appeal")(
+      form3.group(
+        form("text"),
+        if (isNew) trans.contact.createAppeal()
+        else if (asMod) frag("Add something to the appeal")
+        else trans.contact.addToAppeal(),
+      )(
         form3.textarea(_)(rows := 6, maxlength := Appeal.maxMsgLength),
       ),
       form3.submit(trans.send()),

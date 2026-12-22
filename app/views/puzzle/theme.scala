@@ -54,10 +54,8 @@ object theme {
                       href := routes.Puzzle.ofPlayer(ctx.me.map(_.username)),
                     )(
                       span(
-                        h3("Player games"),
-                        span(
-                          "Lookup puzzles generated from your games, or from another player's games.",
-                        ),
+                        h3(trans.puzzle.playerGames()),
+                        span(trans.puzzle.playerGamesDescription()),
                       ),
                     ),
                 ),

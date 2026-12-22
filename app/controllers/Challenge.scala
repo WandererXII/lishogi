@@ -230,7 +230,7 @@ final class Challenge(
                                 case Some(c) if c.active && c.destUser.isEmpty =>
                                   showChallenge(
                                     c,
-                                    s"You or ${dest.username} have too many ongoing games.".some,
+                                    lila.i18n.I18nKeys.youOrXTooManyGames.txt(dest.username).some,
                                   )
                                 case _ => Redirect(routes.Challenge.show(c.id)).fuccess
                               }
@@ -432,7 +432,7 @@ final class Challenge(
                 case _ =>
                   api.sendRematchOf(g, me) map {
                     case true => jsonOkResult
-                    case _    => BadRequest(jsonError("Sorry, couldn't create the rematch."))
+                    case _ => BadRequest(jsonError(lila.i18n.I18nKeys.failedToCreateRematch.txt()))
                   }
               }
             }(rateLimitedFu)

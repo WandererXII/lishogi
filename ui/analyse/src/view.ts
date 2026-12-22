@@ -106,7 +106,7 @@ function inputs(ctrl: AnalyseCtrl): VNode | undefined {
             el.addEventListener('input', _ => {
               ctrl.sfenInput = el.value;
               const position = parseSfen(ctrl.data.game.variant.key, el.value.trim(), false);
-              el.setCustomValidity(position.isOk ? '' : 'Invalid SFEN');
+              el.setCustomValidity(position.isOk ? '' : i18n('invalidSfen'));
             });
           },
           postpatch: (_, vnode) => {

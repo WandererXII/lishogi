@@ -1,5 +1,6 @@
 import notify from 'common/notification';
 import { once } from 'common/storage';
+import { i18n } from 'i18n';
 import type { TournamentDataFull } from './interfaces';
 
 let countDownTimeout: number | undefined;
@@ -27,7 +28,7 @@ function doCountDown(targetTime: number) {
 
     if (!started && bestTick <= 10) {
       started = true;
-      notify('The tournament is starting!');
+      notify(i18n('tournamentIsStarting'));
     }
   };
 }

@@ -38,7 +38,7 @@ ${Mailgun.txt.serviceNote}
 """,
         htmlBody = emailMessage(
           p(trans.passwordReset_clickOrIgnore()),
-          potentialAction(metaName("Log in"), Mailgun.html.url(url)),
+          potentialAction(metaName(lila.i18n.I18nKeys.signIn.txt()), Mailgun.html.url(url)),
           serviceNote,
         ).some,
       )

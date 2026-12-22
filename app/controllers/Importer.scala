@@ -65,20 +65,21 @@ final class Importer(env: Env) extends LilaController(env) {
                 lila
                   .log("importer")
                   .warn(s"Import failed for a validated notation:\n${data.notation}", e)
-                val message = "The game could not be imported, please try again later."
                 negotiate(
                   html = Ok(
                     html.game.importGame(
-                      env.importer.forms.importForm.fill(data).withError("notation", message),
+                      env.importer.forms.importForm.fill(data).withError("notation", "importFailed"),
                     ),
                   ).fuccess,
-                  json = InternalServerError(jsonError(message)).fuccess,
+                  json = InternalServerError(
+                    jsonError("The game could not be imported, please try again later."),
+                  ).fuccess,
                 )
               },
           )
       } {
         negotiate(
-          html = TooManyRequests("Too many games imported, please try again later.").fuccess,
+          html = TooManyRequests(lila.i18n.I18nKeys.tooManyImports.txt()).fuccess,
           json =
             TooManyRequests(jsonError("Too many games imported, please try again later.")).fuccess,
         )

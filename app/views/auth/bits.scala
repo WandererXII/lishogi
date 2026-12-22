@@ -29,9 +29,7 @@ object bits {
         form3.group(
           email,
           trans.email(),
-          help = frag(
-            "We will only use it for your account, such as signup confirmation, login links and password reset.",
-          ).some,
+          help = trans.emailUsage().some,
         )(
           form3.input(_, typ = "email")(required),
         )
@@ -110,7 +108,7 @@ object bits {
           failed option span(cls := "is-red", dataIcon := Icons.cancel),
           trans.loginByEmail(),
         ),
-        p("We will send you an email containing a link to log you in."),
+        p(trans.magicLinkExplanation()),
         postForm(cls := "form3", action := routes.Auth.magicLinkApply)(
           form3.group(form("email"), trans.email())(
             form3.input(_, typ = "email")(autofocus, autocomplete := "email"),
@@ -132,7 +130,9 @@ object bits {
       )
     }
 
-  def checkYourEmailBanner(userEmail: lila.security.EmailConfirm.UserEmail) =
+  def checkYourEmailBanner(userEmail: lila.security.EmailConfirm.UserEmail)(implicit
+      ctx: Context,
+  ) =
     frag(
       styleTag("""
 body { margin-top: 45px; }
@@ -160,19 +160,19 @@ body { margin-top: 45px; }
 }
 """),
       div(id := "email-confirm")(
-        s"Almost there, ${userEmail.username}! Now check your email (${userEmail.email.conceal}) for signup confirmation.",
-        a(href := routes.Auth.checkYourEmail)("Click here for help"),
+        trans.almostThereX(userEmail.username, userEmail.email.conceal),
+        a(href := routes.Auth.checkYourEmail)(trans.clickHereForHelp()),
       ),
     )
 
   def tor()(implicit ctx: Context) =
     views.html.base.layout(
-      title = "Tor exit node",
+      title = trans.torExitNode.txt(),
     ) {
       main(cls := "page-small box box-pad")(
-        h1(cls := "text", dataIcon := Icons.warning)("Ooops"),
-        p("Sorry, you can't signup to Lishogi through Tor!"),
-        p("You can play, train and use almost all Lishogi features as an anonymous user."),
+        h1(cls := "text", dataIcon := Icons.warning)(trans.oops()),
+        p(trans.torCannotSignup()),
+        p(trans.torPlayAnonymously()),
       )
     }
 }

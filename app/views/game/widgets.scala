@@ -32,7 +32,7 @@ object widgets {
                   frag(
                     g.notationImport.flatMap(_.user) map { uid =>
                       trans.importedByX(showUsernameById(uid.some, None, withOnline = false))
-                    } getOrElse span("IMPORT"),
+                    } getOrElse span(trans.importCategory()),
                     separator,
                     bits.variantLink(g.variant, none),
                   )

@@ -1,4 +1,5 @@
 import { dataIcon } from 'common/snabbdom';
+import { i18n } from 'i18n';
 import { notationsWithColor } from 'shogi/notation';
 import { h, type VNode } from 'snabbdom';
 
@@ -17,11 +18,7 @@ export function nodeFullName(node: Tree.Node): VNode {
         node.notation,
       ),
     ]);
-  return h('span', 'Initial position');
-}
-
-export function plural(noun: string, nb: number): string {
-  return `${nb} ${nb === 1 ? noun : `${noun}s`}`;
+  return h('span', i18n('initialPosition'));
 }
 
 export function titleNameToId(titleName: string): string {

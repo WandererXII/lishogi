@@ -19,7 +19,7 @@ trait FlashHelper { self: I18nHelper =>
   private def failureFlash(implicit ctx: Context): Option[Frag] =
     ctx.flash("failure").map { msg =>
       flashMessage(cls := "flash-failure")(
-        if (msg.isEmpty) "Failure" else msg,
+        if (msg.isEmpty) trans.failure() else msg,
       )
     }
 

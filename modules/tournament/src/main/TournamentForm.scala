@@ -78,7 +78,7 @@ final class TournamentForm {
     ),
     Constraint[String] { (t: String) =>
       if (t.toLowerCase contains "lishogi")
-        validation.Invalid(validation.ValidationError("Must not contain \"lishogi\""))
+        validation.Invalid(validation.ValidationError("mustNotContainLishogi"))
       else validation.Valid
     },
   )
@@ -87,39 +87,39 @@ final class TournamentForm {
     Form {
       makeMapping(user, prev) pipe { m =>
         prev.fold(
-          m.verifying("Finish date needs to be in the future", _.validFutureFinish),
+          m.verifying("tourFinishInFuture", _.validFutureFinish),
         ) { tour =>
           m
             .verifying(
-              "Finish date needs to be in the future",
+              "tourFinishInFuture",
               tour.isFinished || _.validFutureFinish,
             )
             .verifying(
-              "Can't change variant after players have joined",
+              "tourVariantLocked",
               _.realVariant == tour.variant || tour.nbPlayers == 0,
             )
             .verifying(
-              "Can't change clock control after players have joined",
+              "tourClockLocked",
               _.timeControlSetup.convert.key == tour.timeControl.key || tour.nbPlayers == 0,
             )
             .verifying(
-              "Can't change rated mode after players have joined",
+              "tourRatedLocked",
               _.realMode == tour.mode || tour.nbPlayers == 0,
             )
             .verifying(
-              "Can't change to professional mode after players have joined",
+              "tourProModeLocked",
               ~_.proMode == tour.proMode || tour.nbPlayers == 0,
             )
             .verifying(
-              "Can't change format after tournament is created",
+              "tourFormatLocked",
               _.realFormat == tour.format,
             )
             .verifying(
-              "Can't change tournament from 'candidates only' to open, if candidates list is not empty",
+              "tourCandidatesLocked",
               ~_.candidatesOnly == tour.candidatesOnly || !tour.candidatesOnly || tour.candidates.isEmpty,
             )
             .verifying(
-              "Can't change tournament duration after tournament ends",
+              "tourDurationLocked",
               !tour.isFinished || _.realMinutes == tour.minutes,
             )
         }
@@ -160,20 +160,20 @@ final class TournamentForm {
           },
         identity,
       )
-      .verifying("Invalid starting position", _.validPosition)
+      .verifying("tourInvalidPosition", _.validPosition)
       .verifying(
-        "Provide valid duration",
+        "tourInvalidDuration",
         _.validMinutes(lila.security.Granter(_.ManageTournament)(user)),
       )
-      .verifying("End date needs to come at least 20 minutes after start date", _.validFinishDate)
-      .verifying("Games with this time control cannot be rated", _.validRatedVariant)
-      .verifying("Cannot have correspondence in arena format", _.validTimeControl)
-      .verifying("Increase tournament duration, or decrease game clock", _.validSufficientDuration)
-      .verifying("Reduce tournament duration", _.validNotExcessiveDuration)
-      .verifying("Team battle supports only arena format", _.validTeamBattleFormat)
-      .verifying("Team battle doesn't support candidates only option", _.validCandidates)
+      .verifying("tourEndTooEarly", _.validFinishDate)
+      .verifying("tourCannotBeRated", _.validRatedVariant)
+      .verifying("tourNoArenaCorrespondence", _.validTimeControl)
+      .verifying("tourDurationTooShort", _.validSufficientDuration)
+      .verifying("tourDurationTooLong", _.validNotExcessiveDuration)
+      .verifying("tourTeamBattleArenaOnly", _.validTeamBattleFormat)
+      .verifying("tourTeamBattleNoCandidates", _.validCandidates)
       .verifying(
-        "Invalid max players - limit must be less than format default (faq) and greater than 1",
+        "tourInvalidMaxPlayers",
         _.validMaxPlayers,
       )
 }

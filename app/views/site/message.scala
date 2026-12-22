@@ -50,10 +50,10 @@ object message {
 
   def privateStudy(study: lila.study.Study)(implicit ctx: Context) =
     apply(
-      title = s"${usernameOrId(study.ownerId)}'s study",
+      title = trans.study.xStudy.txt(usernameOrId(study.ownerId)),
       back = routes.Study.allDefault(1).url.some,
     )(
-      "Sorry! This study is private, you cannot access it.",
+      trans.study.privateStudyNoAccess(),
       isGranted(_.StudyAdmin) option postForm(action := routes.Study.admin(study.id.value))(
         submitButton("View as admin")(cls := "button button-red"),
       ),
@@ -78,12 +78,12 @@ object message {
     }
 
   def authFailed(implicit ctx: Context) =
-    apply("403 - Access denied!") {
-      "You tried to visit a page you're not authorized to access."
+    apply(trans.accessDenied.txt()) {
+      trans.notAuthorizedToAccessPage()
     }
 
   def tooManyDrafts(nb: Int)(implicit ctx: Context) =
-    apply("Too many drafts")(
-      s"At most you might have ${nb} unpublished drafts at the same time.",
+    apply(trans.article.tooManyDrafts.txt())(
+      trans.article.maxDraftsX.pluralSame(nb),
     )
 }

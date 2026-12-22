@@ -452,13 +452,13 @@ final class Auth(env: Env) extends LilaController(env) {
     negotiate(
       html = fuccess {
         Redirect(requestNew)
-          .flashFailure("This link is invalid or has expired. Please request a new one.")
+          .flashFailure(lila.i18n.I18nKeys.linkInvalidOrExpired.txt())
       },
       json = notFoundJson("Invalid or expired link"),
     )
 
-  implicit private[controllers] val limitedDefault: Zero[Result] =
-    Zero[Result](TooManyRequests("Too many requests, try again later."))
+  implicit private[controllers] def limitedDefault(implicit ctx: Context): Zero[Result] =
+    Zero[Result](TooManyRequests(lila.i18n.I18nKeys.tooManyRequests.txt()))
 
   private[controllers] def RedirectToProfileIfLoggedIn(
       f: => Fu[Result],

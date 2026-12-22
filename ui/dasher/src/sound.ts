@@ -48,7 +48,7 @@ export function ctrl(soundData: SoundData, redraw: Redraw, close: Close): SoundC
       else soundApi.move();
 
       savePref('soundSet', { set: key }).catch(() =>
-        window.lishogi.announce({ msg: 'Failed to save sound preference' }),
+        window.lishogi.announce({ msg: i18n('failedToSavePreference') }),
       );
 
       redraw();
@@ -59,7 +59,7 @@ export function ctrl(soundData: SoundData, redraw: Redraw, close: Close): SoundC
       soundApi.play('low-time', 'clock');
 
       savePref('clockSoundSet', { set: key }).catch(() =>
-        window.lishogi.announce({ msg: 'Failed to save sound preference' }),
+        window.lishogi.announce({ msg: i18n('failedToSavePreference') }),
       );
 
       redraw();

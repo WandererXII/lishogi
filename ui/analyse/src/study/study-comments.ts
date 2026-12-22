@@ -1,7 +1,7 @@
 import { icons } from 'common/icons';
 import { richHTML } from 'common/rich-text';
 import { bind } from 'common/snabbdom';
-import { i18n } from 'i18n';
+import { i18n, i18nFormat, i18nVdom } from 'i18n';
 import { replaceI18nPatterns } from 'shogi/advice';
 import { usiToNotation } from 'shogi/notation';
 import { h, type VNode } from 'snabbdom';
@@ -10,7 +10,7 @@ import { nodeFullName } from '../util';
 import type { StudyCtrl } from './interfaces';
 
 function authorDom(author: Tree.CommentAuthor) {
-  if (!author) return 'Unknown';
+  if (!author) return i18n('unknown');
   if (typeof author === 'string') return author;
   else
     return h(
@@ -51,15 +51,16 @@ export function currentComments(ctrl: AnalyseCtrl, includingMine: boolean): VNod
               hook: bind(
                 'click',
                 _ => {
-                  if (confirm(`Delete ${authorText(by)}'s comment?`))
+                  if (confirm(i18nFormat('study:deleteCommentOfX', authorText(by))))
                     study.commentForm.delete(study.data.chapter.id, ctrl.path, comment.id);
                 },
                 ctrl.redraw,
               ),
             })
           : null,
-        authorDom(by),
-        ...(node.usi ? [' on ', h('span.node.inlined', nodeFullName(node))] : []),
+        ...(node.usi
+          ? i18nVdom('study:xOnY', authorDom(by), h('span.node.inlined', nodeFullName(node)))
+          : [authorDom(by)]),
         ': ',
         h('div.text', {
           hook: richHTML(

@@ -42,11 +42,11 @@ object SimulForm {
       Constraints maxLength 40,
       Constraints.pattern(
         regex = """[\p{L}\p{N}-\s:,;_]+""".r,
-        error = "Invalid characters",
+        error = "invalidCharacters",
       ),
       Constraint[String] { (t: String) =>
         if (t.toLowerCase contains "lishogi")
-          validation.Invalid(validation.ValidationError("Must not contain \"lishogi\""))
+          validation.Invalid(validation.ValidationError("mustNotContainLishogi"))
         else validation.Valid
       },
     )
@@ -105,7 +105,7 @@ object SimulForm {
               shogi.variant.Dobutsu.id,
             ) contains _,
           )
-        }.verifying("At least one variant", _.nonEmpty),
+        }.verifying("atLeastOneVariant", _.nonEmpty),
         "position"         -> optional(lila.common.Form.sfen.clean),
         "color"            -> stringIn(colors.toSet),
         "proMode"          -> boolean,
@@ -113,8 +113,8 @@ object SimulForm {
         "estimatedStartAt" -> optional(inTheFuture(ISODateTimeOrTimestamp.isoDateTimeOrTimestamp)),
         "team"             -> optional(nonEmptyText),
       )(Setup.apply)(Setup.unapply)
-        .verifying("Custom position allowed only with one variant", _.canHaveCustomPosition)
-        .verifying("Custom position is not valid", _.isCustomPositionValid),
+        .verifying("customPositionOneVariant", _.canHaveCustomPosition)
+        .verifying("customPositionInvalid", _.isCustomPositionValid),
     )
 
   case class Setup(

@@ -1,5 +1,6 @@
 import * as domData from 'common/data';
 import { bindDropdownMenu } from 'common/dropdown-menu';
+import { i18n } from 'i18n';
 
 window.lishogi.ready.then(() => {
   $('.dropdown-menu-open').each(function (this: HTMLElement) {
@@ -51,7 +52,7 @@ window.lishogi.ready.then(() => {
           if (request !== lastRequest) return;
 
           select($loadedLinks);
-          window.lishogi.announce({ msg: 'Failed to load the page. Please try again.' });
+          window.lishogi.announce({ msg: i18n('failedToLoadPage') });
         },
       );
     }

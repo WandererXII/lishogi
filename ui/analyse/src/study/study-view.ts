@@ -325,16 +325,16 @@ export function underboard(ctrl: AnalyseCtrl): MaybeVNodes {
         : commentForm.viewDisabled(
             ctrl,
             study.members.canContribute()
-              ? 'Press REC to comment moves'
-              : 'Only the study members can comment on moves',
+              ? i18n('study:pressRecToComment')
+              : i18n('study:onlyMembersCanComment'),
           );
       break;
     case 'glyphs':
       panel = ctrl.path
         ? study.vm.mode.write
           ? glyphForm.view(study.glyphForm)
-          : glyphForm.viewDisabled('Press REC to annotate moves')
-        : glyphForm.viewDisabled('Select a move to annotate');
+          : glyphForm.viewDisabled(i18n('study:pressRecToAnnotate'))
+        : glyphForm.viewDisabled(i18n('study:selectMoveToAnnotate'));
       break;
     case 'serverEval':
       panel = serverEvalView(study.serverEval);

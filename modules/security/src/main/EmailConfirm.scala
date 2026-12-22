@@ -66,7 +66,7 @@ ${trans.emailConfirm_ignore.txt("https://lishogi.org")}
 """,
         htmlBody = emailMessage(
           pDesc(trans.emailConfirm_click()),
-          potentialAction(metaName("Activate account"), Mailgun.html.url(url)),
+          potentialAction(metaName(trans.emailConfirm_action.txt()), Mailgun.html.url(url)),
           publisher(
             small(
               trans.common_note(Mailgun.html.noteLink),

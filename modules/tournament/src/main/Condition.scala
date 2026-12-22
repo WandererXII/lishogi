@@ -240,7 +240,7 @@ object Condition {
       "minRating"  -> optional(minRating),
       "teamMember" -> optional(teamMember),
     )(AllSetup.apply)(AllSetup.unapply)
-      .verifying("Invalid ratings", _.validRatings)
+      .verifying("tourInvalidRatings", _.validRatings)
 
     case class AllSetup(
         nbRatedGame: Option[NbRatedGame],

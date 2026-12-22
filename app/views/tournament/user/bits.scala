@@ -48,7 +48,7 @@ object bits {
             href := routes.Auth.signup.url,
           )(trans.signUp()),
         )
-      else "User not found",
+      else trans.userNotFound(),
     ),
   )
 

@@ -1,6 +1,6 @@
 import Editor from '@toast-ui/editor';
-import { initImageUpload } from 'common/image-upload';
-import { i18n } from 'i18n';
+import { maxImageSize } from 'common/image-upload';
+import { imageUploadTexts, initCoverImageUpload } from '../image-upload';
 
 function initEditor(selector: string, textareaSelector: string) {
   const el = document.querySelector<HTMLElement>(selector)!;
@@ -29,17 +29,15 @@ function initEditor(selector: string, textareaSelector: string) {
         blob: Blob | File,
         callback: (url: string, altText?: string) => void,
       ) => {
-        // Enforce the same size limit (8MB) as your standalone uploader
-        const maxSize = 8;
-        if (blob.size > maxSize * 1024 * 1024) {
-          alert(`File size must not exceed ${maxSize}MB.`);
+        if (blob.size > maxImageSize * 1024 * 1024) {
+          alert(imageUploadTexts().tooLarge);
           return;
         }
 
         // Enforce the same file type restrictions
         const allowed = ['image/jpeg', 'image/jpg', 'image/png'];
         if (!allowed.includes(blob.type)) {
-          alert('Only JPG and PNG images are allowed.');
+          alert(imageUploadTexts().invalidType);
           return;
         }
 
@@ -73,7 +71,7 @@ function initEditor(selector: string, textareaSelector: string) {
           callback(signedUrl, altText);
         } catch (err) {
           console.error('Image upload failed:', err);
-          alert(err instanceof Error ? err.message : 'Upload failed. Please try again.');
+          alert(err instanceof Error ? err.message : imageUploadTexts().failed);
         }
       },
     },
@@ -88,10 +86,5 @@ function initEditor(selector: string, textareaSelector: string) {
 window.lishogi.ready.then(() => {
   initEditor('#markdown-editor', '#form3-body');
 
-  initImageUpload({
-    selector: '#image-editor',
-    inputSelector: '#form3-image',
-    label: i18n('chooseFileOrDrag'),
-    stillUploading: i18n('imageStillUploading'),
-  });
+  initCoverImageUpload('#form3-image');
 });

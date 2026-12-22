@@ -1,10 +1,11 @@
+import { i18n } from 'i18n';
 import type { Hands, Pieces } from 'shogiground/types';
 import { dimensions } from 'shogiops/position/util';
 import { renderPieceKeys, renderPiecesOn, type Style } from './shogi';
 
 export const commands = {
   piece: {
-    help: 'p: Read locations of a piece type. Example: p N, p k.',
+    help: () => `p: ${i18n('nvui:readPieceLocations')}`,
     apply(c: string, pieces: Pieces, hands: Hands, style: Style): string | undefined {
       return tryC(c, /^p (p|l|n|s|g|b|r|k|\+p|\+l|\+n|\+s|\+b|\+r|d|h|t)$/i, p =>
         renderPieceKeys(pieces, hands, p, style),
@@ -12,7 +13,7 @@ export const commands = {
     },
   },
   scan: {
-    help: 's: Read pieces on a rank or file. Example: s 1, scan a.',
+    help: () => `s: ${i18n('nvui:readRankOrFile')}`,
     apply(c: string, pieces: Pieces, style: Style, variant: VariantKey): string | undefined {
       const dims = dimensions(variant);
       return tryC(c, /^s(?:can)? ([1-9][a-i]?|[a-i])$/i, p => {

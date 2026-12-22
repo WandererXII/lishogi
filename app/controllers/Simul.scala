@@ -154,7 +154,7 @@ final class Simul(
                     apiC.teamsIBelongTo(me) map { teams =>
                       rateLimited(
                         html.simul.form.create(
-                          form.withGlobalError("Too many simuls created, please try again later."),
+                          form.withGlobalError("tooManySimuls"),
                           teams,
                         ),
                       )

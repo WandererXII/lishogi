@@ -34,61 +34,55 @@ object bits {
       div(style := "padding: 20px 8px; text-align: center")(trans.settings.thisAccountIsClosed()),
     )
 
-  def signalBars(v: Int) =
-    raw {
-      val bars = (1 to 4).map { b =>
-        s"""<i${if (v < b) " class=\"off\"" else ""}></i>"""
-      } mkString ""
-      val title = v match {
-        case 1 => "Poor connection"
-        case 2 => "Decent connection"
-        case 3 => "Good connection"
-        case _ => "Excellent connection"
-      }
-      s"""<signal title="$title" class="q$v">$bars</signal>"""
+  private val signalTag = tag("signal")
+
+  def signalBars(v: Int)(implicit lang: Lang) = {
+    val label = v match {
+      case 1 => trans.poorConnection
+      case 2 => trans.decentConnection
+      case 3 => trans.goodConnection
+      case _ => trans.excellentConnection
     }
+    signalTag(title := label.txt(), cls := s"q$v")(
+      (1 to 4).map { b =>
+        i((v < b) option (cls := "off"))
+      },
+    )
+  }
 
   def perfTrophies(u: User, rankMap: lila.rating.UserRankMap)(implicit lang: Lang) =
     !u.lame ??
       rankMap.toList.sortBy(_._2).collect {
         case (perf, rank) if rank == 1 =>
-          span(cls := "trophy perf top1", title := s"${perf.trans} Champion!")(
+          span(cls := "trophy perf top1", title := trans.xChampion.txt(perf.trans))(
             img(src := staticUrl("images/trophy/Big-Gold-Cup.png")),
           )
         case (perf, rank) if rank <= 2 =>
-          span(cls := "trophy perf top2", title := s"${perf.trans} Top 2!")(
+          span(cls := "trophy perf top2", title := trans.xTopTwo.txt(perf.trans))(
             img(src := staticUrl("images/trophy/Big-Silver-Cup.png")),
           )
         case (perf, rank) if rank <= 3 =>
-          span(cls := "trophy perf top3", title := s"${perf.trans} Top 3 player!")(
+          span(cls := "trophy perf top3", title := trans.xTopThree.txt(perf.trans))(
             img(src := staticUrl("images/trophy/Fancy-Gold.png")),
           )
         case (perf, rank) if rank <= 10 =>
-          span(cls := "trophy perf top10", title := s"${perf.trans} Top 10 player!")(
+          span(cls := "trophy perf top10", title := trans.xTopTen.txt(perf.trans))(
             img(src := staticUrl("images/trophy/Gold-Cup.png")),
           )
       }
 
-  def claimTitle =
+  def claimTitle(implicit ctx: Context) =
     div(cls := "claim-title")(
       h2(dataIcon := Icons.toriGate, cls := "text")(
-        "Congratulations for breaking the 2500 rating threshold!",
+        trans.congratulationsRatingThreshold(2500),
       ),
-      p(
-        "To ensure honest players aren't falsely accused of cheating, we request titled players ",
-        "to identify themselves.",
-        "You can confirm your title and decide to remain anonymous. We will not reveal your identity.",
-      ),
-      p(
-        "Please contact us by email at ",
-        contactEmailLink,
-        ". You can also contact a moderator on lishogi.org.",
-      ),
+      p(trans.titleVerificationReason()),
+      p(trans.titleVerificationContact(contactEmailLink)),
       postForm(action := routes.Pref.verifyTitle)(
         button(cls := "button text", dataIcon := Icons.correct, name := "v", value := true)(
-          "Got it, thanks!",
+          trans.gotItThanks(),
         ),
-        button(cls := "button", name := "v", value := false)("I don't have an official title"),
+        button(cls := "button", name := "v", value := false)(trans.noOfficialTitle()),
       ),
     )
 

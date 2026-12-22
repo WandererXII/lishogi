@@ -1,6 +1,7 @@
 import { icons } from 'common/icons';
 import { richHTML } from 'common/rich-text';
 import { bind, onInsert } from 'common/snabbdom';
+import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type { StudyCtrl } from './interfaces';
 
@@ -27,7 +28,7 @@ export class DescriptionCtrl {
 }
 
 function descTitle() {
-  return 'Chapter pinned comment';
+  return i18n('study:pinnedChapterComment');
 }
 
 export function view(study: StudyCtrl): VNode | undefined {
@@ -43,7 +44,7 @@ export function view(study: StudyCtrl): VNode | undefined {
           h('a', {
             attrs: {
               'data-icon': icons.pencil,
-              title: 'Edit',
+              title: i18n('edit'),
             },
             hook: bind(
               'click',
@@ -56,10 +57,10 @@ export function view(study: StudyCtrl): VNode | undefined {
           h('a', {
             attrs: {
               'data-icon': icons.trashBin,
-              title: 'Delete',
+              title: i18n('delete'),
             },
             hook: bind('click', () => {
-              if (confirm('Delete permanent description?')) desc.save('');
+              if (confirm(i18n('study:deletePinnedComment'))) desc.save('');
             }),
           }),
         ])
@@ -89,7 +90,7 @@ function edit(ctrl: DescriptionCtrl, id: string): VNode {
       h('button.button.button-empty.button-red', {
         attrs: {
           'data-icon': icons.cancel,
-          title: 'Close',
+          title: i18n('close'),
         },
         hook: bind(
           'click',

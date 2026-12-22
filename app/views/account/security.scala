@@ -25,11 +25,10 @@ object security {
           h1(trans.security()),
           div(cls := "box__pad")(
             p(
-              "This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to ",
-              a(href := routes.Account.email)("check your recovery email address"),
-              " and ",
-              a(href := routes.Account.passwd)("change your password"),
-              ".",
+              trans.loggedInDevicesX(
+                a(href := routes.Account.email)(trans.checkYourRecoveryEmail()),
+                a(href := routes.Account.passwd)(trans.changeYourPassword()),
+              ),
             ),
             sessions.sizeIs > 1 option div(
               trans.alternativelyYouCanX(
@@ -71,7 +70,9 @@ object security {
             s.session.date.map { date =>
               p(cls := "date")(
                 momentFromNow(date),
-                curSessionId has s.session.id option span(cls := "current")("[CURRENT]"),
+                curSessionId has s.session.id option span(cls := "current")(
+                  s"[${trans.currentSession.txt()}]",
+                ),
               )
             },
           ),
@@ -96,24 +97,21 @@ object security {
             strong(client.origin),
             p(cls := "ua")(
               if (client.scopes.nonEmpty)
-                frag(
-                  "Third party application with permissions: ",
-                  client.scopes.map(_.name).mkString(", "),
-                )
-              else
-                frag("Third party application using only public data."),
+                trans.thirdPartyAppPermissionsX(client.scopes.map(_.name).mkString(", "))
+              else trans.thirdPartyAppPublicData(),
             ),
             client.usedAt map { usedAt =>
-              p(cls := "date")(
-                "Last used ",
-                momentFromNow(usedAt),
-              )
+              p(cls := "date")(trans.lastUsedX(momentFromNow(usedAt)))
             },
           ),
           td(
             postForm(action := routes.OAuth.revokeClient)(
               input(tpe := "hidden", name := "origin", value := client.origin),
-              submitButton(cls := "button button-red", title := "Revoke", dataIcon := Icons.cancel),
+              submitButton(
+                cls      := "button button-red",
+                title    := trans.revoke.txt(),
+                dataIcon := Icons.cancel,
+              ),
             ),
           ),
         )

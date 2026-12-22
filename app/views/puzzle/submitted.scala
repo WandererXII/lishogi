@@ -54,13 +54,18 @@ object submitted {
                 if (pager.nbResults == 0 && ctx.is(usr))
                   p(
                     if (~count > 0)
-                      s"Puzzles you have submitted are being verified (${~count} puzzles in queue). Thank you!"
-                    else "You have not submitted any puzzles, but you can always change that.",
+                      trans.puzzle.submissionsBeingVerified.pluralSame(~count)
+                    else trans.puzzle.noSubmissions(),
                   )
                 else
                   frag(
-                    p(strong(s"Found ${pager.nbResults} puzzles", showUsername(usr))),
-                    p(strong(s"Found ${~count} puzzles in queue")),
+                    p(
+                      strong(
+                        trans.puzzle.nbSubmittedByX
+                          .plural(pager.nbResults, pager.nbResults.localize, showUsername(usr)),
+                      ),
+                    ),
+                    p(strong(trans.puzzle.nbInQueue.pluralSame(~count))),
                     div(cls := "puzzle-of-player__pager infinitescroll")(
                       pager.currentPageResults.map { puzzle =>
                         div(cls := "puzzle-of-player__puzzle paginated")(
@@ -94,7 +99,7 @@ object submitted {
                       href := routes.Auth.signup.url,
                     )(trans.signUp()),
                   )
-                else p("User not found")
+                else p(trans.userNotFound())
             },
           ),
         ),

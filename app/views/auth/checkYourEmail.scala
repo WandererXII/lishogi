@@ -23,12 +23,12 @@ object checkYourEmail {
       )(
         h1(cls := "is-green text", dataIcon := Icons.correct)(trans.checkYourEmail()),
         p(trans.weHaveSentYouAnEmailClickTheLink()),
-        h2("Not receiving it?"),
+        h2(trans.notReceivingIt()),
         ol(
           li(h3(trans.ifYouDoNotSeeTheEmailCheckOtherPlaces())),
           userEmail.map(_.email).map { email =>
             li(
-              h3("Make sure your email address is correct:"),
+              h3(trans.makeSureEmailIsCorrect()),
               br,
               br,
               postForm(action := routes.Auth.fixEmail)(
@@ -39,16 +39,16 @@ object checkYourEmail {
                   name         := "email",
                   value        := form.flatMap(_("email").value).getOrElse(email.value),
                   data.current := email.value,
+                  data.error   := trans.`error.email_different`.txt(),
                 ),
                 embedJsUnsafe("""
 var email = document.getElementById("new-email");
-var currentError = "This is already your current email.";
 function checkEmail() {
-email.setCustomValidity(email.value === email.dataset.current ? currentError : "");
+email.setCustomValidity(email.value === email.dataset.current ? email.dataset.error : "");
 }
 checkEmail();
 email.addEventListener("input", checkEmail);"""),
-                submitButton(cls := "button")("Change it"),
+                submitButton(cls := "button")(trans.changeIt()),
                 form.map { f =>
                   errMsg(f("email"))
                 },
@@ -56,20 +56,20 @@ email.addEventListener("input", checkEmail);"""),
             )
           },
           li(
-            h3("Wait up to 5 minutes."),
+            h3(trans.waitUpToFiveMinutes()),
             br,
-            "Depending on your email provider, it can take a while to arrive.",
+            trans.emailMayTakeAWhile(),
           ),
           li(
-            h3("Still not getting it?"),
+            h3(trans.stillNotGettingIt()),
             br,
-            "Did you make sure your email address is correct?",
+            trans.didYouMakeSureEmailIsCorrect(),
             br,
-            "Did you wait 5 minutes?",
+            trans.didYouWaitFiveMinutes(),
             br,
-            "If so, ",
-            a(href := routes.Account.emailConfirmHelp)("proceed to this page to solve the issue"),
-            ".",
+            trans.ifSoX(
+              a(href := routes.Account.emailConfirmHelp)(trans.proceedToHelpPage()),
+            ),
           ),
         ),
       )

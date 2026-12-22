@@ -1,5 +1,5 @@
 import { icons } from 'common/icons';
-import { i18n } from 'i18n';
+import { i18n, i18nFormat } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type { DasherCtrl, Mode } from './dasher';
 import { view as pingView } from './ping';
@@ -87,7 +87,7 @@ export default function (ctrl: DasherCtrl): VNode {
           {
             attrs: {
               'data-icon': icons.correct,
-              title: 'Keyboard: z',
+              title: i18nFormat('keyboardX', 'z'),
             },
             hook: bind('click', () => window.lishogi.pubsub.emit('zen')),
           },

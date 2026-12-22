@@ -31,7 +31,7 @@ final class FormFactory {
     )(AiConfig.from)(_.>>)
       .verifying("invalidSfen", _.validSfen)
       .verifying("Invalid timemode", _.validTimeMode(ctx.isAuth))
-      .verifying("Can't play that time control with this variant", _.timeControlNonStandard)
+      .verifying("variantTimeControlUnavailable", _.timeControlNonStandard)
       .verifying(
         "Bots can't challenge the highest difficulty",
         _.validLevel(ctx.me.exists(_.isBot)),
@@ -53,7 +53,7 @@ final class FormFactory {
         "sfen"      -> sfenField,
         "proMode"   -> optional(boolean),
       )(FriendConfig.from)(_.>>)
-        .verifying("Invalid clock", _.validClock)
+        .verifying("invalidClock", _.validClock)
         .verifying("Invalid timemode", _.validTimeMode(ctx.isAuth))
         .verifying("Invalid speed", _.validSpeed(ctx.me.exists(_.isBot)))
         .verifying("invalidSfen", _.validSfen),
@@ -74,11 +74,11 @@ final class FormFactory {
         "ratingRange" -> optional(ratingRange),
         "color"       -> color,
       )(HookConfig.from)(_.>>)
-        .verifying("Invalid clock", _.validClock)
+        .verifying("invalidClock", _.validClock)
         .verifying("Invalid timemode", _.validTimeMode(ctx.isAuth))
-        .verifying("Can't create rated unlimited in lobby", _.noRatedUnlimited)
-        .verifying("Invalid handicap", _.validHandicap)
-        .verifying("Choose a colour for a handicap game", _.validHandicapColor),
+        .verifying("noRatedUnlimited", _.noRatedUnlimited)
+        .verifying("invalidHandicap", _.validHandicap)
+        .verifying("chooseColorForHandicap", _.validHandicapColor),
     )
   }
 

@@ -8,6 +8,7 @@ import views._
 import lila.app._
 import lila.common.HTTPRequest
 import lila.common.IpAddress
+import lila.i18n.{ I18nKeys => trans }
 
 final class ForumPost(env: Env) extends LilaController(env) with ForumController {
 
@@ -43,8 +44,8 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
       CategGrantWrite(categSlug) {
         implicit val req = ctx.body
         OptionFuResult(topicApi.show(categSlug, slug, page, ctx.me)) { case (categ, topic, posts) =>
-          if (topic.closed) fuccess(BadRequest("This topic is closed"))
-          else if (topic.isOld) fuccess(BadRequest("This topic is archived"))
+          if (topic.closed) fuccess(BadRequest(trans.thisTopicIsNowClosed.txt()))
+          else if (topic.isOld) fuccess(BadRequest(trans.thisTopicIsArchived.txt()))
           else
             forms.post
               .bindFromRequest()
@@ -83,29 +84,29 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
       val form         = forms.postEdit.bindFromRequest()
       // give the text back, so that it isn't lost
       def refused(status: Status, reason: String) =
-        status(s"$reason\n\nYour edit was not saved:\n\n${~form.data.get("changes")}")
+        status(s"$reason\n\n${trans.editWasNotSaved.txt()}\n\n${~form.data.get("changes")}")
       form.fold(
         _ =>
           refused(
             BadRequest,
-            s"A post must have between 3 and ${lila.forum.ForumForm.maxTextLength} characters.",
+            trans.postLengthXToY.txt(3, lila.forum.ForumForm.maxTextLength),
           ).fuccess,
         data =>
           CreateRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
             postApi.get(postId) flatMap {
-              case None => refused(NotFound, "Post no longer exists.").fuccess
+              case None => refused(NotFound, trans.postNoLongerExists.txt()).fuccess
               case Some((topic, post)) =>
                 isGrantedWrite(topic.categId) flatMap {
                   case false =>
-                    refused(Forbidden, "You cannot post to this category").fuccess
+                    refused(Forbidden, trans.cannotPostToCategory.txt()).fuccess
                   case true =>
                     postApi.editPost(topic, post, data.changes, me) map {
-                      case Left(reason)   => refused(BadRequest, reason)
+                      case Left(reason)   => refused(BadRequest, reason.txt())
                       case Right(newPost) => Redirect(routes.ForumPost.redirect(newPost.id))
                     }
                 }
             }
-          }(refused(TooManyRequests, "Too many requests. Try again later.").fuccess),
+          }(refused(TooManyRequests, trans.tooManyRequests.txt()).fuccess),
       )
     }
 

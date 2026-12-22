@@ -66,7 +66,7 @@ final class ChallengeApi(
           c       <- challengeMaker.makeTourChallenge(tour, arr, user)
           created <- create(c)
           createdChallenge <-
-            if (created) fuccess(c) else fufail("Couldn't create challenge")
+            if (created) fuccess(c) else fufail(lila.i18n.I18nKeys.failedToCreateChallenge.txt())
         } yield (createdChallenge)
       }
     }
@@ -75,10 +75,10 @@ final class ChallengeApi(
       tour: lila.tournament.Tournament,
       arr: lila.tournament.Arrangement,
       playersActive: Boolean,
-  ): Funit =
-    if (!tour.isStarted) fufail("The tournament is not in progress")
-    else if (arr.gameId.isDefined) fufail("This arrangement already has a game")
-    else if (!playersActive) fufail("A player of this arrangement left the tournament")
+  )(implicit lang: play.api.i18n.Lang): Funit =
+    if (!tour.isStarted) fufail(lila.i18n.I18nKeys.tourNotInProgress.txt())
+    else if (arr.gameId.isDefined) fufail(lila.i18n.I18nKeys.arrangementHasGame.txt())
+    else if (!playersActive) fufail(lila.i18n.I18nKeys.arrangementPlayerLeft.txt())
     else funit
 
   def byId = repo byId _

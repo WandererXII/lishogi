@@ -18,27 +18,28 @@ object chart {
     ) {
       div(cls := "tournament-stats")(
         div(cls := "box__pad")(
-          h1(showUsername(user, withOnline = true), " tournament stats"),
+          h1(trans.xTournamentStats(showUsername(user, withOnline = true))),
           p(
-            "The rank avg is a percentage of your ranking. Lower is better.",
+            trans.rankAvgExplanation(),
             br,
-            "For instance, being ranked 3 in a tournament of 100 players = 3%. ",
-            "Being ranked 10 in a tournament of 1000 players = 1%.",
+            trans.rankAvgExample(),
           ),
           p(
-            "All averages on this page are ",
-            a(href := "http://dictionary.reference.com/help/faq/language/d72.html")("medians"),
-            ".",
+            trans.averagesAreX(
+              a(href := "http://dictionary.reference.com/help/faq/language/d72.html")(
+                trans.medians(),
+              ),
+            ),
           ),
         ),
         table(cls := "slist slist-pad perf-results")(
           thead(
             tr(
               th,
-              th("Tournaments"),
-              th("Points avg"),
-              th("Points sum"),
-              th("Rank avg"),
+              th(trans.tournaments()),
+              th(trans.pointsAvg()),
+              th(trans.pointsSum()),
+              th(trans.rankAvg()),
             ),
           ),
           tbody(
@@ -54,7 +55,7 @@ object chart {
               }
             },
             tr(
-              th("Total"),
+              th(trans.totalRow()),
               td(data.allPerfResults.nb.localize),
               td(data.allPerfResults.points.median.map(_.localize)),
               td(data.allPerfResults.points.sum.localize),

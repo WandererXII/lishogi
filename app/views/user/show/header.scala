@@ -377,10 +377,10 @@ object header {
             a(
               href := routes.Plan.index,
               cls  := "trophy award patron icon3d",
-              ariaTitle(s"Patron since ${showDate(u.plan.sinceDate)}"),
+              ariaTitle(trans.patron.patronSinceX.txt(showDate(u.plan.sinceDate))),
             )(Icons.patron),
         ),
-        u.disabled option span(cls := "closed")("CLOSED"),
+        u.disabled option span(cls := "closed")(trans.closedAccount()),
       ),
       subHeader(u, info, social),
       notes(u, social, rejectedNote),

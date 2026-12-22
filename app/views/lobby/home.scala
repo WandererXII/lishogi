@@ -78,7 +78,7 @@ object home {
             ),
           ),
           div(cls := "lobby__counters")(
-            ctx.blind option h2("Counters"),
+            ctx.blind option h2(trans.counters()),
             a(
               id   := "nb_connected_players",
               href := ctx.noBlind.option(routes.User.list.url),
@@ -105,7 +105,7 @@ object home {
             else bits.lobbyApp
           },
         div(cls := "lobby__side")(
-          ctx.blind option h2("Highlights"),
+          ctx.blind option h2(trans.highlights()),
           ctx.noKid option st.section(cls := "lobby__streams")(
             views.html.streamer.bits liveStreams streams,
             streams.streams.nonEmpty option a(href := routes.Streamer.index(), cls := "more")(
@@ -116,7 +116,7 @@ object home {
           div(cls := "lobby__spotlights")(bits.spotlights(simuls, tours, isFeaturable)),
           (if (ctx.isAuth)
              div(cls := "timeline")(
-               ctx.blind option h2("Timeline"),
+               ctx.blind option h2(trans.timeline()),
                views.html.timeline entries userTimeline,
                userTimeline.nonEmpty option a(cls := "more", href := routes.Timeline.home)(
                  trans.more(),
@@ -125,7 +125,7 @@ object home {
              )
            else
              div(cls := "about-side")(
-               ctx.blind option h2("About"),
+               ctx.blind option h2(trans.aboutHeading()),
                trans.xIsAFreeYLibreOpenSourceShogiServer(
                  "Lishogi",
                  a(cls := "blue", href := routes.Plan.features)(trans.really.txt()),
@@ -165,7 +165,7 @@ object home {
         bits.studies(studies),
         bits.forumRecent(forumRecent),
         div(cls := "lobby__about")(
-          ctx.blind option h2("About"),
+          ctx.blind option h2(trans.aboutHeading()),
           a(href := "/about")(trans.aboutX("Lishogi")),
           a(href := "/faq")(trans.faq.faqAbbreviation()),
           a(href := "/contact")(trans.contact.contact()),

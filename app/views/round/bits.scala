@@ -56,15 +56,14 @@ object bits {
       h3(
         simul.map { s =>
           span(cls := "simul")(
-            a(href := routes.Simul.show(s.id))("SIMUL"),
-            span(cls := "win")(s.wins, " W"),
+            a(href := routes.Simul.show(s.id))(trans.simulLabel()),
+            span(cls := "win")(trans.nbWinsShort(s.wins)),
             " / ",
-            span(cls := "draw")(s.draws, " D"),
+            span(cls := "draw")(trans.nbDrawsShort(s.draws)),
             " / ",
-            span(cls := "loss")(s.losses, " L"),
+            span(cls := "loss")(trans.nbLossesShort(s.losses)),
             " / ",
-            s.ongoing,
-            " ongoing",
+            trans.nbOngoingShort(s.ongoing),
           )
         } getOrElse trans.currentGames(),
         "round-toggle-autoswitch" pipe { id =>

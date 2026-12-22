@@ -208,7 +208,7 @@ final class Account(
                 .flashFailure(lila.i18n.I18nKeys.`error.email_unique`.txt())
             case Result.InvalidToken =>
               Redirect(routes.Account.email)
-                .flashFailure("This link is no longer valid, or is for a different account.")
+                .flashFailure(lila.i18n.I18nKeys.linkInvalidOrOtherAccount.txt())
           }
       }
     }
@@ -411,10 +411,10 @@ final class Account(
             },
           data =>
             env.security.reopen.findClosed(data.username) flatMap {
-              case Left((code, msg)) =>
+              case Left((code, error)) =>
                 lila.mon.user.auth.reopenRequest(code).increment()
                 env.security.forms.reopenWithCaptcha map { case (form, captcha) =>
-                  BadRequest(html.account.reopen.form(form, captcha, msg.some))
+                  BadRequest(html.account.reopen.form(form, captcha, error.txt().some))
                 }
               case Right(user) =>
                 rateLimits.accountRecovery(data.realEmail, ctx.req) {

@@ -42,7 +42,7 @@ ${Mailgun.txt.serviceNote}
         htmlBody = emailMessage(
           pDesc(trans.emailChange_intro()),
           p(trans.emailChange_click()),
-          potentialAction(metaName("Change email address"), Mailgun.html.url(url)),
+          potentialAction(metaName(lila.i18n.I18nKeys.changeEmail.txt()), Mailgun.html.url(url)),
           serviceNote,
         ).some,
       )

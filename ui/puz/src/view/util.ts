@@ -1,3 +1,4 @@
+import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type { Config, Run } from '../interfaces';
 import { getNow } from '../util';
@@ -21,7 +22,7 @@ export const renderCombo =
     return h('div.puz-combo', [
       h('div.puz-combo__counter', [
         h('span.puz-combo__counter__value', run.combo.current),
-        h('span.puz-combo__counter__combo', 'COMBO'),
+        h('span.puz-combo__counter__combo', i18n('storm:combo').toUpperCase()),
       ]),
       h('div.puz-combo__bars', [
         h('div.puz-combo__bar', [

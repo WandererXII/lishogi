@@ -1,5 +1,6 @@
 import { type Prop, prop } from 'common/common';
 import throttle from 'common/throttle';
+import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
 import { currentComments } from './study-comments';
@@ -55,7 +56,7 @@ export function view(root: AnalyseCtrl): VNode {
   const study = root.study!;
   const ctrl = study.commentForm;
   const current = ctrl.current();
-  if (!current) return viewDisabled(root, 'Select a move to comment');
+  if (!current) return viewDisabled(root, i18n('study:selectMoveToComment'));
   const setupTextarea = (vnode: VNode, old?: VNode) => {
     const el = vnode.elm as HTMLInputElement;
     const newKey = current.chapterId + current.path;

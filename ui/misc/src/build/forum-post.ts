@@ -17,7 +17,7 @@ window.lishogi.ready.then(() => {
         })
         .catch(() => {
           $post.removeClass('deleting');
-          window.lishogi.announce({ msg: 'Failed to delete the post' });
+          window.lishogi.announce({ msg: i18n('failedToDeletePost') });
         });
       return false;
     })
@@ -130,7 +130,7 @@ window.lishogi.ready.then(() => {
           $rels.removeClass('loading');
         })
         .catch(() => {
-          window.lishogi.announce({ msg: 'Failed to send forum post reaction' });
+          window.lishogi.announce({ msg: i18n('failedToReact') });
           $rels.removeClass('loading');
         });
     }

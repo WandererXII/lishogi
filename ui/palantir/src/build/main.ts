@@ -1,13 +1,28 @@
 import { icons } from 'common/icons';
 import { reverse } from 'common/string';
+import { i18n } from 'i18n';
 import Peer from 'peerjs';
 import type { VNode } from 'snabbdom';
 import type { Palantir, PalantirOpts, State } from '../interface';
 
+function stateName(state: State): string {
+  switch (state) {
+    case 'on':
+      return i18n('voiceChatOn');
+    case 'off':
+    case 'stopping':
+      return i18n('voiceChatOff');
+    case 'failed':
+      return i18n('voiceChatFailed');
+    default:
+      return i18n('voiceChatConnecting');
+  }
+}
+
 function main(opts: PalantirOpts): Palantir | undefined {
   const devices = navigator.mediaDevices;
   if (!devices) {
-    alert('Voice chat requires navigator.mediaDevices');
+    alert(i18n('voiceChatRequiresMediaDevices'));
     return;
   }
 
@@ -253,7 +268,7 @@ function main(opts: PalantirOpts): Palantir | undefined {
             {
               attrs: {
                 'data-icon': icons.call,
-                title: `Voice chat: ${state}`,
+                title: `${i18n('voiceChat')}: ${stateName(state)}`,
                 'data-count': state == 'on' ? connections.length + 1 : 0,
               },
               hook: {

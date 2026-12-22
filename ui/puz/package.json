@@ -13,6 +13,7 @@
   "dependencies": {
     "breakpoint-sass": "catalog:",
     "common": "workspace:*",
+    "i18n": "workspace:*",
     "shogi": "workspace:*",
     "shogiground": "catalog:",
     "shogiops": "catalog:",

@@ -13,7 +13,7 @@ function button(ctrl: TournamentController): VNode {
     class: { active: ctrl.searching },
     attrs: {
       'data-icon': ctrl.searching ? icons.cancel : icons.search,
-      title: 'Search tournament players',
+      title: i18n('searchTournamentPlayers'),
     },
     hook: bind('click', ctrl.toggleSearch, ctrl.redraw),
   });

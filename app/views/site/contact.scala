@@ -84,21 +84,21 @@ object contact {
             reopenLeaf("login"),
             Leaf(
               "dns",
-              "\"This site can’t be reached\"",
+              cannotReachSite(),
               frag(
-                p("If you can't reach Lishogi, and your browser says something like:"),
+                p(cannotReachIntro()),
                 ul(
-                  li("This site can't be reached."),
-                  li(strong("lishogi.org"), "’s server IP address could not be found."),
-                  li("We can’t connect to the server at lishogi.org."),
+                  li(browserCannotReach()),
+                  li(browserNoAddress(strong("lishogi.org"))),
+                  li(browserCannotConnect()),
                 ),
-                p("Then you have a ", strong("DNS issue"), "."),
+                p(thenYouHaveX(strong(dnsIssue()))),
                 p(
-                  "There's nothing we can do about it, but ",
-                  a("here's how you can fix it")(
-                    href := "https://www.wikihow.com/Fix-DNS-Server-Not-Responding-Problem",
+                  nothingWeCanDoX(
+                    a(href := "https://www.wikihow.com/Fix-DNS-Server-Not-Responding-Problem")(
+                      howToFixDns(),
+                    ),
                   ),
-                  ".",
                 ),
               ),
             ),
@@ -156,7 +156,7 @@ object contact {
           ).map { case (reason, name) =>
             Leaf(
               reason,
-              frag("Report a player for ", name),
+              reportPlayerForX(name),
               frag(
                 p(
                   a(href := routes.Report.form)(toReportAPlayer(name)),
@@ -226,9 +226,9 @@ object contact {
             ),
             Leaf(
               "other-bug",
-              "Other bug",
+              otherBug(),
               frag(
-                p("If you found a new bug, you may report it:"),
+                p(foundNewBug()),
                 howToReportBugs,
               ),
             ),
@@ -284,20 +284,10 @@ object contact {
               "gdpr",
               "GDPR",
               frag(
-                p(
-                  "If you are a European citizen, you may request the deletion of your Lishogi account.",
-                ),
-                p(
-                  "First, ",
-                  a(href := routes.Account.close)("close your account"),
-                  ".",
-                ),
-                p(
-                  s"Then send us an email at $contactEmail to request the definitive erasure of all data linked to the account.",
-                ),
-                p(
-                  "Note that games are facts, not personal information. And as such they are never deleted.",
-                ),
+                p(gdprDeletion()),
+                p(gdprFirstX(a(href := routes.Account.close)(gdprCloseAccount()))),
+                p(gdprThenEmailX(contactEmail)),
+                p(gdprGamesAreKept()),
               ),
             ),
             Leaf(
@@ -318,14 +308,14 @@ object contact {
       case Leaf(_, _, content) =>
         List(
           div(makeId(node.id), cls := "node leaf")(
-            h2(parent map goBack, node.name),
+            h2(parent.map(goBack(_)), node.name),
             div(cls := "content")(content),
           ),
         )
       case branch @ Branch(id, _, children) =>
         frag(
           div(makeId(node.id), cls := s"node branch $id")(
-            h2(parent map goBack, node.name),
+            h2(parent.map(goBack(_)), node.name),
             div(cls := "links")(
               children map { child =>
                 a(makeLink(child.id))(child.name)
@@ -341,8 +331,8 @@ object contact {
   private def makeId(id: String)   = st.id := s"help-$id"
   private def makeLink(id: String) = href  := s"#help-$id"
 
-  private def goBack(parent: Node): Frag =
-    a(makeLink(parent.id), cls := "back", dataIcon := Icons.left, title := "Go back")
+  private def goBack(parent: Node)(implicit ctx: Context): Frag =
+    a(makeLink(parent.id), cls := "back", dataIcon := Icons.left, title := trans.back.txt())
 
   def apply()(implicit ctx: Context) =
     help.layout(

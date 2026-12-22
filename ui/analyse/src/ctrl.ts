@@ -16,7 +16,7 @@ import { type StoredBooleanProp, storedProp } from 'common/storage';
 import throttle from 'common/throttle';
 import { debounce } from 'common/timings';
 import * as game from 'game';
-import { i18n, i18nPluralSame } from 'i18n';
+import { i18n, i18nFormat, i18nPluralSame } from 'i18n';
 import { i18nVariant } from 'i18n/variant';
 import { flipMetaPlayers, plyColor, usiToRole } from 'shogi/common';
 import { isImpasse as impasse } from 'shogi/impasse';
@@ -68,7 +68,6 @@ import type GamebookPlayCtrl from './study/gamebook/gamebook-play-ctrl';
 import type { StudyCtrl } from './study/interfaces';
 import makeStudy from './study/study-ctrl';
 import { type TreeView, ctrl as treeViewCtrl } from './tree-view/tree-view';
-import * as util from './util';
 
 const li = window.lishogi;
 
@@ -508,7 +507,7 @@ export default class AnalyseCtrl {
             alert(t);
           });
         } catch {
-          alert(`Cannot import notation - ${error}`);
+          alert(i18nFormat('cannotImportNotationX', error));
         }
         this.redirecting = false;
         this.redraw();
@@ -674,7 +673,7 @@ export default class AnalyseCtrl {
     if (
       (count.nodes >= 10 || count.comments > 0) &&
       !confirm(
-        `${i18n('delete').toUpperCase()}: ${i18nPluralSame('nbMoves', count.nodes)}${count.comments ? ` and ${util.plural('comment', count.comments)}` : ''}?`,
+        `${i18n('delete').toUpperCase()}: ${i18nPluralSame('nbMoves', count.nodes)}${count.comments ? `, ${i18nPluralSame('nbComments', count.comments)}` : ''}?`,
       )
     )
       return;

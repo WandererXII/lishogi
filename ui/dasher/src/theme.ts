@@ -29,7 +29,7 @@ export function ctrl(data: ThemeData, redraw: Redraw, open: Open): ThemeCtrl {
       data.current = key;
       applyTheme(key, data.list);
       savePref('theme', { theme: key }).catch(() =>
-        window.lishogi.announce({ msg: 'Failed to save theme preference' }),
+        window.lishogi.announce({ msg: i18n('failedToSavePreference') }),
       );
       redraw();
     },
@@ -37,7 +37,7 @@ export function ctrl(data: ThemeData, redraw: Redraw, open: Open): ThemeCtrl {
       data.thickGrid = isThick;
       applyThickGrid(isThick);
       savePref('thickGrid', { thickGrid: isThick ? 1 : 0 }).catch(() =>
-        window.lishogi.announce({ msg: 'Failed to save preference' }),
+        window.lishogi.announce({ msg: i18n('failedToSavePreference') }),
       );
       redraw();
     },

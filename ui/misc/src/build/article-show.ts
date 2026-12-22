@@ -1,5 +1,5 @@
 import { icons } from 'common/icons';
-import { i18n } from 'i18n';
+import { i18n, i18nPluralSame } from 'i18n';
 
 const defaultMaxCategs = 3;
 
@@ -83,7 +83,7 @@ window.lishogi.ready.then(() => {
         if (!on && selected.size >= maxCategs) {
           window.lishogi.announce({
             tpe: 'failure',
-            msg: `Max ${maxCategs} categories can be set`,
+            msg: i18nPluralSame('article:maxCategoriesX', maxCategs),
           });
           return;
         }
@@ -110,7 +110,7 @@ window.lishogi.ready.then(() => {
           url: { v: String(likedAfter) },
         });
       } catch (_) {
-        window.lishogi.announce({ tpe: 'failure', msg: 'Failed to save your like' });
+        window.lishogi.announce({ tpe: 'failure', msg: i18n('article:failedToSaveLike') });
         return;
       }
 

@@ -1,6 +1,6 @@
 import { randomNumber } from 'common/common';
 import throttle from 'common/throttle';
-import { i18n } from 'i18n';
+import { i18n, i18nFormat } from 'i18n';
 import type TournamentController from './ctrl';
 import type { Arrangement } from './interfaces';
 
@@ -48,7 +48,7 @@ function challenge(ctrl: TournamentController, a: Arrangement): Promise<any> {
           alert(t.error || t);
         });
       } catch {
-        alert(`Cannot challenge player - ${err}`);
+        alert(i18nFormat('cannotChallengeX', err));
       }
     });
 }

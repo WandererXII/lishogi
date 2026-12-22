@@ -48,9 +48,7 @@ object signup {
   private def agreement(form: play.api.data.Field, error: Boolean)(implicit ctx: Context) =
     div(cls := "agreement")(
       error option p(
-        strong(cls := "error")(
-          "You must agree to the Lishogi policies listed below:",
-        ),
+        strong(cls := "error")(trans.mustAgreeToPolicies()),
       ),
       agreements.map { case (field, i18n) =>
         form3.checkbox(form(field), i18n(), required = true)

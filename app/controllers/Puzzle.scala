@@ -105,8 +105,8 @@ final class Puzzle(
       }
     }
 
-  private def redirectNoPuzzle =
-    Redirect(routes.Puzzle.themes).flashFailure("No more puzzles available! Try another theme.")
+  private def redirectNoPuzzle(implicit ctx: Context) =
+    Redirect(routes.Puzzle.themes).flashFailure(lila.i18n.I18nKeys.puzzle.noMorePuzzles.txt())
 
   private def nextPuzzleForMe(theme: PuzzleTheme.Key)(implicit ctx: Context): Fu[Option[Puz]] =
     (ctx.me match {
@@ -394,9 +394,7 @@ final class Puzzle(
           } {
             TooManyRequests(
               html.puzzle.form(
-                form.withGlobalError(
-                  "You can submit at most 30 positions per day. Try again later.",
-                ),
+                form.withGlobalError("puzzle:tooManySubmittedX", 30),
               ),
             ).fuccess
           }

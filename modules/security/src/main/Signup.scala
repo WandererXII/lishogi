@@ -190,10 +190,10 @@ object Signup {
   sealed abstract private[security] class Trap(val message: String, val cost: Int)
 
   private[security] object Trap {
-    case object Honeypot extends Trap("Sign up failed. Please try again.", 5)
-    case object TooFast  extends Trap("Please wait a few seconds and try again.", 1)
-    case object Expired  extends Trap("This form has expired. Please try again.", 1)
-    case object Forged   extends Trap("This form has expired. Please try again.", 3)
+    case object Honeypot extends Trap("signupFailed", 5)
+    case object TooFast  extends Trap("waitFewSecondsAndTryAgain", 1)
+    case object Expired  extends Trap("formExpired", 1)
+    case object Forged   extends Trap("formExpired", 3)
   }
 
   private[security] def trap(data: SecurityForm.SignupData, formTimer: FormTimer): Option[Trap] =

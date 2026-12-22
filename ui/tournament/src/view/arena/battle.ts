@@ -1,7 +1,7 @@
 import { randomNumber } from 'common/common';
 import { icons } from 'common/icons';
 import { bind, type MaybeVNode, onInsert } from 'common/snabbdom';
-import { i18nPluralSame } from 'i18n';
+import { i18n, i18nPluralSame } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
 import type { RankedTeam, TeamBattle } from '../../interfaces';
@@ -32,11 +32,11 @@ export function joinWithTeamSelector(ctrl: TournamentController): VNode {
             hook: bind('click', onClose),
           }),
           h('div.team-picker', [
-            h('h2', 'Pick your team'),
+            h('h2', i18n('team:pickYourTeam')),
             h('br'),
             ...(tb.joinWith?.length
               ? [
-                  h('p', 'Which team will you represent in this battle?'),
+                  h('p', i18n('team:whichTeam')),
                   ...tb.joinWith.map(id =>
                     h(
                       'a.button',
@@ -48,7 +48,7 @@ export function joinWithTeamSelector(ctrl: TournamentController): VNode {
                   ),
                 ]
               : [
-                  h('p', 'You must join one of these teams to participate!'),
+                  h('p', i18n('team:mustJoinTeam')),
                   h(
                     'ul',
                     shuffleArray(Object.keys(tb.teams)).map(t =>

@@ -18,6 +18,7 @@ import {
   validUsi,
 } from 'nvui/shogi';
 import { replaceI18nPatterns } from 'shogi/advice';
+import { colorName } from 'shogi/color-name';
 import { engineNameFromCode } from 'shogi/engine-name';
 import { usiToNotation } from 'shogi/notation';
 import { h, type VNode } from 'snabbdom';
@@ -37,16 +38,14 @@ function main(redraw: Redraw) {
   const analysisInProgress = prop(false);
 
   window.lishogi.pubsub.on('analysis.server.progress', (data: AnalyseData) => {
-    if (data.analysis && !data.analysis.partial) notify.set('Server-side analysis complete');
+    if (data.analysis && !data.analysis.partial) notify.set(i18n('nvui:analysisComplete'));
   });
 
   return {
     render(ctrl: AnalyseController): VNode {
       const d = ctrl.data;
       const style = moveStyle.get();
-      const variantNope =
-        !supportedVariant(d.game.variant.key) &&
-        'Sorry, this variant is not supported in blind mode.';
+      const variantNope = !supportedVariant(d.game.variant.key) && i18n('nvui:variantNotSupported');
       const chapter = ctrl.study?.currentChapter();
       if (chapter && lastChapterId && chapter.id !== lastChapterId)
         setTimeout(() => notify.set(i18nFormat('study:chapterX', chapter.name)), 0);
@@ -72,7 +71,10 @@ function main(redraw: Redraw) {
           variantNope ? h('p', variantNope) : null,
           h('h2', i18n('nvui:gameInfo')),
           ...(['sente', 'gote'] as const).map(color =>
-            h('p', [`${color} player: `, renderPlayer(ctrl, playerByColor(d, color))]),
+            h('p', [
+              `${i18nFormat('nvui:xPlayer', colorName(color, ctrl.isHandicap()))}: `,
+              renderPlayer(ctrl, playerByColor(d, color)),
+            ]),
           ),
           h('p', `${d.game.rated ? i18n('rated') : i18n('casual')}`),
           ...(ctrl.study ? renderChapters(ctrl.study) : []),
@@ -189,11 +191,11 @@ function main(redraw: Redraw) {
           h('p', i18n('nvui:useArrowKeys')),
           h('h2', i18n('nvui:commands')),
           h('p', [
-            'Type these commands in the command input.',
+            i18n('nvui:typeInCommandInput'),
             h('br'),
-            commands.piece.help,
+            commands.piece.help(),
             h('br'),
-            commands.scan.help,
+            commands.scan.help(),
             h('br'),
           ]),
         ]),
@@ -217,7 +219,7 @@ function onSubmit(
     else {
       const usi = validUsi(input, ctrl.node.sfen, ctrl.data.game.variant.key);
       if (usi) ctrl.sendUsi(usi);
-      else notify('Invalid command');
+      else notify(i18n('nvui:invalidCommand'));
     }
     $input.val('');
     return false;
@@ -241,7 +243,7 @@ function onCommand(
   notify(
     commands.piece.apply(c, pieces, hands, style) ||
       commands.scan.apply(c, pieces, style, ctrl.data.game.variant.key) ||
-      `Invalid command: ${c}`,
+      i18nFormat('nvui:invalidCommandX', c),
   );
 }
 
@@ -269,7 +271,9 @@ function renderAcpl(
         : anal.partial
           ? i18n('nvui:acplPending')
           : i18n('nvui:acplUnavailable');
-    res.push(h('h3', `${color} player: ${acplText}`));
+    res.push(
+      h('h3', `${i18nFormat('nvui:xPlayer', colorName(color, ctrl.isHandicap()))}: ${acplText}`),
+    );
     const nodes = analysisNodes.filter(n => (n.ply % 2 === 1) === (color === 'sente'));
     // placeholder + synced value: every listed move stays selectable from any position
     const current = nodes.some(n => n.ply === ctrl.node.ply) ? String(ctrl.node.ply) : '';
@@ -323,7 +327,7 @@ function requestAnalysisButton(
   inProgress: Prop<boolean>,
   notify: (msg: string) => void,
 ) {
-  if (inProgress()) return h('p', 'Server-side analysis in progress');
+  if (inProgress()) return h('p', i18n('nvui:analysisInProgress'));
   if (ctrl.ongoing || ctrl.synthetic || !analysable(ctrl.data)) return undefined;
   if (!document.body.dataset.user) return h('p', i18n('youNeedAnAccountToDoThat'));
   return h(
@@ -334,18 +338,18 @@ function requestAnalysisButton(
           .text('POST', `/${ctrl.data.game.id}/request-analysis`)
           .then(() => {
             inProgress(true);
-            notify('Server-side analysis in progress');
+            notify(i18n('nvui:analysisInProgress'));
           })
           .catch((res: Response) => {
             notify(
               res?.status === 429
                 ? i18n('study:analysisRequestDeclined')
-                : 'Cannot run server-side analysis',
+                : i18n('nvui:cannotRunAnalysis'),
             );
           });
       }),
     },
-    'Request a computer analysis',
+    i18n('requestAComputerAnalysis'),
   );
 }
 
@@ -586,7 +590,7 @@ function userHtml(ctrl: AnalyseController, player: Player) {
         rating ? ` ${rating}` : '',
         ` ${ratingDiff}`,
       ])
-    : player.name || 'Anonymous';
+    : player.name || i18n('anonymousUser');
 }
 
 function playerByColor(d: AnalyseData, color: Color) {

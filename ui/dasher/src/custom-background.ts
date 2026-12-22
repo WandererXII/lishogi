@@ -1,7 +1,7 @@
 import { onInsert } from 'common/snabbdom';
 import { camelToKebab } from 'common/string';
 import { debounce } from 'common/timings';
-import { i18n } from 'i18n';
+import { i18n, i18nFormat } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import {
   colorPicker,
@@ -55,7 +55,7 @@ const saveCustomTheme: (data: CustomBackgroundData) => void = debounce(
   (data: CustomBackgroundData) => {
     window.lishogi.xhr
       .text('POST', '/pref/customBackground', { formData: data })
-      .catch(() => window.lishogi.announce({ msg: 'Failed to save custom background' }));
+      .catch(() => window.lishogi.announce({ msg: i18n('failedToSavePreference') }));
   },
   750,
 );
@@ -121,10 +121,10 @@ export function view(ctrl: CustomBackgroundCtrl): VNode {
         h('div.list', [
           presetSelection(ctrl),
           colorInput('bgPage', ctrl, i18n('backgroundColor')),
-          colorInput('font', ctrl, 'Font:'),
-          colorInput('accent', ctrl, 'Color #1:'),
-          colorInput('primary', ctrl, 'Color #2:'),
-          colorInput('secondary', ctrl, 'Color #3:'),
+          colorInput('font', ctrl, i18n('fontColor')),
+          colorInput('accent', ctrl, i18nFormat('colorNumberX', 1)),
+          colorInput('primary', ctrl, i18nFormat('colorNumberX', 2)),
+          colorInput('secondary', ctrl, i18nFormat('colorNumberX', 3)),
           colorInput('brag', ctrl, `${i18n('patron:lishogiPatron')}:`),
           colorInput('green', ctrl, `${i18n('success')}:`),
           colorInput('red', ctrl, `${i18n('error.unknown')}:`),

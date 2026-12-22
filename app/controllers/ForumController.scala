@@ -26,7 +26,7 @@ private[controllers] trait ForumController extends forum.Granter { self: LilaCon
   )(a: => Fu[A])(implicit ctx: Context): Fu[Result] =
     isGrantedWrite(categSlug) flatMap { granted =>
       if (granted) a
-      else fuccess(Forbidden("You cannot post to this category"))
+      else fuccess(Forbidden(lila.i18n.I18nKeys.cannotPostToCategory.txt()))
     }
 
   protected def CategGrantMod[A <: Result](
@@ -34,6 +34,6 @@ private[controllers] trait ForumController extends forum.Granter { self: LilaCon
   )(a: => Fu[A])(implicit ctx: Context): Fu[Result] =
     isGrantedMod(categSlug) flatMap { granted =>
       if (granted | isGranted(_.ModerateForum)) a
-      else fuccess(Forbidden("You cannot post to this category"))
+      else fuccess(Forbidden(lila.i18n.I18nKeys.cannotPostToCategory.txt()))
     }
 }

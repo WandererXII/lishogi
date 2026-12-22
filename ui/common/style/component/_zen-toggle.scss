@@ -5,6 +5,7 @@
   position: absolute;
   padding: 0.5em 1em;
   opacity: 0.5;
+  text-transform: uppercase;
   z-index: z.get('zen-toggle');
   display: none;
   border-bottom-right-radius: variables.$box-radius-size;

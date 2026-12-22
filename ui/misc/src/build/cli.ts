@@ -1,6 +1,7 @@
 import { loadCssPath, loadLishogiScript } from 'common/assets';
 import { modalJs } from 'common/modal';
 import { escapeHtml } from 'common/string';
+import { i18n, i18nFormat } from 'i18n';
 
 function main(opts: { $wrap: JQuery; toggle: () => void }): void {
   const $input = opts.$wrap.find<HTMLInputElement>('input');
@@ -44,30 +45,30 @@ function command(q: string) {
   else if (is('light dark transp')) getDasher(dasher => dasher.subs.background.set(exec));
   else if (is('stream') && parts[1]) location.href = `/streamer/${parts[1]}`;
   else if (is('help')) help();
-  else alert(`Unknown command: "${q}". Type /help for the list of commands`);
+  else alert(i18nFormat('unknownCommandX', q));
 }
 
 function commandHelp(aliases: string, args: string, desc: string) {
   return `<div class="command"><div>${aliases
     .split(' ')
     .map(a => `<p>${a} ${escapeHtml(args)}</p>`)
-    .join('')}</div> <span>${desc}<span></div>`;
+    .join('')}</div> <span>${escapeHtml(desc)}<span></div>`;
 }
 
 function help() {
   loadCssPath('misc.clinput.help');
   modalJs({
     class: 'clinput-help',
-    content: `<h3>Commands</h3>
-    ${commandHelp('/tv /follow', ' <user>', 'Watch someone play')}
-    ${commandHelp('/play /challenge /match', ' <user>', 'Challenge someone to play')}
-    ${commandHelp('/light /dark /transp', '', 'Change the background theme')}
-    ${commandHelp('/stream', '<user>', 'Watch someone stream')}
-    <h3>Global hotkeys</h3>
-    ${commandHelp('s', '', 'Search for a user')}
-    ${commandHelp('/', '', 'Type a command')}
-    ${commandHelp('c', '', 'Focus the chat input')}
-    ${commandHelp('esc', '', 'Close modals like this one')}`,
+    content: `<h3>${escapeHtml(i18n('cliCommands'))}</h3>
+    ${commandHelp('/tv /follow', ' <user>', i18n('watchSomeonePlay'))}
+    ${commandHelp('/play /challenge /match', ' <user>', i18n('challengeSomeone'))}
+    ${commandHelp('/light /dark /transp', '', i18n('changeBackgroundTheme'))}
+    ${commandHelp('/stream', '<user>', i18n('watchSomeoneStream'))}
+    <h3>${escapeHtml(i18n('globalHotkeys'))}</h3>
+    ${commandHelp('s', '', i18n('searchForUser'))}
+    ${commandHelp('/', '', i18n('typeACommand'))}
+    ${commandHelp('c', '', i18n('focusChatInput'))}
+    ${commandHelp('esc', '', i18n('closeModals'))}`,
   });
 }
 

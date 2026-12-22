@@ -1,16 +1,29 @@
 import { icons } from './icons';
+import { escapeHtml } from './string';
 
 interface ImageUploadConfig {
   selector: string;
   inputSelector: string;
-  label: string;
-  stillUploading: string;
+  texts: ImageUploadTexts;
 }
 
-const maxSize = 8;
+export interface ImageUploadTexts {
+  label: string;
+  hint: string;
+  upload: string;
+  uploading: string;
+  stillUploading: string;
+  preview: string;
+  remove: string;
+  invalidType: string;
+  tooLarge: string;
+  failed: string;
+}
+
+export const maxImageSize = 8;
 
 export function initImageUpload(config: ImageUploadConfig): void {
-  const { selector, inputSelector, label, stillUploading } = config;
+  const { selector, inputSelector, texts } = config;
 
   const container = document.querySelector<HTMLElement>(selector);
 
@@ -25,18 +38,18 @@ export function initImageUpload(config: ImageUploadConfig): void {
 
   container.innerHTML = `
     <div class="image-upload">
-      <div class="image-upload__dropzone" role="button" tabindex="0" aria-label="Upload cover image">
+      <div class="image-upload__dropzone" role="button" tabindex="0" aria-label="${escapeHtml(texts.upload)}">
         <div class="image-upload__idle">
-          <p class="image-upload__label">${label}</p>
-          <p class="image-upload__hint">JPG, PNG; Max ${maxSize}MB</p>
+          <p class="image-upload__label">${escapeHtml(texts.label)}</p>
+          <p class="image-upload__hint">${escapeHtml(texts.hint)}</p>
         </div>
         <div class="image-upload__progress none">
           <div class="image-upload__spinner"></div>
-          <p class="image-upload__progress-label">Uploading…</p>
+          <p class="image-upload__progress-label">${escapeHtml(texts.uploading)}</p>
         </div>
         <div class="image-upload__preview none">
-          <img class="image-upload__thumb" src="" alt="Cover image preview" />
-          <button type="button" class="image-upload__remove button button-red" data-icon="${icons.trashBin}" aria-label="Remove image"></button>
+          <img class="image-upload__thumb" src="" alt="${escapeHtml(texts.preview)}" />
+          <button type="button" class="image-upload__remove button button-red" data-icon="${icons.trashBin}" aria-label="${escapeHtml(texts.remove)}"></button>
         </div>
       </div>
       <p class="image-upload__error none"></p>
@@ -94,11 +107,11 @@ export function initImageUpload(config: ImageUploadConfig): void {
 
     const allowed = ['image/jpeg', 'image/jpg', 'image/png'];
     if (!allowed.includes(file.type)) {
-      showError('Only JPG and PNG images are allowed.');
+      showError(texts.invalidType);
       return;
     }
-    if (file.size > maxSize * 1024 * 1024) {
-      showError(`File size must not exceed ${maxSize}MB.`);
+    if (file.size > maxImageSize * 1024 * 1024) {
+      showError(texts.tooLarge);
       return;
     }
 
@@ -136,7 +149,7 @@ export function initImageUpload(config: ImageUploadConfig): void {
       if (token !== current) return;
       uploading = false;
       showState(input!.value ? 'preview' : 'idle');
-      showError(err instanceof Error ? err.message : 'Upload failed. Please try again.');
+      showError(err instanceof Error ? err.message : texts.failed);
     }
   }
 
@@ -153,7 +166,7 @@ export function initImageUpload(config: ImageUploadConfig): void {
     if (!uploading) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    showError(stillUploading);
+    showError(texts.stillUploading);
   });
 
   dropzone.addEventListener('click', () => fileInput.click());

@@ -219,7 +219,7 @@ const expandGames = (games: Candidate[]): void => {
       group.forEach(expandAnalysis);
     } else {
       group.forEach(game => {
-        game.element.title = 'Click to expand';
+        game.element.title = i18n('clickToExpand');
         game.element.classList.add('text');
         game.element.setAttribute('data-icon', icons.screenFull);
 

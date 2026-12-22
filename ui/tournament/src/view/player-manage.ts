@@ -94,7 +94,7 @@ function playerManagement(ctrl: TournamentController): VNode {
                   },
                 },
               },
-              ctrl.data.isClosed ? 'Open joining' : 'Close joining',
+              ctrl.data.isClosed ? i18n('openJoining') : i18n('closeJoining'),
             ),
       ]),
     ]),

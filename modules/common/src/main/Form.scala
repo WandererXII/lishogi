@@ -138,7 +138,7 @@ object Form {
 
   def inTheFuture(m: Mapping[DateTime]) =
     m.verifying(
-      "The date must be set in the future",
+      "dateMustBeInFuture",
       DateTime.now.isBefore(_),
     )
 

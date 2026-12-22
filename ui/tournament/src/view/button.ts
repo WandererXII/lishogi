@@ -70,7 +70,7 @@ function join(ctrl: TournamentController): MaybeVNode {
       askToJoin
         ? i18n('askToJoin')
         : blocked && ctrl.data.isFull
-          ? 'Full'
+          ? i18n('tourFull')
           : blocked
             ? i18n('tourClosed')
             : i18n('join'),
@@ -79,7 +79,7 @@ function join(ctrl: TournamentController): MaybeVNode {
       ? h(
           'div.delay-wrap',
           {
-            attrs: { title: 'Waiting to be able to re-join the tournament' },
+            attrs: { title: i18n('waitingToRejoin') },
           },
           [
             h(

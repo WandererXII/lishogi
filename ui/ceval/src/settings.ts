@@ -80,7 +80,7 @@ function options(ceval: CevalCtrl): VNode[] {
     }),
     toggle({
       id: 'move-annotation',
-      name: 'Move annotation',
+      name: i18n('moveAnnotation'),
       checked: ceval.showMoveAnnotation(),
       change(v) {
         ceval.showMoveAnnotation(v);

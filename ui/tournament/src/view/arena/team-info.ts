@@ -33,7 +33,7 @@ function teamInfo(ctrl: TournamentController): VNode | undefined {
     h('div.stats', [
       h('h2', [teamTag]),
       h('table', [
-        numberRow('Players', data.nbPlayers),
+        numberRow(i18n('players'), data.nbPlayers),
         ...(data.rating
           ? [
               numberRow(i18n('averageElo'), data.rating, 'raw'),

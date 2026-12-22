@@ -98,7 +98,7 @@ function renderChallenge(ctrl: TournamentController, c: Challenge, dir: 'in' | '
                     e.stopPropagation();
                     window.lishogi.xhr.text('POST', `/challenge/${c.id}/decline`).catch(() =>
                       window.lishogi.announce({
-                        msg: 'Failed to send challenge decline',
+                        msg: i18n('failedToDeclineChallenge'),
                       }),
                     );
                   },
@@ -114,7 +114,7 @@ function renderChallenge(ctrl: TournamentController, c: Challenge, dir: 'in' | '
                     e.stopPropagation();
                     window.lishogi.xhr.text('POST', `/challenge/${c.id}/cancel`).catch(() =>
                       window.lishogi.announce({
-                        msg: 'Failed to send challenge cancellation',
+                        msg: i18n('failedToCancelChallenge'),
                       }),
                     );
                   },

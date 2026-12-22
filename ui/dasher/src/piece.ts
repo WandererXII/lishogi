@@ -59,7 +59,7 @@ export function ctrl(
       const prefix = variantPrefix(this.activeTab);
       const path = prefix ? `${prefix}PieceSet` : 'pieceSet';
       savePref(path, { set: key }).catch(() =>
-        window.lishogi.announce({ msg: 'Failed to save piece set preference' }),
+        window.lishogi.announce({ msg: i18n('failedToSavePreference') }),
       );
       redraw();
     },

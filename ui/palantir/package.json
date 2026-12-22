@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "common": "workspace:*",
+    "i18n": "workspace:*",
     "peerjs": "^1.5.5"
   },
   "devDependencies": {

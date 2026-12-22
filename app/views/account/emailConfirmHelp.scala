@@ -11,23 +11,21 @@ import lila.security.EmailConfirm.Help._
 
 object emailConfirmHelp {
 
-  private val title = "Help with email confirmation"
-
   def apply(form: Form[_], status: Option[Status])(implicit ctx: Context) =
     views.html.base.layout(
-      title = title,
+      title = trans.emailConfirmHelp.txt(),
       moreCss = cssTag("misc.email-confirm"),
     )(
       frag(
         main(cls := "page-small box box-pad email-confirm-help")(
-          h1(title),
-          p("You signed up, but didn't receive your confirmation email?"),
+          h1(trans.emailConfirmHelp()),
+          p(trans.didNotReceiveConfirmation()),
           st.form(cls := "form3", action := routes.Account.emailConfirmHelp, method := "get")(
             form3.split(
               form3.group(
                 form("username"),
                 trans.username(),
-                help = raw("What username did you create?").some,
+                help = trans.whatUsernameDidYouCreate().some,
               )(form3.input(_)),
               div(cls := "form-group")(
                 form3.submit(trans.apply()),
@@ -38,45 +36,39 @@ object emailConfirmHelp {
             status map {
               case NoSuchUser(name) =>
                 frag(
-                  p("We couldn't find any user by this name: ", strong(name), "."),
-                  p(
-                    "You can use it to ",
-                    a(href := routes.Auth.signup)("create a new account"),
-                    ".",
-                  ),
+                  p(trans.noUserByNameX(strong(name))),
+                  p(trans.youCanUseItToX(a(href := routes.Auth.signup)(trans.createNewAccount()))),
                 )
               case EmailSent(name, email) =>
                 frag(
-                  p("We have sent an email to ", email.conceal, "."),
+                  p(trans.emailSentToX(email.conceal)),
                   p(
-                    "It can take some time to arrive.",
+                    trans.emailTakesTime(),
                     br,
-                    strong("Wait 10 minutes and refresh your email inbox."),
+                    strong(trans.waitTenMinutes()),
                   ),
-                  p(
-                    "Also check your spam folder, it might end up there. If so, mark it as NOT spam.",
-                  ),
-                  p("If everything else fails, then send us this email:"),
+                  p(trans.checkSpamFolder()),
+                  p(trans.sendUsThisEmail()),
                   hr,
                   p(i(s"Hello, please confirm my account: $name")),
                   hr,
-                  p("Copy and paste the above text and send it to ", contactEmail),
-                  p("We will come back to you shortly to help you complete your signup."),
+                  p(trans.copyAndSendToX(contactEmail)),
+                  p(trans.weWillComeBackToYou()),
                 )
               case Confirmed(name) =>
                 frag(
-                  p("The user ", strong(name), " is successfully confirmed."),
-                  p("You can ", a(href := routes.Auth.login)("login right now as ", name), "."),
-                  p("You do not need a confirmation email."),
+                  p(trans.userXIsConfirmed(strong(name))),
+                  p(trans.youCanX(a(href := routes.Auth.login)(trans.loginRightNowAsX(name)))),
+                  p(trans.noConfirmationNeeded()),
                 )
               case Closed(name) =>
                 frag(
-                  p("The account ", strong(name), " is closed."),
+                  p(trans.accountXIsClosed(strong(name))),
                 )
               case NoEmail(name) =>
                 frag(
-                  p("The account ", strong(name), " doesn't have an email."),
-                  p("Visit the ", a(href := routes.Main.contact)("contact page"), "."),
+                  p(trans.accountXHasNoEmail(strong(name))),
+                  p(trans.visitTheX(a(href := routes.Main.contact)(trans.contactPage()))),
                 )
             },
           ),

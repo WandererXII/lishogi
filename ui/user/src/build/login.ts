@@ -1,3 +1,5 @@
+import { i18n, i18nFormat } from 'i18n';
+
 const selector = '.auth-login form';
 
 window.lishogi.ready.then(() => {
@@ -28,7 +30,7 @@ function load($f: JQuery): void {
           alert(msg);
         };
         // no response at all when the network fails
-        if (!(error instanceof Response)) return retry(`Error occured - ${error}`);
+        if (!(error instanceof Response)) return retry(i18nFormat('errorOccurredX', error));
         try {
           const responseText = await error.text();
           const el = $($.parseHTML(responseText)).find(selector);
@@ -36,11 +38,9 @@ function load($f: JQuery): void {
             $f.replaceWith(el);
             load($(selector));
           } else
-            retry(
-              responseText || `${error.statusText}. Please wait some time before trying again.`,
-            );
+            retry(responseText || `${error.statusText}. ${i18n('pleaseWaitBeforeTryingAgain')}`);
         } catch (e) {
-          retry(`Error occured - ${e}`);
+          retry(i18nFormat('errorOccurredX', e));
         }
       });
     return false;

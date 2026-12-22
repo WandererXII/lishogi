@@ -57,7 +57,7 @@ export function view(ctrl: LangsCtrl): VNode {
           'data-icon': icons.heartFull,
         },
       },
-      'Help translate Lishogi',
+      i18n('helpTranslateLishogi'),
     ),
   ]);
 }

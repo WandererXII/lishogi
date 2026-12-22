@@ -135,10 +135,10 @@ object dashboard {
             div(cls := s"${baseClass}__empty")(
               if (ctx is user)
                 a(href := routes.Puzzle.home)(
-                  s"Nothing to show, go play some ${if (dashOpt.isDefined) "more puzzles"
-                    else "puzzles first"}!",
+                  if (dashOpt.isDefined) trans.puzzle.playMorePuzzles()
+                  else trans.puzzle.playPuzzlesFirst(),
                 )
-              else "Nothing to show.",
+              else trans.puzzle.nothingToShow(),
             ),
         ),
       ),
@@ -170,24 +170,24 @@ object dashboard {
     div(cls := s"${baseClass}__metrics")(
       div(cls := s"$metricClass $metricClass--played")(
         strong(results.nb.localize),
-        span("played"),
+        span(trans.puzzle.metricPlayed()),
       ),
       div(cls := s"$metricClass $metricClass--perf")(
         strong(results.performance, results.unclear ?? "?"),
-        span("performance"),
+        span(trans.puzzle.metricPerformance()),
       ),
       div(
         cls   := s"$metricClass $metricClass--win",
         style := s"--first:${results.firstWinPercent}%;--win:${results.winPercent}%",
       )(
         strong(s"${results.winPercent}%"),
-        span("solved"),
+        span(trans.puzzle.metricSolved()),
       ),
       // replaying always uses the viewer's own puzzles
       if (results.canReplay && !ctx.is(user))
         div(cls := metricClass)(
           strong(results.unfixed),
-          span("to replay"),
+          span(trans.puzzle.metricToReplay()),
         )
       else
         a(
@@ -196,7 +196,7 @@ object dashboard {
         )(
           results.canReplay option span(cls := s"$metricClass--fix__text")(
             strong(results.unfixed),
-            span("to replay"),
+            span(trans.puzzle.metricToReplay()),
           ),
           iconTag(if (results.canReplay) Icons.play else Icons.correct),
         ),

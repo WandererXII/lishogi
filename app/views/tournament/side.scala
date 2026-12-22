@@ -51,13 +51,13 @@ object side {
             cls  := "button button-thin tour-team-edit",
             href := routes.Tournament.teamBattleEdit(tour.id),
           )(
-            "Edit team battle",
+            trans.team.editTeamBattle(),
           ),
         ),
         tour.teamBattle map { battle =>
           st.section(cls := "team-battle")(
             p(cls := "team-battle__title text", dataIcon := Icons.banner)(
-              s"Battle of ${battle.teams.size} teams and ${battle.nbLeaders} leaders",
+              trans.team.battleOfXTeamsYLeaders(battle.teams.size, battle.nbLeaders),
             ),
           )
         },
@@ -126,7 +126,7 @@ object side {
           href     := routes.Pref.form("privacy"),
           dataIcon := Icons.warning,
         )(
-          "You cannot receive challenges from all users",
+          trans.cannotReceiveChallenges(),
         ),
       ),
       views.html.streamer.bits.contextualWrap(streamers),

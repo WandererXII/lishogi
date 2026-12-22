@@ -44,7 +44,7 @@ object ofPlayer {
               case (Some(usr), Some(pager)) =>
                 if (pager.nbResults == 0 && ctx.is(usr))
                   p(
-                    "You have no puzzles in the database, but Lishogi still loves you very much.",
+                    trans.puzzle.noPuzzlesFromGames(),
                   )
                 else
                   frag(
@@ -82,7 +82,7 @@ object ofPlayer {
                       href := routes.Auth.signup.url,
                     )(trans.signUp()),
                   )
-                else p("User not found")
+                else p(trans.userNotFound())
             },
           ),
         ),

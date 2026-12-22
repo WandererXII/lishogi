@@ -115,7 +115,7 @@ final class SecurityForm(
       "newPasswd1" -> UserForm.newPassword,
       "newPasswd2" -> UserForm.newPassword,
     )(PasswordResetConfirm.apply)(PasswordResetConfirm.unapply).verifying(
-      "the new passwords don't match",
+      "newPasswordsDontMatch",
       _.samePasswords,
     ),
   )

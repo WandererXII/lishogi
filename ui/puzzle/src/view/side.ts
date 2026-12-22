@@ -1,7 +1,7 @@
 import { icons } from 'common/icons';
 import { numberFormat } from 'common/number';
 import { dataIcon, type MaybeVNode, onInsert } from 'common/snabbdom';
-import { i18n, i18nVdom, i18nVdomPlural } from 'i18n';
+import { i18n, i18nFormat, i18nVdom, i18nVdomPlural } from 'i18n';
 import { engineNameFromCode } from 'shogi/engine-name';
 import { rankFromRating } from 'shogi/rank';
 import { usernameVNodes } from 'shogi/username';
@@ -73,7 +73,7 @@ function sourceInfos(ctrl: Controller, game: PuzzleGame): VNode {
           )
         : game.author
           ? h('span', game.author)
-          : h('span', 'Unknown author');
+          : h('span', i18n('puzzle:unknownAuthor'));
   return h(
     'div.infos',
     {
@@ -180,7 +180,10 @@ export function replay(ctrl: Controller): MaybeVNode {
           href: `/training/dashboard/${replay.days}`,
         },
       },
-      ['« ', `Replaying ${i18nThemes[ctrl.getData().theme.key as ThemeKey]} puzzles`],
+      [
+        '« ',
+        i18nFormat('puzzle:replayingXPuzzles', i18nThemes[ctrl.getData().theme.key as ThemeKey]),
+      ],
     ),
     h('div.puzzle__side__replay__bar', {
       attrs: {

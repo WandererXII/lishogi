@@ -1,6 +1,7 @@
 import type { ArcElement, ChartConfiguration, ChartDataset, ChartType } from 'chart.js';
 import { cssVar } from 'common/styles';
 import { wsOnOpen, wsSend } from 'common/ws';
+import { i18n } from 'i18n';
 import { borderColor, fontClearColor, fontFamily } from '../common';
 
 declare module 'chart.js' {
@@ -133,7 +134,7 @@ function main(): void {
 }
 
 const makeTitle = (index: number, lat: number) => [
-  `${index ? 'Ping' : 'Server latency'} in milliseconds`,
+  index ? i18n('lag:pingInMs') : i18n('lag:serverLatencyInMs'),
   `${lat}`,
 ];
 

@@ -204,7 +204,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
         $id(id) ++ (F.changedCase $exists false),
         $set(F.username -> username, F.changedCase -> true),
       ) flatMap { result =>
-        if (result.n == 0) fufail(s"You have already changed your username")
+        if (result.n == 0) fufail("usernameAlreadyChanged")
         else funit
       }
     } else fufail(s"Proposed username $username does not match old username $id")
@@ -513,6 +513,9 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   def setSeenAt(id: ID): Unit =
     coll.updateFieldUnchecked($id(id), F.seenAt, DateTime.now)
+
+  def langOf(id: ID): Fu[Option[play.api.i18n.Lang]] =
+    coll.primitiveOne[String]($id(id), F.lang).map(_ flatMap play.api.i18n.Lang.get)
 
   def setLang(user: User, lang: play.api.i18n.Lang) =
     coll.updateField($id(user.id), F.lang, lang.code).void

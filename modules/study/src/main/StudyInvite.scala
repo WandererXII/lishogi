@@ -3,6 +3,8 @@ package lila.study
 import scala.concurrent.duration._
 
 import lila.db.dsl._
+import lila.i18n.I18nKeys.{ study => trans }
+import lila.i18n.defaultLang
 import lila.notify.InvitedToStudy
 import lila.notify.Notification
 import lila.notify.NotifyApi
@@ -36,53 +38,56 @@ final private class StudyInvite(
       role: StudyMember.Role = StudyMember.Role.Read,
   ): Fu[User] =
     for {
+      inviter <- userRepo.named(byUserId) orFail "No such inviter"
+      lang = inviter.realLang | defaultLang
       canInvite <- fuccess(
         study.isOwner(byUserId) || study.isPostGameStudyWithOpponentPlayer(byUserId),
       ) >>| studyRepo.isAdminMember(study, byUserId)
-      _ <- !canInvite ?? fufail[Unit]("Only study owner or study creators can invite")
+      _ <- !canInvite ?? fufail[Unit](trans.onlyOwnerCanInvite.txt()(lang))
       _ <- (study.nbMembers >= maxMembers) ?? fufail[Unit](
-        s"Max study members reached: $maxMembers",
+        trans.maxMembersX.txt(maxMembers)(lang),
       )
-      inviter <- userRepo.named(byUserId) orFail "No such inviter"
       invited <-
         userRepo
           .named(invitedUsername)
-          .map(_.filterNot(_.id == User.lishogiId)) orFail "No such invited"
-      _         <- study.members.contains(invited) ?? fufail[Unit]("Already a member")
+          .map(_.filterNot(_.id == User.lishogiId)) orFail trans.noSuchUser.txt()(lang)
+      _         <- study.members.contains(invited) ?? fufail[Unit](trans.alreadyMember.txt()(lang))
       relation  <- relationApi.fetchRelation(invited.id, byUserId)
-      _         <- relation.has(Block) ?? fufail[Unit]("This user does not want to join")
+      _         <- relation.has(Block) ?? fufail[Unit](trans.userDoesNotWantToJoin.txt()(lang))
       isPresent <- getIsPresent(invited.id)
       _ <-
         if (isPresent) funit
         else
           prefApi.getPref(invited).map(_.studyInvite).flatMap {
             case Pref.StudyInvite.ALWAYS => funit
-            case Pref.StudyInvite.NEVER  => fufail("This user doesn't accept study invitations")
+            case Pref.StudyInvite.NEVER  => fufail(trans.noStudyInvitations.txt()(lang))
             case Pref.StudyInvite.FRIEND =>
               if (relation.has(Follow)) funit
-              else fufail("This user only accept study invitations from friends")
+              else fufail(trans.onlyFriendsInvitations.txt()(lang))
           }
       _ <- studyRepo.addMember(study, StudyMember.make(invited, role))
       _ <- !isPresent ?? notify(study, inviter, invited, relation)
     } yield invited
 
-  def getInvitedUser(inviter: User, invitedUsername: String): Fu[User] =
+  def getInvitedUser(inviter: User, invitedUsername: String): Fu[User] = {
+    val lang = inviter.realLang | defaultLang
     for {
       invited <-
         userRepo
           .named(invitedUsername)
-          .map(_.filterNot(_.id == User.lishogiId)) orFail "No such user"
-      _        <- (inviter.id == invited.id) ?? fufail[Unit]("You can't invite yourself")
+          .map(_.filterNot(_.id == User.lishogiId)) orFail trans.noSuchUser.txt()(lang)
+      _        <- (inviter.id == invited.id) ?? fufail[Unit](trans.cannotInviteYourself.txt()(lang))
       relation <- relationApi.fetchRelation(invited.id, inviter.id)
-      _        <- relation.has(Block) ?? fufail[Unit]("This user does not want to join")
+      _        <- relation.has(Block) ?? fufail[Unit](trans.userDoesNotWantToJoin.txt()(lang))
       _ <- prefApi.getPref(invited).map(_.studyInvite).flatMap {
         case Pref.StudyInvite.ALWAYS => funit
-        case Pref.StudyInvite.NEVER  => fufail("This user doesn't accept study invitations")
+        case Pref.StudyInvite.NEVER  => fufail(trans.noStudyInvitations.txt()(lang))
         case Pref.StudyInvite.FRIEND =>
           if (relation.has(Follow)) funit
-          else fufail("This user only accept study invitations from friends")
+          else fufail(trans.onlyFriendsInvitations.txt()(lang))
       }
     } yield invited
+  }
 
   def notify(study: Study, inviter: User, invited: User): Funit =
     relationApi.fetchRelation(invited.id, inviter.id) flatMap {

@@ -25,7 +25,7 @@ trait UserHelper {
       implicit lang: Lang,
   ): Frag =
     span(
-      title    := s"$name rating over ${nb.localize} games",
+      title    := trans.ratingOverNbGames.pluralTxt(nb, name, nb.localize),
       dataIcon := icon,
       cls      := "text",
     )(
@@ -219,11 +219,11 @@ trait UserHelper {
   def describeUser(user: User)(implicit lang: Lang) = {
     val name      = user.username
     val nbGames   = user.count.game
-    val createdAt = showEnglishDate(user.createdAt)
+    val createdAt = showDate(user.createdAt)
     val currentRating = user.perfs.bestPerf ?? { case (pt, perf) =>
-      s" Current ${pt.trans} rating: ${perf.intRating}."
+      s" ${trans.currentPerfRating.txt(pt.trans, perf.intRating)}"
     }
-    s"$name played $nbGames games since $createdAt.$currentRating"
+    s"${trans.userDescription.pluralTxt(nbGames, name, nbGames, createdAt)}$currentRating"
   }
 
   val lineIcon: Frag = i(cls := "line")

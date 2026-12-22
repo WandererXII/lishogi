@@ -14,22 +14,16 @@ object reopen {
       ctx: Context,
   ) =
     views.html.base.layout(
-      title = "Reopen your account",
+      title = trans.reopenYourAccount.txt(),
       moreCss = cssTag("user.auth"),
       moreJs = captchaTag,
     ) {
       main(cls := "page-small box box-pad")(
-        h1("Reopen your account"),
-        p(
-          "If you closed your account, but have since changed your mind, you can reopen it here.",
-        ),
-        p(
-          "You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.",
-        ),
+        h1(trans.reopenYourAccount()),
+        p(trans.reopenAccountIntro()),
+        p(trans.reopenAccountConditions()),
         hr,
-        p(
-          "Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.",
-        ),
+        p(trans.reopenAccountCaptcha()),
         postForm(cls := "form3", action := routes.Account.reopenApply)(
           error.map { err =>
             p(cls := "error")(strong(err))
@@ -39,7 +33,7 @@ object reopen {
             .group(
               form("email"),
               trans.email(),
-              help = frag("Email address associated to the account").some,
+              help = trans.emailOfTheAccount().some,
             )(
               form3.input(_, typ = "email"),
             ),
@@ -51,7 +45,7 @@ object reopen {
 
   def sent(implicit ctx: Context) =
     views.html.base.layout(
-      title = "Reopen your account",
+      title = trans.reopenYourAccount.txt(),
     ) {
       main(cls := "page-small box box-pad")(
         h1(cls := "is-green text", dataIcon := Icons.correct)(trans.checkYourEmail()),

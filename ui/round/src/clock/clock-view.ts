@@ -3,7 +3,7 @@ import type { MaybeVNode } from 'common/snabbdom';
 import * as game from 'game';
 import type { Player } from 'game/interfaces';
 import { ids } from 'game/status';
-import { i18nPluralSame } from 'i18n';
+import { i18n, i18nPluralSame } from 'i18n';
 import { type Hooks, h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import type { Position } from '../interfaces';
@@ -164,10 +164,10 @@ function renderBerserk(ctrl: RoundController, color: Color, position: Position) 
 function berserkTitle({ initial, increment, byoyomi }: ClockData): string {
   const halved = initial >= 60 * increment && initial >= 25 * byoyomi;
   return [
-    `GO BERSERK! ${halved ? 'Half the time' : 'Full main time'}`,
-    increment ? 'no increment' : '',
-    byoyomi ? 'no byoyomi' : '',
-    'bonus point',
+    `${i18n('arena:goBerserk')} ${halved ? i18n('arena:halfTheTime') : i18n('arena:fullMainTime')}`,
+    increment ? i18n('arena:noIncrement') : '',
+    byoyomi ? i18n('arena:noByoyomi') : '',
+    i18n('arena:bonusPoint'),
   ]
     .filter(s => s)
     .join(', ');
@@ -194,7 +194,7 @@ function tourRank(ctrl: RoundController, color: Color, position: Position) {
     ? h(
         `div.tour-rank.${position}`,
         {
-          attrs: { title: 'Current tournament rank' },
+          attrs: { title: i18n('currentTournamentRank') },
         },
         `#${ranks[color]}`,
       )

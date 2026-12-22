@@ -32,11 +32,14 @@ object StreamerForm {
             Constraints.minLength(2),
             Constraints.maxLength(47),
           )
-          .verifying("Invalid Twitch username", s => Streamer.Twitch.parseUserId(s).isDefined),
+          .verifying(
+            "streamer:invalidTwitchUsername",
+            s => Streamer.Twitch.parseUserId(s).isDefined,
+          ),
       ),
       "youTube" -> optional(
         text.verifying(
-          "Invalid YouTube channel ID (Starts with UC and then 22 characters)",
+          "streamer:invalidYoutubeChannel",
           s => Streamer.YouTube.parseChannelId(s).isDefined,
         ),
       ),

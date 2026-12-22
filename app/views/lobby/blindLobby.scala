@@ -9,7 +9,7 @@ object blindLobby {
 
   def apply(games: List[Pov])(implicit ctx: Context) =
     div(
-      h2(games.size, " ongoing games"),
+      h2(trans.nbOngoingGames.pluralSame(games.size)),
       games.nonEmpty option ongoingGames(games),
       div(cls := "lobby__app"),
     )

@@ -167,8 +167,8 @@ final class Streamer(
         }
       else
         Ok(
-          html.site.message("Too soon")(
-            scalatags.Text.all.raw("You are not yet allowed to create a streamer profile."),
+          html.site.message(lila.i18n.I18nKeys.streamer.tooSoon.txt())(
+            lila.i18n.I18nKeys.streamer.notAllowedYet(),
           ),
         ).fuccess
     }

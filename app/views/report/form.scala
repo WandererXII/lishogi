@@ -49,7 +49,7 @@ object form {
       )
     }
 
-  def flag(username: String, resource: String, text: String) =
+  def flag(username: String, resource: String, text: String)(implicit ctx: Context) =
     postForm(action := routes.Report.flag, cls := "comm-flag")(
       form3.hidden("username", username),
       form3.hidden("resource", resource),
@@ -57,7 +57,7 @@ object form {
       submitButton(
         cls      := "button button-empty button-red confirm",
         dataIcon := Icons.error,
-        title    := "Report spam or offensive language",
+        title    := trans.reportSpamOrOffensiveLanguage.txt(),
       ),
     )
 }

@@ -1,6 +1,6 @@
 import { flatpickr } from 'common/assets';
 import { bind, type MaybeVNode, type MaybeVNodes } from 'common/snabbdom';
-import { i18n, i18nPluralSame } from 'i18n';
+import { i18n, i18nFormat, i18nPluralSame } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { colors } from 'shogiground/constants';
 import { opposite } from 'shogiground/util';
@@ -30,8 +30,10 @@ function arrangementFormWrap(ctrl: TournamentController): MaybeVNode {
     'div.organizer-arrangement-wrap',
     ctrl.data.standing.arrangements.length >= ctrl.data.maxGames! && !ctrl.newArrangement.id
       ? h('div.max-arrs', [
-          'Maximum number of games reached: ',
-          i18nPluralSame('nbGames', ctrl.data.standing.arrangements.length),
+          i18nFormat(
+            'maxGamesReachedX',
+            i18nPluralSame('nbGames', ctrl.data.standing.arrangements.length),
+          ),
         ])
       : arrangementForm(ctrl, ctrl.newArrangement),
   );

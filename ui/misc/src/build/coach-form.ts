@@ -1,5 +1,4 @@
-import { initImageUpload } from 'common/image-upload';
-import { i18n } from 'i18n';
+import { initCoverImageUpload } from '../image-upload';
 
 window.lishogi.ready.then(() => {
   const $editor = $('.coach-edit');
@@ -35,10 +34,5 @@ window.lishogi.ready.then(() => {
     e.preventDefault();
   });
 
-  initImageUpload({
-    selector: '#image-editor',
-    inputSelector: '#form3-picturePath',
-    label: i18n('chooseFileOrDrag'),
-    stillUploading: i18n('imageStillUploading'),
-  });
+  initCoverImageUpload('#form3-picturePath');
 });

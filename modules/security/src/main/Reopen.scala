@@ -8,6 +8,8 @@ import scalatags.Text.all._
 
 import lila.common.EmailAddress
 import lila.common.config._
+import lila.i18n.I18nKey
+import lila.i18n.I18nKeys
 import lila.i18n.I18nKeys.{ emails => trans }
 import lila.user.User
 import lila.user.UserRepo
@@ -22,11 +24,11 @@ final class Reopen(
   import Mailgun.html._
 
   // Only looks at public information, so the visitor can be told what's wrong
-  def findClosed(username: String): Fu[Either[(String, String), User]] =
+  def findClosed(username: String): Fu[Either[(String, I18nKey), User]] =
     userRepo.byIdNotErased(User normalize username) map {
-      case None => Left("noUser" -> "No account found with this username.")
+      case None => Left("noUser" -> I18nKeys.noAccountWithUsername)
       case Some(user) if user.enabled =>
-        Left("alreadyActive" -> "This account is already active.")
+        Left("alreadyActive" -> I18nKeys.accountAlreadyActive)
       case Some(user) => Right(user)
     }
 
@@ -67,7 +69,7 @@ final class Reopen(
       val url = s"$baseUrl/account/reopen/login/$token"
       mailgun send Mailgun.Message(
         to = email,
-        subject = s"Reopen your lishogi.org account: ${user.username}",
+        subject = trans.reopen_subject.txt(user.username),
         text = s"""
 ${trans.passwordReset_clickOrIgnore.txt()}
 
@@ -79,7 +81,7 @@ ${Mailgun.txt.serviceNote}
 """,
         htmlBody = emailMessage(
           p(trans.passwordReset_clickOrIgnore()),
-          potentialAction(metaName("Log in"), Mailgun.html.url(url)),
+          potentialAction(metaName(I18nKeys.signIn.txt()), Mailgun.html.url(url)),
           serviceNote,
         ).some,
       )

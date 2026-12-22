@@ -13,6 +13,8 @@ import lila.db.paginator._
 import lila.forum.actorApi._
 import lila.hub.actorApi.timeline.ForumPost
 import lila.hub.actorApi.timeline.Propagate
+import lila.i18n.I18nKey
+import lila.i18n.{ I18nKeys => trans }
 import lila.mod.ModlogApi
 import lila.security.{ Granter => MasterGranter }
 import lila.user.User
@@ -99,13 +101,13 @@ final class PostApi(
     }
 
   // Left: why the edit is refused
-  def editPost(topic: Topic, post: Post, newText: String, user: User): Fu[Either[String, Post]] =
+  def editPost(topic: Topic, post: Post, newText: String, user: User): Fu[Either[I18nKey, Post]] =
     if (!post.canBeEditedBy(user.id))
-      fuccess(Left("You are not authorized to modify this post."))
+      fuccess(Left(trans.notAuthorizedToEditPost))
     else if (topic.closed && !MasterGranter(_.ModerateForum)(user))
-      fuccess(Left("This topic is closed"))
+      fuccess(Left(trans.thisTopicIsNowClosed))
     else if (!post.canStillBeEdited || post.shadowbannedSince(user))
-      fuccess(Left("Post can no longer be edited"))
+      fuccess(Left(trans.postCannotBeEdited))
     else {
       val edited  = post.editPost(DateTime.now, spam replace newText)
       val changed = edited.text != post.text

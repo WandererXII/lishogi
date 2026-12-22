@@ -54,7 +54,7 @@ export function urlInput(
   set: (url: string) => void,
   mode: 'transp' | 'custom' = 'custom',
 ): VNode {
-  const hint = 'Use https:// or // and fewer than 350 bytes.';
+  const hint = i18n('imageUrlHint');
   return h(mode === 'transp' ? 'div.image' : 'div.url-wrap', [
     h('p', i18n('backgroundImageUrl')),
     h('input', {

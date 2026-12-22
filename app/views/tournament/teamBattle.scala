@@ -21,31 +21,29 @@ object teamBattle {
       main(cls := "page-small")(
         div(cls := "tour__form box box-pad")(
           h1(tour.trans),
-          if (tour.isFinished) p("This tournament is over, and the teams can no longer be updated.")
-          else p("List the teams that will compete in this battle."),
+          if (tour.isFinished) p(trans.team.teamBattleOver())
+          else p(trans.team.listTeams()),
           postForm(cls := "form3", action := routes.Tournament.teamBattleUpdate(tour.id))(
             form3.group(
               form("teams"),
-              raw("One team per line. Use the auto-completion."),
+              trans.team.oneTeamPerLine(),
               help = frag(
-                "You can copy-paste this list from a tournament to another!",
+                trans.team.copyPasteTeams(),
                 br,
-                "You can't remove a team if a player has already joined the tournament with it",
+                trans.team.cannotRemoveTeam(),
               ).some,
             )(
               form3.textarea(_)(rows := 10, tour.isFinished.option(disabled)),
             ),
             form3.group(
               form("nbLeaders"),
-              raw("Number of leaders per team. The sum of their score is the score of the team."),
-              help = frag(
-                "You really shouldn't change this value after the tournament has started!",
-              ).some,
+              trans.team.nbLeadersPerTeam(),
+              help = trans.team.doNotChangeLeaders().some,
             )(
               form3.input(_)(tpe := "number"),
             ),
             form3.globalError(form),
-            form3.submit("Update teams")(tour.isFinished.option(disabled)),
+            form3.submit(trans.team.updateTeams())(tour.isFinished.option(disabled)),
           ),
         ),
       ),

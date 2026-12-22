@@ -26,7 +26,7 @@ export function ctrl(data: NotationData, redraw: Redraw, close: Close): Notation
             window.lishogi.reload();
           }
         },
-        () => window.lishogi.announce({ msg: 'Failed to save notation preference' }),
+        () => window.lishogi.announce({ msg: i18n('failedToSavePreference') }),
       );
       redraw();
     },

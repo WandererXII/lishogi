@@ -854,6 +854,9 @@ importers:
       common:
         specifier: workspace:*
         version: link:../common
+      i18n:
+        specifier: workspace:*
+        version: link:../i18n
       peerjs:
         specifier: ^1.5.5
         version: 1.5.5
@@ -870,6 +873,9 @@ importers:
       common:
         specifier: workspace:*
         version: link:../common
+      i18n:
+        specifier: workspace:*
+        version: link:../i18n
       shogi:
         specifier: workspace:*
         version: link:../shogi

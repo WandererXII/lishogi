@@ -3,7 +3,7 @@ import { type Prop, prop } from 'common/common';
 import { icons } from 'common/icons';
 import { hasTouchEvents } from 'common/mobile';
 import { bind, dataIcon } from 'common/snabbdom';
-import { i18n } from 'i18n';
+import { i18n, i18nFormat } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
 import { iconTag, scrollTo } from '../util';
@@ -16,6 +16,8 @@ import type {
   StudyCtrl,
   TagArray,
 } from './interfaces';
+
+const maxChapters = 64;
 
 export interface StudyChaptersCtrl {
   newForm: StudyChapterNewFormCtrl;
@@ -55,8 +57,8 @@ export function ctrl(
       return list()[0].id;
     },
     toggleNewForm() {
-      if (newForm.vm.open || list().length < 64) newForm.toggle();
-      else alert('You have reached the limit of 64 chapters per study. Please create a new study.');
+      if (newForm.vm.open || list().length < maxChapters) newForm.toggle();
+      else alert(i18nFormat('study:chapterLimitX', maxChapters));
     },
     localPaths,
   };

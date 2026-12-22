@@ -386,11 +386,11 @@ final class Study(
   }
 
   def postGameStudyWithOpponent(gameId: String) =
-    AuthBody { _ => me =>
+    AuthBody { implicit ctx => me =>
       env.study.postGameStudyApi.getGameOfUser(gameId, me) flatMap {
         _.fold(
           BadRequest(
-            jsonError("Game doesn't exist, isn't finished yet or you are not a player in this game"),
+            jsonError(lila.i18n.I18nKeys.study.gameNotFinishedOrNotPlayer.txt()),
           ).fuccess,
         ) { g =>
           env.study.postGameStudyApi.studyWithOpponent(g) map { sid =>
@@ -419,10 +419,10 @@ final class Study(
                 gameOpt  <- env.study.postGameStudyApi.getGame(data.gameId)
                 invitedV <- env.study.postGameStudyApi.getInvitedUser(data.invitedUsername, me)
                 res <- gameOpt.fold(
-                  BadRequest(jsonError("Game doesn't exists or isn't finished yet")).fuccess,
+                  BadRequest(jsonError(lila.i18n.I18nKeys.study.gameNotFinished.txt())).fuccess,
                 ) { game =>
                   invitedV.fold(
-                    e => BadRequest(jsonError(e.take(64))).fuccess,
+                    e => BadRequest(jsonError(e.take(200))).fuccess,
                     invited =>
                       env.study.postGameStudyApi
                         .study(game, data.orientation, invited, me)

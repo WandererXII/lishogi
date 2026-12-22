@@ -15,7 +15,7 @@ window.lishogi.ready.then(() => {
       })
       .catch(() => {
         $button.prop('disabled', false);
-        window.lishogi.announce({ msg: 'Failed to revoke access' });
+        window.lishogi.announce({ msg: i18n('failedToRevokeAccess') });
       });
     $button.prop('disabled', true);
     return false;
@@ -56,7 +56,7 @@ window.lishogi.ready.then(() => {
           });
           onSaved();
         })
-        .catch(() => window.lishogi.announce({ msg: 'Failed to save preference' }))
+        .catch(() => window.lishogi.announce({ msg: i18n('failedToSavePreference') }))
         .then(() => {
           if (pending.get(name) !== save) return;
           pending.delete(name);

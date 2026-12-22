@@ -18,7 +18,7 @@ object list {
       count: Frag,
   )(implicit lang: Lang) =
     if (pager.nbResults == 0)
-      div(cls := "box-pad")(u.username, " hasn't played in any tournament yet!")
+      div(cls := "box-pad")(trans.xHasNotPlayedTournaments(u.username))
     else
       div(cls := "tournament-list")(
         table(cls := "slist")(

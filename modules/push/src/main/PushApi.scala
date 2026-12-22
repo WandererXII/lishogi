@@ -2,6 +2,7 @@ package lila.push
 
 import scala.concurrent.duration._
 
+import play.api.i18n.Lang
 import play.api.libs.json._
 
 import akka.actor._
@@ -16,6 +17,7 @@ import lila.game.Pov
 import lila.hub.actorApi.map.Tell
 import lila.hub.actorApi.round.IsOnGame
 import lila.hub.actorApi.round.MoveEvent
+import lila.i18n.{ I18nKeys => trans }
 import lila.user.User
 
 final private class PushApi(
@@ -36,17 +38,17 @@ final private class PushApi(
         .map { userId =>
           Pov.ofUserId(game, userId) ?? { pov =>
             IfAway(pov) {
-              asyncOpponentName(pov) flatMap { opponent =>
+              withOpponentName(userId, pov) { (opponent, lang) =>
                 pushToAll(
                   userId,
                   _.finish,
                   PushApi.Data(
                     title = pov.win match {
-                      case Some(true)  => "You won!"
-                      case Some(false) => "You lost."
-                      case _           => "It's a draw."
+                      case Some(true)  => trans.youWon.txt()(lang)
+                      case Some(false) => trans.youLost.txt()(lang)
+                      case _           => trans.gameWasDraw.txt()(lang)
                     },
-                    body = s"Your game with $opponent is over.",
+                    body = trans.gameWithXIsOver.txt(opponent)(lang),
                     stacking = Stacking.GameFinish,
                     payload = Json.obj(
                       "userId" -> userId,
@@ -72,14 +74,14 @@ final private class PushApi(
           val pov = Pov(game, game.player.color)
           game.player.userId ?? { userId =>
             IfAway(pov) {
-              asyncOpponentName(pov) flatMap { opponent =>
+              withOpponentName(userId, pov) { (opponent, lang) =>
                 game.usis.lastOption ?? { _ =>
                   pushToAll(
                     userId,
                     _.move,
                     PushApi.Data(
-                      title = "It's your turn!",
-                      body = s"$opponent played a move",
+                      title = trans.itsYourTurn.txt()(lang),
+                      body = trans.xPlayedAMove.txt(opponent)(lang),
                       stacking = Stacking.GameMove,
                       payload = Json.obj(
                         "userId"   -> userId,
@@ -104,13 +106,13 @@ final private class PushApi(
           } ?? { pov => // the pov of the receiver
             pov.player.userId ?? { userId =>
               IfAway(pov) {
-                asyncOpponentName(pov) flatMap { opponent =>
+                withOpponentName(userId, pov) { (opponent, lang) =>
                   pushToAll(
                     userId,
                     _.takeback,
                     PushApi.Data(
-                      title = "Takeback offer",
-                      body = s"$opponent proposes a takeback",
+                      title = trans.takebackOffer.txt()(lang),
+                      body = trans.xProposesTakeback.txt(opponent)(lang),
                       stacking = Stacking.GameTakebackOffer,
                       payload = Json.obj(
                         "userId"   -> userId,
@@ -135,13 +137,13 @@ final private class PushApi(
           } ?? { pov => // the pov of the receiver
             pov.player.userId ?? { userId =>
               IfAway(pov) {
-                asyncOpponentName(pov) flatMap { opponent =>
+                withOpponentName(userId, pov) { (opponent, lang) =>
                   pushToAll(
                     userId,
                     _.drawOffer,
                     PushApi.Data(
-                      title = "Draw offer",
-                      body = s"$opponent offers a draw",
+                      title = trans.drawOffer.txt()(lang),
+                      body = trans.xOffersDraw.txt(opponent)(lang),
                       stacking = Stacking.GameDrawOffer,
                       payload = Json.obj(
                         "userId"   -> userId,
@@ -159,13 +161,13 @@ final private class PushApi(
 
   def corresAlarm(pov: Pov): Funit =
     pov.player.userId ?? { userId =>
-      asyncOpponentName(pov) flatMap { opponent =>
+      withOpponentName(userId, pov) { (opponent, lang) =>
         pushToAll(
           userId,
           _.corresAlarm,
           PushApi.Data(
-            title = "Time is almost up!",
-            body = s"You are about to lose on time against $opponent",
+            title = trans.timeAlmostUp.txt()(lang),
+            body = trans.aboutToLoseOnTimeAgainstX.txt(opponent)(lang),
             stacking = Stacking.GameMove,
             payload = Json.obj(
               "userId"   -> userId,
@@ -214,22 +216,26 @@ final private class PushApi(
       c.challengerUser.ifFalse(c.hasClock) ?? { challenger =>
         lightUser(challenger.id) flatMap {
           _ ?? { lightChallenger =>
-            pushToAll(
-              dest.id,
-              _.challenge.create,
-              PushApi.Data(
-                title = s"${lightChallenger.name} (${challenger.rating.show}) challenges you!",
-                body = describeChallenge(c),
-                stacking = Stacking.ChallengeCreate,
-                payload = Json.obj(
-                  "userId" -> dest.id,
-                  "userData" -> Json.obj(
-                    "type"        -> "challengeCreate",
-                    "challengeId" -> c.id,
+            langOf(dest.id) flatMap { implicit lang =>
+              pushToAll(
+                dest.id,
+                _.challenge.create,
+                PushApi.Data(
+                  title = trans.xChallengesYou.txt(
+                    s"${lightChallenger.name} (${challenger.rating.show})",
+                  ),
+                  body = describeChallenge(c),
+                  stacking = Stacking.ChallengeCreate,
+                  payload = Json.obj(
+                    "userId" -> dest.id,
+                    "userData" -> Json.obj(
+                      "type"        -> "challengeCreate",
+                      "challengeId" -> c.id,
+                    ),
                   ),
                 ),
-              ),
-            )
+              )
+            }
           }
         }
       }
@@ -241,22 +247,26 @@ final private class PushApi(
       !c.hasClock && c.finalColor == shogi.Position(c.initialSfen, c.variant).color,
     ) ?? { challenger =>
       joinerId ?? lightUser flatMap { lightJoiner =>
-        pushToAll(
-          challenger.id,
-          _.challenge.accept,
-          PushApi.Data(
-            title = s"${lightJoiner.fold("Anonymous")(_.name)} accepts your challenge!",
-            body = describeChallenge(c),
-            stacking = Stacking.ChallengeAccept,
-            payload = Json.obj(
-              "userId" -> challenger.id,
-              "userData" -> Json.obj(
-                "type"        -> "challengeAccept",
-                "challengeId" -> c.id,
+        langOf(challenger.id) flatMap { implicit lang =>
+          pushToAll(
+            challenger.id,
+            _.challenge.accept,
+            PushApi.Data(
+              title = trans.xAcceptsYourChallenge.txt(
+                lightJoiner.fold(trans.anonymousUser.txt())(_.name),
+              ),
+              body = describeChallenge(c),
+              stacking = Stacking.ChallengeAccept,
+              payload = Json.obj(
+                "userId" -> challenger.id,
+                "userData" -> Json.obj(
+                  "type"        -> "challengeAccept",
+                  "challengeId" -> c.id,
+                ),
               ),
             ),
-          ),
-        )
+          )
+        }
       }
     }
 
@@ -270,16 +280,16 @@ final private class PushApi(
         monitor(lila.mon.push.send)("firebase", res.isSuccess)
       } void
 
-  private def describeChallenge(c: Challenge) = {
+  private def describeChallenge(c: Challenge)(implicit lang: Lang) = {
     import lila.challenge.Challenge.TimeControl._
     List(
-      c.mode.fold("Casual", "Rated"),
+      c.mode.fold(trans.casual, trans.rated).txt(),
       c.timeControl match {
-        case Unlimited         => "Unlimited"
-        case Correspondence(d) => s"$d days"
+        case Unlimited         => trans.unlimited.txt()
+        case Correspondence(d) => trans.nbDays.pluralSameTxt(d)
         case c: Clock          => c.show
       },
-      c.variant.name,
+      lila.i18n.Translator.txt.literal(c.variant.key, Nil, lang),
     ) mkString " - "
   }
 
@@ -291,8 +301,13 @@ final private class PushApi(
       case false => f
     }
 
-  private def asyncOpponentName(pov: Pov): Fu[String] =
-    Namer.playerText(pov.opponent)(lightUser, lila.i18n.defaultLang)
+  private def langOf(userId: User.ID): Fu[Lang] =
+    userRepo.langOf(userId).dmap(_ | lila.i18n.defaultLang)
+
+  private def withOpponentName(userId: User.ID, pov: Pov)(f: (String, Lang) => Funit): Funit =
+    langOf(userId) flatMap { lang =>
+      Namer.playerText(pov.opponent)(lightUser, lang) flatMap { f(_, lang) }
+    }
 }
 
 private object PushApi {

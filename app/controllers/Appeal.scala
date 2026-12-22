@@ -33,7 +33,7 @@ final class Appeal(env: Env, reportC: => Report) extends LilaController(env) {
                 env.appeal.api.mine(me) map { appeal =>
                   val err = env.appeal.forms.text
                     .fill(text)
-                    .withGlobalError("You can't add more messages to this appeal.")
+                    .withGlobalError(lila.i18n.I18nKeys.contact.appealMessageLimit.key)
                   BadRequest(html.appeal2.home(appeal, err))
                 }
             },

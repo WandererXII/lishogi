@@ -28,7 +28,7 @@ object bits extends Context.ToLang {
         img(
           cls := "default picture",
           src := staticUrl("images/placeholder.png"),
-          alt := "Default Lishogi streamer picture",
+          alt := lishogiStreamer.txt(),
         )
     }
 

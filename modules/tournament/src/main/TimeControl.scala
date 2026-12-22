@@ -70,7 +70,7 @@ object TimeControl {
       "periods"        -> numberIn(periods),
       "daysPerTurn"    -> numberIn(daysPerTurn),
     )(Setup.apply)(Setup.unapply)
-      .verifying("Invalid clock setup", _.validClock)
+      .verifying("invalidClock", _.validClock)
 
     case class Setup(
         timeControl: Int,

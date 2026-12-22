@@ -33,7 +33,7 @@ object home {
           p(trans.aboutSimul()),
           img(
             src := staticUrl("images/fischer-simul.jpg"),
-            alt := "Simul IRL with Bobby Fischer",
+            alt := trans.aboutSimulImageAlt.txt(),
           )(
             em("[1964] ", trans.aboutSimulImage()),
             p(trans.aboutSimulRealLife()),

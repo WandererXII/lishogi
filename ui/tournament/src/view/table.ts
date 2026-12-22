@@ -1,5 +1,6 @@
 import { icons } from 'common/icons';
 import { bindNonPassive } from 'common/snabbdom';
+import { i18n } from 'i18n';
 import { rankFromRating, rankTag } from 'shogi/rank';
 import { opposite } from 'shogiground/util';
 import { h, type VNode } from 'snabbdom';
@@ -26,7 +27,7 @@ function featuredPlayer(player: FeaturedPlayer) {
       ? h('i', {
           attrs: {
             'data-icon': icons.berserk,
-            title: 'Berserk',
+            title: i18n('arena:berserked'),
           },
         })
       : null,
@@ -79,7 +80,7 @@ export default function (ctrl: TournamentController): VNode {
           {
             hook: bindNonPassive('click', _ => !ctrl.disableClicks),
           },
-          [h('h2', 'Top games')].concat(
+          [h('h2', i18n('topGames'))].concat(
             ctrl.data.duels.map(renderDuel(ctrl.data.teamBattle, ctrl.data.duelTeams)),
           ),
         )

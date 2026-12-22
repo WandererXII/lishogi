@@ -5,6 +5,7 @@ import scala.concurrent.duration._
 import play.api.libs.json._
 import views._
 
+import lila.api.Context
 import lila.app._
 import lila.common.HTTPRequest
 import lila.common.IpAddress
@@ -14,7 +15,8 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
   private val CreateRateLimit =
     new lila.memo.RateLimit[IpAddress](2, 5.minutes, key = "forum.topic")
 
-  private def noUserTopics = fuccess(Forbidden("You cannot post to this category"))
+  private def noUserTopics(implicit ctx: Context) =
+    fuccess(Forbidden(lila.i18n.I18nKeys.cannotPostToCategory.txt()))
 
   def form(categSlug: String) =
     Auth { implicit ctx => _ =>

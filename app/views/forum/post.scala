@@ -50,7 +50,7 @@ object post {
             post.updatedAt
               .map { updatedAt =>
                 frag(
-                  span(cls := "post-edited")("edited "),
+                  span(cls := "post-edited")(trans.postEdited(), " "),
                   momentFromNow(updatedAt),
                 )
               }
@@ -60,20 +60,20 @@ object post {
           ),
           isGranted(_.IpBan) option span(cls := "mod postip")(post.ip),
           canEdit option
-            a(cls := "mod edit button button-empty text", dataIcon := Icons.pencil)("Edit"),
+            a(cls := "mod edit button button-empty text", dataIcon := Icons.pencil)(trans.edit()),
           canModCateg option a(
             cls      := "mod delete button button-empty button-red",
             href     := routes.ForumPost.delete(categ.slug, post.id),
             dataIcon := Icons.trashBin,
-            title    := (if (post.number == 1) "Delete topic" else "Delete"),
+            title    := (if (post.number == 1) trans.deleteTopic else trans.delete).txt(),
             (post.number == 1) option
-              (data("confirm") := "Delete the whole topic with all its replies?"),
+              (data("confirm") := trans.deleteTopicConfirm.txt()),
           ),
         ),
         a(cls := "anchor", href := url)(s"#${post.number}"),
       ),
       p(cls := "forum-post__message expand-text")(
-        if (post.erased) "<erased>"
+        if (post.erased) s"<${trans.postErased.txt()}>"
         else richText(post.text),
       ),
       reactions(post, canReact && !post.erased),
@@ -114,9 +114,10 @@ object post {
           title := {
             if (size > 0) {
               val who =
-                if (size > 10) s"${users take 8 mkString ", "} and ${size - 8} others"
+                if (size > 10)
+                  trans.xAndNbOthers.pluralTxt(size - 8, users take 8 mkString ", ", size - 8)
                 else users mkString ", "
-              s"$who reacted with $r"
+              trans.xReactedWithY.txt(who, r)
             } else r
           },
         )(

@@ -60,8 +60,7 @@ export function ctrl(
     { key: 'light-new', name: `${i18n('light')} (BETA)` },
   );
 
-  const announceFail = () =>
-    window.lishogi.announce({ msg: 'Failed to save background preference' });
+  const announceFail = () => window.lishogi.announce({ msg: i18n('failedToSavePreference') });
 
   return {
     list,
@@ -115,7 +114,7 @@ export function view(ctrl: BackgroundCtrl): VNode {
             hook: bind('click', () => ctrl.set(bg.key)),
             attrs:
               bg.key === 'custom' && !supportsCustom()
-                ? { disabled: true, title: 'Your browser does not support this' }
+                ? { disabled: true, title: i18n('notSupportedByBrowser') }
                 : undefined,
           },
           bg.name,

@@ -121,16 +121,16 @@ object layout {
         else
           1}"><input type="hidden" name="redirect" value="${escapeHtmlRaw(
           returnTo,
-        )}"><button type="submit">Accessibility: ${if (ctx.blind)
-          "Disable"
-        else "Enable"} blind mode</button></form>""",
+        )}"><button type="submit">${escapeHtmlRaw(
+          (if (ctx.blind) trans.disableBlindMode else trans.enableBlindMode).txt(),
+        )}</button></form>""",
     )
-  private val zenToggle =
+  private def zenToggle(implicit ctx: Context) =
     a(
       id       := "zentog",
       cls      := "text fbt active",
       dataIcon := Icons.correct,
-      "ZEN MODE",
+      trans.preferences.zenMode(),
     )
 
   private def dasher(me: lila.user.User) =
@@ -463,9 +463,11 @@ object layout {
 
   object siteHeader {
 
-    private val topnavToggle = spaceless(
-      """
-<input type="checkbox" id="tn-tg" class="topnav-toggle fullscreen-toggle" aria-label="Navigation">
+    private def topnavToggle(implicit ctx: Context) = spaceless(
+      s"""
+<input type="checkbox" id="tn-tg" class="topnav-toggle fullscreen-toggle" aria-label="${escapeHtmlRaw(
+          trans.navigation.txt(),
+        )}">
 <label for="tn-tg" class="fullscreen-mask"></label>
 <label for="tn-tg" class="hbg"><span class="hbg__in"></span></label>""",
     )
@@ -530,7 +532,7 @@ object layout {
               span(if (isProd) ".org" else ".dev"),
             ),
           ),
-          ctx.blind option h2("Navigation"),
+          ctx.blind option h2(trans.navigation()),
           topnav(),
         ),
         div(cls := "site-buttons")(

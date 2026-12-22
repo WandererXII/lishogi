@@ -1,6 +1,7 @@
 package lila.tournament
 
 import play.api.data._
+import play.api.data.validation._
 
 import lila.hub.LightTeam.TeamID
 import lila.user.User
@@ -60,11 +61,11 @@ object TeamBattle {
       "teams"     -> nonEmptyText,
       "nbLeaders" -> number(min = 1, max = 20),
     )(Setup.apply)(Setup.unapply)
-      .verifying("We need at least 2 teams", s => s.potentialTeamIds.sizeIs > 1)
-      .verifying(
-        s"In this version of team battles, no more than $maxTeams teams can be allowed.",
-        s => s.potentialTeamIds.sizeIs <= maxTeams,
-      )
+      .verifying("team:atLeastTwoTeams", s => s.potentialTeamIds.sizeIs > 1)
+      .verifying(Constraint[Setup] { (s: Setup) =>
+        if (s.potentialTeamIds.sizeIs <= maxTeams) Valid
+        else Invalid(ValidationError("team:maxTeamsX", maxTeams))
+      })
 
     def edit(teams: List[String], nbLeaders: Int) =
       Form(fields) fill

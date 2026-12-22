@@ -27,7 +27,7 @@ object mini {
               .ifTrue(u.noBot)
               .map(t => frag(" - ", span(cls := "official-title")(lila.user.Title.trans(t)))),
           ),
-          ping map bits.signalBars,
+          ping.map(bits.signalBars(_)),
         ),
         if (u.lame && !ctx.me.has(u) && !isGranted(_.UserSpy))
           div(cls := "upt__info__warning")(trans.thisAccountViolatedTos())

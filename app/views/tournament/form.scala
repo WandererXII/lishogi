@@ -29,7 +29,7 @@ object form {
       main(cls := "page-small")(
         div(cls := "tour__form box box-pad")(
           h1(
-            if (fields.isTeamBattle) "New Team Battle"
+            if (fields.isTeamBattle) trans.newTeamBattle()
             else trans.createANewTournament(),
           ),
           postForm(cls := "form3 f-rt f-robin", action := routes.Tournament.create)(
@@ -129,7 +129,7 @@ object form {
       tour: Option[Tournament],
   )(implicit ctx: Context) =
     form3.fieldset(
-      "Entry conditions",
+      trans.entryConditions.txt(),
       toggle = (tour.exists(t =>
         t.conditions.list.nonEmpty || t.candidatesOnly || t.maxPlayers.isDefined || t.isPrivate,
       ) || form.errors.exists(e =>
@@ -142,7 +142,7 @@ object form {
         form3.checkbox(
           form("candidatesOnly"),
           trans.askToJoin(),
-          help = frag("Players can only join after you approve their request").some,
+          help = trans.askToJoinHelp().some,
           half = true,
           disabled = fields.isTeamBattle,
         ),
@@ -151,11 +151,11 @@ object form {
       form3.split(
         form3.group(
           form("maxPlayers"),
-          frag("Max players allowed to join"),
-          help = frag("Cannot be higher than format default").some,
+          trans.maxPlayers(),
+          help = trans.maxPlayersHelp().some,
           half = true,
         )(form3.input(_)(autocomplete := "off")),
-        form3.group(form("conditions.nbRatedGame.nb"), frag("Minimum rated games"), half = true)(
+        form3.group(form("conditions.nbRatedGame.nb"), trans.minimumRatedGames(), half = true)(
           form3.select(
             _,
             Condition.DataForm.nbRatedGames map {
@@ -166,7 +166,7 @@ object form {
         ),
       ),
       form3.split(
-        form3.group(form("conditions.minRating.rating"), frag("Minimum rating"), half = true)(
+        form3.group(form("conditions.minRating.rating"), trans.minimumRating(), half = true)(
           form3.select(
             _,
             ("" :: Condition.DataForm.minRatings.map(_.toString)) map {
@@ -176,7 +176,7 @@ object form {
           ),
         ),
         form3
-          .group(form("conditions.maxRating.rating"), frag("Maximum weekly rating"), half = true)(
+          .group(form("conditions.maxRating.rating"), trans.maximumWeeklyRating(), half = true)(
             form3.select(
               _,
               ("" :: Condition.DataForm.maxRatings.map(_.toString)) map {
@@ -192,8 +192,8 @@ object form {
           case None       => baseField
           case Some(team) => baseField.copy(value = team.some)
         }
-        form3.group(field, frag("Only members of team"), half = true)(
-          form3.select(_, List(("", "No Restriction")) ::: teams.map(_.pair)),
+        form3.group(field, trans.onlyMembersOfTeam(), half = true)(
+          form3.select(_, List(("", trans.noRestriction.txt())) ::: teams.map(_.pair)),
         )
       },
     )
@@ -210,7 +210,7 @@ object form {
         form3.checkbox(
           form("rated"),
           trans.rated(),
-          help = raw("Games are rated<br>and impact players ratings").some,
+          help = trans.ratedTournamentHelp().some,
         ),
         form3.hiddenFalse(form("rated")),
       ),
@@ -219,14 +219,14 @@ object form {
           form3.checkbox(
             form("berserkable"),
             trans.arena.berserk(),
-            help = frag("Let players halve their clock time to gain an extra point").some,
+            help = trans.arena.berserkHelp().some,
             half = true,
           ),
           form3.hiddenFalse(form("berserkable")),
           form3.checkbox(
             form("streakable"),
-            "Streaks", // trans.arena.arenaStreaks(),
-            help = frag("After 2 wins, consecutive wins grant 4 points instead of 2.").some,
+            trans.arena.streaks(),
+            help = trans.arena.streaksHelp().some,
             half = true,
           ),
           form3.hiddenFalse(form("streakable")),
@@ -236,7 +236,7 @@ object form {
         form3.checkbox(
           form("hasChat"),
           trans.chatRoom(),
-          help = frag("Let players discuss in a chat room").some,
+          help = trans.tournamentChatHelp().some,
           half = true,
         ),
         form3.hiddenFalse(form("hasChat")),
@@ -248,14 +248,14 @@ object form {
       tour.exists(!_.isCreated).option(disabled := true),
     )
 
-  val positionInputHelp = frag(
-    "Paste a valid SFEN to start every game from a given position.",
+  def positionInputHelp(implicit ctx: Context) = frag(
+    trans.positionHelp(),
     br,
-    "You can use the ",
-    a(href := routes.Editor.index, target := "_blank")("board editor"),
-    " to generate a SFEN position, then paste it here.",
+    trans.positionHelpEditorX(
+      a(href := routes.Editor.index, target := "_blank")(trans.positionHelpEditorLink()),
+    ),
     br,
-    "Leave empty to start games from the normal initial position.",
+    trans.positionHelpEmpty(),
   )
 }
 
@@ -423,7 +423,7 @@ final private class TourFields(form: Form[_], tour: Option[Tournament])(implicit
       form("startDate"),
       trans.startDate(),
       half = true,
-      help = !disabledAfterCreate option frag("Leave empty to start now"),
+      help = !disabledAfterCreate option trans.leaveEmptyToStartNow(),
     )(form3.flatpickr(_, disabled = disabledAfterStart))
 
   def finishDate =
@@ -447,9 +447,7 @@ final private class TourFields(form: Form[_], tour: Option[Tournament])(implicit
     form3.group(
       form("description"),
       trans.description(),
-      help = frag(
-        "Anything special you want to tell the participants? Try to keep it short.",
-      ).some,
+      help = trans.tournamentDescriptionHelp().some,
     )(form3.textarea(_)(rows := 2))
 
   def password =

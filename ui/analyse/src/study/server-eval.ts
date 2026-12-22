@@ -77,7 +77,7 @@ export function view(ctrl: ServerEval): VNode {
 }
 
 function disabled(): VNode {
-  return h('div.study__server-eval.disabled.padded', 'You disabled computer analysis.');
+  return h('div.study__server-eval.disabled.padded', i18n('study:analysisDisabled'));
 }
 
 function requested(): VNode {

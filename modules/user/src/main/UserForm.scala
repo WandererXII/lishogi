@@ -68,7 +68,7 @@ final class UserForm(authenticator: Authenticator) {
           ),
           "newPasswd1" -> UserForm.newPassword,
           "newPasswd2" -> UserForm.newPassword,
-        )(Passwd.apply)(Passwd.unapply).verifying("the new passwords don't match", _.samePasswords),
+        )(Passwd.apply)(Passwd.unapply).verifying("newPasswordsDontMatch", _.samePasswords),
       )
     }
 }
