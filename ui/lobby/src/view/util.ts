@@ -17,6 +17,7 @@ export function bindActivate(
     insert: vnode => {
       const el = vnode.elm as HTMLElement;
       el.addEventListener(eventName, e => {
+        if (e.button !== 0) return;
         f(e.target as HTMLElement);
         redraw();
       });

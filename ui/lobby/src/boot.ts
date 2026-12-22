@@ -83,6 +83,7 @@ export default function boot(
 
   document.querySelectorAll<HTMLElement>('.lobby__start button:not(.disabled)').forEach(button => {
     button.addEventListener(clickEvent, e => {
+      if (e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
       openSetup(button);
