@@ -6,10 +6,9 @@
   form {
     @extend %flex-center;
 
-    input,
-    select {
+    input {
       flex: 1 1 auto;
-      margin: 0 1em 2em 0;
+      margin: 0 0 2em 0;
     }
   }
 

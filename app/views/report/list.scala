@@ -37,7 +37,7 @@ object list {
                   showUsername(sus.user, withModLink = true),
                   br,
                   p(cls := "perfs")(showBestPerfs(sus.user, 2)),
-                  views.html.user.mod.userMarks(sus.user, none),
+                  views.html.user.mod.userMarks(sus.user),
                 ),
                 td(cls := "atoms")(
                   r.bestAtoms(3).map { atom =>

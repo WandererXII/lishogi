@@ -30,7 +30,6 @@ object search {
               placeholder := "Search by IP, email, or username",
               value       := form("q").value,
             ),
-            form3.select(form("as"), lila.mod.UserSearch.asChoices),
           ),
           userTable(users),
         ),

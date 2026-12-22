@@ -12,15 +12,17 @@ object emailConfirm {
       query: String,
       user: Option[lila.user.User],
       email: Option[lila.common.EmailAddress],
-      mustConfirm: Boolean,
+      newEmail: Option[lila.common.EmailAddress],
   )(implicit ctx: Context) =
     views.html.base.layout(
       title = "Email confirmation",
       moreCss = cssTag("user.mod.misc"),
-      moreJs = embedJsUnsafe("""$('.mod-confirm form.search input').on('paste', function() {
+      moreJs = embedJsUnsafe("""window.lishogi.ready.then(function() {
+$('.mod-confirm form.search input').on('paste', function() {
 setTimeout(function() { $(this).parent().submit(); }.bind(this), 50);
 }).each(function() {
 this.setSelectionRange(this.value.length, this.value.length);
+});
 });"""),
     ) {
       main(cls := "page-menu")(
@@ -68,15 +70,25 @@ this.setSelectionRange(this.value.length, this.value.length);
                   td(momentFromNow(u.createdAt)),
                   td(u.seenAt.map(momentFromNow(_))),
                   td(style := "font-size:2em")(
-                    if (!mustConfirm) iconTag(Icons.correct)(cls := "is-green")
-                    else iconTag(Icons.cancel)(cls               := "is-red"),
+                    if (newEmail.isEmpty) iconTag(Icons.correct)(cls := "is-green")
+                    else iconTag(Icons.cancel)(cls                   := "is-red"),
                   ),
                 ),
               ),
             )
           },
-          (user.isDefined && mustConfirm) option postForm(action := routes.Mod.emailConfirmApply)(
+          for {
+            u  <- user
+            em <- newEmail
+          } yield postForm(action := routes.Mod.emailConfirmApply)(
             form3.hidden("q", query),
+            p(
+              "The email of ",
+              strong(u.username),
+              " will be set to ",
+              strong(em.value),
+              " and confirmed.",
+            ),
             submitButton(cls := "button")("Set email and confirm"),
           ),
         ),

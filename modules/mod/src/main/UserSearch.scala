@@ -14,12 +14,9 @@ final class UserSearch(
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   def apply(query: UserSearch.Query): Fu[List[User.WithEmails]] =
-    (~query.as match {
-      case _ => // "exact"
-        EmailAddress.from(query.q).map(searchEmail) orElse
-          IpAddress.from(query.q).map(searchIp) getOrElse
-          searchUsername(query.q)
-    }) flatMap userRepo.withEmailsU
+    (EmailAddress.from(query.q).map(searchEmail) orElse
+      IpAddress.from(query.q).map(searchIp) getOrElse
+      searchUsername(query.q)) flatMap userRepo.withEmailsU
 
   private def searchIp(ip: IpAddress) =
     securityApi recentUserIdsByIp ip map (_.reverse) flatMap userRepo.usersFromSecondary
@@ -36,19 +33,13 @@ final class UserSearch(
 
 object UserSearch {
 
-  val asChoices = List(
-    "exact" -> "Exact match over all users",
-  )
-  val asValues = asChoices.map(_._1)
+  case class Query(q: String)
 
-  case class Query(q: String, as: Option[String])
-
-  def exact(q: String) = Query(q, none)
+  def exact(q: String) = Query(q)
 
   val form = Form(
     mapping(
-      "q"  -> nonEmptyText,
-      "as" -> optional(nonEmptyText.verifying(asValues contains _)),
+      "q" -> nonEmptyText,
     )(Query.apply)(Query.unapply),
   )
 }

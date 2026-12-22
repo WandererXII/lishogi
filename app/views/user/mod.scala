@@ -435,7 +435,7 @@ object mod {
                 a(href := routes.Round.gameOrChallenge(result.gameId, result.color.name))(
                   pag.pov(result) match {
                     case None    => result.gameId
-                    case Some(p) => span(showPlayer(p.opponent, withOnline = false))
+                    case Some(p) => showPlayer(p.opponent, withOnline = false, withLink = false)
                   },
                 ),
               ),
@@ -540,7 +540,8 @@ object mod {
         ),
         tbody(
           othersWithEmail.others.map { case other @ UserSpy.OtherUser(o, _, _) =>
-            val dox = isGranted(_.Doxing) || (o.lameOrAlt && !o.hasTitle)
+            val dox        = isGranted(_.Doxing) || (o.lameOrAlt && !o.hasTitle)
+            val identified = dox || o == u
             val userNotes =
               notes.filter(n => n.to == o.id && (ctx.me.exists(n.isFrom) || isGranted(_.Doxing)))
             tr(
@@ -550,7 +551,7 @@ object mod {
               },
               cls := (o == u) option "same",
             )(
-              if (dox || o == u)
+              if (identified)
                 td(dataSort := o.id)(
                   frag(showUsername(o, withModLink = true), s" (${o.perfs.bestRating})"),
                 )
@@ -576,20 +577,22 @@ object mod {
               markTd(o.disabled ?? 1, closed),
               markTd(o.marks.reportban ?? 1, reportban),
               userNotes.nonEmpty option {
-                td(dataSort := userNotes.size)(
-                  a(href := s"${routes.User.show(o.username)}?notes")(
-                    notesText(
-                      title := s"Notes from ${userNotes.map(_.from).map(usernameOrId).mkString(", ")}",
-                      cls := "is-green",
-                    ),
-                    userNotes.size,
+                val content = frag(
+                  notesText(
+                    title := s"Notes from ${userNotes.map(_.from).map(usernameOrId).mkString(", ")}",
+                    cls := "is-green",
                   ),
+                  userNotes.size,
+                )
+                td(dataSort := userNotes.size)(
+                  if (identified) a(href := s"${routes.User.show(o.username)}?notes")(content)
+                  else content,
                 )
               } getOrElse td(dataSort := 0),
               td(dataSort := o.createdAt.getMillis)(momentFromNowServer(o.createdAt)),
               td(dataSort := o.seenAt.map(_.getMillis.toString))(o.seenAt.map(momentFromNowServer)),
               isGranted(_.CloseAccount) option td(
-                o.enabled option button(
+                (identified && o.enabled) option button(
                   cls  := "button button-empty button-thin button-red mark-alt",
                   href := routes.Mod.alt(o.id, !o.marks.alt),
                 )("ALT"),
@@ -749,11 +752,8 @@ object mod {
       case (nb, tag) if nb > 0 => frag(List.fill(nb)(tag))
     }
 
-  def userMarks(o: User, playbans: Option[Int]) =
+  def userMarks(o: User) =
     div(cls := "user_marks")(
-      playbans.map { nb =>
-        playban(nb)
-      },
       o.marks.troll option shadowban,
       o.marks.boost option boosting,
       o.marks.engine option engine,

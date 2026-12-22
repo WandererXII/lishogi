@@ -455,7 +455,7 @@ final class Mod(
       ctx: BodyContext[_],
   ): Fu[Result] =
     q match {
-      case None => Ok(html.mod.emailConfirm("", none, none, mustConfirm = false)).fuccess
+      case None => Ok(html.mod.emailConfirm("", none, none, newEmail = none)).fuccess
       case Some(rawQuery) =>
         val query = rawQuery.trim.split(' ').toList
         val email = query.headOption
@@ -477,7 +477,7 @@ final class Mod(
                   rawQuery,
                   user.some,
                   userEmail,
-                  mustConfirm = mustConfirm && !confirm,
+                  newEmail = (mustConfirm && !confirm) option setEmail,
                 ),
               ).some
             case _ => fuccess(none)
@@ -487,7 +487,7 @@ final class Mod(
             username ?? { tryWith(em.acceptable, _) }
           }
         } getOrElse BadRequest(
-          html.mod.emailConfirm(rawQuery, none, none, mustConfirm = false),
+          html.mod.emailConfirm(rawQuery, none, none, newEmail = none),
         ).fuccess
     }
 
