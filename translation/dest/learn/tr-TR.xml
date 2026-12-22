@@ -1,198 +1,197 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="learnShogi">Shogi öğren</string>
-	<string name="byPlaying">oynayarak!</string>
-	<string name="menu">Menü</string>
-	<string name="progressX">İlerleme: %s</string>
-	<string name="resetMyProgress">İlerlememi sıfırla</string>
-	<string name="youWillLoseAllYourProgress">Tüm ilerlemen silinecek!</string>
-	<string name="play">oyna!</string>
-	<string name="shogiPieces">Shogi taşları</string>
-	<string name="theIntroduction">Başlangıç</string>
-	<string name="introBasics">Bazı temel bilgileri öğrenin.</string>
-	<string name="introIntro">Yolculuğunuz şimdi başlıyor.</string>
-	<string name="clickHereAfterYouveChosen">Beğendiğiniz taş setini seçtikten sonra buraya tıklayın.</string>
-	<string name="choosePieceDesign">Parçaları birbirlerinden ayırt edebilmen çok önemli, bu yüzden sana en uygun olan taş setini seçtiğinden emin ol. Bunu yapmak için, dişli çarka veya kendi kullanıcı adının üstüne tıkla, (sağ üst köşe) ve \"Taş seti\"nin üzerine tıkla.</string>
-	<string name="promotionZone">Taşlarınızdan bazıları rakibinizin bölgesinde ilk üç sıraya ulaştığında veya bu sırayı terk ettiğinde, taşınızı yükseltmeyi ve daha güçlü hale getirmeyi seçebilirsiniz.</string>
-	<string name="senteGoesFirst">Shogi\'de ilk hamleyi yapan kişi Sente, ikinci hamleyi yapan kişi ise Gote olarak adlandırılır. Sente siyah, Gote ise beyaz renkle oynar. Sente olarak oynamak için bir hamle yapın.</string>
-	<string name="introCompleteTwo">Şimdi bazı temelleri öğrenmiş oldunuz! Sırada tek tek taşların nasıl hareket ettiğini öğrenmek var.</string>
-	<string name="theRook">Kale</string>
-	<string name="itMovesInStraightLines">Düz gider</string>
-	<string name="rookIntro">Kale güçlü bir taştır. Onu yönetmeye hazır mısın?</string>
-	<string name="rookGoal">Kaleye tıklayarak onu yıldıza götür!</string>
-	<string name="grabAllTheStarsRemember">Tüm yıldızları toplayın! Tahtanın dışına bakmayı unutma.</string>
-	<string name="rookPromotion">Kale, güçlü bir Ejderha\'ya terfi olabilir. Şunu unutma, terfi bölgesini terketsen bile artık terfi edebilirsin.</string>
-	<string name="rookSummary">Kale, yukarı, aşağı, sağa ve sola istediği kadar hareket edebilir.</string>
-	<string name="dragonSummaryTwo">Terfi ettirilmiş kale, terfi olmamış kale gibi hareket edebilir, üstelik çapraz doğrultuda birer kare de ilerleyebilir, bu da onu çok daha güçlü kılıyor.</string>
-	<string name="grabAllTheStars">Bütün yıldızları topla!</string>
-	<string name="theFewerMoves">Ne kadar az hamlede bitirirsen o kadar fazla puan kazanırsın!</string>
-	<string name="rookComplete">Tebrikler! Kaleyi iyice öğrendin.</string>
-	<string name="theBishop">Fil</string>
-	<string name="itMovesDiagonally">Çapraz hareket eder</string>
-	<string name="bishopIntro">Şimdi filin nasıl hareket ettiğini öğreneceğiz!</string>
-	<string name="ehThereIsNoPiece">Eee? Tahtada taş kalmadı. Tahtanın dışına da bir bak, bir fil! Yediğin taşlar burada duruyor olacak. Taşını oyuna geri sokabilirsin. Daha önce yaptığımız gibi tüm yıldızları toplayın.</string>
-	<string name="bishopPromotion">Fil\'i terfi ettirmek onu daha güçlü hale getirir, \"Şövalye\" olarak adlandırılan taşa dönüşür.</string>
-	<string name="bishopSummary">Fil, herhangi bir yöne çapraz ilerleyebilir.</string>
-	<string name="horseSummary">Terfi almış Fil de çapraz hareket eder, buna ek olarak bir kare yukarı, aşağı, sağa ve sola gidebilir.</string>
-	<string name="bishopComplete">İşte bu kadar! Artık fil senden sorulur.</string>
-	<string name="theKing">Şah</string>
-	<string name="theMostImportantPiece">En önemli taş</string>
-	<string name="kingIntro">Sırada şah var. Eğer şah düşerse oyun bitti demektir.</string>
-	<string name="theKingIsSlow">Şah biraz yavaştır.</string>
-	<string name="kingSummary">Şah istediği yönde hareket edebilir, fakat sadece bir kare.</string>
-	<string name="kingComplete">Komutanın yönetimi artık sende!</string>
-	<string name="theKnight">At</string>
-	<string name="itMovesInAnLShape">L şeklinde hareket eder, fakat sadece İLERİ!</string>
-	<string name="knightIntro">İşte senin için bir başka meydan okuma. At biraz... kurnaz bir taştır.</string>
-	<string name="knightsHaveAFancyWay">At, sürekli zıplamasıyla meşhurdur!</string>
-	<string name="knightSummary">At, L şeklinde ileri zıplayabilir, fakat sadece iki kare ileri ve bir kare yana olacak şekilde. Ayrıca yapacağı hamle diğer taşlar tarafından engellenemez, üzerlerinden atlayabilir.</string>
-	<string name="pknightSummary">Terfi almış atın hamleleri terfi almamış attan çok daha farklıdır fakat dikkat edersen terfi almış at, altın general ile aynı hamleleri yapabilir, bu yüzden altın general\'i iyi çalıştığınızdan emin olmalısınız.</string>
-	<string name="knightPromotion">At da terfi alabilir. Fakat hamleleri terfi aldıktan sonra fazlasıyla değişecektir, buna dikkat edin.</string>
-	<string name="knightComplete">Bravo! Atı iyice öğrendin.</string>
-	<string name="thePawn">Piyon</string>
-	<string name="itMovesForwardOnly">İleri marş!</string>
-	<string name="pawnIntro">Piyon zayıf bir taştır ama içinde önemli bir güç taşır.</string>
-	<string name="pawnsMoveOneSquareOnly">Piyonlar bir kare ileri gidebilir. Aynı şekilde de taş yer.</string>
-	<string name="pawnPromotion">Piyonlar da terfi alabilir, terfi aldıklarında Altın general gibi hareket ederler.</string>
-	<string name="pawnComplete">Tebrikler! Artık piyonların da senden bir gizlisi saklısı yok.</string>
-	<string name="pawnSummary">Piyon anlaşılması oldukça basit bir parçadır.</string>
-	<string name="tokinSummary">Şu ana kadar buna alışmış olmalısınız.</string>
-	<string name="theLance">Mızrak</string>
-	<string name="itMovesStraightForward">Sadece ileri hareket edebilir.</string>
-	<string name="lanceIntro">Akıllıca kullan.</string>
-	<string name="lancesAreStraighforward">Olabildiğince ileri hareket et, bu senin için kolay olmalı.</string>
-	<string name="lancePromotion">Mızrak terfi ettikten sonra, daha farklı hareket eder. Fakat sen bunu daha önceden zaten çalıştın, altın generalin aynısı.</string>
-	<string name="lanceSummary">İleri hareket eder, çok basit.</string>
-	<string name="planceSummaryTwo">Terfi eden mızrak da altın general gibi hareket eder.</string>
-	<string name="lanceComplete">Harika!</string>
-	<string name="theGold">Altın general</string>
-	<string name="itMovesInAnyDirectionExceptDiagonallyBack">Altın general istediği yönde hareket edebilir, geriye çapraz hariç olmak üzere.</string>
-	<string name="goldIntro">Altın generalin hamlelerini ilk başta hatırlamak zor olabilir, fakat kesinlikle başarabilirsin.</string>
-	<string name="goldDoesntPromote">Sadece şah ve altın general terfi EDEMEYECEĞİN taşlardır.</string>
-	<string name="goldSummary">Bu hamleleri hatırlamaya çalış, bir çok taş terfi aldığında bu şekilde hareket eder.</string>
-	<string name="goldComplete">Tebrikler! İyi iş çıkardın!</string>
-	<string name="theSilver">Gümüş general</string>
-	<string name="itMovesEitherForwardOrDiagonallyBack">Gümüş general çapraz olarak istediği yöne ilerler, buna ek olarak bir kare ileriye gidebilir.</string>
-	<string name="silverIntro">Alışılmadık hamlelere sahip bir başka parça daha, fakat bu son. Söz!</string>
-	<string name="silverPromotion">Gümüş generali terfi ettiğin zaman yapabileceği hamleler altın general ile aynıdır.</string>
-	<string name="silverSummary">Bu hamleleri biraz çalıştıktan sonra kesinlikle unutmayacaksın.</string>
-	<string name="psilverSummary">Altın generalin aynısı, bunu daha sık göreceksin.</string>
-	<string name="silverComplete">Aferin! İyi iş çıkardın.</string>
-	<string name="promotion">Bu taş terfi ettirilemez.</string>
-	<string name="fundamentals">Temel Prensipler</string>
-	<string name="capture">Taş yeme</string>
-	<string name="takeTheEnemyPieces">Düşman taşlarını ele geçir</string>
-	<string name="captureIntro">Rakibin korumasız taşlarını bul ve ele geçir!</string>
-	<string name="takeTheEnemyPiecesAndDontLoseYours">Rakibin taşlarını yiyin!
+	<string name="learnShogi" comment="Heading of the beginner tutorial, its page title (followed by a dash and the 'by playing!' string) and a link title on the new-player page. Imperative or infinitive phrase.">Shogi öğren</string>
+	<string name="byPlaying" comment="Subtitle completing the heading 'Learn shogi': learn it by playing. Also appended to the page title after a dash.">oynayarak!</string>
+	<string name="menu" comment="Link at the top of the lesson side menu that returns to the tutorial's lesson map. Noun; keep short.">Menü</string>
+	<string name="progressX" comment="Label of the tutorial progress bar. %s is a percentage including the % sign, e.g. 45%.">İlerleme: %s</string>
+	<string name="resetMyProgress" comment="Link on the tutorial home that erases all of the user's lesson progress. Imperative.">İlerlememi sıfırla</string>
+	<string name="youWillLoseAllYourProgress" comment="Browser confirmation dialog shown before resetting the tutorial progress.">Tüm ilerlemen silinecek!</string>
+	<string name="play" comment="Tiny ribbon on the next lesson card the user has not started yet, inviting them to start it. Imperative verb; very short.">oyna!</string>
+	<string name="shogiPieces" comment="Heading of the tutorial category with one lesson per shogi piece, on the lesson map and side menu.">Shogi taşları</string>
+	<string name="theIntroduction" comment="Name of the first tutorial category and of its only lesson; heading and title on the lesson map and side menu. Noun; keep short.">Başlangıç</string>
+	<string name="introBasics" comment="Subtitle of the Introduction lesson; also the first sentence of the tutorial page's description for link previews.">Bazı temel bilgileri öğrenin.</string>
+	<string name="introIntro" comment="Introductory line on the start screen of the Introduction lesson; also the second sentence of the tutorial page's description. The journey is learning shogi.">Yolculuğunuz şimdi başlıyor.</string>
+	<string name="clickHereAfterYouveChosen" comment="Clickable text box over the board in the first Introduction level. Making a move on the starting position also continues.">Beğendiğiniz taş setini seçtikten sonra buraya tıklayın.</string>
+	<string name="choosePieceDesign" comment="Instruction in the panel beside the board in the first Introduction level, board in starting setup. 'Piece set' is the site menu entry for piece graphics; match its translation. Keep the line break.">Parçaları birbirlerinden ayırt edebilmen çok önemli, bu yüzden sana en uygun olan taş setini seçtiğinden emin ol. Bunu yapmak için, dişli çarka veya kendi kullanıcı adının üstüne tıkla, (sağ üst köşe) ve \"Taş seti\"nin üzerine tıkla.</string>
+	<string name="promotionZone" comment="Instruction in the panel beside the board: a pawn is about to enter the highlighted promotion zone. Ranks are board rows; the zone is the three rows on the opponent's side.">Taşlarınızdan bazıları rakibinizin bölgesinde ilk üç sıraya ulaştığında veya bu sırayı terk ettiğinde, taşınızı yükseltmeyi ve daha güçlü hale getirmeyi seçebilirsiniz.</string>
+	<string name="senteGoesFirst" comment="Instruction in the panel beside the board with the starting position. Sente and gote are the shogi terms for first and second player; black and white are the colours used for them.">Shogi\'de ilk hamleyi yapan kişi Sente, ikinci hamleyi yapan kişi ise Gote olarak adlandırılır. Sente siyah, Gote ise beyaz renkle oynar. Sente olarak oynamak için bir hamle yapın.</string>
+	<string name="introCompleteTwo" comment="Message on the completion screen of the Introduction lesson.">Şimdi bazı temelleri öğrenmiş oldunuz! Sırada tek tek taşların nasıl hareket ettiğini öğrenmek var.</string>
+	<string name="theRook" comment="Lesson title for the rook piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Kale</string>
+	<string name="itMovesInStraightLines" comment="Short subtitle under the rook lesson title, on the tutorial map and in the lesson panel. Means horizontally and vertically, not diagonally.">Düz gider</string>
+	<string name="rookIntro" comment="Introductory line on the start screen of the rook lesson. Command means to control the piece.">Kale güçlü bir taştır. Onu yönetmeye hazır mısın?</string>
+	<string name="rookGoal" comment="Instruction in the panel beside the board: one rook and a star target straight ahead. Click the piece to move it onto the star.">Kaleye tıklayarak onu yıldıza götür!</string>
+	<string name="grabAllTheStarsRemember" comment="Instruction in the panel beside the board. Board is empty; the rook is in the player's hand (captured pieces area beside the board) and must be dropped. Stars are targets to collect.">Tüm yıldızları toplayın! Tahtanın dışına bakmayı unutma.</string>
+	<string name="rookPromotion" comment="Instruction in the panel beside the board: a rook already in the promotion zone, stars to collect. Dragon is the standard name of the promoted rook.">Kale, güçlü bir Ejderha\'ya terfi olabilir. Şunu unutma, terfi bölgesini terketsen bile artık terfi edebilirsin.</string>
+	<string name="rookSummary" comment="Instruction in the panel beside the board: a single rook with its possible moves highlighted.">Kale, yukarı, aşağı, sağa ve sola istediği kadar hareket edebilir.</string>
+	<string name="dragonSummaryTwo" comment="Instruction in the panel beside the board: a single promoted rook (dragon) with its moves highlighted.">Terfi ettirilmiş kale, terfi olmamış kale gibi hareket edebilir, üstelik çapraz doğrultuda birer kare de ilerleyebilir, bu da onu çok daha güçlü kılıyor.</string>
+	<string name="grabAllTheStars" comment="Level instruction used in the bishop, king, gold and silver lessons: move the piece to collect every star target on the board.">Bütün yıldızları topla!</string>
+	<string name="theFewerMoves" comment="Level instruction in the gold and silver general lessons, where pieces collect stars. Points are the level score.">Ne kadar az hamlede bitirirsen o kadar fazla puan kazanırsın!</string>
+	<string name="rookComplete" comment="Message on the completion screen of the rook lesson.">Tebrikler! Kaleyi iyice öğrendin.</string>
+	<string name="theBishop" comment="Lesson title for the bishop piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Fil</string>
+	<string name="itMovesDiagonally" comment="Short subtitle under the bishop lesson title, on the tutorial map and in the lesson panel.">Çapraz hareket eder</string>
+	<string name="bishopIntro" comment="Introductory line on the start screen of the bishop lesson.">Şimdi filin nasıl hareket ettiğini öğreneceğiz!</string>
+	<string name="ehThereIsNoPiece" comment="Instruction in the panel beside the board: the board is empty and a bishop is in the player's hand, the area beside the board holding captured pieces. It must be dropped, then collect the stars.">Eee? Tahtada taş kalmadı. Tahtanın dışına da bir bak, bir fil! Yediğin taşlar burada duruyor olacak. Taşını oyuna geri sokabilirsin. Daha önce yaptığımız gibi tüm yıldızları toplayın.</string>
+	<string name="bishopPromotion" comment="Instruction in the panel beside the board in the bishop lesson. Horse is the shogi name of the promoted bishop (dragon horse), not the chess knight.">Fil\'i terfi ettirmek onu daha güçlü hale getirir, \"Şövalye\" olarak adlandırılan taşa dönüşür.</string>
+	<string name="bishopSummary" comment="Instruction in the panel beside the board: a single bishop with its moves highlighted.">Fil, herhangi bir yöne çapraz ilerleyebilir.</string>
+	<string name="horseSummary" comment="Instruction in the panel beside the board: a single promoted bishop (horse) with its moves highlighted.">Terfi almış Fil de çapraz hareket eder, buna ek olarak bir kare yukarı, aşağı, sağa ve sola gidebilir.</string>
+	<string name="bishopComplete" comment="Message on the completion screen of the bishop lesson. Meaning: you now know how to use it.">İşte bu kadar! Artık fil senden sorulur.</string>
+	<string name="theKing" comment="Lesson title for the king piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Şah</string>
+	<string name="theMostImportantPiece" comment="Short subtitle under the king lesson title, on the tutorial map and in the lesson panel.">En önemli taş</string>
+	<string name="kingIntro" comment="Introductory line on the start screen of the king lesson. The player is cast as the king; 'fall' means being captured or mated.">Sırada şah var. Eğer şah düşerse oyun bitti demektir.</string>
+	<string name="theKingIsSlow" comment="Instruction in the panel beside the board: the king must walk several squares to a star.">Şah biraz yavaştır.</string>
+	<string name="kingSummary" comment="Instruction in the panel beside the board: a single king with its moves highlighted.">Şah istediği yönde hareket edebilir, fakat sadece bir kare.</string>
+	<string name="kingComplete" comment="Message on the completion screen of the king lesson. Wordplay: the commander is the king.">Komutanın yönetimi artık sende!</string>
+	<string name="theKnight" comment="Lesson title for the knight piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">At</string>
+	<string name="itMovesInAnLShape" comment="Short subtitle under the knight lesson title, on the tutorial map and in the lesson panel. The shogi knight jumps only forward.">L şeklinde hareket eder, fakat sadece İLERİ!</string>
+	<string name="knightIntro" comment="Introductory line on the start screen of the knight lesson.">İşte senin için bir başka meydan okuma. At biraz... kurnaz bir taştır.</string>
+	<string name="knightsHaveAFancyWay" comment="Instruction in the panel beside the board: a single knight jumping to stars.">At, sürekli zıplamasıyla meşhurdur!</string>
+	<string name="knightSummary" comment="Instruction in the panel beside the board: a single knight with its moves highlighted.">At, L şeklinde ileri zıplayabilir, fakat sadece iki kare ileri ve bir kare yana olacak şekilde. Ayrıca yapacağı hamle diğer taşlar tarafından engellenemez, üzerlerinden atlayabilir.</string>
+	<string name="pknightSummary" comment="Instruction in the panel beside the board: a single promoted knight with its moves highlighted. Gold general is the piece.">Terfi almış atın hamleleri terfi almamış attan çok daha farklıdır fakat dikkat edersen terfi almış at, altın general ile aynı hamleleri yapabilir, bu yüzden altın general\'i iyi çalıştığınızdan emin olmalısınız.</string>
+	<string name="knightPromotion" comment="Instruction in the panel beside the board in the knight lesson, with stars deep enough that the knight must promote. 'His' refers to the knight piece.">At da terfi alabilir. Fakat hamleleri terfi aldıktan sonra fazlasıyla değişecektir, buna dikkat edin.</string>
+	<string name="knightComplete" comment="Message on the completion screen of the knight lesson.">Bravo! Atı iyice öğrendin.</string>
+	<string name="thePawn" comment="Lesson title for the pawn piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Piyon</string>
+	<string name="itMovesForwardOnly" comment="Short subtitle under the pawn lesson title, on the tutorial map and in the lesson panel. A marching order to the pawn: it only moves forward.">İleri marş!</string>
+	<string name="pawnIntro" comment="Introductory line on the start screen of the pawn lesson.">Piyon zayıf bir taştır ama içinde önemli bir güç taşır.</string>
+	<string name="pawnsMoveOneSquareOnly" comment="Instruction in the panel beside the board: a single pawn moving toward a star. Unlike in chess, shogi pawns capture straight ahead.">Piyonlar bir kare ileri gidebilir. Aynı şekilde de taş yer.</string>
+	<string name="pawnPromotion" comment="Instruction in the panel beside the board in the pawn lesson. The promoted pawn moves like the gold general.">Piyonlar da terfi alabilir, terfi aldıklarında Altın general gibi hareket ederler.</string>
+	<string name="pawnComplete" comment="Message on the completion screen of the pawn lesson. Meaning: you know everything about pawns.">Tebrikler! Artık piyonların da senden bir gizlisi saklısı yok.</string>
+	<string name="pawnSummary" comment="Instruction in the panel beside the board: a single pawn with its one move highlighted.">Piyon anlaşılması oldukça basit bir parçadır.</string>
+	<string name="tokinSummary" comment="Instruction in the panel beside the board: a promoted pawn (tokin) with its moves highlighted. The pattern is the gold general's movement.">Şu ana kadar buna alışmış olmalısınız.</string>
+	<string name="theLance" comment="Lesson title for the lance piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Mızrak</string>
+	<string name="itMovesStraightForward" comment="Short subtitle under the lance lesson title, on the tutorial map and in the lesson panel.">Sadece ileri hareket edebilir.</string>
+	<string name="lanceIntro" comment="Introductory line on the start screen of the lance lesson. 'It' is the lance.">Akıllıca kullan.</string>
+	<string name="lancesAreStraighforward" comment="Instruction in the panel beside the board: a single lance with stars straight ahead.">Olabildiğince ileri hareket et, bu senin için kolay olmalı.</string>
+	<string name="lancePromotion" comment="Instruction in the panel beside the board in the lance lesson, two lances on the board. The promoted lance moves like the gold general.">Mızrak terfi ettikten sonra, daha farklı hareket eder. Fakat sen bunu daha önceden zaten çalıştın, altın generalin aynısı.</string>
+	<string name="lanceSummary" comment="Instruction in the panel beside the board: a single lance with its moves highlighted. Subject is the lance.">İleri hareket eder, çok basit.</string>
+	<string name="planceSummaryTwo" comment="Instruction in the panel beside the board: a single promoted lance with its moves highlighted.">Terfi eden mızrak da altın general gibi hareket eder.</string>
+	<string name="lanceComplete" comment="Message on the completion screen of the lance lesson. Praise to the player.">Harika!</string>
+	<string name="theGold" comment="Lesson title for the gold general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Altın general</string>
+	<string name="itMovesInAnyDirectionExceptDiagonallyBack" comment="Short subtitle under the gold general lesson title, on the tutorial map and in the lesson panel. One square at a time; 'back' is toward the player's own side.">Altın general istediği yönde hareket edebilir, geriye çapraz hariç olmak üzere.</string>
+	<string name="goldIntro" comment="Introductory line on the start screen of the gold general lesson.">Altın generalin hamlelerini ilk başta hatırlamak zor olabilir, fakat kesinlikle başarabilirsin.</string>
+	<string name="goldDoesntPromote" comment="Instruction in the panel beside the board in the gold general lesson. Means these two pieces can never be promoted.">Sadece şah ve altın general terfi EDEMEYECEĞİN taşlardır.</string>
+	<string name="goldSummary" comment="Instruction in the panel beside the board: a single gold general with its moves highlighted.">Bu hamleleri hatırlamaya çalış, bir çok taş terfi aldığında bu şekilde hareket eder.</string>
+	<string name="goldComplete" comment="Praise on the gold general lesson's completion screen; also the default message when a user finishes an interactive study lesson. Keep it general: you have done it or mastered it.">Tebrikler! İyi iş çıkardın!</string>
+	<string name="theSilver" comment="Lesson title for the silver general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Gümüş general</string>
+	<string name="itMovesEitherForwardOrDiagonallyBack" comment="Short subtitle under the silver general lesson title, on the tutorial map and in the lesson panel. One square: forward, diagonally forward or diagonally back.">Gümüş general çapraz olarak istediği yöne ilerler, buna ek olarak bir kare ileriye gidebilir.</string>
+	<string name="silverIntro" comment="Introductory line on the start screen of the silver general lesson. It is the last of the pieces with unusual movement to be taught.">Alışılmadık hamlelere sahip bir başka parça daha, fakat bu son. Söz!</string>
+	<string name="silverPromotion" comment="Instruction in the panel beside the board in the silver general lesson. 'His' refers to the silver general piece.">Gümüş generali terfi ettiğin zaman yapabileceği hamleler altın general ile aynıdır.</string>
+	<string name="silverSummary" comment="Instruction in the panel beside the board: a single silver general with its moves highlighted.">Bu hamleleri biraz çalıştıktan sonra kesinlikle unutmayacaksın.</string>
+	<string name="psilverSummary" comment="Instruction in the panel beside the board: a single promoted silver with its moves highlighted. It moves like the gold general.">Altın generalin aynısı, bunu daha sık göreceksin.</string>
+	<string name="silverComplete" comment="Message on the completion screen of the silver general lesson. 'On a roll' means doing very well, one success after another.">Aferin! İyi iş çıkardın.</string>
+	<string name="fundamentals" comment="Heading of a tutorial category (capture, drops, defence, check, mate) on the lesson map and side menu. Noun: the basics.">Temel Prensipler</string>
+	<string name="capture" comment="Title of the lesson on capturing pieces, on the lesson map, side menu and lesson panel. Noun (the act of capturing), keep short.">Taş yeme</string>
+	<string name="takeTheEnemyPieces" comment="Subtitle of the Capture lesson and instruction of its first level, where a lance captures the opponent's pieces. Imperative.">Düşman taşlarını ele geçir</string>
+	<string name="captureIntro" comment="Introductory line on the start screen of the Capture lesson. Undefended pieces are those that cannot be recaptured.">Rakibin korumasız taşlarını bul ve ele geçir!</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours" comment="Level instruction in the capture and piece drop lessons: capture all opponent pieces without letting any of yours be taken. Keep the line break.">Rakibin taşlarını yiyin!
 Ve sizinkileri kaptırmayın.</string>
-	<string name="captureComplete">Tebrikler! Artık shogi taşlarıyla nasıl savaşacağını biliyorsun!</string>
-	<string name="pieceDrops">Oyuna Geri Taş Sokma</string>
-	<string name="reuseCapturedPieces">Yenmiş taşları yeniden kullan!</string>
-	<string name="dropIntro">Bir kez daha, kendi taşlarınızı kaptırmadan rakibin bütün taşlarını ele geçirin!</string>
-	<string name="capturedPiecesCanBeDropped">Yenmiş taşlar sıra sizdeyken oyuna geri sokulabilir!</string>
-	<string name="dropLimitations">Bir taşı başka bir taşın üstüne veye oynayamayacağı bir yere bırakamazsınız. Bir taşı terfi alanına bırakmak o taşı terfi ettirmez.
+	<string name="captureComplete" comment="Completion screen message for both the Capture lesson and the Piece drops lesson. Fight means playing with the pieces.">Tebrikler! Artık shogi taşlarıyla nasıl savaşacağını biliyorsun!</string>
+	<string name="pieceDrops" comment="Title of the lesson on drops (placing captured pieces from hand back on the board). Noun, use the shogi term; keep short.">Oyuna Geri Taş Sokma</string>
+	<string name="reuseCapturedPieces" comment="Short subtitle under the Piece drops lesson title, on the tutorial map and in the lesson panel. Imperative.">Yenmiş taşları yeniden kullan!</string>
+	<string name="dropIntro" comment="Introductory line on the start screen of the Piece drops lesson.">Bir kez daha, kendi taşlarınızı kaptırmadan rakibin bütün taşlarını ele geçirin!</string>
+	<string name="capturedPiecesCanBeDropped" comment="Instruction in the panel beside the board in the first drop level. Dropped is the shogi drop: placing a captured piece from hand onto the board.">Yenmiş taşlar sıra sizdeyken oyuna geri sokulabilir!</string>
+	<string name="dropLimitations" comment="Instruction in the panel beside the board: the player holds a pawn in hand; forbidden squares are circled. Drop and promotion are shogi terms. Keep the line break.">Bir taşı başka bir taşın üstüne veye oynayamayacağı bir yere bırakamazsınız. Bir taşı terfi alanına bırakmak o taşı terfi ettirmez.
 Düşman taşlarını al!</string>
-	<string name="youCannotHaveTwoUnpromotedPawns">Bir dikeyde aynı anda iki tane terfi etmemiş piyon bulunamaz.</string>
-	<string name="protection">Savunma</string>
-	<string name="keepYourPiecesSafe">Taşlarını koru</string>
-	<string name="protectionIntro">Rakibin saldırdığı taşları bul ve onları koru!</string>
-	<string name="protectionComplete">Bravo! Kaybedilmemiş bir taş, kazanılmış bir taş demektir!</string>
-	<string name="escape">Saldırı altındasın! Tehditten kaç!</string>
-	<string name="noEscape">Kaçacak yerin yok ama taşını savunabilirsin!</string>
-	<string name="makeSureAllSafe">Tüm taşlarınızın güvende olduğundan emin olun!</string>
-	<string name="dontForgetYouCanDropToDefend">Savunma için de oyuna taş sokabileceğinizi aklınızdan çıkarmayın!</string>
-	<string name="dontLetThemTakeAnyUndefendedPiece">Korumasız taşlarını yemelerine izin verme!</string>
-	<string name="checkInOne">Şah çekme</string>
-	<string name="attackTheOpponentsKing">Tek hamlede şah çek</string>
-	<string name="checkInOneIntro">Şah çekmek için rakip şahı tehdit etmelisin. Rakibinin de şahını koruması gerekiyor!</string>
-	<string name="checkInOneGoal">Rakibe bir hamlede şah çek!</string>
-	<string name="checkInOneComplete">Çok güzel! Şah çekerek rakibi şahını korumaya zorladın!</string>
-	<string name="outOfCheck">Şahtan kaçış</string>
-	<string name="defendYourKing">Şahını koru</string>
-	<string name="outOfCheckIntro">Rakibin sana şah çekti! Şahını kaçmalı veya saldırının önünü başka bir taşla kesmelisin.</string>
-	<string name="ifYourKingIsAttacked">Eğer rakip şah çekmişse, önce bununla ilgilenmeniz gerekir.</string>
-	<string name="escapeWithTheKing">Şahını kaç!</string>
-	<string name="theKingCannotEscapeButBlock">Şahın kaçacak yeri yok ama tehdidin önünü kesebilirsin!</string>
-	<string name="youCanGetOutOfCheckByTaking">Şahına saldıran taşı yiyerek tehditten kurtulabilirsin.</string>
-	<string name="getOutOfCheck">Şahtan kurtulun!</string>
-	<string name="watchOutForYourOpponentsReply">Rakibinizin karşılığını da göz önünde bulundurun!</string>
-	<string name="outOfCheckComplete">Harika! Şahın emin ellerde, şahını rakibin saldırılarına karşı korumayı unutma!</string>
-	<string name="mateInOne">Bir hamlede mat</string>
-	<string name="defeatTheOpponentsKing">Rakibi tek hamlede mat et</string>
-	<string name="mateInOneIntro">Rakibin, çektiğin şahı engelleyemediği zaman oyunu kazanırsın.</string>
-	<string name="toWinInShogi">Shogi\'de kazanmak için rakibinizin şahını öyle bir şahlayın ki savunma yapamaz durumda olsun. Buna mat ya da tsume denir.</string>
-	<string name="dropsCommonDeliverMate">Oyuna taş sokmak matı tamamlamanın yaygın bir yoludur.</string>
-	<string name="attackYourOpponentsKing">Rakibe öyle bir saldır ki şahını kaçacak yeri kalmasın!</string>
-	<string name="chooseYourPieceCarefully">Hangi taşı kullanacağını seçerken dikkatli ol!</string>
-	<string name="mateWithADroppedPawnIs">Oyuna piyon sokarak mat yapmak yasaktır - gerçek bir müsabakada bunu yaparsanız hükmen yenik sayılırsınız!</string>
-	<string name="mateWithAPushedPawnIs">Piyon sürerek mat etmekte sorun yok.</string>
-	<string name="mateInOneComplete">Tebrikler! İşte shogi böyle kazanılır!</string>
-	<string name="intermediate">Orta düzey</string>
-	<string name="boardSetup">Tahta düzeni</string>
-	<string name="howTheGameStarts">Oyun nasıl başlar</string>
-	<string name="boardSetupIntro">İki ordu karşı karşıya dizilmiş, savaşa hazır.</string>
-	<string name="thisIsTheInitialPosition">Her shogi oyunu bu düzende başlar! Devam etmek için herhangi bir hamle yap.</string>
-	<string name="firstPlaceTheKing">Oyundan önce taşları dizmenin iki geleneksel yolu bulunur. Profesyoneller tarafından sıklıkla tercih edilen Oohashi (大橋) stilini öğreteceğiz. Önce şah yerine koyulur. Şahınızı ilk sıranın orta karesine yerleştirin.
+	<string name="youCannotHaveTwoUnpromotedPawns" comment="Level instruction in the drop lesson stating the two-pawns (nifu) rule. File is a vertical column of the board.">Bir dikeyde aynı anda iki tane terfi etmemiş piyon bulunamaz.</string>
+	<string name="protection" comment="Title of the lesson on defending your own pieces, on the lesson map, side menu and lesson panel. Noun; keep short.">Savunma</string>
+	<string name="keepYourPiecesSafe" comment="Short subtitle under the Protection lesson title, on the tutorial map and in the lesson panel. Imperative.">Taşlarını koru</string>
+	<string name="protectionIntro" comment="Introductory line on the start screen of the Protection lesson.">Rakibin saldırdığı taşları bul ve onları koru!</string>
+	<string name="protectionComplete" comment="Message on the completion screen of the Protection lesson. Proverb-like: saving your own piece is as good as winning one.">Bravo! Kaybedilmemiş bir taş, kazanılmış bir taş demektir!</string>
+	<string name="escape" comment="Level instruction in the Protection lesson: one of your pieces (not necessarily the king) is attacked, move it to safety. Keep the line break.">Saldırı altındasın! Tehditten kaç!</string>
+	<string name="noEscape" comment="Level instruction in the Protection lesson: an attacked piece cannot move away, but another piece can defend it. Keep the line break.">Kaçacak yerin yok ama taşını savunabilirsin!</string>
+	<string name="makeSureAllSafe" comment="Level instruction in the Protection lesson: play one move so that no piece can be captured for free.">Tüm taşlarınızın güvende olduğundan emin olun!</string>
+	<string name="dontForgetYouCanDropToDefend" comment="Level instruction in the Protection lesson, with pieces in hand. Drop is the shogi drop; defend your own pieces.">Savunma için de oyuna taş sokabileceğinizi aklınızdan çıkarmayın!</string>
+	<string name="dontLetThemTakeAnyUndefendedPiece" comment="Level instruction in the Protection lesson. 'Them' is the opponent; undefended pieces are yours. Keep the line break.">Korumasız taşlarını yemelerine izin verme!</string>
+	<string name="checkInOne" comment="Title of the lesson on giving check in a single move. Check is the shogi check (oute); noun phrase, keep short.">Şah çekme</string>
+	<string name="attackTheOpponentsKing" comment="Short subtitle under the Check in one lesson title, on the tutorial map and in the lesson panel. Imperative.">Tek hamlede şah çek</string>
+	<string name="checkInOneIntro" comment="Introductory line on the start screen of the Check in one lesson. Check is used as a verb; 'they' is the opponent.">Şah çekmek için rakip şahı tehdit etmelisin. Rakibinin de şahını koruması gerekiyor!</string>
+	<string name="checkInOneGoal" comment="Level instruction in the Check in one lesson: give check, attacking the opponent's king, with a single move. Keep the line break.">Rakibe bir hamlede şah çek!</string>
+	<string name="checkInOneComplete" comment="Message on the completion screen of the Check in one lesson.">Çok güzel! Şah çekerek rakibi şahını korumaya zorladın!</string>
+	<string name="outOfCheck" comment="Title of the lesson on getting your king out of check. Short noun phrase meaning escaping check.">Şahtan kaçış</string>
+	<string name="defendYourKing" comment="Short subtitle under the Out of check lesson title, on the tutorial map and in the lesson panel. Imperative.">Şahını koru</string>
+	<string name="outOfCheckIntro" comment="Introductory line on the start screen of the Out of check lesson. Escape means moving the king; block means putting a piece in between.">Rakibin sana şah çekti! Şahını kaçmalı veya saldırının önünü başka bir taşla kesmelisin.</string>
+	<string name="ifYourKingIsAttacked" comment="Instruction in the panel beside the board: the player's king is in check from a rook.">Eğer rakip şah çekmişse, önce bununla ilgilenmeniz gerekir.</string>
+	<string name="escapeWithTheKing" comment="Instruction in the panel beside the board: the player is in check and must move the king away.">Şahını kaç!</string>
+	<string name="theKingCannotEscapeButBlock" comment="Level instruction when in check and the king cannot move: put a piece between the king and the attacker. Keep the line break.">Şahın kaçacak yeri yok ama tehdidin önünü kesebilirsin!</string>
+	<string name="youCanGetOutOfCheckByTaking" comment="Instruction in the panel beside the board in the Out of check lesson. Taking means capturing the piece giving check. Keep the line break.">Şahına saldıran taşı yiyerek tehditten kurtulabilirsin.</string>
+	<string name="getOutOfCheck" comment="Level instruction in the Out of check lesson: the player must answer the check by any method. Imperative.">Şahtan kurtulun!</string>
+	<string name="watchOutForYourOpponentsReply" comment="Level instruction in the Out of check lesson: some ways of escaping check lose to the opponent's next move.">Rakibinizin karşılığını da göz önünde bulundurun!</string>
+	<string name="outOfCheckComplete" comment="Message on the completion screen of the Out of check lesson. Taken means captured; a king is never actually captured.">Harika! Şahın emin ellerde, şahını rakibin saldırılarına karşı korumayı unutma!</string>
+	<string name="mateInOne" comment="Title of the lesson on checkmating in one move (one-move tsume). Short noun phrase.">Bir hamlede mat</string>
+	<string name="defeatTheOpponentsKing" comment="Short subtitle under the Mate in one lesson title, on the tutorial map and in the lesson panel. Imperative.">Rakibi tek hamlede mat et</string>
+	<string name="mateInOneIntro" comment="Introductory line on the start screen of the Mate in one lesson.">Rakibin, çektiğin şahı engelleyemediği zaman oyunu kazanırsın.</string>
+	<string name="toWinInShogi" comment="Instruction in the panel beside the board in the first mate level. Explains checkmate; tsume is the Japanese shogi term and may stay as is.">Shogi\'de kazanmak için rakibinizin şahını öyle bir şahlayın ki savunma yapamaz durumda olsun. Buna mat ya da tsume denir.</string>
+	<string name="dropsCommonDeliverMate" comment="Instruction in the panel beside the board in a mate level where a piece is dropped from hand. Drops is the plural shogi noun; mate is checkmate.">Oyuna taş sokmak matı tamamlamanın yaygın bir yoludur.</string>
+	<string name="attackYourOpponentsKing" comment="Level instruction in the Mate in one lesson: give checkmate, a check the opponent cannot answer. Keep the line break.">Rakibe öyle bir saldır ki şahını kaçacak yeri kalmasın!</string>
+	<string name="chooseYourPieceCarefully" comment="Level instruction in the Mate in one lesson: several pieces are in hand and only the right one gives checkmate.">Hangi taşı kullanacağını seçerken dikkatli ol!</string>
+	<string name="mateWithADroppedPawnIs" comment="Instruction in the panel beside the board: states the drop-pawn mate rule (uchifuzume). Forfeited means you immediately lose the game.">Oyuna piyon sokarak mat yapmak yasaktır - gerçek bir müsabakada bunu yaparsanız hükmen yenik sayılırsınız!</string>
+	<string name="mateWithAPushedPawnIs" comment="Instruction in the panel beside the board: mate given by advancing a pawn already on the board is legal (unlike mate by a dropped pawn).">Piyon sürerek mat etmekte sorun yok.</string>
+	<string name="mateInOneComplete" comment="Message on the completion screen of the Mate in one lesson.">Tebrikler! İşte shogi böyle kazanılır!</string>
+	<string name="intermediate" comment="Heading of a tutorial category (board setup, repetition) on the lesson map and side menu. Adjective: intermediate level.">Orta düzey</string>
+	<string name="boardSetup" comment="Title of the lesson on arranging the pieces before a game. Noun; keep short.">Tahta düzeni</string>
+	<string name="howTheGameStarts" comment="Short subtitle under the Board setup lesson title, on the tutorial map and in the lesson panel.">Oyun nasıl başlar</string>
+	<string name="boardSetupIntro" comment="Introductory line on the start screen of the Board setup lesson. The armies are the two sides' pieces.">İki ordu karşı karşıya dizilmiş, savaşa hazır.</string>
+	<string name="thisIsTheInitialPosition" comment="Instruction in the panel beside the board showing the full starting position. Keep the line breaks.">Her shogi oyunu bu düzende başlar! Devam etmek için herhangi bir hamle yap.</string>
+	<string name="firstPlaceTheKing" comment="Instruction in the panel beside the board at the start of the piece setup exercise. Ohashi is one of the two traditional setup styles (with Ito); back rank is the row nearest the player. Keep the trailing line break.">Oyundan önce taşları dizmenin iki geleneksel yolu bulunur. Profesyoneller tarafından sıklıkla tercih edilen Oohashi (大橋) stilini öğreteceğiz. Önce şah yerine koyulur. Şahınızı ilk sıranın orta karesine yerleştirin.
 </string>
-	<string name="dropAGold">Şahın, önceliği sola vermek üzere her iki tarafına da birer altın yerleştirin.</string>
-	<string name="thenPlaceASilver">Ardından birer gümüşü önce sol taraftaki altının yanına, daha sonra da sağdaki altının yanına yerleştirin.</string>
-	<string name="dropTheKnights">Atını, gümüşü bıraktığın gibi bırak. Senin düşmanın Itou (伊藤) stilini yapıcak.</string>
-	<string name="dropTheLances">Mızrağı bırak. Senin düşmanın piyonları soldan sağa mızraklardan önce bırakıcak. Bu Itou stilidir.</string>
-	<string name="placeTheBishopThenRook">Filleri sol atın üstüne bırak, sonra kaleyi de sağ atın üstüne bırak. Tabiki de gerçek oyunlarda taşları dizerken düşmanınla uyum içinde olmana gerek yok.</string>
-	<string name="placeThePawns">Son olarak üçüncü yataya piyonlarını, arka yataydaki taşları dizdiğin gibi bırak. Daire sana yardımcı olacak.</string>
-	<string name="pushingThe3rdPawn">Üçüncü piyonu sürerek filin çapraz yolunu açmak en yaygın ilk hamledir. Devam etmek için bu hamleyi yap.</string>
-	<string name="boardSetupComplete">Bravo! Artık shogi taşlarının nasıl dizildiğini biliyorsun.</string>
-	<string name="repetition">Tekrarlama</string>
-	<string name="fourfoldRepetitionIsADrawExcept">Dört kez tekrar etmek beraberedir, ANCAK...</string>
-	<string name="repetitionIntro">Dört kez tekrar etmek beraberedir Sürekli şah çekmek yenilgidir.</string>
-	<string name="ifTheSamePositionOccurs">Eğer Shogi\'de aynı pozisyon 4 defa meydana gelirse, otomatikman oyun beraberedir. Bu duruma sennichite (千日手) denir. Tek yasal hamleyi yap.</string>
-	<string name="perpetualCheckIsALoss">Ancak sürekli şah çekmek, şah çeken kısım için kayıptır. Maalesef senin düşmanın bu kuralı bilmiyor! Tek yasal hamleyi yap.</string>
-	<string name="boardFlippedFindBestMove">Tahta şimdi çevrildi. Buradaki en iyi hamle ne?</string>
-	<string name="repetitionComplete">Sürekli şah çekmenin kayıp olmasındaki sebep herkesin oyunu berabereye zorlamasını önlemektir.</string>
-	<string name="advanced">Gelişmiş</string>
-	<string name="pieceValue">Taş değerleri</string>
-	<string name="evaluatePieceStrength">Taş güçlerini hesaplama</string>
-	<string name="pieceValueIntroNew">Hareket kabiliyeti daha fazla olan taşlar daha değerlidir. Şahın paha biçilemezdir! Onu kaybetmek oyunu kaybetmektir.</string>
-	<string name="pawnsAreTheLeastValuable">Piyonlar en değersiz taştır, ondan sonra mızraklar gelir. Atlar mızraklardan biraz daha değerlidir. En değerli taşı al.</string>
-	<string name="knightSilverGold">At &lt; Gümüş &lt; Altın
+	<string name="dropAGold" comment="Instruction in the panel beside the board in the setup lesson: place gold generals from hand on both sides of the king, as seen by the player. Gold is the gold general.">Şahın, önceliği sola vermek üzere her iki tarafına da birer altın yerleştirin.</string>
+	<string name="thenPlaceASilver" comment="Instruction in the panel beside the board in the setup lesson. Silver and gold are the silver and gold generals; left and right as seen by the player.">Ardından birer gümüşü önce sol taraftaki altının yanına, daha sonra da sağdaki altının yanına yerleştirin.</string>
+	<string name="dropTheKnights" comment="Instruction in the panel beside the board in the setup lesson. Itou is the other traditional piece setup style; keep the Japanese characters.">Atını, gümüşü bıraktığın gibi bırak. Senin düşmanın Itou (伊藤) stilini yapıcak.</string>
+	<string name="dropTheLances" comment="Instruction in the panel beside the board in the setup lesson. The opponent, following the Ito style, places some pawns before their lances.">Mızrağı bırak. Senin düşmanın piyonları soldan sağa mızraklardan önce bırakıcak. Bu Itou stilidir.</string>
+	<string name="placeTheBishopThenRook" comment="Instruction in the panel beside the board in the setup lesson. Above means one row in front of the knight, toward the opponent.">Filleri sol atın üstüne bırak, sonra kaleyi de sağ atın üstüne bırak. Tabiki de gerçek oyunlarda taşları dizerken düşmanınla uyum içinde olmana gerek yok.</string>
+	<string name="placeThePawns" comment="Instruction in the panel beside the board in the setup lesson. 3rd rank counts from the player's side; a circle on the board marks where to drop each pawn.">Son olarak üçüncü yataya piyonlarını, arka yataydaki taşları dizdiğin gibi bırak. Daire sana yardımcı olacak.</string>
+	<string name="pushingThe3rdPawn" comment="Instruction in the panel beside the board: the pawn to advance is marked by an arrow (the third from the player's left). The diagonal is the bishop's line of movement.">Üçüncü piyonu sürerek filin çapraz yolunu açmak en yaygın ilk hamledir. Devam etmek için bu hamleyi yap.</string>
+	<string name="boardSetupComplete" comment="Message on the completion screen of the Board setup lesson.">Bravo! Artık shogi taşlarının nasıl dizildiğini biliyorsun.</string>
+	<string name="repetition" comment="Title of the lesson on the repetition rule (sennichite). Noun; keep short.">Tekrarlama</string>
+	<string name="fourfoldRepetitionIsADrawExcept" comment="Short subtitle under the Repetition lesson title, on the tutorial map and in the lesson panel. The exception, perpetual check, is revealed in the lesson.">Dört kez tekrar etmek beraberedir, ANCAK...</string>
+	<string name="repetitionIntro" comment="Introductory line on the start screen of the Repetition lesson. These are two separate sentences; perpetual check is checking continuously until the position repeats, which loses.">Dört kez tekrar etmek beraberedir Sürekli şah çekmek yenilgidir.</string>
+	<string name="ifTheSamePositionOccurs" comment="Instruction in the panel beside the board: kings shuffle back and forth while a counter counts repetitions. Sennichite is the Japanese term; keep the characters.">Eğer Shogi\'de aynı pozisyon 4 defa meydana gelirse, otomatikman oyun beraberedir. Bu duruma sennichite (千日手) denir. Tek yasal hamleyi yap.</string>
+	<string name="perpetualCheckIsALoss" comment="Instruction in the panel beside the board: the opponent keeps checking the player's king and will lose by repetition. 'They' is the opponent.">Ancak sürekli şah çekmek, şah çeken kısım için kayıptır. Maalesef senin düşmanın bu kuralı bilmiyor! Tek yasal hamleyi yap.</string>
+	<string name="boardFlippedFindBestMove" comment="Instruction in the panel beside the board: sides are swapped, so the player now plays the side that was giving perpetual check.">Tahta şimdi çevrildi. Buradaki en iyi hamle ne?</string>
+	<string name="repetitionComplete" comment="Message on the completion screen of the Repetition lesson.">Sürekli şah çekmenin kayıp olmasındaki sebep herkesin oyunu berabereye zorlamasını önlemektir.</string>
+	<string name="advanced" comment="Heading of the last tutorial category (piece value) on the lesson map and side menu. Adjective: advanced level.">Gelişmiş</string>
+	<string name="pieceValue" comment="Title of the lesson on how much each piece is worth. Noun; keep short.">Taş değerleri</string>
+	<string name="evaluatePieceStrength" comment="Short subtitle under the Piece value lesson title, on the tutorial map and in the lesson panel. Imperative or infinitive: judge how strong pieces are.">Taş güçlerini hesaplama</string>
+	<string name="pieceValueIntroNew" comment="Introductory line on the start screen of the Piece value lesson. Mobility is how freely a piece moves. Keep the line break.">Hareket kabiliyeti daha fazla olan taşlar daha değerlidir. Şahın paha biçilemezdir! Onu kaybetmek oyunu kaybetmektir.</string>
+	<string name="pawnsAreTheLeastValuable" comment="Instruction in the panel beside the board: a piece can capture one of several opponent pieces. Pawns, lances, knights are shogi pieces. Keep the line break.">Piyonlar en değersiz taştır, ondan sonra mızraklar gelir. Atlar mızraklardan biraz daha değerlidir. En değerli taşı al.</string>
+	<string name="knightSilverGold" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; names are the knight, silver general and gold general. Keep the line break.">At &lt; Gümüş &lt; Altın
 Kendi taşını kaybetmeden en değerli taşı al.</string>
-	<string name="goldBishopRook">Altın &lt; Fil &lt; Kale
+	<string name="goldBishopRook" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; gold is the gold general. Keep the line break.">Altın &lt; Fil &lt; Kale
 En değerli taşı al.</string>
-	<string name="takeAllThePiecesStartingFromTheMost">Tüm taşları en değerliden en değersize göre al!</string>
-	<string name="anExchangeIs">Takas bir taşı alırken aynı zamanda bir taşı kaybetmektir. Hangisi daha iyi bir takastır? Kaleye karşı gümüs mü, ata karşı altın mı?</string>
-	<string name="theOpponentJustGaveAway">Düşmanın zayıf kalesini beleşe verdi! Alır mısın?</string>
-	<string name="yourKingsValueIsInfinite">Şahın değeri kaleyle kıyaslandığında sonsuzdur. Buradaki en iyi hamle ne?</string>
-	<string name="twoGeneralsAreBetter">İki general bir büyük taştan daha değerli olabilir. Bir at ve mızrak bir generalden daha değerli olabilir. Filini feda ederek iki general kazanmanın yolunu bul.</string>
-	<string name="rememberWhichPieceIsTheMostValuable">Hangi taş daha değerli hatırlıyor musun?</string>
-	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">Şahın değeri tüm taşların değerlerinin toplamından da değerlidir. Taşlarıni feda ederek rakip şaha saldırmak normaldir. Sadece kendi şahının güvenliğini unutma!</string>
-	<string name="whatNext">Sırada ne var?</string>
-	<string name="youKnowHowToPlayShogi">Artık shogi\'yi iyice öğrendin, tebrikler! Daha güçlü bir oyuncu olmaya ne dersin?</string>
-	<string name="register">Kayıt Ol</string>
-	<string name="getAFreeLishogiAccount">Lishogi\'ye ücretsiz üye ol</string>
-	<string name="exerciseYourTacticalSkills">Taktiksel becerilerini geliştir</string>
-	<string name="shogiResources">Shogi kaynakları</string>
-	<string name="curatedShogiResources">Bizim seçtiğimiz shogi kaynaklarını görün</string>
-	<string name="playPeople">Rakip bul</string>
-	<string name="opponentsFromAroundTheWorld">Dünyanın dört bir yanından oyuncular</string>
-	<string name="playMachine">Bilgisayarla oyna</string>
-	<string name="testYourSkillsWithTheComputer">Hünerlerini bilgisayara karşı test et</string>
-	<string name="letsGo">Başlayalım!</string>
-	<string name="stageX">%s. aşama</string>
-	<string name="awesome">Çok güzel!</string>
-	<string name="excellent">Harika!</string>
-	<string name="greatJob">İyi iş çıkardın!</string>
-	<string name="perfect">Mükemmel!</string>
-	<string name="outstanding">Müthiş!</string>
-	<string name="wayToGo">Aynen böyle devam et!</string>
-	<string name="yesYesYes">Evet, evet, evet!</string>
-	<string name="youreGoodAtThis">Sen bu işte iyisin!</string>
-	<string name="nailedIt">Başardın!</string>
-	<string name="rightOn">İşte böyle!</string>
-	<string name="stageXComplete">%s. aşama tamamlandı</string>
-	<string name="next">Sonraki</string>
-	<string name="backToMenu">Menüye geri dön</string>
-	<string name="puzzleFailed">Bulmaca çözülemedi!</string>
-	<string name="retry">Tekrar dene</string>
-	<string name="failedToSaveScore">Failed to save your score</string>
-	<string name="failedToResetProgress">Failed to reset your progress</string>
+	<string name="takeAllThePiecesStartingFromTheMost" comment="Instruction in the panel beside the board: capture every opponent piece in descending order of value.">Tüm taşları en değerliden en değersize göre al!</string>
+	<string name="anExchangeIs" comment="Instruction in the panel beside the board in the value lesson. Silver-for-rook means giving up a silver to gain a rook; likewise gold-for-knight.">Takas bir taşı alırken aynı zamanda bir taşı kaybetmektir. Hangisi daha iyi bir takastır? Kaleye karşı gümüs mü, ata karşı altın mı?</string>
+	<string name="theOpponentJustGaveAway" comment="Instruction in the panel beside the board: the opponent's rook can be captured but it is a trap to think about. 'His' is the opponent's; 'you' is the player.">Düşmanın zayıf kalesini beleşe verdi! Alır mısın?</string>
+	<string name="yourKingsValueIsInfinite" comment="Instruction in the panel beside the board: the player's king is threatened, yet a mating attack matters more than material. King safety or mate outweighs a rook.">Şahın değeri kaleyle kıyaslandığında sonsuzdur. Buradaki en iyi hamle ne?</string>
+	<string name="twoGeneralsAreBetter" comment="Instruction in the panel beside the board in the value lesson. Generals are gold and silver; major piece is rook or bishop; 'win' means capture.">İki general bir büyük taştan daha değerli olabilir. Bir at ve mızrak bir generalden daha değerli olabilir. Filini feda ederek iki general kazanmanın yolunu bul.</string>
+	<string name="rememberWhichPieceIsTheMostValuable" comment="Instruction in the panel beside the board in the value lesson; the answer is the king, so the player should attack the opponent's king.">Hangi taş daha değerli hatırlıyor musun?</string>
+	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined" comment="Message on the completion screen of the Piece value lesson.">Şahın değeri tüm taşların değerlerinin toplamından da değerlidir. Taşlarıni feda ederek rakip şaha saldırmak normaldir. Sadece kendi şahının güvenliğini unutma!</string>
+	<string name="whatNext" comment="Heading above suggested next steps below the tutorial lesson map.">Sırada ne var?</string>
+	<string name="youKnowHowToPlayShogi" comment="Paragraph under the 'What next?' heading at the bottom of the tutorial home, addressed to the learner.">Artık shogi\'yi iyice öğrendin, tebrikler! Daha güçlü bir oyuncu olmaya ne dersin?</string>
+	<string name="register" comment="Title of a card on the tutorial home linking to sign-up (or to the profile if already logged in). Verb: create an account; keep short.">Kayıt Ol</string>
+	<string name="getAFreeLishogiAccount" comment="Subtitle of the Register card on the tutorial home.">Lishogi\'ye ücretsiz üye ol</string>
+	<string name="exerciseYourTacticalSkills" comment="Subtitle of the Puzzles card on the tutorial home. Imperative: practise tactics.">Taktiksel becerilerini geliştir</string>
+	<string name="shogiResources" comment="Title of a card on the tutorial home linking to a list of other shogi websites. Noun; keep short.">Shogi kaynakları</string>
+	<string name="curatedShogiResources" comment="Subtitle of the Shogi resources card on the tutorial home.">Bizim seçtiğimiz shogi kaynaklarını görün</string>
+	<string name="playPeople" comment="Title of a card on the tutorial home to play against humans. Imperative verb phrase; keep short.">Rakip bul</string>
+	<string name="opponentsFromAroundTheWorld" comment="Subtitle of the card for playing against people.">Dünyanın dört bir yanından oyuncular</string>
+	<string name="playMachine" comment="Title of a card on the tutorial home to play against the computer. Imperative verb phrase; keep short.">Bilgisayarla oyna</string>
+	<string name="testYourSkillsWithTheComputer" comment="Subtitle of the card for playing against the computer. Imperative.">Hünerlerini bilgisayara karşı test et</string>
+	<string name="letsGo" comment="Button on a lesson's start screen that begins the lesson.">Başlayalım!</string>
+	<string name="stageX" comment="Start screen heading of a lesson, followed by a colon and the lesson title. %s is the lesson number, e.g. 3. Stage means lesson.">%s. aşama</string>
+	<string name="awesome" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Çok güzel!</string>
+	<string name="excellent" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Harika!</string>
+	<string name="greatJob" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">İyi iş çıkardın!</string>
+	<string name="perfect" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Mükemmel!</string>
+	<string name="outstanding" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Müthiş!</string>
+	<string name="wayToGo" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Aynen böyle devam et!</string>
+	<string name="yesYesYes" comment="Short random praise heading shown when the player finishes a tutorial level. Excited cheer.">Evet, evet, evet!</string>
+	<string name="youreGoodAtThis" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Sen bu işte iyisin!</string>
+	<string name="nailedIt" comment="Short random praise heading shown when the player finishes a tutorial level. Means you got it exactly right.">Başardın!</string>
+	<string name="rightOn" comment="Short random praise heading shown when the player finishes a tutorial level. Enthusiastic approval, not a direction.">İşte böyle!</string>
+	<string name="stageXComplete" comment="Heading of the screen shown after finishing a lesson. %s is the lesson number; stage means lesson.">%s. aşama tamamlandı</string>
+	<string name="next" comment="Label on the button to the next lesson, followed by a colon and that lesson's title, e.g. Next: The rook. Refers to the next lesson.">Sonraki</string>
+	<string name="backToMenu" comment="Button on the lesson completion screen returning to the tutorial's lesson map.">Menüye geri dön</string>
+	<string name="puzzleFailed" comment="Heading shown in the lesson panel when the player's move fails a tutorial level.">Bulmaca çözülemedi!</string>
+	<string name="retry" comment="Button to restart a failed tutorial level. Imperative verb; short.">Tekrar dene</string>
+	<string name="failedToSaveScore" comment="Error notification when a tutorial level score could not be saved.">Failed to save your score</string>
+	<string name="failedToResetProgress" comment="Error notification when resetting tutorial progress failed.">Failed to reset your progress</string>
 </resources>
