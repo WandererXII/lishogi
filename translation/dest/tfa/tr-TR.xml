@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">İki aşamalı kimlik doğrulama</string>
-  <string name="twoFactorHelp">İki aşamalı kimlik doğrulama, hesabınıza bir güvenlik katmanı daha ekler.</string>
-  <string name="twoFactorApp">İki aşamalı kimlik doğrulama için bir uygulama indirin. Örneğin %1$s ve %2$s için Google Authenticator yükleyebilirsiniz.</string>
-  <string name="scanTheCode">QR kodunu uygulamaya okutun.</string>
-  <string name="enterPassword">İşlemi tamamlamak için şifrenizi ve uygulama tarafından oluşturulan kimlik doğrulama kodunu girin. Her giriş yaptığınızda bir doğrulama kodu girmeniz gerekecek.</string>
-  <string name="authenticationCode">Kimlik doğrulama kodu</string>
-  <string name="ifYouLoseAccess">Not: İki aşamalı kimlik doğrulama koduna erişiminizi kaybederseniz e-posta aracılığıyla şifrenizi sıfırlayabilirsiniz.</string>
-  <string name="enableTwoFactor">İki aşamalı doğrulamayı etkinleştir</string>
-  <string name="disableTwoFactor">İki aşamalı doğrulamayı devre dışı bırak</string>
-  <string name="twoFactorEnabled">İki aşamalı kimlik doğrulama etkin</string>
-  <string name="twoFactorDisable">İki aşamalı kimlik doğrulamayı devre dışı bırakmak için şifrenize ve kimlik belirleme programınızdaki doğrulama koduna ihtiyacınız olacak.
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">İki aşamalı kimlik doğrulama</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">İki aşamalı kimlik doğrulama, hesabınıza bir güvenlik katmanı daha ekler.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">İki aşamalı kimlik doğrulama için bir uygulama indirin. Örneğin %1$s ve %2$s için Google Authenticator yükleyebilirsiniz.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">QR kodunu uygulamaya okutun.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">İşlemi tamamlamak için şifrenizi ve uygulama tarafından oluşturulan kimlik doğrulama kodunu girin. Her giriş yaptığınızda bir doğrulama kodu girmeniz gerekecek.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Kimlik doğrulama kodu</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Not: İki aşamalı kimlik doğrulama koduna erişiminizi kaybederseniz e-posta aracılığıyla şifrenizi sıfırlayabilirsiniz.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">İki aşamalı doğrulamayı etkinleştir</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">İki aşamalı doğrulamayı devre dışı bırak</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">İki aşamalı kimlik doğrulama etkin</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">İki aşamalı kimlik doğrulamayı devre dışı bırakmak için şifrenize ve kimlik belirleme programınızdaki doğrulama koduna ihtiyacınız olacak.
 
 Kimlik doğrulama kodlarına erişimi kaybettiyseniz e-posta aracılığıyla şifrenizi sıfırlayabilirsiniz.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>
