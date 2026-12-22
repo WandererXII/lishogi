@@ -1,210 +1,209 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="learnShogi">Shogi सीखो</string>
-	<string name="byPlaying">खेलकर !</string>
-	<string name="menu">मेन्यु (Menu)</string>
-	<string name="progressX">प्रगति: %s</string>
-	<string name="resetMyProgress">मेरी प्रगति को रीसेट करें</string>
-	<string name="youWillLoseAllYourProgress">आप अपनी सारी प्रगति खो देंगे !</string>
-	<string name="play">खेलना शुरू करें !</string>
-	<string name="shogiPieces">शोगी के टुकड़े</string>
-	<string name="theIntroduction">परिचय</string>
-	<string name="introBasics">आइए जानें कुछ मूल बातें</string>
-	<string name="introIntro">आपकी यात्रा यहाँ से शुरू होती है।</string>
-	<string name="clickHereAfterYouveChosen">अपनी पसंद का डिज़ाइन चुनने के बाद यहां क्लिक करें।</string>
-	<string name="choosePieceDesign">यह महत्वपूर्ण है कि आप अपने टुकड़ों को अलग-अलग बता सकें, इसलिए सुनिश्चित करें कि आप सही टुकड़ा सेट चुनें।
+	<string name="learnShogi" comment="Heading of the beginner tutorial, its page title (followed by a dash and the 'by playing!' string) and a link title on the new-player page. Imperative or infinitive phrase.">Shogi सीखो</string>
+	<string name="byPlaying" comment="Subtitle completing the heading 'Learn shogi': learn it by playing. Also appended to the page title after a dash.">खेलकर !</string>
+	<string name="menu" comment="Link at the top of the lesson side menu that returns to the tutorial's lesson map. Noun; keep short.">मेन्यु (Menu)</string>
+	<string name="progressX" comment="Label of the tutorial progress bar. %s is a percentage including the % sign, e.g. 45%.">प्रगति: %s</string>
+	<string name="resetMyProgress" comment="Link on the tutorial home that erases all of the user's lesson progress. Imperative.">मेरी प्रगति को रीसेट करें</string>
+	<string name="youWillLoseAllYourProgress" comment="Browser confirmation dialog shown before resetting the tutorial progress.">आप अपनी सारी प्रगति खो देंगे !</string>
+	<string name="play" comment="Tiny ribbon on the next lesson card the user has not started yet, inviting them to start it. Imperative verb; very short.">खेलना शुरू करें !</string>
+	<string name="shogiPieces" comment="Heading of the tutorial category with one lesson per shogi piece, on the lesson map and side menu.">शोगी के टुकड़े</string>
+	<string name="theIntroduction" comment="Name of the first tutorial category and of its only lesson; heading and title on the lesson map and side menu. Noun; keep short.">परिचय</string>
+	<string name="introBasics" comment="Subtitle of the Introduction lesson; also the first sentence of the tutorial page's description for link previews.">आइए जानें कुछ मूल बातें</string>
+	<string name="introIntro" comment="Introductory line on the start screen of the Introduction lesson; also the second sentence of the tutorial page's description. The journey is learning shogi.">आपकी यात्रा यहाँ से शुरू होती है।</string>
+	<string name="clickHereAfterYouveChosen" comment="Clickable text box over the board in the first Introduction level. Making a move on the starting position also continues.">अपनी पसंद का डिज़ाइन चुनने के बाद यहां क्लिक करें।</string>
+	<string name="choosePieceDesign" comment="Instruction in the panel beside the board in the first Introduction level, board in starting setup. 'Piece set' is the site menu entry for piece graphics; match its translation. Keep the line break.">यह महत्वपूर्ण है कि आप अपने टुकड़ों को अलग-अलग बता सकें, इसलिए सुनिश्चित करें कि आप सही टुकड़ा सेट चुनें।
 ऐसा करने के लिए कॉग व्हील (cog wheel) या अपने उपयोगकर्ता नाम (ऊपरी दाएं कोने) पर क्लिक करें और फिर \'टुकड़ा सेट\' पर क्लिक करें।</string>
-	<string name="promotionZone">जब आपके कुछ टुकड़े पहुंचते हैं या अपने प्रतिद्वंद्वी के क्षेत्र में पहले तीन रैंक छोड़ते हैं तो आप अपने टुकड़े को बढ़ावा देने और इसे मजबूत बनाने के लिए चुन सकते हैं।</string>
-	<string name="senteGoesFirst">Shogi में जो खिलाड़ी पहले जाता है उसे Sente कहा जाता है और जो खिलाड़ी दूसरे स्थान पर जाता है उसे Gote कहा जाता है। Sente को कभी-कभी काले रंग और सफेद द्वारा Gote द्वारा दर्शाया जाता है। जारी रखने के लिए Sente के रूप में कोई भी कदम उठाएं।</string>
-	<string name="introCompleteTwo">अब आप कुछ मूल बातें जानते हैं ! अब जानें कि अलग-अलग टुकड़े कैसे चलते हैं।</string>
-	<string name="theRook">रूक</string>
-	<string name="itMovesInStraightLines">यह सीधी रेखा में चलता है</string>
-	<string name="rookIntro">रूक एक शक्तिशाली टुकड़ा है। क्या आप इसे कमांड करने के लिए तैयार हैं ?</string>
-	<string name="rookGoal">तारा लाने के लिए रूक पर क्लिक करें !</string>
-	<string name="grabAllTheStarsRemember">सभी सितारों को पकड़ो ! याद रखें, बोर्ड के बाहर देखें।</string>
-	<string name="rookPromotion">रूक शक्तिशाली ड्रैगन को बढ़ावा देता है। यह मत भूलो कि जब आप प्रचार क्षेत्र छोड़ते हैं तो आप अपने टुकड़े को भी बढ़ावा दे सकते हैं।</string>
-	<string name="rookSummary">रूक ऊपर, नीचे, बाएं या दाएं जितना चाहे जा सकता है।</string>
-	<string name="dragonSummaryTwo">ड्रैगन अनप्रोमोटेड रूक की तरह ही आगे बढ़ सकता है, लेकिन किसी भी विकर्ण दिशा में एक वर्ग भी, जिससे यह बहुत मजबूत हो जाता है।</string>
-	<string name="grabAllTheStars">सारे सितारों को एकत्रित करें !</string>
-	<string name="theFewerMoves">आपके द्वारा की जाने वाली कम चालें, अधिक अंक आप जीत !</string>
-	<string name="rookComplete">बधाई हो ! आपने रूक का प्रयोग करना सफलतापूर्वक सीख लिया है।</string>
-	<string name="theBishop">बिशप (Bishop)</string>
-	<string name="itMovesDiagonally">यह तिरछे चलता है</string>
-	<string name="bishopIntro">अब हम बिशप के चाल को सीखेंगे !</string>
-	<string name="ehThereIsNoPiece">क्या?! बोर्ड पर कोई टुकड़ा नहीं है। लेकिन बोर्ड के बाहर देखो, एक बिशप ! यह वह जगह है जहां आपके द्वारा पकड़े गए टुकड़े जाते हैं। आप टुकड़े को वापस बोर्ड पर रख सकते हैं। हमेशा की तरह, सभी सितारों को पकड़ो।</string>
-	<string name="bishopPromotion">अपने बिशप को बढ़ावा देने से यह मजबूत हो जाएगा, यह \"घोड़ा\" (\"the horse\") नामक एक टुकड़े में बदल जाएगा।</string>
-	<string name="bishopSummary">बिशप किसी भी विकर्ण दिशा में चलता है।</string>
-	<string name="horseSummary">प्रचारित बिशप भी तिरछे चलता है, लेकिन यह एक वर्ग ऊपर, नीचे, बाएँ या दाएँ भी जा सकता है।</string>
-	<string name="bishopComplete">बधाई हो ! आपने बिशप की चाल चलना सीख लिया है।</string>
-	<string name="theKing">राजा (The king)</string>
-	<string name="theMostImportantPiece">सबसे महत्वपूर्ण टुकड़ा</string>
-	<string name="kingIntro">तुम राजा हो। यदि आप युद्ध में गिरते हैं, तो खेल खो जाता है।</string>
-	<string name="theKingIsSlow">राजा धीमा है।</string>
-	<string name="kingSummary">राजा किसी भी दिशा में आगे बढ़ सकता है, लेकिन केवल एक वर्ग के हिसाब से।</string>
-	<string name="kingComplete">अब आप कमांडर को कमान कर सकते हैं !</string>
-	<string name="theKnight">नाइट (The knight)</string>
-	<string name="itMovesInAnLShape">यह एक एल (“L”) आकार में चलता है, लेकिन केवल आगे !</string>
-	<string name="knightIntro">यहां आपके लिए एक और चुनौती है। नाइट है ... एक मुश्किल टुकड़ा।</string>
-	<string name="knightsHaveAFancyWay">नाइट को चारों ओर कूदने का एक शानदार तरीका है !</string>
-	<string name="knightSummary">नाइट एक एल आकार में आगे कूद सकता है, लेकिन केवल दो वर्ग आगे और एक वर्ग बग़ल में। इसका आंदोलन भी अन्य टुकड़ों द्वारा प्रतिबंधित नहीं है - यह सिर्फ उन पर कूद जाएगा।</string>
-	<string name="pknightSummary">प्रचारित नाइट चालें अनप्रोटेक्टेड नाइट से पूरी तरह से अलग होती हैं, लेकिन आप देख सकते हैं कि यह गोल्ड जेनरल के समान चलती है, इसलिए सुनिश्चित करें कि आप पूरी तरह से अध्ययन करें।</string>
-	<string name="knightPromotion">नाइट को भी बढ़ावा दिया जा सकता है। उसके आंदोलन उसके बाद बहुत बदल जाते हैं, इसलिए ध्यान दें।</string>
-	<string name="knightComplete">बधाई ! आपने नाइट की महारत हासिल कर लिया है।</string>
-	<string name="thePawn">पॉन (The pawn)</string>
-	<string name="itMovesForwardOnly">आगे मार्च !</string>
-	<string name="pawnIntro">पॉन कमजोर हैं, लेकिन वे बहुत क्षमता पैक करते हैं।</string>
-	<string name="pawnsMoveOneSquareOnly">पॉन सीधे उनके सामने वर्ग में जा सकते हैं, वे उसी तरह कब्जा कर लेते हैं।</string>
-	<string name="pawnPromotion">पॉन को भी बढ़ावा दिया जा सकता है, चालें एक बार फिर से स्वर्ण गोल्ड जेनरल हैं।</string>
-	<string name="pawnComplete">बधाई हो ! पॉन आपके लिए कोई रहस्य नहीं है।</string>
-	<string name="pawnSummary">पॉन समझने के लिए एक सीधा टुकड़ा है।</string>
-	<string name="tokinSummary">आपको पहले से ही इस पैटर्न से परिचित होना चाहिए।</string>
-	<string name="theLance">लान्स (The lance)</string>
-	<string name="itMovesStraightForward">यह केवल आगे जा सकता है।</string>
-	<string name="lanceIntro">इसे बुद्धिमानी से उपयोग करो।</string>
-	<string name="lancesAreStraighforward">बस आप जितना हो सके आगे बढ़ें, यह आपके लिए आसान होना चाहिए।</string>
-	<string name="lancePromotion">लांस को बढ़ावा देने के बाद, यह अलग तरह से चलता है, लेकिन आपने पहले ही इसे कहीं देखा है - गोल्ड जेनरल के समान।</string>
-	<string name="lanceSummary">आगे बढ़ता है, यह वास्तव में आसान है।</string>
-	<string name="planceSummaryTwo">पदोन्नत लांस गोल्ड जनरल के समान ही चलता है।</string>
-	<string name="lanceComplete">शानदार काम !</string>
-	<string name="theGold">गोल्ड जेनरल (The gold general)</string>
-	<string name="itMovesInAnyDirectionExceptDiagonallyBack">गोल्ड जेनरल किसी भी दिशा में चलता है बस पीछे नहीं।</string>
-	<string name="goldIntro">गोल्ड जेनरल का चाल पहली बार में याद रखना थोड़ा कठिन हो सकता है, लेकिन आप इसे कर सकते हैं।</string>
-	<string name="goldDoesntPromote">राजा के साथ मिलकर गोल्ड जेनरल ऐसा टुकड़ा है जिसे आप बढ़ावा नहीं दे सकते।</string>
-	<string name="goldSummary">इन चालों को याद रखने की कोशिश करें, कई टुकड़े आगे बढ़ने के बाद भी वही चलते हैं।</string>
-	<string name="goldComplete">बधाई हो ! आपको यह समझ में आया।</string>
-	<string name="theSilver">सिल्वर जेनरल (The silver general)</string>
-	<string name="itMovesEitherForwardOrDiagonallyBack">सिल्वर जनरल आगे या तिरछे तरीके से आगे बढ़ता है।</string>
-	<string name="silverIntro">असामान्य आंदोलनों के साथ एक और टुकड़ा, लेकिन यह आखिरी है। वादा !</string>
-	<string name="silverPromotion">जब आप सिल्वर जनरल को बढ़ावा देते हैं तो उसकी चाल गोल्ड जनरल के समान होती है।</string>
-	<string name="silverSummary">आप कुछ अभ्यास के साथ इन चालों को निश्चित रूप से याद करेंगे।</string>
-	<string name="psilverSummary">गोल्ड जनरल के रूप में भी, आप इसे बहुत देखेंगे।</string>
-	<string name="silverComplete">बधाई हो ! आप एक स्टार हैं।</string>
-	<string name="promotion">इस टुकड़े को बढ़ावा दिया जा सकता है।</string>
-	<string name="fundamentals">बुनियादी बातें</string>
-	<string name="capture">कब्जा</string>
-	<string name="takeTheEnemyPieces">दुश्मन के टुकड़े ले लो</string>
-	<string name="captureIntro">प्रतिद्वंद्वी के असहज मोहरो की पहचान करें, और उन्हें मार दे !</string>
-	<string name="takeTheEnemyPiecesAndDontLoseYours">दुश्मन के टुकड़े ले लो !
+	<string name="promotionZone" comment="Instruction in the panel beside the board: a pawn is about to enter the highlighted promotion zone. Ranks are board rows; the zone is the three rows on the opponent's side.">जब आपके कुछ टुकड़े पहुंचते हैं या अपने प्रतिद्वंद्वी के क्षेत्र में पहले तीन रैंक छोड़ते हैं तो आप अपने टुकड़े को बढ़ावा देने और इसे मजबूत बनाने के लिए चुन सकते हैं।</string>
+	<string name="senteGoesFirst" comment="Instruction in the panel beside the board with the starting position. Sente and gote are the shogi terms for first and second player; black and white are the colours used for them.">Shogi में जो खिलाड़ी पहले जाता है उसे Sente कहा जाता है और जो खिलाड़ी दूसरे स्थान पर जाता है उसे Gote कहा जाता है। Sente को कभी-कभी काले रंग और सफेद द्वारा Gote द्वारा दर्शाया जाता है। जारी रखने के लिए Sente के रूप में कोई भी कदम उठाएं।</string>
+	<string name="introCompleteTwo" comment="Message on the completion screen of the Introduction lesson.">अब आप कुछ मूल बातें जानते हैं ! अब जानें कि अलग-अलग टुकड़े कैसे चलते हैं।</string>
+	<string name="theRook" comment="Lesson title for the rook piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">रूक</string>
+	<string name="itMovesInStraightLines" comment="Short subtitle under the rook lesson title, on the tutorial map and in the lesson panel. Means horizontally and vertically, not diagonally.">यह सीधी रेखा में चलता है</string>
+	<string name="rookIntro" comment="Introductory line on the start screen of the rook lesson. Command means to control the piece.">रूक एक शक्तिशाली टुकड़ा है। क्या आप इसे कमांड करने के लिए तैयार हैं ?</string>
+	<string name="rookGoal" comment="Instruction in the panel beside the board: one rook and a star target straight ahead. Click the piece to move it onto the star.">तारा लाने के लिए रूक पर क्लिक करें !</string>
+	<string name="grabAllTheStarsRemember" comment="Instruction in the panel beside the board. Board is empty; the rook is in the player's hand (captured pieces area beside the board) and must be dropped. Stars are targets to collect.">सभी सितारों को पकड़ो ! याद रखें, बोर्ड के बाहर देखें।</string>
+	<string name="rookPromotion" comment="Instruction in the panel beside the board: a rook already in the promotion zone, stars to collect. Dragon is the standard name of the promoted rook.">रूक शक्तिशाली ड्रैगन को बढ़ावा देता है। यह मत भूलो कि जब आप प्रचार क्षेत्र छोड़ते हैं तो आप अपने टुकड़े को भी बढ़ावा दे सकते हैं।</string>
+	<string name="rookSummary" comment="Instruction in the panel beside the board: a single rook with its possible moves highlighted.">रूक ऊपर, नीचे, बाएं या दाएं जितना चाहे जा सकता है।</string>
+	<string name="dragonSummaryTwo" comment="Instruction in the panel beside the board: a single promoted rook (dragon) with its moves highlighted.">ड्रैगन अनप्रोमोटेड रूक की तरह ही आगे बढ़ सकता है, लेकिन किसी भी विकर्ण दिशा में एक वर्ग भी, जिससे यह बहुत मजबूत हो जाता है।</string>
+	<string name="grabAllTheStars" comment="Level instruction used in the bishop, king, gold and silver lessons: move the piece to collect every star target on the board.">सारे सितारों को एकत्रित करें !</string>
+	<string name="theFewerMoves" comment="Level instruction in the gold and silver general lessons, where pieces collect stars. Points are the level score.">आपके द्वारा की जाने वाली कम चालें, अधिक अंक आप जीत !</string>
+	<string name="rookComplete" comment="Message on the completion screen of the rook lesson.">बधाई हो ! आपने रूक का प्रयोग करना सफलतापूर्वक सीख लिया है।</string>
+	<string name="theBishop" comment="Lesson title for the bishop piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">बिशप (Bishop)</string>
+	<string name="itMovesDiagonally" comment="Short subtitle under the bishop lesson title, on the tutorial map and in the lesson panel.">यह तिरछे चलता है</string>
+	<string name="bishopIntro" comment="Introductory line on the start screen of the bishop lesson.">अब हम बिशप के चाल को सीखेंगे !</string>
+	<string name="ehThereIsNoPiece" comment="Instruction in the panel beside the board: the board is empty and a bishop is in the player's hand, the area beside the board holding captured pieces. It must be dropped, then collect the stars.">क्या?! बोर्ड पर कोई टुकड़ा नहीं है। लेकिन बोर्ड के बाहर देखो, एक बिशप ! यह वह जगह है जहां आपके द्वारा पकड़े गए टुकड़े जाते हैं। आप टुकड़े को वापस बोर्ड पर रख सकते हैं। हमेशा की तरह, सभी सितारों को पकड़ो।</string>
+	<string name="bishopPromotion" comment="Instruction in the panel beside the board in the bishop lesson. Horse is the shogi name of the promoted bishop (dragon horse), not the chess knight.">अपने बिशप को बढ़ावा देने से यह मजबूत हो जाएगा, यह \"घोड़ा\" (\"the horse\") नामक एक टुकड़े में बदल जाएगा।</string>
+	<string name="bishopSummary" comment="Instruction in the panel beside the board: a single bishop with its moves highlighted.">बिशप किसी भी विकर्ण दिशा में चलता है।</string>
+	<string name="horseSummary" comment="Instruction in the panel beside the board: a single promoted bishop (horse) with its moves highlighted.">प्रचारित बिशप भी तिरछे चलता है, लेकिन यह एक वर्ग ऊपर, नीचे, बाएँ या दाएँ भी जा सकता है।</string>
+	<string name="bishopComplete" comment="Message on the completion screen of the bishop lesson. Meaning: you now know how to use it.">बधाई हो ! आपने बिशप की चाल चलना सीख लिया है।</string>
+	<string name="theKing" comment="Lesson title for the king piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">राजा (The king)</string>
+	<string name="theMostImportantPiece" comment="Short subtitle under the king lesson title, on the tutorial map and in the lesson panel.">सबसे महत्वपूर्ण टुकड़ा</string>
+	<string name="kingIntro" comment="Introductory line on the start screen of the king lesson. The player is cast as the king; 'fall' means being captured or mated.">तुम राजा हो। यदि आप युद्ध में गिरते हैं, तो खेल खो जाता है।</string>
+	<string name="theKingIsSlow" comment="Instruction in the panel beside the board: the king must walk several squares to a star.">राजा धीमा है।</string>
+	<string name="kingSummary" comment="Instruction in the panel beside the board: a single king with its moves highlighted.">राजा किसी भी दिशा में आगे बढ़ सकता है, लेकिन केवल एक वर्ग के हिसाब से।</string>
+	<string name="kingComplete" comment="Message on the completion screen of the king lesson. Wordplay: the commander is the king.">अब आप कमांडर को कमान कर सकते हैं !</string>
+	<string name="theKnight" comment="Lesson title for the knight piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">नाइट (The knight)</string>
+	<string name="itMovesInAnLShape" comment="Short subtitle under the knight lesson title, on the tutorial map and in the lesson panel. The shogi knight jumps only forward.">यह एक एल (“L”) आकार में चलता है, लेकिन केवल आगे !</string>
+	<string name="knightIntro" comment="Introductory line on the start screen of the knight lesson.">यहां आपके लिए एक और चुनौती है। नाइट है ... एक मुश्किल टुकड़ा।</string>
+	<string name="knightsHaveAFancyWay" comment="Instruction in the panel beside the board: a single knight jumping to stars.">नाइट को चारों ओर कूदने का एक शानदार तरीका है !</string>
+	<string name="knightSummary" comment="Instruction in the panel beside the board: a single knight with its moves highlighted.">नाइट एक एल आकार में आगे कूद सकता है, लेकिन केवल दो वर्ग आगे और एक वर्ग बग़ल में। इसका आंदोलन भी अन्य टुकड़ों द्वारा प्रतिबंधित नहीं है - यह सिर्फ उन पर कूद जाएगा।</string>
+	<string name="pknightSummary" comment="Instruction in the panel beside the board: a single promoted knight with its moves highlighted. Gold general is the piece.">प्रचारित नाइट चालें अनप्रोटेक्टेड नाइट से पूरी तरह से अलग होती हैं, लेकिन आप देख सकते हैं कि यह गोल्ड जेनरल के समान चलती है, इसलिए सुनिश्चित करें कि आप पूरी तरह से अध्ययन करें।</string>
+	<string name="knightPromotion" comment="Instruction in the panel beside the board in the knight lesson, with stars deep enough that the knight must promote. 'His' refers to the knight piece.">नाइट को भी बढ़ावा दिया जा सकता है। उसके आंदोलन उसके बाद बहुत बदल जाते हैं, इसलिए ध्यान दें।</string>
+	<string name="knightComplete" comment="Message on the completion screen of the knight lesson.">बधाई ! आपने नाइट की महारत हासिल कर लिया है।</string>
+	<string name="thePawn" comment="Lesson title for the pawn piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">पॉन (The pawn)</string>
+	<string name="itMovesForwardOnly" comment="Short subtitle under the pawn lesson title, on the tutorial map and in the lesson panel. A marching order to the pawn: it only moves forward.">आगे मार्च !</string>
+	<string name="pawnIntro" comment="Introductory line on the start screen of the pawn lesson.">पॉन कमजोर हैं, लेकिन वे बहुत क्षमता पैक करते हैं।</string>
+	<string name="pawnsMoveOneSquareOnly" comment="Instruction in the panel beside the board: a single pawn moving toward a star. Unlike in chess, shogi pawns capture straight ahead.">पॉन सीधे उनके सामने वर्ग में जा सकते हैं, वे उसी तरह कब्जा कर लेते हैं।</string>
+	<string name="pawnPromotion" comment="Instruction in the panel beside the board in the pawn lesson. The promoted pawn moves like the gold general.">पॉन को भी बढ़ावा दिया जा सकता है, चालें एक बार फिर से स्वर्ण गोल्ड जेनरल हैं।</string>
+	<string name="pawnComplete" comment="Message on the completion screen of the pawn lesson. Meaning: you know everything about pawns.">बधाई हो ! पॉन आपके लिए कोई रहस्य नहीं है।</string>
+	<string name="pawnSummary" comment="Instruction in the panel beside the board: a single pawn with its one move highlighted.">पॉन समझने के लिए एक सीधा टुकड़ा है।</string>
+	<string name="tokinSummary" comment="Instruction in the panel beside the board: a promoted pawn (tokin) with its moves highlighted. The pattern is the gold general's movement.">आपको पहले से ही इस पैटर्न से परिचित होना चाहिए।</string>
+	<string name="theLance" comment="Lesson title for the lance piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">लान्स (The lance)</string>
+	<string name="itMovesStraightForward" comment="Short subtitle under the lance lesson title, on the tutorial map and in the lesson panel.">यह केवल आगे जा सकता है।</string>
+	<string name="lanceIntro" comment="Introductory line on the start screen of the lance lesson. 'It' is the lance.">इसे बुद्धिमानी से उपयोग करो।</string>
+	<string name="lancesAreStraighforward" comment="Instruction in the panel beside the board: a single lance with stars straight ahead.">बस आप जितना हो सके आगे बढ़ें, यह आपके लिए आसान होना चाहिए।</string>
+	<string name="lancePromotion" comment="Instruction in the panel beside the board in the lance lesson, two lances on the board. The promoted lance moves like the gold general.">लांस को बढ़ावा देने के बाद, यह अलग तरह से चलता है, लेकिन आपने पहले ही इसे कहीं देखा है - गोल्ड जेनरल के समान।</string>
+	<string name="lanceSummary" comment="Instruction in the panel beside the board: a single lance with its moves highlighted. Subject is the lance.">आगे बढ़ता है, यह वास्तव में आसान है।</string>
+	<string name="planceSummaryTwo" comment="Instruction in the panel beside the board: a single promoted lance with its moves highlighted.">पदोन्नत लांस गोल्ड जनरल के समान ही चलता है।</string>
+	<string name="lanceComplete" comment="Message on the completion screen of the lance lesson. Praise to the player.">शानदार काम !</string>
+	<string name="theGold" comment="Lesson title for the gold general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">गोल्ड जेनरल (The gold general)</string>
+	<string name="itMovesInAnyDirectionExceptDiagonallyBack" comment="Short subtitle under the gold general lesson title, on the tutorial map and in the lesson panel. One square at a time; 'back' is toward the player's own side.">गोल्ड जेनरल किसी भी दिशा में चलता है बस पीछे नहीं।</string>
+	<string name="goldIntro" comment="Introductory line on the start screen of the gold general lesson.">गोल्ड जेनरल का चाल पहली बार में याद रखना थोड़ा कठिन हो सकता है, लेकिन आप इसे कर सकते हैं।</string>
+	<string name="goldDoesntPromote" comment="Instruction in the panel beside the board in the gold general lesson. Means these two pieces can never be promoted.">राजा के साथ मिलकर गोल्ड जेनरल ऐसा टुकड़ा है जिसे आप बढ़ावा नहीं दे सकते।</string>
+	<string name="goldSummary" comment="Instruction in the panel beside the board: a single gold general with its moves highlighted.">इन चालों को याद रखने की कोशिश करें, कई टुकड़े आगे बढ़ने के बाद भी वही चलते हैं।</string>
+	<string name="goldComplete" comment="Praise on the gold general lesson's completion screen; also the default message when a user finishes an interactive study lesson. Keep it general: you have done it or mastered it.">बधाई हो ! आपको यह समझ में आया।</string>
+	<string name="theSilver" comment="Lesson title for the silver general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">सिल्वर जेनरल (The silver general)</string>
+	<string name="itMovesEitherForwardOrDiagonallyBack" comment="Short subtitle under the silver general lesson title, on the tutorial map and in the lesson panel. One square: forward, diagonally forward or diagonally back.">सिल्वर जनरल आगे या तिरछे तरीके से आगे बढ़ता है।</string>
+	<string name="silverIntro" comment="Introductory line on the start screen of the silver general lesson. It is the last of the pieces with unusual movement to be taught.">असामान्य आंदोलनों के साथ एक और टुकड़ा, लेकिन यह आखिरी है। वादा !</string>
+	<string name="silverPromotion" comment="Instruction in the panel beside the board in the silver general lesson. 'His' refers to the silver general piece.">जब आप सिल्वर जनरल को बढ़ावा देते हैं तो उसकी चाल गोल्ड जनरल के समान होती है।</string>
+	<string name="silverSummary" comment="Instruction in the panel beside the board: a single silver general with its moves highlighted.">आप कुछ अभ्यास के साथ इन चालों को निश्चित रूप से याद करेंगे।</string>
+	<string name="psilverSummary" comment="Instruction in the panel beside the board: a single promoted silver with its moves highlighted. It moves like the gold general.">गोल्ड जनरल के रूप में भी, आप इसे बहुत देखेंगे।</string>
+	<string name="silverComplete" comment="Message on the completion screen of the silver general lesson. 'On a roll' means doing very well, one success after another.">बधाई हो ! आप एक स्टार हैं।</string>
+	<string name="fundamentals" comment="Heading of a tutorial category (capture, drops, defence, check, mate) on the lesson map and side menu. Noun: the basics.">बुनियादी बातें</string>
+	<string name="capture" comment="Title of the lesson on capturing pieces, on the lesson map, side menu and lesson panel. Noun (the act of capturing), keep short.">कब्जा</string>
+	<string name="takeTheEnemyPieces" comment="Subtitle of the Capture lesson and instruction of its first level, where a lance captures the opponent's pieces. Imperative.">दुश्मन के टुकड़े ले लो</string>
+	<string name="captureIntro" comment="Introductory line on the start screen of the Capture lesson. Undefended pieces are those that cannot be recaptured.">प्रतिद्वंद्वी के असहज मोहरो की पहचान करें, और उन्हें मार दे !</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours" comment="Level instruction in the capture and piece drop lessons: capture all opponent pieces without letting any of yours be taken. Keep the line break.">दुश्मन के टुकड़े ले लो !
 और अपना मत खोना।</string>
-	<string name="captureComplete">बधाई ! आप जानते हैं कि shogi के टुकड़ों से कैसे लड़ें !</string>
-	<string name="pieceDrops">टुकड़ा बूँदें (Piece drops)</string>
-	<string name="reuseCapturedPieces">पकड़े गए टुकड़ों का उपयोग करें !</string>
-	<string name="dropIntro">एक बार फिर, बिना अपना खोए, प्रतिद्वंद्वी के सभी टुकड़ों पर कब्जा करें!</string>
-	<string name="capturedPiecesCanBeDropped">कैप्चर किए गए टुकड़ों को आपकी बारी पर वापस बोर्ड पर गिराया जा सकता है !</string>
-	<string name="dropLimitations">आप एक टुकड़े को दूसरे टुकड़े पर नहीं गिरा सकते हैं या इसे ऐसे स्थान पर नहीं गिरा सकते हैं जहाँ इसकी कोई कानूनी चाल न हो। प्रचार क्षेत्र में एक टुकड़ा छोड़ने से पदोन्नति नहीं होती है।
+	<string name="captureComplete" comment="Completion screen message for both the Capture lesson and the Piece drops lesson. Fight means playing with the pieces.">बधाई ! आप जानते हैं कि shogi के टुकड़ों से कैसे लड़ें !</string>
+	<string name="pieceDrops" comment="Title of the lesson on drops (placing captured pieces from hand back on the board). Noun, use the shogi term; keep short.">टुकड़ा बूँदें (Piece drops)</string>
+	<string name="reuseCapturedPieces" comment="Short subtitle under the Piece drops lesson title, on the tutorial map and in the lesson panel. Imperative.">पकड़े गए टुकड़ों का उपयोग करें !</string>
+	<string name="dropIntro" comment="Introductory line on the start screen of the Piece drops lesson.">एक बार फिर, बिना अपना खोए, प्रतिद्वंद्वी के सभी टुकड़ों पर कब्जा करें!</string>
+	<string name="capturedPiecesCanBeDropped" comment="Instruction in the panel beside the board in the first drop level. Dropped is the shogi drop: placing a captured piece from hand onto the board.">कैप्चर किए गए टुकड़ों को आपकी बारी पर वापस बोर्ड पर गिराया जा सकता है !</string>
+	<string name="dropLimitations" comment="Instruction in the panel beside the board: the player holds a pawn in hand; forbidden squares are circled. Drop and promotion are shogi terms. Keep the line break.">आप एक टुकड़े को दूसरे टुकड़े पर नहीं गिरा सकते हैं या इसे ऐसे स्थान पर नहीं गिरा सकते हैं जहाँ इसकी कोई कानूनी चाल न हो। प्रचार क्षेत्र में एक टुकड़ा छोड़ने से पदोन्नति नहीं होती है।
 दुश्मन के टुकड़े ले लो !</string>
-	<string name="youCannotHaveTwoUnpromotedPawns">आपके पास एक ही फ़ाइल में दो अप्रकाशित पॉन्स नहीं हो सकते।</string>
-	<string name="protection">संरक्षण</string>
-	<string name="keepYourPiecesSafe">अपने टुकड़े सुरक्षित रखें</string>
-	<string name="protectionIntro">अपने असुरक्षित मोहरो की पहचान करे और उन्हें बचाए !</string>
-	<string name="protectionComplete">बधाई हो ! आप जिस टुकड़े को नहीं खोते हैं वह एक टुकड़ा है जिसे आप जीते हैं !</string>
-	<string name="escape">आप पर हमला कर रहे हैं !
+	<string name="youCannotHaveTwoUnpromotedPawns" comment="Level instruction in the drop lesson stating the two-pawns (nifu) rule. File is a vertical column of the board.">आपके पास एक ही फ़ाइल में दो अप्रकाशित पॉन्स नहीं हो सकते।</string>
+	<string name="protection" comment="Title of the lesson on defending your own pieces, on the lesson map, side menu and lesson panel. Noun; keep short.">संरक्षण</string>
+	<string name="keepYourPiecesSafe" comment="Short subtitle under the Protection lesson title, on the tutorial map and in the lesson panel. Imperative.">अपने टुकड़े सुरक्षित रखें</string>
+	<string name="protectionIntro" comment="Introductory line on the start screen of the Protection lesson.">अपने असुरक्षित मोहरो की पहचान करे और उन्हें बचाए !</string>
+	<string name="protectionComplete" comment="Message on the completion screen of the Protection lesson. Proverb-like: saving your own piece is as good as winning one.">बधाई हो ! आप जिस टुकड़े को नहीं खोते हैं वह एक टुकड़ा है जिसे आप जीते हैं !</string>
+	<string name="escape" comment="Level instruction in the Protection lesson: one of your pieces (not necessarily the king) is attacked, move it to safety. Keep the line break.">आप पर हमला कर रहे हैं !
 खतरे से बच !</string>
-	<string name="noEscape">कहीं नहीं भाग सकते,
+	<string name="noEscape" comment="Level instruction in the Protection lesson: an attacked piece cannot move away, but another piece can defend it. Keep the line break.">कहीं नहीं भाग सकते,
 लेकिन आप बचाव कर सकते हैं !</string>
-	<string name="makeSureAllSafe">सुनिश्चित करें कि आपके सभी टुकड़े सुरक्षित हैं !</string>
-	<string name="dontForgetYouCanDropToDefend">मत भूलो कि आप बचाव के लिए टुकड़े गिरा सकते हैं !</string>
-	<string name="dontLetThemTakeAnyUndefendedPiece">उन्हें लेने मत दो
+	<string name="makeSureAllSafe" comment="Level instruction in the Protection lesson: play one move so that no piece can be captured for free.">सुनिश्चित करें कि आपके सभी टुकड़े सुरक्षित हैं !</string>
+	<string name="dontForgetYouCanDropToDefend" comment="Level instruction in the Protection lesson, with pieces in hand. Drop is the shogi drop; defend your own pieces.">मत भूलो कि आप बचाव के लिए टुकड़े गिरा सकते हैं !</string>
+	<string name="dontLetThemTakeAnyUndefendedPiece" comment="Level instruction in the Protection lesson. 'Them' is the opponent; undefended pieces are yours. Keep the line break.">उन्हें लेने मत दो
 कोई अपरिभाषित टुकड़ा !</string>
-	<string name="checkInOne">एक में चेक करें</string>
-	<string name="attackTheOpponentsKing">विरोधी के राजा पर हमला करें</string>
-	<string name="checkInOneIntro">अपने प्रतिद्वंद्वी की जांच करने के लिए, अपने राजा पर हमला करें। उन्हें इसका बचाव करना होगा !</string>
-	<string name="checkInOneGoal">प्रतिद्वंद्वी के राजा को शह दें
+	<string name="checkInOne" comment="Title of the lesson on giving check in a single move. Check is the shogi check (oute); noun phrase, keep short.">एक में चेक करें</string>
+	<string name="attackTheOpponentsKing" comment="Short subtitle under the Check in one lesson title, on the tutorial map and in the lesson panel. Imperative.">विरोधी के राजा पर हमला करें</string>
+	<string name="checkInOneIntro" comment="Introductory line on the start screen of the Check in one lesson. Check is used as a verb; 'they' is the opponent.">अपने प्रतिद्वंद्वी की जांच करने के लिए, अपने राजा पर हमला करें। उन्हें इसका बचाव करना होगा !</string>
+	<string name="checkInOneGoal" comment="Level instruction in the Check in one lesson: give check, attacking the opponent's king, with a single move. Keep the line break.">प्रतिद्वंद्वी के राजा को शह दें
 एक चाल में !</string>
-	<string name="checkInOneComplete">बधाई हो ! आपने अपने प्रतिद्वंद्वी को शह दी, उन्हें अपने राजा का बचाव करने के लिए मजबूर किया !</string>
-	<string name="outOfCheck">चेक से बाहर</string>
-	<string name="defendYourKing">अपने राजा की रक्षा करें</string>
-	<string name="outOfCheckIntro">आप शह में हैं ! आपको हमले से बचना या शह रोकना चाहिए।</string>
-	<string name="ifYourKingIsAttacked">यदि आपके राजा पर हमला किया जाता है, तो आपको हमले से निपटना होगा।</string>
-	<string name="escapeWithTheKing">राजा के साथ भागो !</string>
-	<string name="theKingCannotEscapeButBlock">राजा बच नहीं सकता,
+	<string name="checkInOneComplete" comment="Message on the completion screen of the Check in one lesson.">बधाई हो ! आपने अपने प्रतिद्वंद्वी को शह दी, उन्हें अपने राजा का बचाव करने के लिए मजबूर किया !</string>
+	<string name="outOfCheck" comment="Title of the lesson on getting your king out of check. Short noun phrase meaning escaping check.">चेक से बाहर</string>
+	<string name="defendYourKing" comment="Short subtitle under the Out of check lesson title, on the tutorial map and in the lesson panel. Imperative.">अपने राजा की रक्षा करें</string>
+	<string name="outOfCheckIntro" comment="Introductory line on the start screen of the Out of check lesson. Escape means moving the king; block means putting a piece in between.">आप शह में हैं ! आपको हमले से बचना या शह रोकना चाहिए।</string>
+	<string name="ifYourKingIsAttacked" comment="Instruction in the panel beside the board: the player's king is in check from a rook.">यदि आपके राजा पर हमला किया जाता है, तो आपको हमले से निपटना होगा।</string>
+	<string name="escapeWithTheKing" comment="Instruction in the panel beside the board: the player is in check and must move the king away.">राजा के साथ भागो !</string>
+	<string name="theKingCannotEscapeButBlock" comment="Level instruction when in check and the king cannot move: put a piece between the king and the attacker. Keep the line break.">राजा बच नहीं सकता,
 लेकिन आप हमले को रोक सकते हैं !</string>
-	<string name="youCanGetOutOfCheckByTaking">आप चेक से बाहर निकल सकते हैं
+	<string name="youCanGetOutOfCheckByTaking" comment="Instruction in the panel beside the board in the Out of check lesson. Taking means capturing the piece giving check. Keep the line break.">आप चेक से बाहर निकल सकते हैं
 हमलावर टुकड़ा लेकर।</string>
-	<string name="getOutOfCheck">चेक से बाहर !</string>
-	<string name="watchOutForYourOpponentsReply">अपने प्रतिद्वंद्वी की चाल पर ध्यान दें !</string>
-	<string name="outOfCheckComplete">बधाई ! आपके राजा को कभी भी नहीं ले जाया जा सकता है, सुनिश्चित करें कि आप किसी चेक से बचाव कर सकते हैं !</string>
-	<string name="mateInOne">१ में मात</string>
-	<string name="defeatTheOpponentsKing">विरोधी के राजा को हराना</string>
-	<string name="mateInOneIntro">आप तब जीतते हैं जब आपका प्रतिद्वंद्वी किसी शह से बचाव नहीं कर सकता।</string>
-	<string name="toWinInShogi">शोगी में जीतने के लिए, अपने प्रतिद्वंद्वी के राजा को ऐसे जांचें कि वे बचाव न कर सकें। यह मात है, या त्सुमे (tsume)।</string>
-	<string name="dropsCommonDeliverMate">ड्रॉप्स मेट को डिलीवर करने का एक बहुत ही सामान्य तरीका है।</string>
-	<string name="attackYourOpponentsKing">अपने प्रतिद्वंद्वी के राजा पर हमला करो
+	<string name="getOutOfCheck" comment="Level instruction in the Out of check lesson: the player must answer the check by any method. Imperative.">चेक से बाहर !</string>
+	<string name="watchOutForYourOpponentsReply" comment="Level instruction in the Out of check lesson: some ways of escaping check lose to the opponent's next move.">अपने प्रतिद्वंद्वी की चाल पर ध्यान दें !</string>
+	<string name="outOfCheckComplete" comment="Message on the completion screen of the Out of check lesson. Taken means captured; a king is never actually captured.">बधाई ! आपके राजा को कभी भी नहीं ले जाया जा सकता है, सुनिश्चित करें कि आप किसी चेक से बचाव कर सकते हैं !</string>
+	<string name="mateInOne" comment="Title of the lesson on checkmating in one move (one-move tsume). Short noun phrase.">१ में मात</string>
+	<string name="defeatTheOpponentsKing" comment="Short subtitle under the Mate in one lesson title, on the tutorial map and in the lesson panel. Imperative.">विरोधी के राजा को हराना</string>
+	<string name="mateInOneIntro" comment="Introductory line on the start screen of the Mate in one lesson.">आप तब जीतते हैं जब आपका प्रतिद्वंद्वी किसी शह से बचाव नहीं कर सकता।</string>
+	<string name="toWinInShogi" comment="Instruction in the panel beside the board in the first mate level. Explains checkmate; tsume is the Japanese shogi term and may stay as is.">शोगी में जीतने के लिए, अपने प्रतिद्वंद्वी के राजा को ऐसे जांचें कि वे बचाव न कर सकें। यह मात है, या त्सुमे (tsume)।</string>
+	<string name="dropsCommonDeliverMate" comment="Instruction in the panel beside the board in a mate level where a piece is dropped from hand. Drops is the plural shogi noun; mate is checkmate.">ड्रॉप्स मेट को डिलीवर करने का एक बहुत ही सामान्य तरीका है।</string>
+	<string name="attackYourOpponentsKing" comment="Level instruction in the Mate in one lesson: give checkmate, a check the opponent cannot answer. Keep the line break.">अपने प्रतिद्वंद्वी के राजा पर हमला करो
 एक तरह से जिसका बचाव नहीं किया जा सकता है !</string>
-	<string name="chooseYourPieceCarefully">अपना टुकड़ा सावधानी से चुनें !</string>
-	<string name="mateWithADroppedPawnIs">एक ड्रॉप्ड पॉन के साथ मेट अवैध है - एक वास्तविक खेल में आपको ज़ब्त कर लिया जाएगा !</string>
-	<string name="mateWithAPushedPawnIs">एक पुशेड पॉन के साथ मात ठीक है।</string>
-	<string name="mateInOneComplete">बधाई ! इसी तरह आप shogi के खेल जीतते हैं !</string>
-	<string name="intermediate">माध्यमिक</string>
-	<string name="boardSetup">बोर्ड सेटअप</string>
-	<string name="howTheGameStarts">गेम कैसे आरंभ होता है</string>
-	<string name="boardSetupIntro">युद्ध के लिए तैयार दोनों सेनाएं एक-दूसरे का सामना करती हैं।</string>
-	<string name="thisIsTheInitialPosition">यह प्रारंभिक स्थिति है
+	<string name="chooseYourPieceCarefully" comment="Level instruction in the Mate in one lesson: several pieces are in hand and only the right one gives checkmate.">अपना टुकड़ा सावधानी से चुनें !</string>
+	<string name="mateWithADroppedPawnIs" comment="Instruction in the panel beside the board: states the drop-pawn mate rule (uchifuzume). Forfeited means you immediately lose the game.">एक ड्रॉप्ड पॉन के साथ मेट अवैध है - एक वास्तविक खेल में आपको ज़ब्त कर लिया जाएगा !</string>
+	<string name="mateWithAPushedPawnIs" comment="Instruction in the panel beside the board: mate given by advancing a pawn already on the board is legal (unlike mate by a dropped pawn).">एक पुशेड पॉन के साथ मात ठीक है।</string>
+	<string name="mateInOneComplete" comment="Message on the completion screen of the Mate in one lesson.">बधाई ! इसी तरह आप shogi के खेल जीतते हैं !</string>
+	<string name="intermediate" comment="Heading of a tutorial category (board setup, repetition) on the lesson map and side menu. Adjective: intermediate level.">माध्यमिक</string>
+	<string name="boardSetup" comment="Title of the lesson on arranging the pieces before a game. Noun; keep short.">बोर्ड सेटअप</string>
+	<string name="howTheGameStarts" comment="Short subtitle under the Board setup lesson title, on the tutorial map and in the lesson panel.">गेम कैसे आरंभ होता है</string>
+	<string name="boardSetupIntro" comment="Introductory line on the start screen of the Board setup lesson. The armies are the two sides' pieces.">युद्ध के लिए तैयार दोनों सेनाएं एक-दूसरे का सामना करती हैं।</string>
+	<string name="thisIsTheInitialPosition" comment="Instruction in the panel beside the board showing the full starting position. Keep the line breaks.">यह प्रारंभिक स्थिति है
 shogi के हर खेल के !
 जारी रखने के लिए कोई भी कदम उठाएं।</string>
-	<string name="firstPlaceTheKing">खेल से पहले टुकड़ों को स्थापित करने के दो पारंपरिक तरीके हैं। हम ऊहाशी (大橋 ) शैली सिखाएंगे, जो आमतौर पर पेशेवरों द्वारा उपयोग की जाती है। राजा पहले जाता है। राजा को पिछली रैंक के मध्य वर्ग में ले जाएँ।
+	<string name="firstPlaceTheKing" comment="Instruction in the panel beside the board at the start of the piece setup exercise. Ohashi is one of the two traditional setup styles (with Ito); back rank is the row nearest the player. Keep the trailing line break.">खेल से पहले टुकड़ों को स्थापित करने के दो पारंपरिक तरीके हैं। हम ऊहाशी (大橋 ) शैली सिखाएंगे, जो आमतौर पर पेशेवरों द्वारा उपयोग की जाती है। राजा पहले जाता है। राजा को पिछली रैंक के मध्य वर्ग में ले जाएँ।
 </string>
-	<string name="dropAGold">राजा के बाईं ओर एक गोल्ड गिराएं, फिर एक और गोल्ड दाईं ओर रखें।</string>
-	<string name="thenPlaceASilver">फिर सिल्वर को बायीं ओर के गोल्ड के पास, और सिल्वर को दाहिने गोल्ड के पास रखें।</string>
-	<string name="dropTheKnights">नाइट्स को उसी तरह गिराएं जैसे आपने सिल्वर को रखा था। आपका प्रतिद्वंद्वी इटौ (伊藤) शैली कर रहा होगा।</string>
-	<string name="dropTheLances">लांस गिराओ। आपका प्रतिद्वंद्वी लांस से पहले पॉन को बाएं से दाएं रखना शुरू कर देगा। यह इटौ शैली है।</string>
-	<string name="placeTheBishopThenRook">बिशप को लेफ्ट नाइट के ऊपर रखें, फिर रूक को राइट नाइट के ऊपर। बेशक, वास्तविक खेलों में सेटअप के दौरान अपने प्रतिद्वंद्वी के साथ तालमेल बिठाने की कोई आवश्यकता नहीं है।</string>
-	<string name="placeThePawns">अंत में, तीसरे रैंक पर, पॉन्स को उसी तरह गिराएं जैसे आपने पिछली रैंक के टुकड़ों को रखा था। मंडल आपका मार्गदर्शक होगा।</string>
-	<string name="pushingThe3rdPawn">बिशप के विकर्ण को खोलने के लिए तीसरे पॉन को धक्का देना सबसे आम पहला कदम है। जारी रखने के लिए यह कदम उठाएं।</string>
-	<string name="boardSetupComplete">बधाई हो ! आप जानते हैं कि shogi बोर्ड कैसे स्थापित किया जाता है।</string>
-	<string name="repetition">दुहराव</string>
-	<string name="fourfoldRepetitionIsADrawExcept">चौगुना दोहराव एक ड्रा है, सिवाय...</string>
-	<string name="repetitionIntro">चौगुनी पुनरावृत्ति एक ड्रा है पेर्पेतुअल चेक एक हानि है।</string>
-	<string name="ifTheSamePositionOccurs">यदि शोगी में एक ही स्थिति 4 बार आती है, तो यह एक स्वचालित ड्रा है। इस स्थिति को सेनिचाइट (千日手) कहा जाता है। केवल कानूनी कदम उठाएं।</string>
-	<string name="perpetualCheckIsALoss">लेकिन, विरोधी के राजा की लगातार चेक करना चेक पक्ष के लिए एक नुकसान है। दुर्भाग्य से आपके प्रतिद्वंद्वी के लिए, वे नहीं जानते ! केवल कानूनी कदम उठाएं।</string>
-	<string name="boardFlippedFindBestMove">बोर्ड बस फ़्लिप किया गया था। यहां सबसे अच्छा कदम क्या है ?</string>
-	<string name="repetitionComplete">परपेचुअल चेक के नुकसान के पीछे विचार यह है कि किसी को जबरदस्ती ड्रॉ कराने से रोका जाए।</string>
-	<string name="advanced">उन्नत</string>
-	<string name="pieceValue">टुकड़ा का मूल्य</string>
-	<string name="evaluatePieceStrength">टुकड़ा ताकत का मूल्यांकन करें</string>
-	<string name="pieceValueIntroNew">उच्च गतिशीलता वाले टुकड़ों का मूल्य अधिक होता है।
+	<string name="dropAGold" comment="Instruction in the panel beside the board in the setup lesson: place gold generals from hand on both sides of the king, as seen by the player. Gold is the gold general.">राजा के बाईं ओर एक गोल्ड गिराएं, फिर एक और गोल्ड दाईं ओर रखें।</string>
+	<string name="thenPlaceASilver" comment="Instruction in the panel beside the board in the setup lesson. Silver and gold are the silver and gold generals; left and right as seen by the player.">फिर सिल्वर को बायीं ओर के गोल्ड के पास, और सिल्वर को दाहिने गोल्ड के पास रखें।</string>
+	<string name="dropTheKnights" comment="Instruction in the panel beside the board in the setup lesson. Itou is the other traditional piece setup style; keep the Japanese characters.">नाइट्स को उसी तरह गिराएं जैसे आपने सिल्वर को रखा था। आपका प्रतिद्वंद्वी इटौ (伊藤) शैली कर रहा होगा।</string>
+	<string name="dropTheLances" comment="Instruction in the panel beside the board in the setup lesson. The opponent, following the Ito style, places some pawns before their lances.">लांस गिराओ। आपका प्रतिद्वंद्वी लांस से पहले पॉन को बाएं से दाएं रखना शुरू कर देगा। यह इटौ शैली है।</string>
+	<string name="placeTheBishopThenRook" comment="Instruction in the panel beside the board in the setup lesson. Above means one row in front of the knight, toward the opponent.">बिशप को लेफ्ट नाइट के ऊपर रखें, फिर रूक को राइट नाइट के ऊपर। बेशक, वास्तविक खेलों में सेटअप के दौरान अपने प्रतिद्वंद्वी के साथ तालमेल बिठाने की कोई आवश्यकता नहीं है।</string>
+	<string name="placeThePawns" comment="Instruction in the panel beside the board in the setup lesson. 3rd rank counts from the player's side; a circle on the board marks where to drop each pawn.">अंत में, तीसरे रैंक पर, पॉन्स को उसी तरह गिराएं जैसे आपने पिछली रैंक के टुकड़ों को रखा था। मंडल आपका मार्गदर्शक होगा।</string>
+	<string name="pushingThe3rdPawn" comment="Instruction in the panel beside the board: the pawn to advance is marked by an arrow (the third from the player's left). The diagonal is the bishop's line of movement.">बिशप के विकर्ण को खोलने के लिए तीसरे पॉन को धक्का देना सबसे आम पहला कदम है। जारी रखने के लिए यह कदम उठाएं।</string>
+	<string name="boardSetupComplete" comment="Message on the completion screen of the Board setup lesson.">बधाई हो ! आप जानते हैं कि shogi बोर्ड कैसे स्थापित किया जाता है।</string>
+	<string name="repetition" comment="Title of the lesson on the repetition rule (sennichite). Noun; keep short.">दुहराव</string>
+	<string name="fourfoldRepetitionIsADrawExcept" comment="Short subtitle under the Repetition lesson title, on the tutorial map and in the lesson panel. The exception, perpetual check, is revealed in the lesson.">चौगुना दोहराव एक ड्रा है, सिवाय...</string>
+	<string name="repetitionIntro" comment="Introductory line on the start screen of the Repetition lesson. These are two separate sentences; perpetual check is checking continuously until the position repeats, which loses.">चौगुनी पुनरावृत्ति एक ड्रा है पेर्पेतुअल चेक एक हानि है।</string>
+	<string name="ifTheSamePositionOccurs" comment="Instruction in the panel beside the board: kings shuffle back and forth while a counter counts repetitions. Sennichite is the Japanese term; keep the characters.">यदि शोगी में एक ही स्थिति 4 बार आती है, तो यह एक स्वचालित ड्रा है। इस स्थिति को सेनिचाइट (千日手) कहा जाता है। केवल कानूनी कदम उठाएं।</string>
+	<string name="perpetualCheckIsALoss" comment="Instruction in the panel beside the board: the opponent keeps checking the player's king and will lose by repetition. 'They' is the opponent.">लेकिन, विरोधी के राजा की लगातार चेक करना चेक पक्ष के लिए एक नुकसान है। दुर्भाग्य से आपके प्रतिद्वंद्वी के लिए, वे नहीं जानते ! केवल कानूनी कदम उठाएं।</string>
+	<string name="boardFlippedFindBestMove" comment="Instruction in the panel beside the board: sides are swapped, so the player now plays the side that was giving perpetual check.">बोर्ड बस फ़्लिप किया गया था। यहां सबसे अच्छा कदम क्या है ?</string>
+	<string name="repetitionComplete" comment="Message on the completion screen of the Repetition lesson.">परपेचुअल चेक के नुकसान के पीछे विचार यह है कि किसी को जबरदस्ती ड्रॉ कराने से रोका जाए।</string>
+	<string name="advanced" comment="Heading of the last tutorial category (piece value) on the lesson map and side menu. Adjective: advanced level.">उन्नत</string>
+	<string name="pieceValue" comment="Title of the lesson on how much each piece is worth. Noun; keep short.">टुकड़ा का मूल्य</string>
+	<string name="evaluatePieceStrength" comment="Short subtitle under the Piece value lesson title, on the tutorial map and in the lesson panel. Imperative or infinitive: judge how strong pieces are.">टुकड़ा ताकत का मूल्यांकन करें</string>
+	<string name="pieceValueIntroNew" comment="Introductory line on the start screen of the Piece value lesson. Mobility is how freely a piece moves. Keep the line break.">उच्च गतिशीलता वाले टुकड़ों का मूल्य अधिक होता है।
 राजा अनमोल है ! हारने का मतलब है खेल हारना।</string>
-	<string name="pawnsAreTheLeastValuable">पॉन्स सबसे कम मूल्यवान टुकड़ा हैं, उसके बाद लैंसेस हैं। नाइट्स लैंसेस से थोड़े अधिक मूल्यवान होते हैं।
+	<string name="pawnsAreTheLeastValuable" comment="Instruction in the panel beside the board: a piece can capture one of several opponent pieces. Pawns, lances, knights are shogi pieces. Keep the line break.">पॉन्स सबसे कम मूल्यवान टुकड़ा हैं, उसके बाद लैंसेस हैं। नाइट्स लैंसेस से थोड़े अधिक मूल्यवान होते हैं।
 सबसे कीमती टुकड़ा लो।</string>
-	<string name="knightSilverGold">नाइट &lt; सिल्वर &lt; गोल्ड
+	<string name="knightSilverGold" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; names are the knight, silver general and gold general. Keep the line break.">नाइट &lt; सिल्वर &lt; गोल्ड
 अपना खुद का खोए बिना सबसे मूल्यवान टुकड़ा लें।</string>
-	<string name="goldBishopRook">गोल्ड &lt; बिशप &lt; रूक
+	<string name="goldBishopRook" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; gold is the gold general. Keep the line break.">गोल्ड &lt; बिशप &lt; रूक
 सबसे कीमती टुकड़ा लो।</string>
-	<string name="takeAllThePiecesStartingFromTheMost">सबसे मूल्यवान से लेकर कम से कम मूल्यवान तक, सभी टुकड़ों को क्रम में लें !</string>
-	<string name="anExchangeIs">एक एक्सचेंज तब होता है जब आप एक टुकड़े पर कब्जा कर लेते हैं, और दूसरे को खो देते हैं। कौन सा एक्सचेंज बेहतर है? सिल्वर-फॉर-रूक, या गोल्ड-फॉर-नाइट?</string>
-	<string name="theOpponentJustGaveAway">प्रतिद्वंद्वी ने अपना कीमती किश्ती मुफ्त में दे दिया ! क्या आप इसे लेते हैं ?</string>
-	<string name="yourKingsValueIsInfinite">रूक की तुलना में राजा का मूल्य अनंत है। यहां सबसे अच्छा कदम क्या है ?</string>
-	<string name="twoGeneralsAreBetter">दो जनरल एक से अधिक प्रमुख टुकड़े के लायक हो सकते हैं। एक नाईट और लांस एक जनरल से बेहतर हो सकते हैं। बिशप की बलि देने और दो जनरल को जीतने का तरीका खोजें।</string>
-	<string name="rememberWhichPieceIsTheMostValuable">क्या आपको याद है कि कौन सा टुकड़ा सबसे मूल्यवान है ?</string>
-	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">राजा हर दूसरे टुकड़े की तुलना में अधिक मूल्यवान है। प्रतिद्वंद्वी के राजा पर हमला करने के लिए टुकड़ों का बलिदान करना ठीक हो सकता है। बस अपने राजा की सुरक्षा को भी मत भूलना !</string>
-	<string name="whatNext">आगे क्या है ?</string>
-	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
-	<string name="register">रजिस्टर करें</string>
-	<string name="getAFreeLishogiAccount">एक मुफ्त Lishogi खाता प्राप्त करें</string>
-	<string name="exerciseYourTacticalSkills">अपने सामरिक कौशल का प्रयोग करें</string>
-	<string name="shogiResources">Shogi संसाधन</string>
-	<string name="curatedShogiResources">Shogi संसाधनों की हमारी क्यूरेटेड सूची देखें</string>
-	<string name="playPeople">लोगों के साथ खेलें</string>
-	<string name="opponentsFromAroundTheWorld">दुनिया भर के विरोधियों</string>
-	<string name="playMachine">मशीन के साथ खेलें</string>
-	<string name="testYourSkillsWithTheComputer">कंप्यूटर के साथ अपने कौशल का परीक्षण करें</string>
-	<string name="letsGo">आइए शुरू करते हैं !</string>
-	<string name="stageX">मंच %s</string>
-	<string name="awesome">शानदार !</string>
-	<string name="excellent">बेहतरीन !</string>
-	<string name="greatJob">शानदार काम !</string>
-	<string name="perfect">उत्तम !</string>
-	<string name="outstanding">श्रेष्ठ !</string>
-	<string name="wayToGo">बहुत अच्छा !</string>
-	<string name="yesYesYes">हाँ, हाँ, हाँ !</string>
-	<string name="youreGoodAtThis">आप इस पर अच्छा कर रहे हैं !</string>
-	<string name="nailedIt">बिल्कुल सही किया।</string>
-	<string name="rightOn">सही !</string>
-	<string name="stageXComplete">स्टेज %s पूर्ण</string>
-	<string name="next">अगला</string>
-	<string name="backToMenu">वापस मेन्यू पर</string>
-	<string name="puzzleFailed">पहेली विफल हुई !</string>
-	<string name="retry">फिर कोशिश करें</string>
-	<string name="failedToSaveScore">Failed to save your score</string>
-	<string name="failedToResetProgress">Failed to reset your progress</string>
+	<string name="takeAllThePiecesStartingFromTheMost" comment="Instruction in the panel beside the board: capture every opponent piece in descending order of value.">सबसे मूल्यवान से लेकर कम से कम मूल्यवान तक, सभी टुकड़ों को क्रम में लें !</string>
+	<string name="anExchangeIs" comment="Instruction in the panel beside the board in the value lesson. Silver-for-rook means giving up a silver to gain a rook; likewise gold-for-knight.">एक एक्सचेंज तब होता है जब आप एक टुकड़े पर कब्जा कर लेते हैं, और दूसरे को खो देते हैं। कौन सा एक्सचेंज बेहतर है? सिल्वर-फॉर-रूक, या गोल्ड-फॉर-नाइट?</string>
+	<string name="theOpponentJustGaveAway" comment="Instruction in the panel beside the board: the opponent's rook can be captured but it is a trap to think about. 'His' is the opponent's; 'you' is the player.">प्रतिद्वंद्वी ने अपना कीमती किश्ती मुफ्त में दे दिया ! क्या आप इसे लेते हैं ?</string>
+	<string name="yourKingsValueIsInfinite" comment="Instruction in the panel beside the board: the player's king is threatened, yet a mating attack matters more than material. King safety or mate outweighs a rook.">रूक की तुलना में राजा का मूल्य अनंत है। यहां सबसे अच्छा कदम क्या है ?</string>
+	<string name="twoGeneralsAreBetter" comment="Instruction in the panel beside the board in the value lesson. Generals are gold and silver; major piece is rook or bishop; 'win' means capture.">दो जनरल एक से अधिक प्रमुख टुकड़े के लायक हो सकते हैं। एक नाईट और लांस एक जनरल से बेहतर हो सकते हैं। बिशप की बलि देने और दो जनरल को जीतने का तरीका खोजें।</string>
+	<string name="rememberWhichPieceIsTheMostValuable" comment="Instruction in the panel beside the board in the value lesson; the answer is the king, so the player should attack the opponent's king.">क्या आपको याद है कि कौन सा टुकड़ा सबसे मूल्यवान है ?</string>
+	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined" comment="Message on the completion screen of the Piece value lesson.">राजा हर दूसरे टुकड़े की तुलना में अधिक मूल्यवान है। प्रतिद्वंद्वी के राजा पर हमला करने के लिए टुकड़ों का बलिदान करना ठीक हो सकता है। बस अपने राजा की सुरक्षा को भी मत भूलना !</string>
+	<string name="whatNext" comment="Heading above suggested next steps below the tutorial lesson map.">आगे क्या है ?</string>
+	<string name="youKnowHowToPlayShogi" comment="Paragraph under the 'What next?' heading at the bottom of the tutorial home, addressed to the learner.">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
+	<string name="register" comment="Title of a card on the tutorial home linking to sign-up (or to the profile if already logged in). Verb: create an account; keep short.">रजिस्टर करें</string>
+	<string name="getAFreeLishogiAccount" comment="Subtitle of the Register card on the tutorial home.">एक मुफ्त Lishogi खाता प्राप्त करें</string>
+	<string name="exerciseYourTacticalSkills" comment="Subtitle of the Puzzles card on the tutorial home. Imperative: practise tactics.">अपने सामरिक कौशल का प्रयोग करें</string>
+	<string name="shogiResources" comment="Title of a card on the tutorial home linking to a list of other shogi websites. Noun; keep short.">Shogi संसाधन</string>
+	<string name="curatedShogiResources" comment="Subtitle of the Shogi resources card on the tutorial home.">Shogi संसाधनों की हमारी क्यूरेटेड सूची देखें</string>
+	<string name="playPeople" comment="Title of a card on the tutorial home to play against humans. Imperative verb phrase; keep short.">लोगों के साथ खेलें</string>
+	<string name="opponentsFromAroundTheWorld" comment="Subtitle of the card for playing against people.">दुनिया भर के विरोधियों</string>
+	<string name="playMachine" comment="Title of a card on the tutorial home to play against the computer. Imperative verb phrase; keep short.">मशीन के साथ खेलें</string>
+	<string name="testYourSkillsWithTheComputer" comment="Subtitle of the card for playing against the computer. Imperative.">कंप्यूटर के साथ अपने कौशल का परीक्षण करें</string>
+	<string name="letsGo" comment="Button on a lesson's start screen that begins the lesson.">आइए शुरू करते हैं !</string>
+	<string name="stageX" comment="Start screen heading of a lesson, followed by a colon and the lesson title. %s is the lesson number, e.g. 3. Stage means lesson.">मंच %s</string>
+	<string name="awesome" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">शानदार !</string>
+	<string name="excellent" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">बेहतरीन !</string>
+	<string name="greatJob" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">शानदार काम !</string>
+	<string name="perfect" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">उत्तम !</string>
+	<string name="outstanding" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">श्रेष्ठ !</string>
+	<string name="wayToGo" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">बहुत अच्छा !</string>
+	<string name="yesYesYes" comment="Short random praise heading shown when the player finishes a tutorial level. Excited cheer.">हाँ, हाँ, हाँ !</string>
+	<string name="youreGoodAtThis" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">आप इस पर अच्छा कर रहे हैं !</string>
+	<string name="nailedIt" comment="Short random praise heading shown when the player finishes a tutorial level. Means you got it exactly right.">बिल्कुल सही किया।</string>
+	<string name="rightOn" comment="Short random praise heading shown when the player finishes a tutorial level. Enthusiastic approval, not a direction.">सही !</string>
+	<string name="stageXComplete" comment="Heading of the screen shown after finishing a lesson. %s is the lesson number; stage means lesson.">स्टेज %s पूर्ण</string>
+	<string name="next" comment="Label on the button to the next lesson, followed by a colon and that lesson's title, e.g. Next: The rook. Refers to the next lesson.">अगला</string>
+	<string name="backToMenu" comment="Button on the lesson completion screen returning to the tutorial's lesson map.">वापस मेन्यू पर</string>
+	<string name="puzzleFailed" comment="Heading shown in the lesson panel when the player's move fails a tutorial level.">पहेली विफल हुई !</string>
+	<string name="retry" comment="Button to restart a failed tutorial level. Imperative verb; short.">फिर कोशिश करें</string>
+	<string name="failedToSaveScore" comment="Error notification when a tutorial level score could not be saved.">Failed to save your score</string>
+	<string name="failedToResetProgress" comment="Error notification when resetting tutorial progress failed.">Failed to reset your progress</string>
 </resources>
