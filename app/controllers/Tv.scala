@@ -43,16 +43,15 @@ final class Tv(
   }
 
   private def lishogiTv(channel: lila.tv.Tv.Channel)(implicit ctx: Context) = {
-    OptionFuResult(env.tv.tv getGameAndHistory channel) { case (game, history) =>
+    OptionFuResult(env.tv.tv getGameAndHistory channel) { case (game, version, history) =>
       val flip = getBool("flip")
       val pov  = if (flip) Pov second game else Pov first game
       val onTv = lila.round.OnLishogiTv(channel.key, flip)
       negotiate(
         html = env.tournament.api.gameView.watcher(pov.game) flatMap { tour =>
           env.api.roundApi.watcher(pov, tour, tv = onTv.some) zip
-            env.round.version(pov.game) zip
             env.game.crosstableApi.withMatchup(game) zip
-            env.tv.tv.getChampions map { case (((data, version), cross), champions) =>
+            env.tv.tv.getChampions map { case ((data, cross), champions) =>
               Ok(html.tv.index(channel, champions, pov, data, version, cross, history)).noCache
             }
         },

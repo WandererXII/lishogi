@@ -199,17 +199,22 @@ final class Study(
     ).fuccess
   }
 
-  private def showQuery(query: Fu[Option[WithChapter]])(implicit ctx: Context): Fu[Result] =
-    OptionFuResult(query) { oldSc =>
+  private def showQuery(
+      id: StudyModel.Id,
+  )(query: => Fu[Option[WithChapter]])(implicit ctx: Context): Fu[Result] =
+    OptionFuResult {
+      env.study.studyRepo.exists(id) flatMap {
+        _ ?? env.study.version(id).flatMap { v => query.dmap2(v -> _) }
+      }
+    } { case (sVersion, oldSc) =>
       CanViewResult(oldSc.study) {
         for {
           (sc, data) <- getJsonData(oldSc)
           res <- negotiate(
             html =
               for {
-                chat     <- chatOf(sc.study)
-                sVersion <- env.study.version(sc.study.id)
-                streams  <- streamsOf(sc.study)
+                chat    <- chatOf(sc.study)
+                streams <- streamsOf(sc.study)
                 adminMember <- isGranted(_.StudyAdmin) ?? ctx.userId.?? {
                   env.study.api.isAdminMember(sc.study, _)
                 }
@@ -281,7 +286,7 @@ final class Study(
 
   def show(id: String) =
     Open { implicit ctx =>
-      showQuery {
+      showQuery(id) {
         if (HTTPRequest isCrawler ctx.req)
           env.study.api byIdWithFirstChapter id
         else
@@ -291,7 +296,7 @@ final class Study(
 
   def chapter(id: String, chapterId: String) =
     Open { implicit ctx =>
-      showQuery(env.study.api.byIdWithChapter(id, chapterId))
+      showQuery(id)(env.study.api.byIdWithChapter(id, chapterId))
     }
 
   def chapterMeta(id: String, chapterId: String) =

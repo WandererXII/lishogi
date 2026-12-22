@@ -9,8 +9,8 @@ final class Chatroom(env: Env) extends LilaController(env) {
       ctx.noKid ?? {
         NoLame {
           for {
+            version <- env.chatroom.version(lila.chat.Chat.chatroomId)
             chat    <- env.chatroom.get(ctx.me)
-            version <- env.chatroom.version(chat.chat.id)
           } yield (
             Ok(views.html.chatroom.show(chat, version))
           )

@@ -36,7 +36,6 @@ import lila.i18n.{ I18nKeys => trans }
 import lila.room.RoomSocket.{ Protocol => RP, _ }
 import lila.round.actorApi._
 import lila.round.actorApi.round._
-import lila.socket.Socket.GetVersion
 import lila.socket.Socket.SocketVersion
 import lila.socket.Socket.makeMessage
 import lila.socket.UserLagCache
@@ -158,10 +157,6 @@ final private[round] class RoundDuct(
         }
       }
 
-    case GetVersion(promise) =>
-      fuccess {
-        promise success version
-      }
     case SetVersion(v) =>
       fuccess {
         version = v

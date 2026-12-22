@@ -72,6 +72,7 @@ final class Team(
       info    <- env.teamInfo(team, ctx.me)
       members <- paginator.teamMembers(team, page)
       hasChat = canHaveChat(team, info)
+      version <- hasChat ?? env.team.version(team.id).dmap(some)
       chat <-
         hasChat ?? env.chat.api.cached
           .findMine(lila.chat.Chat.Id(team.id), ctx.me)
@@ -79,7 +80,6 @@ final class Team(
       _ <- env.user.lightUserApi preloadMany {
         info.userIds ::: chat.??(_.chat.userIds)
       }
-      version <- hasChat ?? env.team.version(team.id).dmap(some)
     } yield html.team.show(team, members, info, chat, version)
 
   private def canHaveChat(team: TeamModel, info: lila.app.mashup.TeamInfo)(implicit

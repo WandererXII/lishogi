@@ -9,6 +9,7 @@ import lila.game.GameRepo
 import lila.game.Pov
 import lila.hub.Trouper
 import lila.memo.CacheApi._
+import lila.socket.Socket.SocketVersion
 
 final class Tv(
     cacheApi: lila.memo.CacheApi,
@@ -37,11 +38,12 @@ final class Tv(
       currentGame(channel, _)
     }
 
-  def getGameAndHistory(channel: Tv.Channel): Fu[Option[(Game, List[Pov])]] = {
+  def getGameAndHistory(channel: Tv.Channel): Fu[Option[(Game, SocketVersion, List[Pov])]] = {
     trouper.ask[GameIdAndHistory](TvTrouper.GetGameIdAndHistory(channel, _)) flatMap {
       case GameIdAndHistory(gameId, historyIds) => {
         for {
-          game <- currentGame(channel, gameId)
+          current <- currentGame(channel, gameId)
+          game    <- current ?? { g => gameProxyRepo.gameWithVersion(g.id) }
           games <-
             historyIds
               .map { id =>
@@ -50,7 +52,7 @@ final class Tv(
               .sequenceFu
               .dmap(_.flatten)
           history = games map Pov.first
-        } yield game map (_ -> history)
+        } yield game map { case (g, version) => (g, version, history) }
       }
     }
   }
