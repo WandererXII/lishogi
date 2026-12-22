@@ -76,7 +76,10 @@ object list {
                           postForm(action := routes.Report.inquiry(r.id), cls := "inquiry")(
                             submitButton(dataIcon := Icons.play, cls := "button"),
                           ),
-                        postForm(action := routes.Report.process(r.id), cls := "cancel")(
+                        r.open option postForm(
+                          action := routes.Report.process(r.id),
+                          cls    := "cancel",
+                        )(
                           submitButton(cls := "button button-thin button-empty")("Dismiss"),
                         ),
                       )
@@ -120,19 +123,23 @@ object list {
                 countTag(counts.sum > 0 option counts.sum),
                 "All",
               ),
-              isGranted(_.SeeReport) option frag(lila.report.Room.all.map { room =>
-                a(
-                  href := routes.Report.listWithFilter(room.key),
-                  cls := List(
-                    "new"               -> counts.value.contains(room),
-                    "active"            -> (filter == room.key),
-                    s"room-${room.key}" -> true,
-                  ),
-                )(
-                  countTag(counts.get(room)),
-                  room.name,
-                )
-              }),
+              isGranted(_.SeeReport) option frag(
+                lila.report.Room.all
+                  .filter(_ != lila.report.Room.Comm || isGranted(_.Shadowban))
+                  .map { room =>
+                    a(
+                      href := routes.Report.listWithFilter(room.key),
+                      cls := List(
+                        "new"               -> counts.value.contains(room),
+                        "active"            -> (filter == room.key),
+                        s"room-${room.key}" -> true,
+                      ),
+                    )(
+                      countTag(counts.get(room)),
+                      room.name,
+                    )
+                  },
+              ),
               isGranted(_.Appeals) option a(
                 href := routes.Appeal.queue,
                 cls := List(
@@ -143,12 +150,12 @@ object list {
                 countTag(appeals > 0 option appeals),
                 "Appeals",
               ),
-              (streamers > 0 && isGranted(_.SeeReport)) option
+              (streamers > 0 && isGranted(_.Streamers)) option
                 a(href := s"${routes.Streamer.index()}?requests=1", cls := "new")(
                   countTag(streamers),
                   "Streamers",
                 ),
-              (puzzles > 0 && isGranted(_.SeeReport)) option
+              (puzzles > 0 && isGranted(_.Puzzles)) option
                 a(href := routes.Puzzle.reportList(1, closed = false), cls := "new")(
                   countTag(puzzles),
                   "Puzzles",

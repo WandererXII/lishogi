@@ -250,11 +250,14 @@ final class ReportApi(
 
   def process(mod: Mod, reportId: Report.ID): Funit =
     for {
-      report  <- byId(reportId) orFail s"no such report $reportId"
-      suspect <- getSuspect(report.user) orFail s"No such suspect $report"
-      rooms = Set(Room(report.reason))
-      res <- process(mod, suspect, rooms, reportId.some)
-    } yield res
+      report <- byId(reportId) orFail s"no such report $reportId"
+      _ <-
+        if (report.open)
+          getSuspect(report.user) orFail s"No such suspect $report" flatMap {
+            process(mod, _, Set(Room(report.reason)), reportId.some)
+          }
+        else inquiries.release(mod, report)
+    } yield ()
 
   def process(mod: Mod, sus: Suspect, rooms: Set[Room], reportId: Option[Report.ID] = None): Funit =
     inquiries
@@ -319,22 +322,29 @@ final class ReportApi(
       $doc("room" -> r)
     }
 
-  private def selectOpenInRoom(room: Option[Room]) =
-    $doc("open" -> true) ++ roomSelect(room) ++ scoreThresholdSelect
+  // by reason, as comm reports keep it when moved to the X-files
+  private def commSelect(canSeeComm: Boolean): Bdoc =
+    !canSeeComm ?? $doc("reason" $ne Reason.Comm.key)
 
-  private def selectOpenAvailableInRoom(room: Option[Room]) =
-    selectOpenInRoom(room) ++ $doc("inquiry" $exists false)
+  private def selectOpenInRoom(room: Option[Room], canSeeComm: Boolean) =
+    $doc("open" -> true) ++ roomSelect(room) ++ commSelect(canSeeComm) ++ scoreThresholdSelect
 
-  private val nbOpenCache = cacheApi.unit[Int] {
+  private def selectOpenAvailableInRoom(room: Option[Room], canSeeComm: Boolean) =
+    selectOpenInRoom(room, canSeeComm) ++ $doc("inquiry" $exists false)
+
+  // all, and without comm reports
+  private val nbOpenCache = cacheApi.unit[(Int, Int)] {
     _.refreshAfterWrite(5 minutes)
       .buildAsyncFuture { _ =>
         coll
-          .countSel(selectOpenAvailableInRoom(none))
-          .addEffect(lila.mon.mod.report.unprocessed.update(_).unit)
+          .countSel(selectOpenAvailableInRoom(none, canSeeComm = true))
+          .addEffect(lila.mon.mod.report.unprocessed.update(_).unit) zip
+          coll.countSel(selectOpenAvailableInRoom(none, canSeeComm = false))
       }
   }
 
-  def nbOpen = nbOpenCache.getUnit
+  def nbOpen(canSeeComm: Boolean): Fu[Int] =
+    nbOpenCache.getUnit.dmap { case (all, withoutComm) => if (canSeeComm) all else withoutComm }
 
   def recent(
       suspect: Suspect,
@@ -386,18 +396,22 @@ final class ReportApi(
       ReadPreference.secondaryPreferred,
     ) dmap (_ filterNot ReporterId.lishogi.==)
 
-  def openAndRecentWithFilter(nb: Int, room: Option[Room]): Fu[List[Report.WithSuspect]] =
+  def openAndRecentWithFilter(
+      nb: Int,
+      room: Option[Room],
+      canSeeComm: Boolean,
+  ): Fu[List[Report.WithSuspect]] =
     for {
-      opens <- findBest(nb, selectOpenInRoom(room))
+      opens <- findBest(nb, selectOpenInRoom(room, canSeeComm))
       nbClosed = nb - opens.size
       closed <-
         if (room.has(Room.Xfiles) || nbClosed < 1) fuccess(Nil)
-        else findRecent(nbClosed, closedSelect ++ roomSelect(room))
+        else findRecent(nbClosed, closedSelect ++ roomSelect(room) ++ commSelect(canSeeComm))
       withNotes <- addSuspectsAndNotes(opens ++ closed)
     } yield withNotes
 
-  private def findNext(room: Room): Fu[Option[Report]] =
-    findBest(1, selectOpenAvailableInRoom(room.some)).map(_.headOption)
+  private def findNext(room: Room, canSeeComm: Boolean): Fu[Option[Report]] =
+    findBest(1, selectOpenAvailableInRoom(room.some, canSeeComm)).map(_.headOption)
 
   private def addSuspectsAndNotes(reports: List[Report]): Fu[List[Report.WithSuspect]] =
     userRepo byIdsSecondary (reports.map(_.user).distinct) map { users =>
@@ -455,11 +469,11 @@ final class ReportApi(
         .void
   }
 
-  def countOpenByRooms: Fu[Room.Counts] =
+  def countOpenByRooms(canSeeComm: Boolean): Fu[Room.Counts] =
     coll
       .aggregateList(maxDocs = 100) { framework =>
         import framework._
-        Match(selectOpenAvailableInRoom(none)) -> List(
+        Match(selectOpenAvailableInRoom(none, canSeeComm)) -> List(
           GroupField("room")("nb" -> SumAll),
         )
       }
@@ -550,13 +564,18 @@ final class ReportApi(
         report.inquiry.isEmpty option report
       }
 
-    def toggleNext(mod: Mod, room: Room): Fu[Option[Report]] =
+    def toggleNext(mod: Mod, room: Room, canSeeComm: Boolean): Fu[Option[Report]] =
       workQueue {
-        findNext(room) flatMap {
+        findNext(room, canSeeComm) flatMap {
           _ ?? { report =>
             doToggle(mod, report.id, reopen = false)
           }
         }
+      }
+
+    private[report] def release(mod: Mod, report: Report): Funit =
+      report.inquiry.exists(_.mod == mod.user.id) ?? {
+        coll.unsetField($id(report.id), "inquiry").void
       }
 
     private def cancel(mod: Mod)(report: Report): Funit =

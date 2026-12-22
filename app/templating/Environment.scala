@@ -44,6 +44,7 @@ object Environment
 
   def contactEmailLink = a(href := s"mailto:$contactEmail")(contactEmail)
 
-  def blockingReportNbOpen: Int = env.report.api.nbOpen.awaitOrElse(20.millis, "nbReports", 0)
+  def blockingReportNbOpen(implicit ctx: lila.user.UserContext): Int =
+    env.report.api.nbOpen(isGranted(_.Shadowban)).awaitOrElse(20.millis, "nbReports", 0)
 
 }

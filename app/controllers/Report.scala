@@ -35,14 +35,16 @@ final class Report(
       renderList(room)
     }
 
-  protected[controllers] def getCounts =
-    api.countOpenByRooms zip
+  private def canSeeComm(implicit ctx: Context) = isGranted(_.Shadowban)
+
+  protected[controllers] def getCounts(implicit ctx: Context) =
+    api.countOpenByRooms(canSeeComm) zip
       env.streamer.api.approval.countRequests zip
       env.appeal.api.countUnread zip
       env.puzzle.api.report.countUnclosed
 
   private def renderList(room: String)(implicit ctx: Context) =
-    api.openAndRecentWithFilter(12, Room(room)) zip
+    api.openAndRecentWithFilter(12, Room(room), canSeeComm) zip
       getCounts flatMap { case (reports, (((counts, streamers), appeals), puzzles)) =>
         (env.user.lightUserApi preloadMany reports.flatMap(_.report.userIds)) inject
           Ok(html.report.list(reports, room, counts, streamers, appeals, puzzles))
@@ -100,7 +102,7 @@ final class Report(
               case _ =>
                 def redirectToList = Redirect(routes.Report.listWithFilter(prev.room.key))
                 if (dataOpt.flatMap(_ get "next").exists(_.headOption contains "1"))
-                  api.inquiries.toggleNext(AsMod(me), prev.room) map {
+                  api.inquiries.toggleNext(AsMod(me), prev.room, canSeeComm) map {
                     _.fold(redirectToList)(onInquiryStart)
                   }
                 else if (force) fuccess(redirectToList)
