@@ -38,3 +38,8 @@ hs_*.log
 .agents/
 .claude/
 .scratch/
+
+# The large NNUE nets do not fit in git (over GitHub's 100 MB file limit).
+# They are provisioned by bin/scripts/fetch-nnue-nets.sh instead.
+ui/@build/vendor/assets/yaneuraou.nagisa/eval/*
+ui/@build/vendor/assets/yaneuraou.p2nnue/eval/*
