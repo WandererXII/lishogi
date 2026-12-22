@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Lagger Lishogi?</string>
-  <string name="measurementInProgressThreeDot">Målinger pågår...</string>
-  <string name="noAndYourNetworkIsGood">Nei. Og nettverket ditt er bra.</string>
-  <string name="noAndYourNetworkIsBad">Nei. Og nettverket ditt er dårlig.</string>
-  <string name="yesItWillBeFixedSoon">Ja. Det vil bli fikset snart!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">Og nå, det lange svaret! Spillforsinkelse er sammensatt av to uavhengige verdier (lavere er bedre):</string>
-  <string name="lishogiServerLatency">Latens for Lishogi-serveren</string>
-  <string name="lishogiServerLatencyExplanation">Tiden det tar å behandle et trekk på serveren. Den er den samme for alle og avhenger bare av serverbelastningen. Jo flere spillere, dess høyere blir den, men Lishogi-utviklerne gjør sitt ytterste for å holde den nede. Den overstiger sjelden 10 ms.</string>
-  <string name="networkBetweenLishogiAndYou">Nettverket mellom Lishogi og deg</string>
-  <string name="networkBetweenLishogiAndYouExplanation">Tiden det tar å sende et trekk fra datamaskinen din til Lishogi-serveren og få svaret tilbake. Den er spesifikk for din avstand til Lishogi (Frankrike) og for kvaliteten på din internettforbindelse. Lishogi-utviklerne kan ikke fikse wifien din eller øke lysets hastighet.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Du kan finne begge disse verdiene når som helst ved å klikke på brukernavnet ditt øverst på siden.</string>
-  <string name="lagCompensation">Kompensasjon for forsinkelse</string>
-  <string name="lagCompensationExplanation">Lishogi kompenserer for nettverksforsinkelse. Dette omfatter vedvarende forsinkelser og tilfeldige topper. Det fins grenser og heuristikk basert på tidskontrollen og oppnådd kompensasjon slik at resultatet blir rimelig for begge spillerne. Dermed er det ikke et handikap å ha høyere nettverksforsinkelse enn motspilleren din!</string>
+  <string name="isLishogiLagging" comment="Page heading, browser tab title and help sidebar link of the network lag page. The heading is followed by a short yes or no answer.">Lagger Lishogi?</string>
+  <string name="measurementInProgressThreeDot" comment="Lag page: status shown after the heading 'Is Lishogi lagging?' while ping is being measured.">Målinger pågår...</string>
+  <string name="noAndYourNetworkIsGood" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Nei. Og nettverket ditt er bra.</string>
+  <string name="noAndYourNetworkIsBad" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Nei. Og nettverket ditt er dårlig.</string>
+  <string name="yesItWillBeFixedSoon" comment="Lag page: short answer after the heading 'Is Lishogi lagging?', when the server is slow. 'It' is the server problem.">Ja. Det vil bli fikset snart!</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues" comment="Lag page: introduces the two measurements below, after the short answer. 'Lower is better' refers to the values.">Og nå, det lange svaret! Spillforsinkelse er sammensatt av to uavhengige verdier (lavere er bedre):</string>
+  <string name="lishogiServerLatency" comment="Lag page: heading above a gauge showing the server's processing delay.">Latens for Lishogi-serveren</string>
+  <string name="lishogiServerLatencyExplanation" comment="Lag page: text under the server latency gauge. 'Move' is a shogi move.">Tiden det tar å behandle et trekk på serveren. Den er den samme for alle og avhenger bare av serverbelastningen. Jo flere spillere, dess høyere blir den, men Lishogi-utviklerne gjør sitt ytterste for å holde den nede. Den overstiger sjelden 10 ms.</string>
+  <string name="networkBetweenLishogiAndYou" comment="Lag page: heading above a gauge showing the delay of the connection between the reader and the server.">Nettverket mellom Lishogi og deg</string>
+  <string name="networkBetweenLishogiAndYouExplanation" comment="Lag page: text under the network gauge. United Kingdom is where the server is. 'Make light go faster' is a joke about physical distance.">Tiden det tar å sende et trekk fra datamaskinen din til Lishogi-serveren og få svaret tilbake. Den er spesifikk for din avstand til Lishogi (Frankrike) og for kvaliteten på din internettforbindelse. Lishogi-utviklerne kan ikke fikse wifien din eller øke lysets hastighet.</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername" comment="Lag page: tip below the two gauges. The top bar is the site header.">Du kan finne begge disse verdiene når som helst ved å klikke på brukernavnet ditt øverst på siden.</string>
+  <string name="lagCompensation" comment="Lag page: subheading; giving back clock time lost to network delay.">Kompensasjon for forsinkelse</string>
+  <string name="lagCompensationExplanation" comment="Lag page: text about lag compensation. 'Handicap' means a general disadvantage here, not a shogi handicap game: do not use the komaochi term.">Lishogi kompenserer for nettverksforsinkelse. Dette omfatter vedvarende forsinkelser og tilfeldige topper. Det fins grenser og heuristikk basert på tidskontrollen og oppnådd kompensasjon slik at resultatet blir rimelig for begge spillerne. Dermed er det ikke et handikap å ha høyere nettverksforsinkelse enn motspilleren din!</string>
+  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Ping in milliseconds</string>
+  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Server latency in milliseconds</string>
 </resources>
