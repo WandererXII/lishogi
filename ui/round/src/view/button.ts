@@ -1,6 +1,6 @@
 import { icons } from 'common/icons';
 import type { MaybeVNode, MaybeVNodes } from 'common/snabbdom';
-import spinner from 'common/spinner';
+import { ddloader } from 'common/spinner';
 import * as game from 'game';
 import { game as gameRoute } from 'game/router';
 import * as status from 'game/status';
@@ -108,7 +108,7 @@ function studyButton(ctrl: RoundController): VNode | null {
                       disabled: !!ctrl.data.player.spectator || isAnon,
                     },
                   },
-                  loadingStudy ? spinner() : title,
+                  loadingStudy ? ddloader() : title,
                 ),
               ],
             ),
@@ -202,7 +202,7 @@ function rematchButtons(ctrl: RoundController): MaybeVNodes {
           ctrl.redraw,
         ),
       },
-      [me ? spinner() : h('span', i18n('rematch'))],
+      [me ? ddloader() : h('span', i18n('rematch'))],
     ),
   ];
 }
@@ -272,7 +272,7 @@ export function resume(ctrl: RoundController): MaybeVNode {
           ctrl.redraw,
         ),
       },
-      [me ? spinner() : h('span', them ? i18n('acceptResumption') : i18n('offerResumption'))],
+      [me ? ddloader() : h('span', them ? i18n('acceptResumption') : i18n('offerResumption'))],
     ),
   ]);
 }

@@ -1,7 +1,7 @@
 import { loadLishogiScript } from 'common/assets';
 import { icons } from 'common/icons';
 import { modalJs } from 'common/modal';
-import { spinnerHtml } from 'common/spinner';
+import { ddloaderHtml } from 'common/spinner';
 import { escapeHtml } from 'common/string';
 import { i18n } from 'i18n';
 import { engineName } from 'shogi/engine-name';
@@ -51,7 +51,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
 
   function chartLoader() {
     const name = engineName(ctrl.data.game.variant.key, ctrl.data.game.initialSfen);
-    return `<div id="acpl-chart-container-loader"><span>${name}<br>${i18n('serverAnalysis')}</span>${spinnerHtml}</div>`;
+    return `<div id="acpl-chart-container-loader"><span>${name}<br>${i18n('serverAnalysis')}</span>${ddloaderHtml}</div>`;
   }
   function startAdvantageChart() {
     if (advChart || li.modules.analyseNvui) return;

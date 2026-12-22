@@ -2,7 +2,7 @@ import { loadLishogiScript } from 'common/assets';
 import { requestIdleCallbackWithFallback } from 'common/common';
 import { icons } from 'common/icons';
 import { bind } from 'common/snabbdom';
-import spinner from 'common/spinner';
+import spinner, { ddloader } from 'common/spinner';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
@@ -73,7 +73,7 @@ export function view(ctrl: ServerEval): VNode {
   const loading =
     !ctrl.root.study?.data.chapter?.serverEval?.done &&
     mainline.find(ctrl.root.partialAnalysisCallback);
-  return h('div.study__server-eval.ready.', loading ? [chart, chartSpinner()] : chart);
+  return h('div.study__server-eval.ready.', loading ? [chart, chartLoader()] : chart);
 }
 
 function disabled(): VNode {
@@ -112,5 +112,5 @@ function requestButton(ctrl: ServerEval) {
   );
 }
 
-const chartSpinner = (): VNode =>
-  h('div#acpl-chart-container-loader', [h('span', [i18n('serverAnalysis')]), spinner()]);
+const chartLoader = (): VNode =>
+  h('div#acpl-chart-container-loader', [h('span', [i18n('serverAnalysis')]), ddloader()]);

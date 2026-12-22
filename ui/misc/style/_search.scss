@@ -105,12 +105,7 @@
     }
 
     &.searching {
-      .spinner {
-        display: inline-block;
-        vertical-align: middle;
-        width: 30px;
-        height: 37px;
-        margin: unset;
+      .ddloader {
         margin-right: 1rem;
       }
 

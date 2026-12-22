@@ -183,11 +183,9 @@ $col2-panel-height: 240px;
     }
   }
 
-  .spinner {
-    width: 28px;
-    height: 28px;
-    display: inline-block;
-    padding-right: 4px;
-    margin-top: 3px;
+  .ddloader {
+    flex: none;
+    align-self: center;
+    margin-left: 7px;
   }
 }

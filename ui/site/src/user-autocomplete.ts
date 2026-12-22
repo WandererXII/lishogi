@@ -1,5 +1,5 @@
 import { flagUrl, loadCssPath, loadVendorScript } from 'common/assets';
-import { spinnerHtml } from 'common/spinner';
+import { ddloaderHtml } from 'common/spinner';
 import { escapeHtml } from 'common/string';
 import { i18n } from 'i18n';
 import { pubsub } from './pubsub';
@@ -127,7 +127,7 @@ export async function userAutocomplete(
     request = new AbortController();
     const { signal } = request;
     complete.cursor = -1;
-    complete.list.innerHTML = spinnerHtml;
+    complete.list.innerHTML = ddloaderHtml;
     complete.open();
     try {
       const { result } = await json<{ result: Player[] }>(

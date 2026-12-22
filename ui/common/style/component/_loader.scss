@@ -3,17 +3,19 @@
 @use '../theme/generated/theme';
 
 /* lishogi loader */
-@keyframes spinner-dash {
-  0% {
-    stroke-dashoffset: 0;
+@keyframes spinner-lap {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes spinner-stretch {
+  from {
+    stroke-dasharray: 15 85;
   }
 
-  50% {
-    stroke-dashoffset: 161;
-  }
-
-  100% {
-    stroke-dashoffset: 322;
+  to {
+    stroke-dasharray: 40 60;
   }
 }
 
@@ -22,12 +24,28 @@
   height: 80px;
   margin: auto;
 
-  path {
-    stroke-linecap: round;
-    stroke-dasharray: 161;
-    stroke-dashoffset: 0;
+  .track,
+  .runner {
+    fill: none;
     stroke: theme.$c-font;
-    animation: spinner-dash 3.5s ease-in-out infinite;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+
+  .track {
+    opacity: 0.18;
+  }
+
+  .runner {
+    stroke-linecap: round;
+    animation:
+      spinner-lap 1.8s linear infinite,
+      spinner-stretch 0.9s ease-in-out infinite alternate;
+  }
+
+  .dragon {
+    fill: theme.$c-font;
+    fill-rule: evenodd;
   }
 }
 

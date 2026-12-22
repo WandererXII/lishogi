@@ -25,10 +25,9 @@
   padding: 0.5em 0 0.5em 1em;
 }
 
-.autoComplete_wrapper > ul .spinner {
-  margin: 10px auto;
-  width: 20px;
-  height: 20px;
+.autoComplete_wrapper > ul .ddloader {
+  display: block;
+  margin: 1em auto;
 }
 
 .autoComplete_wrapper > ul > li {

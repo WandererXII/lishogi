@@ -67,7 +67,7 @@ object index {
               td(cls := "action")(
                 submitButton(cls := "button")(trans.search.search()),
                 div(cls := "wait")(
-                  spinner,
+                  i(cls := "ddloader"),
                   searchInXGames.plural(nbGamesCount, nbGames.localize),
                 ),
               ),

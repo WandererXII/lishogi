@@ -1,4 +1,4 @@
-import { spinnerHtml } from 'common/spinner';
+import { ddloaderHtml } from 'common/spinner';
 import { debounce } from 'common/timings';
 
 // see FormTimer.scala
@@ -42,8 +42,7 @@ window.lishogi.ready.then(() => {
     const button = form.querySelector<HTMLButtonElement>('button.submit')!;
     button.disabled = true;
     button.removeAttribute('data-icon');
-    button.classList.add('frameless');
-    button.innerHTML = spinnerHtml;
+    button.innerHTML = ddloaderHtml;
 
     const wait = readyAt - performance.now();
     if (wait > 0) {

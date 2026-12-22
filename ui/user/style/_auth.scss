@@ -1,5 +1,6 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/functions';
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/variables';
 
@@ -19,13 +20,9 @@
     width: 100%;
     padding: 1rem;
 
-    &.frameless {
-      padding: 0.5rem;
-    }
-
-    .spinner {
-      width: 26px;
-      height: unset;
+    .ddloader {
+      background-image: functions.img-url('loader/whitex1.png');
+      filter: brightness(0) invert(1); // the image is grey
     }
   }
 

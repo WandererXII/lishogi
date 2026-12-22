@@ -1,5 +1,6 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/functions';
 @use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
@@ -20,6 +21,10 @@
 
   .ddloader {
     margin: 30px auto 20px auto;
+  }
+
+  .fbt .ddloader {
+    margin: 0;
   }
 
   .suggestion,
@@ -174,15 +179,6 @@
       width: 100%;
     }
 
-    .spinner {
-      width: 36px;
-      height: 44px;
-
-      path {
-        stroke: theme.$c-primary-over;
-      }
-    }
-
     @include breakpoint.breakpoint(local.$mq-col1) {
       @include mixins.box-shadow;
 
@@ -223,6 +219,11 @@
       &::before {
         display: none;
       }
+
+      .ddloader {
+        background-image: functions.img-url('loader/whitex1.png');
+        filter: brightness(0) invert(1); // the image is grey
+      }
     }
 
     &.fbt:not(.disabled):hover,
@@ -238,15 +239,6 @@
 
     .fbt.resume {
       width: 100%;
-
-      .spinner {
-        width: 45px;
-        height: 55px;
-
-        path {
-          stroke: theme.$c-primary-over;
-        }
-      }
     }
   }
 
@@ -290,11 +282,6 @@
     a.fbt {
       display: flex;
       justify-content: center;
-
-      .spinner {
-        width: 16px;
-        height: 20px;
-      }
 
       button.inactive {
         pointer-events: none;
