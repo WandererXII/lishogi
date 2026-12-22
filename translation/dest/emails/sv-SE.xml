@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">%s, bekräfta ditt lishogi.org-konto</string>
-  <string name="emailConfirm_click">Klicka på länken för att aktivera ditt Lishogikonto:</string>
-  <string name="emailConfirm_ignore">Om du inte har registrerat dig på Lishogi, så kan du bortse från detta meddelande.</string>
-  <string name="passwordReset_subject">%s - återställ ditt lishogi.org-lösenord</string>
-  <string name="passwordReset_intro">Vi har fått en begäran om att återställa lösenordet för ditt konto.</string>
-  <string name="passwordReset_clickOrIgnore">Om du begärt detta, klicka på länken nedan. Om så inte är fallet, kan du bortse från detta mail.</string>
-  <string name="emailChange_subject">%s, bekräfta din nya e-postadress</string>
-  <string name="emailChange_intro">Du har begärt att ändra din e-postadress.</string>
-  <string name="emailChange_click">För att bekräfta att du har tillgång till denna e-postadress, vänligen klicka på länken nedan:</string>
-  <string name="logInToLishogi">Log in to lishogi.org, %s</string>
-  <string name="common_orPaste">(Fungerar det inte att klicka? Prova att klistra in länken i din webbläsare!)</string>
-  <string name="common_note">Detta är ett servicemejl relaterat till din användning av %s.</string>
-  <string name="common_contact">För att kontakta oss, vänligen använd %s.</string>
+  <string name="emailConfirm_subject" comment="Subject of the account confirmation email. %s is the username.">%s, bekräfta ditt lishogi.org-konto</string>
+  <string name="emailConfirm_click" comment="Text in the account confirmation email, followed by the activation link.">Klicka på länken för att aktivera ditt Lishogikonto:</string>
+  <string name="emailConfirm_ignore" comment="Footer sentence of the account confirmation email.">Om du inte har registrerat dig på Lishogi, så kan du bortse från detta meddelande.</string>
+  <string name="passwordReset_subject" comment="Subject of the password reset email. %s is the username.">%s - återställ ditt lishogi.org-lösenord</string>
+  <string name="passwordReset_intro" comment="First sentence of the password reset email.">Vi har fått en begäran om att återställa lösenordet för ditt konto.</string>
+  <string name="passwordReset_clickOrIgnore" comment="Email text before a link, shared by password reset, passwordless login and account reopening emails, so keep it generic (do not mention passwords).">Om du begärt detta, klicka på länken nedan. Om så inte är fallet, kan du bortse från detta mail.</string>
+  <string name="emailChange_subject" comment="Subject of the email sent to a new address to confirm it. %s is the username.">%s, bekräfta din nya e-postadress</string>
+  <string name="emailChange_intro" comment="First sentence of the email address change confirmation email.">Du har begärt att ändra din e-postadress.</string>
+  <string name="emailChange_click" comment="Email text followed by the confirmation link.">För att bekräfta att du har tillgång till denna e-postadress, vänligen klicka på länken nedan:</string>
+  <string name="logInToLishogi" comment="Subject of the email with a one-time login link. %s is the username.">Log in to lishogi.org, %s</string>
+  <string name="common_orPaste" comment="Line shown after the link in account emails, telling the reader to paste the link into the browser if clicking fails.">(Fungerar det inte att klicka? Prova att klistra in länken i din webbläsare!)</string>
+  <string name="common_note" comment="Footer of account emails. Service email means an automatic account-related message. %s is the lishogi.org address or link.">Detta är ett servicemejl relaterat till din användning av %s.</string>
+  <string name="common_contact" comment="Footer of account emails, after the service email note. %s is the link to the contact page.">För att kontakta oss, vänligen använd %s.</string>
+  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reopen your lishogi.org account: %s</string>
+  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activate account</string>
 </resources>
