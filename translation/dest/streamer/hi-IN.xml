@@ -1,54 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s स्ट्रीम्ज़ shogi</string>
-  <string name="lishogiStreamers">Lishogi स्ट्रीमर</string>
-  <string name="lishogiStreamer">Lishogi स्ट्रीमर</string>
-  <string name="live">लाइव !</string>
-  <string name="offline">ऑफ़लाइन</string>
-  <string name="currentlyStreaming">वर्तमान में स्ट्रीमिंग: %s</string>
-  <string name="lastStream">पिछली स्ट्रीम %s</string>
-  <string name="becomeStreamer">Lishogi स्ट्रीमर बनें</string>
-  <string name="doYouHaveStream">क्या आपके पास एक Twitch या YouTube चैनल है ?</string>
-  <string name="hereWeGo">शुरू करते हैं !</string>
-  <string name="allStreamers">सभी स्ट्रीमर</string>
-  <string name="editPage">स्ट्रीमर पेज संपादित करें</string>
-  <string name="yourPage">आपका स्ट्रीमर पेज</string>
-  <string name="downloadKit">स्ट्रीमर किट डाउनलोड करें</string>
-  <string name="xIsStreaming">%s स्ट्रीमिंग कर रहे है</string>
-  <string name="rules">स्ट्रीमिंग नियम</string>
-  <string name="rule1">जब आप Lishogi पर स्ट्रीम करते हैं तो अपने स्ट्रीम शीर्षक में \"lishogi.org\" कीवर्ड (keyword) शामिल करें और \"Shogi\" श्रेणी (category) का उपयोग करें।</string>
-  <string name="rule2">जब आप non-Lishogi सामग्री को स्ट्रीम करते हैं तो कीवर्ड हटा दे।</string>
-  <string name="rule3">Lishogi स्वचालित रूप से आपकी स्ट्रीम का पता लगाएगा और निम्नलिखित भत्तों को सक्षम करेगा:</string>
-  <string name="perks">कीवर्ड के साथ स्ट्रीमिंग का लाभ</string>
-  <string name="perk1">अपने Lishogi प्रोफाइल पर एक ज्वलंत स्ट्रीमर आइकन प्राप्त करें।</string>
-  <string name="perk2">स्ट्रीमर्स सूची के शीर्ष पर पहुंचे।</string>
-  <string name="perk3">अपने Lishogi अनुयायियों को सूचित करें।</string>
-  <string name="perk4">अपने खेल, टूर्नामेंट और अध्ययनों में अपनी स्ट्रीम दिखाएं।</string>
-  <string name="youHaveBeenSelectedFrontpage">आपको फ्रंटपेज (front page) विशेषता के लिए चुना गया है !</string>
-  <string name="noteThatOnlyLimited">ध्यान दें कि हम होमपेज (homepage) पर सीमित संख्या में ही धाराएँ दिखा सकते हैं, </string>
-  <string name="soYoursMayNotAlwaysAppear">तो तुम्हारा हमेशा प्रकट नहीं हो सकता है।</string>
-  <string name="approved">आपकी स्ट्रीम स्वीकृत है।</string>
-  <string name="pendingReview">आपकी स्ट्रीम की समीक्षा मॉडरेटर्स द्वारा की जा रही है।</string>
-  <string name="pleaseFillIn">कृपया अपनी स्ट्रीमर जानकारी भरें, और एक तस्वीर अपलोड करें।</string>
-  <string name="whenReady">जब आप Lishogi स्ट्रीमर के रूप में सूचीबद्ध होने के लिए तैयार हैं, तो %s</string>
-  <string name="requestReview">मॉडरेटर समीक्षा का अनुरोध करें</string>
-  <string name="twitchUsername">आपका Twitch उपयोगकर्ता नाम या URL</string>
-  <string name="optionalOrEmpty">वैकल्पिक। खाली छोड़ दो अगर कोई नहीं है</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
-  <string name="streamerName">Lishogi पर आपका स्ट्रीमर नाम</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s स्ट्रीम्ज़ shogi</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Lishogi स्ट्रीमर</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Lishogi स्ट्रीमर</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">लाइव !</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">वर्तमान में स्ट्रीमिंग: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">पिछली स्ट्रीम %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Lishogi स्ट्रीमर बनें</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">क्या आपके पास एक Twitch या YouTube चैनल है ?</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">शुरू करते हैं !</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">सभी स्ट्रीमर</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">स्ट्रीमर पेज संपादित करें</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">आपका स्ट्रीमर पेज</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s स्ट्रीमिंग कर रहे है</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">स्ट्रीमिंग नियम</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">जब आप Lishogi पर स्ट्रीम करते हैं तो अपने स्ट्रीम शीर्षक में \"lishogi.org\" कीवर्ड (keyword) शामिल करें और \"Shogi\" श्रेणी (category) का उपयोग करें।</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">जब आप non-Lishogi सामग्री को स्ट्रीम करते हैं तो कीवर्ड हटा दे।</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Lishogi स्वचालित रूप से आपकी स्ट्रीम का पता लगाएगा और निम्नलिखित भत्तों को सक्षम करेगा:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">कीवर्ड के साथ स्ट्रीमिंग का लाभ</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">अपने Lishogi प्रोफाइल पर एक ज्वलंत स्ट्रीमर आइकन प्राप्त करें।</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">स्ट्रीमर्स सूची के शीर्ष पर पहुंचे।</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">अपने Lishogi अनुयायियों को सूचित करें।</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">अपने खेल, टूर्नामेंट और अध्ययनों में अपनी स्ट्रीम दिखाएं।</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">आपको फ्रंटपेज (front page) विशेषता के लिए चुना गया है !</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">आपकी स्ट्रीम स्वीकृत है।</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">आपकी स्ट्रीम की समीक्षा मॉडरेटर्स द्वारा की जा रही है।</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">कृपया अपनी स्ट्रीमर जानकारी भरें, और एक तस्वीर अपलोड करें।</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">जब आप Lishogi स्ट्रीमर के रूप में सूचीबद्ध होने के लिए तैयार हैं, तो %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">मॉडरेटर समीक्षा का अनुरोध करें</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">आपका Twitch उपयोगकर्ता नाम या URL</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">वैकल्पिक। खाली छोड़ दो अगर कोई नहीं है</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">Your YouTube channel ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Lishogi पर आपका स्ट्रीमर नाम</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="one">इसे छोटा रखें: %s अक्षर अधिकतम</item>
     <item quantity="other">इसे छोटा रखें: %s अक्षर अधिकतम</item>
   </plurals>
-  <string name="visibility">स्ट्रीमर पृष्ठ पर दिखने लगा</string>
-  <string name="whenApproved">जब मध्यस्थों द्वारा अनुमोदित किया जाएगा</string>
-  <string name="headline">शीर्षक</string>
-  <string name="tellUsAboutTheStream">हमें एक वाक्य में अपनी स्ट्रीम के बारे में बताएं</string>
-  <string name="longDescription">लंबा वर्णन</string>
-  <string name="maxSize">अधिकतम आकार: %s</string>
-  <string name="installBlocker">मैलवेयर अवरोधक (Malware blocker) स्थापित करें !</string>
-  <string name="beSafe">विज्ञापनों और ट्रैकर्स (Ads and trackers) से सुरक्षित रहें
-जो Twitch और YouTube को उल्लंघन करते हे।
-Lishogi सलाह देता है uBlock Origin
-जो स्वतंत्र और खुला स्रोत है।</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">स्ट्रीमर पृष्ठ पर दिखने लगा</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">जब मध्यस्थों द्वारा अनुमोदित किया जाएगा</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">शीर्षक</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">हमें एक वाक्य में अपनी स्ट्रीम के बारे में बताएं</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">लंबा वर्णन</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>
