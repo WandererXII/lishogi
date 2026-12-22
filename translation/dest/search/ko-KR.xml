@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="search">검색</string>
-	<string name="advancedSearch">고급 검색</string>
-	<plurals name="searchInXGames">
+	<string name="search" comment="Search button (verb), search box placeholder and label, and title of search result pages where the query follows in quotes. Used for games, forum, teams, studies and users.">검색</string>
+	<string name="advancedSearch" comment="Noun phrase: heading of the game search page, menu links to it and profile games tab.">고급 검색</string>
+	<plurals name="searchInXGames" comment="Game search page title and text below the search button, also in the features table. %s is a formatted number of games.">
 		<item quantity="other">Search in %s shogi games</item>
 	</plurals>
-	<plurals name="xGamesFound">
+	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
 		<item quantity="other">%s개의 게임을 찾았습니다</item>
 	</plurals>
-	<string name="opponentName">상대 이름</string>
-	<string name="loser">Loser</string>
-	<string name="from">From</string>
-	<string name="to">To</string>
-	<string name="humanOrComputer">Whether the player\'s opponent was human or a computer</string>
-	<string name="aiLevel">인공지능 레벨</string>
-	<string name="source">출처</string>
-	<string name="nbTurns">Number of turns</string>
-	<string name="result">결과</string>
-	<string name="winnerColor">Winner color</string>
-	<string name="date">날짜</string>
-	<string name="moves" comment="Sort by number of moves">Moves</string>
-	<string name="sortBy">Sort by</string>
-	<string name="analysis">분석</string>
-	<string name="onlyAnalysed">Only games where a computer analysis is available</string>
-	<string name="descending" comment="sort">Descending</string>
-	<string name="ascending" comment="sort">Ascending</string>
-	<string name="permalink" comment="Permanent link to the results of a search">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
+	<string name="opponentName" comment="Row label in the game search form on a user profile.">상대 이름</string>
+	<string name="loser" comment="Row label of a player dropdown in the game search form: the player who lost the game (noun).">Loser</string>
+	<string name="from" comment="Label before the lower bound dropdown or date field of a range in the game search form, paired with To (e.g. rating From 1500 To 2000).">From</string>
+	<string name="to" comment="Label before the upper bound dropdown or date field of a range in the game search form, paired with From.">To</string>
+	<string name="humanOrComputer" comment="Tooltip explaining the Opponent row in the game search form.">Whether the player\'s opponent was human or a computer</string>
+	<string name="aiLevel" comment="Row label in the game search form: strength level of the computer opponent.">인공지능 레벨</string>
+	<string name="source" comment="Noun, row label in the game search form: where the game came from (lobby, friend challenge, tournament, import and so on).">출처</string>
+	<string name="nbTurns" comment="Row label in the game search form: number of moves played in the game (shogi move count, single moves).">Number of turns</string>
+	<string name="result" comment="Noun: how a game ended (checkmate, resignation, time out etc.). Row label in game search and a data dimension in player statistics.">결과</string>
+	<string name="winnerColor" comment="Row label in the game search form: which side won (Sente or Gote).">Winner color</string>
+	<string name="date" comment="Noun, calendar date: row label and sort option in game search, column heading in tournament lists, placeholder of a date field.">날짜</string>
+	<string name="moves" comment="Sort option in game search: by number of moves in the game (plural noun).">Moves</string>
+	<string name="sortBy" comment="Label before the sort field and sort order dropdowns in game search.">Sort by</string>
+	<string name="analysis" comment="Noun, computer analysis: toggle row in game search, option to include evaluations in a game record export, and tab in player statistics.">분석</string>
+	<string name="onlyAnalysed" comment="Tooltip explaining the Analysis toggle in game search.">Only games where a computer analysis is available</string>
+	<string name="descending" comment="Sort order option in game search: highest or newest first.">Descending</string>
+	<string name="ascending" comment="Sort order option in game search: lowest or oldest first.">Ascending</string>
+	<string name="permalink" comment="Link to the permanent address of the current search results.">Permalink</string>
+	<string name="oneSearchAtATime" comment="Error shown when a user starts a new game search while one is still running.">Please only send one search request at a time.</string>
+	<string name="averageRatingHelp" comment="Tooltip explaining the rating field in game search.">The average rating of both players</string>
 </resources>
