@@ -61,14 +61,19 @@ final class Importer(env: Env) extends LilaController(env) {
                 }.recover { case e =>
                   lila.log("importer").warn(s"Post-import step failed for game ${game.id}", e)
                 } inject Redirect(routes.Round.gameOrChallengeDefault(game.id))
-              } recover { case e =>
+              } recoverWith { case e =>
                 lila
                   .log("importer")
-                  .warn(
-                    s"Imported game validates but can't be replayed:\n${data.notation}",
-                    e,
-                  )
-                Redirect(routes.Importer.importGame)
+                  .warn(s"Import failed for a validated notation:\n${data.notation}", e)
+                val message = "The game could not be imported, please try again later."
+                negotiate(
+                  html = Ok(
+                    html.game.importGame(
+                      env.importer.forms.importForm.fill(data).withError("notation", message),
+                    ),
+                  ).fuccess,
+                  json = InternalServerError(jsonError(message)).fuccess,
+                )
               },
           )
       } {

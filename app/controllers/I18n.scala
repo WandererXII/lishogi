@@ -33,10 +33,11 @@ final class I18n(env: Env) extends LilaController(env) {
                     try {
                       val pageUrl = new java.net.URI(str).parseServerAuthority().toURL()
                       val path    = pageUrl.getPath
-                      val query   = pageUrl.getQuery
-                      if (query == null || query.startsWith("lang=") || query.contains("&lang="))
-                        path
-                      else path + "?" + query
+                      val query = Option(pageUrl.getQuery)
+                        .??(_.split('&').toList)
+                        .filterNot(p => p == "lang" || p.startsWith("lang="))
+                        .mkString("&")
+                      if (query.isEmpty) path else s"$path?$query"
                     } catch {
                       case _: Exception => routes.Lobby.home.url
                     }

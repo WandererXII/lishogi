@@ -430,8 +430,10 @@ abstract private[controllers] class LilaController(val env: Env)
   protected def authenticationFailed(implicit ctx: Context): Fu[Result] =
     negotiate(
       html = fuccess {
-        Redirect(routes.Auth.signup) withCookies env.lilaCookie
-          .session(env.security.api.AccessUri, ctx.req.uri)
+        val redirect = Redirect(routes.Auth.signup)
+        uriAfterLogin(ctx.req).fold(redirect) { uri =>
+          redirect withCookies env.lilaCookie.session(env.security.api.AccessUri, uri)
+        }
       },
       json = env.lilaCookie
         .ensure(ctx.req) {
@@ -439,6 +441,12 @@ abstract private[controllers] class LilaController(val env: Env)
         }
         .fuccess,
     )
+
+  // a form post returns to the page it was sent from, a background request leaves the address alone
+  private def uriAfterLogin(req: RequestHeader): Option[String] =
+    if (HTTPRequest.isXhr(req) || !HTTPRequest.accepts(req).exists(_ contains "text/html")) none
+    else if (HTTPRequest isSafe req) req.uri.some
+    else HTTPRequest.referer(req) flatMap env.api.referrerRedirect.valid
 
   private val forbiddenJsonResult = Forbidden(jsonError("Authorization failed"))
 
