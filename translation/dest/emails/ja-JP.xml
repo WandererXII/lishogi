@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">%s さん lishogi.org アカウントを認証してください</string>
-  <string name="emailConfirm_click">リンクをクリックして Lishogi のアカウントを有効化してください：</string>
-  <string name="emailConfirm_ignore">もし Lishogi に登録した覚えがなければ、このメッセージは無視して大丈夫です。</string>
-  <string name="passwordReset_subject">%s さんの lishogi.org パスワードをリセットする</string>
-  <string name="passwordReset_intro">あなたの Lishogi アカウントのパスワード変更申請を受け付けました。</string>
-  <string name="passwordReset_clickOrIgnore">申請した覚えがあれば、下のリンクをクリックしてください。そうでないなら無視して大丈夫です。</string>
-  <string name="emailChange_subject">%s さん 新しいメールアドレスの認証をしてください</string>
-  <string name="emailChange_intro">メールアドレスの変更を申請しました。</string>
-  <string name="emailChange_click">このメールアドレスが利用できることを確認するため、下のリンクをクリックしてください。</string>
-  <string name="logInToLishogi">%s でlishogi.orgにログインする</string>
-  <string name="common_orPaste">（クリックでうまくいかない場合、URLをブラウザにペーストしてください）</string>
-  <string name="common_note">これは %s のご利用に関するメールです。</string>
-  <string name="common_contact">当方へのご連絡には %s をお使いください。</string>
+  <string name="emailConfirm_subject" comment="Subject of the account confirmation email. %s is the username.">%s さん lishogi.org アカウントを認証してください</string>
+  <string name="emailConfirm_click" comment="Text in the account confirmation email, followed by the activation link.">リンクをクリックして Lishogi のアカウントを有効化してください：</string>
+  <string name="emailConfirm_ignore" comment="Footer sentence of the account confirmation email.">もし Lishogi に登録した覚えがなければ、このメッセージは無視して大丈夫です。</string>
+  <string name="passwordReset_subject" comment="Subject of the password reset email. %s is the username.">%s さんの lishogi.org パスワードをリセットする</string>
+  <string name="passwordReset_intro" comment="First sentence of the password reset email.">あなたの Lishogi アカウントのパスワード変更申請を受け付けました。</string>
+  <string name="passwordReset_clickOrIgnore" comment="Email text before a link, shared by password reset, passwordless login and account reopening emails, so keep it generic (do not mention passwords).">申請した覚えがあれば、下のリンクをクリックしてください。そうでないなら無視して大丈夫です。</string>
+  <string name="emailChange_subject" comment="Subject of the email sent to a new address to confirm it. %s is the username.">%s さん 新しいメールアドレスの認証をしてください</string>
+  <string name="emailChange_intro" comment="First sentence of the email address change confirmation email.">メールアドレスの変更を申請しました。</string>
+  <string name="emailChange_click" comment="Email text followed by the confirmation link.">このメールアドレスが利用できることを確認するため、下のリンクをクリックしてください。</string>
+  <string name="logInToLishogi" comment="Subject of the email with a one-time login link. %s is the username.">%s でlishogi.orgにログインする</string>
+  <string name="common_orPaste" comment="Line shown after the link in account emails, telling the reader to paste the link into the browser if clicking fails.">（クリックでうまくいかない場合、URLをブラウザにペーストしてください）</string>
+  <string name="common_note" comment="Footer of account emails. Service email means an automatic account-related message. %s is the lishogi.org address or link.">これは %s のご利用に関するメールです。</string>
+  <string name="common_contact" comment="Footer of account emails, after the service email note. %s is the link to the contact page.">当方へのご連絡には %s をお使いください。</string>
+  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reopen your lishogi.org account: %s</string>
+  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activate account</string>
 </resources>
