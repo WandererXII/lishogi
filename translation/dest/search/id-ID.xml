@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="search">Cari</string>
-	<string name="advancedSearch">Pencarian lanjutan</string>
-	<plurals name="searchInXGames">
+	<string name="search" comment="Search button (verb), search box placeholder and label, and title of search result pages where the query follows in quotes. Used for games, forum, teams, studies and users.">Cari</string>
+	<string name="advancedSearch" comment="Noun phrase: heading of the game search page, menu links to it and profile games tab.">Pencarian lanjutan</string>
+	<plurals name="searchInXGames" comment="Game search page title and text below the search button, also in the features table. %s is a formatted number of games.">
 		<item quantity="other">Cari dalam %s permainan catur</item>
 	</plurals>
-	<plurals name="xGamesFound">
+	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
 		<item quantity="other">%s permainan ditemukan</item>
 	</plurals>
-	<string name="opponentName">Nama lawan pemain</string>
-	<string name="loser">Kalah</string>
-	<string name="from">Dari</string>
-	<string name="to">Ke</string>
-	<string name="humanOrComputer">Apakah lawan pemain adalah manusia atau komputer</string>
-	<string name="aiLevel">Kekuatan A.I.</string>
-	<string name="source">Sumber</string>
-	<string name="nbTurns">Jumlah langkah</string>
-	<string name="result">Hasil</string>
-	<string name="winnerColor">Warna pemenang</string>
-	<string name="date">Tanggal</string>
-	<string name="moves" comment="Sort by number of moves">Moves</string>
-	<string name="sortBy">Urut berdasarkan</string>
-	<string name="analysis">Analisa</string>
-	<string name="onlyAnalysed">Hanya permainan di mana analisa komputer tersedia</string>
-	<string name="descending" comment="sort">Descending</string>
-	<string name="ascending" comment="sort">Ascending</string>
-	<string name="permalink" comment="Permanent link to the results of a search">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
+	<string name="opponentName" comment="Row label in the game search form on a user profile.">Nama lawan pemain</string>
+	<string name="loser" comment="Row label of a player dropdown in the game search form: the player who lost the game (noun).">Kalah</string>
+	<string name="from" comment="Label before the lower bound dropdown or date field of a range in the game search form, paired with To (e.g. rating From 1500 To 2000).">Dari</string>
+	<string name="to" comment="Label before the upper bound dropdown or date field of a range in the game search form, paired with From.">Ke</string>
+	<string name="humanOrComputer" comment="Tooltip explaining the Opponent row in the game search form.">Apakah lawan pemain adalah manusia atau komputer</string>
+	<string name="aiLevel" comment="Row label in the game search form: strength level of the computer opponent.">Kekuatan A.I.</string>
+	<string name="source" comment="Noun, row label in the game search form: where the game came from (lobby, friend challenge, tournament, import and so on).">Sumber</string>
+	<string name="nbTurns" comment="Row label in the game search form: number of moves played in the game (shogi move count, single moves).">Jumlah langkah</string>
+	<string name="result" comment="Noun: how a game ended (checkmate, resignation, time out etc.). Row label in game search and a data dimension in player statistics.">Hasil</string>
+	<string name="winnerColor" comment="Row label in the game search form: which side won (Sente or Gote).">Warna pemenang</string>
+	<string name="date" comment="Noun, calendar date: row label and sort option in game search, column heading in tournament lists, placeholder of a date field.">Tanggal</string>
+	<string name="moves" comment="Sort option in game search: by number of moves in the game (plural noun).">Moves</string>
+	<string name="sortBy" comment="Label before the sort field and sort order dropdowns in game search.">Urut berdasarkan</string>
+	<string name="analysis" comment="Noun, computer analysis: toggle row in game search, option to include evaluations in a game record export, and tab in player statistics.">Analisa</string>
+	<string name="onlyAnalysed" comment="Tooltip explaining the Analysis toggle in game search.">Hanya permainan di mana analisa komputer tersedia</string>
+	<string name="descending" comment="Sort order option in game search: highest or newest first.">Descending</string>
+	<string name="ascending" comment="Sort order option in game search: lowest or oldest first.">Ascending</string>
+	<string name="permalink" comment="Link to the permanent address of the current search results.">Permalink</string>
+	<string name="oneSearchAtATime" comment="Error shown when a user starts a new game search while one is still running.">Please only send one search request at a time.</string>
+	<string name="averageRatingHelp" comment="Tooltip explaining the rating field in game search.">The average rating of both players</string>
 </resources>
