@@ -130,9 +130,8 @@ final class Simul(
     AuthBody { implicit ctx => implicit me =>
       NoLameOrBot {
         implicit val req = ctx.body
-        forms
-          .create(me)
-          .bindFromRequest()
+        val form         = forms.create(me).bindFromRequest()
+        form
           .fold(
             err =>
               apiC.teamsIBelongTo(me) map { teams =>
@@ -150,6 +149,15 @@ final class Simul(
                   rateLimitCreation(me, ctx.req) {
                     env.simul.api.create(setup, me) map { simul =>
                       Redirect(routes.Simul.show(simul.id))
+                    }
+                  } {
+                    apiC.teamsIBelongTo(me) map { teams =>
+                      rateLimited(
+                        html.simul.form.create(
+                          form.withGlobalError("Too many simuls created, please try again later."),
+                          teams,
+                        ),
+                      )
                     }
                   }
               },
@@ -171,14 +179,12 @@ final class Simul(
 
   private def rateLimitCreation(me: lila.user.User, req: RequestHeader)(
       create: => Fu[Result],
-  ): Fu[Result] = {
-    val limited = fuccess(Redirect(routes.Simul.home))
+  )(limited: => Fu[Result]): Fu[Result] =
     CreateLimitPerUser(me.id) {
       CreateLimitPerIP(HTTPRequest lastRemoteAddress req) {
         create
       }(limited)
     }(limited)
-  }
 
   // the host must be a member of the restricting team; this also rules out unknown/deleted teams
   private def hostCanUseTeam(teamId: Option[String], hostId: lila.user.User.ID): Fu[Boolean] =

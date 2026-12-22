@@ -294,11 +294,11 @@ final class Tournament(
     key = "tournament.ip",
   )
 
-  private val rateLimitedCreation = fuccess(Redirect(routes.Tournament.homeDefault(1)))
+  private val creationLimitedMessage = "Too many tournaments created, please try again later."
 
-  private[controllers] def rateLimitCreation(me: UserModel, isPrivate: Boolean, req: RequestHeader)(
+  private def rateLimitCreation(me: UserModel, isPrivate: Boolean, req: RequestHeader)(
       create: => Fu[Result],
-  ): Fu[Result] = {
+  )(limited: => Fu[Result]): Fu[Result] = {
     val cost =
       if (
         me.hasTitle ||
@@ -311,8 +311,8 @@ final class Tournament(
     CreateLimitPerUser(me.id, cost = cost) {
       CreateLimitPerIP(HTTPRequest lastRemoteAddress req, cost = cost) {
         create
-      }(rateLimitedCreation)
-    }(rateLimitedCreation)
+      }(limited)
+    }(limited)
   }
 
   def create =
@@ -320,10 +320,9 @@ final class Tournament(
       NoLameOrBot {
         leaderTeams(me) flatMap { teams =>
           implicit val req = ctx.body
+          def form         = forms.create(me).bindFromRequest()
           negotiate(
-            html = forms
-              .create(me)
-              .bindFromRequest()
+            html = form
               .fold(
                 err => BadRequest(html.tournament.form.create(err, teams)).fuccess,
                 setup =>
@@ -338,6 +337,11 @@ final class Tournament(
                         else routes.Tournament.show(tour.id)
                       }.flashSuccess
                     }
+                  } {
+                    rateLimited(
+                      html.tournament.form
+                        .create(form.withGlobalError(creationLimitedMessage), teams),
+                    ).fuccess
                   },
               ),
             json = doApiCreate(me),
@@ -374,7 +378,7 @@ final class Tournament(
                 )(reqLang) map { Ok(_) }
               }
             }
-          },
+          }(rateLimited(jsonError(creationLimitedMessage)).fuccess),
       )
 
   def teamBattleEdit(id: String) =

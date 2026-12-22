@@ -1400,6 +1400,7 @@ paths:
         This endpoint mirrors the form on <https://lishogi.org/tournament/new>.
 
         You can create up to 12 public tournaments per day, or 24 private tournaments.
+        Beyond that, the response is a [429 status](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes#429) and no tournament is created.
 
         A team battle can be created by specifying the `teambBattleByTeam` argument.
       tags:
