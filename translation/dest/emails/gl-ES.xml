@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">Confirma a túa conta de lishogi.org, %s</string>
-  <string name="emailConfirm_click">Preme na ligazón para activar a túa conta de Lishogi:</string>
-  <string name="emailConfirm_ignore">Se non te rexistraches en Lishogi podes ignorar esta mensaxe.</string>
-  <string name="passwordReset_subject">Restablece o teu contrasinal de lishogi.org, %s</string>
-  <string name="passwordReset_intro">Recibimos unha solicitude para cambiar o contrasinal da túa conta.</string>
-  <string name="passwordReset_clickOrIgnore">Se fixeches esta solicitude, fai clic na seguinte ligazón. Se non, podes ignorar este correo.</string>
-  <string name="emailChange_subject">Confirma o teu novo enderezo de correo electrónico, %s</string>
-  <string name="emailChange_intro">Solicitaches modificar o teu enderezo de correo electrónico.</string>
-  <string name="emailChange_click">Para confirmares que tes acceso ao teu enderezo de correo electrónico, por favor fai clic na seguinte ligazón:</string>
-  <string name="logInToLishogi">Entra en lishogi.org, %s</string>
-  <string name="common_orPaste">(Facer clic non funciona? Tenta copiar o enderezo e pegalo no teu navegador!)</string>
-  <string name="common_note">Este é un correo automático sobre o uso de %s.</string>
-  <string name="common_contact">Para contactar connosco, por favor vai a %s.</string>
+  <string name="emailConfirm_subject" comment="Subject of the account confirmation email. %s is the username.">Confirma a túa conta de lishogi.org, %s</string>
+  <string name="emailConfirm_click" comment="Text in the account confirmation email, followed by the activation link.">Preme na ligazón para activar a túa conta de Lishogi:</string>
+  <string name="emailConfirm_ignore" comment="Footer sentence of the account confirmation email.">Se non te rexistraches en Lishogi podes ignorar esta mensaxe.</string>
+  <string name="passwordReset_subject" comment="Subject of the password reset email. %s is the username.">Restablece o teu contrasinal de lishogi.org, %s</string>
+  <string name="passwordReset_intro" comment="First sentence of the password reset email.">Recibimos unha solicitude para cambiar o contrasinal da túa conta.</string>
+  <string name="passwordReset_clickOrIgnore" comment="Email text before a link, shared by password reset, passwordless login and account reopening emails, so keep it generic (do not mention passwords).">Se fixeches esta solicitude, fai clic na seguinte ligazón. Se non, podes ignorar este correo.</string>
+  <string name="emailChange_subject" comment="Subject of the email sent to a new address to confirm it. %s is the username.">Confirma o teu novo enderezo de correo electrónico, %s</string>
+  <string name="emailChange_intro" comment="First sentence of the email address change confirmation email.">Solicitaches modificar o teu enderezo de correo electrónico.</string>
+  <string name="emailChange_click" comment="Email text followed by the confirmation link.">Para confirmares que tes acceso ao teu enderezo de correo electrónico, por favor fai clic na seguinte ligazón:</string>
+  <string name="logInToLishogi" comment="Subject of the email with a one-time login link. %s is the username.">Entra en lishogi.org, %s</string>
+  <string name="common_orPaste" comment="Line shown after the link in account emails, telling the reader to paste the link into the browser if clicking fails.">(Facer clic non funciona? Tenta copiar o enderezo e pegalo no teu navegador!)</string>
+  <string name="common_note" comment="Footer of account emails. Service email means an automatic account-related message. %s is the lishogi.org address or link.">Este é un correo automático sobre o uso de %s.</string>
+  <string name="common_contact" comment="Footer of account emails, after the service email note. %s is the link to the contact page.">Para contactar connosco, por favor vai a %s.</string>
+  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reopen your lishogi.org account: %s</string>
+  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activate account</string>
 </resources>
