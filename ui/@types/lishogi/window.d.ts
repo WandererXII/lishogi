@@ -8,6 +8,10 @@ import type { InfiniteScroll } from './infinite-scroll';
 import type { LishogiModules } from './modules';
 
 declare global {
+  // referenced by the types of spectrum-vanilla
+  type JQuery = never;
+  type JQueryStatic = never;
+
   interface UserCompleteOpts {
     tag?: 'a' | 'span';
     focus?: boolean;

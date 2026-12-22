@@ -15,7 +15,7 @@
     "verbatimModuleSyntax": true,
     "target": "ES2021",
     "lib": ["DOM", "DOM.Iterable", "ES2021"],
-    "types": ["lishogi", "jquery"]
+    "types": ["lishogi"]
   },
   "include": ["${configDir}/src"]
 }

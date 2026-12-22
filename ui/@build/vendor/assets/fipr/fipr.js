@@ -1081,9 +1081,12 @@ window.fipr = (function() {
   const storage = lishogi.storage.make('fipr');
   const send = hash => {
     storage.set(hash);
-    const $i = $('#signup-fp-input');
-    if ($i.length) $i.val(hash);
-    else $.post('/auth/set-fp/' + hash + '/' + Math.round(performance.now() - t));
+    const input = document.getElementById('signup-fp-input');
+    if (input) input.value = hash;
+    else
+      lishogi.xhr
+        .text('POST', '/auth/set-fp/' + hash + '/' + Math.round(performance.now() - t))
+        .catch(() => {});
   };
   if (storage.get()) send(storage.get());
   else fipr.get(c => send(fipr.x64hash128(c.map(x => x.value).join(''), 31)));

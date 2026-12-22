@@ -10,7 +10,6 @@
     "fairy-stockfish-nnue.wasm": "1.1.12",
     "howler": "^2.2.4",
     "infinite-scroll": "^5.0.0",
-    "jquery": "^3.7.1",
     "shogiground": "catalog:",
     "sortablejs": "^1.15.7",
     "spectrum-vanilla": "^1.1.2"

@@ -41,7 +41,6 @@ export default function (ctrl: ChatCtrl): Array<VNode | undefined> {
           'aria-atomic': 'false',
         },
         on: {
-          // Event delegation done cleanly via vanilla JS instead of jQuery
           click: (e: MouseEvent) => {
             const target = e.target as HTMLElement;
             const jumpBtn = target.closest('a.jump');

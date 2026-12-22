@@ -294,11 +294,6 @@ object layout {
       }
     }
 
-  private val vendorSiteJs = frag(
-    jQueryTag,
-    howlerTag,
-  )
-
   private val spaceRegex              = """\s{2,}+""".r
   private def spaceless(html: String) = raw(spaceRegex.replaceAllIn(html.replace("\\n", ""), ""))
 
@@ -394,7 +389,7 @@ object layout {
             .map(hrefLangs),
           embedJsUnsafe(windowLishogi),
           ctx.requiresFingerprint option fingerprintTag,
-          vendorSiteJs,
+          howlerTag,
           shogiground option vendorJsTag("shogiground", "shogiground.min.js"),
           i18nJsTag("core"),
           jsTag("site"),

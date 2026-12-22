@@ -26,7 +26,6 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@config/tsconfig": "workspace:*",
-    "@types/jquery": "^3.5.34",
     "@types/lishogi": "workspace:*",
     "@types/node": "^22.20.5",
     "prettier": "^3.10.2",
