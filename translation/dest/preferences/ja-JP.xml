@@ -1,60 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="preferences">設定</string>
-	<string name="gameDisplay">表示設定</string>
-	<string name="boardLayout">盤面のレイアウト</string>
-	<string name="defaultBoardLayout" comment="Default option for the game board layout preference">Default</string>
-	<string name="clearHands">持ち駒にある駒の影を隠す</string>
-	<string name="handsBackground">持ち駒の背景を表示する</string>
-	<string name="pieceAnimation">駒のアニメーション速度</string>
-	<string name="materialDifference">駒の損得</string>
-	<string name="boardHighlightsLastDests">盤面のハイライト - 最後の指し手</string>
-	<string name="boardHighlightsCheck">盤面のハイライト - 王手</string>
-	<string name="pieceDestinations">駒の行き先（ルール上動けるマスとプリムーブ）</string>
-	<string name="dropDestinations">持ち駒の行き先（ルール上打てるマスとプリドロップ）</string>
-	<string name="boardCoordinates">盤の座標（1-9, 1-9）</string>
-	<string name="moveListWhilePlaying">対局中の棋譜記録</string>
-	<string name="colorName">先手/後手の表記方法</string>
-	<string name="displayTouchSquareOverlay">タッチデバイスにおける四角形ハイライトのオーバーレイ</string>
-	<string name="zenMode">集中モード</string>
-	<string name="displayBoardResizeHandle">盤サイズ変更マークを表示</string>
-	<string name="onlyOnInitialPosition">対局開始時のみ</string>
-	<string name="blindfoldShogi">目隠し将棋（駒の非表示）</string>
-	<string name="shogiClock">対局時計</string>
-	<string name="tenthsOfSeconds">0.1秒単位で時間表示</string>
-	<string name="whenTimeRemainingLessThanTenSeconds">持ち時間が残り 10 秒以下の場合</string>
-	<string name="clockTickingStart">対局時計が音を鳴らし始める時間</string>
-	<string name="soundWhenTimeGetsCritical">時間が迫ってきたら音を鳴らす</string>
-	<string name="giveMoreTime">相手に時間追加</string>
-	<string name="gameBehavior">対局中の動作</string>
-	<string name="howDoYouMovePieces">どのように駒を動かす？</string>
-	<string name="clickTwoSquares">2 つのマスをクリック</string>
-	<string name="dragPiece">駒をドラッグ</string>
-	<string name="bothClicksAndDrag">どちらでも</string>
-	<string name="premovesPlayingDuringOpponentTurn">プリムーブ（相手の手番中に次の自分の手を入力する）</string>
-	<string name="takebacksWithOpponentApproval">待ったあり（相手が同意すれば）</string>
-	<string name="inCasualGamesOnly">非レート戦のみ</string>
-	<string name="whenPremoving">プリムーブをした場合</string>
-	<string name="whenTimeRemainingLessThanThirtySeconds">持ち時間が残り 30 秒以下の場合</string>
-	<string name="moveConfirmation">着手を確定</string>
-	<string name="inCorrespondenceGames">通信対局のみ</string>
-	<string name="correspondenceAndUnlimited">通信戦と持ち時間無制限</string>
-	<string name="confirmResignationAndDrawOffers">投了と引き分け提案を確認する</string>
-	<string name="inputMovesWithTheKeyboard">手をキーボードで入力</string>
-	<string name="scrollOnTheBoardToReplayMoves">盤面上のスクロールで棋譜を再現する</string>
-	<string name="westernNotation">西洋表記</string>
-	<string name="japaneseNotation">日本表記</string>
-	<string name="kitaoKawasakiNotation">Kitao-Kawasaki 形式</string>
-	<string name="kifNotation">KIF(柿木) 形式</string>
-	<string name="yorozuyaNotation">萬屋式表記</string>
-	<string name="yourPreferencesHaveBeenSaved">設定が保存されました。</string>
-	<string name="smallMoves">小手数</string>
-	<string name="traditional" comment="Traditional board layout - komadai">Traditional</string>
-	<string name="audibleClocks">時計の音声を有効にする</string>
-	<string name="systemSound" comment="General sounds - notifications, moves, etc. Keep short">システム</string>
-	<string name="myClock" comment="What clocks should make sound?">自分の時計のみ</string>
-	<string name="myAndOpponentClock" comment="What clocks should make sound?">自分と相手の対局時計</string>
-	<string name="allClocks" comment="What clocks should make sound? All clocks (opponent, as watcher. etc)">すべての時計</string>
-	<string name="noFlags">すべての国旗を非表示</string>
-	<string name="noRanks">段級位を非表示にする</string>
+	<string name="preferences" comment="Plural noun (user settings): menu link, header gear button tooltip and row title on the new player page.">設定</string>
+	<string name="gameDisplay" comment="Heading and menu link of the preferences category about how games look.">表示設定</string>
+	<string name="boardLayout" comment="Setting label in display preferences: choice of how the game page is arranged.">盤面のレイアウト</string>
+	<string name="defaultBoardLayout" comment="Choice for the game board layout setting; adjective describing the layout.">Default</string>
+	<string name="clearHands" comment="Setting label in display preferences (yes/no). Ghosts are the faint outlines shown in the hand (captured pieces area) for piece types you do not currently hold.">持ち駒にある駒の影を隠す</string>
+	<string name="handsBackground" comment="Setting label in display preferences (yes/no). Hand is the area holding captured pieces that can be dropped.">持ち駒の背景を表示する</string>
+	<string name="pieceAnimation" comment="Setting label in display preferences, with speed choices None, Fast, Normal, Slow.">駒のアニメーション速度</string>
+	<string name="boardHighlightsLastDests" comment="Setting label in display preferences (yes/no): highlight the squares of the last move or drop.">盤面のハイライト - 最後の指し手</string>
+	<string name="boardHighlightsCheck" comment="Setting label in display preferences (yes/no): highlight the king when in check (noun).">盤面のハイライト - 王手</string>
+	<string name="pieceDestinations" comment="Setting label in display preferences (yes/no): mark the squares a selected board piece can move to. Premove is a move entered during the opponent turn.">駒の行き先（ルール上動けるマスとプリムーブ）</string>
+	<string name="dropDestinations" comment="Setting label in display preferences (yes/no): mark the squares where a piece in hand can be dropped. Predrop is a drop entered during the opponent turn.">持ち駒の行き先（ルール上打てるマスとプリドロップ）</string>
+	<string name="boardCoordinates" comment="Setting label in display preferences: where the file and rank labels of the board are shown (none, inside, outside, edge).">盤の座標（1-9, 1-9）</string>
+	<string name="moveListWhilePlaying" comment="Setting label in display preferences (never, in slow games, always): whether the list of moves is visible during your game.">対局中の棋譜記録</string>
+	<string name="colorName" comment="Setting label in display preferences: how the two sides are called (Sente/Gote, Black/White and so on).">先手/後手の表記方法</string>
+	<string name="displayTouchSquareOverlay" comment="Setting label in display preferences (yes/no): on touch screens, show a large highlight around the square under your finger.">タッチデバイスにおける四角形ハイライトのオーバーレイ</string>
+	<string name="zenMode" comment="Name of the distraction-free mode: setting label (yes/no) and toggle link in the user menu.">集中モード</string>
+	<string name="displayBoardResizeHandle" comment="Setting label in display preferences (never, only on initial position, always): the draggable corner mark that changes the board size.">盤サイズ変更マークを表示</string>
+	<string name="onlyOnInitialPosition" comment="Choice for the board resize handle setting: show it only before any move is played.">対局開始時のみ</string>
+	<string name="shogiClock" comment="Heading and menu link of the preferences category about the game clock (noun).">対局時計</string>
+	<string name="tenthsOfSeconds" comment="Setting label in clock preferences (never, under 10 seconds, always): whether the clock shows tenths of a second.">0.1秒単位で時間表示</string>
+	<string name="whenTimeRemainingLessThanTenSeconds" comment="Choice for the tenths of seconds setting, between Never and Always.">持ち時間が残り 10 秒以下の場合</string>
+	<string name="soundWhenTimeGetsCritical" comment="Setting label in clock preferences (yes/no): play a warning when little time is left.">時間が迫ってきたら音を鳴らす</string>
+	<string name="giveMoreTime" comment="Adding time to the opponent clock: setting label in clock preferences (never, always, casual only) and tooltip of the button during a game.">相手に時間追加</string>
+	<string name="gameBehavior" comment="Heading and menu link of the preferences category about how you play moves and interact in games.">対局中の動作</string>
+	<string name="howDoYouMovePieces" comment="Setting label in game behaviour preferences, answered by the choices click two squares, drag a piece, or either.">どのように駒を動かす？</string>
+	<string name="clickTwoSquares" comment="Choice answering how you move pieces: click the start square, then the target square.">2 つのマスをクリック</string>
+	<string name="dragPiece" comment="Choice answering how you move pieces: drag and drop with the mouse or finger (drag, not a shogi drop).">駒をドラッグ</string>
+	<string name="bothClicksAndDrag" comment="Third choice answering how you move pieces: both clicking and dragging work.">どちらでも</string>
+	<string name="premovesPlayingDuringOpponentTurn" comment="Setting label in game behaviour preferences (yes/no). A premove is entered during the opponent turn and played automatically.">プリムーブ（相手の手番中に次の自分の手を入力する）</string>
+	<string name="takebacksWithOpponentApproval" comment="Setting label in game behaviour preferences (never, always, casual only): whether undoing moves may be requested.">待ったあり（相手が同意すれば）</string>
+	<string name="inCasualGamesOnly" comment="Choice for the takebacks and give more time settings, between Never and Always. Casual means unrated.">非レート戦のみ</string>
+	<string name="moveConfirmation" comment="Setting label in game behaviour preferences: whether you must confirm a move before it is sent (never, correspondence, always).">着手を確定</string>
+	<string name="inCorrespondenceGames" comment="Choice for move confirmation: only in correspondence games (slow games with days per move).">通信対局のみ</string>
+	<string name="correspondenceAndUnlimited" comment="Choice for move confirmation: in correspondence games and games without a time limit (refers to games).">通信戦と持ち時間無制限</string>
+	<string name="confirmResignationAndDrawOffers" comment="Setting label in game behaviour preferences (yes/no): ask again before resigning or offering a draw.">投了と引き分け提案を確認する</string>
+	<string name="inputMovesWithTheKeyboard" comment="Setting label in game behaviour preferences (yes/no).">手をキーボードで入力</string>
+	<string name="scrollOnTheBoardToReplayMoves" comment="Setting label in game behaviour preferences (yes/no): use the mouse wheel over the board to step through moves.">盤面上のスクロールで棋譜を再現する</string>
+	<string name="westernNotation" comment="Name of a move notation in the notation menu; an example in brackets such as (76) or (7f) is added after it.">西洋表記</string>
+	<string name="japaneseNotation" comment="Name of a move notation in the notation menu (Japanese characters, e.g. 7六歩).">日本表記</string>
+	<string name="kitaoKawasakiNotation" comment="Name of a move notation in the notation menu, named after two people; keep the names.">Kitao-Kawasaki 形式</string>
+	<string name="kifNotation" comment="Name of a move notation in the notation menu. KIF is a Japanese game record format; keep the abbreviation.">KIF(柿木) 形式</string>
+	<string name="yorozuyaNotation" comment="Name of a move notation in the notation menu. Yorozuya (萬屋) is a proper name.">萬屋式表記</string>
+	<string name="yourPreferencesHaveBeenSaved" comment="Success message popup after changing a setting.">設定が保存されました。</string>
+	<string name="smallMoves" comment="Choice for the game board layout setting: layout with a smaller move list. Keep short.">小手数</string>
+	<string name="traditional" comment="Choice for the game board layout setting: traditional look with komadai (side stands holding captured pieces). Adjective describing the layout.">Traditional</string>
+	<string name="audibleClocks" comment="Setting label in clock preferences asking which clocks may make sounds (mine, mine and opponent, all).">時計の音声を有効にする</string>
+	<string name="systemSound" comment="Tab label in the sound menu next to the Clock tab: general site sounds such as moves and notifications. Keep short.">システム</string>
+	<string name="myClock" comment="Choice for which clocks may make sounds: only my own clock.">自分の時計のみ</string>
+	<string name="myAndOpponentClock" comment="Choice for which clocks may make sounds: both clocks in my own games.">自分と相手の対局時計</string>
+	<string name="allClocks" comment="Choice for which clocks may make sounds: all, including clocks of games I watch.">すべての時計</string>
+	<string name="noFlags" comment="Setting label in display preferences (yes/no): hide country flags next to players.">すべての国旗を非表示</string>
+	<string name="noRanks" comment="Setting label in display preferences (yes/no): hide the shogi rank (kyu/dan grade) shown next to players.">段級位を非表示にする</string>
 </resources>
