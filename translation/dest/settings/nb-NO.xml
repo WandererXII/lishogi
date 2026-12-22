@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Innstillinger</string>
-  <string name="closeAccount">Avslutt konto</string>
-  <string name="closingIsDefinitive">Å lukke kontoen er en beslutning som ikke kan reverseres. Er du helt sikker?</string>
-  <string name="cantOpenSimilarAccount">Du har ikke mulighet til å opprette en ny konto med samme brukernavn, selv om du endrer små bokstaver til STORE, eller STORE bokstaver til små.</string>
-  <string name="changedMindDoNotCloseAccount">Jeg angrer, ikke avslutt kontoen min</string>
-  <string name="closeAccountExplanation">Er du helt sikker på at du vil lukke denne kontoen? Det er en permanent beslutning. Du vil ikke ha mulighet til å logge inn igjen noen gang.</string>
-  <string name="thisAccountIsClosed">Denne kontoen er avsluttet.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Innstillinger</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Avslutt konto</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Å lukke kontoen er en beslutning som ikke kan reverseres. Er du helt sikker?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Du har ikke mulighet til å opprette en ny konto med samme brukernavn, selv om du endrer små bokstaver til STORE, eller STORE bokstaver til små.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Jeg angrer, ikke avslutt kontoen min</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Er du helt sikker på at du vil lukke denne kontoen? Det er en permanent beslutning. Du vil ikke ha mulighet til å logge inn igjen noen gang.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Denne kontoen er avsluttet.</string>
 </resources>
