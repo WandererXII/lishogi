@@ -1437,7 +1437,6 @@ declare global {
     | 'faq:ratingDeviationMorethanOneHundredTen'
     | 'faq:howDoLeaderoardsWork'
     | 'faq:ratingLeaderboards'
-    | 'faq:havePlayedMoreThanThirtyGamesInThatRating'
     | 'faq:havePlayedARatedGameAtLeastOneMonthAgo'
     | 'faq:beInTopTen'
     | 'faq:clickHereRatingRanks'

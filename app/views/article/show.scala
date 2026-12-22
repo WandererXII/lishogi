@@ -22,11 +22,10 @@ object show {
     val editable      = (isAuthor && article.editable) || isMod
     val likesDisabled = !ctx.me.exists(u => article.likeableBy(u.id))
 
-    val editButton = a(
+    val editButton = editable option a(
       dataIcon := Icons.gear,
       cls      := "edit-link button text",
       href     := routes.Article.edit(article.id, langCode),
-      disabled := !editable,
     )(trans.article.editArticle())
 
     views.html.base.layout(
@@ -152,17 +151,16 @@ object show {
                     href := s"${routes.Article.show(article.id, lc, c.slug)}",
                   )(lila.i18n.LangList.nameByStr(lc))
                 },
-                (isAuthorOrMod && article.translatable) option a(
+                (editable && article.translatable) option a(
                   dataIcon := Icons.createNew,
                   href     := routes.Article.translate(article.id, langCode),
                   title    := trans.article.translateArticle.txt(),
-                  disabled := !editable,
                 ),
               ),
             ),
           ),
           !article.isSystemPage option (
-            if (isAuthorOrMod)
+            if (editable)
               div(
                 cls              := "chip-list",
                 attr("data-url") := routes.Article.setCategories(article.id),
@@ -194,7 +192,7 @@ object show {
                 attr("data-liked") := liked.toString,
                 dataIcon           := (if (liked) Icons.heartFull else Icons.heartOutline),
               )(article.likes),
-              a(
+              (article.published && ctx.noKid) option a(
                 href     := routes.Article.discuss(article.id),
                 cls      := "button text discuss",
                 dataIcon := Icons.talkAlt,

@@ -212,7 +212,7 @@ object replay {
                         readonly,
                         spellcheck := false,
                         cls        := "form-control autoselect",
-                      )(raw(kif)),
+                      )(kif),
                     ),
                   ),
                 ),

@@ -45,7 +45,7 @@ object message {
 
   def noBooster(implicit ctx: Context) =
     apply("No booster area") {
-      "Sorry, boosters and sandbaggers are not allowed here. 申し訳ありませんが、レーティング操作（ブースト行為・サンドバッグ行為）は申し訳ありませんが、レーティング操作（ブースト行為・サンドバッグ行為）はこのページでは禁止されています。"
+      "Sorry, boosters and sandbaggers are not allowed here. 申し訳ありませんが、レーティング操作（ブースト行為・サンドバッグ行為）を行ったプレイヤーはここでは許可されていません。"
     }
 
   def privateStudy(study: lila.study.Study)(implicit ctx: Context) =

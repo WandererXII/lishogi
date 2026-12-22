@@ -172,19 +172,17 @@ private object bits {
     def duration = {
       val options = translatedSeconds(Query.durations)
       tr(
-        tr(
-          th(label(trans.duration())),
-          td(
-            div(cls := "half")(
-              from(),
-              " ",
-              form3.select(form("durationMin"), options, "".some),
-            ),
-            div(cls := "half")(
-              to(),
-              " ",
-              form3.select(form("durationMax"), options, "".some),
-            ),
+        th(label(trans.duration())),
+        td(
+          div(cls := "half")(
+            from(),
+            " ",
+            form3.select(form("durationMin"), options, "".some),
+          ),
+          div(cls := "half")(
+            to(),
+            " ",
+            form3.select(form("durationMax"), options, "".some),
           ),
         ),
       )

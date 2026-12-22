@@ -25,6 +25,7 @@ object index {
       title =
         s"${transKeyTxt(channel.key)} TV: ${playerText(pov.player)} vs ${playerText(pov.opponent)}",
       moreJs = frag(
+        ctx.blind option roundNvuiTag,
         moduleJsTag(
           "round",
           Json.obj(

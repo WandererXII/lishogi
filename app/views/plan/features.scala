@@ -88,39 +88,6 @@ object features {
               strong(trans.patron.noAdsNoSubs()),
             ),
           ),
-          // header(h1(dataIcon := Icons.mobile)("Mobile")),
-          // tbody(
-          //  tr(check)(
-          //    "Online and offline games, with 8 variants"
-          //  ),
-          //  tr(check)(
-          //    "Real time and Correspondence shogi"
-          //  ),
-          //  tr(check)(
-          //    a(href := routes.Tournament.homeDefault(1))("Arena tournaments")
-          //  ),
-          //  tr(check)(
-          //    s"Board editor and analysis board with $engineName"
-          //  ),
-          //  tr(check)(
-          //    a(href := routes.Puzzle.home)("Tactics puzzles")
-          //  ),
-          //  tr(check)(
-          //    "Available in many languages"
-          //  ),
-          //  tr(check)(
-          //    "Light and dark theme, custom boards and pieces"
-          //  ),
-          //  tr(check)(
-          //    "iPhone & Android phones and tablets, landscape support"
-          //  ),
-          //  tr(check)(
-          //    strong("Zero ads, no tracking")
-          //  ),
-          //  tr(check)(
-          //    strong("All features to come, forever")
-          //  )
-          // ),
           tbody(cls := "support")(
             st.tr(cls := "price")(
               th,

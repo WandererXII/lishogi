@@ -138,14 +138,13 @@ object faq {
             ),
           ),
           ol(
-            li(havePlayedMoreThanThirtyGamesInThatRating()),
-            li(havePlayedARatedGameAtLeastOneMonthAgo()),
             li(
               ratingDeviationLowerThanXinShogiYinVariants(
                 lila.rating.Glicko.standardRankableDeviation,
                 lila.rating.Glicko.variantRankableDeviation,
               ),
             ),
+            li(havePlayedARatedGameAtLeastOneMonthAgo()),
             li(beInTopTen()),
           ),
           p(

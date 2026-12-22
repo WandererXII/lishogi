@@ -217,16 +217,15 @@ object help {
             trans.contact.friendlySites(),
           ),
           a(
-            activeCls("source"),
             dataIcon := Icons.link,
             href     := "https://github.com/WandererXII/lishogi",
             target   := "_blank",
           )(trans.sourceCode()),
-          a(activeCls("help"), href := routes.Article.contribute)(trans.contribute()),
+          a(activeCls("contribute"), href := routes.Article.contribute)(trans.contribute()),
           a(activeCls("thanks"), href := routes.Article.thanks)(trans.thankYou()),
           sep,
           a(activeCls("webmasters"), href := routes.Main.webmasters)(trans.webmasters()),
-          a(activeCls("api"), dataIcon := Icons.link, href := routes.Api.index, target := "_blank")(
+          a(dataIcon := Icons.link, href := routes.Api.index, target := "_blank")(
             "API",
           ),
           sep,

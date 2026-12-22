@@ -316,11 +316,12 @@ final class User(
   def topNb(nb: Int, perfKey: String) =
     Open { implicit ctx =>
       PerfType.byKey(perfKey) ?? { perfType =>
+        val limit = nb atLeast 1 atMost 200
         env.user.cached.top200Perf get perfType.id dmap {
-          _ take (nb atLeast 1 atMost 200)
+          _ take limit
         } flatMap { users =>
           negotiate(
-            html = Ok(html.user.top(perfType, users)).fuccess,
+            html = Ok(html.user.top(perfType, limit, users)).fuccess,
             json = fuccess {
               implicit val lpWrites =
                 OWrites[UserModel.LightPerf](env.user.jsonView.lightPerfIsOnline)

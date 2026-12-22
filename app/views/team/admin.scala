@@ -75,8 +75,10 @@ object admin {
       title = title,
       moreCss = cssTag("team"),
       moreJs = embedJsUnsafe("""
+           |window.lishogi.ready.then(function() {
            |$('.copy-url-button').on('click', function(e) {
-           |$('#form3-message').val(function(i, x) {return x + $(e.target).data('copyurl') + '\n'})
+           |$('#form3-message').val(function(i, x) {return x + (/\S$/.test(x) ? '\n' : '') + $(e.target).data('copyurl') + '\n'})
+           |})
            |})
            |""".stripMargin),
     ) {

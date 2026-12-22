@@ -150,9 +150,11 @@ object layout {
   private def allNotifications(implicit ctx: Context) =
     frag(
       div(
-        a(
-          id  := "following-toggle",
-          cls := "toggle link",
+        button(
+          id                    := "following-toggle",
+          cls                   := "toggle link",
+          attr("aria-label")    := trans.following.txt(),
+          attr("aria-expanded") := "false",
         )(
           span(
             title    := trans.following.txt(),

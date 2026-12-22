@@ -10,10 +10,12 @@ import lila.user.User
 
 object top {
 
-  def apply(perfType: lila.rating.PerfType, users: List[User.LightPerf])(implicit ctx: Context) = {
+  def apply(perfType: lila.rating.PerfType, nb: Int, users: List[User.LightPerf])(implicit
+      ctx: Context,
+  ) = {
 
     val title = s"${trans.leaderboard.txt()} - ${perfType.trans}"
-    val desc  = trans.topXPlayersInY.txt("200", perfType.trans)
+    val desc  = trans.topXPlayersInY.txt(nb, perfType.trans)
 
     views.html.base.layout(
       title = title,
@@ -24,7 +26,7 @@ object top {
       openGraph = lila.app.ui
         .OpenGraph(
           title = title,
-          url = s"$netBaseUrl${routes.User.topNb(200, perfType.key).url}",
+          url = s"$netBaseUrl${routes.User.topNb(nb, perfType.key).url}",
           description = desc,
         )
         .some,

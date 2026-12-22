@@ -113,7 +113,7 @@ object timeline {
         case PlanStart(userId) =>
           a(href := routes.Plan.index)(
             trans.patron.xBecamePatron(
-              showUsernameById(userId.some, withOnline = true, withFlag = false),
+              showUsernameById(userId.some, withOnline = true, withFlag = false, withLink = false),
             ),
           )
         case StreamStart(id, name) =>
@@ -124,7 +124,7 @@ object timeline {
         case ArticlePublished(author, id) =>
           a(cls := "text", href := routes.Article.showRedirect(id), dataIcon := Icons.article)(
             trans.article.newArticleByX(
-              showUsernameById(author.some, withOnline = false, withFlag = false),
+              showUsernameById(author.some, withOnline = false, withFlag = false, withLink = false),
             ),
           )
       },

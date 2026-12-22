@@ -1373,7 +1373,6 @@ object I18nKeys {
     val `howDoLeaderoardsWork` = new I18nKey("faq:howDoLeaderoardsWork")
     val `inOrderToAppearsYouMust` = new I18nKey("faq:inOrderToAppearsYouMust")
     val `ratingLeaderboards` = new I18nKey("faq:ratingLeaderboards")
-    val `havePlayedMoreThanThirtyGamesInThatRating` = new I18nKey("faq:havePlayedMoreThanThirtyGamesInThatRating")
     val `havePlayedARatedGameAtLeastOneMonthAgo` = new I18nKey("faq:havePlayedARatedGameAtLeastOneMonthAgo")
     val `ratingDeviationLowerThanXinShogiYinVariants` = new I18nKey("faq:ratingDeviationLowerThanXinShogiYinVariants")
     val `beInTopTen` = new I18nKey("faq:beInTopTen")
