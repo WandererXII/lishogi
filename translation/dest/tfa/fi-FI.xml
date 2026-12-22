@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Kaksivaiheinen tunnistautuminen</string>
-  <string name="twoFactorHelp">Kaksivaiheinen tunnistautuminen lisää tiliisi uuden tietoturvatason.</string>
-  <string name="twoFactorApp">Lataa sovellus kaksivaiheiseen tunnistautumiseen, esimerkiksi Google Authenticator %1$s tai %2$s -laitteeseen.</string>
-  <string name="scanTheCode">Skannaa sovelluksella tämä QR-koodi.</string>
-  <string name="enterPassword">Saata asennus loppuun kirjoittamalla tähän salasanasi ja sovelluksen tuottaman tunnistautumiskoodin. Tämän jälkeen tarvitset kirjautumiseen joka kerralla tunnistautumiskoodin.</string>
-  <string name="authenticationCode">Tunnistautumiskoodi</string>
-  <string name="ifYouLoseAccess">Huomaa: Jos menetät pääsyn kaksivaiheisen tunnistautumisen koodeihin, voit nollata salasanasi sähköpostitse.</string>
-  <string name="enableTwoFactor">Ota käyttöön kaksivaiheinen tunnistautuminen</string>
-  <string name="disableTwoFactor">Poista käytöstä kaksivaiheinen tunnistautuminen</string>
-  <string name="twoFactorEnabled">Kaksivaiheinen tunnistautuminen käytössä</string>
-  <string name="twoFactorDisable">Poistaaksesi kaksivaiheisen tunnistautumisen käytöstä tarvitset salasanasi sekä tunnistautumiskoodin tunnistautumissovelluksestasi.
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Kaksivaiheinen tunnistautuminen</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">Kaksivaiheinen tunnistautuminen lisää tiliisi uuden tietoturvatason.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Lataa sovellus kaksivaiheiseen tunnistautumiseen, esimerkiksi Google Authenticator %1$s tai %2$s -laitteeseen.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Skannaa sovelluksella tämä QR-koodi.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Saata asennus loppuun kirjoittamalla tähän salasanasi ja sovelluksen tuottaman tunnistautumiskoodin. Tämän jälkeen tarvitset kirjautumiseen joka kerralla tunnistautumiskoodin.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Tunnistautumiskoodi</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Huomaa: Jos menetät pääsyn kaksivaiheisen tunnistautumisen koodeihin, voit nollata salasanasi sähköpostitse.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Ota käyttöön kaksivaiheinen tunnistautuminen</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Poista käytöstä kaksivaiheinen tunnistautuminen</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Kaksivaiheinen tunnistautuminen käytössä</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Poistaaksesi kaksivaiheisen tunnistautumisen käytöstä tarvitset salasanasi sekä tunnistautumiskoodin tunnistautumissovelluksestasi.
 Jos olet menettänyt pääsyn tunnistautumiskoodeihin, voit myös nollata salasanasi sähköpostitse.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>
