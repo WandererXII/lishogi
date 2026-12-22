@@ -1,78 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="donate">Doação</string>
-	<string name="lishogiPatron">Patrono Lishogi</string>
-	<string name="freeAccount">Conta gratuita</string>
-	<string name="becomePatron">Seja um Patrono Lishogi</string>
-	<string name="xBecamePatron">%s se tornou um Patrono Lishogi</string>
-	<string name="newPatrons">Novos Patronos</string>
-	<string name="freeShogi">Shogi de graça para todos, para sempre!</string>
-	<string name="noAdsNoSubs">Sem anúncios, sem assinaturas; mas com código aberto e paixão.</string>
-	<string name="thankYou">Obrigado pela sua doação!</string>
-	<string name="youHaveLifetime">Você tem uma conta de Patrono vitalícia. Isso é incrível!</string>
-	<string name="patronUntil">Você tem uma conta de Patrono até %s.</string>
-	<string name="ifNotRenewed">Se não for renovado, você será rebaixado para uma versão gratuita.</string>
-	<string name="weRelyOnSupport">Contamos com o apoio de pessoas como você para tornar isso possível. Se você gosta de usar o Lishogi, considere apoiar-nos doando e se tornando um Patrono!</string>
-	<string name="donationSupport">If you want to support Lishogi and open source development, consider donating! You will not get anything in return, because Lishogi treats all users equally, but your donation will be very appreciated!</string>
-	<string name="lifetime">Vitalício</string>
-	<string name="payLifetimeOnce">Pague %s uma vez. Seja um Patrono Lishogi para sempre!</string>
-	<string name="lifetimePatron">Patrono vitalício do Lishogi</string>
-	<string name="makeExtraDonation">Fazer uma doação extra?</string>
-	<string name="monthly">Mensalmente</string>
-	<string name="recurringBilling">Faturamento recorrente, renovando suas asas de Patrono todo mês.</string>
-	<string name="onetime">Uma vez</string>
-	<string name="singleDonation">Uma única doação que lhe concede as asas de Patrono por um mês.</string>
-	<string name="otherAmount">Outro</string>
-	<string name="pleaseEnterAmount">Por favor, insira um valor em dólares</string>
-	<string name="withCreditCard">Cartão de Crédito</string>
-	<string name="withPaypal">PayPal</string>
-	<string name="weAreSmallTeam">Somos uma pequena equipe, então o seu apoio faz uma grande diferença!</string>
-	<string name="celebratedPatrons">Os famosos Patronos que tornam o Lishogi possível</string>
-	<string name="whereMoneyGoes">Para onde vai o dinheiro?</string>
-	<string name="costBreakdown">Veja a análise detalhada do custo</string>
-	<string name="changeMonthlySupport">Posso mudar/cancelar meu suporte mensal?</string>
-	<string name="changeOrContact">Sim, a qualquer momento, a partir desta página.
+	<string name="donate" comment="Imperative verb: top bar button, table button on the features page and bold title of a lobby box linking to the donation page. Keep short.">Doação</string>
+	<string name="lishogiPatron" comment="Noun, the donor status (one person): username icon tooltip, features table column, lobby box title, account menu link, background colour setting label and a link in profile activity text.">Patrono Lishogi</string>
+	<string name="freeAccount" comment="Column heading in the features comparison table: a non-paying account, compared with Lishogi Patron.">Conta gratuita</string>
+	<string name="becomePatron" comment="Imperative: donation page browser title and second line of the lobby donate box.">Seja um Patrono Lishogi</string>
+	<string name="xBecamePatron" comment="Timeline entry. %s is a username; their gender is unknown.">%s se tornou um Patrono Lishogi</string>
+	<string name="newPatrons" comment="Donation page: heading of a side list of recent donors.">Novos Patronos</string>
+	<string name="freeShogi" comment="Slogan: donation page banner heading and social preview text, and features page. Free means at no cost.">Shogi de graça para todos, para sempre!</string>
+	<string name="noAdsNoSubs" comment="Slogan: donation page banner and a row in the features table. Subscriptions means paid plans.">Sem anúncios, sem assinaturas; mas com código aberto e paixão.</string>
+	<string name="thankYou" comment="Thanks to a donor: heading and browser title of the thank you page, donation page banner and lobby box for patrons.">Obrigado pela sua doação!</string>
+	<string name="youHaveLifetime" comment="Donation page banner for a donor whose Patron status never expires.">Você tem uma conta de Patrono vitalícia. Isso é incrível!</string>
+	<string name="patronUntil" comment="Donation page banner. %s is an already formatted expiry date.">Você tem uma conta de Patrono até %s.</string>
+	<string name="ifNotRenewed" comment="Donation page banner, follows the Patron expiry date: the account returns to a free account.">Se não for renovado, você será rebaixado para uma versão gratuita.</string>
+	<string name="weRelyOnSupport" comment="Paragraph on the donation and features pages, shown to logged in users.">Contamos com o apoio de pessoas como você para tornar isso possível. Se você gosta de usar o Lishogi, considere apoiar-nos doando e se tornando um Patrono!</string>
+	<string name="donationSupport" comment="Paragraph on the donation and features pages, shown to visitors who are not logged in.">If you want to support Lishogi and open source development, consider donating! You will not get anything in return, because Lishogi treats all users equally, but your donation will be very appreciated!</string>
+	<string name="lifetime" comment="Donation page: radio button for a single payment giving Patron status forever. Adjective describing the donation or status; short.">Vitalício</string>
+	<string name="payLifetimeOnce" comment="Donation page: tooltip on the Lifetime option. %s is a price such as $250.">Pague %s uma vez. Seja um Patrono Lishogi para sempre!</string>
+	<string name="makeExtraDonation" comment="Donation page: question above the payment choices, shown to lifetime Patrons.">Fazer uma doação extra?</string>
+	<string name="monthly" comment="Donation page: radio button for a donation repeated every month. Adjective describing the donation; short.">Mensalmente</string>
+	<string name="recurringBilling" comment="Donation page: tooltip on the Monthly option. Patron wings are the icon shown by a donor's username.">Faturamento recorrente, renovando suas asas de Patrono todo mês.</string>
+	<string name="onetime" comment="Donation page: radio button for a donation paid only once. Adjective describing the donation; short.">Uma vez</string>
+	<string name="singleDonation" comment="Donation page: tooltip on the One-time option. Patron wings are the icon shown by a donor's username.">Uma única doação que lhe concede as asas de Patrono por um mês.</string>
+	<string name="otherAmount" comment="Donation page: last button among the dollar amounts, for typing a custom amount.">Outro</string>
+	<string name="pleaseEnterAmount" comment="Donation page: text of the input prompt shown when choosing a custom amount. USD is US dollars.">Por favor, insira um valor em dólares</string>
+	<string name="withPaypal" comment="Donation page: payment button. PayPal is a brand name.">PayPal</string>
+	<string name="weAreSmallTeam" comment="Donation page: short note below the payment form. 'We' is the Lishogi team.">Somos uma pequena equipe, então o seu apoio faz uma grande diferença!</string>
+	<string name="celebratedPatrons" comment="Donation page: heading above a list of top donors.">Os famosos Patronos que tornam o Lishogi possível</string>
+	<string name="changeMonthlySupport" comment="Donation page FAQ question asked by a donor. Support means the recurring donation.">Posso mudar/cancelar meu suporte mensal?</string>
+	<string name="changeOrContact" comment="Donation page FAQ answer to changing or cancelling monthly support. %s is a link reading 'contact Lishogi support'. Keep the line break.">Sim, a qualquer momento, a partir desta página.
 Ou você pode %s.</string>
-	<string name="contactSupport">entrar em contato com o suporte do Lishogi</string>
-	<string name="otherMethods">Outros métodos de doação?</string>
-	<string name="bankTransfers">Também aceitamos transferências bancárias</string>
-	<string name="bitcoin">E aqui está nosso endereço bitcoin: %s</string>
-	<string name="patronFeatures">Alguns recursos são exclusivos para Patronos?</string>
-	<string name="noPatronFeatures">Não, porque o Lishogi é totalmente gratuito, para sempre e para todos. É uma promessa.
+	<string name="contactSupport" comment="Link text inserted into the sentence 'Or you can %s.' on the donation page; verb phrase, use the form that fits there.">entrar em contato com o suporte do Lishogi</string>
+	<string name="otherMethods" comment="Donation page FAQ question; answered with Yes and a Patreon link.">Outros métodos de doação?</string>
+	<string name="patronFeatures" comment="Donation page FAQ question: whether some site features are only for Patrons.">Alguns recursos são exclusivos para Patronos?</string>
+	<string name="noPatronFeatures" comment="Donation page FAQ answer to whether features are reserved to Patrons, for logged in users. The profile icon is the Patron wings. Keep the line break.">Não, porque o Lishogi é totalmente gratuito, para sempre e para todos. É uma promessa.
 No entanto, Patronos têm direito de se gabar com um novo ícone legal de perfil.</string>
-	<string name="featuresComparison">Veja a comparação detalhada de recursos</string>
-	<plurals name="patronForMonths">
-		<item quantity="one">Patrono Lishogi por um mês</item>
-		<item quantity="other">Patrono Lishogi por %s meses</item>
-	</plurals>
-	<string name="youSupportWith">Você apoia o lishogi.org com %s por mês.</string>
-	<string name="tyvm">Muito obrigado pelo seu apoio. Você é demais!</string>
-	<string name="currentStatus">Situação atual</string>
-	<string name="nextPayment">Próximo pagamento</string>
-	<string name="youWillBeChargedXOnY">Você será cobrado em %1$s no dia %2$s.</string>
-	<string name="makeAdditionalDonation">Faça uma doação adicional agora</string>
-	<string name="update">Atualização</string>
-	<string name="changeMonthlyAmount">Alterar o valor mensal (%s)</string>
-	<string name="cancelSupport">cancelar seu apoio</string>
-	<string name="xOrY">%1$s ou %2$s</string>
-	<string name="decideHowMuch">Decida quanto Lishogi vale para você:</string>
-	<string name="stopPayments">Retire seu cartão de crédito e interrompa os pagamentos:</string>
-	<string name="noLongerSupport">Deixar de apoiar o Lishogi</string>
-	<string name="paymentHistory">Histórico de pagamentos</string>
-	<string name="paid">Pago</string>
-	<string name="viewOthers">Ver outros Patronos do Lishogi</string>
-	<string name="date">Data</string>
-	<string name="amount">Quantia</string>
-	<string name="transactionCompleted">Sua transação foi concluída e um recibo de sua doação foi enviado por e-mail para você.</string>
-	<string name="permanentPatron">Agora você tem uma conta de Patrono permanente.</string>
-	<string name="checkOutProfile">Confira sua página de perfil!</string>
-	<string name="nowLifetime">Você agora é um Patrono Lishogi vitalício!</string>
-	<string name="nowOneMonth">Você agora é Patrono do Lishogi por um mês!</string>
-	<string name="justBecamePatron">You just became a lishogi Patron.</string>
-	<string name="downgradeNextMonth">Em um mês, você NÃO será cobrado novamente, e sua conta Lishogi será rebaixada para a versão gratuita.</string>
-	<string name="donationPolicy">Donation policy</string>
-	<string name="expired">Patron account expired</string>
-	<string name="considerRenewing">Please consider renewing it!</string>
-	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
-	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
+	<string name="featuresComparison" comment="Donation page FAQ: link to the features comparison page. A period is added after it.">Veja a comparação detalhada de recursos</string>
+	<string name="tyvm" comment="Thank you page after a donation, first line. Informal, warm tone.">Muito obrigado pelo seu apoio. Você é demais!</string>
+	<string name="transactionCompleted" comment="Thank you page after a donation: payment confirmation.">Sua transação foi concluída e um recibo de sua doação foi enviado por e-mail para você.</string>
+	<string name="permanentPatron" comment="Thank you page after starting a recurring donation.">Agora você tem uma conta de Patrono permanente.</string>
+	<string name="checkOutProfile" comment="Thank you page: link to the reader's own profile; imperative.">Confira sua página de perfil!</string>
+	<string name="nowLifetime" comment="Thank you page after a lifetime donation.">Você agora é um Patrono Lishogi vitalício!</string>
+	<string name="nowOneMonth" comment="Thank you page after a one time donation.">Você agora é Patrono do Lishogi por um mês!</string>
+	<string name="justBecamePatron" comment="Notification to the reader after donating, shown under a 'Thank you' title.">You just became a lishogi Patron.</string>
+	<string name="downgradeNextMonth" comment="Thank you page after a one time donation: there is no recurring charge.">Em um mês, você NÃO será cobrado novamente, e sua conta Lishogi será rebaixada para a versão gratuita.</string>
+	<string name="donationPolicy" comment="Link text inserted into 'I agree with: %s' next to a checkbox on the donation page. Also the name of the policy it opens.">Donation policy</string>
+	<string name="expired" comment="Notification title: the reader's Patron status has ended.">Patron account expired</string>
+	<string name="considerRenewing" comment="Notification text under 'Patron account expired'; 'it' is the Patron account.">Please consider renewing it!</string>
+	<string name="youSupportThroughPatreon" comment="Donation page banner for a logged in donor who pays through Patreon (brand name).">You support Lishogi through Patreon.</string>
+	<string name="patreonDonationsHandledManually" comment="Donation page: note after the Patreon link: staff apply Patron status by hand.">Donations through Patreon will be handled manually within a few days.</string>
+	<string name="patronSinceX" comment="Tooltip on the patron badge of a user profile. %s is a date.">Patron since %s</string>
 </resources>
