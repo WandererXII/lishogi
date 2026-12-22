@@ -347,7 +347,7 @@ final class Tournament(
     }
 
   def apiCreate =
-    ScopedBody() { implicit req => me =>
+    ScopedBody(_.Tournament.Write) { implicit req => me =>
       if (me.isBot || me.lame) notFoundJson("This account cannot create tournaments")
       else doApiCreate(me)
     }

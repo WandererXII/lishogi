@@ -458,7 +458,7 @@ final class User(
     }
 
   def apiWriteNote(username: String) =
-    ScopedBody() { implicit req => me =>
+    ScopedBody(_.Msg.Write) { implicit req => me =>
       doWriteNote(username, me)(
         err = err => _ => jsonFormErrorDefaultLang(err),
         suc = jsonOkResult,

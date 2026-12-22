@@ -251,21 +251,23 @@ final class Account(
 
   def setupTwoFactor =
     AuthBody { implicit ctx => me =>
-      rateLimits.ownPasswordHash(me.id, ctx.req) { _ =>
-        implicit val req     = ctx.body
-        val currentSessionId = ~lila.common.HTTPRequest.userSessionId(ctx.req)
-        env.security.forms.setupTwoFactor(me) flatMap { form =>
-          FormFuResult(form) { err =>
-            fuccess(html.account.twoFactor.setup(me, err))
-          } { data =>
-            env.user.repo.setupTwoFactor(me.id, TotpSecret(data.secret)) >>
-              env.security.store.closeUserExceptSessionId(me.id, currentSessionId) >>
-              env.push.webSubscriptionApi.unsubscribeByUserExceptSession(me, currentSessionId) >>
-              env.push.unregisterDevices(me) inject
-              Redirect(routes.Account.twoFactor).flashSuccess
+      if (me.totpSecret.isDefined) Redirect(routes.Account.twoFactor).fuccess
+      else
+        rateLimits.ownPasswordHash(me.id, ctx.req) { _ =>
+          implicit val req     = ctx.body
+          val currentSessionId = ~lila.common.HTTPRequest.userSessionId(ctx.req)
+          env.security.forms.setupTwoFactor(me) flatMap { form =>
+            FormFuResult(form) { err =>
+              fuccess(html.account.twoFactor.setup(me, err))
+            } { data =>
+              env.user.repo.setupTwoFactor(me.id, TotpSecret(data.secret)) >>
+                env.security.store.closeUserExceptSessionId(me.id, currentSessionId) >>
+                env.push.webSubscriptionApi.unsubscribeByUserExceptSession(me, currentSessionId) >>
+                env.push.unregisterDevices(me) inject
+                Redirect(routes.Account.twoFactor).flashSuccess
+            }
           }
-        }
-      }(rateLimitedFu)
+        }(rateLimitedFu)
     }
 
   def disableTwoFactor =

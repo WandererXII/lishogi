@@ -17,13 +17,15 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
   private def noUserTopics = fuccess(Forbidden("You cannot post to this category"))
 
   def form(categSlug: String) =
-    Open { implicit ctx =>
+    Auth { implicit ctx => _ =>
       NotForKids {
         OptionFuResult(env.forum.categRepo bySlug categSlug) { categ =>
           if (categ.isArticles) noUserTopics
           else
-            forms.anyCaptcha map { captcha =>
-              Ok(html.forum.topic.form(categ, forms.topic, captcha))
+            CategGrantWrite(categSlug) {
+              forms.anyCaptcha map { captcha =>
+                Ok(html.forum.topic.form(categ, forms.topic, captcha))
+              }
             }
         }
       }
