@@ -13,6 +13,7 @@ import lila.common.CanonicalPath
 import lila.common.ContentSecurityPolicy
 import lila.common.Holiday
 import lila.common.String.html.safeJsonValue
+import lila.common.base.StringUtils.escapeHtmlRaw
 
 object layout {
 
@@ -108,17 +109,22 @@ object layout {
           )}" sizes="32x32">""",
       )
   }
+  private def returnTo(implicit ctx: Context) =
+    env.api.referrerRedirect.returnTo(ctx.req.path, ctx.req.uri)
+
   private def blindModeForm(implicit ctx: Context) =
-    raw(s"""<form id="blind-mode" action="${routes.Main.toggleBlindMode}" method="POST"><input type="hidden" name="enable" value="${if (
-        ctx.blind
-      )
-        0
-      else
-        1}"><input type="hidden" name="redirect" value="${ctx.req.path}"><button type="submit">Accessibility: ${if (
-        ctx.blind
-      )
-        "Disable"
-      else "Enable"} blind mode</button></form>""")
+    raw(
+      s"""<form id="blind-mode" action="${routes.Main.toggleBlindMode}" method="POST"><input type="hidden" name="enable" value="${if (
+          ctx.blind
+        )
+          0
+        else
+          1}"><input type="hidden" name="redirect" value="${escapeHtmlRaw(
+          returnTo,
+        )}"><button type="submit">Accessibility: ${if (ctx.blind)
+          "Disable"
+        else "Enable"} blind mode</button></form>""",
+    )
   private val zenToggle =
     a(
       id       := "zentog",
@@ -208,7 +214,7 @@ object layout {
         )(trans.signUp.txt()),
         a(
           href := langHref(
-            s"${routes.Auth.login.url}?referrer=${ctx.req.path}",
+            s"${routes.Auth.login.url}?referrer=${urlencode(returnTo)}",
           ),
           cls := "signin button",
         )(trans.signIn.txt()),

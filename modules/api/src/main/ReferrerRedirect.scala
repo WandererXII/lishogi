@@ -25,4 +25,7 @@ final class ReferrerRedirect(baseUrl: BaseUrl) {
         (url.scheme == parsedBaseUrl.scheme) && s".${url.host}".endsWith(s".${parsedBaseUrl.host}")
       }
       .map(_.toString)
+
+  def returnTo(path: String, uri: String): String =
+    if (!sillyLoginReferrers(path) && valid(uri).isDefined) uri else path
 }
