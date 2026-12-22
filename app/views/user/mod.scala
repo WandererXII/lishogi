@@ -300,10 +300,8 @@ object mod {
     )
 
   def reportLog(u: User)(reports: lila.report.Report.ByAndAbout)(implicit ctx: Context) = {
-    // Starting an inquiry on a comm report opens the private comms
     def canInquire(r: lila.report.Report) =
-      isGranted(_.SeeReport) &&
-        (r.room != lila.report.Room.Comm || isGranted(_.ViewPrivateComms))
+      isGranted(_.SeeReport) && (!r.isComm || isGranted(_.Shadowban))
     def reportEntry(r: lila.report.Report)(content: Frag*) =
       if (canInquire(r))
         postForm(action := routes.Report.inquiry(r.id))(

@@ -37,6 +37,9 @@ final class Report(
 
   private def canSeeComm(implicit ctx: Context) = isGranted(_.Shadowban)
 
+  private def canHandle(report: ReportModel)(implicit ctx: Context) =
+    !report.isComm || canSeeComm
+
   protected[controllers] def getCounts(implicit ctx: Context) =
     api.countOpenByRooms(canSeeComm) zip
       env.streamer.api.approval.countRequests zip
@@ -53,8 +56,12 @@ final class Report(
   def inquiry(id: String) =
     Auth { implicit ctx => me =>
       if (isGranted(_.SeeReport))
-        api.inquiries.toggle(AsMod(me), id, reopen = getBool("reopen")) map { newInquiry =>
-          newInquiry.fold(Redirect(routes.Report.list))(onInquiryStart)
+        api byId id flatMap { report =>
+          if (report.exists(r => r.inquiry.isEmpty && !canHandle(r))) authorizationFailed
+          else
+            api.inquiries.toggle(AsMod(me), id, reopen = getBool("reopen")) map { newInquiry =>
+              newInquiry.fold(Redirect(routes.Report.list))(onInquiryStart)
+            }
         }
       else if (isGranted(_.Appeals))
         // appeals-only mods can only release their own inquiry, by suspect id (appeal page)
@@ -66,9 +73,11 @@ final class Report(
       else authorizationFailed
     }
 
-  private def onInquiryStart(inquiry: ReportModel) =
+  private def onInquiryStart(inquiry: ReportModel)(implicit ctx: Context) =
     inquiry.room match {
-      case Room.Comm => Redirect(routes.Mod.communicationPrivate(inquiry.user))
+      case Room.Comm if isGranted(_.ViewPrivateComms) =>
+        Redirect(routes.Mod.communicationPrivate(inquiry.user))
+      case Room.Comm => Redirect(routes.Mod.communicationPublic(inquiry.user))
       case _         => modC.redirect(inquiry.user)
     }
 
@@ -118,26 +127,19 @@ final class Report(
   def process(id: String) =
     SecureBody(_.SeeReport) { implicit ctx => me =>
       api byId id flatMap { inquiry =>
-        api.process(AsMod(me), id) >> onInquiryClose(inquiry, me, none, force = true)
+        if (inquiry.exists(!canHandle(_))) authorizationFailed
+        else api.process(AsMod(me), id) >> onInquiryClose(inquiry, me, none, force = true)
       }
     }
 
   def xfiles(id: String) =
     SecureBody(_.SeeReport) { implicit ctx => me =>
       api byId id flatMap { inquiry =>
-        // already there: the next report of that room could be this one again
-        val movedFrom = inquiry.filter(_.room != Room.Xfiles)
-        api.moveToXfiles(id) >> onInquiryClose(movedFrom, me, none, force = true)
-      }
-    }
-
-  def currentCheatInquiry(username: String) =
-    Secure(_.Hunter) { implicit ctx => me =>
-      OptionFuResult(env.user.repo named username) { user =>
-        api.currentCheatReport(lila.report.Suspect(user)) flatMap {
-          _ ?? { report =>
-            api.inquiries.toggle(lila.report.Mod(me), report.id)
-          } inject modC.redirect(username, mod = true)
+        if (inquiry.exists(!canHandle(_))) authorizationFailed
+        else {
+          // already there: the next report of that room could be this one again
+          val movedFrom = inquiry.filter(_.room != Room.Xfiles)
+          api.moveToXfiles(id) >> onInquiryClose(movedFrom, me, none, force = true)
         }
       }
     }

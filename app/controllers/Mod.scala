@@ -104,9 +104,13 @@ final class Mod(
         withSuspect(username) { prev =>
           for {
             inquiry <- env.report.api.inquiries ofModId me.id
-            suspect <- modApi.setTroll(AsMod(me), prev, prev.user.marks.troll)
-            _       <- env.msg.api.postPreset(suspect.user, preset)
-            _       <- env.mod.logApi.modMessage(me.id, suspect.user.id, preset.name)
+            suspect <-
+              if (isGranted(_.Shadowban, me))
+                modApi.setTroll(AsMod(me), prev, prev.user.marks.troll)
+              else
+                env.report.api.process(AsMod(me), prev, Set.empty) inject prev // only the inquiry
+            _ <- env.msg.api.postPreset(suspect.user, preset)
+            _ <- env.mod.logApi.modMessage(me.id, suspect.user.id, preset.name)
           } yield (inquiry, suspect).some
         }
       }

@@ -377,15 +377,6 @@ final class ReportApi(
       about <- recent(Suspect(user), nb, ReadPreference.secondaryPreferred)
     } yield Report.ByAndAbout(by, about)
 
-  def currentCheatReport(suspect: Suspect): Fu[Option[Report]] =
-    coll.one[Report](
-      $doc(
-        "user" -> suspect.user.id,
-        "room" -> Room.Cheat.key,
-        "open" -> true,
-      ),
-    )
-
   def recentReportersOf(sus: Suspect): Fu[List[ReporterId]] =
     coll.distinctEasy[ReporterId, List](
       "atoms.by",
