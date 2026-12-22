@@ -11,7 +11,7 @@ object username {
 
   def apply(u: lila.user.User, form: play.api.data.Form[_])(implicit ctx: Context) =
     account.layout(
-      title = s"${u.username} - ${trans.editProfile.txt()}",
+      title = s"${u.username} - ${trans.changeUsername.txt()}",
       active = "username",
     ) {
       div(cls := "account box box-pad")(

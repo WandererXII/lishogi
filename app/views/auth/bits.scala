@@ -26,15 +26,20 @@ object bits {
         autocomplete := (if (register) "new-password" else "current-password"),
       ),
       emailOption.map { email =>
-        form3
-          .group(email, trans.email(), help = frag("We will only use it for password reset.").some)(
-            form3.input(_, typ = "email")(required),
-          )
+        form3.group(
+          email,
+          trans.email(),
+          help = frag(
+            "We will only use it for your account, such as signup confirmation, login links and password reset.",
+          ).some,
+        )(
+          form3.input(_, typ = "email")(required),
+        )
       },
     )
 
-  def passwordReset(form: Form[_], captcha: lila.common.Captcha, ok: Option[Boolean] = None)(
-      implicit ctx: Context,
+  def passwordReset(form: Form[_], captcha: lila.common.Captcha, failed: Boolean = false)(implicit
+      ctx: Context,
   ) =
     views.html.base.layout(
       title = trans.passwordReset.txt(),
@@ -43,12 +48,7 @@ object bits {
     ) {
       main(cls := "auth auth-signup box box-pad")(
         h1(
-          ok.map { r =>
-            span(
-              cls      := (if (r) "is-green" else "is-red"),
-              dataIcon := (if (r) Icons.correct else Icons.cancel),
-            )
-          },
+          failed option span(cls := "is-red", dataIcon := Icons.cancel),
           trans.passwordReset(),
         ),
         postForm(cls := "form3", action := routes.Auth.passwordResetApply)(
@@ -70,25 +70,20 @@ object bits {
       )
     }
 
-  def passwordResetConfirm(u: User, token: String, form: Form[_], ok: Option[Boolean] = None)(
-      implicit ctx: Context,
+  def passwordResetConfirm(u: User, token: String, form: Form[_], failed: Boolean = false)(implicit
+      ctx: Context,
   ) =
     views.html.base.layout(
       title = s"${u.username} - ${trans.changePassword.txt()}",
       moreCss = cssTag("misc.form3"),
     ) {
       main(cls := "page-small box box-pad")(
-        (ok match {
-          case Some(true)  => h1(cls := "is-green text", dataIcon := Icons.correct)
-          case Some(false) => h1(cls := "is-red text", dataIcon := Icons.cancel)
-          case _           => h1
-        })(
+        (if (failed) h1(cls := "is-red text", dataIcon := Icons.cancel) else h1) (
           showUsername(u, withOnline = false),
           " - ",
           trans.changePassword(),
         ),
         postForm(cls := "form3", action := routes.Auth.passwordResetConfirmApply(token))(
-          form3.hidden(form("token")),
           form3.passwordModified(form("newPasswd1"), trans.newPassword())(
             autofocus,
             autocomplete := "new-password",
@@ -102,7 +97,7 @@ object bits {
       )
     }
 
-  def magicLink(form: Form[_], captcha: lila.common.Captcha, ok: Option[Boolean] = None)(implicit
+  def magicLink(form: Form[_], captcha: lila.common.Captcha, failed: Boolean = false)(implicit
       ctx: Context,
   ) =
     views.html.base.layout(
@@ -112,12 +107,7 @@ object bits {
     ) {
       main(cls := "auth auth-signup box box-pad")(
         h1(
-          ok.map { r =>
-            span(
-              cls      := (if (r) "is-green" else "is-red"),
-              dataIcon := (if (r) Icons.correct else Icons.cancel),
-            )
-          },
+          failed option span(cls := "is-red", dataIcon := Icons.cancel),
           trans.loginByEmail(),
         ),
         p("We will send you an email containing a link to log you in."),

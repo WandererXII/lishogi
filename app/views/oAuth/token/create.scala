@@ -16,13 +16,19 @@ object create {
 
     val title = "New personal API access token"
 
+    // form.value is empty after a failed binding
+    val selectedScopes = {
+      val field = form("scopes")
+      field.indexes.flatMap(i => field(s"[$i]").value).toSet
+    }
+
     views.html.account.layout(title = title, active = "oauth.token")(
       div(cls := "account oauth box box-pad")(
         h1(title),
         postForm(cls := "form3", action := routes.OAuthToken.create)(
           div(cls := "form-group")(
             "Personal access tokens function like ordinary Lishogi OAuth access tokens. ",
-            "They can be used to authenticate to the API over Basic Authentication.",
+            "They can be used to authenticate to the API with an \"Authorization: Bearer\" header.",
           ),
           form3.group(
             form("description"),
@@ -34,11 +40,12 @@ object create {
           h2("Scopes define the access for personal tokens:"),
           div(cls := "scopes")(
             lila.oauth.OAuthScope.allButWeb.map { scope =>
-              val disabled = {
-                me.noBot && scope == lila.oauth.OAuthScope.Bot.Play && me.count.game > 0
-              } || {
-                me.isBot && scope == lila.oauth.OAuthScope.Board.Play
-              }
+              val disabledReason =
+                if (me.noBot && scope == lila.oauth.OAuthScope.Bot.Play && me.count.game > 0)
+                  "You already have played games!".some
+                else if (me.isBot && scope == lila.oauth.OAuthScope.Board.Play)
+                  "Bot accounts can't use the Board API".some
+                else none
               val id = s"oauth-scope-${scope.key.replace(":", "_")}"
               div(
                 span(
@@ -46,11 +53,11 @@ object create {
                     id,
                     s"${form("scopes").name}[]",
                     value = scope.key,
-                    checked = form.value.exists(_.scopes.contains(scope.key)),
-                    disabled = disabled,
+                    checked = selectedScopes(scope.key),
+                    disabled = disabledReason.isDefined,
                   ),
                 ),
-                label(`for` := id, st.title := disabled.option("You already have played games!"))(
+                label(`for` := id, st.title := disabledReason)(
                   scope.name,
                 ),
               )
@@ -72,7 +79,7 @@ object create {
                 "For example: ",
                 a(href := url)(url),
                 br,
-                "ticks the challenge:create and preference:read permissions, and sets the token description.",
+                "ticks the challenge:write and preference:read permissions, and sets the token description.",
                 br,
                 "The permission codes can be found in the HTML code of the form.",
                 br,

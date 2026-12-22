@@ -21,10 +21,11 @@ object reopen {
       main(cls := "page-small box box-pad")(
         h1("Reopen your account"),
         p(
-          "If you closed your account, but have since changed your mind, you get one chance of getting your account back.",
+          "If you closed your account, but have since changed your mind, you can reopen it here.",
         ),
-        p(strong("This will only work once.")),
-        p("If you close your account a second time, there will be no way of recovering it."),
+        p(
+          "You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.",
+        ),
         hr,
         p(
           "Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.",

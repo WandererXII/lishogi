@@ -319,7 +319,7 @@ final class Auth(env: Env) extends LilaController(env) {
         .fold(
           err =>
             forms.anyCaptcha map { captcha =>
-              BadRequest(html.auth.bits.passwordReset(err, captcha, false.some))
+              BadRequest(html.auth.bits.passwordReset(err, captcha, failed = true))
             },
           data =>
             rateLimits.accountRecovery(data.realEmail, ctx.req) {
@@ -355,7 +355,7 @@ final class Auth(env: Env) extends LilaController(env) {
         }
         case Some(user) => {
           lila.mon.user.auth.passwordResetConfirm("tokenOk").increment()
-          fuccess(html.auth.bits.passwordResetConfirm(user, token, forms.passwdReset, none))
+          fuccess(html.auth.bits.passwordResetConfirm(user, token, forms.passwdReset))
         }
       }
     }
@@ -370,7 +370,7 @@ final class Auth(env: Env) extends LilaController(env) {
         case Some(user) =>
           implicit val req = ctx.body
           FormFuResult(forms.passwdReset) { err =>
-            fuccess(html.auth.bits.passwordResetConfirm(user, token, err, false.some))
+            fuccess(html.auth.bits.passwordResetConfirm(user, token, err, failed = true))
           } { data =>
             rateLimits.ownPasswordHash(user.id, ctx.req) { _ =>
               env.user.authenticator
@@ -405,7 +405,7 @@ final class Auth(env: Env) extends LilaController(env) {
         .fold(
           err =>
             forms.anyCaptcha map { captcha =>
-              BadRequest(html.auth.bits.magicLink(err, captcha, false.some))
+              BadRequest(html.auth.bits.magicLink(err, captcha, failed = true))
             },
           data =>
             rateLimits.accountRecovery(data.realEmail, ctx.req) {

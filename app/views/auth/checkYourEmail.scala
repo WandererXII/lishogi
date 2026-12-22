@@ -36,17 +36,18 @@ object checkYourEmail {
                   id  := "new-email",
                   tpe := "email",
                   required,
-                  name    := "email",
-                  value   := form.flatMap(_("email").value).getOrElse(email.value),
-                  pattern := s"^((?!^${email.value}$$).)*$$",
+                  name         := "email",
+                  value        := form.flatMap(_("email").value).getOrElse(email.value),
+                  data.current := email.value,
                 ),
                 embedJsUnsafe("""
 var email = document.getElementById("new-email");
 var currentError = "This is already your current email.";
-email.setCustomValidity(currentError);
-email.addEventListener("input", function() {
-email.setCustomValidity(email.validity.patternMismatch ? currentError : "");
-      });"""),
+function checkEmail() {
+email.setCustomValidity(email.value === email.dataset.current ? currentError : "");
+}
+checkEmail();
+email.addEventListener("input", checkEmail);"""),
                 submitButton(cls := "button")("Change it"),
                 form.map { f =>
                   errMsg(f("email"))

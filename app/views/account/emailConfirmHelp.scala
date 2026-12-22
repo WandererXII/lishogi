@@ -28,9 +28,7 @@ object emailConfirmHelp {
                 form("username"),
                 trans.username(),
                 help = raw("What username did you create?").some,
-              ) { f =>
-                form3.input(f)(pattern := lila.user.User.usernameRegex.regex)
-              },
+              )(form3.input(_)),
               div(cls := "form-group")(
                 form3.submit(trans.apply()),
               ),
