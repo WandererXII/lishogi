@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">2 要素認証</string>
-  <string name="twoFactorHelp">2 要素認証はアカウントのセキュリティを高めます。</string>
-  <string name="twoFactorApp">2 要素認証のためのアプリ（たとえば%1$s、%2$s 用の Google Authenticator）を手に入れてください。</string>
-  <string name="scanTheCode">そのアプリで QR コードをスキャンします。</string>
-  <string name="enterPassword">パスワードと、アプリが生成した認証コードを入力すれば準備完了です。認証コードはログインするたびに必要になります。</string>
-  <string name="authenticationCode">認証コード</string>
-  <string name="ifYouLoseAccess">2 要素認証コードがわからなくなったら、Lishogi にメールで連絡してパスワードリセットを行なうことができます。</string>
-  <string name="enableTwoFactor">2 要素認証を有効にする</string>
-  <string name="disableTwoFactor">2 要素認証を無効にする</string>
-  <string name="twoFactorEnabled">2 要素認証を有効にしました。</string>
-  <string name="twoFactorDisable">2 要素認証を無効にするには、パスワードと、アプリが生成した認証コードが必要です。
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">2 要素認証</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">2 要素認証はアカウントのセキュリティを高めます。</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">2 要素認証のためのアプリ（たとえば%1$s、%2$s 用の Google Authenticator）を手に入れてください。</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">そのアプリで QR コードをスキャンします。</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">パスワードと、アプリが生成した認証コードを入力すれば準備完了です。認証コードはログインするたびに必要になります。</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">認証コード</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">2 要素認証コードがわからなくなったら、Lishogi にメールで連絡してパスワードリセットを行なうことができます。</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">2 要素認証を有効にする</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">2 要素認証を無効にする</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">2 要素認証を有効にしました。</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">2 要素認証を無効にするには、パスワードと、アプリが生成した認証コードが必要です。
 認証コードがわからなくなったら、Lishogi にメールで連絡してパスワードリセットを行なってください。</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>
