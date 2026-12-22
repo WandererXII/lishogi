@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">Confirmați-vă contul lishogi.org, %s</string>
-  <string name="emailConfirm_click">Dați clic pe link pentru a activa contul Lishogi:</string>
-  <string name="emailConfirm_ignore">Dacă nu v-ați înregistrat la Lishogi, puteți ignora liniștit acest mesaj.</string>
-  <string name="passwordReset_subject">Resetați-vă parola pe lishogi.org, %s</string>
-  <string name="passwordReset_intro">Am primit o cerere de resetare a parolei pentru contul dvs.</string>
-  <string name="passwordReset_clickOrIgnore">Dacă ați realizat cererea, dați clic pe adresa de mai jos. Dacă nu, puteți ignora acest email.</string>
-  <string name="emailChange_subject">Confirmați noua adresă de e-mail, %s</string>
-  <string name="emailChange_intro">Ați cerut schimbarea adresei de email a contului dvs.</string>
-  <string name="emailChange_click">Ca să confirmați că aveți acces la acest email, vă rugăm să dați clic pe adresa de mai jos:</string>
-  <string name="logInToLishogi">Log in to lishogi.org, %s</string>
-  <string name="common_orPaste">(Nu funcționează să dați click? Încercați să inserați link-ul în browser-ul dvs.!)</string>
-  <string name="common_note">Acesta este un serviciu de email relatat la utilizarea dvs. de %s.</string>
-  <string name="common_contact">Pentru a ne contacta, vă rugăm să utilizați %s.</string>
+  <string name="emailConfirm_subject" comment="Subject of the account confirmation email. %s is the username.">Confirmați-vă contul lishogi.org, %s</string>
+  <string name="emailConfirm_click" comment="Text in the account confirmation email, followed by the activation link.">Dați clic pe link pentru a activa contul Lishogi:</string>
+  <string name="emailConfirm_ignore" comment="Footer sentence of the account confirmation email.">Dacă nu v-ați înregistrat la Lishogi, puteți ignora liniștit acest mesaj.</string>
+  <string name="passwordReset_subject" comment="Subject of the password reset email. %s is the username.">Resetați-vă parola pe lishogi.org, %s</string>
+  <string name="passwordReset_intro" comment="First sentence of the password reset email.">Am primit o cerere de resetare a parolei pentru contul dvs.</string>
+  <string name="passwordReset_clickOrIgnore" comment="Email text before a link, shared by password reset, passwordless login and account reopening emails, so keep it generic (do not mention passwords).">Dacă ați realizat cererea, dați clic pe adresa de mai jos. Dacă nu, puteți ignora acest email.</string>
+  <string name="emailChange_subject" comment="Subject of the email sent to a new address to confirm it. %s is the username.">Confirmați noua adresă de e-mail, %s</string>
+  <string name="emailChange_intro" comment="First sentence of the email address change confirmation email.">Ați cerut schimbarea adresei de email a contului dvs.</string>
+  <string name="emailChange_click" comment="Email text followed by the confirmation link.">Ca să confirmați că aveți acces la acest email, vă rugăm să dați clic pe adresa de mai jos:</string>
+  <string name="logInToLishogi" comment="Subject of the email with a one-time login link. %s is the username.">Log in to lishogi.org, %s</string>
+  <string name="common_orPaste" comment="Line shown after the link in account emails, telling the reader to paste the link into the browser if clicking fails.">(Nu funcționează să dați click? Încercați să inserați link-ul în browser-ul dvs.!)</string>
+  <string name="common_note" comment="Footer of account emails. Service email means an automatic account-related message. %s is the lishogi.org address or link.">Acesta este un serviciu de email relatat la utilizarea dvs. de %s.</string>
+  <string name="common_contact" comment="Footer of account emails, after the service email note. %s is the link to the contact page.">Pentru a ne contacta, vă rugăm să utilizați %s.</string>
+  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reopen your lishogi.org account: %s</string>
+  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activate account</string>
 </resources>
