@@ -5,11 +5,18 @@
   <string name="pieces">Pezas</string>
   <string name="board">Taboleiro</string>
   <string name="hands">Na man</string>
-  <string name="none" comment="No pieces in hand">Ningunha</string>
   <string name="moves" comment="Followed by list of moves">Movementos</string>
   <string name="currentPosition">Posición actual</string>
   <string name="moveForm">Introdución de xogadas</string>
   <string name="commandInput">Introdución de comandos</string>
   <string name="commands">Comandos</string>
   <string name="useArrowKeys">Usa as frechas do teclado para moverte pola partida.</string>
+  <string name="gamePaused">Game paused.</string>
+  <string name="acplPending" comment="ACPL: average centipawn loss. The computer analysis is not finished yet">ACPL pending</string>
+  <string name="acplUnavailable" comment="ACPL: average centipawn loss">ACPL unavailable</string>
+  <string name="selectAMove" comment="First entry of a list of moves">Select a move</string>
+  <plurals name="nbByoyomiPeriodsLeft">
+    <item quantity="one">%s byoyomi period left</item>
+    <item quantity="other">%s byoyomi periods left</item>
+  </plurals>
 </resources>
