@@ -1,204 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="learnShogi">Học Shogi</string>
-	<string name="byPlaying">bằng cách chơi nó!</string>
-	<string name="menu">Mục lục</string>
-	<string name="progressX">Tiến trình %s</string>
-	<string name="resetMyProgress">Đặt lại tiến trình của tôi</string>
-	<string name="youWillLoseAllYourProgress">Bạn sẽ mất tất cả các thành tích và tiến trình của bạn!</string>
-	<string name="play">chơi!</string>
-	<string name="shogiPieces">Quân cờ Shogi</string>
-	<string name="theIntroduction">Giới thiệu</string>
-	<string name="introBasics">Hãy học những thứ cơ bản.</string>
-	<string name="introIntro">Cuộc hành trình của bạn bắt đầu từ đây</string>
-	<string name="clickHereAfterYouveChosen">Click here after you\'ve chosen the piece design you like</string>
-	<string name="choosePieceDesign">Việc bạn nhớ mặt quân rất quan trọng, nên hãy chắc chắn bạn chọn bộ cờ phù hợp.
+	<string name="learnShogi" comment="Heading of the beginner tutorial, its page title (followed by a dash and the 'by playing!' string) and a link title on the new-player page. Imperative or infinitive phrase.">Học Shogi</string>
+	<string name="byPlaying" comment="Subtitle completing the heading 'Learn shogi': learn it by playing. Also appended to the page title after a dash.">bằng cách chơi nó!</string>
+	<string name="menu" comment="Link at the top of the lesson side menu that returns to the tutorial's lesson map. Noun; keep short.">Mục lục</string>
+	<string name="progressX" comment="Label of the tutorial progress bar. %s is a percentage including the % sign, e.g. 45%.">Tiến trình %s</string>
+	<string name="resetMyProgress" comment="Link on the tutorial home that erases all of the user's lesson progress. Imperative.">Đặt lại tiến trình của tôi</string>
+	<string name="youWillLoseAllYourProgress" comment="Browser confirmation dialog shown before resetting the tutorial progress.">Bạn sẽ mất tất cả các thành tích và tiến trình của bạn!</string>
+	<string name="play" comment="Tiny ribbon on the next lesson card the user has not started yet, inviting them to start it. Imperative verb; very short.">chơi!</string>
+	<string name="shogiPieces" comment="Heading of the tutorial category with one lesson per shogi piece, on the lesson map and side menu.">Quân cờ Shogi</string>
+	<string name="theIntroduction" comment="Name of the first tutorial category and of its only lesson; heading and title on the lesson map and side menu. Noun; keep short.">Giới thiệu</string>
+	<string name="introBasics" comment="Subtitle of the Introduction lesson; also the first sentence of the tutorial page's description for link previews.">Hãy học những thứ cơ bản.</string>
+	<string name="introIntro" comment="Introductory line on the start screen of the Introduction lesson; also the second sentence of the tutorial page's description. The journey is learning shogi.">Cuộc hành trình của bạn bắt đầu từ đây</string>
+	<string name="clickHereAfterYouveChosen" comment="Clickable text box over the board in the first Introduction level. Making a move on the starting position also continues.">Click here after you\'ve chosen the piece design you like</string>
+	<string name="choosePieceDesign" comment="Instruction in the panel beside the board in the first Introduction level, board in starting setup. 'Piece set' is the site menu entry for piece graphics; match its translation. Keep the line break.">Việc bạn nhớ mặt quân rất quan trọng, nên hãy chắc chắn bạn chọn bộ cờ phù hợp.
 Để làm điều đó, nhấn vào hình bánh răng cưa hoặc vào tên người dùng của bạn ở góc trên phải rồi chọn bộ cờ.</string>
-	<string name="promotionZone">Khi một quân của bạn chạm tới hoặc rời khỏi ba hàng đầu trong phần sân của đối phương, bạn có thể lựa chọn phong cấp quân và khiến chúng mạnh hơn.</string>
-	<string name="senteGoesFirst">Trong Shogi, người đi trước được gọi là Tiên thủ, đi sau gọi là Hậu thủ. Tiên thủ đôi khi được biểu diễn là Đen, Hậu thủ là Trắng. Thực hiện nước đi dưới vai trò Tiên thủ để tiếp tục.</string>
-	<string name="introCompleteTwo">Bây giờ bạn đã biết một số điều cơ bản! Bây giờ hãy tìm hiểu cách các quân cờ riêng lẻ di chuyển.</string>
-	<string name="theRook">Quân xe</string>
-	<string name="itMovesInStraightLines">Nó đi theo các đường thẳng</string>
-	<string name="rookIntro">Quân xe là một quân cờ mạnh. Bạn đã sẵn sàng điều khiển nó chưa?</string>
-	<string name="rookGoal">Bấm vào quân Xe để đưa nó đến ngôi sao!</string>
-	<string name="grabAllTheStarsRemember">Lấy tất cả các ngôi sao! Hãy nhớ, nhìn ra bên ngoài bàn cờ.</string>
-	<string name="rookPromotion">Phi Xa sẽ phong cấp trở thành Long Vương mạnh mẽ. Đừng quên rằng bạn cũng có thể phong cấp quân khi rời khỏi vùng phong cấp.</string>
-	<string name="rookSummary">Phi Xa có thể lên, xuống, sang trái phải bao nhiêu tùy thích.</string>
-	<string name="dragonSummaryTwo">Long Vương di chuyển như quân Phi Xa chưa phong cấp, nhưng thêm một ô tại hướng chéo tùy ý, khiến nó trở nên mạnh hơn.</string>
-	<string name="grabAllTheStars">Lấy tất cả các ngôi sao!</string>
-	<string name="theFewerMoves">Bạn đi càng ít nước đi thì bạn sẽ càng được nhiều điểm!</string>
-	<string name="rookComplete">Chúc mừng! Bạn đã làm chủ được quân xe.</string>
-	<string name="theBishop">Quân tượng</string>
-	<string name="itMovesDiagonally">Nó đi chéo</string>
-	<string name="bishopIntro">Tiếp theo chúng ta sẽ học cách điều khiển quân tượng!</string>
-	<string name="ehThereIsNoPiece">Hở? Không có quân nào trên bàn cờ. Nhưng hãy nhìn ra ngoài bàn cờ, một quân tượng! Khu vực này là nơi các quân cờ bạn ăn được sẽ đi. Bạn có thể đặt quân trở lại bàn cờ. Như thường lệ, lấy tất cả các ngôi sao.</string>
-	<string name="bishopPromotion">Phong cấp quân tượng sẽ khiến nó mạnh hơn, trở thành Long Mã.</string>
-	<string name="bishopSummary">Tượng di chuyển theo bất kì hướng chéo nào.</string>
-	<string name="horseSummary">Long Mã cũng di chuyển như Tượng, nhưng thêm một ô lên xuống trái phải!</string>
-	<string name="bishopComplete">Chúc mừng! Bạn có thể chỉ huy một quân tượng.</string>
-	<string name="theKing">Quân vua</string>
-	<string name="theMostImportantPiece">Quân cờ quan trọng nhất</string>
-	<string name="kingIntro">Bạn là quân vua. Nếu bạn bị ăn thì sẽ thua ván cờ.</string>
-	<string name="theKingIsSlow">Chỉ huy của Tiên thủ được gọi là Ngọc Tướng, của Hậu thủ được gọi là Vương Tướng. Ngọc/Vương Tướng có hơi chậm.</string>
-	<string name="kingSummary">Quân Vua có thể di chuyển mọi hướng, nhưng chỉ một ô.</string>
-	<string name="kingComplete">Bây giờ bạn có thể chỉ huy người chỉ huy!</string>
-	<string name="theKnight">Quân mã</string>
-	<string name="itMovesInAnLShape">Nó di chuyển hình chữ L, nhưng chỉ có thể tiến lên!</string>
-	<string name="knightIntro">Đây là một thử thách cho bạn. Quân Mã là... một quân phức tạp đấy.</string>
-	<string name="knightsHaveAFancyWay">Quân Mã có thể nhảy vòng quanh!</string>
-	<string name="knightSummary">Quân Mã có thể nhảy hình chữ L, 2 ô thẳng một ô bên cạnh. Nó cũng không bị cản bởi những quân khác, nhảy qua nó thôi!</string>
-	<string name="pknightSummary">Quế Mã phong cấp di chuyển hoàn toàn khác bản gốc, nhưng bạn có thể nhận ra nó di chuyển như Kim Tướng!</string>
-	<string name="knightPromotion">Quân Mã cũng có thể phong cấp. Cách nó di chuyển sẽ thay đổi, nên nhìn ảo thuật này.</string>
-	<string name="knightComplete">Chúc mừng! Bạn đã làm chủ được quân mã.</string>
-	<string name="thePawn">Quân tốt</string>
-	<string name="itMovesForwardOnly">Tiếp tục nào!</string>
-	<string name="pawnIntro">Tốt rất yếu, nhưng chúng có rất nhiều tiềm năng.</string>
-	<string name="pawnsMoveOneSquareOnly">Tốt có thể di chuyển một ô trước mặt nó và ăn quân cũng như thế.</string>
-	<string name="pawnPromotion">Quân Tốt cũng có thể phong cấp và nó di chuyển giống như Kim Tướng.</string>
-	<string name="pawnComplete">Xin chúc mừng!
+	<string name="promotionZone" comment="Instruction in the panel beside the board: a pawn is about to enter the highlighted promotion zone. Ranks are board rows; the zone is the three rows on the opponent's side.">Khi một quân của bạn chạm tới hoặc rời khỏi ba hàng đầu trong phần sân của đối phương, bạn có thể lựa chọn phong cấp quân và khiến chúng mạnh hơn.</string>
+	<string name="senteGoesFirst" comment="Instruction in the panel beside the board with the starting position. Sente and gote are the shogi terms for first and second player; black and white are the colours used for them.">Trong Shogi, người đi trước được gọi là Tiên thủ, đi sau gọi là Hậu thủ. Tiên thủ đôi khi được biểu diễn là Đen, Hậu thủ là Trắng. Thực hiện nước đi dưới vai trò Tiên thủ để tiếp tục.</string>
+	<string name="introCompleteTwo" comment="Message on the completion screen of the Introduction lesson.">Bây giờ bạn đã biết một số điều cơ bản! Bây giờ hãy tìm hiểu cách các quân cờ riêng lẻ di chuyển.</string>
+	<string name="theRook" comment="Lesson title for the rook piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Quân xe</string>
+	<string name="itMovesInStraightLines" comment="Short subtitle under the rook lesson title, on the tutorial map and in the lesson panel. Means horizontally and vertically, not diagonally.">Nó đi theo các đường thẳng</string>
+	<string name="rookIntro" comment="Introductory line on the start screen of the rook lesson. Command means to control the piece.">Quân xe là một quân cờ mạnh. Bạn đã sẵn sàng điều khiển nó chưa?</string>
+	<string name="rookGoal" comment="Instruction in the panel beside the board: one rook and a star target straight ahead. Click the piece to move it onto the star.">Bấm vào quân Xe để đưa nó đến ngôi sao!</string>
+	<string name="grabAllTheStarsRemember" comment="Instruction in the panel beside the board. Board is empty; the rook is in the player's hand (captured pieces area beside the board) and must be dropped. Stars are targets to collect.">Lấy tất cả các ngôi sao! Hãy nhớ, nhìn ra bên ngoài bàn cờ.</string>
+	<string name="rookPromotion" comment="Instruction in the panel beside the board: a rook already in the promotion zone, stars to collect. Dragon is the standard name of the promoted rook.">Phi Xa sẽ phong cấp trở thành Long Vương mạnh mẽ. Đừng quên rằng bạn cũng có thể phong cấp quân khi rời khỏi vùng phong cấp.</string>
+	<string name="rookSummary" comment="Instruction in the panel beside the board: a single rook with its possible moves highlighted.">Phi Xa có thể lên, xuống, sang trái phải bao nhiêu tùy thích.</string>
+	<string name="dragonSummaryTwo" comment="Instruction in the panel beside the board: a single promoted rook (dragon) with its moves highlighted.">Long Vương di chuyển như quân Phi Xa chưa phong cấp, nhưng thêm một ô tại hướng chéo tùy ý, khiến nó trở nên mạnh hơn.</string>
+	<string name="grabAllTheStars" comment="Level instruction used in the bishop, king, gold and silver lessons: move the piece to collect every star target on the board.">Lấy tất cả các ngôi sao!</string>
+	<string name="theFewerMoves" comment="Level instruction in the gold and silver general lessons, where pieces collect stars. Points are the level score.">Bạn đi càng ít nước đi thì bạn sẽ càng được nhiều điểm!</string>
+	<string name="rookComplete" comment="Message on the completion screen of the rook lesson.">Chúc mừng! Bạn đã làm chủ được quân xe.</string>
+	<string name="theBishop" comment="Lesson title for the bishop piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Quân tượng</string>
+	<string name="itMovesDiagonally" comment="Short subtitle under the bishop lesson title, on the tutorial map and in the lesson panel.">Nó đi chéo</string>
+	<string name="bishopIntro" comment="Introductory line on the start screen of the bishop lesson.">Tiếp theo chúng ta sẽ học cách điều khiển quân tượng!</string>
+	<string name="ehThereIsNoPiece" comment="Instruction in the panel beside the board: the board is empty and a bishop is in the player's hand, the area beside the board holding captured pieces. It must be dropped, then collect the stars.">Hở? Không có quân nào trên bàn cờ. Nhưng hãy nhìn ra ngoài bàn cờ, một quân tượng! Khu vực này là nơi các quân cờ bạn ăn được sẽ đi. Bạn có thể đặt quân trở lại bàn cờ. Như thường lệ, lấy tất cả các ngôi sao.</string>
+	<string name="bishopPromotion" comment="Instruction in the panel beside the board in the bishop lesson. Horse is the shogi name of the promoted bishop (dragon horse), not the chess knight.">Phong cấp quân tượng sẽ khiến nó mạnh hơn, trở thành Long Mã.</string>
+	<string name="bishopSummary" comment="Instruction in the panel beside the board: a single bishop with its moves highlighted.">Tượng di chuyển theo bất kì hướng chéo nào.</string>
+	<string name="horseSummary" comment="Instruction in the panel beside the board: a single promoted bishop (horse) with its moves highlighted.">Long Mã cũng di chuyển như Tượng, nhưng thêm một ô lên xuống trái phải!</string>
+	<string name="bishopComplete" comment="Message on the completion screen of the bishop lesson. Meaning: you now know how to use it.">Chúc mừng! Bạn có thể chỉ huy một quân tượng.</string>
+	<string name="theKing" comment="Lesson title for the king piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Quân vua</string>
+	<string name="theMostImportantPiece" comment="Short subtitle under the king lesson title, on the tutorial map and in the lesson panel.">Quân cờ quan trọng nhất</string>
+	<string name="kingIntro" comment="Introductory line on the start screen of the king lesson. The player is cast as the king; 'fall' means being captured or mated.">Bạn là quân vua. Nếu bạn bị ăn thì sẽ thua ván cờ.</string>
+	<string name="theKingIsSlow" comment="Instruction in the panel beside the board: the king must walk several squares to a star.">Chỉ huy của Tiên thủ được gọi là Ngọc Tướng, của Hậu thủ được gọi là Vương Tướng. Ngọc/Vương Tướng có hơi chậm.</string>
+	<string name="kingSummary" comment="Instruction in the panel beside the board: a single king with its moves highlighted.">Quân Vua có thể di chuyển mọi hướng, nhưng chỉ một ô.</string>
+	<string name="kingComplete" comment="Message on the completion screen of the king lesson. Wordplay: the commander is the king.">Bây giờ bạn có thể chỉ huy người chỉ huy!</string>
+	<string name="theKnight" comment="Lesson title for the knight piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Quân mã</string>
+	<string name="itMovesInAnLShape" comment="Short subtitle under the knight lesson title, on the tutorial map and in the lesson panel. The shogi knight jumps only forward.">Nó di chuyển hình chữ L, nhưng chỉ có thể tiến lên!</string>
+	<string name="knightIntro" comment="Introductory line on the start screen of the knight lesson.">Đây là một thử thách cho bạn. Quân Mã là... một quân phức tạp đấy.</string>
+	<string name="knightsHaveAFancyWay" comment="Instruction in the panel beside the board: a single knight jumping to stars.">Quân Mã có thể nhảy vòng quanh!</string>
+	<string name="knightSummary" comment="Instruction in the panel beside the board: a single knight with its moves highlighted.">Quân Mã có thể nhảy hình chữ L, 2 ô thẳng một ô bên cạnh. Nó cũng không bị cản bởi những quân khác, nhảy qua nó thôi!</string>
+	<string name="pknightSummary" comment="Instruction in the panel beside the board: a single promoted knight with its moves highlighted. Gold general is the piece.">Quế Mã phong cấp di chuyển hoàn toàn khác bản gốc, nhưng bạn có thể nhận ra nó di chuyển như Kim Tướng!</string>
+	<string name="knightPromotion" comment="Instruction in the panel beside the board in the knight lesson, with stars deep enough that the knight must promote. 'His' refers to the knight piece.">Quân Mã cũng có thể phong cấp. Cách nó di chuyển sẽ thay đổi, nên nhìn ảo thuật này.</string>
+	<string name="knightComplete" comment="Message on the completion screen of the knight lesson.">Chúc mừng! Bạn đã làm chủ được quân mã.</string>
+	<string name="thePawn" comment="Lesson title for the pawn piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Quân tốt</string>
+	<string name="itMovesForwardOnly" comment="Short subtitle under the pawn lesson title, on the tutorial map and in the lesson panel. A marching order to the pawn: it only moves forward.">Tiếp tục nào!</string>
+	<string name="pawnIntro" comment="Introductory line on the start screen of the pawn lesson.">Tốt rất yếu, nhưng chúng có rất nhiều tiềm năng.</string>
+	<string name="pawnsMoveOneSquareOnly" comment="Instruction in the panel beside the board: a single pawn moving toward a star. Unlike in chess, shogi pawns capture straight ahead.">Tốt có thể di chuyển một ô trước mặt nó và ăn quân cũng như thế.</string>
+	<string name="pawnPromotion" comment="Instruction in the panel beside the board in the pawn lesson. The promoted pawn moves like the gold general.">Quân Tốt cũng có thể phong cấp và nó di chuyển giống như Kim Tướng.</string>
+	<string name="pawnComplete" comment="Message on the completion screen of the pawn lesson. Meaning: you know everything about pawns.">Xin chúc mừng!
 Bạn đã nắm mọi bí mật của quân Tốt.</string>
-	<string name="pawnSummary">Ơ thế chính ra quân Tốt cũng dễ hiểu nhỉ?</string>
-	<string name="tokinSummary">Chắc là bạn cũng sẽ quen với \" công thức \" này thôi.</string>
-	<string name="theLance">Hương Xa</string>
-	<string name="itMovesStraightForward">Nó chỉ có thể đi thẳng.</string>
-	<string name="lanceIntro">Sử dụng một cách hiệu quả.</string>
-	<string name="lancesAreStraighforward">Đi thẳng bao nhiêu tùy ý bạn, chắc cũng không khó đâu!</string>
-	<string name="lancePromotion">Sau khi Hương Xa được phong cấp, nó nước đi thật sự khác, nhưng trông nó quen quen - giống như Kim Tướng.</string>
-	<string name="lanceSummary">Đi thẳng, dễ lắm đấy.</string>
-	<string name="planceSummaryTwo">Hương Xa phong cấp di chuyển giống như Kim Tướng.</string>
-	<string name="lanceComplete">Làm tốt lắm!</string>
-	<string name="theGold">Kim Tướng</string>
-	<string name="itMovesInAnyDirectionExceptDiagonallyBack">Kim Tướng di chuyển theo bất cứ hướng nào TRỪ LÙI CHÉO</string>
-	<string name="goldIntro">Có thể quân Kim Tướng di chuyển hơi khó nhớ, nhưng bạn làm được mà!</string>
-	<string name="goldDoesntPromote">Kim Tướng và Vương là 2 quân duy nhất KHÔNG THỂ phong cấp.</string>
-	<string name="goldSummary">Hãy cố gắng ghi nhớ cách di chuyển của Kim Tướng vì có rất nhiều quân sau khi phong cấp di chuyển như nó.</string>
-	<string name="goldComplete">Xin chúc mừng! Bạn hiểu rồi đấy.</string>
-	<string name="theSilver">Ngân Tướng</string>
-	<string name="itMovesEitherForwardOrDiagonallyBack">Ngân Tướng có thể di chuyển về phía trước hoặc xuống chéo.</string>
-	<string name="silverIntro">Lại một quân nữa di chuyển lạ lùng, nhưng cái này là cái cuối rồi. Thề!</string>
-	<string name="silverPromotion">Khi bạn phong cấp Ngân Tướng, nó lại di chuyển giống như Kim Tướng!</string>
-	<string name="silverSummary">Qua vài bài luyện tập, chắc chắn bạn sẽ nhớ cách chúng di chuyển!</string>
-	<string name="psilverSummary">Cũng giống với Kim Tướng, bạn sẽ lại gặp lại nó thôi.</string>
-	<string name="silverComplete">Chúc mừng! Bạn đang dần tiến bộ.</string>
-	<string name="promotion">Quân này có thể được phong cấp.</string>
-	<string name="fundamentals">Nguyên tắc cơ bản</string>
-	<string name="capture">Ăn quân</string>
-	<string name="takeTheEnemyPieces">Ăn quân của đối thủ</string>
-	<string name="captureIntro">Xác định quân không được phòng thủ của đối phương và ăn nó!</string>
-	<string name="takeTheEnemyPiecesAndDontLoseYours">Ăn quân đối thủ!
+	<string name="pawnSummary" comment="Instruction in the panel beside the board: a single pawn with its one move highlighted.">Ơ thế chính ra quân Tốt cũng dễ hiểu nhỉ?</string>
+	<string name="tokinSummary" comment="Instruction in the panel beside the board: a promoted pawn (tokin) with its moves highlighted. The pattern is the gold general's movement.">Chắc là bạn cũng sẽ quen với \" công thức \" này thôi.</string>
+	<string name="theLance" comment="Lesson title for the lance piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Hương Xa</string>
+	<string name="itMovesStraightForward" comment="Short subtitle under the lance lesson title, on the tutorial map and in the lesson panel.">Nó chỉ có thể đi thẳng.</string>
+	<string name="lanceIntro" comment="Introductory line on the start screen of the lance lesson. 'It' is the lance.">Sử dụng một cách hiệu quả.</string>
+	<string name="lancesAreStraighforward" comment="Instruction in the panel beside the board: a single lance with stars straight ahead.">Đi thẳng bao nhiêu tùy ý bạn, chắc cũng không khó đâu!</string>
+	<string name="lancePromotion" comment="Instruction in the panel beside the board in the lance lesson, two lances on the board. The promoted lance moves like the gold general.">Sau khi Hương Xa được phong cấp, nó nước đi thật sự khác, nhưng trông nó quen quen - giống như Kim Tướng.</string>
+	<string name="lanceSummary" comment="Instruction in the panel beside the board: a single lance with its moves highlighted. Subject is the lance.">Đi thẳng, dễ lắm đấy.</string>
+	<string name="planceSummaryTwo" comment="Instruction in the panel beside the board: a single promoted lance with its moves highlighted.">Hương Xa phong cấp di chuyển giống như Kim Tướng.</string>
+	<string name="lanceComplete" comment="Message on the completion screen of the lance lesson. Praise to the player.">Làm tốt lắm!</string>
+	<string name="theGold" comment="Lesson title for the gold general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Kim Tướng</string>
+	<string name="itMovesInAnyDirectionExceptDiagonallyBack" comment="Short subtitle under the gold general lesson title, on the tutorial map and in the lesson panel. One square at a time; 'back' is toward the player's own side.">Kim Tướng di chuyển theo bất cứ hướng nào TRỪ LÙI CHÉO</string>
+	<string name="goldIntro" comment="Introductory line on the start screen of the gold general lesson.">Có thể quân Kim Tướng di chuyển hơi khó nhớ, nhưng bạn làm được mà!</string>
+	<string name="goldDoesntPromote" comment="Instruction in the panel beside the board in the gold general lesson. Means these two pieces can never be promoted.">Kim Tướng và Vương là 2 quân duy nhất KHÔNG THỂ phong cấp.</string>
+	<string name="goldSummary" comment="Instruction in the panel beside the board: a single gold general with its moves highlighted.">Hãy cố gắng ghi nhớ cách di chuyển của Kim Tướng vì có rất nhiều quân sau khi phong cấp di chuyển như nó.</string>
+	<string name="goldComplete" comment="Praise on the gold general lesson's completion screen; also the default message when a user finishes an interactive study lesson. Keep it general: you have done it or mastered it.">Xin chúc mừng! Bạn hiểu rồi đấy.</string>
+	<string name="theSilver" comment="Lesson title for the silver general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Ngân Tướng</string>
+	<string name="itMovesEitherForwardOrDiagonallyBack" comment="Short subtitle under the silver general lesson title, on the tutorial map and in the lesson panel. One square: forward, diagonally forward or diagonally back.">Ngân Tướng có thể di chuyển về phía trước hoặc xuống chéo.</string>
+	<string name="silverIntro" comment="Introductory line on the start screen of the silver general lesson. It is the last of the pieces with unusual movement to be taught.">Lại một quân nữa di chuyển lạ lùng, nhưng cái này là cái cuối rồi. Thề!</string>
+	<string name="silverPromotion" comment="Instruction in the panel beside the board in the silver general lesson. 'His' refers to the silver general piece.">Khi bạn phong cấp Ngân Tướng, nó lại di chuyển giống như Kim Tướng!</string>
+	<string name="silverSummary" comment="Instruction in the panel beside the board: a single silver general with its moves highlighted.">Qua vài bài luyện tập, chắc chắn bạn sẽ nhớ cách chúng di chuyển!</string>
+	<string name="psilverSummary" comment="Instruction in the panel beside the board: a single promoted silver with its moves highlighted. It moves like the gold general.">Cũng giống với Kim Tướng, bạn sẽ lại gặp lại nó thôi.</string>
+	<string name="silverComplete" comment="Message on the completion screen of the silver general lesson. 'On a roll' means doing very well, one success after another.">Chúc mừng! Bạn đang dần tiến bộ.</string>
+	<string name="fundamentals" comment="Heading of a tutorial category (capture, drops, defence, check, mate) on the lesson map and side menu. Noun: the basics.">Nguyên tắc cơ bản</string>
+	<string name="capture" comment="Title of the lesson on capturing pieces, on the lesson map, side menu and lesson panel. Noun (the act of capturing), keep short.">Ăn quân</string>
+	<string name="takeTheEnemyPieces" comment="Subtitle of the Capture lesson and instruction of its first level, where a lance captures the opponent's pieces. Imperative.">Ăn quân của đối thủ</string>
+	<string name="captureIntro" comment="Introductory line on the start screen of the Capture lesson. Undefended pieces are those that cannot be recaptured.">Xác định quân không được phòng thủ của đối phương và ăn nó!</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours" comment="Level instruction in the capture and piece drop lessons: capture all opponent pieces without letting any of yours be taken. Keep the line break.">Ăn quân đối thủ!
 Và đừng để mất quân của bạn.</string>
-	<string name="captureComplete">Chúc mừng! Bạn đã biết làm sao để chiến đấu với các quân cờ!</string>
-	<string name="pieceDrops">Thả quân cờ</string>
-	<string name="reuseCapturedPieces">Sử dụng lại các quân đã ăn</string>
-	<string name="dropIntro">Một lần nữa, hãy ăn tất cả quân cờ của đối thủ mà không để mất quân cờ của bạn!</string>
-	<string name="capturedPiecesCanBeDropped">Các quân cờ đã bắt được có thể được thả trở lại bàn cờ cho lượt của bạn!</string>
-	<string name="dropLimitations">Bạn không thể thả quân này lên quân khác hoặc thả quân đó vào nơi quân đó không thể có bất kỳ nước đi hợp lệ nào. Việc thả một quân cờ vào vùng phong cấp sẽ không được phong cấp.
+	<string name="captureComplete" comment="Completion screen message for both the Capture lesson and the Piece drops lesson. Fight means playing with the pieces.">Chúc mừng! Bạn đã biết làm sao để chiến đấu với các quân cờ!</string>
+	<string name="pieceDrops" comment="Title of the lesson on drops (placing captured pieces from hand back on the board). Noun, use the shogi term; keep short.">Thả quân cờ</string>
+	<string name="reuseCapturedPieces" comment="Short subtitle under the Piece drops lesson title, on the tutorial map and in the lesson panel. Imperative.">Sử dụng lại các quân đã ăn</string>
+	<string name="dropIntro" comment="Introductory line on the start screen of the Piece drops lesson.">Một lần nữa, hãy ăn tất cả quân cờ của đối thủ mà không để mất quân cờ của bạn!</string>
+	<string name="capturedPiecesCanBeDropped" comment="Instruction in the panel beside the board in the first drop level. Dropped is the shogi drop: placing a captured piece from hand onto the board.">Các quân cờ đã bắt được có thể được thả trở lại bàn cờ cho lượt của bạn!</string>
+	<string name="dropLimitations" comment="Instruction in the panel beside the board: the player holds a pawn in hand; forbidden squares are circled. Drop and promotion are shogi terms. Keep the line break.">Bạn không thể thả quân này lên quân khác hoặc thả quân đó vào nơi quân đó không thể có bất kỳ nước đi hợp lệ nào. Việc thả một quân cờ vào vùng phong cấp sẽ không được phong cấp.
 Lấy quân địch!</string>
-	<string name="youCannotHaveTwoUnpromotedPawns">Bạn không thể có hai con tốt chưa được phong cấp trong cùng một nước.</string>
-	<string name="protection">Phòng thủ</string>
-	<string name="keepYourPiecesSafe">Giữ an toàn cho quân của bạn</string>
-	<string name="protectionIntro">Xác định các quân tấn công của đối thủ và phòng thủ bọn chúng!</string>
-	<string name="protectionComplete">Chúc mừng! Giờ thì từng quân của bạn sẽ không bị ăn mất một cách vô nghĩa nữa!</string>
-	<string name="escape">Bạn đang bị tấn công!
+	<string name="youCannotHaveTwoUnpromotedPawns" comment="Level instruction in the drop lesson stating the two-pawns (nifu) rule. File is a vertical column of the board.">Bạn không thể có hai con tốt chưa được phong cấp trong cùng một nước.</string>
+	<string name="protection" comment="Title of the lesson on defending your own pieces, on the lesson map, side menu and lesson panel. Noun; keep short.">Phòng thủ</string>
+	<string name="keepYourPiecesSafe" comment="Short subtitle under the Protection lesson title, on the tutorial map and in the lesson panel. Imperative.">Giữ an toàn cho quân của bạn</string>
+	<string name="protectionIntro" comment="Introductory line on the start screen of the Protection lesson.">Xác định các quân tấn công của đối thủ và phòng thủ bọn chúng!</string>
+	<string name="protectionComplete" comment="Message on the completion screen of the Protection lesson. Proverb-like: saving your own piece is as good as winning one.">Chúc mừng! Giờ thì từng quân của bạn sẽ không bị ăn mất một cách vô nghĩa nữa!</string>
+	<string name="escape" comment="Level instruction in the Protection lesson: one of your pieces (not necessarily the king) is attacked, move it to safety. Keep the line break.">Bạn đang bị tấn công!
 Hãy thoát khỏi mối đe dọa đó!</string>
-	<string name="noEscape">Không có nướ chạy thoát, nhưng bạn có thể phòng thủ!</string>
-	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
-	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
-	<string name="dontLetThemTakeAnyUndefendedPiece">Đừng để họ bắt bất kỳ quân nào không được bảo vệ!</string>
-	<string name="checkInOne">Chiếu trong 1 nước</string>
-	<string name="attackTheOpponentsKing">Tấn công Vua đối phương</string>
-	<string name="checkInOneIntro">Để chiếu đối thủ, hãy tấn công quân Vua. Họ sẽ phải phòng thủ!</string>
-	<string name="checkInOneGoal">Ăn Vua đối phương trong một nước!</string>
-	<string name="checkInOneComplete">Chúc mừng! Bạn đang chiếu tướng đối phương, bắt buộc họ phải bảo vệ Vua!</string>
-	<string name="outOfCheck">Thoát chiếu tướng</string>
-	<string name="defendYourKing">Phòng thủ Vua</string>
-	<string name="outOfCheckIntro">Bạn đang bị chiếu tướng! Bạn phải thoát khỏi vị trí chiếu hoặc chặn nước chiếu.</string>
-	<string name="ifYourKingIsAttacked">Nếu vua của bạn bị tấn công, bạn phải đối phó với cuộc tấn công.</string>
-	<string name="escapeWithTheKing">Chạy Vua khỏi bị chiếu!</string>
-	<string name="theKingCannotEscapeButBlock">Quân Vua không thể thoát chiếu, nhưng bạn có thể chặn nước chiếu!</string>
-	<string name="youCanGetOutOfCheckByTaking">Bạn có thể thoát chiếu tướng bằng cách ăn quân đang chiếu.</string>
-	<string name="getOutOfCheck">Thoát chiếu tướng!</string>
-	<string name="watchOutForYourOpponentsReply">Hãy chú ý đến câu trả lời của đối thủ!</string>
-	<string name="outOfCheckComplete">Chúc mừng! Quân Vua có thể không bao giờ bị bắt, hãy đảm bảo bạn có thể phòng thủ nước chiếu!</string>
-	<string name="mateInOne">Chiếu hết trong 1 nước</string>
-	<string name="defeatTheOpponentsKing">Đánh bại Vua đối phương</string>
-	<string name="mateInOneIntro">Bạn thắng khi đối phương không thể chống lại nước chiếu tướng.</string>
-	<string name="toWinInShogi">Để giành chiến thắng trong Shogi, hãy chiếu Vua của đối thủ sao cho họ không thể phòng thủ được. Đây là hết cờ, hoặc tsume.</string>
-	<string name="dropsCommonDeliverMate">Thả quân cờ là một cách rất phổ biến để chiếu hết.</string>
-	<string name="attackYourOpponentsKing">Tấn công Vua đối phương bằng cách không thể phòng thủ!</string>
-	<string name="chooseYourPieceCarefully">Chọn quân cờ của bạn một cách cẩn thận!</string>
-	<string name="mateWithADroppedPawnIs">Chiếu hết với thả một con tốt là không hợp lệ - trong một trò chơi thực sự, bạn sẽ bị mất!</string>
-	<string name="mateWithAPushedPawnIs">Chiếu hết với một con tốt bị đẩy là ổn.</string>
-	<string name="mateInOneComplete">Chúc mừng! Đó là làm sao để bạn thắng ván cờ!</string>
-	<string name="intermediate">Trung cấp</string>
-	<string name="boardSetup">Thiết lập bàn cờ</string>
-	<string name="howTheGameStarts">Ván cờ bắt đầu như thế nào</string>
-	<string name="boardSetupIntro">Hai bên quân đối mặt với nhau, sẵn sàng cho cuộc chiến.</string>
-	<string name="thisIsTheInitialPosition">Đây là vị trí ban đầu của mọi ván cờ Shogi!
+	<string name="noEscape" comment="Level instruction in the Protection lesson: an attacked piece cannot move away, but another piece can defend it. Keep the line break.">Không có nướ chạy thoát, nhưng bạn có thể phòng thủ!</string>
+	<string name="makeSureAllSafe" comment="Level instruction in the Protection lesson: play one move so that no piece can be captured for free.">Make sure all your pieces are safe!</string>
+	<string name="dontForgetYouCanDropToDefend" comment="Level instruction in the Protection lesson, with pieces in hand. Drop is the shogi drop; defend your own pieces.">Don’t forget you can drop pieces to defend!</string>
+	<string name="dontLetThemTakeAnyUndefendedPiece" comment="Level instruction in the Protection lesson. 'Them' is the opponent; undefended pieces are yours. Keep the line break.">Đừng để họ bắt bất kỳ quân nào không được bảo vệ!</string>
+	<string name="checkInOne" comment="Title of the lesson on giving check in a single move. Check is the shogi check (oute); noun phrase, keep short.">Chiếu trong 1 nước</string>
+	<string name="attackTheOpponentsKing" comment="Short subtitle under the Check in one lesson title, on the tutorial map and in the lesson panel. Imperative.">Tấn công Vua đối phương</string>
+	<string name="checkInOneIntro" comment="Introductory line on the start screen of the Check in one lesson. Check is used as a verb; 'they' is the opponent.">Để chiếu đối thủ, hãy tấn công quân Vua. Họ sẽ phải phòng thủ!</string>
+	<string name="checkInOneGoal" comment="Level instruction in the Check in one lesson: give check, attacking the opponent's king, with a single move. Keep the line break.">Ăn Vua đối phương trong một nước!</string>
+	<string name="checkInOneComplete" comment="Message on the completion screen of the Check in one lesson.">Chúc mừng! Bạn đang chiếu tướng đối phương, bắt buộc họ phải bảo vệ Vua!</string>
+	<string name="outOfCheck" comment="Title of the lesson on getting your king out of check. Short noun phrase meaning escaping check.">Thoát chiếu tướng</string>
+	<string name="defendYourKing" comment="Short subtitle under the Out of check lesson title, on the tutorial map and in the lesson panel. Imperative.">Phòng thủ Vua</string>
+	<string name="outOfCheckIntro" comment="Introductory line on the start screen of the Out of check lesson. Escape means moving the king; block means putting a piece in between.">Bạn đang bị chiếu tướng! Bạn phải thoát khỏi vị trí chiếu hoặc chặn nước chiếu.</string>
+	<string name="ifYourKingIsAttacked" comment="Instruction in the panel beside the board: the player's king is in check from a rook.">Nếu vua của bạn bị tấn công, bạn phải đối phó với cuộc tấn công.</string>
+	<string name="escapeWithTheKing" comment="Instruction in the panel beside the board: the player is in check and must move the king away.">Chạy Vua khỏi bị chiếu!</string>
+	<string name="theKingCannotEscapeButBlock" comment="Level instruction when in check and the king cannot move: put a piece between the king and the attacker. Keep the line break.">Quân Vua không thể thoát chiếu, nhưng bạn có thể chặn nước chiếu!</string>
+	<string name="youCanGetOutOfCheckByTaking" comment="Instruction in the panel beside the board in the Out of check lesson. Taking means capturing the piece giving check. Keep the line break.">Bạn có thể thoát chiếu tướng bằng cách ăn quân đang chiếu.</string>
+	<string name="getOutOfCheck" comment="Level instruction in the Out of check lesson: the player must answer the check by any method. Imperative.">Thoát chiếu tướng!</string>
+	<string name="watchOutForYourOpponentsReply" comment="Level instruction in the Out of check lesson: some ways of escaping check lose to the opponent's next move.">Hãy chú ý đến câu trả lời của đối thủ!</string>
+	<string name="outOfCheckComplete" comment="Message on the completion screen of the Out of check lesson. Taken means captured; a king is never actually captured.">Chúc mừng! Quân Vua có thể không bao giờ bị bắt, hãy đảm bảo bạn có thể phòng thủ nước chiếu!</string>
+	<string name="mateInOne" comment="Title of the lesson on checkmating in one move (one-move tsume). Short noun phrase.">Chiếu hết trong 1 nước</string>
+	<string name="defeatTheOpponentsKing" comment="Short subtitle under the Mate in one lesson title, on the tutorial map and in the lesson panel. Imperative.">Đánh bại Vua đối phương</string>
+	<string name="mateInOneIntro" comment="Introductory line on the start screen of the Mate in one lesson.">Bạn thắng khi đối phương không thể chống lại nước chiếu tướng.</string>
+	<string name="toWinInShogi" comment="Instruction in the panel beside the board in the first mate level. Explains checkmate; tsume is the Japanese shogi term and may stay as is.">Để giành chiến thắng trong Shogi, hãy chiếu Vua của đối thủ sao cho họ không thể phòng thủ được. Đây là hết cờ, hoặc tsume.</string>
+	<string name="dropsCommonDeliverMate" comment="Instruction in the panel beside the board in a mate level where a piece is dropped from hand. Drops is the plural shogi noun; mate is checkmate.">Thả quân cờ là một cách rất phổ biến để chiếu hết.</string>
+	<string name="attackYourOpponentsKing" comment="Level instruction in the Mate in one lesson: give checkmate, a check the opponent cannot answer. Keep the line break.">Tấn công Vua đối phương bằng cách không thể phòng thủ!</string>
+	<string name="chooseYourPieceCarefully" comment="Level instruction in the Mate in one lesson: several pieces are in hand and only the right one gives checkmate.">Chọn quân cờ của bạn một cách cẩn thận!</string>
+	<string name="mateWithADroppedPawnIs" comment="Instruction in the panel beside the board: states the drop-pawn mate rule (uchifuzume). Forfeited means you immediately lose the game.">Chiếu hết với thả một con tốt là không hợp lệ - trong một trò chơi thực sự, bạn sẽ bị mất!</string>
+	<string name="mateWithAPushedPawnIs" comment="Instruction in the panel beside the board: mate given by advancing a pawn already on the board is legal (unlike mate by a dropped pawn).">Chiếu hết với một con tốt bị đẩy là ổn.</string>
+	<string name="mateInOneComplete" comment="Message on the completion screen of the Mate in one lesson.">Chúc mừng! Đó là làm sao để bạn thắng ván cờ!</string>
+	<string name="intermediate" comment="Heading of a tutorial category (board setup, repetition) on the lesson map and side menu. Adjective: intermediate level.">Trung cấp</string>
+	<string name="boardSetup" comment="Title of the lesson on arranging the pieces before a game. Noun; keep short.">Thiết lập bàn cờ</string>
+	<string name="howTheGameStarts" comment="Short subtitle under the Board setup lesson title, on the tutorial map and in the lesson panel.">Ván cờ bắt đầu như thế nào</string>
+	<string name="boardSetupIntro" comment="Introductory line on the start screen of the Board setup lesson. The armies are the two sides' pieces.">Hai bên quân đối mặt với nhau, sẵn sàng cho cuộc chiến.</string>
+	<string name="thisIsTheInitialPosition" comment="Instruction in the panel beside the board showing the full starting position. Keep the line breaks.">Đây là vị trí ban đầu của mọi ván cờ Shogi!
 Hãy đi nước bất kỳ để tiếp tục.</string>
-	<string name="firstPlaceTheKing">Có hai cách truyền thống để sắp xếp quân cờ trước trận đấu. Chúng tôi sẽ dạy phong cách Oohashi (大橋), phong cách thường được các chuyên gia sử dụng nhất. Xếp quân Vua trước. Di chuyển Vua đến ô trung tâm của hàng sau.
+	<string name="firstPlaceTheKing" comment="Instruction in the panel beside the board at the start of the piece setup exercise. Ohashi is one of the two traditional setup styles (with Ito); back rank is the row nearest the player. Keep the trailing line break.">Có hai cách truyền thống để sắp xếp quân cờ trước trận đấu. Chúng tôi sẽ dạy phong cách Oohashi (大橋), phong cách thường được các chuyên gia sử dụng nhất. Xếp quân Vua trước. Di chuyển Vua đến ô trung tâm của hàng sau.
 </string>
-	<string name="dropAGold">Đặt một Kim Tướng vào bên trái Vua, sau đó đặt Kim Tướng còn lại vào bên phải.</string>
-	<string name="thenPlaceASilver">Sau đó đặt Ngân Tướng bên cạnh Kim Tướng bên trái và Ngân Tướng còn lại bên cạnh Kim Tướng bên phải.</string>
-	<string name="dropTheKnights">Thả các Quế Mã giống như cách bạn đặt quân Ngân Tướng. Đối thủ của bạn sẽ thực hiện phong cách Itou (伊藤).</string>
-	<string name="dropTheLances">Đặt Hương Xa. Đối thủ của bạn sẽ bắt đầu đặt các quân tốt từ trái sang phải trước các quân Hương Xa. Đây là phong cách Itou.</string>
-	<string name="placeTheBishopThenRook">Đặt quân Tượng phía trên quân mã bên trái, sau đó đặt quân Xe lên trên quân mã bên phải. Tất nhiên, trong ván cờ thực, bạn không cần phải đồng bộ với đối thủ trong quá trình thiết lập.</string>
-	<string name="placeThePawns">Cuối cùng, ở hàng thứ 3, thả quân Tốt giống như cách bạn đặt quân hàng sau. Vòng tròn sẽ là người hướng dẫn bạn.</string>
-	<string name="pushingThe3rdPawn">Đẩy con tốt thứ 3 để mở đường chéo của quân tượng là nước đi đầu tiên phổ biến nhất. Thực hiện nước đi này để tiếp tục.</string>
-	<string name="boardSetupComplete">Chúc mừng! Bạn đã biết cách thiết lập bàn cờ.</string>
-	<string name="repetition">Lặp cờ</string>
-	<string name="fourfoldRepetitionIsADrawExcept">Lặp lại 4 lần là hòa, NGOẠI TRỪ...</string>
-	<string name="repetitionIntro">Lặp lại 4 lần là hòa. Chiếu liên tục là thua.</string>
-	<string name="ifTheSamePositionOccurs">Nếu cùng một thế cờ xuất hiện 4 lần trong Shogi thì đó là kết quả hòa. Tình trạng này được gọi là sennichite (千日手). Thực hiện nước đi hợp lệ duy nhất.</string>
-	<string name="perpetualCheckIsALoss">Tuy nhiên, việc liên tục chiếu vua đối thủ sẽ là một trận thua cho bên chiếu. Thật không may cho đối thủ của bạn, họ không biết! Thực hiện nước đi hợp lệ duy nhất.</string>
-	<string name="boardFlippedFindBestMove">Bàn cờ vừa bị lật. Nước cờ tối ưu ở đây là gì?</string>
-	<string name="repetitionComplete">The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.</string>
-	<string name="advanced">Nâng cao</string>
-	<string name="pieceValue">Giá trị của quân</string>
-	<string name="evaluatePieceStrength">Đánh giá sức mạnh của quân</string>
-	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
+	<string name="dropAGold" comment="Instruction in the panel beside the board in the setup lesson: place gold generals from hand on both sides of the king, as seen by the player. Gold is the gold general.">Đặt một Kim Tướng vào bên trái Vua, sau đó đặt Kim Tướng còn lại vào bên phải.</string>
+	<string name="thenPlaceASilver" comment="Instruction in the panel beside the board in the setup lesson. Silver and gold are the silver and gold generals; left and right as seen by the player.">Sau đó đặt Ngân Tướng bên cạnh Kim Tướng bên trái và Ngân Tướng còn lại bên cạnh Kim Tướng bên phải.</string>
+	<string name="dropTheKnights" comment="Instruction in the panel beside the board in the setup lesson. Itou is the other traditional piece setup style; keep the Japanese characters.">Thả các Quế Mã giống như cách bạn đặt quân Ngân Tướng. Đối thủ của bạn sẽ thực hiện phong cách Itou (伊藤).</string>
+	<string name="dropTheLances" comment="Instruction in the panel beside the board in the setup lesson. The opponent, following the Ito style, places some pawns before their lances.">Đặt Hương Xa. Đối thủ của bạn sẽ bắt đầu đặt các quân tốt từ trái sang phải trước các quân Hương Xa. Đây là phong cách Itou.</string>
+	<string name="placeTheBishopThenRook" comment="Instruction in the panel beside the board in the setup lesson. Above means one row in front of the knight, toward the opponent.">Đặt quân Tượng phía trên quân mã bên trái, sau đó đặt quân Xe lên trên quân mã bên phải. Tất nhiên, trong ván cờ thực, bạn không cần phải đồng bộ với đối thủ trong quá trình thiết lập.</string>
+	<string name="placeThePawns" comment="Instruction in the panel beside the board in the setup lesson. 3rd rank counts from the player's side; a circle on the board marks where to drop each pawn.">Cuối cùng, ở hàng thứ 3, thả quân Tốt giống như cách bạn đặt quân hàng sau. Vòng tròn sẽ là người hướng dẫn bạn.</string>
+	<string name="pushingThe3rdPawn" comment="Instruction in the panel beside the board: the pawn to advance is marked by an arrow (the third from the player's left). The diagonal is the bishop's line of movement.">Đẩy con tốt thứ 3 để mở đường chéo của quân tượng là nước đi đầu tiên phổ biến nhất. Thực hiện nước đi này để tiếp tục.</string>
+	<string name="boardSetupComplete" comment="Message on the completion screen of the Board setup lesson.">Chúc mừng! Bạn đã biết cách thiết lập bàn cờ.</string>
+	<string name="repetition" comment="Title of the lesson on the repetition rule (sennichite). Noun; keep short.">Lặp cờ</string>
+	<string name="fourfoldRepetitionIsADrawExcept" comment="Short subtitle under the Repetition lesson title, on the tutorial map and in the lesson panel. The exception, perpetual check, is revealed in the lesson.">Lặp lại 4 lần là hòa, NGOẠI TRỪ...</string>
+	<string name="repetitionIntro" comment="Introductory line on the start screen of the Repetition lesson. These are two separate sentences; perpetual check is checking continuously until the position repeats, which loses.">Lặp lại 4 lần là hòa. Chiếu liên tục là thua.</string>
+	<string name="ifTheSamePositionOccurs" comment="Instruction in the panel beside the board: kings shuffle back and forth while a counter counts repetitions. Sennichite is the Japanese term; keep the characters.">Nếu cùng một thế cờ xuất hiện 4 lần trong Shogi thì đó là kết quả hòa. Tình trạng này được gọi là sennichite (千日手). Thực hiện nước đi hợp lệ duy nhất.</string>
+	<string name="perpetualCheckIsALoss" comment="Instruction in the panel beside the board: the opponent keeps checking the player's king and will lose by repetition. 'They' is the opponent.">Tuy nhiên, việc liên tục chiếu vua đối thủ sẽ là một trận thua cho bên chiếu. Thật không may cho đối thủ của bạn, họ không biết! Thực hiện nước đi hợp lệ duy nhất.</string>
+	<string name="boardFlippedFindBestMove" comment="Instruction in the panel beside the board: sides are swapped, so the player now plays the side that was giving perpetual check.">Bàn cờ vừa bị lật. Nước cờ tối ưu ở đây là gì?</string>
+	<string name="repetitionComplete" comment="Message on the completion screen of the Repetition lesson.">The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.</string>
+	<string name="advanced" comment="Heading of the last tutorial category (piece value) on the lesson map and side menu. Adjective: advanced level.">Nâng cao</string>
+	<string name="pieceValue" comment="Title of the lesson on how much each piece is worth. Noun; keep short.">Giá trị của quân</string>
+	<string name="evaluatePieceStrength" comment="Short subtitle under the Piece value lesson title, on the tutorial map and in the lesson panel. Imperative or infinitive: judge how strong pieces are.">Đánh giá sức mạnh của quân</string>
+	<string name="pieceValueIntroNew" comment="Introductory line on the start screen of the Piece value lesson. Mobility is how freely a piece moves. Keep the line break.">Pieces with high mobility have a higher value.
 The king is priceless! Losing it means losing the game.</string>
-	<string name="pawnsAreTheLeastValuable">Tốt là quân có giá trị thấp nhất, tiếp theo là tượng. Mã có giá trị hơn một chút so với tượng.
+	<string name="pawnsAreTheLeastValuable" comment="Instruction in the panel beside the board: a piece can capture one of several opponent pieces. Pawns, lances, knights are shogi pieces. Keep the line break.">Tốt là quân có giá trị thấp nhất, tiếp theo là tượng. Mã có giá trị hơn một chút so với tượng.
 Ăn quân có giá trị nhất.</string>
-	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
+	<string name="knightSilverGold" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; names are the knight, silver general and gold general. Keep the line break.">Knight &lt; Silver &lt; Gold
 Take the most valuable piece without losing your own.</string>
-	<string name="goldBishopRook">Gold &lt; Bishop &lt; Rook
+	<string name="goldBishopRook" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; gold is the gold general. Keep the line break.">Gold &lt; Bishop &lt; Rook
 Take the most valuable piece.</string>
-	<string name="takeAllThePiecesStartingFromTheMost">Take all the pieces in order, starting from the most valuable until the least valuable!</string>
-	<string name="anExchangeIs">An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?</string>
-	<string name="theOpponentJustGaveAway">The opponent just gave away his valuable rook for free! Do you take it?</string>
-	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
-	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
-	<string name="rememberWhichPieceIsTheMostValuable">Bạn có nhớ quân nào có giá trị nhất không?</string>
-	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
-	<string name="whatNext">Bước tiếp theo?</string>
-	<string name="youKnowHowToPlayShogi">Bạn biết cách chơi cờ Shogi rồi đấy, xin chúc mừng! Bạn có muốn trở thành một người chơi tốt hơn?</string>
-	<string name="register">Đăng kí</string>
-	<string name="getAFreeLishogiAccount">Tạo một tài khoản Lishogi miễn phí</string>
-	<string name="exerciseYourTacticalSkills">Luyện tập các kĩ năng chiến thuật của bạn</string>
-	<string name="shogiResources">Tài nguyên về Shogi</string>
-	<string name="curatedShogiResources">Xem danh sách về tài nguyên Shogi</string>
-	<string name="playPeople">Đấu với người</string>
-	<string name="opponentsFromAroundTheWorld">Các đối thủ từ khắp nơi trên thế giới</string>
-	<string name="playMachine">Đấu với máy</string>
-	<string name="testYourSkillsWithTheComputer">Kiểm tra các kĩ năng của bạn với máy</string>
-	<string name="letsGo">Bắt đầu nào!</string>
-	<string name="stageX">Chặng %s</string>
-	<string name="awesome">Tuyệt vời!</string>
-	<string name="excellent">Xuất sắc!</string>
-	<string name="greatJob">Làm tốt lắm!</string>
-	<string name="perfect">Hoàn hảo!</string>
-	<string name="outstanding">Đáng chú ý!</string>
-	<string name="wayToGo">Làm rất tốt!</string>
-	<string name="yesYesYes">Đúng, đúng, rất đúng!</string>
-	<string name="youreGoodAtThis">Bạn giỏi quá!</string>
-	<string name="nailedIt">Luyện tập tốt.</string>
-	<string name="rightOn">Chính xác, tuyệt vời!</string>
-	<string name="stageXComplete">Hoàn thành chặng %s</string>
-	<string name="next">Tiếp</string>
-	<string name="backToMenu">Quay trở lại mục lục</string>
-	<string name="puzzleFailed">Giải đố thất bại!</string>
-	<string name="retry">Thử lại</string>
-	<string name="failedToSaveScore">Failed to save your score</string>
-	<string name="failedToResetProgress">Failed to reset your progress</string>
+	<string name="takeAllThePiecesStartingFromTheMost" comment="Instruction in the panel beside the board: capture every opponent piece in descending order of value.">Take all the pieces in order, starting from the most valuable until the least valuable!</string>
+	<string name="anExchangeIs" comment="Instruction in the panel beside the board in the value lesson. Silver-for-rook means giving up a silver to gain a rook; likewise gold-for-knight.">An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?</string>
+	<string name="theOpponentJustGaveAway" comment="Instruction in the panel beside the board: the opponent's rook can be captured but it is a trap to think about. 'His' is the opponent's; 'you' is the player.">The opponent just gave away his valuable rook for free! Do you take it?</string>
+	<string name="yourKingsValueIsInfinite" comment="Instruction in the panel beside the board: the player's king is threatened, yet a mating attack matters more than material. King safety or mate outweighs a rook.">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
+	<string name="twoGeneralsAreBetter" comment="Instruction in the panel beside the board in the value lesson. Generals are gold and silver; major piece is rook or bishop; 'win' means capture.">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
+	<string name="rememberWhichPieceIsTheMostValuable" comment="Instruction in the panel beside the board in the value lesson; the answer is the king, so the player should attack the opponent's king.">Bạn có nhớ quân nào có giá trị nhất không?</string>
+	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined" comment="Message on the completion screen of the Piece value lesson.">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
+	<string name="whatNext" comment="Heading above suggested next steps below the tutorial lesson map.">Bước tiếp theo?</string>
+	<string name="youKnowHowToPlayShogi" comment="Paragraph under the 'What next?' heading at the bottom of the tutorial home, addressed to the learner.">Bạn biết cách chơi cờ Shogi rồi đấy, xin chúc mừng! Bạn có muốn trở thành một người chơi tốt hơn?</string>
+	<string name="register" comment="Title of a card on the tutorial home linking to sign-up (or to the profile if already logged in). Verb: create an account; keep short.">Đăng kí</string>
+	<string name="getAFreeLishogiAccount" comment="Subtitle of the Register card on the tutorial home.">Tạo một tài khoản Lishogi miễn phí</string>
+	<string name="exerciseYourTacticalSkills" comment="Subtitle of the Puzzles card on the tutorial home. Imperative: practise tactics.">Luyện tập các kĩ năng chiến thuật của bạn</string>
+	<string name="shogiResources" comment="Title of a card on the tutorial home linking to a list of other shogi websites. Noun; keep short.">Tài nguyên về Shogi</string>
+	<string name="curatedShogiResources" comment="Subtitle of the Shogi resources card on the tutorial home.">Xem danh sách về tài nguyên Shogi</string>
+	<string name="playPeople" comment="Title of a card on the tutorial home to play against humans. Imperative verb phrase; keep short.">Đấu với người</string>
+	<string name="opponentsFromAroundTheWorld" comment="Subtitle of the card for playing against people.">Các đối thủ từ khắp nơi trên thế giới</string>
+	<string name="playMachine" comment="Title of a card on the tutorial home to play against the computer. Imperative verb phrase; keep short.">Đấu với máy</string>
+	<string name="testYourSkillsWithTheComputer" comment="Subtitle of the card for playing against the computer. Imperative.">Kiểm tra các kĩ năng của bạn với máy</string>
+	<string name="letsGo" comment="Button on a lesson's start screen that begins the lesson.">Bắt đầu nào!</string>
+	<string name="stageX" comment="Start screen heading of a lesson, followed by a colon and the lesson title. %s is the lesson number, e.g. 3. Stage means lesson.">Chặng %s</string>
+	<string name="awesome" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Tuyệt vời!</string>
+	<string name="excellent" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Xuất sắc!</string>
+	<string name="greatJob" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Làm tốt lắm!</string>
+	<string name="perfect" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Hoàn hảo!</string>
+	<string name="outstanding" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Đáng chú ý!</string>
+	<string name="wayToGo" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Làm rất tốt!</string>
+	<string name="yesYesYes" comment="Short random praise heading shown when the player finishes a tutorial level. Excited cheer.">Đúng, đúng, rất đúng!</string>
+	<string name="youreGoodAtThis" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Bạn giỏi quá!</string>
+	<string name="nailedIt" comment="Short random praise heading shown when the player finishes a tutorial level. Means you got it exactly right.">Luyện tập tốt.</string>
+	<string name="rightOn" comment="Short random praise heading shown when the player finishes a tutorial level. Enthusiastic approval, not a direction.">Chính xác, tuyệt vời!</string>
+	<string name="stageXComplete" comment="Heading of the screen shown after finishing a lesson. %s is the lesson number; stage means lesson.">Hoàn thành chặng %s</string>
+	<string name="next" comment="Label on the button to the next lesson, followed by a colon and that lesson's title, e.g. Next: The rook. Refers to the next lesson.">Tiếp</string>
+	<string name="backToMenu" comment="Button on the lesson completion screen returning to the tutorial's lesson map.">Quay trở lại mục lục</string>
+	<string name="puzzleFailed" comment="Heading shown in the lesson panel when the player's move fails a tutorial level.">Giải đố thất bại!</string>
+	<string name="retry" comment="Button to restart a failed tutorial level. Imperative verb; short.">Thử lại</string>
+	<string name="failedToSaveScore" comment="Error notification when a tutorial level score could not be saved.">Failed to save your score</string>
+	<string name="failedToResetProgress" comment="Error notification when resetting tutorial progress failed.">Failed to reset your progress</string>
 </resources>
