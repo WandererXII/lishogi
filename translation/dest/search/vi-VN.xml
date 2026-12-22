@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="search">Tìm kiếm</string>
-	<string name="advancedSearch">Tìm kiếm nâng cao</string>
-	<plurals name="searchInXGames">
+	<string name="search" comment="Search button (verb), search box placeholder and label, and title of search result pages where the query follows in quotes. Used for games, forum, teams, studies and users.">Tìm kiếm</string>
+	<string name="advancedSearch" comment="Noun phrase: heading of the game search page, menu links to it and profile games tab.">Tìm kiếm nâng cao</string>
+	<plurals name="searchInXGames" comment="Game search page title and text below the search button, also in the features table. %s is a formatted number of games.">
 		<item quantity="other">Tìm kiếm trong %s ván cờ</item>
 	</plurals>
-	<plurals name="xGamesFound">
+	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
 		<item quantity="other">%s ván đã thấy</item>
 	</plurals>
-	<string name="opponentName">Tên đối thủ</string>
-	<string name="loser">Người thua cuộc</string>
-	<string name="from">Từ</string>
-	<string name="to">Đến</string>
-	<string name="humanOrComputer">Đối thủ là người hoặc máy tính</string>
-	<string name="aiLevel">Cấp độ máy tính</string>
-	<string name="source">Nguồn</string>
-	<string name="nbTurns">Số nước đi</string>
-	<string name="result">Kết quả</string>
-	<string name="winnerColor">Màu người thắng</string>
-	<string name="date">Ngày</string>
-	<string name="moves" comment="Sort by number of moves">Moves</string>
-	<string name="sortBy">Sắp xếp theo</string>
-	<string name="analysis">Phân tích</string>
-	<string name="onlyAnalysed">Chỉ những ván đấu mà máy tính phân tích khả dụng</string>
-	<string name="descending" comment="sort">Descending</string>
-	<string name="ascending" comment="sort">Ascending</string>
-	<string name="permalink" comment="Permanent link to the results of a search">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
+	<string name="opponentName" comment="Row label in the game search form on a user profile.">Tên đối thủ</string>
+	<string name="loser" comment="Row label of a player dropdown in the game search form: the player who lost the game (noun).">Người thua cuộc</string>
+	<string name="from" comment="Label before the lower bound dropdown or date field of a range in the game search form, paired with To (e.g. rating From 1500 To 2000).">Từ</string>
+	<string name="to" comment="Label before the upper bound dropdown or date field of a range in the game search form, paired with From.">Đến</string>
+	<string name="humanOrComputer" comment="Tooltip explaining the Opponent row in the game search form.">Đối thủ là người hoặc máy tính</string>
+	<string name="aiLevel" comment="Row label in the game search form: strength level of the computer opponent.">Cấp độ máy tính</string>
+	<string name="source" comment="Noun, row label in the game search form: where the game came from (lobby, friend challenge, tournament, import and so on).">Nguồn</string>
+	<string name="nbTurns" comment="Row label in the game search form: number of moves played in the game (shogi move count, single moves).">Số nước đi</string>
+	<string name="result" comment="Noun: how a game ended (checkmate, resignation, time out etc.). Row label in game search and a data dimension in player statistics.">Kết quả</string>
+	<string name="winnerColor" comment="Row label in the game search form: which side won (Sente or Gote).">Màu người thắng</string>
+	<string name="date" comment="Noun, calendar date: row label and sort option in game search, column heading in tournament lists, placeholder of a date field.">Ngày</string>
+	<string name="moves" comment="Sort option in game search: by number of moves in the game (plural noun).">Moves</string>
+	<string name="sortBy" comment="Label before the sort field and sort order dropdowns in game search.">Sắp xếp theo</string>
+	<string name="analysis" comment="Noun, computer analysis: toggle row in game search, option to include evaluations in a game record export, and tab in player statistics.">Phân tích</string>
+	<string name="onlyAnalysed" comment="Tooltip explaining the Analysis toggle in game search.">Chỉ những ván đấu mà máy tính phân tích khả dụng</string>
+	<string name="descending" comment="Sort order option in game search: highest or newest first.">Descending</string>
+	<string name="ascending" comment="Sort order option in game search: lowest or oldest first.">Ascending</string>
+	<string name="permalink" comment="Link to the permanent address of the current search results.">Permalink</string>
+	<string name="oneSearchAtATime" comment="Error shown when a user starts a new game search while one is still running.">Please only send one search request at a time.</string>
+	<string name="averageRatingHelp" comment="Tooltip explaining the rating field in game search.">The average rating of both players</string>
 </resources>
