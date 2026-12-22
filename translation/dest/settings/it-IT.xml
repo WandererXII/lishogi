@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Impostazioni</string>
-  <string name="closeAccount">Elimina account</string>
-  <string name="closingIsDefinitive">L\'eliminazione dell\'account è definitiva. Una volta cancellato non è più possibile tornare indietro. Sei sicuro?</string>
-  <string name="cantOpenSimilarAccount">Non potrai creare un nuovo account con lo stesso nome, nemmeno con diverse maiuscole/minuscole.</string>
-  <string name="changedMindDoNotCloseAccount">Ci ho ripensato, non eliminare il mio account</string>
-  <string name="closeAccountExplanation">Sei sicuro di voler eliminare il tuo account? L\'eliminazione del tuo account è un\'azione irreversibile. Non ti sarà più possibile effettuare il login, e la pagina del tuo profilo non sarà più accessibile.</string>
-  <string name="thisAccountIsClosed">Questo account è stato eliminato.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Impostazioni</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Elimina account</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">L\'eliminazione dell\'account è definitiva. Una volta cancellato non è più possibile tornare indietro. Sei sicuro?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Non potrai creare un nuovo account con lo stesso nome, nemmeno con diverse maiuscole/minuscole.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Ci ho ripensato, non eliminare il mio account</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Sei sicuro di voler eliminare il tuo account? L\'eliminazione del tuo account è un\'azione irreversibile. Non ti sarà più possibile effettuare il login, e la pagina del tuo profilo non sarà più accessibile.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Questo account è stato eliminato.</string>
 </resources>
