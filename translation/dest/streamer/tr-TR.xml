@@ -1,54 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s canlı yayında</string>
-  <string name="lishogiStreamers">Lishogi yayıncıları</string>
-  <string name="lishogiStreamer">Lishogi yayıncısı</string>
-  <string name="live">CANLI!</string>
-  <string name="offline">ÇEVRİMDIŞI</string>
-  <string name="currentlyStreaming">Canlı yayında: %s</string>
-  <string name="lastStream">Son yayın: %s</string>
-  <string name="becomeStreamer">Lishogi yayıncısı ol</string>
-  <string name="doYouHaveStream">Twitch veya YouTube yayınınız mı var?</string>
-  <string name="hereWeGo">Başlayalım!</string>
-  <string name="allStreamers">Bütün yayıncılar</string>
-  <string name="editPage">Yayıncı sayfasını düzenle</string>
-  <string name="yourPage">Yayın sayfanız</string>
-  <string name="downloadKit">Yayıncı ekipmanlarını indir</string>
-  <string name="xIsStreaming">%s canlı yayında</string>
-  <string name="rules">Yayın kuralları</string>
-  <string name="rule1">Lishogi üzerinden yayın yaparken, yayın başlığınıza \"lishogi.org\" anahtar kelimesini ekleyin.</string>
-  <string name="rule2">Lishogi ile ilgisi olmayan bir yayın yaparken bu anahtar kelimeyi silin.</string>
-  <string name="rule3">Lishogi, yayınınızı otomatik olarak bulacak ve size şu avantajları sağlayacaktır:</string>
-  <string name="perks">Anahtar kelime ile yayın yapmanın avantajları</string>
-  <string name="perk1">Lishogi profilinizde, yayına başladığınız zaman yanan bir yayıncı simgesine sahip olursunuz.</string>
-  <string name="perk2">Yayıncılar listesinde en üst sırada görünürsünüz.</string>
-  <string name="perk3">Lishogi takipçilerinizi haberdar edersiniz.</string>
-  <string name="perk4">Maç, turnuva ve çalışmalarınızda yayınınızı gösterebilirsiniz.</string>
-  <string name="youHaveBeenSelectedFrontpage">Ön sayfada yayınlanmak için seçildiniz!</string>
-  <string name="noteThatOnlyLimited">Ana sayfada yalnızca sınırlı sayıda canlı yayın gösterebileceğimizi unutmayın. </string>
-  <string name="soYoursMayNotAlwaysAppear">Sizinkiler her zaman görünmeyebilir.</string>
-  <string name="approved">Yayın başvurunuz onaylandı.</string>
-  <string name="pendingReview">Yayın başvurunuz moderatörler tarafından gözden geçiriliyor.</string>
-  <string name="pleaseFillIn">Lütfen yayıncı bilgilerini doldurun ve bir fotoğraf yükleyin.</string>
-  <string name="whenReady">Lishogi yayıncısı olarak listelenmeye hazırsanız, %s</string>
-  <string name="requestReview">moderatör incelemesi talep edin</string>
-  <string name="twitchUsername">Twitch kullanıcı adınız veya kanal bağlantınız</string>
-  <string name="optionalOrEmpty">İsteğe bağlı. Yoksa boş bırakın</string>
-  <string name="youtubeChannelId">YouTube kanal ID\'niz</string>
-  <string name="streamerName">Lishogi üzerindeki yayıncı isminiz</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s canlı yayında</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Lishogi yayıncıları</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Lishogi yayıncısı</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">CANLI!</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">Canlı yayında: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">Son yayın: %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Lishogi yayıncısı ol</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">Twitch veya YouTube yayınınız mı var?</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">Başlayalım!</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">Bütün yayıncılar</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">Yayıncı sayfasını düzenle</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">Yayın sayfanız</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s canlı yayında</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">Yayın kuralları</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Lishogi üzerinden yayın yaparken, yayın başlığınıza \"lishogi.org\" anahtar kelimesini ekleyin.</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">Lishogi ile ilgisi olmayan bir yayın yaparken bu anahtar kelimeyi silin.</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Lishogi, yayınınızı otomatik olarak bulacak ve size şu avantajları sağlayacaktır:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">Anahtar kelime ile yayın yapmanın avantajları</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">Lishogi profilinizde, yayına başladığınız zaman yanan bir yayıncı simgesine sahip olursunuz.</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">Yayıncılar listesinde en üst sırada görünürsünüz.</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">Lishogi takipçilerinizi haberdar edersiniz.</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">Maç, turnuva ve çalışmalarınızda yayınınızı gösterebilirsiniz.</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">Ön sayfada yayınlanmak için seçildiniz!</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">Yayın başvurunuz onaylandı.</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">Yayın başvurunuz moderatörler tarafından gözden geçiriliyor.</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">Lütfen yayıncı bilgilerini doldurun ve bir fotoğraf yükleyin.</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">Lishogi yayıncısı olarak listelenmeye hazırsanız, %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">moderatör incelemesi talep edin</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">Twitch kullanıcı adınız veya kanal bağlantınız</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">İsteğe bağlı. Yoksa boş bırakın</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">YouTube kanal ID\'niz</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Lishogi üzerindeki yayıncı isminiz</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="one">Kısa tutun: En fazla %s karakter</item>
     <item quantity="other">Kısa tutun: En fazla %s karakter</item>
   </plurals>
-  <string name="visibility">Yayıncılar sayfasına görünsün</string>
-  <string name="whenApproved">Moderatörler tarafından onaylandığı zaman</string>
-  <string name="headline">Başlık</string>
-  <string name="tellUsAboutTheStream">Bir cümle ile bize yayınınızı tarif edin</string>
-  <string name="longDescription">Ayrıntılı açıklama</string>
-  <string name="maxSize">Azami boyut: %s</string>
-  <string name="installBlocker">Kötü amaçlı yazılımlara karşı bir virüs programı yükleyin!</string>
-  <string name="beSafe">YouTube ve Twitch\'e kök salmış
-reklam ve iz sürücülerden sakının
-uBlock Origin diye bir uzantı varmış
-ücretsiz indirin ve rahatlıkla takılın</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">Yayıncılar sayfasına görünsün</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">Moderatörler tarafından onaylandığı zaman</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">Başlık</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">Bir cümle ile bize yayınınızı tarif edin</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">Ayrıntılı açıklama</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>
