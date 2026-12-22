@@ -1,50 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%sは将棋を配信する</string>
-  <string name="lishogiStreamers">Lishogi 配信者</string>
-  <string name="lishogiStreamer">Lishogi 配信者</string>
-  <string name="live">ライブ配信中</string>
-  <string name="offline">オフライン</string>
-  <string name="currentlyStreaming">現在配信中：%s</string>
-  <string name="lastStream">最後の配信 %s</string>
-  <string name="becomeStreamer">Lishogi の配信者になるには</string>
-  <string name="doYouHaveStream">Twitch や YouTube のチャンネルをお持ちですか？</string>
-  <string name="hereWeGo">やりましょう！</string>
-  <string name="allStreamers">すべての配信者</string>
-  <string name="editPage">配信者ページを編集</string>
-  <string name="yourPage">自分の配信者ページ</string>
-  <string name="downloadKit">配信者用キットをダウンロード</string>
-  <string name="xIsStreaming">%s が現在配信中</string>
-  <string name="rules">配信のルール</string>
-  <string name="rule1">Lishogi について配信する際にはタイトルにキーワード「lishogi.org」を入れてください。</string>
-  <string name="rule2">Lishogi 以外について配信する際にはキーワードを入れないように。</string>
-  <string name="rule3">Lishogi はあなたの配信動画を自動的に検知して以下の特典を与えます。</string>
-  <string name="perks">キーワードを入れた配信に対する特典</string>
-  <string name="perk1">Lishogi のプロフィール・ページに配信者として表示。</string>
-  <string name="perk2">配信者リストのトップに上がる。</string>
-  <string name="perk3">Lishogi 内のフォロワーに知らせる。</string>
-  <string name="perk4">対局・トーナメント・研究の中に配信動画を表示できる。</string>
-  <string name="youHaveBeenSelectedFrontpage">あなたはフロントページの特集に選ばれています！</string>
-  <string name="noteThatOnlyLimited">ホームページ上には決まった数の配信しか表示されないことに気を付けてください。</string>
-  <string name="soYoursMayNotAlwaysAppear">なのであなたの配信がいつも出てくるわけではありません。</string>
-  <string name="approved">配信動画が承認されました。</string>
-  <string name="pendingReview">あなたの配信動画はモデレーターが審査中です。</string>
-  <string name="pleaseFillIn">配信者としての情報を入力し、写真をアップロードしてください。</string>
-  <string name="whenReady">Lishogi 配信者登録の用意ができたら、%s</string>
-  <string name="requestReview">モデレーターによる審査を求めます</string>
-  <string name="twitchUsername">あなたの Twitch ユーザー名または URL</string>
-  <string name="optionalOrEmpty">任意。なければ空白</string>
-  <string name="youtubeChannelId">あなたの YouTube チャンネル ID</string>
-  <string name="streamerName">Lishogi での配信者名</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%sは将棋を配信する</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Lishogi 配信者</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Lishogi 配信者</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">ライブ配信中</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">現在配信中：%s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">最後の配信 %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Lishogi の配信者になるには</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">Twitch や YouTube のチャンネルをお持ちですか？</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">やりましょう！</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">すべての配信者</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">配信者ページを編集</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">自分の配信者ページ</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s が現在配信中</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">配信のルール</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Lishogi について配信する際にはタイトルにキーワード「lishogi.org」を入れてください。</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">Lishogi 以外について配信する際にはキーワードを入れないように。</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Lishogi はあなたの配信動画を自動的に検知して以下の特典を与えます。</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">キーワードを入れた配信に対する特典</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">Lishogi のプロフィール・ページに配信者として表示。</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">配信者リストのトップに上がる。</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">Lishogi 内のフォロワーに知らせる。</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">対局・トーナメント・研究の中に配信動画を表示できる。</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">あなたはフロントページの特集に選ばれています！</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">配信動画が承認されました。</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">あなたの配信動画はモデレーターが審査中です。</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">配信者としての情報を入力し、写真をアップロードしてください。</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">Lishogi 配信者登録の用意ができたら、%s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">モデレーターによる審査を求めます</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">あなたの Twitch ユーザー名または URL</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">任意。なければ空白</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">あなたの YouTube チャンネル ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Lishogi での配信者名</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="other">短めに、最大 %s 字まで</item>
   </plurals>
-  <string name="visibility">配信者ページに表示</string>
-  <string name="whenApproved">（モデレーターに承認されれば）</string>
-  <string name="headline">見出し</string>
-  <string name="tellUsAboutTheStream">動画の内容を一行で説明してください</string>
-  <string name="longDescription">詳しい説明</string>
-  <string name="maxSize">最大サイズ：%s</string>
-  <string name="installBlocker">マルウェア対策ソフトをインストールして！</string>
-  <string name="beSafe">Twitch、YouTube に蔓延する広告やトラッカーを防ぎましょう。Lishogi では無料でオープンソースの「uBlock Origin」を推奨しています。</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">配信者ページに表示</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">（モデレーターに承認されれば）</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">見出し</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">動画の内容を一行で説明してください</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">詳しい説明</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>
