@@ -47,7 +47,7 @@ object chart {
                 tr(
                   th(iconTag(pt.icon, pt.trans)),
                   td(res.nb.localize),
-                  td(res.points.median.map(_.toInt)),
+                  td(res.points.median.map(_.localize)),
                   td(res.points.sum.localize),
                   td(res.rankPercentMedian, "%"),
                 )
@@ -56,7 +56,7 @@ object chart {
             tr(
               th("Total"),
               td(data.allPerfResults.nb.localize),
-              td(data.allPerfResults.points.median.map(_.toInt)),
+              td(data.allPerfResults.points.median.map(_.localize)),
               td(data.allPerfResults.points.sum.localize),
               td(data.allPerfResults.rankPercentMedian, "%"),
             ),

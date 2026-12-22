@@ -49,6 +49,8 @@ object faq {
       rated: Option[Boolean] = none,
       maxPlayers: Option[Int] = none,
       privateId: Option[String] = none,
+      noBerserk: Boolean = false,
+      noStreak: Boolean = false,
   )(implicit
       ctx: Context,
   ) =
@@ -60,7 +62,7 @@ object faq {
         )
       },
       format match {
-        case lila.tournament.Format.Arena     => arena
+        case lila.tournament.Format.Arena     => arena(noBerserk, noStreak)
         case lila.tournament.Format.Robin     => robin
         case lila.tournament.Format.Organized => organized
       },
@@ -86,14 +88,20 @@ object faq {
       },
     )
 
-  private def arena(implicit
+  private def arena(noBerserk: Boolean, noStreak: Boolean)(implicit
       ctx: Context,
   ) =
     frag(
       h3(trans.arena.howAreScoresCalculated()),
-      p(trans.arena.howAreScoresCalculatedAnswer()),
+      if (noStreak)
+        frag(
+          // the first line has the base scores, the rest is about streaks
+          p(~trans.arena.howAreScoresCalculatedAnswer.txt().linesIterator.nextOption()),
+          p(trans.arena.noArenaStreaks()),
+        )
+      else p(trans.arena.howAreScoresCalculatedAnswer()),
       h3(trans.arena.berserk()),
-      p(trans.arena.berserkAnswer()),
+      p(if (noBerserk) trans.arena.noBerserkAllowed() else trans.arena.berserkAnswer()),
       h3(trans.arena.howIsTheWinnerDecided()),
       p(trans.arena.howIsTheWinnerDecidedAnswer()),
       h3(trans.arena.howDoesPairingWork()),

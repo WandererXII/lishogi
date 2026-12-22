@@ -23,4 +23,8 @@ trait NumberHelper { self: I18nHelper =>
   implicit final class RichLong(number: Long) {
     def localize(implicit lang: Lang): String = formatter format number
   }
+
+  implicit final class RichDouble(number: Double) {
+    def localize(implicit lang: Lang): String = formatter format number
+  }
 }

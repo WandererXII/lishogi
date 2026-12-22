@@ -41,7 +41,6 @@ object form {
             ),
           ),
         ),
-        a(href := routes.Tournament.help),
       )
     }
 

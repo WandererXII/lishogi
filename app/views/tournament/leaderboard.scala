@@ -22,15 +22,11 @@ object leaderboard {
 
   private val section = st.section(cls := "tournament-leaderboards__item")
 
-  private def freqWinners(
-      fws: lila.tournament.FreqWinners,
-      perfType: PerfType,
-      prefix: String = "",
-  )(implicit
+  private def freqWinners(fws: lila.tournament.FreqWinners, perfType: PerfType)(implicit
       lang: Lang,
   ) =
     section(
-      h2(cls := "text", dataIcon := perfType.icon)(s"$prefix${perfType.trans}"),
+      h2(cls := "text", dataIcon := perfType.icon)(perfType.trans),
       ul(
         fws.yearly.map { w =>
           freqWinner(w)

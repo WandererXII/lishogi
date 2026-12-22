@@ -19,7 +19,9 @@ object arrangements {
     )
     val curOrder = orders.find(_._1 == order).getOrElse(orders.head)
 
-    val title = trans.tourArrangements.yourUpcomingGames.txt()
+    val title =
+      if (curOrder._1 == "updated") trans.tourArrangements.myArrangedGames.txt()
+      else trans.tourArrangements.yourUpcomingGames.txt()
 
     views.html.base.layout(
       title = title,

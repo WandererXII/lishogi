@@ -90,6 +90,8 @@ object show {
                   tour.mode.rated.some,
                   tour.maxPlayersOrDefault.some,
                   tour.isPrivate.option(tour.id),
+                  noBerserk = tour.noBerserk,
+                  noStreak = tour.noStreak,
                 ),
               ),
             ),
