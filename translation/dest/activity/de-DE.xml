@@ -1,69 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="activity">Verlauf</string>
-  <string name="hostedALiveStream">Hat einen Livestream veranstaltet</string>
-  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+  <string name="activity" comment="Noun, 'recent actions of this user'. Tab label on a user profile above the activity feed, also used after the username in the browser page title.">Verlauf</string>
+  <string name="hostedALiveStream" comment="Entry in a user's profile activity feed; a link to their stream. The subject is that user (past tense): they broadcast a live video stream.">Hat einen Livestream veranstaltet</string>
+  <plurals name="supportedNbMonths" comment="Profile activity feed entry about that user. %1$s is the number of months, %2$s is a link reading Lishogi Patron (title of a paying supporter).">
     <item quantity="one">Unterstützt lishogi.org seit %1$s Monat als %2$s</item>
     <item quantity="other">Unterstützt lishogi.org seit %1$s Monaten als %2$s</item>
   </plurals>
-  <plurals name="practicedNbPositions">
-    <item quantity="one">Hat %1$s Stellung bei %2$s geübt</item>
-    <item quantity="other">Hat %1$s Stellungen bei %2$s geübt</item>
-  </plurals>
-  <plurals name="solvedNbPuzzles">
+  <plurals name="solvedNbPuzzles" comment="Profile activity feed entry about that user (past tense). %s is the number of shogi tactics puzzles (next-move problems) solved.">
     <item quantity="one">Hat %s Taktikaufgabe gelöst</item>
     <item quantity="other">Hat %s Taktikaufgaben gelöst</item>
   </plurals>
-  <plurals name="playedNbGames">
+  <plurals name="playedNbGames" comment="Profile activity feed entry about that user. %1$s is the number of games, %2$s is an already translated game type or variant such as Rapid, Correspondence or Minishogi.">
     <item quantity="one">Hat %1$s Partie %2$s gespielt</item>
     <item quantity="other">Hat %1$s Partien %2$s gespielt</item>
   </plurals>
-  <plurals name="postedNbMessages">
+  <plurals name="postedNbMessages" comment="Profile activity feed entry about that user. %1$s is the number of forum posts, %2$s is a link with the title of the forum topic.">
     <item quantity="one">Hat %1$s Nachricht in %2$s geschrieben</item>
     <item quantity="other">Hat %1$s Nachrichten in %2$s geschrieben</item>
   </plurals>
-  <plurals name="playedNbMoves">
+  <plurals name="playedNbMoves" comment="Profile activity feed entry about that user, %1$s is the number of moves. A space and the phrase for 'in N correspondence games' follow directly.">
     <item quantity="one">Spielte %1$s Zug</item>
     <item quantity="other">Spielte %1$s Züge</item>
   </plurals>
-  <plurals name="inNbCorrespondenceGames">
+  <plurals name="inNbCorrespondenceGames" comment="Lowercase end of a profile activity sentence, right after 'Played N moves'. %1$s is the number of games, possibly with a plus sign such as 10+. Correspondence means days per move.">
     <item quantity="one">in %1$s Fernschachpartie</item>
     <item quantity="other">in %1$s Fernschachpartien</item>
   </plurals>
-  <plurals name="completedNbGames">
+  <plurals name="completedNbGames" comment="Profile activity feed entry about that user. %s is the number of correspondence (days per move) games that ended, possibly like 10+. A variant name in parentheses may follow.">
     <item quantity="one">Hat %s Fernschachpartie gespielt</item>
     <item quantity="other">Hat %s Fernschachpartien gespielt</item>
   </plurals>
-  <plurals name="followedNbPlayers">
+  <plurals name="followedNbPlayers" comment="Profile activity feed entry: this user began following %s other players (%s is a number). The player names are listed below.">
     <item quantity="one">Folgt %s Spieler</item>
     <item quantity="other">Folgt %s Spielern</item>
   </plurals>
-  <plurals name="gainedNbFollowers">
+  <plurals name="gainedNbFollowers" comment="Profile activity feed entry: %s other players began following this user (%s is a number). Their names are listed below.">
     <item quantity="one">Hat %s neuen Follower</item>
     <item quantity="other">Hat %s neue Follower</item>
   </plurals>
-  <plurals name="hostedNbSimuls">
+  <plurals name="hostedNbSimuls" comment="Profile activity feed entry: the user was the host (the single player facing all others) of %s simultaneous exhibitions, a number. Links to them follow.">
     <item quantity="one">Hat %s Simultanvorstellung gegeben</item>
     <item quantity="other">Hat %s Simultanvorstellungen gegeben</item>
   </plurals>
-  <plurals name="joinedNbSimuls">
+  <plurals name="joinedNbSimuls" comment="Profile activity feed entry: the user played as a challenger in %s simultaneous exhibitions (a number) hosted by others. Links to them follow.">
     <item quantity="one">Hat an %s Simultanvorstellung teilgenommen</item>
     <item quantity="other">Hat an %s Simultanvorstellungen teilgenommen</item>
   </plurals>
-  <plurals name="createdNbStudies">
+  <plurals name="createdNbStudies" comment="Profile activity feed entry about that user. %s is a number. Study is Lishogi's shareable analysis board feature; the study names are listed below.">
     <item quantity="one">Hat %s neue Studie erstellt</item>
     <item quantity="other">Hat %s neue Studien erstellt</item>
   </plurals>
-  <plurals name="competedInNbTournaments">
+  <plurals name="competedInNbTournaments" comment="Profile activity feed entry about that user. %s is the number of tournaments; the best results are listed below.">
     <item quantity="one">Hat an %s Turnier teilgenommen</item>
     <item quantity="other">Hat an %s Turnieren teilgenommen</item>
   </plurals>
-  <plurals name="rankedInTournament">
+  <plurals name="rankedInTournament" comment="Line in the profile activity feed. %1$s is the final rank, %2$s the percentile as a number, %3$s the number of games played (the plural follows it), %4$s a link with the tournament name.">
     <item quantity="one">Hat Platz #%1$s (obere %2$s%%) mit %3$s Spiel in %4$s erreicht</item>
     <item quantity="other">Hat Platz #%1$s (obere %2$s%%) mit %3$s Spielen in %4$s erreicht</item>
   </plurals>
-  <string name="signedUp">Hat sich bei Lishogi angemeldet</string>
-  <plurals name="joinedNbTeams">
+  <string name="signedUp" comment="Profile activity feed entry: this user created their account on lishogi.org (past tense).">Hat sich bei Lishogi angemeldet</string>
+  <plurals name="joinedNbTeams" comment="Profile activity feed entry about that user. %s is the number of teams (player groups) joined; the team names are listed below.">
     <item quantity="one">Ist %s Team beigetreten</item>
     <item quantity="other">Ist %s Teams beigetreten</item>
   </plurals>
