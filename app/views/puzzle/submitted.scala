@@ -61,9 +61,9 @@ object submitted {
                   frag(
                     p(strong(s"Found ${pager.nbResults} puzzles", showUsername(usr))),
                     p(strong(s"Found ${~count} puzzles in queue")),
-                    div(cls := "puzzle-of-player__pager infinite-scroll")(
+                    div(cls := "puzzle-of-player__pager infinitescroll")(
                       pager.currentPageResults.map { puzzle =>
-                        div(cls := "puzzle-of-player__puzzle")(
+                        div(cls := "puzzle-of-player__puzzle paginated")(
                           views.html.puzzle.bits.miniTag(
                             sfen = puzzle.sfenAfterInitialMove,
                             color = puzzle.color,

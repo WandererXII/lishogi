@@ -49,9 +49,9 @@ object ofPlayer {
                 else
                   frag(
                     p(strong(trans.puzzle.fromXGamesFound((pager.nbResults), showUsername(usr)))),
-                    div(cls := "puzzle-of-player__pager infinite-scroll")(
+                    div(cls := "puzzle-of-player__pager infinitescroll")(
                       pager.currentPageResults.map { puzzle =>
-                        div(cls := "puzzle-of-player__puzzle")(
+                        div(cls := "puzzle-of-player__puzzle paginated")(
                           views.html.puzzle.bits.miniTag(
                             sfen = puzzle.sfenAfterInitialMove,
                             color = puzzle.color,

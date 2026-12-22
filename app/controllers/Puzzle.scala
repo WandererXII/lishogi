@@ -333,7 +333,10 @@ final class Puzzle(
               case "improvementAreas" =>
                 Ok(views.html.puzzle.dashboard.improvementAreas(user, dashboard, days))
               case "strengths" => Ok(views.html.puzzle.dashboard.strengths(user, dashboard, days))
-              case _           => Redirect(routes.Puzzle.dashboard(days, "dashboard"))
+              case _ =>
+                Redirect(
+                  s"${routes.Puzzle.dashboard(days, "dashboard")}${(user != me) ?? s"?u=${user.username}"}",
+                )
             }
           }
         }
@@ -356,10 +359,8 @@ final class Puzzle(
         .??(env.user.repo.named)
         .map(_ | me)
         .flatMap { user =>
-          Reasonable(page) {
-            env.puzzle.history(user, page) map { history =>
-              Ok(views.html.puzzle.history(user, history))
-            }
+          env.puzzle.history(user, page) map { history =>
+            Ok(views.html.puzzle.history(user, history))
           }
         }
     }

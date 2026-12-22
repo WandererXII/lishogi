@@ -8,6 +8,7 @@ import lila.api.Context
 import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
 import lila.puzzle.PuzzleTheme
+import lila.user.User
 
 object bits {
 
@@ -40,7 +41,11 @@ object bits {
       )
   }
 
-  def pageMenu(active: String, days: Int = 30)(implicit ctx: Context) =
+  def pageMenu(active: String, days: Int = 30, user: Option[User] = None)(implicit
+      ctx: Context,
+  ) = {
+    def ofUser(call: play.api.mvc.Call) =
+      user.filterNot(ctx.is).fold(call.url)(u => addQueryParameter(call.url, "u", u.username))
     st.nav(cls := "page-menu__menu subnav")(
       a(href := routes.Puzzle.home)(
         trans.puzzles(),
@@ -51,19 +56,25 @@ object bits {
       a(cls := active.active("themes"), href := routes.Puzzle.themes)(
         trans.puzzle.puzzleThemes(),
       ),
-      a(cls := active.active("dashboard"), href := routes.Puzzle.dashboard(days, "dashboard"))(
+      a(
+        cls  := active.active("dashboard"),
+        href := ofUser(routes.Puzzle.dashboard(days, "dashboard")),
+      )(
         trans.puzzle.puzzleDashboard(),
       ),
       a(
         cls  := active.active("improvementAreas"),
-        href := routes.Puzzle.dashboard(days, "improvementAreas"),
+        href := ofUser(routes.Puzzle.dashboard(days, "improvementAreas")),
       )(
         trans.puzzle.improvementAreas(),
       ),
-      a(cls := active.active("strengths"), href := routes.Puzzle.dashboard(days, "strengths"))(
+      a(
+        cls  := active.active("strengths"),
+        href := ofUser(routes.Puzzle.dashboard(days, "strengths")),
+      )(
         trans.puzzle.strengths(),
       ),
-      a(cls := active.active("history"), href := routes.Puzzle.history(1))(
+      a(cls := active.active("history"), href := ofUser(routes.Puzzle.history(1)))(
         trans.puzzle.history(),
       ),
       a(cls := active.active("player"), href := routes.Puzzle.ofPlayer(ctx.me.map(_.username)))(
@@ -79,4 +90,5 @@ object bits {
         "Reports",
       ),
     )
+  }
 }

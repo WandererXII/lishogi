@@ -2,7 +2,6 @@ package views
 package html.puzzle
 
 import controllers.routes
-import play.api.i18n.Lang
 import play.api.libs.json.Json
 
 import lila.api.Context
@@ -28,7 +27,7 @@ object dashboard {
         else s"${user.username} - ${trans.puzzle.puzzleDashboard.txt()}",
       subtitle = trans.puzzle.puzzleDashboardSubtitle.txt(),
       dashOpt = dashOpt,
-      moreJs = dashOpt ?? { dash =>
+      moreJs = dashOpt.filter(hasRadar) ?? { dash =>
         val mostPlayed = dash.mostPlayed.sortBy { case (key, _) =>
           PuzzleTheme(key).name.txt()
         }
@@ -56,14 +55,16 @@ object dashboard {
         )
       },
     ) { dash =>
-      dash.mostPlayed.sizeIs > 2 option
-        div(cls := s"${baseClass}__global")(
-          metricsOf(days, PuzzleTheme.mix.key, dash.global),
+      div(cls := s"${baseClass}__global")(
+        metricsOf(user, days, PuzzleTheme.mix.key, dash.global),
+        hasRadar(dash) option
           div(cls := s"${baseClass}_wrap")(
             canvas(cls := s"${baseClass}__radar"),
           ),
-        )
+      ).some
     }
+
+  private def hasRadar(dash: PuzzleDashboard) = dash.mostPlayed.sizeIs > 2
 
   def improvementAreas(user: User, dashOpt: Option[PuzzleDashboard], days: Int)(implicit
       ctx: Context,
@@ -78,7 +79,7 @@ object dashboard {
       subtitle = trans.puzzle.improvementAreasSubtitle.txt(),
       dashOpt = dashOpt,
     ) { dash =>
-      dash.weakThemes.nonEmpty option themeSelection(days, dash.weakThemes)
+      dash.weakThemes.nonEmpty option themeSelection(user, days, dash.weakThemes)
     }
 
   def strengths(user: User, dashOpt: Option[PuzzleDashboard], days: Int)(implicit ctx: Context) =
@@ -92,7 +93,7 @@ object dashboard {
       subtitle = trans.puzzle.strengthsSubtitle.txt(),
       dashOpt = dashOpt,
     ) { dash =>
-      dash.strongThemes.nonEmpty option themeSelection(days, dash.strongThemes)
+      dash.strongThemes.nonEmpty option themeSelection(user, days, dash.strongThemes)
     }
 
   private def dashboardLayout(
@@ -112,7 +113,7 @@ object dashboard {
       moreJs = moreJs,
     )(
       main(cls := "page-menu")(
-        bits.pageMenu(path),
+        bits.pageMenu(path, days, user.some),
         div(cls := s"page-menu__content box box-pad $baseClass")(
           div(cls := "box__top")(
             h1(
@@ -132,15 +133,22 @@ object dashboard {
           ),
           dashOpt.flatMap(body) |
             div(cls := s"${baseClass}__empty")(
-              a(href := routes.Puzzle.home)("Nothing to show, go play some puzzles first!"),
+              if (ctx is user)
+                a(href := routes.Puzzle.home)(
+                  s"Nothing to show, go play some ${if (dashOpt.isDefined) "more puzzles"
+                    else "puzzles first"}!",
+                )
+              else "Nothing to show.",
             ),
         ),
       ),
     )
 
-  private def themeSelection(days: Int, themes: List[(PuzzleTheme.Key, PuzzleDashboard.Results)])(
-      implicit lang: Lang,
-  ) =
+  private def themeSelection(
+      user: User,
+      days: Int,
+      themes: List[(PuzzleTheme.Key, PuzzleDashboard.Results)],
+  )(implicit ctx: Context) =
     themes.map { case (key, results) =>
       div(cls := themeClass)(
         div(cls := s"${themeClass}__meta")(
@@ -149,13 +157,16 @@ object dashboard {
           ),
           p(cls := s"${themeClass}__description")(PuzzleTheme(key).description()),
         ),
-        metricsOf(days, key, results),
+        metricsOf(user, days, key, results),
       )
     }
 
-  private def metricsOf(days: Int, theme: PuzzleTheme.Key, results: PuzzleDashboard.Results)(
-      implicit lang: Lang,
-  ) =
+  private def metricsOf(
+      user: User,
+      days: Int,
+      theme: PuzzleTheme.Key,
+      results: PuzzleDashboard.Results,
+  )(implicit ctx: Context) =
     div(cls := s"${baseClass}__metrics")(
       div(cls := s"$metricClass $metricClass--played")(
         strong(results.nb.localize),
@@ -172,15 +183,22 @@ object dashboard {
         strong(s"${results.winPercent}%"),
         span("solved"),
       ),
-      a(
-        cls  := s"$metricClass $metricClass--fix",
-        href := results.canReplay.option(routes.Puzzle.replay(days, theme.value).url),
-      )(
-        results.canReplay option span(cls := s"$metricClass--fix__text")(
+      // replaying always uses the viewer's own puzzles
+      if (results.canReplay && !ctx.is(user))
+        div(cls := metricClass)(
           strong(results.unfixed),
           span("to replay"),
+        )
+      else
+        a(
+          cls  := s"$metricClass $metricClass--fix",
+          href := results.canReplay.option(routes.Puzzle.replay(days, theme.value).url),
+        )(
+          results.canReplay option span(cls := s"$metricClass--fix__text")(
+            strong(results.unfixed),
+            span("to replay"),
+          ),
+          iconTag(if (results.canReplay) Icons.play else Icons.correct),
         ),
-        iconTag(if (results.canReplay) Icons.play else Icons.correct),
-      ),
     )
 }

@@ -41,9 +41,9 @@ object report {
                 th(),
               ),
             ),
-            tbody(cls := "infinite-scroll")(
+            tbody(cls := "infinitescroll")(
               reports.currentPageResults.map { report =>
-                tr(
+                tr(cls := "paginated")(
                   td(a(href := routes.Puzzle.show(report.puzzle.value))(report.puzzle)),
                   td(showUsernameById(report.by.some, withOnline = false)),
                   td(~report.text),

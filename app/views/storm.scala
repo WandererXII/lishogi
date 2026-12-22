@@ -63,8 +63,8 @@ object storm {
     frag(
       List(
         (high.allTime, trans.storm.allTime()),
-        (high.month, trans.storm.thisMonth()),
-        (high.week, trans.storm.thisWeek()),
+        (high.month, trans.nbDays.pluralSame(30)),
+        (high.week, trans.nbDays.pluralSame(7)),
         (high.day, trans.today()),
       ).map { case (value, name) =>
         div(cls := "storm-dashboard__high__period")(
@@ -111,9 +111,9 @@ object storm {
                 th(trans.storm.runs()),
               ),
             ),
-            tbody(cls := "infinite-scroll")(
+            tbody(cls := "infinitescroll")(
               history.currentPageResults.map { day =>
-                tr(
+                tr(cls := "paginated")(
                   td(showDate(day.day.toDate)),
                   td(numberTag(cls := "score")(day.score)),
                   td(numberTag(day.moves)),

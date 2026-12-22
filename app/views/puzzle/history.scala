@@ -14,18 +14,21 @@ import lila.user.User
 
 object history {
 
-  def apply(user: User, pager: Paginator[PuzzleSession])(implicit ctx: Context) =
+  def apply(user: User, pager: Paginator[PuzzleSession])(implicit ctx: Context) = {
+    val title =
+      if (ctx is user) trans.puzzle.history.txt()
+      else s"${user.username} - ${trans.puzzle.history.txt()}"
     views.html.base.layout(
-      title = trans.puzzle.history.txt(),
+      title = title,
       moreCss = cssTag("puzzle.dashboard"),
       moreJs = infiniteScrollTag,
     )(
       main(cls := "page-menu")(
-        bits.pageMenu("history"),
+        bits.pageMenu("history", user = user.some),
         div(cls := "page-menu__content box box-pad")(
-          h1(trans.puzzle.history()),
+          h1(title),
           div(cls := "puzzle-history")(
-            div(cls := "infinite-scroll")(
+            div(cls := "infinitescroll")(
               pager.currentPageResults map renderSession,
               pagerNext(
                 pager,
@@ -36,9 +39,10 @@ object history {
         ),
       ),
     )
+  }
 
   private def renderSession(session: PuzzleSession)(implicit ctx: Context) =
-    div(cls := "puzzle-history__session")(
+    div(cls := "puzzle-history__session paginated")(
       h2(cls := "puzzle-history__session__title")(
         strong(PuzzleTheme(session.theme).name()),
         momentFromNow(session.puzzles.head.round.date),

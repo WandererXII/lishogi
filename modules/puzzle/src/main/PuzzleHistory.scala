@@ -33,7 +33,8 @@ object PuzzleHistory {
 
     import BsonHandlers._
 
-    def nbResults: Fu[Int] = fuccess(user.perfs.puzzle.nb)
+    def nbResults: Fu[Int] =
+      colls.round(_.secondaryPreferred.countSel($doc(PuzzleRound.BSONFields.user -> user.id)))
 
     def slice(offset: Int, length: Int): Fu[Seq[PuzzleSession]] =
       colls
