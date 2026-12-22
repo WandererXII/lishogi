@@ -24,8 +24,8 @@ object profile {
                 f,
                 lila.user.Countries
                   .info(ctx.lang.country)
-                  .map(c => c.code -> c.name)
-                  .toList ::: lila.user.Countries.allPairs,
+                  .map(c => c.code -> lila.user.Countries.name(c, ctx.lang))
+                  .toList ::: lila.user.Countries.pairs(ctx.lang),
                 default = "".some,
               )
             },

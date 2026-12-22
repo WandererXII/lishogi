@@ -1,6 +1,11 @@
 package lila.user
 
+import java.text.Collator
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import scala._
+
+import play.api.i18n.Lang
 
 final class Country(
     val code: String,
@@ -285,4 +290,41 @@ object Countries {
   val codeSet = map.keySet
 
   def info(code: String): Option[Country] = map get code
+
+  // Java's names for these take political sides that the names above don't
+  private val englishOnly = Set("FK", "HK", "MO", "PS")
+
+  private val isoCodes = Locale.getISOCountries.toSet
+
+  private def locale(lang: Lang): Locale =
+    if (lang.language == "tl") Locale.forLanguageTag("fil") // Java only knows Tagalog as Filipino
+    else lang.toLocale
+
+  def name(country: Country, lang: Lang): String =
+    if (lang.language == "en" || !isoCodes(country.code) || englishOnly(country.code)) country.name
+    else {
+      val iso       = new Locale.Builder().setRegion(country.code).build()
+      val localized = iso.getDisplayCountry(locale(lang))
+      // missing data comes back as the code or as Java's English name
+      if (
+        localized.isEmpty || localized == country.code ||
+        localized == iso.getDisplayCountry(Locale.ENGLISH)
+      ) country.name
+      else localized
+    }
+
+  private val pairsCache = new ConcurrentHashMap[String, List[(String, String)]]
+
+  def pairs(lang: Lang): List[(String, String)] =
+    if (lang.language == "en") allPairs
+    else
+      pairsCache.computeIfAbsent(
+        lang.code,
+        _ => {
+          val collator = Collator.getInstance(locale(lang))
+          all
+            .map(c => c.code -> name(c, lang))
+            .sortWith((a, b) => collator.compare(a._2, b._2) < 0)
+        },
+      )
 }

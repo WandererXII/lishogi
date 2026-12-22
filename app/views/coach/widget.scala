@@ -75,7 +75,7 @@ object widget {
                     span(cls := "country")(
                       flagImage(country.code),
                       " ",
-                      country.name,
+                      lila.user.Countries.name(country, ctx.lang),
                     ),
                   )
                 },
