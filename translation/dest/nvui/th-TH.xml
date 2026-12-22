@@ -1,21 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="textualRepresentation">Textual representation</string>
-  <string name="gameInfo">Game info</string>
-  <string name="pieces">Pieces</string>
-  <string name="board">Board</string>
-  <string name="hands">Hands</string>
-  <string name="moves" comment="Followed by list of moves">Moves</string>
-  <string name="currentPosition">Current position</string>
-  <string name="moveForm">Move form</string>
-  <string name="commandInput">Command input</string>
-  <string name="commands">Commands</string>
-  <string name="useArrowKeys">Use arrow keys to navigate in the game. From the command input, press Escape first.</string>
-  <string name="gamePaused">Game paused.</string>
-  <string name="acplPending" comment="ACPL: average centipawn loss. The computer analysis is not finished yet">ACPL pending</string>
-  <string name="acplUnavailable" comment="ACPL: average centipawn loss">ACPL unavailable</string>
-  <string name="selectAMove" comment="First entry of a list of moves">Select a move</string>
-  <plurals name="nbByoyomiPeriodsLeft">
+  <string name="textualRepresentation" comment="Screen reader interface for blind players: main heading of the analysis page, meaning a text version of the board and game.">Textual representation</string>
+  <string name="gameInfo" comment="Screen reader interface for blind players: heading above players, game type and clock details.">Game info</string>
+  <string name="pieces" comment="Screen reader interface for blind players: heading above the list of pieces and their squares. Also labels the piece type category in insights charts. Plural noun, shogi pieces.">Pieces</string>
+  <string name="board" comment="Screen reader interface for blind players: part of a heading reading Board &amp; Hands. Noun: the shogi board.">Board</string>
+  <string name="hands" comment="Screen reader interface for blind players: part of the heading Board &amp; Hands. Pieces in hand: captured shogi pieces that can be dropped (持ち駒), not body parts.">Hands</string>
+  <string name="moves" comment="Screen reader interface for blind players: heading above the list of moves played so far. Plural noun, not a count.">Moves</string>
+  <string name="currentPosition" comment="Screen reader interface for blind players: heading above the description of the current move in analysis. Position means the game position.">Current position</string>
+  <string name="moveForm" comment="Screen reader interface for blind players: heading above the text input used to enter moves and commands.">Move form</string>
+  <string name="commandInput" comment="Screen reader interface for blind players: label of the analysis text field where moves and commands are typed.">Command input</string>
+  <string name="commands" comment="Screen reader interface for blind players: heading above the list of typed commands. Plural noun.">Commands</string>
+  <string name="useArrowKeys" comment="Screen reader interface for blind players: keyboard help on the analysis page. Arrow keys step through the moves of the game; Escape is the key name.">Use arrow keys to navigate in the game. From the command input, press Escape first.</string>
+  <string name="gamePaused" comment="Screen reader interface for blind players: status read aloud at the start of the game summary when the game is paused (adjourned), before words like rated or casual.">Game paused.</string>
+  <string name="acplPending" comment="Screen reader interface for blind players: shown after a player heading while computer analysis is still running. ACPL: average centipawn loss, keep the abbreviation.">ACPL pending</string>
+  <string name="acplUnavailable" comment="Screen reader interface for blind players: shown after a player heading when there is no ACPL (average centipawn loss) value. Keep the abbreviation.">ACPL unavailable</string>
+  <string name="selectAMove" comment="Screen reader interface for blind players: first entry of a dropdown listing one player inaccuracies, mistakes and blunders. Imperative.">Select a move</string>
+  <plurals name="nbByoyomiPeriodsLeft" comment="Screen reader interface for blind players: read after the remaining clock time. %s is the number of byoyomi periods left (shogi overtime; keep the term byoyomi where customary).">
     <item quantity="other">%s byoyomi periods left</item>
   </plurals>
+  <string name="variantNotSupported" comment="Screen reader interface for blind players: warning read aloud at the start.">Sorry, this variant is not supported in blind mode.</string>
+  <string name="xPlayer" comment="Screen reader interface for blind players: before a player's name or statistics. %s is the side, e.g. Sente or Black.">%s player</string>
+  <string name="gameStatus" comment="Screen reader interface for blind players: heading above the state of the game.">Game status</string>
+  <string name="playing" comment="Screen reader interface for blind players: state of the game: it has not finished yet.">Playing</string>
+  <string name="lastMove" comment="Screen reader interface for blind players: heading above the last move.">Last move</string>
+  <string name="yourMove" comment="Screen reader interface for blind players: label of the move field when it is the reader's turn.">Your move</string>
+  <string name="yourClock" comment="Screen reader interface for blind players: heading above the reader's remaining time.">Your clock</string>
+  <string name="opponentClock" comment="Screen reader interface for blind players: heading above the opponent's remaining time.">Opponent clock</string>
+  <string name="actions" comment="Screen reader interface for blind players: heading above buttons such as resign. Plural noun.">Actions</string>
+  <string name="typeInMoveInput" comment="Screen reader interface for blind players: above a list of typed commands. The move input is a text field.">Type these commands in the move input.</string>
+  <string name="typeInCommandInput" comment="Screen reader interface for blind players: above a list of typed commands. The command input is a text field.">Type these commands in the command input.</string>
+  <string name="readClocks" comment="Screen reader interface for blind players: explains the typed command c.">Read clocks.</string>
+  <string name="readLastMove" comment="Screen reader interface for blind players: explains the typed command l.">Read last move.</string>
+  <string name="readPieceLocations" comment="Screen reader interface for blind players: explains the typed command p. Do not translate the examples p N and p k.">Read locations of a piece type. Example: p N, p k.</string>
+  <string name="readRankOrFile" comment="Screen reader interface for blind players: explains the typed command s. Rank: horizontal row, file: vertical column. Do not translate the examples s 1 and scan a.">Read pieces on a rank or file. Example: s 1, scan a.</string>
+  <string name="commandAbort" comment="Screen reader interface for blind players: explains the typed command abort.">Abort game.</string>
+  <string name="commandResign" comment="Screen reader interface for blind players: explains the typed command resign.">Resign game.</string>
+  <string name="commandDraw" comment="Screen reader interface for blind players: explains the typed command draw.">Offer or accept draw.</string>
+  <string name="commandTakeback" comment="Screen reader interface for blind players: explains the typed command takeback.">Offer or accept take back.</string>
+  <string name="notYourTurn" comment="Screen reader interface for blind players: error after typing a move.">Not your turn</string>
+  <string name="invalidMoveX" comment="Screen reader interface for blind players: error after typing a move. %s is what the user typed.">Invalid move/drop: %s</string>
+  <string name="invalidCommand" comment="Screen reader interface for blind players: error after typing a command.">Invalid command</string>
+  <string name="invalidCommandX" comment="Screen reader interface for blind players: error after typing a command. %s is what the user typed.">Invalid command: %s</string>
+  <string name="spectating" comment="Screen reader interface for blind players: start of the game summary when the reader is not playing.">Spectating.</string>
+  <string name="analysisComplete" comment="Screen reader interface for blind players: announcement.">Server-side analysis complete</string>
+  <string name="analysisInProgress" comment="Screen reader interface for blind players: announcement and status.">Server-side analysis in progress</string>
+  <string name="cannotRunAnalysis" comment="Screen reader interface for blind players: error after requesting an analysis.">Cannot run server-side analysis</string>
+  <string name="xRatedY" comment="Screen reader interface for blind players: describes a player. %1$s is a username, %2$s the rating number.">%1$s rated %2$s</string>
 </resources>
