@@ -1,50 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="insights" comment="Feel free to translate to something more natural (like statistics) in your language if insights seems awkward">Игровая аналитика</string>
-  <string name="moves">Ходы</string>
-  <string name="drops">Сбросы</string>
-  <string name="movesAndDrops">Ходы и сбросы</string>
-  <string name="total" comment="Usually in chart legend or tooltip summing other bars">Всего</string>
-  <string name="count" comment="Example: Count: 11 moves">Количество</string>
-  <string name="average">Средний</string>
-  <string name="outcomes" comment="win/draw/loss">Результаты</string>
-  <string name="color" comment="Meaning sente or gote">Цвет</string>
-  <string name="termination" comment="Checkmate, repetition, timeout, etc">Окончание партии</string>
-  <string name="game">Партия</string>
-  <string name="opponents">Соперники</string>
-  <string name="averageOpponentRating">Средний рейтинг соперников</string>
-  <string name="averageOpponentRatingDiff">Средняя разница в рейтинге с соперниками</string>
-  <string name="mostPlayedOpponents">Самые частые соперники</string>
-  <string name="averageAccuracy">Средняя точность</string>
-  <string name="wins">Побед</string>
-  <string name="losses">Поражений</string>
-  <string name="accuracyByMoveNumber">Точность по ходам</string>
-  <string name="accuracyByPiece">Точность по фигурам</string>
-  <string name="times" comment="Move and drop times">Раз</string>
-  <string name="totalTimeSpentThinking">Общее время, затраченное на ход игрока</string>
-  <string name="averageTimePerGame">Среднее время затраченное на ход игрока за игру</string>
-  <string name="averageTimePerMoveOrDrop">Среднее время на ход или сброс</string>
-  <string name="timeSpentThinkingByPiece">Затраченное время по фигурам</string>
-  <string name="movesAndDropsByPiece">Ходов или сбросов по фигурам</string>
-  <string name="capturesByPiece">Захваченные фигуры</string>
-  <string name="mostPlayedOpenings">Самые играемые дебюты</string>
-  <string name="openingMoves">Стартовые ходы</string>
-  <string name="accuracy">Точность</string>
-  <string name="nbOfMovesAndDrops">Количество ходов или сбросов сделанных игроком</string>
-  <string name="nbOfMovesAndDropsPerGame">Количество ходов или сбросов сделанных игроком за игру</string>
-  <string name="nbOfCaptures">Количество захваченных фигур</string>
-  <string name="nbOfPromotions">Количество перевёрнутых фигур</string>
-  <string name="opponentRating">Рейтинг соперника</string>
-  <string name="opponentRatingDiff">Разница рейтингов соперника</string>
-  <string name="totalTimeOfMovesAndDrops">Общее время ходов и сбросов</string>
-  <string name="nbOfGames">Количество партий</string>
-  <string name="weekday">День недели</string>
-  <string name="timeOfDay" comment="Morning,afternoon, evening, night">Время суток</string>
-  <string name="earlyBishopExchange" comment="Were bishops exchanged by the players early in the game">Ранний размен слонами</string>
-  <string name="morning" comment="Time of day">Morning</string>
-  <string name="afternoon" comment="Time of day">Afternoon</string>
-  <string name="evening" comment="Time of day">Evening</string>
-  <string name="night" comment="Time of day">Night</string>
-  <string name="yByX" comment="Custom chart axes, %1$s and %2$s are dropdowns. Example: Accuracy by Weekday">%1$s by %2$s</string>
-  <string name="notAvailable">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
+  <string name="insights" comment="Name of the feature with charts about a player's own games: browser page title after the username, profile page button and user menu link. Translate naturally, e.g. as 'statistics', if 'insights' is awkward.">Игровая аналитика</string>
+  <string name="moves" comment="Plural noun, not a verb. Insights tab heading for statistics about moves, and also the label and chart legend counting board moves as opposed to drops; custom chart option too.">Ходы</string>
+  <string name="drops" comment="Plural noun: shogi drops (placing a captured piece from hand onto the board). Counter label and chart legend next to 'Moves' in insights.">Сбросы</string>
+  <string name="movesAndDrops" comment="Option in the axis dropdown of the custom insights chart: compares board moves with drops (placing pieces from hand).">Ходы и сбросы</string>
+  <string name="total" comment="Noun 'sum'. Chart legend entry for moves and drops (or wins and losses) combined, and tooltip line followed by a value, e.g. 'Total: 12%'.">Всего</string>
+  <string name="count" comment="Noun 'number of items', not a verb. Chart tooltip line followed by a number, e.g. 'Count: 11'.">Количество</string>
+  <string name="average" comment="Noun: average value. Chart tooltip line followed by a number, e.g. 'Average: 12.3'.">Средний</string>
+  <string name="outcomes" comment="Plural noun: game results (win, draw, loss). Insights tab heading and axis option of the custom chart.">Результаты</string>
+  <string name="color" comment="Which side the player had, sente or gote (moves first or second), not a paint colour. Filter label and axis option in insights; follow shogi usage.">Цвет</string>
+  <string name="termination" comment="Heading of a chart showing how games ended: checkmate, resignation, repetition, timeout and so on.">Окончание партии</string>
+  <string name="game" comment="Singular noun. Option in a dropdown of the custom insights chart that selects whether the chart measures whole games or individual moves.">Партия</string>
+  <string name="opponents" comment="Plural noun. Insights tab with statistics about the players faced.">Соперники</string>
+  <string name="averageOpponentRating" comment="Caption under a large number in the insights Opponents tab.">Средний рейтинг соперников</string>
+  <string name="averageOpponentRatingDiff" comment="Caption under a large signed number in the insights Opponents tab: how much the opponents' rating differs from the player's on average.">Средняя разница в рейтинге с соперниками</string>
+  <string name="mostPlayedOpponents" comment="Heading of a table in insights: opponents this player faced most often.">Самые частые соперники</string>
+  <string name="averageAccuracy" comment="Caption under a large percentage in the insights analysis tab: how accurate the player's moves were according to computer analysis.">Средняя точность</string>
+  <string name="wins" comment="Plural noun: games won. Legend of a bar chart showing how games ended.">Побед</string>
+  <string name="losses" comment="Plural noun: games lost. Legend of a bar chart showing how games ended.">Поражений</string>
+  <string name="accuracyByMoveNumber" comment="Heading of a line chart in insights: move accuracy at each move number (turn) of a game.">Точность по ходам</string>
+  <string name="accuracyByPiece" comment="Heading of a bar chart in insights: move accuracy for each type of shogi piece moved or dropped.">Точность по фигурам</string>
+  <string name="times" comment="Plural noun: thinking time spent, not 'occasions' or multiplication. Insights tab heading and axis option of the custom chart.">Раз</string>
+  <string name="totalTimeSpentThinking" comment="Caption under a large duration in insights: all time the player used on their own turns.">Общее время, затраченное на ход игрока</string>
+  <string name="averageTimePerGame" comment="Caption under a large duration in insights: time the player used on their own turns, averaged per game.">Среднее время затраченное на ход игрока за игру</string>
+  <string name="averageTimePerMoveOrDrop" comment="Caption under a large duration in insights: average thinking time per single turn, whether a board move or a drop.">Среднее время на ход или сброс</string>
+  <string name="timeSpentThinkingByPiece" comment="Heading of a bar chart in insights: thinking time for each type of shogi piece moved or dropped.">Затраченное время по фигурам</string>
+  <string name="movesAndDropsByPiece" comment="Heading of a bar chart in insights: how often each type of shogi piece was moved or dropped from hand.">Ходов или сбросов по фигурам</string>
+  <string name="capturesByPiece" comment="Chart heading and tooltip label in insights: how many pieces of each type the player captured. Not the pieces currently held in hand.">Захваченные фигуры</string>
+  <string name="mostPlayedOpenings" comment="Heading of a table in insights: the first moves this player played most often, with win rates. Opening as in the shogi opening phase.">Самые играемые дебюты</string>
+  <string name="openingMoves" comment="Column header of the most played openings table: the first few moves of a game, written in shogi notation below.">Стартовые ходы</string>
+  <string name="accuracy" comment="Noun. Chart legend and axis option in insights: how accurate moves were according to computer analysis.">Точность</string>
+  <string name="nbOfMovesAndDrops" comment="Caption under a large number and axis option in insights: count of all the player's board moves plus drops.">Количество ходов или сбросов сделанных игроком</string>
+  <string name="nbOfMovesAndDropsPerGame" comment="Caption under a large number in insights: average count of the player's board moves and drops in one game.">Количество ходов или сбросов сделанных игроком за игру</string>
+  <string name="nbOfCaptures" comment="Axis option of the custom insights chart: how many pieces the player captured.">Количество захваченных фигур</string>
+  <string name="nbOfPromotions" comment="Axis option of the custom insights chart: how many times a piece was promoted (shogi promotion).">Количество перевёрнутых фигур</string>
+  <string name="opponentRating" comment="Axis option of the custom insights chart: the opponent's rating.">Рейтинг соперника</string>
+  <string name="opponentRatingDiff" comment="Axis option of the custom insights chart: difference between the opponent's rating and the player's.">Разница рейтингов соперника</string>
+  <string name="totalTimeOfMovesAndDrops" comment="Axis option of the custom insights chart: summed thinking time spent on moves and drops.">Общее время ходов и сбросов</string>
+  <string name="nbOfGames" comment="Axis option of the custom insights chart: count of games.">Количество партий</string>
+  <string name="weekday" comment="Noun: day of the week. Axis option of the custom insights chart, grouping games by Monday, Tuesday and so on.">День недели</string>
+  <string name="timeOfDay" comment="Axis option of the custom insights chart, grouping games into morning, afternoon, evening and night.">Время суток</string>
+  <string name="earlyBishopExchange" comment="Axis option of the custom insights chart: whether the players traded bishops early in the game (a shogi opening feature); values are yes or no.">Ранний размен слонами</string>
+  <string name="morning" comment="Part of the day; chart label when games are grouped by time of day.">Morning</string>
+  <string name="afternoon" comment="Part of the day; chart label when games are grouped by time of day.">Afternoon</string>
+  <string name="evening" comment="Part of the day; chart label when games are grouped by time of day.">Evening</string>
+  <string name="night" comment="Part of the day; chart label when games are grouped by time of day.">Night</string>
+  <string name="yByX" comment="Selector under the custom insights chart, e.g. 'Accuracy by Weekday'. %1$s is a dropdown of the measured value, %2$s a dropdown of the grouping; reorder as needed.">%1$s by %2$s</string>
+  <string name="notAvailable" comment="Error text shown in place of an insights chart when loading fails.">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
+  <string name="period" comment="Label of the dropdown in player statistics filters that selects how far back games are included; choices are numbers of days.">Period</string>
+  <string name="promotion" comment="Noun: promotion of a shogi piece. Label of an Insights metric and breakdown (whether a move promoted a piece), in selectors and charts; keep short.">Promotion</string>
 </resources>
