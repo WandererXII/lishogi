@@ -1,204 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="learnShogi">Вучыць сёгі</string>
-	<string name="byPlaying">гуляючы!</string>
-	<string name="menu">Меню</string>
-	<string name="progressX">Прагрэс: %s</string>
-	<string name="resetMyProgress">Скінуць прагрэс</string>
-	<string name="youWillLoseAllYourProgress">Увесь ваш прагрэс будзе скінуты!</string>
-	<string name="play">гуляць!</string>
-	<string name="shogiPieces">Фігуры сёгі</string>
-	<string name="theIntroduction">Увядзенне</string>
-	<string name="introBasics">Давайце вывучым некалькі асноў</string>
-	<string name="introIntro">Ваша падарожжа пачынаецца тут</string>
-	<string name="clickHereAfterYouveChosen">Націсніце тут пасля таго, як вы выбралі дызайн, які вам падабаецца</string>
-	<string name="choosePieceDesign">Важна, каб вы маглі адрозніць свае фігуры, таму пераканайцеся, што вы выбралі правільны набор дэталяў.
+	<string name="learnShogi" comment="Heading of the beginner tutorial, its page title (followed by a dash and the 'by playing!' string) and a link title on the new-player page. Imperative or infinitive phrase.">Вучыць сёгі</string>
+	<string name="byPlaying" comment="Subtitle completing the heading 'Learn shogi': learn it by playing. Also appended to the page title after a dash.">гуляючы!</string>
+	<string name="menu" comment="Link at the top of the lesson side menu that returns to the tutorial's lesson map. Noun; keep short.">Меню</string>
+	<string name="progressX" comment="Label of the tutorial progress bar. %s is a percentage including the % sign, e.g. 45%.">Прагрэс: %s</string>
+	<string name="resetMyProgress" comment="Link on the tutorial home that erases all of the user's lesson progress. Imperative.">Скінуць прагрэс</string>
+	<string name="youWillLoseAllYourProgress" comment="Browser confirmation dialog shown before resetting the tutorial progress.">Увесь ваш прагрэс будзе скінуты!</string>
+	<string name="play" comment="Tiny ribbon on the next lesson card the user has not started yet, inviting them to start it. Imperative verb; very short.">гуляць!</string>
+	<string name="shogiPieces" comment="Heading of the tutorial category with one lesson per shogi piece, on the lesson map and side menu.">Фігуры сёгі</string>
+	<string name="theIntroduction" comment="Name of the first tutorial category and of its only lesson; heading and title on the lesson map and side menu. Noun; keep short.">Увядзенне</string>
+	<string name="introBasics" comment="Subtitle of the Introduction lesson; also the first sentence of the tutorial page's description for link previews.">Давайце вывучым некалькі асноў</string>
+	<string name="introIntro" comment="Introductory line on the start screen of the Introduction lesson; also the second sentence of the tutorial page's description. The journey is learning shogi.">Ваша падарожжа пачынаецца тут</string>
+	<string name="clickHereAfterYouveChosen" comment="Clickable text box over the board in the first Introduction level. Making a move on the starting position also continues.">Націсніце тут пасля таго, як вы выбралі дызайн, які вам падабаецца</string>
+	<string name="choosePieceDesign" comment="Instruction in the panel beside the board in the first Introduction level, board in starting setup. 'Piece set' is the site menu entry for piece graphics; match its translation. Keep the line break.">Важна, каб вы маглі адрозніць свае фігуры, таму пераканайцеся, што вы выбралі правільны набор дэталяў.
 Каб зрабіць гэта, націсніце на зубчастае кола або ваша імя карыстальніка (правы верхні вугал), а затым націсніце на «набор частак»</string>
-	<string name="promotionZone">Калі некаторыя з вашых фігур дасягаюць або пакідаюць першыя тры шэрагі на тэрыторыі суперніка, вы можаце выбраць прасоўванне сваёй фігуры і зрабіць яе мацнейшай.</string>
-	<string name="senteGoesFirst">У сёгі гулец, які ідзе першым, называецца сентэ, а гулец, які ідзе другім, - готэ. Сентэ часам прадстаўлены чорным колерам, а готэ - белым. Каб працягнуць, зрабіце любы рух за сентэ</string>
-	<string name="introCompleteTwo">Цяпер вы ведаеце некаторыя асновы! А пакуль даведайцеся , як рухаюцца асобныя часткі</string>
-	<string name="theRook">Ладдзя</string>
-	<string name="itMovesInStraightLines">Рухаецца па простых лініях</string>
-	<string name="rookIntro">Ладдзя — гэта цяжкая фігура. Ці гатовы вы кіраваць ёй?</string>
-	<string name="rookGoal">Націсніце на ладдзю і давядзіце яе да зорачкі!</string>
-	<string name="grabAllTheStarsRemember">Хапай усе зоркі! Памятайце, каб глядзець за мяжы дошкі</string>
-	<string name="rookPromotion">Ладдзя павышаецца да магутнага дракона. Не забывайце, што вы таксама можаце прасоўваць сваю фігуру, калі пакідаеце зону прасоўвання.</string>
-	<string name="rookSummary">Ладдзя можа пайсці ўверх, уніз, налева альбо направа</string>
-	<string name="dragonSummaryTwo">Яна можа рухацца гэтак жа, як і звычайная ладдзя, але таксама на адно поле ў любым дыяганальным кірунку, што робіць яе значна мацнейшай.</string>
-	<string name="grabAllTheStars">Збярыце ўсе зоркі!</string>
-	<string name="theFewerMoves">Чым менш хадоў вы зробіце,
+	<string name="promotionZone" comment="Instruction in the panel beside the board: a pawn is about to enter the highlighted promotion zone. Ranks are board rows; the zone is the three rows on the opponent's side.">Калі некаторыя з вашых фігур дасягаюць або пакідаюць першыя тры шэрагі на тэрыторыі суперніка, вы можаце выбраць прасоўванне сваёй фігуры і зрабіць яе мацнейшай.</string>
+	<string name="senteGoesFirst" comment="Instruction in the panel beside the board with the starting position. Sente and gote are the shogi terms for first and second player; black and white are the colours used for them.">У сёгі гулец, які ідзе першым, называецца сентэ, а гулец, які ідзе другім, - готэ. Сентэ часам прадстаўлены чорным колерам, а готэ - белым. Каб працягнуць, зрабіце любы рух за сентэ</string>
+	<string name="introCompleteTwo" comment="Message on the completion screen of the Introduction lesson.">Цяпер вы ведаеце некаторыя асновы! А пакуль даведайцеся , як рухаюцца асобныя часткі</string>
+	<string name="theRook" comment="Lesson title for the rook piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Ладдзя</string>
+	<string name="itMovesInStraightLines" comment="Short subtitle under the rook lesson title, on the tutorial map and in the lesson panel. Means horizontally and vertically, not diagonally.">Рухаецца па простых лініях</string>
+	<string name="rookIntro" comment="Introductory line on the start screen of the rook lesson. Command means to control the piece.">Ладдзя — гэта цяжкая фігура. Ці гатовы вы кіраваць ёй?</string>
+	<string name="rookGoal" comment="Instruction in the panel beside the board: one rook and a star target straight ahead. Click the piece to move it onto the star.">Націсніце на ладдзю і давядзіце яе да зорачкі!</string>
+	<string name="grabAllTheStarsRemember" comment="Instruction in the panel beside the board. Board is empty; the rook is in the player's hand (captured pieces area beside the board) and must be dropped. Stars are targets to collect.">Хапай усе зоркі! Памятайце, каб глядзець за мяжы дошкі</string>
+	<string name="rookPromotion" comment="Instruction in the panel beside the board: a rook already in the promotion zone, stars to collect. Dragon is the standard name of the promoted rook.">Ладдзя павышаецца да магутнага дракона. Не забывайце, што вы таксама можаце прасоўваць сваю фігуру, калі пакідаеце зону прасоўвання.</string>
+	<string name="rookSummary" comment="Instruction in the panel beside the board: a single rook with its possible moves highlighted.">Ладдзя можа пайсці ўверх, уніз, налева альбо направа</string>
+	<string name="dragonSummaryTwo" comment="Instruction in the panel beside the board: a single promoted rook (dragon) with its moves highlighted.">Яна можа рухацца гэтак жа, як і звычайная ладдзя, але таксама на адно поле ў любым дыяганальным кірунку, што робіць яе значна мацнейшай.</string>
+	<string name="grabAllTheStars" comment="Level instruction used in the bishop, king, gold and silver lessons: move the piece to collect every star target on the board.">Збярыце ўсе зоркі!</string>
+	<string name="theFewerMoves" comment="Level instruction in the gold and silver general lessons, where pieces collect stars. Points are the level score.">Чым менш хадоў вы зробіце,
 тым больш балаў атрымаеце!</string>
-	<string name="rookComplete">Віншуем! Вы навучыліся хадзіць ладдзёй.</string>
-	<string name="theBishop">Слон</string>
-	<string name="itMovesDiagonally">Рухаецца па дыяганалях</string>
-	<string name="bishopIntro">Далей мы навучымся хадзіць сланом!</string>
-	<string name="ehThereIsNoPiece">Што? На дошцы няма ніякіх фігур. Але гледзіце за межы дошкі, слон! Сюды пападаюць постаці, якія вы захапілі. Вы можаце паставіць іх назад на дошку. Як звычайна, збярыце ўсе зоркі.</string>
-	<string name="bishopPromotion">Перавернуты слон завецца \"канём\".</string>
-	<string name="bishopSummary">Слон рухаецца па дыяганалях на любую колькасць клетак.</string>
-	<string name="horseSummary">Перавернуты слон гэтак жа рухаецца па дыяганалях, але яшчэ на адну клетку ўверх, уніз, направа ці налева.</string>
-	<string name="bishopComplete">Віншуем! Вы навучыліся хадзіць сланом.</string>
-	<string name="theKing">Кароль</string>
-	<string name="theMostImportantPiece">Найважнейшая фігура</string>
-	<string name="kingIntro">Вы - кароль. Калі вы загінеце ў бітве - гульня прайграна.</string>
-	<string name="theKingIsSlow">Кароль рухаецца павольна.</string>
-	<string name="kingSummary">Кароль можа перамяшчацца ў любым напрамку, але толькі на адну клетку.</string>
-	<string name="kingComplete">Вы навучыліся хадзіць каралём!</string>
-	<string name="theKnight">Конь</string>
-	<string name="itMovesInAnLShape">Xодзіць літарай \"Г\"</string>
-	<string name="knightIntro">Асвоіць каня не так проста, бо ён — хітрая фігура.</string>
-	<string name="knightsHaveAFancyWay">Коні маюць мудрагелісты спосаб пераскокваць!</string>
-	<string name="knightSummary">Конь можа рухацца літарай Г, але толькі на два наперад і на адну налева або направа. Яго рух не блакуецца іншымі фігурамі.</string>
-	<string name="pknightSummary">Перавернуты конь ходзіць зусім не так, як звычайны конь, але вы можаце заўважыць, што ён ходзіць аналагічна золату</string>
-	<string name="knightPromotion">Конь таксама можа быць перавернуты. Але будзьце ўважлівыя: яго хады моцна мяняюцца</string>
-	<string name="knightComplete">Віншуем! Вы навучыліся хадзіць канём!</string>
-	<string name="thePawn">Пешка</string>
-	<string name="itMovesForwardOnly">Ходзіць толькі наперад</string>
-	<string name="pawnIntro">Пешкі слабыя, але ў іх шмат патэнцыялу.</string>
-	<string name="pawnsMoveOneSquareOnly">Пешкі ходзяць толькі на адну клетку наперад. Але дасягнуўшы іншага канца дошкі, яны ператвараюцца ў мацнейшую фігуру!</string>
-	<string name="pawnPromotion">Ператварэнне пешкі</string>
-	<string name="pawnComplete">Віншуем! У пешак няма сакрэтаў для вас.</string>
-	<string name="pawnSummary">Пешка - гэта даволі простая фігура для разумення.</string>
-	<string name="tokinSummary">Вы ўжо павінны быць знаёмыя з гэтым шаблонам.</string>
-	<string name="theLance">Дзіда</string>
-	<string name="itMovesStraightForward">Яно можа рухацца толькі ўперад.</string>
-	<string name="lanceIntro">Выкарыстоўвайце яго мудра.</string>
-	<string name="lancesAreStraighforward">Проста рухайцеся наперад, гэта проста.</string>
-	<string name="lancePromotion">Пасля таго як дзіда пераварочваецца, яна ходзіць па-іншаму, але вы ўжо недзе гэта бачылі: яно ходзіць як залаты генерал.</string>
-	<string name="lanceSummary">Ходзіць уперад, вельмі проста.</string>
-	<string name="planceSummaryTwo">Падвышаная дзіда рухаецца гэтак жа, як і залаты генерал.</string>
-	<string name="lanceComplete">Малайчына!</string>
-	<string name="theGold">Залаты генерал</string>
-	<string name="itMovesInAnyDirectionExceptDiagonallyBack">Залаты генерал рухаецца ў любым кірунку, АКРАМЯ дыяганалей назад.</string>
-	<string name="goldIntro">Магчыма, будзе складана запомніць як ён ходзіць, але ў вас усё атрымаецца.</string>
-	<string name="goldDoesntPromote">Золата і кароль - адзіныя постаці, якія нельга перавярнуць.</string>
-	<string name="goldSummary">Паспрабуйце запомніць гэтыя хады, большасць фігур пасля пераварочвання ходзяць менавіта так.</string>
-	<string name="goldComplete">Віншуем! У вас атрымалася.</string>
-	<string name="theSilver">Сярэбраны генерал</string>
-	<string name="itMovesEitherForwardOrDiagonallyBack">Сярэбраны генерал рухаецца наперад і па дыяганалях.</string>
-	<string name="silverIntro">Яшчэ адна незвычайная фігура. Гэта апошняя, абяцаем!</string>
-	<string name="silverPromotion">Перавернуты срэбны генерал ходзіць аналагічна залатому.</string>
-	<string name="silverSummary">Вы, напэўна, запомніце хады фігур пасля некаторай практыкі.</string>
-	<string name="psilverSummary">Гэтак сама, як залаты генэрал.</string>
-	<string name="silverComplete">Віншуем. Вы на кані!</string>
-	<string name="promotion">Гэту фігуру можна перавярнуць.</string>
-	<string name="fundamentals">Асновы</string>
-	<string name="capture">Узяцце</string>
-	<string name="takeTheEnemyPieces">Забярыце фігуры суперніка</string>
-	<string name="captureIntro">Знайдзіце неабароненыя фігуры суперніка і забярыце іх!</string>
-	<string name="takeTheEnemyPiecesAndDontLoseYours">Забярыце ўсе варожыя фігуры! І не страцьце свае.</string>
-	<string name="captureComplete">Віншуем! Цяпер вы ведаеце, як браць фігуры!</string>
-	<string name="pieceDrops">Фігура скідаецца</string>
-	<string name="reuseCapturedPieces">Выкарыстайце варожыя фігуры яшчэ раз</string>
-	<string name="dropIntro">Зноў захапіце ўсё варожыя фігуры, не страціўшы сваіх!</string>
-	<string name="capturedPiecesCanBeDropped">Захопленыя фігуры могуць быць скінуты на дошку падчас вашага ходу</string>
-	<string name="dropLimitations">Вы не можаце скінуць фігуру на занятае поле ці туды, дзе фігура будзе без магчымасці ходу. Фігура, выкліканая ў зону прасоўвання, у дадзены ход не паляпшаецца.
+	<string name="rookComplete" comment="Message on the completion screen of the rook lesson.">Віншуем! Вы навучыліся хадзіць ладдзёй.</string>
+	<string name="theBishop" comment="Lesson title for the bishop piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Слон</string>
+	<string name="itMovesDiagonally" comment="Short subtitle under the bishop lesson title, on the tutorial map and in the lesson panel.">Рухаецца па дыяганалях</string>
+	<string name="bishopIntro" comment="Introductory line on the start screen of the bishop lesson.">Далей мы навучымся хадзіць сланом!</string>
+	<string name="ehThereIsNoPiece" comment="Instruction in the panel beside the board: the board is empty and a bishop is in the player's hand, the area beside the board holding captured pieces. It must be dropped, then collect the stars.">Што? На дошцы няма ніякіх фігур. Але гледзіце за межы дошкі, слон! Сюды пападаюць постаці, якія вы захапілі. Вы можаце паставіць іх назад на дошку. Як звычайна, збярыце ўсе зоркі.</string>
+	<string name="bishopPromotion" comment="Instruction in the panel beside the board in the bishop lesson. Horse is the shogi name of the promoted bishop (dragon horse), not the chess knight.">Перавернуты слон завецца \"канём\".</string>
+	<string name="bishopSummary" comment="Instruction in the panel beside the board: a single bishop with its moves highlighted.">Слон рухаецца па дыяганалях на любую колькасць клетак.</string>
+	<string name="horseSummary" comment="Instruction in the panel beside the board: a single promoted bishop (horse) with its moves highlighted.">Перавернуты слон гэтак жа рухаецца па дыяганалях, але яшчэ на адну клетку ўверх, уніз, направа ці налева.</string>
+	<string name="bishopComplete" comment="Message on the completion screen of the bishop lesson. Meaning: you now know how to use it.">Віншуем! Вы навучыліся хадзіць сланом.</string>
+	<string name="theKing" comment="Lesson title for the king piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Кароль</string>
+	<string name="theMostImportantPiece" comment="Short subtitle under the king lesson title, on the tutorial map and in the lesson panel.">Найважнейшая фігура</string>
+	<string name="kingIntro" comment="Introductory line on the start screen of the king lesson. The player is cast as the king; 'fall' means being captured or mated.">Вы - кароль. Калі вы загінеце ў бітве - гульня прайграна.</string>
+	<string name="theKingIsSlow" comment="Instruction in the panel beside the board: the king must walk several squares to a star.">Кароль рухаецца павольна.</string>
+	<string name="kingSummary" comment="Instruction in the panel beside the board: a single king with its moves highlighted.">Кароль можа перамяшчацца ў любым напрамку, але толькі на адну клетку.</string>
+	<string name="kingComplete" comment="Message on the completion screen of the king lesson. Wordplay: the commander is the king.">Вы навучыліся хадзіць каралём!</string>
+	<string name="theKnight" comment="Lesson title for the knight piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Конь</string>
+	<string name="itMovesInAnLShape" comment="Short subtitle under the knight lesson title, on the tutorial map and in the lesson panel. The shogi knight jumps only forward.">Xодзіць літарай \"Г\"</string>
+	<string name="knightIntro" comment="Introductory line on the start screen of the knight lesson.">Асвоіць каня не так проста, бо ён — хітрая фігура.</string>
+	<string name="knightsHaveAFancyWay" comment="Instruction in the panel beside the board: a single knight jumping to stars.">Коні маюць мудрагелісты спосаб пераскокваць!</string>
+	<string name="knightSummary" comment="Instruction in the panel beside the board: a single knight with its moves highlighted.">Конь можа рухацца літарай Г, але толькі на два наперад і на адну налева або направа. Яго рух не блакуецца іншымі фігурамі.</string>
+	<string name="pknightSummary" comment="Instruction in the panel beside the board: a single promoted knight with its moves highlighted. Gold general is the piece.">Перавернуты конь ходзіць зусім не так, як звычайны конь, але вы можаце заўважыць, што ён ходзіць аналагічна золату</string>
+	<string name="knightPromotion" comment="Instruction in the panel beside the board in the knight lesson, with stars deep enough that the knight must promote. 'His' refers to the knight piece.">Конь таксама можа быць перавернуты. Але будзьце ўважлівыя: яго хады моцна мяняюцца</string>
+	<string name="knightComplete" comment="Message on the completion screen of the knight lesson.">Віншуем! Вы навучыліся хадзіць канём!</string>
+	<string name="thePawn" comment="Lesson title for the pawn piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Пешка</string>
+	<string name="itMovesForwardOnly" comment="Short subtitle under the pawn lesson title, on the tutorial map and in the lesson panel. A marching order to the pawn: it only moves forward.">Ходзіць толькі наперад</string>
+	<string name="pawnIntro" comment="Introductory line on the start screen of the pawn lesson.">Пешкі слабыя, але ў іх шмат патэнцыялу.</string>
+	<string name="pawnsMoveOneSquareOnly" comment="Instruction in the panel beside the board: a single pawn moving toward a star. Unlike in chess, shogi pawns capture straight ahead.">Пешкі ходзяць толькі на адну клетку наперад. Але дасягнуўшы іншага канца дошкі, яны ператвараюцца ў мацнейшую фігуру!</string>
+	<string name="pawnPromotion" comment="Instruction in the panel beside the board in the pawn lesson. The promoted pawn moves like the gold general.">Ператварэнне пешкі</string>
+	<string name="pawnComplete" comment="Message on the completion screen of the pawn lesson. Meaning: you know everything about pawns.">Віншуем! У пешак няма сакрэтаў для вас.</string>
+	<string name="pawnSummary" comment="Instruction in the panel beside the board: a single pawn with its one move highlighted.">Пешка - гэта даволі простая фігура для разумення.</string>
+	<string name="tokinSummary" comment="Instruction in the panel beside the board: a promoted pawn (tokin) with its moves highlighted. The pattern is the gold general's movement.">Вы ўжо павінны быць знаёмыя з гэтым шаблонам.</string>
+	<string name="theLance" comment="Lesson title for the lance piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Дзіда</string>
+	<string name="itMovesStraightForward" comment="Short subtitle under the lance lesson title, on the tutorial map and in the lesson panel.">Яно можа рухацца толькі ўперад.</string>
+	<string name="lanceIntro" comment="Introductory line on the start screen of the lance lesson. 'It' is the lance.">Выкарыстоўвайце яго мудра.</string>
+	<string name="lancesAreStraighforward" comment="Instruction in the panel beside the board: a single lance with stars straight ahead.">Проста рухайцеся наперад, гэта проста.</string>
+	<string name="lancePromotion" comment="Instruction in the panel beside the board in the lance lesson, two lances on the board. The promoted lance moves like the gold general.">Пасля таго як дзіда пераварочваецца, яна ходзіць па-іншаму, але вы ўжо недзе гэта бачылі: яно ходзіць як залаты генерал.</string>
+	<string name="lanceSummary" comment="Instruction in the panel beside the board: a single lance with its moves highlighted. Subject is the lance.">Ходзіць уперад, вельмі проста.</string>
+	<string name="planceSummaryTwo" comment="Instruction in the panel beside the board: a single promoted lance with its moves highlighted.">Падвышаная дзіда рухаецца гэтак жа, як і залаты генерал.</string>
+	<string name="lanceComplete" comment="Message on the completion screen of the lance lesson. Praise to the player.">Малайчына!</string>
+	<string name="theGold" comment="Lesson title for the gold general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Залаты генерал</string>
+	<string name="itMovesInAnyDirectionExceptDiagonallyBack" comment="Short subtitle under the gold general lesson title, on the tutorial map and in the lesson panel. One square at a time; 'back' is toward the player's own side.">Залаты генерал рухаецца ў любым кірунку, АКРАМЯ дыяганалей назад.</string>
+	<string name="goldIntro" comment="Introductory line on the start screen of the gold general lesson.">Магчыма, будзе складана запомніць як ён ходзіць, але ў вас усё атрымаецца.</string>
+	<string name="goldDoesntPromote" comment="Instruction in the panel beside the board in the gold general lesson. Means these two pieces can never be promoted.">Золата і кароль - адзіныя постаці, якія нельга перавярнуць.</string>
+	<string name="goldSummary" comment="Instruction in the panel beside the board: a single gold general with its moves highlighted.">Паспрабуйце запомніць гэтыя хады, большасць фігур пасля пераварочвання ходзяць менавіта так.</string>
+	<string name="goldComplete" comment="Praise on the gold general lesson's completion screen; also the default message when a user finishes an interactive study lesson. Keep it general: you have done it or mastered it.">Віншуем! У вас атрымалася.</string>
+	<string name="theSilver" comment="Lesson title for the silver general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Сярэбраны генерал</string>
+	<string name="itMovesEitherForwardOrDiagonallyBack" comment="Short subtitle under the silver general lesson title, on the tutorial map and in the lesson panel. One square: forward, diagonally forward or diagonally back.">Сярэбраны генерал рухаецца наперад і па дыяганалях.</string>
+	<string name="silverIntro" comment="Introductory line on the start screen of the silver general lesson. It is the last of the pieces with unusual movement to be taught.">Яшчэ адна незвычайная фігура. Гэта апошняя, абяцаем!</string>
+	<string name="silverPromotion" comment="Instruction in the panel beside the board in the silver general lesson. 'His' refers to the silver general piece.">Перавернуты срэбны генерал ходзіць аналагічна залатому.</string>
+	<string name="silverSummary" comment="Instruction in the panel beside the board: a single silver general with its moves highlighted.">Вы, напэўна, запомніце хады фігур пасля некаторай практыкі.</string>
+	<string name="psilverSummary" comment="Instruction in the panel beside the board: a single promoted silver with its moves highlighted. It moves like the gold general.">Гэтак сама, як залаты генэрал.</string>
+	<string name="silverComplete" comment="Message on the completion screen of the silver general lesson. 'On a roll' means doing very well, one success after another.">Віншуем. Вы на кані!</string>
+	<string name="fundamentals" comment="Heading of a tutorial category (capture, drops, defence, check, mate) on the lesson map and side menu. Noun: the basics.">Асновы</string>
+	<string name="capture" comment="Title of the lesson on capturing pieces, on the lesson map, side menu and lesson panel. Noun (the act of capturing), keep short.">Узяцце</string>
+	<string name="takeTheEnemyPieces" comment="Subtitle of the Capture lesson and instruction of its first level, where a lance captures the opponent's pieces. Imperative.">Забярыце фігуры суперніка</string>
+	<string name="captureIntro" comment="Introductory line on the start screen of the Capture lesson. Undefended pieces are those that cannot be recaptured.">Знайдзіце неабароненыя фігуры суперніка і забярыце іх!</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours" comment="Level instruction in the capture and piece drop lessons: capture all opponent pieces without letting any of yours be taken. Keep the line break.">Забярыце ўсе варожыя фігуры! І не страцьце свае.</string>
+	<string name="captureComplete" comment="Completion screen message for both the Capture lesson and the Piece drops lesson. Fight means playing with the pieces.">Віншуем! Цяпер вы ведаеце, як браць фігуры!</string>
+	<string name="pieceDrops" comment="Title of the lesson on drops (placing captured pieces from hand back on the board). Noun, use the shogi term; keep short.">Фігура скідаецца</string>
+	<string name="reuseCapturedPieces" comment="Short subtitle under the Piece drops lesson title, on the tutorial map and in the lesson panel. Imperative.">Выкарыстайце варожыя фігуры яшчэ раз</string>
+	<string name="dropIntro" comment="Introductory line on the start screen of the Piece drops lesson.">Зноў захапіце ўсё варожыя фігуры, не страціўшы сваіх!</string>
+	<string name="capturedPiecesCanBeDropped" comment="Instruction in the panel beside the board in the first drop level. Dropped is the shogi drop: placing a captured piece from hand onto the board.">Захопленыя фігуры могуць быць скінуты на дошку падчас вашага ходу</string>
+	<string name="dropLimitations" comment="Instruction in the panel beside the board: the player holds a pawn in hand; forbidden squares are circled. Drop and promotion are shogi terms. Keep the line break.">Вы не можаце скінуць фігуру на занятае поле ці туды, дзе фігура будзе без магчымасці ходу. Фігура, выкліканая ў зону прасоўвання, у дадзены ход не паляпшаецца.
 З\'ешце чужыя постаці.</string>
-	<string name="youCannotHaveTwoUnpromotedPawns">Вы не можаце мець дзве непавышаныя пешкі на адной лініі.</string>
-	<string name="protection">Абарона</string>
-	<string name="keepYourPiecesSafe">Бараніце вашы фігуры</string>
-	<string name="protectionIntro">Вызначыце, якія вашы фігуры атакуе супернік, і абараніце іх!</string>
-	<string name="protectionComplete">Віншуем! Кожная абароненая фігура – крок да перамогі!</string>
-	<string name="escape">Вас атакуюць! Ухіліцеся ад пагрозы!</string>
-	<string name="noEscape">Няма куды бегчы,
+	<string name="youCannotHaveTwoUnpromotedPawns" comment="Level instruction in the drop lesson stating the two-pawns (nifu) rule. File is a vertical column of the board.">Вы не можаце мець дзве непавышаныя пешкі на адной лініі.</string>
+	<string name="protection" comment="Title of the lesson on defending your own pieces, on the lesson map, side menu and lesson panel. Noun; keep short.">Абарона</string>
+	<string name="keepYourPiecesSafe" comment="Short subtitle under the Protection lesson title, on the tutorial map and in the lesson panel. Imperative.">Бараніце вашы фігуры</string>
+	<string name="protectionIntro" comment="Introductory line on the start screen of the Protection lesson.">Вызначыце, якія вашы фігуры атакуе супернік, і абараніце іх!</string>
+	<string name="protectionComplete" comment="Message on the completion screen of the Protection lesson. Proverb-like: saving your own piece is as good as winning one.">Віншуем! Кожная абароненая фігура – крок да перамогі!</string>
+	<string name="escape" comment="Level instruction in the Protection lesson: one of your pieces (not necessarily the king) is attacked, move it to safety. Keep the line break.">Вас атакуюць! Ухіліцеся ад пагрозы!</string>
+	<string name="noEscape" comment="Level instruction in the Protection lesson: an attacked piece cannot move away, but another piece can defend it. Keep the line break.">Няма куды бегчы,
 але вы можаце абараніцца!</string>
-	<string name="makeSureAllSafe">Пераканайцеся ў тым, што ўсе вашыя фігуры ў небяспецы!</string>
-	<string name="dontForgetYouCanDropToDefend">Не забывайце, што вы можаце скінуць фігуры для абароны!</string>
-	<string name="dontLetThemTakeAnyUndefendedPiece">Не дайце ім забраць
+	<string name="makeSureAllSafe" comment="Level instruction in the Protection lesson: play one move so that no piece can be captured for free.">Пераканайцеся ў тым, што ўсе вашыя фігуры ў небяспецы!</string>
+	<string name="dontForgetYouCanDropToDefend" comment="Level instruction in the Protection lesson, with pieces in hand. Drop is the shogi drop; defend your own pieces.">Не забывайце, што вы можаце скінуць фігуры для абароны!</string>
+	<string name="dontLetThemTakeAnyUndefendedPiece" comment="Level instruction in the Protection lesson. 'Them' is the opponent; undefended pieces are yours. Keep the line break.">Не дайце ім забраць
 ніводнай неабароненай фігуры!</string>
-	<string name="checkInOne">Шах у адзін ход</string>
-	<string name="attackTheOpponentsKing">Атакуйце караля суперніка</string>
-	<string name="checkInOneIntro">Каб абвясціць шах, нападайце на караля суперніка. Ён вымушаны будзе бараніцца!</string>
-	<string name="checkInOneGoal">Нападзіце на караля суперніка
+	<string name="checkInOne" comment="Title of the lesson on giving check in a single move. Check is the shogi check (oute); noun phrase, keep short.">Шах у адзін ход</string>
+	<string name="attackTheOpponentsKing" comment="Short subtitle under the Check in one lesson title, on the tutorial map and in the lesson panel. Imperative.">Атакуйце караля суперніка</string>
+	<string name="checkInOneIntro" comment="Introductory line on the start screen of the Check in one lesson. Check is used as a verb; 'they' is the opponent.">Каб абвясціць шах, нападайце на караля суперніка. Ён вымушаны будзе бараніцца!</string>
+	<string name="checkInOneGoal" comment="Level instruction in the Check in one lesson: give check, attacking the opponent's king, with a single move. Keep the line break.">Нападзіце на караля суперніка
 за адзін ход!</string>
-	<string name="checkInOneComplete">Віншуем! Вы паставілі шах свайму суперніку, вымусіўшы яго бараніць свайго караля!</string>
-	<string name="outOfCheck">Сыход з-пад шаха</string>
-	<string name="defendYourKing">Абараніце свайго караля</string>
-	<string name="outOfCheckIntro">Вам шах! Вы павінны сыходзіць ці бараніцца ад атакі.</string>
-	<string name="ifYourKingIsAttacked">Калі ваш кароль быў атакаваны, вы павінны справіцца з нападам.</string>
-	<string name="escapeWithTheKing">Адводзьце свайго караля!</string>
-	<string name="theKingCannotEscapeButBlock">Каралю няма куды бегчы, але можна абараніцца!</string>
-	<string name="youCanGetOutOfCheckByTaking">Вы можаце забраць фігуру, якая ставіць шах.</string>
-	<string name="getOutOfCheck">Адыдзіце ад шаха!</string>
-	<string name="watchOutForYourOpponentsReply">Сцеражыцеся адказу апанента!</string>
-	<string name="outOfCheckComplete">Віншуем! Цяпер вы ведаеце, як абараніць свайго караля ад шаха!</string>
-	<string name="mateInOne">Мат у адзін ход</string>
-	<string name="defeatTheOpponentsKing">Вазьміце верх над каралём суперніка</string>
-	<string name="mateInOneIntro">Вы перамагаеце, калі ваш супернік не можа абараніць караля ад шаха.</string>
-	<string name="toWinInShogi">Каб выйграць у сёгі, пастаўце каралю апанента такі шах ад якога ён не зможа абараніцца. Гэта называецца мата ці цумэ.</string>
-	<string name="dropsCommonDeliverMate">Скід фігуры - гэта вельмі распаўсюджаны шлях таго, як паставіць мату.</string>
-	<string name="attackYourOpponentsKing">Атакуйце караля вашага суперніка такім чынам, каб яго няможна было абараніць!</string>
-	<string name="chooseYourPieceCarefully">Выбірайце фігуру старанна!</string>
-	<string name="mateWithADroppedPawnIs">Мата са скідам пешкі з\'яўляецца парушэннем правілаў - у рэальнай гульні вы б былі дыскваліфікаваны!</string>
-	<string name="mateWithAPushedPawnIs">Мата падсунутай пешкай дазволена</string>
-	<string name="mateInOneComplete">Віншуем! Вось так перамагаюць у шахматах!</string>
-	<string name="intermediate">Прамежкавы этап</string>
-	<string name="boardSetup">Пазіцыя на дошцы</string>
-	<string name="howTheGameStarts">Пачатак шахматнай партыі</string>
-	<string name="boardSetupIntro">Абодва войскі сустракаюцца адно з адным, гатовыя да бітвы.</string>
-	<string name="thisIsTheInitialPosition">Гэта - пачатковая пазіцыя ў шахматах! Зрабіце любы ход, каб працягнуць.</string>
-	<string name="firstPlaceTheKing">Ёсць два традыцыйныя шляхі выстаўлення фігур да гульні. Мы навучым вас стылю Оохаши (大橋), самому часта выкарыстоўваным прафесіяналамі. Кароль ідзе першым. Перасуньце караля ў цэнтральны квадрат вашага задняга шэрагу.
+	<string name="checkInOneComplete" comment="Message on the completion screen of the Check in one lesson.">Віншуем! Вы паставілі шах свайму суперніку, вымусіўшы яго бараніць свайго караля!</string>
+	<string name="outOfCheck" comment="Title of the lesson on getting your king out of check. Short noun phrase meaning escaping check.">Сыход з-пад шаха</string>
+	<string name="defendYourKing" comment="Short subtitle under the Out of check lesson title, on the tutorial map and in the lesson panel. Imperative.">Абараніце свайго караля</string>
+	<string name="outOfCheckIntro" comment="Introductory line on the start screen of the Out of check lesson. Escape means moving the king; block means putting a piece in between.">Вам шах! Вы павінны сыходзіць ці бараніцца ад атакі.</string>
+	<string name="ifYourKingIsAttacked" comment="Instruction in the panel beside the board: the player's king is in check from a rook.">Калі ваш кароль быў атакаваны, вы павінны справіцца з нападам.</string>
+	<string name="escapeWithTheKing" comment="Instruction in the panel beside the board: the player is in check and must move the king away.">Адводзьце свайго караля!</string>
+	<string name="theKingCannotEscapeButBlock" comment="Level instruction when in check and the king cannot move: put a piece between the king and the attacker. Keep the line break.">Каралю няма куды бегчы, але можна абараніцца!</string>
+	<string name="youCanGetOutOfCheckByTaking" comment="Instruction in the panel beside the board in the Out of check lesson. Taking means capturing the piece giving check. Keep the line break.">Вы можаце забраць фігуру, якая ставіць шах.</string>
+	<string name="getOutOfCheck" comment="Level instruction in the Out of check lesson: the player must answer the check by any method. Imperative.">Адыдзіце ад шаха!</string>
+	<string name="watchOutForYourOpponentsReply" comment="Level instruction in the Out of check lesson: some ways of escaping check lose to the opponent's next move.">Сцеражыцеся адказу апанента!</string>
+	<string name="outOfCheckComplete" comment="Message on the completion screen of the Out of check lesson. Taken means captured; a king is never actually captured.">Віншуем! Цяпер вы ведаеце, як абараніць свайго караля ад шаха!</string>
+	<string name="mateInOne" comment="Title of the lesson on checkmating in one move (one-move tsume). Short noun phrase.">Мат у адзін ход</string>
+	<string name="defeatTheOpponentsKing" comment="Short subtitle under the Mate in one lesson title, on the tutorial map and in the lesson panel. Imperative.">Вазьміце верх над каралём суперніка</string>
+	<string name="mateInOneIntro" comment="Introductory line on the start screen of the Mate in one lesson.">Вы перамагаеце, калі ваш супернік не можа абараніць караля ад шаха.</string>
+	<string name="toWinInShogi" comment="Instruction in the panel beside the board in the first mate level. Explains checkmate; tsume is the Japanese shogi term and may stay as is.">Каб выйграць у сёгі, пастаўце каралю апанента такі шах ад якога ён не зможа абараніцца. Гэта называецца мата ці цумэ.</string>
+	<string name="dropsCommonDeliverMate" comment="Instruction in the panel beside the board in a mate level where a piece is dropped from hand. Drops is the plural shogi noun; mate is checkmate.">Скід фігуры - гэта вельмі распаўсюджаны шлях таго, як паставіць мату.</string>
+	<string name="attackYourOpponentsKing" comment="Level instruction in the Mate in one lesson: give checkmate, a check the opponent cannot answer. Keep the line break.">Атакуйце караля вашага суперніка такім чынам, каб яго няможна было абараніць!</string>
+	<string name="chooseYourPieceCarefully" comment="Level instruction in the Mate in one lesson: several pieces are in hand and only the right one gives checkmate.">Выбірайце фігуру старанна!</string>
+	<string name="mateWithADroppedPawnIs" comment="Instruction in the panel beside the board: states the drop-pawn mate rule (uchifuzume). Forfeited means you immediately lose the game.">Мата са скідам пешкі з\'яўляецца парушэннем правілаў - у рэальнай гульні вы б былі дыскваліфікаваны!</string>
+	<string name="mateWithAPushedPawnIs" comment="Instruction in the panel beside the board: mate given by advancing a pawn already on the board is legal (unlike mate by a dropped pawn).">Мата падсунутай пешкай дазволена</string>
+	<string name="mateInOneComplete" comment="Message on the completion screen of the Mate in one lesson.">Віншуем! Вось так перамагаюць у шахматах!</string>
+	<string name="intermediate" comment="Heading of a tutorial category (board setup, repetition) on the lesson map and side menu. Adjective: intermediate level.">Прамежкавы этап</string>
+	<string name="boardSetup" comment="Title of the lesson on arranging the pieces before a game. Noun; keep short.">Пазіцыя на дошцы</string>
+	<string name="howTheGameStarts" comment="Short subtitle under the Board setup lesson title, on the tutorial map and in the lesson panel.">Пачатак шахматнай партыі</string>
+	<string name="boardSetupIntro" comment="Introductory line on the start screen of the Board setup lesson. The armies are the two sides' pieces.">Абодва войскі сустракаюцца адно з адным, гатовыя да бітвы.</string>
+	<string name="thisIsTheInitialPosition" comment="Instruction in the panel beside the board showing the full starting position. Keep the line breaks.">Гэта - пачатковая пазіцыя ў шахматах! Зрабіце любы ход, каб працягнуць.</string>
+	<string name="firstPlaceTheKing" comment="Instruction in the panel beside the board at the start of the piece setup exercise. Ohashi is one of the two traditional setup styles (with Ito); back rank is the row nearest the player. Keep the trailing line break.">Ёсць два традыцыйныя шляхі выстаўлення фігур да гульні. Мы навучым вас стылю Оохаши (大橋), самому часта выкарыстоўваным прафесіяналамі. Кароль ідзе першым. Перасуньце караля ў цэнтральны квадрат вашага задняга шэрагу.
 </string>
-	<string name="dropAGold">Скіньце залатога генерала на левы бок караля, затым выставце іншага залатога генерала па правую частку.</string>
-	<string name="thenPlaceASilver">Затым пакладзеце сярэбранага генерала побач з левым залатым генералам і сярэбранага генерала з правым залатым генералам.</string>
-	<string name="dropTheKnights">Скіньце каней такім жа чынам, як вы скінулі сярэбраных генералаў.Ваш супраціўнік будзе ўжываць стыль Іто (伊藤).</string>
-	<string name="dropTheLances">Скіньце дзіды. Ваш праціўнік пачне расстаўляць пешкі злева направа перад дзідамі. Гэта стыль Іто.</string>
-	<string name="placeTheBishopThenRook">Пастаўце слана над левым канём, затым ладдзю над правым канём. Вядома, у рэальных гульнях няма неабходнасці быць сінхранізаваным са сваім апанентам падчас налады.</string>
-	<string name="placeThePawns">Нарэшце, на 3-м рангу скіньце пешкі гэтак жа, як вы расставілі фігуры задняга рангу. Круг будзе вашым правадніком.</string>
-	<string name="pushingThe3rdPawn">Пханне 3-й пешкі, каб адкрыць дыяганаль слана, з\'яўляецца найбольш распаўсюджаным першым ходам. Зрабіце гэты крок, каб працягнуць.</string>
-	<string name="boardSetupComplete">Віншуем! Зараз вы ведаеце, як ставіць фігуры на шахматнай дошцы.</string>
-	<string name="repetition">Паўтарэнне</string>
-	<string name="fourfoldRepetitionIsADrawExcept">Чатырохразовае паўтарэнне - гэта нічыя, за выключэннем...</string>
-	<string name="repetitionIntro">Чатырохразовае паўтарэнне - нічыя, вечны чэк - пройгрыш.</string>
-	<string name="ifTheSamePositionOccurs">Калі тая ж пазіцыя сустракаецца ў сёгі 4 разы, гэта аўтаматычная нічыя. Такая сітуацыя называецца сеннічіт (日 日.). Зрабіце адзіны законны крок.</string>
-	<string name="perpetualCheckIsALoss">Але пастаяннае чыненьне шаха караля супраціўніка - гэта пройгрыш для стараны, якая робіць шах. Да няшчасця для вашага супраціўніка, яны не ведаюць! Зрабіце адзіны законны крок.</string>
-	<string name="boardFlippedFindBestMove">Дошка была проста перагорнута. Які найлепшы ход тут?</string>
-	<string name="repetitionComplete">Ідэя, якая ляжыць у аснове таго, што пастаянны шах з\'яўляецца пройгрышам, заключаецца ў тым, каб ніхто не змог навязаць нічыю.</string>
-	<string name="advanced">Прасунуты этап</string>
-	<string name="pieceValue">Каштоўнасць фігур</string>
-	<string name="evaluatePieceStrength">Ацаніце сілу фігуры</string>
-	<string name="pieceValueIntroNew">Фігуры з высокай мабільнасцю маюць больш высокую каштоўнасць.
+	<string name="dropAGold" comment="Instruction in the panel beside the board in the setup lesson: place gold generals from hand on both sides of the king, as seen by the player. Gold is the gold general.">Скіньце залатога генерала на левы бок караля, затым выставце іншага залатога генерала па правую частку.</string>
+	<string name="thenPlaceASilver" comment="Instruction in the panel beside the board in the setup lesson. Silver and gold are the silver and gold generals; left and right as seen by the player.">Затым пакладзеце сярэбранага генерала побач з левым залатым генералам і сярэбранага генерала з правым залатым генералам.</string>
+	<string name="dropTheKnights" comment="Instruction in the panel beside the board in the setup lesson. Itou is the other traditional piece setup style; keep the Japanese characters.">Скіньце каней такім жа чынам, як вы скінулі сярэбраных генералаў.Ваш супраціўнік будзе ўжываць стыль Іто (伊藤).</string>
+	<string name="dropTheLances" comment="Instruction in the panel beside the board in the setup lesson. The opponent, following the Ito style, places some pawns before their lances.">Скіньце дзіды. Ваш праціўнік пачне расстаўляць пешкі злева направа перад дзідамі. Гэта стыль Іто.</string>
+	<string name="placeTheBishopThenRook" comment="Instruction in the panel beside the board in the setup lesson. Above means one row in front of the knight, toward the opponent.">Пастаўце слана над левым канём, затым ладдзю над правым канём. Вядома, у рэальных гульнях няма неабходнасці быць сінхранізаваным са сваім апанентам падчас налады.</string>
+	<string name="placeThePawns" comment="Instruction in the panel beside the board in the setup lesson. 3rd rank counts from the player's side; a circle on the board marks where to drop each pawn.">Нарэшце, на 3-м рангу скіньце пешкі гэтак жа, як вы расставілі фігуры задняга рангу. Круг будзе вашым правадніком.</string>
+	<string name="pushingThe3rdPawn" comment="Instruction in the panel beside the board: the pawn to advance is marked by an arrow (the third from the player's left). The diagonal is the bishop's line of movement.">Пханне 3-й пешкі, каб адкрыць дыяганаль слана, з\'яўляецца найбольш распаўсюджаным першым ходам. Зрабіце гэты крок, каб працягнуць.</string>
+	<string name="boardSetupComplete" comment="Message on the completion screen of the Board setup lesson.">Віншуем! Зараз вы ведаеце, як ставіць фігуры на шахматнай дошцы.</string>
+	<string name="repetition" comment="Title of the lesson on the repetition rule (sennichite). Noun; keep short.">Паўтарэнне</string>
+	<string name="fourfoldRepetitionIsADrawExcept" comment="Short subtitle under the Repetition lesson title, on the tutorial map and in the lesson panel. The exception, perpetual check, is revealed in the lesson.">Чатырохразовае паўтарэнне - гэта нічыя, за выключэннем...</string>
+	<string name="repetitionIntro" comment="Introductory line on the start screen of the Repetition lesson. These are two separate sentences; perpetual check is checking continuously until the position repeats, which loses.">Чатырохразовае паўтарэнне - нічыя, вечны чэк - пройгрыш.</string>
+	<string name="ifTheSamePositionOccurs" comment="Instruction in the panel beside the board: kings shuffle back and forth while a counter counts repetitions. Sennichite is the Japanese term; keep the characters.">Калі тая ж пазіцыя сустракаецца ў сёгі 4 разы, гэта аўтаматычная нічыя. Такая сітуацыя называецца сеннічіт (日 日.). Зрабіце адзіны законны крок.</string>
+	<string name="perpetualCheckIsALoss" comment="Instruction in the panel beside the board: the opponent keeps checking the player's king and will lose by repetition. 'They' is the opponent.">Але пастаяннае чыненьне шаха караля супраціўніка - гэта пройгрыш для стараны, якая робіць шах. Да няшчасця для вашага супраціўніка, яны не ведаюць! Зрабіце адзіны законны крок.</string>
+	<string name="boardFlippedFindBestMove" comment="Instruction in the panel beside the board: sides are swapped, so the player now plays the side that was giving perpetual check.">Дошка была проста перагорнута. Які найлепшы ход тут?</string>
+	<string name="repetitionComplete" comment="Message on the completion screen of the Repetition lesson.">Ідэя, якая ляжыць у аснове таго, што пастаянны шах з\'яўляецца пройгрышам, заключаецца ў тым, каб ніхто не змог навязаць нічыю.</string>
+	<string name="advanced" comment="Heading of the last tutorial category (piece value) on the lesson map and side menu. Adjective: advanced level.">Прасунуты этап</string>
+	<string name="pieceValue" comment="Title of the lesson on how much each piece is worth. Noun; keep short.">Каштоўнасць фігур</string>
+	<string name="evaluatePieceStrength" comment="Short subtitle under the Piece value lesson title, on the tutorial map and in the lesson panel. Imperative or infinitive: judge how strong pieces are.">Ацаніце сілу фігуры</string>
+	<string name="pieceValueIntroNew" comment="Introductory line on the start screen of the Piece value lesson. Mobility is how freely a piece moves. Keep the line break.">Фігуры з высокай мабільнасцю маюць больш высокую каштоўнасць.
 Кароль бясцэнны ! Страціць караля азначае прайграць гульню.</string>
-	<string name="pawnsAreTheLeastValuable">Пешкі - найменш каштоўныя фігуры, за імі ідуць дзіды. Коні трохі больш каштоўныя, чым дзіды.
+	<string name="pawnsAreTheLeastValuable" comment="Instruction in the panel beside the board: a piece can capture one of several opponent pieces. Pawns, lances, knights are shogi pieces. Keep the line break.">Пешкі - найменш каштоўныя фігуры, за імі ідуць дзіды. Коні трохі больш каштоўныя, чым дзіды.
 Вазьміце самую каштоўную фігуру.</string>
-	<string name="knightSilverGold">Конь &lt; Срэбра &lt; Золата
+	<string name="knightSilverGold" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; names are the knight, silver general and gold general. Keep the line break.">Конь &lt; Срэбра &lt; Золата
 Вазьміце самую каштоўную фігуру, не страціўшы сваю ўласную.</string>
-	<string name="goldBishopRook">Золата &lt; Слон &lt; Ладдзя
+	<string name="goldBishopRook" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; gold is the gold general. Keep the line break.">Золата &lt; Слон &lt; Ладдзя
 Вазьміце найбольш каштоўную фігуру.</string>
-	<string name="takeAllThePiecesStartingFromTheMost">Вазьміце ўсе фігуры па парадку, пачынаючы з самых каштоўных і заканчваючы найменш каштоўнымі!</string>
-	<string name="anExchangeIs">Абмен - гэта калі вы захопліваеце адну фігуру і губляеце іншую. Які абмен лепш? Срэбра за ладдзю або золата за каня?</string>
-	<string name="theOpponentJustGaveAway">Супраціўнік толькі што аддаў яго каштоўную ладдзю! Ці возьмеш яе?</string>
-	<string name="yourKingsValueIsInfinite">Каштоўнасць караля бясцэнная ў параўнанні з ладдзёй. Які найлепшы ход тут?</string>
-	<string name="twoGeneralsAreBetter">Два генералы могуць каштаваць больш, чым адна буйная фігура. Конь з дзідай можа быць лепш, чым генерал. Знайдзіце спосаб ахвяраваць сланом і выйграць двух генералаў.</string>
-	<string name="rememberWhichPieceIsTheMostValuable">Памятаеш, якая фігура найбольш каштоўная?</string>
-	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">Кароль больш каштоўны, чым усе астатнія фігуры разам узятыя. Магчыма, гэта нармальна - ахвяраваць фігурамі, каб атакаваць караля праціўніка. Толькі не забывайце таксама пра бяспеку вашага ўласнага караля!</string>
-	<string name="whatNext">Што далей?</string>
-	<string name="youKnowHowToPlayShogi">Вы ўмееце гуляць у сёгі, віншуем! Вы хочаце стаць мацнейшым гульцом?</string>
-	<string name="register">Рэгістрацыя</string>
-	<string name="getAFreeLishogiAccount">Стварыце бясплатны ўліковы запіс</string>
-	<string name="exerciseYourTacticalSkills">Патрэніруйце свае тактычныя навыкі</string>
-	<string name="shogiResources">Рэсурсы па сёгі</string>
-	<string name="curatedShogiResources">Паглядзіце на наш спіс рэсурсаў па сёгі</string>
-	<string name="playPeople">Гульня анлайн</string>
-	<string name="opponentsFromAroundTheWorld">Супернікі з усяго свету</string>
-	<string name="playMachine">Гульня з ботам</string>
-	<string name="testYourSkillsWithTheComputer">Праверце свае навыкі</string>
-	<string name="letsGo">Паехалі!</string>
-	<string name="stageX">Этап %s</string>
-	<string name="awesome">Выдатна!</string>
-	<string name="excellent">Цудоўна!</string>
-	<string name="greatJob">Выдатная праца!</string>
-	<string name="perfect">Цудоўненька!</string>
-	<string name="outstanding">Адменна!</string>
-	<string name="wayToGo">Так трымаць!</string>
-	<string name="yesYesYes">Так, так, так!</string>
-	<string name="youreGoodAtThis">Вы малайчына!</string>
-	<string name="nailedIt">Усё так!</string>
-	<string name="rightOn">Слушна!</string>
-	<string name="stageXComplete">Этап %s завершаны</string>
-	<string name="next">Далей</string>
-	<string name="backToMenu">Вярнуцца ў меню</string>
-	<string name="puzzleFailed">Задача не вырашана!</string>
-	<string name="retry">Яшчэ раз</string>
-	<string name="failedToSaveScore">Failed to save your score</string>
-	<string name="failedToResetProgress">Failed to reset your progress</string>
+	<string name="takeAllThePiecesStartingFromTheMost" comment="Instruction in the panel beside the board: capture every opponent piece in descending order of value.">Вазьміце ўсе фігуры па парадку, пачынаючы з самых каштоўных і заканчваючы найменш каштоўнымі!</string>
+	<string name="anExchangeIs" comment="Instruction in the panel beside the board in the value lesson. Silver-for-rook means giving up a silver to gain a rook; likewise gold-for-knight.">Абмен - гэта калі вы захопліваеце адну фігуру і губляеце іншую. Які абмен лепш? Срэбра за ладдзю або золата за каня?</string>
+	<string name="theOpponentJustGaveAway" comment="Instruction in the panel beside the board: the opponent's rook can be captured but it is a trap to think about. 'His' is the opponent's; 'you' is the player.">Супраціўнік толькі што аддаў яго каштоўную ладдзю! Ці возьмеш яе?</string>
+	<string name="yourKingsValueIsInfinite" comment="Instruction in the panel beside the board: the player's king is threatened, yet a mating attack matters more than material. King safety or mate outweighs a rook.">Каштоўнасць караля бясцэнная ў параўнанні з ладдзёй. Які найлепшы ход тут?</string>
+	<string name="twoGeneralsAreBetter" comment="Instruction in the panel beside the board in the value lesson. Generals are gold and silver; major piece is rook or bishop; 'win' means capture.">Два генералы могуць каштаваць больш, чым адна буйная фігура. Конь з дзідай можа быць лепш, чым генерал. Знайдзіце спосаб ахвяраваць сланом і выйграць двух генералаў.</string>
+	<string name="rememberWhichPieceIsTheMostValuable" comment="Instruction in the panel beside the board in the value lesson; the answer is the king, so the player should attack the opponent's king.">Памятаеш, якая фігура найбольш каштоўная?</string>
+	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined" comment="Message on the completion screen of the Piece value lesson.">Кароль больш каштоўны, чым усе астатнія фігуры разам узятыя. Магчыма, гэта нармальна - ахвяраваць фігурамі, каб атакаваць караля праціўніка. Толькі не забывайце таксама пра бяспеку вашага ўласнага караля!</string>
+	<string name="whatNext" comment="Heading above suggested next steps below the tutorial lesson map.">Што далей?</string>
+	<string name="youKnowHowToPlayShogi" comment="Paragraph under the 'What next?' heading at the bottom of the tutorial home, addressed to the learner.">Вы ўмееце гуляць у сёгі, віншуем! Вы хочаце стаць мацнейшым гульцом?</string>
+	<string name="register" comment="Title of a card on the tutorial home linking to sign-up (or to the profile if already logged in). Verb: create an account; keep short.">Рэгістрацыя</string>
+	<string name="getAFreeLishogiAccount" comment="Subtitle of the Register card on the tutorial home.">Стварыце бясплатны ўліковы запіс</string>
+	<string name="exerciseYourTacticalSkills" comment="Subtitle of the Puzzles card on the tutorial home. Imperative: practise tactics.">Патрэніруйце свае тактычныя навыкі</string>
+	<string name="shogiResources" comment="Title of a card on the tutorial home linking to a list of other shogi websites. Noun; keep short.">Рэсурсы па сёгі</string>
+	<string name="curatedShogiResources" comment="Subtitle of the Shogi resources card on the tutorial home.">Паглядзіце на наш спіс рэсурсаў па сёгі</string>
+	<string name="playPeople" comment="Title of a card on the tutorial home to play against humans. Imperative verb phrase; keep short.">Гульня анлайн</string>
+	<string name="opponentsFromAroundTheWorld" comment="Subtitle of the card for playing against people.">Супернікі з усяго свету</string>
+	<string name="playMachine" comment="Title of a card on the tutorial home to play against the computer. Imperative verb phrase; keep short.">Гульня з ботам</string>
+	<string name="testYourSkillsWithTheComputer" comment="Subtitle of the card for playing against the computer. Imperative.">Праверце свае навыкі</string>
+	<string name="letsGo" comment="Button on a lesson's start screen that begins the lesson.">Паехалі!</string>
+	<string name="stageX" comment="Start screen heading of a lesson, followed by a colon and the lesson title. %s is the lesson number, e.g. 3. Stage means lesson.">Этап %s</string>
+	<string name="awesome" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Выдатна!</string>
+	<string name="excellent" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Цудоўна!</string>
+	<string name="greatJob" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Выдатная праца!</string>
+	<string name="perfect" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Цудоўненька!</string>
+	<string name="outstanding" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Адменна!</string>
+	<string name="wayToGo" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Так трымаць!</string>
+	<string name="yesYesYes" comment="Short random praise heading shown when the player finishes a tutorial level. Excited cheer.">Так, так, так!</string>
+	<string name="youreGoodAtThis" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Вы малайчына!</string>
+	<string name="nailedIt" comment="Short random praise heading shown when the player finishes a tutorial level. Means you got it exactly right.">Усё так!</string>
+	<string name="rightOn" comment="Short random praise heading shown when the player finishes a tutorial level. Enthusiastic approval, not a direction.">Слушна!</string>
+	<string name="stageXComplete" comment="Heading of the screen shown after finishing a lesson. %s is the lesson number; stage means lesson.">Этап %s завершаны</string>
+	<string name="next" comment="Label on the button to the next lesson, followed by a colon and that lesson's title, e.g. Next: The rook. Refers to the next lesson.">Далей</string>
+	<string name="backToMenu" comment="Button on the lesson completion screen returning to the tutorial's lesson map.">Вярнуцца ў меню</string>
+	<string name="puzzleFailed" comment="Heading shown in the lesson panel when the player's move fails a tutorial level.">Задача не вырашана!</string>
+	<string name="retry" comment="Button to restart a failed tutorial level. Imperative verb; short.">Яшчэ раз</string>
+	<string name="failedToSaveScore" comment="Error notification when a tutorial level score could not be saved.">Failed to save your score</string>
+	<string name="failedToResetProgress" comment="Error notification when resetting tutorial progress failed.">Failed to reset your progress</string>
 </resources>
