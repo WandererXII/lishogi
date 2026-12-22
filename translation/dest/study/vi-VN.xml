@@ -1,180 +1,188 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="private">Riêng tư</string>
-  <string name="myStudies">Nghiên cứu của tôi</string>
-  <string name="studiesIContributeTo">Các nghiên cứu tôi đóng góp</string>
-  <string name="myPublicStudies">Nghiên cứu công khai của tôi</string>
-  <string name="myPrivateStudies">Nghiên cứu riêng tư của tôi</string>
-  <string name="myFavoriteStudies">Nghiên cứu yêu thích của tôi</string>
-  <string name="whatAreStudies">Nghiên cứu là gì?</string>
-  <string name="allStudies">Tất cả các nghiên cứu</string>
-  <string name="studiesCreatedByX">Nghiên cứu được tạo bởi %s</string>
-  <string name="studyByX" comment="By username">Nghiên cứu cờ shogi của %s</string>
-  <string name="noneYet">Chưa có gì cả.</string>
-  <string name="hot">Nổi bật</string>
-  <string name="dateAddedNewest">Ngày thêm (mới nhất)</string>
-  <string name="dateAddedOldest">Ngày thêm (cũ nhất)</string>
-  <string name="recentlyUpdated">Được cập nhật gần đây</string>
-  <string name="mostPopular">Phổ biến nhất</string>
-  <string name="addNewChapter">Thêm một chương mới</string>
-  <plurals name="nbChapters">
+  <string name="private" comment="Tooltip on the lock icon shown on a study card: the study is private. Adjective describing a study.">Riêng tư</string>
+  <string name="myStudies" comment="Link in the study list side menu, page title, and heading above the user's own studies when choosing a study to add a game to.">Nghiên cứu của tôi</string>
+  <string name="studiesIContributeTo" comment="Link in the study list side menu and title of that page, also a heading when choosing a study to add to. Studies where the reader can edit as a member.">Các nghiên cứu tôi đóng góp</string>
+  <string name="myPublicStudies" comment="Link in the study list side menu and title of that page: the reader's own studies that are public.">Nghiên cứu công khai của tôi</string>
+  <string name="myPrivateStudies" comment="Link in the study list side menu and title of that page: the reader's own studies that are private.">Nghiên cứu riêng tư của tôi</string>
+  <string name="myFavoriteStudies" comment="Link in the study list side menu and title of that page: studies the reader has liked.">Nghiên cứu yêu thích của tôi</string>
+  <string name="allStudies" comment="Link in the study list side menu and title of that page listing every study.">Tất cả các nghiên cứu</string>
+  <string name="studiesCreatedByX" comment="Page title of one user's study list. %s is the username, possibly with a title.">Nghiên cứu được tạo bởi %s</string>
+  <string name="studyByX" comment="Description of a study shown in search results and link previews. %s is the owner's username.">Nghiên cứu cờ shogi của %s</string>
+  <string name="noneYet" comment="Placeholder for an empty list: studies, followed or blocked players, tournaments or tournament games. Use a gender-neutral wording like 'nothing yet'.">Chưa có gì cả.</string>
+  <string name="hot" comment="Sort option in a dropdown for study and tournament lists: currently trending, popular right now.">Nổi bật</string>
+  <string name="dateAddedNewest" comment="Sort option for study and tournament lists: by creation date, newest first.">Ngày thêm (mới nhất)</string>
+  <string name="dateAddedOldest" comment="Sort option for study lists: by creation date, oldest first.">Ngày thêm (cũ nhất)</string>
+  <string name="recentlyUpdated" comment="Sort option or tab for study lists and tournament games: latest changes first.">Được cập nhật gần đây</string>
+  <string name="mostPopular" comment="Sort option in a dropdown for study and tournament lists.">Phổ biến nhất</string>
+  <string name="addNewChapter" comment="Button below the chapter list of a study. A chapter is one board with its own moves inside a study.">Thêm một chương mới</string>
+  <plurals name="nbChapters" comment="Number of chapters, shown in the study's info line and as a screen reader heading. %s is the number.">
     <item quantity="other">%s chương</item>
   </plurals>
-  <plurals name="nbGames">
-    <item quantity="other">%s ván</item>
-  </plurals>
-  <string name="addMembers">Thêm thành viên</string>
-  <plurals name="nbMembers">
-    <item quantity="other">%s thành viên</item>
-  </plurals>
-  <string name="inviteToTheStudy">Mời vào nghiên cứu</string>
-  <string name="pleaseOnlyInvitePeopleYouKnow">Xin chỉ mời những người bạn biết và những người thật sự muốn tham gia nghiên cứu.</string>
-  <string name="searchByUsername">Tìm theo tên người dùng</string>
-  <string name="spectator">Khán giả</string>
-  <string name="contributor">Người đóng góp</string>
-  <string name="kick">Đuổi</string>
-  <string name="leaveTheStudy">Rời khỏi nghiên cứu</string>
-  <string name="youAreNowAContributor">Bây giờ bạn là người đóng góp</string>
-  <string name="youAreNowASpectator">Bây giờ bạn là khán giả</string>
-  <string name="tags">Nhãn</string>
-  <string name="like">Thích</string>
-  <string name="newTag">Nhãn mới</string>
-  <string name="commentThisPosition">Bình luận về thế cờ này</string>
-  <string name="commentThisMove">Bình luận về nước đi này</string>
-  <string name="annotateWithGlyphs">Chú thích bằng dấu</string>
-  <string name="theChapterIsTooShortToBeAnalysed">Chương này quá ngắn để có thể được phân tích.</string>
-  <string name="onlyContributorsCanRequestAnalysis">Chỉ có những người đóng góp mới có thể yêu cầu máy tính phân tích.</string>
-  <string name="getAFullComputerAnalysis">Nhận một phân tích đầy đủ từ máy tính.</string>
-  <string name="makeSureTheChapterIsComplete">Hãy chắc chắn rằng chương đã hoàn thành. Bạn chỉ có thể yêu cầu phân tích 1 lần.</string>
-  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
-  <string name="allSyncMembersRemainOnTheSamePosition">Đồng bộ hóa tất cả các thành viên trên cùng một thế cờ</string>
-  <string name="shareChanges">Chia sẻ các thay đổi với khán giả và lưu chúng trên máy chủ</string>
-  <string name="playing">Đang chơi</string>
-  <string name="first">Trang đầu</string>
-  <string name="previous">Trang trước</string>
-  <string name="next">Trang tiếp</string>
-  <string name="last">Trang cuối</string>
-  <string name="shareAndExport">Chia sẻ &amp; xuất</string>
-  <string name="cloneStudy">Nhân bản</string>
-  <string name="downloadAllGames">Tải xuống tất cả các ván đấu</string>
-  <string name="downloadGame">Tải xuống ván cờ</string>
-  <string name="studyKif">Study KIF</string>
-  <string name="chapterKif">PGN chương</string>
-  <string name="chapterCsa">CSA chương</string>
-  <string name="studyUrl">URL nghiên cứu</string>
-  <string name="broadcastUrl">URL phát sóng</string>
-  <string name="currentChapterUrl">URL chương hiện tại</string>
-  <string name="currentGameUrl">URL ván cờ hiện tại</string>
-  <string name="youCanPasteThisInTheForumToEmbed">Bạn có thể dán cái này vào diễn đàn để nhúng</string>
-  <string name="startAtInitialPosition">Bắt đầu từ thế trận ban đầu</string>
-  <string name="startAtX">Bắt đầu tại nước %s</string>
-  <string name="embedInYourWebsite">Nhúng vào trang web của bạn hoặc blog của bạn</string>
-  <string name="readMoreAboutEmbedding">Đọc thêm về nhúng</string>
-  <string name="onlyPublicStudiesCanBeEmbedded">Chỉ có những nghiên cứu công khai mới được nhúng!</string>
-  <string name="open">Mở</string>
-  <string name="xBroughtToYouByY">%1$s được lấy từ %2$s</string>
-  <string name="studyNotFound">Không tìm thấy nghiên cứu</string>
-  <string name="editChapter">Sửa chương</string>
-  <string name="newChapter">Chương mới</string>
-  <string name="orientation">Hướng</string>
-  <string name="analysisMode">Chế độ phân tích</string>
-  <string name="pinnedChapterComment">Bình luận về chương được ghim</string>
-  <string name="saveChapter">Lưu chương</string>
-  <string name="clearAnnotations">Xóa chú thích</string>
-  <string name="deleteChapter">Xóa chương</string>
-  <string name="deleteThisChapter">Bạn muốn xóa chương này? Không thể khôi phục được đâu!</string>
-  <string name="clearAllCommentsInThisChapter">Xóa tất cả bình luận, dấu và hình vẽ trong chương này?</string>
-  <string name="rightUnderTheBoard">Ngay dưới bàn cờ</string>
-  <string name="noPinnedComment">Trống</string>
-  <string name="normalAnalysis">Phân tích thường</string>
-  <string name="hideNextMoves">Ẩn nước tiếp theo</string>
-  <string name="interactiveLesson">Bài học tương tác</string>
-  <string name="chapterX">Chương %s</string>
-  <string name="empty">Trống</string>
-  <string name="startFromInitialPosition">Bắt đầu từ thế cờ ban đầu</string>
-  <string name="editor">Trình chỉnh sửa</string>
-  <string name="startFromCustomPosition">Bắt đầu từ thế cờ tùy chỉnh</string>
-  <string name="loadAGameByUrl">Tải ván cờ bằng URL</string>
-  <string name="loadAPositionFromSfen">Tải thế cờ từ mã SFEN</string>
-  <string name="automatic">Tự động</string>
-  <string name="urlOfTheGame">URL tới ván đấu, mỗi URL một dòng</string>
-  <string name="loadAGameFromX">Tải ván cờ từ %1$s</string>
-  <string name="createChapter">Tạo chương mới</string>
-  <string name="configureLiveBroadcast">Cấu hình phát sóng trực tiếp</string>
-  <string name="createStudy">Tạo nghiên cứu</string>
-  <string name="editStudy">Chỉnh sửa nghiên cứu</string>
-  <string name="visibility">Hiển thị</string>
-  <string name="public">Công khai</string>
-  <string name="unlisted">Không công khai</string>
-  <string name="inviteOnly">Chỉ những người được mời</string>
-  <string name="allowCloning">Cho phép tạo bản sao</string>
-  <string name="nobody">Không ai cả</string>
-  <string name="onlyMe">Chỉ mình tôi</string>
-  <string name="contributors">Những người đóng góp</string>
-  <string name="members">Thành viên</string>
-  <string name="everyone">Tất cả mọi người</string>
-  <string name="enableSync">Cho phép đồng bộ hóa</string>
-  <string name="yesKeepEveryoneOnTheSamePosition">Có: giữ tất cả mọi người trên một thế cờ</string>
-  <string name="noLetPeopleBrowseFreely">Không: để mọi người tự do xem xét</string>
-  <string name="pinnedStudyComment">Bình luận được ghim</string>
-  <string name="start">Bắt đầu</string>
-  <string name="save">Lưu</string>
-  <string name="clearChat">Xóa trò chuyện</string>
-  <string name="deleteTheStudyChatHistory">Xóa lịch sử trò chuyện? Không có cách nào để khôi phục lại!</string>
-  <string name="deleteStudy">Xóa nghiên cứu</string>
-  <string name="deleteTheEntireStudy">Xóa toàn bộ nghiên cứu? Không thể khôi phục!</string>
-  <string name="whereDoYouWantToStudyThat">Bạn muốn nghiên cứu ở đâu?</string>
-  <string name="studyTopics">Chủ đề nghiên cứu</string>
-  <string name="topicsDescription">Chủ đề để tổ chức nghiên cứu của bạn với</string>
-  <string name="myTopics">Chủ đề của tôi</string>
-  <string name="popularTopics">Những chủ đề phổ biến</string>
-  <string name="manageTopics">Quản lý chủ đề</string>
-  <string name="startTag" comment="Tags for kif and csa">Bắt đầu</string>
-  <string name="endTag" comment="Tags for kif and csa">Kết thúc</string>
-  <string name="siteTag" comment="Tags for kif and csa">Trang</string>
-  <string name="eventTag" comment="Tags for kif and csa">Sự kiện</string>
-  <string name="timeControlTag" comment="Tags for kif and csa">Điều khiển thời gian</string>
-  <string name="xEloTag" comment="Tags for kif and csa; Sente/Gote">%s Elo</string>
-  <string name="xTitleTag" comment="Tags for kif and csa; Sente/Gote">Tiêu đề %s</string>
-  <string name="xTeamTag" comment="Tags for kif and csa; Sente/Gote">Đội %s</string>
-  <string name="openingTag" comment="Tags for kif and csa">Khai cuộc</string>
-  <string name="resultTag" comment="Tags for kif and csa">Kết quả</string>
-  <string name="problemNameTag" comment="Tags for kif and csa">Tên vấn đề</string>
-  <string name="problemIdTag" comment="Tags for kif and csa">ID vấn đề</string>
-  <string name="dateOfPublicationTag" comment="Tags for kif and csa">Ngày công bố</string>
-  <string name="composerTag" comment="Tags for kif and csa">Tác giả</string>
-  <string name="publicationTag" comment="Tags for kif and csa">Xuất bản</string>
-  <string name="collectionTag" comment="Tags for kif and csa">Bộ sưu tập</string>
-  <string name="lengthTag" comment="Tags for kif and csa">Độ dài</string>
-  <string name="prizeTag" comment="Tags for kif and csa">Phần thưởng</string>
-  <string name="initHelp" comment="Interactive study lesson">Giúp người chơi tìm nước đi ban đầu, với một bình luận.</string>
-  <string name="introGamebook" comment="Interactive study lesson">Giới thiệu khai cuộc ván cờ với một bình luận</string>
-  <string name="putFirstMove" comment="Interactive study lesson">Đặt nước đi đầu tiên của đối thủ trên bàn cờ.</string>
-  <string name="explainMove" comment="Interactive study lesson">Giải thích nước đi của đối thủ và giúp người chơi tìm nước đi tiếp theo, kèm theo nhận xét.</string>
-  <string name="reflectOnMove" comment="Interactive study lesson">Bạn có thể phản ánh về nước đi chính xác của người chơi, với một nhận xét; hoặc bỏ trống để nhảy ngay sang nước đi tiếp theo.</string>
-  <string name="variationMoves" comment="Interactive study lesson">Thêm các động tác biến thể để giải thích tại sao các động tác cụ thể khác lại sai.</string>
-  <string name="explainWrongMove" comment="Interactive study lesson">Giải thích lý do tại sao di chuyển này là sai trong một bình luận</string>
-  <string name="orPromote" comment="Interactive study lesson">Hoặc khuyến khích nó như là dòng chính nếu đó là bước đi đúng đắn.</string>
-  <string name="otherMove" comment="Interactive study lesson">Khi thực hiện bất kỳ nước đi sai nào khác:</string>
-  <string name="explainAllWrong" comment="Interactive study lesson">Giải thích tại sao tất cả các nước đi khác đều sai</string>
-  <string name="hintOnDemand" comment="Interactive study lesson">Gợi ý tùy chọn, theo yêu cầu cho người chơi:</string>
-  <string name="playerTip" comment="Interactive study lesson">Cho người chơi một mẹo để họ có thể tìm ra nước đi phù hợp</string>
-  <string name="playQuestion" comment="Interactive study lesson">Bạn sẽ làm gì ở thế cờ này?</string>
-  <string name="interestingMove" comment="Study move/position annotation">Interesting move</string>
-  <string name="dubiousMove" comment="Study move/position annotation">Dubious move</string>
-  <string name="onlyMove" comment="Study move/position annotation">Only move</string>
-  <string name="zugzwang" comment="Study move/position annotation">Zugzwang</string>
-  <string name="equalPosition" comment="Study move/position annotation">Equal position</string>
-  <string name="unclearPosition" comment="Study move/position annotation">Unclear position</string>
-  <string name="xIsSlightlyBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is slightly better</string>
-  <string name="xIsBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is better</string>
-  <string name="xIsWinning" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is winning</string>
-  <string name="novelty" comment="Study move/position annotation">Novelty</string>
-  <string name="development" comment="Study move/position annotation">Development</string>
-  <string name="initiative" comment="Study move/position annotation">Initiative</string>
-  <string name="attack" comment="Study move/position annotation">Attack</string>
-  <string name="counterplay" comment="Study move/position annotation">Counterplay</string>
-  <string name="timeTrouble" comment="Study move/position annotation">Time trouble</string>
-  <string name="withCompensation" comment="Study move/position annotation">With compensation</string>
-  <string name="withTheIdea" comment="Study move/position annotation">With the idea</string>
+  <string name="addMembers" comment="Button in the study's member list that opens the invite dialog.">Thêm thành viên</string>
+  <string name="inviteToTheStudy" comment="Heading of the dialog for inviting a user to the study.">Mời vào nghiên cứu</string>
+  <string name="pleaseOnlyInvitePeopleYouKnow" comment="Notice in the invite-to-study dialog.">Xin chỉ mời những người bạn biết và những người thật sự muốn tham gia nghiên cứu.</string>
+  <string name="searchByUsername" comment="Placeholder of username inputs (invite to a study, may be followed by '(optional)') and label of a search button on the tournament games page. Imperative; keep short.">Tìm theo tên người dùng</string>
+  <string name="spectator" comment="Tooltip on the status icon of a study member who can only watch. Singular noun.">Khán giả</string>
+  <string name="contributor" comment="Tooltip on the status icon of a study member who can edit, and label of the on/off switch giving a member that role. Singular noun.">Người đóng góp</string>
+  <string name="kick" comment="Tooltip of the button that removes a member from the study. Verb.">Đuổi</string>
+  <string name="leaveTheStudy" comment="Tooltip of the button by which the reader leaves a study they are a member of.">Rời khỏi nghiên cứu</string>
+  <string name="youAreNowAContributor" comment="Brief notification: the reader has been given edit rights in the study.">Bây giờ bạn là người đóng góp</string>
+  <string name="youAreNowASpectator" comment="Brief notification: the reader lost edit rights in the study and can now only watch.">Bây giờ bạn là khán giả</string>
+  <string name="tags" comment="Tooltip of the study tab showing the chapter's game record header tags (players, event, date etc.). Plural noun.">Nhãn</string>
+  <string name="like" comment="Tooltip of the heart button that likes a study, may be followed by the like count in parentheses. Verb.">Thích</string>
+  <string name="newTag" comment="Default entry of the dropdown for adding a game record tag to a chapter.">Nhãn mới</string>
+  <string name="commentThisPosition" comment="Tooltip of the study comments tab and description of its keyboard shortcut. Write a comment on the current position.">Bình luận về thế cờ này</string>
+  <string name="commentThisMove" comment="Item in the right-click menu of a move in a study. Write a comment on that move.">Bình luận về nước đi này</string>
+  <string name="annotateWithGlyphs" comment="Tooltip of a study tab, right-click menu item on a move and keyboard shortcut description. Glyphs are annotation symbols such as !, ?? or ±.">Chú thích bằng dấu</string>
+  <string name="theChapterIsTooShortToBeAnalysed" comment="Message in the computer analysis panel of a study chapter that has too few moves.">Chương này quá ngắn để có thể được phân tích.</string>
+  <string name="onlyContributorsCanRequestAnalysis" comment="Message in the study's analysis panel for members or visitors without edit rights. Contributors are members who can edit.">Chỉ có những người đóng góp mới có thể yêu cầu máy tính phân tích.</string>
+  <string name="getAFullComputerAnalysis" comment="Text above the button requesting computer analysis of a study chapter. The mainline is the main move sequence, without side variations.">Nhận một phân tích đầy đủ từ máy tính.</string>
+  <string name="makeSureTheChapterIsComplete" comment="Warning above the request computer analysis button: each chapter can be analysed only once.">Hãy chắc chắn rằng chương đã hoàn thành. Bạn chỉ có thể yêu cầu phân tích 1 lần.</string>
+  <string name="analysisRequestDeclined" comment="Popup alert or screen reader notice after a computer analysis request is refused by rate limits.">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
+  <string name="allSyncMembersRemainOnTheSamePosition" comment="Tooltip of the SYNC toggle button in a study. Keep SYNC as is; it is the button's label.">Đồng bộ hóa tất cả các thành viên trên cùng một thế cờ</string>
+  <string name="shareChanges" comment="Tooltip of the REC toggle button: while on, the reader's moves and edits are sent to everyone watching and saved.">Chia sẻ các thay đổi với khán giả và lưu chúng trên máy chủ</string>
+  <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table, study board previews).">Trang đầu</string>
+  <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications, study board previews).">Trang trước</string>
+  <string name="next" comment="Tooltip of a pager button: go to the next page (tournaments, notifications).">Trang tiếp</string>
+  <string name="last" comment="Tooltip of a pager button: go to the last page (tournament standings or table, study board previews).">Trang cuối</string>
+  <string name="shareAndExport" comment="Tooltip of the study tab with links, embed code and downloads.">Chia sẻ &amp; xuất</string>
+  <string name="cloneStudy" comment="Button that copies a study into a new one owned by the reader, and title of the confirmation page followed by the study name. Verb.">Nhân bản</string>
+  <string name="chapterKif" comment="Button downloading the current chapter as a KIF file. KIF is a shogi record format; do not translate it.">PGN chương</string>
+  <string name="chapterCsa" comment="Button downloading the current chapter as a CSA file. CSA is a shogi record format; do not translate it.">CSA chương</string>
+  <string name="studyUrl" comment="Label of the read-only field with the study's link, in the share tab.">URL nghiên cứu</string>
+  <string name="currentChapterUrl" comment="Label of the read-only field with the link to the current chapter, in the share tab.">URL chương hiện tại</string>
+  <string name="currentGameUrl" comment="Label of the read-only field with the link to the game this chapter was made from.">URL ván cờ hiện tại</string>
+  <string name="youCanPasteThisInTheForumToEmbed" comment="Help text under the chapter link: pasting the link in a forum post shows the board there.">Bạn có thể dán cái này vào diễn đàn để nhúng</string>
+  <string name="startAtInitialPosition" comment="Checkbox label under a share link: the link or embed opens at the starting position.">Bắt đầu từ thế trận ban đầu</string>
+  <string name="startAtX" comment="Checkbox label under a share link: opens at a chosen move. %s is the move number and notation in bold, e.g. 12. P-76.">Bắt đầu tại nước %s</string>
+  <string name="embedInYourWebsite" comment="Label of the field containing the embed code of a study.">Nhúng vào trang web của bạn hoặc blog của bạn</string>
+  <string name="readMoreAboutEmbedding" comment="Link to documentation on embedding boards in other websites, under the embed code field.">Đọc thêm về nhúng</string>
+  <string name="onlyPublicStudiesCanBeEmbedded" comment="Shown inside the disabled embed code field when the study is private.">Chỉ có những nghiên cứu công khai mới được nhúng!</string>
+  <string name="open" comment="Tooltip of the button on an embedded board that opens it on lishogi. Verb.">Mở</string>
+  <string name="studyNotFound" comment="Heading and page title of an embedded study that does not exist (404 error).">Không tìm thấy nghiên cứu</string>
+  <string name="editChapter" comment="Heading of the dialog for editing a study chapter.">Sửa chương</string>
+  <string name="newChapter" comment="Heading of the dialog for creating a study chapter.">Chương mới</string>
+  <string name="orientation" comment="Dropdown label in the chapter dialog: which side (Sente or Gote) is at the bottom of the board.">Hướng</string>
+  <string name="analysisMode" comment="Dropdown label in the chapter dialog; options are normal analysis, practice with computer, hide next moves and interactive lesson.">Chế độ phân tích</string>
+  <string name="pinnedChapterComment" comment="Dropdown label in the chapter edit dialog: whether a comment stays fixed on screen for the whole chapter. Options: none, right under the board.">Bình luận về chương được ghim</string>
+  <string name="saveChapter" comment="Submit button of the chapter edit dialog.">Lưu chương</string>
+  <string name="clearAnnotations" comment="Button in the chapter edit dialog removing all comments, symbols and drawings. Verb.">Xóa chú thích</string>
+  <string name="deleteChapter" comment="Button in the chapter edit dialog. Verb.">Xóa chương</string>
+  <string name="deleteThisChapter" comment="Confirmation popup before deleting a study chapter.">Bạn muốn xóa chương này? Không thể khôi phục được đâu!</string>
+  <string name="clearAllCommentsInThisChapter" comment="Confirmation popup. Glyphs are annotation symbols like ! or ?; shapes are arrows and circles drawn on the board.">Xóa tất cả bình luận, dấu và hình vẽ trong chương này?</string>
+  <string name="rightUnderTheBoard" comment="Dropdown option for the pinned chapter comment: show it just below the board.">Ngay dưới bàn cờ</string>
+  <string name="noPinnedComment" comment="Dropdown option for the pinned chapter comment: there is no pinned comment.">Trống</string>
+  <string name="normalAnalysis" comment="Option in the analysis mode dropdown of a chapter: ordinary analysis board.">Phân tích thường</string>
+  <string name="hideNextMoves" comment="Option in the analysis mode dropdown of a chapter: viewers cannot see upcoming moves.">Ẩn nước tiếp theo</string>
+  <string name="interactiveLesson" comment="Option in the chapter analysis mode dropdown and screen reader heading: the viewer has to find the correct moves.">Bài học tương tác</string>
+  <string name="chapterX" comment="Default name of a new study chapter, e.g. Chapter 2, and screen reader announcement of the current chapter. %s is a number or a chapter name.">Chương %s</string>
+  <string name="empty" comment="Short tab label in the new chapter dialog: start with a blank chapter at the normal starting position. Keep short.">Trống</string>
+  <string name="startFromInitialPosition" comment="Tooltip of the 'Empty' tab in the new chapter dialog.">Bắt đầu từ thế cờ ban đầu</string>
+  <string name="editor" comment="Short tab label in the new chapter dialog: set up a position with the board editor. Noun.">Trình chỉnh sửa</string>
+  <string name="startFromCustomPosition" comment="Tooltip of the board editor tab in the new chapter dialog.">Bắt đầu từ thế cờ tùy chỉnh</string>
+  <string name="loadAGameByUrl" comment="Tooltip of the URL tab in the new chapter dialog: import games from their links.">Tải ván cờ bằng URL</string>
+  <string name="loadAPositionFromSfen" comment="Tooltip of the SFEN tab in the new chapter dialog and placeholder of its input. SFEN is a shogi position format; do not translate it.">Tải thế cờ từ mã SFEN</string>
+  <string name="automatic" comment="Disabled dropdown value for variant or board orientation when it is determined by the imported data.">Tự động</string>
+  <string name="urlOfTheGame" comment="Placeholder of the text box for game links in the new chapter dialog.">URL tới ván đấu, mỗi URL một dòng</string>
+  <string name="loadAGameFromX" comment="Label above the text box for game links. %1$s is the site name lishogi.org.">Tải ván cờ từ %1$s</string>
+  <string name="createChapter" comment="Submit button of the new chapter dialog.">Tạo chương mới</string>
+  <string name="createStudy" comment="Button, tooltip and dialog heading for creating a new study. Verb phrase.">Tạo nghiên cứu</string>
+  <string name="editStudy" comment="Tooltip of the study settings button and heading of the settings dialog.">Chỉnh sửa nghiên cứu</string>
+  <string name="visibility" comment="Dropdown label in study settings: who can see the study. Options: public, unlisted, invite only.">Hiển thị</string>
+  <string name="public" comment="Visibility option of a study: listed and viewable by everyone. Adjective describing a study.">Công khai</string>
+  <string name="unlisted" comment="Visibility option of a study: anyone with the link can view it, but it is not shown in lists. Adjective describing a study.">Không công khai</string>
+  <string name="inviteOnly" comment="Visibility option of a study: only invited members can see it.">Chỉ những người được mời</string>
+  <string name="allowCloning" comment="Dropdown label in study settings: who may copy the study. Options range from nobody to everyone.">Cho phép tạo bản sao</string>
+  <string name="nobody" comment="Option in the study permission dropdowns (cloning, computer analysis, chat): no one is allowed.">Không ai cả</string>
+  <string name="onlyMe" comment="Option in the study permission dropdowns (cloning, computer analysis, chat): only the study owner, i.e. the reader.">Chỉ mình tôi</string>
+  <string name="contributors" comment="Option in the study permission dropdowns (cloning, computer analysis, chat): only members with edit rights.">Những người đóng góp</string>
+  <string name="members" comment="Option in study permission dropdowns (all study members) and title of the button opening the member list. Plural noun.">Thành viên</string>
+  <string name="everyone" comment="Option in the study permission dropdowns (cloning, computer analysis, chat): anyone is allowed.">Tất cả mọi người</string>
+  <string name="enableSync" comment="Dropdown label in study settings: whether viewers follow the same position. Answers begin with Yes or No.">Cho phép đồng bộ hóa</string>
+  <string name="yesKeepEveryoneOnTheSamePosition" comment="Answer in the 'Enable sync' dropdown of study settings.">Có: giữ tất cả mọi người trên một thế cờ</string>
+  <string name="noLetPeopleBrowseFreely" comment="Answer in the 'Enable sync' dropdown of study settings: everyone moves through the moves on their own.">Không: để mọi người tự do xem xét</string>
+  <string name="start" comment="Submit button of the new study dialog that creates the study. Verb.">Bắt đầu</string>
+  <string name="clearChat" comment="Button in study settings deleting the study chat history. Verb.">Xóa trò chuyện</string>
+  <string name="deleteTheStudyChatHistory" comment="Confirmation popup before clearing a study's chat.">Xóa lịch sử trò chuyện? Không có cách nào để khôi phục lại!</string>
+  <string name="deleteStudy" comment="Button in study settings. Verb.">Xóa nghiên cứu</string>
+  <string name="deleteTheEntireStudy" comment="Confirmation popup before deleting a whole study with all chapters.">Xóa toàn bộ nghiên cứu? Không thể khôi phục!</string>
+  <string name="whereDoYouWantToStudyThat" comment="Heading of the page for choosing a new or existing study for the game or position the reader was looking at.">Bạn muốn nghiên cứu ở đâu?</string>
+  <string name="studyTopics" comment="Page title and heading of the study topics page, and heading of the topic editing dialog. Topics are tags that categorise studies.">Chủ đề nghiên cứu</string>
+  <string name="topicsDescription" comment="Label above the text box where the reader enters their study topics.">Chủ đề để tổ chức nghiên cứu của bạn với</string>
+  <string name="myTopics" comment="Heading above the reader's own topics on the study topics page.">Chủ đề của tôi</string>
+  <string name="popularTopics" comment="Heading above the list of popular topics on the study topics page.">Những chủ đề phổ biến</string>
+  <string name="manageTopics" comment="Button in a study that opens the topic editing dialog.">Quản lý chủ đề</string>
+  <string name="startTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: date and time the game started. Noun, not a button.">Bắt đầu</string>
+  <string name="endTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: date and time the game ended. Noun, not a button.">Kết thúc</string>
+  <string name="siteTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the place where the game was played. Not a website in particular.">Trang</string>
+  <string name="eventTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: name of the tournament or title match.">Sự kiện</string>
+  <string name="timeControlTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: thinking time allowed in the game.">Điều khiển thời gian</string>
+  <string name="xTeamTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: that side's team. %s is the side name, e.g. Sente, Gote, Black or Shitate.">Đội %s</string>
+  <string name="openingTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the opening or strategy played (shogi senkei), e.g. Yagura.">Khai cuộc</string>
+  <string name="problemNameTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: title of a tsume shogi (checkmate puzzle) composition.">Tên vấn đề</string>
+  <string name="problemIdTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: identification number of a tsume shogi composition.">ID vấn đề</string>
+  <string name="dateOfPublicationTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: when a tsume shogi composition was published.">Ngày công bố</string>
+  <string name="composerTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the author of a tsume shogi problem (not a music composer).">Tác giả</string>
+  <string name="publicationTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the magazine or book where a tsume shogi problem first appeared. Noun.">Xuất bản</string>
+  <string name="collectionTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the problem collection or source a tsume shogi problem comes from.">Bộ sưu tập</string>
+  <string name="lengthTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: solution length of a tsume shogi problem, in number of moves. Not time or distance.">Độ dài</string>
+  <string name="prizeTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: award won by a tsume shogi composition.">Phần thưởng</string>
+  <string name="initHelp" comment="Instruction to the author while editing an interactive lesson: comment on the starting position to help the learner. 'Player' means the learner who will solve it.">Giúp người chơi tìm nước đi ban đầu, với một bình luận.</string>
+  <string name="introGamebook" comment="Instruction to the author while editing an interactive lesson: write an introduction. A gamebook is an interactive lesson where the reader picks moves.">Giới thiệu khai cuộc ván cờ với một bình luận</string>
+  <string name="putFirstMove" comment="Instruction to the author while editing an interactive lesson: add the first move of the side the learner plays against.">Đặt nước đi đầu tiên của đối thủ trên bàn cờ.</string>
+  <string name="explainMove" comment="Instruction to the author while editing an interactive lesson: comment on the opponent's last move to guide the learner to the reply. 'Player' means the learner who will solve it.">Giải thích nước đi của đối thủ và giúp người chơi tìm nước đi tiếp theo, kèm theo nhận xét.</string>
+  <string name="reflectOnMove" comment="Instruction to the author while editing an interactive lesson: optionally comment after the learner finds the right move. 'Player' means the learner who will solve it.">Bạn có thể phản ánh về nước đi chính xác của người chơi, với một nhận xét; hoặc bỏ trống để nhảy ngay sang nước đi tiếp theo.</string>
+  <string name="variationMoves" comment="Instruction to the author while editing an interactive lesson: add side variations showing particular wrong moves.">Thêm các động tác biến thể để giải thích tại sao các động tác cụ thể khác lại sai.</string>
+  <string name="explainWrongMove" comment="Instruction to the author while editing an interactive lesson: shown on a wrong-move variation; write why it is wrong.">Giải thích lý do tại sao di chuyển này là sai trong một bình luận</string>
+  <string name="orPromote" comment="Follows 'Explain why this move is wrong' in the lesson editor. Promote means make this variation the main line; it is not shogi piece promotion.">Hoặc khuyến khích nó như là dòng chính nếu đó là bước đi đúng đắn.</string>
+  <string name="otherMove" comment="Heading in the lesson editor above a text box for feedback on any wrong move that has no variation of its own.">Khi thực hiện bất kỳ nước đi sai nào khác:</string>
+  <string name="explainAllWrong" comment="Placeholder of the lesson editor text box for feedback on all other wrong moves.">Giải thích tại sao tất cả các nước đi khác đều sai</string>
+  <string name="hintOnDemand" comment="Heading in the lesson editor above the hint text box. The hint is optional and shown only if the learner asks.">Gợi ý tùy chọn, theo yêu cầu cho người chơi:</string>
+  <string name="playerTip" comment="Placeholder of the hint text box in the lesson editor. 'Player' means the learner who will solve it.">Cho người chơi một mẹo để họ có thể tìm ra nước đi phù hợp</string>
+  <string name="playQuestion" comment="Default prompt shown or read to the learner in an interactive lesson when it is their turn and there is no comment.">Bạn sẽ làm gì ở thế cờ này?</string>
+  <string name="interestingMove" comment="Move annotation button in a study, next to a symbol: !?, a move worth attention.">Interesting move</string>
+  <string name="dubiousMove" comment="Move annotation button in a study, next to a symbol: ?!, a questionable move.">Dubious move</string>
+  <string name="onlyMove" comment="Move annotation button in a study, next to a symbol: the only good move here; all others are bad.">Only move</string>
+  <string name="zugzwang" comment="Move annotation button in a study, next to a symbol: zugzwang, where having to move is a disadvantage. Use the usual game term.">Zugzwang</string>
+  <string name="equalPosition" comment="Position annotation button in a study, next to a symbol: =, neither side is ahead.">Equal position</string>
+  <string name="unclearPosition" comment="Position annotation button in a study, next to a symbol: ∞, it is unclear who is better.">Unclear position</string>
+  <string name="xIsSlightlyBetter" comment="Position annotation button in a study, next to a symbol: a small advantage. %s is the side name (Sente/Gote, Black/White or Shitate/Uwate), capitalised.">%s is slightly better</string>
+  <string name="xIsBetter" comment="Position annotation button in a study, next to a symbol: a clear advantage. %s is the side name (Sente/Gote, Black/White or Shitate/Uwate), capitalised.">%s is better</string>
+  <string name="xIsWinning" comment="Position annotation button in a study, next to a symbol: a decisive advantage; the game is not over yet. %s is the side name (Sente/Gote, Black/White or Shitate/Uwate), capitalised.">%s is winning</string>
+  <string name="novelty" comment="Annotation button in a study, next to a symbol: N, a new move not played before, especially in the opening. Noun.">Novelty</string>
+  <string name="development" comment="Annotation button in a study, next to a symbol: good progress in bringing pieces into play (piece development). Noun.">Development</string>
+  <string name="initiative" comment="Annotation button in a study, next to a symbol: a side has the initiative (sente in the sense of pressing). Noun.">Initiative</string>
+  <string name="attack" comment="Annotation button in a study, next to a symbol: a side is attacking. Noun, not a button.">Attack</string>
+  <string name="counterplay" comment="Annotation button in a study, next to a symbol: the other side has active counter chances. Noun.">Counterplay</string>
+  <string name="timeTrouble" comment="Annotation button in a study, next to a symbol: the player was short of time on the clock. Noun.">Time trouble</string>
+  <string name="withCompensation" comment="Annotation button in a study, next to a symbol: material was given up but there is enough in return.">With compensation</string>
+  <string name="withTheIdea" comment="Annotation button in a study, next to a symbol: the move is played with a certain plan in mind, usually explained in what follows.">With the idea</string>
+  <string name="xStudy" comment="Title of the error page for a private study. %s is the owner's username.">%s\'s study</string>
+  <string name="privateStudyNoAccess" comment="Error page for a private study.">Sorry! This study is private, you cannot access it.</string>
+  <string name="cloneCreatesPrivate" comment="Page for copying a study, first line.">This will create a new private study with the same chapters.</string>
+  <string name="cloneOwner" comment="Page for copying a study.">You will be the owner of that new study.</string>
+  <string name="cloneSeparate" comment="Page for copying a study.">The two studies can be updated separately.</string>
+  <string name="cloneDeleting" comment="Page for copying a study.">Deleting one study will not delete the other study.</string>
+  <string name="cloneTheStudy" comment="Submit button on the page for copying a study. Imperative.">Clone the study</string>
+  <string name="selectMoveToComment" comment="Shown in the comment panel when no move is selected. Imperative.">Select a move to comment</string>
+  <string name="pressRecToComment" comment="Shown in the comment panel. REC is the name of the button that saves changes for everyone; keep it.">Press REC to comment moves</string>
+  <string name="onlyMembersCanComment" comment="Shown in the comment panel to spectators.">Only the study members can comment on moves</string>
+  <string name="pressRecToAnnotate" comment="Shown in the panel for symbols such as !?. REC is the name of the button that saves changes for everyone; keep it.">Press REC to annotate moves</string>
+  <string name="selectMoveToAnnotate" comment="Shown in the panel for symbols such as !? when no move is selected. Imperative.">Select a move to annotate</string>
+  <string name="deletePinnedComment" comment="Confirmation question before deleting the text shown below the board of a chapter.">Delete permanent description?</string>
+  <string name="analysisDisabled" comment="Shown in the computer analysis panel of a study.">You disabled computer analysis.</string>
+  <string name="chapterLimitX" comment="Popup when adding another chapter. %s is a number.">You have reached the limit of %s chapters per study. Please create a new study.</string>
+  <string name="deleteCommentOfX" comment="Confirmation question. %s is the author's username in square brackets.">Delete %s\'s comment?</string>
+  <string name="xOnY" comment="Heading of a comment. %1$s is the author, %2$s the commented move. A colon is added after it.">%1$s on %2$s</string>
+  <string name="onlyOwnerCanInvite" comment="Error when inviting a user to a study.">Only the study owner or study creators can invite</string>
+  <string name="maxMembersX" comment="Error when inviting a user to a study. %s is a number.">Max study members reached: %s</string>
+  <string name="noSuchUser" comment="Error when inviting a user to a study.">No such user</string>
+  <string name="alreadyMember" comment="Error when inviting a user to a study.">Already a member</string>
+  <string name="userDoesNotWantToJoin" comment="Error when inviting a user to a study.">This user does not want to join</string>
+  <string name="noStudyInvitations" comment="Error when inviting a user to a study.">This user doesn\'t accept study invitations</string>
+  <string name="onlyFriendsInvitations" comment="Error when inviting a user to a study.">This user only accepts study invitations from friends</string>
+  <string name="cannotInviteYourself" comment="Error when inviting a user to a study.">You can\'t invite yourself</string>
+  <string name="gameNotFinished" comment="Error when creating a study from a finished game.">The game doesn\'t exist or isn\'t finished yet</string>
+  <string name="gameNotFinishedOrNotPlayer" comment="Error when creating a study from the reader's own finished game.">The game doesn\'t exist, isn\'t finished yet or you are not a player in it</string>
 </resources>
