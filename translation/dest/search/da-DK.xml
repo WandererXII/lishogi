@@ -1,32 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="search">Søg</string>
-	<string name="advancedSearch">Avanceret søgning</string>
-	<plurals name="searchInXGames">
+	<string name="search" comment="Search button (verb), search box placeholder and label, and title of search result pages where the query follows in quotes. Used for games, forum, teams, studies and users.">Søg</string>
+	<string name="advancedSearch" comment="Noun phrase: heading of the game search page, menu links to it and profile games tab.">Avanceret søgning</string>
+	<plurals name="searchInXGames" comment="Game search page title and text below the search button, also in the features table. %s is a formatted number of games.">
 		<item quantity="one">Search in %s shogi game</item>
 		<item quantity="other">Search in %s shogi games</item>
 	</plurals>
-	<plurals name="xGamesFound">
+	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
 		<item quantity="one">Ét parti fundet</item>
 		<item quantity="other">%s partier fundet</item>
 	</plurals>
-	<string name="opponentName">Modstanders navn</string>
-	<string name="loser">Taber</string>
-	<string name="from">Fra</string>
-	<string name="to">Til</string>
-	<string name="humanOrComputer">Om spillerens modstander var et menneske eller en computer</string>
-	<string name="aiLevel">A.I. niveau</string>
-	<string name="source">Kilde</string>
-	<string name="nbTurns">Antal ture</string>
-	<string name="result">Resultat</string>
-	<string name="winnerColor">Vinderfarve</string>
-	<string name="date">Dato</string>
-	<string name="moves" comment="Sort by number of moves">Moves</string>
-	<string name="sortBy">Sorter efter</string>
-	<string name="analysis">Analyse</string>
-	<string name="onlyAnalysed">Kun partier med en tilgængelig computeranalyse</string>
-	<string name="descending" comment="sort">Descending</string>
-	<string name="ascending" comment="sort">Ascending</string>
-	<string name="permalink" comment="Permanent link to the results of a search">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
+	<string name="opponentName" comment="Row label in the game search form on a user profile.">Modstanders navn</string>
+	<string name="loser" comment="Row label of a player dropdown in the game search form: the player who lost the game (noun).">Taber</string>
+	<string name="from" comment="Label before the lower bound dropdown or date field of a range in the game search form, paired with To (e.g. rating From 1500 To 2000).">Fra</string>
+	<string name="to" comment="Label before the upper bound dropdown or date field of a range in the game search form, paired with From.">Til</string>
+	<string name="humanOrComputer" comment="Tooltip explaining the Opponent row in the game search form.">Om spillerens modstander var et menneske eller en computer</string>
+	<string name="aiLevel" comment="Row label in the game search form: strength level of the computer opponent.">A.I. niveau</string>
+	<string name="source" comment="Noun, row label in the game search form: where the game came from (lobby, friend challenge, tournament, import and so on).">Kilde</string>
+	<string name="nbTurns" comment="Row label in the game search form: number of moves played in the game (shogi move count, single moves).">Antal ture</string>
+	<string name="result" comment="Noun: how a game ended (checkmate, resignation, time out etc.). Row label in game search and a data dimension in player statistics.">Resultat</string>
+	<string name="winnerColor" comment="Row label in the game search form: which side won (Sente or Gote).">Vinderfarve</string>
+	<string name="date" comment="Noun, calendar date: row label and sort option in game search, column heading in tournament lists, placeholder of a date field.">Dato</string>
+	<string name="moves" comment="Sort option in game search: by number of moves in the game (plural noun).">Moves</string>
+	<string name="sortBy" comment="Label before the sort field and sort order dropdowns in game search.">Sorter efter</string>
+	<string name="analysis" comment="Noun, computer analysis: toggle row in game search, option to include evaluations in a game record export, and tab in player statistics.">Analyse</string>
+	<string name="onlyAnalysed" comment="Tooltip explaining the Analysis toggle in game search.">Kun partier med en tilgængelig computeranalyse</string>
+	<string name="descending" comment="Sort order option in game search: highest or newest first.">Descending</string>
+	<string name="ascending" comment="Sort order option in game search: lowest or oldest first.">Ascending</string>
+	<string name="permalink" comment="Link to the permanent address of the current search results.">Permalink</string>
+	<string name="oneSearchAtATime" comment="Error shown when a user starts a new game search while one is still running.">Please only send one search request at a time.</string>
+	<string name="averageRatingHelp" comment="Tooltip explaining the rating field in game search.">The average rating of both players</string>
 </resources>
