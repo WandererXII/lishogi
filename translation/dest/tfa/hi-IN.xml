@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">दो-चरण प्रमाणीकरण (Two-factor authentication)</string>
-  <string name="twoFactorHelp">दो-चरण प्रमाणीकरण आपके खाते में सुरक्षा की एक और परत जोड़ता है।</string>
-  <string name="twoFactorApp">दो-चरण प्रमाणीकरण के लिए एक ऐप प्राप्त करें, उदाहरण के लिए %1$s या %2$s के लिए Google Authenticator।</string>
-  <string name="scanTheCode">एप्लिकेशन से QR कोड स्कैन करें।</string>
-  <string name="enterPassword">सेटअप पूरा करने के लिए अपना पासवर्ड और एप्लिकेशन द्वारा जेनरेट किया गया ऑथेंटिकेशन कोड डालें। लॉग इन करने पर आपको हर बार प्रमाणीकरण कोड की आवश्यकता होगी।</string>
-  <string name="authenticationCode">ऑथेंटिकेशन कोड (Authentication code)</string>
-  <string name="ifYouLoseAccess">नोट: यदि आप अपने दो-चरण ऑथेंटिकेशन कोड तक पहुंच खो देते हैं, तो आप ईमेल के माध्यम से पासवर्ड रीसेट कर सकते हैं।</string>
-  <string name="enableTwoFactor">दो-चरण ऑथेंटिकेशन सक्षम करें</string>
-  <string name="disableTwoFactor">दो-चरण ऑथेंटिकेशन अक्षम करें</string>
-  <string name="twoFactorEnabled">दो-चरण ऑथेंटिकेशन सक्षम</string>
-  <string name="twoFactorDisable">दो-चरण ऑथेंटिकेशन को अक्षम करने के लिए आपको अपने प्रमाणक ऐप (authenticator app) से अपना पासवर्ड और एक ऑथेंटिकेशन कोड चाहिए।
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">दो-चरण प्रमाणीकरण (Two-factor authentication)</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">दो-चरण प्रमाणीकरण आपके खाते में सुरक्षा की एक और परत जोड़ता है।</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">दो-चरण प्रमाणीकरण के लिए एक ऐप प्राप्त करें, उदाहरण के लिए %1$s या %2$s के लिए Google Authenticator।</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">एप्लिकेशन से QR कोड स्कैन करें।</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">सेटअप पूरा करने के लिए अपना पासवर्ड और एप्लिकेशन द्वारा जेनरेट किया गया ऑथेंटिकेशन कोड डालें। लॉग इन करने पर आपको हर बार प्रमाणीकरण कोड की आवश्यकता होगी।</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">ऑथेंटिकेशन कोड (Authentication code)</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">नोट: यदि आप अपने दो-चरण ऑथेंटिकेशन कोड तक पहुंच खो देते हैं, तो आप ईमेल के माध्यम से पासवर्ड रीसेट कर सकते हैं।</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">दो-चरण ऑथेंटिकेशन सक्षम करें</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">दो-चरण ऑथेंटिकेशन अक्षम करें</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">दो-चरण ऑथेंटिकेशन सक्षम</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">दो-चरण ऑथेंटिकेशन को अक्षम करने के लिए आपको अपने प्रमाणक ऐप (authenticator app) से अपना पासवर्ड और एक ऑथेंटिकेशन कोड चाहिए।
 यदि आपने अपने ऑथेंटिकेशन कोड तक पहुंच खो दी है, तो आप ईमेल के माध्यम से पासवर्ड रीसेट भी कर सकते हैं।</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>
