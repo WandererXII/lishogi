@@ -48,7 +48,7 @@ object header {
           a(
             href     := routes.Relation.following(u.username, 1),
             dataIcon := Icons.people,
-          )(trans.following()),
+          )(trans.followingList()),
           a(
             href     := routes.Relation.followers(u.username, 1),
             dataIcon := Icons.people,

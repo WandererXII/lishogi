@@ -153,11 +153,11 @@ object layout {
         button(
           id                    := "following-toggle",
           cls                   := "toggle link",
-          attr("aria-label")    := trans.following.txt(),
+          attr("aria-label")    := trans.followingList.txt(),
           attr("aria-expanded") := "false",
         )(
           span(
-            title    := trans.following.txt(),
+            title    := trans.followingList.txt(),
             dataIcon := Icons.people,
           ),
         ),

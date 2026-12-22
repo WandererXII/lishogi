@@ -88,7 +88,7 @@ const axisNames: Record<string, string> = {
   roles: i18n('nvui:pieces'),
   times: i18n('insights:times'),
   capture: i18n('capture'),
-  promotion: i18n('learn:promotion'),
+  promotion: i18n('insights:promotion'),
   movesAndDrops: i18n('insights:movesAndDrops'),
 };
 

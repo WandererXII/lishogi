@@ -115,7 +115,7 @@ function positionInput(ctrl: SetupCtrl): VNode {
           href: handicapLink,
           target: '_blank',
           'data-icon': icons.infoCircle,
-          title: i18n('variants'),
+          title: i18n('handicaps'),
         },
       }),
       h('label', { attrs: { for: 'ls-handicap' } }, `${i18n('handicap')}?:`),

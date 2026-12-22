@@ -89,7 +89,7 @@ object form {
                 dataIcon := Icons.cancel,
                 cls      := "text button button-empty button-red confirm",
                 st.title := closeTeamHelp.txt(),
-              )(trans.close()),
+              )(closeTeam()),
             ),
             isGranted(_.ManageTeam) option
               postForm(cls := "inline", action := routes.Team.close(t.id))(

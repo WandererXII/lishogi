@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-  <string name="perfStats">%s stats</string>
-  <string name="viewTheGames">View the games</string>
-  <string name="provisional">provisional</string>
-  <string name="notEnoughRatedGames">Not enough rated games have been played to establish a reliable rating.</string>
-  <string name="progressOverLastXGames">Progression over the last %s games:</string>
-  <string name="ratingDeviation">Rating deviation: %s.</string>
-  <string name="ratingDeviationHelp">Lower value means the rating is more stable. Above %s, the rating is considered provisional.</string>
-  <string name="totalGames">Total games</string>
-  <string name="ratedGames">Rated games</string>
-  <string name="tournamentGames">Tournament games</string>
-  <string name="berserkedGames">Berserked games</string>
-  <string name="timeSpentPlaying">Time spent playing</string>
-  <string name="averageOpponent">Average opponent</string>
-  <string name="victories">Victories</string>
-  <string name="defeats">Defeats</string>
-  <string name="disconnections">Disconnections</string>
-  <string name="notEnoughGames">Not enough games played</string>
-  <string name="highestRating">Highest rating: %s</string>
-  <string name="lowestRating">Lowest rating: %s</string>
-  <string name="fromXToY">from %1$s to %2$s</string>
-  <string name="winningStreak">Winning streak</string>
-  <string name="losingStreak">Losing streak</string>
-  <string name="longestStreak">Longest streak: %s</string>
-  <string name="currentStreak">Current streak: %s</string>
-  <string name="bestRated">Best rated victories</string>
-  <string name="worstRated">Worst rated defeats</string>
-  <string name="gamesInARow">Games played in a row</string>
-  <string name="lessThanOneHour">Less than one hour between games</string>
-  <string name="maxTimePlaying">Max time spent playing</string>
-  <string name="now">now</string>
+  <string name="perfStats" comment="Heading after the username, and browser page title, of a player's statistics page. %s is a game type or variant name such as Rapid or Minishogi.">%s stats</string>
+  <string name="viewTheGames" comment="Button on a player's statistics page that lists their games of this type.">View the games</string>
+  <string name="provisional" comment="Adjective describing a rating that is not yet reliable. Lowercase, shown in parentheses after the rating number.">provisional</string>
+  <string name="notEnoughRatedGames" comment="Tooltip on the 'provisional' mark next to a rating.">Not enough rated games have been played to establish a reliable rating.</string>
+  <string name="progressOverLastXGames" comment="Followed by a number with an up or down arrow showing the rating change. %s is a number of games, e.g. 12.">Progression over the last %s games:</string>
+  <string name="ratingDeviation" comment="Statistics page line. %s is a number. Rating deviation is the Glicko rating system term for how uncertain a rating is.">Rating deviation: %s.</string>
+  <string name="ratingDeviationHelp" comment="Tooltip on the rating deviation number. %s is the threshold number, e.g. 110. Provisional means not yet reliable.">Lower value means the rating is more stable. Above %s, the rating is considered provisional.</string>
+  <string name="totalGames" comment="Row label in a statistics table, followed by a count.">Total games</string>
+  <string name="ratedGames" comment="Row label in a statistics table, followed by a count of games that affected the rating.">Rated games</string>
+  <string name="tournamentGames" comment="Row label in a statistics table, followed by a count of games played in tournaments.">Tournament games</string>
+  <string name="berserkedGames" comment="Row label in a statistics table. Berserk is a tournament option where a player halves their clock for extra points; use the same term as elsewhere in tournaments.">Berserked games</string>
+  <string name="timeSpentPlaying" comment="Row label in a statistics table, followed by a duration.">Time spent playing</string>
+  <string name="averageOpponent" comment="Row label in a statistics table, followed by the average rating of the opponents faced (a number).">Average opponent</string>
+  <string name="victories" comment="Plural noun: games won. Row label in a statistics table, followed by a count and percentage.">Victories</string>
+  <string name="defeats" comment="Plural noun: games lost. Row label in a statistics table, followed by a count and percentage.">Defeats</string>
+  <string name="disconnections" comment="Row label in a statistics table: games in which the player lost connection, followed by a count and percentage.">Disconnections</string>
+  <string name="notEnoughGames" comment="Shown on the statistics page in place of the highest or lowest rating and its date when there are too few games.">Not enough games played</string>
+  <string name="highestRating" comment="Small heading on the statistics page. %s is the rating number in colour; it is left empty when there are too few games, so the label must still read well.">Highest rating: %s</string>
+  <string name="lowestRating" comment="Small heading on the statistics page. %s is the rating number in colour; it is left empty when there are too few games, so the label must still read well.">Lowest rating: %s</string>
+  <string name="fromXToY" comment="Date range under a streak. %1$s is the start date and time (a link), %2$s the end date and time or the word for 'now'.">from %1$s to %2$s</string>
+  <string name="winningStreak" comment="Column heading on the statistics page: consecutive wins.">Winning streak</string>
+  <string name="losingStreak" comment="Column heading on the statistics page: consecutive losses.">Losing streak</string>
+  <string name="longestStreak" comment="Small heading for the record streak. %s is a number of games such as '5 games', a duration, or a dash.">Longest streak: %s</string>
+  <string name="currentStreak" comment="Small heading for the ongoing streak. %s is a number of games such as '2 games', a duration, or a dash.">Current streak: %s</string>
+  <string name="bestRated" comment="Table heading: wins against the highest-rated opponents. 'Best rated' refers to the strength of the beaten opponent.">Best rated victories</string>
+  <string name="worstRated" comment="Table heading: losses against the lowest-rated opponents. 'Worst rated' refers to the strength of the opponent who won.">Worst rated defeats</string>
+  <string name="gamesInARow" comment="Heading on the statistics page: most games played back to back in one session, with less than an hour between them.">Games played in a row</string>
+  <string name="lessThanOneHour" comment="Tooltip explaining when games count as part of the same streak or session.">Less than one hour between games</string>
+  <string name="maxTimePlaying" comment="Heading on the statistics page: longest time spent playing in one unbroken session.">Max time spent playing</string>
+  <string name="now" comment="Lowercase. End of a date range that is still ongoing, as in 'from (date) to now'.">now</string>
 </resources>

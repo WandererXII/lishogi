@@ -101,7 +101,7 @@ function options<T extends string>(
 }
 
 const i18ns: Record<keyof InsightFilterWithoutCustom, string> = {
-  since: i18n('search:from'),
+  since: i18n('insights:period'),
   variant: i18n('variant'),
   color: i18n('insights:color'),
   rated: i18n('rated'),

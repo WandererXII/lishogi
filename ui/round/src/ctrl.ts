@@ -770,7 +770,7 @@ export default class RoundController {
     modalJs({
       content: `
     <div class="rank-change">
-      <span class="title">${firstRank ? i18n('rank') : i18n('youRankedUp')}</span>
+      <span class="title">${firstRank ? i18n('rankGrade') : i18n('youRankedUp')}</span>
       <span class="congrats">${congrats}</span>
       <div class="r-${newRank.enName}" data-icon="${icons.upgrade}"></div>
       <div class="rank-change-title">${rankTagHtml(newRank)}</div>

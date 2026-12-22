@@ -1,53 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-	<string name="lishogiCoach">Lishogi coach</string>
-	<string name="editMyCoachProfile">Edit my coach profile</string>
-	<string name="lishogiOnlyFeatures">Lishogi only features independent coaches and is not responsible for their conduct or the quality of their teaching.</string>
-	<string name="lishogiNoFees">Coaching fees are strictly between coaches and students - Lishogi takes nothing.</string>
-	<string name="becomeACoach">Are you a great shogi coach with experience and do you want to be featured on Lishogi?</string>
-	<string name="sendApplication">Send us an email at %s and we will review your application.</string>
-	<string name="location">Location</string>
-	<string name="languages">Languages</string>
-	<string name="rating">Rating</string>
-	<string name="hourlyRate">Hourly rate</string>
-	<string name="availability">Availability</string>
-	<string name="accepting">Accepting students</string>
-	<string name="notAccepting">Not accepting students at the moment</string>
-	<string name="xCoachesStudents">%s coaches shogi students</string>
-	<string name="viewXProfile">View %s Lishogi profile</string>
-	<string name="sendPM">Send a private message</string>
-	<string name="aboutMe">About me</string>
-	<string name="playingExperience">Playing experience</string>
-	<string name="teachingExperience">Teaching experience</string>
-	<string name="otherExperiences">Other experiences</string>
-	<string name="bestSkills">Best skills</string>
-	<string name="teachingMethod">Teaching methodology</string>
-	<string name="publicStudies">Public studies</string>
-	<string name="youtubeVideos">YouTube videos</string>
-	<string name="headline">Short and inspiring headline</string>
-	<string name="publishOnList">Publish on the coaches list</string>
-	<string name="publishOnListHelp">Enable when your profile is ready</string>
-	<string name="availableForLessons">Currently available for lessons</string>
-	<string name="availableForLessonsHelp">Enable to get more students</string>
-	<string name="languagesSpoken">Languages spoken</string>
-	<string name="languagesSpokenHelp">Which languages can you give lessons in?</string>
-	<string name="hourlyRateHelp">Indicative, non-contractual (3 to 140 chars)</string>
-	<string name="whoAreYou">Who are you?</string>
-	<string name="whoAreYouHelp">Age, profession, country... let your students know you</string>
-	<string name="playingExperienceHelp">Tournaments played, best wins, other achievements</string>
-	<string name="teachingExperienceHelp">Diplomas, years of practice, best student results</string>
-	<string name="otherExperiencesHelp">E.g. as shogi commentator, or teaching other domains</string>
-	<string name="bestSkillsHelp">Best skills in shogi and teaching</string>
-	<string name="teachingMethodHelp">How you prepare and run lessons. How you follow up with students.</string>
-	<string name="publicStudiesHelp">Up to 6 Lishogi study URLs, one per line</string>
-	<string name="youtubeChannelUrl">URL of your YouTube channel</string>
-	<string name="youtubeVideosHelp">Up to 6 YouTube video URLs, one per line</string>
-	<string name="lastLogin">Last login</string>
-	<string name="lishogiRating">Lishogi rating</string>
-	<string name="alphabetical">Alphabetical</string>
-	<string name="thisPageIsNowPublic">This page is now public.</string>
-	<string name="thisPageIsNotPublicYet">This page is not public yet.</string>
-	<string name="headlineHelp">Just one sentence to make students want to choose you (5 to 170 chars)</string>
-	<string name="defaultCoachPicture">Default Lishogi coach picture</string>
-	<string name="youtubeChannelUrlInvalid">Enter the URL of a YouTube channel, e.g. https://www.youtube.com/@yourchannel</string>
+	<string name="lishogiCoach" comment="Noun: a shogi teacher listed on Lishogi. Tooltip of the coach icon on a user profile, account menu link to the coach profile editor, and alternative text of a coach's picture.">Lishogi coach</string>
+	<string name="editMyCoachProfile" comment="Link with a pencil icon on the coach's own public coach page; opens the editor.">Edit my coach profile</string>
+	<string name="lishogiOnlyFeatures" comment="Disclaimer in the side column of the coaches list page. 'Features' means lists or showcases. 'Lishogi only lists coaches who are independent.'">Lishogi only features independent coaches and is not responsible for their conduct or the quality of their teaching.</string>
+	<string name="lishogiNoFees" comment="Note in the side column of the coaches list page about payment for lessons.">Coaching fees are strictly between coaches and students - Lishogi takes nothing.</string>
+	<string name="becomeACoach" comment="Question in the side column of the coaches list page, addressed to the reader.">Are you a great shogi coach with experience and do you want to be featured on Lishogi?</string>
+	<string name="sendApplication" comment="Side column of the coaches list page, after the question about being a coach. %s is the contact email address link.">Send us an email at %s and we will review your application.</string>
+	<string name="location" comment="Noun. Row label in a coach's info table, followed by town and country.">Location</string>
+	<string name="languages" comment="Row label in a coach's info table: languages the coach teaches in, listed after it.">Languages</string>
+	<string name="rating" comment="Noun: shogi playing strength rating. Row label in a coach's info table, followed by their ratings per game type.">Rating</string>
+	<string name="hourlyRate" comment="Noun: price per hour of lessons. Field label in the coach profile editor and row label in the coach's info table.">Hourly rate</string>
+	<string name="availability" comment="Row label in a coach's info table; the value says whether they are accepting students.">Availability</string>
+	<string name="accepting" comment="Value in the Availability row of a coach's info table: this coach takes new students.">Accepting students</string>
+	<string name="notAccepting" comment="Value in the Availability row of a coach's info table: this coach takes no new students for now.">Not accepting students at the moment</string>
+	<string name="xCoachesStudents" comment="Browser page title and link preview title of a coach's page. %s is the coach's name, possibly with a title in front; 'coaches' is a verb (teaches).">%s coaches shogi students</string>
+	<string name="viewXProfile" comment="Button on a coach's public page linking to their normal user profile. %s is the coach's username.">View %s Lishogi profile</string>
+	<string name="sendPM" comment="Button on a coach's public page that opens a private message to the coach.">Send a private message</string>
+	<string name="aboutMe" comment="Section heading on a coach's page, above the coach's own self-description.">About me</string>
+	<string name="playingExperience" comment="Section heading on a coach's page and field label in the coach profile editor: the coach's history as a shogi player.">Playing experience</string>
+	<string name="teachingExperience" comment="Section heading on a coach's page and field label in the coach profile editor: the coach's history as a teacher.">Teaching experience</string>
+	<string name="otherExperiences" comment="Section heading on a coach's page and field label in the coach profile editor: other relevant background.">Other experiences</string>
+	<string name="bestSkills" comment="Section heading on a coach's page and field label in the coach profile editor: the coach's strongest abilities.">Best skills</string>
+	<string name="teachingMethod" comment="Section heading on a coach's page and field label in the coach profile editor: how the coach teaches.">Teaching methodology</string>
+	<string name="publicStudies" comment="Heading on a coach's page and field label in the editor. Study is Lishogi's shareable analysis board feature; these are ones anyone can view.">Public studies</string>
+	<string name="youtubeVideos" comment="Heading above embedded videos on a coach's page (may link to their channel) and field label in the coach profile editor.">YouTube videos</string>
+	<string name="headline" comment="Field label in the coach profile editor. A headline is the one-sentence pitch shown under the coach's name.">Short and inspiring headline</string>
+	<string name="publishOnList" comment="Checkbox label in the coach profile editor (imperative): show my profile on the public list of coaches.">Publish on the coaches list</string>
+	<string name="publishOnListHelp" comment="Help text under the checkbox that publishes the coach profile on the coaches list: tick it once the profile is complete.">Enable when your profile is ready</string>
+	<string name="availableForLessons" comment="Checkbox label in the coach profile editor, said by the coach about themselves.">Currently available for lessons</string>
+	<string name="availableForLessonsHelp" comment="Help text under the 'available for lessons' checkbox; 'enable' means tick this box.">Enable to get more students</string>
+	<string name="languagesSpoken" comment="Field label in the coach profile editor, followed by a list the coach fills in.">Languages spoken</string>
+	<string name="languagesSpokenHelp" comment="Help text under the languages field in the coach profile editor, addressed to the coach.">Which languages can you give lessons in?</string>
+	<string name="hourlyRateHelp" comment="Help under the hourly rate field: the price is only a guide and not binding. The numbers are the allowed text length in characters.">Indicative, non-contractual (3 to 140 chars)</string>
+	<string name="whoAreYou" comment="Field label in the coach profile editor, asking the coach to describe themselves.">Who are you?</string>
+	<string name="whoAreYouHelp" comment="Help text under the self-description field in the coach profile editor, addressed to the coach.">Age, profession, country... let your students know you</string>
+	<string name="playingExperienceHelp" comment="Help under the playing experience field: examples of what to write. 'Best wins' means strongest victories in shogi games.">Tournaments played, best wins, other achievements</string>
+	<string name="teachingExperienceHelp" comment="Help under the teaching experience field: examples of what to write.">Diplomas, years of practice, best student results</string>
+	<string name="otherExperiencesHelp" comment="Help under the other experiences field: examples such as commentating shogi games or teaching other subjects.">E.g. as shogi commentator, or teaching other domains</string>
+	<string name="bestSkillsHelp" comment="Help under the best skills field in the coach profile editor.">Best skills in shogi and teaching</string>
+	<string name="teachingMethodHelp" comment="Help under the teaching methodology field: what the coach should describe.">How you prepare and run lessons. How you follow up with students.</string>
+	<string name="publicStudiesHelp" comment="Help under the public studies field in the coach profile editor. Study is Lishogi's shareable analysis board feature.">Up to 6 Lishogi study URLs, one per line</string>
+	<string name="youtubeChannelUrl" comment="Field label in the coach profile editor.">URL of your YouTube channel</string>
+	<string name="youtubeVideosHelp" comment="Help under the YouTube videos field in the coach profile editor.">Up to 6 YouTube video URLs, one per line</string>
+	<string name="lastLogin" comment="Sort option in the dropdown of the coaches list: order by most recently logged in. Short.">Last login</string>
+	<string name="lishogiRating" comment="Sort option in the dropdown of the coaches list: order by the coach's shogi rating on Lishogi. Short.">Lishogi rating</string>
+	<string name="alphabetical" comment="Adjective. Sort option in the dropdown of the coaches list: order by name from A to Z. Short.">Alphabetical</string>
+	<string name="thisPageIsNowPublic" comment="Shown only to a coach on their own coach page when it is listed for everyone.">This page is now public.</string>
+	<string name="thisPageIsNotPublicYet" comment="Shown only to a coach on their own coach page when it is not listed yet; an edit link follows.">This page is not public yet.</string>
+	<string name="headlineHelp" comment="Help under the headline field in the coach profile editor. The numbers are the allowed length in characters.">Just one sentence to make students want to choose you (5 to 170 chars)</string>
+	<string name="defaultCoachPicture" comment="Alternative text of the placeholder image shown when a coach has not uploaded a picture.">Default Lishogi coach picture</string>
+	<string name="youtubeChannelUrlInvalid" comment="Form error in the coach profile editor when the channel address is not valid. Keep the example address unchanged, though @yourchannel may be localized.">Enter the URL of a YouTube channel, e.g. https://www.youtube.com/@yourchannel</string>
 </resources>

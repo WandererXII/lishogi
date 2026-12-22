@@ -103,7 +103,7 @@ export function translateStatusName(statusName: string | undefined): string {
     case 'checkmate':
       return i18n('checkmate');
     case 'resign':
-      return i18n('resign');
+      return i18n('resignation');
     case 'stalemate':
       return i18n('stalemate');
     case 'draw':

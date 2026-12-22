@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-  <string name="pawn">Pawn</string>
-  <string name="lance">Lance</string>
-  <string name="knight">Knight</string>
-  <string name="silver">Silver</string>
-  <string name="gold">Gold</string>
-  <string name="bishop">Bishop</string>
-  <string name="rook">Rook</string>
-  <string name="king">King</string>
-  <string name="tokin">Tokin</string>
-  <string name="promotedlance">Promoted lance</string>
-  <string name="promotedknight">Promoted knight</string>
-  <string name="promotedsilver">Promoted silver</string>
-  <string name="horse">Horse</string>
-  <string name="dragon">Dragon</string>
-  <string comment="Chushogi piece - not tokin" name="promotedpawn">Promoted pawn</string>
-  <string comment="Chushogi piece, low priority for translation" name="leopard">Leopard</string>
-  <string comment="Chushogi piece, low priority for translation" name="copper">Copper</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephant">Elephant</string>
-  <string comment="Chushogi piece, low priority for translation" name="chariot">Chariot</string>
-  <string comment="Chushogi piece, low priority for translation" name="tiger">Tiger</string>
-  <string comment="Chushogi piece, low priority for translation" name="kirin">Kirin</string>
-  <string comment="Chushogi piece, low priority for translation" name="phoenix">Phoenix</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemover">Side mover</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmover">Vertical mover</string>
-  <string comment="Chushogi piece, low priority for translation" name="lion">Lion</string>
-  <string comment="Chushogi piece, low priority for translation" name="queen">Queen</string>
-  <string comment="Chushogi piece, low priority for translation" name="gobetween">Go-between</string>
-  <string comment="Chushogi piece, low priority for translation" name="whitehorse">White horse</string>
-  <string comment="Chushogi piece, low priority for translation" name="lionpromoted">Promoted lion</string>
-  <string comment="Chushogi piece, low priority for translation" name="queenpromoted">Promoted queen</string>
-  <string comment="Chushogi piece, low priority for translation" name="bishoppromoted">Promoted bishop</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemoverpromoted">Promoted side mover</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmoverpromoted">Promoted vertical mover</string>
-  <string comment="Chushogi piece, low priority for translation" name="rookpromoted">Promoted rook</string>
-  <string comment="Chushogi piece, low priority for translation" name="prince">Prince</string>
-  <string comment="Chushogi piece, low priority for translation" name="whale">Whale</string>
-  <string comment="Chushogi piece, low priority for translation" name="horsepromoted">Promoted horse</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephantpromoted">Promoted elephant</string>
-  <string comment="Chushogi piece, low priority for translation" name="stag">Stag</string>
-  <string comment="Chushogi piece, low priority for translation" name="boar">Boar</string>
-  <string comment="Chushogi piece, low priority for translation" name="ox">Ox</string>
-  <string comment="Chushogi piece, low priority for translation" name="falcon">Falcon</string>
-  <string comment="Chushogi piece, low priority for translation" name="eagle">Eagle</string>
-  <string comment="Chushogi piece, low priority for translation" name="dragonpromoted">Promoted dragon</string>
+  <string name="pawn" comment="Standard shogi piece pawn (歩兵), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Pawn</string>
+  <string name="lance" comment="Standard shogi piece lance (香車), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Lance</string>
+  <string name="knight" comment="Standard shogi piece knight (桂馬), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Knight</string>
+  <string name="silver" comment="Standard shogi piece silver general (銀将), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Silver</string>
+  <string name="gold" comment="Standard shogi piece gold general (金将), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Gold</string>
+  <string name="bishop" comment="Standard shogi piece bishop (角行), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Bishop</string>
+  <string name="rook" comment="Standard shogi piece rook (飛車), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Rook</string>
+  <string name="king" comment="Standard shogi piece king (玉将 or 王将), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">King</string>
+  <string name="tokin" comment="Standard shogi piece tokin, a promoted pawn (と金), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Tokin</string>
+  <string name="promotedlance" comment="Standard shogi piece promoted lance (成香), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Promoted lance</string>
+  <string name="promotedknight" comment="Standard shogi piece promoted knight (成桂), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Promoted knight</string>
+  <string name="promotedsilver" comment="Standard shogi piece promoted silver (成銀), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Promoted silver</string>
+  <string name="horse" comment="Standard shogi piece horse, the promoted bishop (also a base piece in chushogi) (竜馬), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Horse</string>
+  <string name="dragon" comment="Standard shogi piece dragon, the promoted rook (also a base piece in chushogi) (竜王), shown as a chart axis label in player statistics. Use the usual shogi name in your language, not chess terms. Keep short.">Dragon</string>
+  <string comment="Chushogi piece と金: the piece a chushogi pawn promotes to (moves like a gold), listed separately from the standard shogi tokin. Chart axis label in player statistics; low priority. Keep short." name="promotedpawn">Promoted pawn</string>
+  <string comment="Chushogi piece 猛豹: ferocious leopard. Chart axis label in player statistics; low priority. Keep short." name="leopard">Leopard</string>
+  <string comment="Chushogi piece 銅将: copper general. Chart axis label in player statistics; low priority. Keep short." name="copper">Copper</string>
+  <string comment="Chushogi piece 酔象: drunk elephant. Chart axis label in player statistics; low priority. Keep short." name="elephant">Elephant</string>
+  <string comment="Chushogi piece 反車: reverse chariot. Chart axis label in player statistics; low priority. Keep short." name="chariot">Chariot</string>
+  <string comment="Chushogi piece 盲虎: blind tiger. Chart axis label in player statistics; low priority. Keep short." name="tiger">Tiger</string>
+  <string comment="Chushogi piece 麒麟: kirin, a mythical beast. Chart axis label in player statistics; low priority. Keep short." name="kirin">Kirin</string>
+  <string comment="Chushogi piece 鳳凰: phoenix. Chart axis label in player statistics; low priority. Keep short." name="phoenix">Phoenix</string>
+  <string comment="Chushogi piece 横行: moves freely sideways. Chart axis label in player statistics; low priority. Keep short." name="sidemover">Side mover</string>
+  <string comment="Chushogi piece 竪行: moves freely forward and backward. Chart axis label in player statistics; low priority. Keep short." name="verticalmover">Vertical mover</string>
+  <string comment="Chushogi piece 獅子: lion. Chart axis label in player statistics; low priority. Keep short." name="lion">Lion</string>
+  <string comment="Chushogi piece 奔王: free king, shown as Queen. Chart axis label in player statistics; low priority. Keep short." name="queen">Queen</string>
+  <string comment="Chushogi piece 仲人: go-between, a mediator. Chart axis label in player statistics; low priority. Keep short." name="gobetween">Go-between</string>
+  <string comment="Chushogi piece 白駒: white horse, the promoted lance. Chart axis label in player statistics; low priority. Keep short." name="whitehorse">White horse</string>
+  <string comment="Chushogi piece 獅子: a lion obtained by promoting a kirin. Chart axis label in player statistics; low priority. Keep short." name="lionpromoted">Promoted lion</string>
+  <string comment="Chushogi piece 奔王: a queen (free king) obtained by promoting a phoenix. Chart axis label in player statistics; low priority. Keep short." name="queenpromoted">Promoted queen</string>
+  <string comment="Chushogi piece 角行: a bishop obtained by promoting a leopard. Chart axis label in player statistics; low priority. Keep short." name="bishoppromoted">Promoted bishop</string>
+  <string comment="Chushogi piece 横行: a side mover obtained by promoting a copper. Chart axis label in player statistics; low priority. Keep short." name="sidemoverpromoted">Promoted side mover</string>
+  <string comment="Chushogi piece 竪行: a vertical mover obtained by promoting a silver. Chart axis label in player statistics; low priority. Keep short." name="verticalmoverpromoted">Promoted vertical mover</string>
+  <string comment="Chushogi piece 飛車: a rook obtained by promoting a gold. Chart axis label in player statistics; low priority. Keep short." name="rookpromoted">Promoted rook</string>
+  <string comment="Chushogi piece 太子: crown prince, the promoted elephant. Chart axis label in player statistics; low priority. Keep short." name="prince">Prince</string>
+  <string comment="Chushogi piece 鯨鯢: whale, the promoted reverse chariot. Chart axis label in player statistics; low priority. Keep short." name="whale">Whale</string>
+  <string comment="Chushogi piece 竜馬: a horse obtained by promoting a bishop. Chart axis label in player statistics; low priority. Keep short." name="horsepromoted">Promoted horse</string>
+  <string comment="Chushogi piece 酔象: a drunk elephant obtained by promoting a go-between. Chart axis label in player statistics; low priority. Keep short." name="elephantpromoted">Promoted elephant</string>
+  <string comment="Chushogi piece 飛鹿: flying stag, the promoted blind tiger. Chart axis label in player statistics; low priority. Keep short." name="stag">Stag</string>
+  <string comment="Chushogi piece 奔猪: free boar, the promoted side mover. Chart axis label in player statistics; low priority. Keep short." name="boar">Boar</string>
+  <string comment="Chushogi piece 飛牛: flying ox, the promoted vertical mover. Chart axis label in player statistics; low priority. Keep short." name="ox">Ox</string>
+  <string comment="Chushogi piece 角鷹: horned falcon, the promoted horse. Chart axis label in player statistics; low priority. Keep short." name="falcon">Falcon</string>
+  <string comment="Chushogi piece 飛鷲: soaring eagle, the promoted dragon. Chart axis label in player statistics; low priority. Keep short." name="eagle">Eagle</string>
+  <string comment="Chushogi piece 竜王: a dragon obtained by promoting a rook. Chart axis label in player statistics; low priority. Keep short." name="dragonpromoted">Promoted dragon</string>
 </resources>

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-  <string name="textualRepresentation">Textual representation</string>
-  <string name="gameInfo">Game info</string>
-  <string name="pieces">Pieces</string>
-  <string name="board">Board</string>
-  <string name="hands">Hands</string>
-  <string name="moves" comment="Followed by list of moves">Moves</string>
-  <string name="currentPosition">Current position</string>
-  <string name="moveForm">Move form</string>
-  <string name="commandInput">Command input</string>
-  <string name="commands">Commands</string>
-  <string name="useArrowKeys">Use arrow keys to navigate in the game. From the command input, press Escape first.</string>
-  <string name="gamePaused">Game paused.</string>
-  <string name="acplPending" comment="ACPL: average centipawn loss. The computer analysis is not finished yet">ACPL pending</string>
-  <string name="acplUnavailable" comment="ACPL: average centipawn loss">ACPL unavailable</string>
-  <string name="selectAMove" comment="First entry of a list of moves">Select a move</string>
-  <plurals name="nbByoyomiPeriodsLeft">
+  <string name="textualRepresentation" comment="Screen reader interface for blind players: main heading of the analysis page, meaning a text version of the board and game.">Textual representation</string>
+  <string name="gameInfo" comment="Screen reader interface for blind players: heading above players, game type and clock details.">Game info</string>
+  <string name="pieces" comment="Screen reader interface for blind players: heading above the list of pieces and their squares. Also labels the piece type category in insights charts. Plural noun, shogi pieces.">Pieces</string>
+  <string name="board" comment="Screen reader interface for blind players: part of a heading reading Board &amp; Hands. Noun: the shogi board.">Board</string>
+  <string name="hands" comment="Screen reader interface for blind players: part of the heading Board &amp; Hands. Pieces in hand: captured shogi pieces that can be dropped (持ち駒), not body parts.">Hands</string>
+  <string name="moves" comment="Screen reader interface for blind players: heading above the list of moves played so far. Plural noun, not a count.">Moves</string>
+  <string name="currentPosition" comment="Screen reader interface for blind players: heading above the description of the current move in analysis. Position means the game position.">Current position</string>
+  <string name="moveForm" comment="Screen reader interface for blind players: heading above the text input used to enter moves and commands.">Move form</string>
+  <string name="commandInput" comment="Screen reader interface for blind players: label of the analysis text field where moves and commands are typed.">Command input</string>
+  <string name="commands" comment="Screen reader interface for blind players: heading above the list of typed commands. Plural noun.">Commands</string>
+  <string name="useArrowKeys" comment="Screen reader interface for blind players: keyboard help on the analysis page. Arrow keys step through the moves of the game; Escape is the key name.">Use arrow keys to navigate in the game. From the command input, press Escape first.</string>
+  <string name="gamePaused" comment="Screen reader interface for blind players: status read aloud at the start of the game summary when the game is paused (adjourned), before words like rated or casual.">Game paused.</string>
+  <string name="acplPending" comment="Screen reader interface for blind players: shown after a player heading while computer analysis is still running. ACPL: average centipawn loss, keep the abbreviation.">ACPL pending</string>
+  <string name="acplUnavailable" comment="Screen reader interface for blind players: shown after a player heading when there is no ACPL (average centipawn loss) value. Keep the abbreviation.">ACPL unavailable</string>
+  <string name="selectAMove" comment="Screen reader interface for blind players: first entry of a dropdown listing one player inaccuracies, mistakes and blunders. Imperative.">Select a move</string>
+  <plurals name="nbByoyomiPeriodsLeft" comment="Screen reader interface for blind players: read after the remaining clock time. %s is the number of byoyomi periods left (shogi overtime; keep the term byoyomi where customary).">
     <item quantity="one">%s byoyomi period left</item>
     <item quantity="other">%s byoyomi periods left</item>
   </plurals>
