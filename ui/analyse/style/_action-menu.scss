@@ -11,18 +11,17 @@
 
 .dropdown-menu.action-menu {
   align-items: stretch;
-  width: 21em;
+  width: 19em;
   max-width: 100%;
   max-height: 75vh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: variables.$block-gap;
-  font-size: 0.9em;
+  padding: 1rem;
 
   @include breakpoint.breakpoint(local.$mq-col1) {
     // The scrollable toolbar occupies the first two thirds of the mobile controls.
     right: auto;
-    left: max(0px, calc(66.6667% - 21em));
+    left: max(0px, calc(66.6667% - 19em));
   }
 
   h2 {
@@ -55,34 +54,23 @@
 
   .action-menu__tools {
     flex: 0 0 auto;
-    display: flex;
-    flex-flow: row wrap;
+    margin: -1rem -1rem 0;
+    border-bottom: theme.$border;
 
-    > * {
-      @extend %flex-column;
-
-      flex: 0 0 50%;
-      text-align: center;
-      padding: 0;
-      height: 75px;
-      justify-content: center;
+    a,
+    button {
+      @extend %dropdown-menu-item;
     }
 
-    .button {
-      color: theme.$c-font;
-      text-transform: none;
-      white-space: normal;
+    button {
+      border: 0;
+      background: none;
+      text-align: left;
 
-      &::before {
-        display: block;
-        font-size: 2em;
-        line-height: 1em;
-        margin-bottom: 5px;
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
       }
-    }
-
-    form .button {
-      height: 100%;
     }
   }
 
@@ -91,7 +79,7 @@
 
     a {
       color: theme.$c-font-dim;
-      font-size: 0.9em;
+      font-size: 0.8em;
       flex: 1 1 auto;
       padding: 7px 0;
       text-align: center;

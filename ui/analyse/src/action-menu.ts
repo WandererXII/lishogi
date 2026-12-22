@@ -97,7 +97,7 @@ function studyButton(ctrl: AnalyseCtrl) {
   if (ctrl.study || ctrl.ongoing) return;
   else if (!ctrl.synthetic)
     return h(
-      'button.button.button-empty',
+      'button',
       {
         attrs: {
           'data-icon': icons.study,
@@ -132,7 +132,7 @@ function studyButton(ctrl: AnalyseCtrl) {
         hiddenInput('variant', ctrl.data.game.variant.key),
         hiddenInput('sfen', ctrl.tree.root.sfen),
         h(
-          'button.button.button-empty',
+          'button',
           {
             attrs: {
               type: 'submit',
@@ -160,7 +160,7 @@ export function view(ctrl: AnalyseCtrl): VNode {
   const tools: MaybeVNodes = [
     h('div.action-menu__tools', [
       h(
-        'a.button.button-empty',
+        'a',
         {
           hook: bind('click', ctrl.flip),
           attrs: dataIcon(icons.loop),
@@ -170,7 +170,7 @@ export function view(ctrl: AnalyseCtrl): VNode {
       ctrl.ongoing
         ? null
         : h(
-            'a.button.button-empty',
+            'a',
             {
               attrs: {
                 href: d.userAnalysis
@@ -184,7 +184,7 @@ export function view(ctrl: AnalyseCtrl): VNode {
           ),
       canContinue
         ? h(
-            'a.button.button-empty',
+            'a',
             {
               hook: bind('click', _ => {
                 ctrl.actionMenu.open = false;

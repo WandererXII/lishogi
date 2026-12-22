@@ -2,6 +2,27 @@
 @use '../abstract/z-index' as z;
 @use '../theme/generated/theme';
 
+%dropdown-menu-item {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  color: theme.$c-font;
+
+  &::before {
+    margin-right: 0.4em;
+  }
+
+  &:not(:disabled):hover {
+    @extend %metal-hover;
+
+    color: theme.$c-font;
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
 .dropdown-menu {
   @extend %box-neat-force;
 
@@ -21,18 +42,6 @@
   }
 
   > a {
-    width: 100%;
-    padding: 1rem;
-    color: theme.$c-font;
-
-    &::before {
-      margin-right: 0.4em;
-    }
-
-    &:hover {
-      @extend %metal-hover;
-
-      color: theme.$c-font;
-    }
+    @extend %dropdown-menu-item;
   }
 }
