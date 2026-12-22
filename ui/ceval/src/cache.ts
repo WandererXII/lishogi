@@ -13,6 +13,9 @@ export class Cache {
       return [false, undefined];
     }
     const data = await idb.get(`${key}--data`, this.store);
+    if (data === undefined) {
+      return [false, undefined];
+    }
     return [true, data];
   }
 

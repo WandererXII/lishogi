@@ -240,7 +240,7 @@ export class Protocol {
   }
 
   isYaneuraOu(): boolean {
-    return !!this.engineName?.startsWith('YaneuraOu');
+    return /^(YaneuraOu|NAGISA_V4\b|p2shogi\b)/.test(this.engineName ?? '');
   }
 
   compute(nextWork: Work | undefined): void {

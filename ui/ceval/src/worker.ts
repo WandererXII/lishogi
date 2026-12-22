@@ -1,5 +1,6 @@
 import { assetUrl, loadScript } from 'common/assets';
 import type { Cache } from './cache';
+import type { NnueModule } from './nets';
 import { Protocol } from './protocol';
 import type { Config, Work } from './types';
 
@@ -7,6 +8,7 @@ type WasmEngineModule = (opts: {
   wasmBinary?: ArrayBuffer;
   locateFile(path: string): string;
   wasmMemory: WebAssembly.Memory;
+  onAbort?: (reason: unknown) => void;
 }) => Promise<Engine>;
 
 interface Engine {
@@ -29,6 +31,8 @@ declare global {
   interface Window {
     YaneuraOu_K_P?: WasmEngineModule;
     YaneuraOu_K_P_Micro?: WasmEngineModule;
+    Nagisa?: WasmEngineModule;
+    P2Shogi?: WasmEngineModule;
     Stockfish?: WasmEngineModule;
   }
 }
@@ -67,9 +71,10 @@ export abstract class AbstractWorker<T> {
 interface ThreadedWasmWorkerOpts {
   baseName: string;
   baseUrl: string;
-  module: 'YaneuraOu_K_P' | 'YaneuraOu_K_P_Micro' | 'Stockfish';
+  module: NnueModule | 'Stockfish';
   version: string;
-  wasmMemory: WebAssembly.Memory;
+  /** Called after the downloads, the larger nets need most of a gigabyte. */
+  wasmMemory: () => WebAssembly.Memory;
   downloadProgress?: (mb: number) => void;
   onBootFailure?: (e: unknown) => void;
   cache?: Cache;
@@ -81,14 +86,34 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
   private static protocols = {
     YaneuraOu_K_P: new Protocol(),
     YaneuraOu_K_P_Micro: new Protocol(),
+    Nagisa: new Protocol(),
+    P2Shogi: new Protocol(),
     Stockfish: new Protocol(),
   };
   private static engine: {
     YaneuraOu_K_P?: Engine;
     YaneuraOu_K_P_Micro?: Engine;
+    Nagisa?: Engine;
+    P2Shogi?: Engine;
     Stockfish?: Engine;
   } = {};
   private static booting: Partial<Record<ThreadedWasmWorkerOpts['module'], Promise<void>>> = {};
+  // An aborted engine stays unusable until the page is reloaded.
+  private static aborted = new Set<ThreadedWasmWorkerOpts['module']>();
+  private static active: Partial<Record<ThreadedWasmWorkerOpts['module'], ThreadedWasmWorker>> = {};
+
+  start(work: Work): void {
+    if (ThreadedWasmWorker.aborted.has(this.opts.module)) {
+      this.onBootFailure(new Error('engine aborted, reload the page'));
+      return;
+    }
+    ThreadedWasmWorker.active[this.opts.module] = this;
+    super.start(work);
+  }
+
+  isComputing(): boolean {
+    return !ThreadedWasmWorker.aborted.has(this.opts.module) && super.isComputing();
+  }
 
   protected getProtocol(): Protocol {
     return ThreadedWasmWorker.protocols[this.opts.module];
@@ -96,6 +121,14 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
 
   protected onBootFailure(e: unknown): void {
     this.opts.onBootFailure?.(e);
+  }
+
+  private onAbort(reason: unknown): void {
+    const module = this.opts.module;
+    console.error('ceval: engine aborted', reason);
+    ThreadedWasmWorker.aborted.add(module);
+    // The engine is shared, so the worker using it may not be the one that booted it.
+    ThreadedWasmWorker.active[module]?.onBootFailure(reason);
   }
 
   /**
@@ -135,7 +168,7 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
       try {
         await cache.set(url, version, data);
       } catch (e) {
-        console.debug('ceval: idb cache store failed:', e);
+        console.warn(`ceval: could not cache ${url}, it will be downloaded again next time:`, e);
       }
     }
     return data;
@@ -189,13 +222,14 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
       await loadScript(
         assetUrl(`${this.opts.baseUrl + this.opts.baseName}.js`, { sameDomain: true }),
       );
+      evalData = await evalDownloads;
+
       engine = await window[this.opts.module]!({
         wasmBinary,
         locateFile: (path: string) => assetUrl(this.opts.baseUrl + path, { sameDomain: true }),
-        wasmMemory: this.opts.wasmMemory,
+        wasmMemory: this.opts.wasmMemory(),
+        onAbort: reason => this.onAbort(reason),
       });
-
-      evalData = await evalDownloads;
     } finally {
       finished = true;
       this.opts.downloadProgress?.(0);
@@ -220,6 +254,7 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
     protocol.config = cfg;
     engine.addMessageListener(protocol.received.bind(protocol));
     protocol.connected(msg => {
+      if (ThreadedWasmWorker.aborted.has(this.opts.module)) return;
       console.info(`Engine <- ${msg}`);
       engine.postMessage(msg);
     });

@@ -5,8 +5,8 @@ import type { Outcome } from 'shogiops/types';
 
 export type CevalTechnology = 'hce' | 'nnue' | 'none'; // at least show cloud analysis for none
 
-/** NNUE engine variants shipped with the client. Both are YaneuraOu SFNN builds. */
-export type NnueEngine = 'yaneuraou-mini' | 'yaneuraou-micro';
+/** NNUE engine variants shipped with the client. */
+export type NnueEngine = 'yaneuraou-mini' | 'yaneuraou-micro' | 'nagisa' | 'p2shogi';
 
 export type EngineModel = NnueEngine | 'fairy';
 
@@ -101,7 +101,7 @@ export interface CevalCtrl {
   stop(): void;
   threads(): number;
   setThreads(threads: number): void;
-  maxThreads: number;
+  readonly maxThreads: number;
   hashSize(): number;
   setHashSize(hash: number): void;
   maxHashSize: number;

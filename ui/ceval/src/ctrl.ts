@@ -111,11 +111,15 @@ export default function (opts: CevalOpts): CevalCtrl {
     }
   }
 
-  const maxThreads = Math.max((navigator.hardwareConcurrency || 1) - 1, 1);
+  const maxThreads = () => {
+    const hardwareThreads = Math.max((navigator.hardwareConcurrency || 1) - 1, 1);
+    const netCap = technology === 'nnue' ? getNnueNet(nnueEngine()).maxThreads : undefined;
+    return Math.min(hardwareThreads, netCap ?? hardwareThreads);
+  };
   const threads = () => {
     const stored = window.lishogi.storage.get(storageKey('ceval.threads'));
     return Math.min(
-      maxThreads,
+      maxThreads(),
       stored ? Number.parseInt(stored, 10) : Math.ceil((navigator.hardwareConcurrency || 1) / 4),
     );
   };
@@ -126,9 +130,14 @@ export default function (opts: CevalOpts): CevalCtrl {
   };
   const maxWasmPages = (minPages: number): number => {
     let maxPages = 32768; // hopefully desktop browser, 2 GB max shared
-    if (isAndroid())
-      maxPages = 8192; // 512 MB max shared
-    else if (isIPad())
+    const deviceMemory = navigator.deviceMemory; // Chromium only, in GiB, capped at 8
+    if (deviceMemory) {
+      // use most of the device's memory instead of a flat per platform cap
+      if (deviceMemory >= 4) maxPages = 32768;
+      else if (deviceMemory >= 2) maxPages = 16384;
+      else if (deviceMemory >= 1) maxPages = 8192;
+      else maxPages = 4096;
+    } else if (isAndroid() || isIPad())
       maxPages = 8192; // 512 MB max shared
     else if (isIOS()) maxPages = 4096; // 256 MB max shared
     return Math.max(minPages, maxPages);
@@ -267,9 +276,9 @@ export default function (opts: CevalOpts): CevalCtrl {
     if (!worker) {
       try {
         if (technology == 'nnue') {
-          const minMemory = 2048;
-          const maxMemory = maxWasmPages(minMemory);
           const net = getNnueNet(nnueEngine());
+          const minMemory = net.minMemoryPages;
+          const maxMemory = maxWasmPages(minMemory);
           worker = new ThreadedWasmWorker({
             baseName: net.dir,
             baseUrl: `vendors/${net.dir}/lib/`,
@@ -280,12 +289,12 @@ export default function (opts: CevalOpts): CevalCtrl {
             }),
             onBootFailure,
             version: net.version,
-            wasmMemory: sharedWasmMemory(minMemory, maxMemory),
+            wasmMemory: () => sharedWasmMemory(minMemory, maxMemory),
             // The nets are shipped as external eval files, not embedded.
-            evalFiles: [
-              { url: `vendors/${net.dir}/eval/nn.bin`, fsPath: '/eval/nn.bin' },
-              { url: `vendors/${net.dir}/eval/progress.bin`, fsPath: '/eval/progress.bin' },
-            ],
+            evalFiles: net.evalFiles.map(file => ({
+              url: `vendors/${net.dir}/eval/${file}`,
+              fsPath: `/eval/${file}`,
+            })),
             cache: window.indexedDB && new Cache('ceval-wasm-cache'),
           });
         } else if (technology == 'hce') {
@@ -297,7 +306,7 @@ export default function (opts: CevalOpts): CevalCtrl {
             module: 'Stockfish',
             onBootFailure,
             version: '4d4b393',
-            wasmMemory: sharedWasmMemory(minMemory, maxMemory),
+            wasmMemory: () => sharedWasmMemory(minMemory, maxMemory),
           });
         }
       } catch (e) {
@@ -383,7 +392,9 @@ export default function (opts: CevalOpts): CevalCtrl {
     setThreads(threads: number) {
       window.lishogi.storage.set(storageKey('ceval.threads'), threads.toString());
     },
-    maxThreads,
+    get maxThreads() {
+      return maxThreads();
+    },
     hashSize,
     setHashSize(hash: number) {
       window.lishogi.storage.set(storageKey('ceval.hash-size'), hash.toString());
@@ -414,6 +425,8 @@ export default function (opts: CevalOpts): CevalCtrl {
       if (!enabled() && !document.hidden) {
         const disable = window.lishogi.storage.get('ceval.disable') || cevalDisabledSentinel;
         if (disable) window.lishogi.tempStorage.set('ceval.enabled-after', disable);
+        // Keep the cached net from being evicted under storage pressure.
+        if (technology === 'nnue') void navigator.storage?.persist?.();
         enabled(true);
       } else {
         window.lishogi.tempStorage.set('ceval.enabled-after', '');
