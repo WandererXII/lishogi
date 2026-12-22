@@ -1,60 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="preferences">Préférences</string>
-	<string name="gameDisplay">Affichage de la partie</string>
-	<string name="boardLayout">Tableau de bord</string>
-	<string name="defaultBoardLayout" comment="Default option for the game board layout preference">Default</string>
-	<string name="clearHands">Cacher les pièces invisibles à la main</string>
-	<string name="handsBackground">Afficher l\'arrière-plan derrière les pièces en main</string>
-	<string name="pieceAnimation">Animation des pièces</string>
-	<string name="materialDifference">Différence de matériel</string>
-	<string name="boardHighlightsLastDests">Mettre en évidence les cases (dernier coup)</string>
-	<string name="boardHighlightsCheck">Surlignements du tableau - échec</string>
-	<string name="pieceDestinations">Cases de destination (coups et pré-coups valides)</string>
-	<string name="dropDestinations">Cases de parachutage (parachutages et pré-coups de parachutage valides)</string>
-	<string name="boardCoordinates">Coordonnées (a-h, 1-8)</string>
-	<string name="moveListWhilePlaying">Liste des coups durant la partie</string>
-	<string name="colorName">Nom utilisé pour chaque joueur</string>
-	<string name="displayTouchSquareOverlay">Souligner les cases sur les appareils tactiles</string>
-	<string name="zenMode">Mode Zen</string>
-	<string name="displayBoardResizeHandle">Afficher la poignée de redimensionnement de l\'échiquier</string>
-	<string name="onlyOnInitialPosition">Seulement dans la position initiale</string>
-	<string name="blindfoldShogi">Shogi à l\'aveugle (pièces invisibles)</string>
-	<string name="shogiClock">Pendule de shogi</string>
-	<string name="tenthsOfSeconds">Dixièmes de seconde</string>
-	<string name="whenTimeRemainingLessThanTenSeconds">Quand il reste moins de 10 secondes</string>
-	<string name="clockTickingStart">La pendule devrait commencer à s\'écouler à</string>
-	<string name="soundWhenTimeGetsCritical">Alerte quand le temps restant devient critique</string>
-	<string name="giveMoreTime">Donner plus de temps</string>
-	<string name="gameBehavior">Conduite de la partie</string>
-	<string name="howDoYouMovePieces">Comment voulez-vous déplacer les pièces ?</string>
-	<string name="clickTwoSquares">Clic et clic</string>
-	<string name="dragPiece">Faire glisser la pièce</string>
-	<string name="bothClicksAndDrag">Les deux</string>
-	<string name="premovesPlayingDuringOpponentTurn">Pré-coups</string>
-	<string name="takebacksWithOpponentApproval">Annulations de coups (avec accord de l\'adversaire)</string>
-	<string name="inCasualGamesOnly">Durant les parties amicales seulement</string>
-	<string name="whenPremoving">Lors d\'un pré-coup</string>
-	<string name="whenTimeRemainingLessThanThirtySeconds">Quand il reste moins de 30 secondes</string>
-	<string name="moveConfirmation">Confirmation de coup</string>
-	<string name="inCorrespondenceGames">Dans les parties par correspondance</string>
-	<string name="correspondenceAndUnlimited">Correspondance et illimité</string>
-	<string name="confirmResignationAndDrawOffers">Confirmer l\'abandon et la proposition de nulle</string>
-	<string name="inputMovesWithTheKeyboard">Saisir les coups au clavier</string>
-	<string name="scrollOnTheBoardToReplayMoves">Faire défiler le tableau pour repasser les coups</string>
-	<string name="westernNotation">Notation occidentale</string>
-	<string name="japaneseNotation">Notation japonaise</string>
-	<string name="kitaoKawasakiNotation">Notation Kitao-Kawasaki</string>
-	<string name="kifNotation">Notation Kif</string>
-	<string name="yorozuyaNotation">Notation Yorozuya</string>
-	<string name="yourPreferencesHaveBeenSaved">Vos préférences ont été sauvegardées.</string>
-	<string name="smallMoves">Coups minuscules</string>
-	<string name="traditional" comment="Traditional board layout - komadai">Traditional</string>
-	<string name="audibleClocks">Horloges autorisées à faire des sons</string>
-	<string name="systemSound" comment="General sounds - notifications, moves, etc. Keep short">Système</string>
-	<string name="myClock" comment="What clocks should make sound?">Mon horloge</string>
-	<string name="myAndOpponentClock" comment="What clocks should make sound?">Mon horloge et celle de mon adversaire</string>
-	<string name="allClocks" comment="What clocks should make sound? All clocks (opponent, as watcher. etc)">Toutes les horloges</string>
-	<string name="noFlags">Masquer tous les drapeaux</string>
-	<string name="noRanks">Masquer tous les niveaux</string>
+	<string name="preferences" comment="Plural noun (user settings): menu link, header gear button tooltip and row title on the new player page.">Préférences</string>
+	<string name="gameDisplay" comment="Heading and menu link of the preferences category about how games look.">Affichage de la partie</string>
+	<string name="boardLayout" comment="Setting label in display preferences: choice of how the game page is arranged.">Tableau de bord</string>
+	<string name="defaultBoardLayout" comment="Choice for the game board layout setting; adjective describing the layout.">Default</string>
+	<string name="clearHands" comment="Setting label in display preferences (yes/no). Ghosts are the faint outlines shown in the hand (captured pieces area) for piece types you do not currently hold.">Cacher les pièces invisibles à la main</string>
+	<string name="handsBackground" comment="Setting label in display preferences (yes/no). Hand is the area holding captured pieces that can be dropped.">Afficher l\'arrière-plan derrière les pièces en main</string>
+	<string name="pieceAnimation" comment="Setting label in display preferences, with speed choices None, Fast, Normal, Slow.">Animation des pièces</string>
+	<string name="boardHighlightsLastDests" comment="Setting label in display preferences (yes/no): highlight the squares of the last move or drop.">Mettre en évidence les cases (dernier coup)</string>
+	<string name="boardHighlightsCheck" comment="Setting label in display preferences (yes/no): highlight the king when in check (noun).">Surlignements du tableau - échec</string>
+	<string name="pieceDestinations" comment="Setting label in display preferences (yes/no): mark the squares a selected board piece can move to. Premove is a move entered during the opponent turn.">Cases de destination (coups et pré-coups valides)</string>
+	<string name="dropDestinations" comment="Setting label in display preferences (yes/no): mark the squares where a piece in hand can be dropped. Predrop is a drop entered during the opponent turn.">Cases de parachutage (parachutages et pré-coups de parachutage valides)</string>
+	<string name="boardCoordinates" comment="Setting label in display preferences: where the file and rank labels of the board are shown (none, inside, outside, edge).">Coordonnées (a-h, 1-8)</string>
+	<string name="moveListWhilePlaying" comment="Setting label in display preferences (never, in slow games, always): whether the list of moves is visible during your game.">Liste des coups durant la partie</string>
+	<string name="colorName" comment="Setting label in display preferences: how the two sides are called (Sente/Gote, Black/White and so on).">Nom utilisé pour chaque joueur</string>
+	<string name="displayTouchSquareOverlay" comment="Setting label in display preferences (yes/no): on touch screens, show a large highlight around the square under your finger.">Souligner les cases sur les appareils tactiles</string>
+	<string name="zenMode" comment="Name of the distraction-free mode: setting label (yes/no) and toggle link in the user menu.">Mode Zen</string>
+	<string name="displayBoardResizeHandle" comment="Setting label in display preferences (never, only on initial position, always): the draggable corner mark that changes the board size.">Afficher la poignée de redimensionnement de l\'échiquier</string>
+	<string name="onlyOnInitialPosition" comment="Choice for the board resize handle setting: show it only before any move is played.">Seulement dans la position initiale</string>
+	<string name="shogiClock" comment="Heading and menu link of the preferences category about the game clock (noun).">Pendule de shogi</string>
+	<string name="tenthsOfSeconds" comment="Setting label in clock preferences (never, under 10 seconds, always): whether the clock shows tenths of a second.">Dixièmes de seconde</string>
+	<string name="whenTimeRemainingLessThanTenSeconds" comment="Choice for the tenths of seconds setting, between Never and Always.">Quand il reste moins de 10 secondes</string>
+	<string name="soundWhenTimeGetsCritical" comment="Setting label in clock preferences (yes/no): play a warning when little time is left.">Alerte quand le temps restant devient critique</string>
+	<string name="giveMoreTime" comment="Adding time to the opponent clock: setting label in clock preferences (never, always, casual only) and tooltip of the button during a game.">Donner plus de temps</string>
+	<string name="gameBehavior" comment="Heading and menu link of the preferences category about how you play moves and interact in games.">Conduite de la partie</string>
+	<string name="howDoYouMovePieces" comment="Setting label in game behaviour preferences, answered by the choices click two squares, drag a piece, or either.">Comment voulez-vous déplacer les pièces ?</string>
+	<string name="clickTwoSquares" comment="Choice answering how you move pieces: click the start square, then the target square.">Clic et clic</string>
+	<string name="dragPiece" comment="Choice answering how you move pieces: drag and drop with the mouse or finger (drag, not a shogi drop).">Faire glisser la pièce</string>
+	<string name="bothClicksAndDrag" comment="Third choice answering how you move pieces: both clicking and dragging work.">Les deux</string>
+	<string name="premovesPlayingDuringOpponentTurn" comment="Setting label in game behaviour preferences (yes/no). A premove is entered during the opponent turn and played automatically.">Pré-coups</string>
+	<string name="takebacksWithOpponentApproval" comment="Setting label in game behaviour preferences (never, always, casual only): whether undoing moves may be requested.">Annulations de coups (avec accord de l\'adversaire)</string>
+	<string name="inCasualGamesOnly" comment="Choice for the takebacks and give more time settings, between Never and Always. Casual means unrated.">Durant les parties amicales seulement</string>
+	<string name="moveConfirmation" comment="Setting label in game behaviour preferences: whether you must confirm a move before it is sent (never, correspondence, always).">Confirmation de coup</string>
+	<string name="inCorrespondenceGames" comment="Choice for move confirmation: only in correspondence games (slow games with days per move).">Dans les parties par correspondance</string>
+	<string name="correspondenceAndUnlimited" comment="Choice for move confirmation: in correspondence games and games without a time limit (refers to games).">Correspondance et illimité</string>
+	<string name="confirmResignationAndDrawOffers" comment="Setting label in game behaviour preferences (yes/no): ask again before resigning or offering a draw.">Confirmer l\'abandon et la proposition de nulle</string>
+	<string name="inputMovesWithTheKeyboard" comment="Setting label in game behaviour preferences (yes/no).">Saisir les coups au clavier</string>
+	<string name="scrollOnTheBoardToReplayMoves" comment="Setting label in game behaviour preferences (yes/no): use the mouse wheel over the board to step through moves.">Faire défiler le tableau pour repasser les coups</string>
+	<string name="westernNotation" comment="Name of a move notation in the notation menu; an example in brackets such as (76) or (7f) is added after it.">Notation occidentale</string>
+	<string name="japaneseNotation" comment="Name of a move notation in the notation menu (Japanese characters, e.g. 7六歩).">Notation japonaise</string>
+	<string name="kitaoKawasakiNotation" comment="Name of a move notation in the notation menu, named after two people; keep the names.">Notation Kitao-Kawasaki</string>
+	<string name="kifNotation" comment="Name of a move notation in the notation menu. KIF is a Japanese game record format; keep the abbreviation.">Notation Kif</string>
+	<string name="yorozuyaNotation" comment="Name of a move notation in the notation menu. Yorozuya (萬屋) is a proper name.">Notation Yorozuya</string>
+	<string name="yourPreferencesHaveBeenSaved" comment="Success message popup after changing a setting.">Vos préférences ont été sauvegardées.</string>
+	<string name="smallMoves" comment="Choice for the game board layout setting: layout with a smaller move list. Keep short.">Coups minuscules</string>
+	<string name="traditional" comment="Choice for the game board layout setting: traditional look with komadai (side stands holding captured pieces). Adjective describing the layout.">Traditional</string>
+	<string name="audibleClocks" comment="Setting label in clock preferences asking which clocks may make sounds (mine, mine and opponent, all).">Horloges autorisées à faire des sons</string>
+	<string name="systemSound" comment="Tab label in the sound menu next to the Clock tab: general site sounds such as moves and notifications. Keep short.">Système</string>
+	<string name="myClock" comment="Choice for which clocks may make sounds: only my own clock.">Mon horloge</string>
+	<string name="myAndOpponentClock" comment="Choice for which clocks may make sounds: both clocks in my own games.">Mon horloge et celle de mon adversaire</string>
+	<string name="allClocks" comment="Choice for which clocks may make sounds: all, including clocks of games I watch.">Toutes les horloges</string>
+	<string name="noFlags" comment="Setting label in display preferences (yes/no): hide country flags next to players.">Masquer tous les drapeaux</string>
+	<string name="noRanks" comment="Setting label in display preferences (yes/no): hide the shogi rank (kyu/dan grade) shown next to players.">Masquer tous les niveaux</string>
 </resources>
