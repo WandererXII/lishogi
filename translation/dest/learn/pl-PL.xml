@@ -1,203 +1,202 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="learnShogi">Ucz się shogi</string>
-	<string name="byPlaying">przez zabawę!</string>
-	<string name="menu">Menu</string>
-	<string name="progressX">Postęp: %s</string>
-	<string name="resetMyProgress">Zapomnij moje postępy</string>
-	<string name="youWillLoseAllYourProgress">Stracisz cały swój postęp!</string>
-	<string name="play">graj!</string>
-	<string name="shogiPieces">Bierki shogi</string>
-	<string name="theIntroduction">Wprowadzenie</string>
-	<string name="introBasics">Nauczmy się podstaw.</string>
-	<string name="introIntro">Twoja podróż zaczyna się tutaj.</string>
-	<string name="clickHereAfterYouveChosen">Kliknij tutaj po wybraniu zestawu bierek, który Ci się podoba.</string>
-	<string name="choosePieceDesign">Ważne jest, byś mógł rozróżniać swoje bierki, więc upewnij się, że wybrałeś prawidłowy zestaw bierek,
+	<string name="learnShogi" comment="Heading of the beginner tutorial, its page title (followed by a dash and the 'by playing!' string) and a link title on the new-player page. Imperative or infinitive phrase.">Ucz się shogi</string>
+	<string name="byPlaying" comment="Subtitle completing the heading 'Learn shogi': learn it by playing. Also appended to the page title after a dash.">przez zabawę!</string>
+	<string name="menu" comment="Link at the top of the lesson side menu that returns to the tutorial's lesson map. Noun; keep short.">Menu</string>
+	<string name="progressX" comment="Label of the tutorial progress bar. %s is a percentage including the % sign, e.g. 45%.">Postęp: %s</string>
+	<string name="resetMyProgress" comment="Link on the tutorial home that erases all of the user's lesson progress. Imperative.">Zapomnij moje postępy</string>
+	<string name="youWillLoseAllYourProgress" comment="Browser confirmation dialog shown before resetting the tutorial progress.">Stracisz cały swój postęp!</string>
+	<string name="play" comment="Tiny ribbon on the next lesson card the user has not started yet, inviting them to start it. Imperative verb; very short.">graj!</string>
+	<string name="shogiPieces" comment="Heading of the tutorial category with one lesson per shogi piece, on the lesson map and side menu.">Bierki shogi</string>
+	<string name="theIntroduction" comment="Name of the first tutorial category and of its only lesson; heading and title on the lesson map and side menu. Noun; keep short.">Wprowadzenie</string>
+	<string name="introBasics" comment="Subtitle of the Introduction lesson; also the first sentence of the tutorial page's description for link previews.">Nauczmy się podstaw.</string>
+	<string name="introIntro" comment="Introductory line on the start screen of the Introduction lesson; also the second sentence of the tutorial page's description. The journey is learning shogi.">Twoja podróż zaczyna się tutaj.</string>
+	<string name="clickHereAfterYouveChosen" comment="Clickable text box over the board in the first Introduction level. Making a move on the starting position also continues.">Kliknij tutaj po wybraniu zestawu bierek, który Ci się podoba.</string>
+	<string name="choosePieceDesign" comment="Instruction in the panel beside the board in the first Introduction level, board in starting setup. 'Piece set' is the site menu entry for piece graphics; match its translation. Keep the line break.">Ważne jest, byś mógł rozróżniać swoje bierki, więc upewnij się, że wybrałeś prawidłowy zestaw bierek,
 Aby to zrobić, kliknij na zębatkę lub swoją nazwę użytkownika (w górnym prawym rogu), a następnie kliknij \"zestaw bierek\".</string>
-	<string name="promotionZone">Kiedy Twoje bierki osiągną lub opuszczą trzy pierwsze rzędy w terytorium przeciwnika, możesz wybrać, czy chcesz promować bierkę i uczynić ją silniejszą.</string>
-	<string name="senteGoesFirst">W shogi, gracz, który wykonuje ruch jako pierwszy, jest nazywany sente, a gracz, który wykonuje ruch jako drugi, jest nazywany gote. Sente jest czasami oznaczany kolorem czarnym, a gote białym. Wykonaj dowolny ruch jako sente, by kontynuować.</string>
-	<string name="introCompleteTwo">Poznałeś właśnie nieco podstaw! Teraz pora nauczyć się, jak poruszają się poszczególne bierki.</string>
-	<string name="theRook">Wieża</string>
-	<string name="itMovesInStraightLines">Porusza się po liniach prostych</string>
-	<string name="rookIntro">Wieża to silna figura. Czy jesteś gotów aby nauczyć się nią poruszać?</string>
-	<string name="rookGoal">Kliknij wieżę i przemieść ją na gwiazdkę!</string>
-	<string name="grabAllTheStarsRemember">Zbierz wszystkie gwiazdki! Pamiętaj, patrz poza szachownicę.</string>
-	<string name="rookPromotion">Wieża jest promowana na potężnego smoka. Nie zapomnij, że możesz też promować swoją bierkę, gdy opuszczasz strefę promocji.</string>
-	<string name="rookSummary">Wieża może poruszać się do przodu, do tyłu, w lewo lub prawo, ile tylko chce.</string>
-	<string name="dragonSummaryTwo">Smok może poruszać się jak niepromowana wieża, ale także o jedno pole na ukos w dowolnym kierunku, co czyni go znacznie silniejszym.</string>
-	<string name="grabAllTheStars">Zbierz wszystkie gwiazdki!</string>
-	<string name="theFewerMoves">Im mniej ruchów zrobisz, tym więcej punktów zdobędziesz!</string>
-	<string name="rookComplete">Gratulacje! Właśnie nauczyłeś się jak poruszać się wieżą.</string>
-	<string name="theBishop">Goniec</string>
-	<string name="itMovesDiagonally">Porusza się po skosach</string>
-	<string name="bishopIntro">Teraz dowiesz się jak manewrować gońcem!</string>
-	<string name="ehThereIsNoPiece">Hę? Na szachownicy nie ma bierek. Ale spójrz poza szachownicę, tam jest goniec! W to miejsce trafiają bierki, które zbijesz. Możesz umieścić bierkę z powrotem na szachownicy. Jak zwykle, zbierz wszystkie gwiazdki.</string>
-	<string name="bishopPromotion">Promowanie gońca uczyni go silniejszym, zmieni się w bierkę zwaną koniem.</string>
-	<string name="bishopSummary">Goniec porusza się na ukos w dowolnym kierunku.</string>
-	<string name="horseSummary">Promowany goniec porusza się również na ukos, ale może też poruszać się o jedno pole pionowo lub poziomo.</string>
-	<string name="bishopComplete">Gratulacje! Potrafisz poruszać się gońcem.</string>
-	<string name="theKing">Król</string>
-	<string name="theMostImportantPiece">Najważniejsza figura</string>
-	<string name="kingIntro">To Ty jesteś królem. Jeśli polegniesz w bitwie, przegrasz.</string>
-	<string name="theKingIsSlow">Król jest dość powolny.</string>
-	<string name="kingSummary">Król może poruszać się w dowolnym kierunku, ale tylko o jedno pole.</string>
-	<string name="kingComplete">Możesz teraz rządzić królem!</string>
-	<string name="theKnight">Skoczek</string>
-	<string name="itMovesInAnLShape">Ma ruch w kształcie litery L, ale tylko DO PRZODU!</string>
-	<string name="knightIntro">Oto wyzwanie dla Ciebie. Skoczek jest... podstępną bierką.</string>
-	<string name="knightsHaveAFancyWay">Skoczki mają nietypowy sposób poruszania się!</string>
-	<string name="knightSummary">Skoczek skacze w kształcie litery L, ale tylko o dwa pola naprzód i jedno w bok. Jego ruch nie jest też ograniczony przez inne bierki – po prostu nad nimi przeskakuje.</string>
-	<string name="pknightSummary">Ruchy promowanego skoczka są zupełnie różne od niepromowanego, ale możesz zauważyć, że porusza się tak samo jak złoty generał, więc postaraj się dokładnie go przestudiować.</string>
-	<string name="knightPromotion">Skoczek również może być promowany. Jego ruchy znacząco się zmieniają, więc zwróć na to uwagę.</string>
-	<string name="knightComplete">Gratulacje! Opanowałeś poruszanie się skoczkiem.</string>
-	<string name="thePawn">Pion</string>
-	<string name="itMovesForwardOnly">Marsz naprzód!</string>
-	<string name="pawnIntro">Piony są słabe, ale mają w sobie duży potencjał.</string>
-	<string name="pawnsMoveOneSquareOnly">Piony poruszają się naprzód o jedno pole i zbijają w ten sam sposób.</string>
-	<string name="pawnPromotion">Pion również może być promowany, a ruchy ponownie są takie same jak złotego generała.</string>
-	<string name="pawnComplete">Gratulacje! Piony nie mają przed Tobą tajemnic.</string>
-	<string name="pawnSummary">Pion jest dość prostą bierką do zrozumienia.</string>
-	<string name="tokinSummary">Powinieneś już znać ten układ.</string>
-	<string name="theLance">Lanca</string>
-	<string name="itMovesStraightForward">Może poruszać się tylko do przodu.</string>
-	<string name="lanceIntro">Użyj jej mądrze.</string>
-	<string name="lancesAreStraighforward">Po prostu rusz do przodu tak daleko, jak tylko możesz, to powinno być proste.</string>
-	<string name="lancePromotion">Po promowaniu lancy, porusza się ona inaczej, ale widziałeś już to wcześniej – tak samo jak złoty generał.</string>
-	<string name="lanceSummary">Porusza się do przodu, to naprawdę proste.</string>
-	<string name="planceSummaryTwo">Promowana lanca porusza się tak samo, jak złoty generał.</string>
-	<string name="lanceComplete">Świetna robota!</string>
-	<string name="theGold">Złoty generał</string>
-	<string name="itMovesInAnyDirectionExceptDiagonallyBack">Złoty generał porusza się w dowolnym kierunku OPRÓCZ na ukos do tyłu.</string>
-	<string name="goldIntro">Ruchy złotego generała mogą być na początku trochę trudne do zapamiętania, ale na pewno dasz radę.</string>
-	<string name="goldDoesntPromote">Złoty generał wraz z królem są jedynymi bierkami, których nie można promować.</string>
-	<string name="goldSummary">Postaraj się zapamiętać te ruchy, wiele bierek porusza się tak samo po promowaniu.</string>
-	<string name="goldComplete">Gratulacje! Udało Ci się.</string>
-	<string name="theSilver">Srebrny generał</string>
-	<string name="itMovesEitherForwardOrDiagonallyBack">Srebrny generał porusza się o jedno pole do przodu lub na ukos.</string>
-	<string name="silverIntro">Kolejna bierka o nietypowych ruchach, ale to już ostatnia. Obiecuję!</string>
-	<string name="silverPromotion">Gdy promujesz srebrnego generała, jego ruchy stają się takie same jak złotego.</string>
-	<string name="silverSummary">Z pewnością zapamiętasz te ruchy po odrobinie praktyki.</string>
-	<string name="psilverSummary">Tak samo jak złoty generał, ujrzysz to jeszcze nie raz.</string>
-	<string name="silverComplete">Gratulacje! Idzie Ci świetnie.</string>
-	<string name="promotion">Ta bierka może być promowana.</string>
-	<string name="fundamentals">Podstawy</string>
-	<string name="capture">Bicie</string>
-	<string name="takeTheEnemyPieces">Zbij bierki przeciwnika</string>
-	<string name="captureIntro">Znajdź niebronione bierki przeciwnika i zbij je!</string>
-	<string name="takeTheEnemyPiecesAndDontLoseYours">Zbij bierki przeciwnika!
+	<string name="promotionZone" comment="Instruction in the panel beside the board: a pawn is about to enter the highlighted promotion zone. Ranks are board rows; the zone is the three rows on the opponent's side.">Kiedy Twoje bierki osiągną lub opuszczą trzy pierwsze rzędy w terytorium przeciwnika, możesz wybrać, czy chcesz promować bierkę i uczynić ją silniejszą.</string>
+	<string name="senteGoesFirst" comment="Instruction in the panel beside the board with the starting position. Sente and gote are the shogi terms for first and second player; black and white are the colours used for them.">W shogi, gracz, który wykonuje ruch jako pierwszy, jest nazywany sente, a gracz, który wykonuje ruch jako drugi, jest nazywany gote. Sente jest czasami oznaczany kolorem czarnym, a gote białym. Wykonaj dowolny ruch jako sente, by kontynuować.</string>
+	<string name="introCompleteTwo" comment="Message on the completion screen of the Introduction lesson.">Poznałeś właśnie nieco podstaw! Teraz pora nauczyć się, jak poruszają się poszczególne bierki.</string>
+	<string name="theRook" comment="Lesson title for the rook piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Wieża</string>
+	<string name="itMovesInStraightLines" comment="Short subtitle under the rook lesson title, on the tutorial map and in the lesson panel. Means horizontally and vertically, not diagonally.">Porusza się po liniach prostych</string>
+	<string name="rookIntro" comment="Introductory line on the start screen of the rook lesson. Command means to control the piece.">Wieża to silna figura. Czy jesteś gotów aby nauczyć się nią poruszać?</string>
+	<string name="rookGoal" comment="Instruction in the panel beside the board: one rook and a star target straight ahead. Click the piece to move it onto the star.">Kliknij wieżę i przemieść ją na gwiazdkę!</string>
+	<string name="grabAllTheStarsRemember" comment="Instruction in the panel beside the board. Board is empty; the rook is in the player's hand (captured pieces area beside the board) and must be dropped. Stars are targets to collect.">Zbierz wszystkie gwiazdki! Pamiętaj, patrz poza szachownicę.</string>
+	<string name="rookPromotion" comment="Instruction in the panel beside the board: a rook already in the promotion zone, stars to collect. Dragon is the standard name of the promoted rook.">Wieża jest promowana na potężnego smoka. Nie zapomnij, że możesz też promować swoją bierkę, gdy opuszczasz strefę promocji.</string>
+	<string name="rookSummary" comment="Instruction in the panel beside the board: a single rook with its possible moves highlighted.">Wieża może poruszać się do przodu, do tyłu, w lewo lub prawo, ile tylko chce.</string>
+	<string name="dragonSummaryTwo" comment="Instruction in the panel beside the board: a single promoted rook (dragon) with its moves highlighted.">Smok może poruszać się jak niepromowana wieża, ale także o jedno pole na ukos w dowolnym kierunku, co czyni go znacznie silniejszym.</string>
+	<string name="grabAllTheStars" comment="Level instruction used in the bishop, king, gold and silver lessons: move the piece to collect every star target on the board.">Zbierz wszystkie gwiazdki!</string>
+	<string name="theFewerMoves" comment="Level instruction in the gold and silver general lessons, where pieces collect stars. Points are the level score.">Im mniej ruchów zrobisz, tym więcej punktów zdobędziesz!</string>
+	<string name="rookComplete" comment="Message on the completion screen of the rook lesson.">Gratulacje! Właśnie nauczyłeś się jak poruszać się wieżą.</string>
+	<string name="theBishop" comment="Lesson title for the bishop piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Goniec</string>
+	<string name="itMovesDiagonally" comment="Short subtitle under the bishop lesson title, on the tutorial map and in the lesson panel.">Porusza się po skosach</string>
+	<string name="bishopIntro" comment="Introductory line on the start screen of the bishop lesson.">Teraz dowiesz się jak manewrować gońcem!</string>
+	<string name="ehThereIsNoPiece" comment="Instruction in the panel beside the board: the board is empty and a bishop is in the player's hand, the area beside the board holding captured pieces. It must be dropped, then collect the stars.">Hę? Na szachownicy nie ma bierek. Ale spójrz poza szachownicę, tam jest goniec! W to miejsce trafiają bierki, które zbijesz. Możesz umieścić bierkę z powrotem na szachownicy. Jak zwykle, zbierz wszystkie gwiazdki.</string>
+	<string name="bishopPromotion" comment="Instruction in the panel beside the board in the bishop lesson. Horse is the shogi name of the promoted bishop (dragon horse), not the chess knight.">Promowanie gońca uczyni go silniejszym, zmieni się w bierkę zwaną koniem.</string>
+	<string name="bishopSummary" comment="Instruction in the panel beside the board: a single bishop with its moves highlighted.">Goniec porusza się na ukos w dowolnym kierunku.</string>
+	<string name="horseSummary" comment="Instruction in the panel beside the board: a single promoted bishop (horse) with its moves highlighted.">Promowany goniec porusza się również na ukos, ale może też poruszać się o jedno pole pionowo lub poziomo.</string>
+	<string name="bishopComplete" comment="Message on the completion screen of the bishop lesson. Meaning: you now know how to use it.">Gratulacje! Potrafisz poruszać się gońcem.</string>
+	<string name="theKing" comment="Lesson title for the king piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Król</string>
+	<string name="theMostImportantPiece" comment="Short subtitle under the king lesson title, on the tutorial map and in the lesson panel.">Najważniejsza figura</string>
+	<string name="kingIntro" comment="Introductory line on the start screen of the king lesson. The player is cast as the king; 'fall' means being captured or mated.">To Ty jesteś królem. Jeśli polegniesz w bitwie, przegrasz.</string>
+	<string name="theKingIsSlow" comment="Instruction in the panel beside the board: the king must walk several squares to a star.">Król jest dość powolny.</string>
+	<string name="kingSummary" comment="Instruction in the panel beside the board: a single king with its moves highlighted.">Król może poruszać się w dowolnym kierunku, ale tylko o jedno pole.</string>
+	<string name="kingComplete" comment="Message on the completion screen of the king lesson. Wordplay: the commander is the king.">Możesz teraz rządzić królem!</string>
+	<string name="theKnight" comment="Lesson title for the knight piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Skoczek</string>
+	<string name="itMovesInAnLShape" comment="Short subtitle under the knight lesson title, on the tutorial map and in the lesson panel. The shogi knight jumps only forward.">Ma ruch w kształcie litery L, ale tylko DO PRZODU!</string>
+	<string name="knightIntro" comment="Introductory line on the start screen of the knight lesson.">Oto wyzwanie dla Ciebie. Skoczek jest... podstępną bierką.</string>
+	<string name="knightsHaveAFancyWay" comment="Instruction in the panel beside the board: a single knight jumping to stars.">Skoczki mają nietypowy sposób poruszania się!</string>
+	<string name="knightSummary" comment="Instruction in the panel beside the board: a single knight with its moves highlighted.">Skoczek skacze w kształcie litery L, ale tylko o dwa pola naprzód i jedno w bok. Jego ruch nie jest też ograniczony przez inne bierki – po prostu nad nimi przeskakuje.</string>
+	<string name="pknightSummary" comment="Instruction in the panel beside the board: a single promoted knight with its moves highlighted. Gold general is the piece.">Ruchy promowanego skoczka są zupełnie różne od niepromowanego, ale możesz zauważyć, że porusza się tak samo jak złoty generał, więc postaraj się dokładnie go przestudiować.</string>
+	<string name="knightPromotion" comment="Instruction in the panel beside the board in the knight lesson, with stars deep enough that the knight must promote. 'His' refers to the knight piece.">Skoczek również może być promowany. Jego ruchy znacząco się zmieniają, więc zwróć na to uwagę.</string>
+	<string name="knightComplete" comment="Message on the completion screen of the knight lesson.">Gratulacje! Opanowałeś poruszanie się skoczkiem.</string>
+	<string name="thePawn" comment="Lesson title for the pawn piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Pion</string>
+	<string name="itMovesForwardOnly" comment="Short subtitle under the pawn lesson title, on the tutorial map and in the lesson panel. A marching order to the pawn: it only moves forward.">Marsz naprzód!</string>
+	<string name="pawnIntro" comment="Introductory line on the start screen of the pawn lesson.">Piony są słabe, ale mają w sobie duży potencjał.</string>
+	<string name="pawnsMoveOneSquareOnly" comment="Instruction in the panel beside the board: a single pawn moving toward a star. Unlike in chess, shogi pawns capture straight ahead.">Piony poruszają się naprzód o jedno pole i zbijają w ten sam sposób.</string>
+	<string name="pawnPromotion" comment="Instruction in the panel beside the board in the pawn lesson. The promoted pawn moves like the gold general.">Pion również może być promowany, a ruchy ponownie są takie same jak złotego generała.</string>
+	<string name="pawnComplete" comment="Message on the completion screen of the pawn lesson. Meaning: you know everything about pawns.">Gratulacje! Piony nie mają przed Tobą tajemnic.</string>
+	<string name="pawnSummary" comment="Instruction in the panel beside the board: a single pawn with its one move highlighted.">Pion jest dość prostą bierką do zrozumienia.</string>
+	<string name="tokinSummary" comment="Instruction in the panel beside the board: a promoted pawn (tokin) with its moves highlighted. The pattern is the gold general's movement.">Powinieneś już znać ten układ.</string>
+	<string name="theLance" comment="Lesson title for the lance piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Lanca</string>
+	<string name="itMovesStraightForward" comment="Short subtitle under the lance lesson title, on the tutorial map and in the lesson panel.">Może poruszać się tylko do przodu.</string>
+	<string name="lanceIntro" comment="Introductory line on the start screen of the lance lesson. 'It' is the lance.">Użyj jej mądrze.</string>
+	<string name="lancesAreStraighforward" comment="Instruction in the panel beside the board: a single lance with stars straight ahead.">Po prostu rusz do przodu tak daleko, jak tylko możesz, to powinno być proste.</string>
+	<string name="lancePromotion" comment="Instruction in the panel beside the board in the lance lesson, two lances on the board. The promoted lance moves like the gold general.">Po promowaniu lancy, porusza się ona inaczej, ale widziałeś już to wcześniej – tak samo jak złoty generał.</string>
+	<string name="lanceSummary" comment="Instruction in the panel beside the board: a single lance with its moves highlighted. Subject is the lance.">Porusza się do przodu, to naprawdę proste.</string>
+	<string name="planceSummaryTwo" comment="Instruction in the panel beside the board: a single promoted lance with its moves highlighted.">Promowana lanca porusza się tak samo, jak złoty generał.</string>
+	<string name="lanceComplete" comment="Message on the completion screen of the lance lesson. Praise to the player.">Świetna robota!</string>
+	<string name="theGold" comment="Lesson title for the gold general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Złoty generał</string>
+	<string name="itMovesInAnyDirectionExceptDiagonallyBack" comment="Short subtitle under the gold general lesson title, on the tutorial map and in the lesson panel. One square at a time; 'back' is toward the player's own side.">Złoty generał porusza się w dowolnym kierunku OPRÓCZ na ukos do tyłu.</string>
+	<string name="goldIntro" comment="Introductory line on the start screen of the gold general lesson.">Ruchy złotego generała mogą być na początku trochę trudne do zapamiętania, ale na pewno dasz radę.</string>
+	<string name="goldDoesntPromote" comment="Instruction in the panel beside the board in the gold general lesson. Means these two pieces can never be promoted.">Złoty generał wraz z królem są jedynymi bierkami, których nie można promować.</string>
+	<string name="goldSummary" comment="Instruction in the panel beside the board: a single gold general with its moves highlighted.">Postaraj się zapamiętać te ruchy, wiele bierek porusza się tak samo po promowaniu.</string>
+	<string name="goldComplete" comment="Praise on the gold general lesson's completion screen; also the default message when a user finishes an interactive study lesson. Keep it general: you have done it or mastered it.">Gratulacje! Udało Ci się.</string>
+	<string name="theSilver" comment="Lesson title for the silver general piece, shown on the tutorial map, side menu, lesson panel and Next button. Use the standard shogi name of the piece; keep short.">Srebrny generał</string>
+	<string name="itMovesEitherForwardOrDiagonallyBack" comment="Short subtitle under the silver general lesson title, on the tutorial map and in the lesson panel. One square: forward, diagonally forward or diagonally back.">Srebrny generał porusza się o jedno pole do przodu lub na ukos.</string>
+	<string name="silverIntro" comment="Introductory line on the start screen of the silver general lesson. It is the last of the pieces with unusual movement to be taught.">Kolejna bierka o nietypowych ruchach, ale to już ostatnia. Obiecuję!</string>
+	<string name="silverPromotion" comment="Instruction in the panel beside the board in the silver general lesson. 'His' refers to the silver general piece.">Gdy promujesz srebrnego generała, jego ruchy stają się takie same jak złotego.</string>
+	<string name="silverSummary" comment="Instruction in the panel beside the board: a single silver general with its moves highlighted.">Z pewnością zapamiętasz te ruchy po odrobinie praktyki.</string>
+	<string name="psilverSummary" comment="Instruction in the panel beside the board: a single promoted silver with its moves highlighted. It moves like the gold general.">Tak samo jak złoty generał, ujrzysz to jeszcze nie raz.</string>
+	<string name="silverComplete" comment="Message on the completion screen of the silver general lesson. 'On a roll' means doing very well, one success after another.">Gratulacje! Idzie Ci świetnie.</string>
+	<string name="fundamentals" comment="Heading of a tutorial category (capture, drops, defence, check, mate) on the lesson map and side menu. Noun: the basics.">Podstawy</string>
+	<string name="capture" comment="Title of the lesson on capturing pieces, on the lesson map, side menu and lesson panel. Noun (the act of capturing), keep short.">Bicie</string>
+	<string name="takeTheEnemyPieces" comment="Subtitle of the Capture lesson and instruction of its first level, where a lance captures the opponent's pieces. Imperative.">Zbij bierki przeciwnika</string>
+	<string name="captureIntro" comment="Introductory line on the start screen of the Capture lesson. Undefended pieces are those that cannot be recaptured.">Znajdź niebronione bierki przeciwnika i zbij je!</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours" comment="Level instruction in the capture and piece drop lessons: capture all opponent pieces without letting any of yours be taken. Keep the line break.">Zbij bierki przeciwnika!
 I nie strać swojej.</string>
-	<string name="captureComplete">Gratulacje! Wiesz jak rozprawić się z bierkami przeciwnika!</string>
-	<string name="pieceDrops">Wstawianie bierek</string>
-	<string name="reuseCapturedPieces">Wykorzystaj zbite bierki!</string>
-	<string name="dropIntro">Ponownie zdobądź wszystkie bierki przeciwnika, nie tracąc swojej!</string>
-	<string name="capturedPiecesCanBeDropped">Zbite bierki mogą zostać wstawione w Twojej kolejce z powrotem na szachownicę.</string>
-	<string name="dropLimitations">Nie możesz wstawić bierki na inną bierkę lub na pole, z którego nie będzie mogła wykonać żadnych legalnych ruchów. Wstawienie bierki w strefę promocji nie powoduje jej promocji.
+	<string name="captureComplete" comment="Completion screen message for both the Capture lesson and the Piece drops lesson. Fight means playing with the pieces.">Gratulacje! Wiesz jak rozprawić się z bierkami przeciwnika!</string>
+	<string name="pieceDrops" comment="Title of the lesson on drops (placing captured pieces from hand back on the board). Noun, use the shogi term; keep short.">Wstawianie bierek</string>
+	<string name="reuseCapturedPieces" comment="Short subtitle under the Piece drops lesson title, on the tutorial map and in the lesson panel. Imperative.">Wykorzystaj zbite bierki!</string>
+	<string name="dropIntro" comment="Introductory line on the start screen of the Piece drops lesson.">Ponownie zdobądź wszystkie bierki przeciwnika, nie tracąc swojej!</string>
+	<string name="capturedPiecesCanBeDropped" comment="Instruction in the panel beside the board in the first drop level. Dropped is the shogi drop: placing a captured piece from hand onto the board.">Zbite bierki mogą zostać wstawione w Twojej kolejce z powrotem na szachownicę.</string>
+	<string name="dropLimitations" comment="Instruction in the panel beside the board: the player holds a pawn in hand; forbidden squares are circled. Drop and promotion are shogi terms. Keep the line break.">Nie możesz wstawić bierki na inną bierkę lub na pole, z którego nie będzie mogła wykonać żadnych legalnych ruchów. Wstawienie bierki w strefę promocji nie powoduje jej promocji.
 Zbij bierki przeciwnika!</string>
-	<string name="youCannotHaveTwoUnpromotedPawns">Nie możesz mieć dwóch niepromowanych pionków w tej samej kolumnie.</string>
-	<string name="protection">Obrona</string>
-	<string name="keepYourPiecesSafe">Zabezpiecz swoje figury</string>
-	<string name="protectionIntro">Znajdź figury które przeciwnik atakuje i obroń je!</string>
-	<string name="protectionComplete">Gratulacje! Figura nie stracona to figura wygrana!</string>
-	<string name="escape">Jesteś atakowany! Uciekaj przed zagrożeniem!</string>
-	<string name="noEscape">Nie ma możliwości ucieczki ale można się obronić!</string>
-	<string name="makeSureAllSafe">Upewnij się, że wszystkie Twoje bierki są bezpieczne!</string>
-	<string name="dontForgetYouCanDropToDefend">Nie zapomnij, że możesz wstawiać bierki dla obrony!</string>
-	<string name="dontLetThemTakeAnyUndefendedPiece">Nie pozwól, aby zbito niebronione figury!</string>
-	<string name="checkInOne">Szach w 1 ruchu</string>
-	<string name="attackTheOpponentsKing">Zaatakuj króla przeciwnika</string>
-	<string name="checkInOneIntro">Aby zaszachować swojego przeciwnika, zaatakuj jego króla. Będzie musiał go obronić!</string>
-	<string name="checkInOneGoal">Zaatakuj króla przeciwnika w jednym ruchu!</string>
-	<string name="checkInOneComplete">Gratulacje! Zaszachowałeś przeciwnika, zmuszając go do obrony króla!</string>
-	<string name="outOfCheck">Obrona przed szachem</string>
-	<string name="defendYourKing">Chroń swojego króla</string>
-	<string name="outOfCheckIntro">Zostałeś zaszachowany! Musisz uciec lub odeprzeć atak.</string>
-	<string name="ifYourKingIsAttacked">Gdy Twój król jest atakowany, musisz powstrzymać atak.</string>
-	<string name="escapeWithTheKing">Uciekaj królem!</string>
-	<string name="theKingCannotEscapeButBlock">Król nie może uciec, ale możesz zablokować atak!</string>
-	<string name="youCanGetOutOfCheckByTaking">Możesz obronić się przed szachem zbijając bierkę atakującą króla.</string>
-	<string name="getOutOfCheck">Ucieknij spod szacha!</string>
-	<string name="watchOutForYourOpponentsReply">Uważaj na odpowiedź przeciwnika!</string>
-	<string name="outOfCheckComplete">Gratulacje! Twój król jest niepokonany, sprawdź czy potrafisz bronić się przed szachem!</string>
-	<string name="mateInOne">Mat w 1 ruchu</string>
-	<string name="defeatTheOpponentsKing">Pokonaj króla przeciwnika</string>
-	<string name="mateInOneIntro">Wygrasz kiedy Twój przeciwnik nie może obronić się przed szachem.</string>
-	<string name="toWinInShogi">Aby wygrać partię shogi, zaszachuj króla przeciwnika tak, aby nie mógł się obronić. Nazywa się to mat, inaczej tsume.</string>
-	<string name="dropsCommonDeliverMate">Wstawienie jest częstą metodą matowania.</string>
-	<string name="attackYourOpponentsKing">Zaatakuj króla przeciwnika w taki sposób aby nie mógł się obronić!</string>
-	<string name="chooseYourPieceCarefully">Dobrze przemyśl wybór bierki!</string>
-	<string name="mateWithADroppedPawnIs">Mat przy pomocy wstawionego pionka jest niedozwolony – w prawdziwej partii uznane zostałoby to za złamanie zasad skutkujące Twoją przegraną.</string>
-	<string name="mateWithAPushedPawnIs">Mat przy pomocy posuniętego pionka jest w porządku.</string>
-	<string name="mateInOneComplete">Gratulacje! Tak wygrywa się w shogi!</string>
-	<string name="intermediate">Średnio zaawansowane</string>
-	<string name="boardSetup">Ustawienie początkowe</string>
-	<string name="howTheGameStarts">Od czego zacząć</string>
-	<string name="boardSetupIntro">Dwie armie stają naprzeciwko siebie, gotowe na bitwę.</string>
-	<string name="thisIsTheInitialPosition">To jest początkowa pozycja
+	<string name="youCannotHaveTwoUnpromotedPawns" comment="Level instruction in the drop lesson stating the two-pawns (nifu) rule. File is a vertical column of the board.">Nie możesz mieć dwóch niepromowanych pionków w tej samej kolumnie.</string>
+	<string name="protection" comment="Title of the lesson on defending your own pieces, on the lesson map, side menu and lesson panel. Noun; keep short.">Obrona</string>
+	<string name="keepYourPiecesSafe" comment="Short subtitle under the Protection lesson title, on the tutorial map and in the lesson panel. Imperative.">Zabezpiecz swoje figury</string>
+	<string name="protectionIntro" comment="Introductory line on the start screen of the Protection lesson.">Znajdź figury które przeciwnik atakuje i obroń je!</string>
+	<string name="protectionComplete" comment="Message on the completion screen of the Protection lesson. Proverb-like: saving your own piece is as good as winning one.">Gratulacje! Figura nie stracona to figura wygrana!</string>
+	<string name="escape" comment="Level instruction in the Protection lesson: one of your pieces (not necessarily the king) is attacked, move it to safety. Keep the line break.">Jesteś atakowany! Uciekaj przed zagrożeniem!</string>
+	<string name="noEscape" comment="Level instruction in the Protection lesson: an attacked piece cannot move away, but another piece can defend it. Keep the line break.">Nie ma możliwości ucieczki ale można się obronić!</string>
+	<string name="makeSureAllSafe" comment="Level instruction in the Protection lesson: play one move so that no piece can be captured for free.">Upewnij się, że wszystkie Twoje bierki są bezpieczne!</string>
+	<string name="dontForgetYouCanDropToDefend" comment="Level instruction in the Protection lesson, with pieces in hand. Drop is the shogi drop; defend your own pieces.">Nie zapomnij, że możesz wstawiać bierki dla obrony!</string>
+	<string name="dontLetThemTakeAnyUndefendedPiece" comment="Level instruction in the Protection lesson. 'Them' is the opponent; undefended pieces are yours. Keep the line break.">Nie pozwól, aby zbito niebronione figury!</string>
+	<string name="checkInOne" comment="Title of the lesson on giving check in a single move. Check is the shogi check (oute); noun phrase, keep short.">Szach w 1 ruchu</string>
+	<string name="attackTheOpponentsKing" comment="Short subtitle under the Check in one lesson title, on the tutorial map and in the lesson panel. Imperative.">Zaatakuj króla przeciwnika</string>
+	<string name="checkInOneIntro" comment="Introductory line on the start screen of the Check in one lesson. Check is used as a verb; 'they' is the opponent.">Aby zaszachować swojego przeciwnika, zaatakuj jego króla. Będzie musiał go obronić!</string>
+	<string name="checkInOneGoal" comment="Level instruction in the Check in one lesson: give check, attacking the opponent's king, with a single move. Keep the line break.">Zaatakuj króla przeciwnika w jednym ruchu!</string>
+	<string name="checkInOneComplete" comment="Message on the completion screen of the Check in one lesson.">Gratulacje! Zaszachowałeś przeciwnika, zmuszając go do obrony króla!</string>
+	<string name="outOfCheck" comment="Title of the lesson on getting your king out of check. Short noun phrase meaning escaping check.">Obrona przed szachem</string>
+	<string name="defendYourKing" comment="Short subtitle under the Out of check lesson title, on the tutorial map and in the lesson panel. Imperative.">Chroń swojego króla</string>
+	<string name="outOfCheckIntro" comment="Introductory line on the start screen of the Out of check lesson. Escape means moving the king; block means putting a piece in between.">Zostałeś zaszachowany! Musisz uciec lub odeprzeć atak.</string>
+	<string name="ifYourKingIsAttacked" comment="Instruction in the panel beside the board: the player's king is in check from a rook.">Gdy Twój król jest atakowany, musisz powstrzymać atak.</string>
+	<string name="escapeWithTheKing" comment="Instruction in the panel beside the board: the player is in check and must move the king away.">Uciekaj królem!</string>
+	<string name="theKingCannotEscapeButBlock" comment="Level instruction when in check and the king cannot move: put a piece between the king and the attacker. Keep the line break.">Król nie może uciec, ale możesz zablokować atak!</string>
+	<string name="youCanGetOutOfCheckByTaking" comment="Instruction in the panel beside the board in the Out of check lesson. Taking means capturing the piece giving check. Keep the line break.">Możesz obronić się przed szachem zbijając bierkę atakującą króla.</string>
+	<string name="getOutOfCheck" comment="Level instruction in the Out of check lesson: the player must answer the check by any method. Imperative.">Ucieknij spod szacha!</string>
+	<string name="watchOutForYourOpponentsReply" comment="Level instruction in the Out of check lesson: some ways of escaping check lose to the opponent's next move.">Uważaj na odpowiedź przeciwnika!</string>
+	<string name="outOfCheckComplete" comment="Message on the completion screen of the Out of check lesson. Taken means captured; a king is never actually captured.">Gratulacje! Twój król jest niepokonany, sprawdź czy potrafisz bronić się przed szachem!</string>
+	<string name="mateInOne" comment="Title of the lesson on checkmating in one move (one-move tsume). Short noun phrase.">Mat w 1 ruchu</string>
+	<string name="defeatTheOpponentsKing" comment="Short subtitle under the Mate in one lesson title, on the tutorial map and in the lesson panel. Imperative.">Pokonaj króla przeciwnika</string>
+	<string name="mateInOneIntro" comment="Introductory line on the start screen of the Mate in one lesson.">Wygrasz kiedy Twój przeciwnik nie może obronić się przed szachem.</string>
+	<string name="toWinInShogi" comment="Instruction in the panel beside the board in the first mate level. Explains checkmate; tsume is the Japanese shogi term and may stay as is.">Aby wygrać partię shogi, zaszachuj króla przeciwnika tak, aby nie mógł się obronić. Nazywa się to mat, inaczej tsume.</string>
+	<string name="dropsCommonDeliverMate" comment="Instruction in the panel beside the board in a mate level where a piece is dropped from hand. Drops is the plural shogi noun; mate is checkmate.">Wstawienie jest częstą metodą matowania.</string>
+	<string name="attackYourOpponentsKing" comment="Level instruction in the Mate in one lesson: give checkmate, a check the opponent cannot answer. Keep the line break.">Zaatakuj króla przeciwnika w taki sposób aby nie mógł się obronić!</string>
+	<string name="chooseYourPieceCarefully" comment="Level instruction in the Mate in one lesson: several pieces are in hand and only the right one gives checkmate.">Dobrze przemyśl wybór bierki!</string>
+	<string name="mateWithADroppedPawnIs" comment="Instruction in the panel beside the board: states the drop-pawn mate rule (uchifuzume). Forfeited means you immediately lose the game.">Mat przy pomocy wstawionego pionka jest niedozwolony – w prawdziwej partii uznane zostałoby to za złamanie zasad skutkujące Twoją przegraną.</string>
+	<string name="mateWithAPushedPawnIs" comment="Instruction in the panel beside the board: mate given by advancing a pawn already on the board is legal (unlike mate by a dropped pawn).">Mat przy pomocy posuniętego pionka jest w porządku.</string>
+	<string name="mateInOneComplete" comment="Message on the completion screen of the Mate in one lesson.">Gratulacje! Tak wygrywa się w shogi!</string>
+	<string name="intermediate" comment="Heading of a tutorial category (board setup, repetition) on the lesson map and side menu. Adjective: intermediate level.">Średnio zaawansowane</string>
+	<string name="boardSetup" comment="Title of the lesson on arranging the pieces before a game. Noun; keep short.">Ustawienie początkowe</string>
+	<string name="howTheGameStarts" comment="Short subtitle under the Board setup lesson title, on the tutorial map and in the lesson panel.">Od czego zacząć</string>
+	<string name="boardSetupIntro" comment="Introductory line on the start screen of the Board setup lesson. The armies are the two sides' pieces.">Dwie armie stają naprzeciwko siebie, gotowe na bitwę.</string>
+	<string name="thisIsTheInitialPosition" comment="Instruction in the panel beside the board showing the full starting position. Keep the line breaks.">To jest początkowa pozycja
 każdej partii shogi!
 Wykonaj dowolny ruch, aby kontynuować.</string>
-	<string name="firstPlaceTheKing">Istnieją dwie tradycyjne metody ustawiania bierek przed partią. Zaprezentujemy styl Oohashi (大橋), najczęściej wybierany przez profesjonalistów. Król idzie pierwszy. Umieść króla na środkowym polu najbliższego rzędu.
+	<string name="firstPlaceTheKing" comment="Instruction in the panel beside the board at the start of the piece setup exercise. Ohashi is one of the two traditional setup styles (with Ito); back rank is the row nearest the player. Keep the trailing line break.">Istnieją dwie tradycyjne metody ustawiania bierek przed partią. Zaprezentujemy styl Oohashi (大橋), najczęściej wybierany przez profesjonalistów. Król idzie pierwszy. Umieść króla na środkowym polu najbliższego rzędu.
 </string>
-	<string name="dropAGold">Umieść jednego złotego generała po lewej stronie króla, a potem drugiego po prawej.</string>
-	<string name="thenPlaceASilver">Potem umieść jednego srebrnego generała obok lewego złotego generała, a drugiego obok prawego złotego generała.</string>
-	<string name="dropTheKnights">Umieść skoczki w podobny sposób jak wcześniej srebrne generały. Twój przeciwnik ustawia bierki w stylu Itou (伊藤).</string>
-	<string name="dropTheLances">Umieść lance. Twój przeciwnik zacznie ustawiać pionki od lewej do prawej, zanim ustawi lance, zgodnie ze stylem Itou.</string>
-	<string name="placeTheBishopThenRook">Umieść gońca nad lewym skoczkiem, a potem wieżę nad prawym skoczniem. Oczywiście, w prawdziwej partii nie ma potrzeby ustawiać swoich bierek krok w krok za przeciwnikiem.</string>
-	<string name="placeThePawns">Na koniec, umieść w trzecim rzędzie pionki w ten sam sposób, jak wcześniej figury w pierwszym rzędzie. Kółko wskaże kolejność.</string>
-	<string name="pushingThe3rdPawn">Posunięcie trzeciego pionka, by otworzyć przekątną gońcowi, jest najpopularniejszym pierwszym ruchem. Wykonaj ten ruch, by kontynuować.</string>
-	<string name="boardSetupComplete">Gratulacje! Wiesz jak ustawiać bierki na szachownicy.</string>
-	<string name="repetition">Powtórzenie</string>
-	<string name="fourfoldRepetitionIsADrawExcept">Czterokrotne powtórzenie oznacza remis, CHYBA ŻE...</string>
-	<string name="repetitionIntro">Czterokrotne powtórzenie to remis. Wieczny szach to przegrana.</string>
-	<string name="ifTheSamePositionOccurs">Jeśli w shogi ta sama pozycja wystąpi 4 razy, oznacza to automatyczny remis. Tę sytuację nazywa się sennichite (千日手). Wykonaj jedyny legalny ruch.</string>
-	<string name="perpetualCheckIsALoss">Ale ciągłe szachowanie króla przeciwnika oznacza przegraną strony szachującej. Niefortunnie dla Twojego przeciwnika, on tego nie wie! Wykonaj jedyny legalny ruch.</string>
-	<string name="boardFlippedFindBestMove">Szachownica została właśnie odwrócona. Jaki jest teraz najlepszy ruch?</string>
-	<string name="repetitionComplete">Celem zasady, by wieczny szach był przegraną, jest to, by nikt nie mógł wymusić remisu.</string>
-	<string name="advanced">Zaawansowane</string>
-	<string name="pieceValue">Wartości bierek</string>
-	<string name="evaluatePieceStrength">Oceń siłę bierek</string>
-	<string name="pieceValueIntroNew">Bierki z dużą mobilnością mają większą wartość.
+	<string name="dropAGold" comment="Instruction in the panel beside the board in the setup lesson: place gold generals from hand on both sides of the king, as seen by the player. Gold is the gold general.">Umieść jednego złotego generała po lewej stronie króla, a potem drugiego po prawej.</string>
+	<string name="thenPlaceASilver" comment="Instruction in the panel beside the board in the setup lesson. Silver and gold are the silver and gold generals; left and right as seen by the player.">Potem umieść jednego srebrnego generała obok lewego złotego generała, a drugiego obok prawego złotego generała.</string>
+	<string name="dropTheKnights" comment="Instruction in the panel beside the board in the setup lesson. Itou is the other traditional piece setup style; keep the Japanese characters.">Umieść skoczki w podobny sposób jak wcześniej srebrne generały. Twój przeciwnik ustawia bierki w stylu Itou (伊藤).</string>
+	<string name="dropTheLances" comment="Instruction in the panel beside the board in the setup lesson. The opponent, following the Ito style, places some pawns before their lances.">Umieść lance. Twój przeciwnik zacznie ustawiać pionki od lewej do prawej, zanim ustawi lance, zgodnie ze stylem Itou.</string>
+	<string name="placeTheBishopThenRook" comment="Instruction in the panel beside the board in the setup lesson. Above means one row in front of the knight, toward the opponent.">Umieść gońca nad lewym skoczkiem, a potem wieżę nad prawym skoczniem. Oczywiście, w prawdziwej partii nie ma potrzeby ustawiać swoich bierek krok w krok za przeciwnikiem.</string>
+	<string name="placeThePawns" comment="Instruction in the panel beside the board in the setup lesson. 3rd rank counts from the player's side; a circle on the board marks where to drop each pawn.">Na koniec, umieść w trzecim rzędzie pionki w ten sam sposób, jak wcześniej figury w pierwszym rzędzie. Kółko wskaże kolejność.</string>
+	<string name="pushingThe3rdPawn" comment="Instruction in the panel beside the board: the pawn to advance is marked by an arrow (the third from the player's left). The diagonal is the bishop's line of movement.">Posunięcie trzeciego pionka, by otworzyć przekątną gońcowi, jest najpopularniejszym pierwszym ruchem. Wykonaj ten ruch, by kontynuować.</string>
+	<string name="boardSetupComplete" comment="Message on the completion screen of the Board setup lesson.">Gratulacje! Wiesz jak ustawiać bierki na szachownicy.</string>
+	<string name="repetition" comment="Title of the lesson on the repetition rule (sennichite). Noun; keep short.">Powtórzenie</string>
+	<string name="fourfoldRepetitionIsADrawExcept" comment="Short subtitle under the Repetition lesson title, on the tutorial map and in the lesson panel. The exception, perpetual check, is revealed in the lesson.">Czterokrotne powtórzenie oznacza remis, CHYBA ŻE...</string>
+	<string name="repetitionIntro" comment="Introductory line on the start screen of the Repetition lesson. These are two separate sentences; perpetual check is checking continuously until the position repeats, which loses.">Czterokrotne powtórzenie to remis. Wieczny szach to przegrana.</string>
+	<string name="ifTheSamePositionOccurs" comment="Instruction in the panel beside the board: kings shuffle back and forth while a counter counts repetitions. Sennichite is the Japanese term; keep the characters.">Jeśli w shogi ta sama pozycja wystąpi 4 razy, oznacza to automatyczny remis. Tę sytuację nazywa się sennichite (千日手). Wykonaj jedyny legalny ruch.</string>
+	<string name="perpetualCheckIsALoss" comment="Instruction in the panel beside the board: the opponent keeps checking the player's king and will lose by repetition. 'They' is the opponent.">Ale ciągłe szachowanie króla przeciwnika oznacza przegraną strony szachującej. Niefortunnie dla Twojego przeciwnika, on tego nie wie! Wykonaj jedyny legalny ruch.</string>
+	<string name="boardFlippedFindBestMove" comment="Instruction in the panel beside the board: sides are swapped, so the player now plays the side that was giving perpetual check.">Szachownica została właśnie odwrócona. Jaki jest teraz najlepszy ruch?</string>
+	<string name="repetitionComplete" comment="Message on the completion screen of the Repetition lesson.">Celem zasady, by wieczny szach był przegraną, jest to, by nikt nie mógł wymusić remisu.</string>
+	<string name="advanced" comment="Heading of the last tutorial category (piece value) on the lesson map and side menu. Adjective: advanced level.">Zaawansowane</string>
+	<string name="pieceValue" comment="Title of the lesson on how much each piece is worth. Noun; keep short.">Wartości bierek</string>
+	<string name="evaluatePieceStrength" comment="Short subtitle under the Piece value lesson title, on the tutorial map and in the lesson panel. Imperative or infinitive: judge how strong pieces are.">Oceń siłę bierek</string>
+	<string name="pieceValueIntroNew" comment="Introductory line on the start screen of the Piece value lesson. Mobility is how freely a piece moves. Keep the line break.">Bierki z dużą mobilnością mają większą wartość.
 Król jest bezcenny! Jego utrata oznacza porażkę w całej grze.</string>
-	<string name="pawnsAreTheLeastValuable">Pionki są najmniej wartościowymi bierkami, drugie są lance. Skoczki mają nieco wyższą wartość niż lance.
+	<string name="pawnsAreTheLeastValuable" comment="Instruction in the panel beside the board: a piece can capture one of several opponent pieces. Pawns, lances, knights are shogi pieces. Keep the line break.">Pionki są najmniej wartościowymi bierkami, drugie są lance. Skoczki mają nieco wyższą wartość niż lance.
 Zbij najbardziej wartościową bierkę.</string>
-	<string name="knightSilverGold">Skoczek &lt; Srebrny &lt; Złoty
+	<string name="knightSilverGold" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; names are the knight, silver general and gold general. Keep the line break.">Skoczek &lt; Srebrny &lt; Złoty
 Zbij najbardziej wartościową bierkę, nie tracąc swojej.</string>
-	<string name="goldBishopRook">Złoty &lt; Goniec &lt; Wieża
+	<string name="goldBishopRook" comment="Instruction in the panel beside the board in the value lesson. The &lt; signs mean 'is worth less than'; gold is the gold general. Keep the line break.">Złoty &lt; Goniec &lt; Wieża
 Zbij najbardziej wartościową bierkę.</string>
-	<string name="takeAllThePiecesStartingFromTheMost">Zbij wszystkie bierki w kolejności od najbardziej wartościowej do najmniej wartościowej!</string>
-	<string name="anExchangeIs">Wymiana polega na zbiciu jednej bierki i straceniu innej. Która wymiana jest lepsza? Srebrny generał za wieżę, czy złoty generał za skoczka?</string>
-	<string name="theOpponentJustGaveAway">Przeciwnik właśnie oddał swoją cenną wieżę za darmo! Czy ją zbijesz?</string>
-	<string name="yourKingsValueIsInfinite">Wartość króla jest nieskończenie wyższa niż wieży. Jaki jest najlepszy ruch w tej sytuacji?</string>
-	<string name="twoGeneralsAreBetter">Dwaj generałowie mogą być warci więcej, niż jedna ciężka figura. Skoczek i lanca mogą być lepsi, niż generał. Znajdź sposób na poświęcenie gońca w zamian za dwóch generałów.</string>
-	<string name="rememberWhichPieceIsTheMostValuable">Czy pamiętasz, która bierka jest najbardziej wartościowa?</string>
-	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">Król jest bardziej wartościowy niż wszystkie inne bierki razem. Czasami warto poświęcić bierki, by zaatakować króla przeciwnika. Tylko nie zapomnij też o ochronie własnego króla!</string>
-	<string name="whatNext">Co dalej?</string>
-	<string name="youKnowHowToPlayShogi">Gratulacje! Wiesz już, jak grać w shogi. Czy chcesz stać się silniejszym graczem?</string>
-	<string name="register">Rejestracja</string>
-	<string name="getAFreeLishogiAccount">Załóż darmowe konto Lishogi</string>
-	<string name="exerciseYourTacticalSkills">Ćwicz umiejętności taktyczne</string>
-	<string name="shogiResources">Materiały o shogi</string>
-	<string name="curatedShogiResources">Zobacz nasz wyselekcjonowany zbiór materiałów o shogi</string>
-	<string name="playPeople">Graj z innymi</string>
-	<string name="opponentsFromAroundTheWorld">Przeciwnicy z całego świata</string>
-	<string name="playMachine">Graj z maszyną</string>
-	<string name="testYourSkillsWithTheComputer">Sprawdź się z komputerem</string>
-	<string name="letsGo">Zaczynajmy!</string>
-	<string name="stageX">Etap %s</string>
-	<string name="awesome">Niesamowite!</string>
-	<string name="excellent">Doskonale!</string>
-	<string name="greatJob">Dobra robota!</string>
-	<string name="perfect">Perfekcyjnie!</string>
-	<string name="outstanding">Znakomicie!</string>
-	<string name="wayToGo">Oby tak dalej!</string>
-	<string name="yesYesYes">Tak, tak, tak!</string>
-	<string name="youreGoodAtThis">Jesteś w tym dobry!</string>
-	<string name="nailedIt">Brawo.</string>
-	<string name="rightOn">Tak jest!</string>
-	<string name="stageXComplete">Etap %s kompletny</string>
-	<string name="next">Następne</string>
-	<string name="backToMenu">Powrót do menu</string>
-	<string name="puzzleFailed">To zły ruch!</string>
-	<string name="retry">Spróbuj jeszcze raz</string>
-	<string name="failedToSaveScore">Failed to save your score</string>
-	<string name="failedToResetProgress">Failed to reset your progress</string>
+	<string name="takeAllThePiecesStartingFromTheMost" comment="Instruction in the panel beside the board: capture every opponent piece in descending order of value.">Zbij wszystkie bierki w kolejności od najbardziej wartościowej do najmniej wartościowej!</string>
+	<string name="anExchangeIs" comment="Instruction in the panel beside the board in the value lesson. Silver-for-rook means giving up a silver to gain a rook; likewise gold-for-knight.">Wymiana polega na zbiciu jednej bierki i straceniu innej. Która wymiana jest lepsza? Srebrny generał za wieżę, czy złoty generał za skoczka?</string>
+	<string name="theOpponentJustGaveAway" comment="Instruction in the panel beside the board: the opponent's rook can be captured but it is a trap to think about. 'His' is the opponent's; 'you' is the player.">Przeciwnik właśnie oddał swoją cenną wieżę za darmo! Czy ją zbijesz?</string>
+	<string name="yourKingsValueIsInfinite" comment="Instruction in the panel beside the board: the player's king is threatened, yet a mating attack matters more than material. King safety or mate outweighs a rook.">Wartość króla jest nieskończenie wyższa niż wieży. Jaki jest najlepszy ruch w tej sytuacji?</string>
+	<string name="twoGeneralsAreBetter" comment="Instruction in the panel beside the board in the value lesson. Generals are gold and silver; major piece is rook or bishop; 'win' means capture.">Dwaj generałowie mogą być warci więcej, niż jedna ciężka figura. Skoczek i lanca mogą być lepsi, niż generał. Znajdź sposób na poświęcenie gońca w zamian za dwóch generałów.</string>
+	<string name="rememberWhichPieceIsTheMostValuable" comment="Instruction in the panel beside the board in the value lesson; the answer is the king, so the player should attack the opponent's king.">Czy pamiętasz, która bierka jest najbardziej wartościowa?</string>
+	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined" comment="Message on the completion screen of the Piece value lesson.">Król jest bardziej wartościowy niż wszystkie inne bierki razem. Czasami warto poświęcić bierki, by zaatakować króla przeciwnika. Tylko nie zapomnij też o ochronie własnego króla!</string>
+	<string name="whatNext" comment="Heading above suggested next steps below the tutorial lesson map.">Co dalej?</string>
+	<string name="youKnowHowToPlayShogi" comment="Paragraph under the 'What next?' heading at the bottom of the tutorial home, addressed to the learner.">Gratulacje! Wiesz już, jak grać w shogi. Czy chcesz stać się silniejszym graczem?</string>
+	<string name="register" comment="Title of a card on the tutorial home linking to sign-up (or to the profile if already logged in). Verb: create an account; keep short.">Rejestracja</string>
+	<string name="getAFreeLishogiAccount" comment="Subtitle of the Register card on the tutorial home.">Załóż darmowe konto Lishogi</string>
+	<string name="exerciseYourTacticalSkills" comment="Subtitle of the Puzzles card on the tutorial home. Imperative: practise tactics.">Ćwicz umiejętności taktyczne</string>
+	<string name="shogiResources" comment="Title of a card on the tutorial home linking to a list of other shogi websites. Noun; keep short.">Materiały o shogi</string>
+	<string name="curatedShogiResources" comment="Subtitle of the Shogi resources card on the tutorial home.">Zobacz nasz wyselekcjonowany zbiór materiałów o shogi</string>
+	<string name="playPeople" comment="Title of a card on the tutorial home to play against humans. Imperative verb phrase; keep short.">Graj z innymi</string>
+	<string name="opponentsFromAroundTheWorld" comment="Subtitle of the card for playing against people.">Przeciwnicy z całego świata</string>
+	<string name="playMachine" comment="Title of a card on the tutorial home to play against the computer. Imperative verb phrase; keep short.">Graj z maszyną</string>
+	<string name="testYourSkillsWithTheComputer" comment="Subtitle of the card for playing against the computer. Imperative.">Sprawdź się z komputerem</string>
+	<string name="letsGo" comment="Button on a lesson's start screen that begins the lesson.">Zaczynajmy!</string>
+	<string name="stageX" comment="Start screen heading of a lesson, followed by a colon and the lesson title. %s is the lesson number, e.g. 3. Stage means lesson.">Etap %s</string>
+	<string name="awesome" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Niesamowite!</string>
+	<string name="excellent" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Doskonale!</string>
+	<string name="greatJob" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Dobra robota!</string>
+	<string name="perfect" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Perfekcyjnie!</string>
+	<string name="outstanding" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Znakomicie!</string>
+	<string name="wayToGo" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Oby tak dalej!</string>
+	<string name="yesYesYes" comment="Short random praise heading shown when the player finishes a tutorial level. Excited cheer.">Tak, tak, tak!</string>
+	<string name="youreGoodAtThis" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Jesteś w tym dobry!</string>
+	<string name="nailedIt" comment="Short random praise heading shown when the player finishes a tutorial level. Means you got it exactly right.">Brawo.</string>
+	<string name="rightOn" comment="Short random praise heading shown when the player finishes a tutorial level. Enthusiastic approval, not a direction.">Tak jest!</string>
+	<string name="stageXComplete" comment="Heading of the screen shown after finishing a lesson. %s is the lesson number; stage means lesson.">Etap %s kompletny</string>
+	<string name="next" comment="Label on the button to the next lesson, followed by a colon and that lesson's title, e.g. Next: The rook. Refers to the next lesson.">Następne</string>
+	<string name="backToMenu" comment="Button on the lesson completion screen returning to the tutorial's lesson map.">Powrót do menu</string>
+	<string name="puzzleFailed" comment="Heading shown in the lesson panel when the player's move fails a tutorial level.">To zły ruch!</string>
+	<string name="retry" comment="Button to restart a failed tutorial level. Imperative verb; short.">Spróbuj jeszcze raz</string>
+	<string name="failedToSaveScore" comment="Error notification when a tutorial level score could not be saved.">Failed to save your score</string>
+	<string name="failedToResetProgress" comment="Error notification when resetting tutorial progress failed.">Failed to reset your progress</string>
 </resources>
