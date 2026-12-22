@@ -41,10 +41,10 @@
   <string name="weekday">Día da semana</string>
   <string name="timeOfDay" comment="Morning,afternoon, evening, night">Hora do día</string>
   <string name="earlyBishopExchange" comment="Were bishops exchanged by the players early in the game">Intercambio de bispos temperán</string>
-  <string name="morning" comment="Time of day">Morning</string>
-  <string name="afternoon" comment="Time of day">Afternoon</string>
-  <string name="evening" comment="Time of day">Evening</string>
-  <string name="night" comment="Time of day">Night</string>
-  <string name="yByX" comment="Custom chart axes, %1$s and %2$s are dropdowns. Example: Accuracy by Weekday">%1$s by %2$s</string>
-  <string name="notAvailable">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
+  <string name="morning" comment="Time of day">Mañá</string>
+  <string name="afternoon" comment="Time of day">Tarde</string>
+  <string name="evening" comment="Time of day">Serán</string>
+  <string name="night" comment="Time of day">Noite</string>
+  <string name="yByX" comment="Custom chart axes, %1$s and %2$s are dropdowns. Example: Accuracy by Weekday">%1$s por %2$s</string>
+  <string name="notAvailable">As estatísticas non están dispoñibles neste momento. Sentímolo! Se isto segue a suceder, indícao en GitHub, por favor.</string>
 </resources>
