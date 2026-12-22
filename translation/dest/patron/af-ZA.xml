@@ -1,78 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="donate">Maak \'n skenking</string>
-	<string name="lishogiPatron">Lishogi Patron</string>
-	<string name="freeAccount">Gratis rekening</string>
-	<string name="becomePatron">Word \'n Lishogi Beskermheer</string>
-	<string name="xBecamePatron">%s het \'n Lishogi beskermheer geword</string>
-	<string name="newPatrons">Nuwe Beskermhere</string>
-	<string name="freeShogi">Free shogi for everyone, forever!</string>
-	<string name="noAdsNoSubs">Geen advertensies, geen intekening; maar oop-bron met passie.</string>
-	<string name="thankYou">Dankie vir jou donasie!</string>
-	<string name="youHaveLifetime">Jy het \'n lewenslange Beskermheer rekening. Dis wonderlik!</string>
-	<string name="patronUntil">Jy het \'n Beskermheer rekening tot %s.</string>
-	<string name="ifNotRenewed">As jy dit nie hernu nie, sal jy weer een van die leke wees.</string>
-	<string name="weRelyOnSupport">Ons steun op die ondersteuning van mense soos julle om dit moontlik te maak. Indien jy dit geniet om Lishogi te gebruik, oorweeg dit om ons te ondersteun deur \'n skenking te maak en \'n Beskermheer te word!</string>
-	<string name="donationSupport">If you want to support Lishogi and open source development, consider donating! You will not get anything in return, because Lishogi treats all users equally, but your donation will be very appreciated!</string>
-	<string name="lifetime">Lewenslange</string>
-	<string name="payLifetimeOnce">Betaal %s een keer. Word \'n Lishogi Beskermheer vir ewig!</string>
-	<string name="lifetimePatron">Lewenslange Lishogi Beskermheer</string>
-	<string name="makeExtraDonation">Maak \'n ekstra donasie?</string>
-	<string name="monthly">Maandelikse</string>
-	<string name="recurringBilling">Herhalende paaiemente, hernu jou Beskermheer vlerke elke maand.</string>
-	<string name="onetime">Eenmalig</string>
-	<string name="singleDonation">\'n Enkele donasie wat jou die Beskermheer vlerke fir \'n maand gee.</string>
-	<string name="otherAmount">Ander</string>
-	<string name="pleaseEnterAmount">Tik asseblief die bedrag in USD in</string>
-	<string name="withCreditCard">Kredietkaart</string>
-	<string name="withPaypal">PayPal</string>
-	<string name="weAreSmallTeam">Ons is \'n klein span, so jou ondersteuning maak \'n groot verskil!</string>
-	<string name="celebratedPatrons">Die gevierde Beskermhere wat Lishogi moontlik maak</string>
-	<string name="whereMoneyGoes">Waarheen gaan my geld?</string>
-	<string name="costBreakdown">Sien die uiteengesette koste analise</string>
-	<string name="changeMonthlySupport">Kan ek my maandelikse ondersteuning kanseleer of verander?</string>
-	<string name="changeOrContact">Natuurlik, enige tyd, van hierdie blad af.
+	<string name="donate" comment="Imperative verb: top bar button, table button on the features page and bold title of a lobby box linking to the donation page. Keep short.">Maak \'n skenking</string>
+	<string name="lishogiPatron" comment="Noun, the donor status (one person): username icon tooltip, features table column, lobby box title, account menu link, background colour setting label and a link in profile activity text.">Lishogi Patron</string>
+	<string name="freeAccount" comment="Column heading in the features comparison table: a non-paying account, compared with Lishogi Patron.">Gratis rekening</string>
+	<string name="becomePatron" comment="Imperative: donation page browser title and second line of the lobby donate box.">Word \'n Lishogi Beskermheer</string>
+	<string name="xBecamePatron" comment="Timeline entry. %s is a username; their gender is unknown.">%s het \'n Lishogi beskermheer geword</string>
+	<string name="newPatrons" comment="Donation page: heading of a side list of recent donors.">Nuwe Beskermhere</string>
+	<string name="freeShogi" comment="Slogan: donation page banner heading and social preview text, and features page. Free means at no cost.">Free shogi for everyone, forever!</string>
+	<string name="noAdsNoSubs" comment="Slogan: donation page banner and a row in the features table. Subscriptions means paid plans.">Geen advertensies, geen intekening; maar oop-bron met passie.</string>
+	<string name="thankYou" comment="Thanks to a donor: heading and browser title of the thank you page, donation page banner and lobby box for patrons.">Dankie vir jou donasie!</string>
+	<string name="youHaveLifetime" comment="Donation page banner for a donor whose Patron status never expires.">Jy het \'n lewenslange Beskermheer rekening. Dis wonderlik!</string>
+	<string name="patronUntil" comment="Donation page banner. %s is an already formatted expiry date.">Jy het \'n Beskermheer rekening tot %s.</string>
+	<string name="ifNotRenewed" comment="Donation page banner, follows the Patron expiry date: the account returns to a free account.">As jy dit nie hernu nie, sal jy weer een van die leke wees.</string>
+	<string name="weRelyOnSupport" comment="Paragraph on the donation and features pages, shown to logged in users.">Ons steun op die ondersteuning van mense soos julle om dit moontlik te maak. Indien jy dit geniet om Lishogi te gebruik, oorweeg dit om ons te ondersteun deur \'n skenking te maak en \'n Beskermheer te word!</string>
+	<string name="donationSupport" comment="Paragraph on the donation and features pages, shown to visitors who are not logged in.">If you want to support Lishogi and open source development, consider donating! You will not get anything in return, because Lishogi treats all users equally, but your donation will be very appreciated!</string>
+	<string name="lifetime" comment="Donation page: radio button for a single payment giving Patron status forever. Adjective describing the donation or status; short.">Lewenslange</string>
+	<string name="payLifetimeOnce" comment="Donation page: tooltip on the Lifetime option. %s is a price such as $250.">Betaal %s een keer. Word \'n Lishogi Beskermheer vir ewig!</string>
+	<string name="makeExtraDonation" comment="Donation page: question above the payment choices, shown to lifetime Patrons.">Maak \'n ekstra donasie?</string>
+	<string name="monthly" comment="Donation page: radio button for a donation repeated every month. Adjective describing the donation; short.">Maandelikse</string>
+	<string name="recurringBilling" comment="Donation page: tooltip on the Monthly option. Patron wings are the icon shown by a donor's username.">Herhalende paaiemente, hernu jou Beskermheer vlerke elke maand.</string>
+	<string name="onetime" comment="Donation page: radio button for a donation paid only once. Adjective describing the donation; short.">Eenmalig</string>
+	<string name="singleDonation" comment="Donation page: tooltip on the One-time option. Patron wings are the icon shown by a donor's username.">\'n Enkele donasie wat jou die Beskermheer vlerke fir \'n maand gee.</string>
+	<string name="otherAmount" comment="Donation page: last button among the dollar amounts, for typing a custom amount.">Ander</string>
+	<string name="pleaseEnterAmount" comment="Donation page: text of the input prompt shown when choosing a custom amount. USD is US dollars.">Tik asseblief die bedrag in USD in</string>
+	<string name="withPaypal" comment="Donation page: payment button. PayPal is a brand name.">PayPal</string>
+	<string name="weAreSmallTeam" comment="Donation page: short note below the payment form. 'We' is the Lishogi team.">Ons is \'n klein span, so jou ondersteuning maak \'n groot verskil!</string>
+	<string name="celebratedPatrons" comment="Donation page: heading above a list of top donors.">Die gevierde Beskermhere wat Lishogi moontlik maak</string>
+	<string name="changeMonthlySupport" comment="Donation page FAQ question asked by a donor. Support means the recurring donation.">Kan ek my maandelikse ondersteuning kanseleer of verander?</string>
+	<string name="changeOrContact" comment="Donation page FAQ answer to changing or cancelling monthly support. %s is a link reading 'contact Lishogi support'. Keep the line break.">Natuurlik, enige tyd, van hierdie blad af.
 Of jy kan %s.</string>
-	<string name="contactSupport">Lishogi ondersteuning kontak</string>
-	<string name="otherMethods">Ander donasie metodes?</string>
-	<string name="bankTransfers">Ons aanvaar ook bank oordragte</string>
-	<string name="bitcoin">En hier is ons bitcoin adres: %s</string>
-	<string name="patronFeatures">Is sekere kenmerke net vir Beskermhere voorbehou?</string>
-	<string name="noPatronFeatures">Nee, want Lishogi is heeltemal gratis, vir ewig en vir almal. Dis \'n belofte.
+	<string name="contactSupport" comment="Link text inserted into the sentence 'Or you can %s.' on the donation page; verb phrase, use the form that fits there.">Lishogi ondersteuning kontak</string>
+	<string name="otherMethods" comment="Donation page FAQ question; answered with Yes and a Patreon link.">Ander donasie metodes?</string>
+	<string name="patronFeatures" comment="Donation page FAQ question: whether some site features are only for Patrons.">Is sekere kenmerke net vir Beskermhere voorbehou?</string>
+	<string name="noPatronFeatures" comment="Donation page FAQ answer to whether features are reserved to Patrons, for logged in users. The profile icon is the Patron wings. Keep the line break.">Nee, want Lishogi is heeltemal gratis, vir ewig en vir almal. Dis \'n belofte.
 Maar Beskermhere kan spog met \'n oulike nuwe profiel ikoon.</string>
-	<string name="featuresComparison">Kyk na die uiteengesette kenmerk vergelyking</string>
-	<plurals name="patronForMonths">
-		<item quantity="one">Lishogi Beskermheer vir een maand</item>
-		<item quantity="other">Lishogi Beskermheer vir %s maande</item>
-	</plurals>
-	<string name="youSupportWith">Jy ondersteun lishogi.org met %s per maand.</string>
-	<string name="tyvm">Baie dankie vir jou hulp. Jy is \'n yster!</string>
-	<string name="currentStatus">Huidige status</string>
-	<string name="nextPayment">Volgende paaiement</string>
-	<string name="youWillBeChargedXOnY">Daar sal %1$s van jou rekening afgetrek word op %2$s.</string>
-	<string name="makeAdditionalDonation">Maak nou \'n addisionele donasie</string>
-	<string name="update">Dateer Op</string>
-	<string name="changeMonthlyAmount">Verander die maandelikse bedrag (%s)</string>
-	<string name="cancelSupport">kanseleer jou ondersteuning</string>
-	<string name="xOrY">%1$s of %2$s</string>
-	<string name="decideHowMuch">Besluit wat Lishogi vir jou werd is:</string>
-	<string name="stopPayments">Onttrek jou krediet kaart en kanseleer paaiemente:</string>
-	<string name="noLongerSupport">Ondersteun nie meer Lishogi nie</string>
-	<string name="paymentHistory">Betaling geskiedenis</string>
-	<string name="paid">Betaal</string>
-	<string name="viewOthers">Sien ander Lishogi Beskermhere</string>
-	<string name="date">Datum</string>
-	<string name="amount">Bedrag</string>
-	<string name="transactionCompleted">Jou transaksie is afgehandel, en \'n strokie vir jou donasie sal deur e-pos aan jou afgelewer word.</string>
-	<string name="permanentPatron">Jy het nou \'n permanente Beskermheer rekening.</string>
-	<string name="checkOutProfile">Gaan kyk na jou profielblad!</string>
-	<string name="nowLifetime">Jy is nou \'n lewenslange Lishogi Beskermheer!</string>
-	<string name="nowOneMonth">Jy is nou \'n Lishogi Beskermheer vir een maand!</string>
-	<string name="justBecamePatron">You just became a lishogi Patron.</string>
-	<string name="downgradeNextMonth">In een maand sal jy nie weer moet betaal nie, en jou Lishogi rekening sal na gratis afgegradeer word.</string>
-	<string name="donationPolicy">Donation policy</string>
-	<string name="expired">Patron account expired</string>
-	<string name="considerRenewing">Please consider renewing it!</string>
-	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
-	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
+	<string name="featuresComparison" comment="Donation page FAQ: link to the features comparison page. A period is added after it.">Kyk na die uiteengesette kenmerk vergelyking</string>
+	<string name="tyvm" comment="Thank you page after a donation, first line. Informal, warm tone.">Baie dankie vir jou hulp. Jy is \'n yster!</string>
+	<string name="transactionCompleted" comment="Thank you page after a donation: payment confirmation.">Jou transaksie is afgehandel, en \'n strokie vir jou donasie sal deur e-pos aan jou afgelewer word.</string>
+	<string name="permanentPatron" comment="Thank you page after starting a recurring donation.">Jy het nou \'n permanente Beskermheer rekening.</string>
+	<string name="checkOutProfile" comment="Thank you page: link to the reader's own profile; imperative.">Gaan kyk na jou profielblad!</string>
+	<string name="nowLifetime" comment="Thank you page after a lifetime donation.">Jy is nou \'n lewenslange Lishogi Beskermheer!</string>
+	<string name="nowOneMonth" comment="Thank you page after a one time donation.">Jy is nou \'n Lishogi Beskermheer vir een maand!</string>
+	<string name="justBecamePatron" comment="Notification to the reader after donating, shown under a 'Thank you' title.">You just became a lishogi Patron.</string>
+	<string name="downgradeNextMonth" comment="Thank you page after a one time donation: there is no recurring charge.">In een maand sal jy nie weer moet betaal nie, en jou Lishogi rekening sal na gratis afgegradeer word.</string>
+	<string name="donationPolicy" comment="Link text inserted into 'I agree with: %s' next to a checkbox on the donation page. Also the name of the policy it opens.">Donation policy</string>
+	<string name="expired" comment="Notification title: the reader's Patron status has ended.">Patron account expired</string>
+	<string name="considerRenewing" comment="Notification text under 'Patron account expired'; 'it' is the Patron account.">Please consider renewing it!</string>
+	<string name="youSupportThroughPatreon" comment="Donation page banner for a logged in donor who pays through Patreon (brand name).">You support Lishogi through Patreon.</string>
+	<string name="patreonDonationsHandledManually" comment="Donation page: note after the Patreon link: staff apply Patron status by hand.">Donations through Patreon will be handled manually within a few days.</string>
+	<string name="patronSinceX" comment="Tooltip on the patron badge of a user profile. %s is a date.">Patron since %s</string>
 </resources>
