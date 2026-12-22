@@ -1,45 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="article">Article</string>
-  <string name="articles">Articles</string>
-  <string name="recentArticles">Recent articles</string>
-  <string name="bestArticles">Best articles</string>
-  <string name="likedArticles">Liked articles</string>
-  <string name="myArticles">My articles</string>
-  <string name="articlesWrittenByX">Articles written by %s</string>
-  <string name="submittedArticles">Submitted articles</string>
-  <string name="categories">Categories</string>
-  <string name="draft">Draft</string>
-  <string name="published">Published</string>
-  <string name="drafts">Drafts</string>
-  <string name="author">Author</string>
-  <string name="translateArticle">Translate article</string>
-  <string name="translator">Translator</string>
-  <string name="noneYet">No articles yet</string>
-  <string name="newArticle">New article</string>
-  <string name="newArticleByX">New article by %s</string>
-  <string name="editArticle">Edit article</string>
-  <string name="deleteArticle">Delete article</string>
-  <string name="deleteXLangOfArticle" comment="Example: Delete EN language version of article">Delete %s language version of article</string>
-  <string name="categoryAll">All</string>
-  <string name="categoryOfficial">Official</string>
-  <string name="categoryAnalysis">Analysis</string>
-  <string name="categoryCulture">Culture</string>
-  <string name="categoryEvents">Events</string>
-  <string name="categoryGuides">Guides</string>
-  <string name="categoryLishogi">Lishogi</string>
-  <string name="categorySoftware">Software</string>
-  <string name="categoryVariants">Variants</string>
-  <string name="title">Title</string>
-  <string name="coverImage">Cover image</string>
-  <string name="introText" comment="Introductory sentence or first paragraph of article">Intro text</string>
-  <string name="introHelp">Introductory sentence with the main point of the article.</string>
-  <string name="bodyText">Body text</string>
-  <string name="submitForPublishing">Submit for publishing</string>
-  <string name="saveAsDraft">Save as draft</string>
-  <string name="discuss">Discuss</string>
-  <string name="articleIsADraft">This article is still a draft.</string>
-  <string name="articleUnderReview">The article is being reviewed before publishing.</string>
-  <string name="shortTOS">Content of articles must be related to shogi, contain no inappropriate or AI generated text or images. You must also have rights or permission to all the images and text used.</string>
-  <string name="articlePublished">Your article was published</string>
+  <string name="article" comment="Singular noun: bold heading of a site notification about one of your articles.">Article</string>
+  <string name="articles" comment="Plural noun: link to the blog-like articles section in the top navigation menu.">Articles</string>
+  <string name="recentArticles" comment="Side menu link and page title: newest articles.">Recent articles</string>
+  <string name="bestArticles" comment="Side menu link and page title: top rated articles.">Best articles</string>
+  <string name="likedArticles" comment="Side menu link and page title: articles that the reader has liked.">Liked articles</string>
+  <string name="myArticles" comment="Side menu link: articles written by the reader.">My articles</string>
+  <string name="articlesWrittenByX" comment="Title of an author page. %s is the username, possibly with a player title.">Articles written by %s</string>
+  <string name="submittedArticles" comment="Side menu link and page title for moderators: articles submitted and waiting for review before publishing.">Submitted articles</string>
+  <string name="draft" comment="Button on an article waiting for review that moves it back to the unpublished draft state.">Draft</string>
+  <string name="published" comment="Short status text shown to the author above an article: this article is published (adjective).">Published</string>
+  <string name="translateArticle" comment="Button and icon tooltip on an article to write a version in another language (verb).">Translate article</string>
+  <string name="translator" comment="Noun for the person who translated an article: label before a username (followed by a colon) and label of a form field.">Translator</string>
+  <string name="noneYet" comment="Empty state text in an article list.">No articles yet</string>
+  <string name="newArticle" comment="Button to start writing an article, and title of the writing page.">New article</string>
+  <string name="newArticleByX" comment="Activity timeline entry. %s is the username of the author.">New article by %s</string>
+  <string name="editArticle" comment="Button and link on an article page to edit it (verb).">Edit article</string>
+  <string name="deleteArticle" comment="Red button in the article edit form that deletes the whole article (verb).">Delete article</string>
+  <string name="deleteXLangOfArticle" comment="Red button in the article edit form that deletes only one translation. %s is a language code such as en or ja-JP.">Delete %s language version of article</string>
+  <string name="categoryAll" comment="Filter chip that shows articles of all categories (plural, refers to categories or articles).">All</string>
+  <string name="categoryOfficial" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Adjective: articles published officially by Lishogi.">Official</string>
+  <string name="categoryAnalysis" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Noun: game or position analysis.">Analysis</string>
+  <string name="categoryCulture" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Noun: shogi culture.">Culture</string>
+  <string name="categoryEvents" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Plural noun.">Events</string>
+  <string name="categoryGuides" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Plural noun: how-to articles.">Guides</string>
+  <string name="categoryLishogi" comment="Article category, shown as a filter chip in the article list and as a tag on articles. The site name; keep as is.">Lishogi</string>
+  <string name="categorySoftware" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Noun: shogi software such as engines and apps.">Software</string>
+  <string name="categoryVariants" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Plural noun: shogi variants.">Variants</string>
+  <string name="title" comment="Noun: label of the article title field in the article form (not a player title).">Title</string>
+  <string name="coverImage" comment="Label of the header image upload field in the article form.">Cover image</string>
+  <string name="introText" comment="Label of the article form field for the introductory sentence or first paragraph.">Intro text</string>
+  <string name="introHelp" comment="Help text under the intro text field in the article form.">Introductory sentence with the main point of the article.</string>
+  <string name="bodyText" comment="Label of the main text field in the article form.">Body text</string>
+  <string name="submitForPublishing" comment="Button the author presses to send a draft to moderators for review and publication (verb).">Submit for publishing</string>
+  <string name="saveAsDraft" comment="Submit button of a new article form: save without publishing (verb).">Save as draft</string>
+  <string name="discuss" comment="Button under an article that opens its discussion thread (verb).">Discuss</string>
+  <string name="articleIsADraft" comment="Status text shown above an article to its author.">This article is still a draft.</string>
+  <string name="articleUnderReview" comment="Status text shown above a submitted article while moderators check it.">The article is being reviewed before publishing.</string>
+  <string name="shortTOS" comment="Small print rules shown above the article writing, editing and translation forms.">Content of articles must be related to shogi, contain no inappropriate or AI generated text or images. You must also have rights or permission to all the images and text used.</string>
+  <string name="articlePublished" comment="Site notification text telling the reader that their article is now published.">Your article was published</string>
+  <string name="tooManyDrafts" comment="Title of an error page when starting another article.">Too many drafts</string>
+  <plurals name="maxDraftsX" comment="Error page when starting another article. %s is a number.">
+    <item quantity="one">You may have at most %s unpublished draft at the same time.</item>
+    <item quantity="two">You may have at most %s unpublished drafts at the same time.</item>
+    <item quantity="other">You may have at most %s unpublished drafts at the same time.</item>
+  </plurals>
+  <plurals name="maxCategoriesX" comment="Error popup when choosing categories of an article. %s is a number.">
+    <item quantity="one">Max %s category can be set</item>
+    <item quantity="two">Max %s categories can be set</item>
+    <item quantity="other">Max %s categories can be set</item>
+  </plurals>
+  <string name="failedToSaveLike" comment="Error popup when liking an article fails.">Failed to save your like</string>
 </resources>
