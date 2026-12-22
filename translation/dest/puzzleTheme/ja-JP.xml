@@ -1,75 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="advantage">優位</string>
-  <string name="advantageDescription">決定的な優位を得てください。</string>
-  <string name="castling">キャスリング</string>
-  <string name="castlingDescription">玉を逃げてください。</string>
-  <string name="crushing">圧倒</string>
-  <string name="crushingDescription">相手の悪手をとがめて圧倒的な優位を築きます。</string>
-  <string name="equality">互角</string>
-  <string name="equalityDescription">劣勢の局面から、引き分けを確保するか互角の局面に戻します。</string>
-  <string name="defensiveMove">守り</string>
-  <string name="defensiveMoveDescription">駒損などの不利を避けるために必要な正確な手または手順。</string>
-  <string name="deflection">ディフレクション（そらし）</string>
-  <string name="deflectionDescription">相手の駒を別の役割（重要なマスを守るなど）からそらす手。</string>
-  <string name="discoveredAttack">ディスカバード・アタック</string>
-  <string name="discoveredAttackDescription">桂馬等の安い駒を動かして、飛車等の大駒の効きを防ぎます。</string>
-  <string name="doubleCheck">両王手</string>
-  <string name="doubleCheckDescription">ディスカバード・アタックによって、動いた駒とラインピースが相手の玉に同時に王手をかける手。</string>
-  <string name="endgame">終盤</string>
-  <string name="endgameDescription">対局の終盤のタクティクス。</string>
-  <string name="fork">両取り</string>
-  <string name="forkDescription">動いた駒が相手の 2 つの駒を同時に攻撃する手。</string>
-  <string name="hangingPiece">浮き駒</string>
-  <string name="hangingPieceDescription">守りのない駒、または守り駒の足りない駒をただで取る問題。</string>
-  <string name="long">長手数問題</string>
-  <string name="longDescription">5 手で勝ちになります。</string>
-  <string name="mate">詰み</string>
-  <string name="mateDescription">きれいに勝ちを決める。</string>
-  <string name="mateIn1">1 手詰</string>
-  <string name="mateIn1Description">1 手で詰みにします。</string>
-  <string name="mateIn2">2 手詰</string>
-  <string name="mateIn2Description">2 手で詰ませます。</string>
-  <string name="mateIn3">3 手詰</string>
-  <string name="mateIn3Description">3 手で詰みにします。</string>
-  <string name="mateIn4">4 手詰</string>
-  <string name="mateIn4Description">4 手でチェックメイトにします。</string>
-  <string name="mateIn5">5 手詰</string>
-  <string name="mateIn5Description">5 手で詰みにします。</string>
-  <string name="mateIn7">7 手詰</string>
-  <string name="mateIn7Description">7 手で詰みにします。</string>
-  <string name="mateIn9">９手詰、もしくはそれ以上</string>
-  <string name="mateIn9Description">長い詰めの手順を考える。</string>
-  <string name="middlegame">中盤</string>
-  <string name="middlegameDescription">対局の中盤でのタクティクス。</string>
-  <string name="oneMove">1 手問題</string>
-  <string name="oneMoveDescription">1 手だけ動かす問題。</string>
-  <string name="opening">序盤</string>
-  <string name="openingDescription">対局の序盤でのタクティクス。</string>
-  <string name="pin">ピン</string>
-  <string name="pinDescription">ピンを含む問題。ラインピースに狙われた駒が動くと、より価値の高い駒が取られてしまう状況。</string>
-  <string name="quietMove">静かな手</string>
-  <string name="quietMoveDescription">王手でも駒取りでもないが、次に防げない狙いを用意する手。</string>
-  <string name="sacrifice">捨て駒</string>
-  <string name="sacrificeDescription">短期的な駒損を含み、強制的な手順の後に優位を築く問題。</string>
-  <string name="short">短手数問題</string>
-  <string name="shortDescription">3 手で勝ちになります。</string>
-  <string name="healthyMix">混合</string>
-  <string name="healthyMixDescription">いろいろな問題を少しずつ。どんな問題が来るかわからないので油断しないで！実戦と同じです。</string>
-  <string name="tsume">詰め筋</string>
-  <string name="tsumeDescription">あなたの目標は相手を詰ますことです。全ての指し手は王手である必要があります。</string>
-  <string name="strikingPawn">叩きの歩</string>
-  <string name="strikingPawnDescription">相手の駒の前に歩を捨て、攻撃する手筋</string>
-  <string name="joiningPawn">継ぎ歩</string>
-  <string name="joiningPawnDescription">歩を犠牲にして他の駒の効きに吊り上げる手筋。</string>
-  <string name="dancingPawns">ダンスの歩</string>
-  <string name="dancingPawnsDescription">歩を犠牲にして相手の金を取る手筋。</string>
-  <string name="edgeAttack">端攻め</string>
-  <string name="edgeAttackDescription">相手の 1 筋、または 9 筋を攻撃する問題。</string>
-  <string name="veryLong">超長手数問題</string>
-  <string name="veryLongDescription">7 手以上で勝ちになります。</string>
-  <string name="lishogiGames">Lishogiの対局から</string>
-  <string name="lishogiGamesDescription">lishogiの対局から生成された問題。</string>
-  <string name="otherSources">他のソースから</string>
-  <string name="otherSourcesDescription">これらの問題を提供し、lishogiでの使用を許可してくださった全ての方々に感謝いたします！</string>
+  <string name="advantage" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: a clear but not winning-outright edge the solver reaches.">優位</string>
+  <string name="advantageDescription" comment="Description of the puzzle theme Advantage, addressed to the solver. A sentence telling them to take the chance to get a decisive advantage.">決定的な優位を得てください。</string>
+  <string name="crushing" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category for puzzles that gain an overwhelming advantage; adjective-like, use a short noun or adjective such as overwhelming (Japanese: 圧倒).">圧倒</string>
+  <string name="crushingDescription" comment="Description of the puzzle theme Crushing: find the opponent blunder (bad move) and win a huge advantage.">相手の悪手をとがめて圧倒的な優位を築きます。</string>
+  <string name="equality" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: puzzles where a losing position is saved to a level one (Japanese: 互角).">互角</string>
+  <string name="equalityDescription" comment="Description of the puzzle theme Equality. Draw means a drawn game (repetition or impasse in shogi); a balanced position is an even one.">劣勢の局面から、引き分けを確保するか互角の局面に戻します。</string>
+  <string name="endgame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: last phase of a shogi game (Japanese: 終盤). Use the shogi or board game term.">終盤</string>
+  <string name="endgameDescription" comment="Description of the puzzle theme Endgame. Tactic means a shogi tactical combination (tesuji).">対局の終盤のタクティクス。</string>
+  <string name="fork" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic of attacking two pieces at once (Japanese: 両取り). Not the eating utensil.">両取り</string>
+  <string name="forkDescription" comment="Description of the puzzle theme Fork: the piece just moved or dropped attacks two enemy pieces.">動いた駒が相手の 2 つの駒を同時に攻撃する手。</string>
+  <string name="long" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: long puzzles.">長手数問題</string>
+  <string name="longDescription" comment="Description of the puzzle theme Long puzzle: the win takes five moves, counted with both sides moves included (5-te).">5 手で勝ちになります。</string>
+  <string name="mate" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: checkmate puzzles of any length (Japanese: 詰み). Not the noun for a friend or partner.">詰み</string>
+  <string name="mateDescription" comment="Description of the puzzle theme Mate: an encouraging phrase, win by checkmating elegantly.">きれいに勝ちを決める。</string>
+  <string name="mateIn1" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 1手詰). Keep short; use the usual tsume term.">1 手詰</string>
+  <string name="mateIn1Description" comment="Description of the puzzle theme Mate in 1: the solver checkmates in one move in total, counting the opponent replies.">1 手で詰みにします。</string>
+  <string name="mateIn3" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 3手詰). Keep short; use the usual tsume term.">3 手詰</string>
+  <string name="mateIn3Description" comment="Description of the puzzle theme Mate in 3: the solver checkmates in three moves in total, counting the opponent replies.">3 手で詰みにします。</string>
+  <string name="mateIn5" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 5手詰). Keep short; use the usual tsume term.">5 手詰</string>
+  <string name="mateIn5Description" comment="Description of the puzzle theme Mate in 5: the solver checkmates in five moves in total, counting the opponent replies.">5 手で詰みにします。</string>
+  <string name="mateIn7" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 7手詰). Keep short; use the usual tsume term.">7 手詰</string>
+  <string name="mateIn7Description" comment="Description of the puzzle theme Mate in 7: the solver checkmates in seven moves in total, counting the opponent replies.">7 手で詰みにします。</string>
+  <string name="mateIn9" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of nine moves or longer, both sides moves counted (Japanese: 9手詰以上). Keep short.">９手詰、もしくはそれ以上</string>
+  <string name="mateIn9Description" comment="Description of the puzzle theme Mate in 9 or more: asks the solver to work out a long checkmate sequence.">長い詰めの手順を考える。</string>
+  <string name="middlegame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: middle phase of a shogi game (Japanese: 中盤).">中盤</string>
+  <string name="middlegameDescription" comment="Description of the puzzle theme Middlegame. Tactic means a shogi tactical combination.">対局の中盤でのタクティクス。</string>
+  <string name="oneMove" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. A puzzle solved with a single move. Plural-neutral category label.">1 手問題</string>
+  <string name="oneMoveDescription" comment="Description of the puzzle theme One-move puzzle.">1 手だけ動かす問題。</string>
+  <string name="opening" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: first phase of a shogi game (Japanese: 序盤), not the verb to open and not a named opening.">序盤</string>
+  <string name="openingDescription" comment="Description of the puzzle theme Opening (first phase of the game). Tactic means a shogi tactical combination.">対局の序盤でのタクティクス。</string>
+  <string name="pin" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic where a piece cannot move without exposing a more valuable one (Japanese: ピン). Not a needle or PIN code.">ピン</string>
+  <string name="pinDescription" comment="Description of the puzzle theme Pin. Higher value piece means a more important piece behind the pinned one.">ピンを含む問題。ラインピースに狙われた駒が動くと、より価値の高い駒が取られてしまう状況。</string>
+  <string name="sacrifice" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: deliberately giving up a piece for a later gain (Japanese: 捨て駒).">捨て駒</string>
+  <string name="sacrificeDescription" comment="Description of the puzzle theme Sacrifice. Material means pieces; a forced sequence is one the opponent cannot deviate from.">短期的な駒損を含み、強制的な手順の後に優位を築く問題。</string>
+  <string name="short" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: short puzzles.">短手数問題</string>
+  <string name="shortDescription" comment="Description of the puzzle theme Short puzzle: the win takes three moves, counted as in shogi with both sides moves included (3-te).">3 手で勝ちになります。</string>
+  <string name="healthyMix" comment="Name of the default puzzle theme that mixes all kinds of puzzles. Healthy means well-balanced, as in a varied diet, not medical health.">混合</string>
+  <string name="healthyMixDescription" comment="Description of the puzzle theme Healthy mix, addressed to the solver; shown on the themes page and puzzle sidebar.">いろいろな問題を少しずつ。どんな問題が来るかわからないので油断しないで！実戦と同じです。</string>
+  <string name="tsume" comment="Tsume (shogi checkmate problems where every move is check, Japanese: 詰将棋). Theme name, also a link in the top menu and puzzle side menu. Keep the loanword tsume where shogi players use it.">詰め筋</string>
+  <string name="tsumeDescription" comment="Description of the puzzle theme Tsume, explaining the rules to the solver: checkmate the opponent and give check with every single move.">あなたの目標は相手を詰ますことです。全ての指し手は王手である必要があります。</string>
+  <string name="strikingPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji of dropping a pawn right in front of an enemy piece (Japanese: 叩きの歩, tataki no fu). Use the established shogi term.">叩きの歩</string>
+  <string name="strikingPawnDescription" comment="Description of the puzzle theme Striking pawn: a pawn is dropped (from hand) directly in front of an enemy piece to attack it.">相手の駒の前に歩を捨て、攻撃する手筋</string>
+  <string name="joiningPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji where follow-up pawns are dropped on the same file after a pawn sacrifice (Japanese: 継ぎ歩, tsugi-fu). Use the established shogi term.">継ぎ歩</string>
+  <string name="joiningPawnDescription" comment="Description of the puzzle theme Joining pawn: a pawn is dropped in front of an enemy piece as a sacrifice.">歩を犠牲にして他の駒の効きに吊り上げる手筋。</string>
+  <string name="edgeAttack" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: attacking along the edge files (Japanese: 端攻め).">端攻め</string>
+  <string name="edgeAttackDescription" comment="Description of the puzzle theme Edge attack: attacking on the first or ninth file of the shogi board, on the opponent side.">相手の 1 筋、または 9 筋を攻撃する問題。</string>
+  <string name="veryLong" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: very long puzzles.">超長手数問題</string>
+  <string name="veryLongDescription" comment="Description of the puzzle theme Very long puzzle: the win takes seven or more moves, counted with both sides moves included.">7 手以上で勝ちになります。</string>
+  <string name="lishogiGames" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles taken from games played on Lishogi (site name, keep as is).">Lishogiの対局から</string>
+  <string name="lishogiGamesDescription" comment="Description of the puzzle theme From Lishogi games.">lishogiの対局から生成された問題。</string>
+  <string name="otherSources" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles not taken from Lishogi games, e.g. submitted by people.">他のソースから</string>
+  <string name="otherSourcesDescription" comment="Description of the puzzle theme From other sources: thanks to the people who submitted puzzles or permitted their use.">これらの問題を提供し、lishogiでの使用を許可してくださった全ての方々に感謝いたします！</string>
 </resources>
