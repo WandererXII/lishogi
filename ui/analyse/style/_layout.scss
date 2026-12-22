@@ -134,6 +134,10 @@
       width: 100%;
     }
 
+    &__tools {
+      z-index: 1; // keeps its shadow above the hovered controls
+    }
+
     &__underboard {
       margin-top: #{variables.$block-gap + 1};
     }

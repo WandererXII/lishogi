@@ -1,5 +1,6 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use '../abstract/extends';
+@use '../abstract/mixins';
 @use '../abstract/uniboard';
 @use '../abstract/variables';
 @use 'pkg:common/theme';
@@ -24,6 +25,13 @@
     &[data-act='last'] {
       &:not(.disabled):hover {
         background: theme.$m-primary_bg-box_mix_30;
+
+        // the hover icon is white, too faint on a pale tint
+        @media (hover: hover) {
+          @include mixins.light-theme {
+            background: theme.$m-primary_bg-box_mix_80;
+          }
+        }
       }
     }
 
