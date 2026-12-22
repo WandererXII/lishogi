@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="broadcasts">イベント中継</string>
-  <string name="liveBroadcasts">トーナメントのライブ中継</string>
-  <string name="newBroadcast">新しいライブ中継</string>
-  <string name="ongoing">配信中</string>
-  <string name="upcoming">予定</string>
-  <string name="completed">終了</string>
-  <string name="eventName">イベント名</string>
-  <string name="eventDescription">イベントの簡単な説明</string>
-  <string name="fullDescription">イベントの完全な説明</string>
-  <string name="fullDescriptionHelp">内容の詳しい説明（オプション）。%1$s が利用できます。長さは [半角英数字で] %2$s 字まで。</string>
-  <string name="sourceUrl">ソース URL</string>
-  <string name="sourceUrlHelp">PGN アップデートを取得するために Lishogi が確認する URL。インターネットから誰でもアクセスできる必要があります。</string>
-  <string name="roundNumber">ラウンド数</string>
-  <string name="startDate">開始日付（あなたの現地時間）</string>
-  <string name="startDateHelp">オプション：イベント開始時に通知するかどうか</string>
-  <string name="credits">ソースを表示する</string>
-  <string name="cloneBroadcast">中継をクローン</string>
-  <string name="resetBroadcast">中継をリセット</string>
+  <string name="broadcasts" comment="Plural noun: name of the game source for games imported from live tournament broadcasts, shown on game pages and in the source selector of game search.">イベント中継</string>
+  <string name="upcoming" comment="Adjective: option in the sort menu of the My arranged games page, listing games that are about to be played (describes games, plural).">予定</string>
 </resources>
