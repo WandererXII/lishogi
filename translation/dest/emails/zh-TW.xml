@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">確認您的 lishogi.org 帳戶，%s</string>
-  <string name="emailConfirm_click">按一下連結以啟用您的 lishogi 帳戶:</string>
-  <string name="emailConfirm_ignore">如果您沒有向 lishogi 註冊，則可以安全地忽略此訊息。</string>
-  <string name="passwordReset_subject">重設您的 lishogi.org 密碼，%s</string>
-  <string name="passwordReset_intro">我們收到了重設您帳戶密碼的請求。</string>
-  <string name="passwordReset_clickOrIgnore">如果您提出此請求，請按一下下面的連結。如果沒有，您可以忽略此電子郵件。</string>
-  <string name="emailChange_subject">確認新的電子郵件地址，%s</string>
-  <string name="emailChange_intro">您已要求更改您的電子郵件地址。</string>
-  <string name="emailChange_click">要確認您是否能夠使用此電子郵件，請點擊以下連結:</string>
-  <string name="logInToLishogi">登入 lishogi.org， %s</string>
-  <string name="common_orPaste">(點擊無效？試著將連結貼上到您的瀏覽器！)</string>
-  <string name="common_note">這是一封與您使用 %s 相關的服務電子郵件。</string>
-  <string name="common_contact">如需聯繫我們，請使用 %s。</string>
+  <string name="emailConfirm_subject" comment="Subject of the account confirmation email. %s is the username.">確認您的 lishogi.org 帳戶，%s</string>
+  <string name="emailConfirm_click" comment="Text in the account confirmation email, followed by the activation link.">按一下連結以啟用您的 lishogi 帳戶:</string>
+  <string name="emailConfirm_ignore" comment="Footer sentence of the account confirmation email.">如果您沒有向 lishogi 註冊，則可以安全地忽略此訊息。</string>
+  <string name="passwordReset_subject" comment="Subject of the password reset email. %s is the username.">重設您的 lishogi.org 密碼，%s</string>
+  <string name="passwordReset_intro" comment="First sentence of the password reset email.">我們收到了重設您帳戶密碼的請求。</string>
+  <string name="passwordReset_clickOrIgnore" comment="Email text before a link, shared by password reset, passwordless login and account reopening emails, so keep it generic (do not mention passwords).">如果您提出此請求，請按一下下面的連結。如果沒有，您可以忽略此電子郵件。</string>
+  <string name="emailChange_subject" comment="Subject of the email sent to a new address to confirm it. %s is the username.">確認新的電子郵件地址，%s</string>
+  <string name="emailChange_intro" comment="First sentence of the email address change confirmation email.">您已要求更改您的電子郵件地址。</string>
+  <string name="emailChange_click" comment="Email text followed by the confirmation link.">要確認您是否能夠使用此電子郵件，請點擊以下連結:</string>
+  <string name="logInToLishogi" comment="Subject of the email with a one-time login link. %s is the username.">登入 lishogi.org， %s</string>
+  <string name="common_orPaste" comment="Line shown after the link in account emails, telling the reader to paste the link into the browser if clicking fails.">(點擊無效？試著將連結貼上到您的瀏覽器！)</string>
+  <string name="common_note" comment="Footer of account emails. Service email means an automatic account-related message. %s is the lishogi.org address or link.">這是一封與您使用 %s 相關的服務電子郵件。</string>
+  <string name="common_contact" comment="Footer of account emails, after the service email note. %s is the link to the contact page.">如需聯繫我們，請使用 %s。</string>
+  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reopen your lishogi.org account: %s</string>
+  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activate account</string>
 </resources>
