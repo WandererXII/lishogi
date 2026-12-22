@@ -29,7 +29,6 @@ html {
   --m-bg-low_c-alpha_8: oklch(from var(--c-bg-low) l c h / 0.08);
   --m-bg-page_c-lightness_78: oklch(from var(--c-bg-page) 0.78 c h);
   --m-bg-page_primary_mix_40: color-mix(in srgb, var(--c-bg-page) 40%, var(--c-primary) 60%);
-  --m-bg-zebra2_bad_mix_80: color-mix(in srgb, var(--c-bg-zebra2) 80%, var(--c-bad) 20%);
   --m-bg-zebra_bad_mix_80: color-mix(in srgb, var(--c-bg-zebra) 80%, var(--c-bad) 20%);
   --m-border_lightness_20: oklch(from var(--c-border) calc(l + 0.2) c h);
   --m-brag_alpha_neg50: oklch(from var(--c-brag) l c h / 0.5);

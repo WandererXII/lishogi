@@ -113,7 +113,6 @@ html {
   --m-bg-low_c-alpha_8: #{color.change($c-bg-low,$alpha:0.08)};
   --m-bg-page_c-lightness_78: #{color.change($c-bg-page,$lightness:78%)};
   --m-bg-page_primary_mix_40: #{color.mix($c-bg-page,$c-primary,40%)};
-  --m-bg-zebra2_bad_mix_80: #{color.mix($c-bg-zebra2,$c-bad,80%)};
   --m-bg-zebra_bad_mix_80: #{color.mix($c-bg-zebra,$c-bad,80%)};
   --m-border_lightness_20: #{color.adjust($c-border,$lightness:20%)};
   --m-brag_alpha_neg50: #{color.adjust($c-brag,$alpha:-0.5)};
