@@ -1,68 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="team">팀</string>
-  <string name="teams">팀</string>
-  <plurals name="nbMembers">
+  <string name="teams" comment="Plural noun: player groups. Site menu link, tooltip, profile page block heading, title of the list of all teams and a row in the features table.">팀</string>
+  <plurals name="nbMembers" comment="Member count of a team, shown in the team list and on the team page. %s is the number, possibly with thousands separators.">
     <item quantity="other">멤버 %s명</item>
   </plurals>
-  <string name="allTeams">모든 팀</string>
-  <string name="newTeam">팀 만들기</string>
-  <string name="myTeams">소속된 팀</string>
-  <string name="noTeamFound">팀을 찾지 못했습니다</string>
-  <string name="joinTeam">팀 가입</string>
-  <string name="quitTeam">팀 탈퇴</string>
-  <string name="anyoneCanJoin">승인 없이 아무나 가입할 수 있습니다</string>
-  <string name="aConfirmationIsRequiredToJoin">가입하기 위해선 승인이 필요합니다</string>
-  <string name="joiningPolicy">가입 정책</string>
-  <plurals name="teamLeaders">
+  <string name="allTeams" comment="Tab in the teams menu showing every team.">모든 팀</string>
+  <string name="newTeam" comment="Creating a team: tab in the teams menu, heading of the creation form and its submit button.">팀 만들기</string>
+  <string name="myTeams" comment="Tab and page heading: teams the reader belongs to.">소속된 팀</string>
+  <string name="noTeamFound" comment="Shown in place of an empty team list.">팀을 찾지 못했습니다</string>
+  <string name="joinTeam" comment="Imperative. Button to join a team, also the heading of the join request page where the team name follows directly.">팀 가입</string>
+  <string name="quitTeam" comment="Imperative. Red button on a team page with which the reader leaves that team.">팀 탈퇴</string>
+  <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">승인 없이 아무나 가입할 수 있습니다</string>
+  <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">가입하기 위해선 승인이 필요합니다</string>
+  <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">가입 정책</string>
+  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
     <item quantity="other">팀 운영자</item>
   </plurals>
-  <string name="teamBestPlayers">팀 내 최고 플레이어</string>
-  <string name="teamRecentMembers">최근 가입 멤버</string>
-  <string name="kickSomeone">Kick someone out of the team</string>
-  <string name="whoToKick">Who do you want to kick out of the team?</string>
-  <plurals name="xJoinRequests">
+  <string name="teamRecentMembers" comment="Heading above the list of a team's members, newest first.">최근 가입 멤버</string>
+  <string name="kickSomeone" comment="Button and page heading (imperative): remove a member from the team.">Kick someone out of the team</string>
+  <string name="whoToKick" comment="Question on the page for removing a member, above a button for each member.">Who do you want to kick out of the team?</string>
+  <plurals name="xJoinRequests" comment="%s is the number of pending requests to join a team. Used as a tab, a page title and a heading.">
     <item quantity="other">%s개의 가입 요청</item>
   </plurals>
-  <string name="joinRequestDefaultMessage" comment="Prefilled text of a join request; must be at least 30 characters long">Hello, I would like to join the team!</string>
-  <string name="willBeReviewed">팀 운영자가 가입 요청을 검토할 것입니다.</string>
-  <string name="beingReviewed">팀 운영자가 가입 요청을 검토하고 있습니다.</string>
-  <string name="teamBattle">팀 배틀</string>
-  <string name="teamBattleOverview">각각의 플레이어가 팀의 점수를 올리는 여러 팀간의 대결</string>
-  <string name="teamTournament">팀내 대결</string>
-  <string name="teamTournamentOverview">팀원만 참가할 수 있는 아레나 대회</string>
-  <string name="messageAllMembers">팀원 전원에게 메시지 보내기</string>
-  <string name="messageAllMembersOverview">팀원 전원에게 메시지 보내기</string>
-  <string name="messageAllMembersLongDescription">팀원 전원에게 메시지 보내기. 팀 내 대회나 팀 배틀에 참가를 독려하기 위해 사용할 수 있습니다. 메시지를 받기 싫어하는 팀원이 팀을 탈퇴할 수 있습니다.</string>
-  <string name="teamsIlead">Teams I lead</string>
-  <string name="youWayWantToLinkOneOfTheseTournaments">You may want to link one of these upcoming tournaments?</string>
-  <string name="usersWhoCanManageThisTeam">팀 관리자</string>
-  <string name="leadersChat">Leaders chat</string>
-  <string name="upcomingTourns">Upcoming tournaments</string>
-  <string name="completedTourns">Completed tournaments</string>
-  <string name="teamPage">Team page</string>
-  <string name="teamClosed" comment="Shown next to the name of a closed team">CLOSED</string>
-  <string name="teamAlreadyExists">This team already exists</string>
-  <string name="cannotCreateTeam">Cannot create a team</string>
-  <string name="tooManyTeamsCreated">You have created too many teams this week.</string>
-  <string name="cannotJoinTeam">Cannot join the team</string>
-  <string name="tooManyTeamsJoined">You have already joined too many teams.</string>
-  <string name="subscribeToMessages">Subscribe to team messages</string>
-  <string name="unsubscribeFromMessages" comment="Button under a message sent to all team members">Unsubscribe from these messages</string>
-  <string name="messageAllLimit">Your message was not sent, because you have messaged team members too often. Please try again later.</string>
-  <string name="teamChat">Team chat</string>
-  <string name="leadersChatHistoryHelp" comment="Help below the team chat setting, shown while only leaders can chat">Changing this setting deletes the leaders chat history.</string>
-  <string name="noChat" comment="Option of the team chat setting">No chat</string>
-  <string name="teamMembers" comment="Option of the team chat setting">Team members</string>
-  <string name="closeTeamHelp">Closes the team. Its members are kept, but leaders can no longer manage it. Only moderators can reopen it.</string>
-  <string name="deleteTeamHelp">Deletes the team and its memberships. Cannot be reverted!</string>
-  <string name="onlyInviteTrustedLeaders">Only invite leaders that you fully trust. Team leaders can kick members and other leaders out of the team.</string>
-  <string name="leadersSavedWithoutNonMembers">Saved, without the users who are not members of the team.</string>
-  <string name="leadersNotChanged">The team leaders could not be changed.</string>
-  <string name="userNotInTeam">This user is not a member of the team.</string>
-  <string name="cannotKickCreator">You cannot kick the creator of the team.</string>
-  <string name="userJoinedTooManyTeams">This user has already joined too many teams.</string>
-  <plurals name="xTeamsBattle" comment="%s is the number of teams in a team battle">
+  <string name="joinRequestDefaultMessage" comment="Prefilled text of a request to join a team, written as the applicant. The translation must be at least 30 characters long or the form rejects it.">Hello, I would like to join the team!</string>
+  <string name="willBeReviewed" comment="Shown on the form for requesting to join a team, before sending.">팀 운영자가 가입 요청을 검토할 것입니다.</string>
+  <string name="beingReviewed" comment="Shown on a team page to a reader whose join request is still pending; a cancel button follows.">팀 운영자가 가입 요청을 검토하고 있습니다.</string>
+  <string name="teamBattle" comment="Bold title of a button on a team page that creates a tournament between several teams.">팀 배틀</string>
+  <string name="teamBattleOverview" comment="Description under the Team Battle button on a team page.">각각의 플레이어가 팀의 점수를 올리는 여러 팀간의 대결</string>
+  <string name="teamTournament" comment="Bold title of a button on a team page that creates a tournament for this team, and label of such tournaments in team tournament lists.">팀내 대결</string>
+  <string name="teamTournamentOverview" comment="Description under the Team tournament button. Arena is a tournament format name; translate it as elsewhere in tournaments.">팀원만 참가할 수 있는 아레나 대회</string>
+  <string name="messageAllMembers" comment="Imperative. Bold title of a button on a team page for leaders, and heading of the page it opens.">팀원 전원에게 메시지 보내기</string>
+  <string name="messageAllMembersOverview" comment="Description under the button for messaging all team members.">팀원 전원에게 메시지 보내기</string>
+  <string name="messageAllMembersLongDescription" comment="Explanation above the form where a team leader writes a message to all members. Keep the line breaks.">팀원 전원에게 메시지 보내기. 팀 내 대회나 팀 배틀에 참가를 독려하기 위해 사용할 수 있습니다. 메시지를 받기 싫어하는 팀원이 팀을 탈퇴할 수 있습니다.</string>
+  <string name="teamsIlead" comment="Tab and page heading: teams where the reader is a leader.">Teams I lead</string>
+  <string name="youWayWantToLinkOneOfTheseTournaments" comment="Shown to a team leader writing a message to members, above a list of upcoming tournaments whose links can be inserted.">You may want to link one of these upcoming tournaments?</string>
+  <string name="usersWhoCanManageThisTeam" comment="Label of the text box listing the team leaders' usernames.">팀 관리자</string>
+  <string name="leadersChat" comment="Title of the chat box on a team page when only team leaders can use it.">Leaders chat</string>
+  <string name="upcomingTourns" comment="Heading above a team's tournaments that have not finished yet.">Upcoming tournaments</string>
+  <string name="completedTourns" comment="Heading above a team's past tournaments.">Completed tournaments</string>
+  <string name="teamPage" comment="Link in the team details popup of a team battle tournament, leading to that team's page.">Team page</string>
+  <string name="teamClosed" comment="Adjective describing the team: it has been shut down. Red label under the team name on its page.">CLOSED</string>
+  <string name="teamAlreadyExists" comment="Form error when creating a team with a name that is taken.">This team already exists</string>
+  <string name="cannotCreateTeam" comment="Heading of an error page shown when a user has created too many teams.">Cannot create a team</string>
+  <string name="tooManyTeamsCreated" comment="Explanation on the error page for not being able to create a team.">You have created too many teams this week.</string>
+  <string name="cannotJoinTeam" comment="Heading of an error page shown when a user belongs to too many teams.">Cannot join the team</string>
+  <string name="tooManyTeamsJoined" comment="Explanation on the error page for not being able to join a team.">You have already joined too many teams.</string>
+  <string name="subscribeToMessages" comment="Label of an on/off switch on a team page: receive the messages leaders send to all members.">Subscribe to team messages</string>
+  <string name="unsubscribeFromMessages" comment="Button under a private message that was sent to all team members; stops such messages from that team.">Unsubscribe from these messages</string>
+  <string name="messageAllLimit" comment="Error shown to a team leader who sent messages to all members too often.">Your message was not sent, because you have messaged team members too often. Please try again later.</string>
+  <string name="teamChat" comment="Label of the dropdown in team settings that chooses who can use the team chat.">Team chat</string>
+  <string name="leadersChatHistoryHelp" comment="Help below the team chat setting, shown while only leaders can chat: changing the setting erases the past leader chat messages.">Changing this setting deletes the leaders chat history.</string>
+  <string name="noChat" comment="Option of the team chat setting: the team has no chat at all.">No chat</string>
+  <string name="teamMembers" comment="Option of the team chat setting: all members of the team can use the chat.">Team members</string>
+  <string name="closeTeamHelp" comment="Tooltip on the button that closes a team, on the team settings page.">Closes the team. Its members are kept, but leaders can no longer manage it. Only moderators can reopen it.</string>
+  <string name="deleteTeamHelp" comment="Tooltip on the button that permanently deletes a team.">Deletes the team and its memberships. Cannot be reverted!</string>
+  <string name="onlyInviteTrustedLeaders" comment="Warning above the form where team leaders are added or removed.">Only invite leaders that you fully trust. Team leaders can kick members and other leaders out of the team.</string>
+  <string name="leadersSavedWithoutNonMembers" comment="Success notice after saving team leaders when some entered users were skipped because they are not members.">Saved, without the users who are not members of the team.</string>
+  <string name="leadersNotChanged" comment="Error notice after trying to save the team leaders.">The team leaders could not be changed.</string>
+  <string name="userNotInTeam" comment="Error notice when trying to remove a user who is not in the team.">This user is not a member of the team.</string>
+  <string name="cannotKickCreator" comment="Error notice when a leader tries to remove the person who created the team.">You cannot kick the creator of the team.</string>
+  <string name="userJoinedTooManyTeams" comment="Error notice to a team leader when accepting a join request fails because that user is in too many teams.">This user has already joined too many teams.</string>
+  <plurals name="xTeamsBattle" comment="Label in a team's tournament list: one team battle tournament between %s teams (%s is the number of teams), not a count of battles.">
     <item quantity="other">%s teams battle</item>
   </plurals>
+  <string name="closeTeam" comment="Verb: red button on the team edit page that shuts down the team (members are kept, leaders can no longer manage it). Not closing a window.">Close team</string>
+  <string name="editTeamBattle" comment="Button for the organizer of a tournament between teams. Imperative.">Edit team battle</string>
+  <string name="battleOfXTeamsYLeaders" comment="Heading on a tournament between teams. %1$s is the number of teams, %2$s how many players per team count towards its score.">Battle of %1$s teams and %2$s leaders</string>
+  <string name="teamBattleOver" comment="Shown in the form for choosing teams.">This tournament is over, and the teams can no longer be updated.</string>
+  <string name="listTeams" comment="Instruction in the form for choosing teams.">List the teams that will compete in this battle.</string>
+  <string name="oneTeamPerLine" comment="Label of a text field.">One team per line. Use the auto-completion.</string>
+  <string name="copyPasteTeams" comment="Help below the list of teams.">You can copy-paste this list from a tournament to another!</string>
+  <string name="cannotRemoveTeam" comment="Help below the list of teams.">You can\'t remove a team if a player has already joined the tournament with it</string>
+  <string name="nbLeadersPerTeam" comment="Label of a number field. Leaders here are the best scoring players of a team in this tournament.">Number of leaders per team. The sum of their score is the score of the team.</string>
+  <string name="doNotChangeLeaders" comment="Help below the number of leaders per team.">You really shouldn\'t change this value after the tournament has started!</string>
+  <string name="updateTeams" comment="Submit button of the form for choosing teams. Imperative.">Update teams</string>
+  <string name="atLeastTwoTeams" comment="Error in the form for choosing teams.">We need at least 2 teams</string>
+  <string name="maxTeamsX" comment="Error in the form for choosing teams. %s is a number.">In this version of team battles, no more than %s teams can be allowed.</string>
+  <string name="pickYourTeam" comment="Heading of a dialog when joining a tournament between teams.">Pick your team</string>
+  <string name="whichTeam" comment="Question above the reader's teams when joining a tournament between teams.">Which team will you represent in this battle?</string>
+  <string name="mustJoinTeam" comment="Above a list of teams when the reader is in none of them.">You must join one of these teams to participate!</string>
 </resources>
