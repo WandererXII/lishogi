@@ -1,66 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="puzzleThemes">Problemi a tema</string>
-  <string name="recommended">Consigliato</string>
-  <string name="phases">Fasi</string>
-  <string name="motifs">Temi</string>
-  <string name="advanced">Avanzato</string>
-  <string name="lengths">Lunghezze</string>
-  <string name="mates">Matti</string>
-  <string name="goals">Obiettivi</string>
-  <string name="origin">Origine</string>
-  <string name="specialMoves">Mosse speciali</string>
-  <string name="didYouLikeThisPuzzle">Ti è piaciuto questo problema?</string>
-  <string name="voteToLoadNextOne">Vota per caricare il prossimo!</string>
-  <string name="yourPuzzleRatingX">Il tuo punteggio nei problemi: %s</string>
-  <string name="findTheBestMoveForX" comment="%s - sente(black)/gote(white)">Trova la mossa migliore per %s</string>
-  <string name="toGetPersonalizedPuzzles">Per ottenere problemi personalizzati:</string>
-  <string name="puzzleId">Problema %s</string>
-  <string name="puzzleOfTheDay">Problema del giorno</string>
-  <string name="clickToSolve">Clicca per risolvere</string>
-  <string name="goodMove">Buona mossa</string>
-  <string name="bestMove">Miglior mossa!</string>
-  <string name="keepGoing">Continua...</string>
-  <string name="puzzleSuccess">Completato!</string>
-  <string name="puzzleComplete">Problema risolto!</string>
-  <string name="notTheMove">Questa non è la mossa da fare!</string>
-  <string name="trySomethingElse">Prova qualcos\'altro.</string>
-  <string name="ratingX">Punteggio: %s</string>
-  <string name="hidden">nascosto</string>
-  <plurals name="playedXTimes">
+  <string name="puzzleThemes" comment="Noun phrase: title and heading of the puzzle themes page, the menu link to it, and the sidebar heading when solving mixed puzzles.">Problemi a tema</string>
+  <string name="recommended" comment="Category heading on the puzzle themes page, above the suggested theme (healthy mix). Adjective referring to themes or puzzles.">Consigliato</string>
+  <string name="phases" comment="Category heading on the puzzle themes page, above the themes opening, middlegame and endgame: phases of a shogi game.">Fasi</string>
+  <string name="motifs" comment="Category heading on the puzzle themes page, above tactical patterns such as tsume, fork, pin and sacrifice (tesuji).">Temi</string>
+  <string name="lengths" comment="Category heading on the puzzle themes page, above themes grouped by how many moves the solution takes.">Lunghezze</string>
+  <string name="mates" comment="Category heading on the puzzle themes page, above the checkmate themes (mate, mate in 1, 3, 5 and so on). Plural noun: checkmates.">Matti</string>
+  <string name="goals" comment="Category heading on the puzzle themes page, above themes named after the objective: equality, advantage, crushing, mate.">Obiettivi</string>
+  <string name="origin" comment="Category heading on the puzzle themes page, above themes by where the puzzles come from (Lishogi games or other sources).">Origine</string>
+  <string name="didYouLikeThisPuzzle" comment="Question shown to new players after finishing a puzzle, above thumbs up and thumbs down buttons.">Ti è piaciuto questo problema?</string>
+  <string name="voteToLoadNextOne" comment="Instruction under the did you like this puzzle question: casting a thumbs vote loads the next puzzle.">Vota per caricare il prossimo!</string>
+  <string name="yourPuzzleRatingX" comment="Puzzle sidebar. %s is the reader rating number, possibly with a gain or loss such as 1520 +12, shown in bold.">Il tuo punteggio nei problemi: %s</string>
+  <string name="findTheBestMoveForX" comment="Puzzle and study lesson instruction. %s is the side to move as a color name (Sente, Gote, Black, White, Shitate, Uwate, or 先手/後手), capitalized if at the start. Also used in the page preview description.">Trova la mossa migliore per %s</string>
+  <string name="toGetPersonalizedPuzzles" comment="Puzzle sidebar text for visitors who are not logged in, followed by a sign up button.">Per ottenere problemi personalizzati:</string>
+  <string name="puzzleId" comment="Puzzle sidebar line and title of the report puzzle popup. %s is the puzzle id with a hash, e.g. #x7Kp2 (a link in the sidebar).">Problema %s</string>
+  <string name="puzzleOfTheDay" comment="Caption on the embeddable mini board that shows the daily puzzle.">Problema del giorno</string>
+  <string name="clickToSolve" comment="Hover tooltip on the embedded daily puzzle board, inviting the reader to click and solve it.">Clicca per risolvere</string>
+  <string name="bestMove" comment="Feedback heading after the solver plays the correct move in a puzzle; keep going follows below.">Miglior mossa!</string>
+  <string name="keepGoing" comment="Shown under best move: tells the solver to continue with the puzzle, which is not finished yet.">Continua...</string>
+  <string name="puzzleSuccess" comment="Heading after solving a puzzle correctly.">Completato!</string>
+  <string name="puzzleComplete" comment="Heading when a puzzle is finished but was not solved on the first try (a wrong move or viewed solution), so avoid wording that implies success.">Problema risolto!</string>
+  <string name="notTheMove" comment="Feedback heading after the solver plays a wrong move in a puzzle.">Questa non è la mossa da fare!</string>
+  <string name="trySomethingElse" comment="Instruction to the solver under the wrong move heading.">Prova qualcos\'altro.</string>
+  <string name="ratingX" comment="Puzzle sidebar line with the puzzle rating. %s is the number in bold, or the word hidden while solving.">Punteggio: %s</string>
+  <string name="hidden" comment="Replaces the puzzle rating, or the puzzle author name in the source line, until the puzzle is finished. Use a form that fits both.">nascosto</string>
+  <plurals name="playedXTimes" comment="How many times this puzzle has been played, appended to the puzzle page preview description. %s is the number.">
     <item quantity="one">Giocato %s volta</item>
     <item quantity="other">Giocato %s volte</item>
   </plurals>
-  <plurals name="xMovesLeft">
-    <item quantity="one">%s Mossa rimasta</item>
-    <item quantity="other">%s Mosse rimaste</item>
+  <string name="puzzleSource" comment="Puzzle sidebar line naming where the puzzle comes from. %s is the author name, a web link, or the word hidden.">Fonte: %s</string>
+  <string name="continueTraining" comment="Button or link after finishing a puzzle that loads the next one (imperative). Training means puzzle practice.">Continua l\'allenamento</string>
+  <string name="difficultyLevel" comment="Label of the dropdown that sets how hard puzzles are, in the puzzle sidebar.">Livello di difficoltà</string>
+  <string name="normal" comment="Option in the puzzle difficulty dropdown in the puzzle sidebar (adjective describing difficulty level): middle setting.">Normale</string>
+  <string name="easier" comment="Option in the puzzle difficulty dropdown in the puzzle sidebar (adjective describing difficulty level): somewhat easier than normal.">Più Facile</string>
+  <string name="easiest" comment="Option in the puzzle difficulty dropdown in the puzzle sidebar (adjective describing difficulty level): the easiest of five settings.">Facilissimo</string>
+  <string name="harder" comment="Option in the puzzle difficulty dropdown in the puzzle sidebar (adjective describing difficulty level): somewhat harder than normal.">Più difficile</string>
+  <string name="hardest" comment="Option in the puzzle difficulty dropdown in the puzzle sidebar (adjective describing difficulty level): the hardest of five settings.">Difficilissimo</string>
+  <string name="addAnotherTheme" comment="First entry of a dropdown below a solved puzzle: the solver picks another theme to tag this puzzle with.">Aggiungi un altro tema</string>
+  <string name="jumpToNextPuzzleImmediately" comment="Label of an on/off switch in the puzzle sidebar: load the next puzzle automatically after one is finished.">Passa subito al problema successivo</string>
+  <string name="puzzleDashboard" comment="Page title, side menu link and top menu link: page with the player puzzle statistics. Also shown as username - title.">Pagina dei problemi</string>
+  <string name="puzzleDashboardSubtitle" comment="Subtitle of the puzzle dashboard page: three short imperatives to the reader.">Train, analyse, improve</string>
+  <string name="improvementAreas" comment="Noun phrase: title and side menu link of the dashboard page listing themes the player is weakest at. Also shown as username - title.">Aree di miglioramento</string>
+  <string name="improvementAreasSubtitle" comment="Subtitle of the improvement areas page. These refers to puzzle themes; train is imperative.">Train these to optimize your progress!</string>
+  <string name="strengths" comment="Plural noun: title and side menu link of the dashboard page listing the themes the player is best at. Also shown as username - title.">Punti di forza</string>
+  <string name="strengthsSubtitle" comment="Subtitle of the strengths page, addressed to the reader. Themes means puzzle themes.">You perform the best in these themes</string>
+  <string name="history" comment="Page title and side menu link: list of puzzles the player has played. Also shown as username - title.">Cronologia dei problemi</string>
+  <string name="solved" comment="Status under a puzzle board in puzzle history: this puzzle was solved. Lowercase adjective or past participle describing the puzzle.">risolto</string>
+  <string name="failed" comment="Status under a puzzle board in puzzle history: this puzzle was not solved. Lowercase, opposite of solved, describes the puzzle.">non riuscito</string>
+  <string name="fromMyGames" comment="Puzzle side menu link to puzzles generated from the reader own games.">From my games</string>
+  <string name="lookupOfPlayer" comment="Title of the page where one searches puzzles generated from a given player games, before a player is chosen.">Lookup puzzles from a player\'s games</string>
+  <string name="fromXGames" comment="Page title. %s is a username: puzzles generated from games that user played.">Puzzles from %s\' games</string>
+  <string name="submissions" comment="Plural noun: side menu link and page title for puzzles submitted by players. The title may be followed by - and a username.">Puzzle submissions</string>
+  <string name="searchPuzzles" comment="Button (imperative) next to a username search field on the player puzzle pages.">Search puzzles</string>
+  <string name="fromXGamesFound" comment="Search result summary. %1$s is the number of puzzles found; %2$s is a username (not a number): the puzzles come from that user games.">%1$s puzzles found in %2$s games</string>
+  <string name="markedForDeletion" comment="Notice in the puzzle sidebar: this puzzle is flagged and will be deleted.">This puzzle is marked for deletion</string>
+  <string name="nothingToShow" comment="Puzzle dashboard of another user without any played puzzles.">Nothing to show.</string>
+  <string name="playMorePuzzles" comment="Link on the reader's own puzzle dashboard without enough data.">Nothing to show, go play some more puzzles!</string>
+  <string name="playPuzzlesFirst" comment="Link on the reader's own puzzle dashboard without any data.">Nothing to show, go play some puzzles first!</string>
+  <string name="metricPlayed" comment="Puzzle dashboard: lowercase caption below the number of played puzzles.">played</string>
+  <string name="metricPerformance" comment="Puzzle dashboard: lowercase caption below the performance rating.">performance</string>
+  <string name="metricSolved" comment="Puzzle dashboard: lowercase caption below the percentage of solved puzzles.">solved</string>
+  <string name="metricToReplay" comment="Puzzle dashboard: lowercase caption below the number of failed puzzles that can be tried again.">to replay</string>
+  <string name="submitNewPuzzles" comment="Title and heading of the page for sending own puzzles. Imperative.">Submit new puzzles</string>
+  <string name="submitIntro" comment="Page for sending own puzzles.">If you found an interesting position and want to share the problem with others, you can submit it here.</string>
+  <string name="submitOneSolution" comment="Page for sending own puzzles. Multiple pvs: the engine shows several best lines.">A puzzle should have only one possible solution. You can check this on the analysis board with the engine set to output multiple pvs.</string>
+  <string name="submitQueue" comment="Page for sending own puzzles.">Puzzle will be verified by Lishogi together with generating solution and themes. Submitted puzzles are put into a queue and it might take days before they appear publicly.</string>
+  <string name="submitRejection" comment="Page for sending own puzzles.">Lishogi usually has to go through thousands of positions before a puzzle is found, so the puzzles you submit might be rejected.</string>
+  <string name="submitAuthorship" comment="Page for sending own puzzles.">Submit only puzzles you have authored, have the consent of the author or puzzles that are in public domain.</string>
+  <string name="puzzlesInSfen" comment="Label of a text field. SFEN is a text format for shogi positions.">Puzzles in SFEN format</string>
+  <string name="oneSfenPerLineX" comment="Help below the field for sending own puzzles. %s is a number.">One SFEN per line (max %s)</string>
+  <string name="source" comment="Label of a text field: where the submitted puzzles come from.">Source</string>
+  <string name="sourceHelp" comment="Help below the source field.">Optional - will be shown next to the puzzle</string>
+  <string name="tooManySubmittedX" comment="Error after sending too many puzzles. %s is a number, currently always 30.">You can submit at most %s positions per day. Try again later.</string>
+  <string name="noPuzzlesFromGames" comment="Shown to a reader whose games produced no puzzles. Friendly tone.">You have no puzzles in the database, but Lishogi still loves you very much.</string>
+  <plurals name="submissionsBeingVerified" comment="Shown to a reader whose submitted puzzles are not published yet. %s is a number.">
+    <item quantity="one">Puzzles you have submitted are being verified (%s puzzle in queue). Thank you!</item>
+    <item quantity="other">Puzzles you have submitted are being verified (%s puzzles in queue). Thank you!</item>
   </plurals>
-  <string name="puzzleSource">Fonte: %s</string>
-  <string name="continueTraining">Continua l\'allenamento</string>
-  <string name="difficultyLevel">Livello di difficoltà</string>
-  <string name="normal">Normale</string>
-  <string name="easier">Più Facile</string>
-  <string name="easiest">Facilissimo</string>
-  <string name="harder">Più difficile</string>
-  <string name="hardest">Difficilissimo</string>
-  <string name="example">Esempio</string>
-  <string name="addAnotherTheme">Aggiungi un altro tema</string>
-  <string name="jumpToNextPuzzleImmediately">Passa subito al problema successivo</string>
-  <string name="puzzleDashboard">Pagina dei problemi</string>
-  <string name="puzzleDashboardSubtitle">Train, analyse, improve</string>
-  <string name="improvementAreas">Aree di miglioramento</string>
-  <string name="improvementAreasSubtitle">Train these to optimize your progress!</string>
-  <string name="strengths">Punti di forza</string>
-  <string name="strengthsSubtitle">You perform the best in these themes</string>
-  <string name="history">Cronologia dei problemi</string>
-  <string name="solved">risolto</string>
-  <string name="failed">non riuscito</string>
-  <string name="fromMyGames">From my games</string>
-  <string name="lookupOfPlayer">Lookup puzzles from a player\'s games</string>
-  <string name="fromXGames">Puzzles from %s\' games</string>
-  <string name="submissions">Puzzle submissions</string>
-  <string name="submittedByX">Puzzles submitted by %s</string>
-  <string name="searchPuzzles">Search puzzles</string>
-  <string name="fromXGamesFound">%1$s puzzles found in %2$s games</string>
-  <string name="markedForDeletion">This puzzle is marked for deletion</string>
+  <string name="noSubmissions" comment="Shown to a reader who never submitted a puzzle. Friendly tone.">You have not submitted any puzzles, but you can always change that.</string>
+  <plurals name="nbSubmittedByX" comment="Heading above submitted puzzles. %1$s is a number, %2$s a username.">
+    <item quantity="one">%1$s puzzle submitted by %2$s</item>
+    <item quantity="other">%1$s puzzles submitted by %2$s</item>
+  </plurals>
+  <plurals name="nbInQueue" comment="Below the number of submitted puzzles: how many wait for verification. %s is a number.">
+    <item quantity="one">%s puzzle in queue</item>
+    <item quantity="other">%s puzzles in queue</item>
+  </plurals>
+  <string name="playerGames" comment="Link in the list of puzzle themes.">Player games</string>
+  <string name="playerGamesDescription" comment="Description below 'Player games' in the list of puzzle themes.">Lookup puzzles generated from your games, or from another player\'s games.</string>
+  <string name="noMorePuzzles" comment="Error when the reader has played every puzzle of a theme.">No more puzzles available! Try another theme.</string>
+  <string name="unknownAuthor" comment="Inserted into 'Source: %s' when the author of a puzzle is not known.">Unknown author</string>
+  <string name="replayingXPuzzles" comment="Link above the progress bar while retrying failed puzzles. %s is a puzzle theme.">Replaying %s puzzles</string>
 </resources>
