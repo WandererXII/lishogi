@@ -183,10 +183,10 @@ function main(redraw: Redraw) {
           h('div.content', {
             hook: {
               insert: vnode => {
-                document.querySelectorAll('.blind-content').forEach(el => {
-                  el.classList.remove('none');
-                  vnode.elm!.appendChild(el);
-                });
+                const content = ctrl.opts.blindContent;
+                if (!content) return;
+                content.classList.remove('none');
+                vnode.elm!.appendChild(content);
               },
             },
           }),

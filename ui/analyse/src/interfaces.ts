@@ -63,6 +63,7 @@ export interface AnalyseOpts {
   streamers?: HTMLElement;
   buttons?: HTMLElement;
   underboard?: HTMLElement;
+  blindContent?: HTMLElement;
   chat: any;
   socketVersion: number;
   playerId?: string;

@@ -14,6 +14,7 @@ export function replay(opts: AnalyseOpts, start: (opts: AnalyseOpts) => AnalyseC
   opts.streamers = cloneElement('.analyse__side .context-streamers');
   opts.buttons = cloneElement('.analyse__side .game__buttons');
   opts.underboard = cloneElement('.analyse__underboard');
+  opts.blindContent = cloneElement('.blind-content');
 
   const socketUrl = opts.playerId
     ? `/play/${data.game.id}${opts.playerId}/v6`
