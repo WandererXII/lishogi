@@ -126,7 +126,6 @@ final class SecurityApi(
     oAuthServer.auth(req, scopes) map { _ map stripRolesOfOAuthUser }
 
   private def stripRolesOfOAuthUser(scoped: OAuthScope.Scoped) =
-    // if (scoped.scopes has OAuthScope.Web.Mod) scoped else
     scoped.copy(user = stripRolesOfUser(scoped.user))
 
   private lazy val nonModRoles: Set[String] = Permission.nonModPermissions.map(_.dbKey)

@@ -262,37 +262,6 @@ abstract private[controllers] class LilaController(val env: Env)
     }
   }
 
-  protected def OAuthSecure(
-      perm: Permission.Selector,
-  )(f: RequestHeader => UserModel => Fu[Result]): Action[Unit] =
-    Scoped() { req => me =>
-      if (isGranted(perm, me)) f(req)(me)
-      else fuccess(forbiddenJsonResult)
-    }
-
-  protected def SecureOrScoped(perm: Permission.Selector)(
-      secure: Context => UserModel => Fu[Result],
-      scoped: RequestHeader => UserModel => Fu[Result],
-  ): Action[Unit] =
-    Action.async(parse.empty) { req =>
-      if (HTTPRequest isOAuth req) securedScopedAction(perm, req)(scoped)
-      else Secure(parse.empty)(perm(Permission))(secure)(req)
-    }
-  protected def SecureOrScopedBody(perm: Permission.Selector)(
-      secure: BodyContext[_] => UserModel => Fu[Result],
-      scoped: RequestHeader => UserModel => Fu[Result],
-  ): Action[AnyContent] =
-    Action.async(parse.anyContent) { req =>
-      if (HTTPRequest isOAuth req) securedScopedAction(perm, req.map(_ => ()))(scoped)
-      else SecureBody(parse.anyContent)(perm(Permission))(secure)(req)
-    }
-  private def securedScopedAction(perm: Permission.Selector, req: Request[Unit])(
-      f: RequestHeader => UserModel => Fu[Result],
-  ) =
-    Scoped() { req => me =>
-      if (isGranted(perm, me)) f(req)(me) else fuccess(forbiddenJsonResult)
-    }(req)
-
   protected def Firewall[A <: Result](a: => Fu[A])(implicit ctx: Context): Fu[Result] =
     if (env.security.firewall accepts ctx.req) a
     else keyPages.blacklisted.fuccess

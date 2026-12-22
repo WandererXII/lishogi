@@ -35,7 +35,7 @@ final class Mod(
   private def assessApi = env.mod.assessApi
 
   def alt(username: String, v: Boolean) =
-    OAuthModBody(_.CloseAccount) { me =>
+    SecureModBody(_.CloseAccount) { me =>
       withSuspect(username) { sus =>
         for {
           inquiry <- env.report.api.inquiries ofModId me.id
@@ -50,7 +50,7 @@ final class Mod(
     )
 
   def engine(username: String, v: Boolean) =
-    OAuthModBody(_.MarkEngine) { me =>
+    SecureModBody(_.MarkEngine) { me =>
       withSuspect(username) { sus =>
         for {
           inquiry <- env.report.api.inquiries ofModId me.id
@@ -71,7 +71,7 @@ final class Mod(
     }
 
   def booster(username: String, v: Boolean) =
-    OAuthModBody(_.MarkBooster) { me =>
+    SecureModBody(_.MarkBooster) { me =>
       withSuspect(username) { prev =>
         for {
           inquiry <- env.report.api.inquiries ofModId me.id
@@ -85,7 +85,7 @@ final class Mod(
     )
 
   def troll(username: String, v: Boolean) =
-    OAuthModBody(_.Shadowban) { me =>
+    SecureModBody(_.Shadowban) { me =>
       withSuspect(username) { prev =>
         for {
           inquiry <- env.report.api.inquiries ofModId me.id
@@ -99,7 +99,7 @@ final class Mod(
     )
 
   def warn(username: String, subject: String) =
-    OAuthModBody(_.ModMessage) { me =>
+    SecureModBody(_.ModMessage) { me =>
       lila.msg.MsgPreset.byName(subject) ?? { preset =>
         withSuspect(username) { prev =>
           for {
@@ -117,7 +117,7 @@ final class Mod(
     )
 
   def kid(username: String) =
-    OAuthMod(_.SetKidMode) { _ => me =>
+    SecureMod(_.SetKidMode) { me =>
       modApi.setKid(me.id, username) >>
         env.notifyM.api.removePrivateMessagesFromPlayers(
           lila.notify.Notification.Notifies(UserModel.normalize(username)),
@@ -126,7 +126,7 @@ final class Mod(
     }(actionResult(username))
 
   def deletePmsAndChats(username: String) =
-    OAuthMod(_.Shadowban) { _ => me =>
+    SecureMod(_.Shadowban) { me =>
       withSuspect(username) { sus =>
         val withForum = isGranted(_.ModerateForum, me)
         modLogApi.deletePmsAndChats(me.id, sus.user.id, withForum) >>
@@ -142,7 +142,7 @@ final class Mod(
     }
 
   def closeAccount(username: String) =
-    OAuthMod(_.CloseAccount) { _ => me =>
+    SecureMod(_.CloseAccount) { me =>
       env.user.repo named username flatMap {
         _ ?? { user =>
           modLogApi.closeAccount(me.id, user.id) >>
@@ -152,19 +152,19 @@ final class Mod(
     }(actionResult(username))
 
   def reopenAccount(username: String) =
-    OAuthMod(_.CloseAccount) { _ => me =>
+    SecureMod(_.CloseAccount) { me =>
       modApi.reopenAccount(me.id, username) map some
     }(actionResult(username))
 
   def reportban(username: String, v: Boolean) =
-    OAuthMod(_.ReportBan) { _ => me =>
+    SecureMod(_.ReportBan) { me =>
       withSuspect(username) { sus =>
         modApi.setReportban(AsMod(me), sus, v) map some
       }
     }(actionResult(username))
 
   def rankban(username: String, v: Boolean) =
-    OAuthMod(_.RemoveRanking) { _ => me =>
+    SecureMod(_.RemoveRanking) { me =>
       withSuspect(username) { sus =>
         modApi.setRankban(AsMod(me), sus, v) map some
       }
@@ -496,30 +496,19 @@ final class Mod(
       _ ?? f
     }
 
-  private def OAuthMod[A](
-      perm: Permission.Selector,
-  )(f: RequestHeader => UserModel => Fu[Option[A]])(
+  private def SecureMod[A](perm: Permission.Selector)(f: UserModel => Fu[Option[A]])(
       secure: Context => UserModel => A => Fu[Result],
   ): Action[Unit] =
-    SecureOrScoped(perm)(
-      secure = ctx => me => f(ctx.req)(me) flatMap { _ ?? secure(ctx)(me) },
-      scoped = req =>
-        me =>
-          f(req)(me) flatMap { res =>
-            res.isDefined ?? fuccess(jsonOkResult)
-          },
-    )
-  private def OAuthModBody[A](perm: Permission.Selector)(f: UserModel => Fu[Option[A]])(
+    Secure(parse.empty)(perm(Permission)) { ctx => me =>
+      f(me) flatMap { _ ?? secure(ctx)(me) }
+    }
+
+  private def SecureModBody[A](perm: Permission.Selector)(f: UserModel => Fu[Option[A]])(
       secure: BodyContext[_] => UserModel => A => Fu[Result],
   ): Action[AnyContent] =
-    SecureOrScopedBody(perm)(
-      secure = ctx => me => f(me) flatMap { _ ?? secure(ctx)(me) },
-      scoped = _ =>
-        me =>
-          f(me) flatMap { res =>
-            res.isDefined ?? fuccess(jsonOkResult)
-          },
-    )
+    SecureBody(perm) { ctx => me =>
+      f(me) flatMap { _ ?? secure(ctx)(me) }
+    }
 
   private def actionResult(
       username: String,

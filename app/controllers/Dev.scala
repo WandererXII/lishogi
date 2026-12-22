@@ -64,13 +64,6 @@ final class Dev(env: Env) extends LilaController(env) {
         )
     }
 
-  def command =
-    ScopedBody(parse.tolerantText)(Seq(_.Preference.Write)) { implicit req => me =>
-      lila.security.Granter(_.Cli)(me) ?? {
-        runAs(me.id, req.body) map { Ok(_) }
-      }
-    }
-
   private def runAs(user: lila.user.User.ID, command: String): Fu[String] =
     env.mod.logApi.cli(user, command) >>
       env.api.cli(command.split(" ").toList, user)
