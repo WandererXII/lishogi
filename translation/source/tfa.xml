@@ -12,4 +12,5 @@
   <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Two-factor authentication enabled</string>
   <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">You need your password and an authentication code from your authenticator app to disable two-factor authentication.
 If you lost access to your authentication codes, you can also do a password reset via email.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

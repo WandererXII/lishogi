@@ -1002,4 +1002,284 @@
 	<string name="website" comment="Noun: heading of the features table column listing what the website offers.">Website</string>
 	<string name="dragToResize" comment="Tooltip on the handle for resizing the board.">Drag to resize</string>
 	<string name="noPlayerFound" comment="Shown when a username search returns no match.">No player found</string>
+	<string name="failure" comment="Heading-less notice shown after an action did not work and no more specific message is available.">Failure</string>
+	<plurals name="nbOngoingGames" comment="Heading in the lobby for blind players. %s is the number of games the reader is currently playing.">
+		<item quantity="one">%s ongoing game</item>
+		<item quantity="other">%s ongoing games</item>
+	</plurals>
+	<string name="counters" comment="Screen reader heading in the lobby, above the numbers of online players and running games. Plural noun.">Counters</string>
+	<string name="highlights" comment="Screen reader heading in the lobby, above featured streams, tournaments and simuls. Plural noun.">Highlights</string>
+	<string name="aboutHeading" comment="Screen reader heading in the lobby, above a short description of Lishogi and links about the site.">About</string>
+	<string name="navigation" comment="Screen reader label of the main site menu. Noun.">Navigation</string>
+	<string name="enableBlindMode" comment="Button read by screen readers at the top of every page. Turns on the version of the site for blind players.">Accessibility: Enable blind mode</string>
+	<string name="disableBlindMode" comment="Button read by screen readers at the top of every page. Turns off the version of the site for blind players.">Accessibility: Disable blind mode</string>
+	<string name="reportSpamOrOffensiveLanguage" comment="Tooltip and confirmation question of a button that reports a chat or user text to moderators. Imperative.">Report spam or offensive language</string>
+	<string name="userNotFound" comment="Shown when a searched username does not exist.">User not found</string>
+	<string name="poorConnection" comment="Tooltip on the signal bars of a player: network quality, 1 of 4 (worst).">Poor connection</string>
+	<string name="decentConnection" comment="Tooltip on the signal bars of a player: network quality, 2 of 4.">Decent connection</string>
+	<string name="goodConnection" comment="Tooltip on the signal bars of a player: network quality, 3 of 4.">Good connection</string>
+	<string name="excellentConnection" comment="Tooltip on the signal bars of a player: network quality, 4 of 4 (best).">Excellent connection</string>
+	<string name="xChampion" comment="Trophy tooltip on a user profile: first on the leaderboard. %s is a variant or rating category name.">%s Champion!</string>
+	<string name="xTopTwo" comment="Trophy tooltip on a user profile: second on the leaderboard. %s is a variant or rating category name.">%s Top 2!</string>
+	<string name="xTopThree" comment="Trophy tooltip on a user profile: third on the leaderboard. %s is a variant or rating category name.">%s Top 3 player!</string>
+	<string name="xTopTen" comment="Trophy tooltip on a user profile: in the top 10 of the leaderboard. %s is a variant or rating category name.">%s Top 10 player!</string>
+	<string name="congratulationsRatingThreshold" comment="Heading of a box shown to strong players on their own profile. %s is a rating number.">Congratulations for breaking the %s rating threshold!</string>
+	<string name="titleVerificationReason" comment="Text below the congratulations heading. A title is an official shogi title or rank such as Professional; titled players are asked to prove who they are.">To ensure honest players aren't falsely accused of cheating, we request titled players to identify themselves. You can confirm your title and decide to remain anonymous. We will not reveal your identity.</string>
+	<string name="titleVerificationContact" comment="How to confirm an official shogi title. %s is a contact email address.">Please contact us by email at %s. You can also contact a moderator on lishogi.org.</string>
+	<string name="gotItThanks" comment="Button that dismisses the request to confirm an official title.">Got it, thanks!</string>
+	<string name="noOfficialTitle" comment="Button that answers and dismisses the request to confirm an official shogi title.">I don't have an official title</string>
+	<string name="closedAccount" comment="Badge next to the username on the profile of a closed account. Uppercase in English for emphasis.">CLOSED</string>
+	<plurals name="ratingOverNbGames" comment="Tooltip on a rating. %1$s is a variant or rating category name, %2$s the number of games the rating is based on.">
+		<item quantity="one">%1$s rating over %2$s game</item>
+		<item quantity="other">%1$s rating over %2$s games</item>
+	</plurals>
+	<string name="emailUsage" comment="Help below the email field of the registration form.">We will only use it for your account, such as signup confirmation, login links and password reset.</string>
+	<string name="magicLinkExplanation" comment="Explanation on the page for logging in without a password.">We will send you an email containing a link to log you in.</string>
+	<string name="almostThereX" comment="Banner on every page after registering, until the email is confirmed. %1$s is the username, %2$s the partly hidden email address.">Almost there, %1$s! Now check your email (%2$s) for signup confirmation.</string>
+	<string name="clickHereForHelp" comment="Link after the banner asking to confirm the email address.">Click here for help</string>
+	<string name="torExitNode" comment="Browser tab title of the page refusing registration through the Tor network.">Tor exit node</string>
+	<string name="oops" comment="Heading of the page refusing registration through the Tor network. Informal expression of regret.">Oops</string>
+	<string name="torCannotSignup" comment="Tor is the name of an anonymity network.">Sorry, you can't sign up to Lishogi through Tor!</string>
+	<string name="torPlayAnonymously" comment="Shown after refusing registration through the Tor network.">You can play, train and use almost all Lishogi features as an anonymous user.</string>
+	<string name="notReceivingIt" comment="Heading above a list of things to check when the confirmation email does not arrive.">Not receiving it?</string>
+	<string name="makeSureEmailIsCorrect" comment="List item above a field for correcting the email address.">Make sure your email address is correct:</string>
+	<string name="changeIt" comment="Submit button that corrects the email address the confirmation is sent to.">Change it</string>
+	<string name="waitUpToFiveMinutes" comment="List item: what to do when the confirmation email does not arrive.">Wait up to 5 minutes.</string>
+	<string name="emailMayTakeAWhile" comment="Explanation below 'Wait up to 5 minutes'. The email provider is e.g. Gmail.">Depending on your email provider, it can take a while to arrive.</string>
+	<string name="stillNotGettingIt" comment="List item heading: the confirmation email did not arrive even after the previous steps.">Still not getting it?</string>
+	<string name="didYouMakeSureEmailIsCorrect" comment="Question repeating the first step for a missing confirmation email.">Did you make sure your email address is correct?</string>
+	<string name="didYouWaitFiveMinutes" comment="Question repeating the second step for a missing confirmation email.">Did you wait 5 minutes?</string>
+	<string name="ifSoX" comment="After two questions about a missing confirmation email. %s is the link 'proceed to this page to solve the issue'.">If so, %s.</string>
+	<string name="proceedToHelpPage" comment="Link text inserted into 'If so, %s.'">proceed to this page to solve the issue</string>
+	<string name="mustAgreeToPolicies" comment="Error in the registration form above checkboxes that were not ticked.">You must agree to the Lishogi policies listed below:</string>
+	<string name="newPasswordsDontMatch" comment="Error when the new password and its repetition differ.">The new passwords don't match</string>
+	<string name="signupFailed" comment="General error in the registration form.">Sign up failed. Please try again.</string>
+	<string name="waitFewSecondsAndTryAgain" comment="Error when the registration form was sent suspiciously fast.">Please wait a few seconds and try again.</string>
+	<string name="formExpired" comment="Error when the registration form was open for too long.">This form has expired. Please try again.</string>
+	<string name="linkInvalidOrExpired" comment="Error after opening a link from an email that logs in or resets the password.">This link is invalid or has expired. Please request a new one.</string>
+	<string name="linkInvalidOrOtherAccount" comment="Error after opening an email address confirmation link.">This link is no longer valid, or is for a different account.</string>
+	<string name="usernameAlreadyChanged" comment="Error: the letter case of a username can be changed only once.">You have already changed your username</string>
+	<string name="pleaseWaitBeforeTryingAgain" comment="Popup after a failed login attempt, preceded by a technical error description.">Please wait some time before trying again.</string>
+	<string name="errorOccurredX" comment="Popup after a failed login attempt. %s is a technical error description in English.">Error occurred - %s</string>
+	<string name="reopenYourAccount" comment="Title and heading of the page for reopening a closed account.">Reopen your account</string>
+	<string name="reopenAccountIntro" comment="First paragraph of the page for reopening a closed account.">If you closed your account, but have since changed your mind, you can reopen it here.</string>
+	<string name="reopenAccountConditions" comment="Second paragraph of the page for reopening a closed account.">You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.</string>
+	<string name="reopenAccountCaptcha" comment="Instruction on the page for reopening a closed account. The captcha is a small checkmate puzzle.">Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.</string>
+	<string name="emailOfTheAccount" comment="Help below the email field on the page for reopening a closed account.">Email address associated with the account</string>
+	<string name="noAccountWithUsername" comment="Error on the page for reopening a closed account.">No account found with this username.</string>
+	<string name="accountAlreadyActive" comment="Error on the page for reopening a closed account: it is not closed.">This account is already active.</string>
+	<string name="loggedInDevicesX" comment="Security page. %1$s is the link 'check your recovery email address', %2$s the link 'change your password'.">This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to %1$s and %2$s.</string>
+	<string name="checkYourRecoveryEmail" comment="Link text inserted into 'make sure to %1$s and %2$s'.">check your recovery email address</string>
+	<string name="changeYourPassword" comment="Link text inserted into 'make sure to %1$s and %2$s'.">change your password</string>
+	<string name="currentSession" comment="Security page: marks the device the reader is using now. Uppercase in English, shown in square brackets.">CURRENT</string>
+	<string name="thirdPartyAppPermissionsX" comment="Security page: an external application connected to the account. %s is a list of permissions in English.">Third party application with permissions: %s</string>
+	<string name="thirdPartyAppPublicData" comment="Security page: an external application connected to the account that has no special permissions.">Third party application using only public data.</string>
+	<string name="lastUsedX" comment="Security page: when an application last accessed the account. %s is a relative time such as '3 days ago'.">Last used %s</string>
+	<string name="revoke" comment="Tooltip on a button that takes access to the account away from an external application. Imperative.">Revoke</string>
+	<string name="failedToRevokeAccess" comment="Error popup when logging out a device or disconnecting an application fails.">Failed to revoke access</string>
+	<string name="emailConfirmHelp" comment="Title and heading of the page helping with a missing registration email.">Help with email confirmation</string>
+	<string name="didNotReceiveConfirmation" comment="First sentence of the page helping with a missing registration email.">You signed up, but didn't receive your confirmation email?</string>
+	<string name="whatUsernameDidYouCreate" comment="Help below the username field on the page about a missing registration email.">What username did you create?</string>
+	<string name="noUserByNameX" comment="Answer on the page about a missing registration email. %s is a username.">We couldn't find any user by this name: %s.</string>
+	<string name="youCanUseItToX" comment="Follows 'We couldn't find any user by this name'; 'it' is the username. %s is the link 'create a new account'.">You can use it to %s.</string>
+	<string name="createNewAccount" comment="Link text inserted into 'You can use it to %s.'">create a new account</string>
+	<string name="emailSentToX" comment="Answer on the page about a missing registration email. %s is a partly hidden email address.">We have sent an email to %s.</string>
+	<string name="emailTakesTime" comment="Follows 'We have sent an email to %s.'">It can take some time to arrive.</string>
+	<string name="waitTenMinutes" comment="Follows 'It can take some time to arrive.' Shown in bold.">Wait 10 minutes and refresh your email inbox.</string>
+	<string name="checkSpamFolder" comment="Advice on the page about a missing registration email.">Also check your spam folder, it might end up there. If so, mark it as NOT spam.</string>
+	<string name="sendUsThisEmail" comment="Followed by an English text to copy into an email.">If everything else fails, then send us this email:</string>
+	<string name="copyAndSendToX" comment="Below an English text to copy into an email. %s is a contact email address.">Copy and paste the above text and send it to %s</string>
+	<string name="weWillComeBackToYou" comment="What happens after the reader asks for help by email.">We will come back to you shortly to help you complete your signup.</string>
+	<string name="userXIsConfirmed" comment="Answer on the page about a missing registration email. %s is a username.">The user %s is successfully confirmed.</string>
+	<string name="youCanX" comment="%s is the link 'login right now as (username)'.">You can %s.</string>
+	<string name="loginRightNowAsX" comment="Link text inserted into 'You can %s.' %s is a username.">login right now as %s</string>
+	<string name="noConfirmationNeeded" comment="Follows 'The user %s is successfully confirmed.'">You do not need a confirmation email.</string>
+	<string name="accountXIsClosed" comment="Answer on the page about a missing registration email. %s is a username.">The account %s is closed.</string>
+	<string name="accountXHasNoEmail" comment="Answer on the page about a missing registration email. %s is a username.">The account %s doesn't have an email.</string>
+	<string name="visitTheX" comment="Follows 'The account %s doesn't have an email.' %s is the link 'contact page'.">Visit the %s.</string>
+	<string name="contactPage" comment="Link text inserted into 'Visit the %s.'">contact page</string>
+	<string name="youOrXTooManyGames" comment="Error when choosing an opponent for a challenge. %s is a username.">You or %s have too many ongoing games.</string>
+	<plurals name="bannedForXMinutes" comment="Error after trying to start a game. %s is a number of minutes. A rage quit is leaving a lost game without resigning.">
+		<item quantity="one">Banned from playing for %s minute. Reason: Too many aborts, unplayed games, or rage quits.</item>
+		<item quantity="other">Banned from playing for %s minutes. Reason: Too many aborts, unplayed games, or rage quits.</item>
+	</plurals>
+	<string name="alreadyPlayingX" comment="Error after trying to start another game. %s is the opponent's name.">You are already playing %s</string>
+	<string name="failedToCreateRematch" comment="Error popup when a rematch challenge cannot be sent.">Sorry, couldn't create the rematch.</string>
+	<string name="thereIsAGameInProgress" comment="Browser warning when leaving the page during a game with a clock.">There is a game in progress!</string>
+	<string name="accessDenied" comment="Title of an error page. 403 is the error code.">403 - Access denied!</string>
+	<string name="notAuthorizedToAccessPage" comment="Text of the access denied page.">You tried to visit a page you're not authorized to access.</string>
+	<string name="simultaneousExhibition" comment="Link to a simul from a game in game lists. Singular noun: one player plays many opponents at once.">Simultaneous exhibition</string>
+	<string name="simulLabel" comment="Short uppercase link above a host's games, leading back to the simul (simultaneous exhibition).">SIMUL</string>
+	<string name="nbWinsShort" comment="Score of a simul host while playing. %s is a number, W stands for wins. Keep very short.">%s W</string>
+	<string name="nbDrawsShort" comment="Score of a simul host while playing. %s is a number, D stands for draws. Keep very short.">%s D</string>
+	<string name="nbLossesShort" comment="Score of a simul host while playing. %s is a number, L stands for losses. Keep very short.">%s L</string>
+	<string name="nbOngoingShort" comment="Follows the score of a simul host while playing. %s is the number of unfinished games. Keep short.">%s ongoing</string>
+	<string name="aboutSimulImageAlt" comment="Alternative text of a photo from 1964 of chess champion Bobby Fischer giving a simultaneous exhibition. IRL: in real life.">Simul IRL with Bobby Fischer</string>
+	<string name="postEdited" comment="Forum post header, lowercase, followed by a relative time such as '3 days ago'.">edited</string>
+	<string name="deleteTopic" comment="Tooltip on a button in the first post of a forum topic. Imperative.">Delete topic</string>
+	<string name="deleteTopicConfirm" comment="Confirmation question before deleting a forum topic.">Delete the whole topic with all its replies?</string>
+	<string name="postErased" comment="Replaces the text of a forum post whose author's data was removed. Shown in angle brackets.">erased</string>
+	<string name="xReactedWithY" comment="Tooltip on an emoji reaction below a forum post. %1$s is a list of usernames, %2$s the English name of the emoji.">%1$s reacted with %2$s</string>
+	<plurals name="xAndNbOthers" comment="List of people who reacted to a forum post. %1$s is a list of usernames, %2$s the number of further users.">
+		<item quantity="one">%1$s and %2$s other</item>
+		<item quantity="other">%1$s and %2$s others</item>
+	</plurals>
+	<string name="cannotPostToCategory" comment="Error when writing in a forum category reserved for others.">You cannot post to this category</string>
+	<string name="postLengthXToY" comment="Error when saving an edited forum post. %1$s and %2$s are numbers.">A post must have between %1$s and %2$s characters.</string>
+	<string name="postNoLongerExists" comment="Error when saving an edited forum post.">Post no longer exists.</string>
+	<string name="notAuthorizedToEditPost" comment="Error when saving an edited forum post.">You are not authorized to modify this post.</string>
+	<string name="postCannotBeEdited" comment="Error when saving an edited forum post: it is too old.">Post can no longer be edited</string>
+	<string name="editWasNotSaved" comment="After the reason why an edited forum post was refused; followed by the text the user wrote.">Your edit was not saved:</string>
+	<string name="tooManyRequests" comment="Error after repeating an action too often.">Too many requests. Try again later.</string>
+	<string name="failedToDeletePost" comment="Error popup in the forum.">Failed to delete the post</string>
+	<string name="failedToReact" comment="Error popup when adding or removing an emoji reaction in the forum fails.">Failed to send forum post reaction</string>
+	<string name="importFailed" comment="Error below the import form when the server could not save a valid game.">The game could not be imported, please try again later.</string>
+	<string name="tooManyImports" comment="Error after importing games too often.">Too many games imported, please try again later.</string>
+	<string name="invalidClock" comment="Error in a game or tournament form.">Invalid clock</string>
+	<string name="variantTimeControlUnavailable" comment="Error in the form for playing against the computer.">Can't play that time control with this variant</string>
+	<string name="noRatedUnlimited" comment="Error in the new game form. Unlimited: without a clock.">Can't create rated unlimited in lobby</string>
+	<string name="invalidHandicap" comment="Error in the new game form. Handicap: the stronger player starts without some pieces.">Invalid handicap</string>
+	<string name="chooseColorForHandicap" comment="Error in the new game form: a handicap game cannot have random sides. Colour means the side (Shitate or Uwate).">Choose a colour for a handicap game</string>
+	<string name="invalidCharacters" comment="Error below the name field of a simul.">Invalid characters</string>
+	<string name="mustNotContainLishogi" comment="Error below the name field of a simul or tournament.">Must not contain "lishogi"</string>
+	<string name="atLeastOneVariant" comment="Error in the simul form.">At least one variant</string>
+	<string name="customPositionOneVariant" comment="Error in the simul form.">Custom position allowed only with one variant</string>
+	<string name="customPositionInvalid" comment="Error in the simul form.">Custom position is not valid</string>
+	<string name="tooManySimuls" comment="Error after creating simuls too often.">Too many simuls created, please try again later.</string>
+	<string name="dateMustBeInFuture" comment="Error below a date field.">The date must be set in the future</string>
+	<string name="tooManyTournaments" comment="Error after creating tournaments too often.">Too many tournaments created, please try again later.</string>
+	<string name="newTeamBattle" comment="Heading of the form for a tournament between teams.">New Team Battle</string>
+	<string name="entryConditions" comment="Heading of the section of the tournament form deciding who may join.">Entry conditions</string>
+	<string name="askToJoinHelp" comment="Help below the option 'Ask to join' in the tournament form.">Players can only join after you approve their request</string>
+	<string name="maxPlayers" comment="Label of a number field in the tournament form.">Max players allowed to join</string>
+	<string name="maxPlayersHelp" comment="Help below the field for the maximum number of players. Format: the tournament format, e.g. Arena.">Cannot be higher than format default</string>
+	<string name="minimumRatedGames" comment="Label in the tournament form: how many rated games a player needs to join.">Minimum rated games</string>
+	<string name="minimumRating" comment="Label in the tournament form: rating a player needs to join.">Minimum rating</string>
+	<string name="maximumWeeklyRating" comment="Label in the tournament form: a player's highest rating of the week must not be above this.">Maximum weekly rating</string>
+	<string name="ratedTournamentHelp" comment="Help below the option 'Rated' in the tournament form.">Games are rated and impact players ratings</string>
+	<string name="tournamentChatHelp" comment="Help below the option 'Chat room' in the tournament form.">Let players discuss in a chat room</string>
+	<string name="positionHelp" comment="Help below the starting position field of a simul or tournament. SFEN is a text format for shogi positions.">Paste a valid SFEN to start every game from a given position.</string>
+	<string name="positionHelpEditorX" comment="Help below the starting position field. %s is the link 'board editor'.">You can use the %s to generate a SFEN position, then paste it here.</string>
+	<string name="positionHelpEditorLink" comment="Link text inserted into 'You can use the %s to generate a SFEN position'.">board editor</string>
+	<string name="positionHelpEmpty" comment="Help below the starting position field.">Leave empty to start games from the normal initial position.</string>
+	<string name="leaveEmptyToStartNow" comment="Help below the start date field of the tournament form.">Leave empty to start now</string>
+	<string name="tournamentDescriptionHelp" comment="Help below the description field of the tournament form.">Anything special you want to tell the participants? Try to keep it short.</string>
+	<string name="cannotReceiveChallenges" comment="Warning on a tournament where players challenge each other; links to the privacy settings.">You cannot receive challenges from all users</string>
+	<string name="notOrganizedByLishogi" comment="Notice on a user's tournament that seems to offer prizes.">This tournament is NOT organized by Lishogi.</string>
+	<string name="notResponsibleForPrizes" comment="Follows 'This tournament is NOT organized by Lishogi.'">If it has prizes, Lishogi is NOT responsible for paying them.</string>
+	<string name="tourFinishInFuture" comment="Error in the tournament form.">Finish date needs to be in the future</string>
+	<string name="tourVariantLocked" comment="Error when editing a tournament.">Can't change variant after players have joined</string>
+	<string name="tourClockLocked" comment="Error when editing a tournament.">Can't change clock control after players have joined</string>
+	<string name="tourRatedLocked" comment="Error when editing a tournament.">Can't change rated mode after players have joined</string>
+	<string name="tourProModeLocked" comment="Error when editing a tournament. Use the same term as for the option 'Professional mode'.">Can't change to professional mode after players have joined</string>
+	<string name="tourFormatLocked" comment="Error when editing a tournament. Format: e.g. Arena or Round-robin.">Can't change format after tournament is created</string>
+	<string name="tourCandidatesLocked" comment="Error when editing a tournament. Candidates are players waiting for the organizer's approval.">Can't change tournament from 'candidates only' to open, if candidates list is not empty</string>
+	<string name="tourDurationLocked" comment="Error when editing a tournament.">Can't change tournament duration after tournament ends</string>
+	<string name="tourInvalidPosition" comment="Error in the tournament form.">Invalid starting position</string>
+	<string name="tourInvalidDuration" comment="Error in the tournament form.">Provide valid duration</string>
+	<string name="tourEndTooEarly" comment="Error in the tournament form.">End date needs to come at least 20 minutes after start date</string>
+	<string name="tourCannotBeRated" comment="Error in the tournament form.">Games with this time control cannot be rated</string>
+	<string name="tourNoArenaCorrespondence" comment="Error in the tournament form. Correspondence: games with days per move.">Cannot have correspondence in arena format</string>
+	<string name="tourDurationTooShort" comment="Error in the tournament form.">Increase tournament duration, or decrease game clock</string>
+	<string name="tourDurationTooLong" comment="Error in the tournament form.">Reduce tournament duration</string>
+	<string name="tourTeamBattleArenaOnly" comment="Error in the tournament form.">Team battle supports only arena format</string>
+	<string name="tourTeamBattleNoCandidates" comment="Error in the tournament form. Candidates are players waiting for the organizer's approval.">Team battle doesn't support candidates only option</string>
+	<string name="tourInvalidMaxPlayers" comment="Error in the tournament form. The defaults are listed in the tournament FAQ.">Invalid max players - limit must be less than format default (faq) and greater than 1</string>
+	<string name="tourInvalidRatings" comment="Error in the tournament form: the minimum rating is above the maximum.">Invalid ratings</string>
+	<string name="xTournamentStats" comment="Heading of a user's tournament statistics. %s is a username.">%s tournament stats</string>
+	<string name="rankAvgExplanation" comment="Explains the column 'Rank avg' of a user's tournament statistics.">The rank avg is a percentage of your ranking. Lower is better.</string>
+	<string name="rankAvgExample" comment="Explains the column 'Rank avg' of a user's tournament statistics.">For instance, being ranked 3 in a tournament of 100 players = 3%. Being ranked 10 in a tournament of 1000 players = 1%.</string>
+	<string name="averagesAreX" comment="Note in a user's tournament statistics. %s is the link 'medians'.">All averages on this page are %s.</string>
+	<string name="medians" comment="Link text inserted into 'All averages on this page are %s.' Statistical term.">medians</string>
+	<string name="pointsAvg" comment="Column header in a user's tournament statistics: average tournament points.">Points avg</string>
+	<string name="pointsSum" comment="Column header in a user's tournament statistics: all tournament points together.">Points sum</string>
+	<string name="rankAvg" comment="Column header in a user's tournament statistics: average final rank in percent.">Rank avg</string>
+	<string name="totalRow" comment="Label of the last row of a user's tournament statistics, summing up all variants.">Total</string>
+	<string name="xHasNotCreatedTournaments" comment="Shown instead of a list of tournaments. %s is a username.">%s hasn't created any tournament yet!</string>
+	<string name="xHasNotPlayedTournaments" comment="Shown instead of a list of tournaments. %s is a username.">%s hasn't played in any tournament yet!</string>
+	<string name="xHasNotJoinedTournaments" comment="Shown instead of a list of upcoming tournaments. %s is a username.">%s hasn't joined any tournament yet!</string>
+	<string name="xUpcomingTournaments" comment="Heading above a user's list of tournaments. %s is a username.">%s upcoming tournaments</string>
+	<string name="gameWithXIsOver" comment="Text of a phone notification. %s is the opponent's name.">Your game with %s is over.</string>
+	<string name="xPlayedAMove" comment="Text of a phone notification. %s is the opponent's name.">%s played a move</string>
+	<string name="takebackOffer" comment="Title of a phone notification: the opponent wants to take back a move. Noun.">Takeback offer</string>
+	<string name="xProposesTakeback" comment="Text of a phone notification. %s is the opponent's name.">%s proposes a takeback</string>
+	<string name="drawOffer" comment="Title of a phone notification. Noun.">Draw offer</string>
+	<string name="aboutToLoseOnTimeAgainstX" comment="Text of a phone notification. %s is the opponent's name.">You are about to lose on time against %s</string>
+	<string name="xChallengesYou" comment="Title of a phone notification. %s is a username with rating.">%s challenges you!</string>
+	<string name="xAcceptsYourChallenge" comment="Title of a phone notification. %s is a username.">%s accepts your challenge!</string>
+	<string name="navigateMoveTree" comment="Heading in the keyboard help of the analysis board. The move tree holds all moves and variations.">Navigate the move tree</string>
+	<string name="analysisOptions" comment="Heading in the keyboard help of the analysis board.">Analysis options</string>
+	<string name="toggleLocalAnalysis" comment="Keyboard help of the analysis board: engine running in the browser.">Toggle local computer analysis</string>
+	<string name="toggleAllAnalysis" comment="Keyboard help of the analysis board: show or hide everything from the computer.">Toggle all computer analysis</string>
+	<string name="computerArrows" comment="Keyboard help of the analysis board: arrows showing the best moves.">Computer arrows</string>
+	<string name="playComputerBestMove" comment="Keyboard help of the analysis board. Imperative.">Play computer best move</string>
+	<string name="focusChat" comment="Keyboard help of the analysis board: puts the cursor into the chat field.">Focus chat</string>
+	<string name="showHelpDialog" comment="Keyboard help of the analysis board. Imperative.">Show this help dialog</string>
+	<string name="studyActions" comment="Heading in the keyboard help of the analysis board: shortcuts for studies.">Study actions</string>
+	<string name="mouseTricks" comment="Heading in the keyboard help of the analysis board: what can be done with the mouse.">Mouse tricks</string>
+	<string name="cannotImportNotationX" comment="Popup on the analysis board. %s is a technical error description in English.">Cannot import notation - %s</string>
+	<string name="failedToSavePremoves" comment="Error popup in correspondence games. Conditional premoves are moves prepared as answers to possible opponent moves.">Failed to save conditional premoves. Reload the page to check the saved ones.</string>
+	<string name="moveAnnotation" comment="Analysis board setting: show symbols such as ?? on the board next to the moved piece. Noun.">Move annotation</string>
+	<string name="noEngineSupported" comment="Shown in place of the engine name when the browser cannot run any shogi engine.">No engine supported</string>
+	<string name="cannotAnalysePosition" comment="Shown in the engine panel for positions such as those without a king.">Cannot analyse this position</string>
+	<string name="cloud" comment="Badge in the engine panel: the evaluation was computed earlier and comes from the server. Keep short.">Cloud</string>
+	<string name="fileSizeLimitX" comment="Error when uploading an image. %s is a number of megabytes.">File size must not exceed %sMB.</string>
+	<string name="onlyJpgAndPng" comment="Error when uploading an image. JPG and PNG are file types.">Only JPG and PNG images are allowed.</string>
+	<string name="uploadFailed" comment="Error when uploading an image.">Upload failed. Please try again.</string>
+	<string name="uploading" comment="Shown while an image is being sent to the server.">Uploading…</string>
+	<string name="uploadHintX" comment="Below the image upload area. JPG and PNG are file types, %s is a number of megabytes.">JPG, PNG; Max %sMB</string>
+	<string name="uploadCoverImage" comment="Screen reader label of the image upload area. Imperative.">Upload cover image</string>
+	<string name="coverImagePreview" comment="Alternative text of the uploaded image.">Cover image preview</string>
+	<string name="removeImage" comment="Screen reader label of a button that removes the uploaded image. Imperative.">Remove image</string>
+	<string name="unknownCommandX" comment="Popup after typing a wrong command in the site search field. %s is what the user typed. Do not translate /help.">Unknown command: "%s". Type /help for the list of commands</string>
+	<string name="cliCommands" comment="Heading in the help of the site search field, above commands such as /tv.">Commands</string>
+	<string name="globalHotkeys" comment="Heading in the help of the site search field: keyboard shortcuts that work on every page.">Global hotkeys</string>
+	<string name="watchSomeonePlay" comment="Help of the command /tv.">Watch someone play</string>
+	<string name="challengeSomeone" comment="Help of the command /challenge.">Challenge someone to play</string>
+	<string name="changeBackgroundTheme" comment="Help of the commands /light and /dark.">Change the background theme</string>
+	<string name="watchSomeoneStream" comment="Help of the command /stream.">Watch someone stream</string>
+	<string name="searchForUser" comment="Help of a keyboard shortcut.">Search for a user</string>
+	<string name="typeACommand" comment="Help of a keyboard shortcut.">Type a command</string>
+	<string name="focusChatInput" comment="Help of a keyboard shortcut: puts the cursor into the chat field.">Focus the chat input</string>
+	<string name="closeModals" comment="Help of the Escape key. A modal is a dialog window over the page.">Close modals like this one</string>
+	<string name="clickToExpand" comment="Tooltip on a game link in a text that turns into a board after a click.">Click to expand</string>
+	<string name="blocking" comment="Button text while a user is being blocked.">Blocking...</string>
+	<string name="failedToBlock" comment="Error popup when blocking a user fails.">Failed to block</string>
+	<string name="failedToSavePreference" comment="Error popup when a setting such as background, sound or piece set could not be saved.">Failed to save preference</string>
+	<string name="failedToLoadPage" comment="Error popup on a user profile.">Failed to load the page. Please try again.</string>
+	<string name="fontColor" comment="Label of a colour picker in the custom background settings: colour of the text.">Font:</string>
+	<string name="colorNumberX" comment="Label of a colour picker in the custom background settings. %s is a number from 1 to 3.">Color #%s:</string>
+	<string name="notSupportedByBrowser" comment="Tooltip on a disabled setting.">Your browser does not support this</string>
+	<string name="helpTranslateLishogi" comment="Link at the bottom of the language list. Imperative.">Help translate Lishogi</string>
+	<string name="keyboardX" comment="Tooltip naming the keyboard shortcut of a button. %s is a key.">Keyboard: %s</string>
+	<string name="imageUrlHint" comment="Error below the field for a background image address. 350 bytes is the maximum length.">Use https:// or // and fewer than 350 bytes.</string>
+	<string name="currentTournamentRank" comment="Tooltip on a player's rank such as #3, shown during tournament games.">Current tournament rank</string>
+	<string name="voiceChatRequiresMediaDevices" comment="Popup in browsers without voice chat support. navigator.mediaDevices is a technical name, do not translate.">Voice chat requires navigator.mediaDevices</string>
+	<string name="voiceChatOff" comment="State in the tooltip 'Voice chat: off'.">off</string>
+	<string name="voiceChatConnecting" comment="State in the tooltip 'Voice chat: connecting'.">connecting</string>
+	<string name="voiceChatOn" comment="State in the tooltip 'Voice chat: on'.">on</string>
+	<string name="voiceChatFailed" comment="State in the tooltip 'Voice chat: failed'.">failed</string>
+	<string name="searchTournamentPlayers" comment="Tooltip on a search button. Imperative.">Search tournament players</string>
+	<string name="tournamentIsStarting" comment="Browser notification.">The tournament is starting!</string>
+	<string name="cannotChallengeX" comment="Popup in tournaments where players challenge each other. %s is a technical error description in English.">Cannot challenge player - %s</string>
+	<string name="tourFull" comment="Adjective on a disabled join button: the tournament has no free places left. Keep short.">Full</string>
+	<string name="waitingToRejoin" comment="Tooltip on the join button after leaving a tournament.">Waiting to be able to re-join the tournament</string>
+	<string name="openJoining" comment="Organizer's button: let new players join the tournament. Imperative.">Open joining</string>
+	<string name="closeJoining" comment="Organizer's button: stop new players from joining the tournament. Imperative.">Close joining</string>
+	<string name="topGames" comment="Heading above games between the highest ranked players of a tournament.">Top games</string>
+	<string name="maxGamesReachedX" comment="Shown to a tournament organizer instead of the new game form. %s is e.g. '100 games'.">Maximum number of games reached: %s</string>
+	<plurals name="userDescription" comment="Link preview text of a user profile. %1$s is a username, %2$s the number of games, %3$s the date the account was created.">
+		<item quantity="one">%1$s played %2$s game since %3$s.</item>
+		<item quantity="other">%1$s played %2$s games since %3$s.</item>
+	</plurals>
+	<string name="currentPerfRating" comment="Second sentence of the link preview text of a user profile. %1$s is a variant or rating category name, %2$s the rating.">Current %1$s rating: %2$s.</string>
+	<string name="initialPosition" comment="Shown on the analysis board in place of a move, before the first move of a game or study. Noun phrase.">Initial position</string>
+	<plurals name="nbComments" comment="Part of the question before deleting moves from the analysis board, after the number of moves. %s is the number of comments that will be deleted too.">
+		<item quantity="one">%s comment</item>
+		<item quantity="other">%s comments</item>
+	</plurals>
+	<string name="tourNotInProgress" comment="Error popup when starting a tournament game: the tournament has not started or is over.">The tournament is not in progress</string>
+	<string name="arrangementHasGame" comment="Error popup when starting a tournament game between two paired players.">This pairing already has a game</string>
+	<string name="arrangementPlayerLeft" comment="Error popup when starting a tournament game between two paired players.">One of the players has left the tournament</string>
+	<string name="failedToCreateChallenge" comment="Error popup when a challenge to a game could not be sent.">Couldn't create the challenge</string>
 </resources>

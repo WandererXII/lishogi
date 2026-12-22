@@ -159,4 +159,31 @@
   <string name="timeTrouble" comment="Annotation button in a study, next to a symbol: the player was short of time on the clock. Noun.">Time trouble</string>
   <string name="withCompensation" comment="Annotation button in a study, next to a symbol: material was given up but there is enough in return.">With compensation</string>
   <string name="withTheIdea" comment="Annotation button in a study, next to a symbol: the move is played with a certain plan in mind, usually explained in what follows.">With the idea</string>
+  <string name="xStudy" comment="Title of the error page for a private study. %s is the owner's username.">%s's study</string>
+  <string name="privateStudyNoAccess" comment="Error page for a private study.">Sorry! This study is private, you cannot access it.</string>
+  <string name="cloneCreatesPrivate" comment="Page for copying a study, first line.">This will create a new private study with the same chapters.</string>
+  <string name="cloneOwner" comment="Page for copying a study.">You will be the owner of that new study.</string>
+  <string name="cloneSeparate" comment="Page for copying a study.">The two studies can be updated separately.</string>
+  <string name="cloneDeleting" comment="Page for copying a study.">Deleting one study will not delete the other study.</string>
+  <string name="cloneTheStudy" comment="Submit button on the page for copying a study. Imperative.">Clone the study</string>
+  <string name="selectMoveToComment" comment="Shown in the comment panel when no move is selected. Imperative.">Select a move to comment</string>
+  <string name="pressRecToComment" comment="Shown in the comment panel. REC is the name of the button that saves changes for everyone; keep it.">Press REC to comment moves</string>
+  <string name="onlyMembersCanComment" comment="Shown in the comment panel to spectators.">Only the study members can comment on moves</string>
+  <string name="pressRecToAnnotate" comment="Shown in the panel for symbols such as !?. REC is the name of the button that saves changes for everyone; keep it.">Press REC to annotate moves</string>
+  <string name="selectMoveToAnnotate" comment="Shown in the panel for symbols such as !? when no move is selected. Imperative.">Select a move to annotate</string>
+  <string name="deletePinnedComment" comment="Confirmation question before deleting the text shown below the board of a chapter.">Delete permanent description?</string>
+  <string name="analysisDisabled" comment="Shown in the computer analysis panel of a study.">You disabled computer analysis.</string>
+  <string name="chapterLimitX" comment="Popup when adding another chapter. %s is a number.">You have reached the limit of %s chapters per study. Please create a new study.</string>
+  <string name="deleteCommentOfX" comment="Confirmation question. %s is the author's username in square brackets.">Delete %s's comment?</string>
+  <string name="xOnY" comment="Heading of a comment. %1$s is the author, %2$s the commented move. A colon is added after it.">%1$s on %2$s</string>
+  <string name="onlyOwnerCanInvite" comment="Error when inviting a user to a study.">Only the study owner or study creators can invite</string>
+  <string name="maxMembersX" comment="Error when inviting a user to a study. %s is a number.">Max study members reached: %s</string>
+  <string name="noSuchUser" comment="Error when inviting a user to a study.">No such user</string>
+  <string name="alreadyMember" comment="Error when inviting a user to a study.">Already a member</string>
+  <string name="userDoesNotWantToJoin" comment="Error when inviting a user to a study.">This user does not want to join</string>
+  <string name="noStudyInvitations" comment="Error when inviting a user to a study.">This user doesn't accept study invitations</string>
+  <string name="onlyFriendsInvitations" comment="Error when inviting a user to a study.">This user only accepts study invitations from friends</string>
+  <string name="cannotInviteYourself" comment="Error when inviting a user to a study.">You can't invite yourself</string>
+  <string name="gameNotFinished" comment="Error when creating a study from a finished game.">The game doesn't exist or isn't finished yet</string>
+  <string name="gameNotFinishedOrNotPlayer" comment="Error when creating a study from the reader's own finished game.">The game doesn't exist, isn't finished yet or you are not a player in it</string>
 </resources>

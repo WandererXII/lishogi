@@ -29,4 +29,5 @@
 	<string name="ascending" comment="Sort order option in game search: lowest or oldest first.">Ascending</string>
 	<string name="permalink" comment="Link to the permanent address of the current search results.">Permalink</string>
 	<string name="oneSearchAtATime" comment="Error shown when a user starts a new game search while one is still running.">Please only send one search request at a time.</string>
+	<string name="averageRatingHelp" comment="Tooltip explaining the rating field in game search.">The average rating of both players</string>
 </resources>

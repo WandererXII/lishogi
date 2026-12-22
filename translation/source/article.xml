@@ -39,4 +39,14 @@
   <string name="articleUnderReview" comment="Status text shown above a submitted article while moderators check it.">The article is being reviewed before publishing.</string>
   <string name="shortTOS" comment="Small print rules shown above the article writing, editing and translation forms.">Content of articles must be related to shogi, contain no inappropriate or AI generated text or images. You must also have rights or permission to all the images and text used.</string>
   <string name="articlePublished" comment="Site notification text telling the reader that their article is now published.">Your article was published</string>
+  <string name="tooManyDrafts" comment="Title of an error page when starting another article.">Too many drafts</string>
+  <plurals name="maxDraftsX" comment="Error page when starting another article. %s is a number.">
+    <item quantity="one">You may have at most %s unpublished draft at the same time.</item>
+    <item quantity="other">You may have at most %s unpublished drafts at the same time.</item>
+  </plurals>
+  <plurals name="maxCategoriesX" comment="Error popup when choosing categories of an article. %s is a number.">
+    <item quantity="one">Max %s category can be set</item>
+    <item quantity="other">Max %s categories can be set</item>
+  </plurals>
+  <string name="failedToSaveLike" comment="Error popup when liking an article fails.">Failed to save your like</string>
 </resources>

@@ -11,4 +11,5 @@
   <string name="weekendX" comment="Scheduled tournament name. %s is a variant or speed name (e.g. Minishogi, Fast shogi, Correspondence). Held at the weekend. The result is usually further wrapped as %s Arena, so mind word order and agreement.">Weekend %s</string>
   <string name="xArena" comment="Tournament name in Arena format. %s is an already translated phrase such as Hourly Fast shogi or Minishogi Shield.">%s Arena</string>
   <string name="xRobin" comment="Tournament name in round-robin format. %s is an already translated phrase such as Weekly Minishogi.">%s Round-robin</string>
+  <string name="xRevolution" comment="Trophy tooltip on a user profile: winner of a Revolution, a yearly 24-hour variant tournament. %s is a variant name.">%s Revolution</string>
 </resources>

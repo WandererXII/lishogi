@@ -70,4 +70,19 @@ Players who don't like receiving your messages might unsubscribe or leave the te
     <item quantity="other">%s teams battle</item>
   </plurals>
   <string name="closeTeam" comment="Verb: red button on the team edit page that shuts down the team (members are kept, leaders can no longer manage it). Not closing a window.">Close team</string>
+  <string name="editTeamBattle" comment="Button for the organizer of a tournament between teams. Imperative.">Edit team battle</string>
+  <string name="battleOfXTeamsYLeaders" comment="Heading on a tournament between teams. %1$s is the number of teams, %2$s how many players per team count towards its score.">Battle of %1$s teams and %2$s leaders</string>
+  <string name="teamBattleOver" comment="Shown in the form for choosing teams.">This tournament is over, and the teams can no longer be updated.</string>
+  <string name="listTeams" comment="Instruction in the form for choosing teams.">List the teams that will compete in this battle.</string>
+  <string name="oneTeamPerLine" comment="Label of a text field.">One team per line. Use the auto-completion.</string>
+  <string name="copyPasteTeams" comment="Help below the list of teams.">You can copy-paste this list from a tournament to another!</string>
+  <string name="cannotRemoveTeam" comment="Help below the list of teams.">You can't remove a team if a player has already joined the tournament with it</string>
+  <string name="nbLeadersPerTeam" comment="Label of a number field. Leaders here are the best scoring players of a team in this tournament.">Number of leaders per team. The sum of their score is the score of the team.</string>
+  <string name="doNotChangeLeaders" comment="Help below the number of leaders per team.">You really shouldn't change this value after the tournament has started!</string>
+  <string name="updateTeams" comment="Submit button of the form for choosing teams. Imperative.">Update teams</string>
+  <string name="atLeastTwoTeams" comment="Error in the form for choosing teams.">We need at least 2 teams</string>
+  <string name="maxTeamsX" comment="Error in the form for choosing teams. %s is a number.">In this version of team battles, no more than %s teams can be allowed.</string>
+  <string name="pickYourTeam" comment="Heading of a dialog when joining a tournament between teams.">Pick your team</string>
+  <string name="whichTeam" comment="Question above the reader's teams when joining a tournament between teams.">Which team will you represent in this battle?</string>
+  <string name="mustJoinTeam" comment="Above a list of teams when the reader is in none of them.">You must join one of these teams to participate!</string>
 </resources>
