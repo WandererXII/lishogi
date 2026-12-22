@@ -117,7 +117,7 @@ function customThemeView(ctrl: ThemeCtrl): VNode {
 }
 
 function applyThickGrid(isThick: boolean) {
-  $('body').toggleClass('thick-grid', isThick);
+  document.body.classList.toggle('thick-grid', isThick);
 }
 
 function applyTheme(key: ThemeKey, list: Theme[]) {

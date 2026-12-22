@@ -1,21 +1,21 @@
 import { spinnerHtml } from 'common/spinner';
 
 window.lishogi.ready.then(() => {
-  const $form = $('main.importer form');
-  const $textarea = $form.find('textarea');
+  const form = document.querySelector<HTMLFormElement>('main.importer form')!;
+  const textarea = form.querySelector('textarea')!;
   let readId = 0;
   let reading = false;
-  $textarea.on('input', () => {
+  textarea.addEventListener('input', () => {
     readId++;
     reading = false;
   });
-  $form.on('submit', e => {
+  form.addEventListener('submit', e => {
     if (reading) {
       e.preventDefault();
       return;
     }
     setTimeout(() => {
-      $form.html(spinnerHtml);
+      form.innerHTML = spinnerHtml;
     }, 50);
   });
   if (window.FileReader) {
@@ -36,13 +36,14 @@ window.lishogi.ready.then(() => {
           readFile(file, 'shift-jis', id);
         } else {
           reading = false;
-          $textarea.val(res);
+          textarea.value = res;
         }
       };
       reader.readAsText(file, encoding);
     }
-    $form.find('input[type=file]').on('change', function () {
-      readFile((this as any).files[0], 'UTF-8', ++readId);
+    const fileInput = form.querySelector<HTMLInputElement>('input[type=file]');
+    fileInput?.addEventListener('change', () => {
+      readFile(fileInput.files![0], 'UTF-8', ++readId);
     });
-  } else $form.find('.upload').remove();
+  } else form.querySelector('.upload')?.remove();
 });

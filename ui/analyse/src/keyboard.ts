@@ -112,8 +112,8 @@ export function bind(ctrl: AnalyseCtrl): void {
       kbd.bind(
         key,
         preventing(() => {
-          $(selector).each(function (this: HTMLElement) {
-            this.dispatchEvent(new Event('mousedown'));
+          document.querySelectorAll(selector).forEach(el => {
+            el.dispatchEvent(new Event('mousedown'));
           });
         }),
       );
@@ -139,9 +139,11 @@ export function view(ctrl: AnalyseCtrl): VNode {
     class: 'study__modal.keyboard-help',
     onInsert(el: HTMLElement) {
       loadCssPath('analyse.keyboard');
-      $(el)
-        .find('.scrollable')
-        .load(`/analysis/help?study=${ctrl.study ? 1 : 0}`);
+      window.lishogi.xhr
+        .text('GET', '/analysis/help', { url: { study: !!ctrl.study } })
+        .then(html => {
+          el.querySelector('.scrollable')!.innerHTML = html;
+        });
     },
     onClose() {
       ctrl.keyboardHelp = false;

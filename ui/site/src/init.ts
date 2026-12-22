@@ -72,7 +72,8 @@ export function init(): void {
   });
 
   setTimeout(() => {
-    announce($('body').data('announce')); // server announcment
+    const { announce: serverAnnouncement } = document.body.dataset;
+    if (serverAnnouncement) announce(JSON.parse(serverAnnouncement));
     pubsub.on('socket.in.announce', announce);
 
     $('#main-wrap').on('pointerdown', '.autoselect', function (e) {
@@ -181,30 +182,32 @@ export function init(): void {
 
     // cli
     {
-      const $wrap = $('#clinput');
-      if (!$wrap.length) return;
+      const wrap = document.getElementById('clinput');
+      if (!wrap) return;
       let booted = false;
-      const $input = $wrap.find('input');
+      const input = wrap.querySelector('input')!;
       const boot = () => {
         if (booted) return;
         booted = true;
         loadLishogiScript('misc.cli').then(() =>
-          window.lishogi.modules.miscCli!({ $wrap, toggle }),
+          window.lishogi.modules.miscCli!({ input, toggle }),
         );
       };
       const toggle = () => {
         boot();
-        $('body').toggleClass('clinput');
-        if ($('body').hasClass('clinput')) $input.trigger('focus');
+        if (document.body.classList.toggle('clinput')) input.focus();
       };
-      $wrap.find('a').on('mouseover click', e => (e.type === 'mouseover' ? boot : toggle)());
+      const link = wrap.querySelector('a');
+      link?.addEventListener('mouseover', boot);
+      link?.addEventListener('click', toggle);
       mousetrap.bind('/', () => {
-        $input.val('/');
+        input.value = '/';
         requestAnimationFrame(() => toggle());
         return false;
       });
       mousetrap.bind('s', () => requestAnimationFrame(() => toggle()));
-      if ($('body').hasClass('blind-mode')) $input.one('focus', () => toggle());
+      if (document.body.classList.contains('blind-mode'))
+        input.addEventListener('focus', toggle, { once: true });
     }
 
     for (const input of document.querySelectorAll<HTMLInputElement>('.user-autocomplete')) {
@@ -218,7 +221,7 @@ export function init(): void {
       else input.addEventListener('focus', init, { once: true });
     }
 
-    $('#tn-tg').on('change', e => {
+    document.getElementById('tn-tg')?.addEventListener('change', e => {
       const el = e.target as HTMLInputElement;
       document.body.classList.toggle('masked', el.checked);
     });
@@ -290,7 +293,7 @@ export function init(): void {
       el.setAttribute('content', `${el.getAttribute('content')},maximum-scale=1.0`);
     }
 
-    if (location.hash === '#blind' && !$('body').hasClass('blind-mode'))
+    if (location.hash === '#blind' && !document.body.classList.contains('blind-mode'))
       window.lishogi.xhr
         .text('POST', '/toggle-blind-mode', {
           formData: {
@@ -307,7 +310,8 @@ export function init(): void {
   });
 
   pubsub.on('socket.in.tournamentReminder', (data: any) => {
-    if ($('#announce').length || $('body').data('tournament-id') == data.id) return;
+    if (document.getElementById('announce') || document.body.dataset.tournamentId === data.id)
+      return;
     const url = `/tournament/${data.id}`;
     $('body')
       .append(

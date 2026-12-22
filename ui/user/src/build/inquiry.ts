@@ -1,21 +1,31 @@
 window.lishogi.ready.then(() => {
-  $('#inquiry .notes').on('mouseenter', function () {
-    ($(this).find('textarea')[0] as HTMLTextAreaElement | undefined)?.focus();
+  const inquiry = document.getElementById('inquiry');
+  if (!inquiry) return;
+
+  inquiry.querySelectorAll('.notes').forEach(notes => {
+    notes.addEventListener('mouseenter', () => notes.querySelector('textarea')?.focus());
   });
-  $('#inquiry .costello').on('click', () => {
-    $('#inquiry').toggleClass('hidden');
-    $('body').toggleClass('no-inquiry');
+  inquiry.querySelector('.costello')?.addEventListener('click', () => {
+    inquiry.classList.toggle('hidden');
+    document.body.classList.toggle('no-inquiry');
   });
 
   const nextStore = window.lishogi.storage.makeBoolean('inquiry-auto-next');
 
+  const switcher = inquiry.querySelector<HTMLInputElement>('.switcher input');
+  const setAutoNext = (v: boolean) => {
+    inquiry.querySelectorAll<HTMLInputElement>('input.auto-next').forEach(input => {
+      input.value = v ? '1' : '0';
+    });
+  };
+
   if (!nextStore.get()) {
-    $('#inquiry .switcher input').prop('checked', false);
-    $('#inquiry input.auto-next').val('0');
+    if (switcher) switcher.checked = false;
+    setAutoNext(false);
   }
 
-  $('#inquiry .switcher input').on('change', function (this: HTMLInputElement) {
-    nextStore.set(this.checked);
-    $('#inquiry input.auto-next').val(this.checked ? '1' : '0');
+  switcher?.addEventListener('change', () => {
+    nextStore.set(switcher.checked);
+    setAutoNext(switcher.checked);
   });
 });

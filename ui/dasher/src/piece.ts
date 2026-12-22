@@ -123,8 +123,8 @@ function pieceView(current: PieceSetKey) {
 
 function applyPiece(key: PieceSetKey, tab: Tab) {
   const prefix = variantPrefix(tab);
-  const sprite = $(`#${prefix ? `${prefix}-` : ''}piece-sprite`);
-  if (sprite.length) sprite.attr('href', sprite.attr('href')!.replace(/\w+\.css/, `${key}.css`));
+  const sprite = document.getElementById(`${prefix ? `${prefix}-` : ''}piece-sprite`);
+  sprite?.setAttribute('href', sprite.getAttribute('href')!.replace(/\w+\.css/, `${key}.css`));
 
   if (tab === 'chushogi') document.body.dataset.chuPieceSet = key;
   else if (tab === 'kyotoshogi') document.body.dataset.kyoPieceSet = key;

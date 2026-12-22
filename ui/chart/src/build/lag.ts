@@ -23,7 +23,7 @@ const v = {
 function main(): void {
   wsOnOpen(() => wsSend('moveLat', true));
 
-  $<HTMLCanvasElement>('.meter canvas').each(function (this: HTMLCanvasElement, index) {
+  document.querySelectorAll<HTMLCanvasElement>('.meter canvas').forEach((canvas, index) => {
     const colors = [cssVar('--c-good'), cssVar('--c-warn'), cssVar('--c-bad')];
     const colorsOver = [cssVar('--c-good-over'), cssVar('--c-warn-over'), cssVar('--c-bad-over')];
     const dataset: ChartDataset<'doughnut'>[] = [
@@ -105,7 +105,7 @@ function main(): void {
         },
       ],
     };
-    const chart = new window.Chart(this, config);
+    const chart = new window.Chart(canvas, config);
     const pubsub = window.lishogi.pubsub;
     const setLat = (lat: number) => {
       if (index) v.network = lat;
@@ -120,18 +120,24 @@ function main(): void {
     });
     pubsub.on('socket.close', () => {
       setLat(-1);
-      $('.lag .answer span').addClass('none').filter('.waiting').removeClass('none');
+      showAnswer('waiting');
       chart.update();
     });
     const updateAnswer = () => {
       if (v.server === -1 || v.network === -1) return;
       const c =
         v.server <= 100 && v.network <= 500 ? 'nope-nope' : v.server <= 100 ? 'nope-yep' : 'yep';
-      $('.lag .answer span').addClass('none').parent().find(`.${c}`).removeClass('none');
+      showAnswer(c);
       chart.update();
     };
   });
 }
+
+const showAnswer = (cls: string) => {
+  document.querySelectorAll('.lag .answer span').forEach(el => {
+    el.classList.toggle('none', !el.classList.contains(cls));
+  });
+};
 
 const makeTitle = (index: number, lat: number) => [
   index ? i18n('lag:pingInMs') : i18n('lag:serverLatencyInMs'),

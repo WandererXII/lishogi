@@ -16,7 +16,7 @@ export default function (ctrl: SimulCtrl): VNode {
   return h('main.simul', [
     h('aside.simul__side', {
       hook: onInsert(el => {
-        $(el).replaceWith(ctrl.opts.$side);
+        el.replaceWith(ctrl.opts.side);
         if (ctrl.opts.chat) {
           makeChat(ctrl.opts.chat);
         }

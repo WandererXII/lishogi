@@ -1,30 +1,29 @@
 import { i18n } from 'i18n';
 
 window.lishogi.ready.then(() => {
-  $('.security table form').on('submit', function (this: HTMLFormElement) {
-    const $row = $(this).parent().parent();
-    const $button = $(this).find('button');
-    window.lishogi.xhr
-      .formToXhr(this)
-      .then(res => {
-        // without a session we end up on the signup page
-        if (res.redirected) throw res;
-        $row.fadeOut(300, function () {
-          $(this).remove();
+  document.querySelectorAll<HTMLFormElement>('.security table form').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const button = form.querySelector('button')!;
+      window.lishogi.xhr
+        .formToXhr(form)
+        .then(res => {
+          // without a session we end up on the signup page
+          if (res.redirected) throw res;
+          form.closest('tr')!.remove();
+        })
+        .catch(() => {
+          button.disabled = false;
+          window.lishogi.announce({ msg: i18n('failedToRevokeAccess') });
         });
-      })
-      .catch(() => {
-        $button.prop('disabled', false);
-        window.lishogi.announce({ msg: i18n('failedToRevokeAccess') });
-      });
-    $button.prop('disabled', true);
-    return false;
+      button.disabled = true;
+    });
   });
   const smStorage = window.lishogi.storage.make('scrollMoves');
 
-  $<HTMLFormElement>('form.autosubmit').each(function (this: HTMLFormElement) {
-    const action = this.getAttribute('action')!;
-    const $inputs = $(this).find<HTMLInputElement>('input');
+  document.querySelectorAll('form.autosubmit').forEach(form => {
+    const action = form.getAttribute('action')!;
+    const inputs = form.querySelectorAll('input');
     const onSaved = () => {
       window.lishogi.announce({
         tpe: 'success',
@@ -34,12 +33,11 @@ window.lishogi.ready.then(() => {
     };
     // defaultChecked marks the persisted choice
     const showPersisted = (name: string) =>
-      $inputs.each(function () {
-        if (this.name === name) this.checked = this.defaultChecked;
+      inputs.forEach(input => {
+        if (input.name === name) input.checked = input.defaultChecked;
       });
     const pending = new Map<string, Promise<void>>();
-    $inputs.on('change', function (this: HTMLInputElement) {
-      const { name, value } = this;
+    const onChange = ({ name, value }: HTMLInputElement) => {
       if (name === 'behavior.scrollMoves') {
         smStorage.set(value);
         onSaved();
@@ -51,8 +49,8 @@ window.lishogi.ready.then(() => {
         .then(res => {
           // without a session we get the signup page
           if (res !== 'saved') throw res;
-          $inputs.each(function () {
-            if (this.name === name) this.defaultChecked = this.value === value;
+          inputs.forEach(input => {
+            if (input.name === name) input.defaultChecked = input.value === value;
           });
           onSaved();
         })
@@ -63,7 +61,13 @@ window.lishogi.ready.then(() => {
           showPersisted(name);
         });
       pending.set(name, save);
+    };
+    inputs.forEach(input => {
+      input.addEventListener('change', () => onChange(input));
     });
   });
-  $(`#irbehavior_scrollMoves_${smStorage.get() || 1}`).prop('checked', true);
+  const scrollMoves = document.querySelector<HTMLInputElement>(
+    `#irbehavior_scrollMoves_${smStorage.get() || 1}`,
+  );
+  if (scrollMoves) scrollMoves.checked = true;
 });

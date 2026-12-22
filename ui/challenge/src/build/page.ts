@@ -19,7 +19,8 @@ function main(opts: any): void {
         .then(html => {
           // an older response must not replace a newer page
           if (id !== reloadId) return;
-          $(selector).replaceWith($(html).find(selector));
+          const page = new DOMParser().parseFromString(html, 'text/html').querySelector(selector);
+          if (page) document.querySelector(selector)?.replaceWith(page);
           init();
           window.lishogi.pubsub.emit('content_loaded');
         })
@@ -30,39 +31,38 @@ function main(opts: any): void {
   }
 
   function init() {
-    $<HTMLAnchorElement>('#challenge-redirect').each(function (this: HTMLAnchorElement) {
-      location.href = this.href;
-    });
-    $(selector)
-      .find('form.accept')
-      .on('submit', function () {
+    const redirect = document.querySelector<HTMLAnchorElement>('#challenge-redirect');
+    if (redirect) location.href = redirect.href;
+
+    const page = document.querySelector(selector);
+    if (!page) return;
+
+    page.querySelectorAll('form.accept').forEach(form => {
+      form.addEventListener('submit', () => {
         accepting = true;
-        $(this).html('<span class="ddloader"></span>');
+        form.innerHTML = '<span class="ddloader"></span>';
       });
-    $(selector)
-      .find<HTMLFormElement>('form.xhr')
-      .on('submit', function (this: HTMLFormElement, e) {
+    });
+    page.querySelectorAll<HTMLFormElement>('form.xhr').forEach(form => {
+      form.addEventListener('submit', e => {
         e.preventDefault();
-        const $form = $(this);
-        const content = $form.html();
-        window.lishogi.xhr.formToXhr(this).then(reload, () => {
-          $form.html(content);
+        const content = form.innerHTML;
+        window.lishogi.xhr.formToXhr(form).then(reload, () => {
+          form.innerHTML = content;
           window.lishogi.announce({ msg: i18n('failedToCancelChallenge') });
         });
-        $form.html('<span class="ddloader"></span>');
+        form.innerHTML = '<span class="ddloader"></span>';
       });
-    $(selector)
-      .find<HTMLInputElement>('input.friend-autocomplete')
-      .each(function () {
-        const $input = $(this);
-        window.lishogi.userAutocomplete(this, {
-          focus: true,
-          friend: true,
-          onSelect: () => {
-            $input.parents('form').trigger('submit');
-          },
-        });
+    });
+    page.querySelectorAll<HTMLInputElement>('input.friend-autocomplete').forEach(input => {
+      window.lishogi.userAutocomplete(input, {
+        focus: true,
+        friend: true,
+        onSelect: () => {
+          input.form?.submit();
+        },
       });
+    });
   }
 
   init();

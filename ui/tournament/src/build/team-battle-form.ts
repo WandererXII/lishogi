@@ -2,9 +2,8 @@ import { Textcomplete } from '@textcomplete/core';
 import { TextareaEditor } from '@textcomplete/textarea';
 
 window.lishogi.ready.then(() => {
-  $('#form3-teams').each(function () {
-    const textarea = this as HTMLTextAreaElement;
-
+  const textarea = document.querySelector<HTMLTextAreaElement>('#form3-teams');
+  if (textarea)
     new Textcomplete(new TextareaEditor(textarea), [
       {
         id: 'team',
@@ -28,5 +27,4 @@ window.lishogi.ready.then(() => {
         replace: team => `$1${team.id} "${team.name}" by ${team.owner}\n`,
       },
     ]);
-  });
 });

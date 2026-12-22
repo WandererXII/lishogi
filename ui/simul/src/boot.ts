@@ -9,7 +9,7 @@ export function boot(opts: SimulOpts, start: (opts: SimulOpts) => SimulCtrl): Si
       ctrl?.socket.receive(t, d);
     },
   });
-  opts.$side = $('.simul__side').clone();
+  opts.side = document.querySelector('.simul__side')!.cloneNode(true) as HTMLElement;
 
   ctrl = start(opts);
 

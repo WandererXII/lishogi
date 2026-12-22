@@ -266,11 +266,7 @@ function getElSfen(el: HTMLElement): string {
 }
 
 function getElUsi(e: TouchEvent | MouseEvent): string | undefined {
-  return (
-    $(e.target as HTMLElement)
-      .closest('div.pv')
-      .attr('data-usi') || undefined
-  );
+  return (e.target as HTMLElement).closest('div.pv')?.getAttribute('data-usi') || undefined;
 }
 
 function getElUsiList(e: TouchEvent | MouseEvent): string[] {
@@ -280,22 +276,19 @@ function getElUsiList(e: TouchEvent | MouseEvent): string[] {
 }
 
 function getElPvMoves(e: TouchEvent | MouseEvent): (string | null)[] {
-  const pvMoves: (string | null)[] = [];
-
-  $(e.target as HTMLElement)
-    .closest('div.pv')
-    .children()
-    .filter('span.pv-move')
-    .each(function (this: Element) {
-      pvMoves.push($(this).attr('data-board')!);
-    });
-
-  return pvMoves;
+  const pv = (e.target as HTMLElement).closest('div.pv');
+  if (!pv) return [];
+  return Array.from(pv.querySelectorAll(':scope > span.pv-move'), el =>
+    el.getAttribute('data-board'),
+  );
 }
 
 function checkHover(el: HTMLElement, instance: CevalCtrl): void {
   requestIdleCallbackWithFallback(() => {
-    instance.setHovering(getElSfen(el), $(el).find('div.pv:hover').attr('data-usi') || undefined);
+    instance.setHovering(
+      getElSfen(el),
+      el.querySelector('div.pv:hover')?.getAttribute('data-usi') || undefined,
+    );
   });
 }
 
@@ -426,7 +419,7 @@ function renderPvWrapToggle(hide: boolean): VNode {
           el.addEventListener(event, (e: Event) => {
             e.stopPropagation();
             e.preventDefault();
-            $(el).closest('.pv').toggleClass('pv--nowrap');
+            el.closest('.pv')?.classList.toggle('pv--nowrap');
           });
         }
       },

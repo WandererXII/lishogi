@@ -1,29 +1,27 @@
 import { createIconSelector, svgSprite } from 'common/icon-selector';
 
 window.lishogi.ready.then(() => {
+  const form = document.querySelector('.form3')!;
+  const formatSelect = document.querySelector<HTMLSelectElement>('#form3-format');
+  const timeControlSelect = document.querySelector<HTMLSelectElement>(
+    '#form3-timeControlSetup_timeControl',
+  );
+
   function updateFormatClass() {
-    const $select = $('#form3-format');
-    const $form = $('.form3');
-    const selectedValue = $select.val();
-
-    $form.removeClass('f-arena f-robin f-organized');
-
-    $form.addClass(`f-${selectedValue}`);
+    form.classList.remove('f-arena', 'f-robin', 'f-organized');
+    form.classList.add(`f-${formatSelect?.value}`);
   }
   function updateTimeControlClass() {
-    const $select = $('#form3-timeControlSetup_timeControl');
-    const $form = $('.form3');
-    const selectedValue = $select.val();
-
-    $form.removeClass('f-corres f-rt');
-    $form.addClass(`f-${selectedValue == 1 ? 'rt' : 'corres'}`);
+    const isRealTime = timeControlSelect?.value === '1';
+    form.classList.toggle('f-rt', isRealTime);
+    form.classList.toggle('f-corres', !isRealTime);
   }
 
   updateFormatClass();
   updateTimeControlClass();
 
-  $('#form3-format').on('change', updateFormatClass);
-  $('#form3-timeControlSetup_timeControl').on('change', updateTimeControlClass);
+  formatSelect?.addEventListener('change', updateFormatClass);
+  timeControlSelect?.addEventListener('change', updateTimeControlClass);
 
   const selectorInputEl = document.getElementById('form3-icon') as HTMLInputElement;
   const selectorEl = document.getElementById('icon-selector')!;
@@ -43,12 +41,13 @@ window.lishogi.ready.then(() => {
       });
   });
 
-  $('.form-fieldset--toggle').each(function () {
-    const toggle = () => this.classList.toggle('form-fieldset--toggle-off');
-    $(this)
-      .children('legend')
-      .on('click', toggle)
-      .on('keypress', e => e.key == 'Enter' && toggle());
+  document.querySelectorAll('.form-fieldset--toggle').forEach(fieldset => {
+    const toggle = () => fieldset.classList.toggle('form-fieldset--toggle-off');
+    const legend = fieldset.querySelector<HTMLElement>(':scope > legend');
+    legend?.addEventListener('click', toggle);
+    legend?.addEventListener('keypress', e => {
+      if (e.key === 'Enter') toggle();
+    });
   });
 
   document

@@ -87,7 +87,7 @@ export function view(root: AnalyseCtrl): VNode {
             el.onmouseup = () => heightStore.set(`${el.offsetHeight}`);
             el.style.height = `${Number.parseInt(heightStore.get() || '80')}px`;
 
-            $(el).on('keydown', e => {
+            el.addEventListener('keydown', e => {
               if (e.code === 'Escape') el.blur();
             });
           },

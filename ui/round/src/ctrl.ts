@@ -181,8 +181,7 @@ export default class RoundController {
 
     li.pubsub.on('zen', () => {
       if (this.isPlaying()) {
-        const zen = !$('body').hasClass('zen');
-        $('body').toggleClass('zen', zen);
+        const zen = document.body.classList.toggle('zen');
         window.dispatchEvent(new Event('resize'));
         xhr.setZen(zen);
       }
@@ -811,12 +810,11 @@ export default class RoundController {
     const is = this.isPlaying();
     if (was !== is) {
       li.quietMode = is;
-      $('body')
-        .toggleClass('playing', is)
-        .toggleClass(
-          'no-select',
-          is && this.clock && this.clock.millisOf(this.data.player.color) <= 3e5,
-        );
+      document.body.classList.toggle('playing', is);
+      document.body.classList.toggle(
+        'no-select',
+        is && !!this.clock && this.clock.millisOf(this.data.player.color) <= 3e5,
+      );
     }
   };
 
@@ -852,9 +850,9 @@ export default class RoundController {
     this.goneBerserk[color] = true;
     if (color !== this.data.player.color) li.sound.play('berserk');
     this.redraw();
-    $(`<i class="berserk" data-icon="${icons.berserk}">`).appendTo(
-      $(`.game__meta .player.${color} .user-link`),
-    );
+    document.querySelectorAll(`.game__meta .player.${color} .user-link`).forEach(el => {
+      el.insertAdjacentHTML('beforeend', `<i class="berserk" data-icon="${icons.berserk}"></i>`);
+    });
   };
 
   setLoading = (v: boolean, duration = 1500, f: (() => any) | undefined = undefined): void => {

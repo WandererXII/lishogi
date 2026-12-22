@@ -88,8 +88,9 @@ function doRender(ctrl: AnalyseCtrl): VNode {
     {
       hook: {
         insert: vnode => {
-          $(vnode.elm as HTMLElement).on('click', 'tr.symbol', function (this: Element) {
-            ctrl.jumpToGlyphSymbol($(this).data('color'), $(this).data('symbol'));
+          (vnode.elm as HTMLElement).addEventListener('click', e => {
+            const row = (e.target as Element).closest<HTMLElement>('tr.symbol');
+            if (row) ctrl.jumpToGlyphSymbol(row.dataset.color as Color, row.dataset.symbol!);
           });
         },
       },

@@ -1,7 +1,7 @@
 export interface SimulOpts {
   data: SimulData;
   userId: string | null;
-  $side: JQuery;
+  side: HTMLElement;
   socketVersion: number;
   chat: any;
 }

@@ -12,7 +12,7 @@ import {
 import type { DistributionData } from '../interface';
 
 function main(data: DistributionData): void {
-  $<HTMLCanvasElement>('#rating_distribution_chart').each(function (this: HTMLCanvasElement) {
+  document.querySelectorAll<HTMLCanvasElement>('#rating_distribution_chart').forEach(canvas => {
     const ratingAt = (i: number) => 400 + i * 25;
     const arraySum = (arr: number[]) => arr.reduce((a, b) => a + b, 0);
     const sum = arraySum(data.freq);
@@ -23,7 +23,7 @@ function main(data: DistributionData): void {
       cumul.push(arraySum(data.freq.slice(0, i)) / sum);
     }
     const mainColor = new TinyColor(primaryColor()).lighten(20).toString();
-    const gradient = this.getContext('2d')?.createLinearGradient(0, 0, 0, 400);
+    const gradient = canvas.getContext('2d')?.createLinearGradient(0, 0, 0, 400);
     gradient?.addColorStop(0, mainColor);
     gradient?.addColorStop(1, 'transparent');
     const seriesCommonData = (color: string): Partial<ChartDataset<'line'>> => ({
@@ -153,7 +153,7 @@ function main(data: DistributionData): void {
         },
       },
     };
-    new window.Chart(this, config);
+    new window.Chart(canvas, config);
   });
 }
 

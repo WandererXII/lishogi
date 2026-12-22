@@ -48,9 +48,9 @@ export interface TournamentOpts {
   chat: any;
   challenges?: ChallengeData;
   classes: string;
-  $side: JQuery<HTMLElement>;
-  $faq: JQuery<HTMLElement>;
-  $desc: JQuery<HTMLElement>;
+  side: HTMLElement;
+  faq: HTMLElement;
+  desc?: HTMLElement;
   playerManagementButton?: HTMLElement;
   teamEditButton?: HTMLElement;
   socketSend: Socket.Send;

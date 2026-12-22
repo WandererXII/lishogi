@@ -7,30 +7,39 @@ import { bindActivate } from '../util';
 function initialize(ctrl: LobbyController, el: HTMLElement) {
   const f = ctrl.filter.data?.form;
   const isSeek: boolean = ctrl.tab === 'seeks';
-  const $div = $(el);
+  const inputs = el.querySelectorAll('input');
 
   if (f)
     Object.keys(f).forEach(k => {
-      const input = $div.find(`input[name="${k}"]`)[0] as HTMLInputElement | undefined;
+      const input = el.querySelector<HTMLInputElement>(`input[name="${k}"]`);
       // keys saved while signed in (mode, anonymous) are not in the guest form
       if (!input) return;
       // the filter form only has checkboxes
       input.checked = true;
     });
-  else $div.find('input').prop('checked', true);
+  else
+    inputs.forEach(input => {
+      input.checked = true;
+    });
 
-  $('.f-real_time').toggleClass('none', isSeek);
-  $('.f-seeks').toggleClass('none', !isSeek);
+  document.querySelectorAll('.f-real_time').forEach(e => {
+    e.classList.toggle('none', isSeek);
+  });
+  document.querySelectorAll('.f-seeks').forEach(e => {
+    e.classList.toggle('none', !isSeek);
+  });
 
-  const save = () => ctrl.filter.save($div.find('form')[0] as HTMLFormElement);
+  const save = () => ctrl.filter.save(el.querySelector('form')!);
 
-  $div.find('input').on('change', save);
-  $div.find('button.reset').on('click', () => {
+  inputs.forEach(input => {
+    input.addEventListener('change', save);
+  });
+  el.querySelector('button.reset')?.addEventListener('click', () => {
     ctrl.filter.save(null);
     ctrl.filter.open = false;
     ctrl.redraw();
   });
-  $div.find('button.apply').on('click', () => {
+  el.querySelector('button.apply')?.addEventListener('click', () => {
     ctrl.filter.open = false;
     ctrl.redraw();
   });

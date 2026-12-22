@@ -3,7 +3,7 @@ export interface LishogiModules {
   dasher?: () => Promise<any>;
   editor?: (opts: any) => any;
   keyboardMove?: (opts: any) => any;
-  miscCli?: (opts: { $wrap: JQuery; toggle: () => void }) => any;
+  miscCli?: (opts: { input: HTMLInputElement; toggle: () => void }) => any;
   miscExpandText?: () => void;
   miscConfetti: (canvas: HTMLCanvasElement) => void;
   notify?: (opts: any) => any;

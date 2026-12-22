@@ -6,7 +6,7 @@ export function boot(
   opts: TournamentOpts,
   start: (opts: TournamentOpts) => TournamentController,
 ): TournamentController {
-  $('body').data('tournament-id', opts.data.id);
+  document.body.dataset.tournamentId = opts.data.id;
   let ctrl: TournamentController | undefined;
 
   opts.socketSend = wsConnect(`/tournament/${opts.data.id}/socket/v4`, opts.data.socketVersion!, {

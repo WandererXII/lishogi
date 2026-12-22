@@ -16,11 +16,12 @@ function start(opts: TournamentOpts): TournamentController {
   const element = document.querySelector('main.tour')!;
 
   opts.classes = element.getAttribute('class')!;
-  opts.$side = $('.tour__side').clone();
-  opts.$faq = $('.tour__faq').clone();
-  opts.$desc = $('.tour__desc').clone();
-  opts.playerManagementButton = opts.$side.find('.manage-players')[0];
-  opts.teamEditButton = opts.$side.find('.tour-team-edit')[0];
+  opts.side = element.querySelector('.tour__side')!.cloneNode(true) as HTMLElement;
+  opts.faq = element.querySelector('.tour__faq')!.cloneNode(true) as HTMLElement;
+  opts.desc = element.querySelector('.tour__desc')?.cloneNode(true) as HTMLElement | undefined;
+  opts.playerManagementButton =
+    opts.side.querySelector<HTMLElement>('.manage-players') ?? undefined;
+  opts.teamEditButton = opts.side.querySelector<HTMLElement>('.tour-team-edit') ?? undefined;
 
   const ctrl = new makeCtrl(opts, redraw);
 

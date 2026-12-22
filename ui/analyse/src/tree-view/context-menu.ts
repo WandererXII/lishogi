@@ -148,13 +148,18 @@ export default function (e: MouseEvent | TouchEvent, opts: Opts): void {
     pos = { x: 0, y: 0 };
   }
 
-  const el = $(`#${elementId}`)[0] || $(`<div id="${elementId}">`).appendTo($('body'))[0];
+  let el = document.getElementById(elementId);
+  if (!el) {
+    el = document.createElement('div');
+    el.id = elementId;
+    document.body.appendChild(el);
+  }
   opts.root.contextMenuPath = opts.path;
   function close(e: MouseEvent) {
     if (e.button === 2) return; // right click
     opts.root.contextMenuPath = undefined;
     document.removeEventListener('click', close, false);
-    $(`#${elementId}`).removeClass('visible');
+    document.getElementById(elementId)?.classList.remove('visible');
     opts.root.redraw();
   }
   document.addEventListener('click', close, false);

@@ -149,7 +149,9 @@ function inputs(ctrl: AnalyseCtrl): VNode | undefined {
             hook: bind(
               'click',
               _ => {
-                const kif = $('.copyables .kif textarea').val() as string;
+                const kif = document.querySelector<HTMLTextAreaElement>(
+                  '.copyables .kif textarea',
+                )!.value;
                 if (kif !== notationExport.renderFullKif(ctrl)) ctrl.changeNotation(kif);
               },
               ctrl.redraw,
@@ -188,7 +190,9 @@ function inputs(ctrl: AnalyseCtrl): VNode | undefined {
                 hook: bind(
                   'click',
                   _ => {
-                    const csa = $('.copyables .csa textarea').val() as string;
+                    const csa = document.querySelector<HTMLTextAreaElement>(
+                      '.copyables .csa textarea',
+                    )!.value;
                     if (csa !== notationExport.renderFullCsa(ctrl)) ctrl.changeNotation(csa);
                   },
                   ctrl.redraw,
@@ -380,7 +384,8 @@ function allControls(ctrl: AnalyseCtrl) {
 
 function forceInnerCoords(ctrl: AnalyseCtrl, v: boolean) {
   if (ctrl.data.pref.coords == prefs.coords.OUTSIDE) {
-    $('body').toggleClass('coords-in', v).toggleClass('coords-out', !v);
+    document.body.classList.toggle('coords-in', v);
+    document.body.classList.toggle('coords-out', !v);
   }
 }
 
@@ -406,9 +411,9 @@ export default function (ctrl: AnalyseCtrl): VNode {
       hook: {
         insert: () => {
           forceInnerCoords(ctrl, needsInnerCoords);
-          if (!!playerBars != $('body').hasClass('header-margin')) {
+          if (!!playerBars != document.body.classList.contains('header-margin')) {
             requestAnimationFrame(() => {
-              $('body').toggleClass('header-margin', !!playerBars);
+              document.body.classList.toggle('header-margin', !!playerBars);
               ctrl.shogiground.refreshBounds();
               ctrl.redraw();
             });
@@ -498,7 +503,7 @@ export default function (ctrl: AnalyseCtrl): VNode {
         'aside.analyse__side',
         {
           hook: onInsert(elm => {
-            ctrl.opts.$side?.length && $(elm).replaceWith(ctrl.opts.$side);
+            if (ctrl.opts.side) elm.replaceWith(ctrl.opts.side);
           }),
         },
         (study
@@ -522,28 +527,30 @@ export default function (ctrl: AnalyseCtrl): VNode {
                 : null,
             ]
         ).concat(
-          ctrl.opts.$meta
+          ctrl.opts.meta
             ? h('div.meta', {
                 hook: onInsert(el => {
-                  $(el).replaceWith(ctrl.opts.$meta!);
+                  el.replaceWith(ctrl.opts.meta!);
                 }),
               })
             : null,
-          ctrl.opts.$streamers
+          ctrl.opts.streamers
             ? h('div.context-streamers', {
                 hook: onInsert(el => {
-                  $(el).replaceWith(ctrl.opts.$streamers!.removeClass('none'));
+                  const streamers = ctrl.opts.streamers!;
+                  streamers.classList.remove('none');
+                  el.replaceWith(streamers);
                 }),
               })
             : null,
-          ctrl.opts.$buttons
+          ctrl.opts.buttons
             ? h('section.game__buttons', {
                 hook: onInsert(el => {
-                  const $buttons = ctrl.opts.$buttons!;
-                  const $rematch = $buttons.find('.rematch');
-                  if (ctrl.canRematch()) $rematch.on('click', ctrl.toggleRematch);
-                  else $rematch.remove();
-                  $(el).replaceWith($buttons);
+                  const buttons = ctrl.opts.buttons!;
+                  const rematch = buttons.querySelector('.rematch');
+                  if (ctrl.canRematch()) rematch?.addEventListener('click', ctrl.toggleRematch);
+                  else rematch?.remove();
+                  el.replaceWith(buttons);
                 }),
               })
             : null,

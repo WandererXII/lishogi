@@ -3,15 +3,19 @@ import { modalJs } from 'common/modal';
 import { escapeHtml } from 'common/string';
 import { i18n, i18nFormat } from 'i18n';
 
-function main(opts: { $wrap: JQuery; toggle: () => void }): void {
-  const $input = opts.$wrap.find<HTMLInputElement>('input');
+function main(opts: { input: HTMLInputElement; toggle: () => void }): void {
+  const { input, toggle } = opts;
+  const closeIfOpen = () => {
+    if (document.body.classList.contains('clinput')) toggle();
+  };
   function submit(query: string) {
-    $input.val('').trigger('blur');
+    input.value = '';
+    input.blur();
     execute(query);
-    $('body').hasClass('clinput') && opts.toggle();
+    closeIfOpen();
   }
   window.lishogi
-    .userAutocomplete($input[0], {
+    .userAutocomplete(input, {
       tag: 'a',
       focus: true,
       friend: true,
@@ -19,10 +23,8 @@ function main(opts: { $wrap: JQuery; toggle: () => void }): void {
       onEnter: submit,
     })
     .then(() => {
-      $input.on('blur', e => {
-        if (e.target !== document.activeElement) {
-          $('body').hasClass('clinput') && opts.toggle();
-        }
+      input.addEventListener('blur', () => {
+        if (input !== document.activeElement) closeIfOpen();
       });
     });
 }

@@ -114,31 +114,27 @@ function parseLink(a: HTMLAnchorElement): Parsed | undefined {
 }
 
 function expandYoutube(a: Candidate) {
-  const $iframe = $(
-    `<div class="embed-wrap"><div class="embed"><iframe src="${a.src}" credentialless></iframe></div></div>`,
-  );
-  $(a.element).replaceWith($iframe);
-  return $iframe;
+  const wrap = document.createElement('div');
+  wrap.className = 'embed-wrap';
+  wrap.innerHTML = `<div class="embed"><iframe src="${a.src}" credentialless></iframe></div>`;
+  a.element.replaceWith(wrap);
+  return wrap.querySelector('iframe')!;
 }
 
 function expandYoutubes(as: Candidate[], wait = 100) {
   wait = Math.min(1500, wait);
   const a = as.shift();
   if (a)
-    expandYoutube(a)
-      .find('iframe')
-      .on('load', () => setTimeout(() => expandYoutubes(as, wait + 200), wait));
+    expandYoutube(a).addEventListener('load', () =>
+      setTimeout(() => expandYoutubes(as, wait + 200), wait),
+    );
 }
 
 let twitterLoaded = false;
 function expandTwitter(a: Candidate) {
-  $(a.element).replaceWith(
-    $(
-      `<blockquote class="twitter-tweet" data-dnt="true" data-theme="${isLight ? 'light' : 'dark'}"><a href="${
-        a.src
-      }">${a.src}</a></blockquote>`,
-    ),
-  );
+  a.element.outerHTML = `<blockquote class="twitter-tweet" data-dnt="true" data-theme="${
+    isLight ? 'light' : 'dark'
+  }"><a href="${a.src}">${a.src}</a></blockquote>`;
   if (!twitterLoaded) {
     twitterLoaded = true;
 

@@ -623,13 +623,14 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   speech.setup();
 
   window.lishogi.pubsub.on('zen', () => {
-    const zen = !$('body').hasClass('zen');
-    $('body').toggleClass('zen', zen);
+    const zen = document.body.classList.toggle('zen');
     window.dispatchEvent(new Event('resize'));
     xhr.setZen(zen);
   });
-  $('body').addClass('playing'); // for zen
-  $('#zentog').on('click', () => window.lishogi.pubsub.emit('zen'));
+  document.body.classList.add('playing'); // for zen
+  document
+    .getElementById('zentog')
+    ?.addEventListener('click', () => window.lishogi.pubsub.emit('zen'));
 
   return {
     vm,

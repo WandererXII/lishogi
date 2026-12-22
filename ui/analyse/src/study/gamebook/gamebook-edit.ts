@@ -31,7 +31,7 @@ export function render(ctrl: AnalyseCtrl): VNode {
     () => {
       study.commentForm.start(study.data.chapter.id, ctrl.path, ctrl.node);
       study.vm.toolTab('comments');
-      requestIdleCallbackWithFallback(() => $('#comment-text').trigger('focus'));
+      requestIdleCallbackWithFallback(() => document.getElementById('comment-text')?.focus());
     },
     ctrl.redraw,
   );

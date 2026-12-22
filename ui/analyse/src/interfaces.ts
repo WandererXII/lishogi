@@ -58,11 +58,11 @@ export interface AnalyseOpts {
   socketSend: Socket.Send;
   study?: any;
   tagTypes?: string;
-  $side?: JQuery;
-  $meta?: JQuery; // separated to prevent chat layout shift
-  $streamers?: JQuery;
-  $buttons?: JQuery;
-  $underboard?: JQuery;
+  side?: HTMLElement;
+  meta?: HTMLElement; // separated to prevent chat layout shift
+  streamers?: HTMLElement;
+  buttons?: HTMLElement;
+  underboard?: HTMLElement;
   chat: any;
   socketVersion: number;
   playerId?: string;

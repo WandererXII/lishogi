@@ -15,7 +15,7 @@ function main(): void {
       const html = await rsp.text();
       if (id < shown) return;
       shown = id;
-      $('.simul-list__content').html(html);
+      document.querySelector('.simul-list__content')!.innerHTML = html;
       window.lishogi.pubsub.emit('content_loaded');
     } catch (_) {}
   });

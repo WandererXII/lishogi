@@ -1,21 +1,22 @@
 import { i18n } from 'i18n';
 
 window.lishogi.ready.then(() => {
-  const $button = $('button.report-block');
-  const $label = $button.find('span');
-  const label = $label.text();
-  $button.on('click', () => {
-    $button.prop('disabled', true);
-    $label.text(i18n('blocking'));
+  const button = document.querySelector<HTMLButtonElement>('button.report-block');
+  const labelEl = button?.querySelector('span');
+  if (!button || !labelEl) return;
+  const label = labelEl.textContent;
+  button.addEventListener('click', () => {
+    button.disabled = true;
+    labelEl.textContent = i18n('blocking');
     window.lishogi.xhr
-      .json('POST', $button.data('action'))
+      .json('POST', button.dataset.action!)
       .then(res => {
         if (!res.blocking) throw res;
-        $label.text(i18n('blocked'));
+        labelEl.textContent = i18n('blocked');
       })
       .catch(() => {
-        $label.text(label);
-        $button.prop('disabled', false);
+        labelEl.textContent = label;
+        button.disabled = false;
         window.lishogi.announce({ msg: i18n('failedToBlock') });
       });
   });

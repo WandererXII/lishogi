@@ -20,7 +20,7 @@ export function boot(
 
   let ctrl: RoundController | undefined;
   let chat: ChatCtrl | undefined;
-  if (data.tournament) $('body').data('tournament-id', data.tournament.id);
+  if (data.tournament) document.body.dataset.tournamentId = data.tournament.id;
 
   // not ideal - flashes blue/gray board
   const bodyCls = document.body.classList;
@@ -72,21 +72,24 @@ export function boot(
     events: {
       tvSelect(o: any) {
         if (data.tv && data.tv.channel == o.channel) li.reload();
-        else
-          $(`.tv-channels .${o.channel} .champion`).html(
-            o.player
+        else {
+          const champion = document.querySelector(`.tv-channels .${o.channel} .champion`);
+          if (champion)
+            champion.innerHTML = o.player
               ? [o.player.title, o.player.name, o.player.rating].filter(x => x).join('&nbsp')
-              : i18n('anonymousUser'),
-          );
+              : i18n('anonymousUser');
+        }
       },
       endData() {
         window.lishogi.xhr
           .text('GET', `${data.tv ? '/tv' : ''}/${data.game.id}/${data.player.color}/sides`)
           .then(html => {
-            const $html = $(html);
-            const $meta = $html.find('.game__meta');
-            $meta.length && $('.game__meta').replaceWith($meta);
-            $('.crosstable').replaceWith($html.find('.crosstable'));
+            const sides = new DOMParser().parseFromString(html, 'text/html');
+            const meta = sides.querySelector('.game__meta');
+            if (meta) document.querySelector('.game__meta')?.replaceWith(meta);
+            // round sides wrap the crosstable in another .crosstable, tv sides don't
+            const crosstable = Array.from(sides.querySelectorAll('.crosstable')).pop();
+            if (crosstable) document.querySelector('.crosstable')?.replaceWith(crosstable);
             startTournamentClock();
             li.pubsub.emit('content_loaded');
           });
@@ -136,12 +139,16 @@ export function boot(
     chat = makeChat(chatOpts as ChatOpts);
   }
   startTournamentClock();
-  $('.round__now-playing .move-on input')
-    .on('change', ctrl.moveOn.toggle)
-    .prop('checked', ctrl.moveOn.get());
-  $('.round__now-playing .now-playing').on('click', 'a', e => {
-    // no leave warning when switching to another game
-    if (!e.ctrlKey && !e.metaKey && !e.shiftKey) li.properReload = true;
+  const moveOn = document.querySelector<HTMLInputElement>('.round__now-playing .move-on input');
+  if (moveOn) {
+    moveOn.addEventListener('change', ctrl.moveOn.toggle);
+    moveOn.checked = ctrl.moveOn.get();
+  }
+  document.querySelectorAll<HTMLElement>('.round__now-playing .now-playing a').forEach(a => {
+    a.addEventListener('click', e => {
+      // no leave warning when switching to another game
+      if (!e.ctrlKey && !e.metaKey && !e.shiftKey) li.properReload = true;
+    });
   });
   if (location.pathname.lastIndexOf('/round-next/', 0) === 0)
     history.replaceState(null, '', `/${data.game.id}`);
@@ -151,7 +158,7 @@ export function boot(
   else if (location.pathname.length === 13 && data.player.user)
     history.replaceState(null, '', `/${data.game.id}/${data.player.color}`);
 
-  $('#zentog').on('click', () => li.pubsub.emit('zen'));
+  document.getElementById('zentog')?.addEventListener('click', () => li.pubsub.emit('zen'));
   li.storage.make('reload-round-tabs').listen(li.reload);
 
   return ctrl;

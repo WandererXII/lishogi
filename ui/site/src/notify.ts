@@ -7,9 +7,11 @@ export function notifyApp(): typeof window.lishogi.notifyApp {
   let instance: any;
   let booted: boolean;
   let pending: { data: any; incoming?: boolean } | undefined;
-  const $toggle = $('#notify-toggle');
-  const setCount = (nb: number) => $toggle.find('span').attr('data-count', nb);
-  const isVisible = () => $('#notify-app').is(':visible');
+  const toggle = document.getElementById('notify-toggle');
+  const app = document.getElementById('notify-app');
+  const setCount = (nb: number) =>
+    toggle?.querySelector('span')?.setAttribute('data-count', `${nb}`);
+  const isVisible = () => !!document.getElementById('notify-app')?.getClientRects().length;
   const permissionChanged = () => {
     if (instance) instance.redraw();
   };
@@ -23,7 +25,7 @@ export function notifyApp(): typeof window.lishogi.notifyApp {
     if (data) pending = { data, incoming };
     if (booted) return;
     booted = true;
-    $('#notify-app').html(initiatingHtml);
+    if (app) app.innerHTML = initiatingHtml;
     loadCssPath('notify');
     loadLishogiScript('notify').then(
       () => {
@@ -40,7 +42,7 @@ export function notifyApp(): typeof window.lishogi.notifyApp {
       },
       () => {
         booted = false;
-        $('#notify-app').empty();
+        if (app) app.innerHTML = '';
       },
     );
   };
@@ -68,14 +70,14 @@ export function notifyApp(): typeof window.lishogi.notifyApp {
     if (!instance) setCount(0);
   });
 
-  $toggle
-    .on('mouseover click', () => load())
-    .on('click', () => {
-      if ('Notification' in window) Notification.requestPermission(() => permissionChanged());
-      setTimeout(() => {
-        if (instance && isVisible()) instance.setVisible();
-      }, 200);
-    });
+  toggle?.addEventListener('mouseover', () => load());
+  toggle?.addEventListener('click', () => {
+    load();
+    if ('Notification' in window) Notification.requestPermission(() => permissionChanged());
+    setTimeout(() => {
+      if (instance && isVisible()) instance.setVisible();
+    }, 200);
+  });
 
   return {
     update(data: any, incoming: boolean) {

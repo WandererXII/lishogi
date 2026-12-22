@@ -24,18 +24,20 @@ export default function (ctrl: TournamentController): VNode {
   else if (ctrl.data.isStarted) handler = started;
   else handler = created;
 
-  const desc = h('div', {
-    hook: onInsert(el => $(el).replaceWith(ctrl.opts.$desc)),
-  });
+  const desc = ctrl.opts.desc
+    ? h('div', {
+        hook: onInsert(el => el.replaceWith(ctrl.opts.desc!)),
+      })
+    : null;
 
   const faq = h('div', {
-    hook: onInsert(el => $(el).replaceWith(ctrl.opts.$faq)),
+    hook: onInsert(el => el.replaceWith(ctrl.opts.faq)),
   });
 
   return h(`main.${ctrl.opts.classes}`, [
     h('aside.tour__side', {
       hook: onInsert(el => {
-        $(el).replaceWith(ctrl.opts.$side);
+        el.replaceWith(ctrl.opts.side);
         ctrl.opts.chat && makeChat(ctrl.opts.chat);
       }),
     }),

@@ -490,12 +490,13 @@ export default class AnalyseCtrl {
       .then((data: AnalyseData) => {
         this.reloadData(data, false);
         this.localWork = true;
-        const $selSpan = $('.mselect__label span');
         const icon = getPerfIcon(data.game.variant.key);
-        $selSpan.attr('data-icon', icon);
-        $selSpan.text(i18nVariant(data.game.variant.key));
-        $('nav.mselect__list a').each(function (this: HTMLElement) {
-          $(this).toggleClass('current', $(this).data('icon') === icon);
+        document.querySelectorAll<HTMLElement>('.mselect__label span').forEach(el => {
+          el.dataset.icon = icon;
+          el.textContent = i18nVariant(data.game.variant.key);
+        });
+        document.querySelectorAll<HTMLElement>('nav.mselect__list a').forEach(el => {
+          el.classList.toggle('current', el.dataset.icon === icon);
         });
         this.userJump(this.mainlinePathToPly(this.tree.lastPly()));
         this.redraw();
@@ -994,7 +995,8 @@ export default class AnalyseCtrl {
   };
 
   // the server only renders the button if the game can have a rematch
-  canRematch = (): boolean => !!this.opts.playerId && !!this.opts.$buttons?.find('.rematch').length;
+  canRematch = (): boolean =>
+    !!this.opts.playerId && !!this.opts.buttons?.querySelector('.rematch');
 
   toggleRematch = (): void => {
     this.socket.send(this.offeringRematch ? 'rematch-no' : 'rematch-yes');

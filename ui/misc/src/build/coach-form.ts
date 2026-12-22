@@ -1,7 +1,7 @@
 import { initCoverImageUpload } from '../image-upload';
 
 window.lishogi.ready.then(() => {
-  const $editor = $('.coach-edit');
+  const editor = document.querySelector('.coach-edit')!;
 
   const langInput = document.getElementById('form3-languages') as HTMLInputElement;
   if (langInput) {
@@ -19,12 +19,15 @@ window.lishogi.ready.then(() => {
 
   let modified = false;
   setTimeout(() => {
-    $editor.find('input, textarea, select').on('input paste change keyup', () => {
-      modified = true;
+    editor.querySelectorAll('input, textarea, select').forEach(el => {
+      for (const event of ['input', 'paste', 'change', 'keyup'])
+        el.addEventListener(event, () => {
+          modified = true;
+        });
     });
   }, 0);
   setTimeout(() => {
-    $editor.find('form').on('submit', () => {
+    editor.querySelector('form')?.addEventListener('submit', () => {
       modified = false;
     });
   }, 0);

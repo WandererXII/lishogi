@@ -58,7 +58,7 @@ function renderTags(chapter: StudyChapter, submit: any, types: string[]): VNode 
               selectedType = el.value;
               el.addEventListener('change', _ => {
                 selectedType = el.value;
-                $(el).parents('tr').find('input').trigger('focus');
+                el.closest('tr')?.querySelector('input')?.focus();
               });
             },
             postpatch: (_, vnode) => {

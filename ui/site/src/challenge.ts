@@ -6,26 +6,28 @@ export function challengeApp(): typeof window.lishogi.challengeApp {
   let instance: ReturnType<NonNullable<typeof window.lishogi.modules.challenge>> | undefined;
   let booted = false;
   let pending: any;
-  const $toggle = $('#challenge-toggle');
+  const toggle = document.getElementById('challenge-toggle');
+  const app = document.getElementById('challenge-app');
   const setCount = (nb: number) => {
-    $toggle.find('span').attr('data-count', nb);
+    toggle?.querySelector('span')?.setAttribute('data-count', `${nb}`);
   };
-  $toggle.on('mouseover click', () => {
-    if (instance) instance.retry();
-    else load();
-  });
+  for (const event of ['mouseover', 'click'])
+    toggle?.addEventListener(event, () => {
+      if (instance) instance.retry();
+      else load();
+    });
   const load = (data?: any) => {
     if (data) pending = data;
     if (booted) return;
     booted = true;
-    $('#challenge-app').html(initiatingHtml);
+    if (app) app.innerHTML = initiatingHtml;
     loadCssPath('challenge');
     loadLishogiScript('challenge').then(
       () => {
         instance = window.lishogi.modules.challenge!({
           data: pending,
           show: () => {
-            if (!$('#challenge-app').is(':visible')) $toggle.trigger('click');
+            if (!document.getElementById('challenge-app')?.getClientRects().length) toggle?.click();
           },
           setCount,
         });
@@ -33,7 +35,7 @@ export function challengeApp(): typeof window.lishogi.challengeApp {
       },
       () => {
         booted = false;
-        $('#challenge-app').empty();
+        if (app) app.innerHTML = '';
       },
     );
   };
@@ -48,7 +50,7 @@ export function challengeApp(): typeof window.lishogi.challengeApp {
     disconnected = false;
     if (instance) instance.reload();
     else if (booted) pending = undefined;
-    else if ($toggle.length)
+    else if (toggle)
       window.lishogi.xhr
         .json('GET', '/challenge')
         .then((d: any) => {
@@ -65,7 +67,7 @@ export function challengeApp(): typeof window.lishogi.challengeApp {
       else instance.update(data);
     },
     open: () => {
-      $toggle.trigger('click');
+      toggle?.click();
     },
   };
 }

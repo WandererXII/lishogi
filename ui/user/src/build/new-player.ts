@@ -1,15 +1,19 @@
 // preload so that highligh animations can play right away
 setTimeout(() => {
-  $('#top .dasher .toggle').trigger('mouseover');
+  document
+    .querySelector('#top .dasher .toggle')
+    ?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
 }, 500);
 
 // dasher preferences
-$(".row[href='']").on('click', e => {
-  e.stopPropagation();
-  e.preventDefault();
-  $('.dasher > .toggle').trigger('click');
-  window.scrollTo(0, 0);
-  setTimeout(triggerHighlights, 500);
+document.querySelectorAll(".row[href='']").forEach(row => {
+  row.addEventListener('click', e => {
+    e.stopPropagation();
+    e.preventDefault();
+    document.querySelector<HTMLElement>('.dasher > .toggle')?.click();
+    window.scrollTo(0, 0);
+    setTimeout(triggerHighlights, 500);
+  });
 });
 
 function triggerHighlights(): void {

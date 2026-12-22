@@ -38,12 +38,14 @@ export default function boot(
       },
       reload_timeline: () => {
         window.lishogi.xhr.text('GET', '/timeline').then(html => {
-          $('.timeline').html(html);
+          const timeline = document.querySelector('.timeline');
+          if (timeline) timeline.innerHTML = html;
           window.lishogi.pubsub.emit('content_loaded');
         });
       },
       featured: (o: any) => {
-        $('.lobby__tv').html(o.html);
+        const tv = document.querySelector('.lobby__tv');
+        if (tv) tv.innerHTML = o.html;
         window.lishogi.pubsub.emit('content_loaded');
       },
       redirect: (e: any) => {
@@ -60,15 +62,15 @@ export default function boot(
   }).send;
 
   opts.hookLike = getParameterByName('hook_like');
-  opts.blindMode = $('body').hasClass('blind-mode');
+  opts.blindMode = document.body.classList.contains('blind-mode');
 
   ctrl = start(opts);
 
-  const $startButtons = $('.lobby__start');
   const clickEvent = opts.blindMode ? 'click' : 'mousedown';
 
   const openSetup = (el: HTMLElement) => {
-    $(el).addClass('active').siblings().removeClass('active');
+    for (const sibling of el.parentElement!.children)
+      sibling.classList.toggle('active', sibling === el);
     const cls = el.classList;
     const sKey = cls.contains('config_hook')
       ? 'hook'
@@ -79,17 +81,19 @@ export default function boot(
     ctrl.redraw();
   };
 
-  $startButtons
-    .find('button:not(.disabled)')
-    .on(clickEvent, function (this: HTMLElement) {
-      openSetup(this);
-      return false;
-    })
-    .on('click', function (this: HTMLElement, e: Event) {
-      // Enter/Space fire a click with no pointer (detail 0); mousedown already handled pointer clicks
-      if (!opts.blindMode && (e as MouseEvent).detail === 0) openSetup(this);
-      return false;
+  document.querySelectorAll<HTMLElement>('.lobby__start button:not(.disabled)').forEach(button => {
+    button.addEventListener(clickEvent, e => {
+      e.preventDefault();
+      e.stopPropagation();
+      openSetup(button);
     });
+    button.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      // Enter/Space fire a click with no pointer (detail 0); mousedown already handled pointer clicks
+      if (!opts.blindMode && e.detail === 0) openSetup(button);
+    });
+  });
 
   const hash = location.hash;
 

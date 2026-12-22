@@ -84,11 +84,11 @@ export function noteView(ctrl: NoteCtrl): VNode[] {
       },
       hook: {
         insert(vnode) {
-          const $el = $(vnode.elm as HTMLTextAreaElement);
+          const el = vnode.elm as HTMLTextAreaElement;
+          el.value = text;
           // `input` fires after the pasted/typed text is in the textarea
-          $el.val(text).on('input change', () => {
-            ctrl.post($el.val()!);
-          });
+          for (const event of ['input', 'change'])
+            el.addEventListener(event, () => ctrl.post(el.value));
         },
       },
     }),

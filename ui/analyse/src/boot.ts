@@ -2,15 +2,18 @@ import { wsConnect } from 'common/ws';
 import type AnalyseCtrl from './ctrl';
 import type { AnalyseOpts } from './interfaces';
 
+const cloneElement = (selector: string) =>
+  document.querySelector(selector)?.cloneNode(true) as HTMLElement | undefined;
+
 export function replay(opts: AnalyseOpts, start: (opts: AnalyseOpts) => AnalyseCtrl): AnalyseCtrl {
   let ctrl: AnalyseCtrl | undefined;
 
   const data = opts.data;
 
-  opts.$meta = $('.analyse__side .game__meta').clone();
-  opts.$streamers = $('.analyse__side .context-streamers').clone();
-  opts.$buttons = $('.analyse__side .game__buttons').clone();
-  opts.$underboard = $('.analyse__underboard').clone();
+  opts.meta = cloneElement('.analyse__side .game__meta');
+  opts.streamers = cloneElement('.analyse__side .context-streamers');
+  opts.buttons = cloneElement('.analyse__side .game__buttons');
+  opts.underboard = cloneElement('.analyse__underboard');
 
   const socketUrl = opts.playerId
     ? `/play/${data.game.id}${opts.playerId}/v6`
@@ -41,7 +44,7 @@ export function replay(opts: AnalyseOpts, start: (opts: AnalyseOpts) => AnalyseC
 export function study(opts: AnalyseOpts, start: (opts: AnalyseOpts) => AnalyseCtrl): AnalyseCtrl {
   let ctrl: AnalyseCtrl | undefined;
 
-  opts.$streamers = $('.context-streamers').clone();
+  opts.streamers = cloneElement('.context-streamers');
 
   opts.socketSend = wsConnect(`/study/${opts.study.id}/socket/v5`, opts.socketVersion, {
     options: { reloadOnResume: true },
@@ -59,7 +62,7 @@ export function analysis(
 ): AnalyseCtrl {
   let ctrl: AnalyseCtrl | undefined;
 
-  opts.$side = $('.analyse__side').clone();
+  opts.side = cloneElement('.analyse__side');
   opts.socketSend = wsConnect('/analysis/socket/v4', false, {
     receive: (t: string, d: any) => {
       ctrl?.socket.receive(t, d);

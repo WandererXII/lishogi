@@ -124,8 +124,6 @@ function setupTagify(elm: HTMLTextAreaElement) {
           tagi.loading(false).dropdown.show.call(tagi, term); // render the suggestions dropdown
         });
     });
-    $<HTMLInputElement>('.tagify__input').each(function (this: HTMLInputElement) {
-      this.focus();
-    });
+    document.querySelector<HTMLElement>('.tagify__input')?.focus();
   });
 }

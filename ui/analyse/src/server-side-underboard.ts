@@ -12,7 +12,7 @@ import { baseUrl } from './util';
 export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
   const li = window.lishogi;
 
-  $(element).replaceWith(ctrl.opts.$underboard!);
+  element.replaceWith(ctrl.opts.underboard!);
   applyNotationPreferences();
 
   const data = ctrl.data;

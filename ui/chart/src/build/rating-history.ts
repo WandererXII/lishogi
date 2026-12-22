@@ -58,17 +58,19 @@ const oneDay = 24 * 60 * 60 * 1000;
 const dateFormat = (d: Date) => d.toLocaleDateString(undefined, { timeZone: 'UTC' });
 
 function main(ratingHistoryOpts: { data: string; singlePerfKey?: string }): void {
-  $('.spinner').remove();
+  document.querySelectorAll('.spinner').forEach(el => {
+    el.remove();
+  });
 
-  const $el = $('canvas.rating-history');
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.rating-history');
   // the profile shows a stub instead of the chart for lame users
-  if (!$el.length) return;
+  if (!canvas) return;
   const data = JSON.parse(ratingHistoryOpts.data) as PerfRatingHistory[];
   const singlePerfKey = ratingHistoryOpts.singlePerfKey;
 
   const singlePerfIndex = data.findIndex(x => x.name === singlePerfKey);
   if (singlePerfKey && !data[singlePerfIndex]?.points.length) {
-    $el.hide();
+    canvas.style.display = 'none';
     return;
   }
   const allData = makeDatasets(1, { data, singlePerfKey }, singlePerfIndex);
@@ -160,7 +162,7 @@ function main(ratingHistoryOpts: { data: string; singlePerfKey?: string }): void
       },
     },
   };
-  const chart = new window.Chart($el[0] as HTMLCanvasElement, config);
+  const chart = new window.Chart(canvas, config);
 
   const buttons: { t: TimeButton; start: dayjs.Dayjs }[] = [
     { t: '1m', start: endDate.subtract(1, 'M') },
@@ -172,19 +174,24 @@ function main(ratingHistoryOpts: { data: string; singlePerfKey?: string }): void
   ];
   const timeBtn = (b: { t: TimeButton; start: dayjs.Dayjs }) =>
     `<button class = "btn-rack__btn ${initial.isSame(b.start) ? 'active' : ''}">${b.t}</button>`;
-  $('.time-selector-buttons').html(
-    buttons
+  const timeSelector = document.querySelector('.time-selector-buttons');
+  if (timeSelector) {
+    timeSelector.innerHTML = buttons
       .filter(b => startDate.isBefore(b.start) || b.t === 'all')
       .map(b => timeBtn(b))
-      .join(''),
-  );
-  $('.time-selector-buttons').on('click', 'button', function (this: HTMLButtonElement) {
-    const b = buttons.find(b => b.t === this.textContent);
-    if (!b) return;
-    $('.time-selector-buttons button').removeClass('active');
-    chart.zoomScale('x', { min: b.start.valueOf(), max: endDate.valueOf() });
-    this.classList.add('active');
-  });
+      .join('');
+    const btnEls = timeSelector.querySelectorAll('button');
+    btnEls.forEach(btnEl => {
+      btnEl.addEventListener('click', () => {
+        const b = buttons.find(b => b.t === btnEl.textContent);
+        if (!b) return;
+        chart.zoomScale('x', { min: b.start.valueOf(), max: endDate.valueOf() });
+        btnEls.forEach(el => {
+          el.classList.toggle('active', el === btnEl);
+        });
+      });
+    });
+  }
   chart.zoomScale('x', { min: initial.valueOf(), max: endDate.valueOf() });
 }
 
