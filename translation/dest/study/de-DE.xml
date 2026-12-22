@@ -1,183 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="private">Privat</string>
-  <string name="myStudies">Meine Studien</string>
-  <string name="studiesIContributeTo">Studien, an denen ich mitwirke</string>
-  <string name="myPublicStudies">Meine öffentlichen Studien</string>
-  <string name="myPrivateStudies">Meine privaten Studien</string>
-  <string name="myFavoriteStudies">Meine Lieblingsstudien</string>
-  <string name="whatAreStudies">Was sind Studien?</string>
-  <string name="allStudies">Alle Studien</string>
-  <string name="studiesCreatedByX">Von %s erstellte Studien</string>
-  <string name="studyByX" comment="By username">Eine Shogi-Studie von %s</string>
-  <string name="noneYet">Bisher keine.</string>
-  <string name="hot">Angesagt</string>
-  <string name="dateAddedNewest">Veröffentlichungsdatum (neueste)</string>
-  <string name="dateAddedOldest">Veröffentlichungsdatum (älteste)</string>
-  <string name="recentlyUpdated">Kürzlich aktualisiert</string>
-  <string name="mostPopular">Beliebteste</string>
-  <string name="addNewChapter">Neues Kapitel hinzufügen</string>
-  <plurals name="nbChapters">
+  <string name="private" comment="Tooltip on the lock icon shown on a study card: the study is private. Adjective describing a study.">Privat</string>
+  <string name="myStudies" comment="Link in the study list side menu, page title, and heading above the user's own studies when choosing a study to add a game to.">Meine Studien</string>
+  <string name="studiesIContributeTo" comment="Link in the study list side menu and title of that page, also a heading when choosing a study to add to. Studies where the reader can edit as a member.">Studien, an denen ich mitwirke</string>
+  <string name="myPublicStudies" comment="Link in the study list side menu and title of that page: the reader's own studies that are public.">Meine öffentlichen Studien</string>
+  <string name="myPrivateStudies" comment="Link in the study list side menu and title of that page: the reader's own studies that are private.">Meine privaten Studien</string>
+  <string name="myFavoriteStudies" comment="Link in the study list side menu and title of that page: studies the reader has liked.">Meine Lieblingsstudien</string>
+  <string name="allStudies" comment="Link in the study list side menu and title of that page listing every study.">Alle Studien</string>
+  <string name="studiesCreatedByX" comment="Page title of one user's study list. %s is the username, possibly with a title.">Von %s erstellte Studien</string>
+  <string name="studyByX" comment="Description of a study shown in search results and link previews. %s is the owner's username.">Eine Shogi-Studie von %s</string>
+  <string name="noneYet" comment="Placeholder for an empty list: studies, followed or blocked players, tournaments or tournament games. Use a gender-neutral wording like 'nothing yet'.">Bisher keine.</string>
+  <string name="hot" comment="Sort option in a dropdown for study and tournament lists: currently trending, popular right now.">Angesagt</string>
+  <string name="dateAddedNewest" comment="Sort option for study and tournament lists: by creation date, newest first.">Veröffentlichungsdatum (neueste)</string>
+  <string name="dateAddedOldest" comment="Sort option for study lists: by creation date, oldest first.">Veröffentlichungsdatum (älteste)</string>
+  <string name="recentlyUpdated" comment="Sort option or tab for study lists and tournament games: latest changes first.">Kürzlich aktualisiert</string>
+  <string name="mostPopular" comment="Sort option in a dropdown for study and tournament lists.">Beliebteste</string>
+  <string name="addNewChapter" comment="Button below the chapter list of a study. A chapter is one board with its own moves inside a study.">Neues Kapitel hinzufügen</string>
+  <plurals name="nbChapters" comment="Number of chapters, shown in the study's info line and as a screen reader heading. %s is the number.">
     <item quantity="one">%s Kapitel</item>
     <item quantity="other">%s Kapitel</item>
   </plurals>
-  <plurals name="nbGames">
-    <item quantity="one">%s Partie</item>
-    <item quantity="other">%s Partien</item>
-  </plurals>
-  <string name="addMembers">Mitglieder hinzufügen</string>
-  <plurals name="nbMembers">
-    <item quantity="one">%s Mitglied</item>
-    <item quantity="other">%s Mitglieder</item>
-  </plurals>
-  <string name="inviteToTheStudy">Zur Studie einladen</string>
-  <string name="pleaseOnlyInvitePeopleYouKnow">Bitte lade nur Leute ein, die du kennst und die aktiv an dieser Studie teilnehmen möchten.</string>
-  <string name="searchByUsername">Suche nach Benutzernamen</string>
-  <string name="spectator">Zuschauer</string>
-  <string name="contributor">Mitwirkender</string>
-  <string name="kick">Rauswerfen</string>
-  <string name="leaveTheStudy">Studie verlassen</string>
-  <string name="youAreNowAContributor">Du bist jetzt ein Mitwirkender</string>
-  <string name="youAreNowASpectator">Du bist jetzt Zuschauer</string>
-  <string name="tags">Tags</string>
-  <string name="like">Gefällt mir</string>
-  <string name="newTag">Neuer Tag</string>
-  <string name="commentThisPosition">Kommentiere diese Stellung</string>
-  <string name="commentThisMove">Kommentiere diesen Zug</string>
-  <string name="annotateWithGlyphs">Mit Symbolen kommentieren</string>
-  <string name="theChapterIsTooShortToBeAnalysed">Das Kapitel ist zu kurz zum Analysieren.</string>
-  <string name="onlyContributorsCanRequestAnalysis">Nur Mitwirkende an der Studie können eine Computeranalyse anfordern.</string>
-  <string name="getAFullComputerAnalysis">Erhalte eine vollständige serverseitige Computeranalyse der Hauptvariante.</string>
-  <string name="makeSureTheChapterIsComplete">Stelle sicher, dass das Kapitel vollständig ist. Die Analyse kann nur einmal angefordert werden.</string>
-  <string name="analysisRequestDeclined">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
-  <string name="allSyncMembersRemainOnTheSamePosition">Alle synchronisierten Mitglieder sehen die gleiche Stellung</string>
-  <string name="shareChanges">Teile Änderungen mit den Zuschauern und speichere sie auf dem Server</string>
-  <string name="playing">Laufende Partien</string>
-  <string name="first">Erste Seite</string>
-  <string name="previous">Zurück</string>
-  <string name="next">Weiter</string>
-  <string name="last">Letzte Seite</string>
-  <string name="shareAndExport">Teilen und exportieren</string>
-  <string name="cloneStudy">Klonen</string>
-  <string name="downloadAllGames">Lade alle Partien herunter</string>
-  <string name="downloadGame">Lade die Partie herunter</string>
-  <string name="studyKif">Study KIF</string>
-  <string name="chapterKif">Chapter KIF</string>
-  <string name="chapterCsa">Chapter CSA</string>
-  <string name="studyUrl">Studien URL</string>
-  <string name="broadcastUrl">Veröffentlichungs-URL</string>
-  <string name="currentChapterUrl">URL des aktuellen Kapitels</string>
-  <string name="currentGameUrl">URL der aktuellen Partie</string>
-  <string name="youCanPasteThisInTheForumToEmbed">Zum Einbinden füge dies im Forum ein</string>
-  <string name="startAtInitialPosition">Beginne mit der Anfangsstellung</string>
-  <string name="startAtX">Beginne mit %s</string>
-  <string name="embedInYourWebsite">Auf deiner Webseite oder Blog einbinden</string>
-  <string name="readMoreAboutEmbedding">Lies mehr über das Einbinden</string>
-  <string name="onlyPublicStudiesCanBeEmbedded">Nur öffentliche Studien können eingebunden werden!</string>
-  <string name="open">Öffnen</string>
-  <string name="xBroughtToYouByY">%1$s präsentiert von %2$s</string>
-  <string name="studyNotFound">Studie nicht gefunden</string>
-  <string name="editChapter">Kapitel bearbeiten</string>
-  <string name="newChapter">Neues Kapitel</string>
-  <string name="orientation">Ausrichtung</string>
-  <string name="analysisMode">Analysemodus</string>
-  <string name="pinnedChapterComment">Angepinnte Kapitelkommentare</string>
-  <string name="saveChapter">Kapitel speichern</string>
-  <string name="clearAnnotations">Anmerkungen löschen</string>
-  <string name="deleteChapter">Kapitel löschen</string>
-  <string name="deleteThisChapter">Kapitel löschen? Dies kann nicht rückgängig gemacht werden!</string>
-  <string name="clearAllCommentsInThisChapter">Alle Kommentare, Symbole und Zeichnungsformen in diesem Kapitel löschen?</string>
-  <string name="rightUnderTheBoard">Direkt unterhalb des Bretts</string>
-  <string name="noPinnedComment">Keine</string>
-  <string name="normalAnalysis">Normale Analyse</string>
-  <string name="hideNextMoves">Nächste Züge ausblenden</string>
-  <string name="interactiveLesson">Interaktive Übung</string>
-  <string name="chapterX">Kapitel %s</string>
-  <string name="empty">Leer</string>
-  <string name="startFromInitialPosition">Von Ausgangsstellung starten</string>
-  <string name="editor">Editor</string>
-  <string name="startFromCustomPosition">Von benutzerdefinierter Stellung starten</string>
-  <string name="loadAGameByUrl">Lade eine Partie mittels URL</string>
-  <string name="loadAPositionFromSfen">Load a position from SFEN</string>
-  <string name="automatic">Automatisch</string>
-  <string name="urlOfTheGame">URL der Partie</string>
-  <string name="loadAGameFromX">Load games from %1$s</string>
-  <string name="createChapter">Kapitel erstellen</string>
-  <string name="configureLiveBroadcast">Live-Übertragung konfigurieren</string>
-  <string name="createStudy">Studie erstellen</string>
-  <string name="editStudy">Studie bearbeiten</string>
-  <string name="visibility">Sichtbarkeit</string>
-  <string name="public">Öffentlich</string>
-  <string name="unlisted">Ungelistet</string>
-  <string name="inviteOnly">Nur mit Einladung</string>
-  <string name="allowCloning">Klonen erlaubt</string>
-  <string name="nobody">Niemand</string>
-  <string name="onlyMe">Nur ich</string>
-  <string name="contributors">Mitwirkende</string>
-  <string name="members">Mitglieder</string>
-  <string name="everyone">Alle</string>
-  <string name="enableSync">Sync aktivieren</string>
-  <string name="yesKeepEveryoneOnTheSamePosition">Ja: Gleiche Stellung für alle</string>
-  <string name="noLetPeopleBrowseFreely">Nein: Unabhängige Navigation für alle</string>
-  <string name="pinnedStudyComment">Angepinnter Studienkommentar</string>
-  <string name="start">Start</string>
-  <string name="save">Speichern</string>
-  <string name="clearChat">Chat löschen</string>
-  <string name="deleteTheStudyChatHistory">Chatverlauf der Studie löschen? Dies kann nicht rückgängig gemacht werden!</string>
-  <string name="deleteStudy">Studie löschen</string>
-  <string name="deleteTheEntireStudy">Komplette Studie löschen? Dies kann nicht rückgängig gemacht werden!</string>
-  <string name="whereDoYouWantToStudyThat">Welche Studie möchtest du nutzen?</string>
-  <string name="studyTopics">Study topics</string>
-  <string name="topicsDescription">Topics to organize your studies with</string>
-  <string name="myTopics">Meine Themen</string>
-  <string name="popularTopics">Beliebte Themen</string>
-  <string name="manageTopics">Manage topics</string>
-  <string name="startTag" comment="Tags for kif and csa">Start</string>
-  <string name="endTag" comment="Tags for kif and csa">Ende</string>
-  <string name="siteTag" comment="Tags for kif and csa">Site</string>
-  <string name="eventTag" comment="Tags for kif and csa">Event</string>
-  <string name="timeControlTag" comment="Tags for kif and csa">Zeitkontrolle</string>
-  <string name="xEloTag" comment="Tags for kif and csa; Sente/Gote">%s Elo</string>
-  <string name="xTitleTag" comment="Tags for kif and csa; Sente/Gote">%s Titel</string>
-  <string name="xTeamTag" comment="Tags for kif and csa; Sente/Gote">%s team</string>
-  <string name="openingTag" comment="Tags for kif and csa">Eröffnung</string>
-  <string name="resultTag" comment="Tags for kif and csa">Ergebnis</string>
-  <string name="problemNameTag" comment="Tags for kif and csa">Problem name</string>
-  <string name="problemIdTag" comment="Tags for kif and csa">Problem Id</string>
-  <string name="dateOfPublicationTag" comment="Tags for kif and csa">Date of publication</string>
-  <string name="composerTag" comment="Tags for kif and csa">Composer</string>
-  <string name="publicationTag" comment="Tags for kif and csa">Publication</string>
-  <string name="collectionTag" comment="Tags for kif and csa">Collection</string>
-  <string name="lengthTag" comment="Tags for kif and csa">Length</string>
-  <string name="prizeTag" comment="Tags for kif and csa">Prize</string>
-  <string name="initHelp" comment="Interactive study lesson">Help the player find the initial move, with a comment.</string>
-  <string name="introGamebook" comment="Interactive study lesson">Introduce the gamebook with a comment</string>
-  <string name="putFirstMove" comment="Interactive study lesson">Put the opponent\'s first move on the board.</string>
-  <string name="explainMove" comment="Interactive study lesson">Explain the opponent move, and help the player find the next move, with a comment.</string>
-  <string name="reflectOnMove" comment="Interactive study lesson">You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.</string>
-  <string name="variationMoves" comment="Interactive study lesson">Add variation moves to explain why specific other moves are wrong.</string>
-  <string name="explainWrongMove" comment="Interactive study lesson">Explain why this move is wrong in a comment</string>
-  <string name="orPromote" comment="Interactive study lesson">Or promote it as the mainline if it is the right move.</string>
-  <string name="otherMove" comment="Interactive study lesson">When any other wrong move is played:</string>
-  <string name="explainAllWrong" comment="Interactive study lesson">Explain why all other moves are wrong</string>
-  <string name="hintOnDemand" comment="Interactive study lesson">Optional, on-demand hint for the player:</string>
-  <string name="playerTip" comment="Interactive study lesson">Give the player a tip so they can find the right move</string>
-  <string name="playQuestion" comment="Interactive study lesson">What would you play in this position?</string>
-  <string name="interestingMove" comment="Study move/position annotation">Interesting move</string>
-  <string name="dubiousMove" comment="Study move/position annotation">Dubious move</string>
-  <string name="onlyMove" comment="Study move/position annotation">Only move</string>
-  <string name="zugzwang" comment="Study move/position annotation">Zugzwang</string>
-  <string name="equalPosition" comment="Study move/position annotation">Equal position</string>
-  <string name="unclearPosition" comment="Study move/position annotation">Unclear position</string>
-  <string name="xIsSlightlyBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is slightly better</string>
-  <string name="xIsBetter" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is better</string>
-  <string name="xIsWinning" comment="Study position annotation; %s is Sente/Gote (or Black/White, Shitate/Uwate)">%s is winning</string>
-  <string name="novelty" comment="Study move/position annotation">Novelty</string>
-  <string name="development" comment="Study move/position annotation">Development</string>
-  <string name="initiative" comment="Study move/position annotation">Initiative</string>
-  <string name="attack" comment="Study move/position annotation">Attack</string>
-  <string name="counterplay" comment="Study move/position annotation">Counterplay</string>
-  <string name="timeTrouble" comment="Study move/position annotation">Time trouble</string>
-  <string name="withCompensation" comment="Study move/position annotation">With compensation</string>
-  <string name="withTheIdea" comment="Study move/position annotation">With the idea</string>
+  <string name="addMembers" comment="Button in the study's member list that opens the invite dialog.">Mitglieder hinzufügen</string>
+  <string name="inviteToTheStudy" comment="Heading of the dialog for inviting a user to the study.">Zur Studie einladen</string>
+  <string name="pleaseOnlyInvitePeopleYouKnow" comment="Notice in the invite-to-study dialog.">Bitte lade nur Leute ein, die du kennst und die aktiv an dieser Studie teilnehmen möchten.</string>
+  <string name="searchByUsername" comment="Placeholder of username inputs (invite to a study, may be followed by '(optional)') and label of a search button on the tournament games page. Imperative; keep short.">Suche nach Benutzernamen</string>
+  <string name="spectator" comment="Tooltip on the status icon of a study member who can only watch. Singular noun.">Zuschauer</string>
+  <string name="contributor" comment="Tooltip on the status icon of a study member who can edit, and label of the on/off switch giving a member that role. Singular noun.">Mitwirkender</string>
+  <string name="kick" comment="Tooltip of the button that removes a member from the study. Verb.">Rauswerfen</string>
+  <string name="leaveTheStudy" comment="Tooltip of the button by which the reader leaves a study they are a member of.">Studie verlassen</string>
+  <string name="youAreNowAContributor" comment="Brief notification: the reader has been given edit rights in the study.">Du bist jetzt ein Mitwirkender</string>
+  <string name="youAreNowASpectator" comment="Brief notification: the reader lost edit rights in the study and can now only watch.">Du bist jetzt Zuschauer</string>
+  <string name="tags" comment="Tooltip of the study tab showing the chapter's game record header tags (players, event, date etc.). Plural noun.">Tags</string>
+  <string name="like" comment="Tooltip of the heart button that likes a study, may be followed by the like count in parentheses. Verb.">Gefällt mir</string>
+  <string name="newTag" comment="Default entry of the dropdown for adding a game record tag to a chapter.">Neuer Tag</string>
+  <string name="commentThisPosition" comment="Tooltip of the study comments tab and description of its keyboard shortcut. Write a comment on the current position.">Kommentiere diese Stellung</string>
+  <string name="commentThisMove" comment="Item in the right-click menu of a move in a study. Write a comment on that move.">Kommentiere diesen Zug</string>
+  <string name="annotateWithGlyphs" comment="Tooltip of a study tab, right-click menu item on a move and keyboard shortcut description. Glyphs are annotation symbols such as !, ?? or ±.">Mit Symbolen kommentieren</string>
+  <string name="theChapterIsTooShortToBeAnalysed" comment="Message in the computer analysis panel of a study chapter that has too few moves.">Das Kapitel ist zu kurz zum Analysieren.</string>
+  <string name="onlyContributorsCanRequestAnalysis" comment="Message in the study's analysis panel for members or visitors without edit rights. Contributors are members who can edit.">Nur Mitwirkende an der Studie können eine Computeranalyse anfordern.</string>
+  <string name="getAFullComputerAnalysis" comment="Text above the button requesting computer analysis of a study chapter. The mainline is the main move sequence, without side variations.">Erhalte eine vollständige serverseitige Computeranalyse der Hauptvariante.</string>
+  <string name="makeSureTheChapterIsComplete" comment="Warning above the request computer analysis button: each chapter can be analysed only once.">Stelle sicher, dass das Kapitel vollständig ist. Die Analyse kann nur einmal angefordert werden.</string>
+  <string name="analysisRequestDeclined" comment="Popup alert or screen reader notice after a computer analysis request is refused by rate limits.">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
+  <string name="allSyncMembersRemainOnTheSamePosition" comment="Tooltip of the SYNC toggle button in a study. Keep SYNC as is; it is the button's label.">Alle synchronisierten Mitglieder sehen die gleiche Stellung</string>
+  <string name="shareChanges" comment="Tooltip of the REC toggle button: while on, the reader's moves and edits are sent to everyone watching and saved.">Teile Änderungen mit den Zuschauern und speichere sie auf dem Server</string>
+  <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table, study board previews).">Erste Seite</string>
+  <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications, study board previews).">Zurück</string>
+  <string name="next" comment="Tooltip of a pager button: go to the next page (tournaments, notifications).">Weiter</string>
+  <string name="last" comment="Tooltip of a pager button: go to the last page (tournament standings or table, study board previews).">Letzte Seite</string>
+  <string name="shareAndExport" comment="Tooltip of the study tab with links, embed code and downloads.">Teilen und exportieren</string>
+  <string name="cloneStudy" comment="Button that copies a study into a new one owned by the reader, and title of the confirmation page followed by the study name. Verb.">Klonen</string>
+  <string name="chapterKif" comment="Button downloading the current chapter as a KIF file. KIF is a shogi record format; do not translate it.">Chapter KIF</string>
+  <string name="chapterCsa" comment="Button downloading the current chapter as a CSA file. CSA is a shogi record format; do not translate it.">Chapter CSA</string>
+  <string name="studyUrl" comment="Label of the read-only field with the study's link, in the share tab.">Studien URL</string>
+  <string name="currentChapterUrl" comment="Label of the read-only field with the link to the current chapter, in the share tab.">URL des aktuellen Kapitels</string>
+  <string name="currentGameUrl" comment="Label of the read-only field with the link to the game this chapter was made from.">URL der aktuellen Partie</string>
+  <string name="youCanPasteThisInTheForumToEmbed" comment="Help text under the chapter link: pasting the link in a forum post shows the board there.">Zum Einbinden füge dies im Forum ein</string>
+  <string name="startAtInitialPosition" comment="Checkbox label under a share link: the link or embed opens at the starting position.">Beginne mit der Anfangsstellung</string>
+  <string name="startAtX" comment="Checkbox label under a share link: opens at a chosen move. %s is the move number and notation in bold, e.g. 12. P-76.">Beginne mit %s</string>
+  <string name="embedInYourWebsite" comment="Label of the field containing the embed code of a study.">Auf deiner Webseite oder Blog einbinden</string>
+  <string name="readMoreAboutEmbedding" comment="Link to documentation on embedding boards in other websites, under the embed code field.">Lies mehr über das Einbinden</string>
+  <string name="onlyPublicStudiesCanBeEmbedded" comment="Shown inside the disabled embed code field when the study is private.">Nur öffentliche Studien können eingebunden werden!</string>
+  <string name="open" comment="Tooltip of the button on an embedded board that opens it on lishogi. Verb.">Öffnen</string>
+  <string name="studyNotFound" comment="Heading and page title of an embedded study that does not exist (404 error).">Studie nicht gefunden</string>
+  <string name="editChapter" comment="Heading of the dialog for editing a study chapter.">Kapitel bearbeiten</string>
+  <string name="newChapter" comment="Heading of the dialog for creating a study chapter.">Neues Kapitel</string>
+  <string name="orientation" comment="Dropdown label in the chapter dialog: which side (Sente or Gote) is at the bottom of the board.">Ausrichtung</string>
+  <string name="analysisMode" comment="Dropdown label in the chapter dialog; options are normal analysis, practice with computer, hide next moves and interactive lesson.">Analysemodus</string>
+  <string name="pinnedChapterComment" comment="Dropdown label in the chapter edit dialog: whether a comment stays fixed on screen for the whole chapter. Options: none, right under the board.">Angepinnte Kapitelkommentare</string>
+  <string name="saveChapter" comment="Submit button of the chapter edit dialog.">Kapitel speichern</string>
+  <string name="clearAnnotations" comment="Button in the chapter edit dialog removing all comments, symbols and drawings. Verb.">Anmerkungen löschen</string>
+  <string name="deleteChapter" comment="Button in the chapter edit dialog. Verb.">Kapitel löschen</string>
+  <string name="deleteThisChapter" comment="Confirmation popup before deleting a study chapter.">Kapitel löschen? Dies kann nicht rückgängig gemacht werden!</string>
+  <string name="clearAllCommentsInThisChapter" comment="Confirmation popup. Glyphs are annotation symbols like ! or ?; shapes are arrows and circles drawn on the board.">Alle Kommentare, Symbole und Zeichnungsformen in diesem Kapitel löschen?</string>
+  <string name="rightUnderTheBoard" comment="Dropdown option for the pinned chapter comment: show it just below the board.">Direkt unterhalb des Bretts</string>
+  <string name="noPinnedComment" comment="Dropdown option for the pinned chapter comment: there is no pinned comment.">Keine</string>
+  <string name="normalAnalysis" comment="Option in the analysis mode dropdown of a chapter: ordinary analysis board.">Normale Analyse</string>
+  <string name="hideNextMoves" comment="Option in the analysis mode dropdown of a chapter: viewers cannot see upcoming moves.">Nächste Züge ausblenden</string>
+  <string name="interactiveLesson" comment="Option in the chapter analysis mode dropdown and screen reader heading: the viewer has to find the correct moves.">Interaktive Übung</string>
+  <string name="chapterX" comment="Default name of a new study chapter, e.g. Chapter 2, and screen reader announcement of the current chapter. %s is a number or a chapter name.">Kapitel %s</string>
+  <string name="empty" comment="Short tab label in the new chapter dialog: start with a blank chapter at the normal starting position. Keep short.">Leer</string>
+  <string name="startFromInitialPosition" comment="Tooltip of the 'Empty' tab in the new chapter dialog.">Von Ausgangsstellung starten</string>
+  <string name="editor" comment="Short tab label in the new chapter dialog: set up a position with the board editor. Noun.">Editor</string>
+  <string name="startFromCustomPosition" comment="Tooltip of the board editor tab in the new chapter dialog.">Von benutzerdefinierter Stellung starten</string>
+  <string name="loadAGameByUrl" comment="Tooltip of the URL tab in the new chapter dialog: import games from their links.">Lade eine Partie mittels URL</string>
+  <string name="loadAPositionFromSfen" comment="Tooltip of the SFEN tab in the new chapter dialog and placeholder of its input. SFEN is a shogi position format; do not translate it.">Load a position from SFEN</string>
+  <string name="automatic" comment="Disabled dropdown value for variant or board orientation when it is determined by the imported data.">Automatisch</string>
+  <string name="urlOfTheGame" comment="Placeholder of the text box for game links in the new chapter dialog.">URL der Partie</string>
+  <string name="loadAGameFromX" comment="Label above the text box for game links. %1$s is the site name lishogi.org.">Load games from %1$s</string>
+  <string name="createChapter" comment="Submit button of the new chapter dialog.">Kapitel erstellen</string>
+  <string name="createStudy" comment="Button, tooltip and dialog heading for creating a new study. Verb phrase.">Studie erstellen</string>
+  <string name="editStudy" comment="Tooltip of the study settings button and heading of the settings dialog.">Studie bearbeiten</string>
+  <string name="visibility" comment="Dropdown label in study settings: who can see the study. Options: public, unlisted, invite only.">Sichtbarkeit</string>
+  <string name="public" comment="Visibility option of a study: listed and viewable by everyone. Adjective describing a study.">Öffentlich</string>
+  <string name="unlisted" comment="Visibility option of a study: anyone with the link can view it, but it is not shown in lists. Adjective describing a study.">Ungelistet</string>
+  <string name="inviteOnly" comment="Visibility option of a study: only invited members can see it.">Nur mit Einladung</string>
+  <string name="allowCloning" comment="Dropdown label in study settings: who may copy the study. Options range from nobody to everyone.">Klonen erlaubt</string>
+  <string name="nobody" comment="Option in the study permission dropdowns (cloning, computer analysis, chat): no one is allowed.">Niemand</string>
+  <string name="onlyMe" comment="Option in the study permission dropdowns (cloning, computer analysis, chat): only the study owner, i.e. the reader.">Nur ich</string>
+  <string name="contributors" comment="Option in the study permission dropdowns (cloning, computer analysis, chat): only members with edit rights.">Mitwirkende</string>
+  <string name="members" comment="Option in study permission dropdowns (all study members) and title of the button opening the member list. Plural noun.">Mitglieder</string>
+  <string name="everyone" comment="Option in the study permission dropdowns (cloning, computer analysis, chat): anyone is allowed.">Alle</string>
+  <string name="enableSync" comment="Dropdown label in study settings: whether viewers follow the same position. Answers begin with Yes or No.">Sync aktivieren</string>
+  <string name="yesKeepEveryoneOnTheSamePosition" comment="Answer in the 'Enable sync' dropdown of study settings.">Ja: Gleiche Stellung für alle</string>
+  <string name="noLetPeopleBrowseFreely" comment="Answer in the 'Enable sync' dropdown of study settings: everyone moves through the moves on their own.">Nein: Unabhängige Navigation für alle</string>
+  <string name="start" comment="Submit button of the new study dialog that creates the study. Verb.">Start</string>
+  <string name="clearChat" comment="Button in study settings deleting the study chat history. Verb.">Chat löschen</string>
+  <string name="deleteTheStudyChatHistory" comment="Confirmation popup before clearing a study's chat.">Chatverlauf der Studie löschen? Dies kann nicht rückgängig gemacht werden!</string>
+  <string name="deleteStudy" comment="Button in study settings. Verb.">Studie löschen</string>
+  <string name="deleteTheEntireStudy" comment="Confirmation popup before deleting a whole study with all chapters.">Komplette Studie löschen? Dies kann nicht rückgängig gemacht werden!</string>
+  <string name="whereDoYouWantToStudyThat" comment="Heading of the page for choosing a new or existing study for the game or position the reader was looking at.">Welche Studie möchtest du nutzen?</string>
+  <string name="studyTopics" comment="Page title and heading of the study topics page, and heading of the topic editing dialog. Topics are tags that categorise studies.">Study topics</string>
+  <string name="topicsDescription" comment="Label above the text box where the reader enters their study topics.">Topics to organize your studies with</string>
+  <string name="myTopics" comment="Heading above the reader's own topics on the study topics page.">Meine Themen</string>
+  <string name="popularTopics" comment="Heading above the list of popular topics on the study topics page.">Beliebte Themen</string>
+  <string name="manageTopics" comment="Button in a study that opens the topic editing dialog.">Manage topics</string>
+  <string name="startTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: date and time the game started. Noun, not a button.">Start</string>
+  <string name="endTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: date and time the game ended. Noun, not a button.">Ende</string>
+  <string name="siteTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the place where the game was played. Not a website in particular.">Site</string>
+  <string name="eventTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: name of the tournament or title match.">Event</string>
+  <string name="timeControlTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: thinking time allowed in the game.">Zeitkontrolle</string>
+  <string name="xTeamTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: that side's team. %s is the side name, e.g. Sente, Gote, Black or Shitate.">%s team</string>
+  <string name="openingTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the opening or strategy played (shogi senkei), e.g. Yagura.">Eröffnung</string>
+  <string name="problemNameTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: title of a tsume shogi (checkmate puzzle) composition.">Problem name</string>
+  <string name="problemIdTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: identification number of a tsume shogi composition.">Problem Id</string>
+  <string name="dateOfPublicationTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: when a tsume shogi composition was published.">Date of publication</string>
+  <string name="composerTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the author of a tsume shogi problem (not a music composer).">Composer</string>
+  <string name="publicationTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the magazine or book where a tsume shogi problem first appeared. Noun.">Publication</string>
+  <string name="collectionTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: the problem collection or source a tsume shogi problem comes from.">Collection</string>
+  <string name="lengthTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: solution length of a tsume shogi problem, in number of moves. Not time or distance.">Length</string>
+  <string name="prizeTag" comment="Game record (KIF/CSA) header tag, shown as a row label and dropdown entry in a study: award won by a tsume shogi composition.">Prize</string>
+  <string name="initHelp" comment="Instruction to the author while editing an interactive lesson: comment on the starting position to help the learner. 'Player' means the learner who will solve it.">Help the player find the initial move, with a comment.</string>
+  <string name="introGamebook" comment="Instruction to the author while editing an interactive lesson: write an introduction. A gamebook is an interactive lesson where the reader picks moves.">Introduce the gamebook with a comment</string>
+  <string name="putFirstMove" comment="Instruction to the author while editing an interactive lesson: add the first move of the side the learner plays against.">Put the opponent\'s first move on the board.</string>
+  <string name="explainMove" comment="Instruction to the author while editing an interactive lesson: comment on the opponent's last move to guide the learner to the reply. 'Player' means the learner who will solve it.">Explain the opponent move, and help the player find the next move, with a comment.</string>
+  <string name="reflectOnMove" comment="Instruction to the author while editing an interactive lesson: optionally comment after the learner finds the right move. 'Player' means the learner who will solve it.">You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.</string>
+  <string name="variationMoves" comment="Instruction to the author while editing an interactive lesson: add side variations showing particular wrong moves.">Add variation moves to explain why specific other moves are wrong.</string>
+  <string name="explainWrongMove" comment="Instruction to the author while editing an interactive lesson: shown on a wrong-move variation; write why it is wrong.">Explain why this move is wrong in a comment</string>
+  <string name="orPromote" comment="Follows 'Explain why this move is wrong' in the lesson editor. Promote means make this variation the main line; it is not shogi piece promotion.">Or promote it as the mainline if it is the right move.</string>
+  <string name="otherMove" comment="Heading in the lesson editor above a text box for feedback on any wrong move that has no variation of its own.">When any other wrong move is played:</string>
+  <string name="explainAllWrong" comment="Placeholder of the lesson editor text box for feedback on all other wrong moves.">Explain why all other moves are wrong</string>
+  <string name="hintOnDemand" comment="Heading in the lesson editor above the hint text box. The hint is optional and shown only if the learner asks.">Optional, on-demand hint for the player:</string>
+  <string name="playerTip" comment="Placeholder of the hint text box in the lesson editor. 'Player' means the learner who will solve it.">Give the player a tip so they can find the right move</string>
+  <string name="playQuestion" comment="Default prompt shown or read to the learner in an interactive lesson when it is their turn and there is no comment.">What would you play in this position?</string>
+  <string name="interestingMove" comment="Move annotation button in a study, next to a symbol: !?, a move worth attention.">Interesting move</string>
+  <string name="dubiousMove" comment="Move annotation button in a study, next to a symbol: ?!, a questionable move.">Dubious move</string>
+  <string name="onlyMove" comment="Move annotation button in a study, next to a symbol: the only good move here; all others are bad.">Only move</string>
+  <string name="zugzwang" comment="Move annotation button in a study, next to a symbol: zugzwang, where having to move is a disadvantage. Use the usual game term.">Zugzwang</string>
+  <string name="equalPosition" comment="Position annotation button in a study, next to a symbol: =, neither side is ahead.">Equal position</string>
+  <string name="unclearPosition" comment="Position annotation button in a study, next to a symbol: ∞, it is unclear who is better.">Unclear position</string>
+  <string name="xIsSlightlyBetter" comment="Position annotation button in a study, next to a symbol: a small advantage. %s is the side name (Sente/Gote, Black/White or Shitate/Uwate), capitalised.">%s is slightly better</string>
+  <string name="xIsBetter" comment="Position annotation button in a study, next to a symbol: a clear advantage. %s is the side name (Sente/Gote, Black/White or Shitate/Uwate), capitalised.">%s is better</string>
+  <string name="xIsWinning" comment="Position annotation button in a study, next to a symbol: a decisive advantage; the game is not over yet. %s is the side name (Sente/Gote, Black/White or Shitate/Uwate), capitalised.">%s is winning</string>
+  <string name="novelty" comment="Annotation button in a study, next to a symbol: N, a new move not played before, especially in the opening. Noun.">Novelty</string>
+  <string name="development" comment="Annotation button in a study, next to a symbol: good progress in bringing pieces into play (piece development). Noun.">Development</string>
+  <string name="initiative" comment="Annotation button in a study, next to a symbol: a side has the initiative (sente in the sense of pressing). Noun.">Initiative</string>
+  <string name="attack" comment="Annotation button in a study, next to a symbol: a side is attacking. Noun, not a button.">Attack</string>
+  <string name="counterplay" comment="Annotation button in a study, next to a symbol: the other side has active counter chances. Noun.">Counterplay</string>
+  <string name="timeTrouble" comment="Annotation button in a study, next to a symbol: the player was short of time on the clock. Noun.">Time trouble</string>
+  <string name="withCompensation" comment="Annotation button in a study, next to a symbol: material was given up but there is enough in return.">With compensation</string>
+  <string name="withTheIdea" comment="Annotation button in a study, next to a symbol: the move is played with a certain plan in mind, usually explained in what follows.">With the idea</string>
+  <string name="xStudy" comment="Title of the error page for a private study. %s is the owner's username.">%s\'s study</string>
+  <string name="privateStudyNoAccess" comment="Error page for a private study.">Sorry! This study is private, you cannot access it.</string>
+  <string name="cloneCreatesPrivate" comment="Page for copying a study, first line.">This will create a new private study with the same chapters.</string>
+  <string name="cloneOwner" comment="Page for copying a study.">You will be the owner of that new study.</string>
+  <string name="cloneSeparate" comment="Page for copying a study.">The two studies can be updated separately.</string>
+  <string name="cloneDeleting" comment="Page for copying a study.">Deleting one study will not delete the other study.</string>
+  <string name="cloneTheStudy" comment="Submit button on the page for copying a study. Imperative.">Clone the study</string>
+  <string name="selectMoveToComment" comment="Shown in the comment panel when no move is selected. Imperative.">Select a move to comment</string>
+  <string name="pressRecToComment" comment="Shown in the comment panel. REC is the name of the button that saves changes for everyone; keep it.">Press REC to comment moves</string>
+  <string name="onlyMembersCanComment" comment="Shown in the comment panel to spectators.">Only the study members can comment on moves</string>
+  <string name="pressRecToAnnotate" comment="Shown in the panel for symbols such as !?. REC is the name of the button that saves changes for everyone; keep it.">Press REC to annotate moves</string>
+  <string name="selectMoveToAnnotate" comment="Shown in the panel for symbols such as !? when no move is selected. Imperative.">Select a move to annotate</string>
+  <string name="deletePinnedComment" comment="Confirmation question before deleting the text shown below the board of a chapter.">Delete permanent description?</string>
+  <string name="analysisDisabled" comment="Shown in the computer analysis panel of a study.">You disabled computer analysis.</string>
+  <string name="chapterLimitX" comment="Popup when adding another chapter. %s is a number.">You have reached the limit of %s chapters per study. Please create a new study.</string>
+  <string name="deleteCommentOfX" comment="Confirmation question. %s is the author's username in square brackets.">Delete %s\'s comment?</string>
+  <string name="xOnY" comment="Heading of a comment. %1$s is the author, %2$s the commented move. A colon is added after it.">%1$s on %2$s</string>
+  <string name="onlyOwnerCanInvite" comment="Error when inviting a user to a study.">Only the study owner or study creators can invite</string>
+  <string name="maxMembersX" comment="Error when inviting a user to a study. %s is a number.">Max study members reached: %s</string>
+  <string name="noSuchUser" comment="Error when inviting a user to a study.">No such user</string>
+  <string name="alreadyMember" comment="Error when inviting a user to a study.">Already a member</string>
+  <string name="userDoesNotWantToJoin" comment="Error when inviting a user to a study.">This user does not want to join</string>
+  <string name="noStudyInvitations" comment="Error when inviting a user to a study.">This user doesn\'t accept study invitations</string>
+  <string name="onlyFriendsInvitations" comment="Error when inviting a user to a study.">This user only accepts study invitations from friends</string>
+  <string name="cannotInviteYourself" comment="Error when inviting a user to a study.">You can\'t invite yourself</string>
+  <string name="gameNotFinished" comment="Error when creating a study from a finished game.">The game doesn\'t exist or isn\'t finished yet</string>
+  <string name="gameNotFinishedOrNotPlayer" comment="Error when creating a study from the reader's own finished game.">The game doesn\'t exist, isn\'t finished yet or you are not a player in it</string>
 </resources>
