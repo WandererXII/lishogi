@@ -715,7 +715,7 @@
 	<string name="disableKidMode" comment="Button (imperative) turning Kid mode off.">Desactivar modo infantil</string>
 	<string name="security" comment="Noun: menu link, page title and heading of the account page listing login sessions.">Seguridade</string>
 	<string name="alternativelyYouCanX" comment="Sentence on the account security page. %s is the button with the text to revoke all other sessions.">Ou tamén podes %s.</string>
-	<string name="revokeAllSessions" comment="Button text (imperative, lowercase) inserted into the sentence Alternatively you can ..., logging out all other devices.">revogar todas as sesións</string>
+	<string name="revokeAllSessions" comment="Button text (imperative, lowercase) inserted into the sentence Alternatively you can ..., logging out all other devices.">revogar todas as sesións excepto a actual</string>
 	<string name="features" comment="Plural noun: title of the page listing what the site offers, and heading of the optional settings section in the tournament creation form.">Funcións</string>
 	<string name="builtForTheLoveOfShogiNotMoney" comment="Slogan on the features page about the site.">Construído por amor ó shogi, non ós cartos</string>
 	<string name="everybodyGetsAllFeaturesForFree" comment="Sentence on the features page, also its search preview description. Free means at no cost.">Todo o mundo obtén todas as funcións gratis</string>
@@ -1259,7 +1259,7 @@
 	<string name="voiceChatOn" comment="State in the tooltip 'Voice chat: on'.">on</string>
 	<string name="voiceChatFailed" comment="State in the tooltip 'Voice chat: failed'.">failed</string>
 	<string name="searchTournamentPlayers" comment="Tooltip on a search button. Imperative.">Search tournament players</string>
-	<string name="tournamentIsStarting" comment="Browser notification.">O torneo vai comezar</string>
+	<string name="tournamentIsStarting" comment="Browser notification.">O torneo vai comezar!</string>
 	<string name="cannotChallengeX" comment="Popup in tournaments where players challenge each other. %s is a technical error description in English.">Cannot challenge player - %s</string>
 	<string name="tourFull" comment="Adjective on a disabled join button: the tournament has no free places left. Keep short.">Full</string>
 	<string name="waitingToRejoin" comment="Tooltip on the join button after leaving a tournament.">Waiting to be able to re-join the tournament</string>
