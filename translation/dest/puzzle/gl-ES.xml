@@ -54,41 +54,41 @@
   <string name="searchPuzzles" comment="Button (imperative) next to a username search field on the player puzzle pages.">Buscar crebacabezas</string>
   <string name="fromXGamesFound" comment="Search result summary. %1$s is the number of puzzles found; %2$s is a username (not a number): the puzzles come from that user games.">%1$s crebacabezas atopados nas partidas de %2$s</string>
   <string name="markedForDeletion" comment="Notice in the puzzle sidebar: this puzzle is flagged and will be deleted.">Este crebacabezas está marcado para ser borrado</string>
-  <string name="nothingToShow" comment="Puzzle dashboard of another user without any played puzzles.">Nothing to show.</string>
-  <string name="playMorePuzzles" comment="Link on the reader's own puzzle dashboard without enough data.">Nothing to show, go play some more puzzles!</string>
-  <string name="playPuzzlesFirst" comment="Link on the reader's own puzzle dashboard without any data.">Nothing to show, go play some puzzles first!</string>
-  <string name="metricPlayed" comment="Puzzle dashboard: lowercase caption below the number of played puzzles.">played</string>
-  <string name="metricPerformance" comment="Puzzle dashboard: lowercase caption below the performance rating.">performance</string>
-  <string name="metricSolved" comment="Puzzle dashboard: lowercase caption below the percentage of solved puzzles.">solved</string>
-  <string name="metricToReplay" comment="Puzzle dashboard: lowercase caption below the number of failed puzzles that can be tried again.">to replay</string>
-  <string name="submitNewPuzzles" comment="Title and heading of the page for sending own puzzles. Imperative.">Submit new puzzles</string>
-  <string name="submitIntro" comment="Page for sending own puzzles.">If you found an interesting position and want to share the problem with others, you can submit it here.</string>
-  <string name="submitOneSolution" comment="Page for sending own puzzles. Multiple pvs: the engine shows several best lines.">A puzzle should have only one possible solution. You can check this on the analysis board with the engine set to output multiple pvs.</string>
-  <string name="submitQueue" comment="Page for sending own puzzles.">Puzzle will be verified by Lishogi together with generating solution and themes. Submitted puzzles are put into a queue and it might take days before they appear publicly.</string>
-  <string name="submitRejection" comment="Page for sending own puzzles.">Lishogi usually has to go through thousands of positions before a puzzle is found, so the puzzles you submit might be rejected.</string>
-  <string name="submitAuthorship" comment="Page for sending own puzzles.">Submit only puzzles you have authored, have the consent of the author or puzzles that are in public domain.</string>
-  <string name="puzzlesInSfen" comment="Label of a text field. SFEN is a text format for shogi positions.">Puzzles in SFEN format</string>
-  <string name="oneSfenPerLineX" comment="Help below the field for sending own puzzles. %s is a number.">One SFEN per line (max %s)</string>
-  <string name="source" comment="Label of a text field: where the submitted puzzles come from.">Source</string>
-  <string name="sourceHelp" comment="Help below the source field.">Optional - will be shown next to the puzzle</string>
-  <string name="tooManySubmittedX" comment="Error after sending too many puzzles. %s is a number, currently always 30.">You can submit at most %s positions per day. Try again later.</string>
-  <string name="noPuzzlesFromGames" comment="Shown to a reader whose games produced no puzzles. Friendly tone.">You have no puzzles in the database, but Lishogi still loves you very much.</string>
+  <string name="nothingToShow" comment="Puzzle dashboard of another user without any played puzzles.">Nada que amosar.</string>
+  <string name="playMorePuzzles" comment="Link on the reader's own puzzle dashboard without enough data.">Nada que amosar, resolve máis crebacabezas!</string>
+  <string name="playPuzzlesFirst" comment="Link on the reader's own puzzle dashboard without any data.">Nada que amosar, primeiro tes que xogar algúns crebacabezas!</string>
+  <string name="metricPlayed" comment="Puzzle dashboard: lowercase caption below the number of played puzzles.">xogados</string>
+  <string name="metricPerformance" comment="Puzzle dashboard: lowercase caption below the performance rating.">rendemento</string>
+  <string name="metricSolved" comment="Puzzle dashboard: lowercase caption below the percentage of solved puzzles.">resoltos</string>
+  <string name="metricToReplay" comment="Puzzle dashboard: lowercase caption below the number of failed puzzles that can be tried again.">a repetir</string>
+  <string name="submitNewPuzzles" comment="Title and heading of the page for sending own puzzles. Imperative.">Enviar novos crebacabezas</string>
+  <string name="submitIntro" comment="Page for sending own puzzles.">Se atopaches unha posición interesante e queres compartila como crebacabezas, podes subila aquí.</string>
+  <string name="submitOneSolution" comment="Page for sending own puzzles. Multiple pvs: the engine shows several best lines.">Un crebacabezas só poder ter unha solución válida. Podes comprobalo no taboleiro de análise co motor configurado para amosar varias liñas.</string>
+  <string name="submitQueue" comment="Page for sending own puzzles.">O crebacabezas será verificado por Lishogi xunto coa solución xerada e os temas. Os crebacabezas enviados póñense nunha cola, polo que poden pasar días antes de facerse públicos.</string>
+  <string name="submitRejection" comment="Page for sending own puzzles.">Lishogi adoita revisar milleiros de posicións antes de atopar un crebacabezas, polo que os que ti envíes poden ser rexeitados.</string>
+  <string name="submitAuthorship" comment="Page for sending own puzzles.">Envía só crebacabezas da túa creación, os que teñen o consentimento do autor ou aqueles que estean no dominio público.</string>
+  <string name="puzzlesInSfen" comment="Label of a text field. SFEN is a text format for shogi positions.">Crebacabezas en formato SFEN</string>
+  <string name="oneSfenPerLineX" comment="Help below the field for sending own puzzles. %s is a number.">Un SFEN por liña (máximo %s)</string>
+  <string name="source" comment="Label of a text field: where the submitted puzzles come from.">Fonte</string>
+  <string name="sourceHelp" comment="Help below the source field.">Opcional - aparecerá ó lado do crebacabezas</string>
+  <string name="tooManySubmittedX" comment="Error after sending too many puzzles. %s is a number, currently always 30.">Como moito podes enviar %s posicións ó día. Téntao máis tarde.</string>
+  <string name="noPuzzlesFromGames" comment="Shown to a reader whose games produced no puzzles. Friendly tone.">Non tes crebacabezas na base de datos. Así e todo, Lishogi quérete moito.</string>
   <plurals name="submissionsBeingVerified" comment="Shown to a reader whose submitted puzzles are not published yet. %s is a number.">
-    <item quantity="one">Puzzles you have submitted are being verified (%s puzzle in queue). Thank you!</item>
-    <item quantity="other">Puzzles you have submitted are being verified (%s puzzles in queue). Thank you!</item>
+    <item quantity="one">Os crebacabezas que enviaches están sendo verificados (%s crebacabezas na cola). Grazas!</item>
+    <item quantity="other">Os crebacabezas que enviaches están sendo verificados (%s crebacabezas na cola). Grazas!</item>
   </plurals>
-  <string name="noSubmissions" comment="Shown to a reader who never submitted a puzzle. Friendly tone.">You have not submitted any puzzles, but you can always change that.</string>
+  <string name="noSubmissions" comment="Shown to a reader who never submitted a puzzle. Friendly tone.">Aínda non enviaches ningún crebacabezas. Sempre podes cambialo.</string>
   <plurals name="nbSubmittedByX" comment="Heading above submitted puzzles. %1$s is a number, %2$s a username.">
-    <item quantity="one">%1$s puzzle submitted by %2$s</item>
-    <item quantity="other">%1$s puzzles submitted by %2$s</item>
+    <item quantity="one">%1$s crebacabezas enviado por %2$s</item>
+    <item quantity="other">%1$s crebacabezas enviados por %2$s</item>
   </plurals>
   <plurals name="nbInQueue" comment="Below the number of submitted puzzles: how many wait for verification. %s is a number.">
-    <item quantity="one">%s puzzle in queue</item>
-    <item quantity="other">%s puzzles in queue</item>
+    <item quantity="one">%s crebacabezas na cola</item>
+    <item quantity="other">%s crebacabezas na cola</item>
   </plurals>
-  <string name="playerGames" comment="Link in the list of puzzle themes.">Player games</string>
-  <string name="playerGamesDescription" comment="Description below 'Player games' in the list of puzzle themes.">Lookup puzzles generated from your games, or from another player\'s games.</string>
-  <string name="noMorePuzzles" comment="Error when the reader has played every puzzle of a theme.">No more puzzles available! Try another theme.</string>
-  <string name="unknownAuthor" comment="Inserted into 'Source: %s' when the author of a puzzle is not known.">Unknown author</string>
-  <string name="replayingXPuzzles" comment="Link above the progress bar while retrying failed puzzles. %s is a puzzle theme.">Replaying %s puzzles</string>
+  <string name="playerGames" comment="Link in the list of puzzle themes.">Partidas do xogador</string>
+  <string name="playerGamesDescription" comment="Description below 'Player games' in the list of puzzle themes.">Busca crebacabezas xerados a partir das túas partidas ou das doutros xogadores.</string>
+  <string name="noMorePuzzles" comment="Error when the reader has played every puzzle of a theme.">Non hai máis crebacabezas! Inténtao con outro tema.</string>
+  <string name="unknownAuthor" comment="Inserted into 'Source: %s' when the author of a puzzle is not known.">Autor descoñecido</string>
+  <string name="replayingXPuzzles" comment="Link above the progress bar while retrying failed puzzles. %s is a puzzle theme.">Repetindo crebacabezas de %s</string>
 </resources>
