@@ -26,7 +26,7 @@ object importGame {
         .some,
       withHrefLangs = lila.i18n.LangList.All.some,
     ) {
-      main(cls := "importer page-small box box-pad")(
+      main(cls := "importer box box-pad")(
         h1(trans.importGame()),
         p(cls := "explanation")(trans.importGameKifCsaExplanation()),
         postForm(cls := "form3 import", action := routes.Importer.sendGame)(
@@ -44,9 +44,9 @@ object importGame {
                 help = Some(analyseHelp),
                 disabled = ctx.isAnon,
               ),
-              form3.action(form3.submit(trans.importGame(), icon = Icons.uploadCloud.some)),
             ),
           ),
+          form3.action(form3.submit(trans.importGame(), icon = Icons.uploadCloud.some)),
           form("notation").value.filterNot(_.isEmpty) flatMap { notation =>
             lila.importer
               .ImportData(notation, none)

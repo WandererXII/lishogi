@@ -6,6 +6,10 @@
 
     margin-top: 1em;
 
+    &:empty {
+      margin-top: 5vh;
+    }
+
     .post {
       display: block;
       font-size: 1.2em;

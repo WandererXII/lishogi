@@ -89,6 +89,10 @@
     }
   }
 
+  time {
+    white-space: nowrap;
+  }
+
   .tour-creator-buttons {
     display: flex;
     gap: 0.2rem;

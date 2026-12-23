@@ -16,20 +16,18 @@ object form {
       title = trans.puzzle.submitNewPuzzles.txt(),
       moreCss = cssTag("misc.form3-captcha"),
     ) {
-      main(cls := "page-small box box-pad report")(
+      main(cls := "box box-pad report")(
         h1(trans.puzzle.submitNewPuzzles()),
-        div(
-          frag(
-            trans.puzzle.submitIntro(),
-            br,
-            strong(trans.puzzle.submitOneSolution()),
-            br,
-            trans.puzzle.submitQueue(),
-            br,
-            trans.puzzle.submitRejection(),
-            br,
-            trans.puzzle.submitAuthorship(),
-          ),
+        p(
+          trans.puzzle.submitIntro(),
+          br,
+          strong(trans.puzzle.submitOneSolution()),
+          br,
+          trans.puzzle.submitQueue(),
+          br,
+          trans.puzzle.submitRejection(),
+          br,
+          trans.puzzle.submitAuthorship(),
         ),
         postForm(
           cls    := "form3",

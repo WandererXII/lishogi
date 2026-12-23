@@ -35,6 +35,10 @@
   &__actions {
     @extend %flex-between;
 
+    h2 {
+      margin: 1rem 0;
+    }
+
     div {
       &:not(:empty) {
         margin-bottom: 1.5rem;

@@ -51,7 +51,7 @@ object show {
         .some,
       csp = defaultCsp.withTwitter.some,
     )(
-      main(cls := "page-menu page-small")(
+      main(cls := "page-menu")(
         bits.menu(article.id),
         div(
           cls := List(

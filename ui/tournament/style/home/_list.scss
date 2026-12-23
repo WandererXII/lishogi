@@ -66,6 +66,15 @@
         display: none;
       }
 
+      .header a {
+        padding-left: var(--box-padding);
+      }
+
+      &:not(.arrangements) thead th {
+        padding: 0;
+        border-bottom: 0;
+      }
+
       &.arrangements thead th:nth-child(2),
       &.arrangements td.date {
         display: table-cell;

@@ -44,7 +44,6 @@ object leaderboard {
     views.html.base.layout(
       title = trans.tournamentLeaderboard.txt(),
       moreCss = cssTag("tournament.leaderboard"),
-      wrapClass = "full-screen-force",
     ) {
 
       main(cls := "page-menu")(

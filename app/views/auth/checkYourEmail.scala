@@ -19,7 +19,7 @@ object checkYourEmail {
       moreJs = userEmail.isDefined option jsTag("user.check-your-email"),
     ) {
       main(
-        cls := s"page-small box box-pad email-confirm ${if (form.exists(_.hasErrors)) "error"
+        cls := s"box box-pad email-confirm ${if (form.exists(_.hasErrors)) "error"
           else "anim"}",
       )(
         h1(cls := "is-green text", dataIcon := Icons.correct)(trans.checkYourEmail()),

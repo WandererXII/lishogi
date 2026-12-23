@@ -15,7 +15,7 @@ object bits {
     views.html.base.layout(
       title = trans.noSimulFound.txt(),
     ) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "box box-pad")(
         h1(trans.noSimulFound()),
         p(trans.noSimulExplanation()),
         p(a(href := routes.Simul.home)(trans.returnToSimulHomepage())),

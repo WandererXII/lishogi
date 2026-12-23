@@ -20,13 +20,10 @@ object form {
       moreCss = cssTag("simul.form"),
       moreJs = frag(flatpickrTag, jsTag("simul.form")),
     ) {
-      main(cls := "box box-pad page-small simul-form")(
+      main(cls := "box box-pad simul-form")(
         h1(trans.hostANewSimul()),
         postForm(cls := "form3", action := routes.Simul.create)(
-          br,
           p(trans.whenCreateSimul()),
-          br,
-          br,
           formContent(form, teams),
           form3.actions(
             a(href := routes.Simul.home)(trans.cancel()),
@@ -45,7 +42,7 @@ object form {
       moreCss = cssTag("simul.form"),
       moreJs = frag(flatpickrTag, jsTag("simul.form")),
     ) {
-      main(cls := "box box-pad page-small simul-form")(
+      main(cls := "box box-pad simul-form")(
         h1(title),
         postForm(cls := "form3", action := routes.Simul.update(simul.id))(
           formContent(form, teams),
@@ -64,13 +61,11 @@ object form {
     import lila.simul.SimulForm._
     frag(
       globalError(form),
-      form3.group(form("name"), trans.name()) { f =>
-        div(
-          form3.input(f),
-          br,
-          small(cls := "form-help")(trans.inappropriateNameWarning()),
-        )
-      },
+      form3.group(
+        form("name"),
+        trans.name(),
+        help = trans.inappropriateNameWarning().some,
+      )(form3.input(_)),
       form3.group(form("variants"), trans.simulVariantsHint()) { _ =>
         frag(
           div(cls := "variants")(
@@ -136,11 +131,6 @@ object form {
         ),
       ),
       form3.split(
-        (teams.nonEmpty) ?? {
-          form3.group(form("team"), trans.onlyMembersOfTeam(), half = true)(
-            form3.select(_, List(("", trans.noRestriction.txt())) ::: teams.map(_.pair)),
-          )
-        },
         form3.group(
           form("position"),
           trans.startPosition(),
@@ -150,12 +140,17 @@ object form {
             views.html.tournament.form.positionInputHelp,
           ).some,
         )(form3.input(_)),
+        form3.group(
+          form("estimatedStartAt"),
+          trans.estimatedStart(),
+          half = true,
+        )(form3.flatpickr(_)),
       ),
-      form3.group(
-        form("estimatedStartAt"),
-        trans.estimatedStart(),
-        half = true,
-      )(form3.flatpickr(_)),
+      teams.nonEmpty option form3.split(
+        form3.group(form("team"), trans.onlyMembersOfTeam(), half = true)(
+          form3.select(_, List(("", trans.noRestriction.txt())) ::: teams.map(_.pair)),
+        ),
+      ),
       form3.group(
         form("text"),
         trans.simulDescription(),

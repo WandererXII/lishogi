@@ -25,9 +25,7 @@ object upcoming {
             thead(
               tr(
                 th(cls := "count")(pager.nbResults),
-                th(colspan := 2)(
-                  h1(trans.xUpcomingTournaments(showUsername(user, withOnline = true))),
-                ),
+                th(colspan := 2)(),
                 th(trans.players()),
               ),
             ),

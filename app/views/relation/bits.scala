@@ -63,11 +63,11 @@ object bits {
       moreCss = cssTag("user.relation"),
       moreJs = infiniteScrollTag,
     ) {
-      main(cls := "box page-small")(content)
+      main(cls := "box")(content)
     }
 
   private def pagTable(pager: Paginator[Related], call: Call)(implicit ctx: Context) =
-    table(cls := "slist")(
+    table(cls := "slist slist-pad")(
       if (pager.nbResults > 0)
         tbody(cls := "infinitescroll")(
           pagerNextTable(pager, np => addQueryParameter(call.url, "page", np)),
@@ -79,6 +79,6 @@ object bits {
             )
           },
         )
-      else tbody(tr(td(colspan := 2)(trans.study.noneYet(), br))),
+      else tbody(tr(td(trans.study.noneYet()))),
     )
 }

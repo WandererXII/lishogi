@@ -18,12 +18,11 @@ object index {
       div(cls := "account oauth box")(
         div(cls := "box__top")(
           h1(title),
-          st.form(cls := "box-top__actions", action := routes.OAuthToken.create)(
+          st.form(cls := "box__top__actions", action := routes.OAuthToken.create)(
             submitButton(
-              cls      := "button frameless",
-              st.title := "New access token",
+              cls      := "button button-green text",
               dataIcon := Icons.createNew,
-            ),
+            )("New access token"),
           ),
         ),
         p(cls := "box__pad")(

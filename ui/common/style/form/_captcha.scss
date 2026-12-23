@@ -7,10 +7,15 @@
 .form3 .captcha {
   @extend %flex-wrap;
 
-  margin: 1em 0 0 -1em;
+  gap: 1em;
+  margin: 1em 0 2rem;
 
   @include breakpoint.breakpoint(media-queries.$mq-xx-small) {
     flex-wrap: nowrap;
+  }
+
+  &.is-invalid {
+    padding: 1em;
   }
 
   &.is-invalid:not(.success) {
@@ -22,7 +27,6 @@
 
   .challenge {
     flex: 0 0 210px;
-    margin-left: 1em;
 
     .mini-board {
       padding-bottom: calc(100% / 11 * 12 / 5 * 7 + #{uniboard.$hands-gap});
@@ -46,11 +50,6 @@
   .captcha-explanation {
     flex: 1 1 auto;
     overflow: hidden;
-    margin: 0 0 1em 1em;
-  }
-
-  &.is-invalid .captcha-explanation {
-    padding: 1em;
   }
 
   .captcha-explanation .result {

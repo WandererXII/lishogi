@@ -101,6 +101,10 @@
     background: theme.$c-bg-box;
     padding: 2vmin;
 
+    .button {
+      display: inline-block;
+    }
+
     &__rating {
       strong {
         @extend %flex-center;

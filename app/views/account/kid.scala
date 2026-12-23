@@ -25,12 +25,12 @@ object kid {
         postForm(cls := "form3", action := s"${routes.Account.kidPost}?v=${!u.kid}")(
           form3
             .passwordModified(form("passwd"), trans.password())(autofocus, autocomplete := "off"),
-          submitButton(
-            cls := List(
-              "button"     -> true,
-              "button-red" -> u.kid,
+          form3.action(
+            form3.submit(
+              if (u.kid) trans.disableKidMode() else trans.enableKidMode(),
+              klass = u.kid ?? "button-red",
             ),
-          )(if (u.kid) trans.disableKidMode.txt() else trans.enableKidMode.txt()),
+          ),
         ),
         br,
         br,

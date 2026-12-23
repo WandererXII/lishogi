@@ -17,7 +17,7 @@ object emailConfirmHelp {
       moreCss = cssTag("misc.email-confirm"),
     )(
       frag(
-        main(cls := "page-small box box-pad email-confirm-help")(
+        main(cls := "box box-pad email-confirm-help")(
           h1(trans.emailConfirmHelp()),
           p(trans.didNotReceiveConfirmation()),
           st.form(cls := "form3", action := routes.Account.emailConfirmHelp, method := "get")(

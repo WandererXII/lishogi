@@ -14,7 +14,7 @@
 
   &__list {
     display: grid;
-    margin-left: var(--box-padding);
+    margin: 0 var(--box-padding);
     grid-template-columns: repeat(auto-fill, minmax(50ch, 1fr));
 
     @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
@@ -87,7 +87,7 @@
       font-size: 1.2em;
       background: theme.$m-bg-box_good_mix_80;
       color: theme.$c-good;
-      margin: 2em 4em;
+      margin: 2em 0;
 
       &::before {
         color: theme.$c-good;
@@ -100,16 +100,17 @@
       &:hover {
         background: theme.$m-bg-box_good_mix_74;
       }
-
-      @include breakpoint.breakpoint(media-queries.$mq-not-small) {
-        margin: 2em var(--box-padding) 2em 0;
-      }
     }
   }
 }
 
 .puzzle-of-player {
-  position: relative;
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1em;
+  }
 
   &__form {
     display: flex;
@@ -167,20 +168,5 @@
 
   .form3 .autoComplete_wrapper {
     width: unset;
-  }
-
-  .submit-puzzle {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin: 5vh var(--box-padding) 0 0;
-    height: 3.2rem;
-    padding: 0 1em;
-    display: flex;
-    align-items: center;
-
-    &::before {
-      font-size: 2em;
-    }
   }
 }

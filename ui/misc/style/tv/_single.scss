@@ -10,6 +10,7 @@ $mq-col2: uniboard.$mq-col2-uniboard;
 $mq-col3: uniboard.$mq-col3-uniboard;
 
 .tv-single {
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'app'
     'under'
@@ -36,6 +37,10 @@ $mq-col3: uniboard.$mq-col3-uniboard;
       'side . under under';
 
     @include mixins.crosstable-large;
+  }
+
+  .tv-channels {
+    margin-right: 0;
   }
 
   .round__underboard {

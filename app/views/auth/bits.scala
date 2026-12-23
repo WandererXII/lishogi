@@ -61,7 +61,7 @@ object bits {
     views.html.base.layout(
       title = trans.passwordReset.txt(),
     ) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "box box-pad")(
         h1(cls := "is-green text", dataIcon := Icons.correct)(trans.checkYourEmail()),
         p(trans.ifYourEmailMatchesWeHaveSentYouALink()),
         p(trans.ifYouDoNotSeeTheEmailCheckOtherPlaces()),
@@ -75,7 +75,7 @@ object bits {
       title = s"${u.username} - ${trans.changePassword.txt()}",
       moreCss = cssTag("misc.form3"),
     ) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "box box-pad")(
         (if (failed) h1(cls := "is-red text", dataIcon := Icons.cancel) else h1) (
           showUsername(u, withOnline = false),
           " - ",
@@ -123,7 +123,7 @@ object bits {
     views.html.base.layout(
       title = trans.loginByEmail.txt(),
     ) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "box box-pad")(
         h1(cls := "is-green text", dataIcon := Icons.correct)(trans.checkYourEmail()),
         p(trans.ifYourEmailMatchesWeHaveSentYouALink()),
         p(trans.ifYouDoNotSeeTheEmailCheckOtherPlaces()),
@@ -169,7 +169,7 @@ body { margin-top: 45px; }
     views.html.base.layout(
       title = trans.torExitNode.txt(),
     ) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "box box-pad")(
         h1(cls := "text", dataIcon := Icons.warning)(trans.oops()),
         p(trans.torCannotSignup()),
         p(trans.torPlayAnonymously()),

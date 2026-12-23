@@ -26,7 +26,7 @@ object form {
       ),
     ) {
       val fields = new TourFields(form, none)
-      main(cls := "page-small")(
+      main(
         div(cls := "tour__form box box-pad")(
           h1(
             if (fields.isTeamBattle) trans.newTeamBattle()
@@ -57,7 +57,7 @@ object form {
       ),
     ) {
       val fields = new TourFields(form, tour.some)
-      main(cls := "page-small")(
+      main(
         div(cls := s"tour__form box box-pad${tour.isFinished ?? " tour-finished"}")(
           h1(title),
           postForm(cls := "form3", action := routes.Tournament.update(tour.id))(

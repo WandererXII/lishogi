@@ -76,22 +76,14 @@
   @extend %flex-center;
   $top-height: 3.2rem;
 
-  /* flex gutters, waiting for row-gap to be implemented for flexbox.  https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Mastering_Wrapping_of_Flex_Items#Creating_gutters_between_items */
-  margin: 0 0 -1em -1em;
-
-  > * {
-    margin: 0 0 1em 1em;
-  }
-
-  /* end of flex gutter hack */
+  column-gap: 1rem;
 
   h1 {
     flex: 3 1 auto;
-    margin: 0 0 1rem 0;
   }
 
   &__actions {
-    gap: 0.25rem;
+    row-gap: 1rem;
   }
 
   .mselect {
@@ -106,7 +98,6 @@
 
   .mselect {
     height: $top-height;
-    margin-left: 1rem;
     white-space: nowrap;
   }
 

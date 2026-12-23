@@ -67,6 +67,13 @@
   }
 }
 
+.reopen .submit {
+  @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+    width: 100%;
+    padding: 1rem;
+  }
+}
+
 /* presumably the keyboard is up */
 @include breakpoint.breakpoint(media-queries.$mq-not-x-short) {
   #top {

@@ -21,7 +21,6 @@ object list {
     views.html.base.layout(
       title = trans.players.txt(),
       moreCss = cssTag("user.list"),
-      wrapClass = "full-screen-force",
       openGraph = lila.app.ui
         .OpenGraph(
           title = s"${trans.players.txt()} - ${trans.leaderboards.txt()}",

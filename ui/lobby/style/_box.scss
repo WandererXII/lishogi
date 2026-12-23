@@ -13,6 +13,7 @@
 
       flex: 0 0 auto;
       padding: 0.3em 0.5em;
+      border-bottom: theme.$border;
 
       .title {
         @extend %base-font;
@@ -83,16 +84,6 @@
       a {
         color: theme.$c-primary;
       }
-    }
-  }
-
-  &__leaderboard,
-  &__winners,
-  &__tournaments,
-  &__studies,
-  &__description {
-    .lobby__box__top {
-      border-bottom: theme.$border;
     }
   }
 

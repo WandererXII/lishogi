@@ -4,6 +4,8 @@
 @use 'pkg:common/abstract/media-queries';
 
 .tour__podium {
+  text-align: center;
+
   > div {
     @extend %ellipsis;
 

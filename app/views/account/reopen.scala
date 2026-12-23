@@ -18,7 +18,7 @@ object reopen {
       moreCss = cssTag("user.auth"),
       moreJs = captchaTag,
     ) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "reopen box box-pad")(
         h1(trans.reopenYourAccount()),
         p(trans.reopenAccountIntro()),
         p(trans.reopenAccountConditions()),
@@ -47,7 +47,7 @@ object reopen {
     views.html.base.layout(
       title = trans.reopenYourAccount.txt(),
     ) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "box box-pad")(
         h1(cls := "is-green text", dataIcon := Icons.correct)(trans.checkYourEmail()),
         p(trans.ifYourEmailMatchesWeHaveSentYouALink()),
         p(trans.ifYouDoNotSeeTheEmailCheckOtherPlaces()),

@@ -16,6 +16,7 @@ main.chat-room {
     display: flex !important;
     align-items: center;
     height: 3rem;
+    margin-bottom: 0;
     padding: 0 0.5rem;
     background: theme.$c-bg-zebra2;
 
@@ -24,7 +25,7 @@ main.chat-room {
     }
 
     @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
-      margin: 0 3rem;
+      margin: 0 var(--box-padding);
     }
   }
 
@@ -33,7 +34,7 @@ main.chat-room {
     height: 100%;
 
     @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
-      margin: 0 3rem 1.5rem 3rem;
+      margin: 0 var(--box-padding) 1.5rem;
     }
 
     .mchat {

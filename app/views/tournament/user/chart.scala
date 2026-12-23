@@ -18,7 +18,6 @@ object chart {
     ) {
       div(cls := "tournament-stats")(
         div(cls := "box__pad")(
-          h1(trans.xTournamentStats(showUsername(user, withOnline = true))),
           p(
             trans.rankAvgExplanation(),
             br,

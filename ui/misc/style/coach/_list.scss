@@ -36,6 +36,10 @@
   &__main {
     overflow: hidden;
 
+    .none-yet {
+      padding-bottom: 5vh;
+    }
+
     .coach-widget {
       border-top: theme.$border;
 

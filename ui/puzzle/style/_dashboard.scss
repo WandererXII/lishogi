@@ -29,13 +29,13 @@
     }
 
     .mselect {
-      display: inline-block;
-      margin-left: 1ch;
-      font-size: 2em;
+      flex: 0 0 auto;
+      height: 3.2rem;
+      margin: 0 0 0 1rem;
+      font-size: 1.2em;
 
-      &__list > * {
-        font-size: 1.3rem;
-        padding: 0.3em 1em 0.3em 0.7em;
+      &__label {
+        height: 100%;
       }
     }
   }

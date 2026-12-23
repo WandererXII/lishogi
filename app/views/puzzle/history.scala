@@ -27,6 +27,7 @@ object history {
         bits.pageMenu("history", user = user.some),
         div(cls := "page-menu__content box box-pad")(
           h1(title),
+          pager.nbResults == 0 option p(trans.study.noneYet()),
           div(cls := "puzzle-history")(
             div(cls := "infinitescroll")(
               pager.currentPageResults map renderSession,

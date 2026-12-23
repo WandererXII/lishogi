@@ -26,7 +26,6 @@ object topic {
       title = trans.study.studyTopics.txt(),
       moreCss = frag(cssTag("analyse.study.index"), cssTag("misc.form3"), cssTag("misc.tagify")),
       moreJs = frag(tagifyTag, jsTag("analyse.study-topic-form")),
-      wrapClass = "full-screen-force",
     ) {
       main(cls := "page-menu")(
         views.html.study.list.menu("topic", langCode, Order.Mine, mine.??(_.value)),
@@ -37,7 +36,7 @@ object topic {
               form3.group(form("topics"), trans.study.topicsDescription())(
                 form3.textarea(_)(rows := 10),
               ),
-              form3.submit(trans.save()),
+              form3.action(form3.submit(trans.save())),
             )
           },
           mine.filter(_.value.nonEmpty) map { topics =>
@@ -62,7 +61,6 @@ object topic {
     views.html.base.layout(
       title = topic.value,
       moreCss = cssTag("analyse.study.index"),
-      wrapClass = "full-screen-force",
       moreJs = infiniteScrollTag,
     ) {
       val active = s"topic:$topic"

@@ -24,6 +24,14 @@ export function init(): void {
   pubsub.on('socket.in.crowd', updateWatchers);
 
   requestAnimationFrame(() => {
+    const activeTab = document.querySelector<HTMLElement>('.subnav .active');
+    const subnav = activeTab?.closest<HTMLElement>('.subnav');
+    if (activeTab && subnav && subnav.scrollWidth > subnav.clientWidth)
+      subnav.scrollLeft +=
+        activeTab.getBoundingClientRect().left -
+        subnav.getBoundingClientRect().left -
+        (subnav.clientWidth - activeTab.offsetWidth) / 2;
+
     initMiniBoards();
     pubsub.on('content_loaded', initMiniBoards);
     pubsub.on('socket.in.sfen', (e: { id: string; sfen: Sfen; lm: Usi }) => {
@@ -152,7 +160,7 @@ export function init(): void {
       let booted = false;
 
       const dasher = document.querySelector<HTMLElement>('#top .dasher');
-      const toggle = dasher?.querySelector<HTMLButtonElement>('.toggle');
+      const toggle = dasher?.querySelector<HTMLElement>('.toggle');
       dasher?.addEventListener('keydown', e => {
         if (e.key !== 'Escape' || !dasher.classList.contains('shown') || isColorPickerOpen())
           return;
@@ -241,6 +249,8 @@ export function init(): void {
       e.stopPropagation();
     };
     delegate(document.getElementById('top'), 'click', 'a.toggle, button.toggle', (toggle, e) => {
+      const { ctrlKey, metaKey, shiftKey } = e as MouseEvent;
+      if (toggle.hasAttribute('href') && (ctrlKey || metaKey || shiftKey)) return;
       stop(e);
       const menu = toggle.parentElement!;
       const shown = menu.classList.toggle('shown');

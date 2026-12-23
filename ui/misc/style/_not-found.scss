@@ -41,16 +41,8 @@
   .game-help {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin-top: 6px;
-
-    button {
-      color: theme.$c-font-dimmer;
-      background: theme.$c-bg-low;
-      padding: 2px;
-      border: none;
-      text-align: center;
-      text-decoration: none;
-    }
   }
 
   .credits {

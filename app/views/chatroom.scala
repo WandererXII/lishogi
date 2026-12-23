@@ -16,7 +16,6 @@ object chatroom {
   ) =
     views.html.base.layout(
       title = trans.chatRoom.txt(),
-      wrapClass = "full-screen-force",
       moreJs = moduleJsTag(
         "misc.chatroom",
         Json.obj(

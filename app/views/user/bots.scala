@@ -18,7 +18,6 @@ object bots {
     views.html.base.layout(
       title = title,
       moreCss = frag(cssTag("misc.slist"), cssTag("user.list")),
-      wrapClass = "full-screen-force",
     )(
       main(cls := "page-menu bots")(
         user.bits.communityMenu("bots"),
@@ -26,6 +25,7 @@ object bots {
           div(cls := "box__top")(h1(title)),
           table(cls := "slist slist-pad")(
             tbody(
+              users.isEmpty option tr(td(trans.study.noneYet())),
               users.sortBy(-_.playTime.??(_.total)) map { u =>
                 tr(
                   td(showUsername(u)),

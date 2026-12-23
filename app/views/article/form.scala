@@ -24,7 +24,7 @@ object form {
         )
         .some,
     ) {
-      main(cls := "box box-pad page-small article-form")(
+      main(cls := "box box-pad article-form")(
         h1(
           a(
             href     := routes.Article.default(),
@@ -65,7 +65,7 @@ object form {
         )
         .some,
     ) {
-      main(cls := "box box-pad page-small article-form")(
+      main(cls := "box box-pad article-form")(
         h1(
           !article.isSystemPage option a(
             href     := routes.Article.show(article.id, langCode, article.slug(langCode)),
@@ -108,7 +108,7 @@ object form {
         )
         .some,
     ) {
-      main(cls := "box box-pad page-small article-form")(
+      main(cls := "box box-pad article-form")(
         h1(
           !article.isSystemPage option a(
             href     := routes.Article.show(article.id, langCode, article.slug(langCode)),

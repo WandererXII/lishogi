@@ -26,7 +26,7 @@ object bits {
     views.html.base.layout(
       title = trans.tournamentNotFound.txt(),
     ) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "box box-pad")(
         h1(trans.tournamentNotFound()),
         p(trans.tournamentDoesNotExist()),
         p(trans.tournamentMayHaveBeenCanceled()),

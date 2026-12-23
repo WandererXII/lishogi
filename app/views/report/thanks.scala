@@ -13,7 +13,7 @@ object thanks {
     val title = trans.thanksForReport.txt()
 
     views.html.base.layout(title = title, moreJs = jsTag("misc.thanks-report")) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "box box-pad")(
         h1(title),
         p(trans.moderatorsReportReview()),
         br,

@@ -72,12 +72,12 @@ private object bits {
         ),
         td(
           div(cls := "half")(
-            from(),
+            span(from()),
             " ",
             form3.select(form("ratingMin"), options, "".some),
           ),
           div(cls := "half")(
-            to(),
+            span(to()),
             " ",
             form3.select(form("ratingMax"), options, "".some),
           ),
@@ -109,11 +109,11 @@ private object bits {
         th(label(trans.search.aiLevel())),
         td(
           div(cls := "half")(
-            from(),
+            span(from()),
             " ",
             form3.select(form("aiLevelMin"), options, "".some),
           ),
-          div(cls := "half")(to(), " ", form3.select(form("aiLevelMax"), options, "".some)),
+          div(cls := "half")(span(to()), " ", form3.select(form("aiLevelMax"), options, "".some)),
         ),
       )
     }
@@ -163,8 +163,8 @@ private object bits {
       tr(
         th(label(nbTurns())),
         td(
-          div(cls := "half")(from(), " ", form3.select(form("pliesMin"), options, "".some)),
-          div(cls := "half")(to(), " ", form3.select(form("pliesMax"), options, "".some)),
+          div(cls := "half")(span(from()), " ", form3.select(form("pliesMin"), options, "".some)),
+          div(cls := "half")(span(to()), " ", form3.select(form("pliesMax"), options, "".some)),
         ),
       )
     }
@@ -175,12 +175,12 @@ private object bits {
         th(label(trans.duration())),
         td(
           div(cls := "half")(
-            from(),
+            span(from()),
             " ",
             form3.select(form("durationMin"), options, "".some),
           ),
           div(cls := "half")(
-            to(),
+            span(to()),
             " ",
             form3.select(form("durationMax"), options, "".some),
           ),
@@ -194,12 +194,12 @@ private object bits {
         th(label(trans.clockInitialTime())),
         td(
           div(cls := "half")(
-            from(),
+            span(from()),
             " ",
             form3.select(form("clock")("initMin"), options, "".some),
           ),
           div(cls := "half")(
-            to(),
+            span(to()),
             " ",
             form3.select(form("clock")("initMax"), options, "".some),
           ),
@@ -213,12 +213,12 @@ private object bits {
         th(label(trans.clockIncrement())),
         td(
           div(cls := "half")(
-            from(),
+            span(from()),
             " ",
             form3.select(form("clock")("incMin"), options, "".some),
           ),
           div(cls := "half")(
-            to(),
+            span(to()),
             " ",
             form3.select(form("clock")("incMax"), options, "".some),
           ),
@@ -232,12 +232,12 @@ private object bits {
         th(label(trans.clockByoyomi())),
         td(
           div(cls := "half")(
-            from(),
+            span(from()),
             " ",
             form3.select(form("clock")("byoMin"), options, "".some),
           ),
           div(cls := "half")(
-            to(),
+            span(to()),
             " ",
             form3.select(form("clock")("byoMax"), options, "".some),
           ),
@@ -278,12 +278,12 @@ private object bits {
         th(label(trans.search.date())),
         td(
           div(cls := "half")(
-            from(),
+            span(from()),
             " ",
             form3.flatpickr(form("dateMin"), init = true, noTime = true),
           ),
           div(cls := "half")(
-            to(),
+            span(to()),
             " ",
             form3.flatpickr(form("dateMax"), init = true, noTime = true),
           ),

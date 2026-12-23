@@ -45,6 +45,8 @@ object index {
               st.article(cls := "streamer")(widget(s))
             },
           ),
+          (live.isEmpty && pager.currentPageResults.isEmpty) option
+            p(cls := "none-yet box__pad")(trans.study.noneYet()),
           div(cls := "list infinitescroll")(
             (live.size % 2 != 0) option div(cls := "none"),
             pager.currentPageResults.map { s =>

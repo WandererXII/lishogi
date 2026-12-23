@@ -20,18 +20,20 @@ object timeline {
     views.html.base.layout(
       title = trans.timeline.txt(),
       moreCss = cssTag("misc.slist"),
-    )(
-      main(cls := "timeline page-small box")(
+    ) {
+      val filtered = filterEntries(entries)
+      main(cls := "timeline box")(
         h1(trans.timeline()),
         table(cls := "slist slist-pad")(
           tbody(
-            filterEntries(entries) map { e =>
+            filtered.isEmpty option tr(td(trans.study.noneYet())),
+            filtered map { e =>
               tr(td(entry(e)))
             },
           ),
         ),
-      ),
-    )
+      )
+    }
 
   private def filterEntries(entries: Vector[lila.timeline.Entry])(implicit ctx: Context) =
     if (ctx.noKid) entries

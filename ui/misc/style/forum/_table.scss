@@ -3,6 +3,10 @@
 @use 'pkg:common/theme';
 
 .forum .slist {
+  th:first-child {
+    width: 60%;
+  }
+
   td {
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
@@ -19,7 +23,7 @@
     }
   }
 
-  td:last-child {
+  td:last-child:not(:first-child) {
     white-space: nowrap;
     padding-right: 1em;
 

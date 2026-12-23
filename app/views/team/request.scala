@@ -23,7 +23,7 @@ object request {
       moreCss = cssTag("team"),
       moreJs = captchaTag,
     ) {
-      main(cls := "page-menu page-small")(
+      main(cls := "page-menu")(
         bits.menu("requests".some),
         div(cls := "page-menu__content box box-pad")(
           h1(title),

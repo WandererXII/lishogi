@@ -158,7 +158,6 @@ object list {
     views.html.base.layout(
       title = text,
       moreCss = cssTag("analyse.study.index"),
-      wrapClass = "full-screen-force",
       moreJs = infiniteScrollTag,
     ) {
       main(cls := "page-menu")(
@@ -202,8 +201,10 @@ object list {
       a(cls := active.active("all"), href := routes.Study.all(langCode, nonMineOrder.key))(
         trans.study.allStudies(),
       ),
-      ctx.isAuth option bits.authLinks(active, langCode, nonMineOrder),
-      div(cls := "sep"),
+      ctx.isAuth option frag(
+        bits.authLinks(active, langCode, nonMineOrder),
+        div(cls := "sep"),
+      ),
       a(
         cls  := List("active" -> active.startsWith("topic"), "topic-menu" -> true),
         href := routes.Study.topics(langCode),
@@ -241,7 +242,6 @@ object list {
     views.html.base.layout(
       title = title,
       moreCss = cssTag("analyse.study.index"),
-      wrapClass = "full-screen-force",
       moreJs = infiniteScrollTag,
       canonicalPath = canonicalPath,
     ) {

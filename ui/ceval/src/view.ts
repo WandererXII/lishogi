@@ -222,7 +222,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
                 : i18n('cannotAnalysePosition'),
           ]),
         ]),
-        pearl ? h('pearl', [pearl]) : null,
+        pearl && (analysable || bestEv) ? h('pearl', [pearl]) : null,
       ];
 
   const disabled = instance.technology === 'none' || (!analysable && !enabled);

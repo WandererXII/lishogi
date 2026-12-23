@@ -46,8 +46,8 @@ object categ {
     val newTopicButton = (canWrite && !categ.isArticles) option
       a(
         href     := routes.ForumTopic.form(categ.slug),
-        cls      := "button button-empty button-green text",
-        dataIcon := Icons.pencil,
+        cls      := "button button-green text",
+        dataIcon := Icons.createNew,
       )(
         trans.createANewTopic(),
       )
@@ -106,6 +106,8 @@ object categ {
           tbody(
             stickyPosts map showTopic(true),
             topics.currentPageResults map showTopic(false),
+            (stickyPosts.isEmpty && topics.currentPageResults.isEmpty) option
+              tr(td(colspan := 3)(trans.study.noneYet())),
           ),
         ),
         bits.pagination(routes.ForumCateg.show(categ.slug, 1), topics, showPost = false),

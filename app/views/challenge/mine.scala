@@ -25,7 +25,7 @@ object mine {
       moreCss = cssTag("challenge.page"),
     ) {
       val challengeLink = s"$netBaseUrl${routes.Round.gameOrChallengeDefault(c.id)}"
-      main(cls := "page-small challenge-page box box-pad")(
+      main(cls := "challenge-page box box-pad")(
         c.status match {
           case Status.Created | Status.Offline =>
             div(id := "ping-challenge")(

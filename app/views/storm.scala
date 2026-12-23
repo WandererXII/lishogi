@@ -82,7 +82,7 @@ object storm {
       moreCss = frag(cssTag("storm.dashboard")),
       moreJs = infiniteScrollTag,
     )(
-      main(cls := "storm-dashboard page-small")(
+      main(cls := "storm-dashboard")(
         div(cls := "storm-dashboard__high box box-pad")(
           h1(
             !ctx.is(user) option frag(

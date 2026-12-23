@@ -160,6 +160,10 @@ $mq-col3: uniboard.$mq-col3-uniboard;
     }
   }
 
+  &__side .box {
+    margin-top: 0;
+  }
+
   form.color {
     margin-top: variables.$block-gap;
 

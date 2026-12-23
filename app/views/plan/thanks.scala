@@ -15,7 +15,7 @@ object thanks {
       moreCss = cssTag("misc.page"),
       title = thankYou.txt(),
     ) {
-      main(cls := "page-small page box box-pad")(
+      main(cls := "page box box-pad")(
         h1(cls := "text", dataIcon := Icons.patron)(thankYou()),
         div(cls := "body")(
           p(tyvm()),

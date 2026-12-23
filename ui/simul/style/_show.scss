@@ -21,7 +21,12 @@
 
   .game-list {
     margin: 2em 0;
+    padding: 0 var(--box-padding);
     grid-gap: 1rem;
+
+    > a {
+      justify-content: flex-start;
+    }
 
     .vstext {
       flex-flow: column;

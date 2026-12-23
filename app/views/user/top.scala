@@ -31,11 +31,12 @@ object top {
         )
         .some,
     )(
-      main(cls := "page-small box")(
+      main(cls := "box")(
         h1(a(cls := "text", href := routes.User.list, dataIcon := Icons.left), title),
-        p(cls := "center")(desc),
+        p(cls := "box__pad")(desc),
         table(cls := "slist slist-pad")(
           tbody(
+            users.isEmpty option tr(td(trans.study.noneYet())),
             users.zipWithIndex.map { case (u, i) =>
               tr(
                 td(i + 1),

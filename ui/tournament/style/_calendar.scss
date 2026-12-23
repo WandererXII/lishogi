@@ -1,4 +1,6 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 @use './local';
 
@@ -138,6 +140,12 @@
 
     &:first-child {
       border: none;
+    }
+
+    &:not(:nth-child(3n + 1)) {
+      @include breakpoint.breakpoint(media-queries.$mq-not-medium) {
+        font-size: 0;
+      }
     }
   }
 }

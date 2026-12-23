@@ -22,7 +22,7 @@ object theirs {
       moreJs = bits.js(c, json, color),
       moreCss = cssTag("challenge.page"),
     ) {
-      main(cls := "page-small challenge-page challenge-theirs box box-pad")(
+      main(cls := "challenge-page challenge-theirs box box-pad")(
         c.status match {
           case Status.Created | Status.Offline =>
             frag(

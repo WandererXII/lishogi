@@ -55,7 +55,13 @@
       @extend %flex-between-nowrap;
 
       flex: 1 188px;
-      gap: 2rem;
+      gap: 1rem;
+
+      > span {
+        flex: 0 0 auto;
+        min-width: 3em;
+        text-align: left;
+      }
     }
 
     label {
@@ -90,6 +96,10 @@
     .error {
       margin-left: 160px;
       color: red;
+    }
+
+    tr:has(.cmn-toggle) td {
+      padding: 1rem 0;
     }
 
     .action {

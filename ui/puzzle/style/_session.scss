@@ -6,6 +6,7 @@
 .puzzle__session {
   display: flex;
   flex-flow: row wrap-reverse;
+  min-height: 1.7em;
   margin-bottom: variables.$block-gap;
 
   a {

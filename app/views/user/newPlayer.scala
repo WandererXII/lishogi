@@ -13,13 +13,12 @@ object newPlayer {
     views.html.base.layout(
       title = trans.welcomeToX.txt("lishogi.org"),
       moreCss = frag(cssTag("misc.page"), cssTag("user.new-player")),
-      wrapClass = "full-screen-force",
       moreJs = jsTag(
         "user.new-player",
       ),
       robots = false,
     )(
-      main(cls := "page-small box box-pad page")(
+      main(cls := "box box-pad page")(
         h1(trans.welcomeToX.txt("lishogi.org")),
         p(trans.newPlayerIntro.txt()),
         ctx.isAnon option a(cls := "button", href := routes.Auth.signup)(

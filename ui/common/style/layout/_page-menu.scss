@@ -1,7 +1,6 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use '../abstract/extends';
 @use '../abstract/media-queries';
-@use '../abstract/uniboard';
 @use '../component/subnav';
 
 .page-menu {
@@ -16,19 +15,21 @@
     grid-template-areas: 'menu content';
   }
 
-  &.page-small {
-    margin: unset;
-
-    @include breakpoint.breakpoint(uniboard.$mq-col3-uniboard) {
-      grid-template-columns: max-content 1fr minmax(100px, max-content);
-      grid-template-areas: 'menu content .';
-      max-width: unset;
-    }
-  }
-
   &__menu {
     grid-area: menu;
     min-width: 100px;
+
+    /* same width no matter how long the labels are */
+    &.subnav {
+      @include breakpoint.breakpoint(media-queries.$mq-subnav-side) {
+        width: calc(160px + 2vw);
+
+        a {
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+      }
+    }
   }
 
   &__content {

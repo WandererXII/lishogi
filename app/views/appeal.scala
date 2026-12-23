@@ -17,7 +17,7 @@ object appeal2 {
 
   def home(appeal: Option[Appeal], textForm: Form[_])(implicit ctx: Context) =
     layout(trans.contact.appeal.txt()) {
-      main(cls := "page-small box box-pad page appeal")(
+      main(cls := "box box-pad page appeal")(
         appeal match {
           case Some(ap) => renderAppeal(ap, textForm, asMod = false)
           case None     => newAppeal(textForm)
@@ -38,7 +38,7 @@ object appeal2 {
       ctx: Context,
   ) =
     layout(s"Appeal by ${suspect.user.username}") {
-      main(cls := "page-small box box-pad page appeal")(
+      main(cls := "box box-pad page appeal")(
         renderAppeal(
           appeal,
           textForm,
@@ -213,6 +213,6 @@ object appeal2 {
       )(
         form3.textarea(_)(rows := 6, maxlength := Appeal.maxMsgLength),
       ),
-      form3.submit(trans.send()),
+      form3.action(form3.submit(trans.send())),
     )
 }

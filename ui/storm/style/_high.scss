@@ -43,6 +43,8 @@
     }
 
     .highlight-alltime & {
+      background: theme.$c-bg-zebra2;
+
       &:first-child {
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.3) 0%, transparent 45%)
           theme.$c-brag;

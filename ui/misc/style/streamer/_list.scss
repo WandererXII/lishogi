@@ -11,6 +11,10 @@ $pic-size: 260px;
 $overview-spacing: 2rem;
 
 .streamer-list {
+  .none-yet {
+    padding-bottom: 5vh;
+  }
+
   .streamer {
     border-top: theme.$border;
     position: relative;

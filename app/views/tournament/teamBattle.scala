@@ -18,7 +18,7 @@ object teamBattle {
       moreCss = cssTag("tournament.form"),
       moreJs = jsTag("tournament.team-battle-form"),
     )(
-      main(cls := "page-small")(
+      main(
         div(cls := "tour__form box box-pad")(
           h1(tour.trans),
           if (tour.isFinished) p(trans.team.teamBattleOver())

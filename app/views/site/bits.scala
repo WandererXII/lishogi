@@ -31,7 +31,7 @@ object bits {
     views.html.base.layout(
       title = "Internal server error",
     ) {
-      main(cls := "page-small box box-pad")(
+      main(cls := "box box-pad")(
         h1("Something went wrong on this page"),
         p(
           "If the problem persists, please ",

@@ -15,7 +15,6 @@ object shields {
     views.html.base.layout(
       title = trans.tournamentShields.txt(),
       moreCss = cssTag("tournament.leaderboard"),
-      wrapClass = "full-screen-force",
     ) {
       main(cls := "page-menu")(
         views.html.user.bits.communityMenu("shield"),

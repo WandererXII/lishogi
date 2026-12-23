@@ -12,16 +12,19 @@
     flex-direction: column;
 
     li {
-      flex: 1;
+      flex: 0 1 calc(100% / 8); /* Recent.scala fetches up to 8 posts */
       display: flex;
       align-items: center;
       white-space: nowrap;
-      border-top: theme.$border;
+
+      & + li {
+        border-top: theme.$border;
+      }
 
       a.post_link {
         display: flex;
         align-items: center;
-        padding: 0.75em 10px;
+        padding: 0.75em 1rem;
         min-width: 0;
         flex: 1;
         color: theme.$c-font;
@@ -44,7 +47,7 @@
 
       .user-link {
         min-width: 5rem;
-        padding-right: 0.75rem;
+        padding-right: 1rem;
         color: theme.$c-font-dim;
         text-align: right;
       }

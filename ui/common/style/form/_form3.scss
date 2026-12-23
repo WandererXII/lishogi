@@ -92,8 +92,13 @@ textarea.form-control {
 .form-actions {
   @extend %flex-between;
 
+  gap: 1rem;
   padding: 1.5rem 0;
   border-top: theme.$border;
+
+  > a:first-child + .submit:last-child {
+    margin-left: auto;
+  }
 }
 
 .form-actions.single {

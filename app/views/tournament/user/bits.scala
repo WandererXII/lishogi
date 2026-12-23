@@ -63,33 +63,43 @@ object bits {
       ("upcoming", trans.tourUpcoming.txt()),
     )
     val curPath = paths.find(_._1 == path)
+    val heading = userOpt.fold[Frag](trans.tournaments()) { u =>
+      val name = showUsername(u, withOnline = false)
+      path match {
+        case "chart"    => trans.xTournamentStats(name)
+        case "upcoming" => trans.xUpcomingTournaments(name)
+        case _          => frag(name, " - ", trans.tournaments())
+      }
+    }
     views.html.base.layout(
       title = (for {
         u <- userOpt
         p <- curPath
       } yield s"${u.username} - ${p._2}").getOrElse(trans.pageNotFound.txt()),
-      wrapClass = "full-screen-force",
       moreCss = cssTag("tournament.user"),
       moreJs = moreJs,
     ) {
       main(cls := "page-menu")(
         views.html.tournament.home.menu("user"),
         div(cls := "page-menu__content box")(
-          form(
-            action := routes.UserTournament.ofPlayer(path),
-            method := "get",
-            cls    := "form3 complete-parent",
-          )(
-            st.input(
-              name         := "name",
-              value        := query,
-              cls          := "form-control user-autocomplete",
-              placeholder  := trans.lishogiUsername.txt(),
-              autocomplete := "off",
-              dataTag      := "span",
-            ),
-            submitButton(cls := s"button${(path == "upcoming") ?? " disabled"}")(
-              trans.study.searchByUsername(),
+          div(cls := "box__top")(
+            h1(heading),
+            form(
+              action := routes.UserTournament.ofPlayer(path),
+              method := "get",
+              cls    := "form3 complete-parent",
+            )(
+              st.input(
+                name         := "name",
+                value        := query,
+                cls          := "form-control user-autocomplete",
+                placeholder  := trans.lishogiUsername.txt(),
+                autocomplete := "off",
+                dataTag      := "span",
+              ),
+              submitButton(cls := s"button${(path == "upcoming") ?? " disabled"}")(
+                trans.study.searchByUsername(),
+              ),
             ),
           ),
           div(cls := "angle-content")(

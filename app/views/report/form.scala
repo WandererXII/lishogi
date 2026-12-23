@@ -18,7 +18,7 @@ object form {
       moreCss = cssTag("misc.form3-captcha"),
       moreJs = captchaTag,
     ) {
-      main(cls := "page-small box box-pad report")(
+      main(cls := "box box-pad report")(
         h1(trans.reportAUser()),
         postForm(
           cls    := "form3",

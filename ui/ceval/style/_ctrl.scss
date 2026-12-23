@@ -56,6 +56,10 @@
     color: theme.$c-font-dim;
   }
 
+  help + .show-threat {
+    margin-left: auto;
+  }
+
   .engine {
     .cloud {
       @extend %roboto, %box-radius;

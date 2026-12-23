@@ -171,6 +171,17 @@
       }
     }
 
+    .donate-button {
+      flex: 1 0 100%;
+      font-size: 1.2em;
+      font-weight: bold;
+      padding-left: 1.7rem;
+
+      span::before {
+        margin-right: 0.5em;
+      }
+    }
+
     .topnav-toggle:checked ~ & {
       transform: translateX(0);
 

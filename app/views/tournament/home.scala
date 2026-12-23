@@ -21,7 +21,6 @@ object home {
     views.html.base.layout(
       title = trans.tournaments.txt(),
       moreCss = cssTag("tournament.home"),
-      wrapClass = "full-screen-force",
       moreJs = frag(
         infiniteScrollTag,
         jsTag("tournament.home"),
@@ -38,7 +37,7 @@ object home {
       main(cls := "page-menu tour-home")(
         menu("home"),
         st.section(cls := "page-menu__content tour-home__list box")(
-          div(cls := "tour-winners-wrap")(
+          winners.top.nonEmpty option div(cls := "tour-winners-wrap")(
             div(cls := "tour-winners")(
               winners.top.map { w =>
                 val name = w.trans
@@ -74,7 +73,6 @@ object home {
     views.html.base.layout(
       title = trans.tournaments.txt(),
       moreCss = cssTag("tournament.home"),
-      wrapClass = "full-screen-force",
       moreJs = frag(infiniteScrollTag),
     ) {
       main(cls := "page-menu tour-home")(

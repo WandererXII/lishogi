@@ -15,7 +15,6 @@ object ratingDistribution {
     views.html.base.layout(
       title = trans.monthlyPerfTypeRatingDistribution.txt(perfType.trans),
       moreCss = cssTag("user.rating.stats"),
-      wrapClass = "full-screen-force",
       moreJs = frag(
         chartTag,
         moduleJsTag(

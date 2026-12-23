@@ -15,7 +15,7 @@ object notFound {
       moreCss = cssTag("misc.not-found"),
       moreJs = jsTag("misc.hakoirimusume"),
     ) {
-      main(cls := "not-found page-small box box-pad")(
+      main(cls := "not-found box box-pad")(
         header(
           h1("404"),
           div(
@@ -33,8 +33,8 @@ object notFound {
           ),
           div(id := "game"),
           div(cls := "game-help")(
-            span(id   := "move-cnt"),
-            button(id := "reset", trans.reset()),
+            span(id := "move-cnt"),
+            button(id := "reset", cls := "button button-empty")(trans.reset()),
           ),
           p(cls := "credits")(
             a(

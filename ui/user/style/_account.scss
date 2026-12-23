@@ -4,6 +4,14 @@
 @use 'pkg:common/theme';
 
 .security {
+  display: flex;
+  flex-direction: column;
+
+  > .box:last-child {
+    flex: 1 0 auto;
+    margin-bottom: 0;
+  }
+
   .revoke-all,
   .revoke-all button {
     display: inline;
@@ -49,6 +57,10 @@
 }
 
 .oauth {
+  p {
+    overflow-wrap: anywhere;
+  }
+
   table em,
   table .date {
     font-size: 90%;
@@ -141,6 +153,10 @@
   @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
     td.icon {
       display: none;
+
+      + td {
+        padding-left: var(--box-padding);
+      }
     }
   }
 

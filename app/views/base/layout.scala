@@ -136,8 +136,9 @@ object layout {
   private def dasher(me: lila.user.User) =
     div(
       cls := "dasher",
-      button(
+      a(
         id                    := "user_tag",
+        href                  := routes.User.show(me.username),
         cls                   := "toggle link",
         attr("aria-expanded") := "false",
       )(me.username),

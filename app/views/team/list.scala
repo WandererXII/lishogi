@@ -31,7 +31,7 @@ object list {
       main(cls := "team-list page-menu")(
         bits.menu("mine".some),
         div(cls := "page-menu__content box")(
-          h1(myTeams()),
+          div(cls := "box__top")(h1(myTeams())),
           table(cls := "slist slist-pad")(
             if (teams.nonEmpty) tbody(teams.map(bits.teamTr(_)))
             else noTeam(),
@@ -45,7 +45,7 @@ object list {
       main(cls := "team-list page-menu")(
         bits.menu("leader".some),
         div(cls := "page-menu__content box")(
-          h1(teamsIlead()),
+          div(cls := "box__top")(h1(teamsIlead())),
           table(cls := "slist slist-pad")(
             if (teams.nonEmpty) tbody(teams.map(bits.teamTr(_)))
             else noTeam(),
@@ -57,10 +57,7 @@ object list {
   private def noTeam()(implicit ctx: Context) =
     tbody(
       tr(
-        td(colspan := "2")(
-          br,
-          noTeamFound(),
-        ),
+        td(colspan := "2", cls := "no-team")(noTeamFound()),
       ),
     )
 

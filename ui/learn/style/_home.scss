@@ -7,6 +7,10 @@
 .learn-stages {
   padding-top: 10px;
 
+  @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+    overflow-x: clip;
+  }
+
   .categ > h2 {
     @extend %roboto;
 

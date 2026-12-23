@@ -28,25 +28,27 @@ object submitted {
       main(cls := "page-menu")(
         bits.pageMenu("submitted"),
         div(cls := "page-menu__content puzzle-of-player box box-pad")(
-          form(
-            action := routes.Puzzle.submitted(),
-            method := "get",
-            cls    := "form3 puzzle-of-player__form complete-parent",
-          )(
-            st.input(
-              name         := "name",
-              value        := query,
-              cls          := "form-control user-autocomplete",
-              placeholder  := trans.lishogiUsername.txt(),
-              autocomplete := "off",
-              dataTag      := "span",
+          div(cls := "puzzle-of-player__top")(
+            form(
+              action := routes.Puzzle.submitted(),
+              method := "get",
+              cls    := "form3 puzzle-of-player__form complete-parent",
+            )(
+              st.input(
+                name         := "name",
+                value        := query,
+                cls          := "form-control user-autocomplete",
+                placeholder  := trans.lishogiUsername.txt(),
+                autocomplete := "off",
+                dataTag      := "span",
+              ),
+              submitButton(cls := "button")(trans.puzzle.searchPuzzles.txt()),
             ),
-            submitButton(cls := "button")(trans.puzzle.searchPuzzles.txt()),
-          ),
-          ctx.isAuth option a(
-            cls      := "button button-green submit-puzzle",
-            dataIcon := Icons.createNew,
-            href     := routes.Puzzle.newPuzzlesForm.url,
+            ctx.isAuth option a(
+              cls      := "button button-green text",
+              dataIcon := Icons.createNew,
+              href     := routes.Puzzle.newPuzzlesForm.url,
+            )(trans.puzzle.submitNewPuzzles()),
           ),
           div(cls := "puzzle-of-player__results")(
             (user, puzzles) match {

@@ -14,7 +14,6 @@ object tournaments {
     views.html.base.layout(
       title = s"${t.name} - ${trans.tournaments.txt()}",
       moreCss = cssTag("team"),
-      wrapClass = "full-screen-force",
     ) {
       main(
         div(cls := "box")(

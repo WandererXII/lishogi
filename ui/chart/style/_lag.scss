@@ -17,7 +17,7 @@
   .sections {
     display: flex;
     flex-flow: row wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     gap: 3rem;
   }

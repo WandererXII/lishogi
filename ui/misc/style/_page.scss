@@ -32,12 +32,36 @@
 
     th {
       font-weight: bold;
-      padding: 1rem;
+      padding: 1rem 0.6rem;
       border-bottom: theme.$border;
     }
 
     td {
       padding: 0.4rem 0.6rem;
+    }
+  }
+}
+
+.developers {
+  h2:first-child {
+    margin-top: 0;
+  }
+
+  iframe {
+    max-width: 100%;
+  }
+
+  .copy-zone {
+    display: flex;
+    align-items: stretch;
+
+    .copyable {
+      flex: 0 1 30ch;
+      min-width: 0;
+    }
+
+    .button {
+      line-height: 1;
     }
   }
 }

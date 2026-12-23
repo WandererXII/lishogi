@@ -135,7 +135,6 @@ object list {
     views.html.base.layout(
       title = title,
       moreCss = cssTag("misc.article.index"),
-      wrapClass = "full-screen-force",
       moreJs = infiniteScrollTag,
       canonicalPath = canonicalPath,
     ) {

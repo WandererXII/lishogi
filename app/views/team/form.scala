@@ -18,7 +18,7 @@ object form {
       moreCss = cssTag("team"),
       moreJs = frag(infiniteScrollTag, captchaTag),
     ) {
-      main(cls := "page-menu page-small")(
+      main(cls := "page-menu")(
         bits.menu("form".some),
         div(cls := "page-menu__content box box-pad")(
           h1(newTeam()),
@@ -46,7 +46,7 @@ object form {
   def edit(t: Team, form: Form[_])(implicit ctx: Context) = {
     val title = s"${trans.edit.txt()} - ${trans.teamNamedX.txt(t.name)}"
     bits.layout(title = title) {
-      main(cls := "page-menu page-small team-edit")(
+      main(cls := "page-menu team-edit")(
         bits.menu(none),
         div(cls := "page-menu__content box box-pad")(
           h1(title),

@@ -18,7 +18,7 @@ object admin {
       moreCss = frag(cssTag("team"), cssTag("misc.tagify")),
       moreJs = frag(tagifyTag, jsTag("team.admin")),
     ) {
-      main(cls := "page-menu page-small")(
+      main(cls := "page-menu")(
         bits.menu(none),
         div(cls := "page-menu__content box box-pad")(
           h1(title),
@@ -42,7 +42,7 @@ object admin {
     val title = s"${t.name} - ${kickSomeone.txt()}"
 
     bits.layout(title = title) {
-      main(cls := "page-menu page-small")(
+      main(cls := "page-menu")(
         bits.menu(none),
         div(cls := "page-menu__content box box-pad")(
           h1(title),
@@ -76,7 +76,7 @@ object admin {
       moreCss = cssTag("team"),
       moreJs = jsTag("team.pm-all"),
     ) {
-      main(cls := "page-menu page-small")(
+      main(cls := "page-menu")(
         bits.menu(none),
         div(cls := "page-menu__content box box-pad")(
           h1(title),

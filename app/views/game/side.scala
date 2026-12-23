@@ -130,18 +130,21 @@ object side {
         dataIcon := Icons.trophy,
         cls      := "text button button-empty",
         href     := routes.Tournament.show(t.tour.id).url,
+        title    := analysis option t.tour.trans,
       )(!analysis option t.tour.trans)
     } orElse pov.game.tournamentId.map { tourId =>
       a(
         dataIcon := Icons.trophy,
         cls      := "text button button-empty",
         href     := routes.Tournament.show(tourId).url,
+        title    := analysis option tournamentIdToName(tourId),
       )(!analysis option tournamentIdToName(tourId))
     } orElse simul.map { sim =>
       a(
         dataIcon := Icons.person,
         cls      := "text button button-empty",
         href     := routes.Simul.show(sim.id),
+        title    := analysis option sim.name,
       )(
         !analysis option sim.name,
       )

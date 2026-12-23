@@ -27,7 +27,7 @@ object index {
         infiniteScrollTag,
       ),
     ) {
-      main(cls := "box page-small search")(
+      main(cls := "box search")(
         h1(advancedSearch()),
         st.form(
           rel    := "nofollow",

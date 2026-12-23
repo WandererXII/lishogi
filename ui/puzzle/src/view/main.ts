@@ -206,6 +206,7 @@ export default function (ctrl: Controller): VNode {
 function session(ctrl: Controller) {
   const rounds = ctrl.session.get().rounds;
   const current = ctrl.getData().puzzle.id;
+  if (!rounds.length) return h('div.puzzle__session');
   return h('div.puzzle__session', [
     ...rounds.map(round => {
       const rd = round.ratingDiff

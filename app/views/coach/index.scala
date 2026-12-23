@@ -78,6 +78,8 @@ object index {
               ),
             ),
           ),
+          pager.currentPageResults.isEmpty option
+            p(cls := "none-yet box__pad")(trans.study.noneYet()),
           div(cls := "list infinitescroll")(
             pager.currentPageResults.map { c =>
               st.article(cls := "coach-widget paginated", attr("data-dedup") := c.coach.id.value)(
