@@ -41,8 +41,8 @@
   <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">Titular</string>
   <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">Cóntanos sobre a túa transmisión nunha frase</string>
   <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">Descrición longa</string>
-  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
-  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
-  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
-  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Usuario de Twitch non válido</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">ID de canle de YouTube non válida (comeza con UC e ten 22 caracteres)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Demasiado cedo</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">Aínda non se che permite crear un perfil de presentador.</string>
 </resources>
