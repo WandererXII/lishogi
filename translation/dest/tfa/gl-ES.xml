@@ -12,5 +12,5 @@
   <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Autenticación en dous pasos activada</string>
   <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Precisas do teu contrasinal e dun código de autenticación en dous pasos para desactivar a autenticación en dous pasos.
 Se perdes o acceso ós teus códigos de autenticación, podes restablecer o teu contrasinal a través do teu correo electrónico.</string>
-  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Abre a aplicación de autenticación en dous pasos no teu dispositivo para ver o código de autenticación e verificar a túa identidade.</string>
 </resources>
