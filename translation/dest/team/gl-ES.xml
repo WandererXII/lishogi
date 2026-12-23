@@ -67,8 +67,8 @@
     <item quantity="one">Batalla de %s equipo</item>
     <item quantity="other">Batalla de %s equipos</item>
   </plurals>
-  <string name="closeTeam" comment="Verb: red button on the team edit page that shuts down the team (members are kept, leaders can no longer manage it). Not closing a window.">Close team</string>
-  <string name="editTeamBattle" comment="Button for the organizer of a tournament between teams. Imperative.">Edit team battle</string>
+  <string name="closeTeam" comment="Verb: red button on the team edit page that shuts down the team (members are kept, leaders can no longer manage it). Not closing a window.">Pechar o equipo</string>
+  <string name="editTeamBattle" comment="Button for the organizer of a tournament between teams. Imperative.">Editar a batalla por equipos</string>
   <string name="battleOfXTeamsYLeaders" comment="Heading on a tournament between teams. %1$s is the number of teams, %2$s how many players per team count towards its score.">Battle of %1$s teams and %2$s leaders</string>
   <string name="teamBattleOver" comment="Shown in the form for choosing teams.">This tournament is over, and the teams can no longer be updated.</string>
   <string name="listTeams" comment="Instruction in the form for choosing teams.">List the teams that will compete in this battle.</string>
