@@ -29,5 +29,5 @@
 	<string name="ascending" comment="Sort order option in game search: lowest or oldest first.">Ascendente</string>
 	<string name="permalink" comment="Link to the permanent address of the current search results.">Ligazón permanente</string>
 	<string name="oneSearchAtATime" comment="Error shown when a user starts a new game search while one is still running.">Por favor, envía unha soa solicitude de procura de cada vez.</string>
-	<string name="averageRatingHelp" comment="Tooltip explaining the rating field in game search.">The average rating of both players</string>
+	<string name="averageRatingHelp" comment="Tooltip explaining the rating field in game search.">A puntuación media dos dous xogadores</string>
 </resources>
