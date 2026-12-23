@@ -78,7 +78,6 @@ object side {
         showNonEmptyPerf(u.perfs.dobutsu, PerfType.Dobutsu),
         br,
         u.noBot option showPerf(u.perfs.puzzle, PerfType.Puzzle),
-        (u.noBot && u.perfs.storm.nonEmpty) option showStorm(u.perfs.storm, u),
         u.noBot option br,
         u.perfs.aiLevels.standard.ifTrue(u.noBot).map(l => aiLevel(l, shogi.variant.Standard)),
         u.perfs.aiLevels.minishogi.ifTrue(u.noBot).map(l => aiLevel(l, shogi.variant.Minishogi)),
@@ -88,26 +87,6 @@ object side {
       ),
     )
   }
-
-  private def showStorm(storm: lila.rating.Perf.Storm, user: User)(implicit lang: Lang) =
-    a(
-      dataIcon := Icons.storm,
-      cls      := "perf-item perf-storm",
-      href     := routes.Storm.dashboardOf(user.username),
-      div(
-        h3("Storm"),
-        div(cls := "perf-meta")(
-          st.rating(
-            span(cls := "perf-rating-int")(
-              trans.storm.highscoreX(strong(storm.score)),
-            ),
-          ),
-          span(cls := "perf-cnt")(
-            span(trans.storm.xRuns.plural(storm.runs, storm.runs.localize)),
-          ),
-        ),
-      ),
-    )
 
   private def aiLevel(level: Int, variant: shogi.variant.Variant)(implicit lang: Lang) =
     div(

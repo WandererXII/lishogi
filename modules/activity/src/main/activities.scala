@@ -30,11 +30,6 @@ object activities {
   }
   implicit val PuzzlesZero: Zero[Puzzles] = Zero(Puzzles(ScoreZero.zero))
 
-  case class Storm(runs: Int, score: Int) {
-    def +(s: Int) = Storm(runs = runs + 1, score = score atLeast s)
-  }
-  implicit val StormZero: Zero[Storm] = Zero(Storm(0, 0))
-
   case class SimulId(value: String) extends AnyVal
   case class Simuls(value: List[SimulId]) extends AnyVal {
     def +(s: SimulId) = copy(value = (s :: value).distinct take maxSubEntries)

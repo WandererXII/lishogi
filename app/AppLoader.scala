@@ -137,7 +137,6 @@ final class LilaComponents(ctx: ApplicationLoader.Context)
   lazy val user: User                     = wire[User]
   lazy val userAnalysis: UserAnalysis     = wire[UserAnalysis]
   lazy val userTournament: UserTournament = wire[UserTournament]
-  lazy val storm: Storm                   = wire[Storm]
 
   // eagerly wire up all controllers
   val router: Router = {

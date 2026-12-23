@@ -11,7 +11,6 @@ import lila.rating.PerfType
 
 class ActivityJsonBsonTest extends Specification {
 
-  import activities._
   import model._
 
   "games bson" should {
@@ -55,13 +54,11 @@ class ActivityJsonBsonTest extends Specification {
       plan = lila.user.Plan.empty,
     )
 
-    "include storm and signup" in {
-      val js = json(ActivityView(interval, storm = Storm(2, 27).some, signup = true), user).await(
+    "include signup" in {
+      val js = json(ActivityView(interval, signup = true), user).await(
         scala.concurrent.duration.Duration(1, "s"),
         "test",
       )
-      (js \ "storm" \ "runs").as[Int] must_== 2
-      (js \ "storm" \ "score").as[Int] must_== 27
       (js \ "signup").as[Boolean] must beTrue
     }
     "omit signup when false" in {

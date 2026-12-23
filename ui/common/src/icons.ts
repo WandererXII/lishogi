@@ -86,7 +86,6 @@ export const icons = {
   standard: '\uF153',
   starFull: '\uF154',
   starOutline: '\uF155',
-  storm: '\uF156',
   streak: '\uF157',
   study: '\uF158',
   surrender: '\uF159',

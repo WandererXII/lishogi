@@ -134,7 +134,6 @@ final class ActivityReadApi(
       interval = a.interval,
       games = a.games,
       puzzles = a.puzzles,
-      storm = a.storm,
       posts = postView,
       simuls = simuls,
       patron = a.patron,

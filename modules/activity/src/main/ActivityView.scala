@@ -13,7 +13,6 @@ case class ActivityView(
     interval: Interval,
     games: Option[Games] = None,
     puzzles: Option[Puzzles] = None,
-    storm: Option[Storm] = None,
     simuls: Option[List[Simul]] = None,
     patron: Option[Patron] = None,
     posts: Option[Map[lila.forum.Topic, List[lila.forum.Post]]] = None,
@@ -32,7 +31,6 @@ case class ActivityView(
     !stream && !signup && List(
       games,
       puzzles,
-      storm,
       simuls,
       patron,
       posts,

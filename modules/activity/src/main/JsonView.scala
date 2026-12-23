@@ -64,7 +64,6 @@ final class JsonView(
     implicit def toursWrites(implicit lang: Lang): OWrites[ActivityView.Tours] =
       Json.writes[ActivityView.Tours]
     implicit val puzzlesWrites: OWrites[Puzzles] = Json.writes[Puzzles]
-    implicit val stormWrites: OWrites[Storm]     = Json.writes[Storm]
     implicit def simulWrites(user: User): OWrites[Simul] =
       OWrites[Simul] { s =>
         Json.obj(
@@ -107,7 +106,6 @@ final class JsonView(
         .obj("interval" -> a.interval)
         .add("games", a.games)
         .add("puzzles", a.puzzles)
-        .add("storm", a.storm)
         .add("tournaments", a.tours)
         .add("simuls", a.simuls.map(_ map simulWrites(user).writes))
         .add(

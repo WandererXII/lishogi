@@ -69,13 +69,6 @@ final class ActivityWriteApi(
       )
     }
 
-  def storm(userId: User.ID, score: Int): Funit =
-    updateToday(userId) { a =>
-      a.copy(
-        storm = (~a.storm + score).some,
-      )
-    }
-
   def simul(simul: lila.simul.Simul) =
     simulParticipant(simul, simul.hostId) >>
       simul.pairings.map(_.player.user).map { simulParticipant(simul, _) }.sequenceFu.void

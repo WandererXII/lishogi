@@ -129,14 +129,6 @@ case object Perf {
     }
   }
 
-  case class Storm(score: Int, runs: Int) {
-    def nonEmpty = runs > 0
-  }
-
-  object Storm {
-    val default = Storm(0, 0)
-  }
-
   implicit val perfBSONHandler: BSON[Perf] = new BSON[Perf] {
 
     import Glicko.glickoBSONHandler
@@ -160,6 +152,5 @@ case object Perf {
       )
   }
 
-  implicit val stormBSONHandler: BSONDocumentHandler[Storm]       = Macros.handler[Storm]
   implicit val aiLevelsBSONHandler: BSONDocumentHandler[AiLevels] = Macros.handler[AiLevels]
 }

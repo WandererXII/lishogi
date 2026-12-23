@@ -87,7 +87,6 @@ object Icons {
   val standard = "\uF153"
   val starFull = "\uF154"
   val starOutline = "\uF155"
-  val storm = "\uF156"
   val streak = "\uF157"
   val study = "\uF158"
   val surrender = "\uF159"

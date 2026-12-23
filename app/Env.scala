@@ -75,7 +75,6 @@ final class Env(
     val bot: lila.bot.Env,
     val evalCache: lila.evalCache.Env,
     val rating: lila.rating.Env,
-    val storm: lila.storm.Env,
     val lilaCookie: lila.common.LilaCookie,
     val controllerComponents: ControllerComponents,
 )(implicit
@@ -238,7 +237,6 @@ final class EnvBoot(
   lazy val bot: lila.bot.Env                 = wire[lila.bot.Env]
   lazy val evalCache: lila.evalCache.Env     = wire[lila.evalCache.Env]
   lazy val rating: lila.rating.Env           = wire[lila.rating.Env]
-  lazy val storm: lila.storm.Env             = wire[lila.storm.Env]
   lazy val api: lila.api.Env                 = wire[lila.api.Env]
   lazy val lilaCookie                        = wire[lila.common.LilaCookie]
 

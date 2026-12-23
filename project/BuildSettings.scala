@@ -55,7 +55,6 @@ object BuildSettings {
       case "push"     => Seq(googleOAuth)
       case "security" => Seq(hasher, geoip, uaparser, scalatags)
       case "socket"   => Seq(lettuce)
-      case "storm"    => Seq(hasher)
       case "user"     => Seq(hasher)
       case "article"  => flexmark.bundle
       case _          => Seq.empty

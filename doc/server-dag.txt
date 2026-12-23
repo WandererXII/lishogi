@@ -43,7 +43,6 @@ importer:    game
 study:       importer, round
 studySearch: search, study
 streamer:    notify
-storm:       puzzle
 lobby:       round
 setup:       lobby
 challenge:   tournament

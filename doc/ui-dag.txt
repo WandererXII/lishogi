@@ -13,8 +13,6 @@ chat:           shogi
 challenge:      shogi
 tournament:     challenge, chat, game
 team:           chat
-puz:            shogi
-storm:          puz
 speech:
 site:           i18n
 simul:          chat, game
@@ -24,7 +22,7 @@ nvui:           keyboard-move
 round:          chat, game, nvui
 ceval:          shogi
 puzzle:         ceval, keyboard-move, tree
-palantir:       common
+palantir:       i18n
 notify:         i18n
 msg:            shogi
 misc:           chat

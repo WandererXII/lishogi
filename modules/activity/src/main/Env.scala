@@ -42,7 +42,6 @@ final class Env(
     "relation",
     "startStudy",
     "streamStart",
-    "stormRun",
     "gdprErase",
   ) {
     case lila.game.actorApi.FinishGame(game, _, _) if !game.aborted => write.game(game).unit
@@ -57,7 +56,6 @@ final class Env(
     case lila.study.actorApi.StartStudy(id)              =>
       // wait some time in case the study turns private
       system.scheduler.scheduleOnce(5 minutes) { write.study(id).unit }.unit
-    case lila.hub.actorApi.storm.StormRun(userId, score)  => write.storm(userId, score).unit
     case lila.hub.actorApi.team.CreateTeam(id, _, userId) => write.team(id, userId).unit
     case lila.hub.actorApi.team.JoinTeam(id, userId)      => write.team(id, userId).unit
     case lila.hub.actorApi.streamer.StreamStart(userId)   => write.streamStart(userId).unit

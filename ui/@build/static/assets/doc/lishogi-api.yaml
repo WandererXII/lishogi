@@ -341,7 +341,7 @@ paths:
 
         - `interval`: start and end of the day, in milliseconds since the epoch.
         - `games`: real-time games, keyed by perf key. `rp` is the rating before the first game and after the last one.
-        - `puzzles`, `storm`: puzzles solved, and Tsume Storm runs played with the best score.
+        - `puzzles`: puzzles solved.
         - `tournaments`: `nb` is the number of tournaments finished that day, `best` holds the 15 with the best `rankPercent`.
           `rankPercent` is `rank * 100 / nbPlayers`, rounded down, at least 1: lower is better.
         - `simuls`: for the host, `score` adds up all games; for a participant, it is their own game.
@@ -388,8 +388,6 @@ paths:
                       type: object
                     puzzles:
                       type: object
-                    storm:
-                      type: object
                     tournaments:
                       type: object
                     simuls:
@@ -432,9 +430,6 @@ paths:
                       rp:
                         before: 1720
                         after: 1734
-                  storm:
-                    runs: 2
-                    score: 27
                   tournaments:
                     nb: 1
                     best:

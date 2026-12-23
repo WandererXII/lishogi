@@ -73,11 +73,6 @@ private object BSONHandlers {
   implicit private[activity] lazy val puzzlesHandler: BSONHandler[Puzzles] =
     isoHandler[Puzzles, Score]((p: Puzzles) => p.score, Puzzles.apply _)
 
-  implicit private[activity] lazy val stormHandler: lila.db.BSON[Storm] = new lila.db.BSON[Storm] {
-    def reads(r: lila.db.BSON.Reader)            = Storm(r.intD("r"), r.intD("s"))
-    def writes(w: lila.db.BSON.Writer, s: Storm) = BSONDocument("r" -> s.runs, "s" -> s.score)
-  }
-
   implicit private[activity] lazy val simulIdHandler: BSONHandler[SimulId] =
     BSONStringHandler.as[SimulId](SimulId.apply, _.value)
   implicit private[activity] lazy val simulsHandler: BSONHandler[Simuls] =
@@ -118,7 +113,6 @@ private object BSONHandlers {
     val games     = "g"
     val posts     = "p"
     val puzzles   = "z"
-    val storm     = "m"
     val simuls    = "s"
     val corres    = "o"
     val patron    = "a"
@@ -140,7 +134,6 @@ private object BSONHandlers {
         games = r.getO[Games](games),
         posts = r.getO[Posts](posts),
         puzzles = r.getO[Puzzles](puzzles),
-        storm = r.getO[Storm](storm),
         simuls = r.getO[Simuls](simuls),
         corres = r.getO[Corres](corres),
         patron = r.getO[Patron](patron),
@@ -158,7 +151,6 @@ private object BSONHandlers {
         games     -> o.games,
         posts     -> o.posts,
         puzzles   -> o.puzzles,
-        storm     -> o.storm,
         simuls    -> o.simuls,
         corres    -> o.corres,
         patron    -> o.patron,

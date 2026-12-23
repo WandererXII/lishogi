@@ -171,17 +171,6 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       )
       .void
 
-  private val incStormRuns = $inc(s"${F.perfs}.storm.runs" -> 1)
-  def addStormRun(userId: User.ID, newHighScore: Option[Int]): Funit =
-    coll.update
-      .one(
-        $id(userId),
-        newHighScore.fold(incStormRuns) { score =>
-          incStormRuns ++ $max(s"${F.perfs}.storm.score" -> score)
-        },
-      )
-      .void
-
   def setPerfAiLevel(userId: User.ID, variant: shogi.variant.Variant, level: Int): Funit =
     coll.update
       .one(

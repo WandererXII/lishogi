@@ -16,7 +16,6 @@ case class Perfs(
     realTime: Perf,
     correspondence: Perf,
     puzzle: Perf,
-    storm: Perf.Storm,
     aiLevels: Perf.AiLevels,
 ) {
 
@@ -131,7 +130,6 @@ case object Perfs {
       realTime = p,
       correspondence = p,
       puzzle = p,
-      storm = Perf.Storm.default,
       aiLevels = Perf.AiLevels.default,
     )
   }
@@ -152,7 +150,6 @@ case object Perfs {
         realTime = perf("realTime"),
         correspondence = perf("correspondence"),
         puzzle = perf("puzzle"),
-        storm = r.getO[Perf.Storm]("storm") getOrElse Perf.Storm.default,
         aiLevels = r.getO[Perf.AiLevels]("ai") getOrElse Perf.AiLevels.default,
       )
     }
@@ -170,7 +167,6 @@ case object Perfs {
         "realTime"       -> notNew(o.realTime),
         "correspondence" -> notNew(o.correspondence),
         "puzzle"         -> notNew(o.puzzle),
-        "storm"          -> (o.storm.nonEmpty option o.storm),
         "ai"             -> (o.aiLevels.nonEmpty option o.aiLevels),
       )
   }
