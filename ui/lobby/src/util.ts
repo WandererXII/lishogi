@@ -1,5 +1,5 @@
 import { useJapanese } from 'common/common';
-import { i18n, i18nFormat } from 'i18n';
+import { i18n, i18nFormat, i18nPluralSame } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { findHandicap } from 'shogiops/handicaps';
 import type { Hook, Seek } from './interfaces';
@@ -13,6 +13,11 @@ export function withinRatingRange(hs: Hook | Seek, rating: number): boolean {
   const [min, max] = hs.rr.split('-').map(Number);
   if (isNaN(min) || isNaN(max)) return true;
   return rating >= min && rating <= max;
+}
+
+export function timeText(hs: Hook | Seek): string {
+  if (isHook(hs)) return hs.clock;
+  return hs.days ? i18nPluralSame('nbDays', hs.days) : '∞';
 }
 
 export function handicapText(hs: Hook | Seek): string | undefined {

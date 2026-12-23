@@ -1,0 +1,102 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/media-queries';
+@use 'pkg:common/theme';
+
+#modal-wrap.lobby-join {
+  padding: 0;
+  width: 23rem;
+  max-width: calc(100vw - 2rem);
+
+  > div {
+    border-radius: inherit;
+  }
+
+  .close {
+    @include breakpoint.breakpoint(media-queries.$mq-not-small) {
+      top: 0.55rem;
+      right: 0.4rem;
+
+      &:not(:hover) {
+        background: none;
+      }
+    }
+  }
+
+  .opponent {
+    padding: 0.8rem 2.6rem;
+    background: theme.$c-bg-metal;
+    border-bottom: theme.$border;
+  }
+
+  .who {
+    @extend %nowrap-ellipsis;
+
+    font-size: 1.2em;
+  }
+
+  .rating {
+    margin-top: 0.15rem;
+    font-size: 0.9em;
+    color: theme.$c-font-dim;
+  }
+
+  .unavailable {
+    opacity: 0.4;
+  }
+
+  .game {
+    @extend %flex-center-nowrap;
+
+    justify-content: center;
+    gap: 1.3rem;
+    padding: 1.8rem 1.5rem 1.4rem;
+    text-align: left;
+    color: theme.$c-font-dim;
+
+    &::before {
+      font-size: 3.8rem;
+      line-height: 1;
+    }
+
+    &.rated::before {
+      color: theme.$c-brag;
+    }
+  }
+
+  .time {
+    @extend %roboto;
+
+    margin-bottom: 0.3rem;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    color: theme.$c-font-clear;
+
+    &.unlimited {
+      font-size: 3.6rem;
+      line-height: 0.8;
+    }
+  }
+
+  .side {
+    padding: 0 1.5rem 1.5rem;
+
+    .color-icon::before {
+      margin-right: 0.4em;
+    }
+  }
+
+  .button {
+    display: block;
+    width: 100%;
+    padding: 1.1em;
+    border-radius: 0;
+    font-size: 1.1em;
+
+    &:focus-visible {
+      outline: 2px solid theme.$c-font-clear;
+      outline-offset: -5px;
+    }
+  }
+}

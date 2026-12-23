@@ -4,6 +4,7 @@ import spinner from 'common/spinner';
 import { h, type VNode, type VNodeData } from 'snabbdom';
 import type LobbyController from '../ctrl';
 import { setupModal } from '../setup/view';
+import { joinModal } from './join';
 import renderPlaying from './playing';
 import * as renderPresets from './presets';
 import renderTable from './table/main';
@@ -32,5 +33,6 @@ export default function (ctrl: LobbyController): VNode {
     h('div.tabs-horiz', renderTabs(ctrl)),
     h(`div.lobby__app__content.l${ctrl.redirecting ? 'redir' : ctrl.tab}`, data, body),
     ctrl.setupCtrl.isOpen ? setupModal(ctrl.setupCtrl) : undefined,
+    ctrl.joining ? joinModal(ctrl, ctrl.joining) : undefined,
   ]);
 }

@@ -901,6 +901,7 @@
 	<string name="back" comment="Verb: link, button or tooltip to go back to the previous view.">Back</string>
 	<string name="preview" comment="Button for study authors that shows the interactive lesson as readers see it.">Preview</string>
 	<string name="variantNotSupported" comment="Shown in the engine box when the engine cannot analyse the current variant, e.g. chushogi or annanshogi.">Variant not supported</string>
+	<string name="offerNoLongerAvailable" comment="Disabled join button in the dialog for joining a lobby game: someone else took the offer or it was withdrawn. Keep short.">No longer available</string>
 	<string name="readyToPlay" comment="Tooltip on a marker on a lobby preset button: the game can start immediately (computer game or an opponent already waiting).">Ready to play</string>
 	<string name="generalShogiDiscussionForum" comment="Forum category title: general talk about shogi.">General Shogi Discussion</string>
 	<string name="gameAnalysisForum" comment="Forum category title: a section where players discuss and analyse games.">Game Analysis</string>

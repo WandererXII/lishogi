@@ -1,6 +1,6 @@
 import { icons } from 'common/icons';
 import { getPerfIcon } from 'common/perf-icons';
-import { i18n, i18nPluralSame } from 'i18n';
+import { i18n } from 'i18n';
 import { i18nPerf } from 'i18n/perf';
 import { rankFromRating } from 'shogi/rank';
 import { usernameVNodes } from 'shogi/username';
@@ -9,7 +9,7 @@ import type LobbyController from '../../ctrl';
 import * as hookRepo from '../../hook-repo';
 import type { Hook, Seek } from '../../interfaces';
 import * as seekRepo from '../../seek-repo';
-import { handicapText, isHook } from '../../util';
+import { handicapText, isHook, timeText } from '../../util';
 import { bindActivate, tds } from '../util';
 
 function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
@@ -62,7 +62,7 @@ function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
           )
         : h('span.anon', i18n('anonymousUser')),
       (hs.rating ? hs.rating : '-') + (provisionalRating ? '?' : ''),
-      isHook(hs) ? hs.clock : hs.days ? i18nPluralSame('nbDays', hs.days) : '∞',
+      timeText(hs),
       h(
         'span',
         {

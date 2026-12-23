@@ -13,6 +13,7 @@ import type {
   Preset,
   PresetOpts,
   RatingsRecord,
+  Seek,
   Sort,
   Tab,
 } from './interfaces';
@@ -20,7 +21,7 @@ import * as seekRepo from './seek-repo';
 import SetupCtrl from './setup/ctrl';
 import LobbySocket from './socket';
 import { make as makeStores, type Stores } from './store';
-import variantConfirm from './variant';
+import { isHook } from './util';
 import * as xhr from './xhr';
 
 const li = window.lishogi;
@@ -39,6 +40,7 @@ export default class LobbyController {
   stepping = false;
   reloadSeeks = false;
   redirecting = false;
+  joining: Hook | Seek | undefined; // offer shown in the join dialog
   filter: Filter;
   ratings: RatingsRecord | undefined;
   presetOpts: PresetOpts;
@@ -46,6 +48,7 @@ export default class LobbyController {
   currentPresetId: string | undefined; // real time only
   setupCtrl: SetupCtrl;
 
+  private joiningSince = 0;
   private flushHooksTimeout?: number;
   private alreadyWatching: string[] = [];
 
@@ -188,6 +191,7 @@ export default class LobbyController {
 
   setTab = (tab: Tab, store = true, loadSeeks = true): void => {
     if (tab !== this.tab) {
+      this.joining = undefined;
       if (tab === 'seeks' && loadSeeks) this.seeksNow();
       if (hookRepo.tabs.includes(tab) && !hookRepo.tabs.includes(this.tab))
         this.socket.realTimeIn();
@@ -224,17 +228,42 @@ export default class LobbyController {
     if (hook.action === 'cancel') {
       hook.disabled = true;
       this.redraw();
-    }
-    if (hook.action === 'cancel' || variantConfirm(hook.variant))
-      this.socket.send(hook.action, hook.id);
+      this.socket.send('cancel', hook.id);
+    } else this.askJoin(hook);
   };
 
   clickSeek = (id: string): void => {
     const seek = seekRepo.find(this, id);
     if (!seek || seek.action === 'unjoinable' || this.redirecting) return;
 
-    if (seek.action === 'cancel' || variantConfirm(seek.variant))
-      this.socket.send(`${seek.action}Seek`, seek.id);
+    if (seek.action === 'cancel') this.socket.send('cancelSeek', seek.id);
+    else this.askJoin(seek);
+  };
+
+  private askJoin(hs: Hook | Seek): void {
+    this.joining = hs;
+    this.joiningSince = performance.now();
+    this.redraw();
+  }
+
+  // the second half of a double click must neither join nor close the dialog
+  private isJoinDialogSettled = (): boolean => performance.now() - this.joiningSince > 300;
+
+  canJoin = (hs: Hook | Seek): boolean =>
+    (isHook(hs) ? hookRepo.find(this, hs.id) : seekRepo.find(this, hs.id))?.action === 'join';
+
+  confirmJoin = (): void => {
+    const hs = this.joining;
+    if (!hs || !this.isJoinDialogSettled() || !this.canJoin(hs) || this.redirecting) return;
+    this.socket.send(isHook(hs) ? 'join' : 'joinSeek', hs.id);
+    this.joining = undefined;
+    this.redraw();
+  };
+
+  closeJoin = (): void => {
+    if (!this.isJoinDialogSettled()) return;
+    this.joining = undefined;
+    this.redraw();
   };
 
   seeksNow: () => void = throttle(200, () =>
@@ -316,6 +345,7 @@ export default class LobbyController {
 
   setRedirecting = (): void => {
     this.redirecting = true;
+    this.joining = undefined;
     setTimeout(() => {
       this.redirecting = false;
       this.redraw();

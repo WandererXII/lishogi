@@ -755,6 +755,7 @@ object I18nKeys {
   val `back` = new I18nKey("back")
   val `preview` = new I18nKey("preview")
   val `variantNotSupported` = new I18nKey("variantNotSupported")
+  val `offerNoLongerAvailable` = new I18nKey("offerNoLongerAvailable")
   val `readyToPlay` = new I18nKey("readyToPlay")
   val `generalShogiDiscussionForum` = new I18nKey("generalShogiDiscussionForum")
   val `gameAnalysisForum` = new I18nKey("gameAnalysisForum")

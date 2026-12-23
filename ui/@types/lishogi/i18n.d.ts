@@ -1005,6 +1005,7 @@ declare global {
     | 'back'
     | 'preview'
     | 'variantNotSupported'
+    | 'offerNoLongerAvailable'
     | 'readyToPlay'
     | 'generalShogiDiscussionForum'
     | 'gameAnalysisForum'

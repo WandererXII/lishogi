@@ -1,12 +1,12 @@
 import { icons } from 'common/icons';
 import { getPerfIcon } from 'common/perf-icons';
-import { i18n, i18nPluralSame } from 'i18n';
+import { i18n } from 'i18n';
 import { i18nPerf } from 'i18n/perf';
 import { rankFromRating, rankTagHtml } from 'shogi/rank';
 import { h, type VNode } from 'snabbdom';
 import type LobbyController from '../../ctrl';
 import type { Hook, Seek } from '../../interfaces';
-import { handicapText, isHook } from '../../util';
+import { handicapText, isHook, timeText } from '../../util';
 import { bindActivate } from '../util';
 
 function percents(v: number) {
@@ -36,9 +36,11 @@ function renderPlot(ctrl: LobbyController, hs: Hook | Seek): VNode {
       insert(vnode) {
         window.lishogi.hookTooltip(vnode.elm as HTMLElement, popup => {
           popup.innerHTML = renderTooltip(hs, ctrl.isAnon);
-          popup
-            .querySelector('.inner-clickable')
-            ?.addEventListener('click', () => clickPlot(ctrl, hs));
+          popup.querySelector('.inner-clickable')?.addEventListener('click', () => {
+            clickPlot(ctrl, hs);
+            // the popup is above the dialog and stays open while hovered
+            if (ctrl.joining) popup.style.display = 'none';
+          });
         });
         setTimeout(() => {
           (vnode.elm as HTMLElement).classList.remove('new');
@@ -64,7 +66,7 @@ function renderTooltip(hs: Hook | Seek, isAnon: boolean): string {
     html += `<span class="opponent anon is text color-icon ${color}">${i18n('anonymousUser')}</span>`;
   }
   html += '<div class="inner-clickable">';
-  html += `<div>${isHook(hs) ? hs.clock : hs.days ? i18nPluralSame('nbDays', hs.days) : '∞'}</div>`;
+  html += `<div>${timeText(hs)}</div>`;
   html += `<div>${i18nPerf(hs.perf)}</div>`;
   html += `<div>${(isHook(hs) ? hs.ra : hs.mode) ? i18n('rated') : i18n('casual')}</div>`;
   const handicap = handicapText(hs);
