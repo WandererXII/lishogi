@@ -48,5 +48,5 @@
   <string name="yByX" comment="Selector under the custom insights chart, e.g. 'Accuracy by Weekday'. %1$s is a dropdown of the measured value, %2$s a dropdown of the grouping; reorder as needed.">%1$s por %2$s</string>
   <string name="notAvailable" comment="Error text shown in place of an insights chart when loading fails.">As estatísticas non están dispoñibles neste momento. Sentímolo! Se isto segue a suceder, indícao en GitHub, por favor.</string>
   <string name="period" comment="Label of the dropdown in player statistics filters that selects how far back games are included; choices are numbers of days.">Period</string>
-  <string name="promotion" comment="Noun: promotion of a shogi piece. Label of an Insights metric and breakdown (whether a move promoted a piece), in selectors and charts; keep short.">Promotion</string>
+  <string name="promotion" comment="Noun: promotion of a shogi piece. Label of an Insights metric and breakdown (whether a move promoted a piece), in selectors and charts; keep short.">Promoción</string>
 </resources>
