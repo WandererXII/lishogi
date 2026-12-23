@@ -19,30 +19,30 @@
     <item quantity="one">Queda %s período de byoyomi</item>
     <item quantity="other">Quedan %s períodos de byoyomi</item>
   </plurals>
-  <string name="variantNotSupported" comment="Screen reader interface for blind players: warning read aloud at the start.">Sorry, this variant is not supported in blind mode.</string>
-  <string name="xPlayer" comment="Screen reader interface for blind players: before a player's name or statistics. %s is the side, e.g. Sente or Black.">%s player</string>
-  <string name="gameStatus" comment="Screen reader interface for blind players: heading above the state of the game.">Game status</string>
-  <string name="playing" comment="Screen reader interface for blind players: state of the game: it has not finished yet.">Playing</string>
-  <string name="lastMove" comment="Screen reader interface for blind players: heading above the last move.">Last move</string>
-  <string name="yourMove" comment="Screen reader interface for blind players: label of the move field when it is the reader's turn.">Your move</string>
-  <string name="yourClock" comment="Screen reader interface for blind players: heading above the reader's remaining time.">Your clock</string>
-  <string name="opponentClock" comment="Screen reader interface for blind players: heading above the opponent's remaining time.">Opponent clock</string>
-  <string name="actions" comment="Screen reader interface for blind players: heading above buttons such as resign. Plural noun.">Actions</string>
-  <string name="typeInMoveInput" comment="Screen reader interface for blind players: above a list of typed commands. The move input is a text field.">Type these commands in the move input.</string>
+  <string name="variantNotSupported" comment="Screen reader interface for blind players: warning read aloud at the start.">Sentímolo, esta variante non está soportada no modo de accesibilidade web.</string>
+  <string name="xPlayer" comment="Screen reader interface for blind players: before a player's name or statistics. %s is the side, e.g. Sente or Black.">Xogando %s</string>
+  <string name="gameStatus" comment="Screen reader interface for blind players: heading above the state of the game.">Estado da partida</string>
+  <string name="playing" comment="Screen reader interface for blind players: state of the game: it has not finished yet.">Xogando</string>
+  <string name="lastMove" comment="Screen reader interface for blind players: heading above the last move.">Última xogada</string>
+  <string name="yourMove" comment="Screen reader interface for blind players: label of the move field when it is the reader's turn.">Tócache mover</string>
+  <string name="yourClock" comment="Screen reader interface for blind players: heading above the reader's remaining time.">O teu reloxo</string>
+  <string name="opponentClock" comment="Screen reader interface for blind players: heading above the opponent's remaining time.">O reloxo do opoñente</string>
+  <string name="actions" comment="Screen reader interface for blind players: heading above buttons such as resign. Plural noun.">Accións</string>
+  <string name="typeInMoveInput" comment="Screen reader interface for blind players: above a list of typed commands. The move input is a text field.">Escribe estes comandos na área de introdución de xogadas.</string>
   <string name="typeInCommandInput" comment="Screen reader interface for blind players: above a list of typed commands. The command input is a text field.">Type these commands in the command input.</string>
   <string name="readClocks" comment="Screen reader interface for blind players: explains the typed command c.">Read clocks.</string>
-  <string name="readLastMove" comment="Screen reader interface for blind players: explains the typed command l.">Read last move.</string>
+  <string name="readLastMove" comment="Screen reader interface for blind players: explains the typed command l.">Ler a última xogada.</string>
   <string name="readPieceLocations" comment="Screen reader interface for blind players: explains the typed command p. Do not translate the examples p N and p k.">Read locations of a piece type. Example: p N, p k.</string>
   <string name="readRankOrFile" comment="Screen reader interface for blind players: explains the typed command s. Rank: horizontal row, file: vertical column. Do not translate the examples s 1 and scan a.">Read pieces on a rank or file. Example: s 1, scan a.</string>
   <string name="commandAbort" comment="Screen reader interface for blind players: explains the typed command abort.">Abort game.</string>
   <string name="commandResign" comment="Screen reader interface for blind players: explains the typed command resign.">Resign game.</string>
   <string name="commandDraw" comment="Screen reader interface for blind players: explains the typed command draw.">Offer or accept draw.</string>
   <string name="commandTakeback" comment="Screen reader interface for blind players: explains the typed command takeback.">Offer or accept take back.</string>
-  <string name="notYourTurn" comment="Screen reader interface for blind players: error after typing a move.">Not your turn</string>
+  <string name="notYourTurn" comment="Screen reader interface for blind players: error after typing a move.">Non é a túa quenda</string>
   <string name="invalidMoveX" comment="Screen reader interface for blind players: error after typing a move. %s is what the user typed.">Invalid move/drop: %s</string>
   <string name="invalidCommand" comment="Screen reader interface for blind players: error after typing a command.">Invalid command</string>
   <string name="invalidCommandX" comment="Screen reader interface for blind players: error after typing a command. %s is what the user typed.">Invalid command: %s</string>
-  <string name="spectating" comment="Screen reader interface for blind players: start of the game summary when the reader is not playing.">Spectating.</string>
+  <string name="spectating" comment="Screen reader interface for blind players: start of the game summary when the reader is not playing.">Observando.</string>
   <string name="analysisComplete" comment="Screen reader interface for blind players: announcement.">Server-side analysis complete</string>
   <string name="analysisInProgress" comment="Screen reader interface for blind players: announcement and status.">Server-side analysis in progress</string>
   <string name="cannotRunAnalysis" comment="Screen reader interface for blind players: error after requesting an analysis.">Cannot run server-side analysis</string>
