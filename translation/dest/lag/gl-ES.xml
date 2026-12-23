@@ -13,6 +13,6 @@
   <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername" comment="Lag page: tip below the two gauges. The top bar is the site header.">Podes consultar ambos valores en calquera momento, facendo clic no teu nome de usuario na barra superior.</string>
   <string name="lagCompensation" comment="Lag page: subheading; giving back clock time lost to network delay.">Compensación por retardo</string>
   <string name="lagCompensationExplanation" comment="Lag page: text about lag compensation. 'Handicap' means a general disadvantage here, not a shogi handicap game: do not use the komaochi term.">Lishogi compensa o retardo da rede. Isto inclúe o rertardo sostido ou os picos ocasionais. Hai límites e heurísticas baseadas no control de tempo e no retardo compensado até o momento, de modo que o resultado debería ser razoable para ambos os dous xogadores. Como resultado, ter un maior retardo na rede có opoñente non é unha desvantaxe!</string>
-  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Ping in milliseconds</string>
-  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Server latency in milliseconds</string>
+  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Latencia en milisegundos</string>
+  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Latencia do servidor en milisegundos</string>
 </resources>
