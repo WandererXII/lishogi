@@ -66,38 +66,38 @@
   <string name="manyGreatShogiSites" comment="Friendly sites page: introduction above the list of other shogi websites.">Hai unha chea de bos sitios de shogi, clubs e proxectos polo mundo adiante. Humildemente listamos algúns aquí.</string>
   <string name="yourSiteHere" comment="Friendly sites page: question to site owners, followed by the line with the contact email address.">Desexarías que o teu sitio aparecese na lista?</string>
   <string name="displayLishogiLogo" comment="Download link on the friendly sites and webmasters pages. 'Full set' means an archive of all logo files.">Se queres empregar o logo de Lishogi no teu sitio, podes descargar o conxunto completo aquí.</string>
-  <string name="cannotReachSite" comment="Contact page: clickable option under the login topic, quoting a browser error.">"This site can't be reached"</string>
-  <string name="cannotReachIntro" comment="Contact page: followed by a list of browser error messages.">If you can\'t reach Lishogi, and your browser says something like:</string>
-  <string name="browserCannotReach" comment="Contact page: error message shown by browsers. Use the wording of browsers in your language.">This site can\'t be reached.</string>
-  <string name="browserNoAddress" comment="Contact page: error message shown by browsers. %s is lishogi.org. Use the wording of browsers in your language.">%s\'s server IP address could not be found.</string>
-  <string name="browserCannotConnect" comment="Contact page: error message shown by browsers. Use the wording of browsers in your language.">We can\'t connect to the server at lishogi.org.</string>
-  <string name="thenYouHaveX" comment="Contact page: conclusion after the browser errors. %s is 'DNS issue'.">Then you have a %s.</string>
-  <string name="dnsIssue" comment="Inserted into 'Then you have a %s.' DNS is the system that finds websites by name.">DNS issue</string>
-  <string name="nothingWeCanDoX" comment="Contact page: about a DNS issue. %s is the link 'here's how you can fix it'.">There\'s nothing we can do about it, but %s.</string>
-  <string name="howToFixDns" comment="Link text inserted into 'There's nothing we can do about it, but %s.'">here\'s how you can fix it</string>
-  <string name="reportPlayerForX" comment="Contact page: clickable option under the report topic. %s is a lowercase reason such as 'cheating' or 'insults'.">Report a player for %s</string>
-  <string name="otherBug" comment="Contact page: clickable option under the bug topic.">Other bug</string>
-  <string name="foundNewBug" comment="Contact page: followed by places to report a bug.">If you found a new bug, you may report it:</string>
-  <string name="gdprDeletion" comment="Contact page: answer about GDPR, the European data protection law.">If you are a European citizen, you may request the deletion of your Lishogi account.</string>
-  <string name="gdprFirstX" comment="Contact page: first step of deleting an account. %s is the link 'close your account'.">First, %s.</string>
-  <string name="gdprCloseAccount" comment="Link text inserted into 'First, %s.'">close your account</string>
-  <string name="gdprThenEmailX" comment="Contact page: second step of deleting an account. %s is a contact email address.">Then send us an email at %s to request the definitive erasure of all data linked to the account.</string>
-  <string name="gdprGamesAreKept" comment="Contact page: last note about deleting an account.">Note that games are facts, not personal information. And as such they are never deleted.</string>
-  <string name="appeal" comment="Noun: browser tab title of the appeal page, where a user contests a sanction on their account.">Appeal</string>
-  <string name="appealModerationDecision" comment="Appeal page: main heading above the form for a new appeal. Imperative verb.">Appeal a moderation decision</string>
-  <string name="ongoingAppeal" comment="Appeal page: heading when the appeal is still open. An appeal is a request to lift a sanction.">Ongoing appeal</string>
-  <string name="closedAppeal" comment="Appeal page: heading when the moderators have closed the appeal.">Closed appeal</string>
-  <string name="appealClosed" comment="Appeal page: status line. 'Below' is the message form.">The appeal is closed. You can write below to reopen it.</string>
-  <string name="appealBeingReviewed" comment="Appeal page: status line while the user waits for a moderator.">The appeal is being reviewed by the moderation team.</string>
-  <string name="appealAwaitingInput" comment="Appeal page: status line after a moderator has answered and the user may reply.">The appeal is open and awaiting your input.</string>
-  <string name="appealOnHold" comment="Appeal page: status line when moderators have paused the appeal.">The appeal is on hold.</string>
-  <string name="appealIfRestricted" comment="Appeal page: first help paragraph. %1$s is the link 'the Lishogi rules' and %2$s is the link 'said rules' (meaning those same rules).">If your account has been restricted for violation of %1$s, and you are absolutely certain that you did not break %2$s, then you may file an appeal here.</string>
-  <string name="appealIfYouBrokeRules" comment="Appeal page: second help paragraph, a warning. %s is the link 'the Lishogi rules'. 'Forgiving' is meant strictly: there are no second chances.">If you did break %s, even once, then your account is lost. We don\'t have the luxury of being forgiving.</string>
-  <string name="appealLishogiRules" comment="Appeal page: link text to the terms of service, inserted into the help sentences as 'violation of the Lishogi rules' and 'did break the Lishogi rules'.">the Lishogi rules</string>
-  <string name="appealSaidRules" comment="Appeal page: link text inserted into 'you did not break said rules', referring back to the Lishogi rules.">said rules</string>
-  <string name="appealDoNotLie" comment="Appeal page: bold warning at the start of the third help paragraph, followed by a full stop and the consequences.">Do not lie in an appeal</string>
-  <string name="appealLyingConsequences" comment="Appeal page: third help paragraph. %s is the bold warning 'Do not lie in an appeal'. 'It' means lying. A ban here means the account is permanently closed or restricted.">%s. It would result in a lifetime ban, and the automatic termination of any future account you make.</string>
-  <string name="createAppeal" comment="Appeal page: label of the text box for writing a new appeal.">Create an appeal</string>
-  <string name="addToAppeal" comment="Appeal page: label of the text box for adding another message to an existing appeal.">Add something to the appeal</string>
-  <string name="appealMessageLimit" comment="Appeal page: form error when the user has reached the maximum number of messages.">You can\'t add more messages to this appeal.</string>
+  <string name="cannotReachSite" comment="Contact page: clickable option under the login topic, quoting a browser error.">"Non se atopa o sitio"</string>
+  <string name="cannotReachIntro" comment="Contact page: followed by a list of browser error messages.">Se non es quen de chegar a Lishogi e o teu navegador di algo así:</string>
+  <string name="browserCannotReach" comment="Contact page: error message shown by browsers. Use the wording of browsers in your language.">Non se atopa o sitio.</string>
+  <string name="browserNoAddress" comment="Contact page: error message shown by browsers. %s is lishogi.org. Use the wording of browsers in your language.">Non se atopou o enderezo IP do servidor de %s.</string>
+  <string name="browserCannotConnect" comment="Contact page: error message shown by browsers. Use the wording of browsers in your language.">Non podemos conectarnos ó servidor de lishogi.org.</string>
+  <string name="thenYouHaveX" comment="Contact page: conclusion after the browser errors. %s is 'DNS issue'.">Polo tanto tes un %s.</string>
+  <string name="dnsIssue" comment="Inserted into 'Then you have a %s.' DNS is the system that finds websites by name.">problema co servidor DNS</string>
+  <string name="nothingWeCanDoX" comment="Contact page: about a DNS issue. %s is the link 'here's how you can fix it'.">Non podemos facer nada ó respecto. Así e todo, %s.</string>
+  <string name="howToFixDns" comment="Link text inserted into 'There's nothing we can do about it, but %s.'">aquí podes solucionalo</string>
+  <string name="reportPlayerForX" comment="Contact page: clickable option under the report topic. %s is a lowercase reason such as 'cheating' or 'insults'.">Denuncia a un xogador por %s</string>
+  <string name="otherBug" comment="Contact page: clickable option under the bug topic.">Outro erro</string>
+  <string name="foundNewBug" comment="Contact page: followed by places to report a bug.">Se atopaches un erro novo, podes informar así:</string>
+  <string name="gdprDeletion" comment="Contact page: answer about GDPR, the European data protection law.">Se vives na Unión Europea podes solicitar o borrado da túa conta de Lishogi.</string>
+  <string name="gdprFirstX" comment="Contact page: first step of deleting an account. %s is the link 'close your account'.">Primeiro, %s.</string>
+  <string name="gdprCloseAccount" comment="Link text inserted into 'First, %s.'">pecha a túa conta</string>
+  <string name="gdprThenEmailX" comment="Contact page: second step of deleting an account. %s is a contact email address.">Logo envíanos un correo a %s para solicitar o borrado definitivo de todos os datos asociados á conta.</string>
+  <string name="gdprGamesAreKept" comment="Contact page: last note about deleting an account.">Entende que as partidas son eventos, non son información persoal. E por este motivo nunca se borrarán.</string>
+  <string name="appeal" comment="Noun: browser tab title of the appeal page, where a user contests a sanction on their account.">Apelar</string>
+  <string name="appealModerationDecision" comment="Appeal page: main heading above the form for a new appeal. Imperative verb.">Apelar a decisión dos moderadores</string>
+  <string name="ongoingAppeal" comment="Appeal page: heading when the appeal is still open. An appeal is a request to lift a sanction.">Apelación en curso</string>
+  <string name="closedAppeal" comment="Appeal page: heading when the moderators have closed the appeal.">Apelación pechada</string>
+  <string name="appealClosed" comment="Appeal page: status line. 'Below' is the message form.">A apelación está pechada. Podes escribir máis abaixo para reabrila.</string>
+  <string name="appealBeingReviewed" comment="Appeal page: status line while the user waits for a moderator.">A apelación está a ser revisada polo equipo de moderación.</string>
+  <string name="appealAwaitingInput" comment="Appeal page: status line after a moderator has answered and the user may reply.">A apelación está aberta e agardando pola túa resposta.</string>
+  <string name="appealOnHold" comment="Appeal page: status line when moderators have paused the appeal.">A apelación está pausada.</string>
+  <string name="appealIfRestricted" comment="Appeal page: first help paragraph. %1$s is the link 'the Lishogi rules' and %2$s is the link 'said rules' (meaning those same rules).">Se a túa conta foi restrinxida pola violación das %1$s e estás absolutamente seguro de que non infrinxiches %2$s, entón podes solicitar unha apelación aquí.</string>
+  <string name="appealIfYouBrokeRules" comment="Appeal page: second help paragraph, a warning. %s is the link 'the Lishogi rules'. 'Forgiving' is meant strictly: there are no second chances.">Se incumpriches as %s, mesmo unha soa vez, perdiches a túa conta. Non nos podemos permitir o luxo de dar segundas oportunidades.</string>
+  <string name="appealLishogiRules" comment="Appeal page: link text to the terms of service, inserted into the help sentences as 'violation of the Lishogi rules' and 'did break the Lishogi rules'.">regras de Lishogi</string>
+  <string name="appealSaidRules" comment="Appeal page: link text inserted into 'you did not break said rules', referring back to the Lishogi rules.">ditas regras</string>
+  <string name="appealDoNotLie" comment="Appeal page: bold warning at the start of the third help paragraph, followed by a full stop and the consequences.">Non mintas nas apelacións</string>
+  <string name="appealLyingConsequences" comment="Appeal page: third help paragraph. %s is the bold warning 'Do not lie in an appeal'. 'It' means lying. A ban here means the account is permanently closed or restricted.">%s. Se o fas bloquearémoste permanentemente e finalizaremos de xeito automático calquera conta futura que intentes crear.</string>
+  <string name="createAppeal" comment="Appeal page: label of the text box for writing a new appeal.">Iniciar unha apelación</string>
+  <string name="addToAppeal" comment="Appeal page: label of the text box for adding another message to an existing appeal.">Engade máis información á apelación</string>
+  <string name="appealMessageLimit" comment="Appeal page: form error when the user has reached the maximum number of messages.">Non podes engadir máis mensaxes a esta apelación.</string>
 </resources>
