@@ -9,12 +9,9 @@ export default function (ctrl: LobbyController): MaybeVNodes {
   const res = isSeeks
     ? ctrl.filter.filterSeeks(ctrl.data.seeks)
     : ctrl.filter.filter(ctrl.stepHooks);
-  const filterToggle = filterView.toggle(ctrl, res.hidden);
-
-  if (ctrl.filter.open) return [filterToggle, filterView.render(ctrl)];
   return [
-    filterToggle,
-    list.render(isSeeks ? 'seeks' : 'real_time', ctrl, res.visible),
+    filterView.toggle(ctrl, res.hidden),
+    list.render(ctrl, res.visible),
     isSeeks && res.visible.length < 10 ? createSeek(ctrl) : null,
   ];
 }

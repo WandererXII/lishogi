@@ -1,12 +1,25 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/variables';
+@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 
-.hook__filters {
-  padding: 2.75rem 1.5em;
-  background: theme.$c-bg-box;
-  height: 100%;
-  display: block;
+#modal-wrap.lobby-filter {
+  padding: 0;
+  width: 38rem;
+  max-width: calc(100vw - 2rem);
+
+  h3 {
+    padding: 1rem;
+  }
+
+  .hook__filters {
+    padding: 0 1.5rem 1.5rem;
+    text-align: left;
+  }
+
+  table {
+    width: 100%;
+  }
 
   td {
     padding: 1em 0;
@@ -17,6 +30,15 @@
     padding-right: 2rem;
     width: 25%;
     white-space: normal;
+  }
+
+  @include breakpoint.breakpoint(media-queries.$mq-not-x-small) {
+    td,
+    td:first-child {
+      display: block;
+      width: auto;
+      padding: 0.3em 0;
+    }
   }
 
   .checkable {

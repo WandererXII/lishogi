@@ -7,6 +7,7 @@ import { setupModal } from '../setup/view';
 import { joinModal } from './join';
 import renderPlaying from './playing';
 import * as renderPresets from './presets';
+import { filterModal } from './table/filter';
 import renderTable from './table/main';
 import renderTabs from './tabs';
 
@@ -33,6 +34,7 @@ export default function (ctrl: LobbyController): VNode {
     h('div.tabs-horiz', renderTabs(ctrl)),
     h(`div.lobby__app__content.l${ctrl.redirecting ? 'redir' : ctrl.tab}`, data, body),
     ctrl.setupCtrl.isOpen ? setupModal(ctrl.setupCtrl) : undefined,
+    ctrl.filter.open ? filterModal(ctrl) : undefined,
     ctrl.joining ? joinModal(ctrl, ctrl.joining) : undefined,
   ]);
 }

@@ -14,6 +14,7 @@ import type {
   RatingsRecord,
   Seek,
   Sort,
+  SortKey,
   Tab,
 } from './interfaces';
 import * as seekRepo from './seek-repo';
@@ -203,9 +204,14 @@ export default class LobbyController {
     this.filter.open = false;
   };
 
-  setSort = (sort: Extract<'rating' | 'time', Sort>): void => {
+  setSort = (sort: SortKey): void => {
     if (sort === this.sort) this.sort = this.stores.sort.set(`${sort}-reverse`);
     else this.sort = this.stores.sort.set(sort);
+  };
+
+  closeFilter = (): void => {
+    this.filter.open = false;
+    this.redraw();
   };
 
   onSetFilter = (): void => {
@@ -233,6 +239,7 @@ export default class LobbyController {
   };
 
   private askJoin(hs: Hook | Seek): void {
+    this.filter.open = false;
     this.joining = hs;
     this.joiningSince = performance.now();
     this.redraw();
@@ -338,6 +345,7 @@ export default class LobbyController {
   setRedirecting = (): void => {
     this.redirecting = true;
     this.joining = undefined;
+    this.filter.open = false;
     setTimeout(() => {
       this.redirecting = false;
       this.redraw();

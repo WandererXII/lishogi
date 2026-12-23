@@ -4,27 +4,6 @@ import { withinRatingRange } from './util';
 
 export const tabs: Tab[] = ['real_time', 'presets'];
 
-const ratingOrder =
-  (reverse: boolean) =>
-  (a: Hook, b: Hook): number => {
-    const ra = a.rating ?? 0;
-    const rb = b.rating ?? 0;
-    if (ra === rb) return 0;
-    return (ra > rb ? -1 : 1) * (reverse ? -1 : 1);
-  };
-
-const timeOrder =
-  (reverse: boolean) =>
-  (a: Hook, b: Hook): number => {
-    if (a.t === b.t) return 0;
-    return (a.t > b.t ? -1 : 1) * (reverse ? -1 : 1);
-  };
-
-export function sort(ctrl: LobbyController, hooks: Hook[]): void {
-  const s = ctrl.sort;
-  hooks.sort(s.startsWith('time') ? timeOrder(s !== 'time') : ratingOrder(s !== 'rating'));
-}
-
 function init(ctrl: LobbyController, hook: Hook): void {
   if (!hook.variant) hook.variant = 'standard';
 

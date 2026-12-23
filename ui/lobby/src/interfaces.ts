@@ -1,7 +1,8 @@
 import type { StoredProp } from 'common/storage';
 import type { EngineCode } from 'shogi/engine-name';
 
-export type Sort = 'rating' | 'time' | 'rating-reverse' | 'time-reverse';
+export type SortKey = 'rating' | 'player' | 'time' | 'mode';
+export type Sort = SortKey | `${SortKey}-reverse`;
 export type Tab = 'presets' | 'real_time' | 'seeks' | 'now_playing';
 type Action = 'cancel' | 'join' | 'unjoinable';
 

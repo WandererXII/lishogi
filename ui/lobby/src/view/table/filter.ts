@@ -1,8 +1,9 @@
 import { icons } from 'common/icons';
+import { modal } from 'common/modal';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type LobbyController from '../../ctrl';
-import { bindActivate } from '../util';
+import { bindActivate, modalKeyboardHooks } from '../util';
 
 function initialize(ctrl: LobbyController, el: HTMLElement) {
   const f = ctrl.filter.data?.form;
@@ -22,10 +23,10 @@ function initialize(ctrl: LobbyController, el: HTMLElement) {
       input.checked = true;
     });
 
-  document.querySelectorAll('.f-real_time').forEach(e => {
+  el.querySelectorAll('.f-real_time').forEach(e => {
     e.classList.toggle('none', isSeek);
   });
-  document.querySelectorAll('.f-seeks').forEach(e => {
+  el.querySelectorAll('.f-seeks').forEach(e => {
     e.classList.toggle('none', !isSeek);
   });
 
@@ -36,57 +37,56 @@ function initialize(ctrl: LobbyController, el: HTMLElement) {
   });
   el.querySelector('button.reset')?.addEventListener('click', () => {
     ctrl.filter.save(null);
-    ctrl.filter.open = false;
-    ctrl.redraw();
+    ctrl.closeFilter();
   });
-  el.querySelector('button.apply')?.addEventListener('click', () => {
-    ctrl.filter.open = false;
-    ctrl.redraw();
-  });
-
-  window.lishogi.mousetrap.bind('esc', () => {
-    if (ctrl.filter.open) {
-      ctrl.filter.open = false;
-      ctrl.redraw();
-    }
-  });
+  el.querySelector('button.apply')?.addEventListener('click', ctrl.closeFilter);
 }
 
 export function toggle(ctrl: LobbyController, nbFiltered: number): VNode {
-  const filter = ctrl.filter;
-  const hasFiltered = !filter.open && nbFiltered > 0;
+  const hasFiltered = nbFiltered > 0;
   return h(
     'i.toggle.toggle-filter',
     {
-      class: { 'games-filtered': hasFiltered, active: filter.open },
-      hook: bindActivate('mousedown', filter.toggle, ctrl.redraw),
+      class: { 'games-filtered': hasFiltered },
+      hook: bindActivate('mousedown', ctrl.filter.toggle, ctrl.redraw),
       attrs: {
         tabindex: 0,
         role: 'button',
-        'data-icon': filter.open ? icons.cancel : icons.filter,
-        title: hasFiltered
-          ? `${i18n('filterGames')}: ${nbFiltered}`
-          : !filter.open
-            ? i18n('filterGames')
-            : i18n('close'),
+        'data-icon': icons.filter,
+        title: hasFiltered ? `${i18n('filterGames')}: ${nbFiltered}` : i18n('filterGames'),
       },
     },
     hasFiltered ? h('small', nbFiltered < 10 ? nbFiltered : '9+') : undefined,
   );
 }
 
-export function render(ctrl: LobbyController): VNode {
-  return h('div.hook__filters', {
-    hook: {
-      insert(vnode) {
-        const el = vnode.elm as HTMLElement;
-        window.lishogi.xhr
-          .text('GET', '/setup/filter', undefined, { cache: 'default' })
-          .then(html => {
-            el.innerHTML = html;
-            initialize(ctrl, el);
-          });
-      },
-    },
+export function filterModal(ctrl: LobbyController): VNode {
+  return modal({
+    class: 'lobby-filter',
+    key: 'filter',
+    onClose: ctrl.closeFilter,
+    content: [
+      h('h3', i18n('filterGames')),
+      h('div.hook__filters', {
+        hook: modalKeyboardHooks({
+          onClose: ctrl.closeFilter,
+          // Enter on a checkbox would press the first button of the form, which is reset
+          onKeydown: e => {
+            if (e.key !== 'Enter' || !(e.target instanceof HTMLInputElement)) return;
+            e.preventDefault();
+            if (!e.repeat) ctrl.closeFilter();
+          },
+          onInsert: el => {
+            window.lishogi.xhr
+              .text('GET', '/setup/filter', undefined, { cache: 'default' })
+              .then(html => {
+                el.innerHTML = html;
+                initialize(ctrl, el);
+                if (el.isConnected) el.querySelector('input')?.focus();
+              });
+          },
+        }),
+      }),
+    ],
   });
 }

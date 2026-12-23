@@ -2,29 +2,6 @@ import type LobbyController from './ctrl';
 import type { Seek } from './interfaces';
 import { withinRatingRange } from './util';
 
-const ratingOrder =
-  (reverse: boolean) =>
-  (a: Seek, b: Seek): number => {
-    const ra = a.rating ?? 0;
-    const rb = b.rating ?? 0;
-    if (ra === rb) return 0;
-    return (ra > rb ? -1 : 1) * (reverse ? -1 : 1);
-  };
-
-const timeOrder =
-  (reverse: boolean) =>
-  (a: Seek, b: Seek): number => {
-    const da = a.days ?? 365;
-    const db = b.days ?? 365;
-    if (da === db) return 0;
-    return (da > db ? -1 : 1) * (reverse ? -1 : 1);
-  };
-
-export function sort(ctrl: LobbyController, seeks: Seek[]): void {
-  const s = ctrl.sort;
-  seeks.sort(s.startsWith('time') ? timeOrder(s !== 'time') : ratingOrder(s !== 'rating'));
-}
-
 export function init(ctrl: LobbyController, seek: Seek): void {
   if (!seek.variant) seek.variant = 'standard';
 

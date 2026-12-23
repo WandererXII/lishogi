@@ -31,3 +31,30 @@ export function bindActivate(
     },
   };
 }
+
+// kept outside the hooks, which are recreated on every redraw
+let release: (() => void) | undefined;
+
+// Escape closes the modal, and closing gives the focus back to where it was
+export function modalKeyboardHooks(d: {
+  onClose: () => void;
+  onKeydown: (e: KeyboardEvent) => void;
+  onInsert: (el: HTMLElement) => void;
+}): Hooks {
+  return {
+    insert: vnode => {
+      const previous = document.activeElement;
+      const onKeydown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') d.onClose();
+        else d.onKeydown(e);
+      };
+      document.addEventListener('keydown', onKeydown);
+      release = () => {
+        document.removeEventListener('keydown', onKeydown);
+        if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+      };
+      d.onInsert(vnode.elm as HTMLElement);
+    },
+    destroy: () => release?.(),
+  };
+}

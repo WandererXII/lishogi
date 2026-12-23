@@ -1,23 +1,28 @@
 import { getPerfIcon } from 'common/perf-icons';
 import { i18n } from 'i18n';
 import { i18nPerf } from 'i18n/perf';
-import { rankFromRating } from 'shogi/rank';
+import { rankFromRating, rankName, rankTag } from 'shogi/rank';
 import { usernameVNodes } from 'shogi/username';
 import { h, type VNode } from 'snabbdom';
 import type LobbyController from '../../ctrl';
-import * as hookRepo from '../../hook-repo';
-import type { Hook, Seek } from '../../interfaces';
-import * as seekRepo from '../../seek-repo';
-import { handicapText, isHook, timeText } from '../../util';
+import type { Hook, Seek, SortKey } from '../../interfaces';
+import { sortOffers } from '../../sort';
+import { handicapName, isAnonOffer, isHook, isRated, timeText, usernameOf } from '../../util';
 import { bindActivate, tds } from '../util';
+
+const hidesRanks = (): boolean => document.body.classList.contains('no-ranks');
+
+function renderRank(hs: Hook | Seek): VNode | string {
+  if (!hs.rating || isAnonOffer(hs)) return '-';
+  const provisional = isHook(hs) ? hs.prov : hs.provisional;
+  const rank = rankFromRating(hs.rating);
+  if (provisional) return h('span.unknown', `${hidesRanks() ? hs.rating : rankName(rank)}?`);
+  return hidesRanks() ? `${hs.rating}` : rankTag(rank);
+}
 
 function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
   const disabled = isHook(hs) && !!hs.disabled;
-  const username = isHook(hs) ? hs.u : hs.username;
-  const isRated = isHook(hs) ? hs.ra : hs.mode === 1;
-  const provisionalRating = isHook(hs) ? hs.prov : hs.provisional;
-  const rank = hs.rating && !provisionalRating ? rankFromRating(hs.rating) : undefined;
-  const handicap = handicapText(hs);
+  const username = usernameOf(hs);
   const active = !disabled && hs.action !== 'unjoinable';
   const title = disabled
     ? ''
@@ -43,7 +48,8 @@ function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
     },
     tds([
       h(`span.is.is2.color-icon.${(isHook(hs) ? hs.c : hs.color) || 'random'}`),
-      hs.rating && username
+      renderRank(hs),
+      username && !isAnonOffer(hs)
         ? h(
             'span.ulink.ulpt',
             {
@@ -55,19 +61,17 @@ function renderHookOrSeek(hs: Hook | Seek, isAnon: boolean) {
             },
             usernameVNodes({
               username,
-              rank,
               countryCode: hs.cc,
             }),
           )
         : h('span.anon', i18n('anonymousUser')),
-      (hs.rating ? hs.rating : '-') + (provisionalRating ? '?' : ''),
       timeText(hs),
       h(
         'span',
         {
           attrs: { 'data-icon': getPerfIcon(hs.perf) },
         },
-        [isRated ? i18n('rated') : i18n('casual'), handicap ? h('div.handicap', handicap) : null],
+        handicapName(hs) || (isRated(hs) ? i18n('rated') : i18n('casual')),
       ),
     ]),
   );
@@ -93,16 +97,23 @@ function isNotMine(hs: Hook | Seek) {
   return !isMine(hs);
 }
 
-export function render(
-  tab: 'seeks' | 'real_time',
-  ctrl: LobbyController,
-  allHS: Seek[] | Hook[],
-): VNode {
-  const sort = (hss: Seek[] | Hook[]) => {
-    if (tab === 'seeks') seekRepo.sort(ctrl, hss as Seek[]);
-    else hookRepo.sort(ctrl, hss as Hook[]);
-  };
+function sortableTh(ctrl: LobbyController, key: SortKey, label: string): VNode {
+  return h(
+    'th',
+    {
+      class: {
+        sortable: true,
+        sort: ctrl.sort.startsWith(key),
+        reverse: ctrl.sort === `${key}-reverse`,
+      },
+      attrs: { tabindex: 0, role: 'button' },
+      hook: bindActivate('click', () => ctrl.setSort(key), ctrl.redraw),
+    },
+    [h('i.is'), label],
+  );
+}
 
+export function render(ctrl: LobbyController, allHS: Seek[] | Hook[]): VNode {
   const mine = allHS.filter(isMine);
   const notMine = allHS.filter(isNotMine);
 
@@ -114,11 +125,11 @@ export function render(
   const variantsJoinable = variants.filter(isJoinable);
   const variantsNotJoinable = variants.filter(isNotJoinable);
 
-  sort(mine as Seek[]);
-  sort(standardsJoinable as Seek[]);
-  sort(standardsNotJoinable as Seek[]);
-  sort(variantsJoinable as Seek[]);
-  sort(variantsNotJoinable as Seek[]);
+  sortOffers(mine, ctrl.sort);
+  sortOffers(standardsJoinable, ctrl.sort);
+  sortOffers(standardsNotJoinable, ctrl.sort);
+  sortOffers(variantsJoinable, ctrl.sort);
+  sortOffers(variantsNotJoinable, ctrl.sort);
 
   const render = (hs: Hook | Seek) => renderHookOrSeek(hs, ctrl.isAnon);
 
@@ -151,34 +162,10 @@ export function render(
       'thead',
       h('tr', [
         h('th'), // color icon
-        h('th'), // player name
-        h(
-          'th',
-          {
-            class: {
-              sortable: true,
-              sort: ctrl.sort.startsWith('rating'),
-              reverse: ctrl.sort === 'rating-reverse',
-            },
-            attrs: { tabindex: 0, role: 'button' },
-            hook: bindActivate('click', () => ctrl.setSort('rating'), ctrl.redraw),
-          },
-          [h('i.is'), i18n('rating')],
-        ),
-        h(
-          'th',
-          {
-            class: {
-              sortable: true,
-              sort: ctrl.sort.startsWith('time'),
-              reverse: ctrl.sort === 'time-reverse',
-            },
-            attrs: { tabindex: 0, role: 'button' },
-            hook: bindActivate('click', () => ctrl.setSort('time'), ctrl.redraw),
-          },
-          [h('i.is'), i18n('time')],
-        ),
-        h('th', i18n('mode')),
+        sortableTh(ctrl, 'rating', hidesRanks() ? i18n('rating') : i18n('rankGrade')),
+        sortableTh(ctrl, 'player', i18n('player')),
+        sortableTh(ctrl, 'time', i18n('time')),
+        sortableTh(ctrl, 'mode', i18n('mode')),
       ]),
     ),
     h(

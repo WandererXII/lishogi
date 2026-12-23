@@ -6,10 +6,6 @@
   table-layout: fixed;
   width: 100%;
 
-  .handicap {
-    font-size: 0.85em;
-  }
-
   tr {
     &.disabled {
       opacity: 0.4;
@@ -45,6 +41,10 @@
     &.join:hover td {
       background: theme.$m-accent_alpha_neg40;
       color: theme.$c-accent-over;
+
+      .unknown {
+        color: inherit;
+      }
     }
 
     &.variants td {
@@ -69,19 +69,19 @@
     }
 
     &:nth-child(2) {
-      width: 35%;
+      width: 16%;
     }
 
     &:nth-child(3) {
-      width: 20%;
+      width: 36%;
     }
 
     &:nth-child(4) {
-      width: 20%;
+      width: 17%;
     }
 
     &:nth-child(5) {
-      width: 22%;
+      width: 27%;
     }
 
     &.sortable {

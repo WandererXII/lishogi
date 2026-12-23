@@ -1,4 +1,5 @@
 import type { Sort, Tab } from './interfaces';
+import { isSort } from './sort';
 
 interface Store<A> {
   set(v: string): A;
@@ -25,8 +26,7 @@ const tab: Config<Tab> = {
 const sort: Config<Sort> = {
   key: 'lobby.sort',
   fix(s: string | null): Sort {
-    if (<Sort>s) return s as Sort;
-    return 'rating';
+    return isSort(s) ? s : 'rating';
   },
 };
 

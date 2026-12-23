@@ -11,6 +11,7 @@ import { type Hooks, h, type VNode } from 'snabbdom';
 import type LobbyController from '../ctrl';
 import type { Hook, Seek } from '../interfaces';
 import { handicapText, isHook, timeText } from '../util';
+import { modalKeyboardHooks } from './util';
 
 export function joinModal(ctrl: LobbyController, hs: Hook | Seek): VNode {
   const available = ctrl.canJoin(hs);
@@ -79,25 +80,13 @@ function renderSide(hs: Hook | Seek): VNode {
   return h('div.side', [h(`span.is.color-icon.${myColor || 'random'}`), text]);
 }
 
-// kept outside the hooks, which are recreated on every redraw
-let release: (() => void) | undefined;
-
 function keyboardHooks(ctrl: LobbyController): Hooks {
-  return {
-    insert: vnode => {
-      const previous = document.activeElement;
-      const onKeydown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') ctrl.closeJoin();
-        // holding Enter on an offer must not go on to join it
-        else if (e.key === 'Enter' && e.repeat) e.preventDefault();
-      };
-      document.addEventListener('keydown', onKeydown);
-      release = () => {
-        document.removeEventListener('keydown', onKeydown);
-        if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
-      };
-      (vnode.elm as HTMLElement).parentElement?.querySelector('button')?.focus();
+  return modalKeyboardHooks({
+    onClose: ctrl.closeJoin,
+    // holding Enter on an offer must not go on to join it
+    onKeydown: e => {
+      if (e.key === 'Enter' && e.repeat) e.preventDefault();
     },
-    destroy: () => release?.(),
-  };
+    onInsert: el => el.parentElement?.querySelector('button')?.focus(),
+  });
 }
