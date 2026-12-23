@@ -29,22 +29,22 @@
   <string name="opponentClock" comment="Screen reader interface for blind players: heading above the opponent's remaining time.">O reloxo do opoñente</string>
   <string name="actions" comment="Screen reader interface for blind players: heading above buttons such as resign. Plural noun.">Accións</string>
   <string name="typeInMoveInput" comment="Screen reader interface for blind players: above a list of typed commands. The move input is a text field.">Escribe estes comandos na área de introdución de xogadas.</string>
-  <string name="typeInCommandInput" comment="Screen reader interface for blind players: above a list of typed commands. The command input is a text field.">Type these commands in the command input.</string>
-  <string name="readClocks" comment="Screen reader interface for blind players: explains the typed command c.">Read clocks.</string>
+  <string name="typeInCommandInput" comment="Screen reader interface for blind players: above a list of typed commands. The command input is a text field.">Escribe estes comandos na área de introdución de comandos.</string>
+  <string name="readClocks" comment="Screen reader interface for blind players: explains the typed command c.">Ler os reloxos.</string>
   <string name="readLastMove" comment="Screen reader interface for blind players: explains the typed command l.">Ler a última xogada.</string>
-  <string name="readPieceLocations" comment="Screen reader interface for blind players: explains the typed command p. Do not translate the examples p N and p k.">Read locations of a piece type. Example: p N, p k.</string>
-  <string name="readRankOrFile" comment="Screen reader interface for blind players: explains the typed command s. Rank: horizontal row, file: vertical column. Do not translate the examples s 1 and scan a.">Read pieces on a rank or file. Example: s 1, scan a.</string>
-  <string name="commandAbort" comment="Screen reader interface for blind players: explains the typed command abort.">Abort game.</string>
-  <string name="commandResign" comment="Screen reader interface for blind players: explains the typed command resign.">Resign game.</string>
-  <string name="commandDraw" comment="Screen reader interface for blind players: explains the typed command draw.">Offer or accept draw.</string>
-  <string name="commandTakeback" comment="Screen reader interface for blind players: explains the typed command takeback.">Offer or accept take back.</string>
+  <string name="readPieceLocations" comment="Screen reader interface for blind players: explains the typed command p. Do not translate the examples p N and p k.">Ler a posición dun tipo de peza. Por exemplo: p N, p k.</string>
+  <string name="readRankOrFile" comment="Screen reader interface for blind players: explains the typed command s. Rank: horizontal row, file: vertical column. Do not translate the examples s 1 and scan a.">Ler as pezas nunha fila ou columna. Por exemplo: s 1, scan a.</string>
+  <string name="commandAbort" comment="Screen reader interface for blind players: explains the typed command abort.">Abortar a partida.</string>
+  <string name="commandResign" comment="Screen reader interface for blind players: explains the typed command resign.">Renderse.</string>
+  <string name="commandDraw" comment="Screen reader interface for blind players: explains the typed command draw.">Ofrecer ou aceptar as táboas.</string>
+  <string name="commandTakeback" comment="Screen reader interface for blind players: explains the typed command takeback.">Ofrecer ou aceptar a rectificación da xogada.</string>
   <string name="notYourTurn" comment="Screen reader interface for blind players: error after typing a move.">Non é a túa quenda</string>
-  <string name="invalidMoveX" comment="Screen reader interface for blind players: error after typing a move. %s is what the user typed.">Invalid move/drop: %s</string>
-  <string name="invalidCommand" comment="Screen reader interface for blind players: error after typing a command.">Invalid command</string>
-  <string name="invalidCommandX" comment="Screen reader interface for blind players: error after typing a command. %s is what the user typed.">Invalid command: %s</string>
+  <string name="invalidMoveX" comment="Screen reader interface for blind players: error after typing a move. %s is what the user typed.">Movemento ou guindada non válidos: %s</string>
+  <string name="invalidCommand" comment="Screen reader interface for blind players: error after typing a command.">Comando non válido</string>
+  <string name="invalidCommandX" comment="Screen reader interface for blind players: error after typing a command. %s is what the user typed.">Comando non válido: %s</string>
   <string name="spectating" comment="Screen reader interface for blind players: start of the game summary when the reader is not playing.">Observando.</string>
-  <string name="analysisComplete" comment="Screen reader interface for blind players: announcement.">Server-side analysis complete</string>
-  <string name="analysisInProgress" comment="Screen reader interface for blind players: announcement and status.">Server-side analysis in progress</string>
-  <string name="cannotRunAnalysis" comment="Screen reader interface for blind players: error after requesting an analysis.">Cannot run server-side analysis</string>
-  <string name="xRatedY" comment="Screen reader interface for blind players: describes a player. %1$s is a username, %2$s the rating number.">%1$s rated %2$s</string>
+  <string name="analysisComplete" comment="Screen reader interface for blind players: announcement.">Análise dende o servidor finalizada</string>
+  <string name="analysisInProgress" comment="Screen reader interface for blind players: announcement and status.">Análise dende o servidor en progreso</string>
+  <string name="cannotRunAnalysis" comment="Screen reader interface for blind players: error after requesting an analysis.">Non se pode realizar a análise dende o servidor</string>
+  <string name="xRatedY" comment="Screen reader interface for blind players: describes a player. %1$s is a username, %2$s the rating number.">%1$s puntuación %2$s</string>
 </resources>
