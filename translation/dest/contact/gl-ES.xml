@@ -18,7 +18,7 @@
   <string name="closeYourAccount" comment="Contact page: answer to 'I want to close my account'. The whole sentence is a link to the account closing page and a period is added after it, so end without one.">Podes pechar a túa conta nesta páxina</string>
   <string name="doNotAskByEmail" comment="Contact page: warning below the link for closing an account. 'We' is the Lishogi team.">Non nos solicites o peche da túa conta por correo electrónico. Non o faremos.</string>
   <string name="wantReopen" comment="Contact page: clickable option under both the login and account topics, said by the user (first person).">Quero reabrir miña conta</string>
-  <string name="reopenOnThisPage" comment="Contact page: answer to 'I want to reopen my account'. The whole sentence is a link to the reopening page.">Podes reabrir a túa conta nesta páxina. Só funcionará unha vez.</string>
+  <string name="reopenOnThisPage" comment="Contact page: answer to 'I want to reopen my account'. The whole sentence is a link to the reopening page.">Podes reabrir a túa conta nesta páxina.</string>
   <string name="doNotAskByEmailToReopen" comment="Contact page: warning below the link for reopening an account. 'We' is the Lishogi team.">Non nos solicites reabrir unha conta por correo electrónico. Non o faremos.</string>
   <string name="wantChangeUsername" comment="Contact page: clickable option under account support, said by the user (first person).">Quero mudar o meu nome de usuario</string>
   <string name="changeUsernameCase" comment="Contact page: link answering 'I want to change my username'. 'Case' means uppercase or lowercase letters. A period is added after it, so end without one.">Visita esta páxina para cambiar as maiúsculas/minúsculas do teu nome de usuario</string>
