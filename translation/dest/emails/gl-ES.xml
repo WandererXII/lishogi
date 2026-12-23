@@ -13,6 +13,6 @@
   <string name="common_orPaste" comment="Line shown after the link in account emails, telling the reader to paste the link into the browser if clicking fails.">(Facer clic non funciona? Tenta copiar o enderezo e pegalo no teu navegador!)</string>
   <string name="common_note" comment="Footer of account emails. Service email means an automatic account-related message. %s is the lishogi.org address or link.">Este é un correo automático sobre o uso de %s.</string>
   <string name="common_contact" comment="Footer of account emails, after the service email note. %s is the link to the contact page.">Para contactar connosco, por favor vai a %s.</string>
-  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reopen your lishogi.org account: %s</string>
-  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activate account</string>
+  <string name="reopen_subject" comment="Subject of the email with a link that reopens a closed account. %s is the username.">Reabrir a túa conta de lishogi.org: %s</string>
+  <string name="emailConfirm_action" comment="Button that some email programs show next to the registration email; it confirms the email address. Imperative.">Activar a conta</string>
 </resources>
