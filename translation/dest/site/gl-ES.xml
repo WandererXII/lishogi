@@ -198,7 +198,7 @@
 	<string name="passwordReset" comment="Noun: link on the login page, and title and heading of the page for resetting a forgotten password.">Restablecer o contrasinal</string>
 	<string name="loginByEmail" comment="Link on the login page, and title and heading of the page for logging in with an emailed link.">Iniciar sesión co correo electrónico</string>
 	<string name="rank" comment="Noun: position in standings (1st, 2nd...), not a shogi grade. Column heading in tournament tables, so keep short.">Posición</string>
-	<string name="rankGrade" comment="Noun: shogi grade such as 10-kyu or 1-dan (段級位), not a position in standings. Title of the popup shown when a player is first awarded a grade.">Rank</string>
+	<string name="rankGrade" comment="Noun: shogi grade such as 10-kyu or 1-dan (段級位), not a position in standings. Title of the popup shown when a player is first awarded a grade.">Nivel</string>
 	<string name="rankX" comment="User profile: the player's position on the leaderboard for a variant or time control, not a kyu/dan grade. %s is the number. Keep short.">Posición: %s</string>
 	<plurals name="rankIsUpdatedEveryNbMinutes" comment="Tooltip on the leaderboard position shown on a user profile (position, not a kyu/dan grade). %s is a number of minutes.">
 		<item quantity="one">A posición actualízase cada minuto</item>
@@ -410,7 +410,7 @@
 	<string name="favoriteOpponents" comment="Plural noun: the people a user has played most often. Profile menu link, page title and heading (followed by a game count in brackets).">Rivais preferidos</string>
 	<string name="follow" comment="Verb, imperative: button to follow a user, to get updates about their activity.">Seguir</string>
 	<string name="following" comment="Status on the follow button: the reader already follows this user (pressing it unfollows). Short.">Seguindo</string>
-	<string name="followingList" comment="Label of the list of people a user follows: menu link on your own profile and the top bar button showing followed friends. Not a button status.">Following</string>
+	<string name="followingList" comment="Label of the list of people a user follows: menu link on your own profile and the top bar button showing followed friends. Not a button status.">Seguindo</string>
 	<string name="followers" comment="Plural noun: people following this user. Menu link on your own profile to that list.">Seguidores</string>
 	<string name="allYouFollow" comment="Link under the online friends box to the list of all players the reader follows.">Todos os xogadores que segues</string>
 	<string name="unfollow" comment="Verb, imperative: tooltip of the button on a user you already follow; clicking stops following.">Deixar de seguir</string>
@@ -1001,15 +1001,15 @@
 	<string name="website" comment="Noun: heading of the features table column listing what the website offers.">Sitio web</string>
 	<string name="dragToResize" comment="Tooltip on the handle for resizing the board.">Arrastrar para redimensionar</string>
 	<string name="noPlayerFound" comment="Shown when a username search returns no match.">Non se atopou ó xogador</string>
-	<string name="failure" comment="Heading-less notice shown after an action did not work and no more specific message is available.">Failure</string>
+	<string name="failure" comment="Heading-less notice shown after an action did not work and no more specific message is available.">Erro</string>
 	<plurals name="nbOngoingGames" comment="Heading in the lobby for blind players. %s is the number of games the reader is currently playing.">
-		<item quantity="one">%s ongoing game</item>
-		<item quantity="other">%s ongoing games</item>
+		<item quantity="one">Xogando %s partida</item>
+		<item quantity="other">Xogando %s partidas</item>
 	</plurals>
-	<string name="counters" comment="Screen reader heading in the lobby, above the numbers of online players and running games. Plural noun.">Counters</string>
-	<string name="highlights" comment="Screen reader heading in the lobby, above featured streams, tournaments and simuls. Plural noun.">Highlights</string>
-	<string name="aboutHeading" comment="Screen reader heading in the lobby, above a short description of Lishogi and links about the site.">About</string>
-	<string name="navigation" comment="Screen reader label of the main site menu. Noun.">Navigation</string>
+	<string name="counters" comment="Screen reader heading in the lobby, above the numbers of online players and running games. Plural noun.">Contadores</string>
+	<string name="highlights" comment="Screen reader heading in the lobby, above featured streams, tournaments and simuls. Plural noun.">Destacados</string>
+	<string name="aboutHeading" comment="Screen reader heading in the lobby, above a short description of Lishogi and links about the site.">Sobre</string>
+	<string name="navigation" comment="Screen reader label of the main site menu. Noun.">Navegación</string>
 	<string name="enableBlindMode" comment="Button read by screen readers at the top of every page. Turns on the version of the site for blind players.">Accesibilidade: Activar o modo de accesibilidade</string>
 	<string name="disableBlindMode" comment="Button read by screen readers at the top of every page. Turns off the version of the site for blind players.">Accesibilidade: Desactivar o modo de accesibilidade</string>
 	<string name="reportSpamOrOffensiveLanguage" comment="Tooltip and confirmation question of a button that reports a chat or user text to moderators. Imperative.">Report spam or offensive language</string>
@@ -1156,7 +1156,7 @@
 	<string name="minimumRating" comment="Label in the tournament form: rating a player needs to join.">Minimum rating</string>
 	<string name="maximumWeeklyRating" comment="Label in the tournament form: a player's highest rating of the week must not be above this.">Maximum weekly rating</string>
 	<string name="ratedTournamentHelp" comment="Help below the option 'Rated' in the tournament form.">Games are rated and impact players ratings</string>
-	<string name="tournamentChatHelp" comment="Help below the option 'Chat room' in the tournament form.">Let players discuss in a chat room</string>
+	<string name="tournamentChatHelp" comment="Help below the option 'Chat room' in the tournament form.">Permite que os xogadores se comuniquen nunha sala de conversa</string>
 	<string name="positionHelp" comment="Help below the starting position field of a simul or tournament. SFEN is a text format for shogi positions.">Paste a valid SFEN to start every game from a given position.</string>
 	<string name="positionHelpEditorX" comment="Help below the starting position field. %s is the link 'board editor'.">You can use the %s to generate a SFEN position, then paste it here.</string>
 	<string name="positionHelpEditorLink" comment="Link text inserted into 'You can use the %s to generate a SFEN position'.">board editor</string>
@@ -1263,7 +1263,7 @@
 	<string name="cannotChallengeX" comment="Popup in tournaments where players challenge each other. %s is a technical error description in English.">Cannot challenge player - %s</string>
 	<string name="tourFull" comment="Adjective on a disabled join button: the tournament has no free places left. Keep short.">Full</string>
 	<string name="waitingToRejoin" comment="Tooltip on the join button after leaving a tournament.">Waiting to be able to re-join the tournament</string>
-	<string name="openJoining" comment="Organizer's button: let new players join the tournament. Imperative.">Open joining</string>
+	<string name="openJoining" comment="Organizer's button: let new players join the tournament. Imperative.">Inscrición aberta</string>
 	<string name="closeJoining" comment="Organizer's button: stop new players from joining the tournament. Imperative.">Close joining</string>
 	<string name="topGames" comment="Heading above games between the highest ranked players of a tournament.">Mellores partidas</string>
 	<string name="maxGamesReachedX" comment="Shown to a tournament organizer instead of the new game form. %s is e.g. '100 games'.">Maximum number of games reached: %s</string>
