@@ -1,4 +1,3 @@
-import { icons } from 'common/icons';
 import { getPerfIcon } from 'common/perf-icons';
 import { i18n } from 'i18n';
 import { i18nPerf } from 'i18n/perf';
@@ -92,14 +91,6 @@ function isNotJoinable(hs: Hook | Seek) {
 
 function isNotMine(hs: Hook | Seek) {
   return !isMine(hs);
-}
-
-export function toggle(ctrl: LobbyController): VNode {
-  return h('i.toggle', {
-    key: 'set-mode-chart',
-    attrs: { title: i18n('graph'), 'data-icon': icons.chartLine, tabindex: 0, role: 'button' },
-    hook: bindActivate('mousedown', () => ctrl.setMode('chart'), ctrl.redraw),
-  });
 }
 
 export function render(

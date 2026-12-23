@@ -96,7 +96,6 @@ declare global {
       quietMode?: boolean;
 
       userAutocomplete: (input: HTMLInputElement, opts: UserCompleteOpts) => Promise<void>;
-      hookTooltip: (el: HTMLElement, render: (popup: HTMLElement) => void) => void;
       mousetrap: any;
     };
 

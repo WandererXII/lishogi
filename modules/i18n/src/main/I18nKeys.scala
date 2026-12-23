@@ -335,8 +335,6 @@ object I18nKeys {
   val `viewChallenge` = new I18nKey("viewChallenge")
   val `noChallenges` = new I18nKey("noChallenges")
   val `player` = new I18nKey("player")
-  val `list` = new I18nKey("list")
-  val `graph` = new I18nKey("graph")
   val `openTournaments` = new I18nKey("openTournaments")
   val `duration` = new I18nKey("duration")
   val `winner` = new I18nKey("winner")

@@ -652,8 +652,6 @@ declare global {
     | 'viewChallenge'
     | 'noChallenges'
     | 'player'
-    | 'list'
-    | 'graph'
     | 'openTournaments'
     | 'duration'
     | 'winner'

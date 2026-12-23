@@ -2,7 +2,6 @@ import type { StoredProp } from 'common/storage';
 import type { EngineCode } from 'shogi/engine-name';
 
 export type Sort = 'rating' | 'time' | 'rating-reverse' | 'time-reverse';
-export type Mode = 'list' | 'chart';
 export type Tab = 'presets' | 'real_time' | 'seeks' | 'now_playing';
 type Action = 'cancel' | 'join' | 'unjoinable';
 

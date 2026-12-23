@@ -437,8 +437,6 @@
 	<string name="viewChallenge" comment="Verb: button in a tournament pairing window that opens the pending challenge (game invitation).">View challenge</string>
 	<string name="noChallenges" comment="Empty state of the list of game challenges.">No challenges</string>
 	<string name="player" comment="Noun: table column heading in tournament standings, and the stand-in name in lines like Player joined the game when the player has no account.">Player</string>
-	<string name="list" comment="Noun: tooltip of the icon that switches the lobby to the list view.">List</string>
-	<string name="graph" comment="Noun: tooltip of the icon that switches the lobby to the graph (chart) view.">Graph</string>
 	<string name="openTournaments" comment="Heading of the home page box listing tournaments that can be joined now. Open is an adjective, not the verb.">Open tournaments</string>
 	<string name="duration" comment="Noun: how long a tournament or game lasts. Label in the tournament form and game search, also used lowercase before a colon in link previews.">Duration</string>
 	<string name="winner" comment="Noun: label of the game search field choosing which player won the game.">Winner</string>

@@ -1,4 +1,4 @@
-import type { Mode, Sort, Tab } from './interfaces';
+import type { Sort, Tab } from './interfaces';
 
 interface Store<A> {
   set(v: string): A;
@@ -7,7 +7,6 @@ interface Store<A> {
 
 export interface Stores {
   tab: Store<Tab>;
-  mode: Store<Mode>;
   sort: Store<Sort>;
 }
 
@@ -21,13 +20,6 @@ const tab: Config<Tab> = {
   fix(t: string | null): Tab {
     if (<Tab>t) return t as Tab;
     return 'presets';
-  },
-};
-const mode: Config<Mode> = {
-  key: 'lobby.mode',
-  fix(m: string | null): Mode {
-    if (<Mode>m) return m as Mode;
-    return 'list';
   },
 };
 const sort: Config<Sort> = {
@@ -55,7 +47,6 @@ function makeStore<A>(conf: Config<A>, userId: string): Store<A> {
 export function make(userId: string): Stores {
   return {
     tab: makeStore<Tab>(tab, userId),
-    mode: makeStore<Mode>(mode, userId),
     sort: makeStore<Sort>(sort, userId),
   };
 }

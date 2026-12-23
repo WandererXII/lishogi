@@ -8,7 +8,6 @@ import { StrongSocket } from '../socket';
 import { createSound } from '../sound';
 import { storage, tempStorage } from '../storage';
 import { format as tFormat, render as tRender } from '../timeago';
-import { hookTooltip } from '../tooltip';
 import { userAutocomplete } from '../user-autocomplete';
 import { generateSri } from '../util';
 import { formToXhr, json, text, urlWithParams } from '../xhr';
@@ -40,8 +39,6 @@ lishogi.timeago = {
   render: tRender,
   format: tFormat,
 };
-
-lishogi.hookTooltip = hookTooltip;
 
 lishogi.loadInfiniteScroll = loadInfiniteScroll;
 

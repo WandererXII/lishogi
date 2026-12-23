@@ -4,7 +4,6 @@
 @use 'pkg:common/abstract/mixins';
 @use 'pkg:common/theme';
 @use 'preset';
-@use 'hook-chart';
 @use 'hook-list';
 @use '../local';
 
@@ -23,7 +22,7 @@
     flex: 1;
   }
 
-  /* tabs, presets, offer rows, sort headers, toggles and chart dots */
+  /* tabs, presets, offer rows, sort headers and the filter toggle */
   [tabindex='0']:focus-visible {
     outline: 2px solid theme.$c-primary;
     outline-offset: -2px;

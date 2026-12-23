@@ -9,7 +9,6 @@ import type {
   Hook,
   LobbyData,
   LobbyOpts,
-  Mode,
   Preset,
   PresetOpts,
   RatingsRecord,
@@ -34,7 +33,6 @@ export default class LobbyController {
   socket: LobbySocket;
   stores: Stores;
   tab: Tab;
-  mode: Mode;
   sort: Sort;
   stepHooks: Hook[] = [];
   stepping = false;
@@ -83,7 +81,6 @@ export default class LobbyController {
 
     this.stores = makeStores(this.data.me ? this.data.me.username.toLowerCase() : null);
     this.tab = this.isBot ? 'now_playing' : this.stores.tab.get();
-    this.mode = this.stores.mode.get();
     this.sort = this.stores.sort.get();
 
     this.flushHooksSchedule();
@@ -203,11 +200,6 @@ export default class LobbyController {
       if (store) this.tab = this.stores.tab.set(tab);
       else this.tab = tab;
     }
-    this.filter.open = false;
-  };
-
-  setMode = (mode: Mode): void => {
-    this.mode = this.stores.mode.set(mode);
     this.filter.open = false;
   };
 
