@@ -10,7 +10,7 @@ import * as status from 'game/status';
 import { i18n, i18nFormat } from 'i18n';
 import { type KeyboardMove, ctrl as makeKeyboardMove } from 'keyboard-move';
 import { flipMetaPlayers } from 'shogi/common';
-import { makeNotation, makeNotationLine } from 'shogi/notation';
+import { makeNotation } from 'shogi/notation';
 import { rankFromRating, rankTagHtml } from 'shogi/rank';
 import { Shogiground } from 'shogiground';
 import type { Api as SgApi } from 'shogiground/api';
@@ -24,7 +24,7 @@ import { checksSquareNames, shogigroundSecondLionStep, usiToSquareNames } from '
 import type { PositionError, Position as ShogiPosition } from 'shogiops/position/position';
 import type { Chushogi } from 'shogiops/position/rules/chushogi';
 import { handRoles, promotableOnDrop, promote, unpromote } from 'shogiops/position/util';
-import { initialSfen, parseSfen } from 'shogiops/sfen';
+import { parseSfen } from 'shogiops/sfen';
 import type { NormalMove, Piece, Role, Square } from 'shogiops/types';
 import {
   defined,
@@ -127,8 +127,6 @@ export default class RoundController {
     this.shogiground = Shogiground(ground.makeConfig(this));
     this.showIllegalShape();
 
-    this.initNotation();
-
     setTimeout(() => {
       this.firstSeconds = false;
       this.redraw();
@@ -197,18 +195,6 @@ export default class RoundController {
     window.lishogi.sound.loadGameSounds(!!d.clock);
   }
 
-  private initNotation = (): void => {
-    if (this.data.steps.length <= 1) return;
-    const usis = this.data.steps.slice(1).map(s => s.usi!);
-    const movesNotation: MoveNotation[] = makeNotationLine(
-      this.data.game.initialSfen || initialSfen(this.data.game.variant.key),
-      this.data.game.variant.key,
-      usis,
-    );
-    for (let i = 1; i < this.data.steps.length; i++)
-      this.data.steps[i].notation = movesNotation[i - 1];
-  };
-
   position(step: Step): Result<ShogiPosition, PositionError> {
     return parseSfen(this.data.game.variant.key, step.sfen, false);
   }
@@ -225,7 +211,8 @@ export default class RoundController {
       this.data.game.illegalUsi &&
       this.ply == round.lastPly(this.data)
     ) {
-      const parsed = parseUsi(this.data.game.illegalUsi)!;
+      const parsed = parseUsi(this.data.game.illegalUsi);
+      if (!parsed) return;
       const to = makeSquareName(parsed.to);
 
       return isDrop(parsed)
@@ -662,16 +649,15 @@ export default class RoundController {
   };
 
   reload = (d: RoundData): void => {
+    round.massage(d);
     if (d.steps.length !== this.data.steps.length) {
       this.ply = d.steps[d.steps.length - 1].ply;
       this.clock?.resetByoTicks();
     }
-    round.massage(d);
     // the reload URL doesn't say which TV the game is watched on
     d.tv ??= this.data.tv;
     d.userTv ??= this.data.userTv;
     this.data = d;
-    this.initNotation();
     this.shouldSendMoveTime = false;
     this.cancelMoveOrDrop();
     this.lionFirstMove = undefined;

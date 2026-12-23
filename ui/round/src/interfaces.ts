@@ -29,7 +29,8 @@ export interface SocketUsi {
 export interface RoundData extends GameData {
   clock?: ClockData;
   pref: Pref;
-  steps: Step[];
+  usis: Usi[]; // moves at load time, later ones are only added to steps
+  steps: Step[]; // built from usis by round.massage
   forecastCount?: number;
   correspondence?: CorresClockData;
   tv?: Tv;

@@ -42,7 +42,7 @@ final private[api] class RoundApi(
         (
           withTournament(pov, tour) _ compose
             withSimul(simul) compose
-            withSteps(pov) compose
+            withUsis(pov) compose
             withBookmark(bookmarked) compose
             withForecastCount(forecast.map(_.steps.size))
         )(json)
@@ -68,7 +68,7 @@ final private[api] class RoundApi(
           withTournament(pov, tour) _ compose
             withSimul(simul) compose
             withBookmark(bookmarked) compose
-            withSteps(pov)
+            withUsis(pov)
         )(json)
       }
   }
@@ -136,13 +136,8 @@ final private[api] class RoundApi(
       lila.round.TreeBuilder(pov.game, analysis, withFlags),
     ))
 
-  private def withSteps(pov: Pov)(obj: JsObject) =
-    obj + ("steps" -> lila.round.StepBuilder(
-      id = pov.gameId,
-      usis = pov.game.usis,
-      variant = pov.game.variant,
-      initialSfen = pov.game.initialSfen,
-    ))
+  private def withUsis(pov: Pov)(obj: JsObject) =
+    obj + ("usis" -> Json.toJson(pov.game.usis.map(_.usi)))
 
   private def withBookmark(v: Boolean)(json: JsObject) =
     json.add("bookmarked" -> v)
