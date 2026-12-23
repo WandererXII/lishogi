@@ -1010,8 +1010,8 @@
 	<string name="highlights" comment="Screen reader heading in the lobby, above featured streams, tournaments and simuls. Plural noun.">Highlights</string>
 	<string name="aboutHeading" comment="Screen reader heading in the lobby, above a short description of Lishogi and links about the site.">About</string>
 	<string name="navigation" comment="Screen reader label of the main site menu. Noun.">Navigation</string>
-	<string name="enableBlindMode" comment="Button read by screen readers at the top of every page. Turns on the version of the site for blind players.">Accessibility: Enable blind mode</string>
-	<string name="disableBlindMode" comment="Button read by screen readers at the top of every page. Turns off the version of the site for blind players.">Accessibility: Disable blind mode</string>
+	<string name="enableBlindMode" comment="Button read by screen readers at the top of every page. Turns on the version of the site for blind players.">Accesibilidade: Activar o modo de accesibilidade</string>
+	<string name="disableBlindMode" comment="Button read by screen readers at the top of every page. Turns off the version of the site for blind players.">Accesibilidade: Desactivar o modo de accesibilidade</string>
 	<string name="reportSpamOrOffensiveLanguage" comment="Tooltip and confirmation question of a button that reports a chat or user text to moderators. Imperative.">Report spam or offensive language</string>
 	<string name="userNotFound" comment="Shown when a searched username does not exist.">User not found</string>
 	<string name="poorConnection" comment="Tooltip on the signal bars of a player: network quality, 1 of 4 (worst).">Poor connection</string>
@@ -1214,7 +1214,7 @@
 	<string name="playComputerBestMove" comment="Keyboard help of the analysis board. Imperative.">Play computer best move</string>
 	<string name="focusChat" comment="Keyboard help of the analysis board: puts the cursor into the chat field.">Focus chat</string>
 	<string name="showHelpDialog" comment="Keyboard help of the analysis board. Imperative.">Show this help dialog</string>
-	<string name="studyActions" comment="Heading in the keyboard help of the analysis board: shortcuts for studies.">Study actions</string>
+	<string name="studyActions" comment="Heading in the keyboard help of the analysis board: shortcuts for studies.">Atallos nos estudos</string>
 	<string name="mouseTricks" comment="Heading in the keyboard help of the analysis board: what can be done with the mouse.">Mouse tricks</string>
 	<string name="cannotImportNotationX" comment="Popup on the analysis board. %s is a technical error description in English.">Cannot import notation - %s</string>
 	<string name="failedToSavePremoves" comment="Error popup in correspondence games. Conditional premoves are moves prepared as answers to possible opponent moves.">Failed to save conditional premoves. Reload the page to check the saved ones.</string>
