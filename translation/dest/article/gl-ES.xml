@@ -39,14 +39,14 @@
   <string name="articleUnderReview" comment="Status text shown above a submitted article while moderators check it.">Este artigo vai ser revisado antes da súa publicación.</string>
   <string name="shortTOS" comment="Small print rules shown above the article writing, editing and translation forms.">O contido dos artigos ten que estar relacionado co shogi e non pode incluír texto ou imaxes desaxeitados ou xerados por IA. Tamén debes posuír os dereitos ou ter permiso para a publicación das imaxes e do texto empregado.</string>
   <string name="articlePublished" comment="Site notification text telling the reader that their article is now published.">O teu artigo foi publicado</string>
-  <string name="tooManyDrafts" comment="Title of an error page when starting another article.">Too many drafts</string>
+  <string name="tooManyDrafts" comment="Title of an error page when starting another article.">Demasiados borradores</string>
   <plurals name="maxDraftsX" comment="Error page when starting another article. %s is a number.">
-    <item quantity="one">You may have at most %s unpublished draft at the same time.</item>
-    <item quantity="other">You may have at most %s unpublished drafts at the same time.</item>
+    <item quantity="one">Podes ter como moito %s borrador sen publicar ó mesmo tempo.</item>
+    <item quantity="other">Podes ter como moito %s borradores sen publicar ó mesmo tempo.</item>
   </plurals>
   <plurals name="maxCategoriesX" comment="Error popup when choosing categories of an article. %s is a number.">
-    <item quantity="one">Max %s category can be set</item>
-    <item quantity="other">Max %s categories can be set</item>
+    <item quantity="one">Só se pode asignar un máximo de %s categoría</item>
+    <item quantity="other">Só se pode asignar un máximo de %s categorías</item>
   </plurals>
-  <string name="failedToSaveLike" comment="Error popup when liking an article fails.">Failed to save your like</string>
+  <string name="failedToSaveLike" comment="Error popup when liking an article fails.">Erro ó gardar o teu \"gústame\"</string>
 </resources>
