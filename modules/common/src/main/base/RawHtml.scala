@@ -77,13 +77,15 @@ object RawHtml {
           escapeHtmlRaw(sb, sArr, lastAppendIdx, start)
 
           val domainS = Math.max(m.start(1), start)
-          val pathS   = m.start(2)
 
           val end = {
             val e = m.end
             if (isLetterOrDigit(sArr(e - 1))) e
-            else adjustUrlEnd(sArr, Math.max(pathS, domainS), e)
+            else adjustUrlEnd(sArr, Math.max(m.start(2), domainS), e)
           }
+
+          // the trailing punctuation can start before the path: "example.com!?"
+          val pathS = if (end < m.start(2)) -1 else m.start(2)
 
           val domain = expanded.substring(
             domainS,
