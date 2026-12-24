@@ -5,6 +5,7 @@ import cats.data.Validated.Invalid
 import cats.data.Validated.Valid
 
 import shogi.Status
+import shogi.format.forsyth.Sfen
 import shogi.format.usi.Usi
 
 import lila.common.Bus
@@ -118,10 +119,10 @@ final private class Player(
     }
   }
 
-  private[round] def shoginet(game: Game, ply: Int, usi: Usi)(implicit
+  private[round] def shoginet(game: Game, sfen: Sfen, usi: Usi)(implicit
       proxy: GameProxy,
   ): Fu[Events] = {
-    if (game.playable && game.player.isAi && game.plies == ply) {
+    if (game.playable && game.player.isAi && game.position.toSfen == sfen) {
       applyUsi(game, usi, blur = false, metrics = shoginetLag)
         .fold(errs => fufail(ClientError(errs.toString)), fuccess)
         .flatMap {
@@ -138,7 +139,7 @@ final private class Player(
     } else
       fufail(
         ShoginetError(
-          s"Not AI turn move: ${usi} id: ${game.id} playable: ${game.playable} player: ${game.player} plies: ${game.playedPlies}, $ply",
+          s"Not AI turn move: ${usi} id: ${game.id} playable: ${game.playable} player: ${game.player} sfen: ${game.position.toSfen}, $sfen",
         ),
       )
   }
@@ -146,7 +147,7 @@ final private class Player(
   private[round] def requestShoginet(game: Game, round: RoundDuct): Funit =
     game.playableByAi ?? {
       if (game.playedPlies <= shoginetPlayer.maxPlies) shoginetPlayer(game)
-      else fuccess(round ! ShoginetResign)
+      else fuccess(round ! ShoginetResign(game.position.toSfen))
     }
 
   private val shoginetLag = LagMetrics(clientLag = Centis(5).some)

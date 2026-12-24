@@ -34,13 +34,13 @@ final class Player(
       } { usi =>
         lila.common.Future.delay(if (game.onePlayerHasMoved) 500.millis else 1000.millis) {
           fuccess {
-            Bus.publish(Tell(game.id, ShoginetPlay(usi, game.plies)), "roundSocket")
+            Bus.publish(Tell(game.id, ShoginetPlay(usi, game.position.toSfen)), "roundSocket")
           }
         }
       }
     } recover { case e: Exception =>
       logger.info(e.getMessage)
-      Bus.publish(Tell(game.id, ShoginetResign), "roundSocket")
+      Bus.publish(Tell(game.id, ShoginetResign(game.position.toSfen)), "roundSocket")
     }
 
   private val maxLevelForOpeningBook = 8

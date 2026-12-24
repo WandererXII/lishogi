@@ -7,6 +7,7 @@ import play.api.libs.json._
 
 import org.joda.time.DateTime
 
+import shogi.format.forsyth.Sfen
 import shogi.format.usi.Usi
 
 // announce something to all clients
@@ -251,9 +252,10 @@ package round {
   case class TourFinishedOrDeleted(tourId: String)
   case class ArrangementDeleted(tourId: String, arrId: String)
   case class TourPlayerRemoved(tourId: String, userId: String)
-  case class ShoginetPlay(usi: Usi, ply: Int)
-  case class ShoginetPlayFallback(ply: Int)
-  case object ShoginetResign
+  // sfen: the position the reply was made for
+  case class ShoginetPlay(usi: Usi, sfen: Sfen)
+  case class ShoginetPlayFallback(sfen: Sfen)
+  case class ShoginetResign(sfen: Sfen)
   case class BotPlay(
       playerId: String,
       usi: Usi,

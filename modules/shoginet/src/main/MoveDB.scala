@@ -86,13 +86,16 @@ final class MoveDB(implicit system: ActorSystem) {
             if (data.move.resign) {
               coll -= move.id
               Monitor.move(client).unit
-              Bus.publish(Tell(move.game.id, ShoginetResign), "roundSocket")
+              Bus.publish(Tell(move.game.id, ShoginetResign(move.currentSfen)), "roundSocket")
             } else {
               data.move.usi(move.game.variant) match {
                 case Some(usi) =>
                   coll -= move.id
                   Monitor.move(client).unit
-                  Bus.publish(Tell(move.game.id, ShoginetPlay(usi, move.ply)), "roundSocket")
+                  Bus.publish(
+                    Tell(move.game.id, ShoginetPlay(usi, move.currentSfen)),
+                    "roundSocket",
+                  )
                 case _ =>
                   updateOrGiveUp(move.invalid)
                   Monitor.failure(move, client, new Exception("Missing move")).unit
@@ -116,7 +119,7 @@ final class MoveDB(implicit system: ActorSystem) {
 
     def updateOrGiveUp(move: Move) =
       if (move.isOutOfTries) {
-        Bus.publish(Tell(move.game.id, ShoginetPlayFallback(move.ply)), "roundSocket")
+        Bus.publish(Tell(move.game.id, ShoginetPlayFallback(move.currentSfen)), "roundSocket")
         logger.warn(s"Give up on move $move")
         coll -= move.id
       } else if (move.hasLastTry) {

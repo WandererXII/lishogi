@@ -289,21 +289,21 @@ final private[round] class RoundDuct(
       p.promise.foreach(_ completeWith res)
       res
 
-    case ShoginetPlay(usi, ply) =>
+    case ShoginetPlay(usi, sfen) =>
       handle { game =>
-        player.shoginet(game, ply, usi)
+        player.shoginet(game, sfen, usi)
       }.mon(_.round.move.time)
 
-    case ShoginetPlayFallback(ply) =>
+    case ShoginetPlayFallback(sfen) =>
       handle { game =>
-        (game.playable && game.plies == ply) ?? {
+        (game.playable && game.position.toSfen == sfen) ?? {
           logger.warn(s"Shoginet play fallback: ${game.position.toSfen}")
           val usiOpt = game.position.moveActors.values
             .flatMap(_.toUsis)
             .headOption orElse game.position.dropActors.values
             .flatMap(_.toUsis)
             .headOption
-          usiOpt ?? { usi => player.shoginet(game, ply, usi) }
+          usiOpt ?? { usi => player.shoginet(game, sfen, usi) }
         }
       }
 
@@ -322,9 +322,13 @@ final private[round] class RoundDuct(
         pov.game.paused ?? finisher.other(pov.game, _.Resign, winner = Some(!pov.color))
       }
 
-    case ShoginetResign =>
+    case ShoginetResign(sfen) =>
       handleAi { pov =>
-        pov.game.resignable ?? finisher.other(pov.game, _.Resign, winner = Some(!pov.color))
+        (pov.game.resignable && pov.game.position.toSfen == sfen) ?? finisher.other(
+          pov.game,
+          _.Resign,
+          winner = Some(!pov.color),
+        )
       }
 
     case GoBerserk(color, promise) =>

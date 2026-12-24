@@ -114,7 +114,7 @@ object Work {
       ),
     )
 
-    def similar(to: Move) = game.id == to.game.id && ply == to.ply
+    def similar(to: Move) = game.id == to.game.id && currentSfen == to.currentSfen
 
     override def toString =
       s"id:$id game:${game.id} variant:${game.variant.key} sfen:${currentSfen} level:$level tries:$tries created:$createdAt acquired:$acquired"
