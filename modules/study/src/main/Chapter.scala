@@ -70,6 +70,7 @@ case class Chapter(
       _id = Chapter.makeId,
       studyId = study.id,
       ownerId = study.ownerId,
+      serverEval = serverEval.ifTrue(usesGameAnalysis),
       createdAt = DateTime.now,
     )
 
@@ -80,7 +81,9 @@ case class Chapter(
   def isConceal  = conceal.isDefined
 
   def isFirstGameRootChapter = root.gameMainline.exists(_.part == 0)
-  def gameMainlineLength     = root.gameMainline.map(_.usis.size)
+  // otherwise the analysis is stored under the chapter id
+  def usesGameAnalysis   = setup.gameId.isDefined && isFirstGameRootChapter
+  def gameMainlineLength = root.gameMainline.map(_.usis.size)
 
   def withoutChildren = copy(root = root.withoutChildren)
 

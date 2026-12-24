@@ -201,6 +201,7 @@ final class Study(
 
   private def showQuery(
       id: StudyModel.Id,
+      chapterId: Option[Chapter.Id] = none,
   )(query: => Fu[Option[WithChapter]])(implicit ctx: Context): Fu[Result] =
     OptionFuResult {
       env.study.studyRepo.exists(id) flatMap {
@@ -209,7 +210,7 @@ final class Study(
     } { case (sVersion, oldSc) =>
       CanViewResult(oldSc.study) {
         for {
-          (sc, data) <- getJsonData(oldSc)
+          (sc, data) <- getJsonData(oldSc, requested = chapterId.filter(oldSc.chapter.id ==))
           res <- negotiate(
             html =
               for {
@@ -241,10 +242,11 @@ final class Study(
 
   private[controllers] def getJsonData(
       sc: WithChapter,
+      requested: Option[Chapter.Id],
   )(implicit ctx: Context): Fu[(WithChapter, JsData)] =
     for {
       chapters                <- env.study.chapterRepo.orderedMetadataByStudy(sc.study.id)
-      (study, resetToChapter) <- env.study.api.resetIfOld(sc.study, chapters)
+      (study, resetToChapter) <- env.study.api.resetIfOld(sc.study, chapters, requested)
       chapter = resetToChapter | sc.chapter
       _ <- env.user.lightUserApi preloadMany study.members.ids.toList
       _ = if (HTTPRequest isSynchronousHttp ctx.req) env.study.studyRepo.incViews(study)
@@ -296,7 +298,7 @@ final class Study(
 
   def chapter(id: String, chapterId: String) =
     Open { implicit ctx =>
-      showQuery(id)(env.study.api.byIdWithChapter(id, chapterId))
+      showQuery(id, Chapter.Id(chapterId).some)(env.study.api.byIdWithChapter(id, chapterId))
     }
 
   def chapterMeta(id: String, chapterId: String) =

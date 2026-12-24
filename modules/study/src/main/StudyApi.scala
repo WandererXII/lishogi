@@ -161,9 +161,15 @@ final class StudyApi(
         }
     }
 
-  def resetIfOld(study: Study, chapters: List[Chapter.Metadata]): Fu[(Study, Option[Chapter])] =
+  // requested: the chapter explicitly asked for, if any
+  def resetIfOld(
+      study: Study,
+      chapters: List[Chapter.Metadata],
+      requested: Option[Chapter.Id],
+  ): Fu[(Study, Option[Chapter])] =
     chapters.headOption match {
-      case Some(c) if study.isOld && study.position != c.initialPosition =>
+      case Some(c)
+          if study.isOld && study.position != c.initialPosition && requested.forall(_ == c.id) =>
         val newStudy = study rewindTo c
         studyRepo.resetPosition(newStudy) zip chapterRepo.byId(c.id) map { case (_, chapter) =>
           newStudy -> chapter
@@ -256,15 +262,20 @@ final class StudyApi(
     if (position.chapter.isOverweight) {
       logger.info(s"Overweight chapter ${study.id}/${position.chapter.id}")
       fuccess(failReload())
-    } else
-      position.chapter.addNode(node, position.path) match {
+    } else {
+      // a replayed move must not overwrite the stored node, nor change the order of its siblings
+      val exists = position.chapter.root.pathExists(position.path + node)
+      (if (exists) position.chapter.some
+       else position.chapter.addNode(node, position.path)) match {
         case None =>
           failReload()
           fufail(s"Invalid addNode ${study.id} ${position.ref} $node")
         case Some(chapter) =>
           chapter.root.nodeAt(position.path) ?? { parent =>
             val newPosition = position.ref + node
-            chapterRepo.addSubTree(node, parent addChild node, position.path)(chapter) >>
+            (!exists ?? chapterRepo.addSubTree(node, parent addChild node, position.path)(
+              chapter,
+            )) >>
               (opts.sticky ?? studyRepo.setPosition(study.id, newPosition)) >>
               updateConceal(study, chapter, newPosition) >> {
                 sendTo(study.id)(
@@ -282,6 +293,7 @@ final class StudyApi(
               }
           }
       }
+    }
   }
 
   private def updateConceal(study: Study, chapter: Chapter, position: Position.Ref) =
@@ -328,7 +340,12 @@ final class StudyApi(
   def unbindFromGame(studyId: Study.Id, chapterId: Chapter.Id)(who: Who) =
     sequenceStudyWithChapter(studyId, chapterId) { case Study.WithChapter(study, chapter) =>
       Contribute(who.u, study) {
-        chapterRepo.update(chapter.copy(root = chapter.root.copy(gameMainline = none))) >>- sendTo(
+        chapterRepo.update(
+          chapter.copy(
+            root = chapter.root.copy(gameMainline = none),
+            serverEval = chapter.serverEval.ifFalse(chapter.usesGameAnalysis),
+          ),
+        ) >>- sendTo(
           study.id,
         )(
           _.updateChapter(chapter.id, who),

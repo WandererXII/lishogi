@@ -152,7 +152,8 @@ private object StudyFlatTree {
         if (path.isOnPathOf(mainline)) rest
         else {
           val intersection = path.intersect(mainline)
-          rest appended (s"${intersection.depth + rootPly}${Path.gameMainlineSep}${path.drop(intersection.depth)}" -> writeNode(
+          val key          = Path.encodeDbKey(path.drop(intersection.depth))
+          rest appended (s"${intersection.depth + rootPly}${Path.gameMainlineSep}$key" -> writeNode(
             node,
           ))
         }
