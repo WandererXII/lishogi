@@ -1,8 +1,7 @@
-import type { FSWatcher } from 'node:fs';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { getOutputDirectory } from './util.js';
-import { type Changes, watchers } from './watcher.js';
+import { type Changes, type Watcher, watchers } from './watcher.js';
 import { getPackages, getRootDir, type Project } from './workspace-packages.js';
 
 interface WorkspaceBuilder {
@@ -21,7 +20,7 @@ export async function workspaceBuildConductor(
     const pkgs = await getPackages(rootDir);
 
     const isWatch = process.argv.includes('--watch');
-    const fswatchers: FSWatcher[] = [];
+    let watcher: Watcher | undefined;
 
     const outdir = path.join(rootDir, getOutputDirectory(), key);
 
@@ -34,9 +33,7 @@ export async function workspaceBuildConductor(
     signals.forEach(sig => {
       process.on(sig, async () => {
         await builder.stop();
-        fswatchers.forEach(fsw => {
-          fsw.close();
-        });
+        watcher?.close();
         process.exit(0);
       });
     });
@@ -63,7 +60,7 @@ export async function workspaceBuildConductor(
         ...absoluteWatch,
       ];
       // one watcher group, so changes across packages land in the same batch
-      fswatchers.push(...watchers(watchPaths, onChange));
+      watcher = watchers(watchPaths, onChange);
 
       console.log('Watching for changes...');
       process.stdin.resume();

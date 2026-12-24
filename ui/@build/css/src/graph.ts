@@ -32,14 +32,25 @@ export function createGraph(rootDir: string): Graph {
     update: (path: string): void => {
       if (!graph.index[path]) graph = initGraph(rootDir);
       else {
-        const fileImports = SassGraph.parseFile(path, {
-          extensions: ['scss'],
-          resolver: localPkgSchemeResolver(rootDir),
-        }).index[path].imports;
+        let fileImports: string[];
+        try {
+          fileImports = SassGraph.parseFile(path, {
+            extensions: ['scss'],
+            resolver: localPkgSchemeResolver(rootDir),
+          }).index[path].imports;
+        } catch {
+          return; // invalid scss, sass reports it
+        }
+
+        if (fileImports.some(dep => !graph.index[dep])) {
+          graph = initGraph(rootDir);
+          return;
+        }
 
         for (const dep of graph.index[path].imports) {
           if (!fileImports.includes(dep)) {
-            graph.index[dep].importedBy = graph.index[dep].importedBy.filter(d => d !== path);
+            const depNode = graph.index[dep];
+            if (depNode) depNode.importedBy = depNode.importedBy.filter(d => d !== path);
           }
         }
         for (const dep of fileImports) {

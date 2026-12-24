@@ -1,12 +1,12 @@
-import { writeFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { signature } from '../constants.js';
+import { writeGenerated } from '../write.js';
 
 export async function generateColorMixVariables(
   rootDir: string,
   extracted: string[],
   outDir: string,
-): Promise<void> {
+): Promise<string[]> {
   let output = `${signature} ${path.relative(rootDir, import.meta.filename)}
     
 html {
@@ -21,7 +21,7 @@ html {
     .join('\n');
   output += '}';
 
-  await writeFile(path.join(outDir, '_color-mix.scss'), output);
+  return writeGenerated(path.join(outDir, '_color-mix.scss'), output);
 }
 
 function generateColorMixFunction(variableName: string): string | null {

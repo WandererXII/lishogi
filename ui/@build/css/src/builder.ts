@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { getPackageFromPath, type Project } from '@build/helpers/workspace-packages';
@@ -7,15 +8,10 @@ import postcss from 'postcss';
 import * as sass from 'sass-embedded';
 
 interface Builder {
-  build: (filepath: string) => Promise<void>;
-  stop: () => Promise<void>;
+  build: (filepaths: Iterable<string>) => Promise<void>;
 }
 
-export async function createBuilder(
-  rootDir: string,
-  pkgs: Project[],
-  outdir: string,
-): Promise<Builder> {
+export function createBuilder(rootDir: string, pkgs: Project[], outdir: string): Builder {
   const isProd = process.argv.includes('--prod');
 
   const sassOptions: sass.Options<'async'> = {
@@ -24,7 +20,6 @@ export async function createBuilder(
     loadPaths: [''].map(p => path.join(rootDir, p)),
     importers: [new sass.NodePackageImporter()],
   };
-  const compiler = await sass.initAsyncCompiler();
 
   // breaks source maps in dev...
   const postCssPlugins: postcss.AcceptedPlugin[] = !isProd
@@ -38,32 +33,50 @@ export async function createBuilder(
       ];
   const processor = postcss(postCssPlugins);
 
-  return {
-    build: async filepath => {
-      try {
-        const sassResult = await compiler.compileAsync(filepath, sassOptions);
-        const postCssResult = await processor.process(sassResult.css, { from: filepath });
+  const failed = new Set<string>();
 
-        for (const warning of postCssResult.warnings()) {
-          console.warn(warning.toString());
-        }
+  async function buildOne(compiler: sass.AsyncCompiler, filepath: string): Promise<void> {
+    try {
+      const sassResult = await compiler.compileAsync(filepath, sassOptions);
+      const postCssResult = await processor.process(sassResult.css, { from: filepath });
 
-        const pkg = getPackageFromPath(pkgs, filepath)!;
-        const basename = path.basename(filepath, '.scss');
-        const name = basename === 'main' ? pkg.manifest.name : `${pkg.manifest.name}.${basename}`;
-        const outputPath = path.join(outdir, `${name}.${isProd ? 'min' : 'dev'}.css`);
-
-        let res = postCssResult.css;
-        if (!isProd && sassResult.sourceMap)
-          res = res + '\n'.repeat(2) + createSourceMap(sassResult.sourceMap);
-
-        await fs.writeFile(outputPath, res);
-      } catch (e) {
-        console.error(e);
+      for (const warning of postCssResult.warnings()) {
+        console.warn(warning.toString());
       }
-    },
-    stop: async () => {
-      await compiler.dispose();
+
+      const pkg = getPackageFromPath(pkgs, filepath)!;
+      const basename = path.basename(filepath, '.scss');
+      const name = basename === 'main' ? pkg.manifest.name : `${pkg.manifest.name}.${basename}`;
+      const outputPath = path.join(outdir, `${name}.${isProd ? 'min' : 'dev'}.css`);
+
+      let res = postCssResult.css;
+      if (!isProd && sassResult.sourceMap)
+        res = res + '\n'.repeat(2) + createSourceMap(sassResult.sourceMap);
+
+      await fs.writeFile(outputPath, res);
+      failed.delete(filepath);
+    } catch (e) {
+      failed.add(filepath);
+      console.error(e);
+    }
+  }
+
+  return {
+    build: async filepaths => {
+      const files = [...new Set([...filepaths, ...failed])].filter(file => existsSync(file));
+      failed.clear();
+      if (files.length) {
+        // One compiler per batch: compileAsync never settles once the sass process has exited.
+        const compiler = await sass.initAsyncCompiler();
+        try {
+          await Promise.all(files.map(file => buildOne(compiler, file)));
+        } finally {
+          await compiler.dispose();
+        }
+      }
+      console.log(
+        `Compiled ${files.length - failed.size} scss files${failed.size ? `, ${failed.size} failed` : ''}`,
+      );
     },
   };
 }

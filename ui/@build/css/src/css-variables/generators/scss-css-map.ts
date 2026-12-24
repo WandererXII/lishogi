@@ -1,13 +1,13 @@
-import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { signature } from '../constants.js';
+import { writeGenerated } from '../write.js';
 
 export async function generateScssCssMap(
   rootDir: string,
   themes: Record<string, Record<string, string>>,
   extracted: string[],
   outDir: string,
-): Promise<void> {
+): Promise<string[]> {
   let output = `${signature} ${path.relative(rootDir, import.meta.filename)}\n\n`;
 
   const themeKeys = new Set();
@@ -25,5 +25,5 @@ export async function generateScssCssMap(
     output += `$${name}: var(--${name});\n`;
   });
 
-  await fs.promises.writeFile(path.join(outDir, '_theme.scss'), output);
+  return writeGenerated(path.join(outDir, '_theme.scss'), output);
 }

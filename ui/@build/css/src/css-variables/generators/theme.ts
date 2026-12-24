@@ -1,15 +1,16 @@
-import { writeFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { prefix, signature, themes } from '../constants.js';
 import { defaultTheme, type Theme, type ThemeRecord } from '../types.js';
+import { writeGenerated } from '../write.js';
 
 export async function generateThemeVariables(
   rootDir: string,
   themeVars: ThemeRecord,
   extracted: string[],
   outDir: string,
-): Promise<void> {
+): Promise<string[]> {
   warnMixDuplicates(extracted);
+  const written: string[] = [];
 
   for (const theme of themes) {
     const defaultThemeByCategory: Theme = theme.endsWith('-new')
@@ -59,8 +60,10 @@ ${theme !== defaultThemeByCategory ? `@use '../${theme}' as *;` : ''}
       output += '}\n';
     }
 
-    await writeFile(path.join(outDir, `_${theme}-vars.scss`), output);
+    written.push(...(await writeGenerated(path.join(outDir, `_${theme}-vars.scss`), output)));
   }
+
+  return written;
 }
 
 function cssVariable(name: string, value: string): string {
