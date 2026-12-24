@@ -946,7 +946,7 @@
 	<string name="kickedAndDeniedPlayers" comment="Heading of the organizer's list of players removed from the tournament or refused entry.">Xogadores expulsados e denegados</string>
 	<string name="noPlayersJoinedYet" comment="Empty state of a tournament player list.">Aínda non se incorporou ningún xogador</string>
 	<string name="tourClosed" comment="Disabled join button: the tournament no longer accepts new players. Keep short.">Pechado</string>
-	<string name="proMode" comment="Name of a game option (strict mode where making an illegal move loses the game): label of a checkbox when creating tournaments and simuls, and a marker or tooltip on games and challenges.">Modo profesional</string>
+	<string name="proMode" comment="Name of a game option (strict mode where making an illegal move loses the game): label of a checkbox when creating tournaments and simuls, and a marker or tooltip on games and challenges.">Modo Profesional</string>
 	<string name="proModeDescription" comment="Help text under the Pro mode checkbox in the simul and tournament forms. Premove = choosing your move during the opponent's turn; piece sets = piece graphics styles.">As xogadas ilegais implican a derrota, os movementos anticipados están desactivados, os xaques non se resaltan no taboleiro e só se admiten certos estilos de pezas.</string>
 	<string name="icon" comment="Noun: form field label for choosing the icon of a tournament or study.">Icona</string>
 	<string name="online" comment="Adjective: connection status indicator, the page is connected to the server. Keep short.">Conectado</string>
@@ -1162,36 +1162,36 @@
 	<string name="positionHelpEmpty" comment="Help below the starting position field.">Non cubrir este campo para comezar as partidas dende a posición inicial normal.</string>
 	<string name="leaveEmptyToStartNow" comment="Help below the start date field of the tournament form.">Non cubrir este campo para comezar agora mesmo</string>
 	<string name="tournamentDescriptionHelp" comment="Help below the description field of the tournament form.">Algo en especial que lle queiras dicir ós participantes? Sé breve.</string>
-	<string name="cannotReceiveChallenges" comment="Warning on a tournament where players challenge each other; links to the privacy settings.">You cannot receive challenges from all users</string>
-	<string name="notOrganizedByLishogi" comment="Notice on a user's tournament that seems to offer prizes.">This tournament is NOT organized by Lishogi.</string>
-	<string name="notResponsibleForPrizes" comment="Follows 'This tournament is NOT organized by Lishogi.'">If it has prizes, Lishogi is NOT responsible for paying them.</string>
-	<string name="tourFinishInFuture" comment="Error in the tournament form.">Finish date needs to be in the future</string>
-	<string name="tourVariantLocked" comment="Error when editing a tournament.">Can\'t change variant after players have joined</string>
-	<string name="tourClockLocked" comment="Error when editing a tournament.">Can\'t change clock control after players have joined</string>
-	<string name="tourRatedLocked" comment="Error when editing a tournament.">Can\'t change rated mode after players have joined</string>
-	<string name="tourProModeLocked" comment="Error when editing a tournament. Use the same term as for the option 'Professional mode'.">Can\'t change to professional mode after players have joined</string>
-	<string name="tourFormatLocked" comment="Error when editing a tournament. Format: e.g. Arena or Round-robin.">Can\'t change format after tournament is created</string>
-	<string name="tourCandidatesLocked" comment="Error when editing a tournament. Candidates are players waiting for the organizer's approval.">Can\'t change tournament from \'candidates only\' to open, if candidates list is not empty</string>
-	<string name="tourDurationLocked" comment="Error when editing a tournament.">Can\'t change tournament duration after tournament ends</string>
-	<string name="tourInvalidPosition" comment="Error in the tournament form.">Invalid starting position</string>
-	<string name="tourInvalidDuration" comment="Error in the tournament form.">Provide valid duration</string>
-	<string name="tourEndTooEarly" comment="Error in the tournament form.">End date needs to come at least 20 minutes after start date</string>
-	<string name="tourCannotBeRated" comment="Error in the tournament form.">Games with this time control cannot be rated</string>
-	<string name="tourNoArenaCorrespondence" comment="Error in the tournament form. Correspondence: games with days per move.">Cannot have correspondence in arena format</string>
-	<string name="tourDurationTooShort" comment="Error in the tournament form.">Increase tournament duration, or decrease game clock</string>
-	<string name="tourDurationTooLong" comment="Error in the tournament form.">Reduce tournament duration</string>
-	<string name="tourTeamBattleArenaOnly" comment="Error in the tournament form.">Team battle supports only arena format</string>
-	<string name="tourTeamBattleNoCandidates" comment="Error in the tournament form. Candidates are players waiting for the organizer's approval.">Team battle doesn\'t support candidates only option</string>
-	<string name="tourInvalidMaxPlayers" comment="Error in the tournament form. The defaults are listed in the tournament FAQ.">Invalid max players - limit must be less than format default (faq) and greater than 1</string>
-	<string name="tourInvalidRatings" comment="Error in the tournament form: the minimum rating is above the maximum.">Invalid ratings</string>
-	<string name="xTournamentStats" comment="Heading of a user's tournament statistics. %s is a username.">%s tournament stats</string>
-	<string name="rankAvgExplanation" comment="Explains the column 'Rank avg' of a user's tournament statistics.">The rank avg is a percentage of your ranking. Lower is better.</string>
-	<string name="rankAvgExample" comment="Explains the column 'Rank avg' of a user's tournament statistics.">For instance, being ranked 3 in a tournament of 100 players = 3%. Being ranked 10 in a tournament of 1000 players = 1%.</string>
-	<string name="averagesAreX" comment="Note in a user's tournament statistics. %s is the link 'medians'.">All averages on this page are %s.</string>
-	<string name="medians" comment="Link text inserted into 'All averages on this page are %s.' Statistical term.">medians</string>
-	<string name="pointsAvg" comment="Column header in a user's tournament statistics: average tournament points.">Points avg</string>
-	<string name="pointsSum" comment="Column header in a user's tournament statistics: all tournament points together.">Points sum</string>
-	<string name="rankAvg" comment="Column header in a user's tournament statistics: average final rank in percent.">Rank avg</string>
+	<string name="cannotReceiveChallenges" comment="Warning on a tournament where players challenge each other; links to the privacy settings.">Non podes recibir desafíos de todos os usuarios</string>
+	<string name="notOrganizedByLishogi" comment="Notice on a user's tournament that seems to offer prizes.">Este torneo NON está organizado por Lishogi.</string>
+	<string name="notResponsibleForPrizes" comment="Follows 'This tournament is NOT organized by Lishogi.'">Se se entregan premios, Lishogi NON é responsable da súa entrega.</string>
+	<string name="tourFinishInFuture" comment="Error in the tournament form.">A data de finalización debe ser futura</string>
+	<string name="tourVariantLocked" comment="Error when editing a tournament.">Non se pode cambiar a variante tras a inscrición dos xogadores</string>
+	<string name="tourClockLocked" comment="Error when editing a tournament.">Non se pode cambiar o control de tempo tras a inscrición dos xogadores</string>
+	<string name="tourRatedLocked" comment="Error when editing a tournament.">Non se pode cambiar o modo de puntuación tras a inscrición dos xogadores</string>
+	<string name="tourProModeLocked" comment="Error when editing a tournament. Use the same term as for the option 'Professional mode'.">Non se pode cambiar a Modo Profesional tras a inscrición dos xogadores</string>
+	<string name="tourFormatLocked" comment="Error when editing a tournament. Format: e.g. Arena or Round-robin.">Non se pode cambiar o formato tras a inscrición dos xogadores</string>
+	<string name="tourCandidatesLocked" comment="Error when editing a tournament. Candidates are players waiting for the organizer's approval.">Non se pode cambiar un torneo de \"só candidatos\" a \"aberto\" se a lista de candidatos non está baleira</string>
+	<string name="tourDurationLocked" comment="Error when editing a tournament.">Non se pode cambiar a duración do torneo unha vez que o torneo remata</string>
+	<string name="tourInvalidPosition" comment="Error in the tournament form.">Posición inicial non válida</string>
+	<string name="tourInvalidDuration" comment="Error in the tournament form.">Proporciona unha duración válida</string>
+	<string name="tourEndTooEarly" comment="Error in the tournament form.">A data de finalización debe ser polo menos 20 minutos posterior á data de inicio</string>
+	<string name="tourCannotBeRated" comment="Error in the tournament form.">As partidas con este control de tempo non poden ser puntuadas</string>
+	<string name="tourNoArenaCorrespondence" comment="Error in the tournament form. Correspondence: games with days per move.">Non pode haber partidas por correspondencia no formato arena</string>
+	<string name="tourDurationTooShort" comment="Error in the tournament form.">Incrementa a duración do torneo ou reduce o control de tempo</string>
+	<string name="tourDurationTooLong" comment="Error in the tournament form.">Reduce a duración do torneo</string>
+	<string name="tourTeamBattleArenaOnly" comment="Error in the tournament form.">A batalla por equipos só admite o formato arena</string>
+	<string name="tourTeamBattleNoCandidates" comment="Error in the tournament form. Candidates are players waiting for the organizer's approval.">A batalla por equipos non admite a opción de só candidatos</string>
+	<string name="tourInvalidMaxPlayers" comment="Error in the tournament form. The defaults are listed in the tournament FAQ.">Número máximo de xogadores non válido: o límite debe ser inferior ó número por defecto do formato (ver Preguntas Frecuentes) e maior ca 1</string>
+	<string name="tourInvalidRatings" comment="Error in the tournament form: the minimum rating is above the maximum.">Puntuacións non válidas</string>
+	<string name="xTournamentStats" comment="Heading of a user's tournament statistics. %s is a username.">Estatísticas de torneo de %s</string>
+	<string name="rankAvgExplanation" comment="Explains the column 'Rank avg' of a user's tournament statistics.">A clasificación media é unha porcentaxe da túa posición no torneo. Canto máis baixa mellor.</string>
+	<string name="rankAvgExample" comment="Explains the column 'Rank avg' of a user's tournament statistics.">Por exemplo, rematar de terceiro nun torneo de 100 xogadores = 3%. Rematar de décimo nun torneo de 1000 xogadores = 1%</string>
+	<string name="averagesAreX" comment="Note in a user's tournament statistics. %s is the link 'medians'.">Todas as medias nesta páxina son %s.</string>
+	<string name="medians" comment="Link text inserted into 'All averages on this page are %s.' Statistical term.">medianas</string>
+	<string name="pointsAvg" comment="Column header in a user's tournament statistics: average tournament points.">Media de puntos</string>
+	<string name="pointsSum" comment="Column header in a user's tournament statistics: all tournament points together.">Suma dos puntos</string>
+	<string name="rankAvg" comment="Column header in a user's tournament statistics: average final rank in percent.">Clasificación media</string>
 	<string name="totalRow" comment="Label of the last row of a user's tournament statistics, summing up all variants.">Total</string>
 	<string name="xHasNotCreatedTournaments" comment="Shown instead of a list of tournaments. %s is a username.">%s hasn\'t created any tournament yet!</string>
 	<string name="xHasNotPlayedTournaments" comment="Shown instead of a list of tournaments. %s is a username.">%s hasn\'t played in any tournament yet!</string>
