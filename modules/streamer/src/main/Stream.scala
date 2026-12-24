@@ -24,8 +24,8 @@ object Stream {
   }
 
   object Twitch {
-    case class TwitchStream(user_name: String, title: String, `type`: String) {
-      def name   = user_name
+    case class TwitchStream(user_login: String, title: String, `type`: String) {
+      def name   = user_login
       def isLive = `type` == "live"
     }
     case class Pagination(cursor: Option[String])
