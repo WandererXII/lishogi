@@ -37,10 +37,11 @@ private object BsonHandlers {
 
   implicit val msgHandler: BSONDocumentHandler[Msg] = Macros.handler[Msg]
 
-  def writeMsg(msg: Msg, threadId: MsgThread.Id): Bdoc =
+  def writeMsg(msg: Msg, threadId: MsgThread.Id, delBy: Option[User.ID]): Bdoc =
     msgHandler.writeTry(msg).get ++ $doc(
       "_id" -> lila.common.ThreadLocalRandom.nextString(10),
       "tid" -> threadId,
+      "del" -> delBy.map(List(_)),
     )
 
   def writeThread(thread: MsgThread, delBy: List[User.ID]): Bdoc =

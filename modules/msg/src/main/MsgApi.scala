@@ -99,7 +99,8 @@ final class MsgApi(
             orig,
             dest,
           ) orFail s"Missing convo contact user $orig->$dest"
-          isNew   <- !colls.thread.exists($id(threadId))
+          thread <- colls.thread.byId[MsgThread](threadId.value)
+          isNew = thread.isEmpty
           verdict <- security.can.post(contacts, msgPre.text, isNew, unlimited = multi)
           res <- verdict match {
             case MsgSecurity.Limit   => fuccess(MsgApi.PostResult.Limited)
@@ -109,11 +110,15 @@ final class MsgApi(
               val msg =
                 if (verdict == MsgSecurity.Spam) msgPre.copy(text = spam.replace(msgPre.text))
                 else msgPre
-              val msgWrite = colls.msg.insert.one(writeMsg(msg, threadId))
+              // a muted message in a thread that dest can see is still shown
+              val hidden = send.mute && thread.forall(_ delBy dest)
+              val msgWrite =
+                colls.msg.insert.one(writeMsg(msg, threadId, delBy = hidden option dest))
               def threadUpdate =
                 colls.thread.update
                   .one(
-                    $id(threadId),
+                    // dest may have made the thread visible meanwhile
+                    $id(threadId) ++ hidden.??($doc("del" -> dest)),
                     $set("lastMsg" -> msg.asLast) ++
                       $pull(
                         // unset "deleted by receiver" unless the message is muted;
@@ -228,6 +233,21 @@ final class MsgApi(
         notifier.deleteAllBy(threads, user)
     }
 
+  def erase(user: User): Funit =
+    colls.thread.list[MsgThread]($doc("users" -> user.id)) flatMap { threads =>
+      colls.msg.update.one(
+        $doc("tid" $in threads.map(_.id), "user" -> user.id),
+        $set("text"                              -> MsgApi.erasedText),
+        multi = true,
+      ) >>
+        colls.thread.update.one(
+          $doc("users"        -> user.id, "lastMsg.user" -> user.id),
+          $set("lastMsg.text" -> MsgApi.erasedText),
+          multi = true,
+        ) >>
+        notifier.deleteAllBy(threads, user)
+    }
+
   // kids can only read their thread with lishogi; hidden threads (del) are left out
   private def visibleThreadsOf(userId: User.ID, kid: Boolean): Bdoc =
     (if (kid) $doc("users" $all List(userId, User.lishogiId))
@@ -279,6 +299,8 @@ final class MsgApi(
 }
 
 object MsgApi {
+
+  private val erasedText = "<deleted>"
 
   sealed trait PostResult
   object PostResult {

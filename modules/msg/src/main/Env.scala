@@ -46,6 +46,9 @@ final class Env(
     }
 
   Bus.subscribeFuns(
+    "gdprErase" -> { case User.GDPRErase(user) =>
+      api.erase(user).logFailure(logger).unit
+    },
     "msgSystemSend" -> { case lila.hub.actorApi.msg.SystemMsg(userId, text) =>
       api.systemPost(userId, text).unit
     },

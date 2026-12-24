@@ -15,23 +15,24 @@ final class JsonView(isOnline: lila.socket.IsOnline) {
   implicit private val playTimeWrites: OWrites[PlayTime] = Json.writes[PlayTime]
 
   def apply(u: User, onlyPerf: Option[PerfType] = None): JsObject =
-    Json
-      .obj(
-        "id"        -> u.id,
-        "username"  -> u.username,
-        "online"    -> isOnline(u.id),
-        "perfs"     -> perfs(u, onlyPerf),
-        "createdAt" -> u.createdAt,
-      )
-      .add("disabled" -> u.disabled)
-      .add("tosViolation" -> u.lame)
-      .add("profile" -> u.profile.map(p => profileWrites.writes(p).noNull))
-      .add("seenAt" -> u.seenAt)
-      .add("patron" -> u.isPatron)
-      .add("playTime" -> u.playTime)
-      .add("language" -> u.lang)
-      .add("title" -> u.title)
-      .add("countryCode" -> u.countryCode)
+    if (u.disabled) Json.obj("id" -> u.id, "username" -> u.username, "disabled" -> true)
+    else
+      Json
+        .obj(
+          "id"        -> u.id,
+          "username"  -> u.username,
+          "online"    -> isOnline(u.id),
+          "perfs"     -> perfs(u, onlyPerf),
+          "createdAt" -> u.createdAt,
+        )
+        .add("tosViolation" -> u.lame)
+        .add("profile" -> u.profile.map(p => profileWrites.writes(p).noNull))
+        .add("seenAt" -> u.seenAt)
+        .add("patron" -> u.isPatron)
+        .add("playTime" -> u.playTime)
+        .add("language" -> u.lang)
+        .add("title" -> u.title)
+        .add("countryCode" -> u.countryCode)
 
   def minimal(u: User, onlyPerf: Option[PerfType]) =
     Json
