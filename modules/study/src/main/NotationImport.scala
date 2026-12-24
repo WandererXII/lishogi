@@ -6,6 +6,7 @@ import shogi.format.Glyphs
 import shogi.format.ParsedNotation
 import shogi.format.ParsedStep
 import shogi.format.Tags
+import shogi.format.usi.Usi
 import shogi.format.usi.UsiCharPair
 
 import lila.common.LightUser
@@ -46,11 +47,12 @@ object NotationImport {
             gameMainline = none,
             children = mergeDuplicates {
               val variations =
-                makeVariations(parsedNotation.parsedSteps.value, setup, annotator)
+                makeVariations(parsedNotation.parsedSteps.value, setup, annotator, depth = 0)
               makeNode(
                 prev = setup,
                 parsedSteps = parsedNotation.parsedSteps.value,
                 annotator = annotator,
+                depth = 0,
               ).fold(variations)(_ :: variations).toVector
             },
           )
@@ -86,11 +88,12 @@ object NotationImport {
             gameMainline = none,
             children = mergeDuplicates {
               val variations =
-                makeVariations(parsedNotation.parsedSteps.value, setup, annotator)
+                makeVariations(parsedNotation.parsedSteps.value, setup, annotator, depth = 0)
               makeNode(
                 prev = setup,
                 parsedSteps = parsedNotation.parsedSteps.value,
                 annotator = annotator,
+                depth = 0,
               ).fold(variations)(_ :: variations).toVector
             },
           )
@@ -115,10 +118,11 @@ object NotationImport {
       parsedSteps: List[ParsedStep],
       position: shogi.Position,
       annotator: Option[Comment.Author],
+      depth: Int,
   ) =
     parsedSteps.headOption.?? {
       _.metas.variations.flatMap { variation =>
-        makeNode(position, variation.value, annotator)
+        makeNode(position, variation.value, annotator, depth)
       }
     }
 
@@ -144,66 +148,95 @@ object NotationImport {
       }
     }
 
+  // Longer lines are cut: merging, storing and serializing the tree recurse once per move
+  private val maxDepth = 700
+
+  // depth: number of moves before this line.
+  // Loops over the line and recurses only into variations, so that long lines can't overflow the stack
   private def makeNode(
       prev: shogi.Position,
       parsedSteps: List[ParsedStep],
       annotator: Option[Comment.Author],
-  ): Option[Node] =
-    try {
+      depth: Int,
+  ): Option[Node] = {
+    // childless nodes with the variations that follow them, last one first
+    @scala.annotation.tailrec
+    def line(
+        prev: shogi.Position,
+        parsedSteps: List[ParsedStep],
+        depth: Int,
+        acc: List[(Node, List[Node])],
+    ): List[(Node, List[Node])] =
       parsedSteps match {
-        case Nil => none
-        case parsedStep :: rest =>
-          prev(parsedStep).fold(
-            _ => none, // illegal step; stop here.
-            game =>
-              game.history.lastUsi flatMap { usi =>
-                parseComments(parsedStep.metas.comments, annotator) match {
-                  case (shapes, comments) =>
-                    Node(
-                      id = UsiCharPair(usi, game.variant),
-                      ply = game.plies,
-                      usi = usi,
-                      sfen = game.toSfen,
-                      check = game.check,
-                      shapes = shapes,
-                      comments = comments,
-                      glyphs = parsedStep.metas.glyphs,
-                      // Normally we store time remaining after turn,
-                      // which is pretty useless with byo...
-                      // for imports we are gonna store time spent on this step
-                      clock = parsedStep.metas.timeSpent.map(d =>
-                        lila.common.Centis.ofMillis(d.toMillis),
-                      ),
-                      children = mergeDuplicates {
-                        val variations = makeVariations(rest, game, annotator)
-                        makeNode(game, rest, annotator).fold(variations)(_ :: variations).toVector
-                      },
-                      forceVariation = false,
-                    ).some
-                }
-              },
-          )
+        case parsedStep :: rest if depth < maxDepth =>
+          // illegal step; stop here.
+          val next = prev(parsedStep).toOption.flatMap { game =>
+            game.history.lastUsi.map(game -> toNode(game, _, parsedStep, annotator))
+          }
+          next match {
+            case Some((game, node)) =>
+              val variations = makeVariations(rest, game, annotator, depth + 1)
+              line(game, rest, depth + 1, (node, variations) :: acc)
+            case None => acc
+          }
+        case _ => acc
       }
-    } catch {
-      case _: StackOverflowError =>
-        logger.warn(s"study NotationImport.makeNode StackOverflowError")
-        None
+
+    line(prev, parsedSteps, depth, Nil).foldLeft(none[Node]) { case (next, (node, variations)) =>
+      node.copy(children = mergeDuplicates((next.toList ::: variations).toVector)).some
+    }
+  }
+
+  private def toNode(
+      game: shogi.Position,
+      usi: Usi,
+      parsedStep: ParsedStep,
+      annotator: Option[Comment.Author],
+  ): Node =
+    parseComments(parsedStep.metas.comments, annotator) match {
+      case (shapes, comments) =>
+        Node(
+          id = UsiCharPair(usi, game.variant),
+          ply = game.plies,
+          usi = usi,
+          sfen = game.toSfen,
+          check = game.check,
+          shapes = shapes,
+          comments = comments,
+          glyphs = parsedStep.metas.glyphs,
+          // Normally we store time remaining after turn,
+          // which is pretty useless with byo...
+          // for imports we are gonna store time spent on this step
+          clock = parsedStep.metas.timeSpent.map(d => lila.common.Centis.ofMillis(d.toMillis)),
+          children = Node.emptyChildren,
+          forceVariation = false,
+        )
     }
 
   // a variation can start with the same move as the main line or another variation
   // unlike Children.addNode, keeps the order of the moves, so that the main move stays first
-  private def mergeDuplicates(nodes: Vector[Node]): Node.Children =
-    nodes.foldLeft(Node.emptyChildren) { case (children, node) =>
-      children.get(node.id).fold(Node.Children(children.nodes :+ node)) { prev =>
-        children.update {
-          prev
-            .merge(node.withoutChildren)
-            .copy(
-              glyphs = node.glyphs merge prev.glyphs,
-              clock = prev.clock orElse node.clock,
-              children = mergeDuplicates(prev.children.nodes ++ node.children.nodes),
-            )
-        }
+  private def mergeDuplicates(nodes: Vector[Node]): Node.Children = {
+    // few stack frames per move: a repeated line is merged recursively
+    @scala.annotation.tailrec
+    def go(rest: List[Node], merged: Vector[Node]): Vector[Node] =
+      rest match {
+        case Nil => merged
+        case node :: others =>
+          val index = merged.indexWhere(_.id == node.id)
+          if (index < 0) go(others, merged :+ node)
+          else {
+            val prev     = merged(index)
+            val children = mergeDuplicates(prev.children.nodes ++ node.children.nodes)
+            val both = prev
+              .merge(node.withoutChildren)
+              .copy(
+                glyphs = node.glyphs merge prev.glyphs,
+                clock = prev.clock orElse node.clock,
+                children = children,
+              )
+            go(others, merged.updated(index, both))
+          }
       }
-    }
+    Node.Children(go(nodes.toList, Vector.empty))
+  }
 }

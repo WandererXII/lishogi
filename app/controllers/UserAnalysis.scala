@@ -11,6 +11,8 @@ import shogi.variant.Standard
 import shogi.variant.Variant
 
 import lila.app._
+import lila.common.HTTPRequest
+import lila.common.IpAddress
 import lila.game.Pov
 import lila.round.Forecast.forecastJsonWriter
 import lila.round.Forecast.forecastStepJsonFormat
@@ -127,40 +129,49 @@ final class UserAnalysis(
       }
     }
 
+  private val NotationRateLimitPerIP = new lila.memo.RateLimit[IpAddress](
+    credits = 15,
+    duration = 1.minute,
+    key = "analysis.notation.ip",
+    enforce = env.net.rateLimit.value,
+  )
+
   // XHR only
   def notation =
     OpenBody { implicit ctx =>
       implicit val req = ctx.body
-      lila.study.StudyForm.importFree.form
-        .bindFromRequest()
-        .fold(
-          jsonFormError,
-          data =>
-            lila.study.NotationImport
-              .userAnalysis(data.notation)
-              .fold(
-                err => BadRequest(err).fuccess,
-                { case (game, root, tags) =>
-                  val pov = Pov(game, shogi.Sente)
-                  val baseData = env.round.jsonView
-                    .userAnalysisJson(
-                      pov,
-                      ctx.pref,
-                      pov.color,
-                      owner = false,
-                      me = ctx.me,
-                    )
-                  Ok(
-                    baseData ++ Json.obj(
-                      "treeParts" -> lila.study.JsonView.partitionTreeJsonWriter.writes(
-                        root,
+      NotationRateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req) {
+        lila.study.StudyForm.importFree.form
+          .bindFromRequest()
+          .fold(
+            jsonFormError,
+            data =>
+              lila.study.NotationImport
+                .userAnalysis(data.notation)
+                .fold(
+                  err => BadRequest(err).fuccess,
+                  { case (game, root, tags) =>
+                    val pov = Pov(game, shogi.Sente)
+                    val baseData = env.round.jsonView
+                      .userAnalysisJson(
+                        pov,
+                        ctx.pref,
+                        pov.color,
+                        owner = false,
+                        me = ctx.me,
+                      )
+                    Ok(
+                      baseData ++ Json.obj(
+                        "treeParts" -> lila.study.JsonView.partitionTreeJsonWriter.writes(
+                          root,
+                        ),
+                        "tags" -> tags,
                       ),
-                      "tags" -> tags,
-                    ),
-                  ).fuccess
-                },
-              ),
-        )
+                    ).fuccess
+                  },
+                ),
+          )
+      }(rateLimited(lila.i18n.I18nKeys.tooManyRequests.txt()).fuccess)
         .map(_ as JSON)
     }
 
