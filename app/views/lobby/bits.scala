@@ -194,7 +194,7 @@ object bits {
       trans.or(),
       br,
       br,
-      postForm(action := routes.Round.resignPost(current.pov.fullId))(
+      postForm(action := routes.Round.resignPost(current.pov.gameId))(
         button(cls := "text button button-red", dataIcon := Icons.cancel)(
           if (current.pov.game.abortable) trans.abortGame() else trans.resign(),
         ),
