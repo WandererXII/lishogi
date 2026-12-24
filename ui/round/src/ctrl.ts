@@ -1,4 +1,5 @@
 import { randomNumber, requestIdleCallbackWithFallback } from 'common/common';
+import { createDropdownMenu } from 'common/dropdown-menu';
 import { icons } from 'common/icons';
 import { modalJs } from 'common/modal';
 import notify from 'common/notification';
@@ -77,6 +78,8 @@ type Timeout = number;
 
 const li = window.lishogi;
 
+type ConfirmableAction = 'abort' | 'resign' | 'draw' | 'pause';
+
 export default class RoundController {
   data: RoundData;
   socket: RoundSocket;
@@ -99,9 +102,8 @@ export default class RoundController {
   usiToSubmit?: SocketUsi;
   lionFirstMove?: NormalMove;
   goneBerserk: GoneBerserk = {};
-  resignConfirm?: Timeout = undefined;
-  drawConfirm?: Timeout = undefined;
-  pauseConfirm?: Timeout = undefined;
+  confirming?: { action: ConfirmableAction; timeout: Timeout };
+  actionsMenu: ReturnType<typeof createDropdownMenu>;
   // will be replaced by view layer
   autoScroll: () => void = () => {};
   challengeRematched = false;
@@ -118,6 +120,7 @@ export default class RoundController {
     round.massage(opts.data);
 
     this.data = opts.data;
+    this.actionsMenu = createDropdownMenu(redraw, { closeOnSelect: true });
     const d = this.data;
 
     this.ply = round.lastPly(d);
@@ -809,20 +812,29 @@ export default class RoundController {
     this.shogiground.cancelPremove();
   };
 
+  isConfirming = (action: ConfirmableAction): boolean => this.confirming?.action === action;
+
+  // the duration matches the confirm-expiry animation in _icon.scss
+  private withConfirm = (action: ConfirmableAction, f: () => void, force = false): void => {
+    const confirmed = force || !this.data.pref.confirmResign || this.isConfirming(action);
+    this.cancelConfirm();
+    if (confirmed) f();
+    else this.confirming = { action, timeout: setTimeout(this.cancelConfirm, 3000) };
+    this.redraw();
+  };
+
+  private cancelConfirm = (): void => {
+    if (!this.confirming) return;
+    clearTimeout(this.confirming.timeout);
+    this.confirming = undefined;
+    this.redraw();
+  };
+
+  abort = (): void => this.withConfirm('abort', () => this.socket.sendLoading('abort'));
+
   resign = (v: boolean, force = false): void => {
-    if (v) {
-      if (this.resignConfirm || !this.data.pref.confirmResign || force) {
-        this.socket.sendLoading('resign');
-        clearTimeout(this.resignConfirm);
-      } else {
-        this.resignConfirm = setTimeout(() => this.resign(false), 3000);
-      }
-      this.redraw();
-    } else if (this.resignConfirm) {
-      clearTimeout(this.resignConfirm);
-      this.resignConfirm = undefined;
-      this.redraw();
-    }
+    if (v) this.withConfirm('resign', () => this.socket.sendLoading('resign'), force);
+    else this.cancelConfirm();
   };
 
   goBerserk = (): void => {
@@ -913,20 +925,7 @@ export default class RoundController {
   };
 
   offerDraw = (v: boolean): void => {
-    if (this.canOfferDraw()) {
-      if (this.drawConfirm) {
-        if (v) this.doOfferDraw();
-        clearTimeout(this.drawConfirm);
-        this.drawConfirm = undefined;
-      } else if (v) {
-        if (this.data.pref.confirmResign)
-          this.drawConfirm = setTimeout(() => {
-            this.offerDraw(false);
-          }, 3000);
-        else this.doOfferDraw();
-      }
-    }
-    this.redraw();
+    if (v && this.canOfferDraw()) this.withConfirm('draw', this.doOfferDraw);
   };
 
   private doOfferDraw = () => {
@@ -949,21 +948,8 @@ export default class RoundController {
     );
   };
 
-  offerPause = (v: boolean): void => {
-    if (this.canOfferPause()) {
-      if (this.pauseConfirm) {
-        if (v) this.doOfferPause();
-        clearTimeout(this.pauseConfirm);
-        this.pauseConfirm = undefined;
-      } else if (v) {
-        if (this.data.pref.confirmResign)
-          this.pauseConfirm = setTimeout(() => {
-            this.offerPause(false);
-          }, 3500);
-        else this.doOfferPause();
-      }
-    }
-    this.redraw();
+  offerPause = (): void => {
+    if (this.canOfferPause()) this.withConfirm('pause', this.doOfferPause);
   };
 
   private doOfferPause = () => {

@@ -277,71 +277,125 @@ export function resume(ctrl: RoundController): MaybeVNode {
   ]);
 }
 
-export function standard(
-  ctrl: RoundController,
-  condition: ((d: RoundData) => boolean) | undefined,
-  icon: string,
-  hint: string,
-  socketMsg: string,
-  onclick?: () => void,
-): VNode {
-  // disabled if condition callback is provided and is falsy
-  const enabled = () => !condition || condition(ctrl.data);
+interface ActionButton {
+  klass: string;
+  icon: string;
+  label: string;
+  onclick: () => void;
+  disabled?: boolean;
+  active?: boolean;
+  confirming?: () => boolean;
+}
+
+function actionButton(ctrl: RoundController, o: ActionButton): VNode {
+  const confirming = !!o.confirming?.();
   return h(
-    `button.fbt.${socketMsg}`,
+    `button.text.${o.klass}`,
     {
+      class: { confirming, active: !!o.active },
       attrs: {
-        disabled: !enabled(),
-        title: hint,
+        type: 'button',
+        disabled: !!o.disabled,
+        'data-icon': !ctrl.nvui && o.icon,
       },
-      hook: util.bind('click', _ => {
-        if (enabled()) onclick ? onclick() : ctrl.socket.sendLoading(socketMsg);
+      hook: util.bind('click', e => {
+        o.onclick();
+        // keeps the menu open until confirmed
+        if (o.confirming?.()) e.stopPropagation();
       }),
     },
-    [h('span', ctrl.nvui ? [hint] : util.justIcon(icon))],
+    confirming ? i18n('confirm') : o.label,
   );
 }
 
-export function impasse(ctrl: RoundController): MaybeVNode {
-  return h(
-    'button.fbt.impasse',
-    {
-      attrs: {
-        title: i18n('impasse'),
-        disabled: !['standard', 'annanshogi', 'checkshogi'].includes(ctrl.data.game.variant.key),
-      },
-      class: { active: ctrl.impasseHelp },
-      hook: util.bind('click', _ => {
-        ctrl.impasseHelp = !ctrl.impasseHelp;
-        ctrl.redraw();
-      }),
-    },
-    [h('span', ctrl.nvui ? [i18n('impasse')] : util.justIcon(icons.book))],
-  );
+export function abortOrResign(ctrl: RoundController): VNode {
+  return game.abortable(ctrl.data)
+    ? actionButton(ctrl, {
+        klass: 'fbt.fbt-red.abort',
+        icon: icons.cancel,
+        label: i18n('abortGame'),
+        onclick: ctrl.abort,
+        confirming: () => ctrl.isConfirming('abort'),
+      })
+    : actionButton(ctrl, {
+        klass: 'fbt.fbt-red.resign',
+        icon: icons.surrender,
+        label: i18n('resign'),
+        onclick: () => ctrl.resign(true),
+        disabled: !game.resignable(ctrl.data),
+        confirming: () => ctrl.isConfirming('resign'),
+      });
 }
 
-export function forecast(ctrl: RoundController): MaybeVNode {
-  const isForecast =
-    !ctrl.data.player.spectator &&
-    game.conditionallyPremovable(ctrl.data) &&
-    !game.hasAi(ctrl.data);
+function menuActions(ctrl: RoundController): VNode[] {
+  const d = ctrl.data;
+  return [
+    actionButton(ctrl, {
+      klass: 'takeback-yes',
+      icon: icons.back,
+      label: i18n('proposeATakeback'),
+      onclick: ctrl.takebackYes,
+      disabled: !game.takebackable(d),
+    }),
+    ctrl.showImpasseButton()
+      ? actionButton(ctrl, {
+          klass: 'impasse',
+          icon: icons.book,
+          label: i18n('impasse'),
+          onclick: () => {
+            ctrl.impasseHelp = !ctrl.impasseHelp;
+            ctrl.redraw();
+          },
+          disabled: !['standard', 'annanshogi', 'checkshogi'].includes(d.game.variant.key),
+          active: ctrl.impasseHelp,
+        })
+      : null,
+    ctrl.showDrawButton()
+      ? actionButton(ctrl, {
+          klass: 'draw-yes',
+          icon: icons.draw,
+          label: i18n('offerDraw'),
+          onclick: () => ctrl.offerDraw(true),
+          disabled: !ctrl.canOfferDraw(),
+          confirming: () => ctrl.isConfirming('draw'),
+        })
+      : null,
+    ctrl.showPauseButton() && game.adjournableEvent(d)
+      ? actionButton(ctrl, {
+          klass: 'pause-yes',
+          icon: icons.pause,
+          label: i18n('offerAdjournment'),
+          onclick: ctrl.offerPause,
+          disabled: !ctrl.canOfferPause(),
+          confirming: () => ctrl.isConfirming('pause'),
+        })
+      : null,
+    forecast(ctrl),
+  ].filter((b): b is VNode => !!b);
+}
 
-  if (!isForecast) return;
+export function actionsMenu(ctrl: RoundController): VNode[] {
+  return ctrl.nvui
+    ? menuActions(ctrl)
+    : ctrl.actionsMenu('dropdown-menu--up.round-actions', i18n('menu'), icons.ellipsis, () =>
+        menuActions(ctrl),
+      );
+}
 
-  const forecastCount = ctrl.data.forecastCount;
+function forecast(ctrl: RoundController): VNode | null {
+  const d = ctrl.data;
+  if (d.player.spectator || !game.conditionallyPremovable(d) || game.hasAi(d)) return null;
+
+  const label = i18n('conditionalPremoves');
   return h(
-    'a.fbt.forecast',
+    'a.text.forecast',
     {
-      class: {
-        text: !!forecastCount,
-      },
       attrs: {
-        title: i18n('conditionalPremoves'),
-        href: `/${ctrl.data.game.id}/forecasts#${ctrl.ply}`,
+        href: `/${d.game.id}/forecasts#${ctrl.ply}`,
         'data-icon': icons.pencil,
       },
     },
-    forecastCount ? [`${forecastCount}`] : [],
+    d.forecastCount ? `${label} (${d.forecastCount})` : label,
   );
 }
 
@@ -370,40 +424,6 @@ export function opponentGone(ctrl: RoundController): MaybeVNode {
           h('p', i18nVdomPlural('opponentLeftCounter', gone, h('strong', `${gone}`))),
         ])
       : null;
-}
-
-function actConfirm(
-  f: (v: boolean) => void,
-  transKey: I18nKeyBasic,
-  icon: string,
-  klass?: string,
-): VNode {
-  return h(`div.act-confirm.${transKey}`, [
-    h('button.fbt.no', {
-      attrs: { title: i18n('cancel'), 'data-icon': icons.cancel },
-      hook: util.bind('click', () => f(false)),
-    }),
-    h(
-      `button.text.fbt.yes.${klass || ''}`,
-      {
-        attrs: { title: i18n(transKey), 'data-icon': icon },
-        hook: util.bind('click', () => f(true)),
-      },
-      i18n(transKey),
-    ),
-  ]);
-}
-
-export function resignConfirm(ctrl: RoundController): VNode {
-  return actConfirm(ctrl.resign, 'resign', icons.surrender, 'fbt-red');
-}
-
-export function drawConfirm(ctrl: RoundController): VNode {
-  return actConfirm(ctrl.offerDraw, 'offerDraw', icons.draw, 'draw-yes');
-}
-
-export function pauseConfirm(ctrl: RoundController): VNode {
-  return actConfirm(ctrl.offerPause, 'offerAdjournment', icons.pause, 'pause-yes');
 }
 
 export function cancelDrawOffer(ctrl: RoundController): MaybeVNode {

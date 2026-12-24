@@ -64,7 +64,10 @@ export function bindDropdownMenu(
 }
 
 // Keep a menu per controller so redraws preserve focus and new controllers get fresh handlers.
-export function createDropdownMenu(redraw: Redraw) {
+export function createDropdownMenu(
+  redraw: Redraw,
+  { closeOnSelect }: { closeOnSelect?: boolean } = {},
+) {
   const key = Symbol();
   let open = false;
   let unbind: () => void;
@@ -81,6 +84,7 @@ export function createDropdownMenu(redraw: Redraw) {
           insert(vnode) {
             const panel = vnode.elm as HTMLElement;
             unbind = bindDropdownMenu(panel.previousElementSibling as HTMLElement, panel, {
+              closeOnSelect,
               onToggle(value) {
                 open = value;
                 redraw();

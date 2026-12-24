@@ -282,7 +282,7 @@ function onCommand(ctrl: RoundController, notify: (txt: string) => void, c: stri
     notify(`${textOf('.nvui .botc')}, ${textOf('.nvui .topc')}`);
   else if (lowered == 'l' || lowered == 'last') notify(textOf('.lastMove'));
   else if (lowered == 'abort') clickOn('.nvui button.abort');
-  else if (lowered == 'resign') clickOn('.nvui button.resign-confirm');
+  else if (lowered == 'resign') clickOn('.nvui button.resign');
   else if (lowered == 'draw') clickOn('.nvui button.draw-yes');
   else if (lowered == 'takeback') clickOn('.nvui button.takeback-yes');
   else if (lowered == 'o' || lowered == 'opponent') notify(playerText(ctrl, ctrl.data.opponent));

@@ -1,4 +1,3 @@
-import { icons } from 'common/icons';
 import type { MaybeVNodes } from 'common/snabbdom';
 import * as game from 'game';
 import * as status from 'game/status';
@@ -52,65 +51,15 @@ export const renderTablePlay = (ctrl: RoundController): MaybeVNodes => {
   const loading = isLoading(ctrl);
   const pausable = ctrl.showPauseButton();
   // both agreed to adjourn: the game is still playable, only resigning stays available
-  const prepaused = pausable && status.prepaused(ctrl.data);
-  const paused = pausable && (status.paused(ctrl.data) || prepaused);
-  const resignIcon = ctrl.resignConfirm
-    ? button.resignConfirm(ctrl)
-    : button.standard(
-        ctrl,
-        game.resignable,
-        icons.surrender,
-        i18n('resign'),
-        'resign-confirm.fbt-red',
-        () => ctrl.resign(true),
-      );
+  const prepaused = pausable && status.prepaused(d);
+  const paused = pausable && status.paused(d);
   const submit = button.submitUsi(ctrl);
   const sealed = button.sealedUsi(ctrl);
   const ricons = loading
     ? loaderIcon
     : paused
-      ? prepaused
-        ? [resignIcon]
-        : []
-      : [
-          game.abortable(d)
-            ? button.standard(ctrl, undefined, icons.cancel, i18n('abortGame'), 'abort')
-            : button.standard(
-                ctrl,
-                game.takebackable,
-                icons.back,
-                i18n('proposeATakeback'),
-                'takeback-yes',
-                ctrl.takebackYes,
-              ),
-          ctrl.showImpasseButton() ? button.impasse(ctrl) : null,
-          ctrl.showDrawButton()
-            ? ctrl.drawConfirm
-              ? button.drawConfirm(ctrl)
-              : button.standard(
-                  ctrl,
-                  ctrl.canOfferDraw,
-                  icons.draw,
-                  i18n('offerDraw'),
-                  'draw-yes',
-                  () => ctrl.offerDraw(true),
-                )
-            : null,
-          pausable && game.adjournableEvent(d)
-            ? ctrl.pauseConfirm
-              ? button.pauseConfirm(ctrl)
-              : button.standard(
-                  ctrl,
-                  ctrl.canOfferPause,
-                  icons.pause,
-                  i18n('offerAdjournment'),
-                  'pause-yes',
-                  () => ctrl.offerPause(true),
-                )
-            : null,
-          button.forecast(ctrl),
-          resignIcon,
-        ];
+      ? []
+      : [button.abortOrResign(ctrl), ...(prepaused ? [] : button.actionsMenu(ctrl))];
   const buttons: MaybeVNodes = loading
     ? []
     : submit
@@ -135,7 +84,6 @@ export const renderTablePlay = (ctrl: RoundController): MaybeVNodes => {
         'div.ricons',
         {
           class: {
-            confirm: !!(ctrl.drawConfirm || ctrl.resignConfirm || ctrl.pauseConfirm),
             empty: ricons.length === 0,
           },
         },

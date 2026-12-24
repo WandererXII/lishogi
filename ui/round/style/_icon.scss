@@ -1,13 +1,24 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/variables';
+@use 'pkg:common/component/dropdown-menu';
 @use 'pkg:common/theme';
 @use 'local';
 
-.ricons {
-  @extend %box-neat-force;
+$c-danger: #b8433f;
+$c-danger-dim: #8a3532;
+$c-danger-over: #fff;
 
+@keyframes confirm-expiry {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.ricons {
+  @extend %box-shadow, %box-radius;
+
+  position: relative;
   display: flex;
   justify-content: center;
   border-top: theme.$border;
@@ -16,18 +27,25 @@
 
   .fbt {
     flex: 1;
-    font-size: 1.3em;
+    font-size: 1.1em;
     padding: 0.75rem 0;
-
-    &.pause-yes {
-      font-size: 1.2em;
-    }
 
     &.hidden {
       padding-right: 0;
       padding-left: 0;
       pointer-events: none;
       visibility: hidden;
+    }
+  }
+
+  @media (hover: hover) {
+    .fbt-red:hover:not(.disabled):not([disabled]) {
+      background: $c-danger;
+      color: $c-danger-over;
+
+      &::before {
+        color: inherit !important;
+      }
     }
   }
 
@@ -40,46 +58,85 @@
     }
   }
 
-  &.confirm > a,
-  &.confirm > button {
-    display: none;
-    transition: unset;
+  .dropdown-menu-open {
+    @extend %button-none;
+
+    flex: 0 0 4rem;
+    font-size: 1.3em;
+    border-left: theme.$border;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded='true'] {
+      background: theme.$c-secondary;
+      color: theme.$c-secondary-over;
+    }
   }
 
-  .act-confirm {
-    display: flex;
-    width: 100%;
+  .confirming {
     position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: $c-danger-dim !important;
+    color: $c-danger-over !important;
 
-    .fbt.no {
-      position: absolute;
-      width: 100%;
-      top: -4rem;
-      height: 4rem;
-      font-size: 1.25rem;
-      padding: 0;
-      border-top: theme.$border;
-      border-bottom: theme.$border;
-      background: theme.$c-bg-box;
-
-      &:hover {
-        background: theme.$c-bad;
-      }
+    &::before {
+      color: inherit !important;
     }
 
-    &.resign .fbt.no:hover {
-      background: theme.$c-good;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: $c-danger;
+      transform-origin: left;
+      animation: confirm-expiry 3s linear forwards;
     }
   }
 
   @include breakpoint.breakpoint(local.$mq-col1) {
     background: theme.$c-bg-box;
     border: none;
+
+    > .fbt {
+      border-radius: variables.$box-radius-size;
+    }
+
+    > .fbt:not(:last-child) {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .dropdown-menu-open {
+      border-radius: 0 variables.$box-radius-size variables.$box-radius-size 0;
+    }
   }
 
   @include breakpoint.breakpoint(local.$mq-col2) {
     box-shadow: none;
     border-radius: 0;
-    overflow: visible;
+  }
+}
+
+.dropdown-menu.round-actions {
+  align-items: stretch;
+  width: max-content;
+  min-width: 12em;
+  max-width: 100%;
+
+  button {
+    @extend %button-none, %dropdown-menu-item;
+
+    text-align: left;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  a {
+    text-align: left;
   }
 }
