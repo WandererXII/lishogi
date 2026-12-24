@@ -144,7 +144,7 @@ object Node {
           .take(4000)
           .replaceAll("""\r\n""", "\n") // these 3 lines dedup white spaces and new lines
           .replaceAll("""(?m)(^ *| +(?= |$))""", "")
-          .replaceAll("""(?m)^$([\n]+?)(^$[\n]+?^)+""", "$1")
+          .replaceAll("""(?m)^$([\n]+?)(^$[\n]+?^)++""", "$1")
       }
   }
   case class Comments(value: List[Comment]) extends AnyVal {
