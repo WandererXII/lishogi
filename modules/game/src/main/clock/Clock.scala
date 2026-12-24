@@ -312,7 +312,8 @@ object Clock {
     else str.filterNot(_ == '秒').toIntOption
   }
 
-  val kifTime = """(?:\d+(?:秒|分|時間)?)+"""
+  // possessive: a plain group repetition recurses and overflows the stack on long input
+  val kifTime = """(?:\d+(?:秒|分|時間)?)++"""
   lazy val KifClkRegex =
     raw"""($kifTime)(?:[\+|\|]($kifTime))?(?:\((\d)\))?(?:[\+|\|]($kifTime))?""".r
 
