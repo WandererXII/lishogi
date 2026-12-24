@@ -379,18 +379,27 @@ final class Puzzle(
       implicit val body = ctx.body
       val form          = env.puzzle.forms.newPuzzles.bindFromRequest()
       form.fold(
-        _ => BadRequest.fuccess,
+        err => BadRequest(html.puzzle.form(err)).fuccess,
         { case (sfensStr, source) =>
-          val sfens =
+          val (sfens, overLimit) =
             augmentString(sfensStr).linesIterator
               .filter(_.trim.nonEmpty)
               .map(shogi.format.forsyth.Sfen.clean)
               .toList
-              .take(5)
+              .splitAt(5)
           uploadRateLimit(me.id, cost = sfens.size) {
-            env.shoginet.api.addPuzzles(sfens, source, me.id) inject Redirect(
-              routes.Puzzle.submitted(),
-            )
+            env.shoginet.api.addPuzzles(sfens, source, me.id) map { invalid =>
+              val refused = invalid ::: overLimit
+              if (refused.isEmpty) Redirect(routes.Puzzle.submitted())
+              else
+                BadRequest(
+                  html.puzzle.form(
+                    env.puzzle.forms.newPuzzles
+                      .fill(refused.map(_.value).mkString("\n") -> source)
+                      .withGlobalError("puzzle:sfensRefusedX", 5),
+                  ),
+                )
+            }
           } {
             TooManyRequests(
               html.puzzle.form(

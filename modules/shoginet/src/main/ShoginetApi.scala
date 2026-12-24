@@ -245,15 +245,16 @@ final class ShoginetApi(
       )
     }
 
+  // returns the sfens that were refused
   def addPuzzles(
       sfens: List[shogi.format.forsyth.Sfen],
       source: Option[String],
       submittedBy: String,
-  ): Funit = {
-    val positions = sfens
-      .flatMap(sfen => sfen.toPosition(shogi.variant.Standard))
-      .filter(_.playable(strict = true))
-      .distinctBy(_.toSfenWithoutMoveNumber)
+  ): Fu[List[shogi.format.forsyth.Sfen]] = {
+    val parsed = sfens.map { sfen =>
+      sfen -> sfen.toPosition(shogi.variant.Standard).filter(_.playable(strict = true))
+    }
+    val positions = parsed.flatMap(_._2).distinctBy(_.toSfenWithoutMoveNumber)
     repo.queuedSyntheticSfens(positions.map(_.toSfenWithoutMoveNumber.value)) flatMap { queued =>
       val puzs = positions
         .filterNot(p => queued(p.toSfenWithoutMoveNumber.value))
@@ -285,7 +286,9 @@ final class ShoginetApi(
             createdAt = DateTime.now,
           )
         }
-      puzs.nonEmpty ?? repo.addPuzzles(puzs)
+      (puzs.nonEmpty ?? repo.addPuzzles(puzs)) inject parsed.collect {
+        case (sfen, pos) if pos.fold(true)(p => queued(p.toSfenWithoutMoveNumber.value)) => sfen
+      }
     }
   }
 

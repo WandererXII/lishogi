@@ -7,7 +7,7 @@ import lila.user.User
 case class PuzzleRound(
     id: PuzzleRound.Id,
     win: Boolean,              // last result
-    fixedAt: Option[DateTime], // date of first-replaying lost puzzle and winning it
+    fixedAt: Option[DateTime], // date of winning a previously lost puzzle, none if lost again
     date: DateTime,            // date of first playing the puzzle
     vote: Option[Int] = None,
     themes: List[PuzzleRound.Theme] = Nil,
@@ -37,7 +37,7 @@ case class PuzzleRound(
 
   def updateWithWin(win: Boolean) = copy(
     win = win,
-    fixedAt = fixedAt orElse win.option(DateTime.now),
+    fixedAt = win ?? fixedAt.orElse(!this.win option DateTime.now),
   )
 
   def firstWin = win && fixedAt.isEmpty
@@ -61,7 +61,7 @@ object PuzzleRound {
   object BSONFields {
     val id      = "_id"
     val win     = "w" // last result
-    val fixedAt = "f" // date of first-replaying lost puzzle and winning it
+    val fixedAt = "f"
     val vote    = "v"
     val themes  = "t"
     val puzzle  = "p" // only if themes is set!

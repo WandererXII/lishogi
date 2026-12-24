@@ -2069,6 +2069,7 @@ object I18nKeys {
     val `source` = new I18nKey("puzzle:source")
     val `sourceHelp` = new I18nKey("puzzle:sourceHelp")
     val `tooManySubmittedX` = new I18nKey("puzzle:tooManySubmittedX")
+    val `sfensRefusedX` = new I18nKey("puzzle:sfensRefusedX")
     val `noPuzzlesFromGames` = new I18nKey("puzzle:noPuzzlesFromGames")
     val `noSubmissions` = new I18nKey("puzzle:noSubmissions")
     val `playerGames` = new I18nKey("puzzle:playerGames")

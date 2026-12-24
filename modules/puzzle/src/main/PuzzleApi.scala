@@ -165,7 +165,12 @@ final class PuzzleApi(
         F.date    -> r.date,
         F.user    -> r.id.userId,
         F.theme   -> playedTheme,
-      ) ++ playedTheme.isEmpty.??($unset(F.theme))
+      ) ++ $unset(
+        List(
+          r.fixedAt.isEmpty option F.fixedAt,
+          playedTheme.isEmpty option F.theme,
+        ).flatten,
+      )
       colls.round(_.update.one($id(r.id), update, upsert = true)).void
     }
   }
