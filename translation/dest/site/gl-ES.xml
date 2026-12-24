@@ -1105,36 +1105,36 @@
 	<string name="failedToCreateRematch" comment="Error popup when a rematch challenge cannot be sent.">Sentímolo, non puidemos crear o desquite.</string>
 	<string name="thereIsAGameInProgress" comment="Browser warning when leaving the page during a game with a clock.">Hai unha partida en xogo!</string>
 	<string name="accessDenied" comment="Title of an error page. 403 is the error code.">403 - Acceso denegado!</string>
-	<string name="notAuthorizedToAccessPage" comment="Text of the access denied page.">You tried to visit a page you\'re not authorized to access.</string>
-	<string name="simultaneousExhibition" comment="Link to a simul from a game in game lists. Singular noun: one player plays many opponents at once.">Simultaneous exhibition</string>
+	<string name="notAuthorizedToAccessPage" comment="Text of the access denied page.">Intentaches visitar unha páxina na que non estás autorizado a entrar.</string>
+	<string name="simultaneousExhibition" comment="Link to a simul from a game in game lists. Singular noun: one player plays many opponents at once.">Exhibición de simultáneas</string>
 	<string name="simulLabel" comment="Short uppercase link above a host's games, leading back to the simul (simultaneous exhibition).">SIMUL</string>
 	<string name="nbWinsShort" comment="Score of a simul host while playing. %s is a number, W stands for wins. Keep very short.">%s W</string>
 	<string name="nbDrawsShort" comment="Score of a simul host while playing. %s is a number, D stands for draws. Keep very short.">%s D</string>
 	<string name="nbLossesShort" comment="Score of a simul host while playing. %s is a number, L stands for losses. Keep very short.">%s L</string>
-	<string name="nbOngoingShort" comment="Follows the score of a simul host while playing. %s is the number of unfinished games. Keep short.">%s ongoing</string>
-	<string name="aboutSimulImageAlt" comment="Alternative text of a photo from 1964 of chess champion Bobby Fischer giving a simultaneous exhibition. IRL: in real life.">Simul IRL with Bobby Fischer</string>
-	<string name="postEdited" comment="Forum post header, lowercase, followed by a relative time such as '3 days ago'.">edited</string>
-	<string name="deleteTopic" comment="Tooltip on a button in the first post of a forum topic. Imperative.">Delete topic</string>
-	<string name="deleteTopicConfirm" comment="Confirmation question before deleting a forum topic.">Delete the whole topic with all its replies?</string>
-	<string name="postErased" comment="Replaces the text of a forum post whose author's data was removed. Shown in angle brackets.">erased</string>
-	<string name="xReactedWithY" comment="Tooltip on an emoji reaction below a forum post. %1$s is a list of usernames, %2$s the English name of the emoji.">%1$s reacted with %2$s</string>
+	<string name="nbOngoingShort" comment="Follows the score of a simul host while playing. %s is the number of unfinished games. Keep short.">%s en xogo</string>
+	<string name="aboutSimulImageAlt" comment="Alternative text of a photo from 1964 of chess champion Bobby Fischer giving a simultaneous exhibition. IRL: in real life.">Simultáneas con Bobby Fischer</string>
+	<string name="postEdited" comment="Forum post header, lowercase, followed by a relative time such as '3 days ago'.">editado</string>
+	<string name="deleteTopic" comment="Tooltip on a button in the first post of a forum topic. Imperative.">Borrar o tema</string>
+	<string name="deleteTopicConfirm" comment="Confirmation question before deleting a forum topic.">Borrar o tema enteiro con todas as súas respostas?</string>
+	<string name="postErased" comment="Replaces the text of a forum post whose author's data was removed. Shown in angle brackets.">borrado</string>
+	<string name="xReactedWithY" comment="Tooltip on an emoji reaction below a forum post. %1$s is a list of usernames, %2$s the English name of the emoji.">%1$s reaccionou con %2$s</string>
 	<plurals name="xAndNbOthers" comment="List of people who reacted to a forum post. %1$s is a list of usernames, %2$s the number of further users.">
-		<item quantity="one">%1$s and %2$s other</item>
-		<item quantity="other">%1$s and %2$s others</item>
+		<item quantity="one">%1$s e %2$s outro</item>
+		<item quantity="other">%1$s e outros %2$s</item>
 	</plurals>
-	<string name="cannotPostToCategory" comment="Error when writing in a forum category reserved for others.">You cannot post to this category</string>
-	<string name="postLengthXToY" comment="Error when saving an edited forum post. %1$s and %2$s are numbers.">A post must have between %1$s and %2$s characters.</string>
-	<string name="postNoLongerExists" comment="Error when saving an edited forum post.">Post no longer exists.</string>
-	<string name="notAuthorizedToEditPost" comment="Error when saving an edited forum post.">You are not authorized to modify this post.</string>
-	<string name="postCannotBeEdited" comment="Error when saving an edited forum post: it is too old.">Post can no longer be edited</string>
-	<string name="editWasNotSaved" comment="After the reason why an edited forum post was refused; followed by the text the user wrote.">Your edit was not saved:</string>
-	<string name="tooManyRequests" comment="Error after repeating an action too often.">Too many requests. Try again later.</string>
-	<string name="failedToDeletePost" comment="Error popup in the forum.">Failed to delete the post</string>
-	<string name="failedToReact" comment="Error popup when adding or removing an emoji reaction in the forum fails.">Failed to send forum post reaction</string>
-	<string name="importFailed" comment="Error below the import form when the server could not save a valid game.">The game could not be imported, please try again later.</string>
-	<string name="tooManyImports" comment="Error after importing games too often.">Too many games imported, please try again later.</string>
-	<string name="invalidClock" comment="Error in a game or tournament form.">Invalid clock</string>
-	<string name="variantTimeControlUnavailable" comment="Error in the form for playing against the computer.">Can\'t play that time control with this variant</string>
+	<string name="cannotPostToCategory" comment="Error when writing in a forum category reserved for others.">Non podes publicar nesta categoría</string>
+	<string name="postLengthXToY" comment="Error when saving an edited forum post. %1$s and %2$s are numbers.">Unha publicación debe ter entre %1$s e %2$s caracteres.</string>
+	<string name="postNoLongerExists" comment="Error when saving an edited forum post.">O artigo xa non existe.</string>
+	<string name="notAuthorizedToEditPost" comment="Error when saving an edited forum post.">Non tes autorización para modificar esta publicación.</string>
+	<string name="postCannotBeEdited" comment="Error when saving an edited forum post: it is too old.">A publicación non pode ser editada</string>
+	<string name="editWasNotSaved" comment="After the reason why an edited forum post was refused; followed by the text the user wrote.">A túa edición non se salvou:</string>
+	<string name="tooManyRequests" comment="Error after repeating an action too often.">Demasiados intentos. Téntao máis tarde.</string>
+	<string name="failedToDeletePost" comment="Error popup in the forum.">Erro ó borrar a publicación</string>
+	<string name="failedToReact" comment="Error popup when adding or removing an emoji reaction in the forum fails.">Erro ó enviar a reacción á publicación no foro</string>
+	<string name="importFailed" comment="Error below the import form when the server could not save a valid game.">Non se puido importar a partida. Por favor, téntao máis tarde.</string>
+	<string name="tooManyImports" comment="Error after importing games too often.">Importaches demasiadas partidas. Por favor, téntao máis tarde.</string>
+	<string name="invalidClock" comment="Error in a game or tournament form.">Reloxo non válido</string>
+	<string name="variantTimeControlUnavailable" comment="Error in the form for playing against the computer.">Non podes xogar con ese control de tempo nesta variante</string>
 	<string name="noRatedUnlimited" comment="Error in the new game form. Unlimited: without a clock.">Can\'t create rated unlimited in lobby</string>
 	<string name="invalidHandicap" comment="Error in the new game form. Handicap: the stronger player starts without some pieces.">Invalid handicap</string>
 	<string name="chooseColorForHandicap" comment="Error in the new game form: a handicap game cannot have random sides. Colour means the side (Shitate or Uwate).">Choose a colour for a handicap game</string>
