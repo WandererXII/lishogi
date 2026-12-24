@@ -1135,33 +1135,33 @@
 	<string name="tooManyImports" comment="Error after importing games too often.">Importaches demasiadas partidas. Por favor, téntao máis tarde.</string>
 	<string name="invalidClock" comment="Error in a game or tournament form.">Reloxo non válido</string>
 	<string name="variantTimeControlUnavailable" comment="Error in the form for playing against the computer.">Non podes xogar con ese control de tempo nesta variante</string>
-	<string name="noRatedUnlimited" comment="Error in the new game form. Unlimited: without a clock.">Can\'t create rated unlimited in lobby</string>
-	<string name="invalidHandicap" comment="Error in the new game form. Handicap: the stronger player starts without some pieces.">Invalid handicap</string>
-	<string name="chooseColorForHandicap" comment="Error in the new game form: a handicap game cannot have random sides. Colour means the side (Shitate or Uwate).">Choose a colour for a handicap game</string>
-	<string name="invalidCharacters" comment="Error below the name field of a simul.">Invalid characters</string>
-	<string name="mustNotContainLishogi" comment="Error below the name field of a simul or tournament.">Must not contain \"lishogi\"</string>
-	<string name="atLeastOneVariant" comment="Error in the simul form.">At least one variant</string>
-	<string name="customPositionOneVariant" comment="Error in the simul form.">Custom position allowed only with one variant</string>
-	<string name="customPositionInvalid" comment="Error in the simul form.">Custom position is not valid</string>
-	<string name="tooManySimuls" comment="Error after creating simuls too often.">Too many simuls created, please try again later.</string>
-	<string name="dateMustBeInFuture" comment="Error below a date field.">The date must be set in the future</string>
-	<string name="tooManyTournaments" comment="Error after creating tournaments too often.">Too many tournaments created, please try again later.</string>
-	<string name="newTeamBattle" comment="Heading of the form for a tournament between teams.">New Team Battle</string>
-	<string name="entryConditions" comment="Heading of the section of the tournament form deciding who may join.">Entry conditions</string>
-	<string name="askToJoinHelp" comment="Help below the option 'Ask to join' in the tournament form.">Players can only join after you approve their request</string>
-	<string name="maxPlayers" comment="Label of a number field in the tournament form.">Max players allowed to join</string>
-	<string name="maxPlayersHelp" comment="Help below the field for the maximum number of players. Format: the tournament format, e.g. Arena.">Cannot be higher than format default</string>
-	<string name="minimumRatedGames" comment="Label in the tournament form: how many rated games a player needs to join.">Minimum rated games</string>
-	<string name="minimumRating" comment="Label in the tournament form: rating a player needs to join.">Minimum rating</string>
-	<string name="maximumWeeklyRating" comment="Label in the tournament form: a player's highest rating of the week must not be above this.">Maximum weekly rating</string>
-	<string name="ratedTournamentHelp" comment="Help below the option 'Rated' in the tournament form.">Games are rated and impact players ratings</string>
+	<string name="noRatedUnlimited" comment="Error in the new game form. Unlimited: without a clock.">Non podes crear unha partida puntuada sen límite de tempo na sala de espera</string>
+	<string name="invalidHandicap" comment="Error in the new game form. Handicap: the stronger player starts without some pieces.">Desvantaxe non válida</string>
+	<string name="chooseColorForHandicap" comment="Error in the new game form: a handicap game cannot have random sides. Colour means the side (Shitate or Uwate).">Elixe unha cor para xogar unha partida con desvantaxe</string>
+	<string name="invalidCharacters" comment="Error below the name field of a simul.">Caracteres non válidos</string>
+	<string name="mustNotContainLishogi" comment="Error below the name field of a simul or tournament.">Non pode conter \"lishogi\"</string>
+	<string name="atLeastOneVariant" comment="Error in the simul form.">Polo menos unha variante</string>
+	<string name="customPositionOneVariant" comment="Error in the simul form.">A posición actual só se permite cunha soa variante</string>
+	<string name="customPositionInvalid" comment="Error in the simul form.">A posición actual non é válida</string>
+	<string name="tooManySimuls" comment="Error after creating simuls too often.">Creaches demasiadas simultáneas. Por favor, téntao máis tarde.</string>
+	<string name="dateMustBeInFuture" comment="Error below a date field.">A data debe establecerse no futuro</string>
+	<string name="tooManyTournaments" comment="Error after creating tournaments too often.">Creaches demasiados torneos. Por favor, téntao máis tarde.</string>
+	<string name="newTeamBattle" comment="Heading of the form for a tournament between teams.">Nova Batalla por Equipos</string>
+	<string name="entryConditions" comment="Heading of the section of the tournament form deciding who may join.">Condicións de entrada</string>
+	<string name="askToJoinHelp" comment="Help below the option 'Ask to join' in the tournament form.">Os xogadores só se poden unir despois de que aprobes a súa solicitude</string>
+	<string name="maxPlayers" comment="Label of a number field in the tournament form.">Número máximo de xogadores</string>
+	<string name="maxPlayersHelp" comment="Help below the field for the maximum number of players. Format: the tournament format, e.g. Arena.">Non pode ser maior có número por defecto para este formato</string>
+	<string name="minimumRatedGames" comment="Label in the tournament form: how many rated games a player needs to join.">Número mínimo de partidas puntuadas</string>
+	<string name="minimumRating" comment="Label in the tournament form: rating a player needs to join.">Puntuación mínima</string>
+	<string name="maximumWeeklyRating" comment="Label in the tournament form: a player's highest rating of the week must not be above this.">Máxima puntuación semanal</string>
+	<string name="ratedTournamentHelp" comment="Help below the option 'Rated' in the tournament form.">As partidas son puntuadas e afectan ás puntuacións dos xogadores</string>
 	<string name="tournamentChatHelp" comment="Help below the option 'Chat room' in the tournament form.">Permite que os xogadores se comuniquen nunha sala de conversa</string>
-	<string name="positionHelp" comment="Help below the starting position field of a simul or tournament. SFEN is a text format for shogi positions.">Paste a valid SFEN to start every game from a given position.</string>
-	<string name="positionHelpEditorX" comment="Help below the starting position field. %s is the link 'board editor'.">You can use the %s to generate a SFEN position, then paste it here.</string>
-	<string name="positionHelpEditorLink" comment="Link text inserted into 'You can use the %s to generate a SFEN position'.">board editor</string>
-	<string name="positionHelpEmpty" comment="Help below the starting position field.">Leave empty to start games from the normal initial position.</string>
-	<string name="leaveEmptyToStartNow" comment="Help below the start date field of the tournament form.">Leave empty to start now</string>
-	<string name="tournamentDescriptionHelp" comment="Help below the description field of the tournament form.">Anything special you want to tell the participants? Try to keep it short.</string>
+	<string name="positionHelp" comment="Help below the starting position field of a simul or tournament. SFEN is a text format for shogi positions.">Pega un SFEN válido para comezar as partidas dende unha posición determinada.</string>
+	<string name="positionHelpEditorX" comment="Help below the starting position field. %s is the link 'board editor'.">Podes empregar o %s para xerar unha posición SFEN e logo pegala aquí.</string>
+	<string name="positionHelpEditorLink" comment="Link text inserted into 'You can use the %s to generate a SFEN position'.">editor de taboleiro</string>
+	<string name="positionHelpEmpty" comment="Help below the starting position field.">Non cubrir este campo para comezar as partidas dende a posición inicial normal.</string>
+	<string name="leaveEmptyToStartNow" comment="Help below the start date field of the tournament form.">Non cubrir este campo para comezar agora mesmo</string>
+	<string name="tournamentDescriptionHelp" comment="Help below the description field of the tournament form.">Algo en especial que lle queiras dicir ós participantes? Sé breve.</string>
 	<string name="cannotReceiveChallenges" comment="Warning on a tournament where players challenge each other; links to the privacy settings.">You cannot receive challenges from all users</string>
 	<string name="notOrganizedByLishogi" comment="Notice on a user's tournament that seems to offer prizes.">This tournament is NOT organized by Lishogi.</string>
 	<string name="notResponsibleForPrizes" comment="Follows 'This tournament is NOT organized by Lishogi.'">If it has prizes, Lishogi is NOT responsible for paying them.</string>
