@@ -1051,33 +1051,33 @@
 	<string name="proceedToHelpPage" comment="Link text inserted into 'If so, %s.'">entra nesta páxina pra resolver o problema</string>
 	<string name="mustAgreeToPolicies" comment="Error in the registration form above checkboxes that were not ticked.">Debes aceptar os termos de Lishogi que aparecen máis abaixo:</string>
 	<string name="newPasswordsDontMatch" comment="Error when the new password and its repetition differ.">Os dous contrasinais son diferentes</string>
-	<string name="signupFailed" comment="General error in the registration form.">Sign up failed. Please try again.</string>
-	<string name="waitFewSecondsAndTryAgain" comment="Error when the registration form was sent suspiciously fast.">Please wait a few seconds and try again.</string>
-	<string name="formExpired" comment="Error when the registration form was open for too long.">This form has expired. Please try again.</string>
-	<string name="linkInvalidOrExpired" comment="Error after opening a link from an email that logs in or resets the password.">This link is invalid or has expired. Please request a new one.</string>
-	<string name="linkInvalidOrOtherAccount" comment="Error after opening an email address confirmation link.">This link is no longer valid, or is for a different account.</string>
-	<string name="usernameAlreadyChanged" comment="Error: the letter case of a username can be changed only once.">You have already changed your username</string>
-	<string name="pleaseWaitBeforeTryingAgain" comment="Popup after a failed login attempt, preceded by a technical error description.">Please wait some time before trying again.</string>
-	<string name="errorOccurredX" comment="Popup after a failed login attempt. %s is a technical error description in English.">Error occurred - %s</string>
-	<string name="reopenYourAccount" comment="Title and heading of the page for reopening a closed account.">Reopen your account</string>
-	<string name="reopenAccountIntro" comment="First paragraph of the page for reopening a closed account.">If you closed your account, but have since changed your mind, you can reopen it here.</string>
-	<string name="reopenAccountConditions" comment="Second paragraph of the page for reopening a closed account.">You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.</string>
-	<string name="reopenAccountCaptcha" comment="Instruction on the page for reopening a closed account. The captcha is a small checkmate puzzle.">Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.</string>
-	<string name="emailOfTheAccount" comment="Help below the email field on the page for reopening a closed account.">Email address associated with the account</string>
-	<string name="noAccountWithUsername" comment="Error on the page for reopening a closed account.">No account found with this username.</string>
-	<string name="accountAlreadyActive" comment="Error on the page for reopening a closed account: it is not closed.">This account is already active.</string>
-	<string name="loggedInDevicesX" comment="Security page. %1$s is the link 'check your recovery email address', %2$s the link 'change your password'.">This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to %1$s and %2$s.</string>
-	<string name="checkYourRecoveryEmail" comment="Link text inserted into 'make sure to %1$s and %2$s'.">check your recovery email address</string>
-	<string name="changeYourPassword" comment="Link text inserted into 'make sure to %1$s and %2$s'.">change your password</string>
-	<string name="currentSession" comment="Security page: marks the device the reader is using now. Uppercase in English, shown in square brackets.">CURRENT</string>
-	<string name="thirdPartyAppPermissionsX" comment="Security page: an external application connected to the account. %s is a list of permissions in English.">Third party application with permissions: %s</string>
-	<string name="thirdPartyAppPublicData" comment="Security page: an external application connected to the account that has no special permissions.">Third party application using only public data.</string>
-	<string name="lastUsedX" comment="Security page: when an application last accessed the account. %s is a relative time such as '3 days ago'.">Last used %s</string>
-	<string name="revoke" comment="Tooltip on a button that takes access to the account away from an external application. Imperative.">Revoke</string>
-	<string name="failedToRevokeAccess" comment="Error popup when logging out a device or disconnecting an application fails.">Failed to revoke access</string>
-	<string name="emailConfirmHelp" comment="Title and heading of the page helping with a missing registration email.">Help with email confirmation</string>
-	<string name="didNotReceiveConfirmation" comment="First sentence of the page helping with a missing registration email.">You signed up, but didn\'t receive your confirmation email?</string>
-	<string name="whatUsernameDidYouCreate" comment="Help below the username field on the page about a missing registration email.">What username did you create?</string>
+	<string name="signupFailed" comment="General error in the registration form.">O rexistro da conta fallou. Por favor, téntao de novo.</string>
+	<string name="waitFewSecondsAndTryAgain" comment="Error when the registration form was sent suspiciously fast.">Por favor, agarda uns segundos e téntao de novo.</string>
+	<string name="formExpired" comment="Error when the registration form was open for too long.">O rexistro da conta expirou. Por favor, téntao de novo.</string>
+	<string name="linkInvalidOrExpired" comment="Error after opening a link from an email that logs in or resets the password.">Esta ligazón non é válida ou expirou. Por favor, solicita unha nova.</string>
+	<string name="linkInvalidOrOtherAccount" comment="Error after opening an email address confirmation link.">Esta ligazón xa non é válida ou pertence a unha conta diferente.</string>
+	<string name="usernameAlreadyChanged" comment="Error: the letter case of a username can be changed only once.">Xa cambiaches unha vez o nome de usuario</string>
+	<string name="pleaseWaitBeforeTryingAgain" comment="Popup after a failed login attempt, preceded by a technical error description.">Por favor, agarda un tempo antes de tentalo de novo.</string>
+	<string name="errorOccurredX" comment="Popup after a failed login attempt. %s is a technical error description in English.">Produciuse un erro - %s</string>
+	<string name="reopenYourAccount" comment="Title and heading of the page for reopening a closed account.">Reabrir a túa conta</string>
+	<string name="reopenAccountIntro" comment="First paragraph of the page for reopening a closed account.">Se pechaches a túa conta e logo cambiaches de parecer, podes reabrila aquí.</string>
+	<string name="reopenAccountConditions" comment="Second paragraph of the page for reopening a closed account.">Precisas do enderezo de correo asociado á conta que pechaches. A reapertura non funciona se a conta foi pechada por un moderador, se a conta estaba restrinxida ou se existe outra conta que emprega dito enderezo de correo.</string>
+	<string name="reopenAccountCaptcha" comment="Instruction on the page for reopening a closed account. The captcha is a small checkmate puzzle.">Resolve o seguinte problema. Logo enviarémosche un correo cunha ligazón que podes usar para reabrir a túa conta.</string>
+	<string name="emailOfTheAccount" comment="Help below the email field on the page for reopening a closed account.">Enderezo de correo asociado á conta</string>
+	<string name="noAccountWithUsername" comment="Error on the page for reopening a closed account.">Non existe unha conta que teña este nome de usuario.</string>
+	<string name="accountAlreadyActive" comment="Error on the page for reopening a closed account: it is not closed.">Esta conta permanece activa.</string>
+	<string name="loggedInDevicesX" comment="Security page. %1$s is the link 'check your recovery email address', %2$s the link 'change your password'.">Esta é unha lista de dispositivos e aplicacións que iniciaron a sesión coa túa conta. Se observas actividade sospeitosa, asegúrate de %1$s e de %2$s.</string>
+	<string name="checkYourRecoveryEmail" comment="Link text inserted into 'make sure to %1$s and %2$s'.">comprobar o teu correo electrónico de recuperación</string>
+	<string name="changeYourPassword" comment="Link text inserted into 'make sure to %1$s and %2$s'.">cambiar o teu contrasinal</string>
+	<string name="currentSession" comment="Security page: marks the device the reader is using now. Uppercase in English, shown in square brackets.">ACTUAL</string>
+	<string name="thirdPartyAppPermissionsX" comment="Security page: an external application connected to the account. %s is a list of permissions in English.">Aplicacións de terceiros cos permisos: %s</string>
+	<string name="thirdPartyAppPublicData" comment="Security page: an external application connected to the account that has no special permissions.">Aplicación de terceiros que só emprega datos públicos.</string>
+	<string name="lastUsedX" comment="Security page: when an application last accessed the account. %s is a relative time such as '3 days ago'.">Último uso %s</string>
+	<string name="revoke" comment="Tooltip on a button that takes access to the account away from an external application. Imperative.">Revogar</string>
+	<string name="failedToRevokeAccess" comment="Error popup when logging out a device or disconnecting an application fails.">Erro ó revogar o acceso</string>
+	<string name="emailConfirmHelp" comment="Title and heading of the page helping with a missing registration email.">Axuda para a confirmación do correo</string>
+	<string name="didNotReceiveConfirmation" comment="First sentence of the page helping with a missing registration email.">Rexistrácheste pero non recibiches o correo de confirmación?</string>
+	<string name="whatUsernameDidYouCreate" comment="Help below the username field on the page about a missing registration email.">Que nome de usuario creaches?</string>
 	<string name="noUserByNameX" comment="Answer on the page about a missing registration email. %s is a username.">We couldn\'t find any user by this name: %s.</string>
 	<string name="youCanUseItToX" comment="Follows 'We couldn't find any user by this name'; 'it' is the username. %s is the link 'create a new account'.">You can use it to %s.</string>
 	<string name="createNewAccount" comment="Link text inserted into 'You can use it to %s.'">create a new account</string>
