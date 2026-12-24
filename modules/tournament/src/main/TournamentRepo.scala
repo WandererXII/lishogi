@@ -129,11 +129,7 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
 
   private[tournament] def upcomingByTeam(teamId: TeamID, nb: Int) =
     (nb > 0) ?? coll
-      .find(
-        forTeamSelect(teamId) ++ enterableSelect ++ $doc(
-          "startsAt" $gt DateTime.now.minusDays(1),
-        ),
-      )
+      .find(forTeamSelect(teamId) ++ enterableSelect)
       .sort($sort asc "startsAt")
       .cursor[Tournament]()
       .list(nb)

@@ -1423,7 +1423,7 @@ paths:
                   enum: [0, 1, 2, 3, 4, 5]
                 startDate:
                   type: integer
-                  description: Timestamp to start the tournament at a given date and time.
+                  description: Timestamp in milliseconds to start the tournament at a given date and time, at most one year ahead.
                 variant:
                   $ref: '#/components/schemas/VariantKey'
                 rated:

@@ -3,7 +3,6 @@ package lila.tournament
 import scala.concurrent.duration._
 
 import org.joda.time.DateTime
-import org.joda.time.Minutes
 
 import lila.common.paginator._
 import lila.db.dsl._
@@ -101,7 +100,7 @@ final class TournamentPager(
         tour.finishesAt.plusHours(2).isAfterNow
 
     private def calcScore(t: Tournament): Int = {
-      val minuteDistance = math.abs(Minutes.minutesBetween(DateTime.now, t.startsAt).getMinutes)
+      val minuteDistance = math.abs(t.startsAt.getMillis - DateTime.now.getMillis) / 60000
       val hourDistance   = minuteDistance / 60.0
       val daysDistance   = hourDistance / 24.0
 

@@ -83,6 +83,13 @@ final class TournamentForm {
     },
   )
 
+  private val notTooFar = Constraint[DateTime] { (date: DateTime) =>
+    val max = DateTime.now plusYears 1
+    if (date isAfter max)
+      validation.Invalid(validation.ValidationError("error.max", max.toString("yyyy-MM-dd")))
+    else validation.Valid
+  }
+
   private def form(user: User, prev: Option[Tournament]) =
     Form {
       makeMapping(user, prev) pipe { m =>
@@ -132,7 +139,9 @@ final class TournamentForm {
       "format"           -> optional(stringIn(Format.all.map(_.key).toSet)),
       "timeControlSetup" -> TimeControl.DataForm.setup,
       "minutes"          -> optional(number),
-      "startDate"        -> optional(ISODateTimeOrTimestamp.isoDateTimeOrTimestamp),
+      "startDate" -> optional(
+        ISODateTimeOrTimestamp.isoDateTimeOrTimestamp.verifying(notTooFar),
+      ),
       "finishDate"       -> optional(ISODateTimeOrTimestamp.isoDateTimeOrTimestamp),
       "variant"          -> optional(text.verifying(v => guessVariant(v).isDefined)),
       "position"         -> optional(lila.common.Form.sfen.clean),
@@ -231,7 +240,10 @@ private[tournament] case class TournamentSetup(
   def realMinutes = finishDate
     .ifTrue(realFormat != Format.Arena)
     .map { fd =>
-      ((fd.getMillis - realStartDate.getMillis) / 60000).toInt
+      ((fd.getMillis - realStartDate.getMillis) / 60000)
+        .atLeast(Int.MinValue.toLong)
+        .atMost(Int.MaxValue.toLong)
+        .toInt
     }
     .orElse(minutes)
     .getOrElse(TournamentForm.minutesDefault)
@@ -248,7 +260,7 @@ private[tournament] case class TournamentSetup(
     else finishDate.fold(true)(_.isAfterNow)
 
   def validFinishDate =
-    realFormat == Format.Arena || finishDate.exists(_.minusMinutes(19) isAfter realStartDate)
+    realFormat == Format.Arena || finishDate.exists(_ isAfter realStartDate.plusMinutes(19))
 
   def validTimeControl = timeControlSetup.isRealTime || realFormat != Format.Arena
 
