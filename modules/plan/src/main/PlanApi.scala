@@ -90,9 +90,11 @@ final class PlanApi(
                   setDbUserPlanOnDonation(user, lila.user.Plan.start) >>
                   notifier.onStart(user)
               case Some(patron) =>
+                // a one-time donation doesn't end the running subscription
+                val runningSub = patron.payPal.filter(_.renew && subId.isEmpty)
                 val p2 = patron
                   .copy(
-                    payPal = payPal.some,
+                    payPal = runningSub.fold(payPal)(_.copy(lastCharge = payPal.lastCharge)).some,
                     free = none,
                   )
                   .expireInOneMonth

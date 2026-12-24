@@ -21,7 +21,7 @@ object thanks {
           p(tyvm()),
           p(transactionCompleted()),
           patron.map { pat =>
-            if (pat.payPal.exists(_.renew)) ctx.me.fold(emptyFrag) { me =>
+            if (pat.payPal.exists(_.renew) && !pat.isLifetime) ctx.me.fold(emptyFrag) { me =>
               p(
                 permanentPatron(),
                 br,
