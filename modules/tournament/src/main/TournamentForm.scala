@@ -169,6 +169,10 @@ final class TournamentForm {
           },
         identity,
       )
+      .transform[TournamentSetup](
+        s => s.copy(position = s.position.map(lila.common.Form.sfen.canonical(_, s.realVariant))),
+        identity,
+      )
       .verifying("tourInvalidPosition", _.validPosition)
       .verifying(
         "tourInvalidDuration",

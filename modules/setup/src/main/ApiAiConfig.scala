@@ -84,13 +84,15 @@ object ApiAiConfig extends BaseConfig {
       d: Option[Int],
       c: Option[String],
       sf: Option[String],
-  ) =
+  ) = {
+    val variant = shogi.variant.Variant.orDefault(~v)
     new ApiAiConfig(
-      variant = shogi.variant.Variant.orDefault(~v),
+      variant = variant,
       clock = cl.filter(c => c.limitSeconds > 0 || c.hasIncrement || c.hasByoyomi),
       daysO = d,
       color = Color.orDefault(~c),
       level = l,
-      sfen = sf map Sfen.clean,
+      sfen = sf.map(readSfen(_, variant)),
     )
+  }
 }

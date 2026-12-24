@@ -62,15 +62,17 @@ object ApiConfig extends BaseHumanConfig {
       sf: Option[String],
       pm: Option[Boolean],
       tok: Option[String],
-  ) =
+  ) = {
+    val variant = shogi.variant.Variant.orDefault(~v)
     new ApiConfig(
-      variant = shogi.variant.Variant.orDefault(~v),
+      variant = variant,
       clock = cl.filter(c => c.limitSeconds > 0 || c.hasIncrement || c.hasByoyomi),
       days = d,
       rated = r,
       color = Color.orDefault(~c),
       proMode = ~pm,
-      sfen = sf map Sfen.apply,
+      sfen = sf.map(readSfen(_, variant)),
       acceptByToken = tok,
     )
+  }
 }

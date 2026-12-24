@@ -136,11 +136,14 @@ object JsonApi {
       moves: String,
   )
 
+  // the client writes the position to the engine's stdin as it is
+  private def fieldsOnly(sfen: Sfen) = Sfen(sfen.value.trim.split("\\s+").take(4).mkString(" "))
+
   def fromGame(g: W.Game) = {
     val sfen = g.initialSfen | g.variant.initialSfen
     Game(
       game_id = if (g.studyId.isDefined) "" else g.id,
-      position = FairyConversion.makeFairySfen(g.variant, sfen) | sfen,
+      position = FairyConversion.makeFairySfen(g.variant, sfen) | fieldsOnly(sfen),
       variant = g.variant,
       moves = FairyConversion
         .makeFairyUsiList(g.variant, g.usiList, g.initialSfen)

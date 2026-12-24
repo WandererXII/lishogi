@@ -113,6 +113,11 @@ object SimulForm {
         "estimatedStartAt" -> optional(inTheFuture(ISODateTimeOrTimestamp.isoDateTimeOrTimestamp)),
         "team"             -> optional(nonEmptyText),
       )(Setup.apply)(Setup.unapply)
+        .transform[Setup](
+          s =>
+            s.copy(position = s.position.map(lila.common.Form.sfen.canonical(_, s.firstVariant))),
+          identity,
+        )
         .verifying("customPositionOneVariant", _.canHaveCustomPosition)
         .verifying("customPositionInvalid", _.isCustomPositionValid),
     )
@@ -145,9 +150,11 @@ object SimulForm {
     def isCustomPositionValid =
       position.fold(true) { sfen =>
         sfen
-          .toPosition(actualVariants.headOption | shogi.variant.Standard)
+          .toPosition(firstVariant)
           .exists(_.playable(strict = true))
       }
+
+    def firstVariant = actualVariants.headOption | shogi.variant.Standard
 
     def actualVariants = variants.flatMap(shogi.variant.Variant(_)).distinct
 

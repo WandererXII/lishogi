@@ -89,9 +89,10 @@ object AiConfig extends BaseConfig {
       level: Int,
       c: String,
       sfen: Option[String],
-  ) =
+  ) = {
+    val variant = shogi.variant.Variant(v) err "Invalid game variant " + v
     new AiConfig(
-      variant = shogi.variant.Variant(v) err "Invalid game variant " + v,
+      variant = variant,
       timeMode = TimeMode(tm) err s"Invalid time mode $tm",
       time = t,
       increment = i,
@@ -100,8 +101,9 @@ object AiConfig extends BaseConfig {
       days = d,
       level = level,
       color = Color(c) err "Invalid color " + c,
-      sfen = sfen map Sfen.apply,
+      sfen = sfen.map(readSfen(_, variant)),
     )
+  }
 
   val levels = (1 to 10).toList
 }

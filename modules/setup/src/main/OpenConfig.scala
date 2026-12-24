@@ -28,7 +28,7 @@ final case class OpenConfig(
 
 }
 
-object OpenConfig {
+object OpenConfig extends BaseConfig {
 
   def from(
       v: Option[String],
@@ -37,13 +37,15 @@ object OpenConfig {
       rated: Boolean,
       sf: Option[String],
       pm: Option[Boolean],
-  ) =
+  ) = {
+    val variant = shogi.variant.Variant.orDefault(~v)
     new OpenConfig(
-      variant = shogi.variant.Variant.orDefault(~v),
+      variant = variant,
       clock = cl.filter(c => c.limitSeconds > 0 || c.hasIncrement || c.hasByoyomi),
       days = days,
       rated = rated,
-      sfen = sf map Sfen.clean,
+      sfen = sf.map(readSfen(_, variant)),
       proMode = ~pm,
     )
+  }
 }

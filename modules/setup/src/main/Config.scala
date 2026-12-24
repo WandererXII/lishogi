@@ -83,6 +83,9 @@ trait Positional { self: Config =>
 object Config extends BaseConfig
 
 trait BaseConfig {
+  protected def readSfen(str: String, variant: Variant): Sfen =
+    lila.common.Form.sfen.canonical(Sfen.clean(str), variant)
+
   val variantDefault = shogi.variant.Standard
   val variants = List(
     shogi.variant.Standard.id,

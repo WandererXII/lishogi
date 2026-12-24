@@ -134,6 +134,9 @@ object Form {
     implicit private val sfenFormat: Formatter[Sfen] =
       formatter.stringFormatter[Sfen](_.value, Sfen.clean)
     def clean = of[Sfen](sfenFormat)
+    // drops anything the parser ignores; an invalid sfen is left for the form to refuse
+    def canonical(sfen: Sfen, variant: shogi.variant.Variant): Sfen =
+      sfen.toPosition(variant).fold(sfen)(_.toSfen)
   }
 
   def inTheFuture(m: Mapping[DateTime]) =

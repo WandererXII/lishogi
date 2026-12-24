@@ -55,9 +55,10 @@ object FriendConfig extends BaseHumanConfig {
       c: String,
       sfen: Option[String],
       pm: Option[Boolean],
-  ) =
+  ) = {
+    val variant = shogi.variant.Variant(v) err s"Invalid game variant $v"
     new FriendConfig(
-      variant = shogi.variant.Variant(v) err s"Invalid game variant $v",
+      variant = variant,
       timeMode = TimeMode(tm) err s"Invalid time mode $tm",
       time = t,
       increment = i,
@@ -66,7 +67,8 @@ object FriendConfig extends BaseHumanConfig {
       days = d,
       mode = m.fold(Mode.default)(Mode.orDefault),
       color = Color(c) err s"Invalid color $c",
-      sfen = sfen map Sfen.apply,
+      sfen = sfen.map(readSfen(_, variant)),
       proMode = ~pm,
     )
+  }
 }
