@@ -1012,16 +1012,16 @@
 	<string name="navigation" comment="Screen reader label of the main site menu. Noun.">Navegación</string>
 	<string name="enableBlindMode" comment="Button read by screen readers at the top of every page. Turns on the version of the site for blind players.">Accesibilidade: Activar o modo de accesibilidade</string>
 	<string name="disableBlindMode" comment="Button read by screen readers at the top of every page. Turns off the version of the site for blind players.">Accesibilidade: Desactivar o modo de accesibilidade</string>
-	<string name="reportSpamOrOffensiveLanguage" comment="Tooltip and confirmation question of a button that reports a chat or user text to moderators. Imperative.">Report spam or offensive language</string>
-	<string name="userNotFound" comment="Shown when a searched username does not exist.">User not found</string>
-	<string name="poorConnection" comment="Tooltip on the signal bars of a player: network quality, 1 of 4 (worst).">Poor connection</string>
-	<string name="decentConnection" comment="Tooltip on the signal bars of a player: network quality, 2 of 4.">Decent connection</string>
-	<string name="goodConnection" comment="Tooltip on the signal bars of a player: network quality, 3 of 4.">Good connection</string>
-	<string name="excellentConnection" comment="Tooltip on the signal bars of a player: network quality, 4 of 4 (best).">Excellent connection</string>
-	<string name="xChampion" comment="Trophy tooltip on a user profile: first on the leaderboard. %s is a variant or rating category name.">%s Champion!</string>
-	<string name="xTopTwo" comment="Trophy tooltip on a user profile: second on the leaderboard. %s is a variant or rating category name.">%s Top 2!</string>
-	<string name="xTopThree" comment="Trophy tooltip on a user profile: third on the leaderboard. %s is a variant or rating category name.">%s Top 3 player!</string>
-	<string name="xTopTen" comment="Trophy tooltip on a user profile: in the top 10 of the leaderboard. %s is a variant or rating category name.">%s Top 10 player!</string>
+	<string name="reportSpamOrOffensiveLanguage" comment="Tooltip and confirmation question of a button that reports a chat or user text to moderators. Imperative.">Denunciar o spam ou a linguaxe ofensiva</string>
+	<string name="userNotFound" comment="Shown when a searched username does not exist.">Usuario non atopado</string>
+	<string name="poorConnection" comment="Tooltip on the signal bars of a player: network quality, 1 of 4 (worst).">Conexión feble</string>
+	<string name="decentConnection" comment="Tooltip on the signal bars of a player: network quality, 2 of 4.">Conexión aceptable</string>
+	<string name="goodConnection" comment="Tooltip on the signal bars of a player: network quality, 3 of 4.">Conexión boa</string>
+	<string name="excellentConnection" comment="Tooltip on the signal bars of a player: network quality, 4 of 4 (best).">Conexión excelente</string>
+	<string name="xChampion" comment="Trophy tooltip on a user profile: first on the leaderboard. %s is a variant or rating category name.">Campión de %s!</string>
+	<string name="xTopTwo" comment="Trophy tooltip on a user profile: second on the leaderboard. %s is a variant or rating category name.">Segundo en %s!</string>
+	<string name="xTopThree" comment="Trophy tooltip on a user profile: third on the leaderboard. %s is a variant or rating category name.">Terceiro en %s!</string>
+	<string name="xTopTen" comment="Trophy tooltip on a user profile: in the top 10 of the leaderboard. %s is a variant or rating category name.">Entre os 10 mellores en %s!</string>
 	<string name="congratulationsRatingThreshold" comment="Heading of a box shown to strong players on their own profile. %s is a rating number.">Congratulations for breaking the %s rating threshold!</string>
 	<string name="titleVerificationReason" comment="Text below the congratulations heading. A title is an official shogi title or rank such as Professional; titled players are asked to prove who they are.">To ensure honest players aren\'t falsely accused of cheating, we request titled players to identify themselves. You can confirm your title and decide to remain anonymous. We will not reveal your identity.</string>
 	<string name="titleVerificationContact" comment="How to confirm an official shogi title. %s is a contact email address.">Please contact us by email at %s. You can also contact a moderator on lishogi.org.</string>
