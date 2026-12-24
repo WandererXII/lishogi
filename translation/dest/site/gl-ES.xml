@@ -899,7 +899,7 @@
 	<string name="back" comment="Verb: link, button or tooltip to go back to the previous view.">Volver</string>
 	<string name="preview" comment="Button for study authors that shows the interactive lesson as readers see it.">Vista previa</string>
 	<string name="variantNotSupported" comment="Shown in the engine box when the engine cannot analyse the current variant, e.g. chushogi or annanshogi.">Variante non admitida</string>
-	<string name="offerNoLongerAvailable" comment="Disabled join button in the dialog for joining a lobby game: someone else took the offer or it was withdrawn. Keep short.">No longer available</string>
+	<string name="offerNoLongerAvailable" comment="Disabled join button in the dialog for joining a lobby game: someone else took the offer or it was withdrawn. Keep short.">Non dispoñible</string>
 	<string name="readyToPlay" comment="Tooltip on a marker on a lobby preset button: the game can start immediately (computer game or an opponent already waiting).">Listo para xogar</string>
 	<string name="generalShogiDiscussionForum" comment="Forum category title: general talk about shogi.">Conversa xeral sobre Shogi</string>
 	<string name="gameAnalysisForum" comment="Forum category title: a section where players discuss and analyse games.">Análise de partidas</string>
@@ -1031,26 +1031,26 @@
 		<item quantity="one">Puntuación en %1$s tras %2$s partida</item>
 		<item quantity="other">Puntuación en %1$s tras %2$s partidas</item>
 	</plurals>
-	<string name="emailUsage" comment="Help below the email field of the registration form.">We will only use it for your account, such as signup confirmation, login links and password reset.</string>
-	<string name="magicLinkExplanation" comment="Explanation on the page for logging in without a password.">We will send you an email containing a link to log you in.</string>
-	<string name="almostThereX" comment="Banner on every page after registering, until the email is confirmed. %1$s is the username, %2$s the partly hidden email address.">Almost there, %1$s! Now check your email (%2$s) for signup confirmation.</string>
-	<string name="clickHereForHelp" comment="Link after the banner asking to confirm the email address.">Click here for help</string>
-	<string name="torExitNode" comment="Browser tab title of the page refusing registration through the Tor network.">Tor exit node</string>
-	<string name="oops" comment="Heading of the page refusing registration through the Tor network. Informal expression of regret.">Oops</string>
-	<string name="torCannotSignup" comment="Tor is the name of an anonymity network.">Sorry, you can\'t sign up to Lishogi through Tor!</string>
-	<string name="torPlayAnonymously" comment="Shown after refusing registration through the Tor network.">You can play, train and use almost all Lishogi features as an anonymous user.</string>
-	<string name="notReceivingIt" comment="Heading above a list of things to check when the confirmation email does not arrive.">Not receiving it?</string>
-	<string name="makeSureEmailIsCorrect" comment="List item above a field for correcting the email address.">Make sure your email address is correct:</string>
-	<string name="changeIt" comment="Submit button that corrects the email address the confirmation is sent to.">Change it</string>
-	<string name="waitUpToFiveMinutes" comment="List item: what to do when the confirmation email does not arrive.">Wait up to 5 minutes.</string>
-	<string name="emailMayTakeAWhile" comment="Explanation below 'Wait up to 5 minutes'. The email provider is e.g. Gmail.">Depending on your email provider, it can take a while to arrive.</string>
-	<string name="stillNotGettingIt" comment="List item heading: the confirmation email did not arrive even after the previous steps.">Still not getting it?</string>
-	<string name="didYouMakeSureEmailIsCorrect" comment="Question repeating the first step for a missing confirmation email.">Did you make sure your email address is correct?</string>
-	<string name="didYouWaitFiveMinutes" comment="Question repeating the second step for a missing confirmation email.">Did you wait 5 minutes?</string>
-	<string name="ifSoX" comment="After two questions about a missing confirmation email. %s is the link 'proceed to this page to solve the issue'.">If so, %s.</string>
-	<string name="proceedToHelpPage" comment="Link text inserted into 'If so, %s.'">proceed to this page to solve the issue</string>
-	<string name="mustAgreeToPolicies" comment="Error in the registration form above checkboxes that were not ticked.">You must agree to the Lishogi policies listed below:</string>
-	<string name="newPasswordsDontMatch" comment="Error when the new password and its repetition differ.">The new passwords don\'t match</string>
+	<string name="emailUsage" comment="Help below the email field of the registration form.">Só o empregaremos para a túa conta: na confirmación da apertura da conta, nas ligazóns do inicio de sesión e na recuperación da conta.</string>
+	<string name="magicLinkExplanation" comment="Explanation on the page for logging in without a password.">Enviarémosche un correo electrónico cunha ligazón para que inicies a túa sesión.</string>
+	<string name="almostThereX" comment="Banner on every page after registering, until the email is confirmed. %1$s is the username, %2$s the partly hidden email address.">Case está, %1$s! Agora tes que revisar o teu correo (%2$s) para confirmar a apertura da conta.</string>
+	<string name="clickHereForHelp" comment="Link after the banner asking to confirm the email address.">Preme aquí para obter axuda</string>
+	<string name="torExitNode" comment="Browser tab title of the page refusing registration through the Tor network.">Nodo de saída de TOR</string>
+	<string name="oops" comment="Heading of the page refusing registration through the Tor network. Informal expression of regret.">Oooh</string>
+	<string name="torCannotSignup" comment="Tor is the name of an anonymity network.">Sentímolo, non podes crear unha conta en Lishogi empregando TOR!</string>
+	<string name="torPlayAnonymously" comment="Shown after refusing registration through the Tor network.">Podes xogar, adestrar e usar case todas as funcións de Lishogi coma usuario anónimo.</string>
+	<string name="notReceivingIt" comment="Heading above a list of things to check when the confirmation email does not arrive.">Non o recibiches?</string>
+	<string name="makeSureEmailIsCorrect" comment="List item above a field for correcting the email address.">Asegúrate de que o teu enderezo de correo é correcto:</string>
+	<string name="changeIt" comment="Submit button that corrects the email address the confirmation is sent to.">Cámbiao</string>
+	<string name="waitUpToFiveMinutes" comment="List item: what to do when the confirmation email does not arrive.">Agarda ata uns 5 minutos.</string>
+	<string name="emailMayTakeAWhile" comment="Explanation below 'Wait up to 5 minutes'. The email provider is e.g. Gmail.">Dependendo do teu provedor de correo, pode tardar en chegar.</string>
+	<string name="stillNotGettingIt" comment="List item heading: the confirmation email did not arrive even after the previous steps.">Segues sen recibilo?</string>
+	<string name="didYouMakeSureEmailIsCorrect" comment="Question repeating the first step for a missing confirmation email.">Asegurácheste de que o teu enderezo de correo é correcto?</string>
+	<string name="didYouWaitFiveMinutes" comment="Question repeating the second step for a missing confirmation email.">Agardaches 5 minutos?</string>
+	<string name="ifSoX" comment="After two questions about a missing confirmation email. %s is the link 'proceed to this page to solve the issue'.">Se é así, %s.</string>
+	<string name="proceedToHelpPage" comment="Link text inserted into 'If so, %s.'">entra nesta páxina pra resolver o problema</string>
+	<string name="mustAgreeToPolicies" comment="Error in the registration form above checkboxes that were not ticked.">Debes aceptar os termos de Lishogi que aparecen máis abaixo:</string>
+	<string name="newPasswordsDontMatch" comment="Error when the new password and its repetition differ.">Os dous contrasinais son diferentes</string>
 	<string name="signupFailed" comment="General error in the registration form.">Sign up failed. Please try again.</string>
 	<string name="waitFewSecondsAndTryAgain" comment="Error when the registration form was sent suspiciously fast.">Please wait a few seconds and try again.</string>
 	<string name="formExpired" comment="Error when the registration form was open for too long.">This form has expired. Please try again.</string>
