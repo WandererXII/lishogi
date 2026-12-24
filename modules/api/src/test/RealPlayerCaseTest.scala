@@ -22,7 +22,9 @@ class RealPlayerCaseTest extends Specification with AfterAll {
   implicit private val system: ActorSystem                   = ActorSystem("realPlayerCase")
   implicit private val ec: scala.concurrent.ExecutionContext = system.dispatcher
   private val ws                                             = AhcWSClient()(Materializer(system))
-  private val api = new RealPlayerApi(new lila.memo.CacheApi(play.api.Mode.Test), ws)
+  private val api = new RealPlayerApi(new lila.memo.CacheApi(play.api.Mode.Test), ws) {
+    override private[api] def isPublic(address: java.net.InetAddress) = true
+  }
 
   private val server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0)
   server.createContext(

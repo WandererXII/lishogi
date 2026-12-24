@@ -55,7 +55,9 @@ final class GameApiV2(
       case Some(imported) if config.flags.csa == imported.isCsa => fuccess(imported.notation)
       case _ =>
         for {
-          realPlayers      <- config.playerFile.??(realPlayerApi.apply)
+          realPlayers <- config.playerFile
+            .ifTrue(config.format == Format.NOTATION || config.flags.notationInJson)
+            .??(realPlayerApi.apply)
           (game, analysis) <- enrich(config.flags)(game)
           notationExport <- config.format match {
             case Format.JSON =>
