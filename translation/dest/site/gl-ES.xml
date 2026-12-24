@@ -1022,15 +1022,15 @@
 	<string name="xTopTwo" comment="Trophy tooltip on a user profile: second on the leaderboard. %s is a variant or rating category name.">Segundo en %s!</string>
 	<string name="xTopThree" comment="Trophy tooltip on a user profile: third on the leaderboard. %s is a variant or rating category name.">Terceiro en %s!</string>
 	<string name="xTopTen" comment="Trophy tooltip on a user profile: in the top 10 of the leaderboard. %s is a variant or rating category name.">Entre os 10 mellores en %s!</string>
-	<string name="congratulationsRatingThreshold" comment="Heading of a box shown to strong players on their own profile. %s is a rating number.">Congratulations for breaking the %s rating threshold!</string>
-	<string name="titleVerificationReason" comment="Text below the congratulations heading. A title is an official shogi title or rank such as Professional; titled players are asked to prove who they are.">To ensure honest players aren\'t falsely accused of cheating, we request titled players to identify themselves. You can confirm your title and decide to remain anonymous. We will not reveal your identity.</string>
-	<string name="titleVerificationContact" comment="How to confirm an official shogi title. %s is a contact email address.">Please contact us by email at %s. You can also contact a moderator on lishogi.org.</string>
-	<string name="gotItThanks" comment="Button that dismisses the request to confirm an official title.">Got it, thanks!</string>
-	<string name="noOfficialTitle" comment="Button that answers and dismisses the request to confirm an official shogi title.">I don\'t have an official title</string>
-	<string name="closedAccount" comment="Badge next to the username on the profile of a closed account. Uppercase in English for emphasis.">CLOSED</string>
+	<string name="congratulationsRatingThreshold" comment="Heading of a box shown to strong players on their own profile. %s is a rating number.">Parabéns por traspasar o limiar de puntuación de %s!</string>
+	<string name="titleVerificationReason" comment="Text below the congratulations heading. A title is an official shogi title or rank such as Professional; titled players are asked to prove who they are.">Para asegurarnos de que os xogadores honestos non son falsamente acusados de trampulleiros, solicitamos ós xogadores con título que se identifiquen. Podes confirmar o teu título e decidir permanecer no anonimato. Non revelaremos a túa identidade.</string>
+	<string name="titleVerificationContact" comment="How to confirm an official shogi title. %s is a contact email address.">Por favor, ponte en contacto con nós en %s. Tamén podes contactar cun moderador en lishogi.org.</string>
+	<string name="gotItThanks" comment="Button that dismisses the request to confirm an official title.">Cacheino, grazas!</string>
+	<string name="noOfficialTitle" comment="Button that answers and dismisses the request to confirm an official shogi title.">Non teño un título oficial</string>
+	<string name="closedAccount" comment="Badge next to the username on the profile of a closed account. Uppercase in English for emphasis.">PECHADO</string>
 	<plurals name="ratingOverNbGames" comment="Tooltip on a rating. %1$s is a variant or rating category name, %2$s the number of games the rating is based on.">
-		<item quantity="one">%1$s rating over %2$s game</item>
-		<item quantity="other">%1$s rating over %2$s games</item>
+		<item quantity="one">Puntuación en %1$s tras %2$s partida</item>
+		<item quantity="other">Puntuación en %1$s tras %2$s partidas</item>
 	</plurals>
 	<string name="emailUsage" comment="Help below the email field of the registration form.">We will only use it for your account, such as signup confirmation, login links and password reset.</string>
 	<string name="magicLinkExplanation" comment="Explanation on the page for logging in without a password.">We will send you an email containing a link to log you in.</string>
