@@ -1078,33 +1078,33 @@
 	<string name="emailConfirmHelp" comment="Title and heading of the page helping with a missing registration email.">Axuda para a confirmación do correo</string>
 	<string name="didNotReceiveConfirmation" comment="First sentence of the page helping with a missing registration email.">Rexistrácheste pero non recibiches o correo de confirmación?</string>
 	<string name="whatUsernameDidYouCreate" comment="Help below the username field on the page about a missing registration email.">Que nome de usuario creaches?</string>
-	<string name="noUserByNameX" comment="Answer on the page about a missing registration email. %s is a username.">We couldn\'t find any user by this name: %s.</string>
-	<string name="youCanUseItToX" comment="Follows 'We couldn't find any user by this name'; 'it' is the username. %s is the link 'create a new account'.">You can use it to %s.</string>
-	<string name="createNewAccount" comment="Link text inserted into 'You can use it to %s.'">create a new account</string>
-	<string name="emailSentToX" comment="Answer on the page about a missing registration email. %s is a partly hidden email address.">We have sent an email to %s.</string>
-	<string name="emailTakesTime" comment="Follows 'We have sent an email to %s.'">It can take some time to arrive.</string>
-	<string name="waitTenMinutes" comment="Follows 'It can take some time to arrive.' Shown in bold.">Wait 10 minutes and refresh your email inbox.</string>
-	<string name="checkSpamFolder" comment="Advice on the page about a missing registration email.">Also check your spam folder, it might end up there. If so, mark it as NOT spam.</string>
-	<string name="sendUsThisEmail" comment="Followed by an English text to copy into an email.">If everything else fails, then send us this email:</string>
-	<string name="copyAndSendToX" comment="Below an English text to copy into an email. %s is a contact email address.">Copy and paste the above text and send it to %s</string>
-	<string name="weWillComeBackToYou" comment="What happens after the reader asks for help by email.">We will come back to you shortly to help you complete your signup.</string>
-	<string name="userXIsConfirmed" comment="Answer on the page about a missing registration email. %s is a username.">The user %s is successfully confirmed.</string>
-	<string name="youCanX" comment="%s is the link 'login right now as (username)'.">You can %s.</string>
-	<string name="loginRightNowAsX" comment="Link text inserted into 'You can %s.' %s is a username.">login right now as %s</string>
-	<string name="noConfirmationNeeded" comment="Follows 'The user %s is successfully confirmed.'">You do not need a confirmation email.</string>
-	<string name="accountXIsClosed" comment="Answer on the page about a missing registration email. %s is a username.">The account %s is closed.</string>
-	<string name="accountXHasNoEmail" comment="Answer on the page about a missing registration email. %s is a username.">The account %s doesn\'t have an email.</string>
-	<string name="visitTheX" comment="Follows 'The account %s doesn't have an email.' %s is the link 'contact page'.">Visit the %s.</string>
-	<string name="contactPage" comment="Link text inserted into 'Visit the %s.'">contact page</string>
-	<string name="youOrXTooManyGames" comment="Error when choosing an opponent for a challenge. %s is a username.">You or %s have too many ongoing games.</string>
+	<string name="noUserByNameX" comment="Answer on the page about a missing registration email. %s is a username.">Non puidemos atopar un usuario con este nome: %s.</string>
+	<string name="youCanUseItToX" comment="Follows 'We couldn't find any user by this name'; 'it' is the username. %s is the link 'create a new account'.">Podes empregalo para %s.</string>
+	<string name="createNewAccount" comment="Link text inserted into 'You can use it to %s.'">crear unha nova conta</string>
+	<string name="emailSentToX" comment="Answer on the page about a missing registration email. %s is a partly hidden email address.">Enviámosche un correo a %s.</string>
+	<string name="emailTakesTime" comment="Follows 'We have sent an email to %s.'">Pode tardar un tempo en chegar.</string>
+	<string name="waitTenMinutes" comment="Follows 'It can take some time to arrive.' Shown in bold.">Agarda 10 minutos e refresca a túa caixa de correo.</string>
+	<string name="checkSpamFolder" comment="Advice on the page about a missing registration email.">Comproba tamén o teu cartafol de correos non solicitados, puido rematar aí. Se foi así, quítalle a marca de correo non desexado.</string>
+	<string name="sendUsThisEmail" comment="Followed by an English text to copy into an email.">Se todo falla, entón envíanos este correo:</string>
+	<string name="copyAndSendToX" comment="Below an English text to copy into an email. %s is a contact email address.">Copia e pega o texto de máis arriba e envíao a %s</string>
+	<string name="weWillComeBackToYou" comment="What happens after the reader asks for help by email.">Volveremos dentro de pouco para axudarche a completar o teu rexistro.</string>
+	<string name="userXIsConfirmed" comment="Answer on the page about a missing registration email. %s is a username.">O usuario %s foi confirmado correctamente.</string>
+	<string name="youCanX" comment="%s is the link 'login right now as (username)'.">Podes %s.</string>
+	<string name="loginRightNowAsX" comment="Link text inserted into 'You can %s.' %s is a username.">iniciar a sesión agora mesmo coma %s</string>
+	<string name="noConfirmationNeeded" comment="Follows 'The user %s is successfully confirmed.'">Non precisas dun correo de confirmación.</string>
+	<string name="accountXIsClosed" comment="Answer on the page about a missing registration email. %s is a username.">A conta %s está pechada.</string>
+	<string name="accountXHasNoEmail" comment="Answer on the page about a missing registration email. %s is a username.">A conta %s non ten un enderezo de correo asociado.</string>
+	<string name="visitTheX" comment="Follows 'The account %s doesn't have an email.' %s is the link 'contact page'.">Visita a %s.</string>
+	<string name="contactPage" comment="Link text inserted into 'Visit the %s.'">páxina de contacto</string>
+	<string name="youOrXTooManyGames" comment="Error when choosing an opponent for a challenge. %s is a username.">Ti ou %s tedes demasiadas partidas en xogo.</string>
 	<plurals name="bannedForXMinutes" comment="Error after trying to start a game. %s is a number of minutes. A rage quit is leaving a lost game without resigning.">
-		<item quantity="one">Banned from playing for %s minute. Reason: Too many aborts, unplayed games, or rage quits.</item>
-		<item quantity="other">Banned from playing for %s minutes. Reason: Too many aborts, unplayed games, or rage quits.</item>
+		<item quantity="one">Non che permitimos xogar durante %s minuto. Razón: demasiadas partidas abortadas, partidas non xogadas ou abandonos por frustración.</item>
+		<item quantity="other">Non che permitimos xogar durante %s minutos. Razón: demasiadas partidas abortadas, partidas non xogadas ou abandonos por frustración.</item>
 	</plurals>
-	<string name="alreadyPlayingX" comment="Error after trying to start another game. %s is the opponent's name.">You are already playing %s</string>
-	<string name="failedToCreateRematch" comment="Error popup when a rematch challenge cannot be sent.">Sorry, couldn\'t create the rematch.</string>
-	<string name="thereIsAGameInProgress" comment="Browser warning when leaving the page during a game with a clock.">There is a game in progress!</string>
-	<string name="accessDenied" comment="Title of an error page. 403 is the error code.">403 - Access denied!</string>
+	<string name="alreadyPlayingX" comment="Error after trying to start another game. %s is the opponent's name.">Xa estás a xogar con %s</string>
+	<string name="failedToCreateRematch" comment="Error popup when a rematch challenge cannot be sent.">Sentímolo, non puidemos crear o desquite.</string>
+	<string name="thereIsAGameInProgress" comment="Browser warning when leaving the page during a game with a clock.">Hai unha partida en xogo!</string>
+	<string name="accessDenied" comment="Title of an error page. 403 is the error code.">403 - Acceso denegado!</string>
 	<string name="notAuthorizedToAccessPage" comment="Text of the access denied page.">You tried to visit a page you\'re not authorized to access.</string>
 	<string name="simultaneousExhibition" comment="Link to a simul from a game in game lists. Singular noun: one player plays many opponents at once.">Simultaneous exhibition</string>
 	<string name="simulLabel" comment="Short uppercase link above a host's games, leading back to the simul (simultaneous exhibition).">SIMUL</string>
