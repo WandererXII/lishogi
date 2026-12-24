@@ -24,7 +24,7 @@ final class RankingApi(
   implicit private val rankingBSONHandler: BSONDocumentHandler[Ranking] = Macros.handler[Ranking]
 
   def save(user: User, perfType: PerfType, perf: Perf): Funit =
-    (user.rankable && perf.nb >= 2) ?? coll.update
+    (user.enabled && user.rankable && perf.nb >= 2) ?? coll.update
       .one(
         $id(makeId(user.id, perfType)),
         $doc(
