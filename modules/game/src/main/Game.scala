@@ -732,6 +732,7 @@ object Game {
   val syntheticId = "synthetic"
 
   val maxPlayingRealtime = 100 // plus 200 correspondence games
+  val maxPlaying         = 300
 
   def maxPlies(variant: Variant) =
     if (variant.chushogi) 1000

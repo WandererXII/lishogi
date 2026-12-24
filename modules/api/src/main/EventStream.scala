@@ -44,16 +44,20 @@ final class EventStream(
     // kill previous one if any
     Bus.publish(PoisonPill, s"eventStreamFor:${me.id}")
 
-    blueprint mapMaterializedValue { queue =>
-      gamesInProgress map { gameJson(_, "gameStart", me) } foreach queue.offer
-      challenges map challengeJson("challenge") map some foreach queue.offer
+    // kept out of the queue, which drops events when full
+    val initial =
+      gamesInProgress.map(gameJson(_, "gameStart", me)) :::
+        challenges.map(c => challengeJson("challenge")(c).some)
 
+    val live = blueprint mapMaterializedValue { queue =>
       val actor = system.actorOf(Props(mkActor(me, queue)))
 
       queue.watchCompletion().foreach { _ =>
         actor ! PoisonPill
       }
     }
+
+    Source(initial).concat(live)
   }
 
   private def mkActor(me: User, queue: SourceQueueWithComplete[Option[JsObject]]): Actor =

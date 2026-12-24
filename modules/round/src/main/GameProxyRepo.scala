@@ -58,7 +58,10 @@ final class GameProxyRepo(
     gameIfPresent(playerRef.gameId) dmap { _ flatMap { _ playerIdPov playerRef.playerId } }
 
   def urgentGames(user: lila.user.User): Fu[List[Pov]] =
-    gameRepo urgentPovsUnsorted user flatMap {
+    urgentGamesMax(user, Game.maxPlayingRealtime)
+
+  def urgentGamesMax(user: lila.user.User, max: Int): Fu[List[Pov]] =
+    gameRepo.urgentPovsUnsorted(user, max) flatMap {
       _.map { pov =>
         gameIfPresent(pov.gameId) dmap { _.fold(pov)(pov.withGame) }
       }.sequenceFu map { povs =>

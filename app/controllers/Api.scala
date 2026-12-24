@@ -293,7 +293,7 @@ final class Api(
 
   def eventStream =
     Scoped(_.Bot.Play, _.Board.Play, _.Challenge.Read) { _ => me =>
-      env.round.proxyRepo.urgentGames(me) flatMap { povs =>
+      env.round.proxyRepo.urgentGamesMax(me, lila.game.Game.maxPlaying) flatMap { povs =>
         env.challenge.api.createdByDestId(me.id) map { challenges =>
           sourceToNdJsonOption(env.api.eventStream(me, povs.map(_.game), challenges))
         }
