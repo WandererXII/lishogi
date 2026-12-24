@@ -95,8 +95,12 @@ final private[team] class TeamForm(
       .map(_.name)
       .mkString(", ")
 
-  private def teamExists(setup: TeamSetup) =
-    teamRepo.coll.exists($id(Team nameToId setup.trim.name))
+  private def teamExists(setup: TeamSetup) = {
+    val id   = Team nameToId setup.trim.name
+    val slug = lila.common.String slugify setup.trim.name
+    // older teams can have the slug without the prefix
+    teamRepo.coll.exists($inIds(id :: (id == s"n-$slug").option(slug).toList))
+  }
 }
 
 private[team] case class TeamSetup(

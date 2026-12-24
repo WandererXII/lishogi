@@ -97,11 +97,17 @@ object Team {
   private val reservedIds =
     Set("new", "me", "leader", "all", "requests", "search", "autocomplete", "of")
 
+  // the team chat has the id of the team, in the same collection as the other chats:
+  // the site chatroom, and games, tournaments, simuls and studies with their 8 character ids
+  private def isOtherChatId(slug: String) =
+    slug == lila.chat.Chat.chatroomId.value ||
+      (slug.sizeIs == 8 && slug.forall(_.isLetterOrDigit))
+
   def nameToId(name: String) =
     (lila.common.String slugify name) pipe { slug =>
       // if most chars are not latin, go for random slug
-      val id =
-        if (slug.sizeIs > (name.size / 2)) slug else lila.common.ThreadLocalRandom nextString 8
-      if (reservedIds(id)) s"n-$id" else id
+      if (slug.sizeIs <= (name.size / 2)) lila.common.ThreadLocalRandom nextString 8
+      else if (reservedIds(slug) || isOtherChatId(slug)) s"n-$slug"
+      else slug
     }
 }
