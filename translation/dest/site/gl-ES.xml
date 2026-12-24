@@ -165,7 +165,7 @@
 	<string name="players" comment="Plural noun: players of the game or event. Page title, menu link, table column headings, form labels, tab and chart axis label.">Xogadores</string>
 	<string name="friends" comment="Plural noun. Heading of the friends section in the message search, and the name of a game source (games played against a friend by direct challenge).">Amizades</string>
 	<string name="discussions" comment="Plural noun: heading of the list of your private message conversations in the message search results.">Conversas</string>
-	<string name="today" comment="Today: date separator in private messages (shown in capitals) and label of the day's best puzzle storm score.">Hoxe</string>
+	<string name="today" comment="Today: date separator in private messages (shown in capitals).">Hoxe</string>
 	<string name="yesterday" comment="Date separator between private messages, shown in capital letters.">Onte</string>
 	<string name="minutesPerSide" comment="Label of the main clock time slider in the game setup dialog: minutes each player gets. Followed by a colon and the value.">Minutos por bando</string>
 	<string name="variant" comment="Noun, singular: the shogi variant (rule set). Form and filter label, often followed by a colon, and a divider row above variant games in the lobby list.">Variante</string>
@@ -437,8 +437,6 @@
 	<string name="viewChallenge" comment="Verb: button in a tournament pairing window that opens the pending challenge (game invitation).">Ver o desafío</string>
 	<string name="noChallenges" comment="Empty state of the list of game challenges.">Non hai retos</string>
 	<string name="player" comment="Noun: table column heading in tournament standings, and the stand-in name in lines like Player joined the game when the player has no account.">Xogador</string>
-	<string name="list" comment="Noun: tooltip of the icon that switches the lobby to the list view.">Lista</string>
-	<string name="graph" comment="Noun: tooltip of the icon that switches the lobby to the graph (chart) view.">Gráfica</string>
 	<string name="openTournaments" comment="Heading of the home page box listing tournaments that can be joined now. Open is an adjective, not the verb.">Torneos abertos</string>
 	<string name="duration" comment="Noun: how long a tournament or game lasts. Label in the tournament form and game search, also used lowercase before a colon in link previews.">Duración</string>
 	<string name="winner" comment="Noun: label of the game search field choosing which player won the game.">Gañador</string>
@@ -634,7 +632,7 @@
 	<string name="watch" comment="Verb: top navigation menu title for watching games, TV and streams.">Ver</string>
 	<string name="streamersMenu" comment="Plural noun: people who broadcast live video (e.g. on Twitch or YouTube). Menu link and home page link to the list.">Presentadores</string>
 	<string name="webmasters" comment="Link in the help pages side menu, to the page for website owners about embedding lishogi content on their own sites.">Administradores web</string>
-	<string name="aboutX" comment="Link to an information page. %s is a proper name: Lishogi, lishogi.org or Tsume Storm (a puzzle mode).">Acerca de %s</string>
+	<string name="aboutX" comment="Link to an information page. %s is a proper name: Lishogi or lishogi.org.">Acerca de %s</string>
 	<string name="xIsAFreeYLibreOpenSourceShogiServer" comment="About text on the home page for visitors. %1$s is the site name Lishogi, %2$s is a link with the separately translated word 'really'. Free means at no cost, libre means freedom.">%1$s é un servidor de shogi de código aberto, gratuíto (%2$s), libre, e sen publicidade.</string>
 	<string name="really" comment="Link text inserted in brackets after 'free' in the home page about sentence, meaning 'truly free'.">de verdade</string>
 	<string name="contribute" comment="Verb: link in the help pages side menu to the page on how to help the lishogi project. Also the page's topic.">Contribuír</string>
@@ -901,6 +899,7 @@
 	<string name="back" comment="Verb: link, button or tooltip to go back to the previous view.">Volver</string>
 	<string name="preview" comment="Button for study authors that shows the interactive lesson as readers see it.">Vista previa</string>
 	<string name="variantNotSupported" comment="Shown in the engine box when the engine cannot analyse the current variant, e.g. chushogi or annanshogi.">Variante non admitida</string>
+	<string name="offerNoLongerAvailable" comment="Disabled join button in the dialog for joining a lobby game: someone else took the offer or it was withdrawn. Keep short.">No longer available</string>
 	<string name="readyToPlay" comment="Tooltip on a marker on a lobby preset button: the game can start immediately (computer game or an opponent already waiting).">Listo para xogar</string>
 	<string name="generalShogiDiscussionForum" comment="Forum category title: general talk about shogi.">Conversa xeral sobre Shogi</string>
 	<string name="gameAnalysisForum" comment="Forum category title: a section where players discuss and analyse games.">Análise de partidas</string>
