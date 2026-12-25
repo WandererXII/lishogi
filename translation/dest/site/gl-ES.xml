@@ -1239,7 +1239,7 @@
 	<string name="searchForUser" comment="Help of a keyboard shortcut.">Buscar un usuario</string>
 	<string name="typeACommand" comment="Help of a keyboard shortcut.">Escribir un comando</string>
 	<string name="focusChatInput" comment="Help of a keyboard shortcut: puts the cursor into the chat field.">Poñer o cursor na sala de conversa</string>
-	<string name="closeModals" comment="Help of the Escape key. A modal is a dialog window over the page.">Close modals like this one</string>
+	<string name="closeModals" comment="Help of the Escape key. A modal is a dialog window over the page.">Pechar os cadros de diálogo</string>
 	<string name="clickToExpand" comment="Tooltip on a game link in a text that turns into a board after a click.">Click to expand</string>
 	<string name="blocking" comment="Button text while a user is being blocked.">Blocking...</string>
 	<string name="failedToBlock" comment="Error popup when blocking a user fails.">Failed to block</string>
