@@ -62,7 +62,7 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
     }
     return [];
   }
-  const instance = ctrl.getCeval();
+  const instance = ctrl.ceval;
   const hovering = instance.hovering();
   const { eval: nEval, sfen: nSfen, ceval: nCeval, threat: nThreat } = ctrl.node;
 

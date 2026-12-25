@@ -433,6 +433,19 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
       setAutoShapes,
       clearEvals: () => tree.removeCeval(),
       startCeval,
+      ongoing: false,
+      getNode: () => vm.node,
+      getOrientation: () => shogiground.state.orientation,
+      currentEvals: () => ({ client: vm.node.ceval }),
+      nextNodeBest,
+      outcome,
+      isImpasse,
+      showComputer: vm.showComputer,
+      showEvalGauge,
+      threatMode,
+      toggleThreatMode,
+      toggleCeval,
+      playUsiList,
     });
   }
 
@@ -462,6 +475,10 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
 
   function nextNodeBest() {
     return treeOps.withMainlineChild(vm.node, n => (n.eval ? n.eval.best : undefined));
+  }
+
+  function showEvalGauge(): boolean {
+    return vm.showComputer() && ceval.showGauge() && ceval.enabled();
   }
 
   function getCeval() {
@@ -661,30 +678,13 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     curator: !!opts.curator,
     autoNext,
     autoNexting: () => autoNexting,
-    outcome,
-    isImpasse,
     toggleCeval,
     toggleThreatMode,
-    threatMode,
-    currentEvals() {
-      return { client: vm.node.ceval };
-    },
-    nextNodeBest,
     userMove,
     userDrop,
-    playUsiList,
-    showEvalGauge() {
-      return vm.showComputer() && ceval.showGauge() && ceval.enabled();
-    },
-    getOrientation() {
-      return shogiground.state.orientation;
-    },
-    getNode() {
-      return vm.node;
-    },
+    showEvalGauge,
     showComputer: vm.showComputer,
     redraw,
-    ongoing: false,
     playBestMove,
     session,
     allThemes: opts.themes && {

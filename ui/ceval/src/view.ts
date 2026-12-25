@@ -16,7 +16,7 @@ import { makeUsi, opposite, parseUsi } from 'shogiops/util';
 import { h, type VNode } from 'snabbdom';
 import { modelLabel } from './nets';
 import { settings } from './settings';
-import type { CevalCtrl, Eval, NodeEvals, ParentCtrl } from './types';
+import type { CevalCtrl, Eval, NodeEvals } from './types';
 import { unsupportedVariants } from './util';
 import * as winningChances from './winning-chances';
 
@@ -25,15 +25,15 @@ const gaugeTicks: VNode[] = [...Array(7).keys()].map(i =>
   h(i === 3 ? 'tick.zero' : 'tick', { attrs: { style: `height: ${(i + 1) * 12.5}%` } }),
 );
 
-function localEvalInfo(ctrl: ParentCtrl, evs: NodeEvals): MaybeVNodes {
-  const ceval = ctrl.getCeval();
+function localEvalInfo(ceval: CevalCtrl, evs: NodeEvals): MaybeVNodes {
+  const { getNode, nextNodeBest } = ceval.opts;
   if (!evs.client) {
-    if (!ceval.analysable(ctrl.getNode().sfen)) return [i18n('cannotAnalysePosition')];
-    if (ceval.failed() && !(evs.server && ctrl.nextNodeBest())) return [i18n('engineFailedToLoad')];
+    if (!ceval.analysable(getNode().sfen)) return [i18n('cannotAnalysePosition')];
+    if (ceval.failed() && !(evs.server && nextNodeBest())) return [i18n('engineFailedToLoad')];
 
     const mb = ceval.downloadProgress() / 1024 / 1024;
     return [
-      evs.server && ctrl.nextNodeBest()
+      evs.server && nextNodeBest()
         ? i18n('usingServerAnalysis')
         : i18n('loadingEngine') + (mb >= 1 ? ` (${mb.toFixed(1)} MiB)` : ''),
     ];
@@ -75,19 +75,19 @@ function threatInfo(ceval: CevalCtrl, threat?: Tree.LocalEval | false): string {
   return t;
 }
 
-function threatButton(ctrl: ParentCtrl): VNode | null {
-  if (ctrl.disableThreatMode?.()) return null;
+function threatButton({ opts }: CevalCtrl): VNode | null {
+  if (opts.disableThreatMode?.()) return null;
   return h('button.show-threat', {
     class: {
-      active: ctrl.threatMode(),
-      hidden: !!ctrl.getNode().check,
+      active: opts.threatMode(),
+      hidden: !!opts.getNode().check,
     },
     attrs: {
       'data-icon': icons.target,
       title: `${i18n('showThreat')} (x)`,
     },
     hook: {
-      insert: vnode => (vnode.elm as HTMLElement).addEventListener('click', ctrl.toggleThreatMode),
+      insert: vnode => (vnode.elm as HTMLElement).addEventListener('click', opts.toggleThreatMode),
     },
   });
 }
@@ -120,9 +120,9 @@ export function getBestEval(evs: NodeEvals): Eval | undefined {
   return serverEv;
 }
 
-export function renderGauge(ctrl: ParentCtrl): VNode | undefined {
-  if (ctrl.ongoing || !ctrl.showEvalGauge()) return;
-  const bestEv = getBestEval(ctrl.currentEvals());
+export function renderGauge({ opts }: CevalCtrl): VNode | undefined {
+  if (opts.ongoing || !opts.showEvalGauge()) return;
+  const bestEv = getBestEval(opts.currentEvals());
   let ev: number;
   if (bestEv) {
     ev = winningChances.povChances('sente', bestEv);
@@ -133,23 +133,23 @@ export function renderGauge(ctrl: ParentCtrl): VNode | undefined {
     'div.eval-gauge',
     {
       class: {
-        reverse: ctrl.getOrientation() === 'gote',
+        reverse: opts.getOrientation() === 'gote',
       },
     },
     [h('div.gote', { attrs: { style: `height: ${100 - (ev + 1) * 50}%` } }), ...gaugeTicks],
   );
 }
 
-export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
-  const instance = ctrl.getCeval();
-  if (!instance.allowed() || !instance.possible || !ctrl.showComputer()) return;
-  const enabled = instance.enabled();
-  const evs = ctrl.currentEvals();
-  const threatMode = ctrl.threatMode();
-  const threat = threatMode && ctrl.getNode().threat;
+export function renderCeval(ceval: CevalCtrl): VNode | undefined {
+  const opts = ceval.opts;
+  if (!ceval.allowed() || !ceval.possible || !opts.showComputer()) return;
+  const enabled = ceval.enabled();
+  const evs = opts.currentEvals();
+  const threatMode = opts.threatMode();
+  const threat = threatMode && opts.getNode().threat;
   const bestEv = threat || getBestEval(evs);
-  const analysable = instance.analysable(ctrl.getNode().sfen);
-  const isImpasseOutcome = instance.enteringKingRule() && ctrl.isImpasse();
+  const analysable = ceval.analysable(opts.getNode().sfen);
+  const isImpasseOutcome = ceval.enteringKingRule() && opts.isImpasse();
   let pearl: VNode | string;
   let percent: number;
   if (bestEv && typeof bestEv.cp !== 'undefined') {
@@ -162,11 +162,11 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
   } else if (bestEv && defined(bestEv.mate)) {
     pearl = `#${bestEv.mate}`;
     percent = 100;
-  } else if (ctrl.outcome() || isImpasseOutcome || !analysable) {
+  } else if (opts.outcome() || isImpasseOutcome || !analysable) {
     pearl = '-';
     percent = 0;
   } else {
-    pearl = enabled && !instance.failed() ? h('i.ddloader') : h('i');
+    pearl = enabled && !ceval.failed() ? h('i.ddloader') : h('i');
     percent = 0;
   }
   if (threatMode) {
@@ -199,26 +199,26 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
   const body: Array<VNode | null> = enabled
     ? [
         h('div.engine', [
-          threatMode ? i18n('showThreat') : engineName(instance),
+          threatMode ? i18n('showThreat') : engineName(ceval),
           h(
             'span.info',
-            ctrl.outcome() || isImpasseOutcome
+            opts.outcome() || isImpasseOutcome
               ? [i18n('gameOver')]
               : threatMode
-                ? [threatInfo(instance, threat)]
-                : localEvalInfo(ctrl, evs),
+                ? [threatInfo(ceval, threat)]
+                : localEvalInfo(ceval, evs),
           ),
         ]),
         h('pearl', [pearl]),
       ]
     : [
         h('help', [
-          engineName(instance),
+          engineName(ceval),
           h('span', [
             h('br'),
             analysable
               ? i18n('inLocalBrowser')
-              : unsupportedVariants.includes(instance.variant.key)
+              : unsupportedVariants.includes(ceval.variant.key)
                 ? i18n('variantNotSupported')
                 : i18n('cannotAnalysePosition'),
           ]),
@@ -226,7 +226,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
         pearl && (analysable || bestEv) ? h('pearl', [pearl]) : null,
       ];
 
-  const disabled = instance.technology === 'none' || (!analysable && !enabled);
+  const disabled = ceval.technology === 'none' || (!analysable && !enabled);
   const switchButton: VNode = h(
     'div.switch',
     {
@@ -243,7 +243,7 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
           disabled,
         },
         hook: {
-          insert: vnode => (vnode.elm as HTMLElement).addEventListener('change', ctrl.toggleCeval),
+          insert: vnode => (vnode.elm as HTMLElement).addEventListener('change', opts.toggleCeval),
         },
       }),
       h('label', { attrs: { for: 'analyse-toggle-ceval' } }),
@@ -255,10 +255,10 @@ export function renderCeval(ctrl: ParentCtrl): VNode | undefined {
     {
       class: {
         enabled,
-        computing: percent < 100 && instance.isComputing(),
+        computing: percent < 100 && ceval.isComputing(),
       },
     },
-    [switchButton, progressBar, ...body, threatButton(ctrl), ...settings(instance)],
+    [switchButton, progressBar, ...body, threatButton(ceval), ...settings(ceval)],
   );
 }
 
@@ -284,27 +284,29 @@ function getElPvMoves(e: TouchEvent | MouseEvent): (string | null)[] {
   );
 }
 
-function checkHover(el: HTMLElement, instance: CevalCtrl): void {
+function checkHover(el: HTMLElement, ceval: CevalCtrl): void {
   requestIdleCallbackWithFallback(() => {
-    instance.setHovering(
+    ceval.setHovering(
       getElSfen(el),
       el.querySelector('div.pv:hover')?.getAttribute('data-usi') || undefined,
     );
   });
 }
 
-export function renderPvs(ctrl: ParentCtrl): VNode | undefined {
-  const instance = ctrl.getCeval();
-  if (!instance.allowed() || !instance.possible || !ctrl.showComputer() || !instance.enabled())
-    return;
-  const multiPv = Number.parseInt(instance.multiPv());
-  const node = ctrl.getNode();
-  let position = parseSfen(instance.variant.key, node.sfen, false);
+// the box can outlive the ceval it was created with, listeners need the latest one
+type PvBox = HTMLElement & { _ceval: CevalCtrl };
+
+export function renderPvs(ceval: CevalCtrl): VNode | undefined {
+  const opts = ceval.opts;
+  if (!ceval.allowed() || !ceval.possible || !opts.showComputer() || !ceval.enabled()) return;
+  const multiPv = Number.parseInt(ceval.multiPv());
+  const node = opts.getNode();
+  let position = parseSfen(ceval.variant.key, node.sfen, false);
   let pvs: Tree.PvData[];
   let threat = false;
   let pvMoves: (string | null)[];
   let pvIndex: number | null;
-  if (ctrl.threatMode() && node.threat) {
+  if (opts.threatMode() && node.threat) {
     pvs = node.threat.pvs;
     threat = true;
   } else if (node.ceval) pvs = node.ceval.pvs;
@@ -327,16 +329,16 @@ export function renderPvs(ctrl: ParentCtrl): VNode | undefined {
       attrs: { 'data-sfen': node.sfen },
       hook: {
         insert: vnode => {
-          const el = vnode.elm as HTMLElement;
+          const el = vnode.elm as PvBox;
+          el._ceval = ceval;
           el.addEventListener('mouseover', (e: MouseEvent) => {
-            const instance = ctrl.getCeval();
-            instance.setHovering(getElSfen(el), getElUsi(e));
+            el._ceval.setHovering(getElSfen(el), getElUsi(e));
             const pvBoard = (e.target as HTMLElement).dataset.board;
             if (pvBoard) {
               pvIndex = Number((e.target as HTMLElement).dataset.moveIndex);
               pvMoves = getElPvMoves(e);
               const [sfen, usi] = pvBoard.split('|');
-              instance.setPvBoard({ sfen, usi });
+              el._ceval.setPvBoard({ sfen, usi });
             }
           });
           el.addEventListener(
@@ -349,12 +351,12 @@ export function renderPvs(ctrl: ParentCtrl): VNode | undefined {
                 const pvBoard = pvMoves[pvIndex];
                 if (pvBoard) {
                   const [sfen, usi] = pvBoard.split('|');
-                  ctrl.getCeval().setPvBoard({ sfen, usi });
+                  el._ceval.setPvBoard({ sfen, usi });
                 }
               }
             }),
           );
-          el.addEventListener('mouseout', () => ctrl.getCeval().setHovering(getElSfen(el)));
+          el.addEventListener('mouseout', () => el._ceval.setHovering(getElSfen(el)));
           for (const event of ['touchstart', 'mousedown'] as const) {
             el.addEventListener(event, (e: TouchEvent | MouseEvent) => {
               const usiList = getElUsiList(e);
@@ -363,26 +365,30 @@ export function renderPvs(ctrl: ParentCtrl): VNode | undefined {
                 e.type === 'touchstart'
                   ? Number((e.target as HTMLElement).dataset?.moveIndex ?? 0)
                   : (pvIndex ?? 0);
-              if (usiList.length > index && !ctrl.threatMode()) {
-                ctrl.playUsiList(usiList.slice(0, index + 1));
+              if (usiList.length > index && !el._ceval.opts.threatMode()) {
+                el._ceval.opts.playUsiList(usiList.slice(0, index + 1));
                 e.preventDefault();
               }
             });
           }
           el.addEventListener('mouseleave', () => {
-            ctrl.getCeval().setPvBoard(null);
+            el._ceval.setPvBoard(null);
             pvIndex = null;
           });
-          checkHover(el, instance);
+          checkHover(el, ceval);
         },
-        postpatch: (_, vnode) => checkHover(vnode.elm as HTMLElement, instance),
+        postpatch: (_, vnode) => {
+          const el = vnode.elm as PvBox;
+          el._ceval = ceval;
+          checkHover(el, ceval);
+        },
       },
     },
     [
       ...[...Array(multiPv).keys()].map(i =>
         renderPv(threat, multiPv, pvs[i], position.isOk ? position.value : undefined),
       ),
-      renderPvBoard(ctrl),
+      renderPvBoard(ceval),
     ],
   );
 }
@@ -459,26 +465,25 @@ function renderPvMoves(pos: Position, pv: Usi[]): VNode[] {
   return vnodes;
 }
 
-function renderPvBoard(ctrl: ParentCtrl): VNode | undefined {
-  const instance = ctrl.getCeval();
-  const pvBoard = instance.pvBoard();
+function renderPvBoard(ceval: CevalCtrl): VNode | undefined {
+  const pvBoard = ceval.pvBoard();
   if (!pvBoard) {
     return;
   }
   const { sfen, usi } = pvBoard;
-  const orientation = ctrl.getOrientation();
+  const orientation = ceval.opts.getOrientation();
   const sgConfig: Config = {
     sfen: {
       board: sfen.split(' ')[0],
       hands: sfen.split(' ')[2],
     },
     hands: {
-      roles: handRoles(instance.variant.key),
-      inlined: instance.variant.key !== 'chushogi',
+      roles: handRoles(ceval.variant.key),
+      inlined: ceval.variant.key !== 'chushogi',
     },
     forsyth: {
-      fromForsyth: forsythToRole(instance.variant.key),
-      toForsyth: roleToForsyth(instance.variant.key),
+      fromForsyth: forsythToRole(ceval.variant.key),
+      toForsyth: roleToForsyth(ceval.variant.key),
     },
     lastDests: usiToSquareNames(usi),
     orientation,
@@ -490,7 +495,7 @@ function renderPvBoard(ctrl: ParentCtrl): VNode | undefined {
     },
   };
   const sgVNode = h(
-    `div.mini-board.v-${instance.variant.key}`,
+    `div.mini-board.v-${ceval.variant.key}`,
     h('div.sg-wrap', {
       hook: {
         insert: (vnode: any) => {

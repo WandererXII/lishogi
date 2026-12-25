@@ -1,5 +1,4 @@
-import type { CevalCtrl, NodeEvals } from 'ceval/types';
-import type { Prop } from 'common/common';
+import type { CevalCtrl } from 'ceval/types';
 import type { Deferred } from 'common/defer';
 import type { PrefTypes } from 'common/prefs';
 import type { StoredBooleanProp } from 'common/storage';
@@ -7,7 +6,7 @@ import type { KeyboardMove } from 'keyboard-move';
 import type { EngineCode } from 'shogi/engine-name';
 import type { Api as SgApi } from 'shogiground/api';
 import type { Config as SgConfig } from 'shogiground/config';
-import type { MoveOrDrop, Outcome, Piece } from 'shogiops/types';
+import type { MoveOrDrop, Piece } from 'shogiops/types';
 import type { TreeWrapper } from 'tree';
 import type PuzzleSession from './session';
 
@@ -56,16 +55,7 @@ interface AllThemes {
 export type PuzzleDifficulty = 'easiest' | 'easier' | 'normal' | 'harder' | 'hardest';
 
 export interface Controller extends KeyboardController {
-  nextNodeBest(): string | undefined;
-  outcome(): Outcome | undefined;
-  isImpasse(): boolean;
-  showEvalGauge: Prop<boolean>;
-  currentEvals(): NodeEvals;
-  ongoing: boolean;
-  playUsiList(usiList: string[]): void;
-  getOrientation(): Color;
-  threatMode: Prop<boolean>;
-  getNode(): Tree.Node;
+  showEvalGauge(): boolean;
   showComputer(): boolean;
   getData(): PuzzleData;
   getTree(): TreeWrapper;

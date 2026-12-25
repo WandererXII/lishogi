@@ -1,6 +1,6 @@
 import cevalCtrl from 'ceval/ctrl';
 import { cevalRestarter } from 'ceval/restarter';
-import type { CevalCtrl, EvalMeta, NodeEvals } from 'ceval/types';
+import type { CevalCtrl, EvalMeta } from 'ceval/types';
 import { isEvalBetter } from 'ceval/util';
 import { loadPieceSpriteByVariant } from 'common/assets';
 import {
@@ -277,15 +277,6 @@ export default class AnalyseCtrl {
   }
 
   bottomIsSente = (): boolean => this.bottomColor() === 'sente';
-
-  getOrientation(): Color {
-    // required by ui/ceval
-    return this.bottomColor();
-  }
-  getNode(): Tree.Node {
-    // required by ui/ceval
-    return this.node;
-  }
 
   turnColor(): Color {
     return plyColor(this.node.ply);
@@ -692,13 +683,6 @@ export default class AnalyseCtrl {
     this.redraw();
   }
 
-  currentEvals(): NodeEvals {
-    return {
-      server: this.node.eval,
-      client: this.node.ceval,
-    };
-  }
-
   nextNodeBest(): Usi | undefined {
     return treeOps.withMainlineChild(this.node, (n: Tree.Node) =>
       n.eval ? n.eval.best : undefined,
@@ -782,6 +766,20 @@ export default class AnalyseCtrl {
             : 'Changing the engine reloads the page. Unsaved moves and annotations will be lost.',
         ),
       redraw: this.redraw,
+      ongoing: this.ongoing,
+      getNode: () => this.node,
+      getOrientation: () => this.bottomColor(),
+      currentEvals: () => ({ server: this.node.eval, client: this.node.ceval }),
+      nextNodeBest: () => this.nextNodeBest(),
+      outcome: () => this.outcome(),
+      isImpasse: () => this.isImpasse(),
+      showComputer: () => this.showComputer(),
+      showEvalGauge: () => this.showEvalGauge(),
+      threatMode: () => this.threatMode(),
+      disableThreatMode: () => !!this.practice,
+      toggleThreatMode: this.toggleThreatMode,
+      toggleCeval: this.toggleCeval,
+      playUsiList: usiList => this.playUsiList(usiList),
       ...(this.opts.study
         ? {
             storageKeyPrefix: 'practice',
@@ -789,10 +787,6 @@ export default class AnalyseCtrl {
           }
         : {}),
     });
-  }
-
-  getCeval(): CevalCtrl {
-    return this.ceval;
   }
 
   outcome(node?: Tree.Node): Outcome | undefined {
@@ -852,10 +846,6 @@ export default class AnalyseCtrl {
     this.setAutoShapes();
     this.startCeval();
     this.redraw();
-  };
-
-  disableThreatMode = (): boolean => {
-    return !!this.practice;
   };
 
   showEvalGauge(): boolean {

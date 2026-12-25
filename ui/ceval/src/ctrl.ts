@@ -358,6 +358,7 @@ export default function (opts: CevalOpts): CevalCtrl {
   };
 
   return {
+    opts,
     get technology() {
       return technology;
     },

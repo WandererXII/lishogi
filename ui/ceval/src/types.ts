@@ -55,6 +55,21 @@ export interface CevalOpts {
   startCeval: () => void;
   confirmReload?: () => boolean;
   redraw: () => void;
+
+  ongoing: boolean;
+  getNode: () => Tree.Node;
+  getOrientation: () => Color;
+  currentEvals: () => NodeEvals;
+  nextNodeBest: () => Usi | undefined;
+  outcome: () => Outcome | undefined;
+  isImpasse: () => boolean;
+  showComputer: () => boolean;
+  showEvalGauge: () => boolean;
+  threatMode: () => boolean;
+  disableThreatMode?: () => boolean;
+  toggleThreatMode: () => void;
+  toggleCeval: () => void;
+  playUsiList: (usiList: Usi[]) => void;
 }
 
 export interface Hovering {
@@ -74,6 +89,7 @@ export interface Started {
 }
 
 export interface CevalCtrl {
+  readonly opts: CevalOpts;
   goDeeper(): void;
   canGoDeeper(): boolean;
   effectiveMaxDepth(): number;
@@ -114,24 +130,6 @@ export interface CevalCtrl {
   toggle(): void;
   destroy(): void;
   redraw(): void;
-}
-
-export interface ParentCtrl {
-  getCeval(): CevalCtrl;
-  nextNodeBest(): string | undefined;
-  disableThreatMode?: Prop<boolean>;
-  toggleThreatMode(): void;
-  toggleCeval(): void;
-  outcome(): Outcome | undefined;
-  isImpasse(): boolean;
-  showEvalGauge: Prop<boolean>;
-  currentEvals(): NodeEvals;
-  ongoing: boolean;
-  playUsiList(usiList: string[]): void;
-  getOrientation(): Color;
-  threatMode(): boolean;
-  getNode(): Tree.Node;
-  showComputer(): boolean;
 }
 
 export interface NodeEvals {

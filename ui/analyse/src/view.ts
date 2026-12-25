@@ -469,11 +469,11 @@ export default function (ctrl: AnalyseCtrl): VNode {
           ],
         ),
       ),
-      gaugeOn ? cevalView.renderGauge(ctrl) : null,
+      gaugeOn ? cevalView.renderGauge(ctrl.ceval) : null,
       gamebookPlayView ||
         h(addChapterId(study, 'div.analyse__tools'), [
-          cevalView.renderCeval(ctrl),
-          showCevalPvs ? cevalView.renderPvs(ctrl) : null,
+          cevalView.renderCeval(ctrl.ceval),
+          showCevalPvs ? cevalView.renderPvs(ctrl.ceval) : null,
           renderAnalyseMoves(ctrl, concealOf),
           gamebookEditView || forkView(ctrl, concealOf),
           retroView(ctrl) || practiceView(ctrl),

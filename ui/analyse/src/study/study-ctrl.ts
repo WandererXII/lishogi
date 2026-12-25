@@ -177,12 +177,12 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     const computer: boolean =
       !isGamebookPlay() && !!(data.chapter.features.computer || data.chapter.practice);
     if (!computer) {
-      ctrl.getCeval().stop();
-      ctrl.getCeval().enabled(false);
+      ctrl.ceval.stop();
+      ctrl.ceval.enabled(false);
       ctrl.threatMode(false);
       ctrl.practice = undefined;
     }
-    ctrl.getCeval().allowed(computer);
+    ctrl.ceval.allowed(computer);
   }
   configureAnalysis();
 

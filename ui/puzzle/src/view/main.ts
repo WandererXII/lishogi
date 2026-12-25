@@ -182,7 +182,7 @@ export default function (ctrl: Controller): VNode {
         },
         shogiground.renderBoard(ctrl),
       ),
-      cevalView.renderGauge(ctrl),
+      cevalView.renderGauge(ctrl.getCeval()),
       h('div.puzzle__tools', [
         // we need the wrapping div here
         // so the siblings are only updated when ceval is added
@@ -191,7 +191,9 @@ export default function (ctrl: Controller): VNode {
           {
             class: { active: showCeval },
           },
-          showCeval ? [cevalView.renderCeval(ctrl), cevalView.renderPvs(ctrl)] : h('div.ceval'),
+          showCeval
+            ? [cevalView.renderCeval(ctrl.getCeval()), cevalView.renderPvs(ctrl.getCeval())]
+            : h('div.ceval'),
         ),
         renderAnalyse(ctrl),
         feedbackView(ctrl),
