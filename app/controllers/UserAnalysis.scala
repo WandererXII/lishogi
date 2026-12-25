@@ -14,8 +14,6 @@ import lila.app._
 import lila.common.HTTPRequest
 import lila.common.IpAddress
 import lila.game.Pov
-import lila.round.Forecast.forecastJsonWriter
-import lila.round.Forecast.forecastStepJsonFormat
 import lila.study.JsonView.tagsWrites
 
 final class UserAnalysis(
@@ -45,16 +43,14 @@ final class UserAnalysis(
       val usis = get("moves").flatMap(ms => Usi.readList(ms.split('_').toList.take(300)))
       val pov  = usis.fold(makePov(decodedSfen, variant))(makePovWithUsis(decodedSfen, variant, _))
       val orientation = get("color").flatMap(shogi.Color.fromName) | pov.color
-      env.api.roundApi
-        .userAnalysisJson(
-          pov,
-          ctx.pref,
-          orientation,
-          owner = false,
-          me = ctx.me,
-        ) map { data =>
-        Ok(html.board.userAnalysis(data, pov)).enableSharedArrayBuffer
-      }
+      val data = env.api.roundApi.userAnalysisJson(
+        pov,
+        ctx.pref,
+        orientation,
+        owner = false,
+        me = ctx.me,
+      )
+      Ok(html.board.userAnalysis(data, pov)).enableSharedArrayBuffer.fuccess
     }
 
   private[controllers] def makePov(
@@ -106,29 +102,6 @@ final class UserAnalysis(
       initialSfen.flatMap(_.color) | shogi.Color.Sente,
     )
 
-  def forecastsBoard(gameId: String) =
-    Open { implicit ctx =>
-      OptionFuResult(env.round.proxyRepo game gameId) { game =>
-        myGameColor(game, !game.synthetic && game.playable) match {
-          case Some(myColor) =>
-            val pov = Pov(game, myColor)
-            for {
-              data <-
-                env.api.roundApi
-                  .userAnalysisJson(pov, ctx.pref, pov.color, owner = true, me = ctx.me)
-            } yield Ok(
-              html.board
-                .userAnalysis(
-                  data,
-                  pov,
-                  withForecast = true,
-                ),
-            ).noCache
-          case _ => Redirect(routes.Round.gameOrChallengeDefault(game.id)).fuccess
-        }
-      }
-    }
-
   private val NotationRateLimitPerIP = new lila.memo.RateLimit[IpAddress](
     credits = 15,
     duration = 1.minute,
@@ -173,56 +146,6 @@ final class UserAnalysis(
           )
       }(rateLimited(lila.i18n.I18nKeys.tooManyRequests.txt()).fuccess)
         .map(_ as JSON)
-    }
-
-  def forecasts(gameId: String) =
-    AuthBody(parse.json) { implicit ctx => _ =>
-      import lila.round.Forecast
-      OptionFuResult(env.round.proxyRepo game gameId) { game =>
-        myGameColor(game, game.playableEvenPaused) match {
-          case Some(myColor) =>
-            val pov = Pov(game, myColor)
-            ctx.body.body
-              .validate[Forecast.Steps]
-              .fold(
-                err => BadRequest(err.toString).fuccess,
-                forecasts =>
-                  env.round.forecastApi.save(pov, forecasts) >>
-                    env.round.forecastApi.loadForDisplay(pov) map {
-                      case None     => Ok(Json.obj("none" -> true))
-                      case Some(fc) => Ok(Json toJson fc) as JSON
-                    } recover { case Forecast.OutOfSync =>
-                      Ok(Json.obj("reload" -> true))
-                    },
-              )
-          case None => fuccess(theftResponse)
-        }
-      }
-    }
-
-  def forecastsOnMyTurn(gameId: String, usi: String) =
-    AuthBody(parse.json) { implicit ctx => _ =>
-      import lila.round.Forecast
-      OptionFuResult(env.round.proxyRepo game gameId) { game =>
-        myGameColor(game, game.playableEvenPaused) match {
-          case Some(myColor) =>
-            val pov = Pov(game, myColor)
-            ctx.body.body
-              .validate[Forecast.Steps]
-              .fold(
-                err => BadRequest(err.toString).fuccess,
-                forecasts => {
-                  val wait = 50 + (Forecast maxPlies forecasts min 10) * 50
-                  (env.round.forecastApi.playAndSave(pov, usi, forecasts) >>
-                    lila.common.Future.sleep(wait.millis) inject
-                    Ok(Json.obj("reload" -> true))) recover { case e: Exception =>
-                    BadRequest(jsonError(e.getMessage))
-                  }
-                },
-              )
-          case None => fuccess(theftResponse)
-        }
-      }
     }
 
   def help =

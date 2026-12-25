@@ -23,7 +23,6 @@ import { render as acplView } from './acpl';
 import { view as actionMenu, continueWithModal } from './action-menu';
 import * as control from './control';
 import type AnalyseCtrl from './ctrl';
-import forecastView from './forecast/forecast-view';
 import { view as forkView } from './fork';
 import * as shogiground from './ground';
 import type { ConcealOf } from './interfaces';
@@ -261,14 +260,12 @@ function allControls(ctrl: AnalyseCtrl) {
   const canJumpNext = !!ctrl.node.children[0];
 
   const canPractice = ctrl.ceval.possible && ctrl.ceval.allowed() && !ctrl.isGamebook();
-  const practice = ctrl.forecast
-    ? undefined
-    : {
-        title: i18n('practiceWithComputer'),
-        act: 'practice',
-        icon: icons.bullseye,
-        cls: { active: !!ctrl.practice, disabled: !canPractice },
-      };
+  const practice = {
+    title: i18n('practiceWithComputer'),
+    act: 'practice',
+    icon: icons.bullseye,
+    cls: { active: !!ctrl.practice, disabled: !canPractice },
+  };
   const study = ctrl.study;
 
   return boardControls({
@@ -503,7 +500,6 @@ export default function (ctrl: AnalyseCtrl): VNode {
         (study
           ? [studyView.side(study)]
           : [
-              ctrl.forecast ? forecastView(ctrl, ctrl.forecast) : null,
               !ctrl.synthetic && playable(ctrl.data)
                 ? h(
                     'div.back-to-game',

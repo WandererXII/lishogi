@@ -1,4 +1,3 @@
-import { ops as treeOps } from 'tree';
 import type AnalyseCtrl from './ctrl';
 import type { ServerEvalData } from './interfaces';
 
@@ -18,12 +17,6 @@ export interface Socket {
 
 export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
   let anaUsiTimeout: number | undefined;
-
-  // forecast mode: reload when opponent moves
-  if (ctrl.data.forecast)
-    setTimeout(() => {
-      send('startWatching', ctrl.data.game.id);
-    }, 1000);
 
   // chapter on the board, vm.chapterId is already the next one while it loads
   function currentChapterId(): string | undefined {
@@ -53,15 +46,6 @@ export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
     stepFailure() {
       clearTimeout(anaUsiTimeout);
       ctrl.reset();
-    },
-    sfen(e: any) {
-      if (
-        ctrl.forecast &&
-        e.id === ctrl.data.game.id &&
-        treeOps.last(ctrl.mainline)!.sfen.indexOf(e.sfen) !== 0
-      ) {
-        ctrl.forecast.reloadToLastPly();
-      }
     },
     analysisProgress(data: ServerEvalData) {
       ctrl.mergeAnalysisData(data);

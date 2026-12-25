@@ -26,6 +26,8 @@ export default class MoveOn {
 
   next = (force?: boolean): void => {
     const d = this.ctrl.data;
+    // stay on the page while the user is making conditional premoves
+    if (this.ctrl.forecast.active && !force) return;
     if (
       (!d.simul && finished(d)) ||
       d.player.spectator ||

@@ -7,13 +7,17 @@ import * as status from 'game/status';
 import { renderResult } from 'game/view/result';
 import { i18n, i18nFormatCapitalized } from 'i18n';
 import { colorName } from 'shogi/color-name';
-import { analysisLink, copyUrlAction, type MoveMenu } from 'shogi/move-list/context-menu';
+import {
+  analysisLink,
+  copyUrlAction,
+  type MoveMenu,
+  menuAction,
+} from 'shogi/move-list/context-menu';
 import { renderMoveTree } from 'shogi/move-list/tree';
 import { bindMoves, scrollToPath } from 'shogi/move-list/view';
 import { isHandicap } from 'shogiops/handicaps';
 import { h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
-import type { RoundData } from '../interfaces';
 import * as util from '../util';
 
 const autoScroll = throttle(100, (cont: HTMLElement, ctrl: RoundController) =>
@@ -34,12 +38,13 @@ export function renderGameResult(ctrl: RoundController): VNode | undefined {
 }
 
 function renderMoves(ctrl: RoundController): MaybeVNodes {
-  if (ctrl.mainline.length <= 1) return [];
+  if (!ctrl.tree.root.children.length) return [];
   return [
     ...renderMoveTree({
       root: ctrl.tree.root,
       path: ctrl.path,
       offset: game.plyOffset(ctrl.data),
+      moveClasses: (_, path) => ({ unsaved: ctrl.forecast.isUnsaved(path) }),
     }),
     renderGameResult(ctrl),
   ];
@@ -49,20 +54,33 @@ function moveMenu(ctrl: RoundController, path: Tree.Path): MoveMenu {
   const d = ctrl.data;
   const nodes = ctrl.tree.getNodeList(path);
   const node = nodes[nodes.length - 1];
+  const inGame = nodes.length <= ctrl.mainline.length && ctrl.mainline.includes(node);
   return {
     node,
     offset: game.plyOffset(d),
     items: [
-      copyUrlAction(`/${d.game.id}/${d.player.color}#${node.ply}`),
+      inGame ? copyUrlAction(`/${d.game.id}/${d.player.color}#${node.ply}`) : null,
       game.userAnalysable(d) ? analysisLink(d.game.variant.key, nodes, d.player.color) : null,
+      ctrl.forecast.isSaved(path)
+        ? menuAction(icons.trashBin, i18n('delete'), () => ctrl.forecast.remove(path))
+        : null,
     ],
   };
 }
 
 function renderButtons(ctrl: RoundController) {
-  const firstPly = ctrl.tree.root.ply;
-  const ply = ctrl.node.ply;
-  const lastPly = ctrl.lastNode().ply;
+  const { path } = ctrl;
+  const end = ctrl.gamePath();
+  const jumps: { icon: string; enabled: boolean; jump: () => void }[] = [
+    { icon: icons.first, enabled: path !== '', jump: () => ctrl.userJump('') },
+    { icon: icons.prev, enabled: path !== '', jump: () => ctrl.userJumpPlyDelta(-1) },
+    { icon: icons.next, enabled: ctrl.nextPath() !== path, jump: () => ctrl.userJumpPlyDelta(1) },
+    {
+      icon: icons.last,
+      enabled: path !== end || ctrl.forecast.active,
+      jump: ctrl.userJumpToEnd,
+    },
+  ];
   return h(
     'div.buttons',
     {
@@ -70,8 +88,8 @@ function renderButtons(ctrl: RoundController) {
         'mousedown',
         e => {
           const target = e.target as HTMLElement;
-          const ply = Number.parseInt(target.getAttribute('data-ply') || '');
-          if (!isNaN(ply)) ctrl.userJumpPly(ply);
+          const index = Number.parseInt(target.getAttribute('data-jump') || '');
+          if (!isNaN(index)) jumps[index].jump();
           else {
             const action =
               target.getAttribute('data-act') ||
@@ -91,29 +109,26 @@ function renderButtons(ctrl: RoundController) {
           'data-icon': icons.loop,
         },
       }),
-      ...[
-        [icons.first, firstPly],
-        [icons.prev, ply - 1],
-        [icons.next, ply + 1],
-        [icons.last, lastPly],
-      ].map((b, i) => {
-        const toPly = b[1] as number;
-        const enabled = toPly !== ply && toPly >= firstPly && toPly <= lastPly;
-        return h('button.fbt', {
+      ...jumps.map(({ icon, enabled }, i) =>
+        h('button.fbt', {
           class: { glowing: i === 3 && ctrl.isLate() },
           attrs: {
             disabled: !enabled,
-            'data-icon': b[0],
-            'data-ply': enabled ? toPly : '-',
+            'data-icon': icon,
+            'data-jump': i,
           },
-        });
-      }),
+        }),
+      ),
     ],
   );
 }
 
-function initMessage(d: RoundData) {
-  return game.playable(d) && d.game.plies === 0 && !d.player.spectator
+function initMessage(ctrl: RoundController) {
+  const d = ctrl.data;
+  return !ctrl.forecast.hasVariations() &&
+    game.playable(d) &&
+    d.game.plies === 0 &&
+    !d.player.spectator
     ? h('div.message', util.justIcon(icons.infoCircle), [
         h('div', [
           i18nFormatCapitalized(
@@ -134,7 +149,6 @@ function col1Button(ctrl: RoundController, dir: number, icon: string, disabled: 
     attrs: {
       disabled: disabled,
       'data-icon': icon,
-      'data-ply': ctrl.node.ply + dir,
     },
     hook: util.bind(
       'mousedown',
@@ -150,10 +164,9 @@ function col1Button(ctrl: RoundController, dir: number, icon: string, disabled: 
 }
 
 export function render(ctrl: RoundController): VNode | undefined {
-  const d = ctrl.data;
   const col1 = isCol1();
   const moves =
-    ctrl.replayEnabledByPref() &&
+    (ctrl.replayEnabledByPref() || ctrl.forecast.hasVariations()) &&
     h(
       `div.moves.move-list${col1 ? '' : '.tview2.tview2-column'}`,
       {
@@ -180,13 +193,13 @@ export function render(ctrl: RoundController): VNode | undefined {
         },
         [
           renderButtons(ctrl),
-          initMessage(d) ||
+          initMessage(ctrl) ||
             (moves
               ? col1
                 ? h('div.col1-moves', [
                     col1Button(ctrl, -1, icons.prev, ctrl.node === ctrl.tree.root),
                     moves,
-                    col1Button(ctrl, 1, icons.next, !ctrl.replaying()),
+                    col1Button(ctrl, 1, icons.next, ctrl.nextPath() === ctrl.path),
                   ])
                 : h(
                     'div.areplay',

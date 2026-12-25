@@ -30,13 +30,20 @@ export interface RoundData extends GameData {
   clock?: ClockData;
   pref: Pref;
   usis: Usi[];
-  forecastCount?: number;
+  forecast?: ForecastStep[][];
   correspondence?: CorresClockData;
   tv?: Tv;
   userTv?: {
     id: string;
   };
   expiration?: Expiration;
+}
+
+export interface ForecastStep {
+  ply: Ply;
+  usi: Usi;
+  sfen: Sfen;
+  check?: boolean;
 }
 
 interface Expiration {

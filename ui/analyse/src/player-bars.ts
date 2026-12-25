@@ -12,8 +12,6 @@ import type AnalyseCtrl from './ctrl';
 import { findTag } from './study/study-chapters';
 
 export function renderPlayerBars(ctrl: AnalyseCtrl): VNode[] | undefined {
-  if (ctrl.forecast) return;
-
   const sente = findPlayer(ctrl, 'sente');
   const gote = findPlayer(ctrl, 'gote');
 

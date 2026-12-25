@@ -53,8 +53,6 @@ import { Ctrl as ActionMenuCtrl } from './action-menu';
 import { compute as computeAutoShapes, getIllegalShape } from './auto-shape';
 import { Autoplay, type AutoplayDelay } from './autoplay';
 import { type EvalCache, make as makeEvalCache } from './eval-cache';
-import { make as makeForecast } from './forecast/forecast-ctrl';
-import type { ForecastCtrl } from './forecast/interfaces';
 import { type ForkCtrl, make as makeFork } from './fork';
 import { makeConfig } from './ground';
 import type { AnalyseData, AnalyseOpts, NvuiPlugin, ServerEvalData } from './interfaces';
@@ -88,7 +86,6 @@ export default class AnalyseCtrl {
   // sub controllers
   actionMenu!: ActionMenuCtrl;
   autoplay!: Autoplay;
-  forecast?: ForecastCtrl;
   retro?: RetroCtrl;
   fork!: ForkCtrl;
   practice?: PracticeCtrl;
@@ -137,8 +134,6 @@ export default class AnalyseCtrl {
     readonly redraw: Redraw,
   ) {
     this.data = opts.data;
-
-    if (this.data.forecast) this.forecast = makeForecast(this.data.forecast, this.data, redraw);
 
     if (li.modules.analyseNvui) this.nvui = li.modules.analyseNvui(redraw);
 

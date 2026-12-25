@@ -10,7 +10,7 @@ import lila.app.ui.ScalatagsTemplate._
 
 object userAnalysis {
 
-  def apply(data: JsObject, pov: lila.game.Pov, withForecast: Boolean = false)(implicit
+  def apply(data: JsObject, pov: lila.game.Pov)(implicit
       ctx: Context,
   ) =
     views.html.base.layout(
@@ -18,7 +18,6 @@ object userAnalysis {
       variant = pov.game.variant.some,
       moreCss = frag(
         cssTag("analyse.free"),
-        withForecast option cssTag("analyse.forecast"),
         ctx.blind option cssTag("round.nvui"),
       ),
       moreJs = frag(

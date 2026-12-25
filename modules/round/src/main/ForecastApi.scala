@@ -48,24 +48,27 @@ final class ForecastApi(coll: Coll, tellRound: TellRound)(implicit
       usiMove: String,
       steps: Forecast.Steps,
   ): Funit =
-    if (!pov.isMyTurn) funit
+    if (!pov.isMyTurn) fufail(Forecast.OutOfSync)
     else
       Usi(usiMove).orElse(UciToUsi(usiMove)).fold[Funit](fufail(s"Invalid move $usiMove on $pov")) {
         usi =>
-          val promise = Promise[Unit]()
-          tellRound(
-            pov.gameId,
-            actorApi.round.HumanPlay(
-              playerId = PlayerId(pov.playerId),
-              usi = usi,
-              ply = pov.game.plies,
-              blur = true,
-              promise = promise.some,
-            ),
-          )
+          val saved = if (firstStep(steps).isEmpty) clearPov(pov) else saveSteps(pov, steps)
           // saved before the move, so they're ready if the opponent replies at once
-          saveSteps(pov, steps) >> promise.future.recoverWith { case e: Exception =>
-            clearPov(pov) >> fufail(e)
+          saved >> {
+            val promise = Promise[Unit]()
+            tellRound(
+              pov.gameId,
+              actorApi.round.HumanPlay(
+                playerId = PlayerId(pov.playerId),
+                usi = usi,
+                ply = pov.game.plies,
+                blur = true,
+                promise = promise.some,
+              ),
+            )
+            promise.future.recoverWith { case e: Exception =>
+              clearPov(pov) >> fufail(e)
+            }
           }
       }
 

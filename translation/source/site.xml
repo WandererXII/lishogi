@@ -817,15 +817,16 @@
 	<string name="yourXRatingIsTooFarFromY" comment="Error when a challenge is refused because of the rating gap. %1$s is a time control or variant name (e.g. Blitz), %2$s is the other player's username. You is the challenger.">Your %1$s rating is too far from %2$s.</string>
 	<string name="cannotChallengeDueToProvisionalXRating" comment="Error when a challenge is refused because the challenger's rating is still provisional. %s is a time control or variant name, e.g. Blitz.">Cannot challenge due to provisional %s rating.</string>
 	<string name="xOnlyAcceptsChallengesFromFriends" comment="Error shown when you try to challenge a player to a game. %s is that player's username; friends means people that player follows.">%s only accepts challenges from friends.</string>
-	<string name="conditionalPremoves" comment="Correspondence feature where a player pre-enters replies to possible opponent moves. Button tooltip and panel heading.">Conditional premoves</string>
-	<string name="addCurrentVariation" comment="Button in correspondence games: save the moves shown after it as conditional premoves.">Add current variation</string>
+	<string name="conditionalPremoves" comment="Correspondence feature where a player pre-enters replies to possible opponent moves. Panel heading.">Conditional premoves</string>
+	<string name="addCurrentVariation" comment="Button in correspondence games: save the moves on the board as conditional premoves.">Add current variation</string>
 	<string name="playVariationToCreateConditionalPremoves" comment="Instruction in the conditional premoves panel of correspondence games: make moves on the board to plan your replies in advance.">Play a variation to create conditional premoves</string>
-	<string name="noConditionalPremoves" comment="Fragment under Play %s on a button: nothing else will be saved. Conditional premoves are replies planned in advance.">No conditional premoves</string>
 	<string name="playX" comment="Button (imperative) confirming your move in a correspondence game. %s is the move in notation. A second line may follow: and save 2 premove lines.">Play %s</string>
 	<plurals name="andSaveNbPremoveLines" comment="Second line of the button Play %s: also save this many prepared lines of conditional premoves. %s is the number. Starts lowercase as a continuation.">
 		<item quantity="one">and save %s premove line</item>
 		<item quantity="other">and save %s premove lines</item>
 	</plurals>
+	<string name="opponentPlayedX" comment="Notice in correspondence games, when the opponent moves while the reader is still preparing conditional premoves. %s is the move in notation.">Your opponent played %s</string>
+	<string name="gameHasMovedOn" comment="Notice in correspondence games: the position in the game changed while the reader was preparing conditional premoves, so they no longer fit.">The game has moved on</string>
 	<string name="sorry" comment="Heading of the box telling the reader they are temporarily banned from starting new games. Keep the emoticon if it suits your language.">Sorry :(</string>
 	<string name="weHadToTimeYouOutForAWhile" comment="Explains that the reader is temporarily banned from playing, usually for abandoning games.">We had to time you out for a while.</string>
 	<string name="timeoutExpires" comment="When the temporary playing ban ends. %s is an already translated relative time such as 'in 5 minutes'.">The timeout expires %s.</string>

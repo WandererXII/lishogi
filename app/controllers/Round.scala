@@ -281,6 +281,52 @@ final class Round(
       }
     }
 
+  def forecasts(gameId: String) =
+    AuthBody(parse.json) { implicit ctx => _ =>
+      import lila.round.Forecast
+      OptionFuResult(env.round.proxyRepo game gameId) { game =>
+        myGameColor(game, game.playableEvenPaused) match {
+          case Some(myColor) =>
+            val pov = Pov(game, myColor)
+            ctx.body.body
+              .validate[Forecast.Steps]
+              .fold(
+                err => BadRequest(err.toString).fuccess,
+                forecasts =>
+                  env.round.forecastApi.save(pov, forecasts) >>
+                    env.round.forecastApi.loadForDisplay(pov) map {
+                      case None     => Ok(Json.obj("none" -> true))
+                      case Some(fc) => Ok(Json toJson fc) as JSON
+                    } recover { case Forecast.OutOfSync =>
+                      Ok(Json.obj("reload" -> true))
+                    },
+              )
+          case None => fuccess(theftResponse)
+        }
+      }
+    }
+
+  def forecastsOnMyTurn(gameId: String, usi: String) =
+    AuthBody(parse.json) { implicit ctx => _ =>
+      import lila.round.Forecast
+      OptionFuResult(env.round.proxyRepo game gameId) { game =>
+        myGameColor(game, game.playableEvenPaused) match {
+          case Some(myColor) =>
+            ctx.body.body
+              .validate[Forecast.Steps]
+              .fold(
+                err => BadRequest(err.toString).fuccess,
+                forecasts =>
+                  env.round.forecastApi
+                    .playAndSave(Pov(game, myColor), usi, forecasts) inject jsonOkResult recover {
+                    case e: Exception => BadRequest(jsonError(e.getMessage))
+                  },
+              )
+          case None => fuccess(theftResponse)
+        }
+      }
+    }
+
   def miniDefault(gameId: String) =
     mini(gameId, shogi.Color.Sente.name)
 

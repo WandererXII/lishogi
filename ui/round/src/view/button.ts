@@ -370,7 +370,6 @@ function menuActions(ctrl: RoundController): VNode[] {
           confirming: () => ctrl.isConfirming('pause'),
         })
       : null,
-    forecast(ctrl),
   ].filter((b): b is VNode => !!b);
 }
 
@@ -380,23 +379,6 @@ export function actionsMenu(ctrl: RoundController): VNode[] {
     : ctrl.actionsMenu('dropdown-menu--up.round-actions', i18n('menu'), icons.ellipsis, () =>
         menuActions(ctrl),
       );
-}
-
-function forecast(ctrl: RoundController): VNode | null {
-  const d = ctrl.data;
-  if (d.player.spectator || !game.conditionallyPremovable(d) || game.hasAi(d)) return null;
-
-  const label = i18n('conditionalPremoves');
-  return h(
-    'a.text.forecast',
-    {
-      attrs: {
-        href: `/${d.game.id}/forecasts#${ctrl.node.ply}`,
-        'data-icon': icons.pencil,
-      },
-    },
-    d.forecastCount ? `${label} (${d.forecastCount})` : label,
-  );
 }
 
 export function opponentGone(ctrl: RoundController): MaybeVNode {

@@ -208,9 +208,8 @@ POST  /$gameId<\w{8}>/note                       controllers.Round.writeNote(gam
 GET   /$gameId<\w{8}>/mini                       controllers.Round.miniDefault(gameId: String)
 GET   /$gameId<\w{8}>/$color<sente|gote>/mini    controllers.Round.mini(gameId: String, color: String)
 GET   /$gameId<\w{8}>/edit                       controllers.Editor.game(gameId: String)
-GET   /$gameId<\w{8}>/forecasts                  controllers.UserAnalysis.forecastsBoard(gameId: String)
-POST  /$gameId<\w{8}>/forecasts                  controllers.UserAnalysis.forecasts(gameId: String)
-POST  /$gameId<\w{8}>/forecasts/:usi             controllers.UserAnalysis.forecastsOnMyTurn(gameId: String, usi: String)
+POST  /$gameId<\w{8}>/forecasts                  controllers.Round.forecasts(gameId: String)
+POST  /$gameId<\w{8}>/forecasts/:usi             controllers.Round.forecastsOnMyTurn(gameId: String, usi: String)
 POST  /$gameId<\w{8}>/resign                     controllers.Round.resignPost(gameId: String)
 
 # Round  - BC

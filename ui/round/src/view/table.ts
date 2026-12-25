@@ -11,6 +11,7 @@ import type RoundController from '../ctrl';
 import type { Position } from '../interfaces';
 import * as button from './button';
 import renderExpiration from './expiration';
+import { renderForecast } from './forecast';
 import * as replay from './replay';
 import * as renderUser from './user';
 
@@ -79,6 +80,7 @@ export const renderTablePlay = (ctrl: RoundController): MaybeVNodes => {
   return [
     replay.render(ctrl),
     h('div.rcontrols', [
+      renderForecast(ctrl),
       ...buttons,
       h(
         'div.ricons',

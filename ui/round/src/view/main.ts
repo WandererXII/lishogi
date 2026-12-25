@@ -17,7 +17,12 @@ export function main(ctrl: RoundController): VNode {
     : h(
         `div.${ctrl.opts.klasses.join('.')}`,
         {
-          class: { 'move-confirm': !!ctrl.usiToSubmit, 'pro-mode': !!d.game.isProMode },
+          class: {
+            'move-confirm': !!ctrl.usiToSubmit,
+            'pro-mode': !!d.game.isProMode,
+            premoving: ctrl.forecast.phase() === 'live',
+            'premoving-game-moved': ctrl.forecast.active && ctrl.forecast.phase() !== 'live',
+          },
         },
         [
           h(

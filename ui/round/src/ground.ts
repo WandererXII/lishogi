@@ -12,13 +12,13 @@ import {
   pieceForcePromote,
   promotableOnDrop,
 } from 'shogiops/position/util';
-import { forsythToRole, parseSfen } from 'shogiops/sfen';
+import { forsythToRole } from 'shogiops/sfen';
 import type { Piece } from 'shogiops/types';
 import { makeSquareName, parseSquareName } from 'shogiops/util';
 import { h, type VNode } from 'snabbdom';
 import type RoundController from './ctrl';
+import { bindPieceChoice } from './forecast';
 import type { RoundData } from './interfaces';
-import * as util from './util';
 
 const noCheckHighlightVariants: VariantKey[] = ['chushogi', 'dobutsu'];
 
@@ -27,8 +27,7 @@ export function makeConfig(ctrl: RoundController): Config {
   const variant = data.game.variant.key;
   const hooks = ctrl.makeSgHooks();
   const node = ctrl.node;
-  const playing = ctrl.isPlaying();
-  const posRes = playing ? parseSfen(variant, node.sfen, false) : undefined;
+  const { turnColor, activeColor, movable, droppable } = ctrl.movableConfig();
   const splitSfen = node.sfen.split(' ');
   const sealedUsi = data.player.sealedUsi && usiToSquareNames(data.player.sealedUsi);
   const isProMode = !!data.game.isProMode;
@@ -37,8 +36,8 @@ export function makeConfig(ctrl: RoundController): Config {
   return {
     sfen: { board: splitSfen[0], hands: splitSfen[2] },
     orientation: boardOrientation(data, ctrl.flip),
-    turnColor: node.ply % 2 === 0 ? 'sente' : 'gote',
-    activeColor: playing ? data.player.color : undefined,
+    turnColor,
+    activeColor,
     lastDests: node.usi ? usiToSquareNames(node.usi) : undefined,
     checks: node.check,
     coordinates: {
@@ -86,7 +85,7 @@ export function makeConfig(ctrl: RoundController): Config {
     },
     movable: {
       free: false,
-      dests: playing && posRes ? util.getMoveDests(posRes, !!data.game.isProMode) : new Map(),
+      dests: movable.dests,
       showDests: data.pref.destination,
       events: {
         after: hooks.onUserMove,
@@ -94,7 +93,7 @@ export function makeConfig(ctrl: RoundController): Config {
     },
     droppable: {
       free: false,
-      dests: playing && posRes ? util.getDropDests(posRes, !!data.game.isProMode) : new Map(),
+      dests: droppable.dests,
       showDests: data.pref.destination && data.pref.dropDestination,
       events: {
         after: hooks.onUserDrop,
@@ -169,7 +168,9 @@ export function renderBoard(ctrl: RoundController): VNode {
   return h('div.sg-wrap', {
     hook: {
       insert: vnode => {
-        ctrl.shogiground.attach({ board: vnode.elm as HTMLElement });
+        const el = vnode.elm as HTMLElement;
+        ctrl.shogiground.attach({ board: el });
+        bindPieceChoice(el, ctrl);
       },
     },
   });

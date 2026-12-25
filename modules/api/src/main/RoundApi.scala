@@ -44,7 +44,7 @@ final private[api] class RoundApi(
             withSimul(simul) compose
             withUsis(pov) compose
             withBookmark(bookmarked) compose
-            withForecastCount(forecast.map(_.steps.size))
+            withForecast(forecast)
         )(json)
       }
   }
@@ -120,13 +120,9 @@ final private[api] class RoundApi(
       orientation: shogi.Color,
       owner: Boolean,
       me: Option[User],
-  ) =
-    owner.??(forecastApi loadForDisplay pov).map { fco =>
-      withForecast(pov, owner, fco) {
-        withTree(pov, analysis = none, WithFlags()) {
-          jsonView.userAnalysisJson(pov, pref, orientation, owner = owner, me = me)
-        }
-      }
+  ): JsObject =
+    withTree(pov, analysis = none, WithFlags()) {
+      jsonView.userAnalysisJson(pov, pref, orientation, owner = owner, me = me)
     }
 
   private def withTree(pov: Pov, analysis: Option[Analysis], withFlags: WithFlags)(
@@ -142,23 +138,8 @@ final private[api] class RoundApi(
   private def withBookmark(v: Boolean)(json: JsObject) =
     json.add("bookmarked" -> v)
 
-  private def withForecastCount(count: Option[Int])(json: JsObject) =
-    count.filter(0 !=).fold(json) { c =>
-      json + ("forecastCount" -> JsNumber(c))
-    }
-
-  private def withForecast(pov: Pov, owner: Boolean, fco: Option[Forecast])(json: JsObject) =
-    if (pov.game.forecastable && owner)
-      json + (
-        "forecast" -> {
-          if (pov.forecastable) fco.fold[JsValue](Json.obj("none" -> true)) { fc =>
-            import Forecast.forecastJsonWriter
-            Json toJson fc
-          }
-          else Json.obj("onMyTurn" -> true)
-        }
-      )
-    else json
+  private def withForecast(forecast: Option[Forecast])(json: JsObject) =
+    json.add("forecast" -> forecast.map(_.steps))
 
   private def withAnalysis(g: Game, o: Option[Analysis])(json: JsObject) =
     json.add(

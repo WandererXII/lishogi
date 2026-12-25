@@ -39,7 +39,7 @@ export function init(ctrl: RoundController): void {
   k.bind(
     ['down', '$', 'end'],
     preventing(() => {
-      ctrl.userJumpPly(ctrl.lastNode().ply);
+      ctrl.userJumpToEnd();
       ctrl.redraw();
     }),
   );

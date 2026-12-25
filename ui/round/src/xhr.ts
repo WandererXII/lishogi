@@ -1,6 +1,6 @@
 import throttle from 'common/throttle';
 import type RoundController from './ctrl';
-import type { RoundData } from './interfaces';
+import type { ForecastStep, RoundData } from './interfaces';
 
 export function reload(ctrl: RoundController): Promise<RoundData> {
   const url = ctrl.data.player.spectator
@@ -15,6 +15,24 @@ export function whatsNext(ctrl: RoundController): Promise<{ next: string }> {
 
 export function challengeRematch(gameId: string): Promise<void> {
   return window.lishogi.xhr.json('POST', `/challenge/rematch-of/${gameId}`);
+}
+
+export function saveForecasts(
+  gameId: string,
+  json: ForecastStep[][],
+): Promise<{ steps?: ForecastStep[][]; reload?: boolean }> {
+  return window.lishogi.xhr.json('POST', `/${gameId}/forecasts`, { json });
+}
+
+// plays the move once the lines that follow it are saved
+export function playAndSaveForecasts(
+  gameId: string,
+  usi: Usi,
+  json: ForecastStep[][],
+): Promise<void> {
+  return window.lishogi.xhr.json('POST', `/${gameId}/forecasts/${encodeURIComponent(usi)}`, {
+    json,
+  });
 }
 
 export const setZen: (zen: boolean) => void = throttle(1000, zen =>

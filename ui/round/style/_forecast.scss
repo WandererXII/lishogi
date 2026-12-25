@@ -1,0 +1,108 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/variables';
+@use 'pkg:common/theme';
+@use 'local';
+
+.round__app {
+  &.premoving,
+  &.premoving-game-moved {
+    --premoving-color: #{theme.$c-secondary};
+
+    sg-board {
+      box-shadow: 0 0 0 4px var(--premoving-color);
+    }
+  }
+
+  &.premoving-game-moved {
+    --premoving-color: #{theme.$c-accent};
+
+    sg-board {
+      filter: saturate(0.5);
+    }
+  }
+}
+
+.rcontrols .forecast {
+  @extend %flex-column;
+
+  background: theme.$c-bg-zebra;
+  border-top: 3px solid var(--premoving-color);
+
+  .title {
+    padding: 0.5em;
+    color: var(--premoving-color);
+  }
+
+  p {
+    padding: 0 0.7em 0.7em;
+    line-height: 1.3;
+  }
+
+  .moved-on {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: theme.$c-font-clear;
+  }
+
+  .fbt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6em 0.5em;
+    border-top: theme.$border;
+    text-transform: none;
+  }
+
+  small {
+    display: block;
+    opacity: 0.8;
+  }
+
+  .save::before,
+  .answer::before {
+    color: theme.$c-good;
+  }
+
+  .delete::before {
+    color: theme.$c-bad;
+  }
+
+  &.game-moved .leave {
+    color: theme.$c-font-clear;
+    font-weight: bold;
+  }
+
+  @include breakpoint.breakpoint(local.$mq-col1) {
+    margin-top: variables.$block-gap;
+  }
+}
+
+.rmoves move.unsaved {
+  font-style: italic;
+
+  > * {
+    opacity: 0.6;
+  }
+}
+
+// the horizontal list has no room for variations below the moves
+@include breakpoint.breakpoint(local.$mq-col1) {
+  .rmoves .moves {
+    interrupt,
+    lines,
+    line {
+      display: flex;
+      align-items: stretch;
+    }
+
+    move.empty {
+      display: none;
+    }
+
+    line {
+      margin-left: 0.4rem;
+      border-left: 3px solid theme.$c-secondary;
+    }
+  }
+}

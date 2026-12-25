@@ -47,6 +47,7 @@ import {
   type CorresClockController,
   ctrl as makeCorresClock,
 } from './corres-clock/corres-clock-ctrl';
+import ForecastController, { gameNodes } from './forecast';
 import * as ground from './ground';
 import type {
   ApiEnd,
@@ -94,7 +95,9 @@ export default class RoundController {
   tree: TreeWrapper;
   path!: Tree.Path;
   node!: Tree.Node;
+  // moves of the game, conditional premoves branch off the last one
   mainline!: Tree.Node[];
+  forecast: ForecastController;
 
   firstSeconds = true;
   flip = false;
@@ -129,8 +132,10 @@ export default class RoundController {
     this.actionsMenu = createDropdownMenu(redraw, { closeOnSelect: true });
     const d = this.data;
 
+    this.forecast = new ForecastController(this);
     this.tree = makeTree(round.buildTree(d));
-    this.setPath(this.mainlineEndPath());
+    this.setPath(treePath.fromNodeList(gameNodes(this.tree.root)));
+    this.forecast.load();
     this.goneBerserk[d.player.color] = d.player.berserk;
     this.goneBerserk[d.opponent.color] = d.opponent.berserk;
 
@@ -205,17 +210,15 @@ export default class RoundController {
     window.lishogi.sound.loadGameSounds(!!d.clock);
   }
 
-  private setPath(path: Tree.Path): void {
+  setPath(path: Tree.Path): void {
     this.path = path;
     this.node = this.tree.nodeAtPath(path);
-    this.mainline = treeOps.mainlineNodeList(this.tree.root);
+    this.mainline = gameNodes(this.tree.root);
   }
 
   lastNode = (): Tree.Node => this.mainline[this.mainline.length - 1];
 
-  private mainlineEndPath(): Tree.Path {
-    return treePath.fromNodeList(treeOps.mainlineNodeList(this.tree.root));
-  }
+  gamePath = (): Tree.Path => treePath.fromNodeList(this.mainline);
 
   private mainlinePathToPly(ply: Ply): Tree.Path {
     return treeOps.takePathWhile(this.mainline, n => n.ply <= ply);
@@ -342,6 +345,38 @@ export default class RoundController {
     this.jump(this.path);
   }
 
+  private dests = (): { moves: sg.MoveDests; drops: sg.DropDests } => {
+    const { forecast, node } = this;
+    const myTurn = (node.ply % 2 === 0 ? 'sente' : 'gote') === this.data.player.color;
+    if (
+      !this.isPlaying() ||
+      forecast.phase() === 'stale' ||
+      (!forecast.active && (this.replaying() || !(myTurn || forecast.canStart())))
+    )
+      return { moves: new Map(), drops: new Map() };
+    const pos = this.position(node);
+    const illegal = !!this.data.game.isProMode && myTurn && !forecast.active;
+    return { moves: util.getMoveDests(pos, illegal), drops: util.getDropDests(pos, illegal) };
+  };
+
+  // who can move what on the board
+  movableConfig = (): SgConfig & Required<Pick<SgConfig, 'movable' | 'droppable'>> => {
+    const { moves, drops } = this.dests();
+    const turnColor = this.node.ply % 2 === 0 ? 'sente' : 'gote';
+    const phase = this.forecast.phase();
+    return {
+      turnColor,
+      activeColor:
+        !this.isPlaying() || phase === 'stale'
+          ? undefined
+          : phase
+            ? turnColor
+            : this.data.player.color,
+      movable: { dests: moves },
+      droppable: { dests: drops },
+    };
+  };
+
   // to show check immediately and not wait on apiUsi
   highlighCheck(usi: Usi): void {
     const pos = this.position(this.node);
@@ -401,49 +436,53 @@ export default class RoundController {
   userJumpPly = (ply: Ply): void =>
     this.userJump(this.mainlinePathToPly(ply), ply !== this.node.ply);
 
-  userJumpPlyDelta = (plyDelta: Ply): void => this.userJumpPly(this.node.ply + plyDelta);
+  prevPath = (): Tree.Path => treePath.init(this.path);
+
+  nextPath = (): Tree.Path => {
+    const next = this.node.children[0];
+    // conditional premoves aren't entered by going through the game
+    return next && (this.forecast.active || this.replaying()) ? this.path + next.id : this.path;
+  };
+
+  userJumpPlyDelta = (plyDelta: Ply): void =>
+    this.userJump(plyDelta < 0 ? this.prevPath() : this.nextPath(), true);
+
+  userJumpToEnd = (): void => {
+    if (this.forecast.active) this.forecast.leave();
+    else this.userJump(this.gamePath(), this.replaying());
+  };
 
   isPlaying = (): boolean => game.isPlayerPlaying(this.data);
 
-  jump = (path: Tree.Path): void => {
+  jump = (path: Tree.Path, withSound = true): void => {
     const isForwardStep = path.length === this.path.length + 2;
     this.setPath(path);
+    this.forecast.onJump();
     const node = this.node;
     const splitSfen = node.sfen.split(' ');
-    const posRes = this.isPlaying() ? this.position(node) : undefined;
     const illegalShape = this.getIllegalShape();
     const config: SgConfig = {
       sfen: { board: splitSfen[0], hands: splitSfen[2] },
       lastDests: node.usi ? usiToSquareNames(node.usi) : undefined,
       checks: !!node.check,
-      turnColor: node.ply % 2 === 0 ? 'sente' : 'gote',
-      activeColor: this.isPlaying() ? this.data.player.color : undefined,
+      ...this.movableConfig(),
       drawable: {
         autoShapes: illegalShape ? [illegalShape] : [],
         squares: [],
       },
     };
-    if (this.replaying()) this.shogiground.stop();
-    else {
-      config.movable = {
-        dests:
-          this.isPlaying() && posRes
-            ? util.getMoveDests(posRes, !!this.data.game.isProMode)
-            : new Map(),
-      };
-      config.droppable = {
-        dests:
-          this.isPlaying() && posRes
-            ? util.getDropDests(posRes, !!this.data.game.isProMode)
-            : new Map(),
-      };
+    if (this.forecast.active ? this.forecast.phase() === 'stale' : this.replaying())
+      this.shogiground.stop();
+    else if (this.forecast.active) {
+      this.shogiground.cancelPremove();
+      this.shogiground.cancelPredrop();
     }
     const move = node.usi && parseUsi(node.usi);
     const capture =
       isForwardStep && move && this.shogiground.state.pieces.get(makeSquareName(move.to));
     this.shogiground.set(config);
 
-    if (node.usi && isForwardStep) li.sound.move(!!capture);
+    if (withSound && node.usi && isForwardStep) li.sound.move(!!capture);
 
     this.lionFirstMove = undefined;
     this.autoScroll();
@@ -459,7 +498,8 @@ export default class RoundController {
     );
   };
 
-  isLate = (): boolean => this.replaying() && status.playing(this.data);
+  isLate = (): boolean =>
+    this.replaying() && status.playing(this.data) && this.forecast.phase() !== 'live';
 
   playerAt = (position: Position): Player =>
     (this.flip as any) ^ ((position === 'top') as any) ? this.data.opponent : this.data.player;
@@ -500,6 +540,10 @@ export default class RoundController {
   };
 
   sendUsi = (usi: Usi, meta: sg.MoveMetadata): void => {
+    if (this.forecast.active || this.forecast.canStart()) {
+      this.forecast.play(usi);
+      return;
+    }
     const socUsi: SocketUsi = {
       u: usi,
     };
@@ -548,8 +592,11 @@ export default class RoundController {
     // if we already somehow have this move ignore it
     if (lastNode.ply === o.ply && lastNode.usi === o.usi) return;
 
+    const { forecast } = this;
+    const premoving = forecast.active;
+
     // played from another tab while a move was staged here
-    if (this.usiToSubmit || this.lionFirstMove) {
+    if (!premoving && (this.usiToSubmit || this.lionFirstMove)) {
       this.cancelMoveOrDrop();
       this.jump(this.path);
     }
@@ -568,9 +615,6 @@ export default class RoundController {
 
     const move = parseUsi(o.usi)!;
     const keys = usiToSquareNames(o.usi);
-    const posRes =
-      playing && activeColor ? parseSfen(d.game.variant.key, o.sfen, false) : undefined;
-
     const node: Tree.Node = {
       id: scalashogiCharPair(move, variant),
       ply: lastNode.ply + 1,
@@ -580,10 +624,22 @@ export default class RoundController {
       check: o.check,
       children: [],
     };
-    const replaying = this.replaying();
-    const newPath = this.tree.addNode(node, this.mainlineEndPath())!;
+    const replaying = this.replaying() || premoving;
+    const newPath = this.tree.addNode(node, this.gamePath())!;
+    this.tree.promoteAt(newPath, false);
+    this.mainline.push(this.tree.nodeAtPath(newPath));
+    forecast.onGameMove(node);
     this.setPath(replaying ? this.path : newPath);
     d.usis.push(o.usi);
+
+    if (premoving) {
+      if (forecast.phase() === 'stale') {
+        this.lionFirstMove = undefined;
+        this.shogiground.setSquareHighlights([]);
+        this.shogiground.stop();
+      }
+      if (playedColor !== d.player.color) li.sound.move();
+    }
 
     if (!replaying) {
       if (isDrop(move)) {
@@ -617,20 +673,8 @@ export default class RoundController {
         sfen: {
           hands: o.sfen.split(' ')[2],
         },
-        turnColor: d.game.player,
+        ...this.movableConfig(),
         lastDests: keys,
-        movable: {
-          dests:
-            playing && activeColor && posRes
-              ? util.getMoveDests(posRes, !!this.data.game.isProMode)
-              : new Map(),
-        },
-        droppable: {
-          dests:
-            playing && activeColor && posRes
-              ? util.getDropDests(posRes, !!this.data.game.isProMode)
-              : new Map(),
-        },
         checks: o.check,
         drawable: {
           squares: [],
@@ -640,7 +684,6 @@ export default class RoundController {
       li.pubsub.emit('ply', node.ply);
     }
     game.setOnGame(d, playedColor, true);
-    this.data.forecastCount = undefined;
     if (o.clock) {
       this.shouldSendMoveTime = true;
       const oc = o.clock;
@@ -660,7 +703,8 @@ export default class RoundController {
       this.moveOn.next();
       cevalSub.publish(d, o);
     }
-    if (!replaying && playedColor != d.player.color) {
+    if (premoving && game.isPlayerTurn(d)) this.showYourMoveNotification();
+    else if (!replaying && playedColor != d.player.color) {
       setTimeout(() => {
         if (!this.shogiground.playPremove() && !this.shogiground.playPredrop()) {
           this.showYourMoveNotification();
@@ -669,7 +713,7 @@ export default class RoundController {
     }
     this.autoScroll();
     this.onChange();
-    if (this.keyboardMove)
+    if (this.keyboardMove && !premoving)
       this.keyboardMove.update({
         sfen: node.sfen,
         lastSquare: this.nodeDest(node),
@@ -681,14 +725,25 @@ export default class RoundController {
     round.massage(d);
     const { ply } = this.node;
     const nbNodes = this.mainline.length;
+    const premoving = this.forecast.active;
+    const premovePath = this.path;
+    const premoveNodes = this.tree.getNodeList(premovePath);
     this.tree = makeTree(round.buildTree(d));
-    this.setPath(this.mainlineEndPath());
+    this.setPath(treePath.fromNodeList(gameNodes(this.tree.root)));
     if (this.mainline.length !== nbNodes) this.clock?.resetByoTicks();
-    else this.setPath(this.mainlinePathToPly(ply));
+    else if (!premoving) this.setPath(this.mainlinePathToPly(ply));
     // the reload URL doesn't say which TV the game is watched on
     d.tv ??= this.data.tv;
     d.userTv ??= this.data.userTv;
     this.data = d;
+    if (premoving && this.forecast.enabled()) {
+      this.path = premovePath;
+      this.forecast.load(premoveNodes);
+      this.setPath(premovePath);
+    } else {
+      this.forecast.clear();
+      this.forecast.load();
+    }
     this.shouldSendMoveTime = false;
     this.cancelMoveOrDrop();
     this.lionFirstMove = undefined;
@@ -696,7 +751,7 @@ export default class RoundController {
       this.clock.setClock(d, d.clock!.sente, d.clock!.gote, d.clock!.sPeriods, d.clock!.gPeriods);
     if (this.corresClock && d.correspondence)
       this.corresClock.update(d.correspondence.sente, d.correspondence.gote);
-    if (!this.replaying()) ground.reload(this);
+    if (!this.replaying() || this.forecast.active) ground.reload(this);
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();
@@ -705,11 +760,10 @@ export default class RoundController {
     this.autoScroll();
     this.onChange();
     this.setLoading(false);
-    if (this.keyboardMove)
-      this.keyboardMove.update({
-        sfen: this.lastNode().sfen,
-        lastSquare: this.nodeDest(this.lastNode()),
-      });
+    if (this.keyboardMove) {
+      const node = this.forecast.active ? this.node : this.lastNode();
+      this.keyboardMove.update({ sfen: node.sfen, lastSquare: this.nodeDest(node) });
+    }
   };
 
   endWithData = (o: ApiEnd): void => {
@@ -722,8 +776,9 @@ export default class RoundController {
 
     this.transientMove.clear();
     this.showIllegalShape();
+    this.forecast.clear();
     // an illegal move has to be reverted on the board
-    this.userJump(this.mainlineEndPath(), o.status.name === 'illegalMove');
+    this.userJump(this.gamePath(), o.status.name === 'illegalMove');
     // If losing/drawing on time but locally it is the opponent's turn, move did not reach server before the end
     if (
       o.status.id === status.ids.outoftime &&

@@ -2,7 +2,6 @@ import type { AnalyseGame, Clock, Player } from 'game/interfaces';
 import type { Conceal } from 'shogi/move-list/tree';
 import type { VNode } from 'snabbdom';
 import type AnalyseController from './ctrl';
-import type { ForecastData } from './forecast/interfaces';
 import type { StudyChapterServerEval } from './study/interfaces';
 
 export interface NvuiPlugin {
@@ -20,7 +19,6 @@ export interface AnalyseData {
   moretimeable?: boolean;
   analysis?: Analysis;
   userAnalysis?: boolean;
-  forecast?: ForecastData;
   treeParts: Tree.Node[];
   evalPut?: boolean;
   clock?: Clock;
