@@ -131,7 +131,8 @@
 
 #miniGame {
   .spinner {
-    margin: 82px auto 0 auto;
+    position: absolute;
+    inset: 0;
   }
 
   sg-board {

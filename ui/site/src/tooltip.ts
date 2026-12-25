@@ -1,4 +1,13 @@
-import { autoUpdate, computePosition, flip, hide, offset, shift, size } from '@floating-ui/dom';
+import {
+  autoUpdate,
+  computePosition,
+  flip,
+  hide,
+  offset,
+  type Placement,
+  shift,
+  size,
+} from '@floating-ui/dom';
 import { icons } from 'common/icons';
 import { destroy as destroyMiniBoard } from 'common/mini-board';
 import { isHoverable } from 'common/mobile';
@@ -22,6 +31,11 @@ function userPreview(el: HTMLElement, url: string): string {
     <a class="btn-rack__btn relation-button" disabled></a>
   </div>`;
 }
+
+// Same boxes as the loaded card, so it doesn't resize or flip once the game arrives.
+const gamePreview = `<div class="mini-player">&nbsp;</div>
+  <div class="mini-board">${spinnerHtml}</div>
+  <div class="mini-player">&nbsp;</div>`;
 
 interface Tooltip {
   anchor: HTMLElement;
@@ -64,10 +78,13 @@ function show(anchor: HTMLElement) {
   const above = anchor.dataset.ptPos
     ? anchor.dataset.ptPos === 'n'
     : game || parentIndex >= 0 || anchor.closest('.crosstable');
-  const placement = above ? 'top' : 'bottom';
-  const update = () => position(reference, popup, placement, close);
+  let placement: Placement = above ? 'top' : 'bottom';
+  const update = async () => {
+    // Stay on the chosen side when the loaded content has a different height.
+    placement = await position(reference, popup, placement, close);
+  };
 
-  popup.innerHTML = game ? spinnerHtml : userPreview(anchor, url);
+  popup.innerHTML = game ? gamePreview : userPreview(anchor, url);
   text('GET', `${url}/mini`).then(html => {
     if (!popup.isConnected) return;
     const focused = popup.querySelector<HTMLElement>(':focus');
@@ -94,13 +111,13 @@ function show(anchor: HTMLElement) {
 async function position(
   reference: HTMLElement,
   popup: HTMLElement,
-  placement: 'top' | 'bottom',
+  preferred: Placement,
   close: () => void,
-) {
+): Promise<Placement> {
   const padding = 8;
-  const { x, y, middlewareData } = await computePosition(reference, popup, {
+  const { x, y, placement, middlewareData } = await computePosition(reference, popup, {
     strategy: 'fixed',
-    placement,
+    placement: preferred,
     middleware: [
       offset(5),
       flip({ padding }),
@@ -115,8 +132,9 @@ async function position(
       hide(),
     ],
   });
-  if (!reference.isConnected || middlewareData.hide?.referenceHidden) return close();
-  Object.assign(popup.style, { left: `${x}px`, top: `${y}px`, visibility: 'visible' });
+  if (!reference.isConnected || middlewareData.hide?.referenceHidden) close();
+  else Object.assign(popup.style, { left: `${x}px`, top: `${y}px`, visibility: 'visible' });
+  return placement;
 }
 
 export function initTooltips(): void {
