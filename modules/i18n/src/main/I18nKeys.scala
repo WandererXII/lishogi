@@ -2253,7 +2253,6 @@ object I18nKeys {
     val `youAreNowASpectator` = new I18nKey("study:youAreNowASpectator")
     val `tags` = new I18nKey("study:tags")
     val `like` = new I18nKey("study:like")
-    val `newTag` = new I18nKey("study:newTag")
     val `commentThisPosition` = new I18nKey("study:commentThisPosition")
     val `commentThisMove` = new I18nKey("study:commentThisMove")
     val `theChapterIsTooShortToBeAnalysed` = new I18nKey("study:theChapterIsTooShortToBeAnalysed")

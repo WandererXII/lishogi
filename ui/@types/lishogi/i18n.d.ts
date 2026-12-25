@@ -2219,7 +2219,6 @@ declare global {
     | 'study:youAreNowASpectator'
     | 'study:tags'
     | 'study:like'
-    | 'study:newTag'
     | 'study:commentThisPosition'
     | 'study:commentThisMove'
     | 'study:theChapterIsTooShortToBeAnalysed'

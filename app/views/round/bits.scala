@@ -10,7 +10,6 @@ import shogi.variant.Variant
 import lila.api.Context
 import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
-import lila.game.Game
 import lila.game.Pov
 
 object bits {
@@ -43,13 +42,6 @@ object bits {
       csp = defaultCsp.withPeer.some,
       withHrefLangs = withHrefLangs,
     )(body)
-
-  def crosstable(cross: Option[lila.game.Crosstable.WithMatchup], game: Game)(implicit
-      ctx: Context,
-  ) =
-    cross map { c =>
-      views.html.game.crosstable(ctx.userId.fold(c)(c.fromPov), game.id.some)
-    }
 
   def others(playing: List[Pov], simul: Option[lila.simul.Simul])(implicit ctx: Context) =
     frag(

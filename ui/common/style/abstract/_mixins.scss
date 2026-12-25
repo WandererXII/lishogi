@@ -63,18 +63,6 @@
   text-overflow: ellipsis;
 }
 
-@mixin crosstable-large {
-  .crosstable__users {
-    flex: 7 1 auto;
-  }
-}
-
-@mixin crosstable-small {
-  .crosstable__users {
-    flex: 1 1 auto;
-  }
-}
-
 @mixin board-width($prop: width) {
   #{$prop}: calc((100% - #{uniboard.$hands-gap}) / 11 * 9);
 

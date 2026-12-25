@@ -82,18 +82,14 @@ export function boot(
         }
       },
       endData() {
-        window.lishogi.xhr
-          .text('GET', `${data.tv ? '/tv' : ''}/${data.game.id}/${data.player.color}/sides`)
-          .then(html => {
-            const sides = new DOMParser().parseFromString(html, 'text/html');
-            const meta = sides.querySelector('.game__meta');
-            if (meta) document.querySelector('.game__meta')?.replaceWith(meta);
-            // round sides wrap the crosstable in another .crosstable, tv sides don't
-            const crosstable = Array.from(sides.querySelectorAll('.crosstable')).pop();
-            if (crosstable) document.querySelector('.crosstable')?.replaceWith(crosstable);
-            startTournamentClock();
-            li.pubsub.emit('content_loaded');
-          });
+        if (data.tv) return;
+        window.lishogi.xhr.text('GET', `/${data.game.id}/${data.player.color}/sides`).then(html => {
+          const sides = new DOMParser().parseFromString(html, 'text/html');
+          const meta = sides.querySelector('.game__meta');
+          if (meta) document.querySelector('.game__meta')?.replaceWith(meta);
+          startTournamentClock();
+          li.pubsub.emit('content_loaded');
+        });
       },
       tourStanding(s: TourPlayer[]) {
         if (opts.chat?.plugin && chat) {

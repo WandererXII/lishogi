@@ -1,6 +1,4 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
-@use 'pkg:common/abstract/media-queries';
-@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
 @use 'local';
@@ -111,25 +109,11 @@
       grid-template-columns:
         var(--col3-uniboard-main-size)
         variables.$block-gap uniboard.$col3-uniboard-table;
-      grid-template-areas:
-        'cs          . .'
-        'now-playing . .';
+      grid-template-areas: 'now-playing . .';
       width: 100%;
-
-      .crosstable {
-        grid-area: cs;
-      }
     }
 
     &__underboard:empty {
-      display: none;
-    }
-
-    @include mixins.crosstable-large;
-  }
-
-  @include breakpoint.breakpoint(media-queries.$mq-not-small media-queries.$mq-landscape) {
-    .crosstable {
       display: none;
     }
   }

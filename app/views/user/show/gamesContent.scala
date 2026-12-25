@@ -29,7 +29,7 @@ object gamesContent {
         },
       ),
       nbs.crosstable.ifTrue(filters.current.name == "me").map {
-        views.html.game.crosstable(_, none)
+        views.html.game.crosstable(_)
       },
       div(cls := "search__result")(
         if (filterName == "search") {

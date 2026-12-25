@@ -17,7 +17,6 @@ object player {
       socketVersion: SocketVersion,
       tour: Option[lila.tournament.GameView],
       simul: Option[lila.simul.Simul],
-      cross: Option[lila.game.Crosstable.WithMatchup],
       playing: List[Pov],
       chatOption: Option[lila.chat.Chat.Game],
       bookmarked: Boolean,
@@ -73,7 +72,6 @@ object player {
         ),
         bits.roundAppPreload(pov, controls = true),
         div(cls := "round__underboard")(
-          bits.crosstable(cross, pov.game),
           (playing.nonEmpty || simul.exists(_ isHost ctx.me)) option
             div(
               cls := List(

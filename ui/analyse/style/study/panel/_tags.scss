@@ -58,7 +58,7 @@
       color: theme.$c-font-dim;
       width: 1px;
       padding: 0 0.3em 0 1em !important;
-      word-break: keep-all;
+      white-space: nowrap;
     }
 
     td {
@@ -82,21 +82,6 @@
     input:hover,
     input:focus {
       background: theme.$m-primary_bg-box_mix_10;
-    }
-
-    th:has(select) {
-      background-color: theme.$c-primary;
-
-      select {
-        color: theme.$c-primary-over;
-      }
-    }
-
-    select {
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
     }
   }
 }

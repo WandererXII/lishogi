@@ -13,10 +13,9 @@ case class Crosstable(
 
   def nonEmpty = results.nonEmpty option this
 
-  def nbGames                 = users.nbGames
-  def showScore               = users.showScore _
-  def showOpponentScore       = users.showOpponentScore _
-  def fromPov(userId: String) = copy(users = users fromPov userId)
+  def nbGames           = users.nbGames
+  def showScore         = users.showScore _
+  def showOpponentScore = users.showOpponentScore _
 
   lazy val size = results.size
 
@@ -58,10 +57,6 @@ object Crosstable {
       else if (userId == user2.id) showScore(user1.id).some
       else none
 
-    def fromPov(userId: String) =
-      if (userId == user2.id) copy(user1 = user2, user2 = user1)
-      else this
-
     def winnerId =
       if (user1.score > user2.score) Some(user1.id)
       else if (user1.score < user2.score) Some(user2.id)
@@ -71,17 +66,10 @@ object Crosstable {
   case class Result(gameId: Game.ID, winnerId: Option[String])
 
   case class Matchup(users: Users) { // score is x10
-    def fromPov(userId: String) = copy(users = users fromPov userId)
-    def nonEmpty                = users.nbGames > 0
+    def nonEmpty = users.nbGames > 0
   }
 
-  case class WithMatchup(crosstable: Crosstable, matchup: Option[Matchup]) {
-    def fromPov(userId: String) =
-      copy(
-        crosstable fromPov userId,
-        matchup map (_ fromPov userId),
-      )
-  }
+  case class WithMatchup(crosstable: Crosstable, matchup: Option[Matchup])
 
   private[game] def makeKey(u1: String, u2: String): String =
     if (u1 < u2) s"$u1/$u2" else s"$u2/$u1"

@@ -23,15 +23,6 @@ final class Tv(
     }
   }
 
-  def sides(gameId: String, color: String) =
-    Open { implicit ctx =>
-      OptionFuResult(shogi.Color.fromName(color) ?? { env.round.proxyRepo.pov(gameId, _) }) { pov =>
-        env.game.crosstableApi.withMatchup(pov.game) map { ct =>
-          Ok(html.tv.side.sides(pov, ct))
-        }
-      }
-    }
-
   def channels = {
     apiC.ApiRequest { _ =>
       import play.api.libs.json._
@@ -50,9 +41,8 @@ final class Tv(
       negotiate(
         html = env.tournament.api.gameView.watcher(pov.game) flatMap { tour =>
           env.api.roundApi.watcher(pov, tour, tv = onTv.some) zip
-            env.game.crosstableApi.withMatchup(game) zip
-            env.tv.tv.getChampions map { case ((data, cross), champions) =>
-              Ok(html.tv.index(channel, champions, pov, data, version, cross, history)).noCache
+            env.tv.tv.getChampions map { case (data, champions) =>
+              Ok(html.tv.index(channel, champions, pov, data, version, history)).noCache
             }
         },
         json = env.api.roundApi.watcher(pov, none, tv = onTv.some) dmap { Ok(_) },

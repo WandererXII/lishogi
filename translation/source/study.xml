@@ -32,7 +32,6 @@
   <string name="youAreNowASpectator" comment="Brief notification: the reader lost edit rights in the study and can now only watch.">You are now a spectator</string>
   <string name="tags" comment="Tooltip of the study tab showing the chapter's game record header tags (players, event, date etc.). Plural noun.">Tags</string>
   <string name="like" comment="Tooltip of the heart button that likes a study, may be followed by the like count in parentheses. Verb.">Like</string>
-  <string name="newTag" comment="Default entry of the dropdown for adding a game record tag to a chapter.">New tag</string>
   <string name="commentThisPosition" comment="Tooltip of the study comments tab and description of its keyboard shortcut. Write a comment on the current position.">Comment on this position</string>
   <string name="commentThisMove" comment="Item in the right-click menu of a move in a study. Write a comment on that move.">Comment on this move</string>
   <string name="theChapterIsTooShortToBeAnalysed" comment="Message in the computer analysis panel of a study chapter that has too few moves.">The chapter is too short to be analysed.</string>

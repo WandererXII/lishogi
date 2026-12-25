@@ -66,14 +66,4 @@ object side {
       },
     )
   }
-
-  def sides(
-      pov: lila.game.Pov,
-      cross: Option[lila.game.Crosstable.WithMatchup],
-  )(implicit ctx: Context) =
-    div(cls := "sides")(
-      cross.map {
-        views.html.game.crosstable(_, pov.gameId.some)
-      },
-    )
 }

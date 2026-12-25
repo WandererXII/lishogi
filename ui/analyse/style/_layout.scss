@@ -1,5 +1,4 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
-@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
 @use 'local';
@@ -165,7 +164,5 @@
     .mchat {
       min-height: 10em;
     }
-
-    @include mixins.crosstable-large;
   }
 }

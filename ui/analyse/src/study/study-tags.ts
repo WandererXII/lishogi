@@ -5,24 +5,25 @@ import { isHandicap } from 'shogiops/handicaps';
 import { h, thunk, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
 import { tagToKif } from '../notation-export';
-import { option } from '../util';
 import type { StudyChapter, StudyCtrl, StudyTagsCtrl, TagTypes } from './interfaces';
 
 const unwantedTags = ['Result', 'SenteElo', 'SenteTitle', 'GoteElo', 'GoteTitle'];
 
-function editable(value: string, submit: (v: string, el: HTMLInputElement) => void): VNode {
+function editable(value: string, submit: (v: string) => void): VNode {
   return h('input', {
     key: value, // force to redraw on change, to visibly update the input value
     attrs: {
       spellcheck: false,
+      placeholder: '-',
       value,
     },
     hook: onInsert<HTMLInputElement>(el => {
       el.onblur = () => {
-        submit(el.value, el);
+        el.value = el.value.trim();
+        if (el.value !== value) submit(el.value);
       };
-      el.onkeypress = e => {
-        if ((e.keyCode || e.which) == 13) el.blur();
+      el.onkeydown = e => {
+        if (e.key === 'Enter' && !e.isComposing) el.blur();
       };
     }),
   });
@@ -32,85 +33,32 @@ function fixed(text: string) {
   return h('span', text);
 }
 
-let selectedType: string;
-
-type TagRow = (string | VNode)[];
-
-function renderTags(chapter: StudyChapter, submit: any, types: string[]): VNode {
-  let rows: TagRow[] = [];
-  const wantedTags = chapter.tags.filter(t => !unwantedTags.includes(t[0]));
+function renderTags(
+  chapter: StudyChapter,
+  submit: StudyTagsCtrl['submit'] | false,
+  types: TagTypes,
+): VNode {
+  const values = new Map(chapter.tags);
+  const names = submit ? [...new Set([...types, ...values.keys()])] : [...values.keys()];
   const handicap = isHandicap({ rules: chapter.setup.variant.key, sfen: chapter.initialSfen });
-  rows = rows.concat(
-    wantedTags.map(tag => [
-      tag[0],
-      submit ? editable(tag[1], submit(chapter.id, tag[0])) : fixed(tag[1]),
-    ]),
-  );
-  if (submit) {
-    const existingTypes = wantedTags.map(t => t[0]);
-    rows.push([
-      h(
-        'select',
-        {
-          hook: {
-            insert: vnode => {
-              const el = vnode.elm as HTMLInputElement;
-              selectedType = el.value;
-              el.addEventListener('change', _ => {
-                selectedType = el.value;
-                el.closest('tr')?.querySelector('input')?.focus();
-              });
-            },
-            postpatch: (_, vnode) => {
-              selectedType = (vnode.elm as HTMLInputElement).value;
-            },
-          },
-        },
-        [
-          option('', undefined, i18n('study:newTag')),
-          ...types
-            .filter(t => !unwantedTags.includes(t))
-            .map(t => {
-              if (!existingTypes.includes(t)) return option(t, '', translateTag(t, handicap));
-              return undefined;
-            }),
-        ],
-      ),
-      editable('', (value, el) => {
-        if (selectedType) {
-          submit(chapter.id, selectedType)(value);
-          el.value = '';
-        }
-      }),
-    ]);
-  }
 
   return h(
     'table.slist',
     h(
       'tbody',
-      rows.map(r => {
-        const tag = typeof r[0] === 'string' ? translateTag(r[0], handicap) : r[0];
-
-        return h(
-          'tr',
-          {
-            key: `${r[0]}`,
-          },
-          [
+      names
+        .filter(name => !unwantedTags.includes(name))
+        .map(name => {
+          const value = values.get(name) || '';
+          return h('tr', { key: name }, [
             h(
               'th',
-              {
-                attrs: {
-                  title: (typeof r[0] === 'string' ? tagToKif(r[0], handicap) : undefined) || '',
-                },
-              },
-              tag,
+              { attrs: { title: tagToKif(name, handicap) || '' } },
+              translateTag(name, handicap),
             ),
-            h('td', r[1]),
-          ],
-        );
-      }),
+            h('td', submit ? editable(value, submit(chapter.id, name)) : fixed(value)),
+          ]);
+        }),
     ),
   );
 }
@@ -149,7 +97,7 @@ export function view(root: StudyCtrl): VNode {
   const chapter = root.tags.getChapter();
   const tagKey = chapter.tags
     .filter((t: any) => !unwantedTags.includes(t[0]))
-    .map((t: any) => t[1])
+    .map((t: any) => t.join(':'))
     .join(',');
   const key =
     chapter.id + root.data.name + chapter.name + root.data.likes + tagKey + root.vm.mode.write;

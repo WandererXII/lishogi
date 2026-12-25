@@ -49,7 +49,6 @@ object bits {
   def sides(
       pov: Pov,
       tour: Option[lila.tournament.TourAndTeamVs],
-      cross: Option[lila.game.Crosstable.WithMatchup],
       simul: Option[lila.simul.Simul],
       userTv: Option[lila.user.User] = None,
       bookmarked: Boolean,
@@ -57,9 +56,6 @@ object bits {
     div(
       side.meta(pov, tour, userTv, bookmarked = bookmarked),
       side.gameButtons(pov, tour, simul, analysis = false),
-      cross.map { c =>
-        div(cls := "crosstable")(crosstable(ctx.userId.fold(c)(c.fromPov), pov.gameId.some))
-      },
     )
 
   def variantLink(

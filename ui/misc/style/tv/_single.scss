@@ -1,6 +1,5 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:breakpoint-sass' as breakpoint;
-@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
 @use 'side';
@@ -35,8 +34,6 @@ $mq-col3: uniboard.$mq-col3-uniboard;
     grid-template-areas:
       'side . app   app'
       'side . under under';
-
-    @include mixins.crosstable-large;
   }
 
   .tv-channels {

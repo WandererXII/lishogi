@@ -1,10 +1,8 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use '../abstract/extends';
 @use '../abstract/media-queries';
-@use '../abstract/mixins';
 @use '../abstract/variables';
 @use '../theme/generated/theme';
-@include mixins.crosstable-small;
 
 .crosstable {
   @extend %box-neat-force;
@@ -36,6 +34,7 @@
   &__users {
     @extend %ellipsis;
 
+    flex: 1 1 auto;
     max-width: 40vw;
     text-align: left;
 
@@ -75,11 +74,6 @@
 
     a.loss {
       opacity: 0.2;
-    }
-
-    &.current a {
-      background: theme.$m-accent_bg-box_mix_25;
-      opacity: 1 !important;
     }
 
     &.new {

@@ -57,11 +57,9 @@ final class Round(
             gameC.preloadUsers(pov.game) zip
               (pov.game.simulId ?? env.simul.repo.find) zip
               getGameChat(pov.game) zip
-              (ctx.noBlind ?? env.game.crosstableApi
-                .withMatchup(pov.game)) zip
               (pov.game.isSwitchable ?? otherPovs(pov.game)) zip
               env.api.roundApi.player(pov, tour) map {
-                case (((((_, simul), chatOption), crosstable), playing), data) =>
+                case ((((_, simul), chatOption), playing), data) =>
                   simul foreach env.simul.api.onPlayerConnection(pov.game, ctx.me)
                   Ok(
                     html.round.player(
@@ -70,7 +68,6 @@ final class Round(
                       socketVersion = socketVersion,
                       tour = tour,
                       simul = simul,
-                      cross = crosstable,
                       playing = playing,
                       chatOption = chatOption,
                       bookmarked = bookmarkedIn(data),
@@ -104,30 +101,27 @@ final class Round(
         if (HTTPRequest.isHuman(ctx.req))
           env.tournament.api.gameView.watcher(pov.game) zip
             (pov.game.simulId ?? env.simul.repo.find) zip
-            getGameChat(pov.game) zip
-            (ctx.noBlind ?? env.game.crosstableApi.withMatchup(pov.game)) flatMap {
-              case (((tour, simul), chat), crosstable) =>
-                env.api.roundApi.watcher(
-                  pov,
-                  tour,
-                  tv = userTv.map { u =>
-                    lila.round.OnUserTv(u.id)
-                  },
-                ) map { data =>
-                  Ok(
-                    html.round.watcher(
-                      pov,
-                      data,
-                      socketVersion,
-                      tour.map(_.tourAndTeamVs),
-                      simul,
-                      crosstable,
-                      userTv = userTv,
-                      chatOption = chat,
-                      bookmarked = bookmarkedIn(data),
-                    ),
-                  )
-                }
+            getGameChat(pov.game) flatMap { case ((tour, simul), chat) =>
+              env.api.roundApi.watcher(
+                pov,
+                tour,
+                tv = userTv.map { u =>
+                  lila.round.OnUserTv(u.id)
+                },
+              ) map { data =>
+                Ok(
+                  html.round.watcher(
+                    pov,
+                    data,
+                    socketVersion,
+                    tour.map(_.tourAndTeamVs),
+                    simul,
+                    userTv = userTv,
+                    chatOption = chat,
+                    bookmarked = bookmarkedIn(data),
+                  ),
+                )
+              }
             }
         else
           for { // web crawlers don't need the full thing
@@ -229,18 +223,15 @@ final class Round(
       OptionFuResult(env.round.proxyRepo.game(gameId)) { case game =>
         env.tournament.api.gameView.withTeamVs(game) zip
           (game.simulId ?? env.simul.repo.find) zip
-          env.game.crosstableApi.withMatchup(game) zip
-          env.bookmark.api.exists(game, ctx.me) map {
-            case (((tour, simul), crosstable), bookmarked) =>
-              Ok(
-                html.game.bits.sides(
-                  Pov(game, parseColorString(game, color)),
-                  tour,
-                  crosstable,
-                  simul,
-                  bookmarked = bookmarked,
-                ),
-              )
+          env.bookmark.api.exists(game, ctx.me) map { case ((tour, simul), bookmarked) =>
+            Ok(
+              html.game.bits.sides(
+                Pov(game, parseColorString(game, color)),
+                tour,
+                simul,
+                bookmarked = bookmarked,
+              ),
+            )
           }
       }
     }

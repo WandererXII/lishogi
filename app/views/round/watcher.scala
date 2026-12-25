@@ -18,7 +18,6 @@ object watcher {
       socketVersion: SocketVersion,
       tour: Option[lila.tournament.TourAndTeamVs],
       simul: Option[lila.simul.Simul],
-      cross: Option[lila.game.Crosstable.WithMatchup],
       userTv: Option[lila.user.User] = None,
       chatOption: Option[lila.chat.Chat.Game],
       bookmarked: Boolean,
@@ -54,7 +53,6 @@ object watcher {
           chatOption.map(_ => chat.frag),
         ),
         bits.roundAppPreload(pov, controls = false),
-        div(cls := "round__underboard")(bits.crosstable(cross, pov.game)),
         div(cls := "round__underchat")(views.html.chat.members),
       ),
     )

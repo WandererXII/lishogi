@@ -17,7 +17,6 @@ object index {
       pov: lila.game.Pov,
       data: play.api.libs.json.JsObject,
       socketVersion: SocketVersion,
-      cross: Option[lila.game.Crosstable.WithMatchup],
       history: List[lila.game.Pov],
   )(implicit ctx: Context) =
     views.html.round.bits.layout(
@@ -53,7 +52,6 @@ object index {
         ),
         views.html.round.bits.roundAppPreload(pov, controls = false),
         div(cls := "round__underboard")(
-          views.html.round.bits.crosstable(cross, pov.game),
           div(cls := "tv-history")(
             h2(trans.previouslyOnLishogiTV()),
             div(cls := "now-playing")(

@@ -7,7 +7,6 @@ html {
   --m-accent_bg-box_mix_10: color-mix(in srgb, var(--c-accent) 10%, var(--c-bg-box) 90%);
   --m-accent_bg-box_mix_12: color-mix(in srgb, var(--c-accent) 12%, var(--c-bg-box) 88%);
   --m-accent_bg-box_mix_15: color-mix(in srgb, var(--c-accent) 15%, var(--c-bg-box) 85%);
-  --m-accent_bg-box_mix_25: color-mix(in srgb, var(--c-accent) 25%, var(--c-bg-box) 75%);
   --m-accent_bg-popup_mix_10: color-mix(in srgb, var(--c-accent) 10%, var(--c-bg-popup) 90%);
   --m-bad_alpha_neg50: oklch(from var(--c-bad) l c h / 0.5);
   --m-bad_bg-box_mix_10: color-mix(in srgb, var(--c-bad) 10%, var(--c-bg-box) 90%);
