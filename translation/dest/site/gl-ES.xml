@@ -1216,29 +1216,29 @@
 	<string name="studyActions" comment="Heading in the keyboard help of the analysis board: shortcuts for studies.">Atallos nos estudos</string>
 	<string name="mouseTricks" comment="Heading in the keyboard help of the analysis board: what can be done with the mouse.">Trucos co rato</string>
 	<string name="cannotImportNotationX" comment="Popup on the analysis board. %s is a technical error description in English.">Non se pode importar a notación: %s</string>
-	<string name="failedToSavePremoves" comment="Error popup in correspondence games. Conditional premoves are moves prepared as answers to possible opponent moves.">Failed to save conditional premoves. Reload the page to check the saved ones.</string>
-	<string name="moveAnnotation" comment="Analysis board setting: show symbols such as ?? on the board next to the moved piece. Noun.">Move annotation</string>
-	<string name="noEngineSupported" comment="Shown in place of the engine name when the browser cannot run any shogi engine.">No engine supported</string>
-	<string name="cannotAnalysePosition" comment="Shown in the engine panel for positions such as those without a king.">Cannot analyse this position</string>
-	<string name="cloud" comment="Badge in the engine panel: the evaluation was computed earlier and comes from the server. Keep short.">Cloud</string>
-	<string name="fileSizeLimitX" comment="Error when uploading an image. %s is a number of megabytes.">File size must not exceed %sMB.</string>
-	<string name="onlyJpgAndPng" comment="Error when uploading an image. JPG and PNG are file types.">Only JPG and PNG images are allowed.</string>
-	<string name="uploadFailed" comment="Error when uploading an image.">Upload failed. Please try again.</string>
-	<string name="uploading" comment="Shown while an image is being sent to the server.">Uploading…</string>
-	<string name="uploadHintX" comment="Below the image upload area. JPG and PNG are file types, %s is a number of megabytes.">JPG, PNG; Max %sMB</string>
-	<string name="uploadCoverImage" comment="Screen reader label of the image upload area. Imperative.">Upload cover image</string>
-	<string name="coverImagePreview" comment="Alternative text of the uploaded image.">Cover image preview</string>
-	<string name="removeImage" comment="Screen reader label of a button that removes the uploaded image. Imperative.">Remove image</string>
-	<string name="unknownCommandX" comment="Popup after typing a wrong command in the site search field. %s is what the user typed. Do not translate /help.">Unknown command: \"%s\". Type /help for the list of commands</string>
-	<string name="cliCommands" comment="Heading in the help of the site search field, above commands such as /tv.">Commands</string>
-	<string name="globalHotkeys" comment="Heading in the help of the site search field: keyboard shortcuts that work on every page.">Global hotkeys</string>
-	<string name="watchSomeonePlay" comment="Help of the command /tv.">Watch someone play</string>
-	<string name="challengeSomeone" comment="Help of the command /challenge.">Challenge someone to play</string>
-	<string name="changeBackgroundTheme" comment="Help of the commands /light and /dark.">Change the background theme</string>
-	<string name="watchSomeoneStream" comment="Help of the command /stream.">Watch someone stream</string>
-	<string name="searchForUser" comment="Help of a keyboard shortcut.">Search for a user</string>
-	<string name="typeACommand" comment="Help of a keyboard shortcut.">Type a command</string>
-	<string name="focusChatInput" comment="Help of a keyboard shortcut: puts the cursor into the chat field.">Focus the chat input</string>
+	<string name="failedToSavePremoves" comment="Error popup in correspondence games. Conditional premoves are moves prepared as answers to possible opponent moves.">Erro ó gardar os premovementos condicionais. Recarga a páxina e comproba cales se gardaron.</string>
+	<string name="moveAnnotation" comment="Analysis board setting: show symbols such as ?? on the board next to the moved piece. Noun.">Anotación das xogadas</string>
+	<string name="noEngineSupported" comment="Shown in place of the engine name when the browser cannot run any shogi engine.">Non se admite motor de análise</string>
+	<string name="cannotAnalysePosition" comment="Shown in the engine panel for positions such as those without a king.">Non se pode analizar esta posición</string>
+	<string name="cloud" comment="Badge in the engine panel: the evaluation was computed earlier and comes from the server. Keep short.">Nube</string>
+	<string name="fileSizeLimitX" comment="Error when uploading an image. %s is a number of megabytes.">O tamaño do arquivo non pode exceder os %sMB.</string>
+	<string name="onlyJpgAndPng" comment="Error when uploading an image. JPG and PNG are file types.">Só se permiten imaxes en JPG e PNG.</string>
+	<string name="uploadFailed" comment="Error when uploading an image.">Erro ó cargar a imaxe. Téntao máis tarde</string>
+	<string name="uploading" comment="Shown while an image is being sent to the server.">Cargando…</string>
+	<string name="uploadHintX" comment="Below the image upload area. JPG and PNG are file types, %s is a number of megabytes.">JPG, PNG; Máx. %sMB</string>
+	<string name="uploadCoverImage" comment="Screen reader label of the image upload area. Imperative.">Sube a imaxe da portada</string>
+	<string name="coverImagePreview" comment="Alternative text of the uploaded image.">Vista previa da imaxe da portada</string>
+	<string name="removeImage" comment="Screen reader label of a button that removes the uploaded image. Imperative.">Eliminar a imaxe</string>
+	<string name="unknownCommandX" comment="Popup after typing a wrong command in the site search field. %s is what the user typed. Do not translate /help.">Comando descoñecido: \"%s\". Escribe /help para obter unha lista de comandos</string>
+	<string name="cliCommands" comment="Heading in the help of the site search field, above commands such as /tv.">Comandos</string>
+	<string name="globalHotkeys" comment="Heading in the help of the site search field: keyboard shortcuts that work on every page.">Atallos de teclado globais</string>
+	<string name="watchSomeonePlay" comment="Help of the command /tv.">Ver unha partida en directo</string>
+	<string name="challengeSomeone" comment="Help of the command /challenge.">Desafiar a un xogador</string>
+	<string name="changeBackgroundTheme" comment="Help of the commands /light and /dark.">Cambiar o tema do fondo</string>
+	<string name="watchSomeoneStream" comment="Help of the command /stream.">Ver a retransmisión dun usuario</string>
+	<string name="searchForUser" comment="Help of a keyboard shortcut.">Buscar un usuario</string>
+	<string name="typeACommand" comment="Help of a keyboard shortcut.">Escribir un comando</string>
+	<string name="focusChatInput" comment="Help of a keyboard shortcut: puts the cursor into the chat field.">Poñer o cursor na sala de conversa</string>
 	<string name="closeModals" comment="Help of the Escape key. A modal is a dialog window over the page.">Close modals like this one</string>
 	<string name="clickToExpand" comment="Tooltip on a game link in a text that turns into a board after a click.">Click to expand</string>
 	<string name="blocking" comment="Button text while a user is being blocked.">Blocking...</string>
