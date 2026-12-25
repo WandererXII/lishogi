@@ -28,7 +28,7 @@ export function status(ctrl: RoundController): void {
     handicap,
   );
   if (ctrl.data.game.status.name === 'started')
-    notation(ctrl.stepAt(ctrl.ply)?.notation, ctrl.data.game.variant.key);
+    notation(ctrl.node.notation, ctrl.data.game.variant.key);
   else if (window.lishogi.modules.speech) {
     window.lishogi.sound.say({ translated: s }, false);
     const w = ctrl.data.game.winner;
@@ -37,10 +37,10 @@ export function status(ctrl: RoundController): void {
   }
 }
 
-export function userJump(ctrl: RoundController, ply: Ply): void {
+export function userJump(ctrl: RoundController): void {
   if (window.lishogi.modules.speech)
     window.lishogi.modules.speech({
-      notation: ctrl.stepAt(ply)?.notation,
+      notation: ctrl.node.notation,
       cut: true,
       variant: ctrl.data.game.variant.key,
     });

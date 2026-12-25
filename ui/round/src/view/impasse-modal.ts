@@ -14,10 +14,9 @@ import { h } from 'snabbdom';
 import type RoundController from '../ctrl';
 
 export function impasseModal(ctrl: RoundController): MaybeVNode {
-  const lastStep = ctrl.data.steps[ctrl.data.steps.length - 1];
   const rules = ctrl.data.game.variant.key;
   const initialSfen = ctrl.data.game.initialSfen;
-  const i = impasseInfo(rules, lastStep.sfen, initialSfen);
+  const i = impasseInfo(rules, ctrl.lastNode().sfen, initialSfen);
 
   const sentePlayer = ctrl.data.player.color === 'sente' ? ctrl.data.player : ctrl.data.opponent;
   const gotePlayer = ctrl.data.player.color === 'gote' ? ctrl.data.player : ctrl.data.opponent;

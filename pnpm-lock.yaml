@@ -927,6 +927,9 @@ importers:
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
+      tree:
+        specifier: workspace:*
+        version: link:../tree
 
   ui/service-worker:
     devDependencies:

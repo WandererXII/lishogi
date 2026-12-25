@@ -29,8 +29,7 @@ export interface SocketUsi {
 export interface RoundData extends GameData {
   clock?: ClockData;
   pref: Pref;
-  usis: Usi[]; // moves at load time, later ones are only added to steps
-  steps: Step[]; // built from usis by round.massage
+  usis: Usi[];
   forecastCount?: number;
   correspondence?: CorresClockData;
   tv?: Tv;
@@ -70,15 +69,11 @@ interface Chat {
   noteText?: string;
 }
 
-export interface Step {
+export interface ApiUsi {
   ply: Ply;
   sfen: Sfen;
-  usi?: Usi;
-  notation?: string;
+  usi: Usi;
   check?: boolean;
-}
-
-export interface ApiUsi extends Step {
   clock?: {
     sente: Seconds;
     gote: Seconds;

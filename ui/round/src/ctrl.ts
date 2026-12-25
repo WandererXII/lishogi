@@ -21,7 +21,12 @@ import type { State } from 'shogiground/state';
 import type * as sg from 'shogiground/types';
 import { samePiece } from 'shogiground/util';
 import { eagleLionAttacks, falconLionAttacks } from 'shogiops/attacks';
-import { checksSquareNames, shogigroundSecondLionStep, usiToSquareNames } from 'shogiops/compat';
+import {
+  checksSquareNames,
+  scalashogiCharPair,
+  shogigroundSecondLionStep,
+  usiToSquareNames,
+} from 'shogiops/compat';
 import type { PositionError, Position as ShogiPosition } from 'shogiops/position/position';
 import type { Chushogi } from 'shogiops/position/rules/chushogi';
 import { handRoles, promotableOnDrop, promote, unpromote } from 'shogiops/position/util';
@@ -38,6 +43,7 @@ import {
   type Result,
   squareDist,
 } from 'shogiops/util';
+import { build as makeTree, type TreeWrapper, ops as treeOps, path as treePath } from 'tree';
 import * as blur from './blur';
 import * as cevalSub from './ceval-sub';
 import { ClockController } from './clock/clock-ctrl';
@@ -56,7 +62,6 @@ import type {
   RoundOpts,
   SocketOpts,
   SocketUsi,
-  Step,
 } from './interfaces';
 import * as keyboard from './keyboard';
 import MoveOn from './move-on';
@@ -89,7 +94,11 @@ export default class RoundController {
   keyboardMove?: KeyboardMove;
   moveOn: MoveOn;
 
-  ply: number;
+  tree: TreeWrapper;
+  path!: Tree.Path;
+  node!: Tree.Node;
+  mainline!: Tree.Node[];
+
   firstSeconds = true;
   flip = false;
   loading = false;
@@ -123,7 +132,8 @@ export default class RoundController {
     this.actionsMenu = createDropdownMenu(redraw, { closeOnSelect: true });
     const d = this.data;
 
-    this.ply = round.lastPly(d);
+    this.tree = makeTree(round.buildTree(d));
+    this.setPath(this.mainlineEndPath());
     this.goneBerserk[d.player.color] = d.player.berserk;
     this.goneBerserk[d.opponent.color] = d.opponent.berserk;
 
@@ -176,7 +186,7 @@ export default class RoundController {
     // at the end:
     li.pubsub.on('jump', ply => {
       this.cancelMoveOrDrop();
-      this.jump(Number.parseInt(ply));
+      this.jump(this.mainlinePathToPly(Number.parseInt(ply)));
       this.redraw();
     });
 
@@ -198,8 +208,24 @@ export default class RoundController {
     window.lishogi.sound.loadGameSounds(!!d.clock);
   }
 
-  position(step: Step): Result<ShogiPosition, PositionError> {
-    return parseSfen(this.data.game.variant.key, step.sfen, false);
+  private setPath(path: Tree.Path): void {
+    this.path = path;
+    this.node = this.tree.nodeAtPath(path);
+    this.mainline = treeOps.mainlineNodeList(this.tree.root);
+  }
+
+  lastNode = (): Tree.Node => this.mainline[this.mainline.length - 1];
+
+  private mainlineEndPath(): Tree.Path {
+    return treePath.fromNodeList(treeOps.mainlineNodeList(this.tree.root));
+  }
+
+  private mainlinePathToPly(ply: Ply): Tree.Path {
+    return treeOps.takePathWhile(this.mainline, n => n.ply <= ply);
+  }
+
+  position(node: Tree.Node): Result<ShogiPosition, PositionError> {
+    return parseSfen(this.data.game.variant.key, node.sfen, false);
   }
 
   private showExpiration = () => {
@@ -212,7 +238,7 @@ export default class RoundController {
     if (
       this.data.game.status.name === 'illegalMove' &&
       this.data.game.illegalUsi &&
-      this.ply == round.lastPly(this.data)
+      !this.replaying()
     ) {
       const parsed = parseUsi(this.data.game.illegalUsi);
       if (!parsed) return;
@@ -268,7 +294,7 @@ export default class RoundController {
   };
 
   private onChushogiMove = (orig: Key, dest: Key, prom: boolean, meta: sg.MoveMetadata) => {
-    const posRes = this.position(this.stepAt(this.ply));
+    const posRes = this.position(this.node);
     const piece = posRes.isOk && posRes.value.board.pieceAt(parseSquareName(orig))!;
     if (
       piece &&
@@ -316,12 +342,12 @@ export default class RoundController {
     this.lionFirstMove = undefined;
     this.shogiground.selectSquare(null);
     this.shogiground.setSquareHighlights([]);
-    this.jump(this.ply);
+    this.jump(this.path);
   }
 
   // to show check immediately and not wait on apiUsi
   highlighCheck(usi: Usi): void {
-    const pos = this.position(this.stepAt(this.ply));
+    const pos = this.position(this.node);
     const parsed = parseUsi(usi);
     if (parsed && pos.isOk && pos.value.isLegal(parsed)) {
       const next = pos.value.play(parsed);
@@ -358,37 +384,42 @@ export default class RoundController {
     onDrop: (piece, key, prom) => this.onDrop(piece as Piece, key, prom),
   });
 
-  replaying = (): boolean => this.ply !== round.lastPly(this.data);
+  replaying = (): boolean => this.node !== this.lastNode();
 
-  userJump = (ply: Ply): void => {
+  // force repeats the jump even if already there
+  userJump = (path: Tree.Path, force = false): void => {
     const unsentMove = !!this.usiToSubmit || !!this.lionFirstMove;
     this.cancelMoveOrDrop();
     this.lionFirstMove = undefined;
     this.shogiground.selectSquare(null);
-    if (ply != this.ply && this.jump(ply)) speech.userJump(this, this.ply);
-    else {
-      if (unsentMove) this.jump(this.ply);
+    if (force || path !== this.path) {
+      this.jump(path);
+      speech.userJump(this);
+    } else {
+      if (unsentMove) this.jump(this.path);
       this.redraw();
     }
   };
 
-  userJumpPlyDelta = (plyDelta: Ply): void => this.userJump(this.ply + plyDelta);
+  userJumpPly = (ply: Ply): void =>
+    this.userJump(this.mainlinePathToPly(ply), ply !== this.node.ply);
+
+  userJumpPlyDelta = (plyDelta: Ply): void => this.userJumpPly(this.node.ply + plyDelta);
 
   isPlaying = (): boolean => game.isPlayerPlaying(this.data);
 
-  jump = (ply: Ply): boolean => {
-    ply = Math.max(round.firstPly(this.data), Math.min(round.lastPly(this.data), ply));
-    const isForwardStep = ply === this.ply + 1;
-    this.ply = ply;
-    const s = this.stepAt(ply);
-    const splitSfen = s.sfen.split(' ');
-    const posRes = this.isPlaying() ? this.position(s) : undefined;
+  jump = (path: Tree.Path): void => {
+    const isForwardStep = path.length === this.path.length + 2;
+    this.setPath(path);
+    const node = this.node;
+    const splitSfen = node.sfen.split(' ');
+    const posRes = this.isPlaying() ? this.position(node) : undefined;
     const illegalShape = this.getIllegalShape();
     const config: SgConfig = {
       sfen: { board: splitSfen[0], hands: splitSfen[2] },
-      lastDests: s.usi ? usiToSquareNames(s.usi) : undefined,
-      checks: !!s.check,
-      turnColor: this.ply % 2 === 0 ? 'sente' : 'gote',
+      lastDests: node.usi ? usiToSquareNames(node.usi) : undefined,
+      checks: !!node.check,
+      turnColor: node.ply % 2 === 0 ? 'sente' : 'gote',
       activeColor: this.isPlaying() ? this.data.player.color : undefined,
       drawable: {
         autoShapes: illegalShape ? [illegalShape] : [],
@@ -410,19 +441,18 @@ export default class RoundController {
             : new Map(),
       };
     }
-    const move = s.usi && parseUsi(s.usi);
+    const move = node.usi && parseUsi(node.usi);
     const capture =
       isForwardStep && move && this.shogiground.state.pieces.get(makeSquareName(move.to));
     this.shogiground.set(config);
 
-    if (s.usi && isForwardStep) li.sound.move(!!capture);
+    if (node.usi && isForwardStep) li.sound.move(!!capture);
 
     this.lionFirstMove = undefined;
     this.autoScroll();
     if (this.keyboardMove)
-      this.keyboardMove.update({ sfen: s.sfen, lastSquare: this.stepDest(this.stepAt(ply)) });
-    li.pubsub.emit('ply', ply);
-    return true;
+      this.keyboardMove.update({ sfen: node.sfen, lastSquare: this.nodeDest(node) });
+    li.pubsub.emit('ply', node.ply);
   };
 
   replayEnabledByPref = (): boolean => {
@@ -466,7 +496,7 @@ export default class RoundController {
       }
     }
 
-    data.p = round.lastPly(this.data);
+    data.p = this.lastNode().ply;
     this.socket.send('usi', data, socketOpts);
 
     if (!status.prepaused(this.data))
@@ -496,22 +526,18 @@ export default class RoundController {
       notify(() => {
         let txt = i18n('yourTurn');
         const opponent = userTxt(d.opponent);
-        if (this.ply < 1) txt = `${i18nFormat('xJoinedTheGame', opponent)}\n${txt}`;
+        if (this.node.ply < 1) txt = `${i18nFormat('xJoinedTheGame', opponent)}\n${txt}`;
         else {
-          const m_step = d.steps[d.steps.length - 1];
-          const prev_step = d.steps[d.steps.length - 2];
-          if (m_step && prev_step && m_step.usi) {
-            const moveNotation = makeNotation(
-              prev_step.sfen,
-              this.data.game.variant.key,
-              m_step.usi,
-            );
+          const last = this.lastNode();
+          const prev = this.mainline[this.mainline.length - 2];
+          if (prev && last.usi) {
+            const moveNotation = makeNotation(prev.sfen, this.data.game.variant.key, last.usi);
             txt = `${opponent}\nplayed ${moveNotation}.\n${txt}`;
           }
         }
         return txt;
       });
-    else if (this.isPlaying() && this.ply < 1)
+    else if (this.isPlaying() && this.node.ply < 1)
       notify(() => {
         return i18nFormat('xJoinedTheGame', userTxt(d.opponent));
       });
@@ -522,15 +548,15 @@ export default class RoundController {
 
   apiUsi = (o: ApiUsi): void => {
     const d = this.data;
-    const lastStep = round.lastStep(d);
+    const lastNode = this.lastNode();
 
-    // if we already somehow have this step ignore it
-    if (lastStep.ply === o.ply && lastStep.usi === o.usi) return;
+    // if we already somehow have this move ignore it
+    if (lastNode.ply === o.ply && lastNode.usi === o.usi) return;
 
     // played from another tab while a move was staged here
     if (this.usiToSubmit || this.lionFirstMove) {
       this.cancelMoveOrDrop();
-      this.jump(this.ply);
+      this.jump(this.path);
     }
 
     const playing = this.isPlaying();
@@ -545,13 +571,26 @@ export default class RoundController {
     if (o.winner) d.game.winner = o.winner;
     this.setTitle();
 
-    const move = parseUsi(o.usi!)!;
-    const keys = usiToSquareNames(o.usi!);
+    const move = parseUsi(o.usi)!;
+    const keys = usiToSquareNames(o.usi);
     const posRes =
       playing && activeColor ? parseSfen(d.game.variant.key, o.sfen, false) : undefined;
 
-    if (!this.replaying()) {
-      this.ply++;
+    const node: Tree.Node = {
+      id: scalashogiCharPair(move, variant),
+      ply: lastNode.ply + 1,
+      sfen: o.sfen,
+      usi: o.usi,
+      notation: makeNotation(lastNode.sfen, variant, o.usi, lastNode.usi),
+      check: o.check,
+      children: [],
+    };
+    const replaying = this.replaying();
+    const newPath = this.tree.addNode(node, this.mainlineEndPath())!;
+    this.setPath(replaying ? this.path : newPath);
+    d.usis.push(o.usi);
+
+    if (!replaying) {
       if (isDrop(move)) {
         const capture = this.shogiground.state.pieces.get(keys[0]);
         const unpromotedRole =
@@ -603,16 +642,8 @@ export default class RoundController {
         },
       });
       blur.onMove();
-      li.pubsub.emit('ply', this.ply);
+      li.pubsub.emit('ply', node.ply);
     }
-    const step = {
-      ply: lastStep.ply + 1,
-      sfen: o.sfen,
-      usi: o.usi,
-      notation: makeNotation(lastStep.sfen, d.game.variant.key, o.usi!, lastStep.usi),
-      check: o.check,
-    };
-    d.steps.push(step);
     game.setOnGame(d, playedColor, true);
     this.data.forecastCount = undefined;
     if (o.clock) {
@@ -625,7 +656,7 @@ export default class RoundController {
       } else if (this.corresClock) this.corresClock.update(oc.sente, oc.gote);
     }
     if (this.data.expiration) {
-      if (this.data.steps.length > 2) this.data.expiration = undefined;
+      if (this.mainline.length > 2) this.data.expiration = undefined;
       else this.data.expiration.movedAt = Date.now();
     }
     this.redraw();
@@ -634,7 +665,7 @@ export default class RoundController {
       this.moveOn.next();
       cevalSub.publish(d, o);
     }
-    if (!this.replaying() && playedColor != d.player.color) {
+    if (!replaying && playedColor != d.player.color) {
       setTimeout(() => {
         if (!this.shogiground.playPremove() && !this.shogiground.playPredrop()) {
           this.showYourMoveNotification();
@@ -645,18 +676,20 @@ export default class RoundController {
     this.onChange();
     if (this.keyboardMove)
       this.keyboardMove.update({
-        sfen: step.sfen,
-        lastSquare: this.stepDest(step),
+        sfen: node.sfen,
+        lastSquare: this.nodeDest(node),
       });
-    speech.notation(step.notation, this.data.game.variant.key);
+    speech.notation(node.notation, this.data.game.variant.key);
   };
 
   reload = (d: RoundData): void => {
     round.massage(d);
-    if (d.steps.length !== this.data.steps.length) {
-      this.ply = d.steps[d.steps.length - 1].ply;
-      this.clock?.resetByoTicks();
-    }
+    const { ply } = this.node;
+    const nbNodes = this.mainline.length;
+    this.tree = makeTree(round.buildTree(d));
+    this.setPath(this.mainlineEndPath());
+    if (this.mainline.length !== nbNodes) this.clock?.resetByoTicks();
+    else this.setPath(this.mainlinePathToPly(ply));
     // the reload URL doesn't say which TV the game is watched on
     d.tv ??= this.data.tv;
     d.userTv ??= this.data.userTv;
@@ -679,8 +712,8 @@ export default class RoundController {
     this.setLoading(false);
     if (this.keyboardMove)
       this.keyboardMove.update({
-        sfen: d.steps[d.steps.length - 1].sfen,
-        lastSquare: this.stepDest(d.steps[d.steps.length - 1]),
+        sfen: this.lastNode().sfen,
+        lastSquare: this.nodeDest(this.lastNode()),
       });
   };
 
@@ -692,12 +725,10 @@ export default class RoundController {
     d.game.illegalUsi = o.illegalUsi;
     d.expiration = undefined;
 
-    // To force user jump reload
-    if (o.status.name === 'illegalMove') this.ply = this.ply + 1;
-
     this.transientMove.clear();
     this.showIllegalShape();
-    this.userJump(round.lastPly(d));
+    // an illegal move has to be reverted on the board
+    this.userJump(this.mainlineEndPath(), o.status.name === 'illegalMove');
     // If losing/drawing on time but locally it is the opponent's turn, move did not reach server before the end
     if (
       o.status.id === status.ids.outoftime &&
@@ -883,7 +914,7 @@ export default class RoundController {
   submitUsi = (v: boolean): void => {
     const toSubmit = this.usiToSubmit;
     if (v && this.usiToSubmit) this.sendUsiData(this.usiToSubmit);
-    else this.jump(this.ply);
+    else this.jump(this.path);
     this.cancelMoveOrDrop();
     if (toSubmit) this.setLoading(true, 300, this.autoScroll);
   };
@@ -964,17 +995,15 @@ export default class RoundController {
   private setKeyboardMove = () => {
     if (this.data.pref.keyboardMove && this.data.game.variant.key !== 'chushogi') {
       this.keyboardMove = makeKeyboardMove(this, {
-        sfen: this.stepAt(this.ply).sfen,
-        lastSquare: this.stepDest(this.stepAt(this.ply)),
+        sfen: this.node.sfen,
+        lastSquare: this.nodeDest(this.node),
       });
       requestAnimationFrame(() => this.redraw());
     }
   };
 
-  stepAt = (ply: Ply): Step => round.plyStep(this.data, ply);
-
-  private stepDest = (step: Step | undefined): Square | undefined => {
-    if (step?.usi) return parseUsi(step.usi)?.to;
+  private nodeDest = (node: Tree.Node): Square | undefined => {
+    if (node.usi) return parseUsi(node.usi)?.to;
     else return;
   };
 
@@ -997,8 +1026,7 @@ export default class RoundController {
   };
 
   private playInitSound = (first?: boolean) => {
-    const d = this.data;
-    if (this.isPlaying() && d.steps.length <= 2 && !this.isSimulHost()) {
+    if (this.isPlaying() && this.mainline.length <= 2 && !this.isSimulHost()) {
       if (first || !this.wasFocused) li.sound.play('generic-notify');
       if (!this.wasFocused) setTimeout(this.playInitSound, 5000);
     }
@@ -1010,7 +1038,7 @@ export default class RoundController {
     if (this.playingInitiated || !this.isPlaying()) return;
     this.playingInitiated = true;
     const d = this.data;
-    if (!d.simul) blur.init(d.steps.length > 2);
+    if (!d.simul) blur.init(this.mainline.length > 2);
 
     title.init();
     this.setTitle();

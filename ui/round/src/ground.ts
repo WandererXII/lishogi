@@ -18,7 +18,6 @@ import { makeSquareName, parseSquareName } from 'shogiops/util';
 import { h, type VNode } from 'snabbdom';
 import type RoundController from './ctrl';
 import type { RoundData } from './interfaces';
-import { firstPly, plyStep } from './round';
 import * as util from './util';
 
 const noCheckHighlightVariants: VariantKey[] = ['chushogi', 'dobutsu'];
@@ -27,10 +26,10 @@ export function makeConfig(ctrl: RoundController): Config {
   const data = ctrl.data;
   const variant = data.game.variant.key;
   const hooks = ctrl.makeSgHooks();
-  const step = plyStep(data, ctrl.ply);
+  const node = ctrl.node;
   const playing = ctrl.isPlaying();
-  const posRes = playing ? parseSfen(variant, step.sfen, false) : undefined;
-  const splitSfen = step.sfen.split(' ');
+  const posRes = playing ? parseSfen(variant, node.sfen, false) : undefined;
+  const splitSfen = node.sfen.split(' ');
   const sealedUsi = data.player.sealedUsi && usiToSquareNames(data.player.sealedUsi);
   const isProMode = !!data.game.isProMode;
   const enablePre = data.pref.enablePremove && !isProMode;
@@ -38,10 +37,10 @@ export function makeConfig(ctrl: RoundController): Config {
   return {
     sfen: { board: splitSfen[0], hands: splitSfen[2] },
     orientation: boardOrientation(data, ctrl.flip),
-    turnColor: step.ply % 2 === 0 ? 'sente' : 'gote',
+    turnColor: node.ply % 2 === 0 ? 'sente' : 'gote',
     activeColor: playing ? data.player.color : undefined,
-    lastDests: step.usi ? usiToSquareNames(step.usi) : undefined,
-    checks: step.check,
+    lastDests: node.usi ? usiToSquareNames(node.usi) : undefined,
+    checks: node.check,
     coordinates: {
       enabled: data.pref.coords !== prefs.coords.NONE,
       files: notationFiles(),
@@ -76,8 +75,8 @@ export function makeConfig(ctrl: RoundController): Config {
       insert(elements) {
         if (elements)
           resizeHandle(elements, data.pref.resizeHandle, {
-            ply: ctrl.ply,
-            initialPly: firstPly(ctrl.data),
+            ply: ctrl.node.ply,
+            initialPly: ctrl.tree.root.ply,
           });
       },
     },

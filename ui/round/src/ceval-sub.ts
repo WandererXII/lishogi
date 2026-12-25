@@ -1,6 +1,5 @@
 import type RoundController from './ctrl';
 import type { ApiUsi, RoundData } from './interfaces';
-import { lastStep } from './round';
 
 const li = window.lishogi;
 let found = false;
@@ -18,13 +17,13 @@ export function subscribe(ctrl: RoundController): void {
   if (ctrl.data.player.user && ctrl.data.player.user.title === 'BOT') return;
   li.storage.make('ceval.sfen').listen(e => {
     const d = ctrl.data;
-    const step = lastStep(ctrl.data);
+    const node = ctrl.lastNode();
     if (
       !found &&
-      step.ply > 14 &&
+      node.ply > 14 &&
       ctrl.isPlaying() &&
       e.value &&
-      truncateSfen(step.sfen) === truncateSfen(e.value)
+      truncateSfen(node.sfen) === truncateSfen(e.value)
     ) {
       window.lishogi.xhr.text('POST', `/jslog/${d.game.id}${d.player.id}`, {
         url: { n: 'ceval' },

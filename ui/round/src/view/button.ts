@@ -391,7 +391,7 @@ function forecast(ctrl: RoundController): VNode | null {
     'a.text.forecast',
     {
       attrs: {
-        href: `/${d.game.id}/forecasts#${ctrl.ply}`,
+        href: `/${d.game.id}/forecasts#${ctrl.node.ply}`,
         'data-icon': icons.pencil,
       },
     },

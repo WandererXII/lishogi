@@ -12,7 +12,6 @@ import { isHandicap } from 'shogiops/handicaps';
 import { h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import type { RoundData } from '../interfaces';
-import * as round from '../round';
 import * as util from '../util';
 
 const scrollMax = 99999;
@@ -21,10 +20,10 @@ const moveTag = 'm2';
 
 const autoScroll = throttle(100, (movesEl: HTMLElement, ctrl: RoundController) =>
   window.requestAnimationFrame(() => {
-    if (ctrl.data.steps.length < minNumberOfMovesToScroll) return;
+    if (ctrl.mainline.length < minNumberOfMovesToScroll) return;
     let st: number | undefined;
-    if (ctrl.ply < 1) st = 0;
-    else if (ctrl.ply == round.lastPly(ctrl.data)) st = scrollMax;
+    if (ctrl.node.ply < 1) st = 0;
+    else if (!ctrl.replaying()) st = scrollMax;
     else {
       const plyEl = movesEl.querySelector('.active') as HTMLElement | undefined;
       if (plyEl)
@@ -82,13 +81,11 @@ export function renderResult(ctrl: RoundController): VNode | undefined {
 }
 
 function renderMoves(ctrl: RoundController): MaybeVNodes {
-  const steps = ctrl.data.steps;
-  if (steps.length <= 1) return [];
+  if (ctrl.mainline.length <= 1) return [];
 
   const els: MaybeVNodes = [];
-  const curMove = ctrl.ply - game.plyOffset(ctrl.data);
 
-  steps.slice(1).forEach((s, i) => {
+  ctrl.mainline.slice(1).forEach((node, i) => {
     const moveNumber = i + (ctrl.data.game.startedAtStep ?? 1);
     els.push(h('index', moveNumber));
     els.push(
@@ -98,9 +95,9 @@ function renderMoves(ctrl: RoundController): MaybeVNodes {
             ? `.color-icon.${(i + (ctrl.data.game.startedAtPly || 0)) % 2 ? 'gote' : 'sente'}`
             : ''),
         {
-          class: { active: moveNumber === curMove },
+          class: { active: node === ctrl.node },
         },
-        s.notation,
+        node.notation,
       ),
     );
   });
@@ -110,9 +107,9 @@ function renderMoves(ctrl: RoundController): MaybeVNodes {
 }
 
 function renderButtons(ctrl: RoundController) {
-  const d = ctrl.data;
-  const firstPly = round.firstPly(d);
-  const lastPly = round.lastPly(d);
+  const firstPly = ctrl.tree.root.ply;
+  const ply = ctrl.node.ply;
+  const lastPly = ctrl.lastNode().ply;
   return h(
     'div.buttons',
     {
@@ -121,7 +118,7 @@ function renderButtons(ctrl: RoundController) {
         e => {
           const target = e.target as HTMLElement;
           const ply = Number.parseInt(target.getAttribute('data-ply') || '');
-          if (!isNaN(ply)) ctrl.userJump(ply);
+          if (!isNaN(ply)) ctrl.userJumpPly(ply);
           else {
             const action =
               target.getAttribute('data-act') ||
@@ -143,18 +140,18 @@ function renderButtons(ctrl: RoundController) {
       }),
       ...[
         [icons.first, firstPly],
-        [icons.prev, ctrl.ply - 1],
-        [icons.next, ctrl.ply + 1],
+        [icons.prev, ply - 1],
+        [icons.next, ply + 1],
         [icons.last, lastPly],
       ].map((b, i) => {
-        const ply = b[1] as number;
-        const enabled = ctrl.ply !== ply && ply >= firstPly && ply <= lastPly;
+        const toPly = b[1] as number;
+        const enabled = toPly !== ply && toPly >= firstPly && toPly <= lastPly;
         return h('button.fbt', {
           class: { glowing: i === 3 && ctrl.isLate() },
           attrs: {
             disabled: !enabled,
             'data-icon': b[0],
-            'data-ply': enabled ? ply : '-',
+            'data-ply': enabled ? toPly : '-',
           },
         });
       }),
@@ -184,13 +181,13 @@ function col1Button(ctrl: RoundController, dir: number, icon: string, disabled: 
     attrs: {
       disabled: disabled,
       'data-icon': icon,
-      'data-ply': ctrl.ply + dir,
+      'data-ply': ctrl.node.ply + dir,
     },
     hook: util.bind(
       'mousedown',
       e => {
         e.preventDefault();
-        ctrl.userJump(ctrl.ply + dir);
+        ctrl.userJumpPlyDelta(dir);
         ctrl.redraw();
       },
       undefined,
@@ -214,7 +211,7 @@ export function render(ctrl: RoundController): VNode | undefined {
             node = node.previousSibling as HTMLElement;
             while (node) {
               if (node.tagName === 'INDEX') {
-                ctrl.userJump(
+                ctrl.userJumpPly(
                   Number.parseInt(node.textContent || '') + (game.plyOffset(ctrl.data) % 2),
                 );
                 ctrl.redraw();
@@ -244,9 +241,9 @@ export function render(ctrl: RoundController): VNode | undefined {
             (moves
               ? col1
                 ? h('div.col1-moves', [
-                    col1Button(ctrl, -1, icons.prev, ctrl.ply == round.firstPly(d)),
+                    col1Button(ctrl, -1, icons.prev, ctrl.node === ctrl.tree.root),
                     moves,
-                    col1Button(ctrl, 1, icons.next, ctrl.ply == round.lastPly(d)),
+                    col1Button(ctrl, 1, icons.next, !ctrl.replaying()),
                   ])
                 : h(
                     'div.areplay',

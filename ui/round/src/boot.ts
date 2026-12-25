@@ -43,10 +43,11 @@ export function boot(
     o.playerFilter = live && !d.player.spectator;
     o.spectatorNote = live && !!d.player.spectator;
   }
-  function getPresetGroup(d: RoundData) {
+  function getPresetGroup(ctrl: RoundController) {
+    const d = ctrl.data;
     if (d.player.spectator || d.opponent.ai) return;
     if (finished(d)) return 'end';
-    else if (d.steps.length < 4) return 'start';
+    else if (ctrl.mainline.length < 4) return 'start';
     return;
   }
 
@@ -105,8 +106,8 @@ export function boot(
   opts.klasses = Array.from(element.classList);
 
   opts.onChange = (d: RoundData) => {
-    if (chat) {
-      if (!d.tournament && !d.simul) chat.preset.setGroup(getPresetGroup(d));
+    if (chat && ctrl) {
+      if (!d.tournament && !d.simul) chat.preset.setGroup(getPresetGroup(ctrl));
       const wasFiltered = chat.opts.playerFilter || chat.opts.spectatorNote;
       setChatFilter(chat.opts, d);
       if (wasFiltered && !chat.opts.playerFilter && !chat.opts.spectatorNote) {
@@ -123,7 +124,7 @@ export function boot(
       chatOpts.plugin = tourStandingCtrl(data.tournament.top, data.tournament.team);
       chatOpts.alwaysEnabled = true;
     } else if (!data.simul) {
-      chatOpts.preset = getPresetGroup(data);
+      chatOpts.preset = getPresetGroup(ctrl);
       chatOpts.parseMoves = true;
     }
     if (chatOpts.noteId && (chatOpts.noteAge || 0) < 10) chatOpts.noteText = '';

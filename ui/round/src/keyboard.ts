@@ -1,5 +1,4 @@
 import type RoundController from './ctrl';
-import { lastPly } from './round';
 
 const preventing = (f: () => void) => (e: MouseEvent) => {
   e.preventDefault();
@@ -7,11 +6,11 @@ const preventing = (f: () => void) => (e: MouseEvent) => {
 };
 
 export function prev(ctrl: RoundController): void {
-  ctrl.userJump(ctrl.ply - 1);
+  ctrl.userJumpPlyDelta(-1);
 }
 
 export function next(ctrl: RoundController): void {
-  ctrl.userJump(ctrl.ply + 1);
+  ctrl.userJumpPlyDelta(1);
 }
 
 export function init(ctrl: RoundController): void {
@@ -33,14 +32,14 @@ export function init(ctrl: RoundController): void {
   k.bind(
     ['up', '0', 'home'],
     preventing(() => {
-      ctrl.userJump(0);
+      ctrl.userJumpPly(0);
       ctrl.redraw();
     }),
   );
   k.bind(
     ['down', '$', 'end'],
     preventing(() => {
-      ctrl.userJump(lastPly(ctrl.data));
+      ctrl.userJumpPly(ctrl.lastNode().ply);
       ctrl.redraw();
     }),
   );

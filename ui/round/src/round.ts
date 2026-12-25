@@ -1,26 +1,11 @@
 import { makeNotationWithPosition } from 'shogi/notation';
+import { scalashogiCharPair } from 'shogiops/compat';
 import { initialSfen, makeSfen, parseSfen } from 'shogiops/sfen';
 import type { MoveOrDrop } from 'shogiops/types';
 import { parseUsi } from 'shogiops/util';
-import type { RoundData, Step } from './interfaces';
+import type { RoundData } from './interfaces';
 
-export function firstPly(d: RoundData): number {
-  return d.steps[0].ply;
-}
-
-export function lastPly(d: RoundData): number {
-  return lastStep(d).ply;
-}
-
-export function lastStep(d: RoundData): Step {
-  return d.steps[d.steps.length - 1];
-}
-
-export function plyStep(d: RoundData, ply: number): Step {
-  return d.steps[ply - firstPly(d)];
-}
-
-function buildSteps(d: RoundData): Step[] {
+export function buildTree(d: RoundData): Tree.Node {
   const variant = d.game.variant.key;
   const startPly = d.game.startedAtPly ?? 0;
 
@@ -31,31 +16,40 @@ function buildSteps(d: RoundData): Step[] {
   );
   let last: MoveOrDrop | undefined;
 
-  const steps: Step[] = [{ ply: startPly, sfen: makeSfen(pos), check: pos.isCheck() }];
+  const root: Tree.Node = {
+    id: '',
+    ply: startPly,
+    sfen: makeSfen(pos),
+    check: pos.isCheck(),
+    children: [],
+  };
+  let node = root;
   for (const usi of d.usis) {
     const md = parseUsi(usi);
     // keep the moves up to the first invalid one
     if (!md || !pos.isLegal(md)) {
-      console.error(`Invalid move ${steps.length} in game ${d.game.id}: ${usi}`);
+      console.error(`Invalid move ${node.ply - startPly + 1} in game ${d.game.id}: ${usi}`);
       break;
     }
     const notation = makeNotationWithPosition(pos, md, last);
     pos = pos.play(md);
     last = md;
-    steps.push({
-      ply: startPly + steps.length,
+    const next: Tree.Node = {
+      id: scalashogiCharPair(md, variant),
+      ply: node.ply + 1,
       usi,
       sfen: makeSfen(pos),
       notation,
       check: pos.isCheck(),
-    });
+      children: [],
+    };
+    node.children.push(next);
+    node = next;
   }
-  return steps;
+  return root;
 }
 
 export function massage(d: RoundData): void {
-  d.steps = buildSteps(d);
-
   if (d.clock) {
     d.clock.pref = d.clock.pref || {};
     d.clock.pref.showTenths = d.pref.clockTenths;

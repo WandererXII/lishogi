@@ -29,8 +29,7 @@ import { h, type VNode } from 'snabbdom';
 import { goBerserk, renderClock } from '../clock/clock-view';
 import renderCorresClock from '../corres-clock/corres-clock-view';
 import type RoundController from '../ctrl';
-import type { Position, Step } from '../interfaces';
-import { plyStep } from '../round';
+import type { Position } from '../interfaces';
 import { onInsert } from '../util';
 import { moretime } from '../view/button';
 import { expirationText } from '../view/expiration';
@@ -50,7 +49,7 @@ function main(redraw: Redraw) {
   return {
     render(ctrl: RoundController): VNode {
       const d = ctrl.data;
-      const step = plyStep(d, ctrl.ply);
+      const node = ctrl.node;
       const style = moveStyle.get();
       const handicap = handicapOf(d);
       const variantNope = !supportedVariant(d.game.variant.key) && i18n('nvui:variantNotSupported');
@@ -84,7 +83,12 @@ function main(redraw: Redraw) {
                 'aria-live': 'off',
               },
             },
-            renderMoves(d.steps.slice(1), game.plyOffset(d), ctrl.data.game.variant.key, style),
+            renderMoves(
+              ctrl.mainline.slice(1),
+              game.plyOffset(d),
+              ctrl.data.game.variant.key,
+              style,
+            ),
           ),
           h('h2', i18n('nvui:pieces')),
           h('div.pieces', renderPieces(ctrl.shogiground.state.pieces, style)),
@@ -109,7 +113,7 @@ function main(redraw: Redraw) {
                 'aria-atomic': 'true',
               },
             },
-            renderMove(step.usi, step.sfen, ctrl.data.game.variant.key, style),
+            renderMove(node.usi, node.sfen, ctrl.data.game.variant.key, style),
           ),
           ...(ctrl.isPlaying()
             ? [
@@ -243,7 +247,7 @@ function onSubmit(
       const d = ctrl.data;
       if (!game.isPlayerTurn(d)) notify(i18n('nvui:notYourTurn'));
       else {
-        const usi = validUsi(command, plyStep(d, ctrl.ply).sfen, d.game.variant.key);
+        const usi = validUsi(command, ctrl.node.sfen, d.game.variant.key);
         if (usi) ctrl.sendUsiData({ u: usi });
         else notify(i18nFormat('nvui:invalidMoveX', command));
       }
@@ -299,11 +303,7 @@ function onCommand(ctrl: RoundController, notify: (txt: string) => void, c: stri
 
 function renderImpasse(ctrl: RoundController): VNode | null {
   const d = ctrl.data;
-  const info = impasseInfo(
-    d.game.variant.key,
-    d.steps[d.steps.length - 1].sfen,
-    d.game.initialSfen,
-  );
+  const info = impasseInfo(d.game.variant.key, ctrl.lastNode().sfen, d.game.initialSfen);
   if (!info) return null;
   const yesNo = (b: boolean) => (b ? i18n('yes') : i18n('no'));
   return h('div.impasse', [
@@ -336,11 +336,11 @@ function expiration(ctrl: RoundController, position: Position, notify: (txt: str
   return text && h('span.deadline', { attrs: { role: 'timer' } }, `, ${text}`);
 }
 
-function renderMoves(steps: Step[], offset: number, variant: VariantKey, style: Style) {
+function renderMoves(nodes: Tree.Node[], offset: number, variant: VariantKey, style: Style) {
   const res: Array<string | VNode> = [];
-  steps.forEach(s => {
-    res.push(`${s.ply - offset} ${renderMove(s.usi, s.sfen, variant, style)}, `);
-    if (s.ply % 2 === 0) res.push(h('br'));
+  nodes.forEach(n => {
+    res.push(`${n.ply - offset} ${renderMove(n.usi, n.sfen, variant, style)}, `);
+    if (n.ply % 2 === 0) res.push(h('br'));
   });
   return res;
 }

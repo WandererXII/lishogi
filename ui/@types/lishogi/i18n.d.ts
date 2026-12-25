@@ -326,6 +326,7 @@ declare global {
     | 'puzzle:fromXGamesFound'
     | 'puzzle:oneSfenPerLineX'
     | 'puzzle:tooManySubmittedX'
+    | 'puzzle:sfensRefusedX'
     | 'puzzle:replayingXPuzzles'
     | 'streamer:xStreamsShogi'
     | 'streamer:currentlyStreaming'
