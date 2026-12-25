@@ -42,10 +42,10 @@
   <string name="analysisRequestDeclined" comment="Popup alert or screen reader notice after a computer analysis request is refused by rate limits.">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition" comment="Tooltip of the SYNC toggle button in a study. Keep SYNC as is; it is the button's label.">All SYNC members remain on the same position</string>
   <string name="shareChanges" comment="Tooltip of the REC toggle button: while on, the reader's moves and edits are sent to everyone watching and saved.">Share changes with spectators and save them on the server</string>
-  <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table, study board previews).">First</string>
-  <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications, study board previews).">Previous</string>
+  <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table).">First</string>
+  <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications).">Previous</string>
   <string name="next" comment="Tooltip of a pager button: go to the next page (tournaments, notifications).">Next</string>
-  <string name="last" comment="Tooltip of a pager button: go to the last page (tournament standings or table, study board previews).">Last</string>
+  <string name="last" comment="Tooltip of a pager button: go to the last page (tournament standings or table).">Last</string>
   <string name="shareAndExport" comment="Tooltip of the study tab with links, embed code and downloads.">Share &amp; export</string>
   <string name="cloneStudy" comment="Button that copies a study into a new one owned by the reader, and title of the confirmation page followed by the study name. Verb.">Clone</string>
   <string name="chapterKif" comment="Button downloading the current chapter as a KIF file. KIF is a shogi record format; do not translate it.">Chapter KIF</string>

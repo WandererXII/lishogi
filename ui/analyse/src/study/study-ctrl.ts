@@ -18,7 +18,6 @@ import type {
   TagTypes,
   ToolTab,
 } from './interfaces';
-import { MultiBoardCtrl } from './multi-board';
 import { ctrl as notifCtrl } from './notif';
 import { ServerEval } from './server-eval';
 import { ctrl as chapterCtrl } from './study-chapters';
@@ -88,8 +87,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
   function isChapterOwner() {
     return ctrl.opts.userId === data.chapter.ownerId;
   }
-
-  const multiBoard = new MultiBoardCtrl(data.id, redraw);
 
   const form: StudyFormCtrl = studyFormCtrl(
     (d, isNew) => {
@@ -404,7 +401,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       }
 
       setMemberActive(who);
-      if (vm.toolTab() == 'multiBoard') multiBoard.addNode(d.p, d.n);
       if (sticky && !vm.mode.sticky) vm.behind++;
       if (wrongChapter(d)) {
         if (sticky && !vm.mode.sticky) redraw();
@@ -618,7 +614,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     chapterDesc,
     topics,
     vm,
-    multiBoard,
     isUpdatedRecently() {
       return Date.now() - vm.updatedAt < 300 * 1000;
     },

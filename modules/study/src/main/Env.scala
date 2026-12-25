@@ -76,8 +76,6 @@ final class Env(
 
   lazy val pager = wire[StudyPager]
 
-  lazy val multiBoard = wire[StudyMultiBoard]
-
   lazy val notationDump = wire[NotationDump]
 
   lazy val gifExport = new GifExport(ws, appConfig.get[String]("game.gifUrl"))

@@ -651,17 +651,6 @@ final class Study(
       }
     }
 
-  def multiBoard(id: String, page: Int) =
-    Open { implicit ctx =>
-      OptionFuResult(env.study.api byId id) { study =>
-        CanViewResult(study) {
-          env.study.multiBoard.json(study.id, page, getBool("playing")) map { json =>
-            Ok(json) as JSON
-          }
-        }
-      }
-    }
-
   def topicAutocomplete =
     Open { implicit ctx =>
       get("term").filter(_.nonEmpty) match {

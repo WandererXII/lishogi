@@ -5,7 +5,6 @@ import type { CommentForm } from './comment-form';
 import type { DescriptionCtrl } from './description';
 import type GamebookPlayCtrl from './gamebook/gamebook-play-ctrl';
 import type { GamebookOverride } from './gamebook/interfaces';
-import type { MultiBoardCtrl } from './multi-board';
 import type { NotifCtrl } from './notif';
 import type { ServerEval } from './server-eval';
 import type { StudyChaptersCtrl } from './study-chapters';
@@ -16,7 +15,6 @@ export interface StudyCtrl {
   currentChapter(): StudyChapterMeta;
   socketHandler(t: string, d: any): boolean;
   vm: StudyVm;
-  multiBoard: MultiBoardCtrl;
   form: any;
   members: any;
   chapters: StudyChaptersCtrl;
@@ -51,14 +49,7 @@ export interface StudyCtrl {
   redraw: Redraw;
 }
 
-export type ToolTab =
-  | 'study'
-  | 'members'
-  | 'tags'
-  | 'comments'
-  | 'serverEval'
-  | 'share'
-  | 'multiBoard';
+export type ToolTab = 'study' | 'members' | 'tags' | 'comments' | 'serverEval' | 'share';
 
 export interface StudyVm {
   loading: boolean;
@@ -232,25 +223,6 @@ export type TagArray = [string, string];
 
 export interface LocalPaths {
   [chapterId: string]: Tree.Path;
-}
-
-export interface ChapterPreview {
-  id: string;
-  name: string;
-  players?: {
-    sente: ChapterPreviewPlayer;
-    gote: ChapterPreviewPlayer;
-  };
-  orientation: Color;
-  variant: Variant;
-  sfen: string;
-  lastUsi?: string;
-  playing: boolean;
-}
-
-interface ChapterPreviewPlayer {
-  name: string;
-  rating?: number;
 }
 
 interface GamePlayer {

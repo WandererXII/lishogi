@@ -16,7 +16,6 @@ import {
 } from './gamebook/gamebook-buttons';
 import type { StudyCtrl, ToolTab } from './interfaces';
 import { view as inviteFormView } from './invite-form';
-import { view as multiBoardView } from './multi-board';
 import { view as notifView } from './notif';
 import { view as serverEvalView } from './server-eval';
 import { view as chapterView } from './study-chapters';
@@ -92,12 +91,6 @@ function buttons(root: AnalyseCtrl): VNode {
         hint: i18n('computerAnalysis'),
         icon: iconTag(icons.barChart),
         count: root.data.analysis && '•',
-      }),
-      toolButton({
-        ctrl,
-        tab: 'multiBoard',
-        hint: 'Multiboard',
-        icon: iconTag(icons.table),
       }),
       toolButton({
         ctrl,
@@ -312,9 +305,6 @@ export function underboard(ctrl: AnalyseCtrl): MaybeVNodes {
       break;
     case 'share':
       panel = studyShareView(study.share);
-      break;
-    case 'multiBoard':
-      panel = multiBoardView(study.multiBoard, study);
       break;
   }
   return [notifView(study.notif), descView(study), buttons(ctrl), panel];

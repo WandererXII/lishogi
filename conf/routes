@@ -159,7 +159,6 @@ GET   /study/$id<\w{8}>/$chapterId<\w{8}>/meta   controllers.Study.chapterMeta(i
 GET   /study/embed/$id<\w{8}>/$chapterId<\w{8}>  controllers.Study.embed(id: String, chapterId: String)
 POST  /study/$id<\w{8}>/clear-chat      controllers.Study.clearChat(id: String)
 POST  /study/$id<\w{8}>/import-notation controllers.Study.importNotation(id: String)
-GET   /study/$id<\w{8}>/multi-board     controllers.Study.multiBoard(id: String, page: Int ?= 1)
 POST  /study/$id<\w{8}>/admin           controllers.Study.admin(id: String)
 GET   /study/topic/autocomplete         controllers.Study.topicAutocomplete
 GET   /study/topic/:lang                controllers.Study.topics(lang: String)

@@ -1,4 +1,4 @@
-import type { ChapterPreview, ReloadData, StudyChapterConfig } from './interfaces';
+import type { ReloadData, StudyChapterConfig } from './interfaces';
 
 export function reload(baseUrl: string, id: string, chapterId?: string): Promise<ReloadData> {
   let url = `/${baseUrl}/${id}`;
@@ -18,10 +18,4 @@ export function importNotation(studyId: string, data: Record<string, any>): Prom
       formData: data,
     },
   );
-}
-
-export function multiBoard(studyId: string, page: number): Promise<Paginator<ChapterPreview>> {
-  return window.lishogi.xhr.json('GET', `/study/${studyId}/multi-board`, {
-    url: { page: page.toString() },
-  });
 }

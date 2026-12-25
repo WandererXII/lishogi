@@ -8,12 +8,6 @@
     display: none;
   }
 
-  .study__buttons {
-    .multiBoard {
-      display: none;
-    }
-  }
-
   // the mobile controls have them, except in lesson play
   .study__buttons:not(.gamebook-buttons) ~ .study__info .study__title .actions {
     display: none !important;

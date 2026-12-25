@@ -9,7 +9,6 @@ import shogi.Piece
 import shogi.Square
 import shogi.format.Tags
 import shogi.format.forsyth.Sfen
-import shogi.format.usi.Usi
 import shogi.variant.Variant
 
 import lila.common.Json._
@@ -182,9 +181,6 @@ object JsonView {
   implicit val chapterIdWrites: Writes[Chapter.Id]     = stringIsoWriter(Chapter.idIso)
   implicit val chapterNameWrites: Writes[Chapter.Name] = stringIsoWriter(Chapter.nameIso)
 
-  implicit private[study] val usiWrites: Writes[Usi] = Writes[Usi] { u =>
-    JsString(u.usi)
-  }
   implicit private val squareReader: Reads[Square] = Reads[Square] { v =>
     (v.asOpt[String] flatMap Square.fromKey).fold[JsResult[Square]](JsError(Nil))(JsSuccess(_))
   }
