@@ -1201,7 +1201,7 @@
 	<string name="xPlayedAMove" comment="Text of a phone notification. %s is the opponent's name.">%s played a move</string>
 	<string name="takebackOffer" comment="Title of a phone notification: the opponent wants to take back a move. Noun.">Takeback offer</string>
 	<string name="xProposesTakeback" comment="Text of a phone notification. %s is the opponent's name.">%s proposes a takeback</string>
-	<string name="drawOffer" comment="Title of a phone notification. Noun.">Draw offer</string>
+	<string name="drawOffer" comment="Title of a phone notification. Noun.">Oferta de táboas</string>
 	<string name="aboutToLoseOnTimeAgainstX" comment="Text of a phone notification. %s is the opponent's name.">You are about to lose on time against %s</string>
 	<string name="xChallengesYou" comment="Title of a phone notification. %s is a username with rating.">%s challenges you!</string>
 	<string name="xAcceptsYourChallenge" comment="Title of a phone notification. %s is a username.">%s accepts your challenge!</string>
