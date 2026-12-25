@@ -7,12 +7,7 @@ import * as status from 'game/status';
 import { renderResult } from 'game/view/result';
 import { i18n, i18nFormatCapitalized } from 'i18n';
 import { colorName } from 'shogi/color-name';
-import {
-  analysisLink,
-  copyUrlAction,
-  type MoveMenu,
-  menuAction,
-} from 'shogi/move-list/context-menu';
+import { copyUrlAction, type MoveMenu, menuAction } from 'shogi/move-list/context-menu';
 import { renderMoveTree } from 'shogi/move-list/tree';
 import { bindMoves, scrollToPath } from 'shogi/move-list/view';
 import { isHandicap } from 'shogiops/handicaps';
@@ -60,7 +55,6 @@ function moveMenu(ctrl: RoundController, path: Tree.Path): MoveMenu {
     offset: game.plyOffset(d),
     items: [
       inGame ? copyUrlAction(`/${d.game.id}/${d.player.color}#${node.ply}`) : null,
-      game.userAnalysable(d) ? analysisLink(d.game.variant.key, nodes, d.player.color) : null,
       ctrl.forecast.isSaved(path)
         ? menuAction(icons.trashBin, i18n('delete'), () => ctrl.forecast.remove(path))
         : null,

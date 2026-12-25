@@ -114,10 +114,6 @@ export function conditionallyPremovable(data: GameData): boolean {
   return playable(data) && !data.clock;
 }
 
-export function userAnalysable(data: GameData): boolean {
-  return status.finished(data) || (playable(data) && (!data.clock || !isPlayerPlaying(data)));
-}
-
 export function setOnGame(data: GameData, color: Color, onGame: boolean): void {
   const player = getPlayer(data, color);
   onGame = onGame || !!player.ai;
