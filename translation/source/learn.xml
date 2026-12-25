@@ -189,12 +189,12 @@ Take the most valuable piece.</string>
 	<string name="testYourSkillsWithTheComputer" comment="Subtitle of the card for playing against the computer. Imperative.">Test your skills with the computer</string>
 	<string name="letsGo" comment="Button on a lesson's start screen that begins the lesson.">Let's go!</string>
 	<string name="stageX" comment="Start screen heading of a lesson, followed by a colon and the lesson title. %s is the lesson number, e.g. 3. Stage means lesson.">Stage %s</string>
-	<string name="awesome" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Awesome!</string>
-	<string name="excellent" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Excellent!</string>
-	<string name="greatJob" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Great job!</string>
-	<string name="perfect" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Perfect!</string>
-	<string name="outstanding" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Outstanding!</string>
-	<string name="wayToGo" comment="Short random praise heading shown when the player finishes a tutorial level and in the popup after ranking up. Addressed to the player.">Way to go!</string>
+	<string name="awesome" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Awesome!</string>
+	<string name="excellent" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Excellent!</string>
+	<string name="greatJob" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Great job!</string>
+	<string name="perfect" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Perfect!</string>
+	<string name="outstanding" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Outstanding!</string>
+	<string name="wayToGo" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">Way to go!</string>
 	<string name="yesYesYes" comment="Short random praise heading shown when the player finishes a tutorial level. Excited cheer.">Yes, yes, yes!</string>
 	<string name="youreGoodAtThis" comment="Short random praise heading shown when the player finishes a tutorial level. Addressed to the player.">You're good at this!</string>
 	<string name="nailedIt" comment="Short random praise heading shown when the player finishes a tutorial level. Means you got it exactly right.">Nailed it.</string>

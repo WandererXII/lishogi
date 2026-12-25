@@ -1,0 +1,176 @@
+@use 'pkg:common/theme';
+
+#modal-wrap.game-over {
+  width: min(28rem, 94vw);
+  padding: 0;
+  border: 0;
+  user-select: none;
+  animation: game-over-in 0.3s ease-out;
+
+  > div {
+    overflow: hidden auto;
+    border-radius: inherit;
+  }
+
+  .game-over {
+    &__banner {
+      padding: 1.6rem 1rem 1.3rem;
+      background: linear-gradient(to bottom, var(--glow), transparent);
+      border-top: 3px solid currentcolor;
+
+      h2 {
+        font-size: 3rem;
+        font-weight: bold;
+        line-height: 1.1;
+        letter-spacing: 0.12em;
+        margin-right: -0.12em;
+        text-transform: uppercase;
+        animation: game-over-title 0.5s ease-out;
+      }
+
+      p {
+        margin: 0.4rem 0 0;
+        color: theme.$c-font;
+      }
+
+      &.victory {
+        --glow: #{theme.$m-good_bg-box_mix_10};
+
+        color: theme.$c-good;
+      }
+
+      &.defeat {
+        --glow: #{theme.$m-bad_bg-box_mix_10};
+
+        color: theme.$c-bad;
+      }
+
+      &.draw {
+        --glow: #{theme.$m-font_bg-box_mix_10};
+
+        color: theme.$c-font-clear;
+      }
+    }
+
+    &__rating {
+      padding: 0.5rem 2rem 1.6rem;
+    }
+
+    &__title {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    &__rank {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      svg {
+        width: 9.5rem;
+      }
+
+      .plate {
+        fill: theme.$c-font-dimmer;
+        opacity: 0.6;
+      }
+
+      .edge {
+        fill: none;
+        stroke: theme.$c-font-clearer;
+        stroke-width: 2.5;
+        opacity: 0.18;
+      }
+
+      strong {
+        font-size: 2.6rem;
+        line-height: 1.3;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+    }
+
+    &__bar {
+      height: 6px;
+      margin-top: 0.8rem;
+      background: theme.$m-font_bg-box_mix_15;
+
+      div {
+        height: 100%;
+        width: var(--to);
+        background: theme.$c-primary;
+        animation: game-over-bar 1s 0.4s ease-out backwards;
+      }
+    }
+
+    &__progress {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.4rem;
+      color: theme.$c-font-dim;
+
+      strong {
+        color: theme.$c-primary;
+      }
+    }
+
+    &__number {
+      font-size: 2.6rem;
+      line-height: 1.3;
+      font-weight: bold;
+      color: theme.$c-font-clear;
+    }
+
+    &__diff {
+      font-size: 1.9rem;
+      font-weight: bold;
+      margin-top: 0.3rem;
+
+      &.up {
+        color: theme.$c-good;
+      }
+
+      &.down {
+        color: theme.$c-bad;
+      }
+    }
+  }
+
+  .ranked-up svg {
+    animation: game-over-emblem 0.7s 0.3s ease-out backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    * {
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes game-over-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes game-over-title {
+  from {
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+}
+
+@keyframes game-over-bar {
+  from {
+    width: var(--from);
+  }
+}
+
+@keyframes game-over-emblem {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}

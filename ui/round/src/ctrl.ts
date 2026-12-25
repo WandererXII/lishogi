@@ -1,7 +1,6 @@
-import { randomNumber, requestIdleCallbackWithFallback } from 'common/common';
+import { requestIdleCallbackWithFallback } from 'common/common';
 import { createDropdownMenu } from 'common/dropdown-menu';
 import { icons } from 'common/icons';
-import { modalJs } from 'common/modal';
 import notify from 'common/notification';
 import { prefs } from 'common/prefs';
 import { wsIsReady, wsLastVersionTime, wsOnOpen } from 'common/ws';
@@ -12,7 +11,6 @@ import { i18n, i18nFormat } from 'i18n';
 import { type KeyboardMove, ctrl as makeKeyboardMove } from 'keyboard-move';
 import { flipMetaPlayers } from 'shogi/common';
 import { makeNotation } from 'shogi/notation';
-import { rankFromRating, rankTagHtml } from 'shogi/rank';
 import { Shogiground } from 'shogiground';
 import type { Api as SgApi } from 'shogiground/api';
 import type { Config as SgConfig } from 'shogiground/config';
@@ -71,6 +69,7 @@ import * as speech from './speech';
 import * as title from './title';
 import TransientMove from './transient-move';
 import * as util from './util';
+import { gameOverModal } from './view/game-over-modal';
 import { userTxt } from './view/user';
 import * as xhr from './xhr';
 
@@ -742,15 +741,17 @@ export default class RoundController {
     if (o.ratingDiff) {
       d.player.ratingDiff = o.ratingDiff[d.player.color];
       d.opponent.ratingDiff = o.ratingDiff[d.opponent.color];
-      if (d.player.rating)
-        this.rankChangeModal(
-          d.player.rating,
-          d.player.rating + d.player.ratingDiff,
-          o.provisionals?.[d.player.color],
-        );
     }
     if (!d.player.spectator && d.game.plies > 1)
       li.sound.play(o.winner ? (d.player.color === o.winner ? 'victory' : 'defeat') : 'draw');
+    if (
+      !this.nvui &&
+      !d.simul &&
+      !d.player.spectator &&
+      status.finished(d) &&
+      (d.game.plies > 1 || o.ratingDiff)
+    )
+      gameOverModal(d, !!o.provisionals?.[d.player.color]);
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();
@@ -763,38 +764,6 @@ export default class RoundController {
     // fallback only: the channel switches 20-26 s after the last move and tvSelect reloads the page then
     if (d.tv) setTimeout(li.reload, 30000);
     speech.status(this);
-  };
-
-  private rankChangeModal = (oldRating: number, newRating: number, prov?: boolean): void => {
-    const d = this.data;
-
-    if (d.simul || d.player.spectator || prov) return;
-
-    const oldRank = rankFromRating(oldRating);
-    const newRank = rankFromRating(newRating);
-
-    if (oldRank.min >= newRank.min) return;
-
-    const firstRank = d.player.provisional;
-    const congratsList = [
-      i18n('learn:awesome'),
-      i18n('learn:excellent'),
-      i18n('learn:greatJob'),
-      i18n('learn:perfect'),
-      i18n('learn:outstanding'),
-      i18n('learn:wayToGo'),
-    ];
-    const congrats = congratsList[randomNumber(congratsList.length)];
-
-    modalJs({
-      content: `
-    <div class="rank-change">
-      <span class="title">${firstRank ? i18n('rankGrade') : i18n('youRankedUp')}</span>
-      <span class="congrats">${congrats}</span>
-      <div class="r-${newRank.enName}" data-icon="${icons.upgrade}"></div>
-      <div class="rank-change-title">${rankTagHtml(newRank)}</div>
-    </div>`,
-    });
   };
 
   challengeRematch = (): void => {

@@ -48,6 +48,13 @@ html.light {
   --c-primary-clear: #{c-blacker($c-primary, 17%)};
   --c-primary-dim: #{c-whiter($c-primary, 17%)};
   --c-primary-hover: #{c-blacker(color.adjust($c-primary, $saturation: 100%), 35%)};
+  --c-rank-bronze: #{#96562a};
+  --c-rank-diamond: #{#8a45d6};
+  --c-rank-gold: #{#b28300};
+  --c-rank-iron: #{#6a6865};
+  --c-rank-master: #{#c8282f};
+  --c-rank-platinum: #{#14958c};
+  --c-rank-silver: #{#6b819c};
   --c-secondary-clear: #{c-blacker($c-secondary, 17%)};
   --c-secondary-dim: #{c-whiter($c-secondary, 17%)};
   --c-secondary-dimmer: #{c-whiter($c-secondary, 40%)};
@@ -93,6 +100,8 @@ html.light {
   --m-font-clearer_c-alpha_95: #{color.change($c-font-clearer,$alpha:0.95)};
   --m-font-dim_c-alpha_20: #{color.change($c-font-dim,$alpha:0.2)};
   --m-font-dim_c-alpha_5: #{color.change($c-font-dim,$alpha:0.05)};
+  --m-font_bg-box_mix_10: #{color.mix($c-font,$c-bg-box,10%)};
+  --m-font_bg-box_mix_15: #{color.mix($c-font,$c-bg-box,15%)};
   --m-good-move_bg-box_mix_30: #{color.mix($c-good-move,$c-bg-box,30%)};
   --m-good_bg-box_mix_10: #{color.mix($c-good,$c-bg-box,10%)};
   --m-good_bg-high_mix_80: #{color.mix($c-good,$c-bg-high,80%)};
@@ -173,6 +182,13 @@ html.light {
   --c-primary-clear: #{c-blacker($c-primary, 17%)};
   --c-primary-dim: #{c-whiter($c-primary, 17%)};
   --c-primary-hover: #{c-blacker(color.adjust($c-primary, $saturation: 100%), 35%)};
+  --c-rank-bronze: #{#96562a};
+  --c-rank-diamond: #{#8a45d6};
+  --c-rank-gold: #{#b28300};
+  --c-rank-iron: #{#6a6865};
+  --c-rank-master: #{#c8282f};
+  --c-rank-platinum: #{#14958c};
+  --c-rank-silver: #{#6b819c};
   --c-secondary-clear: #{c-blacker($c-secondary, 17%)};
   --c-secondary-dim: #{c-whiter($c-secondary, 17%)};
   --c-secondary-dimmer: #{c-whiter($c-secondary, 40%)};
@@ -218,6 +234,8 @@ html.light {
   --m-font-clearer_c-alpha_95: #{color.change($c-font-clearer,$alpha:0.95)};
   --m-font-dim_c-alpha_20: #{color.change($c-font-dim,$alpha:0.2)};
   --m-font-dim_c-alpha_5: #{color.change($c-font-dim,$alpha:0.05)};
+  --m-font_bg-box_mix_10: #{color.mix($c-font,$c-bg-box,10%)};
+  --m-font_bg-box_mix_15: #{color.mix($c-font,$c-bg-box,15%)};
   --m-good-move_bg-box_mix_30: #{color.mix($c-good-move,$c-bg-box,30%)};
   --m-good_bg-box_mix_10: #{color.mix($c-good,$c-bg-box,10%)};
   --m-good_bg-high_mix_80: #{color.mix($c-good,$c-bg-high,80%)};

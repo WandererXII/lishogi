@@ -70,7 +70,3 @@ export function extractRank(input?: string): Rank | undefined {
 export function rankTag(rank: Rank): VNode {
   return h(`span.rank-tag.r-${rank.enName}`, `${rankName(rank)} `);
 }
-
-export function rankTagHtml(rank: Rank): string {
-  return `<span class="rank-tag r-${rank.enName}">${rankName(rank)}&nbsp;</span>`;
-}

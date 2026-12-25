@@ -43,6 +43,8 @@ html {
   --m-font-clearer_c-alpha_95: oklch(from var(--c-font-clearer) l c h / 0.95);
   --m-font-dim_c-alpha_20: oklch(from var(--c-font-dim) l c h / 0.2);
   --m-font-dim_c-alpha_5: oklch(from var(--c-font-dim) l c h / 0.05);
+  --m-font_bg-box_mix_10: color-mix(in srgb, var(--c-font) 10%, var(--c-bg-box) 90%);
+  --m-font_bg-box_mix_15: color-mix(in srgb, var(--c-font) 15%, var(--c-bg-box) 85%);
   --m-good-move_bg-box_mix_30: color-mix(in srgb, var(--c-good-move) 30%, var(--c-bg-box) 70%);
   --m-good_alpha_neg80: oklch(from var(--c-good) l c h / 0.2);
   --m-good_bg-box_mix_10: color-mix(in srgb, var(--c-good) 10%, var(--c-bg-box) 90%);

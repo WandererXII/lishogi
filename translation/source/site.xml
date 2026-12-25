@@ -198,7 +198,7 @@
 	<string name="passwordReset" comment="Noun: link on the login page, and title and heading of the page for resetting a forgotten password.">Password reset</string>
 	<string name="loginByEmail" comment="Link on the login page, and title and heading of the page for logging in with an emailed link.">Log in by email</string>
 	<string name="rank" comment="Noun: position in standings (1st, 2nd...), not a shogi grade. Column heading in tournament tables, so keep short.">Rank</string>
-	<string name="rankGrade" comment="Noun: shogi grade such as 10-kyu or 1-dan (段級位), not a position in standings. Title of the popup shown when a player is first awarded a grade.">Rank</string>
+	<string name="rankGrade" comment="Noun: shogi grade such as 10-kyu or 1-dan (段級位), not a position in standings. Also a line above the grade in the game over popup when a player is first awarded one.">Rank</string>
 	<string name="rankX" comment="User profile: the player's position on the leaderboard for a variant or time control, not a kyu/dan grade. %s is the number. Keep short.">Rank: %s</string>
 	<plurals name="rankIsUpdatedEveryNbMinutes" comment="Tooltip on the leaderboard position shown on a user profile (position, not a kyu/dan grade). %s is a number of minutes.">
 		<item quantity="one">Rank is updated every minute</item>
@@ -951,7 +951,7 @@
 	<string name="online" comment="Adjective: connection status indicator, the page is connected to the server. Keep short.">Online</string>
 	<string name="offline" comment="Adjective: connection status indicator, there is no connection. Keep short.">Offline</string>
 	<string name="ranks" comment="Ranks like 1-kyu etc. (shogi grades, 段級位). Plural noun: side menu link, page title and heading of the rank table, and a FAQ question title.">Ranks</string>
-	<string name="youRankedUp" comment="Title of the popup when the reader's rank goes up, e.g. from 2-kyu to 1-kyu or into dan ranks.">You ranked up!</string>
+	<string name="youRankedUp" comment="Line in the game over popup when the reader's rank goes up, e.g. from 2-kyu to 1-kyu or into dan ranks.">You ranked up!</string>
 	<string name="ranksAfterStable" comment="Ranks are shogi grades like 1-kyu or 1-dan. Sentence on the ranks page and in the FAQ; stable rating means enough games for it to be reliable.">Ranks are awarded only after stable rating is reached.</string>
 	<string name="oneUrlPerLine" comment="Hint under the links field of the profile form.">One URL per line.</string>
 	<string name="translate" comment="Verb (imperative): button under text such as forum posts to translate it, and title of the page for translating an article, followed by its name.">Translate</string>

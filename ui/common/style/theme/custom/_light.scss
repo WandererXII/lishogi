@@ -48,6 +48,13 @@ html.custom-light {
   --c-gote: var(--c-font-dimmer);
   --c-sente2: color-mix(in srgb, var(--c-font) 50%, black);
   --c-gote2: color-mix(in srgb, var(--c-bg-page) 50%, white);
+  --c-rank-iron: #6a6865;
+  --c-rank-bronze: #96562a;
+  --c-rank-silver: #6b819c;
+  --c-rank-gold: #b28300;
+  --c-rank-platinum: #14958c;
+  --c-rank-diamond: #8a45d6;
+  --c-rank-master: #c8282f;
 }
 
 @supports (color: oklch(from var(--c-accent) calc(1 - round(l, 1)) 0 0)) {

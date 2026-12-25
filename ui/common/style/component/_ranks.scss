@@ -18,44 +18,44 @@
 .r-12-kyu,
 .r-11-kyu,
 .r-10-kyu {
-  color: theme.$c-font-dim;
+  color: theme.$c-rank-iron;
 }
 
 /* 9–1 kyu */
 .r-9-kyu,
 .r-8-kyu,
 .r-7-kyu {
-  color: rgb(127, 90, 240);
+  color: theme.$c-rank-bronze;
 }
 
 .r-6-kyu,
 .r-5-kyu,
 .r-4-kyu {
-  color: theme.$c-primary-clear;
+  color: theme.$c-rank-silver;
 }
 
 .r-3-kyu,
 .r-2-kyu,
 .r-1-kyu {
-  color: theme.$c-secondary-clear;
+  color: theme.$c-rank-gold;
 }
 
 /* Dan ranks */
 .r-1-Dan,
 .r-2-Dan,
 .r-3-Dan {
-  color: theme.$c-brag;
+  color: theme.$c-rank-platinum;
 }
 
 .r-4-Dan,
 .r-5-Dan,
 .r-6-Dan {
-  color: theme.$m-bad_darken_mix_80;
+  color: theme.$c-rank-diamond;
 }
 
 .r-7-Dan,
 .r-8-Dan {
-  color: theme.$c-font-clearer;
+  color: theme.$c-rank-master;
 }
 
 body.no-ranks {
