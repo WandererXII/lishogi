@@ -14,6 +14,7 @@ import { isHandicap } from 'shogiops/handicaps';
 import { h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import * as util from '../util';
+import { gameOverModal, hasGameOverModal } from './game-over-modal';
 
 const autoScroll = throttle(100, (cont: HTMLElement, ctrl: RoundController) =>
   window.requestAnimationFrame(() => scrollToPath(cont, ctrl.path, isCol1())),
@@ -29,6 +30,7 @@ export function renderGameResult(ctrl: RoundController): VNode | undefined {
     winner: game.winner,
     isHandicap: isHandicap({ rules: game.variant.key, sfen: game.initialSfen }),
     player: player.spectator ? undefined : player.color,
+    onClick: hasGameOverModal(ctrl.data) ? () => gameOverModal(ctrl.data) : undefined,
   });
 }
 

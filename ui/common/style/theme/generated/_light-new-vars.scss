@@ -114,7 +114,6 @@ html.light-new {
   --m-font-clearer_c-alpha_95: #{color.change($c-font-clearer,$alpha:0.95)};
   --m-font-dim_c-alpha_20: #{color.change($c-font-dim,$alpha:0.2)};
   --m-font-dim_c-alpha_5: #{color.change($c-font-dim,$alpha:0.05)};
-  --m-font_bg-box_mix_10: #{color.mix($c-font,$c-bg-box,10%)};
   --m-font_bg-box_mix_15: #{color.mix($c-font,$c-bg-box,15%)};
   --m-good-move_bg-box_mix_30: #{color.mix($c-good-move,$c-bg-box,30%)};
   --m-good_alpha_neg80: #{color.adjust($c-good,$alpha:-0.8)};

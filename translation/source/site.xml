@@ -953,7 +953,7 @@
 	<string name="offline" comment="Adjective: connection status indicator, there is no connection. Keep short.">Offline</string>
 	<string name="ranks" comment="Ranks like 1-kyu etc. (shogi grades, 段級位). Plural noun: side menu link, page title and heading of the rank table, and a FAQ question title.">Ranks</string>
 	<string name="youRankedUp" comment="Line in the game over popup when the reader's rank goes up, e.g. from 2-kyu to 1-kyu or into dan ranks.">You ranked up!</string>
-	<string name="ranksAfterStable" comment="Ranks are shogi grades like 1-kyu or 1-dan. Sentence on the ranks page and in the FAQ; stable rating means enough games for it to be reliable.">Ranks are awarded only after stable rating is reached.</string>
+	<string name="ranksAfterStable" comment="Ranks are shogi grades like 1-kyu or 1-dan. Sentence on the ranks page, in the FAQ and in the game over popup of a player without a rank; stable rating means enough games for it to be reliable.">Ranks are awarded only after stable rating is reached.</string>
 	<string name="oneUrlPerLine" comment="Hint under the links field of the profile form.">One URL per line.</string>
 	<string name="translate" comment="Verb (imperative): button under text such as forum posts to translate it, and title of the page for translating an article, followed by its name.">Translate</string>
 	<string name="translationUnavailable" comment="Error shown in place of a translation when the browser's built-in translator cannot translate between the two languages.">Translation unavailable</string>

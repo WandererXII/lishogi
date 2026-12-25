@@ -1,3 +1,4 @@
+import { bind } from 'common/snabbdom';
 import { i18nFormatCapitalized } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { h, type VNode } from 'snabbdom';
@@ -11,9 +12,17 @@ interface Result {
   isHandicap: boolean;
   // colors the result as a win or a loss
   player?: Color;
+  onClick?: () => void;
 }
 
-export function renderResult({ variant, status, winner, isHandicap, player }: Result): VNode {
+export function renderResult({
+  variant,
+  status,
+  winner,
+  isHandicap,
+  player,
+  onClick,
+}: Result): VNode {
   const text = statusView(variant, status, winner, isHandicap);
   return h(
     'div.result-wrap',
@@ -25,6 +34,7 @@ export function renderResult({ variant, status, winner, isHandicap, player }: Re
     },
     h(
       'p.status',
+      onClick ? { key: 'clickable', class: { clickable: true }, hook: bind('click', onClick) } : {},
       winner
         ? `${text}, ${i18nFormatCapitalized('xIsVictorious', colorName(winner, isHandicap))}`
         : text,

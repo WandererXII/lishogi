@@ -5,7 +5,6 @@
   padding: 0;
   border: 0;
   user-select: none;
-  animation: game-over-in 0.3s ease-out;
 
   > div {
     overflow: hidden auto;
@@ -15,7 +14,6 @@
   .game-over {
     &__banner {
       padding: 1.6rem 1rem 1.3rem;
-      background: linear-gradient(to bottom, var(--glow), transparent);
       border-top: 3px solid currentcolor;
 
       h2 {
@@ -25,7 +23,6 @@
         letter-spacing: 0.12em;
         margin-right: -0.12em;
         text-transform: uppercase;
-        animation: game-over-title 0.5s ease-out;
       }
 
       p {
@@ -34,20 +31,14 @@
       }
 
       &.victory {
-        --glow: #{theme.$m-good_bg-box_mix_10};
-
         color: theme.$c-good;
       }
 
       &.defeat {
-        --glow: #{theme.$m-bad_bg-box_mix_10};
-
         color: theme.$c-bad;
       }
 
       &.draw {
-        --glow: #{theme.$m-font_bg-box_mix_10};
-
         color: theme.$c-font-clear;
       }
     }
@@ -88,6 +79,16 @@
         letter-spacing: 0.04em;
         text-transform: uppercase;
       }
+
+      &.unranked {
+        color: theme.$c-font-dimmer;
+
+        text {
+          fill: theme.$c-font-clearer;
+          font-size: 40px;
+          font-weight: bold;
+        }
+      }
     }
 
     &__bar {
@@ -97,9 +98,7 @@
 
       div {
         height: 100%;
-        width: var(--to);
         background: theme.$c-primary;
-        animation: game-over-bar 1s 0.4s ease-out backwards;
       }
     }
 
@@ -134,43 +133,10 @@
         color: theme.$c-bad;
       }
     }
-  }
 
-  .ranked-up svg {
-    animation: game-over-emblem 0.7s 0.3s ease-out backwards;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &,
-    * {
-      animation: none !important;
+    &__note {
+      margin: 0.8rem 0 0;
+      color: theme.$c-font-dim;
     }
-  }
-}
-
-@keyframes game-over-in {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
-  }
-}
-
-@keyframes game-over-title {
-  from {
-    opacity: 0;
-    letter-spacing: 0.4em;
-  }
-}
-
-@keyframes game-over-bar {
-  from {
-    width: var(--from);
-  }
-}
-
-@keyframes game-over-emblem {
-  from {
-    opacity: 0;
-    transform: scale(1.6);
   }
 }

@@ -68,7 +68,7 @@ import * as speech from './speech';
 import * as title from './title';
 import TransientMove from './transient-move';
 import * as util from './util';
-import { gameOverModal } from './view/game-over-modal';
+import { gameOverModal, hasGameOverModal } from './view/game-over-modal';
 import { userTxt } from './view/user';
 import * as xhr from './xhr';
 
@@ -793,16 +793,11 @@ export default class RoundController {
       d.player.ratingDiff = o.ratingDiff[d.player.color];
       d.opponent.ratingDiff = o.ratingDiff[d.opponent.color];
     }
+    const perf = d.player.user?.perfs[d.game.perf];
+    if (perf && o.provisionals) perf.prov = o.provisionals[d.player.color];
     if (!d.player.spectator && d.game.plies > 1)
       li.sound.play(o.winner ? (d.player.color === o.winner ? 'victory' : 'defeat') : 'draw');
-    if (
-      !this.nvui &&
-      !d.simul &&
-      !d.player.spectator &&
-      status.finished(d) &&
-      (d.game.plies > 1 || o.ratingDiff)
-    )
-      gameOverModal(d, !!o.provisionals?.[d.player.color]);
+    if (!this.nvui && hasGameOverModal(d)) gameOverModal(d);
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();

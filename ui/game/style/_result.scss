@@ -16,5 +16,21 @@
     font-style: italic;
     padding: 1.3rem 0.3rem;
     margin: 0;
+
+    &.clickable {
+      cursor: pointer;
+
+      &:hover {
+        background: theme.$c-bg-zebra;
+      }
+    }
+  }
+
+  &.victorious .status.clickable:hover {
+    background: theme.$m-good_bg-box_mix_10;
+  }
+
+  &.defeated .status.clickable:hover {
+    background: theme.$m-bad_bg-box_mix_10;
   }
 }
