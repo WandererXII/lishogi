@@ -1193,29 +1193,29 @@
 	<string name="pointsSum" comment="Column header in a user's tournament statistics: all tournament points together.">Suma dos puntos</string>
 	<string name="rankAvg" comment="Column header in a user's tournament statistics: average final rank in percent.">Clasificación media</string>
 	<string name="totalRow" comment="Label of the last row of a user's tournament statistics, summing up all variants.">Total</string>
-	<string name="xHasNotCreatedTournaments" comment="Shown instead of a list of tournaments. %s is a username.">%s hasn\'t created any tournament yet!</string>
-	<string name="xHasNotPlayedTournaments" comment="Shown instead of a list of tournaments. %s is a username.">%s hasn\'t played in any tournament yet!</string>
-	<string name="xHasNotJoinedTournaments" comment="Shown instead of a list of upcoming tournaments. %s is a username.">%s hasn\'t joined any tournament yet!</string>
-	<string name="xUpcomingTournaments" comment="Heading above a user's list of tournaments. %s is a username.">%s upcoming tournaments</string>
-	<string name="gameWithXIsOver" comment="Text of a phone notification. %s is the opponent's name.">Your game with %s is over.</string>
-	<string name="xPlayedAMove" comment="Text of a phone notification. %s is the opponent's name.">%s played a move</string>
-	<string name="takebackOffer" comment="Title of a phone notification: the opponent wants to take back a move. Noun.">Takeback offer</string>
-	<string name="xProposesTakeback" comment="Text of a phone notification. %s is the opponent's name.">%s proposes a takeback</string>
+	<string name="xHasNotCreatedTournaments" comment="Shown instead of a list of tournaments. %s is a username.">%s aínda non creou ningún torneo!</string>
+	<string name="xHasNotPlayedTournaments" comment="Shown instead of a list of tournaments. %s is a username.">%s aínda non xogou en ningún torneo!</string>
+	<string name="xHasNotJoinedTournaments" comment="Shown instead of a list of upcoming tournaments. %s is a username.">%s aínda non se inscribiu en ningún torneo!</string>
+	<string name="xUpcomingTournaments" comment="Heading above a user's list of tournaments. %s is a username.">Vindeiros torneos de %s</string>
+	<string name="gameWithXIsOver" comment="Text of a phone notification. %s is the opponent's name.">A túa partida con %s rematou.</string>
+	<string name="xPlayedAMove" comment="Text of a phone notification. %s is the opponent's name.">%s realizou unha xogada</string>
+	<string name="takebackOffer" comment="Title of a phone notification: the opponent wants to take back a move. Noun.">Proposta de cambio de xogada</string>
+	<string name="xProposesTakeback" comment="Text of a phone notification. %s is the opponent's name.">%s propón rectificar a xogada</string>
 	<string name="drawOffer" comment="Title of a phone notification. Noun.">Oferta de táboas</string>
-	<string name="aboutToLoseOnTimeAgainstX" comment="Text of a phone notification. %s is the opponent's name.">You are about to lose on time against %s</string>
-	<string name="xChallengesYou" comment="Title of a phone notification. %s is a username with rating.">%s challenges you!</string>
-	<string name="xAcceptsYourChallenge" comment="Title of a phone notification. %s is a username.">%s accepts your challenge!</string>
-	<string name="navigateMoveTree" comment="Heading in the keyboard help of the analysis board. The move tree holds all moves and variations.">Navigate the move tree</string>
-	<string name="analysisOptions" comment="Heading in the keyboard help of the analysis board.">Analysis options</string>
-	<string name="toggleLocalAnalysis" comment="Keyboard help of the analysis board: engine running in the browser.">Toggle local computer analysis</string>
-	<string name="toggleAllAnalysis" comment="Keyboard help of the analysis board: show or hide everything from the computer.">Toggle all computer analysis</string>
-	<string name="computerArrows" comment="Keyboard help of the analysis board: arrows showing the best moves.">Computer arrows</string>
-	<string name="playComputerBestMove" comment="Keyboard help of the analysis board. Imperative.">Play computer best move</string>
-	<string name="focusChat" comment="Keyboard help of the analysis board: puts the cursor into the chat field.">Focus chat</string>
-	<string name="showHelpDialog" comment="Keyboard help of the analysis board. Imperative.">Show this help dialog</string>
+	<string name="aboutToLoseOnTimeAgainstX" comment="Text of a phone notification. %s is the opponent's name.">Estás a piques de perder por tempo contra %s</string>
+	<string name="xChallengesYou" comment="Title of a phone notification. %s is a username with rating.">%s desafíate!</string>
+	<string name="xAcceptsYourChallenge" comment="Title of a phone notification. %s is a username.">%s acepta o teu reto!</string>
+	<string name="navigateMoveTree" comment="Heading in the keyboard help of the analysis board. The move tree holds all moves and variations.">Desprazarse pola lista de xogadas</string>
+	<string name="analysisOptions" comment="Heading in the keyboard help of the analysis board.">Opcións de análise</string>
+	<string name="toggleLocalAnalysis" comment="Keyboard help of the analysis board: engine running in the browser.">Activar/desactivar a análise local no navegador</string>
+	<string name="toggleAllAnalysis" comment="Keyboard help of the analysis board: show or hide everything from the computer.">Activar/desactivar todas as análises por computador</string>
+	<string name="computerArrows" comment="Keyboard help of the analysis board: arrows showing the best moves.">Frechas coas xogadas da máquina</string>
+	<string name="playComputerBestMove" comment="Keyboard help of the analysis board. Imperative.">Xoga o mellor movemento da máquina</string>
+	<string name="focusChat" comment="Keyboard help of the analysis board: puts the cursor into the chat field.">Poñer o cursor na sala de conversa</string>
+	<string name="showHelpDialog" comment="Keyboard help of the analysis board. Imperative.">Amosa este diálogo de axuda</string>
 	<string name="studyActions" comment="Heading in the keyboard help of the analysis board: shortcuts for studies.">Atallos nos estudos</string>
-	<string name="mouseTricks" comment="Heading in the keyboard help of the analysis board: what can be done with the mouse.">Mouse tricks</string>
-	<string name="cannotImportNotationX" comment="Popup on the analysis board. %s is a technical error description in English.">Cannot import notation - %s</string>
+	<string name="mouseTricks" comment="Heading in the keyboard help of the analysis board: what can be done with the mouse.">Trucos co rato</string>
+	<string name="cannotImportNotationX" comment="Popup on the analysis board. %s is a technical error description in English.">Non se pode importar a notación: %s</string>
 	<string name="failedToSavePremoves" comment="Error popup in correspondence games. Conditional premoves are moves prepared as answers to possible opponent moves.">Failed to save conditional premoves. Reload the page to check the saved ones.</string>
 	<string name="moveAnnotation" comment="Analysis board setting: show symbols such as ?? on the board next to the moved piece. Noun.">Move annotation</string>
 	<string name="noEngineSupported" comment="Shown in place of the engine name when the browser cannot run any shogi engine.">No engine supported</string>
