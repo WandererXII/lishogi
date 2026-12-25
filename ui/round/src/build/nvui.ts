@@ -33,7 +33,7 @@ import type { Position } from '../interfaces';
 import { onInsert } from '../util';
 import { moretime } from '../view/button';
 import { expirationText } from '../view/expiration';
-import { renderResult } from '../view/replay';
+import { renderGameResult } from '../view/replay';
 import { renderTableEnd, renderTablePlay, renderTableWatch } from '../view/table';
 
 function main(redraw: Redraw) {
@@ -102,7 +102,11 @@ function main(redraw: Redraw) {
                 'aria-atomic': 'true',
               },
             },
-            [d.game.status.id === status.ids.started ? i18n('nvui:playing') : renderResult(ctrl)],
+            [
+              d.game.status.id === status.ids.started
+                ? i18n('nvui:playing')
+                : renderGameResult(ctrl),
+            ],
           ),
           h('h2', i18n('nvui:lastMove')),
           h(

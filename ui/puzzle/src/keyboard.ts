@@ -20,6 +20,20 @@ export default function (ctrl: KeyboardController): void {
       }),
     )
     .bind(
+      ['shift+left', 'shift+j'],
+      preventing(() => {
+        control.exitVariation(ctrl);
+        ctrl.redraw();
+      }),
+    )
+    .bind(
+      ['shift+right', 'shift+k'],
+      preventing(() => {
+        control.enterVariation(ctrl);
+        ctrl.redraw();
+      }),
+    )
+    .bind(
       ['up', '0', 'home'],
       preventing(() => {
         control.first(ctrl);

@@ -1,5 +1,6 @@
 import { initialSfen } from 'shogiops/sfen';
 import { defined } from './common';
+import { urlWithParams } from './url';
 import { variantToId } from './variant';
 
 export function analysis(
@@ -17,7 +18,7 @@ export function analysis(
   const hash = defined(moveNumber) ? `#${moveNumber}` : '';
 
   return (
-    window.lishogi.xhr.urlWithParams(`/analysis${variantPath}${sfenPath}`, {
+    urlWithParams(`/analysis${variantPath}${sfenPath}`, {
       moves: usis?.length ? usis.join('_') : undefined,
       evaluation,
       color: color === 'sente' && senteByDefault ? undefined : color,

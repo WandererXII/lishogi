@@ -1,4 +1,4 @@
-import { path as treePath } from 'tree';
+import { ops as treeOps, path as treePath } from 'tree';
 import type { KeyboardController } from './interfaces';
 
 export function next(ctrl: KeyboardController): void {
@@ -20,4 +20,15 @@ export function first(ctrl: KeyboardController): void {
   const toInit =
     ctrl.vm.path !== ctrl.vm.initialPath && treePath.contains(ctrl.vm.path, ctrl.vm.initialPath);
   ctrl.userJump(toInit ? ctrl.vm.initialPath : treePath.root);
+}
+
+export function enterVariation(ctrl: KeyboardController): void {
+  const child = ctrl.vm.node.children[1];
+  if (child) ctrl.userJump(ctrl.vm.path + child.id);
+}
+
+export function exitVariation(ctrl: KeyboardController): void {
+  if (ctrl.vm.mainline.includes(ctrl.vm.node)) return;
+  const path = treeOps.lastForkPath(ctrl.vm.nodeList);
+  if (path !== undefined) ctrl.userJump(path);
 }

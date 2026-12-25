@@ -13,10 +13,9 @@ import { playable } from 'game/game';
 import * as router from 'game/router';
 import { finished, playing } from 'game/status';
 import { studyModal } from 'game/view/post-game-study';
-import statusView from 'game/view/status';
-import { i18n, i18nFormatCapitalized, i18nPluralSame } from 'i18n';
+import { renderResult } from 'game/view/result';
+import { i18n, i18nPluralSame } from 'i18n';
 import { i18nVariant } from 'i18n/variant';
-import { colorName } from 'shogi/color-name';
 import { parseSfen } from 'shogiops/sfen';
 import { h, type VNode } from 'snabbdom';
 import { path as treePath } from 'tree';
@@ -29,6 +28,7 @@ import { view as forkView } from './fork';
 import * as shogiground from './ground';
 import type { ConcealOf } from './interfaces';
 import { view as keyboardView } from './keyboard';
+import { renderMoves } from './move-list';
 import * as notationExport from './notation-export';
 import { renderPlayerBars } from './player-bars';
 import practiceView from './practice/practice-view';
@@ -38,32 +38,26 @@ import * as gbEdit from './study/gamebook/gamebook-edit';
 import * as gbPlay from './study/gamebook/gamebook-play-view';
 import type { StudyCtrl } from './study/interfaces';
 import * as studyView from './study/study-view';
-import renderTreeView from './tree-view/column-view';
 
-function renderResult(ctrl: AnalyseCtrl): MaybeVNode {
-  const handicap = ctrl.isHandicap();
-  const render = (status: string, winner?: Color) =>
-    h('div.status', [
-      status,
-      winner ? `, ${i18nFormatCapitalized('xIsVictorious', colorName(winner, handicap))}` : null,
-    ]);
-  if (finished(ctrl.data)) {
-    const status = statusView(
-      ctrl.data.game.variant.key,
-      ctrl.data.game.status,
-      ctrl.data.game.winner,
-      handicap,
-    );
-    return render(status, ctrl.data.game.winner);
-  } else if (ctrl.study?.data.chapter.setup.endStatus) {
-    const status = statusView(
-      ctrl.study.data.chapter.setup.variant.key,
-      ctrl.study.data.chapter.setup.endStatus.status,
-      ctrl.study.data.chapter.setup.endStatus.winner,
-      handicap,
-    );
-    return render(status, ctrl.study.data.chapter.setup.endStatus.winner);
-  } else return null;
+function renderGameResult(ctrl: AnalyseCtrl): MaybeVNode {
+  const isHandicap = ctrl.isHandicap();
+  const { game } = ctrl.data;
+  const setup = ctrl.study?.data.chapter.setup;
+  if (finished(ctrl.data))
+    return renderResult({
+      variant: game.variant.key,
+      status: game.status,
+      winner: game.winner,
+      isHandicap,
+    });
+  else if (setup?.endStatus)
+    return renderResult({
+      variant: setup.variant.key,
+      status: setup.endStatus.status,
+      winner: setup.endStatus.winner,
+      isHandicap,
+    });
+  return null;
 }
 
 function makeConcealOf(ctrl: AnalyseCtrl): ConcealOf | undefined {
@@ -84,7 +78,7 @@ function makeConcealOf(ctrl: AnalyseCtrl): ConcealOf | undefined {
 }
 
 function renderAnalyseMoves(ctrl: AnalyseCtrl, concealOf?: ConcealOf) {
-  return h('div.analyse__moves.areplay', [renderTreeView(ctrl, concealOf), renderResult(ctrl)]);
+  return h('div.analyse__moves.areplay', [renderMoves(ctrl, concealOf), renderGameResult(ctrl)]);
 }
 
 function inputs(ctrl: AnalyseCtrl): VNode | undefined {

@@ -2,7 +2,8 @@ import { icons } from 'common/icons';
 import { bind, dataIcon, type MaybeVNodes } from 'common/snabbdom';
 import spinner from 'common/spinner';
 import { i18n, i18nFormat, i18nPluralSame } from 'i18n';
-import { makeNotationLine, notationsWithColor } from 'shogi/notation';
+import { renderNotation } from 'shogi/move-list/move';
+import { makeNotationLine } from 'shogi/notation';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
 import type { ForecastCtrl, ForecastStep } from './interfaces';
@@ -60,12 +61,10 @@ function renderNodesHtml(nodes: ForecastStep[]): MaybeVNodes {
   if (!nodes[0].usi) nodes = nodes.slice(1);
   if (!nodes[0]) return [];
   const tags: MaybeVNodes = [];
-  const addColorIcon = notationsWithColor();
 
   nodes.forEach((node, index) => {
-    const colorIcon = addColorIcon ? `.color-icon.${node.ply % 2 ? 'sente' : 'gote'}` : '';
     tags.push(h('index', `${index + 1}.`));
-    tags.push(h(`move-notation${colorIcon}`, node.notation));
+    tags.push(renderNotation(node));
   });
   return tags;
 }

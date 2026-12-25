@@ -1,6 +1,7 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/theme';
 @use 'extend';
+@use 'context-menu';
 
 .tview2 {
   white-space: normal;
@@ -207,7 +208,6 @@
   &-column > move .glyphs {
     flex: 0 1 auto;
     margin-right: auto;
-    pointer-events: none; // click gets path from parent only 1 deep
 
     glyph {
       text-align: center;

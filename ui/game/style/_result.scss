@@ -1,0 +1,20 @@
+@use 'pkg:common/theme';
+
+.result-wrap {
+  text-align: center;
+
+  &.victorious {
+    color: theme.$c-good;
+  }
+
+  &.defeated {
+    color: theme.$c-bad;
+  }
+
+  .status {
+    border-top: theme.$border;
+    font-style: italic;
+    padding: 1.3rem 0.3rem;
+    margin: 0;
+  }
+}

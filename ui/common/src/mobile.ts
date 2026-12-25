@@ -9,13 +9,15 @@ export function bindMobileTapHold(
   redraw?: () => void,
 ): void {
   let longPressCountdown: number;
+  let held = false;
   const passive = { passive: true };
 
   el.addEventListener(
     'touchstart',
     e => {
+      held = false;
       longPressCountdown = setTimeout(() => {
-        f(e);
+        held = f(e) === false;
         redraw?.();
       }, longPressDuration);
     },
@@ -38,13 +40,11 @@ export function bindMobileTapHold(
     passive,
   );
 
-  el.addEventListener(
-    'touchend',
-    () => {
-      clearTimeout(longPressCountdown);
-    },
-    passive,
-  );
+  el.addEventListener('touchend', e => {
+    clearTimeout(longPressCountdown);
+    // no emulated click after a handled long press
+    if (held) e.preventDefault();
+  });
 }
 
 export function bindMobileMousedown(

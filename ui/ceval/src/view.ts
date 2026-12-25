@@ -4,6 +4,7 @@ import { roleToForsyth } from 'common/shogiops';
 import type { MaybeVNodes } from 'common/snabbdom';
 import stepwiseScroll from 'common/wheel';
 import { i18n, i18nFormat } from 'i18n';
+import { renderEval } from 'shogi/eval';
 import { makeNotationLineWithPosition, notationsWithColor } from 'shogi/notation';
 import type { Config } from 'shogiground/config';
 import { usiToSquareNames } from 'shogiops/compat';
@@ -16,7 +17,7 @@ import { h, type VNode } from 'snabbdom';
 import { modelLabel } from './nets';
 import { settings } from './settings';
 import type { CevalCtrl, Eval, NodeEvals, ParentCtrl } from './types';
-import { renderEval, unsupportedVariants } from './util';
+import { unsupportedVariants } from './util';
 import * as winningChances from './winning-chances';
 
 let gaugeLast = 0;

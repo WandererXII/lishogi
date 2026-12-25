@@ -4,106 +4,59 @@ import type { MaybeVNodes } from 'common/snabbdom';
 import throttle from 'common/throttle';
 import * as game from 'game';
 import * as status from 'game/status';
-import viewStatus from 'game/view/status';
+import { renderResult } from 'game/view/result';
 import { i18n, i18nFormatCapitalized } from 'i18n';
 import { colorName } from 'shogi/color-name';
-import { notationsWithColor } from 'shogi/notation';
+import { analysisLink, copyUrlAction, type MoveMenu } from 'shogi/move-list/context-menu';
+import { renderMoveTree } from 'shogi/move-list/tree';
+import { bindMoves, scrollToPath } from 'shogi/move-list/view';
 import { isHandicap } from 'shogiops/handicaps';
 import { h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import type { RoundData } from '../interfaces';
 import * as util from '../util';
 
-const scrollMax = 99999;
-const minNumberOfMovesToScroll = 2;
-const moveTag = 'm2';
-
-const autoScroll = throttle(100, (movesEl: HTMLElement, ctrl: RoundController) =>
-  window.requestAnimationFrame(() => {
-    if (ctrl.mainline.length < minNumberOfMovesToScroll) return;
-    let st: number | undefined;
-    if (ctrl.node.ply < 1) st = 0;
-    else if (!ctrl.replaying()) st = scrollMax;
-    else {
-      const plyEl = movesEl.querySelector('.active') as HTMLElement | undefined;
-      if (plyEl)
-        st = isCol1()
-          ? plyEl.offsetLeft - movesEl.offsetWidth / 2 + plyEl.offsetWidth / 2
-          : plyEl.offsetTop - movesEl.offsetHeight / 2 + plyEl.offsetHeight / 2;
-    }
-    if (typeof st == 'number') {
-      if (st == scrollMax) movesEl.scrollLeft = movesEl.scrollTop = st;
-      else if (isCol1()) movesEl.scrollLeft = st;
-      else movesEl.scrollTop = st;
-    }
-  }),
+const autoScroll = throttle(100, (cont: HTMLElement, ctrl: RoundController) =>
+  window.requestAnimationFrame(() => scrollToPath(cont, ctrl.path, isCol1())),
 );
 
-export function renderResult(ctrl: RoundController): VNode | undefined {
-  if (status.finished(ctrl.data) || status.aborted(ctrl.data) || status.paused(ctrl.data)) {
-    const winner = ctrl.data.game.winner;
-    const spectator = !ctrl.data.player.spectator;
-    const handicap = isHandicap({
-      rules: ctrl.data.game.variant.key,
-      sfen: ctrl.data.game.initialSfen,
-    });
-
-    return h(
-      'div.result-wrap',
-      {
-        class: {
-          victorious: spectator && !!winner && winner === ctrl.data.player.color,
-          defeated: spectator && !!winner && winner !== ctrl.data.player.color,
-        },
-      },
-      [
-        h(
-          'p.status',
-          {
-            hook: util.onInsert(ctrl.autoScroll),
-          },
-          [
-            viewStatus(
-              ctrl.data.game.variant.key,
-              ctrl.data.game.status,
-              ctrl.data.game.winner,
-              handicap,
-            ),
-            winner
-              ? ` - ${i18nFormatCapitalized('xIsVictorious', colorName(winner, handicap))}`
-              : '',
-          ],
-        ),
-      ],
-    );
-  }
-  return;
+export function renderGameResult(ctrl: RoundController): VNode | undefined {
+  const { game, player } = ctrl.data;
+  if (!status.finished(ctrl.data) && !status.aborted(ctrl.data) && !status.paused(ctrl.data))
+    return;
+  return renderResult({
+    variant: game.variant.key,
+    status: game.status,
+    winner: game.winner,
+    isHandicap: isHandicap({ rules: game.variant.key, sfen: game.initialSfen }),
+    player: player.spectator ? undefined : player.color,
+  });
 }
 
 function renderMoves(ctrl: RoundController): MaybeVNodes {
   if (ctrl.mainline.length <= 1) return [];
+  return [
+    ...renderMoveTree({
+      root: ctrl.tree.root,
+      path: ctrl.path,
+      offset: game.plyOffset(ctrl.data),
+    }),
+    renderGameResult(ctrl),
+  ];
+}
 
-  const els: MaybeVNodes = [];
-
-  ctrl.mainline.slice(1).forEach((node, i) => {
-    const moveNumber = i + (ctrl.data.game.startedAtStep ?? 1);
-    els.push(h('index', moveNumber));
-    els.push(
-      h(
-        moveTag +
-          (notationsWithColor()
-            ? `.color-icon.${(i + (ctrl.data.game.startedAtPly || 0)) % 2 ? 'gote' : 'sente'}`
-            : ''),
-        {
-          class: { active: node === ctrl.node },
-        },
-        node.notation,
-      ),
-    );
-  });
-  els.push(renderResult(ctrl));
-
-  return els;
+function moveMenu(ctrl: RoundController, path: Tree.Path): MoveMenu {
+  const d = ctrl.data;
+  const nodes = ctrl.tree.getNodeList(path);
+  const node = nodes[nodes.length - 1];
+  return {
+    node,
+    offset: game.plyOffset(d),
+    items: [
+      copyUrlAction(`/${d.game.id}/${d.player.color}#${node.ply}`),
+      game.userAnalysable(d) ? analysisLink(d.game.variant.key, nodes, d.player.color) : null,
+    ],
+  };
 }
 
 function renderButtons(ctrl: RoundController) {
@@ -202,23 +155,13 @@ export function render(ctrl: RoundController): VNode | undefined {
   const moves =
     ctrl.replayEnabledByPref() &&
     h(
-      'div.moves',
+      `div.moves.move-list${col1 ? '' : '.tview2.tview2-column'}`,
       {
         hook: util.onInsert(el => {
-          el.addEventListener('mousedown', e => {
-            let node = e.target as HTMLElement;
-            if (node.tagName !== moveTag.toUpperCase()) return;
-            node = node.previousSibling as HTMLElement;
-            while (node) {
-              if (node.tagName === 'INDEX') {
-                ctrl.userJumpPly(
-                  Number.parseInt(node.textContent || '') + (game.plyOffset(ctrl.data) % 2),
-                );
-                ctrl.redraw();
-                break;
-              }
-              node = node.previousSibling as HTMLElement;
-            }
+          bindMoves(el, {
+            jump: ctrl.userJump,
+            menu: path => moveMenu(ctrl, path),
+            redraw: ctrl.redraw,
           });
           if (col1) {
             ctrl.autoScroll = () => autoScroll(el, ctrl);
@@ -257,7 +200,7 @@ export function render(ctrl: RoundController): VNode | undefined {
                     },
                     moves,
                   )
-              : renderResult(ctrl)),
+              : renderGameResult(ctrl)),
         ],
       );
 }

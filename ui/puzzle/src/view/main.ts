@@ -9,13 +9,13 @@ import { h, type VNode } from 'snabbdom';
 import * as control from '../control';
 import type { Controller } from '../interfaces';
 import feedbackView from './feedback';
+import { renderMoves } from './moves';
 import * as shogiground from './shogiground';
 import * as side from './side';
 import theme from './theme';
-import { render as treeView } from './tree';
 
 function renderAnalyse(ctrl: Controller): VNode {
-  return h('div.puzzle__moves.areplay', [treeView(ctrl)]);
+  return h('div.puzzle__moves.areplay', [renderMoves(ctrl)]);
 }
 
 // to prevent accidental double clicks
@@ -139,7 +139,7 @@ export default function (ctrl: Controller): VNode {
   const showCeval = ctrl.vm.showComputer();
   const gaugeOn = ctrl.showEvalGauge();
   if (cevalShown !== showCeval) {
-    if (!cevalShown) ctrl.vm.autoScrollNow = true;
+    if (!cevalShown) ctrl.vm.autoScrollRequested = true;
     cevalShown = showCeval;
   }
   return h(

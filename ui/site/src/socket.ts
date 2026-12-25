@@ -1,10 +1,11 @@
 import { isOnline, randomNumber } from 'common/common';
 import { browserTaskQueueMonitor, idleTimer } from 'common/timings';
+import { urlWithParams } from 'common/url';
 import { i18n } from 'i18n';
 import { reload } from './navigation';
 import { pubsub } from './pubsub';
 import { storage as makeStorage } from './storage';
-import { text, urlWithParams } from './xhr';
+import { text } from './xhr';
 
 export class StrongSocket implements IStrongSocket {
   private ws: WebSocket | undefined;

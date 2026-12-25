@@ -3,6 +3,7 @@ import { richHTML } from 'common/rich-text';
 import { bind } from 'common/snabbdom';
 import { i18n, i18nFormat, i18nVdom } from 'i18n';
 import { replaceI18nPatterns } from 'shogi/advice';
+import { commentAuthorText } from 'shogi/move-list/comments';
 import { usiToNotation } from 'shogi/notation';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
@@ -20,12 +21,6 @@ function authorDom(author: Tree.CommentAuthor) {
       },
       author.name,
     );
-}
-
-export function authorText(author: Tree.CommentAuthor): string {
-  if (!author) return '';
-  if (typeof author === 'string') return `[${author}]`;
-  else return `[${author.name}]`;
 }
 
 export function currentComments(ctrl: AnalyseCtrl, includingMine: boolean): VNode | undefined {
@@ -51,7 +46,7 @@ export function currentComments(ctrl: AnalyseCtrl, includingMine: boolean): VNod
               hook: bind(
                 'click',
                 _ => {
-                  if (confirm(i18nFormat('study:deleteCommentOfX', authorText(by))))
+                  if (confirm(i18nFormat('study:deleteCommentOfX', commentAuthorText(by))))
                     study.commentForm.delete(study.data.chapter.id, ctrl.path, comment.id);
                 },
                 ctrl.redraw,

@@ -86,15 +86,11 @@ export function view(root: AnalyseCtrl, concealOf?: ConcealOf): MaybeVNode {
             class: { selected: it === state.selected },
             attrs: { 'data-it': it },
           },
-          renderIndexAndMove(
-            {
-              withDots: true,
-              showEval: root.showComputer(),
-              showGlyphs: root.showComputer(),
-              offset: root.plyOffset(),
-            },
-            node,
-          )!,
+          renderIndexAndMove(node, {
+            showEval: root.showComputer(),
+            showGlyphs: root.showComputer(),
+            offset: root.plyOffset(),
+          })!,
         );
       return undefined;
     }),

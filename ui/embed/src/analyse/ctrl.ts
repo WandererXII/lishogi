@@ -82,13 +82,8 @@ export class AnalyseCtrl {
 
   exitVariation = (): void => {
     if (this.tree.pathIsMainline(this.path)) return;
-    let found: Tree.Path | undefined;
-    let path = treePath.root;
-    for (const n of this.nodeList.slice(1, -1)) {
-      path += n.id;
-      if (n.children[1]) found = path;
-    }
-    if (found) this.jump(found);
+    const path = treeOps.lastForkPath(this.nodeList);
+    if (path !== undefined) this.jump(path);
   };
 
   private initNotation = (): void => {

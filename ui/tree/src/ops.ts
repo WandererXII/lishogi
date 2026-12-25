@@ -54,6 +54,17 @@ export function takePathWhile(
   return path;
 }
 
+// path to the last node, before the end of `nodeList`, that has variations
+export function lastForkPath(nodeList: Tree.Node[]): Tree.Path | undefined {
+  let found: Tree.Path | undefined;
+  let path = '';
+  for (const node of nodeList.slice(0, -1)) {
+    path += node.id;
+    if (node.children[1]) found = path;
+  }
+  return found;
+}
+
 export function removeChild(parent: Tree.Node, id: string): void {
   parent.children = parent.children.filter(n => n.id !== id);
 }

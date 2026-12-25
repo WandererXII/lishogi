@@ -1,3 +1,4 @@
+import { urlWithParams } from 'common/url';
 import { announce } from '../announce';
 import { loadInfiniteScroll } from '../infinite-scroll';
 import { init, initSocket } from '../init';
@@ -10,7 +11,7 @@ import { storage, tempStorage } from '../storage';
 import { format as tFormat, render as tRender } from '../timeago';
 import { userAutocomplete } from '../user-autocomplete';
 import { generateSri } from '../util';
-import { formToXhr, json, text, urlWithParams } from '../xhr';
+import { formToXhr, json, text } from '../xhr';
 
 const lishogi = window.lishogi;
 

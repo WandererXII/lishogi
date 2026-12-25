@@ -519,6 +519,12 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     if (path) speech.node(vm.node, true);
   }
 
+  function deleteNode(path: Tree.Path): void {
+    tree.deleteNodeAt(path);
+    jump(treePath.contains(vm.path, path) ? treePath.init(path) : vm.path);
+    redraw();
+  }
+
   function userJumpPlyDelta(plyDelta: Ply) {
     // ensure we are jumping to a valid ply
     let maxValidIndex = vm.mainline.length - 1;
@@ -640,6 +646,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     getTree() {
       return tree;
     },
+    deleteNode,
     shogiground,
     makeSgOpts,
     keyboardMove,

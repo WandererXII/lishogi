@@ -8,6 +8,7 @@
 @use 'pkg:common/component/tabs-horiz';
 @use 'pkg:common/form/cmn-toggle';
 @use 'pkg:common/form/range';
-@use 'pkg:tree/tree';
+@use 'pkg:shogi/move-list';
+@use 'pkg:game/result';
 @use 'pkg:ceval/ceval';
 @use 'pkg:ceval/eval-gauge';

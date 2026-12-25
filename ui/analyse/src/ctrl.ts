@@ -122,7 +122,6 @@ export default class AnalyseCtrl {
   // other paths
   initialPath: Tree.Path;
   plyRequested = false; // by the url, even if it is the initial position
-  contextMenuPath?: Tree.Path;
   gamePath?: Tree.Path;
 
   // misc

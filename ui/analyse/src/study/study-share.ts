@@ -22,14 +22,7 @@ interface StudyShareCtrl {
 }
 
 function fromPly(ctrl: StudyShareCtrl, prop: Prop<boolean>): VNode {
-  const renderedMove = renderIndexAndMove(
-    {
-      withDots: true,
-      showEval: false,
-      offset: ctrl.offset(),
-    },
-    ctrl.currentNode(),
-  );
+  const renderedMove = renderIndexAndMove(ctrl.currentNode(), { offset: ctrl.offset() });
   return h(
     'div.ply-wrap',
     ctrl.onMainline()

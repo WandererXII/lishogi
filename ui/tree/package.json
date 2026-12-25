@@ -10,8 +10,7 @@
     },
     "./*": {
       "types": "./src/*.ts",
-      "import": "./src/*.ts",
-      "sass": "./style/_*.scss"
+      "import": "./src/*.ts"
     }
   },
   "dependencies": {

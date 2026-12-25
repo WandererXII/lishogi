@@ -3,7 +3,7 @@
 @use 'pkg:common/abstract/z-index' as z;
 @use 'pkg:common/theme';
 
-#analyse-cm {
+#move-menu {
   @extend %box-radius, %popup-shadow;
 
   background: theme.$c-bg-box;

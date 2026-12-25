@@ -6,7 +6,8 @@
   "exports": {
     "./*": {
       "types": "./src/*.ts",
-      "import": "./src/*.ts"
+      "import": "./src/*.ts",
+      "sass": "./style/_*.scss"
     }
   },
   "dependencies": {
@@ -14,6 +15,7 @@
     "i18n": "workspace:*",
     "shogiops": "catalog:",
     "shogiground": "catalog:",
-    "snabbdom": "catalog:"
+    "snabbdom": "catalog:",
+    "tree": "workspace:*"
   }
 }

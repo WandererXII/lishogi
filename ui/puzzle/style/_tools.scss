@@ -44,6 +44,10 @@
 
   /* required by line::before */
 
+  .tview2 move.locked {
+    cursor: default;
+  }
+
   .tview2 > move {
     justify-content: space-between;
     border-left: 3px solid theme.$c-primary;
@@ -74,7 +78,6 @@
 
     &.fail {
       border-left-color: theme.$c-bad;
-      cursor: default;
 
       &.active {
         background: theme.$m-bad_bg-box_mix_30;
@@ -102,8 +105,6 @@
         }
 
         move {
-          cursor: default;
-
           &.active {
             background: theme.$m-bad_bg-box_mix_30;
             outline-color: theme.$m-bad_bg-box_mix_50;

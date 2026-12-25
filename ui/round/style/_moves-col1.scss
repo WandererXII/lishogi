@@ -55,8 +55,9 @@
         margin-left: auto !important;
       }
     }
+
     index,
-    #{local.$move-tag},
+    move,
     .result-wrap {
       display: flex;
       align-items: center;
@@ -68,7 +69,8 @@
       padding-right: 0.15em;
       color: theme.$c-font-dimmer;
     }
-    #{local.$move-tag} {
+
+    move {
       font-size: 1.1em;
       cursor: pointer;
 
@@ -92,6 +94,11 @@
 
       &.active {
         color: theme.$c-font-clearer;
+      }
+
+      &.context-menu {
+        background: theme.$c-accent;
+        color: theme.$c-accent-over;
       }
     }
 
@@ -124,7 +131,9 @@
     }
 
     .status {
-      margin: 0;
+      border: none;
+      padding: 0;
+      font-style: normal;
       font-weight: bold;
       font-size: 1.1em;
     }

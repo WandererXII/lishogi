@@ -41,15 +41,5 @@
     overflow-x: hidden; // else a scrollbar appears sometimes
     border-top: theme.$border;
     position: relative; /* required so line::before scrolls along the moves! */
-    .status {
-      border-top: theme.$border;
-      text-align: center;
-    }
-
-    .status {
-      font-size: 1em;
-      font-style: italic;
-      padding: 12px 3px;
-    }
   }
 }

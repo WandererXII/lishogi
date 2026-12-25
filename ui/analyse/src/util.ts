@@ -1,6 +1,6 @@
 import { dataIcon } from 'common/snabbdom';
 import { i18n } from 'i18n';
-import { notationsWithColor } from 'shogi/notation';
+import { renderNotation } from 'shogi/move-list/move';
 import { h, type VNode } from 'snabbdom';
 
 export const emptyRedButton = 'button.button.button-red.button-empty';
@@ -10,14 +10,7 @@ export function iconTag(icon: string): VNode {
 }
 
 export function nodeFullName(node: Tree.Node): VNode {
-  if (node.notation)
-    return h('span', [
-      `${node.ply}. `,
-      h(
-        `span${notationsWithColor() ? `.color-icon.${node.ply % 2 ? 'sente' : 'gote'}` : ''}`,
-        node.notation,
-      ),
-    ]);
+  if (node.notation) return h('span', [`${node.ply}. `, renderNotation(node)]);
   return h('span', i18n('initialPosition'));
 }
 

@@ -8,5 +8,6 @@
 @use 'pkg:common/component/hands';
 @use 'pkg:common/component/color-icon';
 @use 'pkg:common/component/fbt';
-@use 'pkg:tree/tree';
+@use 'pkg:shogi/move-list';
+@use 'pkg:game/result';
 @use '../analyse/analyse';

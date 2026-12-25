@@ -69,6 +69,7 @@ export interface Controller extends KeyboardController {
   showComputer(): boolean;
   getData(): PuzzleData;
   getTree(): TreeWrapper;
+  deleteNode(path: Tree.Path): void;
   shogiground: SgApi;
   makeSgOpts(): SgConfig;
   viewSolution(): void;
@@ -103,7 +104,6 @@ export interface Vm {
   initialNode: Tree.Node;
   canViewSolution: boolean;
   autoScrollRequested: boolean;
-  autoScrollNow: boolean;
   voteDisabled?: boolean;
   reported?: boolean;
   showComputer(): boolean;

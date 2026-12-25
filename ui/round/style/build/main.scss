@@ -11,8 +11,10 @@
 @use 'pkg:common/component/context-streamer';
 @use 'pkg:common/form/cmn-toggle';
 @use 'pkg:game/meta';
+@use 'pkg:game/result';
 @use 'pkg:game/modal-study';
 @use 'pkg:chat/chat';
 @use 'pkg:chat/preset';
 @use 'pkg:keyboard-move/keyboard-move';
+@use 'pkg:shogi/move-list';
 @use '../round';

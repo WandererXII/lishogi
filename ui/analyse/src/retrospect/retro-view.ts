@@ -69,15 +69,10 @@ const feedback = {
               'xWasPlayed',
               h(
                 'move',
-                renderIndexAndMove(
-                  {
-                    withDots: true,
-                    showGlyphs: true,
-                    showEval: false,
-                    offset: ctrl.offset,
-                  },
-                  ctrl.current().fault.node,
-                )!,
+                renderIndexAndMove(ctrl.current().fault.node, {
+                  showGlyphs: true,
+                  offset: ctrl.offset,
+                })!,
               ),
             ),
           ),
@@ -157,14 +152,7 @@ const feedback = {
                 'bestWasX',
                 h(
                   'strong.inlined',
-                  renderIndexAndMove(
-                    {
-                      withDots: true,
-                      showEval: false,
-                      offset: ctrl.offset,
-                    },
-                    ctrl.current().solution.node,
-                  )!,
+                  renderIndexAndMove(ctrl.current().solution.node, { offset: ctrl.offset })!,
                 ),
               ),
             ),

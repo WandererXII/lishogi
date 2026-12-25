@@ -1,4 +1,4 @@
-import { path as treePath } from 'tree';
+import { ops as treeOps, path as treePath } from 'tree';
 import type AnalyseCtrl from './ctrl';
 
 export function canGoForward(ctrl: AnalyseCtrl): boolean {
@@ -29,11 +29,6 @@ export function enterVariation(ctrl: AnalyseCtrl): void {
 
 export function exitVariation(ctrl: AnalyseCtrl): void {
   if (ctrl.onMainline) return;
-  let found: string | undefined;
-  let path = treePath.root;
-  ctrl.nodeList.slice(0, -1).forEach((n: Tree.Node) => {
-    path += n.id;
-    if (n.children[1]) found = path;
-  });
-  if (found !== undefined) ctrl.userJump(found);
+  const path = treeOps.lastForkPath(ctrl.nodeList);
+  if (path !== undefined) ctrl.userJump(path);
 }

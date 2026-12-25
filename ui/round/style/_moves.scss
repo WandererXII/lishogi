@@ -50,14 +50,4 @@
   .moves {
     @extend %zen;
   }
-
-  .result-wrap {
-    &.victorious {
-      color: theme.$c-good;
-    }
-
-    &.defeated {
-      color: theme.$c-bad;
-    }
-  }
 }

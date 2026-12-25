@@ -1,4 +1,5 @@
 import type { AnalyseGame, Clock, Player } from 'game/interfaces';
+import type { Conceal } from 'shogi/move-list/tree';
 import type { VNode } from 'snabbdom';
 import type AnalyseController from './ctrl';
 import type { ForecastData } from './forecast/interfaces';
@@ -69,5 +70,4 @@ export interface AnalyseOpts {
   playerId?: string;
 }
 
-export type Conceal = boolean | 'conceal' | 'hide' | null;
 export type ConcealOf = (isMainline: boolean) => (path: Tree.Path, node: Tree.Node) => Conceal;

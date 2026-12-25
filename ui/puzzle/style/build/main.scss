@@ -6,7 +6,7 @@
 @use 'pkg:common/component/zen-toggle';
 @use 'pkg:common/component/modal';
 @use 'pkg:common/form/cmn-toggle';
-@use 'pkg:tree/tree';
+@use 'pkg:shogi/move-list';
 @use 'pkg:ceval/ceval';
 @use 'pkg:ceval/eval-gauge';
 @use 'pkg:keyboard-move/keyboard-move';
