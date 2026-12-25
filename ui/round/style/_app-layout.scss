@@ -1,9 +1,7 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/media-queries';
-@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
-@use 'pkg:common/theme';
 @use 'local';
 
 .rcontrols {
@@ -149,134 +147,6 @@
         &.empty {
           display: none;
         }
-      }
-    }
-
-    &.compact-layout {
-      grid-template-rows: fit-content(0) fit-content(0) 1fr fit-content(0);
-      grid-template-columns:
-        var(--col2-uniboard-main-size)
-        variables.$block-gap uniboard.$col2-uniboard-table;
-      grid-template-areas:
-        'user-top . expi-top'
-        'board    . moves'
-        'board    . moves'
-        'board    . controls'
-        'user-bot . expi-bot'
-        'kb-move  . .';
-      margin-top: -25px;
-      grid-column-gap: 0;
-
-      .rclock-turn {
-        height: unset;
-        line-height: unset;
-      }
-
-      .rclock-top {
-        grid-area: 1 / 1 / 2 / 2;
-      }
-
-      .rclock-bottom {
-        grid-area: 5 / 1 / 6 / 2;
-      }
-
-      .round__app__table {
-        grid-area: 2 / 3 / 5 / 4;
-      }
-
-      .rclock {
-        @include mixins.hand-width(margin-right);
-        /* that weird shit is required so the clock goes above the player since they share the same grid cell */
-        justify-self: flex-end;
-        height: 25px;
-        z-index: 1;
-        background-color: theme.$c-bg-high;
-
-        .moretime,
-        .berserked,
-        .go-berserk {
-          &::before {
-            font-size: 18px;
-          }
-        }
-
-        .go-berserk,
-        .tour-rank {
-          font-size: 18px;
-          line-height: unset;
-        }
-
-        .time,
-        .byoyomi {
-          font-size: 16px !important;
-          line-height: 22px;
-
-          &.per0 {
-            padding: 0;
-          }
-        }
-
-        .time {
-          padding: 3px 1vmin 0 1vmin;
-          box-shadow: none;
-        }
-
-        .byoyomi {
-          padding-left: 0;
-        }
-      }
-
-      .rclock .tour-rank,
-      .rclock .moretime,
-      .rclock .berserked {
-        order: -1;
-      }
-
-      .rclock .bar {
-        display: none;
-      }
-
-      .ruser {
-        @include mixins.board-width(width);
-        @include mixins.hand-width(margin-left);
-
-        height: 25px;
-        padding: 0.1em 0.3em 0 0.3em;
-        line-height: 22px;
-        background-color: theme.$c-bg-high;
-        z-index: 1;
-      }
-
-      .ruser a {
-        flex: none;
-      }
-
-      .expiration {
-        height: 25px;
-      }
-    }
-
-    &.small-moves {
-      grid-template-rows: minmax(0, 1fr) auto auto auto auto auto auto auto auto minmax(0, 1fr);
-      grid-template-areas:
-        'board . .'
-        'board    . clock-top'
-        'board    . expi-top'
-        'board    . user-top'
-        'board    . moves'
-        'board    . controls'
-        'board    . user-bot'
-        'board    . expi-bot'
-        'board    . clock-bot'
-        'board . .'
-        'kb-move  . .';
-
-      .round__app__table {
-        grid-area: 3 / 3 / 9 / 4;
-      }
-
-      .rmoves .areplay {
-        flex: 0 0 8rem;
       }
     }
 

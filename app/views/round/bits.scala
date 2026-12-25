@@ -116,14 +116,8 @@ object bits {
       bookmarked = bookmarked,
     )
 
-  private def roundAppClasses(implicit ctx: Context) = List(
-    "round__app"     -> true,
-    "compact-layout" -> (ctx.pref.boardLayout == 1),
-    "small-moves"    -> (ctx.pref.boardLayout == 2),
-  )
-
   def roundAppPreload(pov: Pov, controls: Boolean)(implicit ctx: Context) =
-    div(cls := roundAppClasses)(
+    div(cls := "round__app")(
       div(cls := "round__app__board")(
         div(cls := s"round__app__board-inner main-board ${variantClass(pov.game.variant)}")(
           shogiground(pov),

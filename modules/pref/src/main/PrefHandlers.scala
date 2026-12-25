@@ -83,7 +83,10 @@ private object PrefHandlers {
         clockTenths = r.getD("clockTenths", Pref.default.clockTenths),
         clockSound = r.getD("clockSound", Pref.default.clockSound),
         premove = r.getD("premove", Pref.default.premove),
-        boardLayout = r.getD("boardLayout", Pref.default.boardLayout),
+        boardLayout = r
+          .getO[Int]("boardLayout")
+          .filter(Pref.BoardLayout.choices.contains)
+          .getOrElse(Pref.default.boardLayout),
         animation = r.getD("animation", Pref.default.animation),
         coords = r.getD("coords", Pref.default.coords),
         clearHands = r.getD("clearHands", Pref.default.clearHands),

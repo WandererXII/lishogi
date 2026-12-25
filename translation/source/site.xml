@@ -571,7 +571,6 @@
 	<string name="fast" comment="Adjective: speed option. Used for the piece animation setting and for the automatic replay speed button on the analysis board.">Fast</string>
 	<string name="normal" comment="Option for piece animation speed in preferences, between Fast and Slow (adjective describing speed).">Normal</string>
 	<string name="slow" comment="Adjective: speed option. Used for the piece animation setting and for the automatic replay speed button on the analysis board.">Slow</string>
-	<string name="compact" comment="Adjective: option in the board page layout setting, a layout that takes less space.">Compact</string>
 	<string name="insideTheBoard" comment="Option in the board coordinates setting: show the file and rank labels inside the shogi board.">Inside the board</string>
 	<string name="outsideTheBoard" comment="Option in the board coordinates setting: show the file and rank labels outside the shogi board.">Outside the board</string>
 	<string name="edgeOfTheBoard" comment="Option in the board coordinates setting: show the file and rank labels on the edge of the shogi board.">Edge of the board</string>
