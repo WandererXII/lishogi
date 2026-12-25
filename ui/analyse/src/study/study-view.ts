@@ -21,7 +21,6 @@ import { view as notifView } from './notif';
 import { view as serverEvalView } from './server-eval';
 import { view as chapterView } from './study-chapters';
 import { view as studyFormView } from './study-form';
-import * as glyphForm from './study-glyph';
 import { view as memberView } from './study-members';
 import { view as studyShareView } from './study-share';
 import { view as tagsView } from './study-tags';
@@ -57,7 +56,6 @@ function toolButton(opts: ToolButtonOpts): VNode {
 
 function buttons(root: AnalyseCtrl): VNode {
   const ctrl: StudyCtrl = root.study!;
-  const canContribute = ctrl.members.canContribute();
   return h('div.study__buttons', [
     h('div.left-buttons.tabs-horiz', [
       toolButton({
@@ -88,16 +86,6 @@ function buttons(root: AnalyseCtrl): VNode {
         },
         count: (root.node.comments || []).length,
       }),
-      canContribute
-        ? toolButton({
-            ctrl,
-            tab: 'glyphs',
-            hint: i18n('study:annotateWithGlyphs'),
-            // random data icon for proper positioning
-            icon: h('i.glyph-icon', { attrs: { 'data-icon': icons.warning } }),
-            count: (root.node.glyphs || []).length,
-          })
-        : null,
       toolButton({
         ctrl,
         tab: 'serverEval',
@@ -281,16 +269,6 @@ export function contextMenu(ctrl: StudyCtrl, path: Tree.Path, node: Tree.Node): 
           },
           i18n('study:commentThisMove'),
         ),
-        h(
-          'a.glyph-icon',
-          {
-            hook: bind('click', () => {
-              ctrl.vm.toolTab('glyphs');
-              ctrl.userJump(path);
-            }),
-          },
-          i18n('study:annotateWithGlyphs'),
-        ),
       ]
     : [];
 }
@@ -328,13 +306,6 @@ export function underboard(ctrl: AnalyseCtrl): MaybeVNodes {
               ? i18n('study:pressRecToComment')
               : i18n('study:onlyMembersCanComment'),
           );
-      break;
-    case 'glyphs':
-      panel = ctrl.path
-        ? study.vm.mode.write
-          ? glyphForm.view(study.glyphForm)
-          : glyphForm.viewDisabled(i18n('study:pressRecToAnnotate'))
-        : glyphForm.viewDisabled(i18n('study:selectMoveToAnnotate'));
       break;
     case 'serverEval':
       panel = serverEvalView(study.serverEval);

@@ -23,7 +23,6 @@ import { ctrl as notifCtrl } from './notif';
 import { ServerEval } from './server-eval';
 import { ctrl as chapterCtrl } from './study-chapters';
 import { type StudyFormCtrl, ctrl as studyFormCtrl } from './study-form';
-import { type GlyphCtrl, ctrl as glyphFormCtrl } from './study-glyph';
 import { ctrl as memberCtrl } from './study-members';
 import { ctrl as shareCtrl } from './study-share';
 import { ctrl as tagsCtrl } from './study-tags';
@@ -122,7 +121,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
   }
 
   const commentForm: CommentForm = new CommentForm(ctrl);
-  const glyphForm: GlyphCtrl = glyphFormCtrl(ctrl);
   const tags = tagsCtrl(ctrl, () => data.chapter, tagTypes);
   const chapterDesc = new DescriptionCtrl(
     data.chapter.description,
@@ -614,7 +612,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     chapters,
     notif,
     commentForm,
-    glyphForm,
     serverEval,
     share,
     tags,

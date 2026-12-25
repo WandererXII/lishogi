@@ -8,7 +8,6 @@ import reactivemongo.api.bson._
 import shogi.Piece
 import shogi.Square
 import shogi.Status
-import shogi.format.Glyph
 import shogi.format.Glyphs
 import shogi.format.Tag
 import shogi.format.Tags
@@ -145,7 +144,7 @@ object BSONHandlers {
     tryHandler[Glyphs](
       { case arr: Barr =>
         intReader.readTry(arr) map { ints =>
-          Glyphs.fromList(ints flatMap Glyph.find)
+          Glyphs.fromList(ints flatMap StudyGlyph.find)
         }
       },
       x => BSONArray(x.toList.map(_.id).map(BSONInteger.apply)),

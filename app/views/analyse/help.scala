@@ -45,7 +45,6 @@ object help {
           isStudy option frag(
             header(trans.studyActions()),
             row(frag(k("d")), trans.study.commentThisPosition()),
-            row(frag(k("g")), trans.study.annotateWithGlyphs()),
           ),
           header(trans.mouseTricks()),
           tr(

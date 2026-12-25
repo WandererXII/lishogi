@@ -44,16 +44,45 @@
     }
   }
 
+  @mixin glyph($color, $over) {
+    color: $color;
+
+    &.active {
+      background: $color;
+      color: $over;
+    }
+  }
+
   .glyphs {
     display: flex;
 
     a {
       flex: 1;
       justify-content: center;
+      padding: 0.5em 0;
 
-      &.active {
-        background: theme.$c-accent;
-        color: theme.$c-accent-over;
+      &.good-move {
+        @include glyph(theme.$c-good-move, black);
+      }
+
+      &.brilliant {
+        @include glyph(theme.$c-brilliant, black);
+      }
+
+      &.interesting {
+        @include glyph(theme.$c-interesting, black);
+      }
+
+      &.inaccuracy {
+        @include glyph(theme.$c-inaccuracy, white);
+      }
+
+      &.mistake {
+        @include glyph(theme.$c-mistake, black);
+      }
+
+      &.blunder {
+        @include glyph(theme.$c-blunder, theme.$c-bad-over);
       }
 
       &::before {
@@ -63,7 +92,7 @@
         content: attr(data-symbol);
         font-size: 1.2em;
         font-weight: bold;
-        width: 2em;
+        width: 1.6em;
 
         @include mixins.transition;
       }

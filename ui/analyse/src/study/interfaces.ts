@@ -9,7 +9,6 @@ import type { MultiBoardCtrl } from './multi-board';
 import type { NotifCtrl } from './notif';
 import type { ServerEval } from './server-eval';
 import type { StudyChaptersCtrl } from './study-chapters';
-import type { GlyphCtrl } from './study-glyph';
 import type { TopicsCtrl } from './topics';
 
 export interface StudyCtrl {
@@ -23,7 +22,6 @@ export interface StudyCtrl {
   chapters: StudyChaptersCtrl;
   notif: NotifCtrl;
   commentForm: CommentForm;
-  glyphForm: GlyphCtrl;
   topics: TopicsCtrl;
   serverEval: ServerEval;
   share: any;
@@ -58,7 +56,6 @@ export type ToolTab =
   | 'members'
   | 'tags'
   | 'comments'
-  | 'glyphs'
   | 'serverEval'
   | 'share'
   | 'multiBoard';

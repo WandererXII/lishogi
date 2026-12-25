@@ -112,7 +112,6 @@ export function bind(ctrl: AnalyseCtrl): void {
       );
     };
     keyToMousedown('d', '.study__buttons .comments');
-    keyToMousedown('g', '.study__buttons .glyphs');
   }
   if (!ctrl.synthetic) {
     kbd.bind(

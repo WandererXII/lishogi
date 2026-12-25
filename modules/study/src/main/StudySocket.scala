@@ -4,7 +4,6 @@ import scala.concurrent.duration._
 
 import play.api.libs.json._
 
-import shogi.format.Glyph
 import shogi.format.Glyphs
 
 import lila.common.Centis
@@ -183,7 +182,7 @@ final private class StudySocket(
           }
         case "toggleGlyph" =>
           reading[AtPosition](o) { position =>
-            (o \ "d" \ "id").asOpt[Int] flatMap Glyph.find foreach { glyph =>
+            (o \ "d" \ "id").asOpt[Int] flatMap StudyGlyph.find foreach { glyph =>
               who foreach api.toggleGlyph(studyId, position.ref, glyph)
             }
           }

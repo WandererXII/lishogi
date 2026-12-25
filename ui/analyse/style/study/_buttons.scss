@@ -90,10 +90,3 @@ $c-study-button: theme.$c-accent;
     }
   }
 }
-
-/* reused by context menu */
-.glyph-icon::before {
-  content: '⁉';
-  font-size: 1.2em;
-  line-height: 1.15em;
-}
