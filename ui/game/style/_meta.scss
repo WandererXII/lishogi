@@ -40,21 +40,6 @@
     text-align: center;
   }
 
-  &__players {
-    display: flex;
-    flex-direction: column-reverse;
-    margin-top: 0.3rem;
-    font-size: 90%;
-
-    &.orientation-gote {
-      flex-direction: column;
-    }
-
-    .berserk::before {
-      margin-left: 4px;
-    }
-  }
-
   .bookmark {
     position: absolute;
     right: 0;

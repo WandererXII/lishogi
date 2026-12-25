@@ -132,7 +132,6 @@ trait GameHelper {
       withFlag = withFlag,
       withLink = withLink,
       withModLink = false,
-      withBerserk = false,
     )
 
   def showPlayer(
@@ -145,7 +144,6 @@ trait GameHelper {
       withFlag: Boolean = true,
       withLink: Boolean = true,
       withModLink: Boolean = false,
-      withBerserk: Boolean = false,
   )(implicit lang: Lang): Tag = {
     player.userId
       .flatMap(lightUser)
@@ -171,7 +169,6 @@ trait GameHelper {
           ),
           withRating ?? ratingString(player),
           player.ratingDiff.ifTrue(withDiff).map(showRatingDiff),
-          (withBerserk && player.berserk) option berserkIconSpan,
         )
       }
   }

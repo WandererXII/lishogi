@@ -60,13 +60,6 @@ object side {
             ),
           ),
         ),
-        div(cls := s"game__meta__players orientation-${pov.color.name}")(
-          game.players.map { p =>
-            div(cls := s"player color-icon is ${p.color.name} text")(
-              showPlayer(p, withOnline = false, withDiff = true, withBerserk = true),
-            )
-          },
-        ),
       ),
       game.tournamentId map { tourId =>
         st.section(cls := "game__tournament-link")(tournamentLink(tourId))

@@ -77,18 +77,6 @@ object side {
               },
             ),
           ),
-          div(cls := s"game__meta__players orientation-${pov.color.name}")(
-            game.players.map { p =>
-              frag(
-                div(cls := s"player color-icon is ${p.color.name} text")(
-                  showPlayer(p, withOnline = false, withDiff = true, withBerserk = true),
-                  tour.flatMap(_.teamVs).map(_.teams(p.color)) map {
-                    teamLink(_, withIcon = false)(cls := "team")
-                  },
-                ),
-              )
-            },
-          ),
         ),
         game.finishedOrAborted option {
           st.section(cls := "status")(

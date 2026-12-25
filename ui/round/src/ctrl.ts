@@ -1,6 +1,5 @@
 import { requestIdleCallbackWithFallback } from 'common/common';
 import { createDropdownMenu } from 'common/dropdown-menu';
-import { icons } from 'common/icons';
 import notify from 'common/notification';
 import { prefs } from 'common/prefs';
 import { wsIsReady, wsLastVersionTime, wsOnOpen } from 'common/ws';
@@ -9,7 +8,6 @@ import type { Player } from 'game/interfaces';
 import * as status from 'game/status';
 import { i18n, i18nFormat } from 'i18n';
 import { type KeyboardMove, ctrl as makeKeyboardMove } from 'keyboard-move';
-import { flipMetaPlayers } from 'shogi/common';
 import { makeNotation } from 'shogi/notation';
 import { Shogiground } from 'shogiground';
 import type { Api as SgApi } from 'shogiground/api';
@@ -468,11 +466,9 @@ export default class RoundController {
 
   flipNow = (): void => {
     this.flip = !this.nvui && !this.flip;
-    const orientation = ground.boardOrientation(this.data, this.flip);
     this.shogiground.set({
-      orientation,
+      orientation: ground.boardOrientation(this.data, this.flip),
     });
-    flipMetaPlayers(orientation);
     this.redraw();
   };
 
@@ -848,9 +844,6 @@ export default class RoundController {
     this.goneBerserk[color] = true;
     if (color !== this.data.player.color) li.sound.play('berserk');
     this.redraw();
-    document.querySelectorAll(`.game__meta .player.${color} .user-link`).forEach(el => {
-      el.insertAdjacentHTML('beforeend', `<i class="berserk" data-icon="${icons.berserk}"></i>`);
-    });
   };
 
   setLoading = (v: boolean, duration = 1500, f: (() => any) | undefined = undefined): void => {
