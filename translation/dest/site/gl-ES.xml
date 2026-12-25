@@ -1240,44 +1240,44 @@
 	<string name="typeACommand" comment="Help of a keyboard shortcut.">Escribir un comando</string>
 	<string name="focusChatInput" comment="Help of a keyboard shortcut: puts the cursor into the chat field.">Poñer o cursor na sala de conversa</string>
 	<string name="closeModals" comment="Help of the Escape key. A modal is a dialog window over the page.">Pechar os cadros de diálogo</string>
-	<string name="clickToExpand" comment="Tooltip on a game link in a text that turns into a board after a click.">Click to expand</string>
-	<string name="blocking" comment="Button text while a user is being blocked.">Blocking...</string>
-	<string name="failedToBlock" comment="Error popup when blocking a user fails.">Failed to block</string>
-	<string name="failedToSavePreference" comment="Error popup when a setting such as background, sound or piece set could not be saved.">Failed to save preference</string>
-	<string name="failedToLoadPage" comment="Error popup on a user profile.">Failed to load the page. Please try again.</string>
-	<string name="fontColor" comment="Label of a colour picker in the custom background settings: colour of the text.">Font:</string>
-	<string name="colorNumberX" comment="Label of a colour picker in the custom background settings. %s is a number from 1 to 3.">Color #%s:</string>
-	<string name="notSupportedByBrowser" comment="Tooltip on a disabled setting.">Your browser does not support this</string>
-	<string name="helpTranslateLishogi" comment="Link at the bottom of the language list. Imperative.">Help translate Lishogi</string>
-	<string name="keyboardX" comment="Tooltip naming the keyboard shortcut of a button. %s is a key.">Keyboard: %s</string>
-	<string name="imageUrlHint" comment="Error below the field for a background image address. 350 bytes is the maximum length.">Use https:// or // and fewer than 350 bytes.</string>
-	<string name="currentTournamentRank" comment="Tooltip on a player's rank such as #3, shown during tournament games.">Current tournament rank</string>
-	<string name="voiceChatRequiresMediaDevices" comment="Popup in browsers without voice chat support. navigator.mediaDevices is a technical name, do not translate.">Voice chat requires navigator.mediaDevices</string>
-	<string name="voiceChatOff" comment="State in the tooltip 'Voice chat: off'.">off</string>
-	<string name="voiceChatConnecting" comment="State in the tooltip 'Voice chat: connecting'.">connecting</string>
-	<string name="voiceChatOn" comment="State in the tooltip 'Voice chat: on'.">on</string>
-	<string name="voiceChatFailed" comment="State in the tooltip 'Voice chat: failed'.">failed</string>
-	<string name="searchTournamentPlayers" comment="Tooltip on a search button. Imperative.">Search tournament players</string>
+	<string name="clickToExpand" comment="Tooltip on a game link in a text that turns into a board after a click.">Premer para expandir</string>
+	<string name="blocking" comment="Button text while a user is being blocked.">Bloqueando...</string>
+	<string name="failedToBlock" comment="Error popup when blocking a user fails.">Erro ao bloquear</string>
+	<string name="failedToSavePreference" comment="Error popup when a setting such as background, sound or piece set could not be saved.">Erro ao gardar o axuste</string>
+	<string name="failedToLoadPage" comment="Error popup on a user profile.">Erro ó cargar a páxina. Por favor, téntao máis tarde.</string>
+	<string name="fontColor" comment="Label of a colour picker in the custom background settings: colour of the text.">Fonte:</string>
+	<string name="colorNumberX" comment="Label of a colour picker in the custom background settings. %s is a number from 1 to 3.">Cor #%s:</string>
+	<string name="notSupportedByBrowser" comment="Tooltip on a disabled setting.">Non soportado polo teu navegador</string>
+	<string name="helpTranslateLishogi" comment="Link at the bottom of the language list. Imperative.">Axuda a traducir Lishogi</string>
+	<string name="keyboardX" comment="Tooltip naming the keyboard shortcut of a button. %s is a key.">Teclado: %s</string>
+	<string name="imageUrlHint" comment="Error below the field for a background image address. 350 bytes is the maximum length.">Emprega https:// ou // e menos de 350 bytes.</string>
+	<string name="currentTournamentRank" comment="Tooltip on a player's rank such as #3, shown during tournament games.">Posición actual non torneo</string>
+	<string name="voiceChatRequiresMediaDevices" comment="Popup in browsers without voice chat support. navigator.mediaDevices is a technical name, do not translate.">Usar a voz na sala de conversas require navigator.mediaDevices</string>
+	<string name="voiceChatOff" comment="State in the tooltip 'Voice chat: off'.">apagada</string>
+	<string name="voiceChatConnecting" comment="State in the tooltip 'Voice chat: connecting'.">conectando</string>
+	<string name="voiceChatOn" comment="State in the tooltip 'Voice chat: on'.">activada</string>
+	<string name="voiceChatFailed" comment="State in the tooltip 'Voice chat: failed'.">erro</string>
+	<string name="searchTournamentPlayers" comment="Tooltip on a search button. Imperative.">Procura xogadores no torneo</string>
 	<string name="tournamentIsStarting" comment="Browser notification.">O torneo vai comezar!</string>
-	<string name="cannotChallengeX" comment="Popup in tournaments where players challenge each other. %s is a technical error description in English.">Cannot challenge player - %s</string>
-	<string name="tourFull" comment="Adjective on a disabled join button: the tournament has no free places left. Keep short.">Full</string>
-	<string name="waitingToRejoin" comment="Tooltip on the join button after leaving a tournament.">Waiting to be able to re-join the tournament</string>
+	<string name="cannotChallengeX" comment="Popup in tournaments where players challenge each other. %s is a technical error description in English.">Non se pode desafiar ó xogador: %s</string>
+	<string name="tourFull" comment="Adjective on a disabled join button: the tournament has no free places left. Keep short.">Completo</string>
+	<string name="waitingToRejoin" comment="Tooltip on the join button after leaving a tournament.">Agardando poder unirse ó torneo</string>
 	<string name="openJoining" comment="Organizer's button: let new players join the tournament. Imperative.">Inscrición aberta</string>
-	<string name="closeJoining" comment="Organizer's button: stop new players from joining the tournament. Imperative.">Close joining</string>
+	<string name="closeJoining" comment="Organizer's button: stop new players from joining the tournament. Imperative.">Pecha a inscrición</string>
 	<string name="topGames" comment="Heading above games between the highest ranked players of a tournament.">Mellores partidas</string>
-	<string name="maxGamesReachedX" comment="Shown to a tournament organizer instead of the new game form. %s is e.g. '100 games'.">Maximum number of games reached: %s</string>
+	<string name="maxGamesReachedX" comment="Shown to a tournament organizer instead of the new game form. %s is e.g. '100 games'.">Acadouse o número máximo de partidas: %s</string>
 	<plurals name="userDescription" comment="Link preview text of a user profile. %1$s is a username, %2$s the number of games, %3$s the date the account was created.">
-		<item quantity="one">%1$s played %2$s game since %3$s.</item>
-		<item quantity="other">%1$s played %2$s games since %3$s.</item>
+		<item quantity="one">%1$s xogou %2$s partida dende o %3$s.</item>
+		<item quantity="other">%1$s xogou %2$s partidas dende o %3$s.</item>
 	</plurals>
-	<string name="currentPerfRating" comment="Second sentence of the link preview text of a user profile. %1$s is a variant or rating category name, %2$s the rating.">Current %1$s rating: %2$s.</string>
-	<string name="initialPosition" comment="Shown on the analysis board in place of a move, before the first move of a game or study. Noun phrase.">Initial position</string>
+	<string name="currentPerfRating" comment="Second sentence of the link preview text of a user profile. %1$s is a variant or rating category name, %2$s the rating.">Puntuación actual en %1$s: %2$s.</string>
+	<string name="initialPosition" comment="Shown on the analysis board in place of a move, before the first move of a game or study. Noun phrase.">Posición inicial</string>
 	<plurals name="nbComments" comment="Part of the question before deleting moves from the analysis board, after the number of moves. %s is the number of comments that will be deleted too.">
-		<item quantity="one">%s comment</item>
-		<item quantity="other">%s comments</item>
+		<item quantity="one">%s comentario</item>
+		<item quantity="other">%s comentarios</item>
 	</plurals>
-	<string name="tourNotInProgress" comment="Error popup when starting a tournament game: the tournament has not started or is over.">The tournament is not in progress</string>
-	<string name="arrangementHasGame" comment="Error popup when starting a tournament game between two paired players.">This pairing already has a game</string>
-	<string name="arrangementPlayerLeft" comment="Error popup when starting a tournament game between two paired players.">One of the players has left the tournament</string>
-	<string name="failedToCreateChallenge" comment="Error popup when a challenge to a game could not be sent.">Couldn\'t create the challenge</string>
+	<string name="tourNotInProgress" comment="Error popup when starting a tournament game: the tournament has not started or is over.">O torneo non se está a xogar</string>
+	<string name="arrangementHasGame" comment="Error popup when starting a tournament game between two paired players.">Este emparellamento xa ten unha partida</string>
+	<string name="arrangementPlayerLeft" comment="Error popup when starting a tournament game between two paired players.">Un dos xogadores abandonou o torneo</string>
+	<string name="failedToCreateChallenge" comment="Error popup when a challenge to a game could not be sent.">Non se puido crear o desafío</string>
 </resources>
