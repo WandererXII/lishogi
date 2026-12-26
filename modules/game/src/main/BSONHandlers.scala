@@ -103,6 +103,7 @@ object BSONHandlers {
 
       val senteClockHistory = r bytesO F.senteClockHistory
       val goteClockHistory  = r bytesO F.goteClockHistory
+      val clockAdjustments  = r intsD F.clockAdjustments
 
       Game(
         id = light.id,
@@ -131,7 +132,9 @@ object BSONHandlers {
                   (light.status == Status.Outoftime).option(plyColor),
                 )
             _ = lila.mon.game.loadClockHistory.increment()
-          } yield history,
+          } yield history.copy(
+            adjustments = ClockAdjustments.fromInts(clockAdjustments),
+          ),
         status = light.status,
         daysPerTurn = r intO F.daysPerTurn,
         binaryCorresMoveTimes = r bytesO F.corresMoveTimes,
@@ -182,6 +185,7 @@ object BSONHandlers {
         F.goteClockHistory   -> clockHistory(Gote, o.clockHistory, o.clock, o.flagged),
         F.periodsSente       -> periodEntries(Sente, o.clockHistory),
         F.periodsGote        -> periodEntries(Gote, o.clockHistory),
+        F.clockAdjustments   -> o.clockHistory.flatMap(h => clockAdjustmentsWrite(h.adjustments)),
         F.rated              -> w.boolO(o.mode.rated),
         F.proMode            -> (o.proMode.isDefined option { w.str(~(o.illegalUsi.map(_.usi))) }),
         F.initialSfen        -> o.initialSfen,
@@ -233,6 +237,9 @@ object BSONHandlers {
       )
     }
   }
+
+  private[game] def clockAdjustmentsWrite(a: ClockAdjustments): Option[BSONArray] =
+    a.value.nonEmpty option BSONArray(a.toInts.map(BSONInteger(_)))
 
   private def periodEntries(color: Color, clockHistory: Option[ClockHistory]) =
     for {

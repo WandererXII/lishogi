@@ -20,7 +20,6 @@ import lila.game.Game.FullId
 import lila.game.Game.PlayerId
 import lila.game.GameRepo
 import lila.game.Pov
-import lila.game.Progress
 import lila.hub.Duct
 import lila.hub.actorApi.round.Abort
 import lila.hub.actorApi.round.BotPlay
@@ -465,13 +464,10 @@ final private[round] class RoundDuct(
       proxy.withGame { g =>
         g.playable ?? {
           proxy saveAndFlush {
-            g.clock.fold(Progress(g)) { clock =>
-              g.withClock {
-                clock
-                  .giveTime(g.turnColor, Centis.ofSeconds(120))
-                  .giveTime(!g.turnColor, Centis.ofSeconds(60))
-              }
-            }
+            g.giveTime(
+              g.turnColor  -> Centis.ofSeconds(120),
+              !g.turnColor -> Centis.ofSeconds(60),
+            )
           }
         }
       } tap promise.completeWith

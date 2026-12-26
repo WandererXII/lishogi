@@ -40,11 +40,9 @@ final private class Moretimer(
     else isAllowedByPrefs(game)
 
   private[round] def give(game: Game, colors: List[Color], duration: MoretimeDuration): Progress =
-    game.clock.fold(Progress(game)) { clock =>
-      val centis = duration.value.toCentis
-      val newClock = colors.foldLeft(clock) { case (c, color) =>
-        c.giveTime(color, centis)
-      }
+    game.clock.fold(Progress(game)) { _ =>
+      val centis   = duration.value.toCentis
+      val progress = game.giveTime(colors.map(_ -> centis): _*)
       colors.foreach { c =>
         messenger.systemTrans(
           game,
@@ -54,8 +52,10 @@ final private class Moretimer(
           extra = List(duration.value.toSeconds.toString),
         )
       }
-      (game withClock newClock) ++ colors.map { c =>
-        Event.ClockInc(c, centis, newClock.currentClockFor(c).periods)
+      progress ++ colors.flatMap { c =>
+        progress.game.clock.map { clock =>
+          Event.ClockInc(c, centis, clock.currentClockFor(c).periods)
+        }
       }
     }
 

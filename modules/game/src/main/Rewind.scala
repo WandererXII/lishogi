@@ -41,7 +41,11 @@ object Rewind {
           },
           loadClockHistory = _ =>
             game.clockHistory.map { ch =>
-              (ch.update(!color, _.dropRight(1))).refundSpentPeriods(!color, turn)
+              val rewound =
+                ch.update(!color, _.dropRight(1)).refundSpentPeriods(!color, turn)
+              newClock.fold(rewound) { clk =>
+                rewound.adjustTo(color, clk).adjustTo(!color, clk)
+              }
             },
           movedAt = DateTime.now,
         )

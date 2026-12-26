@@ -160,11 +160,14 @@ case class Game(
           // after byoyomi we store movetimes directly, not remaining time
           val mt   = if (afterByoyomi) second else first - second
           val cInc = (!afterByoyomi && (pairs.hasNext || !noLastInc)) ?? inc
+          val adj  = history.adjustments(color, index + 1)
 
           if (!pairs.hasNext && byoyomiTimeout) {
             val prevTurnByoyomi = byoyomiStart ?? (_ < turn)
-            (if (prevTurnByoyomi) byo else first) + byo * history.countSpentPeriods(color, turn)
-          } else mt + cInc
+            (if (prevTurnByoyomi) byo else first) + adj + byo * history
+              .countSpentPeriods(color, turn)
+          } else if (afterByoyomi) mt
+          else mt + cInc + adj
         } nonNeg
       } toList
     }
@@ -575,6 +578,20 @@ case class Game(
 
   def withClock(c: Clock) = Progress(this, copy(clock = Some(c)))
 
+  def giveTime(gifts: (Color, Centis)*): Progress =
+    clock.fold(Progress(this)) { clk =>
+      Progress(
+        this,
+        copy(
+          clock = gifts.foldLeft(clk) { case (c, (color, time)) => c.giveTime(color, time) }.some,
+          loadClockHistory = _ =>
+            clockHistory.map {
+              gifts.foldLeft(_) { case (history, (color, time)) => history.addTime(color, time) }
+            },
+        ),
+      )
+    }
+
   def correspondenceGiveTime = Progress(this, copy(movedAt = DateTime.now))
 
   lazy val estimateClockTotalTime = clock.map(_.estimateTotalSeconds)
@@ -866,6 +883,7 @@ object Game {
     val goteClockHistory   = "cb"
     val periodsSente       = "pw"
     val periodsGote        = "pb"
+    val clockAdjustments   = "cadj"
     val rated              = "ra"
     val proMode            = "pm"
     val analysed           = "an"
@@ -918,10 +936,49 @@ object PeriodEntries {
   val maxPeriods = 5
 }
 
+// Clock changes that didn't come from a move, needed to get the move times.
+// Keyed by the index of the clock history entry that includes the change.
+case class ClockAdjustments(value: Map[(Color, Int), Centis]) {
+
+  def apply(color: Color, index: Int): Centis = value.getOrElse(color -> index, Centis(0))
+
+  // the time of the first move is never measured
+  def set(color: Color, index: Int, time: Centis) =
+    ClockAdjustments {
+      if (index == 0 || time.centis == 0) value - (color -> index)
+      else value.updated(color -> index, time)
+    }
+
+  def dropFrom(color: Color, index: Int) =
+    ClockAdjustments(value.filterNot { case ((c, i), _) => c == color && i >= index })
+
+  // index * 2 (+ 1 for gote), centis, ...
+  def toInts: List[Int] =
+    value.toList
+      .map { case ((color, index), time) => (index * 2 + color.fold(0, 1), time.centis) }
+      .sorted
+      .flatMap { case (key, centis) => List(key, centis) }
+}
+
+object ClockAdjustments {
+  val empty = ClockAdjustments(Map.empty)
+
+  def fromInts(ints: List[Int]) =
+    ClockAdjustments {
+      ints
+        .grouped(2)
+        .collect { case List(key, centis) =>
+          (Color.fromSente(key % 2 == 0), key / 2) -> Centis(centis)
+        }
+        .toMap
+    }
+}
+
 case class ClockHistory(
     sente: Vector[Centis] = Vector.empty,
     gote: Vector[Centis] = Vector.empty,
     periodEntries: PeriodEntries = PeriodEntries.default,
+    adjustments: ClockAdjustments = ClockAdjustments.empty,
 ) {
 
   def apply(color: Color): Vector[Centis] = color.fold(sente, gote)
@@ -947,7 +1004,27 @@ case class ClockHistory(
       )
   }
 
-  def reset(color: Color) = update(color, _ => Vector.empty).updatePeriods(color, _ => Vector.empty)
+  def reset(color: Color) =
+    update(color, _ => Vector.empty)
+      .updatePeriods(color, _ => Vector.empty)
+      .copy(adjustments = adjustments.dropFrom(color, 0))
+
+  def addTime(color: Color, time: Centis) = {
+    val index = apply(color).size
+    copy(adjustments = adjustments.set(color, index, adjustments(color, index) + time))
+  }
+
+  // after a takeback, the clock no longer matches the last entry
+  def adjustTo(color: Color, clock: Clock) = {
+    val index = apply(color).size
+    val expected =
+      if (firstEnteredPeriod(color).isDefined) clock.byoyomiOf(color).some else last(color)
+    copy(adjustments =
+      adjustments
+        .dropFrom(color, index)
+        .set(color, index, expected.??(clock.players(color).remaining - _)),
+    )
+  }
 
   def last(color: Color) = apply(color).lastOption
 

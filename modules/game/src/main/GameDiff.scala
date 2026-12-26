@@ -103,6 +103,11 @@ object GameDiff {
     dOpt(periodsSente, getPeriodEntries(Sente), periodEntriesToBytes)
     dOpt(periodsGote, getPeriodEntries(Gote), periodEntriesToBytes)
     dOpt(
+      clockAdjustments,
+      _.clockHistory.map(_.adjustments),
+      (o: Option[ClockAdjustments]) => o flatMap BSONHandlers.clockAdjustmentsWrite,
+    )
+    dOpt(
       lastLionCapture,
       _.history.lastLionCapture,
       (sqOpt: Option[Square]) => sqOpt map { sq => w.str(sq.key) },
