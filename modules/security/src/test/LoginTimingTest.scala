@@ -29,7 +29,6 @@ class LoginTimingTest extends Specification {
     userRepo = null,
     store = null,
     firewall = null,
-    geoIP = null,
     authenticator = authenticator,
     oAuthServer = null,
     tor = null,

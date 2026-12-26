@@ -14,7 +14,6 @@ object Dependencies {
   val autoconfig  = "io.methvin.play"    %% "autoconfig-macros"               % "0.3.2" % "provided"
   val commonsText = "org.apache.commons"  % "commons-text"                    % "1.15.0"
   val galimatias  = "io.mola.galimatias"  % "galimatias"                      % "0.2.2-NF"
-  val geoip       = "com.sanoma.cda"     %% "maxmind-geoip2-scala"            % "1.3.1-THIB"
   val googleOAuth = "com.google.auth"     % "google-auth-library-oauth2-http" % "1.42.1"
   val hasher      = "com.roundeights"    %% "hasher"                          % "1.2.1"
   val jodaTime    = "joda-time"           % "joda-time"                       % "2.14.1"

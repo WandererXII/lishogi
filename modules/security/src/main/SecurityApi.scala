@@ -29,7 +29,6 @@ final class SecurityApi(
     userRepo: UserRepo,
     store: Store,
     firewall: Firewall,
-    geoIP: GeoIP,
     authenticator: lila.user.Authenticator,
     oAuthServer: OAuthServer,
     tor: Tor,
@@ -137,13 +136,6 @@ final class SecurityApi(
 
   private def stripRolesOfUser(user: User) =
     user.copy(roles = user.roles.filter(nonModRoles.contains))
-
-  def locatedOpenSessions(userId: User.ID, nb: Int): Fu[List[LocatedSession]] =
-    store.openSessions(userId, nb) map {
-      _.map { session =>
-        LocatedSession(session, geoIP(session.ip))
-      }
-    }
 
   def dedup(userId: User.ID, req: RequestHeader): Funit =
     HTTPRequest.userSessionId(req) ?? { store.dedup(userId, _) }

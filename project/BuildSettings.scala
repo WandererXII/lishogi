@@ -53,7 +53,7 @@ object BuildSettings {
       case "memo"     => Seq(akka.testkit)
       case "oauth"    => Seq(galimatias, hasher)
       case "push"     => Seq(googleOAuth)
-      case "security" => Seq(hasher, geoip, uaparser, scalatags)
+      case "security" => Seq(hasher, uaparser, scalatags)
       case "socket"   => Seq(lettuce)
       case "user"     => Seq(hasher)
       case "article"  => flexmark.bundle

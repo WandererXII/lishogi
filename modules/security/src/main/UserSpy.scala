@@ -23,15 +23,12 @@ case class UserSpy(
   def rawFps = prints map (_.fp.value)
 
   def otherUserIds = otherUsers.map(_.user.id)
-
-  def distinctLocations = UserSpy.distinctRecent(ips.map(_.datedLocation).sortBy(-_.seconds))
 }
 
 final class UserSpyApi(
     firewall: Firewall,
     store: Store,
     userRepo: UserRepo,
-    geoIP: GeoIP,
     printBan: PrintBan,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
@@ -60,7 +57,6 @@ final class UserSpyApi(
               IPData(
                 ip,
                 firewall blocksIp ip.value,
-                geoIP orUnknown ip.value,
                 Alts(othersByIp.getOrElse(ip.value, Set.empty)),
               )
             }.toList,
@@ -195,11 +191,8 @@ object UserSpy {
   case class IPData(
       ip: Dated[IpAddress],
       blocked: Boolean,
-      location: Location,
       alts: Alts,
-  ) {
-    def datedLocation = Dated(location, ip.date)
-  }
+  )
 
   case class FPData(
       fp: Dated[FingerHash],

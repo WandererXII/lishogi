@@ -12,7 +12,7 @@ object security {
 
   def apply(
       u: lila.user.User,
-      sessions: List[lila.security.LocatedSession],
+      sessions: List[lila.security.UserSession],
       curSessionId: String,
       clients: List[lila.oauth.AccessTokenApi.Client],
       personalAccessTokens: Int,
@@ -46,7 +46,7 @@ object security {
     }
 
   def table(
-      sessions: List[lila.security.LocatedSession],
+      sessions: List[lila.security.UserSession],
       curSessionId: Option[String],
       clients: List[lila.oauth.AccessTokenApi.Client],
       personalAccessTokens: Int,
@@ -57,20 +57,18 @@ object security {
           td(cls := "icon")(
             span(
               cls := curSessionId.map { cur =>
-                s"is-${if (cur == s.session.id) "gold" else "green"}"
+                s"is-${if (cur == s.id) "gold" else "green"}"
               },
               dataIcon := Icons.desktop,
             ),
           ),
           td(cls := "info")(
-            span(cls := "ip")(s.session.ip.value),
-            " ",
-            span(cls := "location")(s.location.map(_.toString)),
-            p(cls := "ua")(s.session.ua),
-            s.session.date.map { date =>
+            span(cls := "ip")(s.ip.value),
+            p(cls := "ua")(s.ua),
+            s.date.map { date =>
               p(cls := "date")(
                 momentFromNow(date),
-                curSessionId has s.session.id option span(cls := "current")(
+                curSessionId has s.id option span(cls := "current")(
                   s"[${trans.currentSession.txt()}]",
                 ),
               )
@@ -78,8 +76,8 @@ object security {
           ),
           curSessionId.map { cur =>
             td(
-              s.session.id != cur option
-                postForm(action := routes.Account.signout(s.session.id))(
+              s.id != cur option
+                postForm(action := routes.Account.signout(s.id))(
                   submitButton(
                     cls      := "button button-red",
                     title    := trans.logOut.txt(),

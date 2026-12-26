@@ -13,7 +13,6 @@ import lila.security.SecurityConfig._
 @Module
 final private class SecurityConfig(
     @ConfigName("flood.duration") val floodDuration: FiniteDuration,
-    @ConfigName("geoip") val geoIP: GeoIP.Config,
     @ConfigName("password_reset.secret") val passwordResetSecret: Secret,
     @ConfigName("email_confirm") val emailConfirm: EmailConfirm,
     @ConfigName("email_change.secret") val emailChangeSecret: Secret,

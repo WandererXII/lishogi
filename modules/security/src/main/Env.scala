@@ -49,8 +49,6 @@ final class Env(
 
   lazy val forms = wire[SecurityForm]
 
-  lazy val geoIP: GeoIP = wire[GeoIP]
-
   lazy val userSpy = wire[UserSpyApi]
 
   lazy val store = new Store(db(CollName("security")), cacheApi, net.ip)

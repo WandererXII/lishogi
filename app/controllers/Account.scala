@@ -408,7 +408,7 @@ final class Account(
     Auth { implicit ctx => me =>
       for {
         _                    <- env.security.api.dedup(me.id, ctx.req)
-        sessions             <- env.security.api.locatedOpenSessions(me.id, 50)
+        sessions             <- env.security.store.openSessions(me.id, 50)
         clients              <- env.oAuth.tokenApi.listClients(me, 50)
         personalAccessTokens <- env.oAuth.tokenApi.countPersonal(me)
       } yield Ok(
