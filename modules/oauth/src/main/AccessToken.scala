@@ -28,7 +28,14 @@ object AccessToken {
   // a freshly created token with its secret, which is never stored
   case class WithPlain(token: AccessToken, plain: Bearer)
 
-  case class ForAuth(userId: User.ID, scopes: List[OAuthScope], clientOrigin: Option[String])
+  case class ForAuth(
+      userId: User.ID,
+      scopes: List[OAuthScope],
+      clientOrigin: Option[String],
+      expires: Option[DateTime],
+  ) {
+    def isExpired = expires.exists(_.isBeforeNow)
+  }
 
   object BSONFields {
     val id           = "_id"
@@ -50,6 +57,7 @@ object AccessToken {
     BSONFields.userId       -> true,
     BSONFields.scopes       -> true,
     BSONFields.clientOrigin -> true,
+    BSONFields.expires      -> true,
   )
 
   implicit private[oauth] val idHandler: BSONHandler[Id] =
@@ -60,8 +68,9 @@ object AccessToken {
       for {
         userId <- doc.getAsTry[User.ID](BSONFields.userId)
         scopes <- doc.getAsTry[List[OAuthScope]](BSONFields.scopes)
-        origin = doc.getAsOpt[String](BSONFields.clientOrigin)
-      } yield ForAuth(userId, scopes, origin)
+        origin  = doc.getAsOpt[String](BSONFields.clientOrigin)
+        expires = doc.getAsOpt[DateTime](BSONFields.expires)
+      } yield ForAuth(userId, scopes, origin, expires)
   }
 
   implicit val AccessTokenBSONHandler: BSON[AccessToken] = new BSON[AccessToken] {

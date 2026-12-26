@@ -141,6 +141,7 @@ final class Env(
       _          <- tournament.api.withdrawAll(u)
       _          <- lobby.seekApi.removeByUser(u) >>- lobby.removeUserHooks(u.id)
       _          <- security.store.closeAllSessionsOf(u.id)
+      _          <- oAuth.tokenApi.revokeMobile(u.id)
       _          <- push.webSubscriptionApi.unsubscribeByUser(u)
       _          <- push.unregisterDevices(u)
       _          <- streamer.api.demote(u.id)

@@ -58,7 +58,12 @@ object HTTPRequest {
   def userSessionId(req: RequestHeader): Option[String] =
     req.session.get(userSessionIdKey) orElse req.headers.get(userSessionIdKey)
 
-  val isCrawler = UaMatcher {
+  private val isMobileApp = UaMatcher("""^Lishogi Mobile/\d""")
+
+  // the user agent of the app has the names of the user and of the device, which can be anything
+  def isCrawler(req: RequestHeader) = !isMobileApp(req) && matchesCrawler(req)
+
+  private val matchesCrawler = UaMatcher {
     ("""(?i)googlebot|googlebot-mobile|googlebot-image|mediapartners-google|bingbot|slurp|java|wget|curl|commons-httpclient|python-urllib|libwww|httpunit|nutch|phpcrawl|msnbot|adidxbot|blekkobot|teoma|ia_archiver|gingercrawler|webmon|httrack|webcrawler|fast-webcrawler|fastenterprisecrawler|convera|biglotron|grub\.org|usinenouvellecrawler|antibot|netresearchserver|speedy|fluffy|jyxobot|bibnum\.bnf|findlink|exabot|gigabot|msrbot|seekbot|ngbot|panscient|yacybot|aisearchbot|ioi|ips-agent|tagoobot|mj12bot|dotbot|woriobot|yanga|buzzbot|mlbot|purebot|lingueebot|yandex\.com/bots|""" +
       """voyager|cyberpatrol|voilabot|baiduspider|citeseerxbot|spbot|twengabot|postrank|turnitinbot|scribdbot|page2rss|sitebot|linkdex|ezooms|dotbot|mail\.ru|discobot|zombie\.js|heritrix|findthatfile|europarchive\.org|nerdbynature\.bot|sistrixcrawler|ahrefsbot|aboundex|domaincrawler|wbsearchbot|summify|ccbot|edisterbot|seznambot|ec2linkfinder|gslfbot|aihitbot|intelium_bot|yeti|retrevopageanalyzer|lb-spider|sogou|lssbot|careerbot|wotbox|wocbot|ichiro|duckduckbot|lssrocketcrawler|drupact|webcompanycrawler|acoonbot|openindexspider|gnamgnamspider|web-archive-net\.com\.bot|backlinkcrawler|""" +
       """coccoc|integromedb|contentcrawlerspider|toplistbot|seokicks-robot|it2media-domain-crawler|ip-web-crawler\.com|siteexplorer\.info|elisabot|proximic|changedetection|blexbot|arabot|wesee:search|niki-bot|crystalsemanticsbot|rogerbot|360spider|psbot|interfaxscanbot|lipperheyseoservice|ccmetadatascaper|g00g1e\.net|grapeshotcrawler|urlappendbot|brainobot|fr-crawler|binlar|simplecrawler|simplecrawler|livelapbot|twitterbot|cxensebot|smtbot|facebookexternalhit|daumoa|sputnikimagebot|visionutils|yisouspider|parsijoobot|mediatoolkit\.com|semrushbot""")
@@ -96,6 +101,12 @@ object HTTPRequest {
     }
 
   def isOAuth(req: RequestHeader) = bearer(req).isDefined
+
+  // only the routes marked with `+ mobile` in conf/routes take a token in place of the session
+  def mobileBearer(req: RequestHeader): Option[Bearer] =
+    bearer(req).filter { _ =>
+      req.attrs.get(Router.Attrs.HandlerDef).exists(_.modifiers contains "mobile")
+    }
 
   def accepts(req: RequestHeader): Option[String] = req.headers.get(HeaderNames.ACCEPT)
 

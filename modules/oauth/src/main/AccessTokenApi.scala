@@ -42,7 +42,7 @@ final class AccessTokenApi(coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
         userId = granted.userId,
         description = None,
         createdAt = DateTime.now().some,
-        scopes = granted.scopes.filterNot(OAuthScope.isWeb),
+        scopes = granted.storableScopes,
         clientOrigin = granted.redirectUri.clientOrigin.some,
         expires = DateTime.now().plusMonths(12).some,
       ),
@@ -107,34 +107,32 @@ final class AccessTokenApi(coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
       .map(_ => invalidateCached(id))
 
   def revokeByClientOrigin(clientOrigin: String, user: User): Funit =
+    revokeAll(user.id, $doc(F.clientOrigin -> clientOrigin))
+
+  def revokeMobile(userId: User.ID): Funit =
+    revokeAll(userId, $doc(F.scopes -> (OAuthScope.Web.Mobile: OAuthScope)))
+
+  private def revokeAll(userId: User.ID, matching: Bdoc): Funit = {
+    val selector = $doc(F.userId -> userId) ++ matching
     coll
-      .find(
-        $doc(
-          F.userId       -> user.id,
-          F.clientOrigin -> clientOrigin,
-        ),
-        $doc(F.id -> 1).some,
-      )
+      .find(selector, $doc(F.id -> 1).some)
       .sort($sort desc F.usedAt)
       .cursor[Bdoc]()
       .list()
       .flatMap { invalidate =>
         coll.delete
-          .one(
-            $doc(
-              F.userId       -> user.id,
-              F.clientOrigin -> clientOrigin,
-            ),
-          )
+          .one(selector)
           .map(_ => invalidate.flatMap(_.getAsOpt[AccessToken.Id](F.id)).foreach(invalidateCached))
       }
+  }
 
   def revoke(bearer: Bearer) = {
     val id = AccessToken.Id.from(bearer)
     coll.delete.one($id(id)).map(_ => invalidateCached(id))
   }
 
-  def get(bearer: Bearer) = accessTokenCache.get(AccessToken.Id.from(bearer))
+  def get(bearer: Bearer): Fu[Option[AccessToken.ForAuth]] =
+    accessTokenCache.get(AccessToken.Id.from(bearer)).dmap(_.filterNot(_.isExpired))
 
   private val accessTokenCache =
     cacheApi[AccessToken.Id, Option[AccessToken.ForAuth]](64, "oauth.access_token") {

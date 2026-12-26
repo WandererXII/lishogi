@@ -27,7 +27,7 @@ final class OAuthServer(
       andLogReq: Option[RequestHeader],
   ): Fu[AuthResult] =
     tokenApi.get(tokenId) orFailWith NoSuchToken flatMap {
-      case at if scopes.nonEmpty && !scopes.exists(at.scopes.contains) =>
+      case at if !OAuthScope.satisfies(at.scopes, scopes) =>
         fufail(MissingScope(at.scopes))
       case at =>
         userRepo enabledById at.userId flatMap {

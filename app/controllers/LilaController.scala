@@ -105,8 +105,8 @@ abstract private[controllers] class LilaController(val env: Env)
 
   protected def OpenBody[A](parser: BodyParser[A])(f: BodyContext[A] => Fu[Result]): Action[A] =
     Action.async(parser) { req =>
-      CSRF(req) {
-        reqToCtx(req) flatMap f
+      withUser(req) { u =>
+        makeCtx(req, u) flatMap f
       }
     }
 
@@ -120,8 +120,8 @@ abstract private[controllers] class LilaController(val env: Env)
     }
 
   private def handleOpen(f: Context => Fu[Result], req: RequestHeader): Fu[Result] =
-    CSRF(req) {
-      reqToCtx(req) flatMap f
+    withUser(req) { u =>
+      makeCtx(req, u) flatMap f
     }
 
   protected def AnonOrScoped(selectors: OAuthScope.Selector*)(
@@ -172,8 +172,8 @@ abstract private[controllers] class LilaController(val env: Env)
     Action.async(parser) { handleAuth(f, _) }
 
   private def handleAuth(f: Context => UserModel => Fu[Result], req: RequestHeader): Fu[Result] =
-    CSRF(req) {
-      reqToCtx(req) flatMap { ctx =>
+    withUser(req) { u =>
+      makeCtx(req, u) flatMap { ctx =>
         ctx.me.fold(authenticationFailed(ctx))(f(ctx))
       }
     }
@@ -185,8 +185,8 @@ abstract private[controllers] class LilaController(val env: Env)
       parser: BodyParser[A],
   )(f: BodyContext[A] => UserModel => Fu[Result]): Action[A] =
     Action.async(parser) { req =>
-      CSRF(req) {
-        reqToCtx(req) flatMap { ctx =>
+      withUser(req) { u =>
+        makeCtx(req, u) flatMap { ctx =>
           ctx.me.fold(authenticationFailed(ctx))(f(ctx))
         }
       }
@@ -206,20 +206,22 @@ abstract private[controllers] class LilaController(val env: Env)
       parser: BodyParser[A],
   )(perm: Permission)(f: Context => UserModel => Fu[Result]): Action[A] =
     Auth(parser) { implicit ctx => me =>
-      if (isGranted(perm)) f(ctx)(me) else authorizationFailed
+      if (hasSession && isGranted(perm)) f(ctx)(me) else authorizationFailed
     }
 
   protected def SecureBody[A](
       parser: BodyParser[A],
   )(perm: Permission)(f: BodyContext[A] => UserModel => Fu[Result]): Action[A] =
     AuthBody(parser) { implicit ctx => me =>
-      if (isGranted(perm)) f(ctx)(me) else authorizationFailed
+      if (hasSession && isGranted(perm)) f(ctx)(me) else authorizationFailed
     }
 
   protected def SecureBody(
       perm: Permission.Selector,
   )(f: BodyContext[_] => UserModel => Fu[Result]): Action[AnyContent] =
     SecureBody(parse.anyContent)(perm(Permission))(f)
+
+  private def hasSession(implicit ctx: Context) = HTTPRequest.mobileBearer(ctx.req).isEmpty
 
   protected def Scoped[A](
       parser: BodyParser[A],
@@ -246,20 +248,20 @@ abstract private[controllers] class LilaController(val env: Env)
   )(f: R => UserModel => Fu[Result])(req: R): Fu[Result] = {
     val scopes = OAuthScope select selectors
     env.security.api.oauthScoped(req, scopes) flatMap {
-      case Left(e @ lila.oauth.OAuthServer.MissingScope(available)) =>
-        lila.mon.user.oauth.request(false).increment()
-        OAuthServer
-          .responseHeaders(scopes, available) {
-            Unauthorized(jsonError(e.message))
-          }
-          .fuccess
-      case Left(e) =>
-        lila.mon.user.oauth.request(false).increment()
-        OAuthServer.responseHeaders(scopes, Nil) { Unauthorized(jsonError(e.message)) }.fuccess
+      case Left(e) => oauthFailed(scopes, e).fuccess
       case Right(scoped) =>
         lila.mon.user.oauth.request(true).increment()
         f(req)(scoped.user) map OAuthServer.responseHeaders(scopes, scoped.scopes)
     }
+  }
+
+  private def oauthFailed(scopes: List[OAuthScope], e: OAuthServer.AuthError): Result = {
+    lila.mon.user.oauth.request(false).increment()
+    val available = e match {
+      case OAuthServer.MissingScope(available) => available
+      case _                                   => Nil
+    }
+    OAuthServer.responseHeaders(scopes, available) { Unauthorized(jsonError(e.message)) }
   }
 
   protected def Firewall[A <: Result](a: => Fu[A])(implicit ctx: Context): Fu[Result] =
@@ -452,19 +454,60 @@ abstract private[controllers] class LilaController(val env: Env)
       json.dmap(_.withHeaders("Vary" -> "Accept").as(JSON))
     else html.dmap(_.withHeaders("Vary" -> "Accept"))
 
-  protected def reqToCtx(req: RequestHeader): Fu[HeaderContext] =
-    restoreUser(req) flatMap { case (d, impersonatedBy) =>
-      val lang = getAndSaveLang(req, d.map(_.user))
-      val ctx  = UserContext(req, d.map(_.user), impersonatedBy, lang)
-      pageDataBuilder(ctx, d.exists(_.hasFingerPrint)) dmap { Context(ctx, _) }
+  private case class RequestUser(
+      user: Option[UserModel],
+      impersonatedBy: Option[UserModel],
+      hasFingerPrint: Boolean,
+      lang: Lang,
+      isPage: Boolean,
+  )
+
+  // the token of the mobile app takes precedence over the session, and is never mixed with it
+  private def withUser(req: RequestHeader)(f: RequestUser => Fu[Result]): Fu[Result] =
+    if (HTTPRequest.mobileBearer(req).isDefined)
+      env.security.api.mobileUser(req) flatMap {
+        case Left(_: OAuthServer.MissingScope) => withSession(req)(f)
+        case Left(e) => oauthFailed(List(OAuthScope.Web.Mobile), e).fuccess
+        case Right(user) =>
+          lila.mon.user.oauth.request(true).increment()
+          f(RequestUser(user, none, hasFingerPrint = true, mobileLang(req, user), isPage = false))
+      }
+    else withSession(req)(f)
+
+  private def withSession(req: RequestHeader)(f: RequestUser => Fu[Result]): Fu[Result] =
+    CSRF(req) { sessionUser(req) flatMap f }
+
+  private def sessionUser(req: RequestHeader): Fu[RequestUser] =
+    restoreUser(req) map { case (d, impersonatedBy) =>
+      RequestUser(
+        d.map(_.user),
+        impersonatedBy,
+        hasFingerPrint = d.exists(_.hasFingerPrint),
+        getAndSaveLang(req, d.map(_.user)),
+        isPage = HTTPRequest isSynchronousHttp req,
+      )
     }
 
-  protected def reqToCtx[A](req: Request[A]): Fu[BodyContext[A]] =
-    restoreUser(req) flatMap { case (d, impersonatedBy) =>
-      val lang = getAndSaveLang(req, d.map(_.user))
-      val ctx  = UserContext(req, d.map(_.user), impersonatedBy, lang)
-      pageDataBuilder(ctx, d.exists(_.hasFingerPrint)) dmap { Context(ctx, _) }
-    }
+  // ignores tokens: for the pages rendered outside of an action
+  protected def reqToCtx(req: RequestHeader): Fu[HeaderContext] =
+    sessionUser(req) flatMap { makeCtx(req, _) }
+
+  private def makeCtx(req: RequestHeader, u: RequestUser): Fu[HeaderContext] = {
+    val ctx = UserContext(req, u.user, u.impersonatedBy, u.lang)
+    pageDataBuilder(ctx, u) dmap { Context(ctx, _) }
+  }
+
+  private def makeCtx[A](req: Request[A], u: RequestUser): Fu[BodyContext[A]] = {
+    val ctx = UserContext(req, u.user, u.impersonatedBy, u.lang)
+    pageDataBuilder(ctx, u) dmap { Context(ctx, _) }
+  }
+
+  private def mobileLang(req: RequestHeader, user: Option[UserModel]): Lang =
+    req
+      .getQueryString("lang")
+      .flatMap(I18nLangPicker.byQuery)
+      .orElse(I18nLangPicker.bestFromRequestHeaders(req))
+      .getOrElse(I18nLangPicker(req, user.flatMap(_.lang)))
 
   private def getAndSaveLang(req: RequestHeader, user: Option[UserModel]): Lang = {
     val langToSave = I18nLangPicker(req, user.flatMap(_.lang))
@@ -475,12 +518,11 @@ abstract private[controllers] class LilaController(val env: Env)
     queryLang.getOrElse(langToSave)
   }
 
-  private def pageDataBuilder(ctx: UserContext, hasFingerPrint: Boolean): Fu[PageData] = {
-    val isPage = HTTPRequest isSynchronousHttp ctx.req
-    val nonce  = isPage option Nonce.random
+  private def pageDataBuilder(ctx: UserContext, u: RequestUser): Fu[PageData] = {
+    val nonce = u.isPage option Nonce.random
     ctx.me.fold(fuccess(PageData.anon(ctx.req, nonce, blindMode(ctx)))) { me =>
       env.pref.api.getPref(me, ctx.req) zip {
-        if (isPage) {
+        if (u.isPage) {
           env.user.lightUserApi preloadUser me
           env.team.api.nbRequests(me.id) zip
             env.challenge.api.countInFor.get(me.id) zip
@@ -501,7 +543,7 @@ abstract private[controllers] class LilaController(val env: Env)
             nbNotifications,
             pref,
             blindMode = blindMode(ctx),
-            hasFingerprint = hasFingerPrint,
+            hasFingerprint = u.hasFingerPrint,
             inquiry = inquiry,
             nonce = nonce,
           )

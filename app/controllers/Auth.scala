@@ -381,6 +381,7 @@ final class Auth(env: Env) extends LilaController(env) {
                 } >>
                 env.user.repo.disableTwoFactor(user.id) >>
                 env.security.store.closeAllSessionsOf(user.id) >>
+                env.oAuth.tokenApi.revokeMobile(user.id) >>
                 env.push.webSubscriptionApi.unsubscribeByUser(user) >>
                 env.push.unregisterDevices(user) >>
                 authenticateUser(user) >>-

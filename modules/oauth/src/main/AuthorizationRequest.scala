@@ -57,9 +57,15 @@ object AuthorizationRequest {
         .foldLeft(Validated.valid[Error, List[OAuthScope]](List.empty[OAuthScope])) {
           case (acc, key) =>
             acc.andThen { valid =>
-              OAuthScope.grantableByKey.get(key).toValid(Error.InvalidScope(key)).map(valid :+ _)
+              grantableScope(key).toValid(Error.InvalidScope(key)).map(valid :+ _)
             }
         }
+
+    private def grantableScope(key: String): Option[OAuthScope] =
+      if (key == OAuthScope.Web.Mobile.key)
+        (clientId.has(ClientId.mobileApp.value) && redirectUri.isMobileApp) option
+          OAuthScope.Web.Mobile
+      else OAuthScope.grantableByKey.get(key)
 
     def authorize(user: User): Validated[Error, Authorized] = {
       for {

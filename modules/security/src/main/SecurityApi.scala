@@ -125,6 +125,11 @@ final class SecurityApi(
   ): Fu[lila.oauth.OAuthServer.AuthResult] =
     oAuthServer.auth(req, scopes) map { _ map stripRolesOfOAuthUser }
 
+  def mobileUser(req: RequestHeader): Fu[Either[OAuthServer.AuthError, Option[User]]] =
+    if (firewall accepts req)
+      oauthScoped(req, List(OAuthScope.Web.Mobile)) dmap { _.map(_.user.some) }
+    else fuccess(Right(none))
+
   private def stripRolesOfOAuthUser(scoped: OAuthScope.Scoped) =
     scoped.copy(user = stripRolesOfUser(scoped.user))
 

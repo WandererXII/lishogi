@@ -24,6 +24,10 @@ class OAuthTokenFormTest extends Specification {
       bind("web:login").hasErrors must beTrue
       bind("challenge:read", "web:login").hasErrors must beTrue
     }
+    "reject web:mobile, also among valid scopes" in {
+      bind("web:mobile").hasErrors must beTrue
+      bind("challenge:read", "web:mobile").hasErrors must beTrue
+    }
     "reject unknown scopes" in {
       bind("nope:nope").hasErrors must beTrue
     }

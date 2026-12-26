@@ -135,6 +135,7 @@ final class Account(
             val currentSessionId = ~lila.common.HTTPRequest.userSessionId(ctx.req)
             env.user.authenticator.setPassword(me.id, UserModel.ClearPassword(data.newPasswd1)) >>
               env.security.store.closeUserExceptSessionId(me.id, currentSessionId) >>
+              env.oAuth.tokenApi.revokeMobile(me.id) >>
               env.push.webSubscriptionApi.unsubscribeByUserExceptSession(me, currentSessionId) >>
               env.push.unregisterDevices(me) inject
               Redirect(routes.Account.passwd).flashSuccess
@@ -262,6 +263,7 @@ final class Account(
             } { data =>
               env.user.repo.setupTwoFactor(me.id, TotpSecret(data.secret)) >>
                 env.security.store.closeUserExceptSessionId(me.id, currentSessionId) >>
+                env.oAuth.tokenApi.revokeMobile(me.id) >>
                 env.push.webSubscriptionApi.unsubscribeByUserExceptSession(me, currentSessionId) >>
                 env.push.unregisterDevices(me) inject
                 Redirect(routes.Account.twoFactor).flashSuccess
@@ -381,6 +383,7 @@ final class Account(
     Auth { implicit _ctx => me =>
       if (sessionId == "all")
         env.security.store.closeUserExceptSessionId(me.id, currentSessionId) >>
+          env.oAuth.tokenApi.revokeMobile(me.id) >>
           env.push.webSubscriptionApi.unsubscribeByUserExceptSession(me, currentSessionId) >>
           env.push.unregisterDevices(me) inject
           Redirect(routes.Account.security).flashSuccess

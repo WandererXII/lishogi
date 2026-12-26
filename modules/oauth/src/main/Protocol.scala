@@ -24,6 +24,9 @@ object Protocol {
   }
 
   case class ClientId(value: String) extends AnyVal
+  object ClientId {
+    val mobileApp = ClientId("lishogi_mobile")
+  }
 
   case class State(value: String) extends AnyVal
 
@@ -91,6 +94,8 @@ object Protocol {
         if (authority.nonEmpty) s"${value.scheme}://$authority" else s"${value.scheme}:$data"
       }
 
+    def isMobileApp = value.toString == RedirectUri.mobileApp
+
     def withoutQuery: String = value.withQuery(null).toString
 
     def error(error: Error, state: Option[State]): String = withParams(
@@ -116,6 +121,8 @@ object Protocol {
       RedirectUri.from(other.value).toOption.exists(_.value.toString == value.toString)
   }
   object RedirectUri {
+    val mobileApp = "org.lishogi.mobile://login-callback"
+
     private val reservedParams = Set("code", "state", "error", "error_description")
 
     def from(redirectUri: String): Validated[Error, RedirectUri] =
@@ -127,7 +134,7 @@ object Protocol {
       }.toOption
         .toValid(Error.RedirectUriInvalid)
         .ensure(Error.RedirectSchemeNotAllowed)(url =>
-          List("http", "https", "ionic", "capacitor").has(url.scheme),
+          List("http", "https", "ionic", "capacitor").has(url.scheme) || url.toString == mobileApp,
         )
         .map(RedirectUri.apply)
 

@@ -3,6 +3,7 @@ POST  /toggle-blind-mode               controllers.Main.toggleBlindMode
 
 # Lobby
 GET   /                                controllers.Lobby.home
++ mobile
 GET   /lobby/seeks                     controllers.Lobby.seeks
 
 # Timeline
@@ -13,6 +14,7 @@ POST  /timeline/unsub/:channel         controllers.Timeline.unsub(channel: Strin
 GET   /games/search                    controllers.Search.index(page: Int ?= 1)
 
 # Game export
++ mobile
 POST  /games/export/_ids               controllers.Game.exportByIds
 GET   /games/export/:username          controllers.Game.exportByUser(username: String)
 
@@ -23,14 +25,19 @@ GET   /tv/feed                         controllers.Tv.feed
 GET   /tv/:chanKey                     controllers.Tv.onChannel(chanKey: String)
 GET   /games                           controllers.Tv.games
 GET   /games/:chanKey                  controllers.Tv.gamesChannel(chanKey: String)
++ mobile
 GET   /api/tv/channels                 controllers.Tv.channels
 GET   /api/tv/feed                     controllers.Tv.feed
 GET   /api/tv/:chanKey                 controllers.Tv.apiGamesChannel(chanKey: String)
 
 # Relation
++ mobile
 POST  /rel/follow/:userId              controllers.Relation.follow(userId: String)
++ mobile
 POST  /rel/unfollow/:userId            controllers.Relation.unfollow(userId: String)
++ mobile
 POST  /rel/block/:userId               controllers.Relation.block(userId: String)
++ mobile
 POST  /rel/unblock/:userId             controllers.Relation.unblock(userId: String)
 GET   /@/:username/following           controllers.Relation.following(username: String, page: Int ?= 1)
 GET   /@/:username/followers           controllers.Relation.followers(username: String, page: Int ?= 1)
@@ -43,16 +50,19 @@ POST  /@/:username/note                controllers.User.writeNote(username: Stri
 POST  /note/delete/:id                 controllers.User.deleteNote(id: String)
 GET   /@/:username/mini                controllers.User.showMini(username: String)
 GET   /@/:username/tv                  controllers.User.tv(username: String)
++ mobile
 GET   /@/:username/perf/:perfKey       controllers.User.perfStat(username: String, perfKey: String)
 GET   /@/:username/all                 controllers.User.gamesAll(username: String, page: Int ?= 1)
 GET   /@/:username/:filterName         controllers.User.games(username: String, filterName: String, page: Int ?= 1)
 GET   /@/:username                     controllers.User.show(username: String)
 GET   /player/myself                   controllers.User.myself
 GET   /player/opponents                controllers.User.opponents
++ mobile
 GET   /player                          controllers.User.list
 GET   /player/top/:nb/:perfKey         controllers.User.topNb(nb: Int, perfKey: String)
 GET   /player/top/month                controllers.User.topMonth
 GET   /player/online                   controllers.User.online
++ mobile
 GET   /api/player/autocomplete         controllers.User.autocomplete
 GET   /new-player                      controllers.User.newPlayer
 
@@ -60,10 +70,14 @@ GET   /dasher                          controllers.Dasher.get
 
 # Article
 GET   /article                         controllers.Article.default(page: Int ?= 1)
++ mobile
 GET   /article/recent/:lang            controllers.Article.recent(lang: String, page: Int ?= 1)
 GET   /article/best                    controllers.Article.bestDefault(page: Int ?= 1)
++ mobile
 GET   /article/best/:lang              controllers.Article.best(lang: String, page: Int ?= 1)
++ mobile
 GET   /article/likes                   controllers.Article.mineLikes(page: Int ?= 1)
++ mobile
 GET   /article/author/:username        controllers.Article.author(username: String, page: Int ?= 1)
 GET   /article/submitted               controllers.Article.submitted(page: Int ?= 1)
 GET   /article/system                  controllers.Article.system(page: Int ?= 1)
@@ -78,10 +92,15 @@ POST  /article/delete/:id/:lang        controllers.Article.deleteLang(id: String
 POST  /article/state/:id               controllers.Article.setState(id: String)
 POST  /article/categories/:id          controllers.Article.setCategories(id: String)
 POST  /article/system-key/:id          controllers.Article.setSystemKey(id: String)
++ mobile
 POST  /article/like/:id                controllers.Article.like(id: String)
++ mobile
 GET   /article/discuss/:id             controllers.Article.discuss(id: String)
++ mobile
 GET   /article/:id                     controllers.Article.showRedirect(id: String)
++ mobile
 GET   /article/:id/:lang               controllers.Article.show(id: String, lang: String, slug: String = "")
++ mobile
 GET   /article/:id/:lang/:slug         controllers.Article.show(id: String, lang: String, slug: String)
 
 GET   /blog                        controllers.Main.movedPermanently(to: String = "/article")
@@ -90,6 +109,7 @@ GET   /blog/uid/:uid                controllers.Article.blogBc(uid: String)
 
 # Training - Coordinate
 GET   /training/coordinate             controllers.Coordinate.home
++ mobile
 POST  /training/coordinate/score       controllers.Coordinate.score
 
 # Training - Puzzle
@@ -97,6 +117,7 @@ GET   /training                        controllers.Puzzle.home
 GET   /training/daily                  controllers.Puzzle.daily
 GET   /training/frame                  controllers.Puzzle.frame
 GET   /training/export/gif/thumbnail/:id.gif controllers.Export.puzzleThumbnail(id: String)
++ mobile
 GET   /training/themes                 controllers.Puzzle.themes
 GET   /training/of-player              controllers.Puzzle.ofPlayer(name: Option[String] ?= None, page: Int ?= 1)
 GET   /training/dashboard/$days<\d+>   controllers.Puzzle.dashboard(days: Int, path: String = "home")
@@ -107,7 +128,9 @@ GET   /training/upload                 controllers.Puzzle.newPuzzlesForm
 POST  /training/upload                 controllers.Puzzle.addPuzzles
 GET   /training/submitted              controllers.Puzzle.submitted(name: Option[String] ?= None, page: Int ?= 1)
 POST  /training/delete/$id<\w{5}>      controllers.Puzzle.delete(id: String)
++ mobile
 GET   /training/mobile/:themeOrId      controllers.Puzzle.mobileShow(themeOrId: String)
++ mobile
 POST  /training/mobile-solve           controllers.Puzzle.mobileSolve
 POST  /training/report/create          controllers.Puzzle.reportCreate
 POST  /training/report/close/$id<\w{8}>  controllers.Puzzle.reportClose(id: String, puzzle: Option[String] ?= None, close: Boolean ?= true)
@@ -115,6 +138,7 @@ GET   /training/report/list            controllers.Puzzle.reportList(page: Int ?
 GET   /training/report/puzzle/$id<\w{5}>      controllers.Puzzle.reportOfPuzzle(id: String, page: Int ?= 1)
 GET   /training/:themeOrId             controllers.Puzzle.show(themeOrId: String)
 GET   /training/:theme/$id<\w{5}>      controllers.Puzzle.showWithTheme(theme: String, id: String)
++ mobile
 POST  /training/$id<\w{5}>/vote        controllers.Puzzle.vote(id: String)
 POST  /training/$id<\w{5}>/vote/:theme controllers.Puzzle.voteTheme(id: String, theme: String)
 POST  /training/complete/:theme/$id<\w{5}>  controllers.Puzzle.complete(theme: String, id: String)
@@ -128,31 +152,43 @@ POST  /analysis/notation               controllers.UserAnalysis.notation
 
 # Study
 GET   /study                                       controllers.Study.allDefault(page: Int ?= 1)
++ mobile
 GET   /study/all/:lang/:order                      controllers.Study.all(lang: String, order: String, page: Int ?= 1)
++ mobile
 GET   /study/mine/:lang/:order                     controllers.Study.mine(lang: String, order: String, page: Int ?= 1)
 GET   /study/member/post-game-study/:order         controllers.Study.minePostGameStudies(lang: String, order: String, page: Int ?= 1)
++ mobile
 GET   /study/member/:lang/:order                   controllers.Study.mineMember(lang: String, order: String, page: Int ?= 1)
++ mobile
 GET   /study/public/:lang/:order                   controllers.Study.minePublic(lang: String, order: String, page: Int ?= 1)
++ mobile
 GET   /study/private/:lang/:order                  controllers.Study.minePrivate(lang: String, order: String, page: Int ?= 1)
++ mobile
 GET   /study/likes/:lang/:order                    controllers.Study.mineLikes(lang: String, order: String, page: Int ?= 1)
 GET   /study/post-game-study/:gameId               controllers.Study.postGameStudiesOfDefault(gameId: String, page: Int ?= 1)
 GET   /study/post-game-study/:gameId/:lang/:order  controllers.Study.postGameStudiesOf(gameId: String, lang: String,  order: String, page: Int ?= 1)
 GET   /study/by/:username              controllers.Study.byOwnerDefault(username: String, page: Int ?= 1)
 GET   /study/by/:username/:lang/:order controllers.Study.byOwner(username: String, lang: String, order: String, page: Int ?= 1)
++ mobile
 GET   /study/search                    controllers.Study.search(q: String ?= "", page: Int ?= 1)
++ mobile
 GET   /study/$id<\w{8}>                controllers.Study.show(id: String)
 POST  /study                           controllers.Study.create
 POST  /study/as                        controllers.Study.createAs
 POST  /study/post-game-study           controllers.Study.postGameStudy
 POST  /study/post-game-study/:gameId   controllers.Study.postGameStudyWithOpponent(gameId: String)
++ mobile
 GET   /study/$id<\w{8}>.kif            controllers.Study.notation(id: String, csa: Boolean ?= false)
 GET   /study/$id<\w{8}>.csa            controllers.Study.notation(id: String, csa: Boolean ?= true)
++ mobile
 GET   /study/$id<\w{8}>/$chapterId<\w{8}>.kif controllers.Study.chapterNotation(id: String, chapterId: String, csa: Boolean ?= false)
 GET   /study/$id<\w{8}>/$chapterId<\w{8}>.csa controllers.Study.chapterNotation(id: String, chapterId: String, csa: Boolean ?= true)
++ mobile
 GET   /study/$id<\w{8}>/$chapterId<\w{8}>.gif controllers.Study.chapterGif(id: String, chapterId: String)
 POST  /study/$id<\w{8}>/delete         controllers.Study.delete(id: String)
 GET   /study/$id<\w{8}>/clone          controllers.Study.cloneStudy(id: String)
 POST  /study/$id<\w{8}>/cloneAplly     controllers.Study.cloneApply(id: String)
++ mobile
 GET   /study/$id<\w{8}>/$chapterId<\w{8}>        controllers.Study.chapter(id: String, chapterId: String)
 GET   /study/$id<\w{8}>/$chapterId<\w{8}>/meta   controllers.Study.chapterMeta(id: String, chapterId: String)
 GET   /study/embed/$id<\w{8}>/$chapterId<\w{8}>  controllers.Study.embed(id: String, chapterId: String)
@@ -167,9 +203,12 @@ GET   /study/topic                      controllers.Main.movedPermanently(to: St
 GET   /study/$list<(?:all|mine|member|public|private|likes|(?:by|topic|post-game-study)/[^/]+)>/$order<hot|newest|oldest|updated|popular|mine> controllers.Study.oldList(list: String, order: String)
 
 # Learn
++ mobile
 GET   /learn                           controllers.Learn.index
 POST  /learn/score                     controllers.Learn.score
++ mobile
 POST  /learn/scores                    controllers.Learn.scores
++ mobile
 POST  /learn/reset                     controllers.Learn.reset
 
 # Insights
@@ -189,6 +228,7 @@ GET   /donate                          controllers.Main.movedPermanently(to: Str
 # Streamer
 GET   /streamer                        controllers.Streamer.index(page: Int ?= 1)
 GET   /api/streamer/featured           controllers.Streamer.featured
++ mobile
 GET   /streamer/live                   controllers.Streamer.live
 GET   /streamer/edit                   controllers.Streamer.edit
 POST  /streamer/new                    controllers.Streamer.create
@@ -198,7 +238,9 @@ GET   /streamer/:username              controllers.Streamer.show(username: Strin
 GET   /streamer/:username/redirect     controllers.Streamer.redirect(username: String)
 
 # Round
++ mobile
 GET   /$gameId<\w{8}>                            controllers.Round.gameOrChallengeDefault(gameId: String)
++ mobile
 GET   /$gameId<\w{8}>/$color<sente|gote>         controllers.Round.gameOrChallenge(gameId: String, color: String)
 GET   /$gameId<\w{8}>/$color<sente|gote>/sides   controllers.Round.sides(gameId: String, color: String)
 GET   /$gameId<\w{8}>/note                       controllers.Round.readNote(gameId: String)
@@ -206,11 +248,14 @@ POST  /$gameId<\w{8}>/note                       controllers.Round.writeNote(gam
 GET   /$gameId<\w{8}>/mini                       controllers.Round.miniDefault(gameId: String)
 GET   /$gameId<\w{8}>/$color<sente|gote>/mini    controllers.Round.mini(gameId: String, color: String)
 GET   /$gameId<\w{8}>/edit                       controllers.Editor.game(gameId: String)
++ mobile
 POST  /$gameId<\w{8}>/forecasts                  controllers.Round.forecasts(gameId: String)
++ mobile
 POST  /$gameId<\w{8}>/forecasts/:usi             controllers.Round.forecastsOnMyTurn(gameId: String, usi: String)
 POST  /$gameId<\w{8}>/resign                     controllers.Round.resignPost(gameId: String)
 
 # Round  - BC
++ mobile
 GET   /$fullId<\w{12}>                           controllers.Round.gameFullId(fullId: String)
 GET   /$fullId<\w{12}>/mini                      controllers.Round.miniFullId(fullId: String)
 
@@ -226,6 +271,7 @@ GET   /whats-next/$gameId<\w{8}>                 controllers.Round.whatsNext(gam
 GET   /tournament                             controllers.Tournament.homeDefault(page: Int ?= 1)
 GET   /tournament/list/:order                 controllers.Tournament.home(order: String, page: Int ?= 1)
 GET   /tournament/finished/:order             controllers.Tournament.finished(order: String, page: Int ?= 1)
++ mobile
 GET   /tournament/featured                    controllers.Tournament.featured
 GET   /tournament/new                         controllers.Tournament.form
 POST  /tournament/new                         controllers.Tournament.create
@@ -233,12 +279,18 @@ GET   /tournament/team-battle/new/:teamId     controllers.Tournament.teamBattleF
 GET   /tournament/team-battle/edit/:id        controllers.Tournament.teamBattleEdit(id: String)
 POST  /tournament/team-battle/edit/:id        controllers.Tournament.teamBattleUpdate(id: String)
 GET   /tournament/calendar                    controllers.Tournament.calendar
++ mobile
 GET   /tournament/$id<\w{8}>                  controllers.Tournament.show(id: String)
++ mobile
 GET   /tournament/$id<\w{8}>/standing/:page   controllers.Tournament.standing(id: String, page: Int)
 GET   /tournament/$id<\w{8}>/page-of/:userId  controllers.Tournament.pageOf(id: String, userId: String)
++ mobile
 POST  /tournament/$id<\w{8}>/join             controllers.Tournament.join(id: String)
++ mobile
 POST  /tournament/$id<\w{8}>/withdraw         controllers.Tournament.pause(id: String)
++ mobile
 GET   /tournament/$id<\w{8}>/player/:user     controllers.Tournament.player(id: String, user: String)
++ mobile
 GET   /tournament/$id<\w{8}>/team/:team       controllers.Tournament.teamInfo(id: String, team: String)
 POST  /tournament/$id<\w{8}>/terminate        controllers.Tournament.terminate(id: String)
 GET   /tournament/$id<\w{8}>/edit             controllers.Tournament.edit(id: String)
@@ -306,12 +358,16 @@ GET   /api/team/:id/users                     controllers.Team.users(id: String)
 GET   /api/team/:id/arena                     controllers.Tournament.byTeam(id: String)
 
 # Analyse
++ mobile
 POST  /$gameId<\w{8}>/request-analysis        controllers.Analyse.requestAnalysis(gameId: String)
 
++ mobile
 GET   /game/export/$gameId<\w{8}>                             controllers.Game.exportOne(gameId: String)
++ mobile
 GET   /game/export/$gameId<\w{8}>.kif                         controllers.Game.exportOne(gameId: String)
 GET   /game/export/gif/thumbnail/$gameId<\w{8}>.gif           controllers.Export.gameThumbnail(gameId: String)
 GET   /game/export/gif/$gameId<\w{8}>.gif                     controllers.Export.gif(gameId: String, color: String = "sente")
++ mobile
 GET   /game/export/gif/$color<sente|gote>/$gameId<\w{8}>.gif controllers.Export.gif(gameId: String, color: String)
 
 # Shoginet
@@ -333,16 +389,23 @@ POST  /account/preferences/verify-title       controllers.Pref.verifyTitle
 POST  /setup/ai                        controllers.Setup.ai
 POST  /setup/friend                    controllers.Setup.friend(user: Option[String] ?= None)
 POST  /setup/hook/:sri/like/:gameId    controllers.Setup.like(sri: String, gameId: String)
++ mobile
 POST  /setup/hook/:sri                 controllers.Setup.hook(sri: String)
 GET   /setup/filter                    controllers.Setup.filterForm
 
 # Challenge
++ mobile
 GET   /challenge                       controllers.Challenge.all
++ mobile
 GET   /challenge/$id<\w{8}>            controllers.Challenge.show(id: String, color: Option[String] ?= None)
++ mobile
 POST  /challenge/$id<\w{8}>/accept     controllers.Challenge.accept(id: String, color: Option[String] ?= None)
++ mobile
 POST  /challenge/$id<\w{8}>/decline    controllers.Challenge.decline(id: String)
++ mobile
 POST  /challenge/$id<\w{8}>/cancel     controllers.Challenge.cancel(id: String)
 POST  /challenge/$id<\w{8}>/to-friend  controllers.Challenge.toFriend(id: String)
++ mobile
 POST  /challenge/rematch-of/$id<\w{8}> controllers.Challenge.rematchOf(id: String)
 POST  /challenge/tournament/$tourId<\w{8}>/:arrId controllers.Challenge.tournament(tourId: String, arrId: String)
 
@@ -411,33 +474,48 @@ GET   /mod/ip/:ip                      controllers.Mod.singleIp(ip: String)
 POST  /mod/ip/ban/:v/:ip               controllers.Mod.singleIpBan(v: Boolean, ip: String)
 
 # Bookmark
++ mobile
 POST  /bookmark/$gameId<\w{8}>     controllers.Bookmark.toggle(gameId: String)
 
 # Forum
++ mobile
 GET   /forum                           controllers.ForumCateg.index
++ mobile
 GET   /forum/search                    controllers.ForumPost.search(text: String ?= "", page: Int ?= 1)
++ mobile
 GET   /forum/:slug                     controllers.ForumCateg.show(slug: String, page: Int ?= 1)
 GET   /forum/:categSlug/form           controllers.ForumTopic.form(categSlug: String)
++ mobile
 POST  /forum/:categSlug/new            controllers.ForumTopic.create(categSlug: String)
 GET   /forum/participants/:topicId     controllers.ForumTopic.participants(topicId: String)
++ mobile
 GET   /forum/:categSlug/:slug          controllers.ForumTopic.show(categSlug: String, slug: String, page: Int ?= 1)
 POST  /forum/:categSlug/:slug/close    controllers.ForumTopic.close(categSlug: String, slug: String)
 POST  /forum/:categSlug/:slug/hide     controllers.ForumTopic.hide(categSlug: String, slug: String)
 POST  /forum/:categSlug/:slug/sticky   controllers.ForumTopic.sticky(categSlug: String, slug: String)
++ mobile
 POST  /forum/:categSlug/:slug/new      controllers.ForumPost.create(categSlug: String, slug: String, page: Int ?= 1)
 POST  /forum/:categSlug/delete/:id     controllers.ForumPost.delete(categSlug: String, id: String)
++ mobile
 POST  /forum/post/:id                  controllers.ForumPost.edit(id: String)
++ mobile
 POST  /forum/post/:id/react/:reaction/:v controllers.ForumPost.react(id: String, reaction: String, v: Boolean)
++ mobile
 GET   /forum/redirect/post/:id         controllers.ForumPost.redirect(id: String)
 
 # Chat room
 GET   /chat-room                       controllers.Chatroom.get
 
 # Msg
++ mobile
 GET   /inbox                           controllers.Msg.home
++ mobile
 GET   /inbox/search                    controllers.Msg.search(q: String)
++ mobile
 GET   /inbox/unread-count              controllers.Msg.unreadCount
++ mobile
 GET   /inbox/:username                 controllers.Msg.convo(username: String, before: Option[Long] ?= None)
++ mobile
 DELETE /inbox/:username                controllers.Msg.convoDelete(username: String)
 # Msg API
 POST  /inbox/:username                 controllers.Msg.apiPost(username: String)
@@ -465,6 +543,7 @@ GET   /editor                          controllers.Editor.index
 # Report
 GET   /report                          controllers.Report.form
 POST  /report                          controllers.Report.create
++ mobile
 POST  /report/flag                     controllers.Report.flag
 GET   /report/thanks                   controllers.Report.thanks(reported: String)
 GET   /report/list                     controllers.Report.list
@@ -487,42 +566,61 @@ GET    /stat/rating/distribution/:perf controllers.Stat.ratingDistribution(perf:
 # API
 GET   /api                             controllers.Api.index
 POST  /api/users                       controllers.Api.usersByIds
++ mobile
 GET   /api/puzzle/daily                controllers.Puzzle.apiDaily
++ mobile
 GET   /api/puzzle/activity             controllers.Puzzle.activity
++ mobile
 GET   /api/puzzle/dashboard/:days      controllers.Puzzle.apiDashboard(days: Int)
 GET   /api/user/:name/tournament/created controllers.Api.tournamentsByOwner(name: String)
++ mobile
 GET   /api/user/:name                  controllers.Api.user(name: String)
++ mobile
 GET   /api/user/:name/activity         controllers.Api.activity(name: String)
++ mobile
 GET   /api/user/:name/following        controllers.Relation.apiFollowing(name: String)
 GET   /api/user/:name/followers        controllers.Relation.apiFollowers(name: String)
 POST  /api/user/:name/note             controllers.User.apiWriteNote(name: String)
++ mobile
 GET   /api/user/:name/rating-history   controllers.User.ratingHistory(name: String)
++ mobile
 GET   /api/user/:name/current-game     controllers.User.tvExport(name: String)
 GET   /api/game/:id                    controllers.Api.game(id: String)
++ mobile
 GET   /api/tournament                  controllers.Api.currentTournaments
 GET   /api/tournament/:id              controllers.Api.tournament(id: String)
++ mobile
 GET   /api/tournament/:id/games        controllers.Api.tournamentGames(id: String)
 GET   /api/tournament/:id/results      controllers.Api.tournamentResults(id: String)
++ mobile
 GET   /api/tournament/:id/teams        controllers.Api.tournamentTeams(id: String)
 POST  /api/tournament                  controllers.Tournament.apiCreate
 GET   /api/simul                       controllers.Simul.apiList
++ mobile
 GET   /api/users/status                controllers.Api.usersStatus
++ mobile
 GET   /api/crosstable/:u1/:u2          controllers.Api.crosstable(u1: String, u2: String)
 POST  /api/stream/games-by-users       controllers.Api.gamesByUsersStream
 GET   /api/stream/event                controllers.Api.eventStream
++ mobile
 GET   /api/account                     controllers.Account.apiMe
++ mobile
 GET   /api/account/playing             controllers.Account.apiNowPlaying
 GET   /api/account/email               controllers.Account.apiEmail
 GET   /api/account/kid                 controllers.Account.apiKid
 POST  /api/account/kid                 controllers.Account.apiKidPost
++ mobile
 GET   /api/account/preferences         controllers.Pref.apiGet
 POST  /api/challenge/ai                controllers.Setup.apiAi
++ mobile
 POST  /api/challenge/open              controllers.Challenge.openCreate
++ mobile
 POST  /api/challenge/:user             controllers.Challenge.apiCreate(user: String)
 POST  /api/challenge/$id<\w{8}>/accept  controllers.Challenge.apiAccept(id: String)
 POST  /api/challenge/$id<\w{8}>/decline controllers.Challenge.apiDecline(id: String)
 GET   /api/cloud-eval                  controllers.Api.cloudEval
 
++ mobile
 GET   /api/games/user/:username        controllers.Game.apiExportByUser(username: String)
 
 # Mobile API only
@@ -531,6 +629,7 @@ GET   /api/user/:name/games            controllers.Api.userGames(name: String)
 # Bot API
 GET   /api/bot/game/stream/:id         controllers.PlayApi.botGameStream(id: String)
 POST  /api/bot/game/:id/move/:usi      controllers.PlayApi.botMove(id: String, usi: String, offeringDraw: Option[Boolean] ?= None)
++ mobile
 GET   /api/bot/online                  controllers.PlayApi.botOnlineApi
 POST  /api/bot/*cmd                    controllers.PlayApi.botCommand(cmd: String)
 GET   /api/bot/*cmd                    controllers.PlayApi.botCommandGet(cmd: String)
@@ -551,8 +650,10 @@ POST  /account/email                   controllers.Account.emailApply
 GET   /contact/email-confirm/help      controllers.Account.emailConfirmHelp
 GET   /account/email/confirm/:token    controllers.Account.emailConfirm(token: String)
 GET   /account/close                   controllers.Account.close
++ mobile
 POST  /account/closeConfirm            controllers.Account.closeConfirm
 GET   /account/profile                 controllers.Account.profile
++ mobile
 POST  /account/profile                 controllers.Account.profileApply
 GET   /account/username                controllers.Account.username
 POST  /account/username                controllers.Account.usernameApply
@@ -583,6 +684,7 @@ POST  /account/oauth/token/create      controllers.OAuthToken.createApply
 POST  /account/oauth/token/:id/delete  controllers.OAuthToken.delete(id: String)
 
 # Misc
++ mobile
 GET   /captcha/$id<\w{8}>              controllers.Main.captchaCheck(id: String)
 GET   /developers                      controllers.Main.webmasters
 GET   /lag                             controllers.Main.lag
@@ -595,7 +697,9 @@ GET   /dev/settings                    controllers.Dev.settings
 POST  /dev/settings/:id                controllers.Dev.settingsPost(id: String)
 
 # Push
++ mobile
 POST  /mobile/register/:platform/:deviceId controllers.Push.mobileRegister(platform: String, deviceId: String)
++ mobile
 POST  /mobile/unregister               controllers.Push.mobileUnregister
 POST  /push/subscribe                  controllers.Push.webSubscribe
 

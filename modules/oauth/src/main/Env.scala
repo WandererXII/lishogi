@@ -15,4 +15,7 @@ final class Env(
   lazy val tokenApi         = new AccessTokenApi(db(CollName("oauth2_access_token")), cacheApi)
   lazy val server           = wire[OAuthServer]
 
+  lila.common.Bus.subscribeFun("disableUser") { case lila.hub.actorApi.mod.DisableUser(userId) =>
+    tokenApi.revokeMobile(userId).unit
+  }
 }

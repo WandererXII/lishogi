@@ -52,7 +52,8 @@ object OAuthScope {
   }
 
   object Web {
-    case object Login extends OAuthScope("web:login", "Create authenticated website sessions")
+    case object Login  extends OAuthScope("web:login", "Create authenticated website sessions")
+    case object Mobile extends OAuthScope("web:mobile", "Act as you in the Lishogi mobile app")
   }
 
   case class Scoped(user: lila.user.User, scopes: List[OAuthScope])
@@ -75,6 +76,7 @@ object OAuthScope {
     Board.Play,
     Bot.Play,
     Web.Login,
+    Web.Mobile,
   )
 
   def isWeb(scope: OAuthScope) = scope.key startsWith "web:"
@@ -88,6 +90,21 @@ object OAuthScope {
   val grantableByKey: Map[String, OAuthScope] = allButWeb.map { s =>
     s.key -> s
   } toMap
+
+  // limited to what the app calls
+  private val impliedByMobile: Set[OAuthScope] = Set(
+    Preference.Read,
+    Challenge.Read,
+    Challenge.Write,
+    Study.Read,
+    Study.Write,
+    Puzzle.Read,
+  )
+
+  def satisfies(owned: List[OAuthScope], accepted: List[OAuthScope]): Boolean =
+    accepted.isEmpty || accepted.exists { s =>
+      owned.contains(s) || (owned.contains(Web.Mobile) && impliedByMobile(s))
+    }
 
   def keyList(scopes: Iterable[OAuthScope]) = scopes.map(_.key) mkString ", "
 

@@ -38,5 +38,9 @@ object AccessTokenRequest {
       userId: User.ID,
       scopes: List[OAuthScope],
       redirectUri: RedirectUri,
-  )
+  ) {
+    def storableScopes = scopes.filter { s =>
+      !OAuthScope.isWeb(s) || (s == OAuthScope.Web.Mobile && redirectUri.isMobileApp)
+    }
+  }
 }
