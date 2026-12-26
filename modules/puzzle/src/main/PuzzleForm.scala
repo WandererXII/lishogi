@@ -51,7 +51,7 @@ object PuzzleForm {
 
   object mobile {
 
-    case class Solution(id: String, theme: String, win: Boolean)
+    case class Solution(id: String, theme: String, win: Boolean, rated: Boolean)
 
     val solutions = Form(
       single(
@@ -60,6 +60,7 @@ object PuzzleForm {
             "id"    -> nonEmptyText,
             "theme" -> nonEmptyText,
             "win"   -> boolean,
+            "rated" -> default(boolean, true),
           )(Solution.apply)(Solution.unapply),
         ),
       ),

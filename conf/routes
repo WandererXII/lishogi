@@ -572,6 +572,8 @@ GET   /api/puzzle/daily                controllers.Puzzle.apiDaily
 GET   /api/puzzle/activity             controllers.Puzzle.activity
 + mobile
 GET   /api/puzzle/dashboard/:days      controllers.Puzzle.apiDashboard(days: Int)
++ mobile
+GET   /api/puzzle/replay/$days<\d+>/:theme controllers.Puzzle.apiReplay(days: Int, theme: String)
 GET   /api/user/:name/tournament/created controllers.Api.tournamentsByOwner(name: String)
 + mobile
 GET   /api/user/:name                  controllers.Api.user(name: String)

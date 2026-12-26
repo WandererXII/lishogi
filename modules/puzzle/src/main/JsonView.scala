@@ -63,6 +63,35 @@ final class JsonView(
   private def replayJson(r: PuzzleReplay) =
     Json.obj("days" -> r.days, "i" -> r.i, "of" -> r.nb)
 
+  private def themeJson(theme: PuzzleTheme)(implicit lang: Lang) =
+    Json.obj(
+      "key"  -> theme.key,
+      "name" -> theme.name.txt(),
+      "desc" -> theme.description.txt(),
+    )
+
+  def themes(
+      categories: List[(lila.i18n.I18nKey, List[PuzzleTheme.WithCount])],
+  )(implicit lang: Lang) =
+    Json.obj(
+      "themes" -> JsObject(categories.map { case (category, themes) =>
+        category.txt() -> JsArray(themes.map { t =>
+          themeJson(t.theme) + ("count" -> JsNumber(t.count))
+        })
+      }),
+    )
+
+  def replayApi(replay: PuzzleReplay)(implicit lang: Lang) =
+    Json.obj(
+      "replay" -> Json.obj(
+        "days"      -> replay.days,
+        "theme"     -> replay.theme,
+        "nb"        -> replay.nb,
+        "remaining" -> replay.remaining,
+      ),
+      "angle" -> themeJson(PuzzleTheme(replay.theme)),
+    )
+
   def roundJson(u: User, round: PuzzleRound, perf: Perf) =
     Json
       .obj(

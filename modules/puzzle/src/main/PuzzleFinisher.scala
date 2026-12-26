@@ -37,7 +37,24 @@ final private[puzzle] class PuzzleFinisher(
       name = "puzzle.finish",
     )
 
+  private val batchSequencer =
+    new lila.hub.DuctSequencers(
+      maxSize = 8,
+      expiration = 5 minutes,
+      timeout = 1 minute,
+      name = "puzzle.finish.batch",
+    )
+
+  // one at a time, each from the latest rating, so that a retried batch changes nothing
   def batch(
+      userId: User.ID,
+      solutions: List[PuzzleForm.mobile.Solution],
+  ): Fu[List[(PuzzleRound, IntRatingDiff)]] =
+    batchSequencer(userId) {
+      userRepo.byId(userId) flatMap { _ ?? { batchNow(_, solutions) } }
+    }
+
+  private def batchNow(
       user: User,
       solutions: List[PuzzleForm.mobile.Solution],
   ): Fu[List[(PuzzleRound, IntRatingDiff)]] =
@@ -48,7 +65,7 @@ final private[puzzle] class PuzzleFinisher(
           PuzzleTheme.findOrAny(sol.theme).key,
           user.copy(perfs = user.perfs.copy(puzzle = perf)),
           Result(sol.win),
-          noRating = false,
+          noRating = !sol.rated,
         ) map {
           case Some((round, newPerf)) => {
             val rDiff = IntRatingDiff(newPerf.intRating - perf.intRating)

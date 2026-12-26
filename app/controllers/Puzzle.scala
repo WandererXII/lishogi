@@ -7,9 +7,12 @@ import play.api.data.Form
 import play.api.libs.json._
 import views._
 
+import org.joda.time.DateTime
+
 import lila.api.BodyContext
 import lila.api.Context
 import lila.app._
+import lila.common.HTTPRequest
 import lila.common.config.MaxPerSecond
 import lila.puzzle.PuzzleDashboard
 import lila.puzzle.PuzzleDifficulty
@@ -254,8 +257,9 @@ final class Puzzle(
 
   def themes = Open { implicit ctx =>
     env.puzzle.api.theme.categorizedWithCount map { themes =>
-      Ok(views.html.puzzle.theme.list(themes))
-    }
+      if (HTTPRequest acceptsApiJson ctx.req) JsonOk(env.puzzle.jsonView.themes(themes))
+      else Ok(views.html.puzzle.theme.list(themes))
+    } dmap (_.withHeaders("Vary" -> "Accept"))
   }
 
   def show(themeOrId: String) = Open { implicit ctx =>
@@ -301,6 +305,7 @@ final class Puzzle(
       val config = lila.puzzle.PuzzleActivity.Config(
         user = me,
         max = getInt("max", req) map (_ atLeast 1),
+        before = getLong("before", req) map { new DateTime(_) },
         perSecond = MaxPerSecond(20),
       )
       apiC
@@ -317,6 +322,20 @@ final class Puzzle(
       implicit val lang = reqLang
       JsonOptionOk {
         env.puzzle.dashboard(me, days) map2 { env.puzzle.jsonView.dashboardJson(_, days) }
+      }
+    }
+
+  private val apiReplayRateLimit =
+    new lila.memo.RateLimit[lila.user.User.ID](10, 1.minute, key = "puzzle.replay.api")
+
+  def apiReplay(days: Int, themeKey: String) =
+    Auth { implicit ctx => me =>
+      PuzzleDashboard.getClosestDay(days) ?? { checkedDays =>
+        apiReplayRateLimit(me.id) {
+          env.puzzle.replay.current(me, checkedDays, PuzzleTheme.findOrAny(themeKey).key) map {
+            replay => JsonOk(env.puzzle.jsonView.replayApi(replay))
+          }
+        }(rateLimitedFu)
       }
     }
 
@@ -512,7 +531,7 @@ final class Puzzle(
                 ctx.me match {
                   case Some(me) =>
                     env.puzzle.finisher.batch(
-                      me,
+                      me.id,
                       solutions.take(maxOfflineBatch),
                     ) map {
                       _.map { case (round, rDiff) =>
@@ -522,16 +541,28 @@ final class Puzzle(
                   case None =>
                     env.puzzle.finisher.batchIncPuzzlePlays(
                       solutions.take(maxOfflineBatch).flatMap(sol => Puz.toId(sol.id)),
-                    ) inject { jsonOkResult }
+                    ) inject JsonOk(JsArray.empty)
                 },
             )
         },
       )
     }
 
-  private def batch(theme: PuzzleTheme)(implicit ctx: Context) =
-    env.puzzle.batch.nextFor(ctx.me, theme) map { puzzles =>
-      env.puzzle.jsonView.mobile(puzzles, theme, ctx.me)
-    }
+  private val maxBatch = 50
+
+  private def batch(theme: PuzzleTheme)(implicit ctx: Context) = {
+    val nb         = getInt("nb").map(_ atLeast 1 atMost maxBatch)
+    val difficulty = get("difficulty").flatMap(PuzzleDifficulty.find)
+    if (nb.isEmpty && difficulty.isEmpty) env.puzzle.batch.nextFor(ctx.me, theme)
+    else
+      env.puzzle.batch.select(
+        ctx.me,
+        theme,
+        difficulty | PuzzleDifficulty.default,
+        nb | env.puzzle.batch.calculateMax(ctx.me, theme),
+      )
+  } map { puzzles =>
+    env.puzzle.jsonView.mobile(puzzles, theme, ctx.me)
+  }
 
 }

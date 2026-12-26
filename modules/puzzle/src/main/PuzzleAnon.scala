@@ -18,7 +18,7 @@ final class PuzzleAnon(
 
   def getOneFor(theme: PuzzleTheme.Key): Fu[Option[Puzzle]] =
     pool
-      .get(theme)
+      .get(theme -> PuzzleDifficulty.default)
       .map(ThreadLocalRandom.oneOf)
       .mon(_.puzzle.selector.anon.time(theme.value))
       .addEffect {
@@ -30,23 +30,41 @@ final class PuzzleAnon(
       }
 
   def getBatchFor(nb: Int): Fu[Vector[Puzzle]] = {
-    pool get PuzzleTheme.mix.key map (_ take nb)
+    pool get (PuzzleTheme.mix.key -> PuzzleDifficulty.default) map (_ take nb)
+  }.mon(_.puzzle.selector.anon.batch(nb))
+
+  def getBatchFor(
+      theme: PuzzleTheme.Key,
+      difficulty: PuzzleDifficulty,
+      nb: Int,
+  ): Fu[Vector[Puzzle]] = {
+    pool get (theme -> difficulty) flatMap { puzzles =>
+      if (puzzles.isEmpty && difficulty != PuzzleDifficulty.default)
+        pool get (theme -> PuzzleDifficulty.default)
+      else fuccess(puzzles)
+    } map { puzzles =>
+      ThreadLocalRandom.shuffle(puzzles.distinctBy(_.id)) take nb
+    }
   }.mon(_.puzzle.selector.anon.batch(nb))
 
   private val poolSize = 150
 
   private val pool =
-    cacheApi[PuzzleTheme.Key, Vector[Puzzle]](initialCapacity = 64, name = "puzzle.byTheme.anon") {
+    cacheApi[(PuzzleTheme.Key, PuzzleDifficulty), Vector[Puzzle]](
+      initialCapacity = 64,
+      name = "puzzle.byTheme.anon",
+    ) {
       _.expireAfterWrite(1 minute)
-        .buildAsyncFuture { theme =>
+        .buildAsyncFuture { case (theme, difficulty) =>
           countApi byTheme theme flatMap { count =>
             val tier =
-              if (count > 5000) PuzzleTier.Top
+              if (count > 5000 && !PuzzleDifficulty.isExtreme(difficulty)) PuzzleTier.Top
               else if (count > 2000) PuzzleTier.Good
               else PuzzleTier.All
+            val delta = difficulty.ratingDelta
             val ratingRange: Range =
-              if (count > 9000) 1300 to 1600
-              else if (count > 5000) 1100 to 1800
+              if (count > 9000) (1300 + delta) to (1600 + delta)
+              else if (count > 5000) (1100 + delta) to (1800 + delta)
               else 0 to 9999
             val pathSampleSize =
               if (count > 9000) 3

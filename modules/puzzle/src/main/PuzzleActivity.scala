@@ -5,6 +5,7 @@ import scala.concurrent.duration._
 import play.api.libs.json._
 
 import akka.stream.scaladsl._
+import org.joda.time.DateTime
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.ReadPreference
 
@@ -27,7 +28,10 @@ final class PuzzleActivity(
   def stream(config: Config): Source[String, _] =
     Source futureSource {
       colls.round.map {
-        _.find($doc(PuzzleRound.BSONFields.user -> config.user.id))
+        _.find(
+          $doc(PuzzleRound.BSONFields.user -> config.user.id) ++
+            config.before.?? { before => $doc(PuzzleRound.BSONFields.date $lt before) },
+        )
           .sort($sort desc PuzzleRound.BSONFields.date)
           .batchSize(config.perSecond.value)
           .cursor[PuzzleRound](ReadPreference.secondaryPreferred)
@@ -44,19 +48,19 @@ final class PuzzleActivity(
 
   private def enrich(rounds: Seq[PuzzleRound]): Fu[Seq[JsObject]] =
     colls.puzzle {
-      _.primitiveMap[Puzzle.Id, Double](
-        ids = rounds.map(_.id.puzzleId),
-        field = s"${Puzzle.BSONFields.glicko}.r",
-        fieldExtractor = _.child(Puzzle.BSONFields.glicko).flatMap(_ double "r"),
-      ) map { ratings =>
+      _.list[Bdoc]($inIds(rounds.map(_.id.puzzleId))) map { docs =>
+        val puzzles = docs.flatMap(PuzzleBSONHandler.readOpt).map(p => p.id -> p).toMap
         rounds flatMap { round =>
-          ratings get round.id.puzzleId map { puzzleRating =>
-            Json.obj(
-              "id"           -> round.id.puzzleId,
-              "date"         -> round.date,
-              "win"          -> round.win,
-              "puzzleRating" -> puzzleRating.toInt,
-            )
+          puzzles get round.id.puzzleId map { puzzle =>
+            Json
+              .obj(
+                "id"           -> round.id.puzzleId,
+                "date"         -> round.date,
+                "win"          -> round.win,
+                "puzzleRating" -> puzzle.glicko.rating.toInt,
+                "sfen"         -> puzzle.sfenAfterInitialMove.value,
+              )
+              .add("lastUsi" -> puzzle.lastUsi.some.filter(_.nonEmpty))
           }
         }
       }
@@ -68,6 +72,7 @@ object PuzzleActivity {
   case class Config(
       user: User,
       max: Option[Int] = None,
+      before: Option[DateTime] = None,
       perSecond: MaxPerSecond,
   )
 }

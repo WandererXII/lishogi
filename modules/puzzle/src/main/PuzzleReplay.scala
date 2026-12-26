@@ -53,6 +53,13 @@ final class PuzzleReplayApi(
       }
     } getOrElse fuccess(None)
 
+  // not cached: the app reports its solutions without a replay
+  def current(
+      user: User,
+      days: PuzzleDashboard.Days,
+      theme: PuzzleTheme.Key,
+  ): Fu[PuzzleReplay] = createReplayFor(user, days, theme)
+
   def onComplete(round: PuzzleRound, days: PuzzleDashboard.Days, theme: PuzzleTheme.Key): Funit =
     replays.getIfPresent(round.userId) ?? {
       _ map { replay =>

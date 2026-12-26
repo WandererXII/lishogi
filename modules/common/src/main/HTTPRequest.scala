@@ -115,6 +115,10 @@ object HTTPRequest {
     a.startsWith("application/json") || a.startsWith("application/vnd.lishogi.")
   }
 
+  // the website asks for application/vnd.lishogi
+  def acceptsApiJson(req: RequestHeader) =
+    isApi(req) || accepts(req).exists(_ startsWith "application/json")
+
   def isEventSource(req: RequestHeader): Boolean = accepts(req) contains "text/event-stream"
 
   def isProgrammatic(req: RequestHeader) =
