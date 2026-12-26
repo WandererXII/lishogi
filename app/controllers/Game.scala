@@ -36,20 +36,29 @@ final class Game(
       }
     }
 
-  def exportOne(id: String) = Action.async { exportGame(id, _) }
+  def exportOne(id: String) =
+    Action.async { req =>
+      requestJsonExtras(req) flatMap { exportGame(id, req, _) }
+    }
 
-  private[controllers] def exportGame(gameId: GameModel.ID, req: RequestHeader): Fu[Result] =
+  private[controllers] def exportGame(
+      gameId: GameModel.ID,
+      req: RequestHeader,
+      extras: GameApiV2.JsonExtras = GameApiV2.JsonExtras(),
+  ): Fu[Result] =
     env.round.proxyRepo.gameIfPresent(gameId) orElse env.game.gameRepo.game(gameId) flatMap {
       case None => NotFound.fuccess
       case Some(game) =>
         lila.mon.notation.game.increment()
         val config = GameApiV2.OneConfig(
           format =
-            if (HTTPRequest acceptsJson req) GameApiV2.Format.JSON else GameApiV2.Format.NOTATION,
+            if (HTTPRequest.acceptsJson(req) && !req.path.endsWith(".kif")) GameApiV2.Format.JSON
+            else GameApiV2.Format.NOTATION,
           imported = getBool("imported", req),
           flags = requestNotationFlags(req, extended = true),
           noDelay = get("key", req).exists(env.noDelaySecretSetting.get().value.contains),
           playerFile = get("players", req),
+          extras = extras,
         )
         env.api.gameApiV2.exportOne(game, config) flatMap { content =>
           env.api.gameApiV2.filename(game, config) map { filename =>
@@ -88,60 +97,91 @@ final class Game(
       _ ?? { user =>
         val format = GameApiV2.Format byRequest req
         WithVs(req) { vs =>
+          requestJsonExtras(req, me) map { extras =>
+            val config = GameApiV2.ByUserConfig(
+              user = user,
+              format = format,
+              vs = vs,
+              since = getLong("since", req) map { new DateTime(_) },
+              until = getLong("until", req) map { new DateTime(_) },
+              max = getInt("max", req) map (_ atLeast 1),
+              rated = getBoolOpt("rated", req),
+              perfType =
+                (~get("perfType", req) split "," flatMap { lila.rating.PerfType.byKey(_) }).toSet,
+              color = get("color", req) flatMap shogi.Color.fromName,
+              analysed = getBoolOpt("analysed", req),
+              ongoing = getBool("ongoing", req),
+              flags = requestNotationFlags(req, extended = false),
+              perSecond = MaxPerSecond(me match {
+                case Some(m) if m is user.id => 60
+                case Some(_) if oauth        => 30 // bonus for oauth logged in only (not for CSRF)
+                case _                       => 20
+              }),
+              playerFile = get("players", req),
+              extras = extras,
+            )
+            val date = DateTimeFormat forPattern "yyyy-MM-dd" print new DateTime
+            apiC
+              .GlobalConcurrencyLimitPerIpAndUserOption(req, me)(
+                env.api.gameApiV2.exportByUser(config),
+              ) { source =>
+                Ok.chunked(source)
+                  .withHeaders(
+                    noProxyBufferHeader,
+                    CONTENT_DISPOSITION -> s"attachment; filename=lishogi_${user.username}_$date.${env.api.gameApiV2.fileType(config)}",
+                  )
+                  .as(gameContentType(config))
+              }
+          }
+        }
+      }
+    }
+
+  def exportBookmarks =
+    Open { implicit ctx =>
+      ctx.me.fold(Unauthorized(jsonError("Login required")).fuccess) { me =>
+        requestJsonExtras(ctx.req, me.some) map { extras =>
           val config = GameApiV2.ByUserConfig(
-            user = user,
-            format = format,
-            vs = vs,
-            since = getLong("since", req) map { new DateTime(_) },
-            until = getLong("until", req) map { new DateTime(_) },
-            max = getInt("max", req) map (_ atLeast 1),
-            rated = getBoolOpt("rated", req),
-            perfType =
-              (~get("perfType", req) split "," flatMap { lila.rating.PerfType.byKey(_) }).toSet,
-            color = get("color", req) flatMap shogi.Color.fromName,
-            analysed = getBoolOpt("analysed", req),
-            ongoing = getBool("ongoing", req),
-            flags = requestNotationFlags(req, extended = false),
-            perSecond = MaxPerSecond(me match {
-              case Some(m) if m is user.id => 60
-              case Some(_) if oauth        => 30 // bonus for oauth logged in only (not for CSRF)
-              case _                       => 20
-            }),
-            playerFile = get("players", req),
+            user = me,
+            format = GameApiV2.Format.JSON,
+            vs = none,
+            since = getLong("since") map { new DateTime(_) },
+            until = getLong("until") map { new DateTime(_) },
+            max = getInt("max") map (_ atLeast 1),
+            perfType = Set.empty,
+            color = none,
+            flags = requestNotationFlags(ctx.req, extended = false),
+            perSecond = MaxPerSecond(60),
+            playerFile = none,
+            extras = extras,
           )
-          val date = DateTimeFormat forPattern "yyyy-MM-dd" print new DateTime
-          apiC
-            .GlobalConcurrencyLimitPerIpAndUserOption(req, me)(
-              env.api.gameApiV2.exportByUser(config),
-            ) { source =>
-              Ok.chunked(source)
-                .withHeaders(
-                  noProxyBufferHeader,
-                  CONTENT_DISPOSITION -> s"attachment; filename=lishogi_${user.username}_$date.${env.api.gameApiV2.fileType(config)}",
-                )
-                .as(gameContentType(config))
-            }
-            .fuccess
+          apiC.GlobalConcurrencyLimitPerIpAndUserOption(ctx.req, me.some)(
+            env.api.gameApiV2.exportBookmarks(config),
+          ) { source =>
+            noProxyBuffer(Ok.chunked(source)).as(gameContentType(config))
+          }
         }
       }
     }
 
   def exportByIds =
     Action.async(parse.tolerantText) { req =>
-      val config = GameApiV2.ByIdsConfig(
-        ids = req.body.split(',').view.take(300).toSeq,
-        format = GameApiV2.Format byRequest req,
-        flags = requestNotationFlags(req, extended = false),
-        perSecond = MaxPerSecond(20),
-        playerFile = get("players", req),
-      )
-      apiC
-        .GlobalConcurrencyLimitPerIP(HTTPRequest lastRemoteAddress req)(
-          env.api.gameApiV2.exportByIds(config),
-        ) { source =>
-          noProxyBuffer(Ok.chunked(source)).as(gameContentType(config))
-        }
-        .fuccess
+      requestJsonExtras(req) map { extras =>
+        val config = GameApiV2.ByIdsConfig(
+          ids = req.body.split(',').view.take(300).toSeq,
+          format = GameApiV2.Format byRequest req,
+          flags = requestNotationFlags(req, extended = false),
+          perSecond = MaxPerSecond(20),
+          playerFile = get("players", req),
+          extras = extras,
+        )
+        apiC
+          .GlobalConcurrencyLimitPerIP(HTTPRequest lastRemoteAddress req)(
+            env.api.gameApiV2.exportByIds(config),
+          ) { source =>
+            noProxyBuffer(Ok.chunked(source)).as(gameContentType(config))
+          }
+      }
     }
 
   private def WithVs(req: RequestHeader)(f: Option[lila.user.User] => Fu[Result]): Fu[Result] =
@@ -165,6 +205,19 @@ final class Game(
       notationInJson = getBoolOpt("notationInJson", req) | false,
       delayMoves = !get("key", req).exists(env.noDelaySecretSetting.get().value.contains),
     )
+
+  private def requestJsonExtras(
+      req: RequestHeader,
+      me: Option[lila.user.User] = none,
+  ): Fu[GameApiV2.JsonExtras] =
+    getBool("withBookmarked", req).??(me.fold(optionalUser(req))(u => fuccess(u.some))) dmap {
+      bookmarksOf =>
+        GameApiV2.JsonExtras(
+          clocks = getBool("clocks", req),
+          lastSfen = getBool("lastSfen", req),
+          bookmarksOf = bookmarksOf,
+        )
+    }
 
   private[controllers] def gameContentType(config: GameApiV2.Config) =
     config.format match {

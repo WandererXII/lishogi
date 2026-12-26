@@ -2,7 +2,9 @@ package lila.bookmark
 
 import scala.concurrent.duration._
 
+import akka.stream.scaladsl.Source
 import org.joda.time.DateTime
+import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -37,6 +39,20 @@ final class BookmarkApi(
           .distinctEasy[Game.ID, Set]("g", userIdQuery(u.id) ++ $doc("g" $in candidateIds))
     }
 
+  // last bookmarked first, with the date of the bookmark
+  def gameIdsByUser(user: User, since: Option[DateTime]): Source[(Game.ID, DateTime), _] =
+    coll
+      .find(
+        userIdQuery(user.id) ++ since.??(s => $doc("d" $gt s)),
+        $doc("g" -> true, "d" -> true).some,
+      )
+      .sort($sort desc "d")
+      .cursor[Bdoc]()
+      .documentSource()
+      .mapConcat { doc =>
+        doc.string("g").map(_ -> (doc.getAsOpt[DateTime]("d") | new DateTime(0))).toList
+      }
+
   def removeByGameId(gameId: Game.ID): Funit =
     coll.delete.one($doc("g" -> gameId)).void
 
@@ -45,10 +61,11 @@ final class BookmarkApi(
 
   // Sequenced per user so that concurrent toggles (e.g. a double click) run one after
   // the other, and `bm` only moves when a bookmark doc was really added or removed.
-  def toggle(gameId: Game.ID, userId: User.ID): Funit =
+  def toggle(gameId: Game.ID, userId: User.ID, to: Option[Boolean] = none): Funit =
     sequencer(userId) {
       exists(gameId, userId) flatMap { e =>
-        if (e) coll.delete.one(selectId(gameId, userId)).dmap(res => if (res.n > 0) -1 else 0)
+        if (to has e) fuccess(0)
+        else if (e) coll.delete.one(selectId(gameId, userId)).dmap(res => if (res.n > 0) -1 else 0)
         else
           gameRepo.exists(gameId) flatMap {
             _ ?? {

@@ -8,6 +8,6 @@ final class Bookmark(env: Env) extends LilaController(env) {
 
   def toggle(gameId: String) =
     Auth { implicit ctx => me =>
-      api.toggle(gameId, me.id)
+      api.toggle(gameId, me.id, getBoolOpt("v"))
     }
 }

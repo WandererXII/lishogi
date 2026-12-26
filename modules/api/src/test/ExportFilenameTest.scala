@@ -22,6 +22,7 @@ class ExportFilenameTest extends Specification {
     arrangementRepo = null,
     playerRepo = null,
     analysisRepo = null,
+    bookmarkApi = null,
     getLightUser = new LightUser.Getter(_ => fuccess(None)),
     realPlayerApi = null,
   )(global, null)

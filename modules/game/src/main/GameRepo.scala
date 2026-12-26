@@ -127,6 +127,22 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
   ): AkkaStreamCursor[Game] =
     coll.find(selector).sort(sort).batchSize(batchSize).cursor[Game](readPreference)
 
+  def createdDates(
+      ids: Seq[ID],
+      since: Option[DateTime],
+      until: Option[DateTime],
+  ): Fu[List[(ID, DateTime)]] =
+    coll
+      .find($inIds(ids) ++ Query.createdBetween(since, until), $doc(F.createdAt -> true).some)
+      .cursor[Bdoc](ReadPreference.secondaryPreferred)
+      .list() map { docs =>
+      for {
+        doc  <- docs
+        id   <- doc string "_id"
+        date <- doc.getAsOpt[DateTime](F.createdAt)
+      } yield id -> date
+    }
+
   def goBerserk(pov: Pov): Funit =
     coll.update
       .one(

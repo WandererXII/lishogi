@@ -7,7 +7,10 @@ import play.api.libs.json._
 import akka.stream.scaladsl._
 import org.joda.time.DateTime
 
+import shogi.Replay
 import shogi.format.Tag
+import shogi.format.forsyth.Sfen
+import shogi.format.usi.Usi
 
 import lila.analyse.Analysis
 import lila.analyse.{ JsonView => analysisJson }
@@ -32,6 +35,7 @@ final class GameApiV2(
     arrangementRepo: lila.tournament.ArrangementRepo,
     playerRepo: lila.tournament.PlayerRepo,
     analysisRepo: lila.analyse.AnalysisRepo,
+    bookmarkApi: lila.bookmark.BookmarkApi,
     getLightUser: LightUser.Getter,
     realPlayerApi: RealPlayerApi,
 )(implicit
@@ -59,9 +63,20 @@ final class GameApiV2(
             .ifTrue(config.format == Format.NOTATION || config.flags.notationInJson)
             .??(realPlayerApi.apply)
           (game, analysis) <- enrich(config.flags)(game)
+          bookmarked <- (config.format == Format.JSON) ?? bookmarkApi.exists(
+            game,
+            config.extras.bookmarksOf,
+          )
           notationExport <- config.format match {
             case Format.JSON =>
-              toJson(game, analysis, config.flags, realPlayers = realPlayers) dmap Json.stringify
+              toJson(
+                game,
+                analysis,
+                config.flags,
+                realPlayers = realPlayers,
+                extras = config.extras,
+                bookmarked = bookmarked,
+              ) dmap Json.stringify
             case Format.NOTATION =>
               notationDump(
                 game,
@@ -136,6 +151,36 @@ final class GameApiV2(
           .keepAlive(keepAliveInterval, () => emptyMsgFor(config))
       }
     }
+
+  // by date of the game, like the other exports, so that `until` pages the same way
+  def exportBookmarks(config: ByUserConfig): Source[String, _] =
+    bookmarkApi
+      .gameIdsByUser(config.user, config.since)
+      .grouped(500)
+      .mapAsync(1) { bookmarks =>
+        gameRepo.createdDates(bookmarks.map(_._1), config.since, config.until) dmap {
+          _ -> bookmarks.last._2
+        }
+      }
+      .concat(Source.single(Nil -> new DateTime(0)))
+      .statefulMapConcat { () =>
+        var waiting = List.empty[(Game.ID, DateTime)]
+
+        // a game is older than its bookmark: none of the next ones is after `bookmarkedAt`
+        { case (games, bookmarkedAt) =>
+          val (ready, others) =
+            (waiting ::: games).sortBy(-_._2.getMillis).span(!_._2.isBefore(bookmarkedAt))
+          waiting = others
+          ready.map(_._1)
+        }
+      }
+      .take(config.max | Int.MaxValue)
+      .grouped(config.perSecond.value)
+      .throttle(1, 1 second)
+      .mapAsync(1)(gameRepo.gamesFromSecondary)
+      .mapConcat(identity)
+      .via(preparationFlow(config, none))
+      .keepAlive(keepAliveInterval, () => emptyMsgFor(config))
 
   def exportByIds(config: ByIdsConfig): Source[String, _] =
     Source futureSource {
@@ -233,21 +278,46 @@ final class GameApiV2(
     }
 
   private def preparationFlow(config: Config, realPlayers: Option[RealPlayers]) =
-    Flow[Game]
-      .mapAsync(4)(enrich(config.flags))
-      .mapAsync(4) { case (game, analysis) =>
-        formatterFor(config)(game, analysis, None, realPlayers)
+    withBookmarks(config)
+      .mapAsync(4) { case (game, bookmarked) =>
+        enrich(config.flags)(game) dmap { case (game, analysis) => (game, analysis, bookmarked) }
       }
+      .mapAsync(4) { case (game, analysis, bookmarked) =>
+        config.format match {
+          case Format.NOTATION =>
+            notationDump.formatter(config.flags)(game, analysis, None, realPlayers)
+          case Format.JSON =>
+            toJson(
+              game,
+              analysis,
+              config.flags,
+              None,
+              realPlayers,
+              config.extras,
+              bookmarked,
+            ) dmap { json =>
+              s"${Json.stringify(json)}\n"
+            }
+        }
+      }
+
+  private def withBookmarks(config: Config): Flow[Game, (Game, Boolean), _] =
+    config.extras.bookmarksOf.ifTrue(config.format == Format.JSON) match {
+      case None => Flow[Game].map(_ -> false)
+      case user =>
+        Flow[Game]
+          .groupedWithin(20, 300.millis)
+          .mapAsync(1) { games =>
+            bookmarkApi.filterGameIdsBookmarkedBy(games, user) dmap { ids =>
+              games.map(g => g -> ids(g.id))
+            }
+          }
+          .mapConcat(identity)
+    }
 
   private def enrich(flags: WithFlags)(game: Game) =
     (flags.evals ?? analysisRepo.byGame(game)) dmap {
       (game, _)
-    }
-
-  private def formatterFor(config: Config) =
-    config.format match {
-      case Format.NOTATION => notationDump.formatter(config.flags)
-      case Format.JSON     => jsonFormatter(config.flags)
     }
 
   private def emptyMsgFor(config: Config) =
@@ -256,23 +326,33 @@ final class GameApiV2(
       case Format.JSON     => "{}\n"
     }
 
-  private def jsonFormatter(flags: WithFlags) =
-    (
-        game: Game,
-        analysis: Option[Analysis],
-        teams: Option[GameTeams],
-        realPlayers: Option[RealPlayers],
-    ) =>
-      toJson(game, analysis, flags, teams, realPlayers) dmap { json =>
-        s"${Json.stringify(json)}\n"
-      }
+  // games with their last position, for the lists of the mobile app
+  def recentLightGames(user: User, nb: Int, bookmarksOf: Option[User]): Fu[List[JsObject]] =
+    gameRepo
+      .sortedCursor(Query.user(user.id) ++ Query.finished, Query.sortCreated)
+      .gather[List](nb) flatMap { lightGames(_, bookmarksOf) }
 
-  private def toJson(
+  def lightGames(games: Seq[Game], bookmarksOf: Option[User]): Fu[List[JsObject]] =
+    bookmarkApi.filterGameIdsBookmarkedBy(games, bookmarksOf) flatMap { bookmarked =>
+      games.toList.map { g =>
+        toJson(
+          g,
+          none,
+          WithFlags(moves = false, evals = false, delayMoves = true),
+          extras = JsonExtras(lastSfen = true),
+          bookmarked = bookmarked(g.id),
+        )
+      }.sequenceFu
+    }
+
+  private[api] def toJson(
       g: Game,
       analysisOption: Option[Analysis],
       withFlags: WithFlags,
       teams: Option[GameTeams] = None,
       realPlayers: Option[RealPlayers] = None,
+      extras: JsonExtras = JsonExtras(),
+      bookmarked: Boolean = false,
   ): Fu[JsObject] =
     for {
       lightUsers <- gameLightUsers(g) dmap { case (wu, bu) => List(wu, bu) }
@@ -281,6 +361,8 @@ final class GameApiV2(
           .apply(g, analysisOption, withFlags, realPlayers = realPlayers)
           .dmap(notationDump.toNotationString)
           .dmap(some)
+      flags = withFlags keepDelayIf g.playable
+      usis  = flags applyDelay g.usis
     } yield Json
       .obj(
         "id"         -> g.id,
@@ -303,11 +385,14 @@ final class GameApiV2(
             .add("team" -> teams.map(_(p.color)))
         }),
       )
+      .add("source" -> g.source)
       .add("initialSfen" -> g.initialSfen)
       .add("winner" -> g.winnerColor.map(_.name))
-      .add("moves" -> withFlags.moves.option {
-        withFlags keepDelayIf g.playable applyDelay g.usis.map(_.usi) mkString " "
-      })
+      .add("moves" -> withFlags.moves.option(usis.map(_.usi) mkString " "))
+      .add("clocks" -> extras.clocks.??(g.bothClockStates).map(_.take(usis.size).map(_.centis)))
+      .add("lastSfen" -> extras.lastSfen.option(sfenAfter(g, usis).value))
+      .add("lastMove" -> extras.lastSfen.??(usis.lastOption).map(_.usi))
+      .add("bookmarked" -> bookmarked)
       .add("notation" -> notation)
       .add("daysPerTurn" -> g.daysPerTurn)
       .add(
@@ -326,6 +411,13 @@ final class GameApiV2(
         )
       })
 
+  private def sfenAfter(g: Game, usis: Seq[Usi]): Sfen =
+    if (usis.sizeIs == g.usis.size) g.position.toSfen
+    else
+      Replay.positionsWhileValid(usis, g.initialSfen, g.variant) match {
+        case (positions, _) => positions.lastOption.fold(g.variant.initialSfen)(_.toSfen)
+      }
+
   private def gameLightUsers(game: Game): Fu[(Option[LightUser], Option[LightUser])] =
     (game.sentePlayer.userId ?? getLightUser) zip (game.gotePlayer.userId ?? getLightUser)
 }
@@ -340,9 +432,17 @@ object GameApiV2 {
       if (HTTPRequest acceptsNdJson req) JSON else NOTATION
   }
 
+  // given in json only, and only when asked for
+  case class JsonExtras(
+      clocks: Boolean = false,
+      lastSfen: Boolean = false,
+      bookmarksOf: Option[User] = None,
+  )
+
   sealed trait Config {
     val format: Format
     val flags: WithFlags
+    val extras: JsonExtras = JsonExtras()
   }
 
   case class OneConfig(
@@ -351,6 +451,7 @@ object GameApiV2 {
       flags: WithFlags,
       noDelay: Boolean,
       playerFile: Option[String],
+      override val extras: JsonExtras = JsonExtras(),
   ) extends Config
 
   case class ByUserConfig(
@@ -368,6 +469,7 @@ object GameApiV2 {
       flags: WithFlags,
       perSecond: MaxPerSecond,
       playerFile: Option[String],
+      override val extras: JsonExtras = JsonExtras(),
   ) extends Config {
     def postFilter(g: Game) =
       rated.fold(true)(g.rated ==) && {
@@ -383,6 +485,7 @@ object GameApiV2 {
       flags: WithFlags,
       perSecond: MaxPerSecond,
       playerFile: Option[String] = None,
+      override val extras: JsonExtras = JsonExtras(),
   ) extends Config
 
   case class ByTournamentConfig(

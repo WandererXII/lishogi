@@ -558,6 +558,12 @@ abstract private[controllers] class LilaController(val env: Env)
 
   // user, impersonatedBy
   type RestoredUser = (Option[FingerPrintedUser], Option[UserModel])
+  // for the public routes that are not refused to a bad token
+  protected def optionalUser(req: RequestHeader): Fu[Option[UserModel]] =
+    if (HTTPRequest isOAuth req)
+      env.security.api.oauthScoped(req, Nil) dmap { _.toOption.map(_.user) }
+    else restoreUser(req) dmap { _._1.map(_.user) }
+
   private def restoreUser(req: RequestHeader): Fu[RestoredUser] =
     env.security.api restoreUser req dmap {
       case Some(d) if !env.isProd =>
