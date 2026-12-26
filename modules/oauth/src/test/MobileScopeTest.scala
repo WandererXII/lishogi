@@ -126,10 +126,7 @@ class MobileScopeTest extends Specification {
       OAuthScope.all.filter(s => satisfies(List(Web.Mobile), List(s))).map(_.key).toSet must_== Set(
         "web:mobile",
         "preference:read",
-        "challenge:read",
         "challenge:write",
-        "study:read",
-        "study:write",
         "puzzle:read",
       )
     }

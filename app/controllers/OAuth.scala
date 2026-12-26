@@ -14,6 +14,7 @@ import lila.app._
 import lila.common.HTTPRequest
 import lila.oauth.AccessTokenRequest
 import lila.oauth.AuthorizationRequest
+import lila.oauth.Protocol
 
 final class OAuth(env: Env) extends LilaController(env) {
 
@@ -120,7 +121,10 @@ final class OAuth(env: Env) extends LilaController(env) {
         .bindFromRequest()
         .fold(
           _ => BadRequest.fuccess,
-          origin => env.oAuth.tokenApi.revokeByClientOrigin(origin, me) inject NoContent,
+          origin =>
+            env.oAuth.tokenApi.revokeByClientOrigin(origin, me) >>
+              (origin == Protocol.RedirectUri.mobileApp).??(env.push.unregisterDevices(me)) inject
+              NoContent,
         )
     }
 }

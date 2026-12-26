@@ -12,8 +12,9 @@ final class Env(
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   lazy val authorizationApi = new AuthorizationApi(db(CollName("oauth2_authorization")))
-  lazy val tokenApi         = new AccessTokenApi(db(CollName("oauth2_access_token")), cacheApi)
-  lazy val server           = wire[OAuthServer]
+  lazy val tokenApi =
+    new AccessTokenApi(db(CollName("oauth2_access_token")), authorizationApi, cacheApi)
+  lazy val server = wire[OAuthServer]
 
   lila.common.Bus.subscribeFun("disableUser") { case lila.hub.actorApi.mod.DisableUser(userId) =>
     tokenApi.revokeMobile(userId).unit

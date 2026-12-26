@@ -94,10 +94,7 @@ object OAuthScope {
   // limited to what the app calls
   private val impliedByMobile: Set[OAuthScope] = Set(
     Preference.Read,
-    Challenge.Read,
     Challenge.Write,
-    Study.Read,
-    Study.Write,
     Puzzle.Read,
   )
 

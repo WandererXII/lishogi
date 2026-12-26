@@ -9,9 +9,11 @@ import lila.common.Bearer
 import lila.db.dsl._
 import lila.user.User
 
-final class AccessTokenApi(coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
-    ec: scala.concurrent.ExecutionContext,
-) {
+final class AccessTokenApi(
+    coll: Coll,
+    authorizationApi: AuthorizationApi,
+    cacheApi: lila.memo.CacheApi,
+)(implicit ec: scala.concurrent.ExecutionContext) {
   import AccessToken.{ BSONFields => F }
   import OAuthScope.scopeHandler
 
@@ -106,11 +108,14 @@ final class AccessTokenApi(coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
       )
       .map(_ => invalidateCached(id))
 
+  // the pending codes go first, or one could still be exchanged for a new token
   def revokeByClientOrigin(clientOrigin: String, user: User): Funit =
-    revokeAll(user.id, $doc(F.clientOrigin -> clientOrigin))
+    authorizationApi.deletePending(user.id) >>
+      revokeAll(user.id, $doc(F.clientOrigin -> clientOrigin))
 
   def revokeMobile(userId: User.ID): Funit =
-    revokeAll(userId, $doc(F.scopes -> (OAuthScope.Web.Mobile: OAuthScope)))
+    authorizationApi.deletePending(userId) >>
+      revokeAll(userId, $doc(F.scopes -> (OAuthScope.Web.Mobile: OAuthScope)))
 
   private def revokeAll(userId: User.ID, matching: Bdoc): Funit = {
     val selector = $doc(F.userId -> userId) ++ matching

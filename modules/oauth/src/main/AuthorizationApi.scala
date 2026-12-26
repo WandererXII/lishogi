@@ -27,6 +27,9 @@ final class AuthorizationApi(val coll: Coll)(implicit ec: scala.concurrent.Execu
     ) inject code
   }
 
+  def deletePending(userId: User.ID): Funit =
+    coll.delete.one($doc(F.userId -> userId)).void
+
   def consume(
       request: AccessTokenRequest.Prepared,
   ): Fu[Validated[Protocol.Error, AccessTokenRequest.Granted]] =
