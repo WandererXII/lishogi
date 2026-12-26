@@ -818,14 +818,11 @@ Jou verslag sal vinniger geantwoord word as dit in Engels geskryf is.</string>
 	<string name="yourXRatingIsTooFarFromY" comment="Error when a challenge is refused because of the rating gap. %1$s is a time control or variant name (e.g. Blitz), %2$s is the other player's username. You is the challenger.">Jou %1$s gradering is te ver van %2$s af.</string>
 	<string name="cannotChallengeDueToProvisionalXRating" comment="Error when a challenge is refused because the challenger's rating is still provisional. %s is a time control or variant name, e.g. Blitz.">Kan nie uitdaag nie aangesien jy \'n voorlopige %s gradering het.</string>
 	<string name="xOnlyAcceptsChallengesFromFriends" comment="Error shown when you try to challenge a player to a game. %s is that player's username; friends means people that player follows.">%s aanvaar net uitdagings van vriende af.</string>
-	<string name="conditionalPremoves" comment="Correspondence feature where a player pre-enters replies to possible opponent moves. Panel heading.">Voorwaardelike voorafskuiwe</string>
-	<string name="addCurrentVariation" comment="Button in correspondence games: save the moves on the board as conditional premoves.">Voeg huidige variasie by</string>
-	<string name="playVariationToCreateConditionalPremoves" comment="Instruction in the conditional premoves panel of correspondence games: make moves on the board to plan your replies in advance.">Speel \'n variasie om voorwaardige voorafskuiwe te skep</string>
-	<string name="playX" comment="Button (imperative) confirming your move in a correspondence game. %s is the move in notation. A second line may follow: and save 2 premove lines.">Speel %s</string>
-	<plurals name="andSaveNbPremoveLines" comment="Second line of the button Play %s: also save this many prepared lines of conditional premoves. %s is the number. Starts lowercase as a continuation.">
-		<item quantity="one">en stoor %s voorafskuif variasie</item>
-		<item quantity="other">en stoor %s voorafskuif variasies</item>
-	</plurals>
+	<string name="conditionalPremoves" comment="Correspondence feature where a player pre-enters replies to possible opponent moves. Screen reader label of the panel for making them.">Voorwaardelike voorafskuiwe</string>
+	<string name="playYourAnswer" comment="Short hint while preparing conditional premoves: the reader has played a possible move of the opponent and should now play their own reply to it. Keep it short, there is little room.">Play your answer</string>
+	<string name="saveLine" comment="Short label (imperative) next to a confirm button: save the moves on the board as conditional premoves. Keep it short, there is little room.">Save line</string>
+	<string name="lineSaved" comment="Short status: the moves on the board are saved as conditional premoves. Keep it short, there is little room.">Line saved</string>
+	<string name="playX" comment="Button (imperative) confirming your move in a correspondence game. %s is the move in notation.">Speel %s</string>
 	<string name="opponentPlayedX" comment="Notice in correspondence games, when the opponent moves while the reader is still preparing conditional premoves. %s is the move in notation.">Your opponent played %s</string>
 	<string name="gameHasMovedOn" comment="Notice in correspondence games: the position in the game changed while the reader was preparing conditional premoves, so they no longer fit.">The game has moved on</string>
 	<string name="sorry" comment="Heading of the box telling the reader they are temporarily banned from starting new games. Keep the emoticon if it suits your language.">Skies :(</string>
