@@ -43,7 +43,6 @@
 	<string name="kifNotation" comment="Name of a move notation in the notation menu. KIF is a Japanese game record format; keep the abbreviation.">Notation Kif</string>
 	<string name="yorozuyaNotation" comment="Name of a move notation in the notation menu. Yorozuya (萬屋) is a proper name.">Notation Yorozuya</string>
 	<string name="yourPreferencesHaveBeenSaved" comment="Success message popup after changing a setting.">Vos préférences ont été sauvegardées.</string>
-	<string name="smallMoves" comment="Choice for the game board layout setting: layout with a smaller move list. Keep short.">Coups minuscules</string>
 	<string name="traditional" comment="Choice for the game board layout setting: traditional look with komadai (side stands holding captured pieces). Adjective describing the layout.">Traditional</string>
 	<string name="audibleClocks" comment="Setting label in clock preferences asking which clocks may make sounds (mine, mine and opponent, all).">Horloges autorisées à faire des sons</string>
 	<string name="systemSound" comment="Tab label in the sound menu next to the Clock tab: general site sounds such as moves and notifications. Keep short.">Système</string>
