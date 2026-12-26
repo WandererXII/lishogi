@@ -368,7 +368,7 @@ export default class RoundController {
     return {
       turnColor,
       activeColor:
-        !this.isPlaying() || phase === 'stale'
+        !this.isPlaying() || phase === 'stale' || (!phase && this.replaying())
           ? undefined
           : phase
             ? turnColor
