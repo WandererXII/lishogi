@@ -1018,4 +1018,10 @@ export default class AnalyseCtrl {
     }
     return;
   };
+
+  // in seconds
+  getCorresMovetime = (node: Tree.Node, path: Tree.Path): number | undefined => {
+    if (this.study || !this.gamePath || !treePath.contains(this.gamePath, path)) return;
+    return this.data.game.corresMoveTimes?.[node.ply - 1 - this.mainline[0].ply] ?? undefined;
+  };
 }

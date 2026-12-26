@@ -134,7 +134,7 @@ object BSONHandlers {
           } yield history,
         status = light.status,
         daysPerTurn = r intO F.daysPerTurn,
-        binaryMoveTimes = r bytesO F.moveTimes,
+        binaryCorresMoveTimes = r bytesO F.corresMoveTimes,
         sealedUsi = sealedUsi,
         mode = Mode(r boolD F.rated),
         proMode = r.strO(F.proMode).map(ProMode.apply),
@@ -176,7 +176,7 @@ object BSONHandlers {
           clockBSONWrite(o.createdAt, c).toOption
         }),
         F.daysPerTurn        -> o.daysPerTurn,
-        F.moveTimes          -> o.binaryMoveTimes,
+        F.corresMoveTimes    -> o.binaryCorresMoveTimes,
         F.sealedUsi          -> o.sealedUsi.map(_.usi),
         F.senteClockHistory  -> clockHistory(Sente, o.clockHistory, o.clock, o.flagged),
         F.goteClockHistory   -> clockHistory(Gote, o.clockHistory, o.clock, o.flagged),

@@ -47,6 +47,7 @@ export interface AnalyseGame {
   variant: Variant;
   winner?: Color;
   moveCentis?: number[];
+  corresMoveTimes?: (number | null)[]; // seconds, null if not measured
   byoEntry?: { sente?: number; gote?: number };
   initialSfen?: string;
   importedBy?: string;

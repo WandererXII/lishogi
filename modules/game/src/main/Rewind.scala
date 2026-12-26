@@ -36,9 +36,8 @@ object Rewind {
           gotePlayer = rewindPlayer(game.gotePlayer),
           position = rewinded,
           clock = newClock,
-          binaryMoveTimes = game.binaryMoveTimes.map { binary =>
-            val moveTimes = BinaryFormat.moveTime.read(binary, game.playedPlies)
-            BinaryFormat.moveTime.write(moveTimes.dropRight(1))
+          binaryCorresMoveTimes = game.binaryCorresMoveTimes.map {
+            BinaryFormat.corresMoveTimes.take(_, game.playedPlies - 1)
           },
           loadClockHistory = _ =>
             game.clockHistory.map { ch =>

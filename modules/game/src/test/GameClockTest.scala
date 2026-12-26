@@ -92,7 +92,7 @@ class GameClockTest extends Specification {
       val next      = game.applyGame(candidate, blur = false).game
       next.clock.get.players(Sente).remaining must_== Centis(5900)
       next.clockHistory.get.last(Sente) must_== Some(Centis(5900))
-      next.binaryMoveTimes must beNone
+      next.corresMoveTimes must beNone
     }
     "start from the relative ply and actual color of a gote SFEN" in {
       val time    = new Time
@@ -212,7 +212,7 @@ class GameClockTest extends Specification {
       val next = play(game, "7g7f")
       next.clock must beNone
       next.clockHistory must beNone
-      next.binaryMoveTimes must beSome
+      next.corresMoveTimes must_== Some(Vector(Some(5)))
     }
   }
 }

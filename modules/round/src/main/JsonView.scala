@@ -165,6 +165,7 @@ final class JsonView(
             .obj(
               "game" -> gameJsonView(game)
                 .add("moveCentis" -> (withFlags.movetimes ?? game.moveTimes.map(_.map(_.centis))))
+                .add("corresMoveTimes" -> (withFlags.movetimes ?? game.corresMoveTimes))
                 .add("byoEntry" -> game.clockHistory.map { ch =>
                   val pers = ch.firstEnteredPeriodByColor
                   Json

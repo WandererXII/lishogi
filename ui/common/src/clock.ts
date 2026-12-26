@@ -39,6 +39,20 @@ function limitString(lim: number): string {
   else return (lim / 60).toFixed(2);
 }
 
+// 45s, 12m, 3h 20m, 2d 4h
+export function compactDuration(seconds: number): string {
+  if (seconds < 60) return `${seconds}s`;
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes}m`;
+  if (minutes < 24 * 60) return joinUnits(Math.floor(minutes / 60), 'h', minutes % 60, 'm');
+  const hours = Math.round(seconds / 3600);
+  return joinUnits(Math.floor(hours / 24), 'd', hours % 24, 'h');
+}
+
+function joinUnits(big: number, bigUnit: string, small: number, smallUnit: string): string {
+  return `${big}${bigUnit}${small ? ` ${small}${smallUnit}` : ''}`;
+}
+
 const countdowns = new WeakSet<Element>();
 
 export function startCountdown(el: Element, seconds: number): void {

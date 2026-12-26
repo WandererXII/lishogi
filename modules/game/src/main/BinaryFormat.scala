@@ -66,37 +66,36 @@ object BinaryFormat {
       )
   }
 
-  object moveTime {
+  // One byte per move, for games without a real-time clock.
+  // Never change the formula, it would change every stored time.
+  object corresMoveTimes {
 
-    private type MT = Int // centiseconds
-    private val size = 16
-    private val buckets =
-      List(10, 50, 100, 150, 200, 300, 400, 500, 600, 800, 1000, 1500, 2000, 3000, 4000, 6000)
-    private val encodeCutoffs = buckets zip buckets.tail map { case (i1, i2) =>
-      (i1 + i2) / 2
-    } toVector
+    private val unmeasured = 255
+    private val maxCode    = 254
+    private val maxSeconds = 30 * 24 * 60 * 60
+    private val scale      = 20d
+    private val k          = math.log(1 + maxSeconds / scale) / maxCode
 
-    private val decodeMap: Map[Int, MT] = buckets.view.zipWithIndex.map(x => x._2 -> x._1).toMap
-
-    def write(mts: Vector[Centis]): ByteArray = {
-      def enc(mt: Centis) = encodeCutoffs.search(mt.centis).insertionPoint
-      (mts
-        .grouped(2)
-        .map {
-          case Vector(a, b) => (enc(a) << 4) + enc(b)
-          case Vector(a)    => enc(a) << 4
-          case v            => sys error s"moveTime.write unexpected $v"
-        })
-        .map(_.toByte)
-        .toArray
-    }
-
-    def read(ba: ByteArray, plies: Int): Vector[Centis] = {
-      def dec(x: Int) = decodeMap.getOrElse(x, decodeMap(size - 1))
-      ba.value map toInt flatMap { k =>
-        Array(dec(k >> 4), dec(k & 15))
+    private val decodeTable: Vector[Option[Int]] =
+      Vector.tabulate(256) { code =>
+        (code != unmeasured) option math.round(scale * (math.exp(code * k) - 1)).toInt
       }
-    }.view.take(plies).map(Centis.apply).toVector
+
+    private def encode(seconds: Double): Byte =
+      math.round(math.log(1 + seconds.max(0).min(maxSeconds) / scale) / k).toByte
+
+    def read(ba: ByteArray, plies: Int): Vector[Option[Int]] =
+      ba.value.view.take(plies).map(b => decodeTable(toInt(b))).toVector
+
+    def take(ba: ByteArray, plies: Int): ByteArray =
+      ByteArray(ba.value.take(plies))
+
+    // `plies` is the number of moves played before this one
+    def append(ba: Option[ByteArray], plies: Int, seconds: Double): ByteArray =
+      ByteArray(
+        ba.fold(Array.empty[Byte])(_.value.take(plies)).padTo(plies, unmeasured.toByte) :+
+          encode(seconds),
+      )
   }
 
   case class clock(start: Timestamp) {

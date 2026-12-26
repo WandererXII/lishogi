@@ -1,3 +1,4 @@
+import { compactDuration } from 'common/clock';
 import { playable } from 'game/game';
 import { i18n } from 'i18n';
 import { renderMoveList } from 'shogi/move-list/view';
@@ -25,9 +26,11 @@ export function renderMoves(ctrl: AnalyseCtrl, concealOf?: ConcealOf): VNode {
         }
       : undefined,
     score: node => (showComputer ? bestEval(node) : undefined),
-    movetime: node => {
+    movetime: (node, path) => {
       const centis = ctrl.getMovetime(node);
-      return centis === undefined ? undefined : renderTime(centis, false);
+      if (centis !== undefined) return renderTime(centis, false);
+      const seconds = ctrl.getCorresMovetime(node, path);
+      return seconds === undefined ? undefined : compactDuration(seconds);
     },
     conceal: concealOf?.(true),
     moveClasses: (_, path, isMainline) => moveClasses(ctrl, currentPath, path, isMainline),

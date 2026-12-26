@@ -31,7 +31,7 @@ case class Game(
     loadClockHistory: Clock => Option[ClockHistory] = _ => Game.someEmptyClockHistory,
     status: Status,
     daysPerTurn: Option[Int],
-    binaryMoveTimes: Option[ByteArray] = None,
+    binaryCorresMoveTimes: Option[ByteArray] = None,
     pausedSeconds: Option[Int] = None,
     sealedUsi: Option[Usi] = None,
     mode: Mode = Mode.default,
@@ -123,12 +123,6 @@ case class Game(
       case seconds => (seconds.toInt atLeast 0).some
     }
 
-  private def everyOther[A](l: List[A]): List[A] =
-    l match {
-      case a :: _ :: tail => a :: everyOther(tail)
-      case _              => l
-    }
-
   def moveTimes(color: Color): Option[List[Centis]] = {
     for {
       clk <- clock
@@ -174,11 +168,6 @@ case class Game(
         } nonNeg
       } toList
     }
-  } orElse binaryMoveTimes.map { binary =>
-    // TODO: make movetime.read return List after writes are disabled.
-    val base = BinaryFormat.moveTime.read(binary, playedPlies)
-    val mts  = if (color == startColor) base else base.drop(1)
-    everyOther(mts.toList)
   }
 
   def moveTimes: Option[Vector[Centis]] =
@@ -186,6 +175,10 @@ case class Game(
       a <- moveTimes(startColor)
       b <- moveTimes(!startColor)
     } yield Sequence.interleave(a, b)
+
+  // in seconds, None for moves that were not measured
+  def corresMoveTimes: Option[Vector[Option[Int]]] =
+    binaryCorresMoveTimes.map(BinaryFormat.corresMoveTimes.read(_, playedPlies))
 
   def moveTimesBeforeByoyomi(color: Color): Option[List[Centis]] =
     moveTimes(color) map { mt =>
@@ -291,12 +284,12 @@ case class Game(
       gotePlayer = copyPlayer(gotePlayer),
       position = newPosition,
       clock = prepared.clock,
-      binaryMoveTimes = (!isNotationImport && !clock.isDefined).option {
-        BinaryFormat.moveTime.write {
-          binaryMoveTimes.?? { t =>
-            BinaryFormat.moveTime.read(t, playedPlies)
-          } :+ Centis(nowCentis - movedAt.getCentis).nonNeg
-        }
+      binaryCorresMoveTimes = (!isNotationImport && !clock.isDefined).option {
+        BinaryFormat.corresMoveTimes.append(
+          binaryCorresMoveTimes,
+          playedPlies,
+          (nowMillis - movedAt.getMillis) / 1000d,
+        )
       },
       loadClockHistory = _ => newClockHistory,
       status = newPosition.status | status,
@@ -868,7 +861,7 @@ object Game {
     val clock              = "c"
     val positionHashes     = "ph"
     val daysPerTurn        = "cd"
-    val moveTimes          = "mt"
+    val corresMoveTimes    = "cmt" // "mt" is still set on old games, in another format
     val senteClockHistory  = "cw"
     val goteClockHistory   = "cb"
     val periodsSente       = "pw"
@@ -884,7 +877,7 @@ object Game {
     val hands              = "hs"
     val bookmarks          = "bm"
     val createdAt          = "ca"
-    val movedAt            = "ua" // ua = updatedAt (bc)
+    val movedAt            = "ua"  // ua = updatedAt (bc)
     val source             = "so"
     val notationImport     = "pgni"
     val tournamentId       = "tid"
@@ -896,7 +889,7 @@ object Game {
     val checkAt            = "ck"
     val sealedUsi          = "su"
     val pausedSeconds      = "ps"
-    val perfType           = "pt" // only set on student games for aggregation
+    val perfType           = "pt"  // only set on student games for aggregation
   }
 }
 

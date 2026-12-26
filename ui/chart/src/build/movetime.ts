@@ -1,4 +1,5 @@
 import type { Chart, ChartDataset } from 'chart.js';
+import { compactDuration } from 'common/clock';
 import { cssVar } from 'common/styles';
 import { plyOffset } from 'game/game';
 import { i18nPluralSame } from 'i18n';
@@ -23,10 +24,12 @@ function movetime(
   const possibleChart = maybeChart(el);
   if (possibleChart) return possibleChart as PlyChart;
   const moveCentis = data.game.moveCentis;
+  const corresTimes = data.game.corresMoveTimes;
   const byoEntry = data.game.byoEntry;
 
   // Nothing for imported games or games with too little moves
-  if (!moveCentis || moveCentis.length <= 2) return;
+  const moveTimes = moveCentis ?? corresTimes;
+  if (!moveTimes || moveTimes.length <= 2) return;
   type PlotSeries = { sente: MovePoint[]; gote: MovePoint[] };
   const moveSeriesPlot: PlotSeries = {
     sente: [],
@@ -51,7 +54,7 @@ function movetime(
   const blurs = [toBlurArray(data.player), toBlurArray(data.opponent)];
   if (data.player.color === 'sente') blurs.reverse();
 
-  moveCentis.forEach((centis: number, x: number) => {
+  moveTimes.forEach((time: number | null, x: number) => {
     const node = tree[x + 1];
     if (!tree[x]) return;
     const ply = node ? node.ply : tree[x].ply + 1;
@@ -63,18 +66,30 @@ function movetime(
     const color = ply & 1;
     const colorName = color ? 'sente' : 'gote';
 
-    const y = Math.max(Math.log(0.005 * Math.min(centis, 12e4) + 3) ** 2 - logC, x > 1 ? 0.3 : 0);
     let label = `${ply - (offset % 2)}. ${notation}`;
-    const movePoint: MovePoint = {
-      x: node ? node.ply : tree[x].ply + 1,
-      y: color ? y : -y,
-    };
-
     if (blurs[color].shift() === '1') label += ' [blur]';
+
+    if (time === null) {
+      labels.push(label);
+      return;
+    }
+
+    const pushMovePoint = (y: number) =>
+      moveSeriesPlot[colorName].push({ x: ply, y: color ? y : -y });
+
+    if (!moveCentis) {
+      pushMovePoint(Math.max(Math.log(1 + time / 20), 0.1));
+      labels.push(`${label}\n${compactDuration(time)}`);
+      return;
+    }
+
+    const centis = time;
+    pushMovePoint(
+      Math.max(Math.log(0.005 * Math.min(centis, 12e4) + 3) ** 2 - logC, x > 1 ? 0.3 : 0),
+    );
 
     const seconds = (centis / 100).toFixed(centis >= 200 ? 1 : 2);
     label += `\n${i18nPluralSame('nbSeconds', Number(seconds))}`;
-    moveSeriesPlot[colorName].push(movePoint);
 
     let clock = node ? node.clock : undefined;
     if (clock === undefined) {
@@ -176,7 +191,7 @@ function movetime(
       scales: axisOpts(
         firstPly + 1,
         // Omit game-ending action to sync acpl and movetime charts
-        labels.length - (labels[labels.length - 1].includes('-') ? 1 : 0),
+        firstPly + tree.length,
       ),
       layout: {
         padding: 10,

@@ -94,8 +94,8 @@ object GameDiff {
     )
     d(plies, _.plies, w.int)
     dOpt(
-      moveTimes,
-      _.binaryMoveTimes,
+      corresMoveTimes,
+      _.binaryCorresMoveTimes,
       (o: Option[ByteArray]) => o flatMap ByteArrayBSONHandler.writeOpt,
     )
     dOpt(senteClockHistory, getClockHistory(Sente), clockHistoryToBytes)

@@ -198,6 +198,10 @@
     margin-left: auto;
   }
 
+  movetime {
+    min-width: max-content;
+  }
+
   glyph {
     @extend %base-font;
 

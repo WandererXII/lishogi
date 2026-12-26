@@ -108,7 +108,8 @@ object replay {
                       title     := trans.computerAnalysis.txt(),
                       dataIcon  := Icons.barChart,
                     ),
-                  (!game.isNotationImport && !game.isCorrespondence && game.plies > 3) option
+                  (!game.isNotationImport && game.plies > 3 &&
+                    (game.hasClock || game.corresMoveTimes.exists(_.exists(_.isDefined)))) option
                     span(
                       dataPanel := "move-times",
                       title     := trans.moveTimes.txt(),

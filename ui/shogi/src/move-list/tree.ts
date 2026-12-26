@@ -17,7 +17,7 @@ export interface MoveTreeOpts {
   showGlyphs?: boolean;
   comments?: CommentOpts;
   score?: (node: Tree.Node) => Score | undefined;
-  movetime?: (node: Tree.Node) => string | undefined;
+  movetime?: (node: Tree.Node, path: Tree.Path) => string | undefined;
   conceal?: (path: Tree.Path, node: Tree.Node) => Conceal;
   moveClasses?: (node: Tree.Node, path: Tree.Path, isMainline: boolean) => Classes;
   moveTitle?: (node: Tree.Node) => string | undefined;
@@ -189,7 +189,7 @@ function renderMoveOf(
       ? renderMove(node, {
           showGlyphs,
           score: opts.score?.(node),
-          movetime: opts.movetime?.(node),
+          movetime: opts.movetime?.(node, path),
         })
       : [renderIndex(node.ply, opts.offset, true), ...renderMove(node, { showGlyphs })],
   );
