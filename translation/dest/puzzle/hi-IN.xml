@@ -72,6 +72,7 @@
   <string name="source" comment="Label of a text field: where the submitted puzzles come from.">Source</string>
   <string name="sourceHelp" comment="Help below the source field.">Optional - will be shown next to the puzzle</string>
   <string name="tooManySubmittedX" comment="Error after sending too many puzzles. %s is a number, currently always 30.">You can submit at most %s positions per day. Try again later.</string>
+  <string name="sfensRefusedX" comment="Error after sending own puzzles; the form then holds only the refused positions. %s is a number, currently always 5.">The positions below were not added, any others were. Each line must be a valid SFEN with both kings that is not already in the queue, and you can send at most %s at a time.</string>
   <string name="noPuzzlesFromGames" comment="Shown to a reader whose games produced no puzzles. Friendly tone.">You have no puzzles in the database, but Lishogi still loves you very much.</string>
   <plurals name="submissionsBeingVerified" comment="Shown to a reader whose submitted puzzles are not published yet. %s is a number.">
     <item quantity="one">Puzzles you have submitted are being verified (%s puzzle in queue). Thank you!</item>
