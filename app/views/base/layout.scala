@@ -92,8 +92,6 @@ object layout {
     """<link rel="manifest" href="/manifest.json"><meta name="twitter:site" content="@lishogi">""",
   )
 
-  private val jsLicense = raw("""<link rel="jslicense" href="/source">""")
-
   private val favicons = raw {
     List(512, 256, 192, 128, 64)
       .map { px =>
@@ -379,7 +377,6 @@ object layout {
           defaultBoardPreload,
           variant.exists(_.dobutsu) option boardPreload("dobutsu.png"),
           manifests,
-          jsLicense,
           canonicalPath.ifTrue(robots).map(canonical),
           withHrefLangs
             .ifTrue {
