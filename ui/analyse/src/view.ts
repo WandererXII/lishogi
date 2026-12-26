@@ -289,14 +289,6 @@ function allControls(ctrl: AnalyseCtrl) {
                   act: 'members',
                 }
               : undefined,
-            ctrl.canRematch()
-              ? {
-                  title: i18n('rematch'),
-                  icon: icons.challenge,
-                  act: 'rematch',
-                  cls: { active: ctrl.offeringRematch },
-                }
-              : undefined,
             ctrl.opts.chat
               ? {
                   title: i18n('chatRoom'),
@@ -336,7 +328,6 @@ function allControls(ctrl: AnalyseCtrl) {
         ctrl.redraw();
         scrollToElement('.study__members');
       } else if (act === 'chat') scrollToElement('.mchat');
-      else if (act === 'rematch') ctrl.toggleRematch();
       else if (act === 'like') ctrl.study?.toggleLike();
       else if (act === 'settings') {
         ctrl.study?.form.open(true);
@@ -536,11 +527,7 @@ export default function (ctrl: AnalyseCtrl): VNode {
           ctrl.opts.buttons
             ? h('section.game__buttons', {
                 hook: onInsert(el => {
-                  const buttons = ctrl.opts.buttons!;
-                  const rematch = buttons.querySelector('.rematch');
-                  if (ctrl.canRematch()) rematch?.addEventListener('click', ctrl.toggleRematch);
-                  else rematch?.remove();
-                  el.replaceWith(buttons);
+                  el.replaceWith(ctrl.opts.buttons!);
                 }),
               })
             : null,

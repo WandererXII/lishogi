@@ -207,11 +207,6 @@ final private class StudySocket(
               onError = err => send(P.Out.tellSri(w.sri, makeMessage("error", err))),
             )
           }(funit)
-        case "rematch" =>
-          who foreach { w =>
-            val yes = o.obj("d").flatMap(_.boolean("yes")) | true
-            api.studyRematch(studyId, yes)(w)
-          }
         case t => logger.warn(s"Unhandled study socket message: $t")
       }
   }
@@ -279,24 +274,6 @@ final private class StudySocket(
           "p" -> pos,
           "w" -> who,
           "s" -> sticky,
-        ),
-    )
-
-  def roundRematchOffer(by: Option[shogi.Color]) =
-    version(
-      "rematchOffer",
-      Json
-        .obj(
-          "by" -> by,
-        ),
-    )
-
-  def roundRematch(gameId: String) =
-    version(
-      "rematch",
-      Json
-        .obj(
-          "g" -> gameId,
         ),
     )
 

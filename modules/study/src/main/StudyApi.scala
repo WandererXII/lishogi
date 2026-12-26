@@ -12,9 +12,6 @@ import lila.chat.Chat
 import lila.chat.ChatApi
 import lila.common.Bus
 import lila.common.Centis
-import lila.hub.actorApi.map.Tell
-import lila.hub.actorApi.round.RematchNo
-import lila.hub.actorApi.round.RematchYes
 import lila.hub.actorApi.study.RemoveStudies
 import lila.hub.actorApi.study.RemoveStudy
 import lila.hub.actorApi.timeline.Propagate
@@ -886,32 +883,6 @@ final class StudyApi(
         }
       }
     }
-
-  // study -> round
-  def studyRematch(studyId: Study.Id, yes: Boolean)(who: Who): Funit =
-    sequenceStudy(studyId) { study =>
-      study.postGameStudy ?? { pgs =>
-        pgs.findPlayer(who.u) ?? { player =>
-          fuccess(
-            Bus.publish(
-              Tell(
-                pgs.gameId,
-                if (yes) RematchYes(player.playerId) else RematchNo(player.playerId),
-              ),
-              "roundSocket",
-            ),
-          )
-        }
-      }
-    }
-
-  // round -> study
-  def roundRematch(studyId: Study.Id, gameId: String): Unit =
-    sendTo(studyId)(_.roundRematch(gameId))
-
-  // round -> study
-  def roundRematchOffer(studyId: Study.Id, by: Option[shogi.Color]): Unit =
-    sendTo(studyId)(_.roundRematchOffer(by))
 
   def resetAllRanks = studyRepo.resetAllRanks
 

@@ -30,7 +30,6 @@ final class Env(
     mongo: lila.db.Env,
     net: lila.common.config.NetConfig,
     cacheApi: lila.memo.CacheApi,
-    isOfferingRematch: lila.round.IsOfferingRematch,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: akka.actor.ActorSystem,
@@ -95,7 +94,7 @@ final class Env(
       }
     }
 
-  lila.common.Bus.subscribeFun("gdprErase", "studyAnalysisProgress", "studyRematch") {
+  lila.common.Bus.subscribeFun("gdprErase", "studyAnalysisProgress") {
     case lila.user.User.GDPRErase(user) =>
       api.erase(user).unit
       topicApi.eraseUserTopics(user.id).unit
@@ -103,9 +102,5 @@ final class Env(
       serverEvalMerger(analysis, complete).unit
     case lila.analyse.actorApi.PostGameStudyAnalysisProgress(analysis, complete) =>
       serverEvalMerger.postGameStudies(analysis, complete).unit
-    case lila.hub.actorApi.study.RoundRematch(studyId, gameId) =>
-      api.roundRematch(Study.Id(studyId), gameId)
-    case lila.hub.actorApi.study.RoundRematchOffer(studyId, by) =>
-      api.roundRematchOffer(Study.Id(studyId), by)
   }
 }

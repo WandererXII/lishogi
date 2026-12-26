@@ -138,23 +138,8 @@ object side {
       )
     }
 
-    (analysis || tourOrSimulLink.isDefined) option
-      st.section(cls := "game__buttons")(
-        frag(
-          analysis option frag(
-            pov.game.fromLobby option a(
-              cls      := "button button-empty",
-              dataIcon := Icons.createNew,
-              href     := s"/?hook_like=${pov.game.id}",
-              title    := trans.newOpponent.txt(),
-            ),
-            pov.game.playerCouldRematch option button(
-              cls      := "button button-empty rematch text",
-              dataIcon := Icons.challenge,
-            )(trans.rematch()),
-          ),
-          tourOrSimulLink,
-        ),
-      )
+    tourOrSimulLink.map { link =>
+      st.section(cls := "game__buttons")(link)
+    }
   }
 }

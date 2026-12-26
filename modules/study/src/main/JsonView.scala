@@ -4,7 +4,6 @@ import scala.util.chaining._
 
 import play.api.libs.json._
 
-import shogi.Color
 import shogi.Piece
 import shogi.Square
 import shogi.format.Tags
@@ -12,7 +11,6 @@ import shogi.format.forsyth.Sfen
 import shogi.variant.Variant
 
 import lila.common.Json._
-import lila.game.Game
 import lila.socket.Socket.Sri
 import lila.tree.Node.Shape
 import lila.user.User
@@ -20,7 +18,6 @@ import lila.user.User
 final class JsonView(
     studyRepo: StudyRepo,
     lightUserApi: lila.user.LightUserApi,
-    isOfferingRematch: (Game.ID, Color) => Boolean,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import JsonView._
@@ -137,10 +134,6 @@ final class JsonView(
           "players" -> Json.obj(
             "sente" -> pgs.sentePlayer,
             "gote"  -> pgs.gotePlayer,
-          ),
-          "rematches" -> Json.obj(
-            "sente" -> isOfferingRematch(pgs.gameId, Color.Sente),
-            "gote"  -> isOfferingRematch(pgs.gameId, Color.Gote),
           ),
         )
         .add("withOpponent" -> pgs.withOpponent)

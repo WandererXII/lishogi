@@ -283,8 +283,6 @@ package relation {
 package study {
   case class RemoveStudy(studyId: String)
   case class RemoveStudies(studyIds: List[String])
-  case class RoundRematch(studyId: String, gameId: String)
-  case class RoundRematchOffer(studyId: String, by: Option[shogi.Color])
 }
 
 package plan {

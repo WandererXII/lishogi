@@ -422,8 +422,8 @@ final private[round] class RoundDuct(
       fuccess(publish(rematcher.redirectEvents(newGame)))
 
     case lila.game.actorApi.RematchOfferDropped =>
-      handle { game =>
-        fuccess(rematcher.offerDropped(game))
+      handle { _ =>
+        fuccess(rematcher.offerDropped)
       }
 
     case TakebackYes(playerId) =>

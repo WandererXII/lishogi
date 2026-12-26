@@ -593,9 +593,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     crowd(d: any) {
       members.setSpectators(d.users);
     },
-    rematch(d: any) {
-      window.lishogi.redirect(d.g);
-    },
     error(msg: string) {
       alert(msg);
     },

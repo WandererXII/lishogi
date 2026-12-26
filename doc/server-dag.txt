@@ -40,7 +40,7 @@ team:        mod
 search:      common
 teamSearch:  search, team
 importer:    game
-study:       importer, round
+study:       analyse, importer, notify, relation, room
 studySearch: search, study
 streamer:    notify
 lobby:       round

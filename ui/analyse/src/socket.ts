@@ -53,10 +53,6 @@ export function make(send: Socket.Send, ctrl: AnalyseCtrl): Socket {
     evalHit(e: Tree.CloudEvalHit) {
       ctrl.evalCache.onCloudEval(e);
     },
-    rematchOffer(by: Color | null) {
-      ctrl.offeringRematch = by === ctrl.data.player.color;
-      ctrl.redraw();
-    },
     crowd(d: any) {
       ctrl.evalCache.upgradable((d.watchers ?? d).nb > 2);
       if ('sente' in d) {

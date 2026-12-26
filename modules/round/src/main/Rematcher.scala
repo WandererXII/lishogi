@@ -54,8 +54,6 @@ final private class Rematcher(
         else fuccess(List(Event.RematchOffer(by = none)))
       case _ => fuccess(List(Event.ReloadOwner))
     }
-  } addEffect { events =>
-    pov.game.postGameStudy.foreach(pgs => publishForPostGameStudy(pgs, events))
   }
 
   def no(pov: Pov): Fu[Events] = {
@@ -76,25 +74,11 @@ final private class Rematcher(
       "rematchChallengeDelete",
     )
     fuccess(List(Event.RematchOffer(by = none)))
-  } addEffect { events =>
-    pov.game.postGameStudy.foreach(pgs => publishForPostGameStudy(pgs, events))
   }
 
   // the rematch challenge was canceled or declined
-  def offerDropped(game: Game): Events = {
-    val events = List(Event.RematchOffer(by = none))
-    game.postGameStudy.foreach(publishForPostGameStudy(_, events))
-    events
-  }
-
-  def publishForPostGameStudy(studyId: String, events: Events) =
-    events.foreach {
-      case Event.RematchTaken(gameId) =>
-        Bus.publish(lila.hub.actorApi.study.RoundRematch(studyId, gameId), "studyRematch")
-      case Event.RematchOffer(by) =>
-        Bus.publish(lila.hub.actorApi.study.RoundRematchOffer(studyId, by), "studyRematch")
-      case _ =>
-    }
+  def offerDropped: Events =
+    List(Event.RematchOffer(by = none))
 
   private def rematchExists(pov: Pov)(nextId: Game.ID): Fu[Events] =
     gameRepo game nextId flatMap {
