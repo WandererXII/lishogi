@@ -78,7 +78,7 @@ final private[tv] class TvTrouper(
       }.lastOption
       champion match {
         case Some((_, u, r)) =>
-          channelChampions += (channel -> Tv.Champion(u, r, game.id))
+          channelChampions += (channel -> Tv.Champion(u, r, game.id, game.firstColor))
           anonymousChannels -= channel
         case None =>
           channelChampions -= channel

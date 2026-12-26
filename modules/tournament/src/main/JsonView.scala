@@ -688,6 +688,7 @@ object JsonView {
         "limit"     -> c.limitSeconds,
         "byoyomi"   -> c.byoyomiSeconds,
         "increment" -> c.incrementSeconds,
+        "periods"   -> c.periodsTotal,
       )
     case TimeControl.Correspondence(d) =>
       Json.obj(
@@ -716,6 +717,7 @@ object JsonView {
   implicit private[tournament] def perfTypeWrites(implicit lang: Lang): OWrites[PerfType] =
     OWrites { pt =>
       Json.obj(
+        "key"  -> pt.key,
         "icon" -> pt.icon,
         "name" -> pt.trans,
       )

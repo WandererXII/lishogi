@@ -94,6 +94,13 @@ final class Tournament(
           isGranted(_.ChatTimeout)
       }
 
+  private def chatOf(tour: Tour, json: JsObject)(implicit
+      ctx: Context,
+  ): Fu[Option[Chat.Mine]] =
+    canHaveChat(tour, json.some) ?? env.chat.api.cached
+      .findMine(Chat.Id(tour.id), ctx.me)
+      .dmap(some)
+
   private def jsonHasMe(js: JsObject): Boolean = (js \ "me").toOption.isDefined
 
   def show(id: String) =
@@ -116,10 +123,7 @@ final class Tournament(
                   socketVersion = version.some,
                   partial = false,
                 )
-                chat <-
-                  canHaveChat(tour, json.some) ?? env.chat.api.cached
-                    .findMine(Chat.Id(tour.id), ctx.me)
-                    .dmap(some)
+                chat <- chatOf(tour, json)
                 challenges <- ctx.me.ifTrue(tour.hasArrangements) ?? { me =>
                   env.challenge.api
                     .createdByUserInTour(me.id, tour.id)
@@ -154,6 +158,15 @@ final class Tournament(
                       socketVersion = socketVersion,
                       partial = getBool("partial"),
                     )
+                } flatMap { json =>
+                  getBool("chat").??(chatOf(tour, json)) map { chat =>
+                    json.add("chat" -> chat.map { c =>
+                      lila.chat.JsonView.mobile(
+                        c.chat,
+                        writeable = ctx.isAuth && !c.timeout,
+                      )
+                    })
+                  }
                 } dmap { Ok(_).noCache }
             }
             .monSuccess(

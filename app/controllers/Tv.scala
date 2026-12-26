@@ -3,6 +3,7 @@ package controllers
 import scala.util.chaining._
 
 import play.api.http.ContentTypes
+import play.api.libs.json._
 import views._
 
 import lila.api.Context
@@ -23,14 +24,15 @@ final class Tv(
     }
   }
 
-  def channels = {
-    apiC.ApiRequest { _ =>
-      import play.api.libs.json._
-      implicit val championWrites = Json.writes[lila.tv.Tv.Champion]
-      env.tv.tv.getChampions map {
-        _.channels map { case (chan, champ) => chan.key -> champ }
-      } map { Json.toJson(_) } dmap Api.Data.apply
-    }
+  def channels =
+    apiC.ApiRequest { _ => channelsJson dmap Api.Data.apply }
+
+  private[controllers] def channelsJson: Fu[JsValue] = {
+    import lila.game.JsonView.colorWrites
+    implicit val championWrites = Json.writes[lila.tv.Tv.Champion]
+    env.tv.tv.getChampions map {
+      _.channels map { case (chan, champ) => chan.key -> champ }
+    } map { Json.toJson(_) }
   }
 
   private def lishogiTv(channel: lila.tv.Tv.Channel)(implicit ctx: Context) = {
