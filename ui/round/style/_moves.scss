@@ -13,6 +13,11 @@
     flex: 0 0 40px;
     background: theme.$c-bg-zebra;
     border-bottom: theme.$border;
+
+    > .ceval {
+      height: 100%;
+      box-sizing: border-box;
+    }
   }
 
   .fbt {

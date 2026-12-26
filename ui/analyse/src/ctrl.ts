@@ -1,15 +1,9 @@
 import cevalCtrl from 'ceval/ctrl';
 import { cevalRestarter } from 'ceval/restarter';
 import type { CevalCtrl, EvalMeta } from 'ceval/types';
-import { isEvalBetter } from 'ceval/util';
+import { confirmEngineReload, isEvalBetter } from 'ceval/util';
 import { loadPieceSpriteByVariant } from 'common/assets';
-import {
-  defined,
-  type Prop,
-  prop,
-  requestIdleCallbackWithFallback,
-  useJapanese,
-} from 'common/common';
+import { defined, type Prop, prop, requestIdleCallbackWithFallback } from 'common/common';
 import { analysis } from 'common/links';
 import { getPerfIcon } from 'common/perf-icons';
 import { type StoredBooleanProp, storedProp } from 'common/storage';
@@ -764,13 +758,7 @@ export default class AnalyseCtrl {
       setAutoShapes: this.setAutoShapes,
       clearEvals: () => this.tree.removeCeval(),
       startCeval: this.startCeval,
-      confirmReload: () =>
-        !this.localWork ||
-        confirm(
-          useJapanese()
-            ? 'エンジンを変更するとページが再読み込みされ、保存されていない手や注釈は失われます。'
-            : 'Changing the engine reloads the page. Unsaved moves and annotations will be lost.',
-        ),
+      confirmReload: () => !this.localWork || confirmEngineReload(),
       redraw: this.redraw,
       ongoing: this.ongoing,
       getNode: () => this.node,

@@ -48,4 +48,19 @@ export function init(ctrl: RoundController): void {
     'z',
     preventing(() => window.lishogi.pubsub.emit('zen')),
   );
+
+  const { ceval } = ctrl;
+  const withCeval = (f: () => void) => (e: MouseEvent) => {
+    if (ceval.instance) preventing(f)(e);
+  };
+  k.bind('l', withCeval(ceval.toggle));
+  k.bind('x', withCeval(ceval.toggleThreatMode));
+  k.bind('a', withCeval(ceval.toggleShapes));
+  k.bind('space', (e: MouseEvent) => {
+    if ((e.target as Element).closest('a, button, summary, [role="button"]')) return;
+    withCeval(() => {
+      if (ceval.instance?.enabled()) ceval.playBestMove();
+      else ceval.toggle();
+    })(e);
+  });
 }

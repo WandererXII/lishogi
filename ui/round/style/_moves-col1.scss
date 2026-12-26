@@ -12,7 +12,7 @@
   }
 
   @include breakpoint.breakpoint(local.$mq-col1) {
-    overflow: hidden;
+    min-width: 0; // not overflow, that would cut the ceval popups
 
     .col1-moves {
       flex: 0 0 local.$col1-moves-height;
@@ -102,7 +102,7 @@
       }
     }
 
-    .ceval-bar {
+    .ceval-bar:not(:has(.ceval)) {
       display: none;
     }
 

@@ -41,6 +41,7 @@ import {
 } from 'shogiops/util';
 import { build as makeTree, type TreeWrapper, ops as treeOps, path as treePath } from 'tree';
 import * as blur from './blur';
+import CevalController from './ceval';
 import * as cevalSub from './ceval-sub';
 import { ClockController } from './clock/clock-ctrl';
 import {
@@ -100,6 +101,7 @@ export default class RoundController {
   mainline!: Tree.Node[];
   forecast: ForecastController;
   variations: VariationsController;
+  ceval: CevalController;
   readonly localGlyphs: Map<Tree.Path, Tree.Glyph[]> = new Map();
 
   firstSeconds = true;
@@ -138,6 +140,7 @@ export default class RoundController {
 
     this.forecast = new ForecastController(this);
     this.variations = new VariationsController(this);
+    this.ceval = new CevalController(this);
     this.tree = makeTree(round.buildTree(d));
     this.setPath(treePath.fromNodeList(gameNodes(this.tree.root)));
     this.forecast.load();
@@ -145,7 +148,7 @@ export default class RoundController {
     this.goneBerserk[d.opponent.color] = d.opponent.berserk;
 
     this.shogiground = Shogiground(ground.makeConfig(this));
-    this.showIllegalShape();
+    this.setAutoShapes();
 
     setTimeout(() => {
       this.firstSeconds = false;
@@ -155,6 +158,7 @@ export default class RoundController {
     this.socket = makeSocket(opts.socketSend, this);
 
     if (li.modules.roundNvui) this.nvui = li.modules.roundNvui(redraw) as NvuiPlugin;
+    this.ceval.init();
 
     if (d.clock)
       this.clock = new ClockController(d, {
@@ -225,6 +229,7 @@ export default class RoundController {
     if (glyphs.length) this.localGlyphs.set(path, glyphs);
     else this.localGlyphs.delete(path);
     this.tree.setLocalGlyphsAt(glyphs, path);
+    if (path === this.path) this.setAutoShapes();
   };
 
   // forgets the ones of moves that are gone
@@ -277,10 +282,12 @@ export default class RoundController {
     } else return;
   };
 
-  private showIllegalShape = () => {
+  private autoShapes = (): DrawShape[] => {
     const illegalShape = this.getIllegalShape();
-    if (illegalShape) this.shogiground.setAutoShapes([illegalShape]);
+    return [...(illegalShape ? [illegalShape] : []), ...this.ceval.shapes()];
   };
+
+  setAutoShapes = (): void => this.shogiground.setAutoShapes(this.autoShapes());
 
   private onUserMove = (orig: Key, dest: Key, prom: boolean, meta: sg.MoveMetadata) => {
     if (this.data.game.variant.key === 'chushogi')
@@ -479,18 +486,19 @@ export default class RoundController {
 
   jump = (path: Tree.Path, withSound = true): void => {
     const isForwardStep = path.length === this.path.length + 2;
+    const pathChanged = path !== this.path;
     this.setPath(path);
     this.forecast.onJump();
+    if (pathChanged) this.ceval.onJump();
     const node = this.node;
     const splitSfen = node.sfen.split(' ');
-    const illegalShape = this.getIllegalShape();
     const config: SgConfig = {
       sfen: { board: splitSfen[0], hands: splitSfen[2] },
       lastDests: node.usi ? usiToSquareNames(node.usi) : undefined,
       checks: !!node.check,
       ...this.movableConfig(),
       drawable: {
-        autoShapes: illegalShape ? [illegalShape] : [],
+        autoShapes: this.autoShapes(),
         squares: [],
       },
     };
@@ -755,7 +763,7 @@ export default class RoundController {
     const premoving = this.forecast.active;
     const path = this.path;
     const premoveNodes = this.tree.getNodeList(path);
-    const variationsTree = this.variations.exist() ? this.tree : undefined;
+    const analysedTree = this.variations.exist() || this.ceval.instance ? this.tree : undefined;
     const gamePath = this.gamePath();
     this.tree = makeTree(round.buildTree(d));
     this.setPath(treePath.fromNodeList(gameNodes(this.tree.root)));
@@ -773,8 +781,8 @@ export default class RoundController {
       this.forecast.clear();
       this.forecast.load();
     }
-    if (variationsTree && this.variations.enabled() && this.gamePath() === gamePath) {
-      this.tree = variationsTree;
+    if (analysedTree && game.replayable(d) && this.gamePath() === gamePath) {
+      this.tree = analysedTree;
       this.setPath(path);
     }
     this.shouldSendMoveTime = false;
@@ -785,6 +793,7 @@ export default class RoundController {
     if (this.corresClock && d.correspondence)
       this.corresClock.update(d.correspondence.sente, d.correspondence.gote);
     if (!this.replaying() || this.forecast.active || this.variations.enabled()) ground.reload(this);
+    this.ceval.init();
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();
@@ -808,7 +817,7 @@ export default class RoundController {
     d.expiration = undefined;
 
     this.transientMove.clear();
-    this.showIllegalShape();
+    this.setAutoShapes();
     this.forecast.clear();
     // an illegal move has to be reverted on the board
     this.userJump(this.gamePath(), o.status.name === 'illegalMove');
@@ -829,6 +838,7 @@ export default class RoundController {
         lastSquare: this.nodeDest(this.node),
       });
     }
+    this.ceval.init();
     this.impasseHelp = false;
     if (o.ratingDiff) {
       d.player.ratingDiff = o.ratingDiff[d.player.color];

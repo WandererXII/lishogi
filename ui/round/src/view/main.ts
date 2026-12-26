@@ -1,3 +1,4 @@
+import { renderGauge } from 'ceval/view';
 import { hasTouchEvents } from 'common/mobile';
 import stepwiseScroll from 'common/wheel';
 import { render as keyboardMove } from 'keyboard-move';
@@ -53,6 +54,7 @@ export function main(ctrl: RoundController): VNode {
               shogiground.renderBoard(ctrl),
             ),
           ),
+          ctrl.ceval.instance ? renderGauge(ctrl.ceval.instance) : null,
           ...renderTable(ctrl),
           ctrl.keyboardMove ? keyboardMove(ctrl.keyboardMove) : null,
           ctrl.impasseHelp ? impasseModal(ctrl) : null,

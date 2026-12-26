@@ -24,13 +24,13 @@ export default class VariationsController {
   includes = (path: Tree.Path): boolean =>
     this.enabled() && !treePath.contains(this.ctrl.gamePath(), path);
 
-  play = (usi: Usi): void => {
+  play = (usi: Usi, withSound = false): void => {
     const { ctrl } = this;
     const node = round.nextNode(ctrl.data, ctrl.node, usi);
     if (node) {
       const path = ctrl.tree.addNode(node, ctrl.path)!;
       markVariations(ctrl.lastNode());
-      ctrl.jump(path, false);
+      ctrl.jump(path, withSound);
     } else ctrl.jump(ctrl.path);
     ctrl.redraw();
   };

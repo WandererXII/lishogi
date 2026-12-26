@@ -1,9 +1,17 @@
+import { useJapanese } from 'common/common';
 import type { Position } from 'shogiops/position/position';
 import { opposite } from 'shogiops/util';
 
 export function isEvalBetter(a: Tree.ClientEval, b: Tree.ClientEval): boolean {
   return a.depth > b.depth || (a.depth === b.depth && a.nodes > b.nodes);
 }
+
+export const confirmEngineReload = (): boolean =>
+  confirm(
+    useJapanese()
+      ? 'エンジンを変更するとページが再読み込みされ、保存されていない手や注釈は失われます。'
+      : 'Changing the engine reloads the page. Unsaved moves and annotations will be lost.',
+  );
 
 export const unsupportedVariants: VariantKey[] = ['chushogi', 'annanshogi'];
 

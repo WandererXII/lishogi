@@ -1,3 +1,4 @@
+import { renderCeval, renderPvs } from 'ceval/view';
 import { boardControls } from 'common/board-controls';
 import { icons } from 'common/icons';
 import { isCol1 } from 'common/mobile';
@@ -45,6 +46,7 @@ function renderMoves(ctrl: RoundController): MaybeVNodes {
       root: ctrl.tree.root,
       path: ctrl.path,
       offset: game.plyOffset(ctrl.data),
+      score: isCol1() ? undefined : node => node.ceval,
       moveClasses: (_, path) => ({ unsaved: ctrl.forecast.isUnsaved(path) }),
     }),
     renderGameResult(ctrl),
@@ -164,6 +166,7 @@ function col1Button(ctrl: RoundController, dir: number, icon: string, disabled: 
 
 export function render(ctrl: RoundController): VNode | undefined {
   const col1 = isCol1();
+  const ceval = ctrl.ceval.instance;
   const moves =
     (ctrl.replayEnabledByPref() || ctrl.forecast.hasVariations() || ctrl.variations.exist()) &&
     h(
@@ -191,7 +194,8 @@ export function render(ctrl: RoundController): VNode | undefined {
           class: { impasse: ctrl.impasseHelp },
         },
         [
-          h('div.ceval-bar', renderExpiration(ctrl)),
+          h('div.ceval-bar', ceval ? renderCeval(ceval) : renderExpiration(ctrl)),
+          ceval ? renderPvs(ceval) : null,
           initMessage(ctrl) ||
             (moves
               ? col1

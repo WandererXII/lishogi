@@ -243,7 +243,14 @@ export function renderCeval(ceval: CevalCtrl): VNode | undefined {
           disabled,
         },
         hook: {
-          insert: vnode => (vnode.elm as HTMLElement).addEventListener('change', opts.toggleCeval),
+          insert: vnode => {
+            const el = vnode.elm as HTMLElement;
+            el.addEventListener('change', () => {
+              // a focused input blocks the keyboard shortcuts
+              if (!el.matches(':focus-visible')) el.blur();
+              opts.toggleCeval();
+            });
+          },
         },
       }),
       h('label', { attrs: { for: 'analyse-toggle-ceval' } }),

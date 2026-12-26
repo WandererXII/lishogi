@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "breakpoint-sass": "catalog:",
+    "ceval": "workspace:*",
     "chat": "workspace:*",
     "common": "workspace:*",
     "shogi": "workspace:*",

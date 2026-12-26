@@ -39,7 +39,7 @@ object bits {
       playing = playing,
       robots = robots,
       zoomable = true,
-      csp = defaultCsp.withPeer.some,
+      csp = defaultCsp.withWebAssembly.withPeer.some,
       withHrefLangs = withHrefLangs,
     )(body)
 

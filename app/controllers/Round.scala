@@ -72,7 +72,7 @@ final class Round(
                       chatOption = chatOption,
                       bookmarked = bookmarkedIn(data),
                     ),
-                  ).noCache
+                  ).enableSharedArrayBuffer.noCache
               }
           }
         }
@@ -136,7 +136,7 @@ final class Round(
                     chatOption = chat,
                     bookmarked = bookmarkedIn(data),
                   ),
-                )
+                ).enableSharedArrayBuffer
               }
             }
         else

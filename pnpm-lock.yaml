@@ -897,6 +897,9 @@ importers:
       breakpoint-sass:
         specifier: 'catalog:'
         version: https://codeload.github.com/WandererXII/breakpoint/tar.gz/ec62164affacb6a0ed084b17ec22fe091baf2e47
+      ceval:
+        specifier: workspace:*
+        version: link:../ceval
       chat:
         specifier: workspace:*
         version: link:../chat

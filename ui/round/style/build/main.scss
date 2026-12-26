@@ -12,6 +12,8 @@
 @use 'pkg:game/meta';
 @use 'pkg:game/result';
 @use 'pkg:game/modal-study';
+@use 'pkg:ceval/ceval';
+@use 'pkg:ceval/eval-gauge';
 @use 'pkg:chat/chat';
 @use 'pkg:chat/preset';
 @use 'pkg:keyboard-move/keyboard-move';

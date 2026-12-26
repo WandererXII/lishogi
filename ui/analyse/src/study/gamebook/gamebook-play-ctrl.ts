@@ -1,5 +1,5 @@
+import { makeShapesFromUsi } from 'ceval/auto-shapes';
 import { ops as treeOps, path as treePath } from 'tree';
-import { makeShapesFromUsi } from '../../auto-shape';
 import type AnalyseCtrl from '../../ctrl';
 
 export type Feedback = 'play' | 'good' | 'bad' | 'end';

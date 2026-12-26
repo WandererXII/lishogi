@@ -40,6 +40,10 @@
   grid-area: kb-move;
 }
 
+.eval-gauge {
+  grid-area: gauge;
+}
+
 .round__app {
   display: grid;
 
@@ -114,15 +118,15 @@
       var(--col2-uniboard-main-size)
       variables.$block-gap uniboard.$col2-uniboard-table;
     grid-template-areas:
-      'board    . clock-top'
-      'board    . user-top'
-      'board    . .'
-      'board    . moves'
-      'board    . controls'
-      'board    . .'
-      'board    . user-bot'
-      'board    . clock-bot'
-      'kb-move  . nav';
+      'board    .     clock-top'
+      'board    .     user-top'
+      'board    .     .'
+      'board    gauge moves'
+      'board    gauge controls'
+      'board    .     .'
+      'board    .     user-bot'
+      'board    .     clock-bot'
+      'kb-move  .     nav';
 
     .round__app__table {
       grid-area: 4 / 3 / 6 / 4;
