@@ -34,6 +34,7 @@ final class Env(
     notifyApi: NotifyApi,
     relationApi: RelationApi,
     userRepo: lila.user.UserRepo,
+    lightUserApi: lila.user.LightUserApi,
     cacheApi: lila.memo.CacheApi,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
@@ -73,6 +74,7 @@ final class Env(
   lazy val mentionNotifier: MentionNotifier = wire[MentionNotifier]
   lazy val forms                            = wire[ForumForm]
   lazy val recent                           = wire[Recent]
+  lazy val jsonView                         = wire[JsonView]
 
   lila.common.Bus.subscribeFun("team", "gdprErase") {
     case CreateTeam(id, name, _)        => categApi.makeTeam(id, name).unit

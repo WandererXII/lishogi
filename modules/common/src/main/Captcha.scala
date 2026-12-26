@@ -11,6 +11,11 @@ case class Captcha(
 
   def valid(solution: String) = solutions.toList contains solution
 
+  // the board of the default one is alone
+  def sfen =
+    if (sfenBoard contains ' ') sfenBoard
+    else s"$sfenBoard ${if (sente) "b" else "w"} -"
+
   def hint = solutions.head.take(2)
 }
 

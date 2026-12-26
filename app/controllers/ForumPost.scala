@@ -8,6 +8,7 @@ import views._
 import lila.app._
 import lila.common.HTTPRequest
 import lila.common.IpAddress
+import lila.common.paginator.Paginator
 import lila.i18n.{ I18nKeys => trans }
 
 final class ForumPost(env: Env) extends LilaController(env) with ForumController {
@@ -25,7 +26,11 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
   def search(text: String, page: Int) =
     OpenBody { implicit ctx =>
       NotForKids {
-        if (text.trim.isEmpty) Redirect(routes.ForumCateg.index).fuccess
+        if (text.trim.isEmpty)
+          negotiate(
+            html = Redirect(routes.ForumCateg.index).fuccess,
+            json = jsonView.search(Paginator.empty, ctx.me) dmap { JsonOk(_) },
+          )
         else
           SearchRateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req) {
             for {
@@ -34,8 +39,12 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
               visible = posts.withCurrentPageResults(
                 posts.currentPageResults.filter(_.post visibleBy ctx.me),
               )
-            } yield Ok(html.forum.search(text, visible))
-          }(rateLimitedFu)
+              res <- negotiate(
+                html = Ok(html.forum.search(text, visible)).fuccess,
+                json = jsonView.search(visible, ctx.me) dmap { JsonOk(_) },
+              )
+            } yield res
+          }(tooManyPosts)
       }
     }
 
@@ -44,35 +53,43 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
       CategGrantWrite(categSlug) {
         implicit val req = ctx.body
         OptionFuResult(topicApi.show(categSlug, slug, page, ctx.me)) { case (categ, topic, posts) =>
-          if (topic.closed) fuccess(BadRequest(trans.thisTopicIsNowClosed.txt()))
-          else if (topic.isOld) fuccess(BadRequest(trans.thisTopicIsArchived.txt()))
+          if (topic.closed) refused(BadRequest, trans.thisTopicIsNowClosed)
+          else if (topic.isOld) refused(BadRequest, trans.thisTopicIsArchived)
           else
             forms.post
               .bindFromRequest()
               .fold(
                 err =>
-                  for {
-                    captcha     <- forms.anyCaptcha
-                    unsub       <- ctx.userId ?? env.timeline.status(s"forum:${topic.id}")
-                    canModCateg <- isGrantedMod(categ.slug)
-                  } yield BadRequest(
-                    html.forum.topic
-                      .show(
-                        categ,
-                        topic,
-                        posts,
-                        Some(err -> captcha),
-                        unsub,
-                        canModCateg = canModCateg,
+                  negotiate(
+                    html =
+                      for {
+                        captcha     <- forms.anyCaptcha
+                        unsub       <- ctx.userId ?? env.timeline.status(s"forum:${topic.id}")
+                        canModCateg <- isGrantedMod(categ.slug)
+                      } yield BadRequest(
+                        html.forum.topic
+                          .show(
+                            categ,
+                            topic,
+                            posts,
+                            Some(err -> captcha),
+                            unsub,
+                            canModCateg = canModCateg,
+                          ),
                       ),
+                    json = postFormError(err),
                   ),
                 data =>
                   CreateRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
                     postApi.makePost(categ, topic, data) flatMap {
-                      case Some(post) => Redirect(routes.ForumPost.redirect(post.id)).fuccess
-                      case None       => notFound
+                      case Some(post) =>
+                        negotiate(
+                          html = Redirect(routes.ForumPost.redirect(post.id)).fuccess,
+                          json = jsonView.newPost(topic, post, ctx.me) dmap { JsonOk(_) },
+                        )
+                      case None => notFound
                     }
-                  }(rateLimitedFu),
+                  }(tooManyPosts),
               )
         }
       }
@@ -83,30 +100,34 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
       implicit val req = ctx.body
       val form         = forms.postEdit.bindFromRequest()
       // give the text back, so that it isn't lost
-      def refused(status: Status, reason: String) =
-        status(s"$reason\n\n${trans.editWasNotSaved.txt()}\n\n${~form.data.get("changes")}")
-      form.fold(
-        _ =>
-          refused(
-            BadRequest,
-            trans.postLengthXToY.txt(3, lila.forum.ForumForm.maxTextLength),
+      def notSaved(status: Status, reason: String) =
+        negotiate(
+          html = status(
+            s"$reason\n\n${trans.editWasNotSaved.txt()}\n\n${~form.data.get("changes")}",
           ).fuccess,
+          json = status(jsonError(reason)).fuccess,
+        )
+      form.fold(
+        _ => notSaved(BadRequest, textLengthError),
         data =>
           CreateRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
             postApi.get(postId) flatMap {
-              case None => refused(NotFound, trans.postNoLongerExists.txt()).fuccess
+              case None => notSaved(NotFound, trans.postNoLongerExists.txt())
               case Some((topic, post)) =>
                 isGrantedWrite(topic.categId) flatMap {
-                  case false =>
-                    refused(Forbidden, trans.cannotPostToCategory.txt()).fuccess
+                  case false => notSaved(Forbidden, trans.cannotPostToCategory.txt())
                   case true =>
-                    postApi.editPost(topic, post, data.changes, me) map {
-                      case Left(reason)   => refused(BadRequest, reason.txt())
-                      case Right(newPost) => Redirect(routes.ForumPost.redirect(newPost.id))
+                    postApi.editPost(topic, post, data.changes, me) flatMap {
+                      case Left(reason) => notSaved(BadRequest, reason.txt())
+                      case Right(newPost) =>
+                        negotiate(
+                          html = Redirect(routes.ForumPost.redirect(newPost.id)).fuccess,
+                          json = jsonView.post(topic, newPost, me.some) dmap { JsonOk(_) },
+                        )
                     }
                 }
             }
-          }(refused(TooManyRequests, trans.tooManyRequests.txt()).fuccess),
+          }(notSaved(TooManyRequests, trans.tooManyRequests.txt())),
       )
     }
 
@@ -125,11 +146,18 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
   def react(id: String, reaction: String, v: Boolean) =
     Auth { implicit ctx => me =>
       OptionFuResult(postApi.get(id)) { case (topic, post) =>
-        isGrantedReact(topic.categId) flatMap {
-          _ ?? postApi.react(post, me, reaction, v)
-        } map {
-          _ ?? { newPost =>
-            Ok(views.html.forum.post.reactions(newPost, canReact = true))
+        isGrantedReact(topic.categId) flatMap { granted =>
+          granted ?? postApi.react(post, me, reaction, v) flatMap { newPost =>
+            negotiate(
+              html = fuccess {
+                newPost ?? { p => Ok(views.html.forum.post.reactions(p, canReact = true)) }
+              },
+              json = newPost match {
+                case Some(p) => JsonOk(Json.obj("reactions" -> jsonView.reactions(p))).fuccess
+                case None if granted => notFoundJson()
+                case None            => refused(Forbidden, trans.cannotPostToCategory)
+              },
+            )
           }
         }
       }
@@ -137,9 +165,12 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
 
   def redirect(id: String) =
     Open { implicit ctx =>
-      OptionResult(postApi.urlData(id, ctx.me)) {
-        case lila.forum.PostUrlData(categ, topic, page, number) =>
-          Redirect(routes.ForumTopic.show(categ, topic, page).url + "#" + number)
+      OptionFuResult(postApi.urlData(id, ctx.me)) {
+        case data @ lila.forum.PostUrlData(categ, topic, page, number) =>
+          negotiate(
+            html = Redirect(routes.ForumTopic.show(categ, topic, page).url + "#" + number).fuccess,
+            json = JsonOk(jsonView.urlData(data)).fuccess,
+          )
       }
     }
 }

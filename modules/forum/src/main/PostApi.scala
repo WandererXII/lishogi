@@ -144,11 +144,15 @@ final class PostApi(
     get(postId) flatMap {
       case Some((_, post)) if !post.visibleBy(forUser) => fuccess(none[PostUrlData])
       case Some((topic, post)) =>
-        env.postRepo.forUser(forUser).countBefore(topic.id, post.createdAt) dmap { nb =>
-          val page = nb / maxPerPage.value + 1
+        pageOf(post, forUser) dmap { page =>
           PostUrlData(topic.categId, topic.slug, page, post.number).some
         }
       case _ => fuccess(none)
+    }
+
+  def pageOf(post: Post, forUser: Option[User]): Fu[Int] =
+    env.postRepo.forUser(forUser).countBefore(post.topicId, post.createdAt) dmap {
+      _ / maxPerPage.value + 1
     }
 
   def get(postId: String): Fu[Option[(Topic, Post)]] =

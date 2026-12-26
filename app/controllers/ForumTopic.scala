@@ -16,7 +16,7 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
     new lila.memo.RateLimit[IpAddress](2, 5.minutes, key = "forum.topic")
 
   private def noUserTopics(implicit ctx: Context) =
-    fuccess(Forbidden(lila.i18n.I18nKeys.cannotPostToCategory.txt()))
+    refused(Forbidden, lila.i18n.I18nKeys.cannotPostToCategory)
 
   def form(categSlug: String) =
     Auth { implicit ctx => _ =>
@@ -44,15 +44,23 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
               .bindFromRequest()
               .fold(
                 err =>
-                  forms.anyCaptcha map { captcha =>
-                    BadRequest(html.forum.topic.form(categ, err, captcha))
-                  },
+                  negotiate(
+                    html = forms.anyCaptcha map { captcha =>
+                      BadRequest(html.forum.topic.form(categ, err, captcha))
+                    },
+                    json = postFormError(err),
+                  ),
                 data =>
                   CreateRateLimit(HTTPRequest lastRemoteAddress ctx.req) {
-                    topicApi.makeTopic(categ, data, me) map { topic =>
-                      Redirect(routes.ForumTopic.show(categ.slug, topic.slug, 1))
+                    topicApi.makeTopic(categ, data, me) flatMap { topic =>
+                      negotiate(
+                        html = Redirect(routes.ForumTopic.show(categ.slug, topic.slug, 1)).fuccess,
+                        json = JsonOk(
+                          Json.obj("categ" -> categ.slug, "topic" -> topic.slug),
+                        ).fuccess,
+                      )
                     }
-                  }(rateLimitedFu),
+                  }(tooManyPosts),
               )
         }
       }
@@ -61,16 +69,26 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
   def show(categSlug: String, slug: String, page: Int) =
     Open { implicit ctx =>
       NotForKids {
-        OptionFuOk(topicApi.show(categSlug, slug, page, ctx.me)) { case (categ, topic, posts) =>
-          for {
-            unsub    <- ctx.userId ?? env.timeline.status(s"forum:${topic.id}")
-            canWrite <- isGrantedWrite(categSlug)
-            form <-
-              (!posts.hasNextPage && canWrite && topic.open && !topic.isOld) ?? forms.postWithCaptcha
-                .map(_.some)
-            canModCateg <- isGrantedMod(categ.slug)
-            _ <- env.user.lightUserApi preloadMany posts.currentPageResults.flatMap(_.userId)
-          } yield html.forum.topic.show(categ, topic, posts, form, unsub, canModCateg = canModCateg)
+        OptionFuResult(topicApi.show(categSlug, slug, page, ctx.me)) { case (categ, topic, posts) =>
+          isGrantedWrite(categSlug) flatMap { canWrite =>
+            negotiate(
+              html =
+                for {
+                  unsub <- ctx.userId ?? env.timeline.status(s"forum:${topic.id}")
+                  form <-
+                    (!posts.hasNextPage && canWrite && topic.open && !topic.isOld) ??
+                      forms.postWithCaptcha.map(_.some)
+                  canModCateg <- isGrantedMod(categ.slug)
+                  _ <- env.user.lightUserApi preloadMany posts.currentPageResults.flatMap(_.userId)
+                } yield Ok(
+                  html.forum.topic.show(categ, topic, posts, form, unsub, canModCateg = canModCateg),
+                ),
+              json = for {
+                canReact <- isGrantedReact(categSlug)
+                json     <- jsonView.topic(categ, topic, posts, canWrite, canReact, ctx.me)
+              } yield JsonOk(json),
+            )
+          }
         }
       }
     }

@@ -13,22 +13,29 @@ final class ForumCateg(env: Env) extends LilaController(env) with ForumControlle
         for {
           teamIds <- ctx.userId ?? teamCache.teamIdsList
           categs  <- categApi.list(teamIds, ctx.me)
-          _       <- env.user.lightUserApi preloadMany categs.flatMap(_.lastPostUserId)
-        } yield html.forum.categ.index(categs)
+          res <- negotiate(
+            html = env.user.lightUserApi.preloadMany(categs.flatMap(_.lastPostUserId)) inject
+              Ok(html.forum.categ.index(categs)),
+            json = jsonView.index(categs) dmap { JsonOk(_) },
+          )
+        } yield res
       }
     }
 
   def show(slug: String, page: Int) =
     Open { implicit ctx =>
       NotForKids {
-        OptionFuOk(categApi.show(slug, page, ctx.me)) { case (categ, topics) =>
+        OptionFuResult(categApi.show(slug, page, ctx.me)) { case (categ, topics) =>
           for {
             canWrite    <- isGrantedWrite(categ.slug)
             stickyPosts <- (page == 1) ?? env.forum.topicApi.getSticky(categ, ctx.me)
-            _ <- env.user.lightUserApi preloadMany topics.currentPageResults.flatMap(
-              _.lastPostUserId,
+            res <- negotiate(
+              html = env.user.lightUserApi.preloadMany(
+                topics.currentPageResults.flatMap(_.lastPostUserId),
+              ) inject Ok(html.forum.categ.show(categ, topics, canWrite, stickyPosts)),
+              json = jsonView.categ(categ, topics, stickyPosts, canWrite) dmap { JsonOk(_) },
             )
-          } yield html.forum.categ.show(categ, topics, canWrite, stickyPosts)
+          } yield res
         }
       }
     }

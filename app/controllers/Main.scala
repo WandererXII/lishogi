@@ -14,6 +14,7 @@ import akka.pattern.ask
 import lila.app._
 import lila.app.makeTimeout.large
 import lila.common.HTTPRequest
+import lila.hub.actorApi.captcha.AnyCaptcha
 import lila.hub.actorApi.captcha.ValidCaptcha
 
 final class Main(
@@ -53,6 +54,19 @@ final class Main(
     }
 
   def handlerNotFound(req: RequestHeader) = reqToCtx(req) map renderNotFound
+
+  def captcha =
+    Open { _ =>
+      (env.hub.captcher.actor ? AnyCaptcha).mapTo[lila.common.Captcha] map { c =>
+        JsonOk(
+          Json.obj(
+            "gameId" -> c.gameId,
+            "sfen"   -> c.sfen,
+            "hint"   -> c.hint,
+          ),
+        ).noCache
+      }
+    }
 
   def captchaCheck(id: String) =
     Open { implicit ctx =>
