@@ -28,6 +28,7 @@ case class Challenge(
     expiresAt: DateTime,
     open: Option[Boolean] = none,
     tourInfo: Option[Challenge.TournamentInfo] = none,
+    declineReason: Option[Challenge.DeclineReason] = none,
 ) {
 
   import Challenge._
@@ -121,6 +122,38 @@ object Challenge {
     case object Accepted extends Status(40)
     val all                            = List(Created, Offline, Canceled, Declined, Accepted)
     def apply(id: Int): Option[Status] = all.find(_.id == id)
+  }
+
+  sealed abstract class DeclineReason(val trans: lila.i18n.I18nKey) {
+    val key = s"${toString.head.toLower}${toString.tail}"
+  }
+  object DeclineReason {
+    import lila.i18n.{ I18nKeys => T }
+    case object Generic     extends DeclineReason(T.challengeDeclineGeneric)
+    case object Later       extends DeclineReason(T.challengeDeclineLater)
+    case object TooFast     extends DeclineReason(T.challengeDeclineTooFast)
+    case object TooSlow     extends DeclineReason(T.challengeDeclineTooSlow)
+    case object TimeControl extends DeclineReason(T.challengeDeclineTimeControl)
+    case object Rated       extends DeclineReason(T.challengeDeclineRated)
+    case object Casual      extends DeclineReason(T.challengeDeclineCasual)
+    case object Standard    extends DeclineReason(T.challengeDeclineStandard)
+    case object Variant     extends DeclineReason(T.challengeDeclineVariant)
+    case object NoBot       extends DeclineReason(T.challengeDeclineNoBot)
+    case object OnlyBot     extends DeclineReason(T.challengeDeclineOnlyBot)
+    val all: List[DeclineReason] = List(
+      Generic,
+      Later,
+      TooFast,
+      TooSlow,
+      TimeControl,
+      Rated,
+      Casual,
+      Standard,
+      Variant,
+      NoBot,
+      OnlyBot,
+    )
+    def apply(key: String): DeclineReason = all.find(_.key == key) | Generic
   }
 
   case class Rating(int: Int, provisional: Boolean) {

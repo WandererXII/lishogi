@@ -108,7 +108,8 @@ final class ChallengeApi(
       case _ => fuccess(socketReload(id))
     }
 
-  def decline(c: Challenge): Funit = end(c, Event.Decline(c))(repo.decline(c))
+  def decline(c: Challenge, reason: Option[DeclineReason] = none): Funit =
+    end(c, Event.Decline(c))(repo.decline(c, reason))
 
   // in the queue, so it can't interleave with an accept
   private def end(c: Challenge, event: Any)(update: => Fu[Boolean]): Funit =

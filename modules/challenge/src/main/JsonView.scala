@@ -40,9 +40,16 @@ final class JsonView(
       "out" -> a.out.map(apply(Direction.Out.some)),
     )
 
-  def show(challenge: Challenge, socketVersion: SocketVersion, direction: Option[Direction]) =
+  def show(challenge: Challenge, socketVersion: SocketVersion, direction: Option[Direction])(
+      implicit lang: play.api.i18n.Lang,
+  ) =
     Json.obj(
-      "challenge"     -> apply(direction)(challenge),
+      "challenge" -> {
+        val reason = direction.isDefined ?? challenge.declineReason
+        apply(direction)(challenge)
+          .add("declineReason" -> reason.map(_.trans.txt()))
+          .add("declineReasonKey" -> reason.map(_.key))
+      },
       "socketVersion" -> socketVersion.value,
     )
 

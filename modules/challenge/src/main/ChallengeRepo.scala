@@ -194,8 +194,14 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
 
   def offline(challenge: Challenge) = setStatus(challenge, Status.Offline, Some(_ plusHours 3))
   def cancel(challenge: Challenge)  = setStatus(challenge, Status.Canceled, Some(_ plusHours 3))
-  def decline(challenge: Challenge) = setStatus(challenge, Status.Declined, Some(_ plusHours 3))
-  def accept(challenge: Challenge)  = setStatus(challenge, Status.Accepted, Some(_ plusHours 3))
+  def decline(challenge: Challenge, reason: Option[DeclineReason]) =
+    setStatus(
+      challenge,
+      Status.Declined,
+      Some(_ plusHours 3),
+      reason ?? { r => $doc("declineReason" -> r) },
+    )
+  def accept(challenge: Challenge) = setStatus(challenge, Status.Accepted, Some(_ plusHours 3))
 
   def statusById(id: Challenge.ID) = coll.primitiveOne[Status]($id(id), "status")
 
@@ -204,6 +210,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
       challenge: Challenge,
       status: Status,
       expiresAt: Option[DateTime => DateTime],
+      extra: Bdoc = $empty,
   ): Fu[Boolean] =
     coll.update
       .one(
@@ -212,7 +219,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
           "$set" -> $doc(
             "status"    -> status.id,
             "expiresAt" -> expiresAt.fold(inTwoWeeks) { _(DateTime.now) },
-          ),
+          ).++(extra),
         ),
       )
       .dmap(_.n > 0)

@@ -145,9 +145,14 @@ final class Challenge(
     }
 
   def decline(id: String) =
-    Auth { implicit ctx => me =>
+    AuthBody { implicit ctx => me =>
+      implicit val req = ctx.body
       OptionFuResult(api byId id) { c =>
-        if (c.destUserId has me.id) okWhenDone(api decline c)
+        if (c.destUserId has me.id) okWhenDone {
+          import play.api.data._
+          val reason = Form(Forms.single("reason" -> Forms.text)).bindFromRequest().value
+          api.decline(c, reason map ChallengeModel.DeclineReason.apply)
+        }
         else notFound
       }
     }
