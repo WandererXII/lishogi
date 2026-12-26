@@ -63,6 +63,9 @@ function moveMenu(ctrl: RoundController, path: Tree.Path): MoveMenu {
       ctrl.forecast.isSaved(path) || ctrl.forecast.isUnsaved(path)
         ? menuAction(icons.trashBin, i18n('deleteFromHere'), () => ctrl.forecast.removeFrom(path))
         : null,
+      ctrl.variations.includes(path)
+        ? menuAction(icons.trashBin, i18n('deleteFromHere'), () => ctrl.variations.removeFrom(path))
+        : null,
     ],
   };
 }
@@ -160,7 +163,7 @@ function col1Button(ctrl: RoundController, dir: number, icon: string, disabled: 
 export function render(ctrl: RoundController): VNode | undefined {
   const col1 = isCol1();
   const moves =
-    (ctrl.replayEnabledByPref() || ctrl.forecast.hasVariations()) &&
+    (ctrl.replayEnabledByPref() || ctrl.forecast.hasVariations() || ctrl.variations.exist()) &&
     h(
       `div.moves.move-list${col1 ? '' : '.tview2.tview2-column'}`,
       {

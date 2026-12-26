@@ -68,6 +68,7 @@ import * as speech from './speech';
 import * as title from './title';
 import TransientMove from './transient-move';
 import * as util from './util';
+import VariationsController from './variations';
 import { gameOverModal, hasGameOverModal } from './view/game-over-modal';
 import { userTxt } from './view/user';
 import * as xhr from './xhr';
@@ -95,9 +96,10 @@ export default class RoundController {
   tree: TreeWrapper;
   path!: Tree.Path;
   node!: Tree.Node;
-  // moves of the game, conditional premoves branch off the last one
+  // moves of the game, without conditional premoves and variations
   mainline!: Tree.Node[];
   forecast: ForecastController;
+  variations: VariationsController;
 
   firstSeconds = true;
   flip = false;
@@ -134,6 +136,7 @@ export default class RoundController {
     const d = this.data;
 
     this.forecast = new ForecastController(this);
+    this.variations = new VariationsController(this);
     this.tree = makeTree(round.buildTree(d));
     this.setPath(treePath.fromNodeList(gameNodes(this.tree.root)));
     this.forecast.load();
@@ -350,13 +353,15 @@ export default class RoundController {
     const { forecast, node } = this;
     const myTurn = (node.ply % 2 === 0 ? 'sente' : 'gote') === this.data.player.color;
     if (
-      !this.isPlaying() ||
-      forecast.phase() === 'stale' ||
-      (!forecast.active && (this.replaying() || !(myTurn || forecast.canStart())))
+      !this.variations.enabled() &&
+      (!this.isPlaying() ||
+        forecast.phase() === 'stale' ||
+        (!forecast.active && (this.replaying() || !(myTurn || forecast.canStart()))))
     )
       return { moves: new Map(), drops: new Map() };
     const pos = this.position(node);
-    const illegal = !!this.data.game.isProMode && myTurn && !forecast.active;
+    const illegal =
+      !!this.data.game.isProMode && myTurn && !forecast.active && !this.variations.enabled();
     return { moves: util.getMoveDests(pos, illegal), drops: util.getDropDests(pos, illegal) };
   };
 
@@ -367,8 +372,9 @@ export default class RoundController {
     const phase = this.forecast.phase();
     return {
       turnColor,
-      activeColor:
-        !this.isPlaying() || phase === 'stale' || (!phase && this.replaying())
+      activeColor: this.variations.enabled()
+        ? turnColor
+        : !this.isPlaying() || phase === 'stale' || (!phase && this.replaying())
           ? undefined
           : phase
             ? turnColor
@@ -442,7 +448,9 @@ export default class RoundController {
   nextPath = (): Tree.Path => {
     const next = this.node.children[0];
     // conditional premoves aren't entered by going through the game
-    return next && (this.forecast.active || this.replaying()) ? this.path + next.id : this.path;
+    return next && (this.forecast.active || this.variations.enabled() || this.replaying())
+      ? this.path + next.id
+      : this.path;
   };
 
   userJumpPlyDelta = (plyDelta: Ply): void =>
@@ -541,6 +549,10 @@ export default class RoundController {
   };
 
   sendUsi = (usi: Usi, meta: sg.MoveMetadata): void => {
+    if (this.variations.enabled()) {
+      this.variations.play(usi);
+      return;
+    }
     if (this.forecast.active || this.forecast.canStart()) {
       this.forecast.play(usi);
       return;
@@ -727,8 +739,10 @@ export default class RoundController {
     const { ply } = this.node;
     const nbNodes = this.mainline.length;
     const premoving = this.forecast.active;
-    const premovePath = this.path;
-    const premoveNodes = this.tree.getNodeList(premovePath);
+    const path = this.path;
+    const premoveNodes = this.tree.getNodeList(path);
+    const variationsTree = this.variations.exist() ? this.tree : undefined;
+    const gamePath = this.gamePath();
     this.tree = makeTree(round.buildTree(d));
     this.setPath(treePath.fromNodeList(gameNodes(this.tree.root)));
     if (this.mainline.length !== nbNodes) this.clock?.resetByoTicks();
@@ -738,12 +752,16 @@ export default class RoundController {
     d.userTv ??= this.data.userTv;
     this.data = d;
     if (premoving && this.forecast.enabled()) {
-      this.path = premovePath;
+      this.path = path;
       this.forecast.load(premoveNodes);
-      this.setPath(premovePath);
+      this.setPath(path);
     } else {
       this.forecast.clear();
       this.forecast.load();
+    }
+    if (variationsTree && this.variations.enabled() && this.gamePath() === gamePath) {
+      this.tree = variationsTree;
+      this.setPath(path);
     }
     this.shouldSendMoveTime = false;
     this.cancelMoveOrDrop();
@@ -752,7 +770,7 @@ export default class RoundController {
       this.clock.setClock(d, d.clock!.sente, d.clock!.gote, d.clock!.sPeriods, d.clock!.gPeriods);
     if (this.corresClock && d.correspondence)
       this.corresClock.update(d.correspondence.sente, d.correspondence.gote);
-    if (!this.replaying() || this.forecast.active) ground.reload(this);
+    if (!this.replaying() || this.forecast.active || this.variations.enabled()) ground.reload(this);
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();
@@ -762,7 +780,7 @@ export default class RoundController {
     this.onChange();
     this.setLoading(false);
     if (this.keyboardMove) {
-      const node = this.forecast.active ? this.node : this.lastNode();
+      const node = this.forecast.active || this.variations.enabled() ? this.node : this.lastNode();
       this.keyboardMove.update({ sfen: node.sfen, lastSquare: this.nodeDest(node) });
     }
   };
@@ -789,6 +807,14 @@ export default class RoundController {
       this.reload(d);
     }
     this.shogiground.stop();
+    if (this.variations.enabled()) {
+      // the board may still show a move that didn't make it into the game
+      ground.reload(this);
+      this.keyboardMove?.update({
+        sfen: this.node.sfen,
+        lastSquare: this.nodeDest(this.node),
+      });
+    }
     this.impasseHelp = false;
     if (o.ratingDiff) {
       d.player.ratingDiff = o.ratingDiff[d.player.color];

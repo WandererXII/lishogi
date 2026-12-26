@@ -107,6 +107,7 @@ export default class ForecastController {
   hasVariations = (): boolean => !!this.ctrl.lastNode().children.length;
 
   isUnsaved = (path: Tree.Path): boolean => {
+    if (this.ctrl.variations.enabled()) return false;
     const end = this.ctrl.gamePath();
     return path !== end && treePath.contains(path, end) && !this.saved.has(path);
   };
@@ -120,6 +121,7 @@ export default class ForecastController {
 
   // called when the user moves around in the tree
   onJump = (): void => {
+    if (this.ctrl.variations.enabled()) return;
     const { path } = this.ctrl;
     const end = this.ctrl.gamePath();
     const was = this.base;
@@ -142,7 +144,7 @@ export default class ForecastController {
     const node = this.phase() !== 'stale' && round.nextNode(ctrl.data, ctrl.node, usi);
     if (node) {
       const path = ctrl.tree.addNode(node, ctrl.path)!;
-      this.markVariations();
+      markVariations(ctrl.lastNode());
       ctrl.jump(path, false);
     } else ctrl.jump(ctrl.path);
     ctrl.redraw();
@@ -168,7 +170,7 @@ export default class ForecastController {
     if (saved) this.store(lines);
     else {
       ctrl.tree.deleteNodeAt(path);
-      this.markVariations();
+      markVariations(ctrl.lastNode());
     }
   };
 
@@ -277,7 +279,7 @@ export default class ForecastController {
         this.saved.add(path);
       }
     }
-    this.markVariations();
+    markVariations(this.ctrl.lastNode());
   };
 
   private replaceLines = (lines: Line[]): void => {
@@ -294,13 +296,7 @@ export default class ForecastController {
     });
     this.setLines(this.lines);
     if (this.active) tree.addNodes(kept.slice(1).map(copy), treePath.root);
-    this.markVariations();
-  };
-
-  // else the first one would be taken for a move of the game
-  private markVariations = (): void => {
-    const first = this.ctrl.lastNode().children[0];
-    if (first) first.forceVariation = true;
+    markVariations(this.ctrl.lastNode());
   };
 }
 
@@ -341,6 +337,12 @@ function canCapture({ selected, ...s }: State, key: Key): boolean {
   if (!selected) return !!s.selectedPiece && s.activeColor !== s.turnColor;
   if (s.activeColor === s.turnColor) return !!s.movable.dests?.get(selected)?.includes(key);
   return s.premovable.enabled && !!s.premovable.generate?.(selected, s.pieces).includes(key);
+}
+
+// else the first one would be taken for a move of the game
+export function markVariations(lastNode: Tree.Node): void {
+  const first = lastNode.children[0];
+  if (first) first.forceVariation = true;
 }
 
 export const gameNodes = (root: Tree.Node): Tree.Node[] =>
