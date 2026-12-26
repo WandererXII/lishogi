@@ -1,5 +1,6 @@
 import { icons } from 'common/icons';
 import { i18n } from 'i18n';
+import { localGlyphMenu } from 'shogi/glyphs';
 import {
   analysisLink,
   copyUrlAction,
@@ -43,10 +44,12 @@ function moveMenu(ctrl: Controller, path: Tree.Path): MoveMenu {
   const tree = ctrl.getTree();
   const nodes = tree.getNodeList(path);
   const solved = ctrl.vm.mode === 'view';
+  const node = nodes[nodes.length - 1];
   return {
-    node: nodes[nodes.length - 1],
+    node,
     offset: plyOffset(tree.root),
     items: [
+      localGlyphMenu(node, true, glyphs => ctrl.setLocalGlyphs(glyphs, path)),
       copyUrlAction(`/training/${ctrl.getData().puzzle.id}`),
       solved ? analysisLink('standard', nodes, ctrl.vm.pov) : null,
       solved && !tree.pathIsMainline(path)

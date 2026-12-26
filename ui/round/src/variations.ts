@@ -39,6 +39,7 @@ export default class VariationsController {
     const { ctrl } = this;
     if (treePath.contains(ctrl.path, path)) ctrl.userJump(treePath.init(path), true);
     ctrl.tree.deleteNodeAt(path);
+    ctrl.restoreLocalGlyphs();
     markVariations(ctrl.lastNode());
   };
 }

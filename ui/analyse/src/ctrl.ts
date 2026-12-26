@@ -127,7 +127,7 @@ export default class AnalyseCtrl {
   offeringRematch = false;
 
   pvUsiQueue: Usi[] = []; // starts with the move waiting for a reply
-  localWork = false; // moves that a page reload would lose
+  localWork = false; // moves and glyphs that a page reload would lose
 
   constructor(
     readonly opts: AnalyseOpts,
@@ -662,6 +662,12 @@ export default class AnalyseCtrl {
     if (treePath.contains(this.path, path)) this.userJump(treePath.init(path));
     else this.jump(this.path);
     if (this.study) this.study.deleteNode(path);
+  }
+
+  setLocalGlyphs(glyphs: Tree.Glyph[], path: Tree.Path): void {
+    this.tree.setLocalGlyphsAt(glyphs, path);
+    this.localWork = true;
+    if (path === this.path) this.setAutoShapes();
   }
 
   promote(path: Tree.Path, toMainline: boolean): void {

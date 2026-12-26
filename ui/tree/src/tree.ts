@@ -15,6 +15,7 @@ export interface TreeWrapper {
   setCommentAt(comment: Tree.Comment, path: Tree.Path): Tree.Node | undefined;
   deleteCommentAt(id: string, path: Tree.Path): Tree.Node | undefined;
   setGlyphsAt(glyphs: Tree.Glyph[], path: Tree.Path): Tree.Node | undefined;
+  setLocalGlyphsAt(glyphs: Tree.Glyph[], path: Tree.Path): Tree.Node | undefined;
   setClockAt(clock: Tree.Clock | undefined, path: Tree.Path): Tree.Node | undefined;
   pathIsMainline(path: Tree.Path): boolean;
   pathIsForcedVariation(path: Tree.Path): boolean;
@@ -192,6 +193,13 @@ export function build(root: Tree.Node): TreeWrapper {
   function setGlyphsAt(glyphs: Tree.Glyph[], path: Tree.Path) {
     return updateAt(path, node => {
       node.glyphs = glyphs;
+      node.localGlyphs = undefined;
+    });
+  }
+
+  function setLocalGlyphsAt(glyphs: Tree.Glyph[], path: Tree.Path) {
+    return updateAt(path, node => {
+      node.localGlyphs = glyphs;
     });
   }
 
@@ -222,6 +230,7 @@ export function build(root: Tree.Node): TreeWrapper {
     setCommentAt,
     deleteCommentAt,
     setGlyphsAt,
+    setLocalGlyphsAt,
     setClockAt(clock: Tree.Clock | undefined, path: Tree.Path) {
       return updateAt(path, node => {
         node.clock = clock;

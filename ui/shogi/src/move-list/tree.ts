@@ -3,7 +3,7 @@ import { type Classes, h, type VNode } from 'snabbdom';
 import { ops as treeOps, path as treePath } from 'tree';
 import { type CommentOpts, renderInlineComments, renderMainlineComments } from './comments';
 import { isMenuOpenAt } from './context-menu';
-import { glyphClasses, renderIndex, renderMove, type Score } from './move';
+import { glyphClasses, renderIndex, renderMove, type Score, shownGlyphs } from './move';
 
 export type Conceal = 'conceal' | 'hide' | null;
 
@@ -180,7 +180,7 @@ function renderMoveOf(
         active: path === opts.path,
         current: path === opts.currentPath,
         'context-menu': isMenuOpenAt(path),
-        ...glyphClasses(showGlyphs ? node.glyphs : undefined),
+        ...glyphClasses(shownGlyphs(node, showGlyphs)),
         ...opts.moveClasses?.(node, path, isMainline),
         ...(conceal ? { [conceal]: true } : {}),
       },

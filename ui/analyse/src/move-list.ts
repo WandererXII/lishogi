@@ -7,7 +7,7 @@ import { renderTime } from './clocks';
 import { moveMenu } from './context-menu';
 import type AnalyseCtrl from './ctrl';
 import type { ConcealOf } from './interfaces';
-import { bestEval } from './move-view';
+import { bestEval, showGlyphs } from './move-view';
 
 export function renderMoves(ctrl: AnalyseCtrl, concealOf?: ConcealOf): VNode {
   const showComputer = ctrl.showComputer();
@@ -17,7 +17,7 @@ export function renderMoves(ctrl: AnalyseCtrl, concealOf?: ConcealOf): VNode {
     path: ctrl.path,
     currentPath,
     offset: ctrl.plyOffset(),
-    showGlyphs: !!ctrl.study || showComputer,
+    showGlyphs: showGlyphs(ctrl),
     comments: ctrl.showComments
       ? {
           variant: ctrl.data.game.variant.key,

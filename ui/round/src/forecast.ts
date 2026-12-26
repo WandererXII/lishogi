@@ -170,6 +170,7 @@ export default class ForecastController {
     if (saved) this.store(lines);
     else {
       ctrl.tree.deleteNodeAt(path);
+      ctrl.restoreLocalGlyphs();
       markVariations(ctrl.lastNode());
     }
   };
@@ -296,6 +297,7 @@ export default class ForecastController {
     });
     this.setLines(this.lines);
     if (this.active) tree.addNodes(kept.slice(1).map(copy), treePath.root);
+    this.ctrl.restoreLocalGlyphs();
     markVariations(this.ctrl.lastNode());
   };
 }

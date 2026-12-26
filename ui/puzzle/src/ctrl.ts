@@ -542,6 +542,11 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     redraw();
   }
 
+  function setLocalGlyphs(glyphs: Tree.Glyph[], path: Tree.Path): void {
+    tree.setLocalGlyphsAt(glyphs, path);
+    if (path === vm.path) setAutoShapes();
+  }
+
   function userJumpPlyDelta(plyDelta: Ply) {
     // ensure we are jumping to a valid ply
     let maxValidIndex = vm.mainline.length - 1;
@@ -664,6 +669,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
       return tree;
     },
     deleteNode,
+    setLocalGlyphs,
     shogiground,
     makeSgOpts,
     keyboardMove,

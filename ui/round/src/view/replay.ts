@@ -8,6 +8,7 @@ import * as status from 'game/status';
 import { renderResult } from 'game/view/result';
 import { i18n, i18nFormatCapitalized } from 'i18n';
 import { colorName } from 'shogi/color-name';
+import { localGlyphMenu } from 'shogi/glyphs';
 import { copyUrlAction, type MoveMenu, menuAction } from 'shogi/move-list/context-menu';
 import { renderMoveTree } from 'shogi/move-list/tree';
 import { bindMoves, scrollToPath } from 'shogi/move-list/view';
@@ -59,6 +60,7 @@ function moveMenu(ctrl: RoundController, path: Tree.Path): MoveMenu {
     node,
     offset: game.plyOffset(d),
     items: [
+      localGlyphMenu(node, true, glyphs => ctrl.setLocalGlyphs(glyphs, path)),
       inGame ? copyUrlAction(`/${d.game.id}/${d.player.color}#${node.ply}`) : null,
       ctrl.forecast.isSaved(path) || ctrl.forecast.isUnsaved(path)
         ? menuAction(icons.trashBin, i18n('deleteFromHere'), () => ctrl.forecast.removeFrom(path))

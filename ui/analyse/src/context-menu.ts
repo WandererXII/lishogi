@@ -1,13 +1,11 @@
 import { icons } from 'common/icons';
-import { bind } from 'common/snabbdom';
 import { i18n } from 'i18n';
-import { allGlyphs } from 'shogi/glyphs';
+import { glyphMenu, localGlyphMenu } from 'shogi/glyphs';
 import { type MoveMenu, menuAction } from 'shogi/move-list/context-menu';
-import { glyphClasses } from 'shogi/move-list/move';
-import { h, type VNode } from 'snabbdom';
+import type { VNode } from 'snabbdom';
 import { type TreeWrapper, path as treePath } from 'tree';
 import type AnalyseCtrl from './ctrl';
-import type { StudyCtrl } from './study/interfaces';
+import { showGlyphs } from './move-view';
 import * as studyView from './study/study-view';
 
 export function moveMenu(ctrl: AnalyseCtrl, path: Tree.Path): MoveMenu {
@@ -23,7 +21,7 @@ export function moveMenu(ctrl: AnalyseCtrl, path: Tree.Path): MoveMenu {
     node,
     offset: ctrl.plyOffset(),
     items: [
-      ctrl.study?.vm.mode.write ? renderGlyphs(ctrl.study, path, node) : null,
+      renderGlyphs(ctrl, path, node),
       onMainline || !isNestedInsideNested(ctrl.tree, path)
         ? null
         : menuAction(icons.up, i18n('promoteVariation'), () => ctrl.promote(path, false)),
@@ -41,19 +39,13 @@ export function moveMenu(ctrl: AnalyseCtrl, path: Tree.Path): MoveMenu {
   };
 }
 
-function renderGlyphs(study: StudyCtrl, path: Tree.Path, node: Tree.Node): VNode {
-  return h(
-    'div.glyphs',
-    allGlyphs.map(glyph =>
-      h('a', {
-        class: { ...glyphClasses([glyph]), active: !!node.glyphs?.some(g => g.id === glyph.id) },
-        attrs: { 'data-symbol': glyph.symbol, type: 'button', title: glyph.name },
-        hook: bind('click', () => {
-          study.makeChange('toggleGlyph', { id: glyph.id, ch: study.data.chapter.id, path });
-        }),
-      }),
-    ),
-  );
+function renderGlyphs(ctrl: AnalyseCtrl, path: Tree.Path, node: Tree.Node): VNode {
+  const { study } = ctrl;
+  return study?.vm.mode.write
+    ? glyphMenu(node.glyphs ?? [], ({ id }) =>
+        study.makeChange('toggleGlyph', { id, ch: study.data.chapter.id, path }),
+      )
+    : localGlyphMenu(node, showGlyphs(ctrl), glyphs => ctrl.setLocalGlyphs(glyphs, path));
 }
 
 function isNestedInsideNested(tree: TreeWrapper, path: Tree.Path): boolean {

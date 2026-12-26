@@ -60,6 +60,7 @@ export interface Controller extends KeyboardController {
   getData(): PuzzleData;
   getTree(): TreeWrapper;
   deleteNode(path: Tree.Path): void;
+  setLocalGlyphs(glyphs: Tree.Glyph[], path: Tree.Path): void;
   shogiground: SgApi;
   makeSgOpts(): SgConfig;
   viewSolution(): void;

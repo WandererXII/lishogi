@@ -1,9 +1,11 @@
+import { shownGlyphs } from 'shogi/move-list/move';
 import type { DrawShape } from 'shogiground/draw';
 import { makeSquareName, parseUsi } from 'shogiops/util';
 
 export function moveAnnotation(node: Tree.Node): DrawShape[] {
   const symbol =
-    node.glyphs?.[0]?.symbol ?? (node.puzzle === 'fail' ? '?' : node.puzzle ? '!' : undefined);
+    shownGlyphs(node, true)[0]?.symbol ??
+    (node.puzzle === 'fail' ? '?' : node.puzzle ? '!' : undefined);
   const svg = symbol && glyphToSvg[symbol];
   const move = node.usi && parseUsi(node.usi);
   if (!svg || !move) return [];

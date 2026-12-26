@@ -28,6 +28,11 @@ export function glyphClasses(glyphs: Tree.Glyph[] = []): Classes {
   return classes;
 }
 
+// local glyphs are shown even when `showGlyphs` hides the other ones
+export function shownGlyphs(node: Tree.Node, showGlyphs?: boolean): Tree.Glyph[] {
+  return node.localGlyphs ?? (showGlyphs ? node.glyphs : undefined) ?? [];
+}
+
 export function renderPly(ply: Ply, offset = 0): string {
   return `${ply - (offset % 2)}`;
 }
@@ -42,9 +47,10 @@ export function renderNotation(node: Pick<Tree.Node, 'ply' | 'notation'>): VNode
 }
 
 export function renderMove(node: Tree.Node, opts: MoveOpts): MaybeVNodes {
+  const glyphs = shownGlyphs(node, opts.showGlyphs);
   return [
     renderNotation(node),
-    opts.showGlyphs && node.glyphs?.length ? renderGlyphs(node.glyphs) : undefined,
+    glyphs.length ? renderGlyphs(glyphs) : undefined,
     opts.score && renderScore(opts.score),
     opts.movetime ? h('movetime', opts.movetime) : undefined,
   ];

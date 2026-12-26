@@ -100,6 +100,7 @@ export default class RoundController {
   mainline!: Tree.Node[];
   forecast: ForecastController;
   variations: VariationsController;
+  readonly localGlyphs: Map<Tree.Path, Tree.Glyph[]> = new Map();
 
   firstSeconds = true;
   flip = false;
@@ -219,6 +220,19 @@ export default class RoundController {
     this.node = this.tree.nodeAtPath(path);
     this.mainline = gameNodes(this.tree.root);
   }
+
+  setLocalGlyphs = (glyphs: Tree.Glyph[], path: Tree.Path): void => {
+    if (glyphs.length) this.localGlyphs.set(path, glyphs);
+    else this.localGlyphs.delete(path);
+    this.tree.setLocalGlyphsAt(glyphs, path);
+  };
+
+  // forgets the ones of moves that are gone
+  restoreLocalGlyphs = (): void => {
+    this.localGlyphs.forEach((glyphs, path) => {
+      if (!this.tree.setLocalGlyphsAt(glyphs, path)) this.localGlyphs.delete(path);
+    });
+  };
 
   lastNode = (): Tree.Node => this.mainline[this.mainline.length - 1];
 

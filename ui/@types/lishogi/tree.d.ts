@@ -65,6 +65,8 @@ declare global {
       ceval?: ClientEval;
       eval?: ServerEval;
       glyphs?: Glyph[];
+      // set by the user on this page only, shown instead of `glyphs`
+      localGlyphs?: Glyph[];
       clock?: Clock;
       forceVariation?: boolean;
       shapes?: Shape[];
