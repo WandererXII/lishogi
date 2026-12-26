@@ -1,4 +1,5 @@
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/media-queries';
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
@@ -25,6 +26,19 @@ $mq-col3: uniboard.$mq-col3-uniboard;
 
     &__app {
       justify-self: center;
+    }
+  }
+
+  @include breakpoint.breakpoint(media-queries.$mq-subnav-top) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      'app'
+      'under'
+      'side';
+
+    .round__underboard {
+      width: auto;
     }
   }
 

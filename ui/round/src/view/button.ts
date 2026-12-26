@@ -1,3 +1,4 @@
+import { onDropdownDismiss } from 'common/dropdown-menu';
 import { icons } from 'common/icons';
 import type { MaybeVNode, MaybeVNodes } from 'common/snabbdom';
 import { ddloader } from 'common/spinner';
@@ -379,6 +380,47 @@ export function actionsMenu(ctrl: RoundController): VNode[] {
     : ctrl.actionsMenu('dropdown-menu--up.round-actions', i18n('menu'), icons.ellipsis, () =>
         menuActions(ctrl),
       );
+}
+
+export function hasActions(ctrl: RoundController): boolean {
+  const d = ctrl.data;
+  return (
+    !d.player.spectator &&
+    game.playable(d) &&
+    !(ctrl.showPauseButton() && status.prepaused(d)) &&
+    !ctrl.loading &&
+    !ctrl.redirecting
+  );
+}
+
+// the actions menu for the board controls, one column has it next to the resign button
+export function boardMenu(ctrl: RoundController): MaybeVNode {
+  const menu = ctrl.boardMenu;
+  if (!menu.open || !hasActions(ctrl)) return;
+  const close = () => {
+    menu.open = false;
+    ctrl.redraw();
+  };
+  return h(
+    'div.dropdown-menu.dropdown-menu--up.round-actions',
+    {
+      hook: {
+        insert(vnode) {
+          const panel = vnode.elm as HTMLElement;
+          const triggers = Array.from(
+            panel.parentElement!.querySelectorAll<HTMLElement>('[data-act="menu"]'),
+          );
+          panel.addEventListener('click', close);
+          menu.unbind = onDropdownDismiss(panel, triggers, close);
+        },
+        destroy() {
+          menu.open = false;
+          menu.unbind?.();
+        },
+      },
+    },
+    menuActions(ctrl),
+  );
 }
 
 export function opponentGone(ctrl: RoundController): MaybeVNode {

@@ -144,6 +144,7 @@ export const renderTable = (ctrl: RoundController): MaybeVNodes => [
       ? renderTablePlay(ctrl)
       : renderTableEnd(ctrl)),
   renderPlayer(ctrl, 'bottom'),
+  ctrl.nvui ? undefined : replay.renderControls(ctrl),
   /* render clocks after players so they display on top of them in col1,
    * since they occupy the same grid cell. This is required to avoid
    * having two columns with min-content, which causes the horizontal moves

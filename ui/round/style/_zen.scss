@@ -1,3 +1,4 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/variables';
 @use 'pkg:common/abstract/z-index' as z;
 @use 'local';
@@ -21,7 +22,9 @@
 
 body.playing.zen {
   .ricons {
-    margin: 0.5em 0 1em 0;
+    @include breakpoint.breakpoint(local.$mq-col1) {
+      margin: 0.5em 0 1em 0;
+    }
   }
 
   #top {

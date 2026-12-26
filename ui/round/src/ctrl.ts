@@ -113,6 +113,7 @@ export default class RoundController {
   goneBerserk: GoneBerserk = {};
   confirming?: { action: ConfirmableAction; timeout: Timeout };
   actionsMenu: ReturnType<typeof createDropdownMenu>;
+  boardMenu: { open: boolean; unbind?: () => void } = { open: false };
   // will be replaced by view layer
   autoScroll: () => void = () => {};
   challengeRematched = false;

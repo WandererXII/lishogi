@@ -1,16 +1,11 @@
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
 
 .round__app {
   &__table {
-    @extend %box-radius-right, %box-shadow-bottom;
+    @extend %box-radius, %box-shadow;
 
     background: theme.$c-bg-box;
-
-    &.no-clock {
-      @extend %box-radius;
-    }
   }
 }
 
@@ -22,14 +17,6 @@
   line-height: 2;
   background: theme.$c-good;
   color: theme.$c-good-over;
-
-  &-top {
-    border-top-right-radius: variables.$box-radius-size;
-  }
-
-  &-bottom {
-    border-bottom-right-radius: variables.$box-radius-size;
-  }
 
   &.emerg {
     background: theme.$c-bad;

@@ -81,8 +81,26 @@ export function renderClock(ctrl: RoundController, player: Player, position: Pos
           renderBerserk(ctrl, player.color, position),
           isPlayer ? goBerserk(ctrl) : button.moretime(ctrl),
           tourRank(ctrl, player.color, position),
+          renderCountdownLine(player.color, el => {
+            clock.elements[player.color].line = el;
+            setCountdownLine(el, clock.fractionLeft(player.color, clock.millisOf(player.color)));
+          }),
         ],
   );
+}
+
+export function renderCountdownLine(color: Color, update: (el: HTMLElement) => void): VNode {
+  return h('div.countdown-line', {
+    key: color, // a new element when the board is flipped, so the line doesn't animate
+    hook: {
+      create: (_, vnode) => update(vnode.elm as HTMLElement),
+      postpatch: (_, vnode) => update(vnode.elm as HTMLElement),
+    },
+  });
+}
+
+export function setCountdownLine(el: HTMLElement, fraction: number): void {
+  el.style.transform = `scaleX(${Math.min(1, Math.max(0, fraction)).toFixed(4)})`;
 }
 
 function pad2(num: number): string {
@@ -137,6 +155,7 @@ export function updateElements(
       true,
       clock.opts.nvui,
     );
+  if (els.line) setCountdownLine(els.line, clock.fractionLeft(color, millis));
   if (els.clock?.parentElement) {
     const cl = els.clock.parentElement.classList;
     if (

@@ -32,6 +32,10 @@
   .negotiation {
     padding: 0.5em 3%;
     background: theme.$c-bg-zebra;
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      border-top: theme.$border;
+    }
   }
 
   .suggestion {
@@ -140,7 +144,6 @@
     @extend %flex-column;
 
     position: relative; /* for rematch-decline */
-    border-bottom: theme.$border;
     background: theme.$c-bg-zebra;
 
     .fbt {
@@ -190,12 +193,31 @@
       margin-top: variables.$block-gap;
       border-radius: variables.$box-radius-size;
       border-top: none;
-      border-bottom: none;
       overflow: hidden;
 
       > .fbt:first-child {
         border-top: none;
       }
+    }
+  }
+
+  /* the bottom of the box */
+  @include breakpoint.breakpoint(local.$mq-col2) {
+    > :last-child,
+    > :has(+ .ricons.empty) {
+      border-radius: 0 0 variables.$box-radius-size variables.$box-radius-size;
+    }
+
+    > .negotiation:has(+ .ricons.empty) {
+      overflow: hidden;
+    }
+
+    .ricons > .fbt,
+    .resume-button > .resume,
+    .follow-up > :last-child,
+    .follow-up > :has(+ .post-game-study:last-child),
+    .follow-up > form:last-child .fbt {
+      border-radius: inherit;
     }
   }
 
@@ -245,6 +267,14 @@
 
   .resume-button {
     position: relative;
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      border-top: theme.$border;
+
+      .resume-decline {
+        margin-top: 0;
+      }
+    }
 
     .fbt.resume {
       width: 100%;

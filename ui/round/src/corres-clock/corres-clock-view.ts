@@ -2,6 +2,7 @@ import * as status from 'game/status';
 import { i18n, i18nPluralSame } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type { Millis } from '../clock/clock-ctrl';
+import { renderCountdownLine, setCountdownLine } from '../clock/clock-view';
 import type { Position } from '../interfaces';
 import { moretime } from '../view/button';
 import type { CorresClockController } from './corres-clock-ctrl';
@@ -66,6 +67,9 @@ export default function (
         },
       }),
       isPlayer || ctrl.root.nvui ? null : moretime(ctrl.root),
+      ctrl.root.nvui
+        ? null
+        : renderCountdownLine(color, el => setCountdownLine(el, millis / (ctrl.fullTime * 1000))),
     ],
   );
 }

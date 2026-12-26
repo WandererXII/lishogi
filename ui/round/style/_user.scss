@@ -1,5 +1,6 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/theme';
 @use 'local';
 
@@ -68,16 +69,49 @@
   }
 
   @include breakpoint.breakpoint(local.$mq-col2) {
+    @include mixins.box-shadow;
+
     padding: 0.5em 0.5em 0.5em 0.3em;
     line-height: inherit;
+    background: theme.$c-bg-zebra;
 
     a,
     name {
       flex: 1 1 auto;
     }
 
-    img.flag {
-      display: none;
+    /* long names are cut, not the flag after them */
+    .text {
+      display: flex;
+      align-items: center;
+
+      > span {
+        flex: 0 0 auto;
+        white-space: pre;
+      }
+
+      .name {
+        @include mixins.ellipsis;
+
+        flex: 0 1 auto;
+      }
+    }
+
+    .flag {
+      flex: 0 0 auto;
+      margin-right: 2px;
     }
   }
+}
+
+.ruser-top {
+  @extend %box-radius-bottom;
+}
+
+.ruser-bottom {
+  @extend %box-radius-top;
+}
+
+.round__app__table.no-clock ~ .ruser {
+  @extend %box-radius;
 }

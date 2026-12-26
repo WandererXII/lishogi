@@ -1,6 +1,7 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/media-queries';
+@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
 @use 'local';
@@ -18,13 +19,12 @@
   }
   /* overflow: hidden; is not possible because of clock bars and shadows */
   @include breakpoint.breakpoint(local.$mq-col2) {
-    justify-content: space-between;
-    height: 45px;
-
-    &-bottom {
-      /* over the table shadow */
-      z-index: 0;
-    }
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 55px;
+    background: theme.$c-bg-box;
+    container-type: inline-size;
   }
 
   &-turn {
@@ -39,21 +39,24 @@
         white-space: nowrap;
       }
     }
-
-    @include breakpoint.breakpoint(local.$mq-col2) {
-      height: 45px;
-      line-height: 45px;
-    }
   }
 
   .clock-byo {
     display: flex;
     flex-direction: row-reverse;
     min-width: 3em;
-    z-index: -1;
 
     @include breakpoint.breakpoint(local.$mq-col2) {
-      flex-direction: row;
+      display: contents;
+
+      /* the button is on the right, in the same cell */
+      &:has(~ .moretime) .byoyomi {
+        padding-right: 2.6rem;
+      }
+
+      &:has(~ .go-berserk) .byoyomi {
+        padding-right: 3.6rem;
+      }
     }
   }
 
@@ -66,16 +69,22 @@
     opacity: 0.8;
 
     @include breakpoint.breakpoint(local.$mq-col2) {
-      font-size: 1.5rem;
+      grid-area: 1 / 3;
+      justify-self: start;
       flex-direction: row;
-      padding: 0 0.35rem;
+      padding: 0 0.6rem;
+      white-space: nowrap;
+
+      @container (max-width: 270px) {
+        font-size: 1rem;
+        padding-left: 0.35rem;
+      }
     }
   }
 
   .time {
     @extend %roboto;
 
-    background: theme.$c-bg-box;
     font-size: 2.5em;
     font-weight: normal;
     line-height: local.$col1-player-clock-height;
@@ -89,30 +98,63 @@
 
     @include breakpoint.breakpoint(local.$mq-col1) {
       border-radius: variables.$box-radius-size;
-      box-shadow: none;
-      background: none;
       padding: 0 6px;
     }
 
     @include breakpoint.breakpoint(local.$mq-col2) {
       align-items: flex-end;
       font-size: 2.8em;
-      letter-spacing: 0.1em;
-      padding: 0 variables.$block-gap;
+      grid-area: 1 / 2;
+      letter-spacing: 0.03em;
+      padding: 0;
 
       &.hour {
         font-size: 2.7em;
-        letter-spacing: 0.1em;
+
+        @container (max-width: 215px) {
+          font-size: 2.3em;
+        }
       }
     }
   }
 
-  &-top .time {
+  &-top {
     @extend %box-radius-top;
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      border-bottom: theme.$border;
+    }
   }
 
-  &-bottom .time {
-    @extend %box-radius-bottom, %box-shadow-bottom;
+  &-bottom {
+    @extend %box-radius-bottom;
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      @include mixins.box-shadow;
+
+      border-top: theme.$border;
+    }
+  }
+
+  /* the player is hidden */
+  body.playing.zen & {
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      border: none;
+      border-radius: variables.$box-radius-size;
+      overflow: hidden;
+    }
+  }
+
+  /* only text, not a box */
+  &-turn {
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      display: block;
+      height: 45px;
+      line-height: 45px;
+      background: none;
+      border: none;
+      box-shadow: none;
+    }
   }
 
   &-correspondence .time {
@@ -124,11 +166,18 @@
     }
 
     @include breakpoint.breakpoint(local.$mq-col2) {
-      line-height: 1.5em;
+      display: block;
+      line-height: 1.1;
+      text-align: center;
+      white-space: normal;
     }
 
     @include breakpoint.breakpoint(media-queries.$mq-xx-small) {
       font-size: 1.9em;
+
+      @container (max-width: 270px) {
+        font-size: 1.5em;
+      }
     }
   }
 
@@ -154,19 +203,34 @@
     }
   }
 
-  &.running .time {
-    background: theme.$m-secondary_bg-box_mix_30;
-    color: theme.$c-font-clearer;
+  /* the whole row is tinted, but only the time in col1, where the player shares the row */
+  @mixin tint($color) {
+    @include breakpoint.breakpoint(local.$mq-col1) {
+      .time {
+        background: $color;
+      }
+    }
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      background: $color;
+    }
   }
 
-  &.emerg:not(.byo) .time,
-  &.outoftime .time {
-    background-color: theme.$m-bad_bg-box_mix_30;
+  &.running {
+    @include tint(theme.$m-secondary_bg-box_mix_30);
+
+    .time {
+      color: theme.$c-font-clearer;
+    }
   }
 
-  &.emerg.running .time {
-    background-color: theme.$m-bad_bg-box_mix_50;
-    color: theme.$c-font-clearer;
+  &.emerg:not(.byo),
+  &.outoftime {
+    @include tint(theme.$m-bad_bg-box_mix_30);
+  }
+
+  &.emerg.running {
+    @include tint(theme.$m-bad_bg-box_mix_50);
   }
 
   &.over {
@@ -176,9 +240,54 @@
     }
   }
 
+  .countdown-line {
+    display: none;
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      display: block;
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: theme.$c-secondary;
+      transform-origin: left;
+      pointer-events: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.5s linear;
+      }
+    }
+  }
+
+  /* centered on the border between the clock and the player */
+  &-top .countdown-line {
+    bottom: -2px;
+  }
+
+  &-bottom .countdown-line {
+    top: -2px;
+  }
+
+  body.playing.zen &-top .countdown-line {
+    bottom: 0;
+  }
+
+  body.playing.zen &-bottom .countdown-line {
+    top: 0;
+  }
+
+  &.emerg .countdown-line {
+    background: theme.$c-bad;
+  }
+
   .go-berserk {
     font-size: 2.2em;
     padding: 0 0.3em;
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      grid-area: 1 / 3;
+      justify-self: end;
+    }
 
     &:hover {
       color: theme.$c-accent !important;
@@ -194,15 +303,11 @@
     display: none;
 
     @include breakpoint.breakpoint(local.$mq-col2) {
-      order: -1;
+      grid-area: 1 / 1;
+      justify-self: start;
       display: flex;
-      flex: 0 1 auto;
       font-size: 1.7em;
       padding: 0 0.3em;
-    }
-
-    @include breakpoint.breakpoint(local.$mq-col2) {
-      order: inherit;
     }
   }
 
@@ -214,6 +319,13 @@
 
   .moretime {
     opacity: 0.4;
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      grid-area: 1 / 3;
+      justify-self: end;
+      font-size: 1.5em;
+      padding: 0 0.35em 0 0;
+    }
 
     &:hover {
       opacity: 1;

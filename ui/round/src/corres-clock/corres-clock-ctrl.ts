@@ -10,6 +10,7 @@ export interface CorresClockData {
 
 export interface CorresClockController {
   root: RoundController;
+  fullTime: Seconds;
   update(sente: Seconds, gote: Seconds): void;
   tick(color: Color): void;
   millisOf(color: Color): Millis;
@@ -60,6 +61,7 @@ export function ctrl(
 
   return {
     root,
+    fullTime: data.increment,
     millisOf,
     update,
     tick,

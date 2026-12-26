@@ -1,3 +1,4 @@
+import { boardControls } from 'common/board-controls';
 import { icons } from 'common/icons';
 import { isCol1 } from 'common/mobile';
 import type { MaybeVNodes } from 'common/snabbdom';
@@ -14,6 +15,7 @@ import { isHandicap } from 'shogiops/handicaps';
 import { h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import * as util from '../util';
+import { boardMenu, hasActions } from './button';
 import { gameOverModal, hasGameOverModal } from './game-over-modal';
 
 const autoScroll = throttle(100, (cont: HTMLElement, ctrl: RoundController) =>
@@ -64,59 +66,54 @@ function moveMenu(ctrl: RoundController, path: Tree.Path): MoveMenu {
   };
 }
 
-function renderButtons(ctrl: RoundController) {
-  const { path } = ctrl;
-  const end = ctrl.gamePath();
-  const jumps: { icon: string; enabled: boolean; jump: () => void }[] = [
-    { icon: icons.first, enabled: path !== '', jump: () => ctrl.userJump('') },
-    { icon: icons.prev, enabled: path !== '', jump: () => ctrl.userJumpPlyDelta(-1) },
-    { icon: icons.next, enabled: ctrl.nextPath() !== path, jump: () => ctrl.userJumpPlyDelta(1) },
-    {
-      icon: icons.last,
-      enabled: path !== end || ctrl.forecast.active,
-      jump: ctrl.userJumpToEnd,
+export function renderControls(ctrl: RoundController): VNode {
+  const toStart = () => ctrl.path !== '';
+  const toNext = () => ctrl.nextPath() !== ctrl.path;
+  const toEnd = () => ctrl.path !== ctrl.gamePath() || ctrl.forecast.active;
+  // the click handlers are bound only once, so they have to check the current state
+  const jump = (enabled: () => boolean, click: () => void) => ({
+    click: () => {
+      if (enabled()) click();
     },
-  ];
-  return h(
-    'div.buttons',
-    {
-      hook: util.bind(
-        'mousedown',
-        e => {
-          const target = e.target as HTMLElement;
-          const index = Number.parseInt(target.getAttribute('data-jump') || '');
-          if (!isNaN(index)) jumps[index].jump();
-          else {
-            const action =
-              target.getAttribute('data-act') ||
-              (target.parentNode as HTMLElement).getAttribute('data-act');
-            if (action === 'flip') ctrl.flipNow();
-          }
-        },
-        ctrl.redraw,
-      ),
-    },
-    [
-      h('button.fbt.flip', {
-        class: { active: ctrl.flip },
-        attrs: {
+    disabled: !enabled(),
+  });
+  const canOpenMenu = hasActions(ctrl);
+  const menuOpen = canOpenMenu && ctrl.boardMenu.open;
+  return h('div.round__app__controls', [
+    boardControls({
+      col1: [],
+      col2: {
+        left: {
+          act: 'flip',
           title: i18n('flipBoard'),
-          'data-act': 'flip',
-          'data-icon': icons.loop,
+          icon: icons.loop,
+          cls: { active: ctrl.flip },
         },
-      }),
-      ...jumps.map(({ icon, enabled }, i) =>
-        h('button.fbt', {
-          class: { glowing: i === 3 && ctrl.isLate() },
-          attrs: {
-            disabled: !enabled,
-            'data-icon': icon,
-            'data-jump': i,
-          },
-        }),
-      ),
-    ],
-  );
+        right: {
+          act: 'menu',
+          title: i18n('menu'),
+          icon: icons.menu,
+          expanded: menuOpen,
+          cls: { active: menuOpen, disabled: !canOpenMenu },
+        },
+      },
+      onClick(act) {
+        if (act === 'flip') ctrl.flipNow();
+        else if (act === 'menu' && hasActions(ctrl)) {
+          ctrl.boardMenu.open = !ctrl.boardMenu.open;
+          ctrl.redraw();
+        }
+      },
+      jumps: {
+        first: jump(toStart, () => ctrl.userJump('')),
+        prev: jump(toStart, () => ctrl.userJumpPlyDelta(-1)),
+        next: jump(toNext, () => ctrl.userJumpPlyDelta(1)),
+        last: { ...jump(toEnd, ctrl.userJumpToEnd), glowing: ctrl.isLate() },
+        redraw: ctrl.redraw,
+      },
+    }),
+    boardMenu(ctrl),
+  ]);
 }
 
 function initMessage(ctrl: RoundController) {
@@ -188,7 +185,7 @@ export function render(ctrl: RoundController): VNode | undefined {
           class: { impasse: ctrl.impasseHelp },
         },
         [
-          renderButtons(ctrl),
+          h('div.ceval-bar'),
           initMessage(ctrl) ||
             (moves
               ? col1

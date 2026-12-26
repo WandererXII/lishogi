@@ -7,6 +7,8 @@ $mq-col3: uniboard.$mq-col3-uniboard;
 $col1-player-clock-height: 42px;
 $col1-moves-height: 3em;
 
+$table-gap: 9px;
+
 %zen {
   body.playing.zen & {
     display: none;

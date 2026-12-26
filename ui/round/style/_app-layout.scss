@@ -81,7 +81,8 @@
       display: none;
     }
 
-    &__table {
+    &__table,
+    &__controls {
       display: none;
     }
 
@@ -106,7 +107,9 @@
   }
 
   @include breakpoint.breakpoint(local.$mq-col2) {
-    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-rows:
+      auto auto auto local.$table-gap minmax(0, 1fr) auto local.$table-gap auto auto auto
+      minmax(uniboard.$col2-uniboard-controls, auto);
     grid-template-columns:
       var(--col2-uniboard-main-size)
       variables.$block-gap uniboard.$col2-uniboard-table;
@@ -114,15 +117,17 @@
       'board    . clock-top'
       'board    . expi-top'
       'board    . user-top'
+      'board    . .'
       'board    . moves'
       'board    . controls'
+      'board    . .'
       'board    . user-bot'
       'board    . expi-bot'
       'board    . clock-bot'
-      'kb-move  . .';
+      'kb-move  . nav';
 
     .round__app__table {
-      grid-area: 2 / 3 / 8 / 4;
+      grid-area: 5 / 3 / 7 / 4;
     }
 
     .expiration-top {
@@ -161,6 +166,12 @@
     grid-template-columns:
       var(--col3-uniboard-main-size)
       variables.$block-gap uniboard.$col2-uniboard-table;
+  }
+
+  &__controls {
+    grid-area: nav;
+    position: relative;
+    height: uniboard.$col2-uniboard-controls;
   }
 
   &__board {

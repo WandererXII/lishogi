@@ -116,6 +116,12 @@ $c-danger-over: #fff;
   @include breakpoint.breakpoint(local.$mq-col2) {
     box-shadow: none;
     border-radius: 0;
+    border-bottom: none;
+
+    // the menu is in the board controls
+    .dropdown-menu-open {
+      display: none;
+    }
   }
 }
 
