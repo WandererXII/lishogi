@@ -2,7 +2,12 @@ package lila.study
 
 import org.specs2.mutable._
 
+import shogi.format.Glyph
+import shogi.format.Glyphs
 import shogi.variant
+
+import lila.tree.Node.Comment
+import lila.tree.Node.Comments
 
 class NotationExportTest extends Specification {
 
@@ -55,6 +60,79 @@ class NotationExportTest extends Specification {
     }
     "be omitted" in {
       moves(false).forall(m => m.secondsSpent.isEmpty && m.secondsTotal.isEmpty) must beTrue
+    }
+  }
+
+  "glyphs" should {
+    val root     = NotationImport(kif, Nil).toOption.get.root
+    val mainPath = Path(root.mainline.take(3).map(_.id))
+
+    def comment(text: String) =
+      Comment(Comment.Id.make, Comment.Text(text), Comment.Author.Unknown)
+
+    def roundTrip(path: Path, glyphs: List[Glyph], comments: String*): RootOrNode = {
+      val annotated = root.withChildren {
+        _.updateAt(
+          path,
+          _.copy(
+            glyphs = Glyphs.fromList(glyphs),
+            comments = Comments(comments.toList.map(comment)),
+          ),
+        )
+      }.get
+      val out = shogi.format.kif
+        .Kif(
+          NotationDump.toMoves(annotated, variant.Standard)(flags(clocks = false)).toList,
+          None,
+          variant.Standard,
+        )
+        .toString
+      NotationImport(out, Nil).toOption.flatMap(_.root.nodeAt(path)).get
+    }
+
+    def texts(node: RootOrNode) = node.comments.value.map(_.text.value)
+
+    "survive" in {
+      forall(
+        Glyph.MoveOrDropAssessment.all ::: Glyph.PositionAssessment.all ::: Glyph.Observation.all,
+      ) { glyph =>
+        val node = roundTrip(mainPath, List(glyph))
+        node.glyphs.toList must_== List(glyph)
+        texts(node) must_== Nil
+      }
+    }
+    "survive together with comments" in {
+      val glyphs = List(
+        Glyph.MoveOrDropAssessment.interesting,
+        Glyph.PositionAssessment.senteQuiteBetter,
+        Glyph.Observation.novelty,
+        Glyph.Observation.attack,
+      )
+      val node = roundTrip(mainPath, glyphs, "one", "two")
+      node.glyphs.toList must_== glyphs
+      texts(node) must_== List("one", "two")
+    }
+    "survive in variations" in {
+      val path   = mainPath.parent + root.nodeAt(mainPath.parent).get.children.variations.head
+      val glyphs = List(Glyph.PositionAssessment.goteMuchBetter)
+      val node   = roundTrip(path, glyphs, "one")
+      node.glyphs.toList must_== glyphs
+      texts(node) must_== List("one")
+    }
+    "not swallow comments named like a glyph" in {
+      val glyphs = List(Glyph.MoveOrDropAssessment.good, Glyph.Observation.attack)
+      forall(
+        List(
+          List("Good move/drop", "Attack"),
+          List("Attack", "Zugzwang"),
+          List("Equal position", "Novelty"),
+          List("one\nNovelty"),
+        ),
+      ) { comments =>
+        val node = roundTrip(mainPath, glyphs, comments: _*)
+        node.glyphs.toList must_== glyphs
+        texts(node) must_== comments.flatMap(_.split('\n'))
+      }
     }
   }
 
