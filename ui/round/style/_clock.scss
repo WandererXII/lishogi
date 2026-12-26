@@ -224,6 +224,10 @@
     }
   }
 
+  &.running.byo {
+    @include tint(theme.$m-primary_bg-box_mix_30);
+  }
+
   &.emerg:not(.byo),
   &.outoftime {
     @include tint(theme.$m-bad_bg-box_mix_30);
@@ -278,6 +282,10 @@
 
   &.emerg .countdown-line {
     background: theme.$c-bad;
+  }
+
+  &.byo .countdown-line {
+    display: none;
   }
 
   .go-berserk {

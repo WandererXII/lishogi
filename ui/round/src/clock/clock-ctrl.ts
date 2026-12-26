@@ -303,13 +303,8 @@ export class ClockController {
       ? Math.max(0, this.times[color] - this.elapsed())
       : this.times[color];
 
-  // byoyomi refills the line every period
-  fractionLeft = (color: Color, millis: Millis): number => {
-    const full = this.isUsingByo(color)
-      ? this.byoyomi
-      : Math.max(this.initial, this.data.increment);
-    return millis / (full * 1000);
-  };
+  fractionLeft = (millis: Millis): number =>
+    millis / (Math.max(this.initial, this.data.increment) * 1000);
 
   canReceiveTime = (color: Color): boolean => this.millisOf(color) < moretimeCap;
 

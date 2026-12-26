@@ -83,7 +83,7 @@ export function renderClock(ctrl: RoundController, player: Player, position: Pos
           tourRank(ctrl, player.color, position),
           renderCountdownLine(player.color, el => {
             clock.elements[player.color].line = el;
-            setCountdownLine(el, clock.fractionLeft(player.color, clock.millisOf(player.color)));
+            setCountdownLine(el, clock.fractionLeft(clock.millisOf(player.color)));
           }),
         ],
   );
@@ -155,7 +155,7 @@ export function updateElements(
       true,
       clock.opts.nvui,
     );
-  if (els.line) setCountdownLine(els.line, clock.fractionLeft(color, millis));
+  if (els.line) setCountdownLine(els.line, clock.fractionLeft(millis));
   if (els.clock?.parentElement) {
     const cl = els.clock.parentElement.classList;
     if (
