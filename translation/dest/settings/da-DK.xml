@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Indstillinger</string>
-  <string name="closeAccount">Luk konto</string>
-  <string name="closingIsDefinitive">Lukning er uigenkaldelig. Der er ingen fortrydelsesret. Er du sikker?</string>
-  <string name="cantOpenSimilarAccount">Du vil ikke få lov til at åbne en ny konto med det samme navn, selv hvis skriftstørrelsen er anderledes.</string>
-  <string name="changedMindDoNotCloseAccount">Jeg har skiftet mening, lad være med at lukke min konto</string>
-  <string name="closeAccountExplanation">Er du sikker på, at du vil lukke din konto? Lukning af din konto er en permanent beslutning. Du vil ALDRIG NOGENSINDE kunne logge ind i igen.</string>
-  <string name="thisAccountIsClosed">Denne konto er lukket.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Indstillinger</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Luk konto</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Lukning er uigenkaldelig. Der er ingen fortrydelsesret. Er du sikker?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Du vil ikke få lov til at åbne en ny konto med det samme navn, selv hvis skriftstørrelsen er anderledes.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Jeg har skiftet mening, lad være med at lukke min konto</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Er du sikker på, at du vil lukke din konto? Lukning af din konto er en permanent beslutning. Du vil ALDRIG NOGENSINDE kunne logge ind i igen.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Denne konto er lukket.</string>
 </resources>

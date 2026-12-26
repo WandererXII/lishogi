@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Подешавања</string>
-  <string name="closeAccount">Затворите налог</string>
-  <string name="closingIsDefinitive">Closing is definitive. There is no going back. Are you sure?</string>
-  <string name="cantOpenSimilarAccount">You will not be allowed to open a new account with the same name, even if the case is different.</string>
-  <string name="changedMindDoNotCloseAccount">Предомислио сам се. Не мој затвор рачун</string>
-  <string name="closeAccountExplanation">Јесте ли сигурни? Затварање рачуна је трајна одлука. Више нећете моћи да се пријавите на свој рачун и ваша страница профила више неће бити доступна.</string>
-  <string name="thisAccountIsClosed">Овај налог је затворен</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Подешавања</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Затворите налог</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Are you sure you want to close your account?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">You will not be allowed to open a new account with the same name, even if the case is different.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Предомислио сам се. Не мој затвор рачун</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Јесте ли сигурни? Затварање рачуна је трајна одлука. Више нећете моћи да се пријавите на свој рачун и ваша страница профила више неће бити доступна.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Овај налог је затворен</string>
 </resources>

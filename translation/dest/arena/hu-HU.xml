@@ -1,55 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="arena">Arena</string>
-  <string name="arenaTournaments">Nyílt versenyek</string>
-  <string name="isItRated">Rangsorolt?</string>
-  <string name="willBeNotified">Értesítünk amikor a verseny elkezdődik, ezért várakozás alatt nyugodtan játszhatsz másik fülön.</string>
-  <string name="isRated">Ez egy rangsorolt verseny, ami befolyásolja a pontszámodat.</string>
-  <string name="isNotRated">Ez egy *nem* rangsorolt verseny, *nem* befolyásolja a pontszámodat.</string>
-  <string name="someRated">Egyes versenyek rangsoroltak, és befolyásolják a pontszámodat.</string>
-  <string name="howAreScoresCalculated">Hogyan történik a pontszámok számítása?</string>
-  <string name="howAreScoresCalculatedAnswer">Egy győzelem alapból 2 pont, egy döntetlen 1 pont, a vereség pedig nem ér pontot.
+  <string name="arena" comment="Name of a tournament format (players are re-paired continuously until time runs out). Shown as format label and FAQ tab, next to Round-robin and Organized.">Arena</string>
+  <string name="isItRated" comment="Question heading in the tournament FAQ: whether games of this tournament affect ratings.">Rangsorolt?</string>
+  <string name="isRated" comment="Answer paragraph in the tournament FAQ and on the tournament page: the tournament counts for player ratings.">Ez egy rangsorolt verseny, ami befolyásolja a pontszámodat.</string>
+  <string name="isNotRated" comment="Tournament FAQ answer: the tournament does not count for ratings. Asterisks are shown literally as emphasis; keep them around the negating words or drop them.">Ez egy *nem* rangsorolt verseny, *nem* befolyásolja a pontszámodat.</string>
+  <string name="someRated" comment="Answer paragraph in the tournament FAQ when not about one specific tournament.">Egyes versenyek rangsoroltak, és befolyásolják a pontszámodat.</string>
+  <string name="howAreScoresCalculated" comment="Question heading in the tournament FAQ about Arena scoring.">Hogyan történik a pontszámok számítása?</string>
+  <string name="howAreScoresCalculatedAnswer" comment="FAQ answer on Arena scoring. The first line (base points) is also shown alone when streaks are off, so keep it self-contained and keep the line breaks. A streak is consecutive wins.">Egy győzelem alapból 2 pont, egy döntetlen 1 pont, a vereség pedig nem ér pontot.
 Ha egymás után két játszmát nyersz, beindul a pont duplázási sorozatod, amit egy láng ikon jelez.
 A következő játszmákért egészen addig dupla pontot kapsz, ameddig nem veszítesz.
 Vagyis egy győzelem 4 pontot, egy döntetlen 2 pontot, és a vereség továbbra is nulla pontot ér.
 
 Például két győzelem után egy döntetlen, az összesen 6 pont: 2 + 2 + (2 x 1)</string>
-  <string name="berserk">Berserk Aréna</string>
-  <string name="berserkAnswer">Amikor valaki rákattint a Berserk gombra a játszma kezdetekor, elveszti a gondolkodási idejének a felét, de győzelem esetén egy extra pontot kap.
+  <string name="berserk" comment="Name of the Arena option to halve your own clock for a bonus point. Used as FAQ section heading and as checkbox label in the tournament creation form. Berserk is usually kept as a name.">Berserk Aréna</string>
+  <string name="berserkAnswer" comment="FAQ explanation of Berserk. 1+2, 0+1 are time controls (initial minutes + seconds); increment and byoyomi are shogi clock terms; moves means single player moves. Keep the line breaks.">Amikor valaki rákattint a Berserk gombra a játszma kezdetekor, elveszti a gondolkodási idejének a felét, de győzelem esetén egy extra pontot kap.
 
 Növekményes gondolkodási időknél a növekmény is eltűnik (az 1+2 kivétel, amiből 1+0 lesz).
 
 Nem lehet Berserk-elni, amikor nulla a kezdő idő (0+1, 0+2).
 
 Berserk-nél az extra pont csak legalább 7 lépés megtétele után jár.</string>
-  <string name="howIsTheWinnerDecided">Ki nyeri a versenyt?</string>
-  <string name="howIsTheWinnerDecidedAnswer">Az lesz a győztes, akinek a verseny előre meghirdetett lezárásakor a legtöbb pontja van (lehet több győztes is).</string>
-  <string name="howDoesPairingWork">Hogyan történik a párosítás?</string>
-  <string name="howDoesPairingWorkAnswer">A verseny kezdetekor a játékosokat a pontszámuk alapján párosítjuk.
+  <string name="howIsTheWinnerDecided" comment="Question heading in the tournament FAQ for Arena and Organized tournaments.">Ki nyeri a versenyt?</string>
+  <string name="howIsTheWinnerDecidedAnswer" comment="Answer paragraph in the tournament FAQ for Arena and Organized tournaments. Tournament performance is the performance rating achieved in the tournament.">Az lesz a győztes, akinek a verseny előre meghirdetett lezárásakor a legtöbb pontja van (lehet több győztes is).</string>
+  <string name="howDoesPairingWork" comment="Question heading in the tournament FAQ: how opponents are matched in an Arena.">Hogyan történik a párosítás?</string>
+  <string name="howDoesPairingWorkAnswer" comment="Answer paragraph in the tournament FAQ about Arena pairing. Lobby means the tournament page where players wait for their next game.">A verseny kezdetekor a játékosokat a pontszámuk alapján párosítjuk.
 Amint befejeztél egy játszmát, és visszatértél a lobbiba: azt az ellenfelet kapod aki a legközelebb áll a pontszámodhoz. Így a lehető legkevesebbet kell várakoznod, de előfordulhat hogy nem fogsz mindenkivel játszani.
 Játssz gyorsan, térj vissza a lobbiba további játszmákért, hogy több pontot nyerhess.</string>
-  <string name="howDoesItEnd">Mikor ér véget?</string>
-  <string name="howDoesItEndAnswer">A versenynek van egy visszaszámláló órája. Amikor eléri a nullát a rangsorolás megáll, és kihírdetődik a győztes. A folyamatban levő játszmákat be kell fejezni, de azok már nem számítanak bele a versenybe.</string>
-  <string name="otherRules">Egyéb fontos szabályok</string>
-  <string name="thereIsACountdown">Az első lépés előtt visszaszámlálás folyik. Ha ez idő alatt nem lépsz a játszmát automatikusan az ellenfeled nyeri.</string>
-  <plurals name="drawingWithinNbMoves">
+  <string name="howDoesItEnd" comment="Question heading in the tournament FAQ (all formats); it refers to the tournament.">Mikor ér véget?</string>
+  <string name="howDoesItEndAnswer" comment="Answer paragraph in the tournament FAQ for all tournament formats: what happens when the tournament time runs out.">A versenynek van egy visszaszámláló órája. Amikor eléri a nullát a rangsorolás megáll, és kihírdetődik a győztes. A folyamatban levő játszmákat be kell fejezni, de azok már nem számítanak bele a versenybe.</string>
+  <string name="otherRules" comment="Section heading in the Arena FAQ.">Egyéb fontos szabályok</string>
+  <string name="thereIsACountdown" comment="Arena FAQ rule: each game has a time limit for making your first move, otherwise you lose that game.">Az első lépés előtt visszaszámlálás folyik. Ha ez idő alatt nem lépsz a játszmát automatikusan az ellenfeled nyeri.</string>
+  <plurals name="drawingWithinNbMoves" comment="Arena FAQ rule. %s is a number of moves (e.g. 10). Draw here is a tied game.">
     <item quantity="one">Döntetlen esetén kevesebb, mint %s lépés előtt, egyik játékos sem kap pontot.</item>
     <item quantity="other">Döntetlen esetén kevesebb, mint %s lépés előtt, egyik játékos sem kap pontot.</item>
   </plurals>
-  <string name="thisIsPrivate">Ez egy privát verseny</string>
-  <string name="shareUrl">Ezt az URL-t oszd meg azokkal, akiket meg akarsz hívni: %s</string>
-  <string name="drawStreak">Döntetlen sorozat: Ha egy játékos egymás után több döntetlent játszik, csak az elsőért jár pont, illetve amelyben legalább %s lépés volt. Ezt a sorozatot csak nyeréssel lehet megszakítani, vereséggel vagy döntetlennel nem.</string>
-  <string name="noBerserkAllowed">No Berserk allowed</string>
-  <string name="noArenaStreaks">No Arena streaks</string>
-  <string name="averagePerformance">Average performance</string>
-  <string name="averageScore">Average score</string>
-  <plurals name="viewAllXTeams" comment="viewAllXTeams [one] [other]&#10;&#10;%s is the number of teams that can be viewed">
+  <string name="thisIsPrivate" comment="Heading in the tournament info shown for a private (invite link only) tournament.">Ez egy privát verseny</string>
+  <string name="shareUrl" comment="Shown under the private tournament heading. %s is the tournament URL.">Ezt az URL-t oszd meg azokkal, akiket meg akarsz hívni: %s</string>
+  <string name="drawStreak" comment="Arena FAQ rule about consecutive drawn games. Draw means a tied game; %s is a number of moves (e.g. 30).">Döntetlen sorozat: Ha egy játékos egymás után több döntetlent játszik, csak az elsőért jár pont, illetve amelyben legalább %s lépés volt. Ezt a sorozatot csak nyeréssel lehet megszakítani, vereséggel vagy döntetlennel nem.</string>
+  <string name="noBerserkAllowed" comment="Note on the tournament page and FAQ: the Berserk option is disabled in this tournament. Keep it short.">No Berserk allowed</string>
+  <string name="noArenaStreaks" comment="Note on the tournament page and FAQ: this tournament gives no double points for winning streaks. Keep it short.">No Arena streaks</string>
+  <string name="averagePerformance" comment="Row label in a team statistics table of a team battle tournament: average performance rating of the team players.">Average performance</string>
+  <string name="averageScore" comment="Row label in a team statistics table of a team battle tournament: average tournament points of the team players.">Average score</string>
+  <plurals name="viewAllXTeams" comment="Link under the team standings of a team battle to show every team. %s is the number of teams.">
     <item quantity="one">View the team</item>
     <item quantity="other">View all %s teams</item>
   </plurals>
-  <string name="howManyPlayersCanJoin">How many players can join?</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">By default, a tournament of this format can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinAnswer">This tournament can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinDenied">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
-  <string name="defender" comment="Player defenfing shield won last shield tournament, the player who won last time">Defender</string>
+  <string name="howManyPlayersCanJoin" comment="Question heading in the tournament FAQ about the player limit.">How many players can join?</string>
+  <string name="howManyPlayersCanJoinAnswerDefault" comment="Tournament FAQ answer giving the usual player limit of a format. %s is a number (e.g. 64).">By default, a tournament of this format can be joined by %s players.</string>
+  <string name="howManyPlayersCanJoinAnswer" comment="Tournament FAQ answer on a specific tournament page. %s is the maximum number of players.">This tournament can be joined by %s players.</string>
+  <string name="howManyPlayersCanJoinDenied" comment="Sentence following the player limit answer in the tournament FAQ. Kicked out means removed by the organizer.">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
+  <string name="defender" comment="Label followed by a colon and a username on a Shield tournament page: the current holder of the Shield trophy, who won the previous one. A noun for a person (title holder).">Defender</string>
+  <string name="berserkHelp" comment="Help below the option 'Arena Berserk' in the tournament form.">Let players halve their clock time to gain an extra point</string>
+  <string name="streaks" comment="Name of an option in the tournament form: several wins in a row give more points.">Streaks</string>
+  <string name="streaksHelp" comment="Help below the option 'Streaks' in the tournament form.">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
+  <string name="berserked" comment="Tooltip on an icon next to a player who used Berserk: gave up half of the clock time for an extra point.">Berserk</string>
+  <string name="goBerserk" comment="Button tooltip, first part of a comma separated list describing Berserk. An excited call to action.">GO BERSERK!</string>
+  <string name="halfTheTime" comment="Effect of Berserk, part of a comma separated list: the player's time is halved.">Half the time</string>
+  <string name="fullMainTime" comment="Effect of Berserk, part of a comma separated list: the main time stays the same.">Full main time</string>
+  <string name="noIncrement" comment="Effect of Berserk, part of a comma separated list.">no increment</string>
+  <string name="noByoyomi" comment="Effect of Berserk, part of a comma separated list.">no byoyomi</string>
+  <string name="bonusPoint" comment="Effect of Berserk, part of a comma separated list: an extra point for a win.">bonus point</string>
 </resources>

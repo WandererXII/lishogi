@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Tvåfaktorsautentisering</string>
-  <string name="twoFactorHelp">Tvåfaktorsautentisering lägger till ytterligare ett säkerhetslager till ditt konto.</string>
-  <string name="twoFactorApp">Skaffa en app för tvåfaktorsautentisering, till exempel Google Authenticator för %1$s eller %2$s.</string>
-  <string name="scanTheCode">Skanna QR-koden med appen.</string>
-  <string name="enterPassword">Ange ditt lösenord och autentiseringskoden som genereras av appen för att slutföra installationen. Du behöver en autentiseringskod varje gång du loggar in.</string>
-  <string name="authenticationCode">Autentiseringskod</string>
-  <string name="ifYouLoseAccess">Obs! Om du förlorar åtkomst till dina tvåfaktorsautentiseringskoder, kan du återställa lösenordet via e-post.</string>
-  <string name="enableTwoFactor">Aktivera tvåfaktorsautentisering</string>
-  <string name="disableTwoFactor">Inaktivera tvåfaktorsautentisering</string>
-  <string name="twoFactorEnabled">Tvåfaktorsautentisering aktiverad</string>
-  <string name="twoFactorDisable">Du behöver ditt lösenord och en autentiseringskod från din autentiseringapp för att inaktivera tvåfaktorsautentisering.
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Tvåfaktorsautentisering</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">Tvåfaktorsautentisering lägger till ytterligare ett säkerhetslager till ditt konto.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Skaffa en app för tvåfaktorsautentisering, till exempel Google Authenticator för %1$s eller %2$s.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Skanna QR-koden med appen.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Ange ditt lösenord och autentiseringskoden som genereras av appen för att slutföra installationen. Du behöver en autentiseringskod varje gång du loggar in.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Autentiseringskod</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Obs! Om du förlorar åtkomst till dina tvåfaktorsautentiseringskoder, kan du återställa lösenordet via e-post.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Aktivera tvåfaktorsautentisering</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Inaktivera tvåfaktorsautentisering</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Tvåfaktorsautentisering aktiverad</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Du behöver ditt lösenord och en autentiseringskod från din autentiseringapp för att inaktivera tvåfaktorsautentisering.
 Om du har förlorat åtkomst till dina autentiseringskoder, kan du också återställa lösenordet via e-post.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Ang Lishogi ba ay naglalag?</string>
-  <string name="measurementInProgressThreeDot">Mga pagsusukat na isinasagawa...</string>
-  <string name="noAndYourNetworkIsGood">Hindi. At maayos ang iyong network.</string>
-  <string name="noAndYourNetworkIsBad">Hindi. At hindi maayos ang iyong network.</string>
-  <string name="yesItWillBeFixedSoon">Oo. Ito ay maaayos sa lalong madaling panahon!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">At ngayon, ang mahabang sagot! Ang game lag ay binubuo ng dalawang walang kaugnayang halaga (mas mababa, mas mabuti):</string>
-  <string name="lishogiServerLatency">Lishogi server latency</string>
-  <string name="lishogiServerLatencyExplanation">Ang oras na kinakailangan upang maproseso ang paggalaw sa server. Ito ay pareho sa lahat, at nakadepende sa server load. Mas maraming manlalaro, mas mataas, ngunit ginagawa ng Lishogi developers ang kanilang makakaya upang mapanatili itong mababa. Ito ay bihirang lumalampas sa 10ms.</string>
-  <string name="networkBetweenLishogiAndYou">Network sa pagitan ng Lishogi at sa’yo</string>
-  <string name="networkBetweenLishogiAndYouExplanation">The time it takes to send a move from your computer to Lishogi server, and get the response back. It\'s specific to your distance to Lishogi (United Kingdom), and to the quality of your Internet connection. Lishogi developers cannot fix your wifi or make light go faster.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">You can find both these values at any time, by clicking your username in the top bar.</string>
-  <string name="lagCompensation">Lag compensation</string>
-  <string name="lagCompensationExplanation">Lishogi compensates network lag. This includes sustained lag and occasional lag spikes. There are limits and heuristics based on time control and the compensated lag so far, so that the result should feel reasonable for both players. As a result, having a higher network lag than your opponent is not a handicap!</string>
+  <string name="isLishogiLagging" comment="Page heading, browser tab title and help sidebar link of the network lag page. The heading is followed by a short yes or no answer.">Ang Lishogi ba ay naglalag?</string>
+  <string name="measurementInProgressThreeDot" comment="Lag page: status shown after the heading 'Is Lishogi lagging?' while ping is being measured.">Mga pagsusukat na isinasagawa...</string>
+  <string name="noAndYourNetworkIsGood" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Hindi. At maayos ang iyong network.</string>
+  <string name="noAndYourNetworkIsBad" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Hindi. At hindi maayos ang iyong network.</string>
+  <string name="yesItWillBeFixedSoon" comment="Lag page: short answer after the heading 'Is Lishogi lagging?', when the server is slow. 'It' is the server problem.">Oo. Ito ay maaayos sa lalong madaling panahon!</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues" comment="Lag page: introduces the two measurements below, after the short answer. 'Lower is better' refers to the values.">At ngayon, ang mahabang sagot! Ang game lag ay binubuo ng dalawang walang kaugnayang halaga (mas mababa, mas mabuti):</string>
+  <string name="lishogiServerLatency" comment="Lag page: heading above a gauge showing the server's processing delay.">Lishogi server latency</string>
+  <string name="lishogiServerLatencyExplanation" comment="Lag page: text under the server latency gauge. 'Move' is a shogi move.">Ang oras na kinakailangan upang maproseso ang paggalaw sa server. Ito ay pareho sa lahat, at nakadepende sa server load. Mas maraming manlalaro, mas mataas, ngunit ginagawa ng Lishogi developers ang kanilang makakaya upang mapanatili itong mababa. Ito ay bihirang lumalampas sa 10ms.</string>
+  <string name="networkBetweenLishogiAndYou" comment="Lag page: heading above a gauge showing the delay of the connection between the reader and the server.">Network sa pagitan ng Lishogi at sa’yo</string>
+  <string name="networkBetweenLishogiAndYouExplanation" comment="Lag page: text under the network gauge. United Kingdom is where the server is. 'Make light go faster' is a joke about physical distance.">The time it takes to send a move from your computer to Lishogi server, and get the response back. It\'s specific to your distance to Lishogi (United Kingdom), and to the quality of your Internet connection. Lishogi developers cannot fix your wifi or make light go faster.</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername" comment="Lag page: tip below the two gauges. The top bar is the site header.">You can find both these values at any time, by clicking your username in the top bar.</string>
+  <string name="lagCompensation" comment="Lag page: subheading; giving back clock time lost to network delay.">Lag compensation</string>
+  <string name="lagCompensationExplanation" comment="Lag page: text about lag compensation. 'Handicap' means a general disadvantage here, not a shogi handicap game: do not use the komaochi term.">Lishogi compensates network lag. This includes sustained lag and occasional lag spikes. There are limits and heuristics based on time control and the compensated lag so far, so that the result should feel reasonable for both players. As a result, having a higher network lag than your opponent is not a handicap!</string>
+  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Ping in milliseconds</string>
+  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Server latency in milliseconds</string>
 </resources>

@@ -1,84 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="activity">Activitate</string>
-  <string name="hostedALiveStream">A găzduit un live stream</string>
-  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+  <string name="activity" comment="Noun, 'recent actions of this user'. Tab label on a user profile above the activity feed, also used after the username in the browser page title.">Activitate</string>
+  <string name="hostedALiveStream" comment="Entry in a user's profile activity feed; a link to their stream. The subject is that user (past tense): they broadcast a live video stream.">A găzduit un live stream</string>
+  <plurals name="supportedNbMonths" comment="Profile activity feed entry about that user. %1$s is the number of months, %2$s is a link reading Lishogi Patron (title of a paying supporter).">
     <item quantity="one">A sprijinit lishogi.org pentru %1$s lună ca și %2$s</item>
     <item quantity="few">A sprijinit lishogi.org pentru %1$s luni ca și %2$s</item>
     <item quantity="other">A sprijinit lishogi.org pentru %1$s luni ca și %2$s</item>
   </plurals>
-  <plurals name="practicedNbPositions">
-    <item quantity="one">A practicat %1$s poziție pe %2$s</item>
-    <item quantity="few">A practicat %1$s poziții pe %2$s</item>
-    <item quantity="other">A practicat %1$s poziții pe %2$s</item>
-  </plurals>
-  <plurals name="solvedNbPuzzles">
+  <plurals name="solvedNbPuzzles" comment="Profile activity feed entry about that user (past tense). %s is the number of shogi tactics puzzles (next-move problems) solved.">
     <item quantity="one">A rezolvat %s puzzle tactic</item>
     <item quantity="few">A rezolvat %s puzzle-uri tactice</item>
     <item quantity="other">A rezolvat %s puzzle-uri tactice</item>
   </plurals>
-  <plurals name="playedNbGames">
+  <plurals name="playedNbGames" comment="Profile activity feed entry about that user. %1$s is the number of games, %2$s is an already translated game type or variant such as Rapid, Correspondence or Minishogi.">
     <item quantity="one">A jucat %1$s meci %2$s</item>
     <item quantity="few">A jucat %1$s meciuri %2$s</item>
     <item quantity="other">A jucat %1$s meciuri %2$s</item>
   </plurals>
-  <plurals name="postedNbMessages">
+  <plurals name="postedNbMessages" comment="Profile activity feed entry about that user. %1$s is the number of forum posts, %2$s is a link with the title of the forum topic.">
     <item quantity="one">A postat %1$s mesaj în %2$s</item>
     <item quantity="few">A postat %1$s mesaje în %2$s</item>
     <item quantity="other">A postat %1$s mesaje în %2$s</item>
   </plurals>
-  <plurals name="playedNbMoves">
+  <plurals name="playedNbMoves" comment="Profile activity feed entry about that user, %1$s is the number of moves. A space and the phrase for 'in N correspondence games' follow directly.">
     <item quantity="one">A jucat %1$s mutare</item>
     <item quantity="few">A jucat %1$s mutări</item>
     <item quantity="other">A jucat %1$s mutări</item>
   </plurals>
-  <plurals name="inNbCorrespondenceGames">
+  <plurals name="inNbCorrespondenceGames" comment="Lowercase end of a profile activity sentence, right after 'Played N moves'. %1$s is the number of games, possibly with a plus sign such as 10+. Correspondence means days per move.">
     <item quantity="one">în %1$s joc de corespondență</item>
     <item quantity="few">în %1$s jocuri de corespondență</item>
     <item quantity="other">în %1$s jocuri de corespondență</item>
   </plurals>
-  <plurals name="completedNbGames">
+  <plurals name="completedNbGames" comment="Profile activity feed entry about that user. %s is the number of correspondence (days per move) games that ended, possibly like 10+. A variant name in parentheses may follow.">
     <item quantity="one">A completat %s meci de corespondență</item>
     <item quantity="few">A completat %s meciuri de corespondență</item>
     <item quantity="other">A completat %s meciuri de corespondență</item>
   </plurals>
-  <plurals name="followedNbPlayers">
+  <plurals name="followedNbPlayers" comment="Profile activity feed entry: this user began following %s other players (%s is a number). The player names are listed below.">
     <item quantity="one">A început să urmărească %s jucător</item>
     <item quantity="few">A început să urmărească %s jucători</item>
     <item quantity="other">A început să urmărească %s jucători</item>
   </plurals>
-  <plurals name="gainedNbFollowers">
+  <plurals name="gainedNbFollowers" comment="Profile activity feed entry: %s other players began following this user (%s is a number). Their names are listed below.">
     <item quantity="one">A obținut %s urmăritor nou</item>
     <item quantity="few">A obținut %s urmăritori noi</item>
     <item quantity="other">A obținut %s urmăritori noi</item>
   </plurals>
-  <plurals name="hostedNbSimuls">
+  <plurals name="hostedNbSimuls" comment="Profile activity feed entry: the user was the host (the single player facing all others) of %s simultaneous exhibitions, a number. Links to them follow.">
     <item quantity="one">A găzduit %s simultană de șah</item>
     <item quantity="few">A găzduit %s simultane de șah</item>
     <item quantity="other">A găzduit %s simultane de șah</item>
   </plurals>
-  <plurals name="joinedNbSimuls">
+  <plurals name="joinedNbSimuls" comment="Profile activity feed entry: the user played as a challenger in %s simultaneous exhibitions (a number) hosted by others. Links to them follow.">
     <item quantity="one">A participat în %s simultan de șah</item>
     <item quantity="few">A participat în %s simultane de șah</item>
     <item quantity="other">A participat în %s simultane de șah</item>
   </plurals>
-  <plurals name="createdNbStudies">
+  <plurals name="createdNbStudies" comment="Profile activity feed entry about that user. %s is a number. Study is Lishogi's shareable analysis board feature; the study names are listed below.">
     <item quantity="one">A creat %s studiu nou</item>
     <item quantity="few">A creat %s studii noi</item>
     <item quantity="other">A creat %s studii noi</item>
   </plurals>
-  <plurals name="competedInNbTournaments">
+  <plurals name="competedInNbTournaments" comment="Profile activity feed entry about that user. %s is the number of tournaments; the best results are listed below.">
     <item quantity="one">A concurat în %s competiție</item>
     <item quantity="few">A concurat în %s competiții</item>
     <item quantity="other">A concurat în %s competiții</item>
   </plurals>
-  <plurals name="rankedInTournament">
+  <plurals name="rankedInTournament" comment="Line in the profile activity feed. %1$s is the final rank, %2$s the percentile as a number, %3$s the number of games played (the plural follows it), %4$s a link with the tournament name.">
     <item quantity="one">Clasat #%1$s (top %2$s%%) cu %3$s meci în %4$s</item>
     <item quantity="few">Clasat #%1$s (top %2$s%%) cu %3$s meciuri în %4$s</item>
     <item quantity="other">Clasat #%1$s (top %2$s%%) cu %3$s meciuri în %4$s</item>
   </plurals>
-  <string name="signedUp">S-a înregistrat pe lishogi.org</string>
-  <plurals name="joinedNbTeams">
+  <string name="signedUp" comment="Profile activity feed entry: this user created their account on lishogi.org (past tense).">S-a înregistrat pe lishogi.org</string>
+  <plurals name="joinedNbTeams" comment="Profile activity feed entry about that user. %s is the number of teams (player groups) joined; the team names are listed below.">
     <item quantity="one">S-a alăturat la %s echipă</item>
     <item quantity="few">S-a alăturat la %s echipe</item>
     <item quantity="other">S-a alăturat la %s echipe</item>

@@ -1,56 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s streams shogi</string>
-  <string name="lishogiStreamers">Lishogi transliuotojai</string>
-  <string name="lishogiStreamer">Lishogi transliuotojas</string>
-  <string name="live">GYVAI!</string>
-  <string name="offline">NEPRISIJUNGĘ</string>
-  <string name="currentlyStreaming">Dabar transliuojama: %s</string>
-  <string name="lastStream">Paskutinė transliacija %s</string>
-  <string name="becomeStreamer">Tapkite Lishogi transliuotoju</string>
-  <string name="doYouHaveStream">Ar turite Twitch ar YouTube paskyrą?</string>
-  <string name="hereWeGo">Pradėkime!</string>
-  <string name="allStreamers">Visi transliuotojai</string>
-  <string name="editPage">Keisti transliuotojo puslapį</string>
-  <string name="yourPage">Jūsų transliuotojo puslapis</string>
-  <string name="downloadKit">Atsisiųsti transliuotojo rinkinį</string>
-  <string name="xIsStreaming">%s transliuoja</string>
-  <string name="rules">Transliacijų taisyklės</string>
-  <string name="rule1">Transliuodami Lishogi transliacijos pavadinime įterpkite \"lishogi.org\" ir naudokite kategoriją \"Šachmatai\" (Chess).</string>
-  <string name="rule2">Pašalinkite raktinį žodį kai transliuojate ne Lishogi dalykus.</string>
-  <string name="rule3">Lishogi jūsų transliaciją aptiks automatiškai ir suteiks jums šiuos privalumus:</string>
-  <string name="perks">Pranašumai transliuojant su raktiniu žodžiu</string>
-  <string name="perk1">Gaukite degančią transliuotojo piktogramą savo Lishogi profilį.</string>
-  <string name="perk2">Patekite į transliuotojų sąrašo viršų.</string>
-  <string name="perk3">Pranešti savo Lishogi sekėjams.</string>
-  <string name="perk4">Parodykite savo transliaciją savo partijose, turnyruose ir studijose.</string>
-  <string name="youHaveBeenSelectedFrontpage">You have been selected for frontpage featuring!</string>
-  <string name="noteThatOnlyLimited">Note that we can only show a limited number of streams on the homepage, </string>
-  <string name="soYoursMayNotAlwaysAppear">so yours may not always appear.</string>
-  <string name="approved">Jūsų transliacija patvirtinta.</string>
-  <string name="pendingReview">Jūsų transliacija peržiūrima moderatorių.</string>
-  <string name="pleaseFillIn">Užpildykite savo transliuotojo informaciją ir įkelkite nuotrauką.</string>
-  <string name="whenReady">Kai būsite pasiruošę būti pažymėti kaip Lishogi transliuotojas, %s</string>
-  <string name="requestReview">pareikalaukite moderatoriaus peržiūros</string>
-  <string name="twitchUsername">Jūsų Twitch vartotojo vardas ar adresas</string>
-  <string name="optionalOrEmpty">Nebūtina. Palikite tuščią, jei nėra</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
-  <string name="streamerName">Jūsų transliuotojo vardas Lishogi</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s streams shogi</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Lishogi transliuotojai</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Lishogi transliuotojas</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">GYVAI!</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">Dabar transliuojama: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">Paskutinė transliacija %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Tapkite Lishogi transliuotoju</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">Ar turite Twitch ar YouTube paskyrą?</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">Pradėkime!</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">Visi transliuotojai</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">Keisti transliuotojo puslapį</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">Jūsų transliuotojo puslapis</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s transliuoja</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">Transliacijų taisyklės</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Transliuodami Lishogi transliacijos pavadinime įterpkite \"lishogi.org\" ir naudokite kategoriją \"Šachmatai\" (Chess).</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">Pašalinkite raktinį žodį kai transliuojate ne Lishogi dalykus.</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Lishogi jūsų transliaciją aptiks automatiškai ir suteiks jums šiuos privalumus:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">Pranašumai transliuojant su raktiniu žodžiu</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">Gaukite degančią transliuotojo piktogramą savo Lishogi profilį.</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">Patekite į transliuotojų sąrašo viršų.</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">Pranešti savo Lishogi sekėjams.</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">Parodykite savo transliaciją savo partijose, turnyruose ir studijose.</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">You have been selected for frontpage featuring!</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">Jūsų transliacija patvirtinta.</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">Jūsų transliacija peržiūrima moderatorių.</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">Užpildykite savo transliuotojo informaciją ir įkelkite nuotrauką.</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">Kai būsite pasiruošę būti pažymėti kaip Lishogi transliuotojas, %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">pareikalaukite moderatoriaus peržiūros</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">Jūsų Twitch vartotojo vardas ar adresas</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">Nebūtina. Palikite tuščią, jei nėra</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">Your YouTube channel ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Jūsų transliuotojo vardas Lishogi</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="one">Pasirinkite trumpą: daugiausia %s ženklas</item>
     <item quantity="few">Pasirinkite trumpą: daugiausia %s žeklai</item>
     <item quantity="many">Pasirinkite trumpą: daugiausia %s ženklo</item>
     <item quantity="other">Pasirinkite trumpą: daugiausia %s ženklų</item>
   </plurals>
-  <string name="visibility">Matomas transliuotojų puslapyje</string>
-  <string name="whenApproved">Kai bus patvirtintas moderatorių</string>
-  <string name="headline">Antraštė</string>
-  <string name="tellUsAboutTheStream">Papasakokite apie savo transliaciją vienu sakiniu</string>
-  <string name="longDescription">Ilgas aprašymas</string>
-  <string name="maxSize">Maksimalus dydis: %s</string>
-  <string name="installBlocker">Install a malware blocker!</string>
-  <string name="beSafe">Be safe from ads and trackers
-infesting Twitch and YouTube.
-Lishogi recommends uBlock Origin
-which is free and open-source.</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">Matomas transliuotojų puslapyje</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">Kai bus patvirtintas moderatorių</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">Antraštė</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">Papasakokite apie savo transliaciją vienu sakiniu</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">Ilgas aprašymas</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>

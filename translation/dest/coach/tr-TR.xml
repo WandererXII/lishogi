@@ -42,4 +42,12 @@
 	<string name="publicStudiesHelp">Lishogi çalışmasına ait en fazla 6 URL, her satıra bir tane.</string>
 	<string name="youtubeChannelUrl">YouTube kanalınızın URL\'si</string>
 	<string name="youtubeVideosHelp">Her satıra bir tane olmak üzere en fazla 6 YouTube video URL\'si ekleyebilirsiniz.</string>
+	<string name="lastLogin">Last login</string>
+	<string name="lishogiRating">Lishogi rating</string>
+	<string name="alphabetical">Alphabetical</string>
+	<string name="thisPageIsNowPublic">This page is now public.</string>
+	<string name="thisPageIsNotPublicYet">This page is not public yet.</string>
+	<string name="headlineHelp">Just one sentence to make students want to choose you (5 to 170 chars)</string>
+	<string name="defaultCoachPicture">Default Lishogi coach picture</string>
+	<string name="youtubeChannelUrlInvalid">Enter the URL of a YouTube channel, e.g. https://www.youtube.com/@yourchannel</string>
 </resources>

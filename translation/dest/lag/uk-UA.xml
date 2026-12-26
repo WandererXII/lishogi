@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Чи працює Lishogi з затримкою?</string>
-  <string name="measurementInProgressThreeDot">Виконується вимірювання...</string>
-  <string name="noAndYourNetworkIsGood">Ні. І з Вашою мережею все добре.</string>
-  <string name="noAndYourNetworkIsBad">Ні. І з Вашою мережею все погано.</string>
-  <string name="yesItWillBeFixedSoon">Так. Це буде виправлено скоро!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">І тепер довга відповідь! Затримка гри складається з двох непов\'язаних значень (чим нижче - тим краще):</string>
-  <string name="lishogiServerLatency">Затримка сервера Lishogi</string>
-  <string name="lishogiServerLatencyExplanation">Час, необхідний для обробки ходу на сервері. Він однаковий для всіх і залежить лише від завантаженості сервера. Чим більше гравців, тим він більший, але розробники Lishogi роблять все можливе, щоб втримувати його якомога нижчим. Він рідко перевищує 10мс.</string>
-  <string name="networkBetweenLishogiAndYou">Мережа між Lishogi і Вами</string>
-  <string name="networkBetweenLishogiAndYouExplanation">The time it takes to send a move from your computer to Lishogi server, and get the response back. It\'s specific to your distance to Lishogi (United Kingdom), and to the quality of your Internet connection. Lishogi developers cannot fix your wifi or make light go faster.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Ви можете знайти обидва ці значення в будь-який час, натиснувши на своє ім\'я користувача на верхній панелі.</string>
-  <string name="lagCompensation">Компенсація затримки</string>
-  <string name="lagCompensationExplanation">Lishogi компенсує затримку мережі. Сюди входять стійке відставання та випадкові піки. Існують ліміти та евристичний аналіз в залежності від контролю часу та попередніх компенсацій, тому результат повинен відчуватись для обох гравців. Тому вища затримка мережі не є перешкодою!</string>
+  <string name="isLishogiLagging" comment="Page heading, browser tab title and help sidebar link of the network lag page. The heading is followed by a short yes or no answer.">Чи працює Lishogi з затримкою?</string>
+  <string name="measurementInProgressThreeDot" comment="Lag page: status shown after the heading 'Is Lishogi lagging?' while ping is being measured.">Виконується вимірювання...</string>
+  <string name="noAndYourNetworkIsGood" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Ні. І з Вашою мережею все добре.</string>
+  <string name="noAndYourNetworkIsBad" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Ні. І з Вашою мережею все погано.</string>
+  <string name="yesItWillBeFixedSoon" comment="Lag page: short answer after the heading 'Is Lishogi lagging?', when the server is slow. 'It' is the server problem.">Так. Це буде виправлено скоро!</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues" comment="Lag page: introduces the two measurements below, after the short answer. 'Lower is better' refers to the values.">І тепер довга відповідь! Затримка гри складається з двох непов\'язаних значень (чим нижче - тим краще):</string>
+  <string name="lishogiServerLatency" comment="Lag page: heading above a gauge showing the server's processing delay.">Затримка сервера Lishogi</string>
+  <string name="lishogiServerLatencyExplanation" comment="Lag page: text under the server latency gauge. 'Move' is a shogi move.">Час, необхідний для обробки ходу на сервері. Він однаковий для всіх і залежить лише від завантаженості сервера. Чим більше гравців, тим він більший, але розробники Lishogi роблять все можливе, щоб втримувати його якомога нижчим. Він рідко перевищує 10мс.</string>
+  <string name="networkBetweenLishogiAndYou" comment="Lag page: heading above a gauge showing the delay of the connection between the reader and the server.">Мережа між Lishogi і Вами</string>
+  <string name="networkBetweenLishogiAndYouExplanation" comment="Lag page: text under the network gauge. United Kingdom is where the server is. 'Make light go faster' is a joke about physical distance.">The time it takes to send a move from your computer to Lishogi server, and get the response back. It\'s specific to your distance to Lishogi (United Kingdom), and to the quality of your Internet connection. Lishogi developers cannot fix your wifi or make light go faster.</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername" comment="Lag page: tip below the two gauges. The top bar is the site header.">Ви можете знайти обидва ці значення в будь-який час, натиснувши на своє ім\'я користувача на верхній панелі.</string>
+  <string name="lagCompensation" comment="Lag page: subheading; giving back clock time lost to network delay.">Компенсація затримки</string>
+  <string name="lagCompensationExplanation" comment="Lag page: text about lag compensation. 'Handicap' means a general disadvantage here, not a shogi handicap game: do not use the komaochi term.">Lishogi компенсує затримку мережі. Сюди входять стійке відставання та випадкові піки. Існують ліміти та евристичний аналіз в залежності від контролю часу та попередніх компенсацій, тому результат повинен відчуватись для обох гравців. Тому вища затримка мережі не є перешкодою!</string>
+  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Ping in milliseconds</string>
+  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Server latency in milliseconds</string>
 </resources>

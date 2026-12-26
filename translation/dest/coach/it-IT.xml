@@ -42,4 +42,12 @@
 	<string name="publicStudiesHelp">Fino a 6 URL di studi di Lishogi, uno per riga</string>
 	<string name="youtubeChannelUrl">URL del tuo canale YouTube</string>
 	<string name="youtubeVideosHelp">Fino a 6 URL di video di YouTube, uno per riga</string>
+	<string name="lastLogin">Last login</string>
+	<string name="lishogiRating">Lishogi rating</string>
+	<string name="alphabetical">Alphabetical</string>
+	<string name="thisPageIsNowPublic">This page is now public.</string>
+	<string name="thisPageIsNotPublicYet">This page is not public yet.</string>
+	<string name="headlineHelp">Just one sentence to make students want to choose you (5 to 170 chars)</string>
+	<string name="defaultCoachPicture">Default Lishogi coach picture</string>
+	<string name="youtubeChannelUrlInvalid">Enter the URL of a YouTube channel, e.g. https://www.youtube.com/@yourchannel</string>
 </resources>

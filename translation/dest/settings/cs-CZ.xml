@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Nastavení</string>
-  <string name="closeAccount">Zrušit účet</string>
-  <string name="closingIsDefinitive">Zrušení účtu je trvalé. Tato akce je nevratná. Jste si jisti?</string>
-  <string name="cantOpenSimilarAccount">Nebudete moci založit nový účet se stejným jménem a to ani když se bude lišit velikost písmen.</string>
-  <string name="changedMindDoNotCloseAccount">Změnil jsem názor, nechci zrušit svůj účet</string>
-  <string name="closeAccountExplanation">Jste si jisti, že chcete uzavřít svůj účet? Uzavření účtu je trvalé rozhodnutí. Již NIKDY SE ZNOVU nebudete moci přihlásit.</string>
-  <string name="thisAccountIsClosed">Tento účet je zrušen.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Nastavení</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Zrušit účet</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Zrušení účtu je trvalé. Tato akce je nevratná. Jste si jisti?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Nebudete moci založit nový účet se stejným jménem a to ani když se bude lišit velikost písmen.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Změnil jsem názor, nechci zrušit svůj účet</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Jste si jisti, že chcete uzavřít svůj účet? Uzavření účtu je trvalé rozhodnutí. Již NIKDY SE ZNOVU nebudete moci přihlásit.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Tento účet je zrušen.</string>
 </resources>

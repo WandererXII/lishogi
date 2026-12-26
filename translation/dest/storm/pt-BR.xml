@@ -1,34 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="moveToStart">Mova para começar</string>
-  <string name="puzzlesSolved">problemas resolvidos</string>
-  <string name="newDailyHighscore">Novo recorde diário!</string>
-  <string name="newWeeklyHighscore">Novo recorde semanal!</string>
-  <string name="newMonthlyHighscore">Novo recorde mensal!</string>
-  <string name="newAllTimeHighscore">Novo recorde!</string>
-  <string name="previousHighscoreWasX">Recorde anterior era %s</string>
-  <string name="playAgain">Jogar novamente</string>
-  <plurals name="xRuns">
-    <item quantity="one">1 série</item>
-    <item quantity="other">%s séries</item>
-  </plurals>
-  <plurals name="playedNbRunsOfPuzzleStorm">
-    <item quantity="one">Jogou uma série de %2$s</item>
-    <item quantity="other">Jogou %1$s séries de %2$s</item>
-  </plurals>
-  <string name="highscoreX">Recorde: %s</string>
-  <string name="score">Pontuação</string>
-  <string name="moves">Lances</string>
-  <string name="accuracy">Precisão</string>
-  <string name="combo">Combo</string>
-  <string name="time">Tempo</string>
-  <string name="timePerMove">Tempo por lance</string>
-  <string name="highestSolved">Problema mais difícil resolvido</string>
-  <string name="puzzlesPlayed">Problemas jogados</string>
-  <string name="newRun">Nova série (tecla de atalho: espaço)</string>
-  <string name="endRun">Finalizar série (tecla de atalho: Enter)</string>
-  <string name="highscores">Recordes</string>
-  <string name="viewBestRuns">Ver melhores séries</string>
-  <string name="bestRunOfDay">Melhor série do dia</string>
-  <string name="runs">Séries</string>
+  <string name="playAgain" comment="Button (imperative) that restarts a finished interactive study lesson.">Jogar novamente</string>
+  <string name="score" comment="Noun: heading of the score box in the coordinate trainer.">Pontuação</string>
 </resources>

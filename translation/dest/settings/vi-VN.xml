@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Cài đặt</string>
-  <string name="closeAccount">Đóng tài khoản</string>
-  <string name="closingIsDefinitive">Việc đóng tài khoản là vĩnh viễn. Không thể lấy lại. Bạn chắc chắn đóng chứ?</string>
-  <string name="cantOpenSimilarAccount">Bạn không được phép tạo tài khoản trùng tên, kể cả khác chữ hoa, thường.</string>
-  <string name="changedMindDoNotCloseAccount">Tôi đã đổi ý, đừng đóng tài khoản của tôi</string>
-  <string name="closeAccountExplanation">Bạn có chắc muốn đóng tài khoản? Việc đóng tài khoản là quyết định vĩnh viễn. Bạn sẽ KHÔNG BAO GIỜ có thể ĐĂNG NHẬP LẠI.</string>
-  <string name="thisAccountIsClosed">Tài khoản này đã đóng</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Cài đặt</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Đóng tài khoản</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Việc đóng tài khoản là vĩnh viễn. Không thể lấy lại. Bạn chắc chắn đóng chứ?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Bạn không được phép tạo tài khoản trùng tên, kể cả khác chữ hoa, thường.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Tôi đã đổi ý, đừng đóng tài khoản của tôi</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Bạn có chắc muốn đóng tài khoản? Việc đóng tài khoản là quyết định vĩnh viễn. Bạn sẽ KHÔNG BAO GIỜ có thể ĐĂNG NHẬP LẠI.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Tài khoản này đã đóng</string>
 </resources>

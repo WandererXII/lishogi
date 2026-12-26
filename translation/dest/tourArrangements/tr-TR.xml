@@ -1,41 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="roundRobin" comment="https://en.wikipedia.org/wiki/Round-robin_tournament">Tur robini</string>
-	<string name="startGameNow">Oyunu şimdi başlat</string>
-	<string name="goToGame">Oyuna git</string>
-	<string name="gameScheduling">Oyun planlaması</string>
-	<string name="suggestTime" comment="Time that you suggest to your opponent to start a game">Zaman öner</string>
-	<string name="suggestDifferentTime" comment="Time to start a game that you want to suggest, if some time was already suggested">Farklı bir zaman öner</string>
-	<string name="acceptSuggestedTime" comment="Accept time opponent suggested to start a game">Önerilen zamanı kabul et</string>
-	<string name="xAcceptedTime" comment="Notification when player accepts suggested time">%s, önerdiğiniz zamanı kabul etti</string>
-	<string name="suggestedTime" comment="Currently suggested time to start a game">Önerilen zaman</string>
-	<string name="scheduledAt" comment="Date/time when game is scheduled for">Planlandı</string>
-	<string name="startedAt" comment="Date/time when game started">Başladı</string>
-	<string name="upcomingGameWithX" comment="Upcoming game with username">%s ile yaklaşan oyun</string>
-	<string name="yourUpcomingGames">Yaklaşan oyunlarınız</string>
-	<string name="allUpcomingAndOngoingGames">Yaklaşan ve devam eden tüm oyunlar</string>
-	<string name="myArrangedGames" comment="My arranged games from round-robin and organized tournaments">Düzenlenen oyunlarım</string>
-	<string name="gameWillNotStart">Oyun otomatik başlamayacak!</string>
-	<string name="organized" comment="Tournament format - organized, players can only play games created by the organizer">Organize</string>
-	<string name="existingGamesBetweenPlayers" comment="For tour organizers, title for a list of upcoming games between two selected players">Oyuncular arasında mevcut oyunlar</string>
-	<string name="pointsWDL" comment="points awarded for: W - win, D - draw, L - loss">Puanlar (G/B/M)</string>
-	<string name="gameName" comment="Name of arranged game">Oyun adı</string>
-	<string name="howDoesRoundRobinWork">Tur robini nasıl çalışır?</string>
-	<string name="howDoesRoundRobinWorkAnswerNew">Tur robini turnuvalarda her oyuncu diğer her oyuncuya karşı bir maç oynayabilir.</string>
-	<string name="howToPlayGames">Nasıl oyun oynarım?</string>
-	<string name="howToPlayGamesAnswerNew">Oynamak için, tabloda sizin ve oynamak istediğiniz rakibin bulunduğu hücreye tıklayın. Oyunun tarihini ve saatini planlayabilir veya rakibinize meydan okuyarak oyuna hemen başlayabilirsiniz.</string>
-	<string name="roundRobinScoring">Puanlar nasıl veriliyor?</string>
-	<string name="roundRobinScoringAnswer">Galibiyet için 3, beraberlik için 2, mağlubiyet için de 1 puan alırsınız. Her maç toplam puanınıza katkıda bulunur.</string>
-	<string name="roundRobinWinner">Kazanan nasıl belirleniyor?</string>
-	<string name="roundRobinWinnerAnswer">Turnuvanın sonunda en çok puana sahip olan oyuncu kazanır. Oyuncuların puanları eşitse, turnuvaya daha önce katılan oyuncu daha üst sırada yer alır.</string>
-	<string name="howDoOrganizedTournamentsWork">Organize turnuvalar nasıl işliyor?</string>
-	<string name="howDoOrganizedTournamentsWorkAnswerNew">Organize turnuvalarda, oyuncular arasında maç oluşturma yetkisi yalnızca turnuva organizatörüne aittir.</string>
-	<string name="whoStartsMatches">Maçı kim başlatır?</string>
-	<string name="whoStartsMatchesAnswerNew">Maç, bir meydan okuma yapılıp kabul edildikten sonra başlar. Organizatör maçı başlatamaz.</string>
-	<string name="organizedScoring">Puanlar nasıl veriliyor?</string>
-	<string name="organizedScoringAnswer">Organizatör; galibiyet, beraberlik veya mağlubiyet için kaç puan verileceğine karar verir.</string>
-	<string name="howManyGames">Kaç oyun oynanabilir?</string>
-	<string name="howManyGamesAnswer">Organizatör en fazla %s oyun oluşturabilir.</string>
-	<string name="annulResults">Yıllık sonuçlar</string>
-	<string name="annulledGames">İptal edilen oyunlar</string>
+	<string name="roundRobin" comment="Name of the tournament format where everyone plays everyone (league). Format label and FAQ tab next to Arena and Organized.">Tur robini</string>
+	<string name="goToGame" comment="Button in the arranged game popup that opens the already started or finished game.">Oyuna git</string>
+	<string name="gameScheduling" comment="Noun phrase: heading of the arranged game popup when the game has no name, and title of a related notification.">Oyun planlaması</string>
+	<string name="suggestTime" comment="Placeholder of the date-time picker where you propose to your opponent when to play (verb). Time means date and time.">Zaman öner</string>
+	<string name="suggestDifferentTime" comment="Tooltip of the date-time picker when you already proposed a time: propose another one.">Farklı bir zaman öner</string>
+	<string name="acceptSuggestedTime" comment="Tooltip of the check mark button that accepts the date and time proposed by your opponent (verb).">Önerilen zamanı kabul et</string>
+	<string name="xAcceptedTime" comment="Notification. %s is the username of the opponent who accepted the date and time you proposed.">%s, önerdiğiniz zamanı kabul etti</string>
+	<string name="suggestedTime" comment="Noun phrase: placeholder and tooltip of the field showing the date and time a player has proposed.">Önerilen zaman</string>
+	<string name="scheduledAt" comment="Label before the date and time an arranged game is planned for, also a form field label for organizers.">Planlandı</string>
+	<string name="startedAt" comment="Label before the date and time the game actually started.">Başladı</string>
+	<string name="upcomingGameWithX" comment="Notification that a scheduled game is coming soon. %s is the opponent username.">%s ile yaklaşan oyun</string>
+	<string name="yourUpcomingGames" comment="Page heading for your scheduled games and title of the reminder notification about one of them.">Yaklaşan oyunlarınız</string>
+	<string name="myArrangedGames" comment="Menu link and page heading: your games in round-robin and organized tournaments, which are set up in advance.">Düzenlenen oyunlarım</string>
+	<string name="gameWillNotStart" comment="Warning under the challenge button: a scheduled game does not begin by itself, a player must send a challenge.">Oyun otomatik başlamayacak!</string>
+	<string name="organized" comment="Name of the tournament format where the organizer creates the pairings. Format label and FAQ tab next to Arena and Round-robin (adjective describing a tournament).">Organize</string>
+	<string name="existingGamesBetweenPlayers" comment="Heading in the organizer form for creating a game: games already set up between the two selected players.">Oyuncular arasında mevcut oyunlar</string>
+	<string name="pointsWDL" comment="Label of the points awarded for win, draw and loss; three numbers follow. Abbreviate win/draw/loss in that order.">Puanlar (G/B/M)</string>
+	<string name="gameName" comment="Organizer form label for the optional name of one arranged game.">Oyun adı</string>
+	<string name="howDoesRoundRobinWork" comment="Question heading in the tournament FAQ about round-robin tournaments.">Tur robini nasıl çalışır?</string>
+	<string name="howDoesRoundRobinWorkAnswerNew" comment="Answer paragraph in the tournament FAQ about round-robin tournaments.">Tur robini turnuvalarda her oyuncu diğer her oyuncuya karşı bir maç oynayabilir.</string>
+	<string name="howToPlayGames" comment="Question heading and link to a help article in the tournament FAQ (round-robin and organized).">Nasıl oyun oynarım?</string>
+	<string name="howToPlayGamesAnswerNew" comment="FAQ answer for round-robin. The table is the cross table with players as rows and columns; challenge is a game invitation.">Oynamak için, tabloda sizin ve oynamak istediğiniz rakibin bulunduğu hücreye tıklayın. Oyunun tarihini ve saatini planlayabilir veya rakibinize meydan okuyarak oyuna hemen başlayabilirsiniz.</string>
+	<string name="roundRobinScoring" comment="Question heading in the tournament FAQ about round-robin scoring.">Puanlar nasıl veriliyor?</string>
+	<string name="roundRobinScoringAnswer" comment="Answer paragraph in the tournament FAQ about round-robin scoring. Draw means a tied game.">Galibiyet için 3, beraberlik için 2, mağlubiyet için de 1 puan alırsınız. Her maç toplam puanınıza katkıda bulunur.</string>
+	<string name="roundRobinWinner" comment="Question heading in the tournament FAQ for round-robin.">Kazanan nasıl belirleniyor?</string>
+	<string name="roundRobinWinnerAnswer" comment="Answer paragraph in the tournament FAQ for round-robin.">Turnuvanın sonunda en çok puana sahip olan oyuncu kazanır. Oyuncuların puanları eşitse, turnuvaya daha önce katılan oyuncu daha üst sırada yer alır.</string>
+	<string name="howDoOrganizedTournamentsWork" comment="Question heading in the tournament FAQ about organized tournaments.">Organize turnuvalar nasıl işliyor?</string>
+	<string name="howDoOrganizedTournamentsWorkAnswerNew" comment="Answer paragraph in the tournament FAQ: match means one game between two players.">Organize turnuvalarda, oyuncular arasında maç oluşturma yetkisi yalnızca turnuva organizatörüne aittir.</string>
+	<string name="whoStartsMatches" comment="Question heading in the tournament FAQ for organized tournaments. Match means one game.">Maçı kim başlatır?</string>
+	<string name="whoStartsMatchesAnswerNew" comment="Answer paragraph in the tournament FAQ. Challenge is a game invitation sent by one of the two players.">Maç, bir meydan okuma yapılıp kabul edildikten sonra başlar. Organizatör maçı başlatamaz.</string>
+	<string name="organizedScoring" comment="Question heading in the tournament FAQ about scoring in organized tournaments.">Puanlar nasıl veriliyor?</string>
+	<string name="organizedScoringAnswer" comment="Answer paragraph in the tournament FAQ about scoring in organized tournaments.">Organizatör; galibiyet, beraberlik veya mağlubiyet için kaç puan verileceğine karar verir.</string>
+	<string name="howManyGames" comment="Question heading in the tournament FAQ for organized tournaments: the maximum number of games in one tournament.">Kaç oyun oynanabilir?</string>
+	<string name="howManyGamesAnswer" comment="FAQ answer for organized tournaments. %s is the maximum number of games.">Organizatör en fazla %s oyun oluşturabilir.</string>
+	<string name="annulResults" comment="Verb phrase: tooltip and button for the organizer to void the result of a game so it can be replayed; also starts the confirmation popup.">Yıllık sonuçlar</string>
+	<string name="annulledGames" comment="Label before links to games of this pairing whose results were voided.">İptal edilen oyunlar</string>
 </resources>

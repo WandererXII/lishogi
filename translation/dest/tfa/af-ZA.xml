@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Tweeledige verifikasie</string>
-  <string name="twoFactorHelp">Tweeledige verifikasie voeg nog \'n laag sekuriteit tot jou rekening by.</string>
-  <string name="twoFactorApp">Kry \'n toep vir tweeledige verifikasie, byvoorbeeld Google Authenticator vir %1$s of %2$s.</string>
-  <string name="scanTheCode">Skandeer die QR kode met die toep.</string>
-  <string name="enterPassword">Tik jou wagwoord en die verifikasie kode in, wat deur die toep gegenereer word, om die opstelling te voltooi. Jy sal die verifikasie kode elke keer benodig wat jy inteken.</string>
-  <string name="authenticationCode">Verifikasie kode</string>
-  <string name="ifYouLoseAccess">Nem kennis: Indien jy toegang tot jou twee ledige verifikasie kodes verloor, kan jy jou wagwoord herstel via e-pos.</string>
-  <string name="enableTwoFactor">Skakel twee-ledige verifikasie aan</string>
-  <string name="disableTwoFactor">Skakel tweeledige verifikasie af</string>
-  <string name="twoFactorEnabled">Twee-ledige verifikasie aangeskakel</string>
-  <string name="twoFactorDisable">Jy benodig jou wagwoord en \'n verifikasie kode van jou verifikasie toep om tweeledige verifikasie af te skakel.
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Tweeledige verifikasie</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">Tweeledige verifikasie voeg nog \'n laag sekuriteit tot jou rekening by.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Kry \'n toep vir tweeledige verifikasie, byvoorbeeld Google Authenticator vir %1$s of %2$s.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Skandeer die QR kode met die toep.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Tik jou wagwoord en die verifikasie kode in, wat deur die toep gegenereer word, om die opstelling te voltooi. Jy sal die verifikasie kode elke keer benodig wat jy inteken.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Verifikasie kode</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Nem kennis: Indien jy toegang tot jou twee ledige verifikasie kodes verloor, kan jy jou wagwoord herstel via e-pos.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Skakel twee-ledige verifikasie aan</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Skakel tweeledige verifikasie af</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Twee-ledige verifikasie aangeskakel</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Jy benodig jou wagwoord en \'n verifikasie kode van jou verifikasie toep om tweeledige verifikasie af te skakel.
 As jy jou toegang tot die verifikasie kodes verloor het, kan jy ook jou wagwoord herstel via e-pos.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

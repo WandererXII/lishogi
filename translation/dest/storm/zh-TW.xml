@@ -1,32 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="moveToStart">移動以開始</string>
-  <string name="puzzlesSolved">解決過的問題</string>
-  <string name="newDailyHighscore">新的每日紀錄！</string>
-  <string name="newWeeklyHighscore">新的每周紀錄！</string>
-  <string name="newMonthlyHighscore">新的每月紀錄！</string>
-  <string name="newAllTimeHighscore">新歷史紀錄！</string>
-  <string name="previousHighscoreWasX">之前的紀錄：%s</string>
-  <string name="playAgain">再試一次</string>
-  <plurals name="xRuns">
-    <item quantity="other">%s runs</item>
-  </plurals>
-  <plurals name="playedNbRunsOfPuzzleStorm">
-    <item quantity="other">Played %1$s runs of %2$s</item>
-  </plurals>
-  <string name="highscoreX">Highscore: %s</string>
-  <string name="score">分數</string>
-  <string name="moves">走棋</string>
-  <string name="accuracy">精準度</string>
-  <string name="combo">Combo</string>
-  <string name="time">時間</string>
-  <string name="timePerMove">平均走棋時間</string>
-  <string name="highestSolved">Highest solved</string>
-  <string name="puzzlesPlayed">解決過的題目</string>
-  <string name="newRun">新的一輪 (快捷鍵:空白鍵)</string>
-  <string name="endRun">結束此輪 (快捷鍵:Enter鍵)</string>
-  <string name="highscores">最高分：</string>
-  <string name="viewBestRuns">View best runs</string>
-  <string name="bestRunOfDay">今日最佳的一輪</string>
-  <string name="runs">Runs</string>
+  <string name="playAgain" comment="Button (imperative) that restarts a finished interactive study lesson.">再試一次</string>
+  <string name="score" comment="Noun: heading of the score box in the coordinate trainer.">分數</string>
 </resources>

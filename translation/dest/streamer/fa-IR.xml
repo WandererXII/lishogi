@@ -1,54 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s streams shogi</string>
-  <string name="lishogiStreamers">استریمر لیچس</string>
-  <string name="lishogiStreamer">استریمر لیچس</string>
-  <string name="live">زنده</string>
-  <string name="offline">آقلاین</string>
-  <string name="currentlyStreaming">در حال استریم: %s</string>
-  <string name="lastStream">آخرین استریم %s</string>
-  <string name="becomeStreamer">تبدیل شدن به استریمر</string>
-  <string name="doYouHaveStream">ایا شما استریم دارید؟</string>
-  <string name="hereWeGo">اینجا برویم</string>
-  <string name="allStreamers">همه ی استریمر ها</string>
-  <string name="editPage">ویرایش صفحه استریم</string>
-  <string name="yourPage">ویرایش صفحه استریم</string>
-  <string name="downloadKit">دانلود کیت استریمر</string>
-  <string name="xIsStreaming">%s در حال استریم کردن است</string>
-  <string name="rules">قونین استریم</string>
-  <string name="rule1">Twitch این گروه را \"شطرنج\" در همه زبانها می نامد: https://www.twitch.tv/directory/game/Chess - بنابراین توصیه می کنیم متن انگلیسی را در اینجا نگه دارید.</string>
-  <string name="rule2">هنگام پخش چیزهای غیر مجوز ، کلمه کلیدی را حذف کنید.</string>
-  <string name="rule3">لیچس جریان شما را به صورت خودکار تشخیص داده و قدرت پردازش زیر را فعال می کند:</string>
-  <string name="perks">مزایای جریان با کلمه کلیدی</string>
-  <string name="perk1">یک نماد جریان مستقیم شعله ور در نمایه لیچس خود دریافت کنید.</string>
-  <string name="perk2">در بالای لیست پخش کننده ها پرش کنید.</string>
-  <string name="perk3">به فالوور های خود در لیچس اطلاع دهید</string>
-  <string name="perk4">جریان خود را در بازی ها مسابقات و مطالعات خود نشان دهید</string>
-  <string name="youHaveBeenSelectedFrontpage">You have been selected for frontpage featuring!</string>
-  <string name="noteThatOnlyLimited">Note that we can only show a limited number of streams on the homepage, </string>
-  <string name="soYoursMayNotAlwaysAppear">so yours may not always appear.</string>
-  <string name="approved">استریم شما تایید شده است</string>
-  <string name="pendingReview">استریم شما توسط مدیران سایت درحال بررسی است</string>
-  <string name="pleaseFillIn">لطفاً اطلاعات جابجایی خود را پر کنید و تصویری بارگذاری کنید.</string>
-  <string name="whenReady">زمانی که شما آماده‌اید تا در لیست استریم کننده‌های Lishogi قرار گیرید، %s</string>
-  <string name="requestReview">درخواست بررسی مدیر کنید</string>
-  <string name="twitchUsername">نام کاربری شما در توییچ</string>
-  <string name="optionalOrEmpty">اختیاری. اگر هیچ کدام خالی نیست</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
-  <string name="streamerName">نام استریم شما رد لیچس</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s streams shogi</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">استریمر لیچس</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">استریمر لیچس</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">زنده</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">در حال استریم: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">آخرین استریم %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">تبدیل شدن به استریمر</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">ایا شما استریم دارید؟</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">اینجا برویم</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">همه ی استریمر ها</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">ویرایش صفحه استریم</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">ویرایش صفحه استریم</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s در حال استریم کردن است</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">قونین استریم</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Twitch این گروه را \"شطرنج\" در همه زبانها می نامد: https://www.twitch.tv/directory/game/Chess - بنابراین توصیه می کنیم متن انگلیسی را در اینجا نگه دارید.</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">هنگام پخش چیزهای غیر مجوز ، کلمه کلیدی را حذف کنید.</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">لیچس جریان شما را به صورت خودکار تشخیص داده و قدرت پردازش زیر را فعال می کند:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">مزایای جریان با کلمه کلیدی</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">یک نماد جریان مستقیم شعله ور در نمایه لیچس خود دریافت کنید.</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">در بالای لیست پخش کننده ها پرش کنید.</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">به فالوور های خود در لیچس اطلاع دهید</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">جریان خود را در بازی ها مسابقات و مطالعات خود نشان دهید</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">You have been selected for frontpage featuring!</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">استریم شما تایید شده است</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">استریم شما توسط مدیران سایت درحال بررسی است</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">لطفاً اطلاعات جابجایی خود را پر کنید و تصویری بارگذاری کنید.</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">زمانی که شما آماده‌اید تا در لیست استریم کننده‌های Lishogi قرار گیرید، %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">درخواست بررسی مدیر کنید</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">نام کاربری شما در توییچ</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">اختیاری. اگر هیچ کدام خالی نیست</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">Your YouTube channel ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">نام استریم شما رد لیچس</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="one">کوتاه بنویسید: کمتر از %s حرف</item>
     <item quantity="other">کوتاه بنویسید: کمتر از %s حرف</item>
   </plurals>
-  <string name="visibility">در صفحه استریم قابل دیدن است.</string>
-  <string name="whenApproved">هنگام تأیید مدیران سایت</string>
-  <string name="headline">عنوان .</string>
-  <string name="tellUsAboutTheStream">موضوع خود را در یک جمله به ما بگویید.</string>
-  <string name="longDescription">توضیحات  طولانی.</string>
-  <string name="maxSize">بیشترین اندازه یا حجم: %s</string>
-  <string name="installBlocker">Install a malware blocker!</string>
-  <string name="beSafe">Be safe from ads and trackers
-infesting Twitch and YouTube.
-Lishogi recommends uBlock Origin
-which is free and open-source.</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">در صفحه استریم قابل دیدن است.</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">هنگام تأیید مدیران سایت</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">عنوان .</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">موضوع خود را در یک جمله به ما بگویید.</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">توضیحات  طولانی.</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>

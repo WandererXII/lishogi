@@ -1,32 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="moveToStart">走一步棋以开始</string>
-  <string name="puzzlesSolved">解题数</string>
-  <string name="newDailyHighscore">新的日度高分！</string>
-  <string name="newWeeklyHighscore">新的周度高分！</string>
-  <string name="newMonthlyHighscore">新月度高分！</string>
-  <string name="newAllTimeHighscore">新的历史最高分！</string>
-  <string name="previousHighscoreWasX">上次最高得分是 %s</string>
-  <string name="playAgain">再玩一次</string>
-  <plurals name="xRuns">
-    <item quantity="other">%s组</item>
-  </plurals>
-  <plurals name="playedNbRunsOfPuzzleStorm">
-    <item quantity="other">玩了%1$s组的%2$s</item>
-  </plurals>
-  <string name="highscoreX">最高分： %s</string>
-  <string name="score">得分</string>
-  <string name="moves">步数</string>
-  <string name="accuracy">正确率</string>
-  <string name="combo">连击</string>
-  <string name="time">时间</string>
-  <string name="timePerMove">平均着法时间</string>
-  <string name="highestSolved">最难解决的谜题</string>
-  <string name="puzzlesPlayed">玩过的谜题</string>
-  <string name="newRun">开始新的一组(快捷键：空格)</string>
-  <string name="endRun">结束本组(快捷键：回车)</string>
-  <string name="highscores">高分榜</string>
-  <string name="viewBestRuns">查看最佳战绩</string>
-  <string name="bestRunOfDay">今天最佳战绩</string>
-  <string name="runs">组数</string>
+  <string name="playAgain" comment="Button (imperative) that restarts a finished interactive study lesson.">再玩一次</string>
+  <string name="score" comment="Noun: heading of the score box in the coordinate trainer.">得分</string>
 </resources>

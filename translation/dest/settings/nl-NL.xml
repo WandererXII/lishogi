@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Instellingen</string>
-  <string name="closeAccount">Verwijder account</string>
-  <string name="closingIsDefinitive">Verwijderen is definitief. Er is geen weg terug. Weet je het zeker?</string>
-  <string name="cantOpenSimilarAccount">Het is niet toegestaan om een nieuw account met dezelfde naam aan te maken, ook al is het hoofdlettergebruik anders.</string>
-  <string name="changedMindDoNotCloseAccount">Ik ben van gedachten veranderd; sluit mijn account niet</string>
-  <string name="closeAccountExplanation">Weet je zeker dat je het account wilt verwijderen? Het verwijderen van je account is een permanente beslissing. Je kunt NOOIT meer op dit account inloggen.</string>
-  <string name="thisAccountIsClosed">Dit account is gesloten.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Instellingen</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Verwijder account</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Verwijderen is definitief. Er is geen weg terug. Weet je het zeker?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Het is niet toegestaan om een nieuw account met dezelfde naam aan te maken, ook al is het hoofdlettergebruik anders.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Ik ben van gedachten veranderd; sluit mijn account niet</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Weet je zeker dat je het account wilt verwijderen? Het verwijderen van je account is een permanente beslissing. Je kunt NOOIT meer op dit account inloggen.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Dit account is gesloten.</string>
 </resources>

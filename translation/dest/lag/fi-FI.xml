@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Is Lishogi lagging?</string>
-  <string name="measurementInProgressThreeDot">Tehdään mittauksia...</string>
-  <string name="noAndYourNetworkIsGood">Ei ole, ja sinun yhteytesi on kunnossa.</string>
-  <string name="noAndYourNetworkIsBad">Ei ole. Sinun yhteytesi on hidas.</string>
-  <string name="yesItWillBeFixedSoon">On. Se korjataan mitä pikimmiten!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">Ja nyt seuraa pitkä vastaus! Pelin viive koostuu kahdesta toisistaan riippumattomasta arvosta (matalampi on parempi):</string>
-  <string name="lishogiServerLatency">Lishogi server latency</string>
-  <string name="lishogiServerLatencyExplanation">The time it takes to process a move on the server. It\'s the same for everybody, and only depends on the server load. The more players and the higher it gets, but Lishogi developers do their best to keep it low. It rarely exceeds 10ms.</string>
-  <string name="networkBetweenLishogiAndYou">Network between Lishogi and you</string>
-  <string name="networkBetweenLishogiAndYouExplanation">The time it takes to send a move from your computer to Lishogi server, and get the response back. It\'s specific to your distance to Lishogi (United Kingdom), and to the quality of your Internet connection. Lishogi developers cannot fix your wifi or make light go faster.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Voit tarkistaa molemmat arvot milloin tahansa napsauttamalla yläpalkissa käyttäjänimeäsi.</string>
-  <string name="lagCompensation">Viiveen hyvitys</string>
-  <string name="lagCompensationExplanation">Lishogiissä verkkoviive hyvitetään. Tämä kattaa sekä jatkuvan viiveen että ajoittaiset viivepiikit. Käytössä on aikakontrolliin ja aiemmin hyvitettyyn viiveeseen perustuvia rajoja ja heuristiikkaa, joiden ansiosta lopputuloksen pitäisi tuntua molemmille pelaajille järkevältä. Näin ollen vastustajaasi korkeampi verkkoviive ei tarkoita, että antaisit hänelle tasoitusta!</string>
+  <string name="isLishogiLagging" comment="Page heading, browser tab title and help sidebar link of the network lag page. The heading is followed by a short yes or no answer.">Is Lishogi lagging?</string>
+  <string name="measurementInProgressThreeDot" comment="Lag page: status shown after the heading 'Is Lishogi lagging?' while ping is being measured.">Tehdään mittauksia...</string>
+  <string name="noAndYourNetworkIsGood" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Ei ole, ja sinun yhteytesi on kunnossa.</string>
+  <string name="noAndYourNetworkIsBad" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Ei ole. Sinun yhteytesi on hidas.</string>
+  <string name="yesItWillBeFixedSoon" comment="Lag page: short answer after the heading 'Is Lishogi lagging?', when the server is slow. 'It' is the server problem.">On. Se korjataan mitä pikimmiten!</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues" comment="Lag page: introduces the two measurements below, after the short answer. 'Lower is better' refers to the values.">Ja nyt seuraa pitkä vastaus! Pelin viive koostuu kahdesta toisistaan riippumattomasta arvosta (matalampi on parempi):</string>
+  <string name="lishogiServerLatency" comment="Lag page: heading above a gauge showing the server's processing delay.">Lishogi server latency</string>
+  <string name="lishogiServerLatencyExplanation" comment="Lag page: text under the server latency gauge. 'Move' is a shogi move.">The time it takes to process a move on the server. It\'s the same for everybody, and only depends on the server load. The more players and the higher it gets, but Lishogi developers do their best to keep it low. It rarely exceeds 10ms.</string>
+  <string name="networkBetweenLishogiAndYou" comment="Lag page: heading above a gauge showing the delay of the connection between the reader and the server.">Network between Lishogi and you</string>
+  <string name="networkBetweenLishogiAndYouExplanation" comment="Lag page: text under the network gauge. United Kingdom is where the server is. 'Make light go faster' is a joke about physical distance.">The time it takes to send a move from your computer to Lishogi server, and get the response back. It\'s specific to your distance to Lishogi (United Kingdom), and to the quality of your Internet connection. Lishogi developers cannot fix your wifi or make light go faster.</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername" comment="Lag page: tip below the two gauges. The top bar is the site header.">Voit tarkistaa molemmat arvot milloin tahansa napsauttamalla yläpalkissa käyttäjänimeäsi.</string>
+  <string name="lagCompensation" comment="Lag page: subheading; giving back clock time lost to network delay.">Viiveen hyvitys</string>
+  <string name="lagCompensationExplanation" comment="Lag page: text about lag compensation. 'Handicap' means a general disadvantage here, not a shogi handicap game: do not use the komaochi term.">Lishogiissä verkkoviive hyvitetään. Tämä kattaa sekä jatkuvan viiveen että ajoittaiset viivepiikit. Käytössä on aikakontrolliin ja aiemmin hyvitettyyn viiveeseen perustuvia rajoja ja heuristiikkaa, joiden ansiosta lopputuloksen pitäisi tuntua molemmille pelaajille järkevältä. Näin ollen vastustajaasi korkeampi verkkoviive ei tarkoita, että antaisit hänelle tasoitusta!</string>
+  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Ping in milliseconds</string>
+  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Server latency in milliseconds</string>
 </resources>

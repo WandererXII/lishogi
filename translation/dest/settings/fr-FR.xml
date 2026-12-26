@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Paramètres</string>
-  <string name="closeAccount">Fermer votre compte</string>
-  <string name="closingIsDefinitive">La fermeture est définitive. Il n\'y a aucun retour possible. Êtes-vous sûr(e) ?</string>
-  <string name="cantOpenSimilarAccount">Vous ne serez pas autorisé à ouvrir un nouveau compte avec le même nom, même si la casse est différente.</string>
-  <string name="changedMindDoNotCloseAccount">J\'ai changé d\'avis, ne fermez pas mon compte</string>
-  <string name="closeAccountExplanation">Voulez-vous vraiment fermer votre compte ? Fermer votre compte est une décision définitive. Vous ne pourrez plus vous connecter, et votre profil ne sera plus accessible.</string>
-  <string name="thisAccountIsClosed">Ce compte a été fermé.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Paramètres</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Fermer votre compte</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">La fermeture est définitive. Il n\'y a aucun retour possible. Êtes-vous sûr(e) ?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Vous ne serez pas autorisé à ouvrir un nouveau compte avec le même nom, même si la casse est différente.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">J\'ai changé d\'avis, ne fermez pas mon compte</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Voulez-vous vraiment fermer votre compte ? Fermer votre compte est une décision définitive. Vous ne pourrez plus vous connecter, et votre profil ne sera plus accessible.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Ce compte a été fermé.</string>
 </resources>

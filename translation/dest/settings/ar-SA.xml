@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">الإعدادات</string>
-  <string name="closeAccount">إغلاق الحساب</string>
-  <string name="closingIsDefinitive">الاغلاق نهائي، لايمكنك التراجع عن هذا القرار، هل أنت متأكد ؟</string>
-  <string name="cantOpenSimilarAccount">لن يسمح لك بفتح حساب جديد بنفس الإسم، حتى لو كان حجم الأحرف مختلف.</string>
-  <string name="changedMindDoNotCloseAccount">غيرت رأيي ، لا تغلق حسابي</string>
-  <string name="closeAccountExplanation">هل أنت متأكد من أنك تريد اغلاق حسابك؟
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">الإعدادات</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">إغلاق الحساب</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">الاغلاق نهائي، لايمكنك التراجع عن هذا القرار، هل أنت متأكد ؟</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">لن يسمح لك بفتح حساب جديد بنفس الإسم، حتى لو كان حجم الأحرف مختلف.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">غيرت رأيي ، لا تغلق حسابي</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">هل أنت متأكد من أنك تريد اغلاق حسابك؟
 اغلاق حسابك هو قرار دائم ونهائي.
 ولا يمكنك التراجع عن هذا القرار على الإطلاق.</string>
-  <string name="thisAccountIsClosed">تم إغلاق هذا الحساب.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">تم إغلاق هذا الحساب.</string>
 </resources>

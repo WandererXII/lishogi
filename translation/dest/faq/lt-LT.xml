@@ -1,116 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="faqAbbreviation">DUK</string>
-	<string name="frequentlyAskedQuestions">Dažniausiai užduodami klausimai</string>
-	<string name="whyIsLishogiCalledLishogi">Kodėl Lishogi pavadintas Lishogi?</string>
-	<string name="forkedFromLichess">Lishogi is open source project forked from Lichess, but since it\'s for playing shogi, it\'s called Lishogi.</string>
-	<string name="lishogiCombinationLiveLightLibrePronounced">Lishogi yra gyvų (live), lengvų (light) ir laisvų (libre) šachmatų kombinacija. Jis tariamas %1$s.</string>
-	<string name="leeshogi">lee-shogi</string>
-	<string name="whyLiveLightLibre">Gyvų, nes žaidimai žaidžiami ir peržiūrimi gyvai 24/7; lengvų ir laisvų, nes Lishogi yra atviro kodo projektas ir nėra apkrautas komercinio kodo, kuris persekioja kitas svetaines.</string>
-	<string name="whyIsLilaCalledLila">Similarly, the source code for Lishogi, %1$s, stands for li[shogi in sca]la, seeing as the bulk of Lishogi is written in %2$s, an intuitive programming language.</string>
-	<string name="howCanIContributeToLishogi">Kaip galiu prisidėti prie Lishogi?</string>
-	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi įgalinamas paramos iš rėmėjų ir savanorių komandos pastangų.</string>
-	<string name="beingAPatron">buvimą rėmėju</string>
-	<string name="otherWaysToContribute">Here are many other ways you could contribute to Lishogi.</string>
-	<string name="breakdownOfOurCosts">mūsų kainų išrašas</string>
-	<string name="otherWaysToHelp">kiti būdai padėti</string>
-	<string name="fairPlay">Sąžiningas žaidimas</string>
-	<string name="whyFlaggedRatingManipulationOrCheater">Why am I flagged for artificial rating manipulation (sandbagging and boosting) or computer assistance?</string>
-	<string name="cheatDetectionMethods">Lishogi has strong detection methods and a very thorough process for reviewing all the evidence and making a decision. The process often involves many moderators and can take a long time. Other than the mark itself, we will not go into details about evidence or the decision making process for individual cases. Doing so would make it easier to avoid detection in the future, and be an invitation to unproductive debates. That time and effort is better spent on other important cases. Users can appeal by emailing %1$s, but decisions are rarely overturned.</string>
-	<string name="whenAmIEligibleRatinRefund">Kodėl aš galiu gauti automatinį reitingo atstatymą nuo sukčių?</string>
-	<string name="ratingRefundExplanation">Praėjus minutei nuo žaidėjo pažymėjimo paimami paskutiniai 40 reitinguotų žaidimų per paskutines 3 dienas. Jei jūs buvote jų oponentas tuose žaidimuose ir praradote reitingo (dėl pralaimėjimo ar lygiųjų), ir jūsų reitingas nebuvo laikinas, jūs gausite reitingo atstatymą. Reitingo atstatymas apribotas jūsų geriausiu reitingu ir reitingo progresu po žaidimo. Pavyzdžiui: jei jūsų reitingas po tų žaidimų stipriai paaugo, jūs galite negauti jokio atstatymo, arba tik dalinį atstatymą. Atstatymas niekada neviršys 150 taškų.</string>
-	<string name="preventLeavingGameWithoutResigning">Kas daroma dėl žaidėjų, kurie palieka žaidimus nepasiduodami?</string>
-	<string name="leavingGameWithoutResigningExplanation">Jei jūsų priešininkas dažnai atšaukia/palieka žaidimus, jam laikinai uždraudžiama žaisti žaidimus. Tai nėra skelbiama viešai jų profilyje. Jei toks elgesys tęsiasi - draudimo laikas ilgėja. Panašūs pakartotiniai veiksmai gali privesti prie paskyros uždarymo.</string>
-	<string name="howCanIBecomeModerator">Kaip galiu tapti moderatoriumi?</string>
-	<string name="youCannotApply">Nėra įmanoma aplikuoti, norint tapti moderatoriumi. Jei pastebėsime ką nors, kas atrodys vertas būti geru moderatoriumi, mes su jais susisieksime tiesiogiai.</string>
-	<string name="isCorrespondenceDifferent">Ar korespondencija skiriasi nuo įprastų šachmatų?</string>
-	<string name="youCanUseOpeningBookNoEngine">Lishogi pagrindinis skirtumas korespondencinių šachmatų taisyklėse yra, kad leidžiamos debiutų knygos. Variklių naudojimas vis dar draudžiamas ir galite būti pažymėti kaip sukčiaujantys kompiuteriu. Nors ICCF leidžia variklių naudojimą korespondenciniuose šachmatuose - Lishogi ne.</string>
-	<string name="gameplay">Žaidimas</string>
-	<string name="howBulletBlitzEtcDecided">Kaip nusprendžiama laiko kontrolė kulkos, žaibo ir kituose žaidimuose?</string>
-	<string name="basedOnGameDuration">Lishogi laiko kontrolės paremtos spėjama žaidimo trukme %1$s
-Pavyzdžiui, spėjama žaidimo 5+3 trukmė yra 5 × 60 + 40 × 3 = 420 sekundžių.</string>
-	<string name="formulaOfDuration">60 × (clock initial time in minutes) + 60 × (clock increment) + 25 × (clock byoyomi) × (clock periods)</string>
-	<string name="inferiorThanXsEqualYtimeControl">&lt; %1$ss = %2$s</string>
-	<string name="superiorThanXsEqualYtimeControl">≥ %1$ss = %2$s</string>
-	<string name="whatVariantsCanIplay">Kokius variantus galiu žaisti Lishogi?</string>
-	<string name="lishogiSupportShogiAnd">Lishogi supports standard shogi and %1$s.</string>
-	<string name="whatIsACPL">Kas yra vidutinių pėstininko šimtųjų pralaimėjimas (average centipawn loss, ACPL)?</string>
-	<string name="acplExplanation">Pėstininkų šimtosios yra matavimo vienetas skirtas įvertinti pranašumui. Pėstininko šimtoji lygi 1/100 pėstininko. Todėl 100 pėstininkų šimtosios = 1 pėstininkas. Šios reikšmės neturi jokios formalios prasmės žaidime, tačiau yra naudingos žaidėjams ir būtinos šachmatų kompiuteriams įvertinant pozicijas.
-
-Geriausias kompiuterio ėjimas praras 0 pėstininkų šimtųjų, prastesni ėjimai prives prie prastesnės pozicijos vertinamos pėstininkų šimtosiomis.
-
-Ši reikšmė gali būti naudojama kaip žaidimo kokybės indikatorius. Kuo mažiau žaidėjas praranda pėstininkų šimtųjų per ėjimą, tuo stipresnis jo žaidimas.
-
-Kompiuterinė šachmatų analizė Lishogi veikia Stockfish pagalba.</string>
-	<string name="insufficientMaterial">Pralaimėjimai dėl laiko, lygiųjų ar nepakankamų figūrų</string>
-	<string name="goodIntroduction">gerą įžangą</string>
-	<string name="officialRulesPDF">official rules (PDF)</string>
-	<string name="lishogiTraining">Lishogi treniruotes</string>
-	<string name="fourfoldRepetition">Fourfold repetition</string>
-	<string name="handBookPDF">handbook (PDF)</string>
-	<string name="notRepeatedMoves">Mes nekartojome ėjimų. Kodėl žaidimas vis tiek buvo paskelbtas lygiosiomis pasikartojimu?</string>
-	<string name="repeatedPositionsThatMatters">Trigubas pasikartojimas kalba apie pasikartojančias %1$s, ne ėjimus. Pasikartojimi neturi įvykti iš karto vienas po kito.</string>
-	<string name="positions">pozicijas</string>
-	<string name="configure">sukonfigūruoti</string>
-	<string name="accounts">Paskyros</string>
-	<string name="titlesAvailableOnLishogi">Kokie yra Lishogi titulai?</string>
-	<string name="showYourTitle">Jei turite OTB titulą, galite aplikuotis ir jis bus atvaizduotas jūsų paskyroje pabaigus %1$s, pridedant aiškią nuotrauką su identifikuojančiu dokumentu ir asmenukę su savimi laikančiu šį dokumentą.
-
-Buvimas patvirtintu tituluotu žaidėju Lishogi jums suteikia galimybę žaisti Tituluotų Arenų renginiuose.
-
-Galiausia yra garbės %2$s titulas.</string>
-	<string name="verificationForm">patikrinimo formą</string>
-	<string name="canIbecomeLM">Ar galiu gauti Lishogi Master (LM) titulą?</string>
-	<string name="noUpperCaseDot">Ne.</string>
-	<string name="lMtitleComesToYouDoNotRequestIt">Šis garbės titulas nėra oficialus ir egzistuoja tik Lishogi.
+	<string name="faqAbbreviation" comment="Short for frequently asked questions; use the usual short form. Footer and sidebar link, tournament menu tab and headings, and part of a tournament form help link.">DUK</string>
+	<string name="frequentlyAskedQuestions" comment="Main heading and browser tab title of the FAQ page.">Dažniausiai užduodami klausimai</string>
+	<string name="howCanIContributeToLishogi" comment="FAQ page: question heading asked by the reader.">Kaip galiu prisidėti prie Lishogi?</string>
+	<string name="lishogiPoweredByDonationsAndVolunteers" comment="FAQ answer to 'How can I contribute to Lishogi?'. Patrons are donors.">Lishogi įgalinamas paramos iš rėmėjų ir savanorių komandos pastangų.</string>
+	<string name="beingAPatron" comment="FAQ answer to 'How can I contribute': link to the donation page. Invitation to the reader; Patron is the Lishogi donor status.">buvimą rėmėju</string>
+	<string name="otherWaysToContribute" comment="FAQ answer to 'How can I contribute': the whole sentence is a link to the contribute page.">Here are many other ways you could contribute to Lishogi.</string>
+	<string name="fairPlay" comment="FAQ page: section heading for questions about cheating and behaviour.">Sąžiningas žaidimas</string>
+	<string name="whyFlaggedRatingManipulationOrCheater" comment="FAQ page: question heading. Sandbagging is losing on purpose, boosting is raising a rating unfairly, computer assistance is engine cheating.">Why am I flagged for artificial rating manipulation (sandbagging and boosting) or computer assistance?</string>
+	<string name="cheatDetectionMethods" comment="FAQ answer to why the reader was flagged for cheating or rating manipulation. 'The mark' is the public cheater mark. %1$s is the contact email address.">Lishogi has strong detection methods and a very thorough process for reviewing all the evidence and making a decision. The process often involves many moderators and can take a long time. Other than the mark itself, we will not go into details about evidence or the decision making process for individual cases. Doing so would make it easier to avoid detection in the future, and be an invitation to unproductive debates. That time and effort is better spent on other important cases. Users can appeal by emailing %1$s, but decisions are rarely overturned.</string>
+	<string name="whenAmIEligibleRatinRefund" comment="FAQ page: question heading. Rating refund means getting back rating points lost against a player later marked as a cheater.">Kodėl aš galiu gauti automatinį reitingo atstatymą nuo sukčių?</string>
+	<string name="ratingRefundExplanation" comment="FAQ answer about rating refunds from cheaters. 'Marked' means flagged as a cheater, 'you' is the cheater's opponent. Keep the line break.">Praėjus minutei nuo žaidėjo pažymėjimo paimami paskutiniai 40 reitinguotų žaidimų per paskutines 3 dienas. Jei jūs buvote jų oponentas tuose žaidimuose ir praradote reitingo (dėl pralaimėjimo ar lygiųjų), ir jūsų reitingas nebuvo laikinas, jūs gausite reitingo atstatymą. Reitingo atstatymas apribotas jūsų geriausiu reitingu ir reitingo progresu po žaidimo. Pavyzdžiui: jei jūsų reitingas po tų žaidimų stipriai paaugo, jūs galite negauti jokio atstatymo, arba tik dalinį atstatymą. Atstatymas niekada neviršys 150 taškų.</string>
+	<string name="preventLeavingGameWithoutResigning" comment="FAQ page: question heading about what the site does against players abandoning games.">Kas daroma dėl žaidėjų, kurie palieka žaidimus nepasiduodami?</string>
+	<string name="leavingGameWithoutResigningExplanation" comment="FAQ answer about players leaving games without resigning. A play ban is a temporary ban from playing.">Jei jūsų priešininkas dažnai atšaukia/palieka žaidimus, jam laikinai uždraudžiama žaisti žaidimus. Tai nėra skelbiama viešai jų profilyje. Jei toks elgesys tęsiasi - draudimo laikas ilgėja. Panašūs pakartotiniai veiksmai gali privesti prie paskyros uždarymo.</string>
+	<string name="howCanIBecomeModerator" comment="FAQ page: question heading asked by the reader.">Kaip galiu tapti moderatoriumi?</string>
+	<string name="youCannotApply" comment="FAQ answer to 'How can I become a moderator?'.">Nėra įmanoma aplikuoti, norint tapti moderatoriumi. Jei pastebėsime ką nors, kas atrodys vertas būti geru moderatoriumi, mes su jais susisieksime tiesiogiai.</string>
+	<string name="isCorrespondenceDifferent" comment="FAQ page: question heading. Correspondence shogi is played over days, unlike normal real time shogi.">Ar korespondencija skiriasi nuo įprastų šachmatų?</string>
+	<string name="youCanUseOpeningBookNoEngine" comment="FAQ answer on how correspondence differs. Opening book means opening reference books or databases, engine a shogi program. ICCF is the international correspondence chess federation.">Lishogi pagrindinis skirtumas korespondencinių šachmatų taisyklėse yra, kad leidžiamos debiutų knygos. Variklių naudojimas vis dar draudžiamas ir galite būti pažymėti kaip sukčiaujantys kompiuteriu. Nors ICCF leidžia variklių naudojimą korespondenciniuose šachmatuose - Lishogi ne.</string>
+	<string name="accounts" comment="FAQ page: section heading for questions about user accounts.">Paskyros</string>
+	<string name="canIbecomeLM" comment="FAQ page: question heading. 'Lishogi Master (LM)' is a site title; keep LM.">Ar galiu gauti Lishogi Master (LM) titulą?</string>
+	<string name="noUpperCaseDot" comment="FAQ: bold one word answer 'no' to 'Can I get the Lishogi Master (LM) title?', followed by an explanation.">Ne.</string>
+	<string name="lMtitleComesToYouDoNotRequestIt" comment="FAQ answer about the Lishogi Master title, after the word No. 'The LM title gets to you' is wordplay: it is offered, never requested. Keep LM and the line breaks.">Šis garbės titulas nėra oficialus ir egzistuoja tik Lishogi.
 
 Jis mūsų nuožiūra suteikiamas išskirtinai pasižymėjusiems žaidėjams, kurie yra puikūs Lishogi piliečiai. Jūs negaunate LM titulo, LM titulas susiranda jus. Jei jūs esate tinkamas jam, iš mūsų gausite žinutę apie jį ir būdus jį priimti ar jo atsisakyti.
 
 Neprašykite LM titulo.</string>
-	<string name="whatUsernameCanIchoose">Koks gali būti mano vartotojo vardas?</string>
-	<string name="usernamesNotOffensive">Bendrai, vartotojo vardai negali būti: įžeidūs, mėgdžiojantys ką nors kitą, ar reklamuojantys. Daugiau apie tai galite skaityti %1$s.</string>
-	<string name="guidelines">taisyklėse</string>
-	<string name="uniqueTrophies">Unikalūs trofėjai</string>
-	<string name="ownerUniqueTrophies">Šis trofėjus yra unikalus Lishogi istorijoje, jo neturės niekas daugiau be %1$s.</string>
-	<string name="aHourlyBulletTournament">valandiniame kukos turnyre</string>
-	<string name="lishogiRatings">Lishogi reitingai</string>
-	<string name="whichRatingSystemUsedByLishogi">Kokią reitingavimo sistemą naudoja Lishogi?</string>
-	<string name="ratingSystemUsedByLishogi">Reitingai skaičiuojami Glicko-2 reitingavimo metodu, sukurtu Marko Glickmano. Tai itin populiarus reitingavimo metodas, kuris naudojamas dideliame šachmatų organizacijų skaičiuje (FIDE čia yra priešingas pavyzdys, nes jie vis dar naudoja pasenusią Elo reitingavimo sistemą).
+	<string name="whatUsernameCanIchoose" comment="FAQ page: question heading asking which usernames are allowed.">Koks gali būti mano vartotojo vardas?</string>
+	<string name="usernamesNotOffensive" comment="FAQ answer about allowed usernames. %1$s is a link with the translated word 'guidelines'; make it fit this sentence.">Bendrai, vartotojo vardai negali būti: įžeidūs, mėgdžiojantys ką nors kitą, ar reklamuojantys. Daugiau apie tai galite skaityti %1$s.</string>
+	<string name="guidelines" comment="Link text inserted into the FAQ sentence 'You can read more about the %1$s', linking to the username policy. Use the form that fits there.">taisyklėse</string>
+	<string name="lishogiRatings" comment="FAQ page: section heading for questions about ratings on Lishogi.">Lishogi reitingai</string>
+	<string name="whichRatingSystemUsedByLishogi" comment="FAQ page: question heading about the rating method.">Kokią reitingavimo sistemą naudoja Lishogi?</string>
+	<string name="ratingSystemUsedByLishogi" comment="FAQ answer about the rating system. Keep the names Glicko-2, Mark Glickman, FIDE, Elo and the numbers. Keep the line breaks.">Reitingai skaičiuojami Glicko-2 reitingavimo metodu, sukurtu Marko Glickmano. Tai itin populiarus reitingavimo metodas, kuris naudojamas dideliame šachmatų organizacijų skaičiuje (FIDE čia yra priešingas pavyzdys, nes jie vis dar naudoja pasenusią Elo reitingavimo sistemą).
 
 Iš esmės Glicko algoritmas skaičiuojant ir atvaizduojant jūsų reitingą naudoja \"pasitikėjimo intervalus\". Kai tik pradedate naudotis svetaine, jūsų reitingas prasideda ties 1500 ± 700. 1500 - jūsų reitingas, 700 - pasitikėjimo intervalas.
 
 Sistema 90% užtikrinta, kad jūsų reitingas kažkur tarp 800 ir 2200. Tai yra labai netiklu. Dėl šios priežasties, kai žaidėjas dar tik pradeda žaisti, jų reitingas keisis labai stipriai, galimai net per kelis šimtus taškų už vieną žaidimą. Po kelių žaidimų pagal dažnus žaidėjus, pasitikėjimo intervalas susitrauks ir gautų ar prarastų taškų už kiekvieną žaidimą skaičius mažės.
 
 Dar verta įsidėmėti, kad bėgant laikui pasitikėjimo intervalas plečiasi. Tai leidžia jums gauti/prarasti taškus greičiau, kad greičiau būtų pasivytas jūsų įgūdžių pokytis žaidime.</string>
-	<string name="ratingSystemUsedByLishogiDraw">Draws do not affect ratings.</string>
-	<string name="whatIsProvisionalRating">Kodėl šalia mano reitingo yra klaustukas?</string>
-	<string name="provisionalRatingExplanation">Šis klaustukas reiškia, kad jūsų reitingas laikinas. Galimos priežastys:</string>
-	<string name="notPlayedEnoughRatedGamesAgainstX">Šis žaidėjas sužaidė nepakankamai reitinguotų žaidimų prieš %1$s reitingo kategorijoje.</string>
-	<string name="similarOpponents">panašaus stiprumo priešininkus</string>
-	<string name="notPlayedRecently">Šis žaidėjas ilgai nežaidė žaidimų. Priklausomai nuo to, kiek žaidėte žaidimų, gali trukti apie metus, kol dėl neaktyvumo jūsų reitingas vėl taps laikinu.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Tiksliau, tai reiškia, kad Glicko-2 nuokrypis didesnis nei 110. Šis nuokrypis yra sistemos pasitikėjimo reitingu lygis. Kuo mažesnis nuokrypis, tuo stabilesnis reitingas.</string>
-	<string name="howDoLeaderoardsWork">Kaip veikia rangai ir lyderių lentos?</string>
-	<string name="inOrderToAppearsYouMust">Norėdami patekti į %1$s turite:</string>
-	<string name="ratingLeaderboards">reitingo lyderių lentą</string>
-	<string name="havePlayedMoreThanThirtyGamesInThatRating">būti sužaidę bent 30 reitinguotų partijų duotame reitinge,</string>
-	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation lower than %1$s, in standard shogi, and lower than %2$s in variants,</string>
-	<string name="beInTopTen">būti top 10 šiame reitinge.</string>
-	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
-	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Antras reikalavimas reikalingas tam, kad žaidėjai, kurie daugiau nebežaidžia nebeužimtų vietų lyderių lentelėse.</string>
-	<string name="whyAreRatingHigher">Kodėl reitingai aukštesni palyginus su kitomis organizacijomis, kaip FIDE, USCF ir ICC?</string>
-	<string name="whyAreRatingHigherExplanation">Geriausia negalvoti apie reitingus kaip apie absoliučius skaičius ar lyginti juos su kitomis organizacijomis. Skirtingos organizacijos turi žaidėjus su skirtingais žaidimo lygiais, skirtingas reitingavimo sistemas (Elo, Glicko, Glicko-2 ar jų modifikuotas versijas). Šie faktoriai gali stipriai pakeisti absoliučius skaičius (reitingus).
+	<string name="ratingSystemUsedByLishogiDraw" comment="FAQ: line after the rating system explanation. A draw is a drawn game, such as by repetition or impasse.">Draws do not affect ratings.</string>
+	<string name="whatIsProvisionalRating" comment="FAQ page: question heading. Keep the (?) mark that is shown next to uncertain ratings.">Kodėl šalia mano reitingo yra klaustukas?</string>
+	<string name="provisionalRatingExplanation" comment="FAQ answer about the question mark next to a rating; followed by a bulleted list of reasons.">Šis klaustukas reiškia, kad jūsų reitingas laikinas. Galimos priežastys:</string>
+	<string name="notPlayedEnoughRatedGamesAgainstX" comment="FAQ: first bullet of reasons a rating is provisional. %1$s is the emphasised phrase 'opponents of similar strength'. Rating category means time control or variant.">Šis žaidėjas sužaidė nepakankamai reitinguotų žaidimų prieš %1$s reitingo kategorijoje.</string>
+	<string name="similarOpponents" comment="FAQ: emphasised phrase inserted into 'The player has not yet finished enough rated games against %1$s in the rating category'. Use the form that fits there.">panašaus stiprumo priešininkus</string>
+	<string name="notPlayedRecently" comment="FAQ: second bullet of reasons a rating is provisional. 'Your' is the reader.">Šis žaidėjas ilgai nežaidė žaidimų. Priklausomai nuo to, kiek žaidėte žaidimų, gali trukti apie metus, kol dėl neaktyvumo jūsų reitingas vėl taps laikinu.</string>
+	<string name="ratingDeviationMorethanOneHundredTen" comment="FAQ: paragraph below the reasons a rating is provisional. Deviation is the Glicko statistical term. Keep the number.">Tiksliau, tai reiškia, kad Glicko-2 nuokrypis didesnis nei 110. Šis nuokrypis yra sistemos pasitikėjimo reitingu lygis. Kuo mažesnis nuokrypis, tuo stabilesnis reitingas.</string>
+	<string name="howDoLeaderoardsWork" comment="FAQ page: question heading. Leaderboards are lists of the highest rated players.">Kaip veikia rangai ir lyderių lentos?</string>
+	<string name="inOrderToAppearsYouMust" comment="FAQ answer about leaderboards, followed by a numbered list of requirements. %1$s is a link with the translated 'rating leaderboard'.">Norėdami patekti į %1$s turite:</string>
+	<string name="ratingLeaderboards" comment="Link text inserted into the FAQ sentence 'In order to get on the %1$s you must:', linking to the player leaderboards. Use the form that fits there.">reitingo lyderių lentą</string>
+	<string name="havePlayedARatedGameAtLeastOneMonthAgo" comment="FAQ: second item of the leaderboard requirements, completing 'you must:'. 'This rating' is the rating category of that leaderboard.">have played a rated game within the last month for this rating,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants" comment="FAQ: first item of the leaderboard requirements, completing 'you must:'. %1$s and %2$s are numbers (85 and 90).">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="beInTopTen" comment="FAQ: last item of the leaderboard requirements, completing 'you must:'.">būti top 10 šiame reitinge.</string>
+	<string name="clickHereRatingRanks" comment="FAQ: link to the page showing which rating corresponds to which kyu or dan rank.">Click here to see how ratings map to ranks.</string>
+	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards" comment="FAQ: note below the numbered leaderboard requirements; it refers to the second item, having played within the last month.">Antras reikalavimas reikalingas tam, kad žaidėjai, kurie daugiau nebežaidžia nebeužimtų vietų lyderių lentelėse.</string>
+	<string name="whyAreRatingHigher" comment="FAQ page: question heading. Keep the site names 81Dojo and Shogi Club 24.">Kodėl reitingai aukštesni palyginus su kitomis organizacijomis, kaip FIDE, USCF ir ICC?</string>
+	<string name="whyAreRatingHigherExplanation" comment="FAQ answer to why ratings differ from other shogi sites. Keep system names and the line break.">Geriausia negalvoti apie reitingus kaip apie absoliučius skaičius ar lyginti juos su kitomis organizacijomis. Skirtingos organizacijos turi žaidėjus su skirtingais žaidimo lygiais, skirtingas reitingavimo sistemas (Elo, Glicko, Glicko-2 ar jų modifikuotas versijas). Šie faktoriai gali stipriai pakeisti absoliučius skaičius (reitingus).
 
 Geriausia galvoti apie reitingus kaip apie \"reliatyvius\" skaičius (priešingai nei \"absoliučius skaičius\"). Tam tikrame žaidėjų būryje reliatyvūs skirtumai tarp reitingų padės įvertinti, kas laimės/sužais lygiosiomis/pralaimės, ir kaip dažnai. Sakyti, jog \"turite X reitingą\" nesako nieko, jeigu nėra kitų žaidėjų, su kuriais būtų galima palyginti tą reitingą.</string>
-	<string name="howToHideRatingWhilePlaying">Kaip žaidžiant paslėpti reitingus?</string>
-	<string name="enableZenMode">Įgalinkite Zen režimą %1$s, arba spusteldami %2$s žaidimo metu.</string>
-	<string name="displayPreferences">nustatymuose</string>
-	<string name="connexionLostCanIGetMyRatingBack">Pralaimėjau žaidimą dėl delsos/atsijungimo. Ar galiu atgauti reitingo taškus?</string>
-	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Gaila, tačiau negalime grąžinti taškų, prarastų dėl delsos ar atsijungimo, nepriklausomai nuo to, ar problema buvo mūsų pusėje. Antras variantas yra labai retas. Taip pat verta paminėti, kad kai Lishogi persikrauna ir jūs pralaimite žaidimą dėl to, mes atšaukiame tą žaidimą ir užkertame kelią nesąžiningam pralaimėjimui.</string>
-	<string name="howToThreeDots">Kaip...</string>
-	<string name="enableDisableNotificationPopUps">Įgalinti ar išjungti iššokančius pranešimus?</string>
-	<string name="viewSiteInformationPopUp">Peržiūrėti iššokančią svetainės informaciją</string>
-	<string name="lishogiCanOptionnalySendPopUps">Lishogi pasirinktinai gali siųsti iššokančius pranešimus, pavyzdžiui kai yra jūsų eilė daryti ėjimą ar kai gavote asmeninę žinutę.
+	<string name="howToHideRatingWhilePlaying" comment="FAQ page: question heading asked by the reader.">Kaip žaidžiant paslėpti reitingus?</string>
+	<string name="enableZenMode" comment="FAQ answer about hiding ratings. %1$s is a link reading 'display preferences', %2$s is the keyboard key z. Use the same term for Zen mode as the preference.">Įgalinkite Zen režimą %1$s, arba spusteldami %2$s žaidimo metu.</string>
+	<string name="displayPreferences" comment="Link text inserted into the FAQ sentence 'Enable Zen-mode in the %1$s', linking to the display settings. Use the form that fits there.">nustatymuose</string>
+	<string name="connexionLostCanIGetMyRatingBack" comment="FAQ page: question heading asked by the reader.">Pralaimėjau žaidimą dėl delsos/atsijungimo. Ar galiu atgauti reitingo taškus?</string>
+	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare" comment="FAQ answer about losing a game to lag or disconnection. Aborted games do not count.">Gaila, tačiau negalime grąžinti taškų, prarastų dėl delsos ar atsijungimo, nepriklausomai nuo to, ar problema buvo mūsų pusėje. Antras variantas yra labai retas. Taip pat verta paminėti, kad kai Lishogi persikrauna ir jūs pralaimite žaidimą dėl to, mes atšaukiame tą žaidimą ir užkertame kelią nesąžiningam pralaimėjimui.</string>
+	<string name="howToThreeDots" comment="FAQ page: heading of the last section of practical how-to questions.">Kaip...</string>
+	<string name="enableDisableNotificationPopUps" comment="FAQ page: question heading about browser popup notifications; 'how do I' is implied.">Įgalinti ar išjungti iššokančius pranešimus?</string>
+	<string name="viewSiteInformationPopUp" comment="FAQ: alternative text of a screenshot showing the browser panel with site information and permissions.">Peržiūrėti iššokančią svetainės informaciją</string>
+	<string name="lishogiCanOptionnalySendPopUps" comment="FAQ answer about notification popups, below a screenshot of the browser lock icon. 'Your turn' means your move in a game. Keep the line breaks.">Lishogi pasirinktinai gali siųsti iššokančius pranešimus, pavyzdžiui kai yra jūsų eilė daryti ėjimą ar kai gavote asmeninę žinutę.
 
 Spustelėkite spynelės ikoną šalia lishogi.org adreso savo naršyklės adreso laukelyje.
 

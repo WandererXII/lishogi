@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Nuostatos</string>
-  <string name="closeAccount">Uždaryti paskyrą</string>
-  <string name="closingIsDefinitive">Uždarymas yra galutinis. Kelio atgal nebus. Ar tikrai to norite?</string>
-  <string name="cantOpenSimilarAccount">Negalėsite susikurti kitos paskyros su tokiu pačiu vardu, net jeigu skirsis didžiosios / mažosios raidės.</string>
-  <string name="changedMindDoNotCloseAccount">Persigalvojau, neuždarykite mano paskyros</string>
-  <string name="closeAccountExplanation">Ar tikrai norite uždaryti savo paskyrą? Uždarymas yra galutinis veiksmas. Daugiau NIEKADA nebegalėsite prisijungti.</string>
-  <string name="thisAccountIsClosed">Ši paskyra uždaryta.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Nuostatos</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Uždaryti paskyrą</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Uždarymas yra galutinis. Kelio atgal nebus. Ar tikrai to norite?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Negalėsite susikurti kitos paskyros su tokiu pačiu vardu, net jeigu skirsis didžiosios / mažosios raidės.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Persigalvojau, neuždarykite mano paskyros</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Ar tikrai norite uždaryti savo paskyrą? Uždarymas yra galutinis veiksmas. Daugiau NIEKADA nebegalėsite prisijungti.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Ši paskyra uždaryta.</string>
 </resources>

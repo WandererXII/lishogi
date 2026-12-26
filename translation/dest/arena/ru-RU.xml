@@ -1,53 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="arena">Арена</string>
-  <string name="arenaTournaments">Турниры «Арена»</string>
-  <string name="isItRated">Что будет с рейтингом?</string>
-  <string name="willBeNotified">О начале турнира известит всплывающее уведомление, так что вы не пропустите его, если будете играть на другой вкладке.</string>
-  <string name="isRated">Это рейтинговый турнир, каждая игра в нём повлияет на ваш рейтинг.</string>
-  <string name="isNotRated">Это товарищеский турнир, игра в нём не повлияет на ваш рейтинг.</string>
-  <string name="someRated">Если турнир рейтинговый, то все игры в нём будут рейтинговыми, и это повлияет на ваш рейтинг.</string>
-  <string name="howAreScoresCalculated">Как начисляются очки?</string>
-  <string name="howAreScoresCalculatedAnswer">По умолчанию победа приносит 2 очка, ничья — 1 очко, а проигрыш не приносит очков вовсе. Если вы одержите 2 победы подряд, то активируется удвоение очков, отображающееся значком с пламенем. Последующие игры будут приносить вдвое больше очков, пока вы побеждаете. Таким образом, победа принесёт 4 очка, ничья принесёт 2 очка и погасит пламя, а поражение просто погасит пламя.
+  <string name="arena" comment="Name of a tournament format (players are re-paired continuously until time runs out). Shown as format label and FAQ tab, next to Round-robin and Organized.">Арена</string>
+  <string name="isItRated" comment="Question heading in the tournament FAQ: whether games of this tournament affect ratings.">Что будет с рейтингом?</string>
+  <string name="isRated" comment="Answer paragraph in the tournament FAQ and on the tournament page: the tournament counts for player ratings.">Это рейтинговый турнир, каждая игра в нём повлияет на ваш рейтинг.</string>
+  <string name="isNotRated" comment="Tournament FAQ answer: the tournament does not count for ratings. Asterisks are shown literally as emphasis; keep them around the negating words or drop them.">Это товарищеский турнир, игра в нём не повлияет на ваш рейтинг.</string>
+  <string name="someRated" comment="Answer paragraph in the tournament FAQ when not about one specific tournament.">Если турнир рейтинговый, то все игры в нём будут рейтинговыми, и это повлияет на ваш рейтинг.</string>
+  <string name="howAreScoresCalculated" comment="Question heading in the tournament FAQ about Arena scoring.">Как начисляются очки?</string>
+  <string name="howAreScoresCalculatedAnswer" comment="FAQ answer on Arena scoring. The first line (base points) is also shown alone when streaks are off, so keep it self-contained and keep the line breaks. A streak is consecutive wins.">По умолчанию победа приносит 2 очка, ничья — 1 очко, а проигрыш не приносит очков вовсе. Если вы одержите 2 победы подряд, то активируется удвоение очков, отображающееся значком с пламенем. Последующие игры будут приносить вдвое больше очков, пока вы побеждаете. Таким образом, победа принесёт 4 очка, ничья принесёт 2 очка и погасит пламя, а поражение просто погасит пламя.
 
 Например, две победы при последующей ничьей принесут 6 очков: 2 + 2 + (2 × 1)</string>
-  <string name="berserk">Берсерк на Aрене</string>
-  <string name="berserkAnswer">Если один из игроков нажмёт на кнопку Берсерка до того, как сделает первый ход, он потеряет половину времени, но победа принесёт ему дополнительное турнирное очко (которое не удваивается в режиме удвоения). Также будет убрано добавление времени на ход. Исключение составляет контроль 1+2, который превращается в 1+0 в режиме Берсерка.
+  <string name="berserk" comment="Name of the Arena option to halve your own clock for a bonus point. Used as FAQ section heading and as checkbox label in the tournament creation form. Berserk is usually kept as a name.">Берсерк на Aрене</string>
+  <string name="berserkAnswer" comment="FAQ explanation of Berserk. 1+2, 0+1 are time controls (initial minutes + seconds); increment and byoyomi are shogi clock terms; moves means single player moves. Keep the line breaks.">Если один из игроков нажмёт на кнопку Берсерка до того, как сделает первый ход, он потеряет половину времени, но победа принесёт ему дополнительное турнирное очко (которое не удваивается в режиме удвоения). Также будет убрано добавление времени на ход. Исключение составляет контроль 1+2, который превращается в 1+0 в режиме Берсерка.
 
 Режим Берсерка недоступен для игр с нулевым начальным временем (0+1, 0+2).
 
 Дополнительное очко добавляется, только если оба игрока сделали хотя бы 7 ходов.</string>
-  <string name="howIsTheWinnerDecided">Как определяется победитель?</string>
-  <string name="howIsTheWinnerDecidedAnswer">Игрок(и) с наибольшим количеством очков в момент окончания времени турнира будет(-ут) объявлен(ы) победителем(-ями).</string>
-  <string name="howDoesPairingWork">Как проходит жеребьёвка?</string>
-  <string name="howDoesPairingWorkAnswer">В начале турнира пары образуются согласно рейтингу. По окончании каждой партии игроки возвращаются на страницу турнира, и им предоставляется свободный соперник с близким количеством турнирных очков. Это обеспечивает маленькое время ожидания соперника, однако в результате вы можете встретиться с некоторыми участниками много раз или же не встретиться с кем-то ни разу.
+  <string name="howIsTheWinnerDecided" comment="Question heading in the tournament FAQ for Arena and Organized tournaments.">Как определяется победитель?</string>
+  <string name="howIsTheWinnerDecidedAnswer" comment="Answer paragraph in the tournament FAQ for Arena and Organized tournaments. Tournament performance is the performance rating achieved in the tournament.">Игрок(и) с наибольшим количеством очков в момент окончания времени турнира будет(-ут) объявлен(ы) победителем(-ями).</string>
+  <string name="howDoesPairingWork" comment="Question heading in the tournament FAQ: how opponents are matched in an Arena.">Как проходит жеребьёвка?</string>
+  <string name="howDoesPairingWorkAnswer" comment="Answer paragraph in the tournament FAQ about Arena pairing. Lobby means the tournament page where players wait for their next game.">В начале турнира пары образуются согласно рейтингу. По окончании каждой партии игроки возвращаются на страницу турнира, и им предоставляется свободный соперник с близким количеством турнирных очков. Это обеспечивает маленькое время ожидания соперника, однако в результате вы можете встретиться с некоторыми участниками много раз или же не встретиться с кем-то ни разу.
 Играйте быстро и возвращайтесь на страницу турнира, чтобы сыграть больше игр и заработать больше очков.</string>
-  <string name="howDoesItEnd">Как завершается турнир?</string>
-  <string name="howDoesItEndAnswer">В турнире установлен обратный отсчёт времени. Когда он достигает нуля, очки в турнире замораживаются, и объявляется победитель. Все партии, играющиеся в этот момент, должны быть закончены (и повлияют на рейтинг, если турнир рейтинговый), однако они не засчитываются в турнире.</string>
-  <string name="otherRules">Другие важные правила</string>
-  <string name="thereIsACountdown">Обратный отсчёт до вашего первого хода. Если вы не сделаете ход за это время, победа будет присуждена сопернику.</string>
-  <plurals name="drawingWithinNbMoves">
+  <string name="howDoesItEnd" comment="Question heading in the tournament FAQ (all formats); it refers to the tournament.">Как завершается турнир?</string>
+  <string name="howDoesItEndAnswer" comment="Answer paragraph in the tournament FAQ for all tournament formats: what happens when the tournament time runs out.">В турнире установлен обратный отсчёт времени. Когда он достигает нуля, очки в турнире замораживаются, и объявляется победитель. Все партии, играющиеся в этот момент, должны быть закончены (и повлияют на рейтинг, если турнир рейтинговый), однако они не засчитываются в турнире.</string>
+  <string name="otherRules" comment="Section heading in the Arena FAQ.">Другие важные правила</string>
+  <string name="thereIsACountdown" comment="Arena FAQ rule: each game has a time limit for making your first move, otherwise you lose that game.">Обратный отсчёт до вашего первого хода. Если вы не сделаете ход за это время, победа будет присуждена сопернику.</string>
+  <plurals name="drawingWithinNbMoves" comment="Arena FAQ rule. %s is a number of moves (e.g. 10). Draw here is a tied game.">
     <item quantity="one">Ничья в первых %s ходах не принесёт очков.</item>
     <item quantity="few">Ничья в первых %s ходах не принесёт очков.</item>
     <item quantity="many">Ничья в первых %s ходах не принесёт очков.</item>
     <item quantity="other">Ничья в первых %s ходах не принесёт очков.</item>
   </plurals>
-  <string name="thisIsPrivate">Это закрытый турнир</string>
-  <string name="shareUrl">Поделитесь этой ссылкой, чтоб пригласить игроков: %s</string>
-  <string name="drawStreak">Серия ничьих: Если игрок имеет несколько последовательных ничьих на Арене, то очко зачтётся только за первую ничью, или ничью, которая продлится больше, чем %s ходов. Серию ничьих можно прервать только победой, но не проигрышем или ещё одной ничьей.</string>
-  <string name="noBerserkAllowed">Берсерк не допускается</string>
-  <string name="noArenaStreaks">Серии не допускаются</string>
-  <string name="averagePerformance">Средняя результативность</string>
-  <string name="averageScore">Средний счет</string>
-  <plurals name="viewAllXTeams" comment="viewAllXTeams [one] [other]&#10;&#10;%s is the number of teams that can be viewed">
+  <string name="thisIsPrivate" comment="Heading in the tournament info shown for a private (invite link only) tournament.">Это закрытый турнир</string>
+  <string name="shareUrl" comment="Shown under the private tournament heading. %s is the tournament URL.">Поделитесь этой ссылкой, чтоб пригласить игроков: %s</string>
+  <string name="drawStreak" comment="Arena FAQ rule about consecutive drawn games. Draw means a tied game; %s is a number of moves (e.g. 30).">Серия ничьих: Если игрок имеет несколько последовательных ничьих на Арене, то очко зачтётся только за первую ничью, или ничью, которая продлится больше, чем %s ходов. Серию ничьих можно прервать только победой, но не проигрышем или ещё одной ничьей.</string>
+  <string name="noBerserkAllowed" comment="Note on the tournament page and FAQ: the Berserk option is disabled in this tournament. Keep it short.">Берсерк не допускается</string>
+  <string name="noArenaStreaks" comment="Note on the tournament page and FAQ: this tournament gives no double points for winning streaks. Keep it short.">Серии не допускаются</string>
+  <string name="averagePerformance" comment="Row label in a team statistics table of a team battle tournament: average performance rating of the team players.">Средняя результативность</string>
+  <string name="averageScore" comment="Row label in a team statistics table of a team battle tournament: average tournament points of the team players.">Средний счет</string>
+  <plurals name="viewAllXTeams" comment="Link under the team standings of a team battle to show every team. %s is the number of teams.">
     <item quantity="one">Посмотреть клуб</item>
     <item quantity="few">Посмотреть все %s клуба</item>
     <item quantity="many">Посмотреть все %s клубов</item>
     <item quantity="other">Посмотреть все %s клубов</item>
   </plurals>
-  <string name="howManyPlayersCanJoin">Сколько игроков может присоединиться?</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">По умолчанию, к соревнованию этого формата может присоединиться %s игроков.</string>
-  <string name="howManyPlayersCanJoinAnswer">К этому соревнованию может присоединиться %s игроков.</string>
-  <string name="howManyPlayersCanJoinDenied">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
-  <string name="defender" comment="Player defenfing shield won last shield tournament, the player who won last time">Defender</string>
+  <string name="howManyPlayersCanJoin" comment="Question heading in the tournament FAQ about the player limit.">Сколько игроков может присоединиться?</string>
+  <string name="howManyPlayersCanJoinAnswerDefault" comment="Tournament FAQ answer giving the usual player limit of a format. %s is a number (e.g. 64).">По умолчанию, к соревнованию этого формата может присоединиться %s игроков.</string>
+  <string name="howManyPlayersCanJoinAnswer" comment="Tournament FAQ answer on a specific tournament page. %s is the maximum number of players.">К этому соревнованию может присоединиться %s игроков.</string>
+  <string name="howManyPlayersCanJoinDenied" comment="Sentence following the player limit answer in the tournament FAQ. Kicked out means removed by the organizer.">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
+  <string name="defender" comment="Label followed by a colon and a username on a Shield tournament page: the current holder of the Shield trophy, who won the previous one. A noun for a person (title holder).">Defender</string>
+  <string name="berserkHelp" comment="Help below the option 'Arena Berserk' in the tournament form.">Let players halve their clock time to gain an extra point</string>
+  <string name="streaks" comment="Name of an option in the tournament form: several wins in a row give more points.">Streaks</string>
+  <string name="streaksHelp" comment="Help below the option 'Streaks' in the tournament form.">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
+  <string name="berserked" comment="Tooltip on an icon next to a player who used Berserk: gave up half of the clock time for an extra point.">Berserk</string>
+  <string name="goBerserk" comment="Button tooltip, first part of a comma separated list describing Berserk. An excited call to action.">GO BERSERK!</string>
+  <string name="halfTheTime" comment="Effect of Berserk, part of a comma separated list: the player's time is halved.">Half the time</string>
+  <string name="fullMainTime" comment="Effect of Berserk, part of a comma separated list: the main time stays the same.">Full main time</string>
+  <string name="noIncrement" comment="Effect of Berserk, part of a comma separated list.">no increment</string>
+  <string name="noByoyomi" comment="Effect of Berserk, part of a comma separated list.">no byoyomi</string>
+  <string name="bonusPoint" comment="Effect of Berserk, part of a comma separated list: an extra point for a win.">bonus point</string>
 </resources>

@@ -1,36 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="moveToStart">Di chuyển quân để bắt đầu</string>
-  <string name="puzzlesSolved">câu đố đã giải</string>
-  <string name="newDailyHighscore">Thành thích hàng ngày mới!</string>
-  <string name="newWeeklyHighscore">Thành tích hàng tuần mới!</string>
-  <string name="newMonthlyHighscore">Thành tích hàng tháng mới!</string>
-  <string name="newAllTimeHighscore">Thành tích mới!</string>
-  <string name="previousHighscoreWasX">Thành tích trước đây là %s</string>
-  <string name="playAgain">Chơi lại</string>
-  <plurals name="xRuns">
-    <item quantity="other">Một lần chơi 
-
-%s lần chơi</item>
-  </plurals>
-  <plurals name="playedNbRunsOfPuzzleStorm">
-    <item quantity="other">Đã chơi một lần trong %2$s 
-
-Đã chơi %1$s lần trong %2$s</item>
-  </plurals>
-  <string name="highscoreX">Thành tích: %s</string>
-  <string name="score">Điểm</string>
-  <string name="moves">Nước đi</string>
-  <string name="accuracy">Độ chính xác</string>
-  <string name="combo">Chuỗi</string>
-  <string name="time">Thời gian</string>
-  <string name="timePerMove">Thời gian trên mỗi nước đi</string>
-  <string name="highestSolved">Câu đố khó nhất đã giải</string>
-  <string name="puzzlesPlayed">Câu đố đã chơi</string>
-  <string name="newRun">Chơi lại ( Nhấn nút Space )</string>
-  <string name="endRun">Kết thúc ( nhấn phím Enter )</string>
-  <string name="highscores">Thành tích</string>
-  <string name="viewBestRuns">Xem lại lần chơi tốt nhất</string>
-  <string name="bestRunOfDay">Lần chơi tốt nhất trong ngày</string>
-  <string name="runs">Lần chơi</string>
+  <string name="playAgain" comment="Button (imperative) that restarts a finished interactive study lesson.">Chơi lại</string>
+  <string name="score" comment="Noun: heading of the score box in the coordinate trainer.">Điểm</string>
 </resources>

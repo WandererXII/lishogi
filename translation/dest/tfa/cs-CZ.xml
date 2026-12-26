@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Dvoufázové ověření</string>
-  <string name="twoFactorHelp">Dvoufázové ověření do vašeho účtu přidává další vrstvu zabezpečení.</string>
-  <string name="twoFactorApp">Stáhněte si aplikaci pro dvoufázové ověřování, například Google Authenticator pro %1$s nebo %2$s.</string>
-  <string name="scanTheCode">Naskenujte QR kód pomocí aplikace.</string>
-  <string name="enterPassword">Zadejte své heslo a ověřovací kód vygenerovaný aplikací pro dokončení nastavení. Při každém přihlášení budete potřebovat ověřovací kód.</string>
-  <string name="authenticationCode">Ověřovací kód</string>
-  <string name="ifYouLoseAccess">Poznámka: Pokud ztratíte přístup k vašim dvoufázovým ověřovacím kódům, můžete provést resetování hesla e-mailem.</string>
-  <string name="enableTwoFactor">Povolit dvoufázové ověřování</string>
-  <string name="disableTwoFactor">Zakázat dvoufázové ověření</string>
-  <string name="twoFactorEnabled">Dvoufázové ověřování zapnuto</string>
-  <string name="twoFactorDisable">Pro vypnutí dvoufázového ověřování potřebujete své heslo a ověřovací kód z Vaší ověřovací aplikace.
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Dvoufázové ověření</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">Dvoufázové ověření do vašeho účtu přidává další vrstvu zabezpečení.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Stáhněte si aplikaci pro dvoufázové ověřování, například Google Authenticator pro %1$s nebo %2$s.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Naskenujte QR kód pomocí aplikace.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Zadejte své heslo a ověřovací kód vygenerovaný aplikací pro dokončení nastavení. Při každém přihlášení budete potřebovat ověřovací kód.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Ověřovací kód</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Poznámka: Pokud ztratíte přístup k vašim dvoufázovým ověřovacím kódům, můžete provést resetování hesla e-mailem.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Povolit dvoufázové ověřování</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Zakázat dvoufázové ověření</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Dvoufázové ověřování zapnuto</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Pro vypnutí dvoufázového ověřování potřebujete své heslo a ověřovací kód z Vaší ověřovací aplikace.
 Pokud jste ztratili přístup ke svým ověřovacím kódům, můžete také provést obnovení hesla e-mailem.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

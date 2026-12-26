@@ -1,48 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="arena">アリーナ</string>
-  <string name="arenaTournaments">アリーナ トーナメント</string>
-  <string name="isItRated">レート戦ですか？</string>
-  <string name="willBeNotified">トーナメントが始まると通知が来るので、それまで別のタブでプレイしていても大丈夫です。</string>
-  <string name="isRated">このトーナメントはレート戦で、レーティングが変動します。</string>
-  <string name="isNotRated">このトーナメントはレート戦ではなく、レーティングは変動しません。</string>
-  <string name="someRated">一部のトーナメントはレート戦で、レーティングが変動します。</string>
-  <string name="howAreScoresCalculated">スコアの計算方法は？</string>
-  <string name="howAreScoresCalculatedAnswer">基本は勝ちが 2 点、引き分けが 1 点、負けが 0 点です。
+  <string name="arena" comment="Name of a tournament format (players are re-paired continuously until time runs out). Shown as format label and FAQ tab, next to Round-robin and Organized.">アリーナ</string>
+  <string name="isItRated" comment="Question heading in the tournament FAQ: whether games of this tournament affect ratings.">レート戦ですか？</string>
+  <string name="isRated" comment="Answer paragraph in the tournament FAQ and on the tournament page: the tournament counts for player ratings.">このトーナメントはレート戦で、レーティングが変動します。</string>
+  <string name="isNotRated" comment="Tournament FAQ answer: the tournament does not count for ratings. Asterisks are shown literally as emphasis; keep them around the negating words or drop them.">このトーナメントはレート戦ではなく、レーティングは変動しません。</string>
+  <string name="someRated" comment="Answer paragraph in the tournament FAQ when not about one specific tournament.">一部のトーナメントはレート戦で、レーティングが変動します。</string>
+  <string name="howAreScoresCalculated" comment="Question heading in the tournament FAQ about Arena scoring.">スコアの計算方法は？</string>
+  <string name="howAreScoresCalculatedAnswer" comment="FAQ answer on Arena scoring. The first line (base points) is also shown alone when streaks are off, so keep it self-contained and keep the line breaks. A streak is consecutive wins.">基本は勝ちが 2 点、引き分けが 1 点、負けが 0 点です。
 2 連勝すると次の対局から「2 倍ボーナス」となり、炎のアイコンが表示されます。
 連勝後の対局は、連勝が途切れるまで基本の点が 2 倍になります。つまり勝ちが 4 点、引き分けが 2 点です。
 たとえば 2 連勝の後引き分けなら合計は 2 + 2 + (2 x 1) = 6 点になります。</string>
-  <string name="berserk">バーサーク（Berserk）</string>
-  <string name="berserkAnswer">対局開始時に時計の横の「バーサーク (berserk) 」ボタンをクリックすると、持ち時間が半分に減る代わりに勝った時に 1 点のボーナス点がもらえます。
+  <string name="berserk" comment="Name of the Arena option to halve your own clock for a bonus point. Used as FAQ section heading and as checkbox label in the tournament creation form. Berserk is usually kept as a name.">バーサーク（Berserk）</string>
+  <string name="berserkAnswer" comment="FAQ explanation of Berserk. 1+2, 0+1 are time controls (initial minutes + seconds); increment and byoyomi are shogi clock terms; moves means single player moves. Keep the line breaks.">対局開始時に時計の横の「バーサーク (berserk) 」ボタンをクリックすると、持ち時間が半分に減る代わりに勝った時に 1 点のボーナス点がもらえます。
 追加秒のある場合は追加秒もなくなります（ただし 1+2 は例外で 1+0 になります）。
 持時間が「0分+追加秒」の場合（0+1、0+2）はバーサークできません。
 バーサーク勝ちのボーナス点を得るには少なくとも 7 手指す必要があります。</string>
-  <string name="howIsTheWinnerDecided">優勝者の決め方は？</string>
-  <string name="howIsTheWinnerDecidedAnswer">トーナメントの予定終了時刻の時点でもっともポイント数の多いプレイヤーが優勝です。
+  <string name="howIsTheWinnerDecided" comment="Question heading in the tournament FAQ for Arena and Organized tournaments.">優勝者の決め方は？</string>
+  <string name="howIsTheWinnerDecidedAnswer" comment="Answer paragraph in the tournament FAQ for Arena and Organized tournaments. Tournament performance is the performance rating achieved in the tournament.">トーナメントの予定終了時刻の時点でもっともポイント数の多いプレイヤーが優勝です。
 複数のプレイヤーが同じポイントの場合、トーナメントの成績はタイブレークになります。</string>
-  <string name="howDoesPairingWork">対局の組み合わせはどう決まりますか？</string>
-  <string name="howDoesPairingWorkAnswer">トーナメントの最初はレーティングによって組み合わせが決まります。対局が終わったらすぐにトーナメント・ロビーに戻ってください。間もなく順位の近い相手と対局の組み合わせが決まります。これにより待ち時間は最小限に抑えられますが、他の全ての参加者と対局するわけではありません。
+  <string name="howDoesPairingWork" comment="Question heading in the tournament FAQ: how opponents are matched in an Arena.">対局の組み合わせはどう決まりますか？</string>
+  <string name="howDoesPairingWorkAnswer" comment="Answer paragraph in the tournament FAQ about Arena pairing. Lobby means the tournament page where players wait for their next game.">トーナメントの最初はレーティングによって組み合わせが決まります。対局が終わったらすぐにトーナメント・ロビーに戻ってください。間もなく順位の近い相手と対局の組み合わせが決まります。これにより待ち時間は最小限に抑えられますが、他の全ての参加者と対局するわけではありません。
 早く指してロビーに戻れば、それだけ対局数が増えてポイントも増えるでしょう。</string>
-  <string name="howDoesItEnd">終了のしかたは？</string>
-  <string name="howDoesItEndAnswer">トーナメントには時間制限があります。残り時間がゼロになるとその時点で順位が確定し、優勝者が発表されます。この時に進行中の対局は完了する必要がありますが、トーナメントの結果には算入しません。</string>
-  <string name="otherRules">その他の重要なルール</string>
-  <string name="thereIsACountdown">初手にはカウントダウン・タイマーがあります。制限時間内に初手を指さないと不戦敗になります。</string>
-  <plurals name="drawingWithinNbMoves">
+  <string name="howDoesItEnd" comment="Question heading in the tournament FAQ (all formats); it refers to the tournament.">終了のしかたは？</string>
+  <string name="howDoesItEndAnswer" comment="Answer paragraph in the tournament FAQ for all tournament formats: what happens when the tournament time runs out.">トーナメントには時間制限があります。残り時間がゼロになるとその時点で順位が確定し、優勝者が発表されます。この時に進行中の対局は完了する必要がありますが、トーナメントの結果には算入しません。</string>
+  <string name="otherRules" comment="Section heading in the Arena FAQ.">その他の重要なルール</string>
+  <string name="thereIsACountdown" comment="Arena FAQ rule: each game has a time limit for making your first move, otherwise you lose that game.">初手にはカウントダウン・タイマーがあります。制限時間内に初手を指さないと不戦敗になります。</string>
+  <plurals name="drawingWithinNbMoves" comment="Arena FAQ rule. %s is a number of moves (e.g. 10). Draw here is a tied game.">
     <item quantity="other">%s 手以内の引き分けでは双方ともポイントが得られません。</item>
   </plurals>
-  <string name="thisIsPrivate">これはプライベートのトーナメントです</string>
-  <string name="shareUrl">誰もが参加できるようにこの URL を共有しましょう: %s</string>
-  <string name="drawStreak">連続引き分け：引き分けが連続した場合、手数が %s 手を超えた対局しかポイントが得られません（最初の引き分けは手数を問わない）。連続引き分けが途切れるのは勝った時だけで、負けや引き分けでは途切れたことになりません。</string>
-  <string name="noBerserkAllowed">バーサークなし</string>
-  <string name="noArenaStreaks">アリーナ連勝記録を表示しない</string>
-  <string name="averagePerformance">平均パフォーマンス</string>
-  <string name="averageScore">平均スコア</string>
-  <plurals name="viewAllXTeams" comment="viewAllXTeams [one] [other]&#10;&#10;%s is the number of teams that can be viewed">
+  <string name="thisIsPrivate" comment="Heading in the tournament info shown for a private (invite link only) tournament.">これはプライベートのトーナメントです</string>
+  <string name="shareUrl" comment="Shown under the private tournament heading. %s is the tournament URL.">誰もが参加できるようにこの URL を共有しましょう: %s</string>
+  <string name="drawStreak" comment="Arena FAQ rule about consecutive drawn games. Draw means a tied game; %s is a number of moves (e.g. 30).">連続引き分け：引き分けが連続した場合、手数が %s 手を超えた対局しかポイントが得られません（最初の引き分けは手数を問わない）。連続引き分けが途切れるのは勝った時だけで、負けや引き分けでは途切れたことになりません。</string>
+  <string name="noBerserkAllowed" comment="Note on the tournament page and FAQ: the Berserk option is disabled in this tournament. Keep it short.">バーサークなし</string>
+  <string name="noArenaStreaks" comment="Note on the tournament page and FAQ: this tournament gives no double points for winning streaks. Keep it short.">アリーナ連勝記録を表示しない</string>
+  <string name="averagePerformance" comment="Row label in a team statistics table of a team battle tournament: average performance rating of the team players.">平均パフォーマンス</string>
+  <string name="averageScore" comment="Row label in a team statistics table of a team battle tournament: average tournament points of the team players.">平均スコア</string>
+  <plurals name="viewAllXTeams" comment="Link under the team standings of a team battle to show every team. %s is the number of teams.">
     <item quantity="other">%s チームを表示</item>
   </plurals>
-  <string name="howManyPlayersCanJoin">参加可能な人数は？</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">この形式の大会は、通常 %s 人まで参加できます。</string>
-  <string name="howManyPlayersCanJoinAnswer">この大会には %s 人が参加可能です。</string>
-  <string name="howManyPlayersCanJoinDenied">大会開始後に除外されたプレイヤーも、参加可能人数の合計にカウントされます。</string>
-  <string name="defender" comment="Player defenfing shield won last shield tournament, the player who won last time">防衛者</string>
+  <string name="howManyPlayersCanJoin" comment="Question heading in the tournament FAQ about the player limit.">参加可能な人数は？</string>
+  <string name="howManyPlayersCanJoinAnswerDefault" comment="Tournament FAQ answer giving the usual player limit of a format. %s is a number (e.g. 64).">この形式の大会は、通常 %s 人まで参加できます。</string>
+  <string name="howManyPlayersCanJoinAnswer" comment="Tournament FAQ answer on a specific tournament page. %s is the maximum number of players.">この大会には %s 人が参加可能です。</string>
+  <string name="howManyPlayersCanJoinDenied" comment="Sentence following the player limit answer in the tournament FAQ. Kicked out means removed by the organizer.">大会開始後に除外されたプレイヤーも、参加可能人数の合計にカウントされます。</string>
+  <string name="defender" comment="Label followed by a colon and a username on a Shield tournament page: the current holder of the Shield trophy, who won the previous one. A noun for a person (title holder).">防衛者</string>
+  <string name="berserkHelp" comment="Help below the option 'Arena Berserk' in the tournament form.">Let players halve their clock time to gain an extra point</string>
+  <string name="streaks" comment="Name of an option in the tournament form: several wins in a row give more points.">Streaks</string>
+  <string name="streaksHelp" comment="Help below the option 'Streaks' in the tournament form.">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
+  <string name="berserked" comment="Tooltip on an icon next to a player who used Berserk: gave up half of the clock time for an extra point.">Berserk</string>
+  <string name="goBerserk" comment="Button tooltip, first part of a comma separated list describing Berserk. An excited call to action.">GO BERSERK!</string>
+  <string name="halfTheTime" comment="Effect of Berserk, part of a comma separated list: the player's time is halved.">Half the time</string>
+  <string name="fullMainTime" comment="Effect of Berserk, part of a comma separated list: the main time stays the same.">Full main time</string>
+  <string name="noIncrement" comment="Effect of Berserk, part of a comma separated list.">no increment</string>
+  <string name="noByoyomi" comment="Effect of Berserk, part of a comma separated list.">no byoyomi</string>
+  <string name="bonusPoint" comment="Effect of Berserk, part of a comma separated list: an extra point for a win.">bonus point</string>
 </resources>

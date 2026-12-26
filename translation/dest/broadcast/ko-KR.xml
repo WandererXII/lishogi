@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="broadcasts">방송</string>
-  <string name="liveBroadcasts">라이브 토너먼트 방송</string>
-  <string name="newBroadcast">새로운 생방송</string>
-  <string name="ongoing">전진</string>
-  <string name="upcoming">예상</string>
-  <string name="completed">완전한</string>
-  <string name="eventName">이벤트 이름</string>
-  <string name="eventDescription">짧은 이벤트 설명</string>
-  <string name="fullDescription">전체 이벤트 설명</string>
-  <string name="fullDescriptionHelp">Optional long description of the broadcast. %1$s is available. Length must be less than %2$s characters.</string>
-  <string name="sourceUrl">Source URL</string>
-  <string name="sourceUrlHelp">URL that Lishogi will check to get PGN updates. It must be publicly accessible from the Internet.</string>
-  <string name="roundNumber">Round number</string>
-  <string name="startDate">Start date in your own timezone</string>
-  <string name="startDateHelp">Optional, if you know when the event starts</string>
-  <string name="credits">Credit the source</string>
-  <string name="cloneBroadcast">Clone the broadcast</string>
-  <string name="resetBroadcast">Reset the broadcast</string>
+  <string name="broadcasts" comment="Plural noun: name of the game source for games imported from live tournament broadcasts, shown on game pages and in the source selector of game search.">방송</string>
+  <string name="upcoming" comment="Adjective: option in the sort menu of the My arranged games page, listing games that are about to be played (describes games, plural).">예상</string>
 </resources>

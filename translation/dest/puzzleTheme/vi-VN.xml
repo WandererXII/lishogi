@@ -1,75 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="advantage">Lợi thế</string>
-  <string name="advantageDescription">Tận dụng cơ hội của bạn để chiếm lấy lợi thế áp đảo.</string>
-  <string name="castling">Nhập thành</string>
-  <string name="castlingDescription">Đưa Vua tới vị trí an toàn</string>
-  <string name="crushing">Áp đảo</string>
-  <string name="crushingDescription">Phát hiện sai lầm của đối phương để chiếm lợi thế áp đảo.</string>
-  <string name="equality">Cân bằng</string>
-  <string name="equalityDescription">Lật kèo từ một thế cờ thua, đảm bảo một thế hòa hoặc cân bằng.</string>
-  <string name="defensiveMove">Nước đi phòng thủ</string>
-  <string name="defensiveMoveDescription">Một nước đi hoặc chuỗi nước đi chính xác cần để tránh mất quân hoặc một lợi thế khác.</string>
-  <string name="deflection">Đánh lạc hướng</string>
-  <string name="deflectionDescription">Một nước đi đánh lạc hướng một quân đối phương khỏi một nhiệm vụ nó đang làm, chẳng hạn như bảo vệ một ô trọng điểm. Còn được gọi là \"quá tải\".</string>
-  <string name="discoveredAttack">Tấn công mở</string>
-  <string name="discoveredAttackDescription">Di chuyển một quân (ví dụ như quân Mã) vốn đang chặn một đòn tấn công từ xa (như quân Xe) ra khỏi vị trí ban đầu.</string>
-  <string name="doubleCheck">Chiếu đôi</string>
-  <string name="doubleCheckDescription">Chiếu tướng bằng hai quân một lúc, như là một kết quả của một đòn tấn công mở khi mà cả quân đứng sau và quân chặn đường đều tấn công vua đối phương.</string>
-  <string name="endgame">Tàn cuộc</string>
-  <string name="endgameDescription">Chiến thuật trong phần kết thúc của ván cờ.</string>
-  <string name="fork">Tấn công đôi</string>
-  <string name="forkDescription">Một nước đi mà quân được di chuyển tấn công hai hoặc nhiều quân cùng một lúc.</string>
-  <string name="hangingPiece">Quân cờ không được bảo vệ</string>
-  <string name="hangingPieceDescription">Một chiến thuật liên quan đến quân cờ của đối phương không được phòng thủ hoặc phòng thủ không đủ dẫn tới việc có thể ăn quân cờ đấy.</string>
-  <string name="long">Câu đố dài</string>
-  <string name="longDescription">Thắng trong năm nước cờ.</string>
-  <string name="mate">Chiếu hết</string>
-  <string name="mateDescription">Chiến thắng ván cờ với phong cách.</string>
-  <string name="mateIn1">Chiếu hết trong 1 nước</string>
-  <string name="mateIn1Description">Dọa chiếu hết trong 1 nước.</string>
-  <string name="mateIn2">Chiếu hết trong 2 nước</string>
-  <string name="mateIn2Description">Chiếu hết trong 2 nước cờ.</string>
-  <string name="mateIn3">Chiếu hết trong 3 nước</string>
-  <string name="mateIn3Description">Dọa chiếu hết trong 3 nước.</string>
-  <string name="mateIn4">Chiếu hết trong 4 nước</string>
-  <string name="mateIn4Description">Chiếu hết trong 4 nước cờ.</string>
-  <string name="mateIn5">Chiếu hết trong 5 nước</string>
-  <string name="mateIn5Description">Dọa chiếu hết trong 5 nước</string>
-  <string name="mateIn7">Chiếu hết trong 7 nước</string>
-  <string name="mateIn7Description">Dọa chiếu hết trong 7 nước</string>
-  <string name="mateIn9">Chiếu hết trong 9 nước cờ hoặc hơn</string>
-  <string name="mateIn9Description">Tìm ra một chuỗi dài các nước cờ chiếu hết</string>
-  <string name="middlegame">Trung cuộc</string>
-  <string name="middlegameDescription">Một chiến thuật trong giai đoạn sau của ván cờ.</string>
-  <string name="oneMove">Câu đố một nước</string>
-  <string name="oneMoveDescription">Câu đố chỉ kéo dài một nước đi.</string>
-  <string name="opening">Khai cuộc</string>
-  <string name="openingDescription">Một chiến thuật trong phần đầu của ván cờ.</string>
-  <string name="pin">Ghim</string>
-  <string name="pinDescription">Một chiến thuật liên quan tới ghim, trong đó một quân cờ không thể di chuyển mà không làm lộ quân cờ đằng sau nó với giá trị lớn hơn.</string>
-  <string name="quietMove">Nước đi tĩnh</string>
-  <string name="quietMoveDescription">Một nước cờ không chiếu hay ăn quân, nhưng lại tạo ra một sự đe dọa không thể tránh cho những nước đi sau.</string>
-  <string name="sacrifice">Thí quân</string>
-  <string name="sacrificeDescription">Một chiến thuật sử dụng việc thí quân, để giành lại lợi thế sau một chuỗi di chuyển bắt buộc.</string>
-  <string name="short">Câu đố ngắn</string>
-  <string name="shortDescription">Thắng trong 3 nước cờ.</string>
-  <string name="healthyMix">Phối hợp nhịp nhàng</string>
-  <string name="healthyMixDescription">Mỗi thứ một chút. Bạn không biết được thứ gì đang chờ mình, vậy nên bạn cần phải sẵn sàng cho mọi thứ! Như một ván cờ thật vậy!</string>
-  <string name="tsume">Cờ thế chiếu hết</string>
-  <string name="tsumeDescription">Mục tiêu là chiếu hết quân Vua của đối phương, mọi nước đi đều phải chiếu.</string>
-  <string name="strikingPawn">Tốt tấn công</string>
-  <string name="strikingPawnDescription">Một kĩ thuật sử dụng việc thả tốt ngay trên đầu quân đối phương và tấn công nó.</string>
-  <string name="joiningPawn">Tốt tham gia</string>
-  <string name="joiningPawnDescription">Một kĩ thuật sử dụng việc thả quân tốt ngay trên đầu quân đối phương.</string>
-  <string name="dancingPawns">Tốt nhảy múa</string>
-  <string name="dancingPawnsDescription">Một chiến thuật dùng để ăn quân đối phương bằng việc thí tốt.</string>
-  <string name="edgeAttack">Tấn công biên</string>
-  <string name="edgeAttackDescription">Một chiến thuật phát triển việc tấn công cột 1 hoặc 9 của đối thủ.</string>
-  <string name="veryLong">Câu đố rất dài</string>
-  <string name="veryLongDescription">7 nước đi hoặc nhiều hơn để thắng.</string>
-  <string name="lishogiGames">Từ những ván cờ của Lishogi</string>
-  <string name="lishogiGamesDescription">Câu đố được tạo ra dựa trên những ván đấu trên Lishogi.</string>
-  <string name="otherSources">Từ những nguồn khác</string>
-  <string name="otherSourcesDescription">Cảm ơn sâu sắc đến những người đã cho phép Lishogi sử dụng câu đố của họ!</string>
+  <string name="advantage" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: a clear but not winning-outright edge the solver reaches.">Lợi thế</string>
+  <string name="advantageDescription" comment="Description of the puzzle theme Advantage, addressed to the solver. A sentence telling them to take the chance to get a decisive advantage.">Tận dụng cơ hội của bạn để chiếm lấy lợi thế áp đảo.</string>
+  <string name="crushing" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category for puzzles that gain an overwhelming advantage; adjective-like, use a short noun or adjective such as overwhelming (Japanese: 圧倒).">Áp đảo</string>
+  <string name="crushingDescription" comment="Description of the puzzle theme Crushing: find the opponent blunder (bad move) and win a huge advantage.">Phát hiện sai lầm của đối phương để chiếm lợi thế áp đảo.</string>
+  <string name="equality" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: puzzles where a losing position is saved to a level one (Japanese: 互角).">Cân bằng</string>
+  <string name="equalityDescription" comment="Description of the puzzle theme Equality. Draw means a drawn game (repetition or impasse in shogi); a balanced position is an even one.">Lật kèo từ một thế cờ thua, đảm bảo một thế hòa hoặc cân bằng.</string>
+  <string name="endgame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: last phase of a shogi game (Japanese: 終盤). Use the shogi or board game term.">Tàn cuộc</string>
+  <string name="endgameDescription" comment="Description of the puzzle theme Endgame. Tactic means a shogi tactical combination (tesuji).">Chiến thuật trong phần kết thúc của ván cờ.</string>
+  <string name="fork" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic of attacking two pieces at once (Japanese: 両取り). Not the eating utensil.">Tấn công đôi</string>
+  <string name="forkDescription" comment="Description of the puzzle theme Fork: the piece just moved or dropped attacks two enemy pieces.">Một nước đi mà quân được di chuyển tấn công hai hoặc nhiều quân cùng một lúc.</string>
+  <string name="long" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: long puzzles.">Câu đố dài</string>
+  <string name="longDescription" comment="Description of the puzzle theme Long puzzle: the win takes five moves, counted with both sides moves included (5-te).">Thắng trong năm nước cờ.</string>
+  <string name="mate" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: checkmate puzzles of any length (Japanese: 詰み). Not the noun for a friend or partner.">Chiếu hết</string>
+  <string name="mateDescription" comment="Description of the puzzle theme Mate: an encouraging phrase, win by checkmating elegantly.">Chiến thắng ván cờ với phong cách.</string>
+  <string name="mateIn1" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 1手詰). Keep short; use the usual tsume term.">Chiếu hết trong 1 nước</string>
+  <string name="mateIn1Description" comment="Description of the puzzle theme Mate in 1: the solver checkmates in one move in total, counting the opponent replies.">Dọa chiếu hết trong 1 nước.</string>
+  <string name="mateIn3" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 3手詰). Keep short; use the usual tsume term.">Chiếu hết trong 3 nước</string>
+  <string name="mateIn3Description" comment="Description of the puzzle theme Mate in 3: the solver checkmates in three moves in total, counting the opponent replies.">Dọa chiếu hết trong 3 nước.</string>
+  <string name="mateIn5" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 5手詰). Keep short; use the usual tsume term.">Chiếu hết trong 5 nước</string>
+  <string name="mateIn5Description" comment="Description of the puzzle theme Mate in 5: the solver checkmates in five moves in total, counting the opponent replies.">Dọa chiếu hết trong 5 nước</string>
+  <string name="mateIn7" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 7手詰). Keep short; use the usual tsume term.">Chiếu hết trong 7 nước</string>
+  <string name="mateIn7Description" comment="Description of the puzzle theme Mate in 7: the solver checkmates in seven moves in total, counting the opponent replies.">Dọa chiếu hết trong 7 nước</string>
+  <string name="mateIn9" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of nine moves or longer, both sides moves counted (Japanese: 9手詰以上). Keep short.">Chiếu hết trong 9 nước cờ hoặc hơn</string>
+  <string name="mateIn9Description" comment="Description of the puzzle theme Mate in 9 or more: asks the solver to work out a long checkmate sequence.">Tìm ra một chuỗi dài các nước cờ chiếu hết</string>
+  <string name="middlegame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: middle phase of a shogi game (Japanese: 中盤).">Trung cuộc</string>
+  <string name="middlegameDescription" comment="Description of the puzzle theme Middlegame. Tactic means a shogi tactical combination.">Một chiến thuật trong giai đoạn sau của ván cờ.</string>
+  <string name="oneMove" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. A puzzle solved with a single move. Plural-neutral category label.">Câu đố một nước</string>
+  <string name="oneMoveDescription" comment="Description of the puzzle theme One-move puzzle.">Câu đố chỉ kéo dài một nước đi.</string>
+  <string name="opening" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: first phase of a shogi game (Japanese: 序盤), not the verb to open and not a named opening.">Khai cuộc</string>
+  <string name="openingDescription" comment="Description of the puzzle theme Opening (first phase of the game). Tactic means a shogi tactical combination.">Một chiến thuật trong phần đầu của ván cờ.</string>
+  <string name="pin" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic where a piece cannot move without exposing a more valuable one (Japanese: ピン). Not a needle or PIN code.">Ghim</string>
+  <string name="pinDescription" comment="Description of the puzzle theme Pin. Higher value piece means a more important piece behind the pinned one.">Một chiến thuật liên quan tới ghim, trong đó một quân cờ không thể di chuyển mà không làm lộ quân cờ đằng sau nó với giá trị lớn hơn.</string>
+  <string name="sacrifice" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: deliberately giving up a piece for a later gain (Japanese: 捨て駒).">Thí quân</string>
+  <string name="sacrificeDescription" comment="Description of the puzzle theme Sacrifice. Material means pieces; a forced sequence is one the opponent cannot deviate from.">Một chiến thuật sử dụng việc thí quân, để giành lại lợi thế sau một chuỗi di chuyển bắt buộc.</string>
+  <string name="short" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: short puzzles.">Câu đố ngắn</string>
+  <string name="shortDescription" comment="Description of the puzzle theme Short puzzle: the win takes three moves, counted as in shogi with both sides moves included (3-te).">Thắng trong 3 nước cờ.</string>
+  <string name="healthyMix" comment="Name of the default puzzle theme that mixes all kinds of puzzles. Healthy means well-balanced, as in a varied diet, not medical health.">Phối hợp nhịp nhàng</string>
+  <string name="healthyMixDescription" comment="Description of the puzzle theme Healthy mix, addressed to the solver; shown on the themes page and puzzle sidebar.">Mỗi thứ một chút. Bạn không biết được thứ gì đang chờ mình, vậy nên bạn cần phải sẵn sàng cho mọi thứ! Như một ván cờ thật vậy!</string>
+  <string name="tsume" comment="Tsume (shogi checkmate problems where every move is check, Japanese: 詰将棋). Theme name, also a link in the top menu and puzzle side menu. Keep the loanword tsume where shogi players use it.">Cờ thế chiếu hết</string>
+  <string name="tsumeDescription" comment="Description of the puzzle theme Tsume, explaining the rules to the solver: checkmate the opponent and give check with every single move.">Mục tiêu là chiếu hết quân Vua của đối phương, mọi nước đi đều phải chiếu.</string>
+  <string name="strikingPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji of dropping a pawn right in front of an enemy piece (Japanese: 叩きの歩, tataki no fu). Use the established shogi term.">Tốt tấn công</string>
+  <string name="strikingPawnDescription" comment="Description of the puzzle theme Striking pawn: a pawn is dropped (from hand) directly in front of an enemy piece to attack it.">Một kĩ thuật sử dụng việc thả tốt ngay trên đầu quân đối phương và tấn công nó.</string>
+  <string name="joiningPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji where follow-up pawns are dropped on the same file after a pawn sacrifice (Japanese: 継ぎ歩, tsugi-fu). Use the established shogi term.">Tốt tham gia</string>
+  <string name="joiningPawnDescription" comment="Description of the puzzle theme Joining pawn: a pawn is dropped in front of an enemy piece as a sacrifice.">Một kĩ thuật sử dụng việc thả quân tốt ngay trên đầu quân đối phương.</string>
+  <string name="edgeAttack" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: attacking along the edge files (Japanese: 端攻め).">Tấn công biên</string>
+  <string name="edgeAttackDescription" comment="Description of the puzzle theme Edge attack: attacking on the first or ninth file of the shogi board, on the opponent side.">Một chiến thuật phát triển việc tấn công cột 1 hoặc 9 của đối thủ.</string>
+  <string name="veryLong" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: very long puzzles.">Câu đố rất dài</string>
+  <string name="veryLongDescription" comment="Description of the puzzle theme Very long puzzle: the win takes seven or more moves, counted with both sides moves included.">7 nước đi hoặc nhiều hơn để thắng.</string>
+  <string name="lishogiGames" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles taken from games played on Lishogi (site name, keep as is).">Từ những ván cờ của Lishogi</string>
+  <string name="lishogiGamesDescription" comment="Description of the puzzle theme From Lishogi games.">Câu đố được tạo ra dựa trên những ván đấu trên Lishogi.</string>
+  <string name="otherSources" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles not taken from Lishogi games, e.g. submitted by people.">Từ những nguồn khác</string>
+  <string name="otherSourcesDescription" comment="Description of the puzzle theme From other sources: thanks to the people who submitted puzzles or permitted their use.">Cảm ơn sâu sắc đến những người đã cho phép Lishogi sử dụng câu đố của họ!</string>
 </resources>

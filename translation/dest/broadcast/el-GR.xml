@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="broadcasts">Αναμεταδόσεις</string>
-  <string name="liveBroadcasts">Αναμεταδόσεις ζωντανών τουρνούα</string>
-  <string name="newBroadcast">Νέα ζωντανή αναμετάδοση</string>
-  <string name="ongoing">Σε εξέλιξη</string>
-  <string name="upcoming">Προσεχή</string>
-  <string name="completed">Ολοκληρώθηκε</string>
-  <string name="eventName">Όνομα εκδήλωσης</string>
-  <string name="eventDescription">Σύντομη περιγραφή εκδήλωσης</string>
-  <string name="fullDescription">Πλήρης περιγραφή εκδήλωσης</string>
-  <string name="fullDescriptionHelp">Προαιρετική αναλυτική περιγραφή αναμετάδοσης. %1$s είναι διαθέσιμη. Το μήκος πρέπει μικρότερο από %2$s χαρακτήρες.</string>
-  <string name="sourceUrl">Πηγαίο URL</string>
-  <string name="sourceUrlHelp">URL για λήξη PGN ενημερώσεων. Πρέπει να είναι δημόσια προσβάσιμο μέσω διαδικτύου.</string>
-  <string name="roundNumber">Αριθμός Γύρου</string>
-  <string name="startDate">Ημερομηνία έναρξης στη δική σας ζώνη ώρας</string>
-  <string name="startDateHelp">Προαιρετικό, εάν γνωρίζετε πότε αρχίζει η εκδήλωση</string>
-  <string name="credits">Δείτε τον πηγαίο κώδικα</string>
-  <string name="cloneBroadcast">Κλωνοποίηση μετάδοσης</string>
-  <string name="resetBroadcast">Επαναφορά μετάδοσης</string>
+  <string name="broadcasts" comment="Plural noun: name of the game source for games imported from live tournament broadcasts, shown on game pages and in the source selector of game search.">Αναμεταδόσεις</string>
+  <string name="upcoming" comment="Adjective: option in the sort menu of the My arranged games page, listing games that are about to be played (describes games, plural).">Προσεχή</string>
 </resources>

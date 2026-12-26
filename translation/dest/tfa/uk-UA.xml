@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Двофакторна аутентифікація</string>
-  <string name="twoFactorHelp">Двофакторна аутентифікація додає ще один рівень безпеки для вашого облікового запису.</string>
-  <string name="twoFactorApp">Отримайте програму для двофакторної аутентифікації, наприклад Google Authenticator для %1$s або %2$s.</string>
-  <string name="scanTheCode">Проскануйте QR-код за допомогою додатку.</string>
-  <string name="enterPassword">Введіть ваш пароль та код аутентифікації, згенерований програмою, щоб завершити налаштування. Щоразу при вході в систему вам знадобиться код аутентифікації.</string>
-  <string name="authenticationCode">Код аутентифікації</string>
-  <string name="ifYouLoseAccess">Примітка: Якщо ви втратите доступ до своїх кодів двофакторної аутентифікації, ви можете зробити скидання пароля через електронну пошту.</string>
-  <string name="enableTwoFactor">Увімкнути двофакторну аутентифікацію</string>
-  <string name="disableTwoFactor">Вимкнути двофакторну аутентифікацію</string>
-  <string name="twoFactorEnabled">Двофакторна аутентифікація увiмкнена</string>
-  <string name="twoFactorDisable">Щоб вимкнути двофакторну аутентифікацію, вам потрібен ваш пароль та код аутентифікації.
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Двофакторна аутентифікація</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">Двофакторна аутентифікація додає ще один рівень безпеки для вашого облікового запису.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Отримайте програму для двофакторної аутентифікації, наприклад Google Authenticator для %1$s або %2$s.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Проскануйте QR-код за допомогою додатку.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Введіть ваш пароль та код аутентифікації, згенерований програмою, щоб завершити налаштування. Щоразу при вході в систему вам знадобиться код аутентифікації.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Код аутентифікації</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Примітка: Якщо ви втратите доступ до своїх кодів двофакторної аутентифікації, ви можете зробити скидання пароля через електронну пошту.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Увімкнути двофакторну аутентифікацію</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Вимкнути двофакторну аутентифікацію</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Двофакторна аутентифікація увiмкнена</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Щоб вимкнути двофакторну аутентифікацію, вам потрібен ваш пароль та код аутентифікації.
 Якщо ви втратили доступ до ваших кодів аутентифікації, ви також можете зробити скидання пароля через електронну пошту.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

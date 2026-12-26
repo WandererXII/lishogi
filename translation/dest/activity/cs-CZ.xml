@@ -1,99 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="activity">Aktivita</string>
-  <string name="hostedALiveStream">Hostoval živý stream</string>
-  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+  <string name="activity" comment="Noun, 'recent actions of this user'. Tab label on a user profile above the activity feed, also used after the username in the browser page title.">Aktivita</string>
+  <string name="hostedALiveStream" comment="Entry in a user's profile activity feed; a link to their stream. The subject is that user (past tense): they broadcast a live video stream.">Hostoval živý stream</string>
+  <plurals name="supportedNbMonths" comment="Profile activity feed entry about that user. %1$s is the number of months, %2$s is a link reading Lishogi Patron (title of a paying supporter).">
     <item quantity="one">Podporuje lishogi.org %1$s měsíc jako %2$s</item>
     <item quantity="few">Podporuje lishogi.org %1$s měsíce jako %2$s</item>
     <item quantity="many">Podporuje lishogi.org %1$s měsíců jako %2$s</item>
     <item quantity="other">Podporuje lishogi.org %1$s měsíců jako %2$s</item>
   </plurals>
-  <plurals name="practicedNbPositions">
-    <item quantity="one">Procvičena %1$s pozice v %2$s</item>
-    <item quantity="few">Procvičeny %1$s pozice v %2$s</item>
-    <item quantity="many">Procvičeno %1$s pozic v %2$s</item>
-    <item quantity="other">Procvičeno %1$s pozic v %2$s</item>
-  </plurals>
-  <plurals name="solvedNbPuzzles">
+  <plurals name="solvedNbPuzzles" comment="Profile activity feed entry about that user (past tense). %s is the number of shogi tactics puzzles (next-move problems) solved.">
     <item quantity="one">Vyřešil %s taktické puzzle</item>
     <item quantity="few">Vyřešil %s taktické puzzle</item>
     <item quantity="many">Vyřešil %s taktických puzzle</item>
     <item quantity="other">Vyřešil %s taktických puzzle</item>
   </plurals>
-  <plurals name="playedNbGames">
+  <plurals name="playedNbGames" comment="Profile activity feed entry about that user. %1$s is the number of games, %2$s is an already translated game type or variant such as Rapid, Correspondence or Minishogi.">
     <item quantity="one">Odehrána %1$s %2$s hra</item>
     <item quantity="few">Odehrány %1$s %2$s hry</item>
     <item quantity="many">Odehráno %1$s %2$s her</item>
     <item quantity="other">Odehráno %1$s %2$s her</item>
   </plurals>
-  <plurals name="postedNbMessages">
+  <plurals name="postedNbMessages" comment="Profile activity feed entry about that user. %1$s is the number of forum posts, %2$s is a link with the title of the forum topic.">
     <item quantity="one">Napsal %1$s příspěvek do %2$s</item>
     <item quantity="few">Odeslány %1$s příspěvky do %2$s</item>
     <item quantity="many">Napsal %1$s příspěvků do %2$s</item>
     <item quantity="other">Napsal %1$s příspěvků do %2$s</item>
   </plurals>
-  <plurals name="playedNbMoves">
+  <plurals name="playedNbMoves" comment="Profile activity feed entry about that user, %1$s is the number of moves. A space and the phrase for 'in N correspondence games' follow directly.">
     <item quantity="one">Hrán %1$s tah</item>
     <item quantity="few">Hrán %1$s tahy</item>
     <item quantity="many">Hrán %1$s tahů</item>
     <item quantity="other">Hrán %1$s tahů</item>
   </plurals>
-  <plurals name="inNbCorrespondenceGames">
+  <plurals name="inNbCorrespondenceGames" comment="Lowercase end of a profile activity sentence, right after 'Played N moves'. %1$s is the number of games, possibly with a plus sign such as 10+. Correspondence means days per move.">
     <item quantity="one">v %1$s korespondenční partii</item>
     <item quantity="few">v %1$s korespondenčních partiích</item>
     <item quantity="many">v %1$s korespondenčních partiích</item>
     <item quantity="other">v %1$s korespondenčních partiích</item>
   </plurals>
-  <plurals name="completedNbGames">
+  <plurals name="completedNbGames" comment="Profile activity feed entry about that user. %s is the number of correspondence (days per move) games that ended, possibly like 10+. A variant name in parentheses may follow.">
     <item quantity="one">Dokončena %s korespondenční partie</item>
     <item quantity="few">Dokončeny %s korespondenční partie</item>
     <item quantity="many">Dokončeno %s korespondenční partie</item>
     <item quantity="other">Dokončeno %s korespondenčních partií</item>
   </plurals>
-  <plurals name="followedNbPlayers">
+  <plurals name="followedNbPlayers" comment="Profile activity feed entry: this user began following %s other players (%s is a number). The player names are listed below.">
     <item quantity="one">Začali jste sledovat %s hráče</item>
     <item quantity="few">Začali jste sledovat %s hráče</item>
     <item quantity="many">Začali jste sledovat %s hráčů</item>
     <item quantity="other">Začali jste sledovat %s hráčů</item>
   </plurals>
-  <plurals name="gainedNbFollowers">
+  <plurals name="gainedNbFollowers" comment="Profile activity feed entry: %s other players began following this user (%s is a number). Their names are listed below.">
     <item quantity="one">Získán %s nový následovník</item>
     <item quantity="few">Získáni %s noví následovníci</item>
     <item quantity="many">Získáno %s nových následovníků</item>
     <item quantity="other">Získáno %s nových následovníků</item>
   </plurals>
-  <plurals name="hostedNbSimuls">
+  <plurals name="hostedNbSimuls" comment="Profile activity feed entry: the user was the host (the single player facing all others) of %s simultaneous exhibitions, a number. Links to them follow.">
     <item quantity="one">Hostili jste %s simultánku</item>
     <item quantity="few">Hostili jste %s simultánky</item>
     <item quantity="many">Hostili jste %s simultánek</item>
     <item quantity="other">Hostili jste %s simultánek</item>
   </plurals>
-  <plurals name="joinedNbSimuls">
+  <plurals name="joinedNbSimuls" comment="Profile activity feed entry: the user played as a challenger in %s simultaneous exhibitions (a number) hosted by others. Links to them follow.">
     <item quantity="one">Zúčastnili jste se %s simultánky</item>
     <item quantity="few">Zúčastnili jste se %s simultánek</item>
     <item quantity="many">Zúčastnili jste se %s simultánek</item>
     <item quantity="other">Zúčastnili jste se %s simultánek</item>
   </plurals>
-  <plurals name="createdNbStudies">
+  <plurals name="createdNbStudies" comment="Profile activity feed entry about that user. %s is a number. Study is Lishogi's shareable analysis board feature; the study names are listed below.">
     <item quantity="one">Vytvořena %s studie</item>
     <item quantity="few">Vytvořeny %s studie</item>
     <item quantity="many">Vytvořeno %s studií</item>
     <item quantity="other">Vytvořeno %s studií</item>
   </plurals>
-  <plurals name="competedInNbTournaments">
+  <plurals name="competedInNbTournaments" comment="Profile activity feed entry about that user. %s is the number of tournaments; the best results are listed below.">
     <item quantity="one">Účast v %s turnaji</item>
     <item quantity="few">Účast ve %s turnajích</item>
     <item quantity="many">Účast v %s turnajích</item>
     <item quantity="other">Účast v %s turnajích</item>
   </plurals>
-  <plurals name="rankedInTournament">
+  <plurals name="rankedInTournament" comment="Line in the profile activity feed. %1$s is the final rank, %2$s the percentile as a number, %3$s the number of games played (the plural follows it), %4$s a link with the tournament name.">
     <item quantity="one">Skončil #%1$s (top %2$s%%) s %3$s hrou v %4$s</item>
     <item quantity="few">Skončil #%1$s (top %2$s%%) s %3$s hrami v %4$s</item>
     <item quantity="many">Skončil #%1$s (top %2$s%%) s %3$s hrami v %4$s</item>
     <item quantity="other">Skončil #%1$s (top %2$s%%) s %3$s hrami v %4$s</item>
   </plurals>
-  <string name="signedUp">Vytvořen účet na lishogi</string>
-  <plurals name="joinedNbTeams">
+  <string name="signedUp" comment="Profile activity feed entry: this user created their account on lishogi.org (past tense).">Vytvořen účet na lishogi</string>
+  <plurals name="joinedNbTeams" comment="Profile activity feed entry about that user. %s is the number of teams (player groups) joined; the team names are listed below.">
     <item quantity="one">Přidal se k %s týmu</item>
     <item quantity="few">Přidal se k %s týmům</item>
     <item quantity="many">Přidal se k %s týmům</item>

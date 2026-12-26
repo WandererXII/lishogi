@@ -1,54 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s streams shogi</string>
-  <string name="lishogiStreamers">Lishogi streamers</string>
-  <string name="lishogiStreamer">Lishogi streamer</string>
-  <string name="live">JUURI NYT!</string>
-  <string name="offline">POISSA</string>
-  <string name="currentlyStreaming">Parhaillaan striimaavat: %s</string>
-  <string name="lastStream">Viimeisin striimi %s</string>
-  <string name="becomeStreamer">Ryhdy Lishogi-striimaajaksi</string>
-  <string name="doYouHaveStream">Onko sinulla Twitch- tai YouTube-kanava?</string>
-  <string name="hereWeGo">Menoksi!</string>
-  <string name="allStreamers">Kaikki striimaajat</string>
-  <string name="editPage">Muokkaa striimaajasivuasi</string>
-  <string name="yourPage">Striimaajasivusi</string>
-  <string name="downloadKit">Lataa striimaajan tarvikkeet</string>
-  <string name="xIsStreaming">%s striimaa</string>
-  <string name="rules">Striimaussäännöt</string>
-  <string name="rule1">Sisällytä avainsana \"lishogi.org\" striimisi otsikkoon kun striimaat Lishogi-sisältöä.</string>
-  <string name="rule2">Poista avainsana, kun striimaat Lishogiiin liittymätöntä sisältöä.</string>
-  <string name="rule3">Lishogi havaitsee striimisi automaattisesti ja tarjoaa etuja:</string>
-  <string name="perks">Avainsanalla striimaamisen hyödyt</string>
-  <string name="perk1">Lishogi-profiiliisi ilmestyy liekehtivä striimausikoni.</string>
-  <string name="perk2">Nouset striimaajalistauksen keulille.</string>
-  <string name="perk3">Lishogi-seuraajasi saavat ilmoituksen.</string>
-  <string name="perk4">Striimi näkyy peleissäsi, turnauksissasi ja tutkielmissasi.</string>
-  <string name="youHaveBeenSelectedFrontpage">You have been selected for frontpage featuring!</string>
-  <string name="noteThatOnlyLimited">Note that we can only show a limited number of streams on the homepage, </string>
-  <string name="soYoursMayNotAlwaysAppear">so yours may not always appear.</string>
-  <string name="approved">Striimisi hyväksyttiin.</string>
-  <string name="pendingReview">Striimisi on moderaattorien arvioitavana.</string>
-  <string name="pleaseFillIn">Syötä striimaajatiedot ja lataa kuva.</string>
-  <string name="whenReady">Kun haluat Lishogi-striimaajien listalle, %s</string>
-  <string name="requestReview">pyydä moderaattorin arviointia</string>
-  <string name="twitchUsername">Twitch-käyttäjänimesi tai URL</string>
-  <string name="optionalOrEmpty">Ei-pakollinen. Jätä tyhjäksi jollei sinulla ole</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
-  <string name="streamerName">Striimaajanimesi Lishogiissä</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s streams shogi</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Lishogi streamers</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Lishogi streamer</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">JUURI NYT!</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">Parhaillaan striimaavat: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">Viimeisin striimi %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Ryhdy Lishogi-striimaajaksi</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">Onko sinulla Twitch- tai YouTube-kanava?</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">Menoksi!</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">Kaikki striimaajat</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">Muokkaa striimaajasivuasi</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">Striimaajasivusi</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s striimaa</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">Striimaussäännöt</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Sisällytä avainsana \"lishogi.org\" striimisi otsikkoon kun striimaat Lishogi-sisältöä.</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">Poista avainsana, kun striimaat Lishogiiin liittymätöntä sisältöä.</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Lishogi havaitsee striimisi automaattisesti ja tarjoaa etuja:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">Avainsanalla striimaamisen hyödyt</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">Lishogi-profiiliisi ilmestyy liekehtivä striimausikoni.</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">Nouset striimaajalistauksen keulille.</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">Lishogi-seuraajasi saavat ilmoituksen.</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">Striimi näkyy peleissäsi, turnauksissasi ja tutkielmissasi.</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">You have been selected for frontpage featuring!</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">Striimisi hyväksyttiin.</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">Striimisi on moderaattorien arvioitavana.</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">Syötä striimaajatiedot ja lataa kuva.</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">Kun haluat Lishogi-striimaajien listalle, %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">pyydä moderaattorin arviointia</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">Twitch-käyttäjänimesi tai URL</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">Ei-pakollinen. Jätä tyhjäksi jollei sinulla ole</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">Your YouTube channel ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Striimaajanimesi Lishogiissä</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="one">Pidä se lyhyenä: %s merkki enintään</item>
     <item quantity="other">Pidä se lyhyenä: %s merkkiä enintään</item>
   </plurals>
-  <string name="visibility">Näkyy striimaajat-sivulla</string>
-  <string name="whenApproved">Kun moderaattori hyväksyy</string>
-  <string name="headline">Otsikko</string>
-  <string name="tellUsAboutTheStream">Kerro striimistäsi yhdellä lauseella</string>
-  <string name="longDescription">Pitkä kuvaus</string>
-  <string name="maxSize">Enimmäiskoko: %s</string>
-  <string name="installBlocker">Asenna virustorjuntaohjelma!</string>
-  <string name="beSafe">Välty mainoksilta ja seurantaohjelmilta
-jotka Twitchiä ja Youtubea vaivaavat.
-Lishogi suosittaa uBlock Originia
-joka on ilmainen ja avointa lähdekoodia.</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">Näkyy striimaajat-sivulla</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">Kun moderaattori hyväksyy</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">Otsikko</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">Kerro striimistäsi yhdellä lauseella</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">Pitkä kuvaus</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>

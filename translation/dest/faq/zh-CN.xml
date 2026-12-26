@@ -1,114 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="faqAbbreviation">常见问题</string>
-	<string name="frequentlyAskedQuestions">常见问题解答</string>
-	<string name="whyIsLishogiCalledLishogi">为什么 Lishogi 叫 Lishogi？</string>
-	<string name="forkedFromLichess">Lishogi 是从 lichess 来的开源网站，但因为是玩将棋，叫lishogi。</string>
-	<string name="lishogiCombinationLiveLightLibrePronounced">因为从 Lichess 来源。Lichess 叫 Lichess 因为它是现时/轻/自由 (live/light/libre) 和象棋(chess)。%1$s 发音 Lishogi。</string>
-	<string name="leeshogi">lee-shogi</string>
-	<string name="whyLiveLightLibre">Live ，因为游戏全年无休实时的游玩与观看。 Light 和 Libre 代表 Lishogi 开源且不被纠缠其它网站的专利垃圾打扰。</string>
-	<string name="whyIsLilaCalledLila">同样，Lishogi 源代码 %1$s，表示 li[chess in sca]la，查看 Lishogi 的主体是用 %2$s 写的，一种直观的编程语言。</string>
-	<string name="howCanIContributeToLishogi">我可以如何为 Lishogi 做出贡献？</string>
-	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi 由赞助者的捐赠和志愿者团队的努力驱动。</string>
-	<string name="beingAPatron">成为赞助者</string>
-	<string name="otherWaysToContribute">以下为你可以向lishogi贡献的一些方式。</string>
-	<string name="breakdownOfOurCosts">我们的费用明细表</string>
-	<string name="otherWaysToHelp">其它的帮助方式</string>
-	<string name="fairPlay">公平竞争</string>
-	<string name="whyFlaggedRatingManipulationOrCheater">为什么我被标记为人为操纵分数 (伪装和欺骗) 或开外挂？</string>
-	<string name="cheatDetectionMethods">Lishogi具有一套强有力的侦查方法和非常彻底的审查所有证据和作出决定的程序。 这套程序往往涉及许多仲裁人，而且可能需要很长时间。 除了标记本身外，我们将不详细了解个别案件的证据或决策过程。 这样做将使今后更容易避免被发现，并且是邀请进行毫无结果的辩论。 这个时间和精力最好花在其他重要案件上。用户可以通过电子邮件 %1$s进行上诉，但是裁决很少被推翻。</string>
-	<string name="whenAmIEligibleRatinRefund">我何时有资格从作弊者自动退还积分？</string>
-	<string name="ratingRefundExplanation">在棋手被标记1分钟后，他们在过去3天内的40最新评分对局被标记。 如果你下了这些对局并丢分 (因为输棋或平局) ，而且你的评分不是暂时评分，那么你所丢分数会返还。返还分数限制在不超过你的最高分和该对局应得分数。(例如，如果你的评分在这些对局后大幅增加，你可能得不到所有或部分返还分数。）返回分数不会超过150分。</string>
-	<string name="preventLeavingGameWithoutResigning">对没有认输就离开的玩家怎么处理？</string>
-	<string name="leavingGameWithoutResigningExplanation">如果你的对手经常中止/离开游戏，他们会得到“游戏禁令”，这意味着他们被暂时禁止玩游戏。 这一点在他们的简介中没有公开说明。 如果这种行为继续下去，游戏禁令的期限就会延长――长期这种行为可能会导致帐户的关闭。</string>
-	<string name="howCanIBecomeModerator">如何成为仲裁人？</string>
-	<string name="youCannotApply">无法申请成为仲裁人。 如果我们看到我们认为会成为很好的仲裁人的人，我们将直接与他们联系。</string>
-	<string name="isCorrespondenceDifferent">非即时棋是否不同于常规棋？</string>
-	<string name="youCanUseOpeningBookNoEngine">在 Lishogi，通信棋的主要区别是允许使用开局谱，但仍然禁止使用引擎，否则结果将被标记为引擎援助。 尽管 ICCF 允许在通信棋中使用引擎，但 Lishogi 不允许。</string>
-	<string name="gameplay">对弈</string>
-	<string name="howBulletBlitzEtcDecided">超快棋、快棋以及其他时限的时间是如何决定的？</string>
-	<string name="basedOnGameDuration">Lishogi时限基于预计的游戏持续时间 = %1$s
-。 例如，5+3|4 的估计持续时间是 60 × 5 + 60 × 3 + 25 x 4 = 580 秒。</string>
-	<string name="formulaOfDuration">60 x (时钟初始时间) + 60 × (每步加时) + 25 x (读秒秒数) x (时段)</string>
-	<string name="inferiorThanXsEqualYtimeControl">&lt; %1$s 秒 = %2$s</string>
-	<string name="superiorThanXsEqualYtimeControl">≥ %1$s 秒 = %2$s</string>
-	<string name="whatVariantsCanIplay">我可以在 Lishogi上玩哪些变体？</string>
-	<string name="lishogiSupportShogiAnd">Lishogi 支持标准将棋和 %1$s。</string>
-	<string name="whatIsACPL">平均兵厘损失 (ACPL) 是什么？</string>
-	<string name="acplExplanation">兵厘是国际象棋计算优势所用的计量单位。1兵厘等于兵价值的1/100。也就是说，100兵厘=1兵。这些价值在游戏中不起正式作用，但对玩家有用，对电脑来评估局面也很重要。
-
-最佳的电脑着法将会损失0兵厘，但较少的着法将导致兵厘计量下局面的恶化。
-
-该值可以用作着法质量的一个指标。每次失去的兵厘越少，着法就越强。
-
-Lishogi上的电脑分析是基于Stockfish的。</string>
-	<string name="insufficientMaterial">超时判负，和棋以及子力不足</string>
-	<string name="goodIntroduction">不错的介绍</string>
-	<string name="officialRulesPDF">官方规则 (pdf)</string>
-	<string name="lishogiTraining">Lishogi 训练</string>
-	<string name="fourfoldRepetition">四次重复局面</string>
-	<string name="handBookPDF">手册 (pdf)</string>
-	<string name="notRepeatedMoves">我们没有重复着法。为什么对局仍然被判和？</string>
-	<string name="repeatedPositionsThatMatters">三次重复局面是关于局面的%1$s重复，而不是着法。重复局面不一定会连续发生。</string>
-	<string name="positions">位置</string>
-	<string name="configure">配置</string>
-	<string name="accounts">帐号</string>
-	<string name="titlesAvailableOnLishogi">Lishogi 上有什么称号？</string>
-	<string name="showYourTitle">如果您有称号，可以完成%1$s将账户下表贴。
-
-最后，有一个%2$s荣誉称号。</string>
-	<string name="verificationForm">验证表格</string>
-	<string name="canIbecomeLM">我可以获得 Lishogi 大师 (LM) 头衔吗？</string>
-	<string name="noUpperCaseDot">不能。</string>
-	<string name="lMtitleComesToYouDoNotRequestIt">这个荣誉称号是非正式的，只存在于 Lishogi 上。
+	<string name="faqAbbreviation" comment="Short for frequently asked questions; use the usual short form. Footer and sidebar link, tournament menu tab and headings, and part of a tournament form help link.">常见问题</string>
+	<string name="frequentlyAskedQuestions" comment="Main heading and browser tab title of the FAQ page.">常见问题解答</string>
+	<string name="howCanIContributeToLishogi" comment="FAQ page: question heading asked by the reader.">我可以如何为 Lishogi 做出贡献？</string>
+	<string name="lishogiPoweredByDonationsAndVolunteers" comment="FAQ answer to 'How can I contribute to Lishogi?'. Patrons are donors.">Lishogi 由赞助者的捐赠和志愿者团队的努力驱动。</string>
+	<string name="beingAPatron" comment="FAQ answer to 'How can I contribute': link to the donation page. Invitation to the reader; Patron is the Lishogi donor status.">成为赞助者</string>
+	<string name="otherWaysToContribute" comment="FAQ answer to 'How can I contribute': the whole sentence is a link to the contribute page.">以下为你可以向lishogi贡献的一些方式。</string>
+	<string name="fairPlay" comment="FAQ page: section heading for questions about cheating and behaviour.">公平竞争</string>
+	<string name="whyFlaggedRatingManipulationOrCheater" comment="FAQ page: question heading. Sandbagging is losing on purpose, boosting is raising a rating unfairly, computer assistance is engine cheating.">为什么我被标记为人为操纵分数 (伪装和欺骗) 或开外挂？</string>
+	<string name="cheatDetectionMethods" comment="FAQ answer to why the reader was flagged for cheating or rating manipulation. 'The mark' is the public cheater mark. %1$s is the contact email address.">Lishogi具有一套强有力的侦查方法和非常彻底的审查所有证据和作出决定的程序。 这套程序往往涉及许多仲裁人，而且可能需要很长时间。 除了标记本身外，我们将不详细了解个别案件的证据或决策过程。 这样做将使今后更容易避免被发现，并且是邀请进行毫无结果的辩论。 这个时间和精力最好花在其他重要案件上。用户可以通过电子邮件 %1$s进行上诉，但是裁决很少被推翻。</string>
+	<string name="whenAmIEligibleRatinRefund" comment="FAQ page: question heading. Rating refund means getting back rating points lost against a player later marked as a cheater.">我何时有资格从作弊者自动退还积分？</string>
+	<string name="ratingRefundExplanation" comment="FAQ answer about rating refunds from cheaters. 'Marked' means flagged as a cheater, 'you' is the cheater's opponent. Keep the line break.">在棋手被标记1分钟后，他们在过去3天内的40最新评分对局被标记。 如果你下了这些对局并丢分 (因为输棋或平局) ，而且你的评分不是暂时评分，那么你所丢分数会返还。返还分数限制在不超过你的最高分和该对局应得分数。(例如，如果你的评分在这些对局后大幅增加，你可能得不到所有或部分返还分数。）返回分数不会超过150分。</string>
+	<string name="preventLeavingGameWithoutResigning" comment="FAQ page: question heading about what the site does against players abandoning games.">对没有认输就离开的玩家怎么处理？</string>
+	<string name="leavingGameWithoutResigningExplanation" comment="FAQ answer about players leaving games without resigning. A play ban is a temporary ban from playing.">如果你的对手经常中止/离开游戏，他们会得到“游戏禁令”，这意味着他们被暂时禁止玩游戏。 这一点在他们的简介中没有公开说明。 如果这种行为继续下去，游戏禁令的期限就会延长――长期这种行为可能会导致帐户的关闭。</string>
+	<string name="howCanIBecomeModerator" comment="FAQ page: question heading asked by the reader.">如何成为仲裁人？</string>
+	<string name="youCannotApply" comment="FAQ answer to 'How can I become a moderator?'.">无法申请成为仲裁人。 如果我们看到我们认为会成为很好的仲裁人的人，我们将直接与他们联系。</string>
+	<string name="isCorrespondenceDifferent" comment="FAQ page: question heading. Correspondence shogi is played over days, unlike normal real time shogi.">非即时棋是否不同于常规棋？</string>
+	<string name="youCanUseOpeningBookNoEngine" comment="FAQ answer on how correspondence differs. Opening book means opening reference books or databases, engine a shogi program. ICCF is the international correspondence chess federation.">在 Lishogi，通信棋的主要区别是允许使用开局谱，但仍然禁止使用引擎，否则结果将被标记为引擎援助。 尽管 ICCF 允许在通信棋中使用引擎，但 Lishogi 不允许。</string>
+	<string name="accounts" comment="FAQ page: section heading for questions about user accounts.">帐号</string>
+	<string name="canIbecomeLM" comment="FAQ page: question heading. 'Lishogi Master (LM)' is a site title; keep LM.">我可以获得 Lishogi 大师 (LM) 头衔吗？</string>
+	<string name="noUpperCaseDot" comment="FAQ: bold one word answer 'no' to 'Can I get the Lishogi Master (LM) title?', followed by an explanation.">不能。</string>
+	<string name="lMtitleComesToYouDoNotRequestIt" comment="FAQ answer about the Lishogi Master title, after the word No. 'The LM title gets to you' is wordplay: it is offered, never requested. Keep LM and the line breaks.">这个荣誉称号是非正式的，只存在于 Lishogi 上。
 
 极少数情况下我们会决定把它授予优秀的 Lishogi 著名者。您不去获取 LM 称号，而是 LM 赐给您。如果您有资格，会收到我们的通信，并选择接受不接受。
 
 不要主动寻求LM称号。</string>
-	<string name="whatUsernameCanIchoose">我的用户名可以是什么？</string>
-	<string name="usernamesNotOffensive">作为基本，用户名不应该是冒犯、冒用他人或广告。您可以阅读更多关于%1$s的信息。</string>
-	<string name="guidelines">指南</string>
-	<string name="uniqueTrophies">独一无二的奖杯</string>
-	<string name="ownerUniqueTrophies">这个奖杯在 Lishogi 上是独一无二的，除了%1$s，任何人都不会得到。</string>
-	<string name="aHourlyBulletTournament">一小时子弹快棋锦标赛</string>
-	<string name="lishogiRatings">Lishogi 评分</string>
-	<string name="whichRatingSystemUsedByLishogi">Lishogi 使用什么评分系统？</string>
-	<string name="ratingSystemUsedByLishogi">评分是使用 Mark Glickman 的 Glicko-2 评分方法计算得。 这是一种非常普及的评分算法，许多国际象棋组织都使用了这算法。 
+	<string name="whatUsernameCanIchoose" comment="FAQ page: question heading asking which usernames are allowed.">我的用户名可以是什么？</string>
+	<string name="usernamesNotOffensive" comment="FAQ answer about allowed usernames. %1$s is a link with the translated word 'guidelines'; make it fit this sentence.">作为基本，用户名不应该是冒犯、冒用他人或广告。您可以阅读更多关于%1$s的信息。</string>
+	<string name="guidelines" comment="Link text inserted into the FAQ sentence 'You can read more about the %1$s', linking to the username policy. Use the form that fits there.">指南</string>
+	<string name="lishogiRatings" comment="FAQ page: section heading for questions about ratings on Lishogi.">Lishogi 评分</string>
+	<string name="whichRatingSystemUsedByLishogi" comment="FAQ page: question heading about the rating method.">Lishogi 使用什么评分系统？</string>
+	<string name="ratingSystemUsedByLishogi" comment="FAQ answer about the rating system. Keep the names Glicko-2, Mark Glickman, FIDE, Elo and the numbers. Keep the line breaks.">评分是使用 Mark Glickman 的 Glicko-2 评分方法计算得。 这是一种非常普及的评分算法，许多国际象棋组织都使用了这算法。 
 
 基本上，Glicko评分在计算和表示您的评分时使用置信区间。 当您首次开始使用该站点时，您的评分将从1500 ± 700开始。 1500表示您的评分，700表示评分的置信区间。 
 
 基本上，评分系统对您的评分在800至2200之间有90%的置信。置信低。 由于这种情况，当一位用户刚刚开始时，他们的评分将有大变化，每次可能会有几百个点。 但在一些对已经确定评分的用户的对局后，置信区间将缩小，每对局后获得/丢失的评分将减少。
 
 另一点是，随着时间过，置信区间将会增加。 这使您能够更快地获得/丢失点数，确保评分和您技能水平的任何变化一直。</string>
-	<string name="ratingSystemUsedByLishogiDraw">Draws do not affect ratings.</string>
-	<string name="whatIsProvisionalRating">为什么在分数旁边有一个问号 (?) ？</string>
-	<string name="provisionalRatingExplanation">问号标记表示评分是暂时的。原因包括：</string>
-	<string name="notPlayedEnoughRatedGamesAgainstX">该用户还没有在评分对局中对%1$s完成足够多的评分对局。</string>
-	<string name="similarOpponents">相近实力的对手</string>
-	<string name="notPlayedRecently">用户最近没有下足够多的棋局。根据你下过的对局数量，您的评分可能需要一年左右的不活跃状态才会再次变成暂时性的。</string>
-	<string name="ratingDeviationMorethanOneHundredTen">具体地说，这表示 Glicko-2 的偏差大于110。偏差是评分的可靠性。偏差越低，评分越稳定。</string>
-	<string name="howDoLeaderoardsWork">排名及排行榜是如何运作的呢？</string>
-	<string name="inOrderToAppearsYouMust">为了登上%1$s您必须：</string>
-	<string name="ratingLeaderboards">排行榜：</string>
-	<string name="havePlayedMoreThanThirtyGamesInThatRating">在给定的评级中进行过至少30场排位赛，</string>
-	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">标准将棋对局的排名偏差小于 %1$s，变体棋局的排名偏差小于 %2$s，</string>
-	<string name="beInTopTen">在此排名中获得前十。</string>
-	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
-	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">第二项要求是为了让不再使用它们的帐号的棋手停止占用排行榜。</string>
-	<string name="whyAreRatingHigher">为什么等级分相比其他网站和组织要不同，比如81道场和将棋俱乐部24？</string>
-	<string name="whyAreRatingHigherExplanation">最好不要将评分视为绝对数字，或将其他组织相比较。 不同的组织有不同的参与者级别、不同的评级制度（Elo、Glicko、Glicko-2 或上述改变过版）。这些因素可能会对绝对数字（评分）产生影响。
+	<string name="ratingSystemUsedByLishogiDraw" comment="FAQ: line after the rating system explanation. A draw is a drawn game, such as by repetition or impasse.">Draws do not affect ratings.</string>
+	<string name="whatIsProvisionalRating" comment="FAQ page: question heading. Keep the (?) mark that is shown next to uncertain ratings.">为什么在分数旁边有一个问号 (?) ？</string>
+	<string name="provisionalRatingExplanation" comment="FAQ answer about the question mark next to a rating; followed by a bulleted list of reasons.">问号标记表示评分是暂时的。原因包括：</string>
+	<string name="notPlayedEnoughRatedGamesAgainstX" comment="FAQ: first bullet of reasons a rating is provisional. %1$s is the emphasised phrase 'opponents of similar strength'. Rating category means time control or variant.">该用户还没有在评分对局中对%1$s完成足够多的评分对局。</string>
+	<string name="similarOpponents" comment="FAQ: emphasised phrase inserted into 'The player has not yet finished enough rated games against %1$s in the rating category'. Use the form that fits there.">相近实力的对手</string>
+	<string name="notPlayedRecently" comment="FAQ: second bullet of reasons a rating is provisional. 'Your' is the reader.">用户最近没有下足够多的棋局。根据你下过的对局数量，您的评分可能需要一年左右的不活跃状态才会再次变成暂时性的。</string>
+	<string name="ratingDeviationMorethanOneHundredTen" comment="FAQ: paragraph below the reasons a rating is provisional. Deviation is the Glicko statistical term. Keep the number.">具体地说，这表示 Glicko-2 的偏差大于110。偏差是评分的可靠性。偏差越低，评分越稳定。</string>
+	<string name="howDoLeaderoardsWork" comment="FAQ page: question heading. Leaderboards are lists of the highest rated players.">排名及排行榜是如何运作的呢？</string>
+	<string name="inOrderToAppearsYouMust" comment="FAQ answer about leaderboards, followed by a numbered list of requirements. %1$s is a link with the translated 'rating leaderboard'.">为了登上%1$s您必须：</string>
+	<string name="ratingLeaderboards" comment="Link text inserted into the FAQ sentence 'In order to get on the %1$s you must:', linking to the player leaderboards. Use the form that fits there.">排行榜：</string>
+	<string name="havePlayedARatedGameAtLeastOneMonthAgo" comment="FAQ: second item of the leaderboard requirements, completing 'you must:'. 'This rating' is the rating category of that leaderboard.">have played a rated game within the last month for this rating,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants" comment="FAQ: first item of the leaderboard requirements, completing 'you must:'. %1$s and %2$s are numbers (85 and 90).">标准将棋对局的排名偏差小于 %1$s，变体棋局的排名偏差小于 %2$s，</string>
+	<string name="beInTopTen" comment="FAQ: last item of the leaderboard requirements, completing 'you must:'.">在此排名中获得前十。</string>
+	<string name="clickHereRatingRanks" comment="FAQ: link to the page showing which rating corresponds to which kyu or dan rank.">Click here to see how ratings map to ranks.</string>
+	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards" comment="FAQ: note below the numbered leaderboard requirements; it refers to the second item, having played within the last month.">第二项要求是为了让不再使用它们的帐号的棋手停止占用排行榜。</string>
+	<string name="whyAreRatingHigher" comment="FAQ page: question heading. Keep the site names 81Dojo and Shogi Club 24.">为什么等级分相比其他网站和组织要不同，比如81道场和将棋俱乐部24？</string>
+	<string name="whyAreRatingHigherExplanation" comment="FAQ answer to why ratings differ from other shogi sites. Keep system names and the line break.">最好不要将评分视为绝对数字，或将其他组织相比较。 不同的组织有不同的参与者级别、不同的评级制度（Elo、Glicko、Glicko-2 或上述改变过版）。这些因素可能会对绝对数字（评分）产生影响。
 
 最好将评级视为“相对”数字（而不是“绝对”数字）：在一组玩家中， 他们在评分中的相对差异将帮助您估计谁会胜/平/败以多常。 说“我有 X 评分”没意义，除非有其他对手可以比较评分。</string>
-	<string name="howToHideRatingWhilePlaying">如何在对局时隐藏分数？</string>
-	<string name="enableZenMode">在 %1$s或在游戏中按 %2$s 开启贤者模式。</string>
-	<string name="displayPreferences">显示偏好</string>
-	<string name="connexionLostCanIGetMyRatingBack">由于延迟/断线，我输了游戏。我可以要回我的排名积分吗？</string>
-	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">不幸的是，我们不能归还由于延迟或断线而输了游戏的排名积分，不管是您的问题或是我们的。尽管后者非常少见。也请注意，当 Lishogi 重启且您因为此原因而错过了时间的时候，我们会终止游戏以避免不公平的失败。</string>
-	<string name="howToThreeDots">说明</string>
-	<string name="enableDisableNotificationPopUps">启用或禁用通知弹窗？</string>
-	<string name="viewSiteInformationPopUp">查看网站信息弹窗</string>
-	<string name="lishogiCanOptionnalySendPopUps">Lishogi 可以选择性的发送弹窗提醒，比如当到您的会合时，或您收到了一条私信时。
+	<string name="howToHideRatingWhilePlaying" comment="FAQ page: question heading asked by the reader.">如何在对局时隐藏分数？</string>
+	<string name="enableZenMode" comment="FAQ answer about hiding ratings. %1$s is a link reading 'display preferences', %2$s is the keyboard key z. Use the same term for Zen mode as the preference.">在 %1$s或在游戏中按 %2$s 开启贤者模式。</string>
+	<string name="displayPreferences" comment="Link text inserted into the FAQ sentence 'Enable Zen-mode in the %1$s', linking to the display settings. Use the form that fits there.">显示偏好</string>
+	<string name="connexionLostCanIGetMyRatingBack" comment="FAQ page: question heading asked by the reader.">由于延迟/断线，我输了游戏。我可以要回我的排名积分吗？</string>
+	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare" comment="FAQ answer about losing a game to lag or disconnection. Aborted games do not count.">不幸的是，我们不能归还由于延迟或断线而输了游戏的排名积分，不管是您的问题或是我们的。尽管后者非常少见。也请注意，当 Lishogi 重启且您因为此原因而错过了时间的时候，我们会终止游戏以避免不公平的失败。</string>
+	<string name="howToThreeDots" comment="FAQ page: heading of the last section of practical how-to questions.">说明</string>
+	<string name="enableDisableNotificationPopUps" comment="FAQ page: question heading about browser popup notifications; 'how do I' is implied.">启用或禁用通知弹窗？</string>
+	<string name="viewSiteInformationPopUp" comment="FAQ: alternative text of a screenshot showing the browser panel with site information and permissions.">查看网站信息弹窗</string>
+	<string name="lishogiCanOptionnalySendPopUps" comment="FAQ answer about notification popups, below a screenshot of the browser lock icon. 'Your turn' means your move in a game. Keep the line breaks.">Lishogi 可以选择性的发送弹窗提醒，比如当到您的会合时，或您收到了一条私信时。
 
 点击您的浏览器网址栏中 lishogi.org 地址旁的锁形图标。
 
