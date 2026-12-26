@@ -611,6 +611,8 @@ GET   /api/account/kid                 controllers.Account.apiKid
 POST  /api/account/kid                 controllers.Account.apiKidPost
 + mobile
 GET   /api/account/preferences         controllers.Pref.apiGet
++ mobile
+POST  /api/account/preferences/:key    controllers.Pref.apiSet(key: String)
 POST  /api/challenge/ai                controllers.Setup.apiAi
 + mobile
 POST  /api/challenge/open              controllers.Challenge.openCreate

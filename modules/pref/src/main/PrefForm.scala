@@ -59,6 +59,29 @@ object PrefForm {
     )(PrefData.apply)(PrefData.unapply),
   )
 
+  private val pathOfKey = Map(
+    "zen"           -> "display.zen",
+    "premove"       -> "behavior.premove",
+    "takeback"      -> "behavior.takeback",
+    "submitMove"    -> "behavior.submitMove",
+    "confirmResign" -> "behavior.confirmResign",
+    "moretime"      -> "clock.moretime",
+    "clockTenths"   -> "clock.tenths",
+    "clockSound"    -> "clock.sound",
+    "follow"        -> "follow",
+    "challenge"     -> "challenge",
+    "message"       -> "message",
+  )
+
+  // key as in the json of the preferences, none if the key or the value is invalid
+  def changeOf(key: String, value: String): Option[Pref => Pref] =
+    if (key == "notation")
+      notation.bind(Map(key -> value)).value map { v => (p: Pref) => p.set(key, v) | p }
+    else
+      pathOfKey.get(key).filter(_ => value.nonEmpty) flatMap { path =>
+        pref.bind(Map(path -> value)).value map { data => data.apply(_: Pref) }
+      }
+
   case class DisplayData(
       animation: Option[Int],
       coords: Option[Int],

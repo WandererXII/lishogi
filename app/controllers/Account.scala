@@ -31,15 +31,22 @@ final class Account(
       implicit val req: Request[_] = ctx.body
       val form                     = env.user.forms.profile.bindFromRequest()
       form.fold(
-        err => BadRequest(html.account.profile(me, err)).fuccess,
+        err =>
+          negotiate(
+            html = BadRequest(html.account.profile(me, err)).fuccess,
+            json = BadRequest(errorsAsJson(err)).fuccess,
+          ),
         data => {
           // The bio field is not rendered in kid mode, keep the saved one then
           val profile =
             if (form.data contains "bio") data
             else data.copy(bio = me.profileOrDefault.bio)
           env.user.repo.setProfile(me.id, profile) >>-
-            env.user.lightUserApi.invalidate(me.id) inject
-            Redirect(routes.User show me.username).flashSuccess
+            env.user.lightUserApi.invalidate(me.id) >>
+            negotiate(
+              html = Redirect(routes.User show me.username).flashSuccess.fuccess,
+              json = jsonOkResult.fuccess,
+            )
         },
       )
     }
@@ -97,9 +104,19 @@ final class Account(
     }
 
   def apiMe =
-    Scoped() { _ => me =>
-      env.api.userApi.extended(me, me.some) dmap { JsonOk(_) }
+    Scoped() { req => me =>
+      // tokens of others may lack the scope to know about these
+      env.security.api.mobileUser(req).dmap(_.exists(_.isDefined)) flatMap {
+        case true  => ownJson(me, withPlayban = getBool("playban", req))
+        case false => env.api.userApi.extended(me, me.some)
+      } dmap { JsonOk(_) }
     }
+
+  private[controllers] def ownJson(me: UserModel, withPlayban: Boolean): Fu[JsObject] =
+    env.api.userApi.extended(me, me.some) zip
+      withPlayban.??(env.playban.api.currentBan(me.id)) dmap { case (json, playban) =>
+        json.add("kid" -> me.kid).add("playban" -> playban)
+      }
 
   def apiNowPlaying =
     Scoped() { req => me =>
@@ -298,17 +315,42 @@ final class Account(
     AuthBody { implicit ctx => me =>
       rateLimits.ownPasswordHash(me.id, ctx.req) { _ =>
         implicit val req = ctx.body
-        env.security.forms closeAccount me flatMap { form =>
-          FormFuResult(form) { err =>
-            fuccess(html.account.close(me, err))
-          } { _ =>
-            env.closeAccount(me.id, self = true) inject {
-              Redirect(routes.User show me.username) withCookies env.lilaCookie.newSession
-            }
-          }
+        env.security.forms closeAccount me flatMap {
+          _.bindFromRequest().fold(
+            err =>
+              negotiate(
+                html = BadRequest(html.account.close(me, err)).fuccess,
+                json = BadRequest(errorsAsJson(err)).fuccess,
+              ),
+            _ =>
+              negotiate(
+                html = env.closeAccount(me.id, self = true) inject {
+                  Redirect(routes.User show me.username) withCookies env.lilaCookie.newSession
+                },
+                json = apiCloseRefusal(me) match {
+                  case Some(refusal) => BadRequest(refusal).fuccess
+                  case None          => env.closeAccount(me.id, self = true) inject NoContent
+                },
+              ),
+          )
         }
       }(rateLimitedFu)
     }
+
+  // closed accounts can always be reopened: don't pretend otherwise
+  private def apiCloseRefusal(me: UserModel)(implicit req: Request[_]): Option[JsObject] = {
+    import play.api.data._, Forms._
+    Form(tuple("username" -> optional(text), "forever" -> boolean))
+      .bindFromRequest()
+      .fold(
+        err => errorsAsJson(err)(lila.i18n.defaultLang).some,
+        { case (username, forever) =>
+          if (username.exists(UserModel.normalize(_) != me.id))
+            Json.obj("username" -> Json.arr("This is not the username of your account")).some
+          else forever option jsonError("Accounts cannot be closed forever")
+        },
+      )
+  }
 
   def kid =
     Auth { implicit ctx => me =>

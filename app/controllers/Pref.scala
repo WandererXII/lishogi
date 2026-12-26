@@ -22,6 +22,19 @@ final class Pref(env: Env) extends LilaController(env) {
       }
     }
 
+  def apiSet(key: String) =
+    AuthBody { implicit ctx => me =>
+      import play.api.data._
+      implicit val req = ctx.body
+      Form(Forms.single(key -> Forms.text))
+        .bindFromRequest()
+        .value
+        .flatMap(forms.changeOf(key, _))
+        .fold(BadRequest(jsonError("Invalid preference")).fuccess) { change =>
+          api.setPref(me, change) inject NoContent
+        }
+    }
+
   def form(categSlug: String) =
     Auth { implicit ctx => me =>
       lila.pref.PrefCateg(categSlug) match {
