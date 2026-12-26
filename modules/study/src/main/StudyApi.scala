@@ -635,21 +635,50 @@ final class StudyApi(
       case _ =>
         sequenceStudy(studyId) { study =>
           Contribute(who.u, study) {
-            chapterRepo.countByStudyId(study.id) flatMap { count =>
-              if (count >= Study.maxChapters) funit
-              else
-                chapterRepo.nextOrderByStudy(study.id) flatMap { order =>
-                  chapterMaker(study, data, order, who.u) flatMap { chapter =>
-                    data.initial ?? {
-                      chapterRepo.firstByStudy(study.id) flatMap {
-                        _.filter(_.isEmptyInitial) ?? chapterRepo.delete
-                      }
-                    } >> doAddChapter(study, chapter, sticky, who)
-                  } addFailureEffect { case u =>
-                    logger.error(s"StudyApi.addChapter to $studyId", u)
-                  }
-                }
+            makeAndAddChapter(study, _ => sticky, who, data.initial option (_.isEmptyInitial)) {
+              chapterMaker(study, data, _, who.u)
+            }.void
+          }
+        }
+    }
+
+  // none if the user can't contribute, or if there are too many chapters
+  def importUsi(studyId: Study.Id, line: UsiImport, data: ChapterMaker.Data)(
+      who: Who,
+  ): Fu[Option[Chapter]] =
+    sequenceStudyOption(studyId) { study =>
+      study.canContribute(who.u) ?? makeAndAddChapter(
+        study,
+        // the position can't stay on the replaced chapter
+        sticky = replaced => study.settings.sticky || replaced,
+        who,
+        data.initial option (_.isPristine),
+      ) { order =>
+        fuccess(chapterMaker.fromUsi(study, line, data, order, who.u))
+      }
+    }
+
+  // replaces: whether the new chapter takes the place of the first one
+  private def makeAndAddChapter(
+      study: Study,
+      sticky: Boolean => Boolean,
+      who: Who,
+      replaces: Option[Chapter => Boolean],
+  )(make: Int => Fu[Chapter]): Fu[Option[Chapter]] =
+    chapterRepo.countByStudyId(study.id) flatMap { count =>
+      if (count >= Study.maxChapters) fuccess(none)
+      else
+        chapterRepo.nextOrderByStudy(study.id) flatMap { order =>
+          make(order) flatMap { chapter =>
+            replaces.?? { isReplaced =>
+              chapterRepo.firstByStudy(study.id) flatMap {
+                _.filter(isReplaced) ?? { chapterRepo.delete(_) inject true }
+              }
+            } flatMap { replaced =>
+              doAddChapter(study, chapter, sticky(replaced), who) inject chapter.some
             }
+          } addFailureEffect { case u =>
+            logger.error(s"StudyApi.addChapter to ${study.id}", u)
           }
         }
     }

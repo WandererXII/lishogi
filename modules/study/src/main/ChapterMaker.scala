@@ -123,25 +123,47 @@ final private class ChapterMaker(
         ) -> false
     }) match {
       case (root, isFromSfen) =>
-        Chapter.make(
-          studyId = study.id,
-          name = data.name,
-          setup = Chapter.Setup(
-            none,
-            variant,
-            data.realOrientation,
-            fromSfen = isFromSfen,
-          ),
-          root = root,
-          tags = Tags.empty,
-          order = order,
-          ownerId = userId,
-          practice = data.isPractice,
-          gamebook = data.isGamebook,
-          conceal = data.isConceal option Chapter.Ply(root.ply),
-        )
+        fromRoot(study, data, root, variant, isFromSfen, order, userId)
     }
   }
+
+  def fromUsi(study: Study, line: UsiImport, data: Data, order: Int, userId: User.ID): Chapter =
+    fromRoot(
+      study,
+      if (data.name.value.isEmpty) data.copy(name = Chapter defaultName order) else data,
+      line.root,
+      line.variant,
+      line.fromSfen,
+      order,
+      userId,
+    )
+
+  private def fromRoot(
+      study: Study,
+      data: Data,
+      root: Node.Root,
+      variant: Variant,
+      isFromSfen: Boolean,
+      order: Int,
+      userId: User.ID,
+  ): Chapter =
+    Chapter.make(
+      studyId = study.id,
+      name = data.name,
+      setup = Chapter.Setup(
+        none,
+        variant,
+        data.realOrientation,
+        fromSfen = isFromSfen,
+      ),
+      root = root,
+      tags = Tags.empty,
+      order = order,
+      ownerId = userId,
+      practice = data.isPractice,
+      gamebook = data.isGamebook,
+      conceal = data.isConceal option Chapter.Ply(root.ply),
+    )
 
   private[study] def fromGame(
       study: Study,

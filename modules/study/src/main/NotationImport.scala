@@ -149,7 +149,7 @@ object NotationImport {
     }
 
   // Longer lines are cut: merging, storing and serializing the tree recurse once per move
-  private val maxDepth = 700
+  private[study] val maxDepth = 700
 
   // depth: number of moves before this line.
   // Loops over the line and recurses only into variations, so that long lines can't overflow the stack

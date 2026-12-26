@@ -21,7 +21,12 @@ final private class StudyMaker(
       case None       => createFromScratch(data, user)
     } map { sc =>
       // apply specified From if any
-      sc.copy(study = sc.study.copy(from = data.from | sc.study.from))
+      sc.copy(study =
+        sc.study.copy(
+          from = data.from | sc.study.from,
+          visibility = data.visibility | sc.study.visibility,
+        ),
+      )
     }
 
   def postGameStudy(
@@ -181,5 +186,6 @@ object StudyMaker {
       name: Option[Study.Name] = None,
       settings: Option[Settings] = None,
       from: Option[Study.From] = None,
+      visibility: Option[Study.Visibility] = None,
   )
 }

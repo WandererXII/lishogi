@@ -4,8 +4,11 @@ import play.api.data.Forms._
 import play.api.data._
 
 import shogi.format.forsyth.Sfen
+import shogi.variant.Variant
 
 import lila.common.Form.cleanNonEmptyText
+import lila.common.Form.cleanText
+import lila.common.Form.stringIn
 import lila.importer.ImportData
 
 object StudyForm {
@@ -143,6 +146,70 @@ object StudyForm {
               isDefaultName = isDefaultName,
             )
         }
+    }
+  }
+
+  object api {
+
+    private val userSelection =
+      stringIn(Settings.UserSelection.byKey.keySet)
+        .transform[Settings.UserSelection](Settings.UserSelection.byKey, _.key)
+
+    val create = Form(
+      mapping(
+        "name" -> optional(cleanText),
+        "visibility" -> optional(
+          stringIn(Study.Visibility.byKey.keySet)
+            .transform[Study.Visibility](Study.Visibility.byKey, _.key),
+        ),
+        "computer"  -> default(userSelection, Settings.init.computer),
+        "cloneable" -> default(userSelection, Settings.init.cloneable),
+        "chat"      -> default(userSelection, Settings.init.chat),
+        "sticky"    -> default(boolean, Settings.init.sticky),
+      )(CreateData.apply)(CreateData.unapply),
+    )
+
+    case class CreateData(
+        name: Option[String],
+        visibility: Option[Study.Visibility],
+        computer: Settings.UserSelection,
+        cloneable: Settings.UserSelection,
+        chat: Settings.UserSelection,
+        sticky: Boolean,
+    ) {
+      def toImport =
+        StudyMaker.ImportGame(
+          name = name.map(Study.toName).filter(_.value.nonEmpty),
+          settings = Settings(computer, cloneable, chat, sticky).some,
+          visibility = visibility,
+        )
+    }
+
+    val importUsi = Form(
+      mapping(
+        "usi"         -> nonEmptyText.verifying(ImportData.maxLengthConstraint),
+        "name"        -> optional(cleanText),
+        "orientation" -> optional(stringIn(shogi.Color.all.map(_.name).toSet)),
+        "variant"     -> optional(stringIn(Variant.byKey.keySet)),
+        "initial"     -> default(boolean, false),
+      )(ImportUsiData.apply)(ImportUsiData.unapply),
+    )
+
+    case class ImportUsiData(
+        usi: String,
+        name: Option[String],
+        orientation: Option[String],
+        variantKey: Option[String],
+        initial: Boolean,
+    ) {
+      def line = UsiImport(usi, variantKey.fold(Variant.default)(Variant.orDefault))
+
+      def toChapterData =
+        ChapterMaker.Data(
+          name = Chapter.Name(~name),
+          orientation = orientation | shogi.Sente.name,
+          initial = initial,
+        )
     }
   }
 

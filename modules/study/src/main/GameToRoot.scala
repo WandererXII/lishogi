@@ -3,6 +3,7 @@ package lila.study
 import shogi.format.usi.Usi
 import shogi.format.usi.UsiCharPair
 
+import lila.common.Centis
 import lila.game.Game
 
 object GameToRoot {
@@ -50,27 +51,29 @@ object GameToRoot {
           gameMainline = gm.some,
           children = Node.emptyChildren,
         )
-        def makeNode(p: shogi.Position, usi: Usi) =
-          Node(
-            id = UsiCharPair(usi, p.variant),
-            ply = p.plies,
-            usi = usi,
-            sfen = p.toSfen,
-            check = p.check,
-            clock = gm.clocks flatMap (_ lift (p.plies - init.plies)),
-            forceVariation = false,
-            children = Node.emptyChildren,
-          )
-
-        positions.zip(usis).reverse match {
-          case Nil => root
-          case (p, m) :: rest =>
-            root addChild rest.foldLeft(makeNode(p, m)) { case (node, (p, m)) =>
-              makeNode(p, m) addChild node
-            }
-        }
+        line(positions zip usis, p => gm.clocks.flatMap(_ lift (p.plies - init.plies)))
+          .fold(root)(root.addChild)
     }
   }
+
+  // positions: after each move
+  def line(
+      moves: List[(shogi.Position, Usi)],
+      clockOf: shogi.Position => Option[Centis] = _ => none,
+  ): Option[Node] =
+    moves.reverse.foldLeft(none[Node]) { case (next, (p, usi)) =>
+      val node = Node(
+        id = UsiCharPair(usi, p.variant),
+        ply = p.plies,
+        usi = usi,
+        sfen = p.toSfen,
+        check = p.check,
+        clock = clockOf(p),
+        forceVariation = false,
+        children = Node.emptyChildren,
+      )
+      next.fold(node)(node.addChild).some
+    }
 
   private val logShogiError = (id: String) =>
     (err: String) =>

@@ -225,12 +225,14 @@ final class Study(
             json = chatOf(sc.study).map { chatOpt =>
               Ok(
                 Json.obj(
-                  "study" -> data.study.add("chat" -> chatOpt.map { c =>
-                    lila.chat.JsonView.mobile(
-                      chat = c.chat,
-                      writeable = ctx.userId.??(sc.study.canChat),
-                    )
-                  }),
+                  "study" -> data.study
+                    .add("chat" -> chatOpt.map { c =>
+                      lila.chat.JsonView.mobile(
+                        chat = c.chat,
+                        writeable = ctx.userId.??(sc.study.canChat),
+                      )
+                    })
+                    .add("socketVersion" -> sVersion.value.some),
                   "analysis" -> data.analysis,
                 ),
               )
@@ -377,15 +379,90 @@ final class Study(
     }
     asChapter flatMap {
       case true => create
-      case _ =>
-        val cost = if (isGranted(_.Coach) || me.hasTitle) 1 else 3
-        CreateLimitPerUser(me.id, cost = cost) {
-          CreateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req, cost = cost) {
-            create
-          }(rateLimitedFu)
-        }(rateLimitedFu)
+      case _    => limitCreation(me)(create)
     }
   }
+
+  private def limitCreation(me: lila.user.User)(create: => Fu[Result])(implicit
+      ctx: Context,
+  ): Fu[Result] = {
+    val cost = if (isGranted(_.Coach) || me.hasTitle) 1 else 3
+    CreateLimitPerUser(me.id, cost = cost) {
+      CreateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req, cost = cost) {
+        create
+      }(rateLimitedFu)
+    }(rateLimitedFu)
+  }
+
+  def apiCreate =
+    AuthBody { implicit ctx => me =>
+      implicit val req = ctx.body
+      lila.study.StudyForm.api.create
+        .bindFromRequest()
+        .fold(
+          jsonFormError,
+          data =>
+            limitCreation(me) {
+              env.study.api.importGame(data.toImport, me) flatMap {
+                _.fold(notFoundJson()) { study =>
+                  JsonOk(Json.obj("id" -> study.id.value)).fuccess
+                }
+              }
+            },
+        )
+    }
+
+  private val ImportUsiLimitPerUser = new lila.memo.RateLimit[lila.user.User.ID](
+    credits = 15,
+    duration = 1.minute,
+    key = "study.import.usi.user",
+  )
+
+  def apiImportUsi(id: String) =
+    AuthBody { implicit ctx => me =>
+      implicit val req = ctx.body
+      AsContributor(id, me) { study =>
+        ImportUsiLimitPerUser(me.id) {
+          lila.study.StudyForm.api.importUsi
+            .bindFromRequest()
+            .fold(
+              jsonFormError,
+              data =>
+                data.line.fold(
+                  err => BadRequest(jsonError(err)).fuccess,
+                  line =>
+                    env.study.api.importUsi(study.id, line, data.toChapterData)(apiWho(me)) map {
+                      _.fold(BadRequest(jsonError("Too many chapters"))) { chapter =>
+                        JsonOk(Json.obj("chapters" -> Json.arr(Json.obj("id" -> chapter.id.value))))
+                      }
+                    },
+                ),
+            )
+        }(rateLimitedFu)
+      }
+    }
+
+  def apiDeleteChapter(id: String, chapterId: String) =
+    Auth { _ => me =>
+      AsContributor(id, me) { study =>
+        env.study.chapterRepo.byIdAndStudy(chapterId, study.id) flatMap {
+          _.fold(notFoundJson()) { chapter =>
+            env.study.api.deleteChapter(study.id, chapter.id)(apiWho(me)) inject NoContent
+          }
+        }
+      }
+    }
+
+  private def apiWho(me: lila.user.User) = Who(me.id, lila.socket.Socket.Sri(""))
+
+  private def AsContributor(id: StudyModel.Id, me: lila.user.User)(
+      f: StudyModel => Fu[Result],
+  ): Fu[Result] =
+    env.study.api.byId(id) flatMap {
+      case None                                      => notFoundJson("No such study")
+      case Some(study) if study.canContribute(me.id) => f(study)
+      case _ => Forbidden(jsonError("Not a contributor")).fuccess
+    }
 
   def postGameStudyWithOpponent(gameId: String) =
     AuthBody { implicit ctx => me =>

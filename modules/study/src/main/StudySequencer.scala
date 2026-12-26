@@ -22,6 +22,13 @@ final private class StudySequencer(
       }
     }
 
+  def sequenceStudyOption[A](studyId: Study.Id)(f: Study => Fu[Option[A]]): Fu[Option[A]] =
+    workQueue(studyId.value) {
+      studyRepo.byId(studyId) flatMap {
+        _ ?? { f(_) }
+      }
+    }
+
   def sequenceStudyWithChapter(studyId: Study.Id, chapterId: Chapter.Id)(
       f: Study.WithChapter => Funit,
   ): Funit =

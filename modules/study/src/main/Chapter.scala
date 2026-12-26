@@ -65,6 +65,13 @@ case class Chapter(
 
   def isEmptyInitial = order == 1 && root.children.nodes.isEmpty
 
+  // as made with a new study, never touched
+  def isPristine =
+    isEmptyInitial && Chapter.isDefaultName(name) && description.isEmpty && tags.value.isEmpty &&
+      setup.gameId.isEmpty && !setup.fromSfen && !setup.fromNotation &&
+      root.comments.value.isEmpty && root.shapes.value.isEmpty && root.gamebook.isEmpty &&
+      root.glyphs.isEmpty
+
   def cloneFor(study: Study) =
     copy(
       _id = Chapter.makeId,
