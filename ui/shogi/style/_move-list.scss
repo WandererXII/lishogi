@@ -297,14 +297,10 @@
 
   lines {
     display: block;
-    padding-top: 2px;
+    padding: 2px 0;
     margin-left: 6px;
     margin-bottom: 0.8em;
     border-left: 2px solid theme.$c-border;
-  }
-
-  > interrupt > lines {
-    margin-left: 0;
   }
 
   lines.single {
@@ -325,6 +321,10 @@
 
     &:first-child {
       margin-top: 0;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
     }
   }
 
