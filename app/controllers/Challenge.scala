@@ -3,6 +3,7 @@ package controllers
 import scala.annotation.nowarn
 import scala.concurrent.duration._
 
+import play.api.libs.json.JsObject
 import play.api.libs.json.Json
 import play.api.mvc.RequestHeader
 import play.api.mvc.Result
@@ -27,17 +28,19 @@ final class Challenge(
 
   def all =
     Auth { implicit ctx => me =>
-      XhrOrRedirectHome {
-        for {
-          all <- api allFor me.id
-          tourInfos = (all.in ::: all.out).flatMap(_.tourInfo).take(32)
-          tourIds   = tourInfos.map(t => (t.tournamentId, lila.i18n.defaultLang))
-          _ <- tourIds.nonEmpty ?? env.tournament.cached.nameCache.preloadMany(tourIds)
-          arrIds = tourInfos.withFilter(t => t.withName).map(t => t.arrangementId)
-          _ <- tourIds.nonEmpty ?? env.tournament.cached.arrangementNameCache.preloadMany(arrIds)
-        } yield (Ok(env.challenge.jsonView(all)) as JSON)
-      }
+      if (HTTPRequest.acceptsJson(ctx.req)) allJson(me) map { JsonOk(_) }
+      else XhrOrRedirectHome { allJson(me) map { JsonOk(_) } }
     }
+
+  private[controllers] def allJson(me: UserModel): Fu[JsObject] =
+    for {
+      all <- api allFor me.id
+      tourInfos = (all.in ::: all.out).flatMap(_.tourInfo).take(32)
+      tourIds   = tourInfos.map(t => (t.tournamentId, lila.i18n.defaultLang))
+      _ <- tourIds.nonEmpty ?? env.tournament.cached.nameCache.preloadMany(tourIds)
+      arrIds = tourInfos.withFilter(t => t.withName).map(t => t.arrangementId)
+      _ <- tourIds.nonEmpty ?? env.tournament.cached.arrangementNameCache.preloadMany(arrIds)
+    } yield env.challenge.jsonView(all)
 
   def show(id: String, @nowarn("cat=unused") _color: Option[String]) =
     Open { implicit ctx =>
@@ -77,12 +80,22 @@ final class Challenge(
             (c.challengerUserId ?? env.user.repo.named) map { user =>
               Ok(html.challenge.theirs(c, json, user, get("color") flatMap shogi.Color.fromName))
             },
-        json = Ok(json).fuccess,
+        json = myFullId(c) map { fullId =>
+          Ok(
+            json ++ Json.obj("challenge" -> (json \ "challenge").as[JsObject].add("fullId", fullId)),
+          ).noCache
+        },
       ) flatMap withChallengeAnonCookie(mine && c.challengerIsAnon, c.id, c.finalColor)
     } dmap env.lilaCookie.ensure(ctx.req)
 
+  // lets its owner play: only for the challenger
+  private def myFullId(c: ChallengeModel)(implicit ctx: Context): Fu[Option[String]] =
+    (c.accepted && isMine(c)) ?? env.game.gameRepo.game(c.id) dmap {
+      _.map(Pov(_, c.finalColor)).filter(_.player.userId == c.challengerUserId).map(_.fullId)
+    }
+
   private def isMine(challenge: ChallengeModel)(implicit ctx: Context) =
-    challenge.isChallenger(ctx.me, HTTPRequest sid ctx.req)
+    challenge.isChallenger(ctx.me, HTTPRequest anonSecret ctx.req)
 
   private def isForMe(challenge: ChallengeModel)(implicit ctx: Context) =
     challenge.destUserId.fold(true)(ctx.userId.contains)
@@ -92,7 +105,7 @@ final class Challenge(
       OptionFuResult(api byId id) { c =>
         val cc = color flatMap shogi.Color.fromName
         isForMe(c) ?? api
-          .accept(c, ctx.me, HTTPRequest sid ctx.req, cc)
+          .accept(c, ctx.me, HTTPRequest anonSecret ctx.req, cc)
           .flatMap {
             case Some(pov) =>
               negotiate(
@@ -107,11 +120,19 @@ final class Challenge(
                   if (c.isOpen) routes.Challenge.show(c.id)
                   else routes.Round.gameOrChallengeDefault(c.id),
                 ).fuccess,
-                json = notFoundJson("The challenge is no longer available"),
+                json = isWaiting(id) map {
+                  case true  => jsonOkResult
+                  case false => notFoundJsonSync("The challenge is no longer available")
+                },
               )
           }
       }
     }
+
+  // the first to join an open challenge has no game yet
+  private def isWaiting(id: String)(implicit ctx: Context): Fu[Boolean] =
+    api byId id dmap { _.exists(c => c.isOpen && c.active && isMine(c)) }
+
   def apiAccept(id: String) =
     Scoped(_.Challenge.Write, _.Bot.Play, _.Board.Play) { _ => me =>
       api.onlineByIdFor(id, me) flatMap {

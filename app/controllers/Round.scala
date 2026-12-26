@@ -78,18 +78,34 @@ final class Round(
         }
       },
       json = {
-        env.tournament.api.gameView.mobile(pov.game) flatMap { tour =>
-          pov.game.playableByAi ?? env.shoginet.player(pov.game)
-          gameC.preloadUsers(pov.game) zip
-            env.api.roundApi.player(pov, tour) zip
-            getGameChat(pov.game) map { case ((_, data), chat) =>
-              Ok(
-                data.add("chat", chat.map(c => lila.chat.JsonView(c.chat))),
-              ).noCache
-            }
-        }
+        pov.game.playableByAi ?? env.shoginet.player(pov.game)
+        playerJson(pov) dmap { Ok(_).noCache }
       },
     )
+
+  private[controllers] def playerJson(pov: Pov)(implicit ctx: Context): Fu[JsObject] =
+    env.tournament.api.gameView.mobile(pov.game) flatMap { tour =>
+      gameC.preloadUsers(pov.game) zip
+        env.api.roundApi.player(pov, tour) zip
+        getGameChat(pov.game) map { case ((_, data), chat) =>
+          data.add("chat", chat.map(c => lila.chat.JsonView(c.chat)))
+        }
+    }
+
+  def myGames =
+    Auth { implicit ctx => _ =>
+      val ids = get("ids")
+        .??(_.split(',').toList)
+        .map(id => GameModel takeGameId id.trim)
+        .filter(GameModel.validId)
+        .distinct
+        .take(50)
+      env.game.gameRepo gamesFromPrimary ids flatMap { games =>
+        lila.common.Future.linear(
+          games.flatMap(game => myGameColor(game).map(Pov(game, _))),
+        ) { env.round.proxyRepo.upgradeIfPresent(_) flatMap playerJson }
+      } dmap { povs => Ok(JsArray(povs)).noCache }
+    }
 
   private[controllers] def renderWatcher(
       pov: Pov,
@@ -141,15 +157,18 @@ final class Round(
       },
     ) dmap (_.noCache)
 
-  // BC
+  // the page is BC, the json is for the player
   def gameFullId(fullId: String) =
     Open { implicit ctx =>
       val gameId   = lila.game.Game.takeGameId(fullId)
       val playerId = lila.game.Game.takePlayerId(fullId)
-      OptionFuResult(env.round.proxyRepo.game(gameId)) { game =>
-        Pov(game, playerId).fold(fuccess(Redirect(routes.Round.gameOrChallengeDefault(gameId)))) {
-          pov =>
+      OptionFuResult(env.round.proxyRepo.gameWithVersion(gameId)) { case (game, socketVersion) =>
+        Pov(game, playerId) match {
+          case Some(pov) if HTTPRequest.acceptsJson(ctx.req) && isFullIdOfMine(pov) =>
+            renderPlayer(pov, socketVersion)
+          case Some(pov) =>
             fuccess(Redirect(routes.Round.gameOrChallenge(pov.gameId, pov.color.name)))
+          case None => fuccess(Redirect(routes.Round.gameOrChallengeDefault(gameId)))
         }
       }
     }
@@ -289,7 +308,9 @@ final class Round(
                       case None     => Ok(Json.obj("none" -> true))
                       case Some(fc) => Ok(Json toJson fc) as JSON
                     } recover { case Forecast.OutOfSync =>
-                      Ok(Json.obj("reload" -> true))
+                      if (HTTPRequest acceptsApiJson ctx.req)
+                        Conflict(jsonError(Forecast.OutOfSync.message))
+                      else Ok(Json.obj("reload" -> true))
                     },
               )
           case None => fuccess(theftResponse)

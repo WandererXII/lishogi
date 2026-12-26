@@ -3,6 +3,7 @@ package controllers
 import lila.api.Context
 import lila.app._
 import lila.game.AnonCookie
+import lila.game.Pov
 import lila.game.{ Game => GameModel }
 
 private[controllers] trait TheftPrevention { self: LilaController =>
@@ -22,6 +23,11 @@ private[controllers] trait TheftPrevention { self: LilaController =>
         .filterNot(_.isAi)
         .map(_.color)
     }
+
+  // the full id is only enough for the side of an anonymous player
+  protected def isFullIdOfMine(pov: Pov)(implicit ctx: Context): Boolean =
+    !pov.game.isNotationImport && !pov.player.isAi &&
+      pov.player.userId.fold(true)(ctx.userId.has)
 
   protected lazy val theftResponse = Unauthorized(
     jsonError(

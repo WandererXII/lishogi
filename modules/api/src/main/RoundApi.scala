@@ -4,6 +4,7 @@ import play.api.libs.json._
 
 import lila.analyse.Analysis
 import lila.analyse.{ JsonView => analysisJson }
+import lila.common.HTTPRequest
 import lila.game.Game
 import lila.game.Pov
 import lila.pref.Pref
@@ -32,7 +33,7 @@ final private[api] class RoundApi(
     jsonView.playerJson(
       pov,
       ctx.pref,
-      ctx.me,
+      ctx.me filter pov.player.isUser,
       withFlags = WithFlags(blurs = ctx.me ?? Granter(_.ViewBlurs)),
       nvui = ctx.blind,
     ) zip
@@ -42,9 +43,9 @@ final private[api] class RoundApi(
         (
           withTournament(pov, tour) _ compose
             withSimul(simul) compose
-            withUsis(pov) compose
+            withMoves(pov) compose
             withBookmark(bookmarked) compose
-            withForecast(forecast)
+            withForecast(pov, forecast)
         )(json)
       }
   }
@@ -68,7 +69,7 @@ final private[api] class RoundApi(
           withTournament(pov, tour) _ compose
             withSimul(simul) compose
             withBookmark(bookmarked) compose
-            withUsis(pov)
+            withMoves(pov)
         )(json)
       }
   }
@@ -132,14 +133,19 @@ final private[api] class RoundApi(
       lila.round.TreeBuilder(pov.game, analysis, withFlags),
     ))
 
-  private def withUsis(pov: Pov)(obj: JsObject) =
-    obj + ("usis" -> Json.toJson(pov.game.usis.map(_.usi)))
+  private def withMoves(pov: Pov)(json: JsObject)(implicit ctx: Context) =
+    (json + ("usis" -> Json.toJson(pov.game.usis.map(_.usi))))
+      .add("steps" -> HTTPRequest.acceptsApiJson(ctx.req).option(RoundApi.steps(pov.game)))
 
   private def withBookmark(v: Boolean)(json: JsObject) =
     json.add("bookmarked" -> v)
 
-  private def withForecast(forecast: Option[Forecast])(json: JsObject) =
-    json.add("forecast" -> forecast.map(_.steps))
+  private def withForecast(pov: Pov, forecast: Option[Forecast])(json: JsObject)(implicit
+      ctx: Context,
+  ) =
+    if (HTTPRequest acceptsApiJson ctx.req)
+      json.add("forecast"    -> pov.game.forecastable.option(RoundApi.forecast(pov, forecast)))
+    else json.add("forecast" -> forecast.map(_.steps))
 
   private def withAnalysis(g: Game, o: Option[Analysis])(json: JsObject) =
     json.add(
@@ -196,4 +202,22 @@ final private[api] class RoundApi(
         )
       },
     )
+}
+
+private object RoundApi {
+
+  // starts with the initial position, which has no usi
+  def steps(game: Game): JsArray = {
+    val ply = game.position.startedAtPly
+    JsArray(
+      Json.obj("ply" -> ply) +: game.usis.zipWithIndex.map { case (usi, i) =>
+        Json.obj("ply" -> (ply + i + 1), "usi" -> usi.usi)
+      },
+    )
+  }
+
+  def forecast(pov: Pov, forecast: Option[Forecast]): JsObject =
+    if (pov.forecastable)
+      forecast.fold(Json.obj("none" -> true))(fc => Json.obj("steps" -> fc.steps))
+    else Json.obj("onMyTurn" -> true)
 }

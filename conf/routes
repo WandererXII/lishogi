@@ -634,6 +634,8 @@ GET   /api/cloud-eval                  controllers.Api.cloudEval
 GET   /api/games/user/:username        controllers.Game.apiExportByUser(username: String)
 + mobile
 GET   /api/games/export/bookmarks      controllers.Game.exportBookmarks
++ mobile
+GET   /api/mobile/my-games             controllers.Round.myGames
 
 # Mobile API only
 GET   /api/user/:name/games            controllers.Api.userGames(name: String)

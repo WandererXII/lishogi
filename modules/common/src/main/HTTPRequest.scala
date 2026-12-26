@@ -53,6 +53,13 @@ object HTTPRequest {
 
   def sid(req: RequestHeader): Option[String] = req.session get LilaCookie.sessionId
 
+  // the app keeps no cookies, but sends the random id of its installation
+  private val mobileAppSri = """^Lishogi Mobile/\d\S* as:\S+ sri:([\w-]{12,64}=*)(?: .*)?$""".r
+
+  // what an anonymous player proves to be the same with. Never to be shown to others
+  def anonSecret(req: RequestHeader): Option[String] =
+    userAgent(req) collect { case mobileAppSri(sri) => s"app:$sri" } orElse sid(req)
+
   val userSessionIdKey = "sessionId"
 
   def userSessionId(req: RequestHeader): Option[String] =
