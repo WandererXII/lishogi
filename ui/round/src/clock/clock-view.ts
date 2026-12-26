@@ -81,10 +81,12 @@ export function renderClock(ctrl: RoundController, player: Player, position: Pos
           renderBerserk(ctrl, player.color, position),
           isPlayer ? goBerserk(ctrl) : button.moretime(ctrl),
           tourRank(ctrl, player.color, position),
-          renderCountdownLine(player.color, el => {
-            clock.elements[player.color].line = el;
-            setCountdownLine(el, clock.fractionLeft(clock.millisOf(player.color)));
-          }),
+          isOver
+            ? null
+            : renderCountdownLine(player.color, el => {
+                clock.elements[player.color].line = el;
+                setCountdownLine(el, clock.fractionLeft(clock.millisOf(player.color)));
+              }),
         ],
   );
 }
