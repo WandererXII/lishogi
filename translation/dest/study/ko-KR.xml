@@ -31,10 +31,8 @@
   <string name="youAreNowASpectator" comment="Brief notification: the reader lost edit rights in the study and can now only watch.">You are now a spectator</string>
   <string name="tags" comment="Tooltip of the study tab showing the chapter's game record header tags (players, event, date etc.). Plural noun.">Tags</string>
   <string name="like" comment="Tooltip of the heart button that likes a study, may be followed by the like count in parentheses. Verb.">Like</string>
-  <string name="newTag" comment="Default entry of the dropdown for adding a game record tag to a chapter.">New tag</string>
   <string name="commentThisPosition" comment="Tooltip of the study comments tab and description of its keyboard shortcut. Write a comment on the current position.">Comment on this position</string>
   <string name="commentThisMove" comment="Item in the right-click menu of a move in a study. Write a comment on that move.">Comment on this move</string>
-  <string name="annotateWithGlyphs" comment="Tooltip of a study tab, right-click menu item on a move and keyboard shortcut description. Glyphs are annotation symbols such as !, ?? or ±.">Annotate with glyphs</string>
   <string name="theChapterIsTooShortToBeAnalysed" comment="Message in the computer analysis panel of a study chapter that has too few moves.">분석되기 너무 짧은 챕터입니다.</string>
   <string name="onlyContributorsCanRequestAnalysis" comment="Message in the study's analysis panel for members or visitors without edit rights. Contributors are members who can edit.">Only the study contributors can request a computer analysis.</string>
   <string name="getAFullComputerAnalysis" comment="Text above the button requesting computer analysis of a study chapter. The mainline is the main move sequence, without side variations.">Get a full server-side computer analysis of the mainline.</string>
@@ -42,10 +40,10 @@
   <string name="analysisRequestDeclined" comment="Popup alert or screen reader notice after a computer analysis request is refused by rate limits.">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
   <string name="allSyncMembersRemainOnTheSamePosition" comment="Tooltip of the SYNC toggle button in a study. Keep SYNC as is; it is the button's label.">All SYNC members remain on the same position</string>
   <string name="shareChanges" comment="Tooltip of the REC toggle button: while on, the reader's moves and edits are sent to everyone watching and saved.">Share changes with spectators and save them on the server</string>
-  <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table, study board previews).">First</string>
-  <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications, study board previews).">이전</string>
+  <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table).">First</string>
+  <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications).">이전</string>
   <string name="next" comment="Tooltip of a pager button: go to the next page (tournaments, notifications).">다음</string>
-  <string name="last" comment="Tooltip of a pager button: go to the last page (tournament standings or table, study board previews).">마지막</string>
+  <string name="last" comment="Tooltip of a pager button: go to the last page (tournament standings or table).">마지막</string>
   <string name="shareAndExport" comment="Tooltip of the study tab with links, embed code and downloads.">Share &amp; export</string>
   <string name="cloneStudy" comment="Button that copies a study into a new one owned by the reader, and title of the confirmation page followed by the study name. Verb.">Clone</string>
   <string name="chapterKif" comment="Button downloading the current chapter as a KIF file. KIF is a shogi record format; do not translate it.">Chapter KIF</string>
@@ -143,21 +141,6 @@
   <string name="playQuestion" comment="Default prompt shown or read to the learner in an interactive lesson when it is their turn and there is no comment.">What would you play in this position?</string>
   <string name="interestingMove" comment="Move annotation button in a study, next to a symbol: !?, a move worth attention.">Interesting move</string>
   <string name="dubiousMove" comment="Move annotation button in a study, next to a symbol: ?!, a questionable move.">Dubious move</string>
-  <string name="onlyMove" comment="Move annotation button in a study, next to a symbol: the only good move here; all others are bad.">Only move</string>
-  <string name="zugzwang" comment="Move annotation button in a study, next to a symbol: zugzwang, where having to move is a disadvantage. Use the usual game term.">Zugzwang</string>
-  <string name="equalPosition" comment="Position annotation button in a study, next to a symbol: =, neither side is ahead.">Equal position</string>
-  <string name="unclearPosition" comment="Position annotation button in a study, next to a symbol: ∞, it is unclear who is better.">Unclear position</string>
-  <string name="xIsSlightlyBetter" comment="Position annotation button in a study, next to a symbol: a small advantage. %s is the side name (Sente/Gote, Black/White or Shitate/Uwate), capitalised.">%s is slightly better</string>
-  <string name="xIsBetter" comment="Position annotation button in a study, next to a symbol: a clear advantage. %s is the side name (Sente/Gote, Black/White or Shitate/Uwate), capitalised.">%s is better</string>
-  <string name="xIsWinning" comment="Position annotation button in a study, next to a symbol: a decisive advantage; the game is not over yet. %s is the side name (Sente/Gote, Black/White or Shitate/Uwate), capitalised.">%s is winning</string>
-  <string name="novelty" comment="Annotation button in a study, next to a symbol: N, a new move not played before, especially in the opening. Noun.">Novelty</string>
-  <string name="development" comment="Annotation button in a study, next to a symbol: good progress in bringing pieces into play (piece development). Noun.">Development</string>
-  <string name="initiative" comment="Annotation button in a study, next to a symbol: a side has the initiative (sente in the sense of pressing). Noun.">Initiative</string>
-  <string name="attack" comment="Annotation button in a study, next to a symbol: a side is attacking. Noun, not a button.">Attack</string>
-  <string name="counterplay" comment="Annotation button in a study, next to a symbol: the other side has active counter chances. Noun.">Counterplay</string>
-  <string name="timeTrouble" comment="Annotation button in a study, next to a symbol: the player was short of time on the clock. Noun.">Time trouble</string>
-  <string name="withCompensation" comment="Annotation button in a study, next to a symbol: material was given up but there is enough in return.">With compensation</string>
-  <string name="withTheIdea" comment="Annotation button in a study, next to a symbol: the move is played with a certain plan in mind, usually explained in what follows.">With the idea</string>
   <string name="xStudy" comment="Title of the error page for a private study. %s is the owner's username.">%s\'s study</string>
   <string name="privateStudyNoAccess" comment="Error page for a private study.">Sorry! This study is private, you cannot access it.</string>
   <string name="cloneCreatesPrivate" comment="Page for copying a study, first line.">This will create a new private study with the same chapters.</string>
@@ -168,8 +151,6 @@
   <string name="selectMoveToComment" comment="Shown in the comment panel when no move is selected. Imperative.">Select a move to comment</string>
   <string name="pressRecToComment" comment="Shown in the comment panel. REC is the name of the button that saves changes for everyone; keep it.">Press REC to comment moves</string>
   <string name="onlyMembersCanComment" comment="Shown in the comment panel to spectators.">Only the study members can comment on moves</string>
-  <string name="pressRecToAnnotate" comment="Shown in the panel for symbols such as !?. REC is the name of the button that saves changes for everyone; keep it.">Press REC to annotate moves</string>
-  <string name="selectMoveToAnnotate" comment="Shown in the panel for symbols such as !? when no move is selected. Imperative.">Select a move to annotate</string>
   <string name="deletePinnedComment" comment="Confirmation question before deleting the text shown below the board of a chapter.">Delete permanent description?</string>
   <string name="analysisDisabled" comment="Shown in the computer analysis panel of a study.">You disabled computer analysis.</string>
   <string name="chapterLimitX" comment="Popup when adding another chapter. %s is a number.">You have reached the limit of %s chapters per study. Please create a new study.</string>
