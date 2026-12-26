@@ -16,6 +16,7 @@ import { h, type VNode } from 'snabbdom';
 import type RoundController from '../ctrl';
 import * as util from '../util';
 import { boardMenu, hasActions } from './button';
+import renderExpiration from './expiration';
 import { gameOverModal, hasGameOverModal } from './game-over-modal';
 
 const autoScroll = throttle(100, (cont: HTMLElement, ctrl: RoundController) =>
@@ -185,7 +186,7 @@ export function render(ctrl: RoundController): VNode | undefined {
           class: { impasse: ctrl.impasseHelp },
         },
         [
-          h('div.ceval-bar'),
+          h('div.ceval-bar', renderExpiration(ctrl)),
           initMessage(ctrl) ||
             (moves
               ? col1
