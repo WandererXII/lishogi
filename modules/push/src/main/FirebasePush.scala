@@ -28,7 +28,7 @@ final private class FirebasePush(
   private val workQueue =
     new lila.hub.DuctSequencer(maxSize = 512, timeout = 10 seconds, name = "firebasePush")
 
-  def apply(userId: User.ID, data: => PushApi.Data): Funit =
+  def apply(userId: User.ID, data: => PushApi.Data, extra: => Fu[FirebasePush.Extra]): Funit =
     credentialsOpt ?? { creds =>
       deviceApi.findLastManyByUserId("firebase", 3)(userId) flatMap {
         case Nil => funit
@@ -43,15 +43,20 @@ final private class FirebasePush(
                 }
               }
             }
-          }.chronometer.mon(_.push.googleTokenTime).result flatMap { token =>
+          }.chronometer.mon(_.push.googleTokenTime).result zip extra flatMap { case (token, ext) =>
             // TODO http batch request is possible using a multipart/mixed content
             // unfortuntely it doesn't seem easily doable with play WS
-            devices.map(send(token, _, data)).sequenceFu.void
+            devices.map(send(token, _, data, ext)).sequenceFu.void
           }
       }
     }
 
-  private def send(token: AccessToken, device: Device, data: => PushApi.Data): Funit =
+  private def send(
+      token: AccessToken,
+      device: Device,
+      data: => PushApi.Data,
+      extra: FirebasePush.Extra,
+  ): Funit =
     ws.url(config.url)
       .withHttpHeaders(
         "Authorization" -> s"Bearer ${token.getTokenValue}",
@@ -60,16 +65,7 @@ final private class FirebasePush(
       )
       .post(
         Json.obj(
-          "message" -> Json.obj(
-            "token" -> device._id,
-            // firebase doesn't support nested data object and we only use what is
-            // inside userData
-            "data" -> (data.payload \ "userData").asOpt[JsObject].map(transform(_)),
-            "notification" -> Json.obj(
-              "body"  -> data.body,
-              "title" -> data.title,
-            ),
-          ),
+          "message" -> (FirebasePush.message(data, extra) + ("token" -> JsString(device._id))),
         ),
       ) flatMap {
       case res if res.status == 200 => funit
@@ -78,6 +74,52 @@ final private class FirebasePush(
         deviceApi delete device
       case res => fufail(s"[push] firebase: ${res.status}")
     }
+}
+
+private object FirebasePush {
+
+  // only for the app
+  case class Extra(
+      fullId: Option[String] = None,
+      round: Option[JsObject] = None,
+      badge: Option[Int] = None,
+  )
+
+  // firebase and apple refuse more than 4096 bytes, and firebase adds some of its own for apple
+  val maxBytes = 3800
+
+  def message(data: PushApi.Data, extra: Extra): JsObject = {
+    val full = build(data, extra)
+    if (extra.round.isEmpty || Json.toBytes(full).sizeIs <= maxBytes) full
+    else build(data, extra.copy(round = None))
+  }
+
+  private def build(data: PushApi.Data, extra: Extra): JsObject = {
+    // firebase doesn't support nested data object and we only use what is
+    // inside userData
+    val userData = (data.payload \ "userData").asOpt[JsObject] | JsObject.empty
+    val aps = Json
+      .obj()
+      .add("badge" -> extra.badge)
+      .add("content-available" -> extra.round.map(_ => 1)) // wakes up the app to read the round
+    Json
+      .obj(
+        "data" -> transform(
+          userData
+            .add("fullId" -> extra.fullId.orElse(userData str "fullId"))
+            .add("round" -> extra.round.map(Json.stringify))
+            .add("iosBadge" -> extra.badge),
+        ),
+        "notification" -> Json.obj(
+          "body"  -> data.body,
+          "title" -> data.title,
+        ),
+        "android" -> Json.obj(
+          "notification" -> Json.obj("channel_id" -> data.stacking.androidChannel),
+        ),
+      )
+      .add("apns" -> aps.fields.nonEmpty.option(Json.obj("payload" -> Json.obj("aps" -> aps))))
+  }
 
   // filter out any non string value, otherwise Firebase API silently rejects
   // the request
@@ -86,9 +128,6 @@ final private class FirebasePush(
       case (k, v: JsString) => s"lishogi.$k" -> v
       case (k, v: JsNumber) => s"lishogi.$k" -> JsString(v.toString)
     })
-}
-
-private object FirebasePush {
 
   final class Config(
       val url: String,

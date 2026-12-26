@@ -223,6 +223,7 @@ final class EnvBoot(
   lazy val history: lila.history.Env         = wire[lila.history.Env]
   lazy val playban: lila.playban.Env         = wire[lila.playban.Env]
   lazy val shutup: lila.shutup.Env           = wire[lila.shutup.Env]
+  lazy val pushRoundJson                     = new lila.push.RoundJson(api.roundApi.push(_))
   lazy val push: lila.push.Env               = wire[lila.push.Env]
   lazy val perfStat: lila.perfStat.Env       = wire[lila.perfStat.Env]
   lazy val challenge: lila.challenge.Env     = wire[lila.challenge.Env]

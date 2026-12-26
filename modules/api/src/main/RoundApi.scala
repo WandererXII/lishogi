@@ -23,6 +23,7 @@ final private[api] class RoundApi(
     bookmarkApi: lila.bookmark.BookmarkApi,
     tourApi: lila.tournament.TournamentApi,
     simulApi: lila.simul.SimulApi,
+    userRepo: lila.user.UserRepo,
     getTeamName: lila.team.GetTeamName,
     getLightUser: lila.common.LightUser.GetterSync,
 )(implicit ec: scala.concurrent.ExecutionContext) {
@@ -50,6 +51,16 @@ final private[api] class RoundApi(
       }
   }
     .mon(_.round.api.player)
+
+  // the player's json, reduced to what the app stores of a correspondence game
+  def push(pov: Pov): Fu[JsObject] =
+    pov.player.userId.??(userRepo.byId) flatMap { user =>
+      jsonView.playerJson(pov, Pref.default, user, WithFlags(), nvui = false) zip
+        tourApi.gameView.mobile(pov.game) map { case (json, tour) =>
+          withTournament(pov, tour)(RoundApi.withoutPerfs(json) - "pref") +
+            ("steps" -> RoundApi.shortSteps(pov.game))
+        }
+    }
 
   def watcher(
       pov: Pov,
@@ -215,6 +226,14 @@ private object RoundApi {
       },
     )
   }
+
+  def withoutPerfs(json: JsObject): JsObject =
+    List("player", "opponent").foldLeft(json) { (js, side) =>
+      js.transform((__ \ side \ "user" \ "perfs").json.prune) getOrElse js
+    }
+
+  def shortSteps(game: Game): JsArray =
+    JsArray(JsObject.empty +: game.usis.map(usi => Json.obj("usi" -> usi.usi)))
 
   def forecast(pov: Pov, forecast: Option[Forecast]): JsObject =
     if (pov.forecastable)

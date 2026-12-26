@@ -28,6 +28,7 @@ final class Env(
     userRepo: lila.user.UserRepo,
     getLightUser: lila.common.LightUser.Getter,
     proxyRepo: lila.round.GameProxyRepo,
+    roundJson: RoundJson,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: ActorSystem,

@@ -18,6 +18,7 @@ import lila.hub.actorApi.map.Tell
 import lila.hub.actorApi.round.IsOnGame
 import lila.hub.actorApi.round.MoveEvent
 import lila.i18n.{ I18nKeys => trans }
+import lila.push.FirebasePush.Extra
 import lila.user.User
 
 final private class PushApi(
@@ -26,6 +27,7 @@ final private class PushApi(
     userRepo: lila.user.UserRepo,
     implicit val lightUser: LightUser.Getter,
     proxyRepo: lila.round.GameProxyRepo,
+    roundJson: RoundJson,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: ActorSystem,
@@ -59,6 +61,7 @@ final private class PushApi(
                       ),
                     ),
                   ),
+                  roundExtra(pov),
                 )
               }
             }
@@ -88,6 +91,7 @@ final private class PushApi(
                         "userData" -> corresGameJson(pov, "gameMove"),
                       ),
                     ),
+                    roundExtra(pov),
                   )
                 }
               }
@@ -119,6 +123,7 @@ final private class PushApi(
                         "userData" -> corresGameJson(pov, "gameTakebackOffer"),
                       ),
                     ),
+                    roundExtra(pov),
                   )
                 }
               }
@@ -150,6 +155,7 @@ final private class PushApi(
                         "userData" -> corresGameJson(pov, "gameDrawOffer"),
                       ),
                     ),
+                    roundExtra(pov),
                   )
                 }
               }
@@ -174,6 +180,7 @@ final private class PushApi(
               "userData" -> corresGameJson(pov, "corresAlarm"),
             ),
           ),
+          roundExtra(pov),
         )
       }
     }
@@ -265,6 +272,7 @@ final private class PushApi(
                 ),
               ),
             ),
+            proxyRepo.pov(c.id, c.finalColor) dmap { pov => Extra(fullId = pov.map(_.fullId)) },
           )
         }
       }
@@ -272,11 +280,36 @@ final private class PushApi(
 
   private type MonitorType = lila.mon.push.send.type => ((String, Boolean) => Unit)
 
-  private def pushToAll(userId: User.ID, monitor: MonitorType, data: PushApi.Data): Funit =
+  private def roundExtra(pov: Pov): Fu[Extra] =
+    roundJson(pov) dmap { json => Extra(round = json.some) }
+
+  // correspondence games waiting for the user
+  private def badge(userId: User.ID): Fu[Int] =
+    userRepo byId userId flatMap {
+      _ ?? { user =>
+        proxyRepo.urgentGamesMax(user, Game.maxPlaying) dmap {
+          _.count(pov => pov.game.isCorrespondence && pov.isMyTurn)
+        }
+      }
+    }
+
+  // the notification is sent even without them
+  private def withBadge(userId: User.ID, extra: => Fu[Extra]): Fu[Extra] =
+    extra.logFailure(logger).nevermind(Extra()) zip
+      badge(userId).dmap(_.some).logFailure(logger).nevermind(none) dmap { case (ext, nb) =>
+        ext.copy(badge = nb)
+      }
+
+  private def pushToAll(
+      userId: User.ID,
+      monitor: MonitorType,
+      data: PushApi.Data,
+      extra: => Fu[Extra] = fuccess(Extra()),
+  ): Funit =
     webPush(userId, data).addEffects { res =>
       monitor(lila.mon.push.send)("web", res.isSuccess)
     } zip
-      firebasePush(userId, data).addEffects { res =>
+      firebasePush(userId, data, withBadge(userId, extra)).addEffects { res =>
         monitor(lila.mon.push.send)("firebase", res.isSuccess)
       } void
 
