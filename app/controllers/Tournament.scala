@@ -453,11 +453,14 @@ final class Tournament(
     Open { implicit ctx =>
       negotiate(
         html = notFound,
-        json = env.tournament.pager.Featured.get.nevermind map {
-          lila.tournament.Spotlight.select(_, ctx.me, 4)
-        } flatMap env.tournament.apiJsonView.featured map { Ok(_) },
+        json = featuredJson map { Ok(_) },
       )
     }
+
+  private[controllers] def featuredJson(implicit ctx: Context): Fu[JsObject] =
+    env.tournament.pager.Featured.get.nevermind map {
+      lila.tournament.Spotlight.select(_, ctx.me, 4)
+    } flatMap env.tournament.apiJsonView.featured
 
   def shields =
     Open { implicit ctx =>

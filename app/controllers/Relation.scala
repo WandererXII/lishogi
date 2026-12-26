@@ -1,5 +1,6 @@
 package controllers
 
+import play.api.libs.json.JsObject
 import play.api.libs.json.Json
 import views._
 
@@ -107,6 +108,24 @@ final class Relation(
             )
           }
         }
+      }
+    }
+
+  // ndjson whatever is accepted: the app reads it line by line
+  def mobileFollowing =
+    Auth { implicit ctx => me =>
+      onlineFollowing(me, (getInt("nb") | 10) atLeast 1 atMost 50) map { users =>
+        Ok(users.map(u => s"${Json stringify u}\n").mkString) as ndJsonContentType
+      }
+    }
+
+  // everyone followed is read, but there is a limit to that: `relation.limit.follow`
+  private[controllers] def onlineFollowing(me: UserModel, nb: Int): Fu[List[JsObject]] =
+    api.fetchFollowing(me.id) flatMap { ids =>
+      val (playing, others) =
+        ids.toList.filter(env.socket.isOnline(_)).sorted partition env.round.playing.apply
+      env.user.lightUserApi.asyncMany((playing ::: others) take nb) map {
+        _.flatten.map(apiC.statusJson)
       }
     }
 

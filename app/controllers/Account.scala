@@ -125,14 +125,16 @@ final class Account(
 
   private def doNowPlaying(me: lila.user.User, req: RequestHeader) =
     env.round.proxyRepo.urgentGames(me) map { povs =>
-      val nb = (getInt("nb", req) | 9) atMost 50
       Ok(
         Json.obj(
-          "nowPlaying"   -> JsArray(povs take nb map env.api.lobbyApi.nowPlaying),
+          "nowPlaying"   -> nowPlayingJson(povs, getInt("nb", req) | 9),
           "nbNowPlaying" -> povs.size,
         ),
       )
     }
+
+  private[controllers] def nowPlayingJson(povs: List[lila.game.Pov], nb: Int) =
+    JsArray(povs take (nb atMost 50) map env.api.lobbyApi.nowPlaying)
 
   def passwd =
     Auth { implicit ctx => me =>

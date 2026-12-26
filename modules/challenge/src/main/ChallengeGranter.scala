@@ -50,6 +50,17 @@ final class ChallengeGranter(
 
   val ratingThreshold = 300
 
+  // whether some kind of game would do: the limits of rating are those of one
+  def canChallenge(from: User, dest: User)(implicit
+      ec: scala.concurrent.ExecutionContext,
+  ): Fu[Boolean] =
+    apply(from.some, dest, PerfType.RealTime) dmap {
+      _.map(_.reason) match {
+        case None | Some(_: RatingOutsideRange) | Some(_: RatingIsProvisional) => true
+        case _                                                                 => false
+      }
+    }
+
   def apply(
       fromOption: Option[User],
       dest: User,

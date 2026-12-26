@@ -636,6 +636,15 @@ GET   /api/games/user/:username        controllers.Game.apiExportByUser(username
 GET   /api/games/export/bookmarks      controllers.Game.exportBookmarks
 + mobile
 GET   /api/mobile/my-games             controllers.Round.myGames
++ mobile
+GET   /api/mobile/home                 controllers.Mobile.home
++ mobile
+GET   /api/mobile/watch                controllers.Mobile.watch
++ mobile
+GET   /api/mobile/profile/:username    controllers.Mobile.profile(username: String)
++ mobile
+GET   /api/mobile/following            controllers.Relation.mobileFollowing
+GET   /api/mobile/sockets              controllers.Mobile.sockets
 
 # Mobile API only
 GET   /api/user/:name/games            controllers.Api.userGames(name: String)

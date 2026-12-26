@@ -15,6 +15,7 @@ import lila.common.HTTPRequest
 import lila.common.IpAddress
 import lila.common.config.MaxPerPage
 import lila.common.config.MaxPerSecond
+import lila.user.{ User => UserModel }
 
 final class Api(
     env: Env,
@@ -33,8 +34,20 @@ final class Api(
 
   def user(name: String) =
     CookieBasedApiRequest { ctx =>
-      userApi.extended(name, ctx.me) map toApiResult
+      env.user.repo named name flatMap {
+        _ ?? { userJson(_, ctx.me, withCanChallenge = getBool("challenge")(ctx)) dmap some }
+      } map toApiResult
     }
+
+  private[controllers] def userJson(
+      user: UserModel,
+      as: Option[UserModel],
+      withCanChallenge: Boolean,
+  ): Fu[JsObject] =
+    userApi.extended(user, as) zip
+      (withCanChallenge && user.enabled).??(as.filter(user !=)).?? { me =>
+        env.challenge.granter.canChallenge(me, user) dmap some
+      } dmap { case (json, canChallenge) => json.add("canChallenge" -> canChallenge) }
 
   private[controllers] val UsersRateLimitPerIP = lila.memo.RateLimit.composite[IpAddress](
     key = "users.api.ip",
@@ -61,18 +74,16 @@ final class Api(
     ApiRequest { req =>
       val ids = get("ids", req).??(_.split(',').take(50).toList map lila.user.User.normalize)
       env.user.lightUserApi asyncMany ids dmap (_.flatten) map { users =>
-        val streamingIds = env.streamer.liveStreamApi.userIds
-        toApiResult {
-          users.map { u =>
-            lila.common.LightUser.lightUserWrites
-              .writes(u)
-              .add("online" -> env.socket.isOnline(u.id))
-              .add("playing" -> env.round.playing(u.id))
-              .add("streaming" -> streamingIds(u.id))
-          }
-        }
+        toApiResult(users map statusJson)
       }
     }
+
+  private[controllers] def statusJson(u: lila.common.LightUser): JsObject =
+    lila.common.LightUser.lightUserWrites
+      .writes(u)
+      .add("online" -> env.socket.isOnline(u.id))
+      .add("playing" -> env.round.playing(u.id))
+      .add("streaming" -> env.streamer.liveStreamApi.userIds(u.id))
 
   private val UserGamesRateLimitPerIP = new lila.memo.RateLimit[IpAddress](
     credits = 10 * 1000,
@@ -300,7 +311,7 @@ final class Api(
       }
     }
 
-  private val UserActivityRateLimitPerIP = new lila.memo.RateLimit[IpAddress](
+  private[controllers] val UserActivityRateLimitPerIP = new lila.memo.RateLimit[IpAddress](
     credits = 15,
     duration = 2.minutes,
     key = "user_activity.api.ip",
@@ -312,14 +323,17 @@ final class Api(
       UserActivityRateLimitPerIP(HTTPRequest lastRemoteAddress req, cost = 1) {
         lila.mon.api.activity.increment(1)
         env.user.repo enabledNamed name flatMap {
-          _ ?? { user =>
-            env.activity.read.recent(user) flatMap {
-              _.map { env.activity.jsonView(_, user) }.sequenceFu
-            } dmap { acts => JsArray(acts).some }
-          }
+          _ ?? { activityJson(_) dmap some }
         } map toApiResult
       }(fuccess(Limited))
     }
+
+  private[controllers] def activityJson(user: UserModel)(implicit
+      lang: play.api.i18n.Lang,
+  ): Fu[JsArray] =
+    env.activity.read.recent(user) flatMap {
+      _.map { env.activity.jsonView(_, user) }.sequenceFu
+    } dmap { JsArray(_) }
 
   def CookieBasedApiRequest(js: Context => Fu[ApiResult]) =
     Open { ctx =>

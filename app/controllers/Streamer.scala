@@ -47,16 +47,17 @@ final class Streamer(
       }
   }
 
-  def live = apiC.ApiRequest { _ =>
+  def live = apiC.ApiRequest { _ => liveJson dmap Api.Data.apply }
+
+  private[controllers] def liveJson: Fu[JsArray] =
     for {
       s     <- env.streamer.liveStreamApi.all
       users <- env.user.lightUserApi asyncManyFallback s.streams.map(_.streamer.userId)
-    } yield apiC.toApiResult {
+    } yield JsArray {
       (s.streams zip users).map { case (stream, user) =>
         lila.common.LightUser.lightUserWrites.writes(user) ++ lila.streamer.Stream.toJson(stream)
       }
     }
-  }
 
   def show(username: String) =
     Open { implicit ctx =>
