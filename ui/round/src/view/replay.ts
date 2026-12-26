@@ -57,8 +57,8 @@ function moveMenu(ctrl: RoundController, path: Tree.Path): MoveMenu {
     offset: game.plyOffset(d),
     items: [
       inGame ? copyUrlAction(`/${d.game.id}/${d.player.color}#${node.ply}`) : null,
-      ctrl.forecast.isSaved(path)
-        ? menuAction(icons.trashBin, i18n('delete'), () => ctrl.forecast.remove(path))
+      ctrl.forecast.isSaved(path) || ctrl.forecast.isUnsaved(path)
+        ? menuAction(icons.trashBin, i18n('deleteFromHere'), () => ctrl.forecast.removeFrom(path))
         : null,
     ],
   };

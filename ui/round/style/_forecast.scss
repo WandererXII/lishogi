@@ -10,7 +10,7 @@
     --premoving-color: #{theme.$c-secondary};
 
     sg-board {
-      box-shadow: 0 0 0 4px var(--premoving-color);
+      box-shadow: 0 4px 0 var(--premoving-color);
     }
   }
 
@@ -21,56 +21,93 @@
       filter: saturate(0.5);
     }
   }
+
+  // darker than the check highlight
+  &.moves-opponent {
+    --c-selected: color-mix(in srgb, #{theme.$c-red} 40%, rgba(0, 0, 0, 0.3));
+    --c-selected-hover: color-mix(in srgb, #{theme.$c-red} 20%, rgba(0, 0, 0, 0.1));
+  }
 }
 
 .rcontrols .forecast {
-  @extend %flex-column;
+  $row-height: calc(4rem - 1px); // with the border, same as .ricons
 
   background: theme.$c-bg-zebra;
-  border-top: 3px solid var(--premoving-color);
+  border-top: theme.$border;
 
-  .title {
-    padding: 0.5em;
-    color: var(--premoving-color);
+  .row {
+    display: flex;
+    height: $row-height;
+  }
+
+  // one line, so the box never changes its height
+  p,
+  .play {
+    padding: 0 0.6rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   p {
-    padding: 0 0.7em 0.7em;
-    line-height: 1.3;
+    flex: 1 1 0;
+    line-height: $row-height;
   }
 
-  .moved-on {
+  .news {
+    font-weight: bold;
+    color: theme.$c-font-clear;
+  }
+
+  button {
+    @extend %button-none;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .leave,
+  .save {
+    flex: 0 0 4rem;
+    font-size: 1.5em;
+    background: theme.$c-bg-box;
+  }
+
+  .leave {
+    border-right: theme.$border;
+
+    &:hover {
+      background: theme.$c-secondary;
+      color: theme.$c-secondary-over;
+    }
+  }
+
+  .save {
+    border-left: theme.$border;
+    color: theme.$c-good;
+
+    &:disabled {
+      color: theme.$m-good_alpha_neg80;
+    }
+
+    &:hover:not(:disabled) {
+      background: theme.$c-good;
+      color: theme.$c-good-over;
+    }
+  }
+
+  .play {
+    width: 100%;
+    height: 3.4rem;
     font-size: 1.1em;
     font-weight: bold;
-    color: theme.$c-font-clear;
-  }
+    background: theme.$c-good;
+    color: theme.$c-good-over;
 
-  .fbt {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.6em 0.5em;
-    border-top: theme.$border;
-    text-transform: none;
-  }
-
-  small {
-    display: block;
-    opacity: 0.8;
-  }
-
-  .save::before,
-  .answer::before {
-    color: theme.$c-good;
-  }
-
-  .delete::before {
-    color: theme.$c-bad;
-  }
-
-  &.game-moved .leave {
-    color: theme.$c-font-clear;
-    font-weight: bold;
+    &:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
   }
 
   @include breakpoint.breakpoint(local.$mq-col1) {

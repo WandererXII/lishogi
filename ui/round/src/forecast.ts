@@ -79,6 +79,12 @@ export default class ForecastController {
   canStart = (): boolean =>
     !this.active && this.waiting() && this.ctrl.path === this.ctrl.gamePath();
 
+  // the next move on the board is one the user makes for the opponent
+  movesOpponent = (): boolean => {
+    const turnColor = this.ctrl.node.ply % 2 === 0 ? 'sente' : 'gote';
+    return (this.active || this.canStart()) && turnColor !== this.ctrl.data.player.color;
+  };
+
   phase = (): Phase | undefined => {
     if (this.base === undefined) return;
     const end = this.ctrl.gamePath();
@@ -94,10 +100,8 @@ export default class ForecastController {
 
   // moves on the board after the current position of the game
   private currentLine = (): Line => {
-    const { tree, path, gamePath } = this.ctrl;
-    return treePath.contains(path, gamePath())
-      ? tree.getNodeList(path).slice(treePath.size(gamePath()) + 1)
-      : [];
+    const { path, gamePath } = this.ctrl;
+    return treePath.contains(path, gamePath()) ? this.lineTo(path) : [];
   };
 
   hasVariations = (): boolean => !!this.ctrl.lastNode().children.length;
@@ -150,12 +154,26 @@ export default class ForecastController {
     this.store([...this.lines.filter(l => !contains(line, l) && !collides(line, l)), line]);
   };
 
-  // forgets every saved line that goes through the path
-  remove = (path: Tree.Path): void => {
-    const line = this.ctrl.tree.getNodeList(path).slice(treePath.size(this.ctrl.gamePath()) + 1);
-    if (this.loading || !this.isSaved(path)) return;
-    this.store(this.lines.filter(l => !contains(l, line)));
+  // keeps the moves before the path
+  removeFrom = (path: Tree.Path): void => {
+    if (this.loading) return;
+    const { ctrl } = this;
+    const saved = this.isSaved(path);
+    const line = this.lineTo(path);
+    const lines = this.lines.filter(l => !contains(l, line));
+    const before = truncate(line.slice(0, -1));
+    if (before.length && !lines.some(l => contains(l, before))) lines.push(before);
+
+    if (treePath.contains(ctrl.path, path)) ctrl.userJump(treePath.init(path), true);
+    if (saved) this.store(lines);
+    else {
+      ctrl.tree.deleteNodeAt(path);
+      this.markVariations();
+    }
   };
+
+  private lineTo = (path: Tree.Path): Line =>
+    this.ctrl.tree.getNodeList(path).slice(treePath.size(this.ctrl.gamePath()) + 1);
 
   private store = (lines: Line[]): void => {
     const { data, redraw, socket } = this.ctrl;
@@ -187,15 +205,11 @@ export default class ForecastController {
   // the user's move on the board, once the opponent played into the line
   answer = (): Line => (this.phase() === 'answer' ? this.currentLine() : []);
 
-  private lineAfterAnswer = (): Line => truncate(this.answer().slice(1));
-
-  savesWithAnswer = (): boolean => !!this.lineAfterAnswer().length;
-
   playAnswer = (): void => {
-    const [node] = this.answer();
+    const [node, ...rest] = this.answer();
     if (!node || this.loading) return;
     const { data, redraw, socket } = this.ctrl;
-    const line = this.lineAfterAnswer();
+    const line = truncate(rest);
     // onGameMove drops the move from the line once it's played
     this.lines = [[node, ...line]];
     this.loading = true;
