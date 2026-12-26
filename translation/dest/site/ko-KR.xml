@@ -191,7 +191,7 @@
 	<string name="passwordReset" comment="Noun: link on the login page, and title and heading of the page for resetting a forgotten password.">비밀번호 초기화</string>
 	<string name="loginByEmail" comment="Link on the login page, and title and heading of the page for logging in with an emailed link.">Log in by email</string>
 	<string name="rank" comment="Noun: position in standings (1st, 2nd...), not a shogi grade. Column heading in tournament tables, so keep short.">순위</string>
-	<string name="rankGrade" comment="Noun: shogi grade such as 10-kyu or 1-dan (段級位), not a position in standings. Title of the popup shown when a player is first awarded a grade.">Rank</string>
+	<string name="rankGrade" comment="Noun: shogi grade such as 10-kyu or 1-dan (段級位), not a position in standings. Also a line above the grade in the game over popup when a player is first awarded one.">Rank</string>
 	<string name="rankX" comment="User profile: the player's position on the leaderboard for a variant or time control, not a kyu/dan grade. %s is the number. Keep short.">랭킹: %s</string>
 	<plurals name="rankIsUpdatedEveryNbMinutes" comment="Tooltip on the leaderboard position shown on a user profile (position, not a kyu/dan grade). %s is a number of minutes.">
 		<item quantity="other">매 %s분 순위가 새로고침됩니다.</item>
@@ -543,7 +543,6 @@
 	<string name="fast" comment="Adjective: speed option. Used for the piece animation setting and for the automatic replay speed button on the analysis board.">빠르게</string>
 	<string name="normal" comment="Option for piece animation speed in preferences, between Fast and Slow (adjective describing speed).">보통</string>
 	<string name="slow" comment="Adjective: speed option. Used for the piece animation setting and for the automatic replay speed button on the analysis board.">느리게</string>
-	<string name="compact" comment="Adjective: option in the board page layout setting, a layout that takes less space.">Compact</string>
 	<string name="insideTheBoard" comment="Option in the board coordinates setting: show the file and rank labels inside the shogi board.">보드 안쪽에</string>
 	<string name="outsideTheBoard" comment="Option in the board coordinates setting: show the file and rank labels outside the shogi board.">보드 바깥쪽에</string>
 	<string name="edgeOfTheBoard" comment="Option in the board coordinates setting: show the file and rank labels on the edge of the shogi board.">Edge of the board</string>
@@ -782,14 +781,15 @@
 	<string name="yourXRatingIsTooFarFromY" comment="Error when a challenge is refused because of the rating gap. %1$s is a time control or variant name (e.g. Blitz), %2$s is the other player's username. You is the challenger.">당신의 레이팅 등급인 %1$s과 상대의 레이팅 등급인 %2$s과의 격차가 너무 큽니다.</string>
 	<string name="cannotChallengeDueToProvisionalXRating" comment="Error when a challenge is refused because the challenger's rating is still provisional. %s is a time control or variant name, e.g. Blitz.">%s 가 아직 레이팅이 확정되지 않아서 도전하실 수 었습니다</string>
 	<string name="xOnlyAcceptsChallengesFromFriends" comment="Error shown when you try to challenge a player to a game. %s is that player's username; friends means people that player follows.">%s님은 친구인 상대만 대국 요청을 수락합니다.</string>
-	<string name="conditionalPremoves" comment="Correspondence feature where a player pre-enters replies to possible opponent moves. Button tooltip and panel heading.">수 예측</string>
-	<string name="addCurrentVariation" comment="Button in correspondence games: save the moves shown after it as conditional premoves.">현재의 변화를 추가</string>
+	<string name="conditionalPremoves" comment="Correspondence feature where a player pre-enters replies to possible opponent moves. Panel heading.">수 예측</string>
+	<string name="addCurrentVariation" comment="Button in correspondence games: save the moves on the board as conditional premoves.">현재의 변화를 추가</string>
 	<string name="playVariationToCreateConditionalPremoves" comment="Instruction in the conditional premoves panel of correspondence games: make moves on the board to plan your replies in advance.">기물을 움직여 조건적인 수를 만들기</string>
-	<string name="noConditionalPremoves" comment="Fragment under Play %s on a button: nothing else will be saved. Conditional premoves are replies planned in advance.">조건적인 수가 없습니다</string>
 	<string name="playX" comment="Button (imperative) confirming your move in a correspondence game. %s is the move in notation. A second line may follow: and save 2 premove lines.">%s 를 둠</string>
 	<plurals name="andSaveNbPremoveLines" comment="Second line of the button Play %s: also save this many prepared lines of conditional premoves. %s is the number. Starts lowercase as a continuation.">
 		<item quantity="other">%s 종류의 조건 수를 설정</item>
 	</plurals>
+	<string name="opponentPlayedX" comment="Notice in correspondence games, when the opponent moves while the reader is still preparing conditional premoves. %s is the move in notation.">Your opponent played %s</string>
+	<string name="gameHasMovedOn" comment="Notice in correspondence games: the position in the game changed while the reader was preparing conditional premoves, so they no longer fit.">The game has moved on</string>
 	<string name="sorry" comment="Heading of the box telling the reader they are temporarily banned from starting new games. Keep the emoticon if it suits your language.">죄송합니다 :(</string>
 	<string name="weHadToTimeYouOutForAWhile" comment="Explains that the reader is temporarily banned from playing, usually for abandoning games.">짧은 시간동안 정지를 받으셨습니다.</string>
 	<string name="timeoutExpires" comment="When the temporary playing ban ends. %s is an already translated relative time such as 'in 5 minutes'.">타임아웃은 %s 후에 후에 만료됩니다.</string>
@@ -913,8 +913,8 @@
 	<string name="online" comment="Adjective: connection status indicator, the page is connected to the server. Keep short.">Online</string>
 	<string name="offline" comment="Adjective: connection status indicator, there is no connection. Keep short.">Offline</string>
 	<string name="ranks" comment="Ranks like 1-kyu etc. (shogi grades, 段級位). Plural noun: side menu link, page title and heading of the rank table, and a FAQ question title.">Ranks</string>
-	<string name="youRankedUp" comment="Title of the popup when the reader's rank goes up, e.g. from 2-kyu to 1-kyu or into dan ranks.">You ranked up!</string>
-	<string name="ranksAfterStable" comment="Ranks are shogi grades like 1-kyu or 1-dan. Sentence on the ranks page and in the FAQ; stable rating means enough games for it to be reliable.">Ranks are awarded only after stable rating is reached.</string>
+	<string name="youRankedUp" comment="Line in the game over popup when the reader's rank goes up, e.g. from 2-kyu to 1-kyu or into dan ranks.">You ranked up!</string>
+	<string name="ranksAfterStable" comment="Ranks are shogi grades like 1-kyu or 1-dan. Sentence on the ranks page, in the FAQ and in the game over popup of a player without a rank; stable rating means enough games for it to be reliable.">Ranks are awarded only after stable rating is reached.</string>
 	<string name="oneUrlPerLine" comment="Hint under the links field of the profile form.">One URL per line.</string>
 	<string name="translate" comment="Verb (imperative): button under text such as forum posts to translate it, and title of the page for translating an article, followed by its name.">Translate</string>
 	<string name="translationUnavailable" comment="Error shown in place of a translation when the browser's built-in translator cannot translate between the two languages.">Translation unavailable</string>
@@ -1235,4 +1235,15 @@
 	<string name="arrangementHasGame" comment="Error popup when starting a tournament game between two paired players.">This pairing already has a game</string>
 	<string name="arrangementPlayerLeft" comment="Error popup when starting a tournament game between two paired players.">One of the players has left the tournament</string>
 	<string name="failedToCreateChallenge" comment="Error popup when a challenge to a game could not be sent.">Couldn\'t create the challenge</string>
+	<string name="challengeDeclineGeneric" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">I\'m not accepting challenges at the moment.</string>
+	<string name="challengeDeclineLater" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">This is not the right time for me, please ask again later.</string>
+	<string name="challengeDeclineTooFast" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">This time control is too fast for me, please challenge again with a slower game.</string>
+	<string name="challengeDeclineTooSlow" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">This time control is too slow for me, please challenge again with a faster game.</string>
+	<string name="challengeDeclineTimeControl" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">I\'m not accepting challenges with this time control.</string>
+	<string name="challengeDeclineRated" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">Please send me a rated challenge instead.</string>
+	<string name="challengeDeclineCasual" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">Please send me a casual challenge instead.</string>
+	<string name="challengeDeclineStandard" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">I\'m not accepting variant challenges right now.</string>
+	<string name="challengeDeclineVariant" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">I\'m not willing to play this variant right now.</string>
+	<string name="challengeDeclineNoBot" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">I\'m not accepting challenges from bots.</string>
+	<string name="challengeDeclineOnlyBot" comment="Reason a player gives when declining a challenge to a game, shown to the challenger.">I\'m only accepting challenges from bots.</string>
 </resources>
