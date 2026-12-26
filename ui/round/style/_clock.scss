@@ -145,15 +145,19 @@
     }
   }
 
-  /* only text, not a box */
-  &-turn {
+  &-turn__text,
+  &-turn__limit {
     @include breakpoint.breakpoint(local.$mq-col2) {
-      display: block;
-      height: 45px;
-      line-height: 45px;
-      background: none;
-      border: none;
-      box-shadow: none;
+      grid-column: 2;
+      font-size: 1.2rem;
+    }
+  }
+
+  &-turn__limit {
+    color: theme.$c-font-dim;
+
+    @include breakpoint.breakpoint(local.$mq-col1) {
+      display: none;
     }
   }
 
@@ -219,7 +223,8 @@
   &.running {
     @include tint(theme.$m-secondary_bg-box_mix_30);
 
-    .time {
+    .time,
+    .rclock-turn__text {
       color: theme.$c-font-clearer;
     }
   }

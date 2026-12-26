@@ -1,10 +1,10 @@
 import type { MaybeVNodes } from 'common/snabbdom';
 import * as game from 'game';
 import * as status from 'game/status';
-import { i18n, i18nFormatCapitalized } from 'i18n';
+import { i18n, i18nFormatCapitalized, i18nPluralSame } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { isHandicap } from 'shogiops/handicaps';
-import { h } from 'snabbdom';
+import { h, type VNode } from 'snabbdom';
 import { renderClock } from '../clock/clock-view';
 import renderCorresClock from '../corres-clock/corres-clock-view';
 import type RoundController from '../ctrl';
@@ -98,24 +98,34 @@ export const renderTablePlay = (ctrl: RoundController): MaybeVNodes => {
 function whosTurn(ctrl: RoundController, color: Color, position: Position) {
   const d = ctrl.data;
   if (status.finished(d) || status.aborted(d)) return;
-  return h(`div.rclock.rclock-turn.rclock-${position}`, [
-    d.game.player === color
+  const toMove = d.game.player === color;
+  const running = toMove && !status.paused(d);
+  return h(`div.rclock.rclock-turn.rclock-${position}`, { class: { running } }, [
+    toMove
       ? h(
           'div.rclock-turn__text',
-          d.player.spectator
-            ? i18nFormatCapitalized(
+          !d.player.spectator && color === d.player.color
+            ? i18n('yourTurn')
+            : i18nFormatCapitalized(
                 'xPlays',
                 colorName(
-                  d.game.player,
+                  color,
                   isHandicap({ rules: d.game.variant.key, sfen: d.game.initialSfen }),
                 ),
-              )
-            : d.game.player === d.player.color
-              ? i18n('yourTurn')
-              : i18n('waitingForOpponent'),
+              ),
         )
-      : null,
+      : renderTimeLimit(ctrl),
   ]);
+}
+
+function renderTimeLimit(ctrl: RoundController): VNode {
+  const days = ctrl.data.correspondence?.daysPerTurn;
+  const limit = !days
+    ? i18n('unlimited')
+    : days === 1
+      ? i18n('oneDay')
+      : i18nPluralSame('nbDays', days);
+  return h('div.rclock-turn__limit', limit);
 }
 
 function showCorresClock(ctrl: RoundController): boolean {
@@ -135,7 +145,9 @@ function anyClock(ctrl: RoundController, position: Position) {
 }
 
 export const renderTable = (ctrl: RoundController): MaybeVNodes => [
-  h(`div.round__app__table${!ctrl.data.clock && !showCorresClock(ctrl) ? '.no-clock' : ''}`),
+  h(
+    `div.round__app__table${!ctrl.data.clock && (status.finished(ctrl.data) || status.aborted(ctrl.data)) ? '.no-clock' : ''}`,
+  ),
   renderExpiration(ctrl),
   renderPlayer(ctrl, 'top'),
   ...(ctrl.data.player.spectator
