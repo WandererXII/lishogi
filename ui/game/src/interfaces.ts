@@ -24,6 +24,8 @@ interface Game {
   variant: Variant;
   winner?: Color;
   moveCentis?: number[];
+  corresMoveTimes?: (number | null)[]; // seconds, null if not measured
+  turnMillis?: number; // spent on the current turn when the JSON was made
   initialSfen?: string;
   importedBy?: string;
   boosted?: boolean;

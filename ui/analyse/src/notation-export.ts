@@ -1,3 +1,4 @@
+import { renderTime } from 'common/clock';
 import { defined } from 'common/common';
 import { analysis } from 'common/links';
 import { makeCsaHeader, makeCsaMoveOrDrop } from 'shogiops/notation/game/csa';
@@ -8,7 +9,6 @@ import { initialSfen, parseSfen } from 'shogiops/sfen';
 import type { Square } from 'shogiops/types';
 import { parseUsi } from 'shogiops/util';
 import { ops as treeOps } from 'tree';
-import { renderTime } from './clocks';
 import type AnalyseCtrl from './ctrl';
 import { baseUrl } from './util';
 

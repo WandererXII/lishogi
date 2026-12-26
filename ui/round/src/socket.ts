@@ -88,12 +88,14 @@ export function make(send: Socket.Send, ctrl: RoundController): RoundSocket {
     clockInc(o) {
       if (ctrl.clock) {
         ctrl.clock.addTime(o.color, o.time, o.periods);
+        ctrl.moveTimes.addTime(o.color, o.time);
         ctrl.redraw();
       }
     },
     cclock(o) {
       if (ctrl.corresClock) {
         ctrl.corresClock.update(o.sente, o.gote);
+        ctrl.moveTimes.startTurn();
         ctrl.redraw();
       }
     },

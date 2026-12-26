@@ -68,7 +68,7 @@ final class JsonView(
           import pov._
           Json
             .obj(
-              "game" -> gameJsonView(game),
+              "game" -> (gameJsonView(game) ++ moveTimesJson(game, withFlags)),
               "player" -> {
                 commonPlayerJson(game, player, playerUser, withFlags) ++ Json.obj(
                   "id"      -> playerId,
@@ -163,9 +163,7 @@ final class JsonView(
           import pov._
           Json
             .obj(
-              "game" -> gameJsonView(game)
-                .add("moveCentis" -> (withFlags.movetimes ?? game.moveTimes.map(_.map(_.centis))))
-                .add("corresMoveTimes" -> (withFlags.movetimes ?? game.corresMoveTimes))
+              "game" -> (gameJsonView(game) ++ moveTimesJson(game, withFlags))
                 .add("byoEntry" -> game.clockHistory.map { ch =>
                   val pers = ch.firstEnteredPeriodByColor
                   Json
@@ -285,6 +283,13 @@ final class JsonView(
       )
       .add("evalPut" -> me.??(evalCache.shouldPut))
   }
+
+  private def moveTimesJson(game: Game, withFlags: WithFlags): JsObject =
+    withFlags.movetimes ?? Json
+      .obj()
+      .add("moveCentis" -> game.moveTimes.map(_.map(_.centis)))
+      .add("corresMoveTimes" -> game.corresMoveTimes)
+      .add("turnMillis" -> game.playable.option(nowMillis - game.movedAt.getMillis))
 
   private def blurs(game: Game, player: lila.game.Player) =
     player.blurs.nonEmpty option {

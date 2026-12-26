@@ -1,4 +1,4 @@
-// Everything in seconds
+// Everything in seconds, except renderTime
 
 export function clockShow(
   lim: number,
@@ -37,6 +37,13 @@ function limitString(lim: number): string {
   else if (lim === 45) return '¾';
   else if (lim === 90) return '1.5';
   else return (lim / 60).toFixed(2);
+}
+
+export function renderTime(centis: number, forceHours: boolean): string {
+  const hrs = Math.floor(centis / 360_000);
+  const mins = Math.floor(centis / 6000) % 60;
+  const secs = Math.floor(centis / 100) % 60;
+  return `${hrs > 0 || forceHours ? `${pad(hrs)}:` : ''}${pad(mins)}:${pad(secs)}`;
 }
 
 // 45s, 12m, 3h 20m, 2d 4h

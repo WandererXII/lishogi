@@ -35,7 +35,7 @@ final private[api] class RoundApi(
       pov,
       ctx.pref,
       ctx.me filter pov.player.isUser,
-      withFlags = WithFlags(blurs = ctx.me ?? Granter(_.ViewBlurs)),
+      withFlags = roundFlags,
       nvui = ctx.blind,
     ) zip
       (pov.game.simulId ?? simulApi.find) zip
@@ -72,7 +72,7 @@ final private[api] class RoundApi(
       ctx.pref,
       ctx.me,
       tv,
-      withFlags = WithFlags(blurs = ctx.me ?? Granter(_.ViewBlurs)),
+      withFlags = roundFlags,
     ) zip
       (pov.game.simulId ?? simulApi.find) zip
       bookmarkApi.exists(pov.game, ctx.me) map { case ((json, simul), bookmarked) =>
@@ -136,6 +136,12 @@ final private[api] class RoundApi(
     withTree(pov, analysis = none, WithFlags()) {
       jsonView.userAnalysisJson(pov, pref, orientation, owner = owner, me = me)
     }
+
+  private def roundFlags(implicit ctx: Context) =
+    WithFlags(
+      movetimes = !HTTPRequest.acceptsApiJson(ctx.req),
+      blurs = ctx.me ?? Granter(_.ViewBlurs),
+    )
 
   private def withTree(pov: Pov, analysis: Option[Analysis], withFlags: WithFlags)(
       obj: JsObject,

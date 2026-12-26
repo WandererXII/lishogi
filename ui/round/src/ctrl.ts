@@ -63,6 +63,7 @@ import type {
 } from './interfaces';
 import * as keyboard from './keyboard';
 import MoveOn from './move-on';
+import MoveTimes from './move-times';
 import * as round from './round';
 import { make as makeSocket, type RoundSocket } from './socket';
 import * as speech from './speech';
@@ -102,6 +103,7 @@ export default class RoundController {
   forecast: ForecastController;
   variations: VariationsController;
   ceval: CevalController;
+  moveTimes: MoveTimes;
   readonly localGlyphs: Map<Tree.Path, Tree.Glyph[]> = new Map();
 
   firstSeconds = true;
@@ -146,6 +148,7 @@ export default class RoundController {
     this.forecast.load();
     this.goneBerserk[d.player.color] = d.player.berserk;
     this.goneBerserk[d.opponent.color] = d.opponent.berserk;
+    this.moveTimes = new MoveTimes(this);
 
     this.shogiground = Shogiground(ground.makeConfig(this));
     this.setAutoShapes();
@@ -562,6 +565,7 @@ export default class RoundController {
       }
     }
 
+    this.moveTimes.onSend();
     data.p = this.lastNode().ply;
     this.socket.send('usi', data, socketOpts);
 
@@ -666,6 +670,7 @@ export default class RoundController {
     forecast.onGameMove(node);
     this.setPath(replaying ? this.path : newPath);
     d.usis.push(o.usi);
+    this.moveTimes.onMove(o);
 
     if (premoving) {
       if (forecast.phase() === 'stale') {
@@ -773,6 +778,7 @@ export default class RoundController {
     d.tv ??= this.data.tv;
     d.userTv ??= this.data.userTv;
     this.data = d;
+    this.moveTimes.load();
     if (premoving && this.forecast.enabled()) {
       this.path = path;
       this.forecast.load(premoveNodes);

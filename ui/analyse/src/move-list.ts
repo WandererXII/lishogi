@@ -1,10 +1,9 @@
-import { compactDuration } from 'common/clock';
+import { compactDuration, renderTime } from 'common/clock';
 import { playable } from 'game/game';
 import { i18n } from 'i18n';
 import { renderMoveList } from 'shogi/move-list/view';
 import type { Classes, VNode } from 'snabbdom';
 import { path as treePath } from 'tree';
-import { renderTime } from './clocks';
 import { moveMenu } from './context-menu';
 import type AnalyseCtrl from './ctrl';
 import type { ConcealOf } from './interfaces';

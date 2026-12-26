@@ -39,14 +39,6 @@ function clockContent(centis: number): Array<string | VNode> {
     : [baseStr, h('tenths', `.${Math.floor(millis / 100).toString()}`)];
 }
 
-export function renderTime(centis: number, forceHours: boolean): string {
-  const hrs = Math.floor(centis / 360_000);
-  const mins = Math.floor(centis / 6000) % 60;
-  const secs = Math.floor(centis / 100) % 60;
-  const sep = ':';
-  return (hrs > 0 || forceHours ? pad2(hrs) + sep : '') + pad2(mins) + sep + pad2(secs);
-}
-
 function pad2(num: number): string {
   return (num < 10 ? '0' : '') + num;
 }

@@ -15,6 +15,7 @@ import { renderMoveTree } from 'shogi/move-list/tree';
 import { bindMoves, scrollToPath } from 'shogi/move-list/view';
 import { isHandicap } from 'shogiops/handicaps';
 import { h, type VNode } from 'snabbdom';
+import { path as treePath } from 'tree';
 import type RoundController from '../ctrl';
 import * as util from '../util';
 import { boardMenu, hasActions } from './button';
@@ -41,12 +42,18 @@ export function renderGameResult(ctrl: RoundController): VNode | undefined {
 
 function renderMoves(ctrl: RoundController): MaybeVNodes {
   if (!ctrl.tree.root.children.length) return [];
+  const col1 = isCol1();
+  const gamePath = ctrl.gamePath();
   return [
     ...renderMoveTree({
       root: ctrl.tree.root,
       path: ctrl.path,
       offset: game.plyOffset(ctrl.data),
-      score: isCol1() ? undefined : node => node.ceval,
+      score: col1 ? undefined : node => node.ceval,
+      movetime: col1
+        ? undefined
+        : (node, path) =>
+            treePath.contains(gamePath, path) ? ctrl.moveTimes.render(node.ply) : undefined,
       moveClasses: (_, path) => ({ unsaved: ctrl.forecast.isUnsaved(path) }),
     }),
     renderGameResult(ctrl),
