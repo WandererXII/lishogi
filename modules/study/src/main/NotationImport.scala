@@ -2,6 +2,7 @@ package lila.study
 
 import cats.data.Validated
 
+import shogi.format.Glyph
 import shogi.format.Glyphs
 import shogi.format.ParsedNotation
 import shogi.format.ParsedStep
@@ -122,6 +123,25 @@ object NotationImport {
       }
     }
 
+  private def glyphsByName(glyphs: List[Glyph]): Map[String, Glyph] =
+    glyphs.map(g => g.name -> g).toMap
+  private val moveOrDropGlyphs  = glyphsByName(Glyph.MoveOrDropAssessment.all)
+  private val positionGlyphs    = glyphsByName(Glyph.PositionAssessment.all)
+  private val observationGlyphs = glyphsByName(Glyph.Observation.all)
+
+  // KIF export writes the names of the glyphs before the comments of a move, in this order:
+  // at most one for the move, at most one for the position, then the observations
+  private def parseGlyphs(comments: List[String]): (Glyphs, List[String]) = {
+    val moveOrDrop      = comments.headOption.flatMap(moveOrDropGlyphs.get).toList
+    val afterMoveOrDrop = comments.drop(moveOrDrop.size)
+    val position        = afterMoveOrDrop.headOption.flatMap(positionGlyphs.get).toList
+    val (observations, texts) =
+      afterMoveOrDrop.drop(position.size).span(observationGlyphs.contains)
+    Glyphs.fromList(
+      moveOrDrop ::: position ::: observations.distinct.flatMap(observationGlyphs.get),
+    ) -> (observations.diff(observations.distinct) ::: texts)
+  }
+
   private def parseComments(
       comments: List[String],
       annotator: Option[Comment.Author],
@@ -157,7 +177,8 @@ object NotationImport {
             _ => none, // illegal step; stop here.
             game =>
               game.history.lastUsi flatMap { usi =>
-                parseComments(parsedStep.metas.comments, annotator) match {
+                val (glyphs, texts) = parseGlyphs(parsedStep.metas.comments)
+                parseComments(texts, annotator) match {
                   case (shapes, comments) =>
                     Node(
                       id = UsiCharPair(usi, game.variant),
@@ -167,7 +188,7 @@ object NotationImport {
                       check = game.check,
                       shapes = shapes,
                       comments = comments,
-                      glyphs = parsedStep.metas.glyphs,
+                      glyphs = parsedStep.metas.glyphs merge glyphs,
                       // Normally we store time remaining after turn,
                       // which is pretty useless with byo...
                       // for imports we are gonna store time spent on this step
