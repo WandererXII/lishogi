@@ -16,14 +16,16 @@ final class JsonView(
       article: Article,
       langCode: Article.Lang.Code,
       liked: Boolean,
+      imageUrl: String => String,
   ) =
     Json
       .obj(
         "id"          -> article.id,
         "author"      -> lightUserApi.sync(article.author),
+        "lang"        -> langCode,
         "title"       -> article.title(langCode),
         "slug"        -> article.slug(langCode),
-        "image"       -> article.image(langCode),
+        "image"       -> article.image(langCode).map(imageUrl),
         "intro"       -> article.intro(langCode),
         "body"        -> article.body(langCode),
         "langs"       -> article.langCodes,
@@ -75,15 +77,18 @@ final class JsonView(
   def pagerData(
       preview: Article.Preview,
       langCode: Article.Lang.Code,
+      imageUrl: String => String,
   ) =
     Json
       .obj(
         "id"          -> preview.id,
         "title"       -> preview.title(langCode),
         "slug"        -> preview.slug(langCode),
-        "image"       -> preview.image(langCode),
+        "image"       -> preview.image(langCode).map(imageUrl),
         "publishedAt" -> preview.publishedAt,
-        "author"      -> preview.author,
+        "author"      -> lightUserApi.sync(preview.author),
+        "langs"       -> preview.langCodes,
+        "categories"  -> preview.categories.map(_.key),
       )
 
 }

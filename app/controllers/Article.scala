@@ -8,7 +8,9 @@ import views._
 
 import lila.api.Context
 import lila.app._
+import lila.app.templating.Environment.urlOrImageStorageUrl
 import lila.article.{ Article => ArticleModel }
+import lila.common.ImageStorage.Imgproxy
 import lila.common.paginator.Paginator
 import lila.common.paginator.PaginatorJson
 
@@ -30,7 +32,7 @@ final class Article(env: Env) extends LilaController(env) {
       ) flatMap { pag =>
         negotiate(
           html = Ok(html.article.list.recent(pag, l, categ)).fuccess,
-          json = apiArticles(pag),
+          json = apiArticles(pag, l),
         )
       }
     }
@@ -52,7 +54,7 @@ final class Article(env: Env) extends LilaController(env) {
       ) flatMap { pag =>
         negotiate(
           html = Ok(html.article.list.best(pag, l, categ)).fuccess,
-          json = apiArticles(pag),
+          json = apiArticles(pag, l),
         )
       }
     }
@@ -336,21 +338,20 @@ final class Article(env: Env) extends LilaController(env) {
 
   def discuss(id: String) =
     Open { implicit ctx =>
+      def toTopic(categ: String, topic: String) =
+        negotiate(
+          html = Redirect(routes.ForumTopic.show(categ, topic)).fuccess,
+          json = JsonOk(Json.obj("categ" -> categ, "topic" -> topic)).fuccess,
+        )
       env.forum.topicRepo.byTree(discussCategSlug, id) flatMap {
-        case Some(topic) =>
-          fuccess(
-            Redirect(routes.ForumTopic.show(topic.categId, topic.slug)),
-          )
+        case Some(topic) => toTopic(topic.categId, topic.slug)
         case _ =>
           api.byId(id) flatMap {
             // fallback for articles published before topics were made on publish
             case Some(art) if art.published && !art.isSystemPage =>
-              if (ctx.isAuth)
-                makeDiscussTopic(art) inject Redirect(
-                  routes.ForumTopic.show(discussCategSlug, art.id),
-                )
+              if (ctx.isAuth) makeDiscussTopic(art) >> toTopic(discussCategSlug, art.id)
               else authenticationFailed
-            case _ => NotFound.fuccess
+            case _ => negotiate(html = NotFound.fuccess, json = notFoundJson())
           }
       }
     }
@@ -367,7 +368,8 @@ final class Article(env: Env) extends LilaController(env) {
             ) =>
           negotiate(
             html = Ok(html.article.show(art, api.renderMarkdown(art, lang), lang, liked)).fuccess,
-            json = JsonOk(env.article.jsonView(art, lang, liked)).fuccess,
+            json = env.user.lightUserApi.preloadOne(art.author) inject
+              JsonOk(env.article.jsonView(art, lang, liked, imageUrl(1280, 720))),
           )
         case _ => notFound
       }
@@ -458,16 +460,25 @@ final class Article(env: Env) extends LilaController(env) {
       case _ => fuccess(Unauthorized)
     }
 
-  private def apiArticles(pager: Paginator[ArticleModel.Preview])(implicit ctx: Context) = {
-    implicit val pagerWriter = Writes[ArticleModel.Preview] { p =>
-      val lang = ArticleModel.Lang.resolve(p.langCodes, ctx.lang)
-      env.article.jsonView.pagerData(p, lang)
-    }
-    Ok(
+  private def apiArticles(
+      pager: Paginator[ArticleModel.Preview],
+      listLang: Option[ArticleModel.Lang.Code] = none,
+  )(implicit ctx: Context) = {
+    val desired = listLang | ArticleModel.Lang.toLangCode(ctx.lang)
+    env.user.lightUserApi.preloadMany(pager.currentPageResults.map(_.author)) inject Ok(
       Json.obj(
-        "paginator" -> PaginatorJson(pager),
+        "paginator" -> PaginatorJson(pager mapResults { p =>
+          env.article.jsonView.pagerData(
+            p,
+            ArticleModel.Lang.resolve(p.langCodes, desired),
+            imageUrl(560, 315),
+          )
+        }),
       ),
-    ).fuccess
+    )
   }
+
+  private def imageUrl(width: Int, height: Int)(image: String) =
+    urlOrImageStorageUrl(image, Imgproxy.opts(width, height, quality = 80).some)
 
 }
