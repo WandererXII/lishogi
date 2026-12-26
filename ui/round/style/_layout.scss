@@ -99,8 +99,13 @@
       'uchat . under under';
     grid-gap: 0;
 
+    /* end the chat level with the board, not with the controls below the table */
+    &__side {
+      margin-bottom: uniboard.$col3-uniboard-controls;
+    }
+
     &__underchat {
-      margin-top: 2vmin;
+      margin-top: calc(2vmin - #{uniboard.$col3-uniboard-controls});
     }
 
     &__underboard {
