@@ -98,17 +98,20 @@
     }
 
     a {
-      flex: 1 0 3.75rem;
+      flex: 0 0 4rem;
       font-size: 1.5em;
-      line-height: 3em;
+      height: calc(4rem - 1px); // with the border, same as .ricons
+      line-height: calc(4rem - 1px);
       background: theme.$c-bg-box;
     }
 
     .accept {
+      border-left: theme.$border;
       color: theme.$c-good;
     }
 
     .decline {
+      border-right: theme.$border;
       color: theme.$c-bad;
     }
 
@@ -123,6 +126,7 @@
 
     @include breakpoint.breakpoint(local.$mq-col1) {
       a {
+        height: auto;
         line-height: 1.6em;
         flex: 0 0 2.5rem;
         padding: 0.2em 1.2em;
@@ -202,6 +206,11 @@
 
     a {
       order: 1;
+    }
+
+    .accept {
+      border-left: none;
+      border-right: theme.$border;
     }
   }
 
