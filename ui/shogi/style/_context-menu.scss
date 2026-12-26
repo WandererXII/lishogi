@@ -55,6 +55,7 @@
 
   .glyphs {
     display: flex;
+    border-bottom: theme.$border;
 
     a {
       flex: 1;
