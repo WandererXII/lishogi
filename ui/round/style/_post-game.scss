@@ -1,0 +1,129 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/theme';
+@use 'local';
+
+.round__postgame {
+  --panel-height: 30vh;
+
+  @include breakpoint.breakpoint(local.$mq-col2) {
+    --panel-height: 240px;
+  }
+
+  &__menu > span {
+    @extend %roboto;
+
+    flex: 1;
+    height: 2.3em;
+    font-size: 1.15em;
+  }
+
+  &__panels {
+    @extend %box-neat;
+
+    min-height: var(--panel-height);
+    background: theme.$c-bg-box;
+
+    > div:not(.active) {
+      display: none;
+    }
+  }
+
+  .computer-analysis {
+    @extend %flex-center;
+
+    position: relative;
+    justify-content: center;
+    min-height: var(--panel-height);
+  }
+
+  .chart-container {
+    width: 100%;
+    height: var(--panel-height);
+    overflow: hidden;
+    padding: 1rem 0;
+    cursor: pointer;
+  }
+
+  .chart-loader {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    position: absolute;
+    top: 91px;
+    left: -1px;
+    padding: 7px 10px;
+    font-size: 0.9em;
+    line-height: 20px;
+    background: theme.$c-bg-box;
+    border: theme.$border;
+    border-radius: 0 99px 99px 0;
+    box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.3);
+
+    span {
+      @extend %nowrap-hidden;
+
+      width: 100px;
+      transition: 0.5s;
+    }
+
+    .ddloader {
+      flex: none;
+    }
+  }
+
+  &:hover .chart-loader span {
+    width: 0;
+    opacity: 0;
+  }
+
+  .game-export {
+    padding: 1.5em 1.2em;
+  }
+
+  .sfen {
+    display: block;
+    margin-bottom: 2rem;
+
+    input {
+      display: block;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+  }
+
+  .downloads {
+    display: flex;
+    gap: 1rem;
+
+    .button {
+      flex: 1;
+      padding: 1em 0;
+    }
+  }
+
+  .notation-options {
+    margin: 0.5rem 0 1rem;
+    text-align: center;
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 1rem;
+      padding: 0.1rem 0.3rem 0.3rem;
+      cursor: pointer;
+      user-select: none;
+
+      &.disabled {
+        cursor: default;
+        opacity: 0.7;
+      }
+    }
+
+    input {
+      @extend %checkbox;
+
+      margin-right: 0.3em;
+    }
+  }
+}

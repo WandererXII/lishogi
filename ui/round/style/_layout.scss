@@ -48,6 +48,15 @@
     'uchat'
     'under';
 
+  &:has(.round__postgame__menu) {
+    grid-template-areas:
+      'app'
+      'post'
+      'side'
+      'uchat'
+      'under';
+  }
+
   &__app {
     grid-area: app;
   }
@@ -68,6 +77,14 @@
     grid-area: uchat;
   }
 
+  &__postgame {
+    grid-area: post;
+
+    &:empty {
+      display: none;
+    }
+  }
+
   @include breakpoint.breakpoint(local.$mq-col2) {
     grid-template-columns: 1fr uniboard.$col2-uniboard-table;
     grid-template-rows: auto fit-content(0) fit-content(0);
@@ -76,6 +93,15 @@
       'under side'
       'under uchat'
       'under .';
+
+    &:has(.round__postgame__menu) {
+      grid-template-rows: auto fit-content(0) fit-content(0) auto;
+      grid-template-areas:
+        'app   app'
+        'post  side'
+        'post  uchat'
+        'under uchat';
+    }
 
     &__app {
       justify-self: center;
@@ -89,6 +115,16 @@
       display: block;
       width: var(--col2-uniboard-main-size);
     }
+
+    /* next to the controls below the table */
+    &__postgame {
+      width: var(--col2-uniboard-main-size);
+      margin-top: calc(-1 * #{uniboard.$col2-uniboard-controls});
+    }
+
+    &:has(.keyboard-move) &__postgame {
+      margin-top: 0;
+    }
   }
 
   @include breakpoint.breakpoint(local.$mq-col3) {
@@ -99,6 +135,14 @@
       'uchat . under under';
     grid-gap: 0;
 
+    &:has(.round__postgame__menu) {
+      grid-template-rows: fit-content(0);
+      grid-template-areas:
+        'side  . app   app'
+        'uchat . post  post'
+        'uchat . under under';
+    }
+
     /* end the chat level with the board, not with the controls below the table */
     &__side {
       margin-bottom: uniboard.$col3-uniboard-controls;
@@ -106,6 +150,15 @@
 
     &__underchat {
       margin-top: calc(2vmin - #{uniboard.$col3-uniboard-controls});
+    }
+
+    &__postgame {
+      width: var(--col3-uniboard-main-size);
+      margin-top: calc(#{variables.$block-gap + 1} - #{uniboard.$col3-uniboard-controls});
+    }
+
+    &:has(.keyboard-move) &__postgame {
+      margin-top: variables.$block-gap;
     }
 
     &__underboard {

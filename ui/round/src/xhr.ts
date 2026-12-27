@@ -17,6 +17,10 @@ export function challengeRematch(gameId: string): Promise<void> {
   return window.lishogi.xhr.json('POST', `/challenge/rematch-of/${gameId}`);
 }
 
+export function requestAnalysis(gameId: string): Promise<string> {
+  return window.lishogi.xhr.text('POST', `/${gameId}/request-analysis`);
+}
+
 export function saveForecasts(
   gameId: string,
   json: ForecastStep[][],

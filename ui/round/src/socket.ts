@@ -105,6 +105,7 @@ export function make(send: Socket.Send, ctrl: RoundController): RoundSocket {
       ctrl.redraw();
     },
     endData: ctrl.endWithData,
+    analysisProgress: ctrl.postGame.onAnalysisProgress,
     rematchOffer(by: Color | null) {
       ctrl.challengeRematched = false;
       ctrl.data.player.offeringRematch = by === ctrl.data.player.color;

@@ -64,6 +64,7 @@ import type {
 import * as keyboard from './keyboard';
 import MoveOn from './move-on';
 import MoveTimes from './move-times';
+import PostGameController from './post-game';
 import * as round from './round';
 import { make as makeSocket, type RoundSocket } from './socket';
 import * as speech from './speech';
@@ -104,6 +105,7 @@ export default class RoundController {
   variations: VariationsController;
   ceval: CevalController;
   moveTimes: MoveTimes;
+  postGame: PostGameController;
   readonly localGlyphs: Map<Tree.Path, Tree.Glyph[]> = new Map();
 
   firstSeconds = true;
@@ -149,6 +151,7 @@ export default class RoundController {
     this.goneBerserk[d.player.color] = d.player.berserk;
     this.goneBerserk[d.opponent.color] = d.opponent.berserk;
     this.moveTimes = new MoveTimes(this);
+    this.postGame = new PostGameController(this);
 
     this.shogiground = Shogiground(ground.makeConfig(this));
     this.setAutoShapes();
@@ -202,6 +205,10 @@ export default class RoundController {
       this.cancelMoveOrDrop();
       this.jump(this.mainlinePathToPly(Number.parseInt(ply)));
       this.redraw();
+    });
+
+    li.pubsub.on('analysis.chart.click', (index: number) => {
+      this.userJumpPly(this.tree.root.ply + index + 1);
     });
 
     li.pubsub.on('zen', () => {

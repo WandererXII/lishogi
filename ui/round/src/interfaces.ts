@@ -113,6 +113,11 @@ export interface ApiEnd {
   illegalUsi?: Usi;
 }
 
+export interface AnalysisProgress {
+  analysis: { partial?: boolean };
+  tree: Tree.Node;
+}
+
 interface Pref {
   animationDuration: number;
   clockSound: boolean;

@@ -7,6 +7,8 @@ import type { ApiUsi } from './interfaces';
 
 // the server sends the move times on load, the ones of later moves are worked out here
 export default class MoveTimes {
+  // after each move seen on this page
+  readonly clocks: { centis: Centis; periods: number }[] = [];
   private turnStart!: Millis;
   private remaining: Seconds = 0; // on the clock at the start of the turn
   private sentAt?: Millis;
@@ -49,6 +51,12 @@ export default class MoveTimes {
       const seconds = index < 2 ? 0 : this.clockSeconds(color, o.clock);
       d.game.moveCentis[index] = Math.round(Math.max(0, seconds) * 100);
     }
+
+    if (d.clock && o.clock)
+      this.clocks[index] = {
+        centis: Math.round(o.clock[color] * 100),
+        periods: color === 'sente' ? o.clock.sPer : o.clock.gPer,
+      };
 
     const ownTurn = !d.player.spectator && next === d.player.color;
     this.startTurn(o.clock?.[next], ownTurn ? 0 : (o.clock?.lag ?? 0) * 10);
