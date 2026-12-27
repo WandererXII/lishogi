@@ -41,10 +41,10 @@
   <string name="analysisRequestDeclined" comment="Popup alert or screen reader notice after a computer analysis request is refused by rate limits.">A solicitude de análise por computador foi rexeitada. Pode ser que chegases ó límite diario ou que teñas unha análise executándose.</string>
   <string name="allSyncMembersRemainOnTheSamePosition" comment="Tooltip of the SYNC toggle button in a study. Keep SYNC as is; it is the button's label.">Todos os membros sincronizados permanecen na mesma posición</string>
   <string name="shareChanges" comment="Tooltip of the REC toggle button: while on, the reader's moves and edits are sent to everyone watching and saved.">Comparte os cambios cos espectadores e gárdaos no servidor</string>
-  <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table).">Primeiro</string>
+  <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table).">Primeira</string>
   <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications).">Anterior</string>
   <string name="next" comment="Tooltip of a pager button: go to the next page (tournaments, notifications).">Seguinte</string>
-  <string name="last" comment="Tooltip of a pager button: go to the last page (tournament standings or table).">Último</string>
+  <string name="last" comment="Tooltip of a pager button: go to the last page (tournament standings or table).">Última</string>
   <string name="shareAndExport" comment="Tooltip of the study tab with links, embed code and downloads.">Compartir e exportar</string>
   <string name="cloneStudy" comment="Button that copies a study into a new one owned by the reader, and title of the confirmation page followed by the study name. Verb.">Clonar</string>
   <string name="chapterKif" comment="Button downloading the current chapter as a KIF file. KIF is a shogi record format; do not translate it.">KIF do capítulo</string>
