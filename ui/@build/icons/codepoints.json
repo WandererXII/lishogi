@@ -9,7 +9,6 @@
   "bell": 61704,
   "berserk": 61705,
   "book": 61706,
-  "broadcast": 61707,
   "bullseye": 61708,
   "call": 61709,
   "cancel": 61710,
@@ -45,7 +44,6 @@
   "heart_full": 61740,
   "heart_outline": 61741,
   "info_circle": 61742,
-  "ink_pen": 61743,
   "kyotoshogi": 61744,
   "last": 61745,
   "left": 61746,
@@ -87,7 +85,6 @@
   "streak": 61783,
   "study": 61784,
   "surrender": 61785,
-  "table": 61786,
   "tag": 61787,
   "talk_alt": 61788,
   "talk": 61789,
@@ -102,8 +99,8 @@
   "trophy": 61798,
   "up_right": 61799,
   "up": 61800,
-  "upgrade": 61801,
   "upload_cloud": 61802,
   "view": 61803,
-  "warning": 61804
+  "warning": 61804,
+  "cpu": 61782
 }
