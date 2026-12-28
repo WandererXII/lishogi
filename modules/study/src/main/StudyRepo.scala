@@ -171,11 +171,18 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
       ids.distinct.flatMap(byId.get)
     }
 
+  private val recentStudyProjection = $doc(
+    F.name       -> true,
+    F.visibility -> true,
+    F.icon       -> true,
+    F.updatedAt  -> true,
+  )
+
   def recentByOwner(userId: User.ID, nb: Int) =
     coll {
-      _.find(selectOwnerId(userId), idNameProjection.some)
+      _.find(selectOwnerId(userId), recentStudyProjection.some)
         .sort($sort desc F.updatedAt)
-        .cursor[Study.IdName](readPref)
+        .cursor[Study.RecentStudy](readPref)
         .list(nb)
     }
 
@@ -198,9 +205,9 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
 
   def recentByContributor(userId: User.ID, nb: Int) =
     coll {
-      _.find(selectContributorId(userId), idNameProjection.some)
+      _.find(selectContributorId(userId), recentStudyProjection.some)
         .sort($sort desc F.updatedAt)
-        .cursor[Study.IdName](readPref)
+        .cursor[Study.RecentStudy](readPref)
         .list(nb)
     }
 

@@ -121,6 +121,16 @@ object Study {
     def id = _id
   }
 
+  case class RecentStudy(
+      _id: Id,
+      name: Name,
+      visibility: Visibility,
+      icon: Option[String],
+      updatedAt: DateTime,
+  ) {
+    def id = _id
+  }
+
   case class MiniStudy(_id: Id, name: String, likes: Likes, createdAt: DateTime) {
     def id = _id
   }

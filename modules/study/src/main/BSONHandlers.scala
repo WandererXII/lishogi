@@ -432,6 +432,10 @@ object BSONHandlers {
   implicit private[study] val RankBSONHandler: BSONHandler[Rank] =
     dateIsoHandler[Rank](Iso[DateTime, Rank](Rank.apply, _.value))
 
+  import Study.RecentStudy
+  implicit val RecentStudyBSONHandler: BSONDocumentHandler[RecentStudy] =
+    Macros.handler[RecentStudy]
+
   import Study.MiniStudy
   implicit val StudyMiniBSONHandler: BSONDocumentHandler[MiniStudy] = Macros.handler[MiniStudy]
 

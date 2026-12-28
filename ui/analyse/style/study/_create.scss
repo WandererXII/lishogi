@@ -1,45 +1,83 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/media-queries';
+@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/theme';
 
 .study-create {
-  form h2 {
-    font-size: 1.6em;
-    margin-bottom: 1em;
+  h1 {
+    margin: 0 0 2rem;
   }
 
-  button.new {
-    margin: 1.5em auto;
-    display: block;
-    font-size: 2em;
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2em;
+    color: theme.$c-font-dim;
   }
 
-  .studies {
+  &__new {
+    width: 100%;
+    padding: 1.2rem;
+    font-size: 1.3em;
+  }
+
+  &__lists {
     display: flex;
-    flex-flow: row nowrap;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2.5rem;
 
-    > div {
-      flex: 0 1 50%;
-      overflow: hidden;
-
-      &:last-child {
-        margin-left: 20px;
-      }
+    @include breakpoint.breakpoint(media-queries.$mq-small) {
+      flex-direction: row;
     }
 
-    button {
-      font-size: 1.1em;
-      width: 100%;
-      text-align: left;
-      overflow: hidden;
-      margin-bottom: 0.33rem;
-      padding: 1rem;
-      text-transform: none;
-      background: theme.$c-bg-zebra;
-      color: theme.$c-font;
+    section {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
 
-      &:hover {
-        background: theme.$c-bg-zebra2;
-        color: theme.$c-font-clear;
-      }
+  &__study {
+    @extend %flex-center-nowrap, %box-radius;
+
+    gap: 0.8rem;
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 0;
+    background: none;
+    color: theme.$c-font;
+    text-align: left;
+    cursor: pointer;
+
+    @include mixins.transition;
+
+    .extra-icon {
+      flex: 0 0 2rem;
+      height: 2rem;
+      color: theme.$c-primary;
+    }
+
+    .name {
+      @extend %nowrap-ellipsis;
+
+      flex: 1 1 auto;
+      font-size: 1.1em;
+    }
+
+    .private {
+      color: theme.$c-brag;
+    }
+
+    time {
+      flex: 0 0 auto;
+      font-size: 0.9em;
+      color: theme.$c-font-dim;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: theme.$m-primary_bg-box_mix_15;
+      color: theme.$c-font-clear;
     }
   }
 }
