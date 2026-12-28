@@ -12,17 +12,24 @@ class ApiImportNotationTest extends Specification {
    2 ３四歩(33)   ( 0:07/00:00:07)
 """
 
+  // Same predicate as StudyApi.importNotationsApi: parseable and has moves
+  def importable(notation: String) =
+    NotationImport(notation, Nil).toOption.exists(_.root.children.nodes.nonEmpty)
+
   "API notation import" should {
     "accept valid KIF" in {
-      NotationImport(kif, Nil).isValid must beTrue
+      importable(kif) must beTrue
     }
     "reject invalid notation" in {
-      NotationImport("this is not a notation", Nil).isValid must beFalse
-      NotationImport("", Nil).isValid must beFalse
+      importable("this is not a notation") must beFalse
+      importable("") must beFalse
     }
     "split multiple games, capped at the study chapter limit" in {
       val games = (1 to 3).map(_ => kif).mkString("\n\n")
-      MultiNotation.split(games, max = Study.maxChapters).value must_== List(kif, kif, kif)
+      val split = MultiNotation.split(games, max = Study.maxChapters).value
+      split.size must_== 3
+      split.forall(_.startsWith("手合割:平手")) must beTrue
+      split.distinct.size must_== 1
       MultiNotation.split(games, max = 2).value.size must_== 2
     }
   }

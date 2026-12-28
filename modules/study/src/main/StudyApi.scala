@@ -712,7 +712,10 @@ final class StudyApi(
             if (count + notations.size > Study.maxChapters)
               fuccess(Left(ImportNotationsError.StudyFull))
             else
-              notations.find(notation => !NotationImport(notation, Nil).isValid) match {
+              // isValid alone accepts comment-only text; require at least one move
+              notations.find(notation =>
+                !NotationImport(notation, Nil).toOption.exists(_.root.children.nodes.nonEmpty)
+              ) match {
                 case Some(notation) =>
                   fuccess(
                     Left(
