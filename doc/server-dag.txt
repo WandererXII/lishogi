@@ -60,5 +60,5 @@ bot:         round
 bookmark:    round
 article:     notify
 appeal:      user
-api:         bookmark, bot, challenge, coach, forumSearch, lobby, plan, streamer, studySearch, teamSearch, timeline
+api:         bookmark, bot, challenge, coach, forumSearch, lobby, plan, streamer, studySearch, teamSearch
 activity:    forum, study, team

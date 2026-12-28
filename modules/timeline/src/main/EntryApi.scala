@@ -1,21 +1,16 @@
 package lila.timeline
 
-import scala.concurrent.duration._
-
 import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
 
 import lila.common.config.Max
 import lila.db.dsl._
-import lila.hub.actorApi.timeline.Atom
-import lila.memo.CacheApi._
 import lila.user.User
 
 final class EntryApi(
     coll: Coll,
     userMax: Max,
-    cacheApi: lila.memo.CacheApi,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import Entry._
@@ -23,10 +18,10 @@ final class EntryApi(
   private val projection = $doc("users" -> false)
 
   def userEntries(userId: User.ID): Fu[Vector[Entry]] =
-    userEntries(userId, userMax) flatMap broadcast.interleave
+    userEntries(userId, userMax)
 
   def moreUserEntries(userId: User.ID, nb: Max): Fu[Vector[Entry]] =
-    userEntries(userId, nb) flatMap broadcast.interleave
+    userEntries(userId, nb)
 
   private def userEntries(userId: User.ID, max: Max): Fu[Vector[Entry]] =
     (max.value > 0) ?? coll
@@ -73,44 +68,4 @@ final class EntryApi(
         multi = true,
       )
       .void
-
-  // entries everyone can see
-  // they have no db `users` field
-  object broadcast {
-
-    private val cache = cacheApi.unit[Vector[Entry]] {
-      _.refreshAfterWrite(1 hour)
-        .buildAsyncFuture(_ => fetch)
-    }
-
-    private def fetch: Fu[Vector[Entry]] =
-      coll
-        .find(
-          $doc(
-            "users" $exists false,
-            "date" $gt DateTime.now.minusWeeks(2),
-          ),
-        )
-        .sort($sort desc "date")
-        .cursor[Entry](ReadPreference.primary) // must be on primary for cache refresh to work
-        .vector(1)
-
-    private[EntryApi] def interleave(entries: Vector[Entry]): Fu[Vector[Entry]] =
-      cache.getUnit map { bcs =>
-        bcs.headOption.fold(entries) { mostRecentBc =>
-          val interleaved = {
-            val oldestEntry = entries.lastOption
-            if (oldestEntry.fold(true)(_.date isBefore mostRecentBc.date))
-              (entries ++ bcs).sortBy(-_.date.getMillis)
-            else entries
-          }
-          // sneak recent broadcast at first place
-          if (mostRecentBc.date.isAfter(DateTime.now minusDays 1))
-            mostRecentBc +: interleaved.filter(mostRecentBc !=)
-          else interleaved
-        }
-      }
-
-    def insert(atom: Atom): Funit = coll.insert.one(Entry make atom).void >>- cache.invalidateUnit()
-  }
 }

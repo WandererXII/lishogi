@@ -19,7 +19,6 @@ final class Env(
     appConfig: Configuration,
     db: lila.db.Db,
     relationApi: lila.relation.RelationApi,
-    cacheApi: lila.memo.CacheApi,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: ActorSystem,
@@ -29,7 +28,6 @@ final class Env(
 
   lazy val entryApi = new EntryApi(
     coll = db(CollName("timeline_entry")),
-    cacheApi = cacheApi,
     userMax = config.userDisplayMax,
   )
 
@@ -50,13 +48,4 @@ final class Env(
   lila.common.Bus.subscribeFun("shadowban") { case lila.hub.actorApi.mod.Shadowban(userId, true) =>
     entryApi.removeRecentFollowsBy(userId).unit
   }
-
-  def cli =
-    new lila.common.Cli {
-      def process = { case "broadcast" :: msgWords =>
-        entryApi.broadcast.insert(
-          lila.hub.actorApi.timeline.SystemNotification(msgWords mkString " "),
-        ) inject "done!"
-      }
-    }
 }

@@ -121,8 +121,6 @@ object timeline {
         case StreamStart(id, name) =>
           views.html.streamer.bits
             .redirectLink(id)(cls := "text", dataIcon := Icons.mic)(trans.xStartedStreaming(name))
-        case SystemNotification(text) =>
-          div(cls := "text system-notification", dataIcon := Icons.cogs)(text)
         case ArticlePublished(author, id) =>
           a(cls := "text", href := routes.Article.showRedirect(id), dataIcon := Icons.article)(
             trans.article.newArticleByX(
