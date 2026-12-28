@@ -589,30 +589,30 @@ final class Study(
                   .importNotationsApi(StudyModel.Id(id), notations)(
                     lila.study.actorApi.Who(me.id, lila.socket.Socket.Sri("")),
                   ) map {
-                    case Left(lila.study.ImportNotationsError.NotFound) =>
-                      notFoundJsonSync()
-                    case Left(lila.study.ImportNotationsError.Forbidden) =>
-                      Forbidden(
-                        jsonError("You don't have permission to add chapters to this study"),
-                      )
-                    case Left(lila.study.ImportNotationsError.StudyFull) =>
-                      BadRequest(
-                        jsonError(
-                          s"This study already has the maximum of ${StudyModel.maxChapters} chapters",
-                        ),
-                      )
-                    case Left(lila.study.ImportNotationsError.Invalid(message)) =>
-                      BadRequest(jsonError(message))
-                    case Right(chapters) =>
-                      Ok(
-                        Json.obj(
-                          "studyId" -> id,
-                          "chapters" -> chapters.map { c =>
-                            Json.obj("id" -> c.id.value, "name" -> c.name.value)
-                          },
-                        ),
-                      )
-                  }
+                  case Left(lila.study.ImportNotationsError.NotFound) =>
+                    notFoundJsonSync()
+                  case Left(lila.study.ImportNotationsError.Forbidden) =>
+                    Forbidden(
+                      jsonError("You don't have permission to add chapters to this study"),
+                    )
+                  case Left(lila.study.ImportNotationsError.StudyFull) =>
+                    BadRequest(
+                      jsonError(
+                        s"This study already has the maximum of ${StudyModel.maxChapters} chapters",
+                      ),
+                    )
+                  case Left(lila.study.ImportNotationsError.Invalid(message)) =>
+                    BadRequest(jsonError(message))
+                  case Right(chapters) =>
+                    Ok(
+                      Json.obj(
+                        "studyId" -> id,
+                        "chapters" -> chapters.map { c =>
+                          Json.obj("id" -> c.id.value, "name" -> c.name.value)
+                        },
+                      ),
+                    )
+                }
               }(rateLimitedImportFu)
             }(rateLimitedImportFu)
           },

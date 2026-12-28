@@ -693,8 +693,8 @@ final class StudyApi(
       addChapter(studyId, data, sticky)(who)
     }
 
-  /** API import: unlike the web import, reject (without creating any chapter)
-    * non-contributors, invalid notation, and imports exceeding the chapter limit.
+  /** API import: unlike the web import, reject (without creating any chapter) non-contributors,
+    * invalid notation, and imports exceeding the chapter limit.
     */
   def importNotationsApi(
       studyId: Study.Id,
@@ -714,7 +714,7 @@ final class StudyApi(
             else
               // isValid alone accepts comment-only text; require at least one move
               notations.find(notation =>
-                !NotationImport(notation, Nil).toOption.exists(_.root.children.nodes.nonEmpty)
+                !NotationImport(notation, Nil).toOption.exists(_.root.children.nodes.nonEmpty),
               ) match {
                 case Some(notation) =>
                   fuccess(
@@ -735,7 +735,9 @@ final class StudyApi(
                   chapterRepo.idNames(study.id).flatMap { before =>
                     importNotations(study.id, datas, sticky = false)(who) >>
                       chapterRepo.idNames(study.id).map { after =>
-                        Right(after.filterNot(afterChapter => before.exists(_.id == afterChapter.id)))
+                        Right(
+                          after.filterNot(afterChapter => before.exists(_.id == afterChapter.id)),
+                        )
                       }
                   }
               }
@@ -991,8 +993,8 @@ final class StudyApi(
 
 sealed trait ImportNotationsError
 object ImportNotationsError {
-  case object NotFound  extends ImportNotationsError
-  case object Forbidden extends ImportNotationsError
-  case object StudyFull extends ImportNotationsError
+  case object NotFound                extends ImportNotationsError
+  case object Forbidden               extends ImportNotationsError
+  case object StudyFull               extends ImportNotationsError
   case class Invalid(message: String) extends ImportNotationsError
 }
