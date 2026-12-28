@@ -131,8 +131,6 @@
 
   .setup-time.section {
     background: theme.$c-bg-zebra;
-    border-top: theme.$border;
-    border-bottom: theme.$border;
   }
 
   .setup-time-extra-toggle {
@@ -255,11 +253,9 @@
     @extend %box-radius-bottom;
 
     background: theme.$c-bg-zebra;
-    border-top: theme.$border;
     padding: 0.5em;
     width: 100%;
     text-align: center;
-    border-bottom: none;
 
     &-value {
       @extend %flex-center;
