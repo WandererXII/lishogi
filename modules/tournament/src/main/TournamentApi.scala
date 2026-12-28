@@ -108,9 +108,9 @@ final class TournamentApi(
       val joinedSince = fresh.nbPlayers > 0 && old.nbPlayers == 0
       val startsAt    = if (fresh.isCreated) data.startDate | fresh.startsAt else fresh.startsAt
       // the entered finish date holds even if the tournament started in the meantime
-      def minutes = data.finishDate.ifTrue(fresh.hasArrangements).fold(data.realMinutes) { fd =>
-        ((fd.getMillis - startsAt.getMillis) / 60000).toInt
-      }
+      def minutes = data.finishDate
+        .ifTrue(fresh.hasArrangements)
+        .fold(data.realMinutes)(TournamentForm.minutesBetween(startsAt, _))
       val keepPosition = !fresh.isCreated ||
         (joinedSince && (fresh.mode.rated || data.realVariant != fresh.variant))
       val tour = fresh

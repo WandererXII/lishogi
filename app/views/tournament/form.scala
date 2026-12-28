@@ -134,7 +134,8 @@ object form {
         t.conditions.list.nonEmpty || t.candidatesOnly || t.maxPlayers.isDefined || t.isPrivate,
       ) || form.errors.exists(e =>
         List("conditions", "candidatesOnly", "password", "maxPlayers")
-          .exists(k => e.key == k || e.key.startsWith(s"$k.")),
+          .exists(k => e.key == k || e.key.startsWith(s"$k.")) ||
+          e.message == "tourInvalidMaxPlayers",
       )).some,
     )(
       errMsg(form("conditions")),

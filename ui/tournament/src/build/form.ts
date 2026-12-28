@@ -53,9 +53,13 @@ window.lishogi.ready.then(() => {
   document
     .querySelectorAll<HTMLInputElement>('main form .flatpickr')
     .forEach((el: HTMLInputElement) => {
+      // server limits: start within a year, up to a third of a year long
+      const maxDate = new Date();
+      maxDate.setFullYear(maxDate.getFullYear() + 1);
+      if (el.id === 'form3-finishDate') maxDate.setDate(maxDate.getDate() + 122);
       const fp = window.flatpickr(el, {
         minDate: !el.value ? new Date(Date.now() + 1000 * 60) : undefined,
-        maxDate: new Date(Date.now() + 1000 * 3600 * 24 * 31 * 3),
+        maxDate,
         dateFormat: 'Z',
         altInput: true,
         altFormat: 'Y-m-d h:i K',

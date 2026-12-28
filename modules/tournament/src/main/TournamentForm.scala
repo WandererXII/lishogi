@@ -74,7 +74,7 @@ final class TournamentForm {
     Constraints maxLength 30,
     Constraints.pattern(
       regex = """[\p{L}\p{N}-\s:,;_]+""".r,
-      error = "error.unknown",
+      error = "invalidCharacters",
     ),
     Constraint[String] { (t: String) =>
       if (t.toLowerCase contains "lishogi")
@@ -185,10 +185,13 @@ final class TournamentForm {
       .verifying("tourDurationTooLong", _.validNotExcessiveDuration)
       .verifying("tourTeamBattleArenaOnly", _.validTeamBattleFormat)
       .verifying("tourTeamBattleNoCandidates", _.validCandidates)
-      .verifying(
-        "tourInvalidMaxPlayers",
-        _.validMaxPlayers,
-      )
+      .verifying(Constraint[TournamentSetup] { (s: TournamentSetup) =>
+        if (s.validMaxPlayers) validation.Valid
+        else
+          validation.Invalid(
+            validation.ValidationError("tourInvalidMaxPlayers", Format.maxPlayers(s.realFormat)),
+          )
+      })
 }
 
 object TournamentForm {
@@ -198,6 +201,10 @@ object TournamentForm {
   val minutes =
     (20 to 60 by 5) ++ (70 to 120 by 10) ++ (150 to 360 by 30) ++ (420 to 600 by 60) :+ 720
   val minutesDefault = 60
+
+  // rounds up: the date picker drops the milliseconds, and the seconds once opened
+  def minutesBetween(start: DateTime, finish: DateTime): Int =
+    math.ceil((finish.getMillis - start.getMillis) / 60000d).toInt
 
   val validVariants =
     List(Standard, Minishogi, Chushogi, Annanshogi, Kyotoshogi, Checkshogi, Dobutsu)
@@ -243,12 +250,7 @@ private[tournament] case class TournamentSetup(
 
   def realMinutes = finishDate
     .ifTrue(realFormat != Format.Arena)
-    .map { fd =>
-      ((fd.getMillis - realStartDate.getMillis) / 60000)
-        .atLeast(Int.MinValue.toLong)
-        .atMost(Int.MaxValue.toLong)
-        .toInt
-    }
+    .map(TournamentForm.minutesBetween(realStartDate, _))
     .orElse(minutes)
     .getOrElse(TournamentForm.minutesDefault)
 
