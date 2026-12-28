@@ -3,6 +3,7 @@ package controllers
 import java.nio.charset.StandardCharsets.UTF_8
 import scala.concurrent.duration._
 
+import play.api.data.Form
 import play.api.data.Forms._
 import play.api.libs.json._
 import play.api.mvc._
