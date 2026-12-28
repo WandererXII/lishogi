@@ -1,6 +1,6 @@
 // Originally from https://github.com/lichess-org/lila/blob/32386c7bfd7bdd617d30a2af2838ec3c687edb6d/ui/.build/src/i18n.ts
-// Must match CLDR plural rules (Intl.PluralRules) for whole numbers, since Crowdin creates
-// plural slots from CLDR. Keep in sync with modules/i18n/src/main/I18nQuantity.scala.
+// Must match CLDR plural rules (Intl.PluralRules) for whole numbers, since translations
+// use CLDR plural slots. Keep in sync with modules/i18n/src/main/I18nQuantity.scala.
 // Only covers languages in constants.ts, anything else gets the default rule.
 // Fractional counts (e.g. 1.5 seconds) go to Intl.PluralRules.
 export function quantity(lang: string): string {

@@ -132,7 +132,7 @@ private object Registry {
       println(s"[warn] [i18n] Skipped translation $locale ${toKey(e, db)}: $str")
       None
     }
-    // crowdin escapes ' and " with \, and encodes &. We'll do it at runtime instead.
+    // translation files escape ' and " with \, and encode &. We'll do it at runtime instead.
     else Some(str.replace("\\'", "'").replace("\\\"", "\""))
 
   private def pluralMap(items: Map[String, String]): String =

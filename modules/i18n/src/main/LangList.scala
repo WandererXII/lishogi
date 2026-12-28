@@ -175,7 +175,6 @@ object LangList {
     translated.keys.toList.sortBy(l => langs.getOrElse(l, Int.MaxValue))
   }
 
-  // based on https://crowdin.com/project/lishogi
   // at least 80%, en not included
   private val mostlyTranslated =
     Set(

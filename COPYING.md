@@ -83,6 +83,5 @@ Lishogi as deployed on https://lishogi.org/ also uses these external services:
 - Fallback to [Google Fonts](https://fonts.google.com/)
 - [Google Cloud Messaging](https://developers.google.com/cloud-messaging/)
 - [PeerJS](https://peerjs.com/) for voice chat
-- [crowdin](https://crowdin.com/project/lishogi) for localization
 
 If something on this page is wrong or missing, please open an issue, I will try to resolve it as fast as possible.

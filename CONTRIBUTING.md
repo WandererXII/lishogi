@@ -21,6 +21,11 @@ Make sure to explain the feature in detail.
 
 ## Help translating Lishogi
 
-Check out [Lishogi on crowdin.com](https://crowdin.com/project/lishogi).
+Translations are XML files in this repository:
+
+- `translation/source/` has the English strings, with comments explaining where they are used.
+- `translation/dest/<file>/<locale>.xml` has the translations, e.g. `translation/dest/site/ja-JP.xml`.
+
+Edit the file for your language and open a pull request.
 
 The server needs to be updated for the changes to appear - so please be patient.

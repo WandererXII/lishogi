@@ -8,7 +8,7 @@ sealed private trait I18nQuantity
  * Originally ported from
  * https://github.com/populov/android-i18n-plurals/tree/master/library/src/main/java/com/seppius/i18n/plurals
  *
- * Must match CLDR plural rules for whole numbers, since Crowdin creates plural slots from CLDR.
+ * Must match CLDR plural rules for whole numbers, since translations use CLDR plural slots.
  * Keep in sync with ui/@build/i18n/src/quantity.ts
  * Only covers languages in LangList, anything else gets the default rule.
  */

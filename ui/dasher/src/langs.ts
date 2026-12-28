@@ -53,7 +53,7 @@ export function view(ctrl: LangsCtrl): VNode {
       'a.help.text',
       {
         attrs: {
-          href: 'https://crowdin.com/project/lishogi',
+          href: 'https://github.com/WandererXII/lishogi/blob/master/CONTRIBUTING.md#help-translating-lishogi',
           'data-icon': icons.heartFull,
         },
       },

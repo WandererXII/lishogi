@@ -81,7 +81,9 @@ object features {
             tr(check)(
               trans.availableInNbLanguages.plural(
                 lila.i18n.LangList.translated.size,
-                a(href := "https://crowdin.com/project/lishogi")(lila.i18n.LangList.translated.size),
+                a(
+                  href := "https://github.com/WandererXII/lishogi/blob/master/CONTRIBUTING.md#help-translating-lishogi",
+                )(lila.i18n.LangList.translated.size),
               ),
             ),
             tr(check)(
