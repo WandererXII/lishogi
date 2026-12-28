@@ -1,60 +1,21 @@
-@use 'pkg:common/abstract/extends';
-@use 'pkg:common/theme';
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'local';
 
 .lobby__forum {
-  .lobby__box__content {
-    height: 100%;
+  .excerpt {
+    display: none;
   }
 
-  ol {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+  @include breakpoint.breakpoint(local.$mq-col2) {
+    td.name {
+      width: auto;
+      max-width: 32ch;
+    }
 
-    li {
-      flex: 0 1 calc(100% / 8); /* Recent.scala fetches up to 8 posts */
-      display: flex;
-      align-items: center;
-      white-space: nowrap;
-
-      & + li {
-        border-top: theme.$border;
-      }
-
-      a.post_link {
-        display: flex;
-        align-items: center;
-        padding: 0.75em 1rem;
-        min-width: 0;
-        flex: 1;
-        color: theme.$c-font;
-      }
-
-      .post_topic {
-        font-weight: bold;
-        color: theme.$c-primary;
-        padding-right: 0.5rem;
-      }
-
-      span[data-icon] {
-        color: theme.$c-primary;
-      }
-
-      .post_text {
-        @extend %roboto;
-        @extend %nowrap-ellipsis;
-      }
-
-      .user-link {
-        min-width: 5rem;
-        padding-right: 1rem;
-        color: theme.$c-font-dim;
-        text-align: right;
-      }
-
-      &:hover {
-        background: theme.$c-bg-zebra;
-      }
+    .excerpt {
+      display: table-cell;
+      width: 100%;
+      max-width: 0;
     }
   }
 }

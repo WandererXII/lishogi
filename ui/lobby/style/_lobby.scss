@@ -75,35 +75,13 @@ body {
   }
 }
 
-.lobby__studies .studies {
-  td:last-child {
-    opacity: 0.8;
-
-    &::before {
-      color: theme.$c-red;
-    }
-  }
+.lobby__winners td:last-child {
+  width: 100%;
+  max-width: 0;
 }
 
-.lobby__tournaments .tournaments {
-  td.text {
-    opacity: 0.8;
-  }
-}
-
-.lobby__studies,
-.lobby__tournaments {
-  .lobby__box__content {
-    td.name {
-      width: 50%;
-      padding-left: 1rem;
-    }
-
-    td:last-child {
-      width: 1px;
-      padding-right: 1rem;
-    }
-  }
+.lobby__studies td:last-child::before {
+  color: theme.$c-red;
 }
 
 .lobby__description {
@@ -113,7 +91,7 @@ body {
 
     p {
       line-height: 1.5;
-      margin: 0.75rem 1rem;
+      margin: 1rem 1.25rem;
     }
   }
 }

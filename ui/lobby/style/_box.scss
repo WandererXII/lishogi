@@ -12,20 +12,28 @@
       @extend %flex-between;
 
       flex: 0 0 auto;
-      padding: 0.3em 0.5em;
-      border-bottom: theme.$border;
+      height: 3em;
+      padding: 0 1.25rem;
+      background: theme.$c-bg-zebra;
+
+      @include mixins.transition;
 
       .title {
         @extend %base-font;
 
         font-size: 1em;
         font-weight: bold;
-        color: theme.$c-font-dim;
-        padding: 0.3em;
+        color: theme.$c-font;
+
+        @include mixins.transition(color);
       }
 
-      &:hover .more {
-        color: theme.$c-primary;
+      &:hover {
+        background: theme.$c-bg-zebra2;
+
+        .title {
+          color: theme.$c-font-clear;
+        }
       }
     }
 
@@ -34,85 +42,61 @@
       overflow-y: auto;
     }
 
-    .user-link {
-      font-weight: bold;
-      color: theme.$c-font-dim;
-    }
-
     table {
       width: 100%;
-      height: 100%;
+    }
+
+    tr {
+      position: relative;
+
+      &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        inset: auto 1.25rem 0;
+        border-bottom: theme.$border;
+      }
     }
 
     td {
       @extend %nowrap-ellipsis;
 
-      padding: 0.5em 0.4em;
+      height: 3em;
+      padding: 0 0.5em;
       max-width: 21ch; /* prevent leaderboard overflow due to long usernames */
+      color: theme.$c-font-dim;
+
       &:first-child {
-        padding-left: 0.7em;
+        padding-left: 1.25rem;
       }
 
-      &.name a {
-        font-weight: bold;
-        color: theme.$c-font-dim;
-
-        @include mixins.transition;
-
-        &:hover {
-          color: theme.$c-primary;
-        }
+      &:last-child {
+        padding-right: 1.25rem;
+        text-align: right;
       }
-    }
 
-    tr:nth-child(even) {
-      background: theme.$c-bg-zebra;
-    }
-  }
+      &.name {
+        width: 100%;
+        max-width: 0; /* take the remaining width, then ellipsis */
+      }
 
-  &__leaderboard,
-  &__winners {
-    td:first-child {
-      @extend %ellipsis;
-    }
-
-    td:last-child {
-      text-align: right;
-      padding-right: 0.7em;
-      color: theme.$c-primary;
+      time {
+        font-size: 0.9em;
+      }
 
       a {
+        color: theme.$c-font-dim;
+
+        @include mixins.transition(color);
+      }
+
+      &:first-child a {
+        color: theme.$c-font;
+      }
+
+      a:hover,
+      &:first-child a:hover {
         color: theme.$c-primary;
       }
     }
   }
-
-  // maybe some colors could look nice
-  // &__leaderboard h2::before {
-  //   color: theme.$c-red;
-  // }
-
-  // &__winners h2::before {
-  //   color: theme.$c-brag;
-  // }
-
-  // &__tournaments h2::before {
-  //   color: theme.$c-brag;
-  // }
-
-  // &__article h2::before {
-  //   color: theme.$c-secondary;
-  // }
-
-  // &__studies h2::before {
-  //   color: theme.$c-primary;
-  // }
-
-  // &__forum h2::before {
-  //   color: theme.$c-primary;
-  // }
-
-  // &__description h2::before {
-  //   color: theme.$c-font;
-  // }
 }

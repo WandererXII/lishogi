@@ -61,7 +61,7 @@ object bits {
         div(cls := "lobby__box__content")(
           table(
             tbody(
-              tournamentWinners take 12 map { w =>
+              tournamentWinners take 10 map { w =>
                 val name = w.trans
                 tr(
                   td(showUsernameById(w.userId.some)),
