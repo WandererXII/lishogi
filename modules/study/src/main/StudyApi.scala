@@ -702,13 +702,14 @@ final class StudyApi(
   )(who: Who): Fu[Either[ImportNotationsError, List[Chapter.IdName]]] =
     if (notations.isEmpty) fuccess(Left(ImportNotationsError.Invalid("No notation provided")))
     else
+      // Pre-check capacity before parsing, so imports to a full study cost no CPU.
+      // The authoritative permission/capacity checks and the whole write loop run
+      // inside one sequencer task, so concurrent imports cannot interleave and
+      // produce partial imports or report another request's chapter IDs.
       byId(studyId).flatMap {
         case None => fuccess(Left(ImportNotationsError.NotFound))
-        case Some(study) if !study.canContribute(who.u) =>
-          fuccess(Left(ImportNotationsError.Forbidden))
-        case Some(study) =>
-          // Check capacity before parsing, so imports to a full study cost no CPU.
-          chapterRepo.countByStudyId(study.id).flatMap { count =>
+        case Some(_) =>
+          chapterRepo.countByStudyId(studyId).flatMap { count =>
             if (count + notations.size > Study.maxChapters)
               fuccess(Left(ImportNotationsError.StudyFull))
             else
@@ -732,17 +733,50 @@ final class StudyApi(
                       mode = ChapterMaker.Mode.Normal.key,
                     )
                   }
-                  chapterRepo.idNames(study.id).flatMap { before =>
-                    importNotations(study.id, datas, sticky = false)(who) >>
-                      chapterRepo.idNames(study.id).map { after =>
-                        Right(
-                          after.filterNot(afterChapter => before.exists(_.id == afterChapter.id)),
-                        )
+                  sequenceStudyOption(studyId) { study =>
+                    if (!study.canContribute(who.u))
+                      fuccess[Option[Either[ImportNotationsError, List[Chapter.IdName]]]](
+                        Some(Left(ImportNotationsError.Forbidden)),
+                      )
+                    else
+                      chapterRepo.countByStudyId(study.id).flatMap { count =>
+                        if (count + datas.size > Study.maxChapters)
+                          fuccess[Option[Either[ImportNotationsError, List[Chapter.IdName]]]](
+                            Some(Left(ImportNotationsError.StudyFull)),
+                          )
+                        else addAll(study, datas, who, Nil).map(_.some)
                       }
-                  }
+                  } map { _.getOrElse(Left(ImportNotationsError.NotFound)) }
               }
           }
       }
+
+  // Adds chapters one by one inside the current sequencer task, collecting the
+  // IDs as they are created. A None from makeAndAddChapter means the study
+  // filled up despite the pre-checks; stop instead of reporting a partial batch
+  // as a success.
+  private def addAll(
+      study: Study,
+      datas: List[ChapterMaker.Data],
+      who: Who,
+      acc: List[Chapter.IdName],
+  ): Fu[Either[ImportNotationsError, List[Chapter.IdName]]] =
+    datas match {
+      case Nil => fuccess(Right(acc.reverse))
+      case data :: rest =>
+        makeAndAddChapter(
+          study,
+          _ => false,
+          who,
+          data.initial option (_.isEmptyInitial),
+        ) { order =>
+          chapterMaker(study, data, order, who.u)
+        } flatMap {
+          case Some(chapter) =>
+            addAll(study, rest, who, Chapter.IdName(chapter.id, chapter.name) :: acc)
+          case None => fuccess(Left(ImportNotationsError.StudyFull))
+        }
+    }
 
   def doAddChapter(study: Study, chapter: Chapter, sticky: Boolean, who: Who) =
     chapterRepo.insert(chapter) >> {

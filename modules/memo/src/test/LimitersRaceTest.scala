@@ -66,6 +66,14 @@ class LimitersRaceTest extends TestKit(ActorSystem()) with SpecificationLike wit
         burst(rl("k")(true)(false)).count(identity) == 5
       } must beTrue
     }
+    "never let a weighted charge exceed the credits" in {
+      val rl = new RateLimit[String](credits = 5, duration = 1.hour, key = "test", log = false)
+      Seq(rl("k", cost = 3)(true)(false), rl("k", cost = 3)(true)(false)) must_== Seq(true, false)
+      // a charge larger than the whole window is rejected even on a fresh window
+      val fresh = new RateLimit[String](credits = 5, duration = 1.hour, key = "test", log = false)
+      fresh("other", cost = 6)(true)(false) must beFalse
+      fresh("other", cost = 5)(true)(false) must beTrue
+    }
     "accept exactly credits per rule in a composite" in {
       (1 to rounds).forall { _ =>
         val rl = RateLimit.composite[String]("test", log = false)(

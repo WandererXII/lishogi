@@ -32,5 +32,12 @@ class ApiImportNotationTest extends Specification {
       split.distinct.size must_== 1
       MultiNotation.split(games, max = 2).value.size must_== 2
     }
+    "split colon-free CSA records on blank lines" in {
+      val csa = "PI\n+\n+7776FU\n-3334FU"
+      val split =
+        MultiNotation.split(List(csa, csa).mkString("\n\n"), max = Study.maxChapters).value
+      split must_== List(csa, csa)
+      split.forall(importable) must beTrue
+    }
   }
 }
