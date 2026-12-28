@@ -82,6 +82,10 @@ case class Tournament(
 
   def finishesAt = startsAt plusMinutes minutes
 
+  // a few minutes of margin for clock differences and slow confirmations
+  def acceptsGameTime(at: DateTime) =
+    !at.isBefore(startsAt) && !at.isAfter(finishesAt) && at.isAfter(DateTime.now minusMinutes 5)
+
   def secondsToStart = (startsAt.getSeconds - nowSeconds).toInt atLeast 0
 
   def secondsToFinish = (finishesAt.getSeconds - nowSeconds).toInt atLeast 0

@@ -179,8 +179,21 @@ function playerSection(
   );
 }
 
+function somePlayerLeft(ctrl: TournamentController, a: Arrangement): boolean {
+  return ctrl.data.standing.players.some(
+    p => p.withdraw && (p.id === a.user1?.id || p.id === a.user2?.id),
+  );
+}
+
 function action(ctrl: TournamentController, a: Arrangement, user: ArrangementUser): MaybeVNode {
-  if (!ctrl.arrangementHasMe(a) || ctrl.data.isFinished || a.gameId || a.locked) return;
+  if (
+    !ctrl.arrangementHasMe(a) ||
+    ctrl.data.isFinished ||
+    a.gameId ||
+    a.locked ||
+    somePlayerLeft(ctrl, a)
+  )
+    return;
   else
     return user.id === ctrl.opts.userId
       ? myTimeInput(ctrl, a, user)
@@ -211,7 +224,7 @@ function opponentTimeInput(
     h('button.fbt', {
       attrs: {
         'data-icon': icons.correct,
-        disabled: !user.scheduledAt,
+        disabled: !user.scheduledAt || user.scheduledAt < Date.now(),
         title: i18n('tourArrangements:acceptSuggestedTime'),
       },
       on: {
@@ -221,6 +234,14 @@ function opponentTimeInput(
       },
     }),
   ]);
+}
+
+function showStoredTime(user: ArrangementUser): void {
+  if (!fInstance) return;
+  const date = user.scheduledAt ? new Date(user.scheduledAt) : undefined;
+  fInstance.setDate(date, false);
+  // passed times can't be selected, but are still shown
+  if (date) fInstance.altInput.value = date.toLocaleString();
 }
 
 function myTimeInput(ctrl: TournamentController, a: Arrangement, user: ArrangementUser): VNode {
@@ -239,6 +260,8 @@ function myTimeInput(ctrl: TournamentController, a: Arrangement, user: Arrangeme
             click: () => {
               if (!showCalendar) {
                 showCalendar = true;
+                fInstance?.set('minDate', arrangementMinDate(ctrl));
+                showStoredTime(user);
                 ctrl.redraw();
                 const el = document.querySelector('.arr-user-bottom')!;
                 if (showCalendar) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -266,11 +289,7 @@ function myTimeInput(ctrl: TournamentController, a: Arrangement, user: Arrangeme
                     ctrl.redraw();
                   },
                 });
-                if (user.scheduledAt) {
-                  const scheduledDate = new Date(user.scheduledAt);
-                  fInstance.setDate(scheduledDate, false);
-                  fInstance.altInput.value = scheduledDate.toLocaleString();
-                }
+                showStoredTime(user);
               });
             },
             destroy: () => {
@@ -289,15 +308,32 @@ function myTimeInput(ctrl: TournamentController, a: Arrangement, user: Arrangeme
             },
             on: {
               click: () => {
+                const date: Date | undefined = fInstance?.selectedDates[0];
                 showCalendar = false;
+                // the new time is shown once the server has stored it
+                showStoredTime(user);
                 ctrl.redraw();
-                if (fInstance && fInstance.selectedDates[0]?.getTime() !== user.scheduledAt)
-                  ctrl.arrangementTime(a, fInstance.selectedDates[0]);
+                if (date && date.getTime() !== user.scheduledAt) ctrl.arrangementTime(a, date);
               },
             },
           },
           i18n('confirm'),
         ),
+        user.scheduledAt
+          ? h('button.button.button-red', {
+              attrs: {
+                'data-icon': icons.trashBin,
+                title: i18n('delete'),
+              },
+              on: {
+                click: () => {
+                  showCalendar = false;
+                  ctrl.arrangementTime(a, undefined);
+                  ctrl.redraw();
+                },
+              },
+            })
+          : null,
       ]),
     ],
   );
@@ -369,7 +405,7 @@ function totalSection(ctrl: TournamentController, a: Arrangement): VNode {
           { attrs: { href: `/${a.gameId}` } },
           i18n('tourArrangements:goToGame'),
         )
-      : !ctrl.data.isFinished && hasMe
+      : !ctrl.data.isFinished && hasMe && !somePlayerLeft(ctrl, a)
         ? h('div.arr-start-wrap', [
             h(
               'button.fbt',

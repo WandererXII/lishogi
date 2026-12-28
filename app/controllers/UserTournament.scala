@@ -57,7 +57,13 @@ final class UserTournament(env: Env) extends LilaController(env) {
         val pager =
           if (order == "updated") env.tournament.api.arrangemenstUpdated(me, page)
           else env.tournament.api.arrangementsUpcoming(me, page)
-        pager.map(p => Ok(html.tournament.user.arrangements.paginated(p, order)))
+        for {
+          p <- pager
+          _ <- env.user.lightUserApi preloadMany p.currentPageResults.flatMap(_.userIds)
+          _ <- env.tournament.cached.nameCache preloadMany {
+            p.currentPageResults.map(_.tourId -> ctxLang)
+          }
+        } yield Ok(html.tournament.user.arrangements.paginated(p, order))
       }
     }
 }

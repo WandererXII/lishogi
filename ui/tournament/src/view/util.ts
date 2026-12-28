@@ -128,9 +128,10 @@ export const flatpickrConfig: Parameters<(typeof window)['flatpickr']>[1] = {
   locale: document.documentElement.lang as any,
 };
 
-export function arrangementMinDate(ctrl: TournamentController): Date | 'today' {
-  const start = new Date(ctrl.data.startsAt);
-  return start.getTime() > Date.now() ? start : 'today';
+// rounded up, the picker only selects whole minutes
+export function arrangementMinDate(ctrl: TournamentController): Date {
+  const min = Math.max(new Date(ctrl.data.startsAt).getTime(), Date.now());
+  return new Date(Math.ceil(min / 60000) * 60000);
 }
 
 export function proverbWrap(ctrl: TournamentController): MaybeVNode {

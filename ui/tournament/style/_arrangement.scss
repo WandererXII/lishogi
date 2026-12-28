@@ -59,7 +59,17 @@
           font-size: 2rem;
           padding-bottom: 0.5rem;
 
+          @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+            font-size: 1.6rem;
+          }
+
           .user-link {
+            @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+              white-space: normal;
+              overflow-wrap: anywhere;
+              text-align: left;
+            }
+
             .rating {
               font-size: 1.25rem;
               color: theme.$c-font-dimmer;

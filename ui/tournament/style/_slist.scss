@@ -1,3 +1,5 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 
 .slist {
@@ -39,6 +41,12 @@
         width: 1%;
       }
 
+      &.status {
+        @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+          display: none;
+        }
+      }
+
       &.fade {
         font-size: 0.75rem;
         color: theme.$c-font-dim;
@@ -47,6 +55,12 @@
       &.vs-names {
         font-weight: normal;
         font-size: 0.9rem;
+
+        @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+          width: auto;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
 
         span {
           font-style: normal;

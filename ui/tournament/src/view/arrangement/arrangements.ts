@@ -119,7 +119,7 @@ export function renderGames(
             h('span', playerName(arrPlayers[1])),
           ),
         ),
-        h('td.center', tdStatus(a)),
+        h('td.center.status', tdStatus(a)),
         h(
           'td.right.small',
           date

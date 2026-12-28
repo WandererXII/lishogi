@@ -538,7 +538,7 @@ final class TournamentApi(
       getArrangementById(tour, arrId) flatMap {
         _ ?? { arr =>
           (arr.hasUser(userId) && !arr.hasGame && !arr.lockedScheduledAt &&
-            !dateTime.exists(_ isBefore tour.startsAt)) ?? {
+            dateTime.forall(tour.acceptsGameTime)) ?? {
             val updated      = arr.setScheduledAt(userId, dateTime)
             val scheduledSet = arr.scheduledAt.isEmpty && updated.scheduledAt.isDefined
             arrangementRepo.update(updated) >>- cached.arrangement.invalidateArrangements(
