@@ -1,5 +1,6 @@
 import { onDropdownDismiss } from 'common/dropdown-menu';
 import { icons } from 'common/icons';
+import { isCol1 } from 'common/mobile';
 import type { MaybeVNode, MaybeVNodes } from 'common/snabbdom';
 import { ddloader } from 'common/spinner';
 import * as game from 'game';
@@ -120,13 +121,10 @@ function studyButton(ctrl: RoundController): VNode | null {
 
 function analysisButton(ctrl: RoundController): VNode | null {
   const d = ctrl.data;
-  return game.replayable(d)
+  return game.replayable(d) && isCol1()
     ? h(
         'a.fbt.text.analysis-button',
         {
-          hook: util.bind('click', (e: MouseEvent) => {
-            if (!e.ctrlKey) location.reload();
-          }),
           attrs: {
             href: `/${d.game.id}/${d.player.color}`,
             'data-icon': icons.microscope,

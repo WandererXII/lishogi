@@ -26,7 +26,7 @@ function controls(ctrl: Controller): VNode {
   const nextNode = node.children[0];
   const goNext =
     ctrl.vm.mode == 'play' && nextNode && nextNode.puzzle != 'fail' && ctrl.vm.canViewSolution;
-  const canViewSolution = ctrl.vm.canViewSolution || ctrl.curator;
+  const canViewSolution = () => ctrl.vm.canViewSolution || ctrl.curator;
 
   function setLoading(): void {
     clearTimeout(loading);
@@ -53,7 +53,7 @@ function controls(ctrl: Controller): VNode {
                 {
                   act: 'solution',
                   text: i18n('viewTheSolution'),
-                  cls: { disabled: !canViewSolution },
+                  cls: { disabled: !canViewSolution() },
                 },
               ]
             : !ctrl.getData().user || ctrl.getData().casual
@@ -89,7 +89,7 @@ function controls(ctrl: Controller): VNode {
         },
       },
       onClick(act) {
-        if (act === 'solution' && canViewSolution) {
+        if (act === 'solution' && canViewSolution()) {
           setLoading();
           ctrl.viewSolution();
         } else if (act === 'vote-up') {

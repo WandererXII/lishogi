@@ -2,13 +2,19 @@ import { makeChat } from 'chat';
 import type { ChatCtrl, ChatOpts } from 'chat/interfaces';
 import { startCountdown } from 'common/clock';
 import { wsConnect } from 'common/ws';
-import { playableEvenPaused } from 'game/game';
+import { playableEvenPaused, replayable } from 'game/game';
 import type { TourPlayer } from 'game/interfaces';
 import { finished } from 'game/status';
 import { i18n } from 'i18n';
 import type RoundController from './ctrl';
 import type { RoundData, RoundOpts } from './interfaces';
 import { type TourStandingCtrl, tourStandingCtrl } from './tour-standing';
+
+// without the parameter the server opens finished games in analysis
+function stayOnReload(d: RoundData): void {
+  if (replayable(d) && /^\/\w{8}(\/(sente|gote))?$/.test(location.pathname))
+    history.replaceState(history.state, '', `${location.pathname}?game=1${location.hash}`);
+}
 
 export function boot(
   opts: RoundOpts,
@@ -102,6 +108,7 @@ export function boot(
   opts.klasses = Array.from(element.classList);
 
   opts.onChange = (d: RoundData) => {
+    stayOnReload(d);
     if (chat && ctrl) {
       if (!d.tournament && !d.simul) chat.preset.setGroup(getPresetGroup(ctrl));
       const wasFiltered = chat.opts.playerFilter || chat.opts.spectatorNote;
@@ -154,6 +161,8 @@ export function boot(
     history.replaceState(null, '', `/${data.game.id}/${data.player.color}`);
   else if (location.pathname.length === 13 && data.player.user)
     history.replaceState(null, '', `/${data.game.id}/${data.player.color}`);
+
+  stayOnReload(data);
 
   document.getElementById('zentog')?.addEventListener('click', () => li.pubsub.emit('zen'));
   li.storage.make('reload-round-tabs').listen(li.reload);
