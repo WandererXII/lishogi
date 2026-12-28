@@ -907,7 +907,6 @@ object Game {
     val checkAt            = "ck"
     val sealedUsi          = "su"
     val pausedSeconds      = "ps"
-    val perfType           = "pt"  // only set on student games for aggregation
   }
 }
 
