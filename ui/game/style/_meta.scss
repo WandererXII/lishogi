@@ -11,7 +11,8 @@
   background: theme.$c-bg-box;
 
   section {
-    padding: 0.8em variables.$block-gap;
+    margin: 0 variables.$block-gap;
+    padding: 0.8em 0;
 
     &:not(:last-child) {
       border-bottom: theme.$border;

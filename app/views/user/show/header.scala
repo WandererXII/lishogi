@@ -137,7 +137,7 @@ object header {
           },
         )
       },
-      (info.insightsVisible || isGranted(_.SeeInsights)) option
+      (info.insightsVisible || (u.count.game > 0 && isGranted(_.SeeInsights))) option
         a(
           cls      := "insights",
           href     := routes.Insights.user(u.username, ""),

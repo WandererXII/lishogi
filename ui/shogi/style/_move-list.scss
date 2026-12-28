@@ -29,56 +29,30 @@ $line-height: 24px;
     @extend %flex-wrap;
   }
 
-  @mixin move-hover($bg, $fg) {
-    &:not(.empty):hover {
-      &,
-      index,
-      eval,
-      movetime,
-      move-notation::before {
-        background: $bg;
-        color: $fg;
-      }
-    }
-  }
-
   move {
     @extend %move;
-    @include move-hover(theme.$m-primary_bg-box_mix_80, theme.$c-primary-over);
 
     &.inaccuracy {
-      @include move-hover(theme.$c-inaccuracy, white);
-
       color: theme.$c-inaccuracy;
     }
 
     &.mistake {
-      @include move-hover(theme.$c-mistake, black);
-
       color: theme.$c-mistake;
     }
 
     &.blunder {
-      @include move-hover(theme.$c-bad, theme.$c-bad-over);
-
       color: theme.$c-blunder;
     }
 
     &.good-move {
-      @include move-hover(theme.$c-good-move, black);
-
       color: theme.$c-good-move;
     }
 
     &.brilliant {
-      @include move-hover(theme.$c-brilliant, black);
-
       color: theme.$c-brilliant;
     }
 
     &.interesting {
-      @include move-hover(theme.$c-interesting, black);
-
       color: theme.$c-interesting;
     }
 
@@ -127,6 +101,18 @@ $line-height: 24px;
 
     &.interesting {
       background: theme.$m-interesting_bg-box_mix_30;
+    }
+  }
+
+  /* after the active colors to override them */
+  move:not(.empty):hover {
+    &,
+    index,
+    eval,
+    movetime,
+    move-notation::before {
+      background: theme.$m-primary_bg-box_mix_80;
+      color: theme.$c-primary-over;
     }
   }
 

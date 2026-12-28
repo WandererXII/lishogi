@@ -4,6 +4,7 @@
 .study__message {
   @extend %box-neat;
 
+  background: theme.$c-bg-box;
   padding: 3em;
   text-align: center;
 
