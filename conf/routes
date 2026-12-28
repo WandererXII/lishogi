@@ -200,6 +200,9 @@ GET   /study/$id<\w{8}>/$chapterId<\w{8}>/meta   controllers.Study.chapterMeta(i
 GET   /study/embed/$id<\w{8}>/$chapterId<\w{8}>  controllers.Study.embed(id: String, chapterId: String)
 POST  /study/$id<\w{8}>/clear-chat      controllers.Study.clearChat(id: String)
 POST  /study/$id<\w{8}>/import-notation controllers.Study.importNotation(id: String)
+POST  /api/study/$id<\w{8}>/import-kif controllers.Study.apiImportKif(id: String)
+POST  /api/study/$id<\w{8}>/import-csa controllers.Study.apiImportCsa(id: String)
+POST  /api/study/$id<\w{8}>/import-notation controllers.Study.apiImportNotation(id: String, field: String = "notation")
 POST  /study/$id<\w{8}>/admin           controllers.Study.admin(id: String)
 GET   /study/topic/autocomplete         controllers.Study.topicAutocomplete
 GET   /study/topic/:lang                controllers.Study.topics(lang: String)

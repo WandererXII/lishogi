@@ -547,6 +547,84 @@ final class Study(
       }
     }
 
+  // Cost is the number of chapters in the request, so a single request
+  // containing up to 64 games cannot be repeated in a burst.
+  private val ApiImportLimitPerUser = lila.memo.RateLimit.composite[lila.user.User.ID](
+    key = "study.api_import.user",
+    enforce = env.net.rateLimit.value,
+  )(
+    ("fast", 64, 1.minute),
+    ("slow", 256, 1.hour),
+  )
+
+  private val ApiImportLimitPerIP = lila.memo.RateLimit.composite[IpAddress](
+    key = "study.api_import.ip",
+    enforce = env.net.rateLimit.value,
+  )(
+    ("fast", 128, 1.minute),
+    ("slow", 512, 1.hour),
+  )
+
+  private val rateLimitedImportFu =
+    fuccess(rateLimited(jsonError("Too many study imports, try again later")))
+
+  def apiImportKif(id: String) = apiImportNotation(id, "kif")
+  def apiImportCsa(id: String) = apiImportNotation(id, "csa")
+  def apiImportNotation(id: String, field: String) =
+    ScopedBody(_.Study.Write) { implicit req => me =>
+      import play.api.data.Forms._
+      Form(single(field -> nonEmptyText))
+        .bindFromRequest()
+        .fold(
+          _ => BadRequest(jsonError(s"Missing or empty '$field' field")),
+          notation => {
+            val datas = lila.study.MultiNotation
+              .split(notation, max = StudyModel.maxChapters)
+              .value
+              .map { oneNotation =>
+                lila.study.ChapterMaker.Data(
+                  name = Chapter.Name(""),
+                  notation = oneNotation.some,
+                  mode = lila.study.ChapterMaker.Mode.Normal.key,
+                )
+              }
+            // Charge before parsing/importing, so rejected bursts cost no CPU.
+            ApiImportLimitPerUser(me.id, cost = datas.size) {
+              ApiImportLimitPerIP(HTTPRequest lastRemoteAddress req, cost = datas.size) {
+                env.study.api
+                  .importNotationsApi(StudyModel.Id(id), datas)(
+                    lila.study.actorApi.Who(me.id, lila.socket.Socket.Sri("")),
+                  ) map {
+                    case Left(lila.study.ImportNotationsError.NotFound) =>
+                      notFoundJsonSync()
+                    case Left(lila.study.ImportNotationsError.Forbidden) =>
+                      Forbidden(
+                        jsonError("You don't have permission to add chapters to this study"),
+                      )
+                    case Left(lila.study.ImportNotationsError.StudyFull) =>
+                      BadRequest(
+                        jsonError(
+                          s"This study already has the maximum of ${StudyModel.maxChapters} chapters",
+                        ),
+                      )
+                    case Left(lila.study.ImportNotationsError.Invalid(message)) =>
+                      BadRequest(jsonError(message))
+                    case Right(chapters) =>
+                      Ok(
+                        Json.obj(
+                          "studyId" -> id,
+                          "chapters" -> chapters.map { c =>
+                            Json.obj("id" -> c.id.value, "name" -> c.name.value)
+                          },
+                        ),
+                      )
+                  }
+              }(rateLimitedImportFu)
+            }(rateLimitedImportFu)
+          },
+        )
+    }
+
   def admin(id: String) =
     Secure(_.StudyAdmin) { _ => me =>
       env.study.api.adminInvite(id, me) inject Redirect(routes.Study.show(id))

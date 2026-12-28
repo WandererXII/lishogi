@@ -693,6 +693,45 @@ final class StudyApi(
       addChapter(studyId, data, sticky)(who)
     }
 
+  /** API import: unlike the web import, reject (without creating any chapter)
+    * non-contributors, invalid notation, and imports exceeding the chapter limit.
+    */
+  def importNotationsApi(
+      studyId: Study.Id,
+      datas: List[ChapterMaker.Data],
+  )(who: Who): Fu[Either[ImportNotationsError, List[Chapter.IdName]]] =
+    if (datas.isEmpty) fuccess(Left(ImportNotationsError.Invalid("No notation provided")))
+    else
+      byId(studyId).flatMap {
+        case None => fuccess(Left(ImportNotationsError.NotFound))
+        case Some(study) if !study.canContribute(who.u) =>
+          fuccess(Left(ImportNotationsError.Forbidden))
+        case Some(study) =>
+          // Check capacity before parsing, so imports to a full study cost no CPU.
+          chapterRepo.countByStudyId(study.id).flatMap { count =>
+            if (count + datas.size > Study.maxChapters)
+              fuccess(Left(ImportNotationsError.StudyFull))
+            else
+              datas.find(_.notation.exists(notation => !NotationImport(notation, Nil).isValid)) match {
+                case Some(data) =>
+                  fuccess(
+                    Left(
+                      ImportNotationsError.Invalid(
+                        s"Invalid notation: ${data.notation.fold("empty")(_.take(64))}",
+                      ),
+                    ),
+                  )
+                case None =>
+                  chapterRepo.idNames(study.id).flatMap { before =>
+                    importNotations(study.id, datas, sticky = false)(who) >>
+                      chapterRepo.idNames(study.id).map { after =>
+                        Right(after.filterNot(afterChapter => before.exists(_.id == afterChapter.id)))
+                      }
+                  }
+              }
+          }
+      }
+
   def doAddChapter(study: Study, chapter: Chapter, sticky: Boolean, who: Who) =
     chapterRepo.insert(chapter) >> {
       val newStudy = study withChapter chapter
@@ -938,4 +977,12 @@ final class StudyApi(
     socket foreach { s =>
       f(s)(studyId)
     }
+}
+
+sealed trait ImportNotationsError
+object ImportNotationsError {
+  case object NotFound  extends ImportNotationsError
+  case object Forbidden extends ImportNotationsError
+  case object StudyFull extends ImportNotationsError
+  case class Invalid(message: String) extends ImportNotationsError
 }
