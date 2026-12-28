@@ -90,7 +90,7 @@ object side {
 
   private def aiLevel(level: Int, variant: shogi.variant.Variant)(implicit lang: Lang) =
     div(
-      dataIcon := Icons.cogs,
+      dataIcon := Icons.cpu,
       cls      := "perf-item ai-level",
       span(
         h3(variantName(variant)),

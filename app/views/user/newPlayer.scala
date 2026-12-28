@@ -46,7 +46,7 @@ object newPlayer {
           row(
             trans.playWithTheMachine.txt(),
             trans.newPlayerPlayAi.txt(),
-            Icons.cogs,
+            Icons.cpu,
             s"${routes.Lobby.home}#ai",
           ),
           row(

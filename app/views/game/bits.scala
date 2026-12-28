@@ -43,7 +43,7 @@ object bits {
   def gameIcon(game: Game): String =
     if (game.initialSfen.isDefined) Icons.position
     else if (game.imported) Icons.uploadCloud
-    else if (game.hasAi) Icons.cogs
+    else if (game.hasAi) Icons.cpu
     else game.perfType.icon
 
   def sides(

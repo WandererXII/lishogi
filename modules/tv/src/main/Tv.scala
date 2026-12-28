@@ -138,7 +138,7 @@ object Tv {
     case object Computer
         extends Channel(
           key = "computer",
-          icon = Icons.cogs,
+          icon = Icons.cpu,
           filters = Seq(someComputer),
         )
 

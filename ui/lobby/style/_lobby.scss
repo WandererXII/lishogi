@@ -108,11 +108,3 @@ body {
     margin-left: variables.$block-gap;
   }
 }
-
-.lobby__leaderboard h2::before {
-  color: theme.$c-red;
-}
-
-.lobby__winners h2::before {
-  color: theme.$c-brag;
-}

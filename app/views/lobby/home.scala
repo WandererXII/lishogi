@@ -69,7 +69,7 @@ object home {
               trans.playWithAFriend(),
             ),
             button(
-              dataIcon := Icons.cogs,
+              dataIcon := Icons.cpu,
               cls := List(
                 "button config_ai" -> true,
                 "disabled"         -> currentGame.isDefined,

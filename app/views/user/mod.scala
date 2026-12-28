@@ -497,7 +497,7 @@ object mod {
   private val alt: Frag       = i("A")
   private val shadowban: Frag = iconTag(Icons.talk)
   private val boosting: Frag  = iconTag(Icons.chartLine)
-  private val engine: Frag    = iconTag(Icons.cogs)
+  private val engine: Frag    = iconTag(Icons.cpu)
   private val closed: Frag    = iconTag(Icons.forbidden)
   private val clean: Frag     = iconTag(Icons.person)
   private val reportban       = iconTag(Icons.warning)

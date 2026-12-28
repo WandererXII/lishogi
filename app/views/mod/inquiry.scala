@@ -166,7 +166,7 @@ object inquiry {
           val url = routes.Mod.engine(in.user.username, !in.user.marks.engine).url
           div(cls := "dropper engine buttons")(
             postForm(action := url, cls := "main", title := "Mark as cheat")(
-              markButton(in.user.marks.engine)(dataIcon := Icons.cogs),
+              markButton(in.user.marks.engine)(dataIcon := Icons.cpu),
               autoNextInput,
             ),
             thenForms(url, markButton(false)),
