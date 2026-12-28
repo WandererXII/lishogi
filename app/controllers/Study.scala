@@ -577,7 +577,7 @@ final class Study(
       Form(single(field -> nonEmptyText))
         .bindFromRequest()
         .fold(
-          _ => BadRequest(jsonError(s"Missing or empty '$field' field")),
+          _ => BadRequest(jsonError(s"Missing or empty '$field' field")).fuccess,
           notation => {
             val notations = lila.study.MultiNotation
               .split(notation, max = StudyModel.maxChapters)
