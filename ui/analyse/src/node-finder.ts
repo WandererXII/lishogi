@@ -1,5 +1,4 @@
 import * as winningChances from 'ceval/winning-chances';
-import { defined } from 'common/common';
 
 function hasCompChild(node: Tree.Node): boolean {
   return !!node.children.find(c => !!c.comp);
@@ -40,17 +39,4 @@ export function evalSwings(
     }
   }
   return found;
-}
-
-function fourfoldSfen(sfen: Sfen) {
-  return sfen.split(' ').slice(0, 3).join(' ');
-}
-
-export function detectFourfold(nodeList: Tree.Node[], node: Tree.Node): void {
-  if (defined(node.fourfold)) return;
-  const currentSfen = fourfoldSfen(node.sfen);
-  let nbSimilarPositions = 0;
-  for (const i in nodeList)
-    if (fourfoldSfen(nodeList[i].sfen) === currentSfen) nbSimilarPositions++;
-  node.fourfold = nbSimilarPositions > 3;
 }

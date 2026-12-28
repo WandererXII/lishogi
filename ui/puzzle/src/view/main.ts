@@ -1,3 +1,4 @@
+import { renderPractice } from 'ceval/practice-view';
 import * as cevalView from 'ceval/view';
 import { boardControls } from 'common/board-controls';
 import { icons } from 'common/icons';
@@ -23,6 +24,7 @@ let loading: Timeout | undefined;
 
 function controls(ctrl: Controller): VNode {
   const node = ctrl.vm.node;
+  const practice = ctrl.practice();
   const nextNode = node.children[0];
   const goNext =
     ctrl.vm.mode == 'play' && nextNode && nextNode.puzzle != 'fail' && ctrl.vm.canViewSolution;
@@ -76,9 +78,9 @@ function controls(ctrl: Controller): VNode {
           title: i18n('practiceWithComputer'),
           act: 'practice',
           icon: icons.bullseye,
-          href: `/analysis/${ctrl.vm.node.sfen.replace(/ /g, '_')}?color=${ctrl.vm.pov}#practice`,
           cls: {
-            disabled: ctrl.vm.mode !== 'view',
+            active: !!practice,
+            disabled: !ctrl.canPractice(),
           },
         },
         right: {
@@ -98,7 +100,7 @@ function controls(ctrl: Controller): VNode {
         } else if (act === 'vote-down') {
           setLoading();
           ctrl.vote(false);
-        }
+        } else if (act === 'practice') ctrl.togglePractice();
       },
       jumps: {
         first: {
@@ -138,6 +140,7 @@ let cevalShown = false;
 export default function (ctrl: Controller): VNode {
   const showCeval = ctrl.vm.showComputer();
   const gaugeOn = ctrl.showEvalGauge();
+  const practice = ctrl.practice();
   if (cevalShown !== showCeval) {
     if (!cevalShown) ctrl.vm.autoScrollRequested = true;
     cevalShown = showCeval;
@@ -192,7 +195,10 @@ export default function (ctrl: Controller): VNode {
             class: { active: showCeval },
           },
           showCeval
-            ? [cevalView.renderCeval(ctrl.getCeval()), cevalView.renderPvs(ctrl.getCeval())]
+            ? [
+                cevalView.renderCeval(ctrl.getCeval()),
+                practice ? renderPractice(practice) : cevalView.renderPvs(ctrl.getCeval()),
+              ]
             : h('div.ceval'),
         ),
         renderAnalyse(ctrl),

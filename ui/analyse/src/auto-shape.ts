@@ -8,26 +8,7 @@ import type AnalyseCtrl from './ctrl';
 export function compute(ctrl: AnalyseCtrl): DrawShape[] {
   const color = sfenColor(ctrl.node.sfen);
 
-  if (ctrl.practice) {
-    const hover = ctrl.practice.hovering();
-    if (hover) return makeShapesFromUsi(color, hover.usi, 'engine');
-
-    const hint = ctrl.practice.hinting();
-    if (hint) {
-      if (hint.mode === 'move') return makeShapesFromUsi(color, hint.usi, 'engine');
-      else {
-        const move = parseUsi(hint.usi)!;
-        return [
-          {
-            orig: isDrop(move) ? { color, role: move.role } : makeSquareName(move.from),
-            dest: isDrop(move) ? { color, role: move.role } : makeSquareName(move.from),
-            brush: 'engine',
-          },
-        ];
-      }
-    }
-    return [];
-  }
+  if (ctrl.practice) return ctrl.practice.shapes();
   if (ctrl.retro?.showBadNode()) {
     return makeShapesFromUsi(color, ctrl.retro.showBadNode().usi, 'engineThreat');
   }

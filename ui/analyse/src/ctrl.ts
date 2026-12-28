@@ -1,4 +1,5 @@
 import cevalCtrl from 'ceval/ctrl';
+import { makePractice, type PracticeCtrl } from 'ceval/practice';
 import { cevalRestarter } from 'ceval/restarter';
 import type { CevalCtrl, EvalMeta } from 'ceval/types';
 import { confirmEngineReload, isEvalBetter } from 'ceval/util';
@@ -52,7 +53,6 @@ import { makeConfig } from './ground';
 import type { AnalyseData, AnalyseOpts, NvuiPlugin, ServerEvalData } from './interfaces';
 import * as keyboard from './keyboard';
 import { nextGlyphSymbol } from './node-finder';
-import { make as makePractice, type PracticeCtrl } from './practice/practice-ctrl';
 import { make as makeRetro, type RetroCtrl } from './retrospect/retro-ctrl';
 import { make as makeSocket, type Socket } from './socket';
 import * as speech from './speech';
@@ -968,16 +968,29 @@ export default class AnalyseCtrl {
 
   togglePractice = (): void => {
     if (this.practice || !this.ceval.possible) {
+      this.practice?.destroy();
       this.practice = undefined;
       if (this.ceval.enabled()) this.toggleCeval();
     } else {
       if (this.retro) this.toggleRetro();
-      this.practice = makePractice(this, 16);
+      this.practice = makePractice({
+        getVariant: () => this.data.game.variant.key,
+        isHandicap: () => this.isHandicap(),
+        getNodeList: () => this.nodeList,
+        getColor: () => this.bottomColor(),
+        outcome: node => this.outcome(node),
+        ensureCevalRunning: () => this.ensureCevalState(true),
+        playUsi: usi => this.playUsi(usi),
+        jump: path => this.jump(path),
+        setAutoShapes: this.setAutoShapes,
+        redraw: this.redraw,
+      });
     }
     this.setAutoShapes();
   };
 
   restartPractice(): void {
+    this.practice?.destroy();
     this.practice = undefined;
     this.togglePractice();
   }

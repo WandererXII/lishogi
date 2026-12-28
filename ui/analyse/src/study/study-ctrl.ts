@@ -175,6 +175,7 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       ctrl.ceval.stop();
       ctrl.ceval.enabled(false);
       ctrl.threatMode(false);
+      ctrl.practice?.destroy();
       ctrl.practice = undefined;
     }
     ctrl.ceval.allowed(computer);

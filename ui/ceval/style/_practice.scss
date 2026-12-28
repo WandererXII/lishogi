@@ -1,0 +1,95 @@
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/uniboard';
+@use 'pkg:common/theme';
+
+.practice {
+  flex: 0 0 auto;
+  background: theme.$c-bg-box;
+  user-select: none;
+
+  &__status,
+  &__comment {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.7em;
+    min-height: 2.6em;
+    padding: 0.3em 10px 0.3em uniboard.$table-padding;
+    border-bottom: theme.$border;
+  }
+
+  + div {
+    border-top: none;
+  }
+
+  &__action,
+  &__best {
+    @extend %button-none;
+
+    font: inherit;
+    color: theme.$c-primary;
+
+    &:hover {
+      color: theme.$m-primary_lightness_10;
+    }
+  }
+
+  &__action {
+    margin-left: auto;
+  }
+
+  &__wait {
+    color: theme.$c-font-dim;
+  }
+
+  &__progress {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+
+    div {
+      height: 100%;
+      max-width: 100%;
+      background: theme.$c-good;
+      transition: width 0.5s;
+    }
+  }
+
+  &__verdict::before {
+    display: inline-block;
+    min-width: 1.4em;
+  }
+
+  .goodMove &__verdict {
+    color: theme.$c-good;
+
+    &::before {
+      content: '!';
+    }
+  }
+
+  .inaccuracy &__verdict {
+    color: theme.$c-inaccuracy;
+
+    &::before {
+      content: '?!';
+    }
+  }
+
+  .mistake &__verdict {
+    color: theme.$c-mistake;
+
+    &::before {
+      content: '?';
+    }
+  }
+
+  .blunder &__verdict {
+    color: theme.$c-bad;
+
+    &::before {
+      content: '??';
+    }
+  }
+}

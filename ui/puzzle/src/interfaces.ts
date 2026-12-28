@@ -1,3 +1,4 @@
+import type { PracticeCtrl } from 'ceval/practice';
 import type { CevalCtrl } from 'ceval/types';
 import type { Deferred } from 'common/defer';
 import type { PrefTypes } from 'common/prefs';
@@ -57,6 +58,9 @@ export type PuzzleDifficulty = 'easiest' | 'easier' | 'normal' | 'harder' | 'har
 export interface Controller extends KeyboardController {
   showEvalGauge(): boolean;
   showComputer(): boolean;
+  practice(): PracticeCtrl | undefined;
+  canPractice(): boolean;
+  togglePractice(): void;
   getData(): PuzzleData;
   getTree(): TreeWrapper;
   deleteNode(path: Tree.Path): void;

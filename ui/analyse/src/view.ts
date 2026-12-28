@@ -1,3 +1,4 @@
+import { renderPractice } from 'ceval/practice-view';
 import * as cevalView from 'ceval/view';
 import { chatMembers, makeChat } from 'chat';
 import { boardControls } from 'common/board-controls';
@@ -30,7 +31,6 @@ import { view as keyboardView } from './keyboard';
 import { renderMoves } from './move-list';
 import * as notationExport from './notation-export';
 import { renderPlayerBars } from './player-bars';
-import practiceView from './practice/practice-view';
 import retroView from './retrospect/retro-view';
 import serverSideUnderboard from './server-side-underboard';
 import * as gbEdit from './study/gamebook/gamebook-edit';
@@ -379,7 +379,6 @@ export default function (ctrl: AnalyseCtrl): VNode {
   if (ctrl.nvui) return ctrl.nvui.render(ctrl);
   const concealOf = makeConcealOf(ctrl);
   const study = ctrl.study;
-  const showCevalPvs = !ctrl.retro?.isSolving() && !ctrl.practice;
   const gamebookPlay = ctrl.gamebookPlay();
   const gamebookPlayView = gamebookPlay && gbPlay.render(gamebookPlay);
   const gamebookEditView = gbEdit.running(ctrl) ? gbEdit.render(ctrl) : undefined;
@@ -464,10 +463,14 @@ export default function (ctrl: AnalyseCtrl): VNode {
       gamebookPlayView ||
         h(addChapterId(study, 'div.analyse__tools'), [
           cevalView.renderCeval(ctrl.ceval),
-          showCevalPvs ? cevalView.renderPvs(ctrl.ceval) : null,
+          ctrl.practice
+            ? renderPractice(ctrl.practice)
+            : ctrl.retro?.isSolving()
+              ? null
+              : cevalView.renderPvs(ctrl.ceval),
           renderAnalyseMoves(ctrl, concealOf),
           gamebookEditView || forkView(ctrl, concealOf),
-          retroView(ctrl) || practiceView(ctrl),
+          retroView(ctrl),
         ]),
       gamebookPlayView ? null : controls(ctrl),
       h(

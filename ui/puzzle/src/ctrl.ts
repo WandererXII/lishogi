@@ -1,4 +1,5 @@
 import cevalCtrl from 'ceval/ctrl';
+import { makePractice, type PracticeCtrl } from 'ceval/practice';
 import { cevalRestarter } from 'ceval/restarter';
 import type { CevalCtrl } from 'ceval/types';
 import { prop, requestIdleCallbackWithFallback } from 'common/common';
@@ -46,6 +47,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   let data: PuzzleData;
   let tree: TreeWrapper;
   let ceval: CevalCtrl;
+  let practice: PracticeCtrl | undefined;
   const autoNext = storedProp('puzzle.autoNext', false);
   const shogiground = Shogiground();
   const threatMode = prop(false);
@@ -122,8 +124,8 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     instanciateCeval();
   }
 
-  function position(): Shogi {
-    return parseSfen('standard', vm.node.sfen, false).unwrap();
+  function position(node: Tree.Node = vm.node): Shogi {
+    return parseSfen('standard', node.sfen, false).unwrap();
   }
 
   function makeSgOpts(): SgConfig {
@@ -164,6 +166,13 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
         config.activeColor = vm.pov;
         config.premovable!.enabled = true;
       }
+    }
+    if (practice && color !== vm.pov) {
+      config.activeColor = vm.pov;
+      config.movable!.dests = new Map();
+      config.droppable!.dests = new Map();
+      config.premovable!.enabled = true;
+      config.predroppable!.enabled = true;
     }
     return config;
   }
@@ -215,6 +224,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function sendMoveOrDrop(md: MoveOrDrop): void {
+    practice?.onUserMove();
     sendMoveOrDropAt(vm.path, position(), md);
   }
 
@@ -350,6 +360,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function nextPuzzle(): void {
+    if (practice) togglePractice();
     ceval.stop();
     vm.next.promise
       .then(initiate)
@@ -424,11 +435,13 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
             node.ceval.maxDepth! < ev.maxDepth!
           )
             node.ceval = ev;
-          if (work.path === vm.path) {
-            setAutoShapes();
-            redraw();
-          }
         });
+        // outside of the update, practice may play a move
+        if (work.path === vm.path) {
+          setAutoShapes();
+          if (!work.threatMode) practice?.onCeval();
+          redraw();
+        }
       },
       setAutoShapes,
       clearEvals: () => tree.removeCeval(),
@@ -443,6 +456,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
       showComputer: vm.showComputer,
       showEvalGauge,
       threatMode,
+      disableThreatMode: () => !!practice,
       toggleThreatMode,
       toggleCeval,
       playUsiList,
@@ -454,6 +468,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
       computeAutoShapes({
         vm: vm,
         ceval: ceval,
+        practice,
         ground: shogiground,
         threatMode: threatMode(),
       }),
@@ -461,7 +476,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   }
 
   function canUseCeval(): boolean {
-    return vm.showComputer() && !outcome();
+    return vm.showComputer() && !vm.node.fourfold && !outcome();
   }
 
   function startCeval(): void {
@@ -490,7 +505,10 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     ceval.toggle();
     setAutoShapes();
     startCeval();
-    if (!ceval.enabled()) threatMode(false);
+    if (!ceval.enabled()) {
+      threatMode(false);
+      if (practice) togglePractice();
+    }
     vm.autoScrollRequested = true;
     redraw();
   }
@@ -500,8 +518,40 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     if (!ceval.enabled()) ceval.toggle();
     if (!ceval.enabled()) return;
     threatMode(!threatMode());
+    if (threatMode() && practice) togglePractice();
     setAutoShapes();
     startCeval();
+    redraw();
+  }
+
+  function canPractice(): boolean {
+    return vm.mode === 'view' && ceval.technology !== 'none';
+  }
+
+  function togglePractice(): void {
+    cancelPlayback();
+    if (practice) {
+      practice.destroy();
+      practice = undefined;
+      if (ceval.enabled()) toggleCeval();
+    } else if (canPractice())
+      practice = makePractice({
+        getVariant: () => 'standard',
+        isHandicap: () => false,
+        getNodeList: () => vm.nodeList,
+        getColor: () => vm.pov,
+        outcome: node => position(node).outcome(),
+        ensureCevalRunning: () => {
+          if (!ceval.enabled()) toggleCeval();
+          if (threatMode()) toggleThreatMode();
+        },
+        playUsi,
+        jump,
+        setAutoShapes,
+        redraw,
+      });
+    shogiground.set(makeSgOpts());
+    setAutoShapes();
     redraw();
   }
 
@@ -527,12 +577,16 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     }
     vm.autoScrollRequested = true;
     updateKeyboard();
+    if (pathChanged) practice?.onJump();
   }
 
   function userJump(path: Tree.Path): void {
     if (tree.nodeAtPath(path)?.puzzle == 'fail' && vm.mode != 'view') return;
     shogiground.selectSquare(null);
+    const prev = vm.path;
+    practice?.preUserJump(prev, path);
     jump(path);
+    practice?.postUserJump(prev, path);
     if (path) speech.node(vm.node, true);
   }
 
@@ -686,6 +740,9 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     autoNexting: () => autoNexting,
     toggleCeval,
     toggleThreatMode,
+    practice: () => practice,
+    canPractice,
+    togglePractice,
     userMove,
     userDrop,
     showEvalGauge,

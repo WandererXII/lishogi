@@ -1,4 +1,5 @@
 import { moveAnnotation } from 'ceval/move-annotation';
+import type { PracticeCtrl } from 'ceval/practice';
 import type { CevalCtrl } from 'ceval/types';
 import * as winningChances from 'ceval/winning-chances';
 import type { Api as SgApi } from 'shogiground/api';
@@ -10,6 +11,7 @@ import type { Vm } from './interfaces';
 interface Opts {
   vm: Vm;
   ceval: CevalCtrl;
+  practice?: PracticeCtrl;
   ground: SgApi;
   threatMode: boolean;
 }
@@ -42,6 +44,7 @@ function makeAutoShapesFromUsi(
 }
 
 export default function (opts: Opts): DrawShape[] {
+  if (opts.practice) return opts.practice.shapes();
   const n = opts.vm.node;
   const hovering = opts.ceval.hovering();
   const color = opts.ground.state.activeColor;

@@ -93,7 +93,6 @@ interface Button {
   title?: string;
   icon?: string;
   text?: string;
-  href?: string;
   expanded?: boolean;
   cls?: Record<string, boolean>;
 }
@@ -102,7 +101,7 @@ function createButton(b: Button | undefined): MaybeVNode {
   if (!b) return;
 
   return h(
-    `${b.href ? 'a' : b.expanded !== undefined ? 'button' : 'div'}.fbt`,
+    `${b.expanded !== undefined ? 'button' : 'div'}.fbt`,
     {
       key: b.expanded !== undefined ? b.act : JSON.stringify(b.cls || { act: b.act }),
       class: b.cls || {},
@@ -111,7 +110,6 @@ function createButton(b: Button | undefined): MaybeVNode {
         ...(b.expanded !== undefined
           ? { type: 'button', 'aria-expanded': String(b.expanded) }
           : {}),
-        href: b.href || false,
         'data-act': b.act || false,
         'data-icon': b.icon || false,
       },
