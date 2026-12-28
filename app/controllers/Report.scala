@@ -1,12 +1,12 @@
 package controllers
 
-import play.api.mvc.AnyContentAsFormUrlEncoded
+import play.api.data.Forms._
+import play.api.data._
+import play.api.mvc.Result
 import views._
 
-import lila.api.BodyContext
 import lila.api.Context
 import lila.app._
-import lila.common.HTTPRequest
 import lila.report.Reporter
 import lila.report.Room
 import lila.report.Suspect
@@ -17,7 +17,6 @@ import lila.user.{ User => UserModel }
 final class Report(
     env: Env,
     userC: => User,
-    modC: => Mod,
 ) extends LilaController(env) {
 
   private def api = env.report.api
@@ -49,100 +48,52 @@ final class Report(
   private def renderList(room: String)(implicit ctx: Context) =
     api.openAndRecentWithFilter(12, Room(room), canSeeComm) zip
       getCounts flatMap { case (reports, (((counts, streamers), appeals), puzzles)) =>
-        (env.user.lightUserApi preloadMany reports.flatMap(_.report.userIds)) inject
+        (env.user.lightUserApi preloadMany reports.flatMap(_.userIds)) inject
           Ok(html.report.list(reports, room, counts, streamers, appeals, puzzles))
       }
 
-  def inquiry(id: String) =
-    Auth { implicit ctx => me =>
-      if (isGranted(_.SeeReport))
-        api byId id flatMap { report =>
-          if (report.exists(r => r.inquiry.isEmpty && !canHandle(r))) authorizationFailed
-          else
-            api.inquiries.toggle(AsMod(me), id, reopen = getBool("reopen")) map { newInquiry =>
-              newInquiry.fold(Redirect(routes.Report.list))(onInquiryStart)
-            }
-        }
-      else if (isGranted(_.Appeals))
-        // appeals-only mods can only release their own inquiry, by suspect id (appeal page)
-        api.inquiries.ofModId(me.id) flatMap {
-          case Some(current) if current.user == id =>
-            api.inquiries.toggle(AsMod(me), current.id) inject Redirect(routes.Appeal.queue)
-          case _ => authorizationFailed
-        }
-      else authorizationFailed
-    }
-
-  private def onInquiryStart(inquiry: ReportModel)(implicit ctx: Context) =
-    inquiry.room match {
-      case Room.Comm if isGranted(_.ViewPrivateComms) =>
-        Redirect(routes.Mod.communicationPrivate(inquiry.user))
-      case Room.Comm => Redirect(routes.Mod.communicationPublic(inquiry.user))
-      case _         => modC.redirect(inquiry.user)
-    }
-
-  protected[controllers] def onInquiryClose(
-      inquiry: Option[ReportModel],
-      me: UserModel,
-      goTo: Option[Suspect],
-      force: Boolean = false,
-  )(implicit ctx: BodyContext[_]) = {
-    goTo.ifTrue(HTTPRequest isXhr ctx.req) match {
-      case Some(suspect) => userC.renderModZoneActions(suspect.user.username)
-      case None =>
-        val dataOpt = ctx.body.body match {
-          case AnyContentAsFormUrlEncoded(data) => data.some
-          case _                                => none
-        }
-        inquiry match {
-          case None =>
-            goTo.fold(Redirect(routes.Report.list).fuccess) { s =>
-              userC.modZoneOrRedirect(s.user.username)
-            }
-          case Some(prev) =>
-            def thenGoTo =
-              dataOpt.flatMap(_ get "then").flatMap(_.headOption) flatMap {
-                case "back"    => HTTPRequest referer ctx.req
-                case "profile" => modC.userUrl(prev.user, mod = true).some
-                case url       => url.some
-              }
-            thenGoTo match {
-              case Some(url) => api.inquiries.toggle(AsMod(me), prev.id) inject Redirect(url)
-              case _ =>
-                def redirectToList = Redirect(routes.Report.listWithFilter(prev.room.key))
-                if (dataOpt.flatMap(_ get "next").exists(_.headOption contains "1"))
-                  api.inquiries.toggleNext(AsMod(me), prev.room, canSeeComm) map {
-                    _.fold(redirectToList)(onInquiryStart)
-                  }
-                else if (force) fuccess(redirectToList)
-                else
-                  api.inquiries.toggle(AsMod(me), prev.id) map {
-                    _.fold(redirectToList)(onInquiryStart)
-                  }
-            }
-        }
-    }
-  }
-
-  def process(id: String) =
-    SecureBody(_.SeeReport) { implicit ctx => me =>
-      api byId id flatMap { inquiry =>
-        if (inquiry.exists(!canHandle(_))) authorizationFailed
-        else api.process(AsMod(me), id) >> onInquiryClose(inquiry, me, none, force = true)
-      }
-    }
-
-  def xfiles(id: String) =
-    SecureBody(_.SeeReport) { implicit ctx => me =>
-      api byId id flatMap { inquiry =>
-        if (inquiry.exists(!canHandle(_))) authorizationFailed
-        else {
-          // already there: the next report of that room could be this one again
-          val movedFrom = inquiry.filter(_.room != Room.Xfiles)
-          api.moveToXfiles(id) >> onInquiryClose(movedFrom, me, none, force = true)
+  def next(after: Option[String]) =
+    Secure(_.SeeReport) { implicit ctx => me =>
+      isGranted(_.UserSpy) ?? api.nextSuspect(
+        after.map(UserModel.normalize),
+        env.report.modFilters get me,
+        canSeeComm,
+      ) map {
+        _.fold(redirectToList(me)) { userId =>
+          Redirect(s"${routes.User.show(userId)}?mod")
         }
       }
     }
+
+  def process(id: String) = handleOne(id)(me => api.processOne(AsMod(me), _))
+
+  def xfiles(id: String) = handleOne(id)(_ => api.moveToXfiles)
+
+  def reopen(id: String) = handleOne(id)(_ => api.reopen)
+
+  def processMany(username: String) =
+    SecureBody(_.SeeReport) { implicit ctx => me =>
+      implicit def req = ctx.body
+      val ids          = ~Form(single("ids" -> text)).bindFromRequest().value
+      OptionFuResult(api getSuspect username) { suspect =>
+        api.processMany(AsMod(me), suspect, ids.split(',').toList, canSeeComm) >>
+          handled(me, suspect.user.id)
+      }
+    }
+
+  private def handleOne(id: String)(f: UserModel => ReportModel => Funit) =
+    Secure(_.SeeReport) { implicit ctx => me =>
+      OptionFuResult(api byId id) { report =>
+        if (canHandle(report)) f(me)(report) >> handled(me, report.user)
+        else authorizationFailed
+      }
+    }
+
+  private def handled(me: UserModel, username: String)(implicit ctx: Context): Fu[Result] =
+    userC.modZoneActionsOr(username)(redirectToList(me))
+
+  private def redirectToList(me: UserModel) =
+    Redirect(routes.Report.listWithFilter(env.report.modFilters.get(me).fold("all")(_.key)))
 
   def form =
     Auth { implicit ctx => _ =>

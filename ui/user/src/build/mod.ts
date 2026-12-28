@@ -17,31 +17,47 @@ function streamLoad() {
   const callback = debounce(userMod, 300);
   stream.addEventListener('message', e => {
     if (!e.data) return;
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(e.data, 'text/html');
-
-    doc.querySelectorAll('.mz-section').forEach(section => {
-      const prev = document.getElementById(section.id);
-      if (prev) prev.replaceWith(section);
-      else zone.append(section);
-    });
+    replaceSections(e.data);
     callback();
   });
   stream.onerror = () => stream.close();
 }
 
+function replaceSections(html: string) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll<HTMLElement>('.mz-section').forEach(section => {
+    const prev = document.getElementById(section.id);
+    if (!prev) {
+      zone.append(section);
+      return;
+    }
+    section.querySelectorAll<HTMLDetailsElement>('details[id]').forEach(el => {
+      el.open = !!prev.querySelector<HTMLDetailsElement>(`#${el.id}`)?.open;
+    });
+    const draft = prev.querySelector('textarea');
+    const focused = !!draft && draft === document.activeElement;
+    if (draft?.value) section.querySelector('.mz-note-form')?.replaceWith(draft.form!);
+    prev.replaceWith(section);
+    if (focused) section.querySelector('textarea')?.focus();
+  });
+}
+
 function loadZone() {
   zone.innerHTML = '';
   zone.classList.remove('none');
-  document.getElementById('main-wrap')!.classList.add('full-screen-force');
+  toggle.classList.add('active');
   streamLoad();
-  scrollTo('.mod-zone');
+  showZoneTop();
 }
 function unloadZone() {
   source?.close();
+  showZoneTop();
   zone.classList.add('none');
-  document.getElementById('main-wrap')!.classList.remove('full-screen-force');
-  scrollTo('#top');
+  toggle.classList.remove('active');
+}
+// Only scrolls when the zone starts above the viewport
+function showZoneTop() {
+  if (zone.getBoundingClientRect().top < 0) zone.scrollIntoView();
 }
 function reloadZone() {
   streamLoad();
@@ -65,8 +81,7 @@ function checkActions(html: string): string {
 }
 
 function replaceActions(html: string) {
-  const actions = zone.querySelector('#mz_actions');
-  if (actions) actions.outerHTML = html;
+  replaceSections(html);
   userMod();
 }
 
@@ -79,27 +94,11 @@ function setActionPending(v: boolean) {
     });
 }
 
-function scrollTo(el: string) {
-  const offset = document.getElementById('inquiry') ? -50 : 50;
-  window.scrollTo(0, document.querySelector<HTMLElement>(el)!.offsetTop + offset);
-}
-
 toggle.addEventListener('click', e => {
   e.preventDefault();
   if (zone.classList.contains('none')) loadZone();
   else unloadZone();
 });
-
-const getLocationHash = (a: HTMLAnchorElement) => a.href.replace(/.+(#\w+)$/, '$1');
-
-// Bound once, the menu is replaced on every load
-for (let n = 1; n <= 9; n++)
-  window.lishogi.mousetrap.bind(`${n}`, () => {
-    const link = zone.querySelectorAll<HTMLAnchorElement>('#mz_menu > a')[n - 1];
-    if (!link || zone.classList.contains('none')) return;
-    const id = getLocationHash(link);
-    if (document.querySelector(id)) scrollTo(id);
-  });
 
 // All these forms replace the actions section, so only one can be pending
 delegate<HTMLFormElement>(zone, 'submit', 'form.xhr', (form, e) => {
@@ -110,10 +109,15 @@ delegate<HTMLFormElement>(zone, 'submit', 'form.xhr', (form, e) => {
     .formToXhr(form)
     .then(res => res.text())
     .then(html => {
-      replaceActions(checkActions(html));
-      if (form.dataset.reloadZone) reloadZone();
+      checkActions(html);
+      form.reset();
+      replaceActions(html);
+      if (form.dataset.reloadZone || source?.readyState !== EventSource.CLOSED) reloadZone();
     })
-    .catch(err => alert(actionFailed(err)))
+    .catch(async err => {
+      const reason = err instanceof Response && err.status === 400 && (await err.text());
+      alert(reason || actionFailed(err));
+    })
     .finally(() => setActionPending(false));
 });
 
@@ -128,21 +132,13 @@ function setMark(row: HTMLTableRowElement, title: string, on: boolean) {
 function userMod(): void {
   window.lishogi.pubsub.emit('content_loaded');
 
-  document.querySelectorAll<HTMLAnchorElement>('#mz_menu > a:not(.available)').forEach(link => {
-    link.classList.toggle('available', !!document.querySelector(getLocationHash(link)));
-  });
-  makeReady('#mz_menu', el => {
-    el.querySelectorAll('a').forEach((link, i) => {
-      link.insertAdjacentHTML('afterbegin', `<i>${i + 1}</i>`);
-    });
-  });
-
   makeReady<HTMLSelectElement>('form.fide_title select', el => {
     el.addEventListener('change', () => el.form!.submit());
   });
 
   makeReady('#mz_others', el => {
-    el.style.height = getComputedStyle(el).height;
+    const table = el.querySelector<HTMLElement>('.mz-table')!;
+    table.style.minHeight = getComputedStyle(table).height;
     el.querySelectorAll<HTMLButtonElement>('.mark-alt').forEach(button => {
       button.addEventListener('click', () => {
         const row = button.closest('tr')!;
@@ -255,7 +251,7 @@ function makeReady<E extends HTMLElement = HTMLElement>(
 if (location.search.startsWith('?mod')) toggle.click();
 window.lishogi.mousetrap.bind('m', () => toggle.click());
 
-setupTranslator('#inquiry div.docs.reports p, .player_chats .chat');
+setupTranslator('.player_chats .chat');
 window.lishogi.pubsub.on('content_loaded', () => {
-  setupTranslator('.mz_reports .atom-text');
+  setupTranslator('#mz_reports .atom-text');
 });

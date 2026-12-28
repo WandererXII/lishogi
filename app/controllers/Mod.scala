@@ -17,6 +17,7 @@ import lila.common.EmailAddress
 import lila.common.HTTPRequest
 import lila.common.IpAddress
 import lila.mod.UserSearch
+import lila.report.Room
 import lila.report.Suspect
 import lila.report.{ Mod => AsMod }
 import lila.security.FingerHash
@@ -26,7 +27,6 @@ import lila.user.{ User => UserModel }
 
 final class Mod(
     env: Env,
-    reportC: => Report,
     userC: => User,
 ) extends LilaController(env) {
 
@@ -35,33 +35,19 @@ final class Mod(
   private def assessApi = env.mod.assessApi
 
   def alt(username: String, v: Boolean) =
-    SecureModBody(_.CloseAccount) { me =>
+    SecureMod(_.CloseAccount) { me =>
       withSuspect(username) { sus =>
-        for {
-          inquiry <- env.report.api.inquiries ofModId me.id
-          _       <- modApi.setAlt(AsMod(me), sus, v)
-          _       <- (v && sus.user.enabled) ?? env.closeAccount(sus.user.id, self = false)
-        } yield (inquiry, sus).some
+        modApi.setAlt(AsMod(me), sus, v) >>
+          ((v && sus.user.enabled) ?? env.closeAccount(sus.user.id, self = false)) map some
       }
-    }(ctx =>
-      me => { case (inquiry, suspect) =>
-        reportC.onInquiryClose(inquiry, me, suspect.some)(ctx)
-      },
-    )
+    }(actionResult(username))
 
   def engine(username: String, v: Boolean) =
-    SecureModBody(_.MarkEngine) { me =>
+    SecureMod(_.MarkEngine) { me =>
       withSuspect(username) { sus =>
-        for {
-          inquiry <- env.report.api.inquiries ofModId me.id
-          _       <- modApi.setEngine(AsMod(me), sus, v)
-        } yield (inquiry, sus).some
+        modApi.setEngine(AsMod(me), sus, v) map some
       }
-    }(ctx =>
-      me => { case (inquiry, suspect) =>
-        reportC.onInquiryClose(inquiry, me, suspect.some)(ctx)
-      },
-    )
+    }(actionResult(username))
 
   def publicChat =
     Secure(_.ChatTimeout) { implicit ctx => _ =>
@@ -71,54 +57,54 @@ final class Mod(
     }
 
   def booster(username: String, v: Boolean) =
-    SecureModBody(_.MarkBooster) { me =>
-      withSuspect(username) { prev =>
-        for {
-          inquiry <- env.report.api.inquiries ofModId me.id
-          suspect <- modApi.setBoost(AsMod(me), prev, v)
-        } yield (inquiry, suspect).some
+    SecureMod(_.MarkBooster) { me =>
+      withSuspect(username) { sus =>
+        modApi.setBoost(AsMod(me), sus, v) map some
       }
-    }(ctx =>
-      me => { case (inquiry, suspect) =>
-        reportC.onInquiryClose(inquiry, me, suspect.some)(ctx)
-      },
-    )
+    }(actionResult(username))
 
   def troll(username: String, v: Boolean) =
-    SecureModBody(_.Shadowban) { me =>
-      withSuspect(username) { prev =>
-        for {
-          inquiry <- env.report.api.inquiries ofModId me.id
-          suspect <- modApi.setTroll(AsMod(me), prev, v)
-        } yield (inquiry, suspect).some
+    SecureMod(_.Shadowban) { me =>
+      withSuspect(username) { sus =>
+        modApi.setTroll(AsMod(me), sus, v) map some
       }
-    }(ctx =>
-      me => { case (inquiry, suspect) =>
-        reportC.onInquiryClose(inquiry, me, suspect.some)(ctx)
-      },
-    )
+    }(actionResult(username))
 
-  def warn(username: String, subject: String) =
-    SecureModBody(_.ModMessage) { me =>
-      lila.msg.MsgPreset.byName(subject) ?? { preset =>
-        withSuspect(username) { prev =>
-          for {
-            inquiry <- env.report.api.inquiries ofModId me.id
-            suspect <-
-              if (isGranted(_.Shadowban, me))
-                modApi.setTroll(AsMod(me), prev, prev.user.marks.troll)
-              else
-                env.report.api.process(AsMod(me), prev, Set.empty) inject prev // only the inquiry
-            _ <- env.msg.api.postPreset(suspect.user, preset)
-            _ <- env.mod.logApi.modMessage(me.id, suspect.user.id, preset.name)
-          } yield (inquiry, suspect).some
+  def warn(username: String) =
+    SecureBody(_.ModMessage) { implicit ctx => me =>
+      implicit def req = ctx.body
+      Form(single("subject" -> nonEmptyText))
+        .bindFromRequest()
+        .value
+        .flatMap(lila.msg.MsgPreset.byName)
+        .fold(BadRequest("Unknown message").fuccess) { preset =>
+          OptionFuResult(env.report.api getSuspect username) { sus =>
+            for {
+              _ <- env.msg.api.postPreset(sus.user, preset)
+              _ <- modLogApi.modMessage(me.id, sus.user.id, preset.name)
+              _ <- isGranted(_.Shadowban) ?? {
+                env.report.api.process(AsMod(me), sus, Set(Room.Comm))
+              }
+              result <- actionResult(username)(ctx)(me)(())
+            } yield result
+          }
         }
-      }
-    }(ctx =>
-      me => { case (inquiry, suspect) =>
-        reportC.onInquiryClose(inquiry, me, suspect.some)(ctx)
-      },
-    )
+    }
+
+  def note(username: String) =
+    SecureBody(_.ModNote) { implicit ctx => me =>
+      implicit def req = ctx.body
+      env.user.forms.note
+        .bindFromRequest()
+        .fold(
+          _ => BadRequest("The note must have between 3 and 2000 characters").fuccess,
+          data =>
+            OptionFuResult(env.user.repo named username) { user =>
+              env.user.noteApi.write(user, data.text, me, modOnly = true, dox = ~data.dox) >>
+                actionResult(username)(ctx)(me)(())
+            },
+        )
+    }
 
   def kid(username: String) =
     SecureMod(_.SetKidMode) { me =>
@@ -284,10 +270,7 @@ final class Mod(
   def communicationPrivate(username: String) = communications(username, priv = true)
 
   protected[controllers] def redirect(username: String, mod: Boolean = true) =
-    Redirect(userUrl(username, mod))
-
-  protected[controllers] def userUrl(username: String, mod: Boolean = true) =
-    s"${routes.User.show(username).url}${mod ?? "?mod"}"
+    Redirect(s"${routes.User.show(username).url}${mod ?? "?mod"}")
 
   def refreshUserAssess(username: String) =
     Secure(_.MarkEngine) { implicit ctx => _ =>
@@ -295,26 +278,6 @@ final class Mod(
         assessApi.refreshAssessOf(user) >>
           userC.renderModZoneActions(username)
       }
-    }
-
-  def spontaneousInquiry(username: String) =
-    Auth { implicit ctx => me =>
-      if (!isGranted(_.SeeReport) && !isGranted(_.Appeals)) authorizationFailed
-      else
-        OptionFuResult(env.user.repo named username) { user =>
-          env.appeal.api.exists(user) flatMap { isAppeal =>
-            if (!isAppeal && !isGranted(_.SeeReport)) authorizationFailed
-            else {
-              val f =
-                if (isAppeal) env.report.api.inquiries.appeal _
-                else env.report.api.inquiries.spontaneous _
-              f(AsMod(me), Suspect(user)) inject {
-                if (isAppeal) Redirect(routes.Appeal.show(user.username))
-                else redirect(user.username, mod = true)
-              }
-            }
-          }
-        }
     }
 
   def gamify =
@@ -507,16 +470,8 @@ final class Mod(
       f(me) flatMap { _ ?? secure(ctx)(me) }
     }
 
-  private def SecureModBody[A](perm: Permission.Selector)(f: UserModel => Fu[Option[A]])(
-      secure: BodyContext[_] => UserModel => A => Fu[Result],
-  ): Action[AnyContent] =
-    SecureBody(perm) { ctx => me =>
-      f(me) flatMap { _ ?? secure(ctx)(me) }
-    }
-
   private def actionResult(
       username: String,
   )(ctx: Context)(@nowarn("cat=unused") user: UserModel)(@nowarn("cat=unused") res: Any) =
-    if (HTTPRequest isSynchronousHttp ctx.req) fuccess(redirect(username))
-    else userC.renderModZoneActions(username)(ctx)
+    userC.modZoneActionsOr(username)(redirect(username))(ctx)
 }

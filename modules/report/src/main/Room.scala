@@ -36,6 +36,9 @@ object Room {
       case Reason.Boost | Reason.Playbans | Reason.Other => Other
     }
 
+  def reasons(rooms: Set[Room]): List[Reason] =
+    (Reason.Playbans :: Reason.all).filter(r => rooms(Room(r)))
+
   case class Counts(value: Map[Room, Int]) {
     def get      = value.get _
     lazy val sum = value.view.filterKeys(Xfiles !=).values.sum

@@ -23,7 +23,6 @@ final class ReportApi(
     thresholds: Thresholds,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
-    system: akka.actor.ActorSystem,
 ) {
 
   import BSONHandlers._
@@ -202,7 +201,7 @@ final class ReportApi(
     for {
       all <- recent(suspect, 10)
       closed = all.filter { r =>
-        r.processedBy.has(ModId.lishogi.value) && !closedByMark(r, suspect.user)
+        r.processedBy.has(ModId.lishogi.value) && !r.closedByMark(suspect.user.marks)
       }
       _ <-
         coll.update
@@ -213,14 +212,6 @@ final class ReportApi(
           )
           .void
     } yield nbOpenCache.invalidateUnit()
-
-  // the rooms that lishogi's own marks close (ModApi.autoMark, garbageCollect, GCImmediateSb)
-  private def closedByMark(report: Report, user: User) =
-    report.room match {
-      case Room.Cheat | Room.Print => user.marks.engine || user.marks.alt
-      case Room.Comm               => user.marks.troll || user.marks.alt
-      case _                       => false
-    }
 
   def autoBoostReport(
       winnerId: User.ID,
@@ -248,35 +239,31 @@ final class ReportApi(
 
   def byId(id: Report.ID) = coll.byId[Report](id)
 
-  def process(mod: Mod, reportId: Report.ID): Funit =
-    for {
-      report <- byId(reportId) orFail s"no such report $reportId"
-      _ <-
-        if (report.open)
-          getSuspect(report.user) orFail s"No such suspect $report" flatMap {
-            process(mod, _, Set(Room(report.reason)), reportId.some)
-          }
-        else inquiries.release(mod, report)
-    } yield ()
+  def process(mod: Mod, sus: Suspect, rooms: Set[Room]): Funit =
+    // by reason, to include the reports moved to the X-files
+    processOpen(mod, $doc("user" -> sus.user.id, "reason" $in Room.reasons(rooms)))
 
-  def process(mod: Mod, sus: Suspect, rooms: Set[Room], reportId: Option[Report.ID] = None): Funit =
-    inquiries
-      .ofModId(mod.user.id)
-      .dmap(_.filter(_.user == sus.user.id))
-      .flatMap { inquiry =>
-        val relatedSelector = $doc(
-          "user" -> sus.user.id,
-          "room" $in rooms,
-          "open" -> true,
-        )
-        val reportSelector = reportId.orElse(inquiry.map(_.id)).fold(relatedSelector) { id =>
-          $or($id(id), relatedSelector)
-        }
-        accuracy.invalidate(reportSelector) >>
-          doProcessReport(reportSelector, mod.id).void >>-
-          nbOpenCache.invalidateUnit() >>-
-          lila.mon.mod.report.close.increment().unit
-      }
+  def processOne(mod: Mod, report: Report): Funit =
+    processOpen(mod, $id(report.id))
+
+  def processMany(mod: Mod, sus: Suspect, ids: List[Report.ID], canSeeComm: Boolean): Funit =
+    processOpen(mod, $inIds(ids) ++ $doc("user" -> sus.user.id) ++ commSelect(canSeeComm))
+
+  private def processOpen(mod: Mod, select: Bdoc): Funit = {
+    val selector = select ++ $doc("open" -> true)
+    accuracy.invalidate(selector) >>
+      doProcessReport(selector, mod.id) >>-
+      nbOpenCache.invalidateUnit() >>-
+      lila.mon.mod.report.close.increment().unit
+  }
+
+  def reopen(report: Report): Funit =
+    coll.update
+      .one(
+        $id(report.id) ++ $doc("open" -> false),
+        $set("open" -> true) ++ $unset("processedBy"),
+      )
+      .void >>- nbOpenCache.invalidateUnit()
 
   private def doProcessReport(selector: Bdoc, by: ModId): Funit =
     coll.update
@@ -285,7 +272,7 @@ final class ReportApi(
         $set(
           "open"        -> false,
           "processedBy" -> by.value,
-        ) ++ $unset("inquiry"),
+        ),
         multi = true,
       )
       .void
@@ -305,11 +292,11 @@ final class ReportApi(
       case _ => funit
     }
 
-  def moveToXfiles(id: String): Funit =
+  def moveToXfiles(report: Report): Funit =
     coll.update
       .one(
-        $id(id),
-        $set("room" -> Room.Xfiles.key) ++ $unset("inquiry"),
+        $id(report.id),
+        $set("room" -> Room.Xfiles.key),
       )
       .void >>- nbOpenCache.invalidateUnit()
 
@@ -329,17 +316,14 @@ final class ReportApi(
   private def selectOpenInRoom(room: Option[Room], canSeeComm: Boolean) =
     $doc("open" -> true) ++ roomSelect(room) ++ commSelect(canSeeComm) ++ scoreThresholdSelect
 
-  private def selectOpenAvailableInRoom(room: Option[Room], canSeeComm: Boolean) =
-    selectOpenInRoom(room, canSeeComm) ++ $doc("inquiry" $exists false)
-
   // all, and without comm reports
   private val nbOpenCache = cacheApi.unit[(Int, Int)] {
     _.refreshAfterWrite(5 minutes)
       .buildAsyncFuture { _ =>
         coll
-          .countSel(selectOpenAvailableInRoom(none, canSeeComm = true))
+          .countSel(selectOpenInRoom(none, canSeeComm = true))
           .addEffect(lila.mon.mod.report.unprocessed.update(_).unit) zip
-          coll.countSel(selectOpenAvailableInRoom(none, canSeeComm = false))
+          coll.countSel(selectOpenInRoom(none, canSeeComm = false))
       }
   }
 
@@ -357,24 +341,19 @@ final class ReportApi(
       .cursor[Report](readPreference)
       .list(nb)
 
-  def moreLike(report: Report, nb: Int): Fu[List[Report]] =
-    coll
-      .find($doc("user" -> report.user, "_id" $ne report.id))
-      .sort(sortLastAtomAt)
-      .cursor[Report]()
-      .list(nb)
-
+  // open reports about the user come first, so that old ones are never cut off
   def byAndAbout(user: User, nb: Int): Fu[Report.ByAndAbout] =
     for {
-      by <-
-        coll
-          .find(
-            $doc("atoms.by" -> user.id),
-          )
-          .sort(sortLastAtomAt)
-          .cursor[Report](ReadPreference.secondaryPreferred)
-          .list(nb)
-      about <- recent(Suspect(user), nb, ReadPreference.secondaryPreferred)
+      by <- coll
+        .find($doc("atoms.by" -> user.id))
+        .sort(sortLastAtomAt)
+        .cursor[Report]()
+        .list(nb)
+      about <- coll
+        .find($doc("user" -> user.id))
+        .sort($sort.desc("open") ++ sortLastAtomAt)
+        .cursor[Report]()
+        .list(nb)
     } yield Report.ByAndAbout(by, about)
 
   def recentReportersOf(sus: Suspect): Fu[List[ReporterId]] =
@@ -391,28 +370,37 @@ final class ReportApi(
       nb: Int,
       room: Option[Room],
       canSeeComm: Boolean,
-  ): Fu[List[Report.WithSuspect]] =
+  ): Fu[List[Report.OfSuspect]] =
     for {
-      opens <- findBest(nb, selectOpenInRoom(room, canSeeComm))
-      nbClosed = nb - opens.size
+      opens    <- findBest(100, selectOpenInRoom(room, canSeeComm))
+      openRows <- groupBySuspect(opens).dmap(_ take nb)
+      nbClosed = nb - openRows.size
       closed <-
         if (room.has(Room.Xfiles) || nbClosed < 1) fuccess(Nil)
         else findRecent(nbClosed, closedSelect ++ roomSelect(room) ++ commSelect(canSeeComm))
-      withNotes <- addSuspectsAndNotes(opens ++ closed)
-    } yield withNotes
+      closedRows <- groupBySuspect(closed)
+    } yield openRows ::: closedRows
 
-  private def findNext(room: Room, canSeeComm: Boolean): Fu[Option[Report]] =
-    findBest(1, selectOpenAvailableInRoom(room.some, canSeeComm)).map(_.headOption)
-
-  private def addSuspectsAndNotes(reports: List[Report]): Fu[List[Report.WithSuspect]] =
-    userRepo byIdsSecondary (reports.map(_.user).distinct) map { users =>
-      reports
-        .flatMap { r =>
-          users.find(_.id == r.user) map { u =>
-            Report.WithSuspect(r, Suspect(u), isOnline(u.id))
-          }
+  private def groupBySuspect(reports: List[Report]): Fu[List[Report.OfSuspect]] =
+    userRepo byIdsSecondary reports.map(_.user).distinct map {
+      _.flatMap { u =>
+        reports.filter(_.user == u.id).toNel map {
+          Report.OfSuspect(Suspect(u), _, isOnline(u.id))
         }
-        .sortBy(-_.urgency)
+      }.sortBy(-_.urgency)
+    }
+
+  // cycles through the reported users, so that a suspect can be skipped
+  def nextSuspect(
+      after: Option[User.ID],
+      room: Option[Room],
+      canSeeComm: Boolean,
+  ): Fu[Option[User.ID]] =
+    findBest(100, selectOpenInRoom(room, canSeeComm)) map { reports =>
+      val ids            = reports.map(_.user).distinct
+      val (before, rest) = ids.span(id => !after.has(id))
+      if (rest.isEmpty) before.headOption
+      else (rest.drop(1) ::: before).headOption
     }
 
   object accuracy {
@@ -464,7 +452,7 @@ final class ReportApi(
     coll
       .aggregateList(maxDocs = 100) { framework =>
         import framework._
-        Match(selectOpenAvailableInRoom(none, canSeeComm)) -> List(
+        Match(selectOpenInRoom(none, canSeeComm)) -> List(
           GroupField("room")("nb" -> SumAll),
         )
       }
@@ -492,132 +480,4 @@ final class ReportApi(
       "user"   -> suspect.value,
       "reason" -> reason,
     )
-
-  object inquiries {
-
-    private val workQueue =
-      new lila.hub.DuctSequencer(
-        maxSize = 32,
-        timeout = 20 seconds,
-        name = "report.inquiries",
-      )
-
-    def allBySuspect: Fu[Map[User.ID, Report.Inquiry]] =
-      coll.list[Report]($doc("inquiry.mod" $exists true)) map {
-        _.view
-          .flatMap { r =>
-            r.inquiry map { i =>
-              r.user -> i
-            }
-          }
-          .toMap
-      }
-
-    def ofModId(modId: User.ID): Fu[Option[Report]] = coll.one[Report]($doc("inquiry.mod" -> modId))
-
-    def ofSuspectId(suspectId: User.ID): Fu[Option[Report.Inquiry]] =
-      coll.primitiveOne[Report.Inquiry](
-        $doc("inquiry.mod" $exists true, "user" -> suspectId),
-        "inquiry",
-      )
-
-    /*
-     * If the mod has no current inquiry, just start this one.
-     * If they had another inquiry, cancel it and start this one instead.
-     * If they already are on this inquiry, cancel it.
-     * A closed report stays closed, unless reopen is set.
-     */
-    def toggle(mod: Mod, id: Report.ID, reopen: Boolean = false): Fu[Option[Report]] =
-      workQueue {
-        doToggle(mod, id, reopen)
-      }
-
-    private def doToggle(mod: Mod, id: Report.ID, reopen: Boolean): Fu[Option[Report]] =
-      for {
-        report <- coll.byId[Report](id) orElse coll.one[Report](
-          $doc("user" -> id, "inquiry.mod" $exists true),
-        ) orFail s"No report $id found"
-        current <- ofModId(mod.user.id)
-        _       <- current ?? cancel(mod)
-        _ <-
-          report.inquiry.isEmpty ?? {
-            val inquiry = $doc("inquiry" -> Report.Inquiry(mod.user.id, DateTime.now))
-            coll.update
-              .one(
-                $id(report.id),
-                if (reopen) $set(inquiry ++ $doc("open" -> true)) ++ $unset("processedBy")
-                else $set(inquiry),
-              )
-              .void
-          }
-      } yield {
-        nbOpenCache.invalidateUnit()
-        report.inquiry.isEmpty option report
-      }
-
-    def toggleNext(mod: Mod, room: Room, canSeeComm: Boolean): Fu[Option[Report]] =
-      workQueue {
-        findNext(room, canSeeComm) flatMap {
-          _ ?? { report =>
-            doToggle(mod, report.id, reopen = false)
-          }
-        }
-      }
-
-    private[report] def release(mod: Mod, report: Report): Funit =
-      report.inquiry.exists(_.mod == mod.user.id) ?? {
-        coll.unsetField($id(report.id), "inquiry").void
-      }
-
-    private def cancel(mod: Mod)(report: Report): Funit =
-      if (report.open && report.isOther && report.onlyAtom.map(_.by.value).has(mod.user.id))
-        coll.delete.one($id(report.id)).void // cancel spontaneous inquiry
-      else
-        coll.unsetField($id(report.id), "inquiry").void
-
-    def spontaneous(mod: Mod, sus: Suspect): Fu[Report] =
-      openOther(mod, sus, Report.spontaneousText)
-
-    def appeal(mod: Mod, sus: Suspect): Fu[Report] =
-      openOther(mod, sus, Report.appealText)
-
-    private def openOther(mod: Mod, sus: Suspect, name: String): Fu[Report] =
-      ofModId(mod.user.id) flatMap { current =>
-        current.??(cancel(mod)) >> {
-          val report = Report
-            .make(
-              Candidate(
-                Reporter(mod.user),
-                sus,
-                Reason.Other,
-                name,
-              ) scored Report.Score(0),
-              none,
-            )
-            .copy(inquiry = Report.Inquiry(mod.user.id, DateTime.now).some)
-          coll.insert.one(report) >>- nbOpenCache.invalidateUnit() inject report
-        }
-      }
-
-    private[report] def expire: Funit =
-      workQueue {
-        val selector = $doc(
-          "inquiry.mod" $exists true,
-          "inquiry.seenAt" $lt DateTime.now.minusMinutes(20),
-        )
-        coll.delete.one(
-          selector ++ $doc(
-            "open"   -> true,
-            "reason" -> Reason.Other.key,
-            "atoms"  -> $doc("$size" -> 1),
-            "atoms.0.text" $in List(Report.spontaneousText, Report.appealText),
-            "$expr" -> $doc(
-              "$eq" -> $arr($doc("$arrayElemAt" -> $arr("$atoms.by", 0)), "$inquiry.mod"),
-            ),
-          ),
-        ) >>
-          coll.update.one(selector, $unset("inquiry"), multi = true).void >>-
-          nbOpenCache.invalidateUnit()
-      }
-  }
 }

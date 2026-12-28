@@ -1,7 +1,5 @@
 package lila.report
 
-import scala.concurrent.duration._
-
 import play.api.Configuration
 
 import akka.actor._
@@ -80,9 +78,5 @@ final class Env(
     case lila.hub.actorApi.playban.Playban(userId, _, _) => api.maybeAutoPlaybanReport(userId).unit
     case lila.hub.actorApi.report.AutoFlag(suspectId, resource, text) =>
       api.autoCommFlag(SuspectId(suspectId), resource, text).unit
-  }
-
-  system.scheduler.scheduleWithFixedDelay(1 minute, 1 minute) { () =>
-    api.inquiries.expire.unit
   }
 }

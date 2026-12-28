@@ -16,8 +16,6 @@ final class AppealApi(
 
   def get(user: User) = coll.byId[Appeal](user.id)
 
-  def exists(user: User) = coll.exists($id(user.id))
-
   // false if the suspect can't add more messages
   def post(text: String, me: User): Fu[Boolean] = {
     val msg = AppealMsg(by = me.id, text = text, at = DateTime.now)

@@ -17,7 +17,6 @@ class ReportAddTest extends Specification {
       room = Room.Comm,
       atoms = NonEmptyList.one(a),
       score = a.score,
-      inquiry = None,
       open = true,
       processedBy = None,
     )

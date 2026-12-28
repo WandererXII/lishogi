@@ -44,10 +44,6 @@ body {
     --main-max-width: auto;
   }
 
-  &.full-screen-force {
-    --main-max-width: 100%;
-  }
-
   margin-top: variables.$site-header-margin;
 
   @media (hover: none) {

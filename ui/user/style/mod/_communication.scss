@@ -3,13 +3,15 @@
 @use 'pkg:common/theme';
 
 #communication {
+  min-width: 0;
+
   h1 {
     @extend %flex-between;
 
     font-size: 1.5em;
   }
 
-  .user-link {
+  > :not(.mod-zone) .user-link {
     margin-left: -0.5em;
     font-weight: bold;
   }

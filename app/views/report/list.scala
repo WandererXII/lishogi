@@ -5,12 +5,12 @@ import controllers.routes
 import lila.api.Context
 import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
-import lila.report.Report.WithSuspect
+import lila.report.Report
 
 object list {
 
   def apply(
-      reports: List[lila.report.Report.WithSuspect],
+      reports: List[Report.OfSuspect],
       filter: String,
       counts: lila.report.Room.Counts,
       streamers: Int,
@@ -21,79 +21,63 @@ object list {
       table(cls := "slist slist-pad see")(
         thead(
           tr(
-            th("Report"),
-            th("By"),
+            th("Suspect"),
+            th("Reports"),
             th,
           ),
         ),
         tbody(
-          reports.map {
-            case WithSuspect(r, sus, _) if !r.isComm || isGranted(_.Shadowban) =>
-              tr(cls := List("new" -> r.open))(
-                td(
-                  reportScore(r.score),
-                  strong(r.reason.name.capitalize),
-                  br,
-                  showUsername(sus.user, withModLink = true),
-                  br,
-                  p(cls := "perfs")(showBestPerfs(sus.user, 2)),
-                  views.html.user.mod.userMarks(sus.user),
-                ),
-                td(cls := "atoms")(
-                  r.bestAtoms(3).map { atom =>
-                    div(cls := "atom")(
-                      span(cls := "head")(
-                        reportScore(atom.score),
-                        " ",
-                        showUsernameById(atom.by.value.some),
-                        " ",
-                        momentFromNowOnce(atom.at),
-                      ),
-                      p(
-                        cls := List(
-                          "text"  -> true,
-                          "large" -> (atom.text.size > 100 || atom.text.linesIterator.size > 3),
-                        ),
-                      )(shorten(atom.text, 200)),
-                    )
-                  },
-                  r.atoms.size > 3 option i(cls := "more")("And ", (r.atoms.size - 3), " more"),
-                ),
-                td(
-                  r.inquiry match {
-                    case None =>
-                      frag(
-                        if (r.processedBy.isDefined)
-                          postForm(
-                            action := s"${routes.Report.inquiry(r.id)}?reopen=1",
-                            cls    := "reopen",
-                          )(
-                            submitButton(dataIcon := Icons.play, cls := "text button")(
-                              "Reopen",
-                            ),
-                          )
-                        else
-                          postForm(action := routes.Report.inquiry(r.id), cls := "inquiry")(
-                            submitButton(dataIcon := Icons.play, cls := "button"),
-                          ),
-                        r.open option postForm(
-                          action := routes.Report.process(r.id),
-                          cls    := "cancel",
-                        )(
-                          submitButton(cls := "button button-thin button-empty")("Dismiss"),
-                        ),
-                      )
-                    case Some(inquiry) =>
-                      frag(
-                        "Open by ",
-                        showUsernameById(inquiry.mod.some),
-                      )
-                  },
-                ),
-              )
-            case _ => emptyFrag
+          reports.map { of =>
+            tr(cls := List("new" -> of.open))(
+              td(
+                showUsername(of.suspect.user, withModLink = true),
+                p(cls := "perfs")(showBestPerfs(of.suspect.user, 2)),
+                views.html.user.mod.userMarks(of.suspect.user),
+              ),
+              td(of.reports.toList.map(renderReport)),
+              td(
+                isGranted(_.UserSpy) option a(
+                  href := s"${routes.User.show(of.suspect.user.username)}?mod",
+                  cls  := List("button" -> true, "button-empty" -> !of.open),
+                )("Mod zone"),
+              ),
+            )
           },
         ),
+      ),
+    )
+
+  private def renderReport(r: Report)(implicit ctx: Context) =
+    div(cls := "report")(
+      div(cls := "report__head")(
+        reportScore(r.score),
+        strong(r.reason.name),
+        r.processedBy.ifTrue(r.closed) map { by =>
+          span(cls := "report__by")("closed by ", showUsernameById(by.some))
+        },
+        if (r.open)
+          postForm(action := routes.Report.process(r.id))(
+            submitButton(cls := "button button-thin button-empty")("Close"),
+          )
+        else
+          postForm(action := routes.Report.reopen(r.id))(
+            submitButton(cls := "button button-thin button-empty")("Reopen"),
+          ),
+      ),
+      div(cls := "atoms")(
+        r.bestAtoms(3).map { atom =>
+          div(cls := "atom")(
+            span(cls := "head")(
+              reportScore(atom.score),
+              " ",
+              showUsernameById(atom.by.value.some),
+              " ",
+              momentFromNowOnce(atom.at),
+            ),
+            p(cls := "text")(shorten(atom.text, 200)),
+          )
+        },
+        r.atoms.size > 3 option i(cls := "more")("And ", r.atoms.size - 3, " more"),
       ),
     )
 

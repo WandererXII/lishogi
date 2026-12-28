@@ -17,7 +17,6 @@ case class PageData(
     pref: Pref,
     blindMode: Boolean,
     hasFingerprint: Boolean,
-    inquiry: Option[lila.mod.Inquiry],
     nonce: Option[Nonce],
     error: Boolean = false,
 )
@@ -32,7 +31,6 @@ object PageData {
       lila.pref.RequestPref fromRequest req,
       blindMode = blindMode,
       hasFingerprint = false,
-      inquiry = none,
       nonce = nonce,
     )
 

@@ -5,6 +5,7 @@ import org.joda.time.DateTime
 
 import lila.common.Iso
 import lila.user.User
+import lila.user.UserMarks
 
 case class Report(
     _id: Report.ID, // also the url slug
@@ -13,7 +14,6 @@ case class Report(
     room: Room,
     atoms: NonEmptyList[Report.Atom], // most recent first
     score: Report.Score,
-    inquiry: Option[Report.Inquiry],
     open: Boolean,
     processedBy: Option[User.ID],
 ) extends Reason.WithReason {
@@ -29,6 +29,14 @@ case class Report(
 
   def closed  = !open
   def suspect = SuspectId(user)
+
+  // Moving a report to the X-files doesn't change which automatic marks keep it closed.
+  private[report] def closedByMark(marks: UserMarks): Boolean =
+    Room(reason) match {
+      case Room.Cheat | Room.Print => marks.engine || marks.alt
+      case Room.Comm               => marks.troll || marks.alt
+      case _                       => false
+    }
 
   def add(atom: Atom) =
     atomBy(atom.by)
@@ -59,9 +67,7 @@ case class Report(
     atoms.toList.sortBy { a =>
       (-a.score.value, -a.at.getSeconds)
     } take nb
-  def onlyAtom: Option[Atom]                       = atoms.tail.isEmpty option atoms.head
   def atomBy(reporterId: ReporterId): Option[Atom] = atoms.toList.find(_.by == reporterId)
-  def bestAtomByHuman: Option[Atom]                = bestAtoms(10).toList.find(_.byHuman)
 
   def process(by: User) =
     copy(
@@ -78,8 +84,6 @@ case class Report(
         case Report.sandbagWithRegex(userId) => userId
       }
     }
-
-  def isAppeal = room == Room.Other && atoms.head.text == Report.appealText
 }
 
 object Report {
@@ -113,14 +117,17 @@ object Report {
     val maxTextLength = 5000
   }
 
-  case class Inquiry(mod: User.ID, seenAt: DateTime)
+  // reports of one suspect, either all open or all closed
+  case class OfSuspect(suspect: Suspect, reports: NonEmptyList[Report], isOnline: Boolean) {
 
-  case class WithSuspect(report: Report, suspect: Suspect, isOnline: Boolean) {
+    def open = reports.head.open
 
     def urgency: Int =
-      report.score.value.toInt +
+      reports.toList.map(_.score.value).max.toInt +
         (isOnline ?? 1000) +
-        (report.closed ?? Int.MinValue)
+        (!open ?? Int.MinValue)
+
+    def userIds = reports.toList.flatMap(_.userIds)
   }
 
   case class ByAndAbout(by: List[Report], about: List[Report]) {
@@ -152,9 +159,6 @@ object Report {
     }
   }
 
-  private[report] val spontaneousText = "Spontaneous inquiry"
-  private[report] val appealText      = "Appeal"
-
   def make(c: Candidate.Scored, existing: Option[Report]) =
     c match {
       case c @ Candidate.Scored(candidate, score) =>
@@ -166,7 +170,6 @@ object Report {
             room = Room(candidate.reason),
             atoms = NonEmptyList.one(c.atom),
             score = score,
-            inquiry = none,
             open = true,
             processedBy = none,
           ),

@@ -1,0 +1,29 @@
+@mixin score {
+  .score {
+    display: inline-block;
+    min-width: 2.6em;
+    padding: 0.1em 0.5em;
+    border-radius: 0.3em;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+
+    &.green {
+      /* actually blue */
+      background-color: rgba(32, 119, 192, 0.4);
+    }
+
+    &.yellow {
+      background-color: rgba(221, 207, 63, 0.4);
+    }
+
+    &.orange {
+      background-color: rgba(231, 155, 100, 0.4);
+    }
+
+    &.red {
+      background-color: rgba(231, 59, 56, 0.4);
+    }
+  }
+}

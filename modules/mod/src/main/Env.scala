@@ -74,8 +74,6 @@ final class Env(
 
   lazy val search = wire[UserSearch]
 
-  lazy val inquiryApi = wire[InquiryApi]
-
   // api actor
   lila.common.Bus.subscribe(
     system.actorOf(

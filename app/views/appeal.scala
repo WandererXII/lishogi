@@ -9,7 +9,6 @@ import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
 import lila.appeal.Appeal
 import lila.common.String.html.richText
-import lila.report.Report.Inquiry
 import lila.report.Suspect
 import lila.user.User
 
@@ -34,56 +33,40 @@ object appeal2 {
       ),
     )
 
-  def show(appeal: Appeal, suspect: Suspect, inquiry: Option[Inquiry], textForm: Form[_])(implicit
-      ctx: Context,
-  ) =
+  def show(appeal: Appeal, suspect: Suspect, textForm: Form[_])(implicit ctx: Context) =
     layout(s"Appeal by ${suspect.user.username}") {
       main(cls := "box box-pad page appeal")(
-        renderAppeal(
-          appeal,
-          textForm,
-          asMod = true,
-          inquiry = inquiry.map(_.mod).exists(ctx.userId.has),
-        ),
+        renderAppeal(appeal, textForm, asMod = true),
         div(cls := "appeal__actions")(
-          inquiry match {
-            case None =>
-              postForm(action := routes.Mod.spontaneousInquiry(appeal.id))(
-                submitButton(cls := "button")("Handle this appeal"),
-              )
-            case Some(Inquiry(mod, _)) if ctx.userId has mod =>
-              frag(
-                postForm(action := routes.Report.inquiry(appeal.id))(
-                  submitButton(cls := "button")("Release this appeal"),
+          if (appeal.isOpen)
+            frag(
+              postForm(action := routes.Appeal.act(suspect.user.username, "close"))(
+                submitButton("Close")(cls := "button button-red"),
+              ),
+              if (appeal.isMuted)
+                postForm(action := routes.Appeal.act(suspect.user.username, "open"))(
+                  submitButton("Un-mute")(cls := "button button-green"),
+                )
+              else
+                postForm(action := routes.Appeal.act(suspect.user.username, "mute"))(
+                  submitButton("Mute")(cls := "button button-red"),
                 ),
-                if (appeal.isOpen)
-                  frag(
-                    postForm(action := routes.Appeal.act(suspect.user.username, "close"))(
-                      submitButton("Close")(cls := "button button-red"),
-                    ),
-                    if (appeal.isMuted)
-                      postForm(action := routes.Appeal.act(suspect.user.username, "open"))(
-                        submitButton("Un-mute")(cls := "button button-green"),
-                      )
-                    else
-                      postForm(action := routes.Appeal.act(suspect.user.username, "mute"))(
-                        submitButton("Mute")(cls := "button button-red"),
-                      ),
-                  )
-                else
-                  postForm(action := routes.Appeal.act(suspect.user.username, "open"))(
-                    submitButton("Open")(cls := "button button-green"),
-                  ),
-              )
-            case Some(Inquiry(mod, _)) => frag(showUsernameById(mod.some), " is handling this.")
-          },
+            )
+          else
+            postForm(action := routes.Appeal.act(suspect.user.username, "open"))(
+              submitButton("Open")(cls := "button button-green"),
+            ),
+          isGranted(_.UserSpy) option a(
+            href     := s"${routes.User.show(suspect.user.username)}?mod",
+            cls      := "button button-empty text",
+            dataIcon := Icons.agent,
+          )("Mod zone"),
         ),
       )
     }
 
   def queue(
       appeals: List[Appeal],
-      inquiries: Map[User.ID, Inquiry],
       counts: lila.report.Room.Counts,
       streamers: Int,
       nbAppeals: Int,
@@ -109,9 +92,6 @@ object appeal2 {
               }),
               td(
                 a(href := routes.Appeal.show(appeal.id), cls := "button")("View"),
-                inquiries.get(appeal.id) map { i =>
-                  frag(showUsernameById(i.mod.some), " is handling this")
-                },
               ),
             )
           },
@@ -135,10 +115,7 @@ object appeal2 {
       appeal: Appeal,
       textForm: Form[_],
       asMod: Boolean,
-      inquiry: Boolean = false,
-  )(implicit
-      ctx: Context,
-  ) =
+  )(implicit ctx: Context) =
     frag(
       h1(
         if (asMod)
@@ -162,7 +139,7 @@ object appeal2 {
             div(cls := "appeal__msg__text")(richText(msg.text)),
           )
         },
-        (asMod == inquiry) && (appeal.isOpen || !asMod) option renderForm(
+        (appeal.isOpen || !asMod) option renderForm(
           textForm,
           action =
             if (asMod) routes.Appeal.reply(appeal.id).url

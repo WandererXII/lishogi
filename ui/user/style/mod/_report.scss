@@ -1,10 +1,13 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/theme';
+@use 'score';
 
 $c-report-high: theme.$c-brag;
 $c-report-high-over: theme.$c-brag-over;
 
 #report_list {
+  @include score.score;
+
   .header {
     @extend %flex-between-stretch;
 
@@ -53,69 +56,45 @@ $c-report-high-over: theme.$c-brag-over;
     }
   }
 
-  .score {
-    display: inline-block;
-    white-space: nowrap;
-    font-weight: bold;
-    font-size: 1.2em;
-    padding: 0.3em 0.5em;
-    margin-right: 0.3rem;
-    border-radius: 0.3em;
-  }
-
-  .score.green {
-    /* actually blue */
-    background-color: rgba(32, 119, 192, 0.4);
-  }
-
-  .score.yellow {
-    background-color: rgba(221, 207, 63, 0.4);
-  }
-
-  .score.orange {
-    background-color: rgba(231, 155, 100, 0.4);
-  }
-
-  .score.red {
-    background-color: rgba(231, 59, 56, 0.4);
-  }
-
   table.see {
     @extend %break-word;
 
     border-top: 4px solid $c-report-high;
 
-    .button {
-      width: 8rem;
+    td {
+      vertical-align: top;
+    }
+  }
+
+  .report {
+    & + .report {
+      margin-top: 1.5em;
     }
 
-    .inquiry .button {
-      padding: 1rem 1.2rem;
-      font-size: 1.4em;
+    &__head {
+      display: flex;
+      flex-flow: row wrap;
+      align-items: center;
+      gap: 0.3em 0.6em;
+      margin-bottom: 0.5em;
     }
 
-    .button-thin {
-      font-size: 0.8em;
+    &__by {
+      color: theme.$c-font-dim;
+    }
+
+    form {
+      margin-left: auto;
     }
   }
 
   .atoms .atom {
     font-size: 0.9em;
-    margin-bottom: 1em;
-    max-width: 50vw;
+    margin-bottom: 0.8em;
   }
 
   .atoms .atom:last-child {
     margin-bottom: 0;
-  }
-
-  .atoms .atom .head {
-    display: block;
-  }
-
-  .atoms .atom .score {
-    font-size: 0.9em;
-    padding: 0.1em 0.4em;
   }
 
   table.see .perfs {
@@ -134,10 +113,6 @@ $c-report-high-over: theme.$c-brag-over;
     max-height: 100px;
     overflow: hidden;
     font-size: 0.9em;
-  }
-
-  table.see .text.large {
-    font-size: 0.8em;
   }
 
   tr.new td:first-child {

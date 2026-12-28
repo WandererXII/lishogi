@@ -344,14 +344,9 @@ final class User(
 
   def mod(username: String) =
     Secure(_.UserSpy) { implicit ctx => _ =>
-      modZoneOrRedirect(username)
+      if (HTTPRequest isEventSource ctx.req) renderModZone(username)
+      else fuccess(modC.redirect(username))
     }
-
-  protected[controllers] def modZoneOrRedirect(
-      username: String,
-  )(implicit ctx: Context): Fu[Result] =
-    if (HTTPRequest isEventSource ctx.req) renderModZone(username)
-    else fuccess(modC.redirect(username))
 
   private def modZoneSegment(fu: Fu[Frag], name: String, user: UserModel): Source[Frag, _] =
     Source futureSource {
@@ -360,7 +355,7 @@ final class User(
         .map(Source.single)
     }
 
-  protected[controllers] def renderModZone(username: String)(implicit ctx: Context): Fu[Result] = {
+  private def renderModZone(username: String)(implicit ctx: Context): Fu[Result] = {
     env.user.repo withEmails username orFail s"No such user $username" map {
       case UserModel.WithEmails(user, emails) =>
         import html.user.{ mod => view }
@@ -368,19 +363,7 @@ final class User(
 
         val nbOthers = getInt("nbOthers") | 100
 
-        val modLog = for {
-          history <- env.mod.logApi.userHistory(user.id)
-          appeal  <- env.appeal.api.get(user)
-        } yield view.modLog(history, appeal)
-
         val plan = env.plan.api.recentChargesOf(user).map(view.plan).dmap(~_)
-
-        val reportLog = env.report.api
-          .byAndAbout(user, 20)
-          .flatMap { rs =>
-            env.user.lightUserApi.preloadMany(rs.userIds) inject rs
-          }
-          .map(view.reportLog(user))
 
         val prefs = env.pref.api.getPref(user) map view.prefs(user)
 
@@ -426,11 +409,11 @@ final class User(
         }
         implicit val extractor = EventSource.EventDataExtractor[Frag](_.render)
         Ok.chunked {
-          Source.single(html.user.mod.menu) merge
-            modZoneSegment(actions, "actions", user) merge
-            modZoneSegment(modLog, "modLog", user) merge
+          modZoneSegment(actions, "actions", user) merge
+            modZoneSegment(modZoneLog(user), "modLog", user) merge
             modZoneSegment(plan, "plan", user) merge
-            modZoneSegment(reportLog, "reportLog", user) merge
+            modZoneSegment(modZoneReports(user), "reportLog", user) merge
+            modZoneSegment(modZoneNotes(user), "notes", user) merge
             modZoneSegment(prefs, "prefs", user) merge
             modZoneSegment(rageSit, "rageSit", user) merge
             modZoneSegment(others, "others", user) merge
@@ -441,13 +424,46 @@ final class User(
     }
   }
 
+  private def modZoneLog(user: UserModel)(implicit ctx: Context): Fu[Frag] =
+    for {
+      history <- env.mod.logApi.userHistory(user.id)
+      appeal  <- env.appeal.api.get(user)
+    } yield html.user.mod.modLog(history, appeal)
+
+  private def modZoneReports(user: UserModel)(implicit ctx: Context): Fu[Frag] =
+    for {
+      reports <- env.report.api.byAndAbout(user, 20)
+      _       <- env.user.lightUserApi.preloadMany(reports.userIds)
+    } yield html.user.mod.reports(user, reports)
+
+  private def modZoneNotes(user: UserModel)(implicit ctx: Context): Fu[Frag] = {
+    import lila.app.ui.ScalatagsExtensions.LilaFragZero
+    (isGranted(_.ModNote) || isGranted(_.SeeReport)) ?? {
+      for {
+        notes <- env.user.noteApi.forMod(user.id, withDox = isGranted(_.Doxing))
+        _     <- env.user.lightUserApi.preloadMany(notes.map(_.from))
+      } yield html.user.mod.notes(user, notes)
+    }
+  }
+
+  // the sections that a mod action can change
   protected[controllers] def renderModZoneActions(username: String)(implicit ctx: Context) =
     env.user.repo withEmails username orFail s"No such user $username" flatMap {
       case UserModel.WithEmails(user, emails) =>
-        env.user.repo.isErased(user) map { erased =>
-          Ok(html.user.mod.actions(user, emails, erased))
-        }
+        for {
+          erased <- env.user.repo.isErased(user)
+          actions = html.user.mod.actions(user, emails, erased)
+          others <- isGranted(_.UserSpy) ?? {
+            List(modZoneReports(user), modZoneLog(user), modZoneNotes(user)).sequenceFu
+          }
+        } yield Ok(html.user.mod.sections(actions :: others))
     }
+
+  protected[controllers] def modZoneActionsOr(
+      username: String,
+  )(orElse: => Result)(implicit ctx: Context): Fu[Result] =
+    if (HTTPRequest isXhr ctx.req) renderModZoneActions(username)
+    else fuccess(orElse)
 
   def writeNote(username: String) =
     AuthBody { implicit ctx => me =>

@@ -42,19 +42,17 @@ final class Appeal(env: Env, reportC: => Report) extends LilaController(env) {
 
   def queue =
     Secure(_.Appeals) { implicit ctx => _ =>
-      env.appeal.api.queue zip env.report.api.inquiries.allBySuspect zip reportC.getCounts flatMap {
-        case ((appeals, inquiries), (((counts, streamers), nbAppeals), puzzles)) =>
+      env.appeal.api.queue zip reportC.getCounts flatMap {
+        case (appeals, (((counts, streamers), nbAppeals), puzzles)) =>
           (env.user.lightUserApi preloadMany appeals.map(_.id)) inject
-            Ok(html.appeal2.queue(appeals, inquiries, counts, streamers, nbAppeals, puzzles))
+            Ok(html.appeal2.queue(appeals, counts, streamers, nbAppeals, puzzles))
       }
     }
 
   def show(username: String) =
     Secure(_.Appeals) { implicit ctx => _ =>
       asMod(username) { (appeal, suspect) =>
-        env.report.api.inquiries.ofSuspectId(suspect.user.id) map { inquiry =>
-          Ok(html.appeal2.show(appeal, suspect, inquiry, env.appeal.forms.text))
-        }
+        Ok(html.appeal2.show(appeal, suspect, env.appeal.forms.text)).fuccess
       }
     }
 
@@ -65,10 +63,7 @@ final class Appeal(env: Env, reportC: => Report) extends LilaController(env) {
         env.appeal.forms.text
           .bindFromRequest()
           .fold(
-            err =>
-              env.report.api.inquiries.ofSuspectId(suspect.user.id) map { inquiry =>
-                BadRequest(html.appeal2.show(appeal, suspect, inquiry, err))
-              },
+            err => BadRequest(html.appeal2.show(appeal, suspect, err)).fuccess,
             text =>
               for {
                 _ <- env.appeal.api.reply(text, appeal, me)

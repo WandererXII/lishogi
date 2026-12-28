@@ -358,7 +358,6 @@ object layout {
           else cssTag("common.variables"),
           ctx.pref.activeCustomBackground.isDefined option cssTag("common.custom"),
           cssTag("misc.site"),
-          ctx.pageData.inquiry.isDefined option cssTag("user.mod.inquiry"),
           ctx.userContext.impersonatedBy.isDefined option cssTag("user.mod.impersonate"),
           ctx.blind option cssTag("misc.blind"),
           defaultPieceSprite,
@@ -392,7 +391,6 @@ object layout {
           i18nJsTag("core"),
           jsTag("site"),
           moreJs,
-          ctx.pageData.inquiry.isDefined option jsTag("user.inquiry"),
         ),
         st.body(
           cls := List(
@@ -432,7 +430,6 @@ object layout {
           dataColorName       := ctx.pref.colorName.toString,
         )(
           blindModeForm,
-          ctx.pageData.inquiry map { views.html.mod.inquiry(_) },
           ctx.me ifTrue ctx.userContext.impersonatedBy.isDefined map {
             views.html.mod.impersonate(_)
           },

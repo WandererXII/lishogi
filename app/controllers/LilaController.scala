@@ -526,16 +526,15 @@ abstract private[controllers] class LilaController(val env: Env)
           env.user.lightUserApi preloadUser me
           env.team.api.nbRequests(me.id) zip
             env.challenge.api.countInFor.get(me.id) zip
-            env.notifyM.api.unreadCount(Notifies(me.id)).dmap(_.value) zip
-            env.mod.inquiryApi.forMod(me)
+            env.notifyM.api.unreadCount(Notifies(me.id)).dmap(_.value)
         } else
           fuccess {
-            (((0, 0), 0), none)
+            ((0, 0), 0)
           }
       } map {
         case (
               pref,
-              (((teamNbRequests, nbChallenges), nbNotifications), inquiry),
+              ((teamNbRequests, nbChallenges), nbNotifications),
             ) =>
           PageData(
             teamNbRequests,
@@ -544,7 +543,6 @@ abstract private[controllers] class LilaController(val env: Env)
             pref,
             blindMode = blindMode(ctx),
             hasFingerprint = u.hasFingerPrint,
-            inquiry = inquiry,
             nonce = nonce,
           )
       }
