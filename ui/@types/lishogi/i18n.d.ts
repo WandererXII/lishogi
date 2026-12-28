@@ -422,6 +422,7 @@ declare global {
     | 'computerAnalysisAvailable'
     | 'analysis'
     | 'analysisDescription'
+    | 'evaluation'
     | 'serverAnalysis'
     | 'usingServerAnalysis'
     | 'loadingEngine'

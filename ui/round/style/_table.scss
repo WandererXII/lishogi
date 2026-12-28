@@ -19,8 +19,6 @@
   color: theme.$c-good-over;
 
   .ceval-bar > & {
-    @extend %box-radius-top;
-
     height: 100%;
   }
 

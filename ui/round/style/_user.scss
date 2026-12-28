@@ -1,6 +1,7 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
 @use 'local';
 
@@ -69,15 +70,32 @@
   }
 
   @include breakpoint.breakpoint(local.$mq-col2) {
-    @include mixins.box-shadow;
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--user-height);
+    padding: 0 uniboard.$table-padding;
+    font-size: 1.1rem;
 
-    padding: 0.5em 0.5em 0.5em 0.3em;
-    line-height: inherit;
-    background: theme.$c-bg-box;
+    .line {
+      flex: 0 0 auto;
+      width: auto;
+      margin-right: 0.5em;
+    }
 
-    a,
-    name {
-      flex: 1 1 auto;
+    rating,
+    .engine-lvl {
+      order: 1;
+      margin: 0 0 0 0.6em;
+      font-size: 0.85em;
+      letter-spacing: normal;
+      color: theme.$c-font-dim;
+    }
+
+    good,
+    bad {
+      order: 2;
+      margin-left: 0.4em;
+      font-size: 0.85em;
     }
 
     /* long names are cut, not the flag after them */
@@ -105,13 +123,25 @@
 }
 
 .ruser-top {
-  @extend %box-radius-bottom;
+  @include breakpoint.breakpoint(local.$mq-col2) {
+    padding-bottom: 12px;
+    background: var(--top-bg);
+  }
 }
 
 .ruser-bottom {
-  @extend %box-radius-top;
+  @include breakpoint.breakpoint(local.$mq-col2) {
+    padding-top: 12px;
+    background: var(--bottom-bg);
+  }
 }
 
-.round__app__table.no-clock ~ .ruser {
-  @extend %box-radius;
+.round__app__table.no-clock ~ {
+  .ruser-top {
+    @extend %box-radius-top;
+  }
+
+  .ruser-bottom {
+    @extend %box-radius-bottom;
+  }
 }

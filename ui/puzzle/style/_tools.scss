@@ -11,35 +11,21 @@
   background: theme.$c-bg-box;
 
   .ceval-wrap {
-    flex: 0 0 40px;
+    flex: 0 0 auto;
 
-    &.fail:not(.active) .ceval {
-      border-top: 3px solid theme.$c-bad;
-
-      @include breakpoint.breakpoint(local.$mq-col2) {
-        border-top: none;
-      }
-    }
-
-    &.good:not(.active) .ceval {
-      border-top: 3px solid theme.$c-good;
-
-      @include breakpoint.breakpoint(local.$mq-col2) {
-        border-top: none;
-      }
+    &:not(.active) {
+      display: none;
     }
   }
 
   .ceval {
-    height: 40px;
+    height: var(--ceval-height);
   }
 }
 
 .puzzle__moves {
   flex: 2 1 0;
   overflow: auto;
-  border-top: theme.$border;
-  border-width: 1px 0;
   position: relative;
 
   /* required by line::before */
@@ -49,8 +35,17 @@
   }
 
   .tview2 > move {
-    justify-content: space-between;
-    border-left: 3px solid theme.$c-primary;
+    justify-content: flex-start;
+    border-left: 0 solid theme.$c-primary;
+
+    /* the mark stays next to the notation */
+    &::before {
+      content: '';
+      align-self: stretch;
+      margin-right: 0.4em;
+      border-left: 3px solid;
+      border-left-color: inherit;
+    }
 
     &.current,
     &.hist {
@@ -100,7 +95,8 @@
       border-color: theme.$c-bad;
 
       line {
-        &::before {
+        &::before,
+        &::after {
           border-color: theme.$c-bad;
         }
 
@@ -149,15 +145,13 @@
     gap: 0.5rem;
   }
 
-  @include breakpoint.breakpoint(local.$mq-col2) {
-    &.good,
-    &.win {
-      border-bottom: 3px solid theme.$c-good;
-    }
+  &.good,
+  &.win {
+    border-bottom: 3px solid theme.$c-good;
+  }
 
-    &.fail {
-      border-bottom: 3px solid theme.$c-bad;
-    }
+  &.fail {
+    border-bottom: 3px solid theme.$c-bad;
   }
 
   .instruction {

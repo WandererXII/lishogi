@@ -1,5 +1,6 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/icons';
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
 
 .pv_box {
@@ -7,14 +8,15 @@
   background: theme.$c-bg-box;
   font-size: 13px;
   max-width: 100vw;
+  padding-left: var(--gauge-width);
 
   .pv {
     position: relative;
     display: flex;
     flex-wrap: wrap;
     line-height: 2em;
-    border-top: theme.$border;
-    padding-right: 16px;
+    border-bottom: theme.$border;
+    padding: 0 16px 0 calc(#{uniboard.$table-padding} - var(--gauge-width) - 6px);
 
     &.pv--nowrap {
       display: flex;
@@ -75,6 +77,10 @@
     &.pv--nowrap .pv-wrap-toggle::before {
       content: icons.$down;
     }
+  }
+
+  + * {
+    border-top: none;
   }
 
   .pv-board {

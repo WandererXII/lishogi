@@ -21,9 +21,6 @@ import { unsupportedVariants } from './util';
 import * as winningChances from './winning-chances';
 
 let gaugeLast = 0;
-const gaugeTicks: VNode[] = [...Array(7).keys()].map(i =>
-  h(i === 3 ? 'tick.zero' : 'tick', { attrs: { style: `height: ${(i + 1) * 12.5}%` } }),
-);
 
 function localEvalInfo(ceval: CevalCtrl, evs: NodeEvals): MaybeVNodes {
   const { getNode, nextNodeBest } = ceval.opts;
@@ -54,18 +51,7 @@ function localEvalInfo(ceval: CevalCtrl, evs: NodeEvals): MaybeVNodes {
         },
       })
     : undefined;
-  const t: MaybeVNodes = evs.client.cloud
-    ? [
-        deeperButton,
-        i18nFormat('depthX', depth),
-        h('span.cloud', { attrs: { title: i18n('cloudAnalysis') } }, i18n('cloud')),
-      ]
-    : [
-        deeperButton,
-        i18nFormat('depthX', `${depth}/${Math.max(depth, evs.client.maxDepth)}`),
-        evs.client.knps ? `, ${Math.round(evs.client.knps)}k nodes/s` : undefined,
-      ];
-  return t;
+  return [deeperButton, i18nFormat('depthX', depth)];
 }
 
 function threatInfo(ceval: CevalCtrl, threat?: Tree.LocalEval | false): string {
@@ -136,7 +122,7 @@ export function renderGauge({ opts }: CevalCtrl): VNode | undefined {
         reverse: opts.getOrientation() === 'gote',
       },
     },
-    [h('div.gote', { attrs: { style: `height: ${100 - (ev + 1) * 50}%` } }), ...gaugeTicks],
+    [h('div.gote', { attrs: { style: `height: ${100 - (ev + 1) * 50}%` } }), h('tick')],
   );
 }
 
@@ -212,18 +198,12 @@ export function renderCeval(ceval: CevalCtrl): VNode | undefined {
         h('pearl', [pearl]),
       ]
     : [
-        h('help', [
-          engineName(ceval),
-          h('span', [
-            h('br'),
-            analysable
-              ? i18n('inLocalBrowser')
-              : unsupportedVariants.includes(ceval.variant.key)
-                ? i18n('variantNotSupported')
-                : i18n('cannotAnalysePosition'),
-          ]),
-        ]),
-        pearl && (analysable || bestEv) ? h('pearl', [pearl]) : null,
+        h('label.title', { attrs: { for: 'analyse-toggle-ceval' } }, i18n('evaluation')),
+        ceval.technology === 'none'
+          ? h('span.info', engineName(ceval))
+          : analysable
+            ? null
+            : h('span.info', i18n('cannotAnalysePosition')),
       ];
 
   const disabled = ceval.technology === 'none' || (!analysable && !enabled);

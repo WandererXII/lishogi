@@ -1,7 +1,22 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/component/dropdown-menu';
 @use 'pkg:common/abstract/functions';
+@use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
+
+:root {
+  --ceval-height: 40px;
+
+  @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
+    --ceval-height: 50px;
+
+    @media (max-height: 800px) {
+      --ceval-height: 42px;
+    }
+  }
+}
 
 .ceval {
   @extend %box-radius-top;
@@ -9,9 +24,9 @@
   background: theme.$c-bg-zebra;
   position: relative;
   display: flex;
-  align-items: stretch;
-  column-gap: 6px;
-  padding: 2px 0;
+  align-items: center;
+  column-gap: 7px;
+  padding: 0 10px 0 calc(#{uniboard.$table-padding} - 1px);
 
   &.enabled {
     .show-threat {
@@ -23,8 +38,20 @@
   > .switch {
     @extend %flex-center;
 
-    flex: 0 0 40px;
-    margin-left: 6px;
+    flex: 0 0 32px;
+
+    label {
+      width: 32px;
+      height: 18px;
+    }
+
+    label::after {
+      width: 16px;
+    }
+
+    .cmn-toggle:checked + label::after {
+      margin-left: 14px;
+    }
 
     &.disabled {
       cursor: not-allowed;
@@ -36,46 +63,23 @@
     }
   }
 
-  pearl {
-    flex: 1 0 auto;
-    line-height: 38px;
-    font-size: 1.6em;
-    text-align: center;
-    font-weight: bold;
+  .title {
+    @include mixins.ellipsis;
+
+    margin-right: auto;
+    cursor: pointer;
   }
 
-  help,
   .engine {
     @extend %nowrap-hidden;
 
-    flex: 0 1 55%;
-    font-size: 12px;
-    line-height: 16px;
-    margin-top: 3px;
-    margin-left: 3px;
-    color: theme.$c-font-dim;
-  }
-
-  help + .show-threat {
-    margin-left: auto;
-  }
-
-  .engine {
-    .cloud {
-      @extend %roboto, %box-radius;
-
-      margin-left: 4px;
-      background: theme.$c-secondary-dim;
-      color: theme.$c-secondary-over;
-      padding: 1px 3px;
-      text-transform: uppercase;
-      font-size: 11px;
-    }
+    flex: 0 1 auto;
+    margin-right: auto;
+    font-size: 0.93em;
+    line-height: 1.3;
 
     .info {
       display: block;
-      white-space: nowrap;
-      font-size: 0.9em;
     }
 
     .deeper {
@@ -88,13 +92,29 @@
     }
   }
 
+  .info {
+    @include mixins.ellipsis;
+
+    font-size: 0.85em;
+    color: theme.$c-font-dim;
+  }
+
   .no-engine {
     color: theme.$c-bad;
   }
 
+  pearl {
+    flex: 0 0 auto;
+    font-size: 1.4em;
+    font-weight: bold;
+    line-height: 1;
+    text-align: center;
+  }
+
   .bar {
     position: absolute;
-    inset: 0;
+    inset: auto 0 0;
+    height: 2px;
     overflow: hidden;
     border-radius: inherit;
     pointer-events: none;
@@ -112,7 +132,7 @@
 
   .bar span {
     display: block;
-    height: 3px;
+    height: 100%;
     width: 0;
     background: theme.$c-good;
     transition: width 1s;
@@ -125,6 +145,10 @@
   &.computing .bar span {
     background-image: functions.img-url('loader/bar-highlight.png');
     animation: bar-anim 1000s linear infinite;
+  }
+
+  &:not(.computing) .bar {
+    display: none;
   }
 
   .show-threat {
@@ -152,9 +176,8 @@
 .ceval .dropdown-menu-open {
   @extend %button-none;
 
-  flex: 0 0 28px;
+  flex: 0 0 20px;
   color: theme.$c-font-dim;
-  margin-right: 3px;
 
   &:hover,
   &[aria-expanded='true'] {

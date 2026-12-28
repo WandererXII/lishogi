@@ -1,30 +1,31 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/mixins';
-@use 'pkg:common/abstract/variables';
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
 @use 'local';
 
 .rmoves {
   @include breakpoint.breakpoint(local.$mq-col2) {
-    border-radius: variables.$box-radius-size variables.$box-radius-size 0 0;
-
     @include mixins.has-bg-img {
       background: theme.$c-bg-box;
     }
 
-    /* nothing below the moves when watching */
-    &:not(:has(+ .rcontrols)) {
-      &,
-      .areplay {
-        border-bottom-left-radius: variables.$box-radius-size;
-        border-bottom-right-radius: variables.$box-radius-size;
+    .ceval-bar {
+      border-radius: 0;
+
+      &:empty {
+        display: none;
+      }
+
+      > .ceval {
+        background: theme.$c-bg-box;
       }
     }
 
     .message {
       display: flex;
       align-items: center;
-      margin: 0 1em;
+      margin: 1em uniboard.$table-padding;
 
       &::before {
         color: theme.$c-font-dim;

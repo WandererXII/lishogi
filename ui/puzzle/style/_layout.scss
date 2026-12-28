@@ -62,7 +62,8 @@
   }
 
   .eval-gauge {
-    grid-area: gauge;
+    grid-area: tools;
+    border-bottom-left-radius: variables.$box-radius-size;
   }
 
   .keyboard-move {
@@ -80,7 +81,7 @@
       var(--col2-uniboard-main-size)
       variables.$block-gap uniboard.$col2-uniboard-table;
     grid-template-areas:
-      'board   gauge tools'
+      'board   .     tools'
       'session .     controls'
       'kb-move .     .'
       'side    side  side';
@@ -100,7 +101,7 @@
       uniboard.$col3-uniboard-side variables.$block-gap var(--col3-uniboard-main-size)
       variables.$block-gap uniboard.$col3-uniboard-table;
     grid-template-areas:
-      'side . board   gauge tools'
+      'side . board   .     tools'
       'side . session .     controls'
       'side . kb-move .     .'
       'side . .       .     .';

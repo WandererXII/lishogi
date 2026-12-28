@@ -60,6 +60,10 @@ $col2-uniboard-table: $col3-uniboard-table;
 
 $col2-uniboard-controls: $col3-uniboard-controls;
 
+$table-padding: 20px;
+$eval-gauge-width: 7px;
+$move-index-width: 44px;
+
 $col2-uniboard-main-max-width: calc(
   (100vw * var(--board-scale)) - #{variables.$block-gap * 2} - #{$col2-uniboard-table-min} - 2 *
     var(--main-margin, 0px) - #{$scrollbar-width}

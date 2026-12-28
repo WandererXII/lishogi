@@ -33,4 +33,16 @@
   &.defeated .status.clickable:hover {
     background: theme.$m-bad_bg-box_mix_10;
   }
+
+  .areplay & .status {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--move-height);
+    padding: 4px 4px 4px calc(var(--move-index-width) + 0.4em);
+    border-top: none;
+    font-size: 0.95em;
+    font-style: normal;
+    text-align: left;
+  }
 }

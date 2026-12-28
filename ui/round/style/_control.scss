@@ -104,8 +104,8 @@
     a {
       flex: 0 0 4rem;
       font-size: 1.5em;
-      height: calc(4rem - 1px); // with the border, same as .ricons
-      line-height: calc(4rem - 1px);
+      height: 44px; // same as .ricons
+      line-height: 44px;
       background: theme.$c-bg-box;
     }
 
@@ -186,6 +186,49 @@
       width: 100%;
     }
 
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      flex-flow: row wrap;
+      gap: 8px;
+      padding: 12px;
+      background: none;
+      border-top: theme.$border;
+
+      > .fbt,
+      > form {
+        flex: 1 1 40%;
+      }
+
+      .fbt.fbt {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        height: 44px;
+        padding: 0 0.5em;
+        border: none;
+        border-radius: variables.$box-radius-size;
+        font-size: 1em;
+        background: theme.$c-bg-zebra2;
+
+        &.me {
+          background: theme.$m-primary_bg-box_mix_80;
+        }
+
+        @media (hover: hover) {
+          &:hover:not(.disabled) {
+            background: theme.$c-primary;
+            color: theme.$c-primary-over;
+          }
+        }
+      }
+
+      .rematch-decline {
+        top: 12px;
+        height: 44px;
+        margin: 0;
+      }
+    }
+
     @include breakpoint.breakpoint(local.$mq-col1) {
       @include mixins.box-shadow;
 
@@ -198,26 +241,6 @@
       > .fbt:first-child {
         border-top: none;
       }
-    }
-  }
-
-  /* the bottom of the box */
-  @include breakpoint.breakpoint(local.$mq-col2) {
-    > :last-child,
-    > :has(+ .ricons.empty) {
-      border-radius: 0 0 variables.$box-radius-size variables.$box-radius-size;
-    }
-
-    > .negotiation:has(+ .ricons.empty) {
-      overflow: hidden;
-    }
-
-    .ricons > .fbt,
-    .resume-button > .resume,
-    .follow-up > :last-child,
-    .follow-up > :has(+ .post-game-study:last-child),
-    .follow-up > form:last-child .fbt {
-      border-radius: inherit;
     }
   }
 

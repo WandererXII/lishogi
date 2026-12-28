@@ -10,7 +10,7 @@
   .ceval-bar {
     @extend %box-radius-top;
 
-    flex: 0 0 40px;
+    flex: 0 0 var(--ceval-height);
     background: theme.$c-bg-zebra;
     border-bottom: theme.$border;
 

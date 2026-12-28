@@ -80,6 +80,7 @@
 	<string name="computerAnalysisAvailable" comment="Note on a game in a game list: this game already has a computer (engine) analysis.">Computer analysis available</string>
 	<string name="analysis" comment="Noun: the analysis board. Top menu link, page title, link for a position and button after a game.">Analysis board</string>
 	<string name="analysisDescription" comment="Description in the link preview of the analysis board page; variations means alternative move sequences.">Analyse shogi positions and variations on an interactive shogi board</string>
+	<string name="evaluation" comment="Noun: label of the switch that turns the engine on, next to the score it gives the position (e.g. +0.8). Keep short.">Evaluation</string>
 	<string name="depthX" comment="Engine status: how many moves deep it has searched. %s is a number or a fraction such as 12/18. Keep short.">Depth %s</string>
 	<string name="serverAnalysis" comment="Noun: status text with a spinner while Lishogi's server is analysing the game.">Server analysis</string>
 	<string name="usingServerAnalysis" comment="Engine status text: showing the evaluation from the server while the local engine is not ready.">Using server analysis</string>

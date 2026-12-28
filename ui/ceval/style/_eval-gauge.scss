@@ -1,17 +1,14 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
-@use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/uniboard';
-@use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
 
 .eval-gauge {
-  @extend %box-shadow;
-
-  width: variables.$block-gap;
   position: relative;
+  z-index: 2;
+  width: uniboard.$eval-gauge-width;
+  margin-top: var(--ceval-height);
   background: theme.$c-sente;
   overflow: hidden;
-  border-radius: variables.$box-radius-size - 2px;
 
   @include breakpoint.breakpoint(uniboard.$mq-col1-uniboard) {
     display: none;
@@ -26,13 +23,8 @@
     top: 0;
     left: 0;
     width: 100%;
-    border-bottom: 2px ridge theme.$c-gote;
-    opacity: 0.4;
-  }
-
-  tick.zero {
+    height: 50%;
     border-bottom: 3px solid theme.$c-accent;
-    opacity: 1;
   }
 
   .gote {

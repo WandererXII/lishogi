@@ -20,7 +20,7 @@
     background: theme.$c-bg-box;
 
     .ceval {
-      flex: 0 0 40px;
+      flex: 0 0 var(--ceval-height);
     }
 
     .sub-box {
@@ -30,7 +30,7 @@
         font-size: 0.9rem;
         line-height: 1.9em;
         background: theme.$m-secondary_bg-box_mix_40;
-        padding: 0 7px;
+        padding: 0 7px 0 uniboard.$table-padding;
       }
     }
   }

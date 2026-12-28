@@ -78,6 +78,7 @@ object I18nKeys {
   val `computerAnalysisAvailable` = new I18nKey("computerAnalysisAvailable")
   val `analysis` = new I18nKey("analysis")
   val `analysisDescription` = new I18nKey("analysisDescription")
+  val `evaluation` = new I18nKey("evaluation")
   val `depthX` = new I18nKey("depthX")
   val `serverAnalysis` = new I18nKey("serverAnalysis")
   val `usingServerAnalysis` = new I18nKey("usingServerAnalysis")

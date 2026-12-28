@@ -117,6 +117,13 @@ $c-danger-over: #fff;
     box-shadow: none;
     border-radius: 0;
     border-bottom: none;
+    min-height: 0;
+
+    .fbt {
+      height: 44px;
+      padding: 0;
+      font-size: 1em;
+    }
 
     // the menu is in the board controls
     .dropdown-menu-open {
