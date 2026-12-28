@@ -50,7 +50,7 @@ export interface TournamentOpts {
   classes: string;
   side: HTMLElement;
   faq: HTMLElement;
-  desc?: HTMLElement;
+  desc: HTMLElement;
   playerManagementButton?: HTMLElement;
   teamEditButton?: HTMLElement;
   socketSend: Socket.Send;
@@ -138,6 +138,7 @@ export interface TournamentDataFull extends TournamentDataBase {
     url: string;
   };
   teamBattle?: TeamBattle;
+  description?: string;
 }
 
 interface TCRealTime {

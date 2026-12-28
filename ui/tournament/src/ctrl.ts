@@ -1,5 +1,6 @@
 import type { Challenge, ChallengeData } from 'challenge/interfaces';
 import { randomNumber } from 'common/common';
+import { enrichText, expandMentions } from 'common/rich-text';
 import { type StoredJsonProp, type StoredProp, storedJsonProp, storedProp } from 'common/storage';
 import { wsSend } from 'common/ws';
 import { ids } from 'game/status';
@@ -38,6 +39,7 @@ const fullOptionalKeys = [
   'defender',
   'animal',
   'teamBattle',
+  'description',
 ] as const;
 
 export default class TournamentController {
@@ -169,6 +171,7 @@ export default class TournamentController {
     }
 
     this.lastReloaded = Date.now();
+    const old = this.data;
     this.data = { ...this.data, ...data };
     // could be undefined so we need to overwrite manually
     this.data.me = data.me;
@@ -180,8 +183,10 @@ export default class TournamentController {
     this.data.candidatesOnly = data.candidatesOnly;
     this.data.candidatesFull = data.candidatesFull;
     // full json omits unset settings, so drop the ones no longer sent
-    if ('startsAt' in data)
+    if ('startsAt' in data) {
       for (const k of fullOptionalKeys) (this.data as any)[k] = (data as any)[k];
+      this.updateServerRendered(old);
+    }
 
     if (data.playerInfo && data.playerInfo.player.id === this.playerInfo.id)
       this.playerInfo.data = data.playerInfo;
@@ -214,6 +219,26 @@ export default class TournamentController {
 
     if (this.isArena()) this.redirectToMyGame();
   };
+
+  private updateServerRendered(old: TournamentDataFull) {
+    const { startsAt, minutes, description } = this.data;
+    if (startsAt !== old.startsAt || minutes !== old.minutes) {
+      const start = new Date(startsAt);
+      const dates = [start, new Date(start.getTime() + minutes * 60000)];
+      const times = this.opts.side.querySelectorAll<HTMLElement & { date?: Date }>(
+        '.tour__meta > time',
+      );
+      times.forEach((el, i) => {
+        el.date = dates[i];
+        el.classList.remove('set');
+      });
+      window.lishogi.timeago.render([...times]);
+    }
+    if (description !== old.description) {
+      this.opts.desc.classList.toggle('none', !description);
+      this.opts.desc.querySelector('p')!.innerHTML = expandMentions(enrichText(description || ''));
+    }
+  }
 
   isRobin = (): boolean => this.data.system === 'robin';
   isOrganized = (): boolean => this.data.system === 'organized';

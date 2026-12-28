@@ -17,7 +17,7 @@ export function playerManagementView(ctrl: TournamentController): VNodes {
   ];
 }
 
-let toKick = '';
+let toKick: LightUser | undefined;
 function playerManagement(ctrl: TournamentController): VNode {
   return h('div.player-manage', [
     ctrl.data.candidatesOnly ? renderCandidates(ctrl) : null,
@@ -30,14 +30,14 @@ function playerManagement(ctrl: TournamentController): VNode {
             on: {
               input() {
                 if (toKick) {
-                  toKick = '';
+                  toKick = undefined;
                   ctrl.redraw();
                 }
               },
             },
             hook: {
               destroy() {
-                toKick = '';
+                toKick = undefined;
               },
               insert(vnode) {
                 requestAnimationFrame(() => {
@@ -47,7 +47,7 @@ function playerManagement(ctrl: TournamentController): VNode {
                     focus: false,
                     selectExactOnEnter: true,
                     onSelect(v) {
-                      toKick = v.id;
+                      toKick = v;
                       ctrl.redraw();
                     },
                   });
@@ -65,9 +65,9 @@ function playerManagement(ctrl: TournamentController): VNode {
             },
             on: {
               click: () => {
-                if (confirm(i18n('notReversible'))) {
-                  ctrl.playerKick(toKick);
-                  toKick = '';
+                if (toKick && confirm(`${i18n('kickPlayer')}: ${toKick.name}`)) {
+                  ctrl.playerKick(toKick.id);
+                  toKick = undefined;
                   ctrl.redraw();
                 }
               },

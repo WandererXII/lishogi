@@ -75,12 +75,10 @@ object show {
             div(cls := "tour__controls"),
             div(cls := "tour__pad"),
             div(cls := "tour__bottom")(
-              tour.description map { d =>
-                div(cls := "tour__desc")(
-                  h2(trans.description()),
-                  p(richText(d)),
-                )
-              },
+              div(cls := s"tour__desc${tour.description.isEmpty ?? " none"}")(
+                h2(trans.description()),
+                p(tour.description.map(richText(_))),
+              ),
               div(
                 cls := "tour__faq",
               )(
