@@ -698,9 +698,9 @@ final class StudyApi(
     */
   def importNotationsApi(
       studyId: Study.Id,
-      datas: List[ChapterMaker.Data],
+      notations: List[String],
   )(who: Who): Fu[Either[ImportNotationsError, List[Chapter.IdName]]] =
-    if (datas.isEmpty) fuccess(Left(ImportNotationsError.Invalid("No notation provided")))
+    if (notations.isEmpty) fuccess(Left(ImportNotationsError.Invalid("No notation provided")))
     else
       byId(studyId).flatMap {
         case None => fuccess(Left(ImportNotationsError.NotFound))
@@ -709,19 +709,26 @@ final class StudyApi(
         case Some(study) =>
           // Check capacity before parsing, so imports to a full study cost no CPU.
           chapterRepo.countByStudyId(study.id).flatMap { count =>
-            if (count + datas.size > Study.maxChapters)
+            if (count + notations.size > Study.maxChapters)
               fuccess(Left(ImportNotationsError.StudyFull))
             else
-              datas.find(_.notation.exists(notation => !NotationImport(notation, Nil).isValid)) match {
-                case Some(data) =>
+              notations.find(notation => !NotationImport(notation, Nil).isValid) match {
+                case Some(notation) =>
                   fuccess(
                     Left(
                       ImportNotationsError.Invalid(
-                        s"Invalid notation: ${data.notation.fold("empty")(_.take(64))}",
+                        s"Invalid notation: ${notation.take(64)}",
                       ),
                     ),
                   )
                 case None =>
+                  val datas = notations.map { notation =>
+                    ChapterMaker.Data(
+                      name = Chapter.Name(""),
+                      notation = notation.some,
+                      mode = ChapterMaker.Mode.Normal.key,
+                    )
+                  }
                   chapterRepo.idNames(study.id).flatMap { before =>
                     importNotations(study.id, datas, sticky = false)(who) >>
                       chapterRepo.idNames(study.id).map { after =>

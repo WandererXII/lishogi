@@ -3,6 +3,7 @@ package controllers
 import java.nio.charset.StandardCharsets.UTF_8
 import scala.concurrent.duration._
 
+import play.api.data.Forms._
 import play.api.libs.json._
 import play.api.mvc._
 import views._
@@ -572,27 +573,19 @@ final class Study(
   def apiImportCsa(id: String) = apiImportNotation(id, "csa")
   def apiImportNotation(id: String, field: String) =
     ScopedBody(_.Study.Write) { implicit req => me =>
-      import play.api.data.Forms._
       Form(single(field -> nonEmptyText))
         .bindFromRequest()
         .fold(
           _ => BadRequest(jsonError(s"Missing or empty '$field' field")),
           notation => {
-            val datas = lila.study.MultiNotation
+            val notations = lila.study.MultiNotation
               .split(notation, max = StudyModel.maxChapters)
               .value
-              .map { oneNotation =>
-                lila.study.ChapterMaker.Data(
-                  name = Chapter.Name(""),
-                  notation = oneNotation.some,
-                  mode = lila.study.ChapterMaker.Mode.Normal.key,
-                )
-              }
             // Charge before parsing/importing, so rejected bursts cost no CPU.
-            ApiImportLimitPerUser(me.id, cost = datas.size) {
-              ApiImportLimitPerIP(HTTPRequest lastRemoteAddress req, cost = datas.size) {
+            ApiImportLimitPerUser(me.id, cost = notations.size) {
+              ApiImportLimitPerIP(HTTPRequest lastRemoteAddress req, cost = notations.size) {
                 env.study.api
-                  .importNotationsApi(StudyModel.Id(id), datas)(
+                  .importNotationsApi(StudyModel.Id(id), notations)(
                     lila.study.actorApi.Who(me.id, lila.socket.Socket.Sri("")),
                   ) map {
                     case Left(lila.study.ImportNotationsError.NotFound) =>
