@@ -17,6 +17,8 @@ final class ChallengeApi(
     challengeMaker: ChallengeMaker,
     joiner: Joiner,
     jsonView: JsonView,
+    gameRepo: lila.game.GameRepo,
+    lightUser: lila.common.LightUser.GetterSync,
     gameCache: lila.game.Cached,
     maxPlaying: Max,
     cacheApi: lila.memo.CacheApi,
@@ -64,6 +66,8 @@ final class ChallengeApi(
       repo.activeByTourArrangement(tour.id, arr.id) getOrElse {
         for {
           c       <- challengeMaker.makeTourChallenge(tour, arr, user)
+          busy    <- tourBusyError(c, user)
+          _       <- busy.fold(funit)(fufail(_))
           created <- create(c)
           createdChallenge <-
             if (created) fuccess(c) else fufail(lila.i18n.I18nKeys.failedToCreateChallenge.txt())
@@ -80,6 +84,21 @@ final class ChallengeApi(
     else if (arr.gameId.isDefined) fufail(lila.i18n.I18nKeys.arrangementHasGame.txt())
     else if (!playersActive) fufail(lila.i18n.I18nKeys.arrangementPlayerLeft.txt())
     else funit
+
+  // in a real-time tournament a player plays one game at a time
+  private def currentTourGame(c: Challenge): Fu[Option[Game]] =
+    c.tournamentId.ifTrue(c.hasClock) ?? { gameRepo.playingInTour(_, c.userIds) }
+
+  def tourBusyError(c: Challenge, me: User)(implicit lang: play.api.i18n.Lang): Fu[Option[String]] =
+    currentTourGame(c) dmap2 { game =>
+      def name(player: lila.game.Player) =
+        player.userId.fold("?")(id => lightUser(id).fold(id)(_.name))
+      game
+        .opponentByUserId(me.id)
+        .fold(
+          lila.i18n.I18nKeys.xIsPlayingY.txt(name(game.sentePlayer), name(game.gotePlayer)),
+        )(opponent => lila.i18n.I18nKeys.alreadyPlayingX.txt(name(opponent)))
+    }
 
   def byId = repo byId _
 
@@ -147,7 +166,9 @@ final class ChallengeApi(
             val joined = c.setChallenger(user, sid)
             repo.setChallenger(joined, color) >>- uncacheAndNotify(joined) inject none
           } else
-            joiner(c, user, color).flatMap {
+            currentTourGame(c).flatMap {
+              _.isEmpty ?? joiner(c, user, color)
+            } flatMap {
               _ ?? { pov =>
                 (repo accept c) >>- {
                   uncacheAndNotify(c)
@@ -225,18 +246,18 @@ final class ChallengeApi(
       lila.common.Future.applySequentially(cs)(remove).void
     }
 
-  def removeByTourId(tourId: lila.tournament.Tournament.ID) =
-    repo.allOfTourId(tourId) flatMap { cs =>
-      lila.common.Future.applySequentially(cs)(remove).void
-    }
+  // canceled and not removed, so that an open challenge page can explain it
+  def cancelByTourId(tourId: lila.tournament.Tournament.ID) =
+    repo.allOfTourId(tourId) flatMap cancelActive
 
-  def removeByArrId(tourId: lila.tournament.Tournament.ID, arrId: lila.tournament.Arrangement.ID) =
-    repo.activeByTourArrangement(tourId, arrId).map2(c => remove(c).void)
+  def cancelByArrId(tourId: lila.tournament.Tournament.ID, arrId: lila.tournament.Arrangement.ID) =
+    repo.activeByTourArrangement(tourId, arrId).map2(c => cancel(c).void)
 
-  def removeAllByUserInTour(tourId: lila.tournament.Tournament.ID, userId: User.ID) =
-    repo.allByUserInTour(tourId, userId) flatMap { cs =>
-      lila.common.Future.applySequentially(cs)(remove).void
-    }
+  def cancelAllByUserInTour(tourId: lila.tournament.Tournament.ID, userId: User.ID) =
+    repo.allByUserInTour(tourId, userId) flatMap cancelActive
+
+  private def cancelActive(cs: List[Challenge]): Funit =
+    lila.common.Future.applySequentially(cs.filter(_.active))(cancel).void
 
   def oauthAccept(dest: User, challenge: Challenge): Fu[Option[Game]] =
     challenge.canJoin(dest.some, none) ?? joiner(challenge, dest.some, none).map2(_.game)

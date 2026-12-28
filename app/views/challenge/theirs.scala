@@ -15,6 +15,7 @@ object theirs {
       json: play.api.libs.json.JsObject,
       user: Option[lila.user.User],
       color: Option[shogi.Color],
+      error: Option[String],
   )(implicit ctx: Context) =
     views.html.base.layout(
       title = challengeTitle(c),
@@ -57,6 +58,7 @@ object theirs {
                 frag(
                   (c.mode.rated && c.unlimited) option
                     badTag(trans.bewareTheGameIsRatedButHasNoClock()),
+                  error.map { badTag(_) },
                   postForm(
                     cls    := "accept",
                     action := routes.Challenge.accept(c.id, color.map(_.name)),

@@ -373,6 +373,7 @@ function totalSection(ctrl: TournamentController, a: Arrangement): VNode {
   const meReady = challenge?.challenger?.id === ctrl.opts.userId;
   const opponentReady = challenge?.destUser?.id === ctrl.opts.userId;
   const isReady = meReady || opponentReady;
+  const isPlaying = !!ctrl.myGameId();
 
   const points = ctrl.isOrganized() ? a.points || ctrl.defaultArrangementPoints : a.points;
 
@@ -419,7 +420,7 @@ function totalSection(ctrl: TournamentController, a: Arrangement): VNode {
                 },
                 class: {
                   ready: isReady,
-                  disabled: !ctrl.data.isStarted || !!ctrl.myGameId() || !a.user1 || !a.user2,
+                  disabled: !ctrl.data.isStarted || isPlaying || !a.user1 || !a.user2,
                 },
                 on: {
                   click: () => {
@@ -429,7 +430,10 @@ function totalSection(ctrl: TournamentController, a: Arrangement): VNode {
               },
               h('span', isReady ? i18n('viewChallenge') : i18n('challengeToPlay')),
             ),
-            h('span.help', i18n('tourArrangements:gameWillNotStart')),
+            h(
+              'span.help',
+              isPlaying ? i18n('youArePlaying') : i18n('tourArrangements:gameWillNotStart'),
+            ),
           ])
         : null,
   ]);

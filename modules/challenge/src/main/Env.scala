@@ -58,13 +58,13 @@ final class Env(
 
   lila.common.Bus.subscribeFuns(
     "tourFinishedOrDeleted" -> { case lila.hub.actorApi.round.TourFinishedOrDeleted(tourId) =>
-      api.removeByTourId(tourId).unit
+      api.cancelByTourId(tourId).unit
     },
     "arrangementDeleted" -> { case lila.hub.actorApi.round.ArrangementDeleted(tourId, arrId) =>
-      api.removeByArrId(tourId, arrId).unit
+      api.cancelByArrId(tourId, arrId).unit
     },
     "tourPlayerRemoved" -> { case lila.hub.actorApi.round.TourPlayerRemoved(tourId, userId) =>
-      api.removeAllByUserInTour(tourId, userId).unit
+      api.cancelAllByUserInTour(tourId, userId).unit
     },
     "rematchChallengeDelete" -> {
       case lila.hub.actorApi.round.RematchChallengeDelete(gameId, declined) =>

@@ -77,9 +77,15 @@ final class Challenge(
             }
           }
           else
-            (c.challengerUserId ?? env.user.repo.named) map { user =>
-              Ok(html.challenge.theirs(c, json, user, get("color") flatMap shogi.Color.fromName))
-            },
+            for {
+              user <- c.challengerUserId ?? env.user.repo.named
+              busy <- ctx.me.ifTrue(c.active && c.destUserId.exists(ctx.userId.has)) ?? {
+                api.tourBusyError(c, _)
+              }
+            } yield Ok(
+              html.challenge
+                .theirs(c, json, user, get("color") flatMap shogi.Color.fromName, busy),
+            ),
         json = myFullId(c) map { fullId =>
           Ok(
             json ++ Json.obj("challenge" -> (json \ "challenge").as[JsObject].add("fullId", fullId)),
@@ -120,9 +126,14 @@ final class Challenge(
                   if (c.isOpen) routes.Challenge.show(c.id)
                   else routes.Round.gameOrChallengeDefault(c.id),
                 ).fuccess,
-                json = isWaiting(id) map {
-                  case true  => jsonOkResult
-                  case false => notFoundJsonSync("The challenge is no longer available")
+                json = isWaiting(id) flatMap {
+                  case true => jsonOkResult.fuccess
+                  case false =>
+                    ctx.me.ifTrue(c.active) ?? { api.tourBusyError(c, _) } map {
+                      _.fold(notFoundJsonSync("The challenge is no longer available")) { err =>
+                        BadRequest(jsonError(err))
+                      }
+                    }
                 },
               )
           }
@@ -134,7 +145,8 @@ final class Challenge(
     api byId id dmap { _.exists(c => c.isOpen && c.active && isMine(c)) }
 
   def apiAccept(id: String) =
-    Scoped(_.Challenge.Write, _.Bot.Play, _.Board.Play) { _ => me =>
+    Scoped(_.Challenge.Write, _.Bot.Play, _.Board.Play) { implicit req => me =>
+      implicit val lang = reqLang
       api.onlineByIdFor(id, me) flatMap {
         _ ?? { api.accept(_, me.some, none) }
       } flatMap { res =>
@@ -142,7 +154,12 @@ final class Challenge(
         else
           env.bot.player.rematchAccept(id, me) flatMap {
             case true => jsonOkResult.fuccess
-            case _    => notFoundJson()
+            case _ =>
+              api.onlineByIdFor(id, me) flatMap {
+                _ ?? { api.tourBusyError(_, me) }
+              } flatMap {
+                _.fold(notFoundJson()) { err => BadRequest(jsonError(err)).fuccess }
+              }
           }
       }
     }
