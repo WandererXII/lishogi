@@ -3,6 +3,10 @@
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
 
+.ceval + .pv_box {
+  border-top: theme.$border;
+}
+
 .pv_box {
   position: relative;
   background: theme.$c-bg-box;
