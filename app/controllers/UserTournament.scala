@@ -1,8 +1,12 @@
 package controllers
 
+import play.api.libs.json.Json
 import views._
 
 import lila.app._
+import lila.app.templating.Environment.tournamentIdToName
+import lila.common.paginator.PaginatorJson
+import lila.tournament.JsonView.arrangementWithTour
 
 final class UserTournament(env: Env) extends LilaController(env) {
 
@@ -14,8 +18,13 @@ final class UserTournament(env: Env) extends LilaController(env) {
         fixed.fold(fuccess(ctx.me))(env.user.repo.enabledNamed) flatMap { userOpt =>
           userOpt.fold {
             val allPaths = List("recent", "best", "chart", "created", "upcoming")
-            if (allPaths contains path)
-              fuccess(Ok(html.tournament.user.bits.empty(query, path)))
+            def empty    = fuccess(Ok(html.tournament.user.bits.empty(query, path)))
+            if (path == "upcoming")
+              negotiate(
+                html = empty,
+                json = if (ctx.isAuth) notFoundJson() else authenticationFailed,
+              )
+            else if (allPaths contains path) empty
             else notFound
           } { user =>
             path match {
@@ -36,8 +45,17 @@ final class UserTournament(env: Env) extends LilaController(env) {
                   Ok(html.tournament.user.created(query, user, pager))
                 }
               case "upcoming" if ctx is user =>
-                env.tournament.api.upcomingByPlayerPager(user, page).map { pager =>
-                  Ok(html.tournament.user.upcoming(query, user, pager))
+                env.tournament.api.upcomingByPlayerPager(user, page).flatMap { pager =>
+                  negotiate(
+                    html = Ok(html.tournament.user.upcoming(query, user, pager)).fuccess,
+                    json = Ok(
+                      Json.obj(
+                        "paginator" -> PaginatorJson(
+                          pager.mapResults(env.tournament.apiJsonView.baseJson),
+                        ),
+                      ),
+                    ).fuccess,
+                  )
                 }
               case _ => notFound
             }
@@ -63,7 +81,21 @@ final class UserTournament(env: Env) extends LilaController(env) {
           _ <- env.tournament.cached.nameCache preloadMany {
             p.currentPageResults.map(_.tourId -> ctxLang)
           }
-        } yield Ok(html.tournament.user.arrangements.paginated(p, order))
+          res <- negotiate(
+            html = Ok(html.tournament.user.arrangements.paginated(p, order)).fuccess,
+            json = Ok(
+              Json.obj(
+                "paginator" -> PaginatorJson(p.mapResults { arr =>
+                  arrangementWithTour(
+                    arr,
+                    tournamentIdToName(arr.tourId),
+                    env.user.lightUserApi.syncFallback,
+                  )
+                }),
+              ),
+            ).fuccess,
+          )
+        } yield res
       }
     }
 }

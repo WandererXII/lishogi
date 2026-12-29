@@ -662,6 +662,18 @@ object JsonView {
       .add("scheduledAt", a.scheduledAt)
       .add("locked", a.lockedScheduledAt)
 
+  def arrangementWithTour(
+      a: Arrangement,
+      tourName: String,
+      lightUser: User.ID => LightUser,
+  ): JsObject = {
+    def withLight(u: Arrangement.User) =
+      LightUser.lightUserWrites.writes(lightUser(u.id)) ++ arrangementUser(u)
+    (arrangement(a) + ("tour" -> Json.obj("id" -> a.tourId, "name" -> tourName)))
+      .add("user1", a.user1 map withLight)
+      .add("user2", a.user2 map withLight)
+  }
+
   private def arrangementUser(u: Arrangement.User): JsObject =
     Json
       .obj(

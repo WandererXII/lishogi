@@ -308,8 +308,10 @@ GET   /tournament/help                        controllers.Tournament.help
 GET   /tournament/leaderboard                 controllers.Tournament.leaderboard
 GET   /tournament/shields                     controllers.Tournament.shields
 GET   /tournament/shields/:categ              controllers.Tournament.categShields(categ: String)
++ mobile
 GET   /tournament/of-player/:path             controllers.UserTournament.ofPlayer(path: String, name: Option[String] ?= None, page: Int ?= 1)
 GET   /@/:name/tournaments/:path              controllers.UserTournament.bc(path: String, name: String)
++ mobile
 GET   /tournament/arrangements/:path          controllers.UserTournament.arrangements(path: String, page: Int ?= 1)
 
 # Simul

@@ -780,11 +780,13 @@ final class TournamentApi(
                       if (game.player(shogi.Color.Sente).userId == arr.user1.map(_.id))
                         shogi.Color.Sente
                       else shogi.Color.Gote
-                    arrangementRepo.update(arr.startGame(game.id, user1Color)) >>- {
+                    val started = arr.startGame(game.id, user1Color)
+                    arrangementRepo.update(started) >>- {
                       cached.arrangement.invalidateArrangements(tour.id)
-                      socket.foreach(
-                        _.reloadUsers(tour.id, List(userIds._1, userIds._2, tour.createdBy)),
-                      )
+                      socket.foreach { s =>
+                        s.arrangementChange(started)
+                        s.reloadUsers(tour.id, List(userIds._1, userIds._2, tour.createdBy))
+                      }
                     }
                 }
               }
