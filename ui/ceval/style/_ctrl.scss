@@ -73,13 +73,43 @@
   .engine {
     @extend %nowrap-hidden;
 
-    flex: 0 1 auto;
-    margin-right: auto;
+    flex: 1;
+    min-width: 0;
+    container-type: inline-size;
     font-size: 0.93em;
     line-height: 1.3;
 
     .info {
       display: block;
+    }
+
+    .cloud,
+    .speed,
+    .target {
+      display: none;
+    }
+
+    @container (min-width: 105px) {
+      .cloud {
+        display: inline;
+        margin-left: 0.5em;
+        padding: 0 0.35em;
+        border-radius: 3px;
+        background: theme.$c-primary;
+        color: theme.$c-primary-over;
+      }
+    }
+
+    @container (min-width: 130px) {
+      .speed {
+        display: inline;
+      }
+    }
+
+    @container (min-width: 150px) {
+      .target {
+        display: inline;
+      }
     }
 
     .deeper {

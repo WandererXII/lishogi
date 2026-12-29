@@ -35,7 +35,7 @@ function localEvalInfo(ceval: CevalCtrl, evs: NodeEvals): MaybeVNodes {
         : i18n('loadingEngine') + (mb >= 1 ? ` (${mb.toFixed(1)} MiB)` : ''),
     ];
   }
-  const depth = evs.client.depth || 0;
+
   const deeperButton = ceval.canGoDeeper()
     ? h('a.deeper', {
         attrs: {
@@ -51,14 +51,26 @@ function localEvalInfo(ceval: CevalCtrl, evs: NodeEvals): MaybeVNodes {
         },
       })
     : undefined;
-  return [deeperButton, i18nFormat('depthX', depth)];
+  return [deeperButton, ...evaluationInfo(evs.client)];
 }
 
-function threatInfo(ceval: CevalCtrl, threat?: Tree.LocalEval | false): string {
-  if (!threat) return ceval.failed() ? i18n('engineFailedToLoad') : i18n('loadingEngine');
-  let t = i18nFormat('depthX', `${threat.depth || 0}/${threat.maxDepth}`);
-  if (threat.knps) t += `, ${Math.round(threat.knps)}k nodes/s`;
-  return t;
+function evaluationInfo(ev: Tree.ClientEval): MaybeVNodes {
+  const depth = i18nFormat('depthX', ev.depth || 0);
+  if (ev.cloud)
+    return [depth, h('span.cloud', { attrs: { title: i18n('cloudAnalysis') } }, i18n('cloud'))];
+  return [
+    depth,
+    ev.maxDepth && ev.maxDepth < 99 && ev.depth < ev.maxDepth
+      ? h('span.target', `/${ev.maxDepth}`)
+      : null,
+    ev.knps ? h('span.speed', ` · ${Math.round(ev.knps)}k nodes/s`) : null,
+  ];
+}
+
+function threatInfo(ceval: CevalCtrl, threat?: Tree.LocalEval | false): MaybeVNodes {
+  return threat
+    ? evaluationInfo(threat)
+    : [ceval.failed() ? i18n('engineFailedToLoad') : i18n('loadingEngine')];
 }
 
 function threatButton({ opts }: CevalCtrl): VNode | null {
@@ -191,7 +203,7 @@ export function renderCeval(ceval: CevalCtrl): VNode | undefined {
             opts.outcome() || isImpasseOutcome
               ? [i18n('gameOver')]
               : threatMode
-                ? [threatInfo(ceval, threat)]
+                ? threatInfo(ceval, threat)
                 : localEvalInfo(ceval, evs),
           ),
         ]),
