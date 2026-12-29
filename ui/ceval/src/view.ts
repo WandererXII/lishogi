@@ -223,6 +223,10 @@ export function renderCeval(ceval: CevalCtrl): VNode | undefined {
           disabled,
         },
         hook: {
+          // After a user click, changing the checked attribute no longer updates the live input.
+          postpatch: (_, vnode) => {
+            (vnode.elm as HTMLInputElement).checked = enabled;
+          },
           insert: vnode => {
             const el = vnode.elm as HTMLElement;
             el.addEventListener('change', () => {
