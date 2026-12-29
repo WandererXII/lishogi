@@ -82,6 +82,7 @@ function main(opts: CoordinatesOpts): void {
     input.checked = input.value === `${checkedColor}`;
     input.addEventListener('change', () => {
       colorStorage.set(colorPrefs[Number.parseInt(input.value)]);
+      showColor();
     });
   });
 
