@@ -35,7 +35,6 @@ final class Env(
     historyApi: lila.history.HistoryApi,
     rankingApi: lila.user.RankingApi,
     noteApi: lila.user.NoteApi,
-    cacheApi: lila.memo.CacheApi,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: ActorSystem,
@@ -47,7 +46,6 @@ final class Env(
 
   private lazy val logRepo        = new ModlogRepo(db(CollName("modlog")))
   private lazy val assessmentRepo = new AssessmentRepo(db(CollName("player_assessment")))
-  private lazy val historyRepo    = new HistoryRepo(db(CollName("mod_gaming_history")))
 
   lazy val logApi = wire[ModlogApi]
 
@@ -69,8 +67,6 @@ final class Env(
   )
 
   lazy val assessApi = wire[AssessApi]
-
-  lazy val gamify = wire[Gamify]
 
   lazy val search = wire[UserSearch]
 

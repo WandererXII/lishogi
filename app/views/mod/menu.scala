@@ -17,8 +17,6 @@ object menu {
         )("Reports"),
       isGranted(_.ChatTimeout) option
         a(cls := active.active("public-chat"), href := routes.Mod.publicChat)("Public Chats"),
-      isGranted(_.SeeReport) option
-        a(cls := active.active("gamify"), href := routes.Mod.gamify)("Hall of fame"),
       isGranted(_.UserSearch) option
         a(cls := active.active("search"), href := routes.Mod.search)("Search users"),
       isGranted(_.SetEmail) option
