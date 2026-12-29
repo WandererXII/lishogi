@@ -66,6 +66,7 @@ object Streamer {
     val approvalRequested = s"$approval.requested"
     val approvalGranted   = s"$approval.granted"
     val approvalIgnored   = s"$approval.ignored"
+    val approvalTier      = s"$approval.tier"
     val picturePath       = "picturePath"
     val name              = "name"
     val headline          = "headline"
@@ -88,7 +89,36 @@ object Streamer {
       tier: Int,            // homepage featuring tier
       chatEnabled: Boolean, // embed chat inside lishogi
       lastGrantedAt: Option[DateTime],
-  )
+  ) {
+    def inQueue = requested && !ignored
+
+    def after(decision: Decision) =
+      decision match {
+        case Decision.Approve =>
+          copy(
+            granted = true,
+            requested = false,
+            ignored = false,
+            lastGrantedAt = DateTime.now.some,
+          )
+        case Decision.Decline  => copy(granted = false, requested = false)
+        case Decision.Ignore   => copy(granted = false, requested = false, ignored = true)
+        case Decision.Unignore => copy(ignored = false)
+      }
+  }
+
+  sealed abstract class Decision(val key: String, val done: String)
+  object Decision {
+    case object Approve  extends Decision("approve", "approved")
+    case object Decline  extends Decision("decline", "not approved")
+    case object Ignore   extends Decision("ignore", "requests ignored")
+    case object Unignore extends Decision("unignore", "requests no longer ignored")
+
+    val all = List(Approve, Decline, Ignore, Unignore)
+
+    def apply(key: String): Option[Decision] = all.find(_.key == key)
+  }
+
   case class PicturePath(value: String) extends AnyVal with StringValue
   case class Name(value: String)        extends AnyVal with StringValue
   case class Headline(value: String)    extends AnyVal with StringValue
@@ -136,7 +166,7 @@ object Streamer {
       }
   }
 
-  case class ModChange(list: Option[Boolean], tier: Option[Int], decline: Boolean)
+  case class ModChange(list: Option[Boolean], decline: Boolean)
 
   val maxTier = 10
 

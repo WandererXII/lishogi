@@ -32,22 +32,24 @@ object bits extends Context.ToLang {
         )
     }
 
-  def overview(s: lila.streamer.Streamer.WithUserAndStream)(implicit lang: Lang): Frag =
+  def overview(s: lila.streamer.Streamer.WithUserAndStream, heading: Tag = h2)(implicit
+      lang: Lang,
+  ): Frag =
     div(cls := "overview")(
-      h2(s.streamer.name),
+      heading(s.streamer.name),
       bits.headline(s.streamer),
       bits.ats(s),
       bits.services(s.streamer),
     )
 
-  def headline(s: lila.streamer.Streamer): Frag = {
-    val d = s.headline.fold("-")(_.value)
-    p(
-      cls := s"headline ${if (d.sizeIs < 60) "small"
-        else if (d.sizeIs < 120) "medium"
-        else "large"}",
-    )(d)
-  }
+  def headline(s: lila.streamer.Streamer): Option[Frag] =
+    s.headline.map(_.value).map { h =>
+      p(
+        cls := s"headline ${if (h.sizeIs < 60) "small"
+          else if (h.sizeIs < 120) "medium"
+          else "large"}",
+      )(h)
+    }
 
   def ats(s: lila.streamer.Streamer.WithUserAndStream)(implicit lang: Lang): Frag =
     div(cls := "ats")(
@@ -65,7 +67,7 @@ object bits extends Context.ToLang {
     )
 
   def menu(active: String, s: Option[lila.streamer.Streamer.WithUser])(implicit ctx: Context) =
-    st.nav(cls := "subnav")(
+    st.nav(cls := "subnav page-menu__menu")(
       a(cls := active.active("index"), href := routes.Streamer.index())(allStreamers()),
       s.map { st =>
         frag(
@@ -94,7 +96,7 @@ object bits extends Context.ToLang {
           targetBlank,
           href := youTube.fullUrl,
         )(
-          img(cls := "s-yt", src := staticUrl(s"images/brands/yt.png")),
+          img(cls := "s-yt", src := staticUrl("images/brands/yt.png"), alt := "YouTube"),
         )
       },
       streamer.twitch map { twitch =>
@@ -102,7 +104,7 @@ object bits extends Context.ToLang {
           targetBlank,
           href := twitch.fullUrl,
         )(
-          img(cls := "s-twitch", src := staticUrl(s"images/brands/twitch.svg")),
+          img(cls := "s-twitch", src := staticUrl("images/brands/twitch.svg"), alt := "Twitch"),
         )
       },
     )
@@ -146,19 +148,23 @@ object bits extends Context.ToLang {
     )
 
   def rules(implicit lang: Lang) =
-    ul(cls := "streamer-rules")(
-      h2(trans.streamer.rules()),
-      ul(
-        li(rule1()),
-        li(rule2()),
-        li(rule3()),
+    div(cls := "streamer-rules")(
+      div(
+        h2(trans.streamer.rules()),
+        ul(
+          li(rule1()),
+          li(rule2()),
+          li(rule3()),
+        ),
       ),
-      h2(perks()),
-      ul(
-        li(perk1()),
-        li(perk2()),
-        li(perk3()),
-        li(perk4()),
+      div(
+        h2(perks()),
+        ul(
+          li(perk1()),
+          li(perk2()),
+          li(perk3()),
+          li(perk4()),
+        ),
       ),
     )
 }

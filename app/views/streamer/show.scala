@@ -42,9 +42,7 @@ object show {
         .some,
     )(
       main(cls := "page-menu streamer-show")(
-        st.aside(cls := "page-menu__menu")(
-          bits.menu("show", s.withoutStream.some),
-        ),
+        bits.menu("show", s.withoutStream.some),
         div(cls := "page-menu__content")(
           div(cls := "box streamer")(
             (s.stream.isDefined) option div(cls := "streamer-live-box")(
@@ -70,7 +68,7 @@ object show {
   )(implicit lang: Lang) =
     div(cls := "streamer-header")(
       bits.pic(s),
-      bits.overview(s),
+      bits.overview(s, h1),
     )
 
 }

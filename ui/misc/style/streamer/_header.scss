@@ -1,11 +1,9 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
-@use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
-@use 'services';
+@use 'overview';
 
 $pic-size: 260px;
-$overview-spacing: 2rem;
 
 .streamer-header {
   display: flex;
@@ -16,56 +14,31 @@ $overview-spacing: 2rem;
     flex: 0 0 $pic-size;
     width: $pic-size;
     height: $pic-size;
-    object-fit: cover;
   }
 
   .overview {
-    margin: 20px var(--box-padding) 0 var(--box-padding);
-    display: flex;
-    flex-flow: column;
-    justify-content: space-between;
-    width: 100%;
+    padding: 1.5rem var(--box-padding);
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    margin: 0;
   }
 
   @include breakpoint.breakpoint(media-queries.$mq-not-x-small) {
     flex-direction: column;
-  }
+    align-items: center;
 
-  @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
     .picture {
-      width: 100vw;
-      height: 100vw;
+      flex: none;
+      margin-top: 1.5rem;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
     }
-  }
 
-  .metas {
-    display: flex;
-    justify-content: space-between;
-    align-content: center;
-  }
-
-  h1 {
-    @extend %roboto, %ellipsis;
-
-    font-size: 2.2rem;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    margin-bottom: 0.7em;
-  }
-
-  .headline {
-    font-style: italic;
-  }
-
-  .headline.medium {
-    font-size: 0.95em;
-  }
-
-  .headline.large {
-    font-size: 0.9em;
-  }
-
-  .services {
-    margin: 0.5em 0;
+    .overview {
+      width: 100%;
+    }
   }
 }

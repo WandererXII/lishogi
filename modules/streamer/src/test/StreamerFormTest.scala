@@ -2,24 +2,49 @@ package lila.streamer
 
 import org.specs2.mutable.Specification
 
+import lila.streamer.Streamer.Approval
+import lila.streamer.Streamer.Decision
+
 class StreamerFormTest extends Specification {
 
-  "approval.quick" should {
-    "reject unknown values and accept approve/decline" in {
-      def bind(q: String) =
-        StreamerForm.emptyUserForm.bind(
-          Map(
-            "name"               -> "Alice",
-            "listed"             -> "true",
-            "approval.granted"   -> "false",
-            "approval.requested" -> "true",
-            "approval.ignored"   -> "false",
-            "approval.quick"     -> q,
-          ),
-        )
+  private val awaiting = Approval(
+    requested = true,
+    granted = false,
+    ignored = false,
+    tier = 3,
+    chatEnabled = true,
+    lastGrantedAt = None,
+  )
+
+  "decision form" should {
+    def bind(d: String) = StreamerForm.decisionForm.bind(Map("decision" -> d))
+    "accept known decisions" in {
+      Decision.all.map(d => bind(d.key).value) must_== Decision.all.map(Some(_))
+    }
+    "reject unknown decisions" in {
       bind("foo").hasErrors must beTrue
-      bind("approve").hasErrors must beFalse
-      bind("decline").value.flatMap(_.approval).flatMap(_.quick) must_== Some("decline")
+      bind("").hasErrors must beTrue
+    }
+  }
+
+  "approval" should {
+    "be granted" in {
+      val a = awaiting.copy(ignored = true).after(Decision.Approve)
+      (a.granted, a.requested, a.ignored, a.tier) must_== ((true, false, false, 3))
+      a.lastGrantedAt must beSome
+    }
+    "be declined, then requested again" in {
+      val a = awaiting.after(Decision.Decline)
+      a must_== awaiting.copy(requested = false)
+      a.copy(requested = true).inQueue must beTrue
+    }
+    "be removed" in {
+      awaiting.after(Decision.Approve).after(Decision.Decline).granted must beFalse
+    }
+    "stay out of the queue while ignored" in {
+      val a = awaiting.after(Decision.Ignore).copy(requested = true)
+      a.inQueue must beFalse
+      a.after(Decision.Unignore).inQueue must beTrue
     }
   }
 }

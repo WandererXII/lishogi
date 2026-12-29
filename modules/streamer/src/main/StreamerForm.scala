@@ -44,17 +44,6 @@ object StreamerForm {
         ),
       ),
       "listed" -> boolean,
-      "approval" -> optional(
-        mapping(
-          "granted"   -> boolean,
-          "tier"      -> optional(number(min = 0, max = Streamer.maxTier)),
-          "requested" -> boolean,
-          "ignored"   -> boolean,
-          "quick" -> optional(
-            nonEmptyText.verifying("Invalid quick action", ApprovalData.quickActions.contains _),
-          ),
-        )(ApprovalData.apply)(ApprovalData.unapply),
-      ),
     )(UserData.apply)(UserData.unapply),
   )
 
@@ -67,13 +56,18 @@ object StreamerForm {
       twitch = streamer.twitch.map(_.userId),
       youTube = streamer.youTube.map(_.channelId),
       listed = streamer.listed.value,
-      approval = ApprovalData(
-        granted = streamer.approval.granted,
-        tier = streamer.approval.tier.some,
-        requested = streamer.approval.requested,
-        ignored = streamer.approval.ignored,
-      ).some,
     )
+
+  val decisionForm = Form(
+    single(
+      "decision" -> text
+        .transform[Option[Streamer.Decision]](Streamer.Decision.apply, _.??(_.key))
+        .verifying("Invalid decision", _.isDefined)
+        .transform[Streamer.Decision](_.get, _.some),
+    ),
+  )
+
+  val tierForm = Form(single("tier" -> number(min = 0, max = Streamer.maxTier)))
 
   case class UserData(
       name: Name,
@@ -83,11 +77,10 @@ object StreamerForm {
       twitch: Option[String],
       youTube: Option[String],
       listed: Boolean,
-      approval: Option[ApprovalData],
   ) {
 
-    def apply(streamer: Streamer, asMod: Boolean) = {
-      val newStreamer = streamer.copy(
+    def apply(streamer: Streamer) =
+      streamer.copy(
         name = name,
         picturePath = picturePath,
         headline = headline,
@@ -97,41 +90,6 @@ object StreamerForm {
         listed = Listed(listed),
         updatedAt = DateTime.now,
       )
-      newStreamer.copy(
-        approval = approval.map(_.resolve) match {
-          case Some(m) if asMod =>
-            streamer.approval.copy(
-              granted = m.granted,
-              tier = m.tier | streamer.approval.tier,
-              requested = !m.granted && {
-                if (streamer.approval.requested != m.requested) m.requested
-                else streamer.approval.requested || m.requested
-              },
-              ignored = m.ignored && !m.granted,
-              lastGrantedAt = m.granted.option(DateTime.now) orElse streamer.approval.lastGrantedAt,
-            )
-          case _ => streamer.approval
-        },
-      )
-    }
-  }
-
-  case class ApprovalData(
-      granted: Boolean,
-      tier: Option[Int],
-      requested: Boolean,
-      ignored: Boolean,
-      quick: Option[String] = None,
-  ) {
-    def resolve =
-      quick.fold(this) {
-        case "approve" => copy(granted = true, requested = false)
-        case "decline" => copy(granted = false, requested = false)
-        case _         => this
-      }
-  }
-  object ApprovalData {
-    val quickActions = Set("approve", "decline")
   }
 
   implicit private val picturePathFormat: Formatter[PicturePath] =

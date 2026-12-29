@@ -4,11 +4,10 @@
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/mixins';
 @use 'pkg:common/theme';
-@use 'header';
-@use 'services';
+@use 'overview';
 
-$pic-size: 260px;
-$overview-spacing: 2rem;
+$pic-size: 220px;
+$pic-size-small: 110px;
 
 .streamer-list {
   .none-yet {
@@ -29,9 +28,9 @@ $overview-spacing: 2rem;
     h2 {
       @extend %roboto;
 
-      margin-bottom: 0.7em;
+      margin: 0;
 
-      @include fluid-size.fluid-size('font-size', 23px, 40px);
+      @include fluid-size.fluid-size('font-size', 22px, 34px);
     }
 
     &:nth-child(even) {
@@ -48,87 +47,55 @@ $overview-spacing: 2rem;
   }
 
   .overview {
-    margin: calc($overview-spacing / 2) 10px calc($overview-spacing / 2) 2.5vw;
-    width: 100%;
-    max-height: calc(#{$pic-size} - #{$overview-spacing});
-    display: flex;
-    flex-flow: column;
-    justify-content: center;
-
-    .ats {
-      .at-wrap {
-        display: flex;
-        gap: 1rem;
-      }
-    }
+    padding: 1rem var(--box-padding) 1rem 2.5vw;
   }
 
   .picture {
+    flex: 0 0 $pic-size;
     width: $pic-size;
-    min-width: $pic-size;
     height: $pic-size;
   }
 
-  .headline {
-    font-style: italic;
-  }
+  @include breakpoint.breakpoint(media-queries.$mq-not-x-small) {
+    .picture {
+      flex-basis: $pic-size-small;
+      margin: 1rem 0 1rem var(--box-padding);
+      width: $pic-size-small;
+      height: $pic-size-small;
+      border-radius: 50%;
+    }
 
-  .headline.medium {
-    font-size: 0.95em;
-  }
-
-  .headline.large {
-    font-size: 0.9em;
+    .overview {
+      padding-left: 1rem;
+    }
   }
 
   .ribbon {
-    width: 150px;
-    height: 150px;
+    width: 130px;
+    height: 130px;
     overflow: hidden;
     position: absolute;
-    top: -10px;
-    right: -10px;
+    top: 0;
+    right: 0;
     z-index: 2;
+    pointer-events: none;
 
-    @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+    @include breakpoint.breakpoint(media-queries.$mq-not-x-small) {
       transform: scale(0.7);
       transform-origin: top right;
     }
 
-    &::before,
-    &::after {
-      position: absolute;
-      z-index: 0;
-      content: '';
-      display: block;
-      border: 5px solid #2980b9;
-      border-top-color: transparent;
-      border-right-color: transparent;
-    }
-
-    &::before {
-      top: 0;
-      left: 0;
-    }
-
-    &::after {
-      bottom: 0;
-      right: 0;
-    }
-
     span {
       position: absolute;
-      left: -20px;
-      top: 35px;
+      left: -15px;
+      top: 28px;
       transform: rotate(45deg);
-      display: block;
-      width: 225px;
-      padding: 15px 0;
+      width: 200px;
+      padding: 10px 0;
       background-color: theme.$c-primary;
       box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
       color: theme.$c-primary-over;
-      font: 700 18px/1 Roboto;
-      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+      font: 700 16px/1 Roboto;
       text-transform: uppercase;
       text-align: center;
     }

@@ -114,7 +114,7 @@ final class Streamer(
     }
 
   def editApply =
-    AuthBody { implicit ctx => me =>
+    AuthBody { implicit ctx => _ =>
       AsStreamer { s =>
         env.streamer.liveStreamApi of s flatMap { sws =>
           implicit val req = ctx.body
@@ -127,28 +127,49 @@ final class Streamer(
                   BadRequest(html.streamer.edit(sws, error, forMod))
                 },
               data =>
-                api.update(sws.streamer, data, isGranted(_.Streamers)) flatMap { change =>
-                  if (change.decline) env.mod.logApi.streamerDecline(lila.report.Mod(me), s.user.id)
-                  change.list foreach {
-                    env.mod.logApi.streamerList(lila.report.Mod(me), s.user.id, _)
-                  }
-                  change.tier foreach {
-                    env.mod.logApi.streamerTier(lila.report.Mod(me), s.user.id, _)
-                  }
-                  if (data.approval.flatMap(_.quick).isDefined)
-                    env.streamer.pager.nextRequestId map { nextId =>
-                      Redirect {
-                        nextId.fold(s"${routes.Streamer.index()}?requests=1") { id =>
-                          s"${routes.Streamer.edit.url}?u=$id"
-                        }
-                      }
-                    }
-                  else {
-                    val next = if (sws.streamer is me) "" else s"?u=${sws.user.id}"
-                    Redirect(s"${routes.Streamer.edit.url}${next}").fuccess
-                  }
-                },
+                api.update(sws.streamer, data) inject
+                  Redirect(editUrl(sws.streamer)).flashSuccess,
             )
+        }
+      }
+    }
+
+  private def editUrl(streamer: StreamerModel)(implicit ctx: Context) =
+    if (ctx.me ?? streamer.is) routes.Streamer.edit.url
+    else s"${routes.Streamer.edit}?u=${streamer.userId}"
+
+  def decide(username: String) =
+    SecureBody(_.Streamers) { implicit ctx => me =>
+      OptionFuResult(api find username) { s =>
+        implicit val req = ctx.body
+        FormFuResult(StreamerForm.decisionForm)(_ => fuccess("Invalid decision")) { decision =>
+          api.approval.decide(s.streamer, decision) flatMap { change =>
+            val mod = lila.report.Mod(me)
+            if (change.decline) env.mod.logApi.streamerDecline(mod, s.user.id)
+            change.list foreach { env.mod.logApi.streamerList(mod, s.user.id, _) }
+            val next =
+              if (s.streamer.approval.inQueue)
+                env.streamer.pager.nextRequestId map {
+                  _.fold(s"${routes.Streamer.index()}?requests=1") { id =>
+                    s"${routes.Streamer.edit}?u=$id"
+                  }
+                }
+              else fuccess(editUrl(s.streamer))
+            next map { Redirect(_).flashSuccess(s"${s.streamer.name}: ${decision.done}") }
+          }
+        }
+      }
+    }
+
+  def setTier(username: String) =
+    SecureBody(_.Streamers) { implicit ctx => me =>
+      OptionFuResult(api find username) { s =>
+        implicit val req = ctx.body
+        FormFuResult(StreamerForm.tierForm)(_ => fuccess("Invalid tier")) { tier =>
+          (tier != s.streamer.approval.tier).?? {
+            api.approval.setTier(s.streamer, tier) >>
+              env.mod.logApi.streamerTier(lila.report.Mod(me), s.user.id, tier)
+          } inject Redirect(editUrl(s.streamer)).flashSuccess
         }
       }
     }

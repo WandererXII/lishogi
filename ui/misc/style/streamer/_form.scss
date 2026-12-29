@@ -1,38 +1,16 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/icons';
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 @use 'header';
 
 .streamer-edit {
-  .streamer-header {
-    position: relative;
-    margin-bottom: 2em;
-
-    .streamer-info {
-      @include breakpoint.breakpoint(media-queries.$mq-medium) {
-        margin: 20px 10px 0 2em;
-      }
-
-      h1 {
-        text-align: center;
-      }
-    }
-
-    @include breakpoint.breakpoint(media-queries.$mq-not-small) {
-      display: flex;
-      flex-direction: column;
-      padding-top: 2em;
-    }
-
-    a {
-      text-align: center;
-    }
+  .box__pad {
+    padding-top: 2rem;
   }
 
   .status {
-    @extend %box-radius;
+    @extend %box-radius, %flex-center-nowrap;
 
     padding: 1em 1.5em;
     margin-bottom: 2em;
@@ -41,7 +19,7 @@
 
     &::before {
       font-size: 2em;
-      margin-right: 0.4em;
+      margin-right: 0.6em;
     }
 
     form {
@@ -55,33 +33,89 @@
     &.is-green {
       border-color: theme.$c-good;
     }
+  }
 
-    &.mod_log {
-      border: none;
+  .mod_log {
+    @extend %box-radius, %flex-column;
+
+    gap: 1rem;
+    padding: 1em 1.5em;
+    margin-bottom: 2em;
+    background: theme.$c-bg-zebra;
+    overflow-x: auto;
+
+    ul {
+      margin-top: 0.3rem;
+      max-height: 12rem;
+      overflow-y: auto;
     }
   }
 
-  .mod {
-    margin-bottom: 6em;
-  }
-
-  @include breakpoint.breakpoint(media-queries.$mq-medium) {
-    .form-check {
-      margin-top: 2rem;
-    }
-  }
-
-  form {
+  @include breakpoint.breakpoint(media-queries.$mq-xx-small) {
     .form-check {
       margin-top: 2rem;
     }
   }
 }
 
+.streamer-approval {
+  @extend %box-radius, %flex-wrap;
+
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1em 1.5em;
+  margin-bottom: 2em;
+  border: theme.$border;
+
+  &__status {
+    flex: 1 1 14rem;
+
+    strong {
+      display: block;
+      font-size: 1.2em;
+    }
+  }
+
+  &__decision,
+  &__tier {
+    @extend %flex-wrap;
+
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  &__tier {
+    flex: 1 1 100%;
+    padding-top: 1rem;
+    border-top: theme.$border;
+
+    .form-help {
+      margin: 0;
+    }
+  }
+
+  &__ignore.button-empty {
+    padding-inline: 0.5em;
+    color: theme.$c-font-dim;
+    text-transform: none;
+  }
+}
+
+.streamer-new {
+  padding: 2rem var(--box-padding);
+  text-align: center;
+}
+
 .streamer-rules {
-  padding: 2rem;
+  @extend %flex-wrap;
+
+  gap: 1.5rem 3rem;
+  padding: 2rem var(--box-padding);
   background: theme.$c-bg-zebra;
-  margin-bottom: 2rem;
+
+  > div {
+    flex: 1 1 18rem;
+  }
 
   h2 {
     font-weight: bold;
@@ -90,6 +124,6 @@
 
   li {
     list-style: disc;
-    margin: 1em 0 1em 2.2em;
+    margin: 0.7em 0 0 1.5em;
   }
 }

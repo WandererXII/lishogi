@@ -240,6 +240,8 @@ GET   /streamer/edit                   controllers.Streamer.edit
 POST  /streamer/new                    controllers.Streamer.create
 POST  /streamer/edit                   controllers.Streamer.editApply
 POST  /streamer/approval/request       controllers.Streamer.approvalRequest
+POST  /streamer/:username/decide       controllers.Streamer.decide(username: String)
+POST  /streamer/:username/tier         controllers.Streamer.setTier(username: String)
 GET   /streamer/:username              controllers.Streamer.show(username: String)
 GET   /streamer/:username/redirect     controllers.Streamer.redirect(username: String)
 

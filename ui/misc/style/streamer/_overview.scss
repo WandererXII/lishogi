@@ -1,0 +1,75 @@
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/z-index' as z;
+
+.streamer-header,
+.streamer-list {
+  .picture {
+    object-fit: cover;
+  }
+
+  .overview {
+    @extend %flex-column;
+
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    gap: 0.7rem;
+
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    p {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .headline {
+    font-style: italic;
+  }
+
+  .headline.medium {
+    font-size: 0.95em;
+  }
+
+  .headline.large {
+    font-size: 0.9em;
+  }
+
+  .ats {
+    @extend %flex-column;
+
+    gap: 0.4rem;
+  }
+
+  .at-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+
+  .services {
+    @extend %flex-center;
+
+    gap: 1rem;
+
+    a {
+      @extend %flex-center-nowrap;
+
+      height: 2.5rem;
+      z-index: z.get('above-link-overlay');
+    }
+  }
+
+  .s-twitch {
+    height: 2rem;
+  }
+
+  /* the image has wide transparent margins */
+  .s-yt {
+    height: 3.5rem;
+    margin: 0 -0.4rem;
+  }
+}

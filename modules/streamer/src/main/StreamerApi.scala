@@ -57,12 +57,8 @@ final class StreamerApi(
         if (ids.exists(neverStreamed.contains)) cache.neverStreamedIds.invalidateUnit()
       }
 
-  def update(
-      prev: Streamer,
-      data: StreamerForm.UserData,
-      asMod: Boolean,
-  ): Fu[Streamer.ModChange] = {
-    val streamer = data(prev, asMod)
+  def update(prev: Streamer, data: StreamerForm.UserData): Funit = {
+    val streamer = data(prev)
     val unsets = List(
       streamer.picturePath.isEmpty option F.picturePath,
       streamer.headline.isEmpty option F.headline,
@@ -70,45 +66,21 @@ final class StreamerApi(
       streamer.twitch.isEmpty option F.twitch,
       streamer.youTube.isEmpty option F.youTube,
     ).flatten
-    coll.update.one(
-      $id(streamer.id),
-      $set(
-        F.name        -> streamer.name,
-        F.picturePath -> streamer.picturePath,
-        F.headline    -> streamer.headline,
-        F.description -> streamer.description,
-        F.twitch      -> streamer.twitch,
-        F.youTube     -> streamer.youTube,
-        F.listed      -> streamer.listed,
-        F.approval    -> asMod.option(streamer.approval),
-        F.updatedAt   -> streamer.updatedAt,
-      ) ++ unsets.nonEmpty.??($unset(unsets)),
-    ) >>-
-      cache.listedIds.invalidateUnit() inject {
-        val modChange = Streamer.ModChange(
-          list =
-            prev.approval.granted != streamer.approval.granted option streamer.approval.granted,
-          tier = prev.approval.tier != streamer.approval.tier option streamer.approval.tier,
-          decline =
-            !streamer.approval.granted && !streamer.approval.requested && prev.approval.requested,
-        )
-        import lila.notify.Notification.Notifies
-        import lila.notify.Notification
-        ~modChange.list ?? {
-          notifyApi.addNotification(
-            Notification.make(
-              Notifies(streamer.userId),
-              lila.notify.GenericLink(
-                url = "/streamer/edit",
-                title = "Listed on /streamer".some,
-                text = "Your streamer page is public".some,
-                icon = lila.common.Icons.mic,
-              ),
-            ),
-          ) >>- cache.neverStreamedIds.invalidateUnit()
-        }
-        modChange
-      }
+    coll.update
+      .one(
+        $id(streamer.id),
+        $set(
+          F.name        -> streamer.name,
+          F.picturePath -> streamer.picturePath,
+          F.headline    -> streamer.headline,
+          F.description -> streamer.description,
+          F.twitch      -> streamer.twitch,
+          F.youTube     -> streamer.youTube,
+          F.listed      -> streamer.listed,
+          F.updatedAt   -> streamer.updatedAt,
+        ) ++ unsets.nonEmpty.??($unset(unsets)),
+      )
+      .void >>- cache.listedIds.invalidateUnit()
   }
 
   def demote(userId: User.ID): Funit =
@@ -135,6 +107,40 @@ final class StreamerApi(
     isPotentialStreamer(user) >>& !hasNeverStreamed(user)
 
   object approval {
+
+    def decide(prev: Streamer, decision: Streamer.Decision): Fu[Streamer.ModChange] = {
+      val next = prev.approval.after(decision)
+      coll.update.one($id(prev.id), $set(F.approval -> next)) >>-
+        cache.listedIds.invalidateUnit() inject {
+          val change = Streamer.ModChange(
+            list = prev.approval.granted != next.granted option next.granted,
+            decline = prev.approval.requested && !next.granted && !next.requested,
+          )
+          if (~change.list) notifyApproved(prev)
+          change
+        }
+    }
+
+    def setTier(streamer: Streamer, tier: Int): Funit =
+      coll.updateField($id(streamer.id), F.approvalTier, tier).void
+
+    private def notifyApproved(streamer: Streamer): Unit = {
+      import lila.notify.Notification
+      notifyApi
+        .addNotification(
+          Notification.make(
+            Notification.Notifies(streamer.userId),
+            lila.notify.GenericLink(
+              url = "/streamer/edit",
+              title = "Listed on /streamer".some,
+              text = "Your streamer page is public".some,
+              icon = lila.common.Icons.mic,
+            ),
+          ),
+        )
+        .>>-(cache.neverStreamedIds.invalidateUnit())
+        .unit
+    }
 
     def request(user: User) =
       find(user) flatMap {

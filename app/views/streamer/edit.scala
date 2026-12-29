@@ -64,67 +64,73 @@ object edit extends Context.ToLang {
       main(cls := "page-menu")(
         bits.menu("edit", s.withoutStream.some),
         div(cls := "page-menu__content box streamer-edit")(
-          if (ctx.is(s.user)) bits.rules else show.header(s),
+          if (ctx.is(s.user)) frag(div(cls := "box__top")(h1(editPage())), bits.rules)
+          else show.header(s),
           div(cls := "box__pad") {
             frag(
               statusBox,
+              isGranted(_.Streamers) option approvalPanel(s.streamer),
               modData.map { case ((log, notes), same) =>
-                div(cls := "mod_log status")(
-                  strong(cls := "text", dataIcon := Icons.warning)(
-                    "Moderation history",
-                    log.isEmpty option ": nothing to show.",
-                  ),
-                  log.nonEmpty option ul(
-                    log.map { e =>
-                      li(
-                        showUsernameById(e.mod.some),
-                        " ",
-                        b(e.showAction),
-                        " ",
-                        e.details,
-                        " ",
-                        momentFromNow(e.date),
-                      )
-                    },
-                  ),
-                  br,
-                  strong(cls := "text", dataIcon := Icons.warning)(
-                    "Moderator notes",
-                    notes.isEmpty option ": nothing to show.",
-                  ),
-                  notes.nonEmpty option ul(
-                    notes.map { note =>
-                      li(
-                        p(cls := "meta")(
-                          showUsernameById(note.from.some),
+                div(cls := "mod_log")(
+                  div(
+                    strong(cls := "text", dataIcon := Icons.warning)(
+                      "Moderation history",
+                      log.isEmpty option ": nothing to show.",
+                    ),
+                    log.nonEmpty option ul(
+                      log.map { e =>
+                        li(
+                          showUsernameById(e.mod.some),
                           " ",
-                          momentFromNow(note.date),
-                        ),
-                        p(cls := "text")(richText(note.text)),
-                      )
-                    },
+                          b(e.showAction),
+                          " ",
+                          e.details,
+                          " ",
+                          momentFromNow(e.date),
+                        )
+                      },
+                    ),
                   ),
-                  br,
-                  strong(cls := "text", dataIcon := Icons.warning)(
-                    "Streamers with same Twitch or YouTube",
-                    same.isEmpty option ": nothing to show.",
-                  ),
-                  same.nonEmpty option table(cls := "slist")(
-                    same.map { s =>
-                      tr(
-                        td(showUsernameById(s.userId.some)),
-                        td(s.name),
-                        td(
-                          s.twitch.map(t => a(href := s"https://twitch.tv/${t.userId}")(t.userId)),
-                        ),
-                        td(
-                          s.youTube.map(t =>
-                            a(href := s"https://youtube.com/channel/${t.channelId}")(t.channelId),
+                  div(
+                    strong(cls := "text", dataIcon := Icons.warning)(
+                      "Moderator notes",
+                      notes.isEmpty option ": nothing to show.",
+                    ),
+                    notes.nonEmpty option ul(
+                      notes.map { note =>
+                        li(
+                          p(cls := "meta")(
+                            showUsernameById(note.from.some),
+                            " ",
+                            momentFromNow(note.date),
                           ),
-                        ),
-                        td(momentFromNow(s.createdAt)),
-                      )
-                    },
+                          p(cls := "text")(richText(note.text)),
+                        )
+                      },
+                    ),
+                  ),
+                  div(
+                    strong(cls := "text", dataIcon := Icons.warning)(
+                      "Streamers with same Twitch or YouTube",
+                      same.isEmpty option ": nothing to show.",
+                    ),
+                    same.nonEmpty option table(cls := "slist")(
+                      same.map { s =>
+                        tr(
+                          td(showUsernameById(s.userId.some)),
+                          td(s.name),
+                          td(
+                            s.twitch.map(t => a(href := s"https://twitch.tv/${t.userId}")(t.userId)),
+                          ),
+                          td(
+                            s.youTube.map(t =>
+                              a(href := s"https://youtube.com/channel/${t.channelId}")(t.channelId),
+                            ),
+                          ),
+                          td(momentFromNow(s.createdAt)),
+                        )
+                      },
+                    ),
                   ),
                 )
               },
@@ -132,72 +138,24 @@ object edit extends Context.ToLang {
                 cls    := "form3",
                 action := s"${routes.Streamer.edit}${!ctx.is(s.user) ?? s"?u=${s.user.id}"}",
               )(
-                isGranted(_.Streamers) option div(cls := "mod")(
-                  form3.split(
-                    form3.checkbox(
-                      form("approval.granted"),
-                      frag("Publish on the streamers list"),
-                      half = true,
-                    ),
-                    form3.checkbox(
-                      form("approval.requested"),
-                      frag("Active approval request"),
-                      half = true,
-                    ),
-                  ),
-                  form3.split(
-                    if (granted)
-                      form3.group(
-                        form("approval.tier"),
-                        raw("Homepage tier"),
-                        help = frag(
-                          "Higher tier has more chance to hit homepage. Set to zero to unfeature.",
-                        ).some,
-                        half = true,
-                      )(form3.select(_, lila.streamer.Streamer.tierChoices))
-                    else
-                      form3.checkbox(
-                        form("approval.ignored"),
-                        frag("Ignore further approval requests"),
-                        half = true,
-                      ),
-                  ),
-                  form3.actions(
-                    form3
-                      .submit("Approve and next")(
-                        cls   := "button-green",
-                        name  := "approval.quick",
-                        value := "approve",
-                      ),
-                    form3.submit("Decline and next", icon = Icons.cancel.some)(
-                      cls   := "button-red",
-                      name  := "approval.quick",
-                      value := "decline",
-                    ),
-                    form3.submit(trans.apply()),
-                  ),
-                ),
                 form3.split(
                   form3.group(
                     form("twitch"),
-                    frag(
-                      br,
-                      twitchUsername(),
-                    ),
+                    twitchUsername(),
                     help = optionalOrEmpty().some,
                     half = true,
                   )(form3.input(_)),
                   form3.group(
                     form("youTube"),
-                    frag(
-                      youtubeChannelId(),
+                    youtubeChannelId(),
+                    help = frag(
+                      optionalOrEmpty(),
                       br,
                       a(
-                        href   := "https://support.google.com/youtube/answer/3250431",
-                        target := "_blank",
-                      )("https://support.google.com"),
-                    ),
-                    help = optionalOrEmpty().some,
+                        targetBlank,
+                        href := "https://support.google.com/youtube/answer/3250431",
+                      )("support.google.com"),
+                    ).some,
                     half = true,
                   )(form3.input(_)),
                 ),
@@ -240,6 +198,65 @@ object edit extends Context.ToLang {
     }
   }
 
+  private def approvalPanel(streamer: lila.streamer.Streamer)(implicit ctx: Context) = {
+    import lila.streamer.Streamer.Decision
+    val approval = streamer.approval
+    def decide(decision: Decision, klass: String, icon: Option[String] = None) =
+      submitButton(
+        name     := "decision",
+        value    := decision.key,
+        cls      := List("button" -> true, klass -> true, "text" -> icon.isDefined),
+        dataIcon := icon,
+      )
+    div(cls := "streamer-approval")(
+      div(cls := "streamer-approval__status")(
+        strong(
+          if (approval.granted) "Approved"
+          else if (approval.ignored) "Requests are ignored"
+          else if (approval.requested) "Waiting for approval"
+          else "Not approved, no active request",
+        ),
+        approval.granted option approval.lastGrantedAt.map(momentFromNow(_)),
+      ),
+      postForm(
+        cls    := "streamer-approval__decision",
+        action := routes.Streamer.decide(streamer.userId),
+      )(
+        if (approval.granted)
+          decide(Decision.Decline, "button-red button-empty confirm", Icons.cancel.some)(
+            title := "Remove this streamer from the streamers list",
+          )("Remove approval")
+        else
+          frag(
+            decide(Decision.Approve, "button-green", Icons.correct.some)("Approve"),
+            approval.inQueue option
+              decide(Decision.Decline, "button-red", Icons.cancel.some)("Decline"),
+            if (approval.ignored)
+              decide(Decision.Unignore, "button-empty streamer-approval__ignore")("Stop ignoring")
+            else
+              decide(Decision.Ignore, "button-empty streamer-approval__ignore confirm")(
+                title := "Decline and ignore all further requests from this streamer",
+              )("Ignore"),
+          ),
+      ),
+      approval.granted option postForm(
+        cls    := "streamer-approval__tier",
+        action := routes.Streamer.setTier(streamer.userId),
+      )(
+        label(`for` := "streamer-tier")("Homepage tier"),
+        st.select(id := "streamer-tier", name := "tier")(
+          lila.streamer.Streamer.tierChoices.map { case (tier, label) =>
+            option(value := tier.toString, (tier == approval.tier) option selected)(label)
+          },
+        ),
+        submitButton(cls := "button button-empty")(trans.save()),
+        p(cls := "form-help")(
+          "Higher tier has more chance to hit homepage. Zero is never featured.",
+        ),
+      ),
+    )
+  }
+
   def create(implicit ctx: Context) =
     views.html.base.layout(
       title = becomeStreamer.txt(),
@@ -248,16 +265,10 @@ object edit extends Context.ToLang {
       main(cls := "page-menu")(
         bits.menu("create", none),
         div(cls := "page-menu__content box streamer-edit")(
+          div(cls := "box__top")(h1(doYouHaveStream())),
+          bits.rules,
           postForm(cls := "streamer-new", action := routes.Streamer.create)(
-            h2(doYouHaveStream()),
-            br,
-            br,
-            bits.rules,
-            br,
-            br,
-            p(style := "text-align: center")(
-              submitButton(cls := "button button-fat text", dataIcon := Icons.mic)(hereWeGo()),
-            ),
+            submitButton(cls := "button button-fat text", dataIcon := Icons.mic)(hereWeGo()),
           ),
         ),
       ),

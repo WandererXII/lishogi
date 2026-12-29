@@ -33,7 +33,7 @@ final class StreamerPager(
             F.id $nin live.streams.map(_.streamer.id),
           ),
       projection = none,
-      sort = $sort desc F.liveAt,
+      sort = if (approvalRequested) $sort asc F.updatedAt else $sort desc F.liveAt,
     ) mapFutureList withUsers
     Paginator(
       adapter = adapter,

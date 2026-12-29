@@ -30,23 +30,13 @@
   }
 
   .description {
-    padding: 2.5em 50px 2.5em 65px;
-    font-size: 1.4em;
+    padding: 2rem var(--box-padding);
+    font-size: 1.2em;
+    overflow-wrap: anywhere;
     border-bottom: theme.$border;
 
     &:empty {
       display: none;
-    }
-  }
-
-  .description a {
-    color: #3893e8;
-  }
-
-  .ats {
-    .at-wrap {
-      display: flex;
-      gap: 1rem;
     }
   }
 
@@ -55,7 +45,7 @@
 
     justify-content: center;
     gap: 1rem;
-    padding: 2em 50px 1em 58px;
+    padding: 1.5rem var(--box-padding) 0.5rem;
     font-size: 1.6em;
     line-height: 0.9;
     border-bottom: theme.$border;
