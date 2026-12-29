@@ -56,7 +56,8 @@ final class Auth(env: Env) extends LilaController(env) {
   private def authenticateCookie(sessionId: String)(result: Result)(implicit req: RequestHeader) =
     result.withCookies(
       env.lilaCookie.withSession {
-        _ + (lila.common.HTTPRequest.userSessionIdKey -> sessionId) - api.AccessUri - lila.security.EmailConfirm.cookie.name
+        _ + (lila.common.HTTPRequest.userSessionIdKey -> sessionId) - api.AccessUri -
+          lila.security.EmailConfirm.cookie.name - lila.security.EmailConfirm.cookie.referrerName
       },
     )
 
@@ -84,7 +85,7 @@ final class Auth(env: Env) extends LilaController(env) {
       def redirectTo(url: String) = if (HTTPRequest isXhr ctx.req) Ok(s"ok:$url") else Redirect(url)
       Firewall {
         implicit val req = ctx.body
-        val referrer     = get("referrer").filterNot(env.api.referrerRedirect.sillyLoginReferrers)
+        val referrer     = get("referrer").flatMap(env.api.referrerRedirect.valid)
         api.usernameOrEmailForm
           .bindFromRequest()
           .fold(
@@ -149,13 +150,24 @@ final class Auth(env: Env) extends LilaController(env) {
   def signup =
     Open { implicit ctx =>
       NoTor {
-        Ok(renderSignup(forms.signup.website)).fuccess
+        Ok(renderSignup(forms.signup.website, signupReferrer)).fuccess
       }
     }
 
-  private def renderSignup(form: Form[_])(implicit ctx: Context) =
+  // Only back to /oauth, others go to /new-player.
+  // The app opens /signup with the parameters of /oauth.
+  private def signupReferrer(implicit ctx: Context): Option[String] =
+    get("referrer")
+      .orElse {
+        (get("client_id").isDefined && get("redirect_uri").isDefined) option
+          s"${routes.OAuth.authorize}?${ctx.req.rawQueryString}"
+      }
+      .flatMap(env.api.referrerRedirect.oauth)
+
+  private def renderSignup(form: Form[_], referrer: Option[String])(implicit ctx: Context) =
     html.auth.signup(
       form,
+      referrer,
       formTime = env.security.formTimer.renew(form(SignupData.formTimerField).value),
     )
 
@@ -165,6 +177,7 @@ final class Auth(env: Env) extends LilaController(env) {
   def signupPost =
     OpenBody { implicit ctx =>
       implicit val req = ctx.body
+      val referrer     = signupReferrer
       NoTor {
         Firewall {
           negotiate(
@@ -173,15 +186,15 @@ final class Auth(env: Env) extends LilaController(env) {
               .flatMap {
                 case Signup.RateLimited => limitedDefault.zero.fuccess
                 case Signup.Bad(err) =>
-                  BadRequest(renderSignup(err)).fuccess
+                  BadRequest(renderSignup(err, referrer)).fuccess
                 case Signup.ConfirmEmail(user, email) =>
                   fuccess {
                     Redirect(routes.Auth.checkYourEmail) withCookies
                       lila.security.EmailConfirm.cookie
-                        .make(env.lilaCookie, user, email)(ctx.req)
+                        .make(env.lilaCookie, user, email, referrer)(ctx.req)
                   }
                 case Signup.AllSet(user, email) =>
-                  welcome(user, email) >> redirectNewUser(user)
+                  welcome(user, email) >> redirectNewUser(user, referrer)
               },
             json = BadRequest(
               ridiculousBackwardCompatibleJsonError(
@@ -244,8 +257,12 @@ final class Auth(env: Env) extends LilaController(env) {
                               .send(user, newUserEmail.email)
                               .logFailure(lila.log("auth"), e => s"fixEmail: ${e.getMessage}")
                             Redirect(routes.Auth.checkYourEmail) withCookies
-                              lila.security.EmailConfirm.cookie
-                                .make(env.lilaCookie, user, newUserEmail.email)(ctx.req)
+                              lila.security.EmailConfirm.cookie.make(
+                                env.lilaCookie,
+                                user,
+                                newUserEmail.email,
+                                lila.security.EmailConfirm.cookie.referrer(ctx.req, user),
+                              )(ctx.req)
                           }
                         }(rateLimitedFu)
                     }
@@ -274,14 +291,18 @@ final class Auth(env: Env) extends LilaController(env) {
               authLog(user.username, email.value, s"Confirmed email ${email.value}")
               welcome(user, email)
             }
-          } >> redirectNewUser(user)
+          } >> redirectNewUser(user, lila.security.EmailConfirm.cookie.referrer(ctx.req, user))
       }
     }
 
-  private def redirectNewUser(user: UserModel)(implicit ctx: Context) = {
+  private def redirectNewUser(user: UserModel, referrer: Option[String])(implicit
+      ctx: Context,
+  ) = {
     api.saveAuthentication(user.id) flatMap { sessionId =>
       negotiate(
-        html = Redirect(routes.User.newPlayer).fuccess,
+        html = Redirect(
+          referrer.flatMap(env.api.referrerRedirect.oauth) | routes.User.newPlayer.url,
+        ).fuccess,
         json = mobileUserOk(user, sessionId),
       ) map authenticateCookie(sessionId) map keepBlindMode(user.id)
     } recoverWith authRecovery

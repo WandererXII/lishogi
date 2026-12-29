@@ -24,10 +24,8 @@ object login {
       main(cls := "auth auth-login box box-pad")(
         h1(trans.signIn()),
         postForm(
-          cls := "form3",
-          action := s"${routes.Auth.authenticate}${referrer.?? { ref =>
-              s"?referrer=${urlencode(ref)}"
-            }}",
+          cls    := "form3",
+          action := bits.withReferrer(routes.Auth.authenticate, referrer),
         )(
           div(cls := "one-factor")(
             auth.bits.formFields(form("username"), form("password"), none, register = false),
@@ -43,7 +41,7 @@ object login {
           ),
         ),
         div(cls := "alternative")(
-          a(href := langHref(routes.Auth.signup))(trans.signUp()),
+          a(href := langHref(bits.withReferrer(routes.Auth.signup, referrer)))(trans.signUp()),
           a(href := routes.Auth.passwordReset)(trans.passwordReset()),
           a(href := routes.Auth.magicLink)(trans.loginByEmail()),
         ),

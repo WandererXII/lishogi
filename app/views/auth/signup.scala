@@ -11,7 +11,9 @@ import lila.security.SecurityForm.SignupData
 
 object signup {
 
-  def apply(form: Form[_], formTime: String)(implicit ctx: Context) =
+  def apply(form: Form[_], referrer: Option[String], formTime: String)(implicit
+      ctx: Context,
+  ) =
     views.html.base.layout(
       title = trans.signUp.txt(),
       moreCss = cssTag("user.auth"),
@@ -19,11 +21,16 @@ object signup {
         jsTag("user.signup"),
         fingerprintTag,
       ),
+      canonicalPath = lila.common.CanonicalPath(routes.Auth.signup).some,
       withHrefLangs = lila.i18n.LangList.All.some,
     ) {
       main(cls := "auth auth-signup box box-pad")(
         h1(trans.signUp()),
-        postForm(id := "signup_form", cls := "form3", action := routes.Auth.signupPost)(
+        postForm(
+          id     := "signup_form",
+          cls    := "form3",
+          action := bits.withReferrer(routes.Auth.signupPost, referrer),
+        )(
           auth.bits
             .formFields(form("username"), form("password"), form("email").some, register = true),
           input(id := "signup-fp-input", name := "fp", tpe := "hidden"),

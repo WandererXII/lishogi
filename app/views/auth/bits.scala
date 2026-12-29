@@ -12,6 +12,9 @@ import lila.user.User
 
 object bits {
 
+  def withReferrer(call: play.api.mvc.Call, referrer: Option[String]): String =
+    s"$call${referrer.??(ref => s"?referrer=${urlencode(ref)}")}"
+
   def formFields(username: Field, password: Field, emailOption: Option[Field], register: Boolean)(
       implicit ctx: Context,
   ) =

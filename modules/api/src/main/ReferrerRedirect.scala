@@ -26,6 +26,9 @@ final class ReferrerRedirect(baseUrl: BaseUrl) {
       }
       .map(_.toString)
 
+  def oauth(referrer: String): Option[String] =
+    valid(referrer).filter(url => Try(URL.parse(url).path).toOption has "/oauth")
+
   def returnTo(path: String, uri: String): String =
     if (!sillyLoginReferrers(path) && valid(uri).isDefined) uri else path
 }

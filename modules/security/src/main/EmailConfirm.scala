@@ -111,16 +111,20 @@ object EmailConfirm {
 
   object cookie {
 
-    val name        = "email_confirm"
-    private val sep = ":"
+    val name         = "email_confirm"
+    val referrerName = "email_confirm_referrer"
+    private val sep  = ":"
 
-    def make(lilaCookie: LilaCookie, user: User, email: EmailAddress)(implicit
-        req: RequestHeader,
-    ): Cookie =
-      lilaCookie.session(
-        name = name,
-        value = s"${user.username}$sep${email.value}",
-      )
+    def make(
+        lilaCookie: LilaCookie,
+        user: User,
+        email: EmailAddress,
+        referrer: Option[String],
+    )(implicit req: RequestHeader): Cookie =
+      lilaCookie.withSession {
+        _ - referrerName + (name -> s"${user.username}$sep${email.value}") ++
+          referrer.map(referrerName -> _)
+      }
 
     def has(req: RequestHeader) = req.session.data contains name
 
@@ -128,6 +132,10 @@ object EmailConfirm {
       req.session get name map (_.split(sep, 2)) collect { case Array(username, email) =>
         UserEmail(username, EmailAddress(email))
       }
+
+    // only for the user who signed up with it
+    def referrer(req: RequestHeader, user: User): Option[String] =
+      get(req).filter(_.username == user.username).flatMap(_ => req.session get referrerName)
   }
 
   object Help {
