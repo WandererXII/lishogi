@@ -131,6 +131,8 @@ POST  /training/delete/$id<\w{5}>      controllers.Puzzle.delete(id: String)
 + mobile
 GET   /training/mobile/:themeOrId      controllers.Puzzle.mobileShow(themeOrId: String)
 + mobile
+POST  /training/mobile/:theme          controllers.Puzzle.mobileBatch(theme: String)
++ mobile
 POST  /training/mobile-solve           controllers.Puzzle.mobileSolve
 POST  /training/report/create          controllers.Puzzle.reportCreate
 POST  /training/report/close/$id<\w{8}>  controllers.Puzzle.reportClose(id: String, puzzle: Option[String] ?= None, close: Boolean ?= true)

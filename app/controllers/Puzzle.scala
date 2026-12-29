@@ -509,8 +509,36 @@ final class Puzzle(
                 setCasualIfUnplayed(puz) >>
                   Ok(env.puzzle.jsonView.mobile(Seq(puz), PuzzleTheme.mix, ctx.me)).fuccess
               }
-            case themeOpt => batch(themeOpt.getOrElse(PuzzleTheme.mix)) dmap { Ok(_) }
+            case themeOpt =>
+              batch(
+                themeOpt.getOrElse(PuzzleTheme.mix),
+                getInt("nb"),
+                get("difficulty").flatMap(PuzzleDifficulty.find),
+              ) dmap { Ok(_) }
           }
+        },
+      )
+    }
+
+  // a batch without the puzzles the app already has
+  def mobileBatch(themeStr: String) =
+    OpenBody { implicit ctx =>
+      implicit val req = ctx.body
+      negotiate(
+        html = notFound,
+        json = NoBotJson {
+          env.puzzle.forms.mobile.batch
+            .bindFromRequest()
+            .fold(
+              jsonFormError,
+              data =>
+                batch(
+                  PuzzleTheme findOrAny themeStr,
+                  data.nb,
+                  data.difficulty,
+                  data.exclude,
+                ) dmap { Ok(_) },
+            )
         },
       )
     }
@@ -550,16 +578,21 @@ final class Puzzle(
 
   private val maxBatch = 50
 
-  private def batch(theme: PuzzleTheme)(implicit ctx: Context) = {
-    val nb         = getInt("nb").map(_ atLeast 1 atMost maxBatch)
-    val difficulty = get("difficulty").flatMap(PuzzleDifficulty.find)
-    if (nb.isEmpty && difficulty.isEmpty) env.puzzle.batch.nextFor(ctx.me, theme)
+  private def batch(
+      theme: PuzzleTheme,
+      nbOpt: Option[Int],
+      difficulty: Option[PuzzleDifficulty],
+      exclude: Set[Puz.Id] = Set.empty,
+  )(implicit ctx: Context) = {
+    val nb = nbOpt.map(_ atLeast 1 atMost maxBatch)
+    if (nb.isEmpty && difficulty.isEmpty && exclude.isEmpty) env.puzzle.batch.nextFor(ctx.me, theme)
     else
       env.puzzle.batch.select(
         ctx.me,
         theme,
         difficulty | PuzzleDifficulty.default,
         nb | env.puzzle.batch.calculateMax(ctx.me, theme),
+        exclude,
       )
   } map { puzzles =>
     env.puzzle.jsonView.mobile(puzzles, theme, ctx.me)

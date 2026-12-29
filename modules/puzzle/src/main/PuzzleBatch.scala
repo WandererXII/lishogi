@@ -73,9 +73,12 @@ final class PuzzleBatch(colls: PuzzleColls, anonApi: PuzzleAnon, pathApi: Puzzle
       theme: PuzzleTheme,
       difficulty: PuzzleDifficulty,
       nb: Int,
+      exclude: Set[Puzzle.Id] = Set.empty,
   ): Fu[Vector[Puzzle]] =
-    user.fold(anonApi.getBatchFor(theme.key, difficulty, nb)) { u =>
-      selectForUser(u, theme.key, difficulty, nb).mon(_.puzzle.selector.user.batch(nb = nb))
+    user.fold(anonApi.getBatchFor(theme.key, difficulty, nb, exclude)) { u =>
+      selectForUser(u, theme.key, difficulty, nb, exclude).mon(
+        _.puzzle.selector.user.batch(nb = nb),
+      )
     }
 
   private val maxPaths = 4
@@ -87,6 +90,7 @@ final class PuzzleBatch(colls: PuzzleColls, anonApi: PuzzleAnon, pathApi: Puzzle
       theme: PuzzleTheme.Key,
       difficulty: PuzzleDifficulty,
       nb: Int,
+      exclude: Set[Puzzle.Id],
   ): Fu[Vector[Puzzle]] = {
     val tier =
       if (user.perfs.puzzle.nb > 500) PuzzleTier.Good
@@ -103,7 +107,7 @@ final class PuzzleBatch(colls: PuzzleColls, anonApi: PuzzleAnon, pathApi: Puzzle
         pathApi.nextFor(user, theme, tier, difficulty, seenPaths) flatMap {
           _.filterNot(seenPaths.contains).fold(fuccess(result)) { pathId =>
             for {
-              ids       <- idsOfPath(pathId)
+              ids       <- idsOfPath(pathId).dmap(_.filterNot(exclude.contains))
               playedIds <- playedAmong(user, ids)
               res <- go(
                 seenPaths + pathId,

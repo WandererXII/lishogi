@@ -51,6 +51,25 @@ object PuzzleForm {
 
   object mobile {
 
+    case class Batch(
+        nb: Option[Int],
+        difficulty: Option[PuzzleDifficulty],
+        exclude: Set[Puzzle.Id],
+    )
+
+    val maxExclude = 300
+
+    val batch = Form(
+      mapping(
+        "nb" -> optional(number),
+        "difficulty" -> optional(stringIn(PuzzleDifficulty.all.map(_.key).toSet))
+          .transform[Option[PuzzleDifficulty]](_.flatMap(PuzzleDifficulty.find), _.map(_.key)),
+        "exclude" -> list(text.verifying("Invalid puzzle id", _ matches """\w{5}"""))
+          .verifying(s"At most $maxExclude puzzles", _.sizeIs <= maxExclude)
+          .transform[Set[Puzzle.Id]](_.map(Puzzle.Id(_)).toSet, _.toList.map(_.value)),
+      )(Batch.apply)(Batch.unapply),
+    )
+
     case class Solution(id: String, theme: String, win: Boolean, rated: Boolean)
 
     val solutions = Form(

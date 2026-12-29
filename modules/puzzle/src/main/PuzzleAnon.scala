@@ -37,13 +37,14 @@ final class PuzzleAnon(
       theme: PuzzleTheme.Key,
       difficulty: PuzzleDifficulty,
       nb: Int,
+      exclude: Set[Puzzle.Id],
   ): Fu[Vector[Puzzle]] = {
     pool get (theme -> difficulty) flatMap { puzzles =>
       if (puzzles.isEmpty && difficulty != PuzzleDifficulty.default)
         pool get (theme -> PuzzleDifficulty.default)
       else fuccess(puzzles)
     } map { puzzles =>
-      ThreadLocalRandom.shuffle(puzzles.distinctBy(_.id)) take nb
+      ThreadLocalRandom.shuffle(puzzles.distinctBy(_.id).filterNot(p => exclude(p.id))) take nb
     }
   }.mon(_.puzzle.selector.anon.batch(nb))
 
