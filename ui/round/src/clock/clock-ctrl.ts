@@ -62,6 +62,10 @@ interface EmergSound {
   };
 }
 
+// same as berserkPenalty in modules/game/src/main/clock/Clock.scala
+export const berserkHalves = ({ initial, increment, byoyomi }: ClockData): boolean =>
+  initial >= 60 * increment && initial >= 25 * byoyomi;
+
 export class ClockController {
   data: ClockData;
 
@@ -158,6 +162,15 @@ export class ClockController {
       this.wasOverCap = !this.canReceiveTime(d.game.player);
       this.scheduleTick(this.times[d.game.player], d.game.player, delayMs);
     }
+  };
+
+  // at the start of the game
+  initialClock = (color: Color): { millis: Millis; periods: number } => {
+    const { initial, increment, byoyomi } = this.data;
+    if (!initial)
+      return { millis: Math.max(5, byoyomi || increment) * 1000, periods: byoyomi ? 1 : 0 };
+    const halved = this.goneBerserk[color] && berserkHalves(this.data);
+    return { millis: (halved ? initial / 2 : initial) * 1000, periods: 0 };
   };
 
   // periods - spent according to the server, the gift can cover some we already counted

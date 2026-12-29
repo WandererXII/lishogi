@@ -30,6 +30,7 @@ export interface RoundData extends GameData {
   clock?: ClockData;
   pref: Pref;
   usis: Usi[];
+  moveClocks?: [Centis, number][]; // with the spent periods
   forecast?: ForecastStep[][];
   correspondence?: CorresClockData;
   tv?: Tv;

@@ -1,5 +1,6 @@
+import { icons } from 'common/icons';
 import { bind } from 'common/snabbdom';
-import { i18nFormatCapitalized } from 'i18n';
+import { i18n, i18nFormatCapitalized } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { h, type VNode } from 'snabbdom';
 import type { Status } from '../interfaces';
@@ -12,7 +13,9 @@ interface Result {
   isHandicap: boolean;
   // colors the result as a win or a loss
   player?: Color;
+  active?: boolean;
   onClick?: () => void;
+  onDetails?: () => void;
 }
 
 export function renderResult({
@@ -21,7 +24,9 @@ export function renderResult({
   winner,
   isHandicap,
   player,
+  active,
   onClick,
+  onDetails,
 }: Result): VNode {
   const text = statusView(variant, status, winner, isHandicap);
   return h(
@@ -30,14 +35,34 @@ export function renderResult({
       class: {
         victorious: !!player && winner === player,
         defeated: !!player && !!winner && winner !== player,
+        active: !!active,
       },
     },
     h(
       'p.status',
       onClick ? { key: 'clickable', class: { clickable: true }, hook: bind('click', onClick) } : {},
-      winner
-        ? `${text}, ${i18nFormatCapitalized('xIsVictorious', colorName(winner, isHandicap))}`
-        : text,
+      [
+        h(
+          'span',
+          winner
+            ? `${text}, ${i18nFormatCapitalized('xIsVictorious', colorName(winner, isHandicap))}`
+            : text,
+        ),
+        onDetails
+          ? h('button.result-details', {
+              attrs: {
+                type: 'button',
+                title: i18n('gameOver'),
+                'aria-label': i18n('gameOver'),
+                'data-icon': icons.infoCircle,
+              },
+              hook: bind('click', e => {
+                e.stopPropagation();
+                onDetails();
+              }),
+            })
+          : null,
+      ],
     ),
   );
 }

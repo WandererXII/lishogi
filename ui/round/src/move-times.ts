@@ -5,10 +5,15 @@ import type { Centis, Millis, Seconds } from './clock/clock-ctrl';
 import type RoundController from './ctrl';
 import type { ApiUsi } from './interfaces';
 
+interface MoveClock {
+  centis: Centis;
+  periods: number;
+}
+
 // the server sends the move times on load, the ones of later moves are worked out here
 export default class MoveTimes {
-  // after each move seen on this page
-  readonly clocks: { centis: Centis; periods: number }[] = [];
+  // after each move
+  clocks: MoveClock[] = [];
   private turnStart!: Millis;
   private remaining: Seconds = 0; // on the clock at the start of the turn
   private sentAt?: Millis;
@@ -18,7 +23,8 @@ export default class MoveTimes {
   }
 
   load = (): void => {
-    const { clock, game } = this.ctrl.data;
+    const { clock, game, moveClocks } = this.ctrl.data;
+    if (moveClocks) this.clocks = moveClocks.map(([centis, periods]) => ({ centis, periods }));
     const elapsed = game.turnMillis ?? 0;
     this.startTurn(clock && clock[game.player] + elapsed / 1000, -elapsed);
   };
@@ -69,6 +75,14 @@ export default class MoveTimes {
     if (centis !== undefined) return renderTime(centis, false);
     const seconds = corresMoveTimes?.[index] ?? undefined;
     return seconds === undefined ? undefined : compactDuration(seconds);
+  };
+
+  // of the player after the given number of moves, undefined if they haven't moved yet
+  clockAfter = (color: Color, nbMoves: number): MoveClock | undefined => {
+    const startsWith: Color = (this.ctrl.data.game.startedAtPly ?? 0) % 2 ? 'gote' : 'sente';
+    const parity = color === startsWith ? 0 : 1;
+    const last = nbMoves - 1;
+    return this.clocks[last % 2 === parity ? last : last - 1];
   };
 
   private index = (ply: Ply): number => ply - 1 - (this.ctrl.data.game.startedAtPly ?? 0);

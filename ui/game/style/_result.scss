@@ -1,3 +1,4 @@
+@use 'pkg:common/abstract/extends';
 @use 'pkg:common/theme';
 
 .result-wrap {
@@ -32,6 +33,34 @@
 
   &.defeated .status.clickable:hover {
     background: theme.$m-bad_bg-box_mix_10;
+  }
+
+  &.active .status {
+    background: theme.$m-primary_bg-box_mix_20;
+    font-weight: bold;
+  }
+
+  &.active.victorious .status {
+    background: theme.$m-bg-box_good_mix_80;
+  }
+
+  &.active.defeated .status {
+    background: theme.$m-bad_bg-box_mix_30;
+  }
+
+  .result-details {
+    @extend %button-none;
+
+    flex: none;
+    margin-left: auto;
+    padding: 0.3em 0.6em;
+    font-size: 1.1em;
+    color: inherit;
+    opacity: 0.7;
+
+    &:hover {
+      opacity: 1;
+    }
   }
 
   .areplay & .status {

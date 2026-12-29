@@ -101,6 +101,8 @@ export default class RoundController {
   node!: Tree.Node;
   // moves of the game, without conditional premoves and variations
   mainline!: Tree.Node[];
+  // the end of the game follows the last move, its clocks can differ
+  atResult = false;
   forecast: ForecastController;
   variations: VariationsController;
   ceval: CevalController;
@@ -152,6 +154,7 @@ export default class RoundController {
     this.goneBerserk[d.opponent.color] = d.opponent.berserk;
     this.moveTimes = new MoveTimes(this);
     this.postGame = new PostGameController(this);
+    this.atResult = this.isOver();
 
     this.shogiground = Shogiground(ground.makeConfig(this));
     this.setAutoShapes();
@@ -230,10 +233,49 @@ export default class RoundController {
   }
 
   setPath(path: Tree.Path): void {
+    if (path !== this.path) this.atResult = false;
     this.path = path;
     this.node = this.tree.nodeAtPath(path);
     this.mainline = gameNodes(this.tree.root);
+    this.showClocks();
   }
+
+  private isOver = (): boolean => status.finished(this.data) || status.aborted(this.data);
+
+  canJumpToResult = (): boolean => this.isOver() && !this.atResult;
+
+  jumpToResult = (): void => {
+    this.userJump(this.gamePath());
+    this.setAtResult(true);
+    this.autoScroll();
+    this.redraw();
+  };
+
+  private setAtResult = (v: boolean): void => {
+    this.atResult = v;
+    this.showClocks();
+  };
+
+  // once the game is over, the clocks follow the shown move
+  private showClocks = (): void => {
+    const { clock, data } = this;
+    if (!clock || !this.isOver()) return;
+    if (this.atResult) {
+      const end = data.clock!;
+      clock.setClock(data, end.sente, end.gote, end.sPeriods, end.gPeriods);
+      return;
+    }
+    const nodes = this.tree.getNodeList(this.path);
+    const nbMoves = nodes.filter((n, i) => n === this.mainline[i]).length - 1;
+    const at = (color: Color) => {
+      const after = this.moveTimes.clockAfter(color, nbMoves);
+      return after
+        ? { millis: after.centis * 10, periods: after.periods }
+        : clock.initialClock(color);
+    };
+    const [sente, gote] = [at('sente'), at('gote')];
+    clock.setClock(data, sente.millis / 1000, gote.millis / 1000, sente.periods, gote.periods);
+  };
 
   setLocalGlyphs = (glyphs: Tree.Glyph[], path: Tree.Path): void => {
     if (glyphs.length) this.localGlyphs.set(path, glyphs);
@@ -461,6 +503,7 @@ export default class RoundController {
     const unsentMove = !!this.usiToSubmit || !!this.lionFirstMove;
     this.cancelMoveOrDrop();
     this.lionFirstMove = undefined;
+    this.setAtResult(false);
     this.shogiground.selectSquare(null);
     if (force || path !== this.path) {
       this.jump(path);
@@ -484,11 +527,19 @@ export default class RoundController {
       : this.path;
   };
 
-  userJumpPlyDelta = (plyDelta: Ply): void =>
-    this.userJump(plyDelta < 0 ? this.prevPath() : this.nextPath(), true);
+  userJumpPlyDelta = (plyDelta: Ply): void => {
+    const path = plyDelta < 0 ? this.prevPath() : this.nextPath();
+    if (plyDelta < 0 && this.atResult) {
+      this.userJump(this.path);
+      this.autoScroll();
+    } else if (plyDelta > 0 && path === this.gamePath() && path === this.path && this.isOver())
+      this.jumpToResult();
+    else this.userJump(path, true);
+  };
 
   userJumpToEnd = (): void => {
     if (this.forecast.active) this.forecast.leave();
+    else if (this.isOver()) this.jumpToResult();
     else this.userJump(this.gamePath(), this.replaying());
   };
 
@@ -770,6 +821,7 @@ export default class RoundController {
 
   reload = (d: RoundData): void => {
     round.massage(d);
+    const wasOver = this.isOver();
     const { ply } = this.node;
     const nbNodes = this.mainline.length;
     const premoving = this.forecast.active;
@@ -803,6 +855,7 @@ export default class RoundController {
     this.lionFirstMove = undefined;
     if (this.clock)
       this.clock.setClock(d, d.clock!.sente, d.clock!.gote, d.clock!.sPeriods, d.clock!.gPeriods);
+    this.setAtResult(this.isOver() && !this.replaying() && (this.atResult || !wasOver));
     if (this.corresClock && d.correspondence)
       this.corresClock.update(d.correspondence.sente, d.correspondence.gote);
     if (!this.replaying() || this.forecast.active || this.variations.enabled()) ground.reload(this);
@@ -832,8 +885,15 @@ export default class RoundController {
     this.transientMove.clear();
     this.setAutoShapes();
     this.forecast.clear();
+    if (d.clock && o.clock) {
+      d.clock.sente = o.clock.sc * 0.01;
+      d.clock.gote = o.clock.gc * 0.01;
+      d.clock.sPeriods = o.clock.sp;
+      d.clock.gPeriods = o.clock.gp;
+    }
     // an illegal move has to be reverted on the board
     this.userJump(this.gamePath(), o.status.name === 'illegalMove');
+    this.setAtResult(true);
     // If losing/drawing on time but locally it is the opponent's turn, move did not reach server before the end
     if (
       o.status.id === status.ids.outoftime &&
@@ -867,8 +927,6 @@ export default class RoundController {
     this.moveOn.next();
     this.setQuietMode();
     this.setLoading(false);
-    if (this.clock && o.clock)
-      this.clock.setClock(d, o.clock.sc * 0.01, o.clock.gc * 0.01, o.clock.sp, o.clock.gp);
     this.redraw();
     this.autoScroll();
     this.onChange();

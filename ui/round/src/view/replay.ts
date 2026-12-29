@@ -36,7 +36,9 @@ export function renderGameResult(ctrl: RoundController): VNode | undefined {
     winner: game.winner,
     isHandicap: isHandicap({ rules: game.variant.key, sfen: game.initialSfen }),
     player: player.spectator ? undefined : player.color,
-    onClick: hasGameOverModal(ctrl.data) ? () => gameOverModal(ctrl.data) : undefined,
+    active: ctrl.atResult,
+    onClick: status.paused(ctrl.data) ? undefined : ctrl.jumpToResult,
+    onDetails: hasGameOverModal(ctrl.data) ? () => gameOverModal(ctrl.data) : undefined,
   });
 }
 
@@ -48,6 +50,7 @@ function renderMoves(ctrl: RoundController): MaybeVNodes {
     ...renderMoveTree({
       root: ctrl.tree.root,
       path: ctrl.path,
+      active: !ctrl.atResult,
       offset: game.plyOffset(ctrl.data),
       score: col1 ? undefined : node => node.ceval,
       movetime: col1
@@ -83,8 +86,9 @@ function moveMenu(ctrl: RoundController, path: Tree.Path): MoveMenu {
 
 export function renderControls(ctrl: RoundController): VNode {
   const toStart = () => ctrl.path !== '';
-  const toNext = () => ctrl.nextPath() !== ctrl.path;
-  const toEnd = () => ctrl.path !== ctrl.gamePath() || ctrl.forecast.active;
+  const toNext = () => ctrl.nextPath() !== ctrl.path || ctrl.canJumpToResult();
+  const toEnd = () =>
+    ctrl.path !== ctrl.gamePath() || ctrl.forecast.active || ctrl.canJumpToResult();
   // the click handlers are bound only once, so they have to check the current state
   const jump = (enabled: () => boolean, click: () => void) => ({
     click: () => {
@@ -209,7 +213,12 @@ export function render(ctrl: RoundController): VNode | undefined {
                 ? h('div.col1-moves', [
                     col1Button(ctrl, -1, icons.prev, ctrl.node === ctrl.tree.root),
                     moves,
-                    col1Button(ctrl, 1, icons.next, ctrl.nextPath() === ctrl.path),
+                    col1Button(
+                      ctrl,
+                      1,
+                      icons.next,
+                      ctrl.nextPath() === ctrl.path && !ctrl.canJumpToResult(),
+                    ),
                   ])
                 : h(
                     'div.areplay',

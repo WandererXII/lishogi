@@ -9,7 +9,14 @@ import type RoundController from '../ctrl';
 import type { Position } from '../interfaces';
 import { bind, justIcon } from '../util';
 import * as button from '../view/button';
-import type { ClockController, ClockData, ClockElements, Millis, Seconds } from './clock-ctrl';
+import {
+  berserkHalves,
+  type ClockController,
+  type ClockData,
+  type ClockElements,
+  type Millis,
+  type Seconds,
+} from './clock-ctrl';
 
 export function renderClock(ctrl: RoundController, player: Player, position: Position): VNode {
   const clock = ctrl.clock!;
@@ -160,9 +167,9 @@ function renderBerserk(ctrl: RoundController, color: Color, position: Position) 
   return showBerserk(ctrl, color) ? h(`div.berserked.${position}`, justIcon(icons.berserk)) : null;
 }
 
-// same as berserkPenalty in modules/game/src/main/clock/Clock.scala
-function berserkTitle({ initial, increment, byoyomi }: ClockData): string {
-  const halved = initial >= 60 * increment && initial >= 25 * byoyomi;
+function berserkTitle(data: ClockData): string {
+  const { increment, byoyomi } = data;
+  const halved = berserkHalves(data);
   return [
     `${i18n('arena:goBerserk')} ${halved ? i18n('arena:halfTheTime') : i18n('arena:fullMainTime')}`,
     increment ? i18n('arena:noIncrement') : '',

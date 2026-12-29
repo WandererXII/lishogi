@@ -10,6 +10,8 @@ export type Conceal = 'conceal' | 'hide' | null;
 export interface MoveTreeOpts {
   root: Tree.Node;
   path: Tree.Path;
+  // false when something after the moves is selected, like the result
+  active?: boolean;
   // marked move, e.g. where the game or the puzzle currently is
   currentPath?: Tree.Path;
   // see `plyOffset` in game/game
@@ -177,7 +179,7 @@ function renderMoveOf(
     {
       attrs: { p: path, title: opts.moveTitle?.(node) ?? false },
       class: {
-        active: path === opts.path,
+        active: path === opts.path && opts.active !== false,
         current: path === opts.currentPath,
         'context-menu': isMenuOpenAt(path),
         ...glyphClasses(shownGlyphs(node, showGlyphs)),
