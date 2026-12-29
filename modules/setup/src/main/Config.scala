@@ -54,12 +54,16 @@ private[setup] trait Config {
 
   def makeClock = hasClock option justMakeClock
 
-  protected def justMakeClock = Clock.Config(
-    (time * 60).toInt,
-    if (clockHasTime) increment else 0,
-    if (clockHasTime) byoyomi else 10,
-    periods,
-  )
+  protected def justMakeClock = {
+    val realByoyomi = if (clockHasTime) byoyomi else 10
+    Clock.Config(
+      (time * 60).toInt,
+      if (clockHasTime) increment else 0,
+      realByoyomi,
+      // hooks pair only if their clocks are equal
+      if (realByoyomi > 0) periods atLeast 1 else 1,
+    )
+  }
   def makeDaysPerTurn: Option[Int] =
     (timeMode == TimeMode.Correspondence) option days
 }
