@@ -49,6 +49,9 @@ object AuthorizationRequest {
 
     def cancelUrl = errorUrl(Error.AccessDenied)
 
+    // what the client says it is, not a proof: never authorize without a click
+    def isMobileApp = clientId.has(ClientId.mobileApp.value) && redirectUri.isMobileApp
+
     def validScopes: Validated[Error, List[OAuthScope]] =
       (~scope)
         .split(" ")
@@ -63,8 +66,7 @@ object AuthorizationRequest {
 
     private def grantableScope(key: String): Option[OAuthScope] =
       if (key == OAuthScope.Web.Mobile.key)
-        (clientId.has(ClientId.mobileApp.value) && redirectUri.isMobileApp) option
-          OAuthScope.Web.Mobile
+        isMobileApp option OAuthScope.Web.Mobile
       else OAuthScope.grantableByKey.get(key)
 
     def authorize(user: User): Validated[Error, Authorized] = {

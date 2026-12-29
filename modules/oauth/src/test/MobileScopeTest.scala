@@ -88,6 +88,16 @@ class MobileScopeTest extends Specification {
     }
   }
 
+  "isMobileApp" should {
+    def isMobileApp(p: Validated[Error, AuthorizationRequest.Prompt]) =
+      p.toOption.map(_.isMobileApp)
+    "need both the client id and the redirect_uri of the app" in {
+      isMobileApp(prompt()) must beSome(true)
+      isMobileApp(prompt(clientId = Some("example-app"))) must beSome(false)
+      isMobileApp(prompt(redirectUri = "https://example.com/callback")) must beSome(false)
+    }
+  }
+
   "redirect_uri of the app" should {
     "be the only one allowed on its scheme" in {
       RedirectUri.from(appUri).isValid must beTrue
