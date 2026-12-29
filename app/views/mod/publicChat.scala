@@ -1,6 +1,7 @@
 package views.html.mod
 
 import controllers.routes
+import play.api.mvc.Call
 
 import lila.api.Context
 import lila.app.templating.Environment._
@@ -23,51 +24,36 @@ object publicChat {
         div(id := "comm-wrap")(
           div(id := "communication", cls := "page-menu__content public_chat box box-pad")(
             h2("Tournament Chats"),
-            div(cls := "player_chats")(
-              tourChats.map { case (tournament, chat) =>
-                div(cls := "game")(
-                  a(cls := "title", href := routes.Tournament.show(tournament.id))(tournament.name),
-                  div(cls := "chat")(
-                    chat.lines.filter(_.isVisible).map { line =>
-                      div(cls := "line")(
-                        showUsernameById(
-                          line.author.toLowerCase.some,
-                          withOnline = false,
-                        ),
-                        " ",
-                        richText(line.text),
-                      )
-                    },
-                  ),
-                )
-              },
-            ),
-            div(
-              h2("Simul Chats"),
-              div(cls := "player_chats")(
-                simulChats.map { case (simul, chat) =>
-                  div(cls := "game")(
-                    a(cls := "title", href := routes.Simul.show(simul.id))(
-                      trans.xSimul(simul.name),
-                    ),
-                    div(cls := "chat")(
-                      chat.lines.filter(_.isVisible).map { line =>
-                        div(cls := "line")(
-                          showUsernameById(
-                            line.author.toLowerCase.some,
-                            withOnline = false,
-                          ),
-                          " ",
-                          richText(line.text),
-                        )
-                      },
-                    ),
-                  )
-                },
-              ),
-            ),
+            renderChats(tourChats.map { case (tour, chat) =>
+              (routes.Tournament.show(tour.id), frag(tour.name), chat)
+            }),
+            h2("Simul Chats"),
+            renderChats(simulChats.map { case (simul, chat) =>
+              (routes.Simul.show(simul.id), trans.xSimul(simul.name), chat)
+            }),
           ),
         ),
       )
     }
+
+  private def renderChats(chats: List[(Call, Frag, lila.chat.Chat)])(implicit ctx: Context): Frag =
+    if (chats.isEmpty) strong("None!")
+    else
+      div(cls := "player_chats")(
+        chats.map { case (url, name, chat) =>
+          div(cls := "game")(
+            a(cls := "title", href := url)(span(cls := "name")(name)),
+            div(cls := "chat")(
+              chat.lines.filter(_.isVisible).map { line =>
+                div(cls := List("line" -> true, "system" -> line.isSystem))(
+                  showUsernameById(line.author.toLowerCase.some, withOnline = false),
+                  nbsp,
+                  if (line.isSystem) frag(line.text)
+                  else span(cls := "text-body")(richText(line.text)),
+                )
+              },
+            ),
+          )
+        },
+      )
 }

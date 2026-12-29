@@ -1,4 +1,6 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/mixins';
 @use 'pkg:common/theme';
 
@@ -33,7 +35,6 @@
     letter-spacing: 2px;
   }
 
-  .public_chats,
   .notes,
   .history {
     margin-top: 0.5em;
@@ -50,87 +51,195 @@
   .player_chats {
     @extend %break-word;
 
-    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr));
+    gap: 1em;
+    margin-top: 1em;
   }
 
-  .public_chats li {
-    list-style: inside disc;
+  .public_chats {
+    max-height: 400px;
+    overflow-y: auto;
+    border-bottom: theme.$border;
+
+    li {
+      display: grid;
+      grid-template-columns: 14em minmax(0, 1fr) auto;
+      gap: 0.25em 1.25em;
+      align-items: baseline;
+      padding: 0.6em 0.75em;
+
+      &:nth-child(even) {
+        background: theme.$c-bg-zebra;
+      }
+    }
+
+    .source {
+      @extend %ellipsis;
+
+      font-size: 0.9em;
+    }
+
+    .message {
+      @extend %break-word;
+
+      color: theme.$c-font-clear;
+    }
+
+    .date {
+      color: theme.$c-font-dim;
+      font-size: 0.9em;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    @include breakpoint.breakpoint(media-queries.$mq-not-small) {
+      li {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .message {
+        grid-row: 2;
+        grid-column: 1 / -1;
+      }
+    }
   }
 
   .player_chats .game {
-    display: block;
-    float: left;
-    width: 33.33%;
-  }
+    @extend %box-radius;
 
-  .player_chats .game:nth-child(odd) {
-    background: theme.$c-bg-zebra;
-  }
-
-  .player_chats .game .title,
-  .player_chats .game .chat {
-    display: block;
-    padding: 6px;
-  }
-
-  .player_chats .game .friend_title {
-    color: green;
-    font-style: italic;
-  }
-
-  .player_chats .game .title {
-    text-align: center;
-    border-bottom: theme.$border;
-  }
-
-  .player_chats .game .chat {
-    padding-top: 0;
-    height: 120px;
+    min-width: 0;
     overflow: hidden;
+    border: theme.$border;
   }
 
-  .player_chats .game:hover .chat {
+  .player_chats .title {
+    @extend %flex-between;
+
+    gap: 1em;
+    padding: 0.5em 0.8em;
+    background: theme.$c-bg-zebra;
+    border-bottom: theme.$border;
+
+    .name {
+      @extend %ellipsis;
+
+      font-weight: bold;
+    }
+
+    time {
+      flex: none;
+      font-size: 0.85em;
+      color: theme.$c-font-dim;
+    }
+  }
+
+  .player_chats .friend_title .name {
+    color: theme.$c-good;
+  }
+
+  .player_chats .chat {
+    height: 14em;
+    padding: 0.5em 0.8em;
     overflow-y: auto;
   }
 
-  .player_chats .line,
-  .threads .post {
-    opacity: 0.5;
-    padding: 0 0.5em;
-  }
+  .player_chats .line {
+    padding: 0.15em 0;
+    color: theme.$c-font-dim;
 
-  .player_chats .line.author,
-  .threads .post.author {
-    opacity: 1;
+    .user-link {
+      margin-left: 0;
+      padding-left: 0;
+      color: inherit;
+    }
+
+    &.author {
+      color: theme.$c-font-clear;
+    }
+
+    &.deleted .text-body {
+      text-decoration: line-through;
+    }
+
+    &.system {
+      font-size: 0.9em;
+      font-style: italic;
+    }
   }
 
   .thread {
-    padding: 20px;
-    overflow-y: auto;
-    max-height: 400px;
-  }
+    @extend %box-radius;
 
-  .thread .title {
-    margin-bottom: 20px;
-  }
+    margin-top: 1em;
+    overflow: hidden;
+    border: theme.$border;
 
-  .thread .title strong {
-    font-size: 1.2em;
-    display: block;
-  }
+    .title {
+      padding: 0.5em 0.8em;
+      background: theme.$c-bg-zebra;
+      border-bottom: theme.$border;
 
-  .thread:nth-child(even) {
-    background: theme.$c-bg-zebra;
+      .user-link {
+        margin-left: 0;
+        padding-left: 0;
+      }
+    }
+
+    .posts {
+      max-height: 400px;
+      overflow-y: auto;
+    }
   }
 
   .post {
-    margin: 1em 0;
+    display: grid;
+    grid-template-columns: 10em minmax(0, 1fr) auto;
+    gap: 0.25em 1.25em;
+    align-items: baseline;
+    padding: 0.6em 0.8em;
+    color: theme.$c-font-dim;
+
+    & + .post {
+      border-top: theme.$border;
+    }
+
+    &.author {
+      color: theme.$c-font-clear;
+    }
+
+    strong {
+      @extend %ellipsis;
+    }
+
+    .message {
+      @extend %break-word;
+    }
+
+    time {
+      color: theme.$c-font-dim;
+      font-size: 0.85em;
+      white-space: nowrap;
+    }
+
+    @include breakpoint.breakpoint(media-queries.$mq-not-small) {
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      .message {
+        grid-row: 2;
+        grid-column: 1 / -1;
+      }
+    }
   }
 }
 
 /* for public-chat */
 #communication.public_chat {
   position: relative;
+
+  h2:first-child {
+    margin-top: 0;
+  }
 }
 
 .public_chat #auto_refresh {
@@ -145,10 +254,12 @@
   opacity: 0.4;
 }
 
-#communication.public_chat .player_chats .line {
-  opacity: 1;
-}
+#communication.public_chat {
+  .player_chats .chat {
+    height: 20em;
+  }
 
-#communication.public_chat .chat {
-  overflow-y: auto !important;
+  .player_chats .line:not(.system) {
+    color: theme.$c-font;
+  }
 }

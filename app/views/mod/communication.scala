@@ -91,25 +91,14 @@ object communication {
           ul(cls := "public_chats")(
             publicLines.reverse.map { line =>
               li(
-                line.date.fold[Frag]("[OLD]")(momentFromNowOnce),
-                " ",
-                line.from.map {
-                  case PublicSource.Tournament(id) => tournamentLink(id)
-                  case PublicSource.Simul(id)      => views.html.simul.bits.link(id)
-                  case PublicSource.Team(id)       => views.html.team.bits.link(id)
-                  case PublicSource.Chatroom(id)   => div(s"Chatroom: $id")
-                  case PublicSource.Game(id) =>
-                    a(href := routes.Round.gameOrChallengeDefault(id))("Game #", id)
-                  case PublicSource.Study(id) => a(href := routes.Study.show(id))("Study #", id)
-                  case PublicSource.Unknown(source) => div(s"Unknown: $source")
-                },
-                " ",
-                line.text,
+                div(cls := "source")(line.from.map(publicSource)),
+                div(cls := "message")(div(cls := "text-body")(line.text)),
+                div(cls := "date")(line.date.fold[Frag]("[OLD]")(momentFromNowOnce)),
               )
             },
           ),
         priv option frag(
-          h2("Recent private chats"),
+          h2("Recent game chats"),
           div(cls := "player_chats")(
             players.map { case (pov, chat) =>
               div(cls := "game")(
@@ -121,16 +110,17 @@ object communication {
                   ),
                   title := pov.game.fromFriend.option("Friend game"),
                 )(
-                  pov.opponent.userId.fold(anonSpan)(usernameOrId),
-                  " – ",
+                  span(cls := "name")(pov.opponent.userId.fold(anonSpan)(usernameOrId)),
                   momentFromNowOnce(pov.game.movedAt),
                 ),
                 div(cls := "chat")(
                   chat.lines.map { line =>
                     div(
                       cls := List(
-                        "line"   -> true,
-                        "author" -> (line.author.toLowerCase == u.id),
+                        "line"    -> true,
+                        "author"  -> (line.author.toLowerCase == u.id),
+                        "system"  -> line.isSystem,
+                        "deleted" -> line.deleted,
                       ),
                     )(
                       showUsernameById(
@@ -138,7 +128,8 @@ object communication {
                         withOnline = false,
                       ),
                       nbsp,
-                      richText(line.text),
+                      if (line.isSystem) lila.chat.SystemLineText(line.text)
+                      else span(cls := "text-body")(richText(line.text)),
                     )
                   },
                 ),
@@ -149,18 +140,16 @@ object communication {
             h2("Recent inbox messages"),
             convos.map { convo =>
               div(cls := "thread")(
-                p(cls := "title")(strong(showUsernameLight(convo.contact))),
-                table(cls := "slist")(
-                  tbody(
-                    convo.msgs.reverse.map { msg =>
-                      val author = msg.user == u.id
-                      tr(cls := List("post" -> true, "author" -> author))(
-                        td(momentFromNowOnce(msg.date)),
-                        td(strong(if (author) u.username else convo.contact.name)),
-                        td(richText(msg.text)),
-                      )
-                    },
-                  ),
+                div(cls := "title")(showUsernameLight(convo.contact)),
+                div(cls := "posts")(
+                  convo.msgs.reverse.map { msg =>
+                    val author = msg.user == u.id
+                    div(cls := List("post" -> true, "author" -> author))(
+                      strong(if (author) u.username else convo.contact.name),
+                      div(cls := "message")(div(cls := "text-body")(richText(msg.text))),
+                      momentFromNowOnce(msg.date),
+                    )
+                  },
                 ),
               )
             },
@@ -168,4 +157,20 @@ object communication {
         ),
       )
     }
+
+  private def publicSource(source: PublicSource)(implicit ctx: Context): Frag = {
+    val (icon, link) = source match {
+      case PublicSource.Tournament(id) =>
+        Icons.trophy -> a(href := routes.Tournament.show(id))(tournamentIdToName(id))
+      case PublicSource.Simul(id) => Icons.simul -> views.html.simul.bits.link(id)
+      case PublicSource.Team(id)  => Icons.people -> views.html.team.bits.link(id)
+      case PublicSource.Game(id) =>
+        Icons.challenge -> a(href := routes.Round.gameOrChallengeDefault(id))("Game #", id)
+      case PublicSource.Study(id) =>
+        Icons.study -> a(href := routes.Study.show(id))("Study #", id)
+      case PublicSource.Chatroom(id)    => Icons.talk -> frag("Chatroom: ", id)
+      case PublicSource.Unknown(source) => Icons.talk -> frag("Unknown: ", source)
+    }
+    span(cls := "text", dataIcon := icon)(link)
+  }
 }

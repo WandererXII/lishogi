@@ -37,6 +37,9 @@ declare global {
 // to avoid fetching new models for stuff like 'okk', 'suuuuuuure'
 const passableConfidence = 0.6;
 
+// links look like english and lower the confidence
+const linkRegex = /(?:https?:\/\/|www\.)[!-~]+|\b[\w-]+(?:\.[\w-]+)+\/[!-~]*/gi;
+
 // elements already detected (or being detected), so repeated/overlapping calls skip them
 const checkedElements = new WeakSet<HTMLElement>();
 
@@ -88,7 +91,7 @@ export async function setupTranslator(
       checkedElements.add(el);
       if (el.nextElementSibling?.classList.contains('translator-container')) continue;
 
-      let cleanText = getText(el);
+      let cleanText = getText(el).replace(linkRegex, '').trim();
       if (!cleanText) continue;
       // just double the text if it's too short
       if (cleanText.length < 15) cleanText = `${cleanText}\n${cleanText}`;

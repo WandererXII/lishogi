@@ -1,0 +1,23 @@
+@use '../theme/generated/theme';
+
+.translator-container {
+  .translate-btn,
+  .translator-error {
+    font-size: 0.85em;
+  }
+
+  .translator-error {
+    margin-right: 0.5em;
+    color: theme.$c-bad;
+  }
+
+  small {
+    margin-left: 0.25em;
+    color: theme.$c-font-dim;
+  }
+
+  .translated-text {
+    color: theme.$c-font-dim;
+    font-style: italic;
+  }
+}

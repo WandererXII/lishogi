@@ -1,5 +1,7 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/icons';
+@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 
 .appeal {
@@ -8,74 +10,78 @@
   }
 
   &__status {
-    @extend %box-radius;
+    @extend %box-radius, %flex-center;
 
-    padding: 1em 1.5em;
-    margin-bottom: 2em;
+    padding: 0.8em 1.2em;
+    margin-bottom: 1.5em;
     background: theme.$c-bg-zebra;
 
     &::before {
       @extend %data-icon;
 
       content: icons.$info-circle;
-      font-size: 2em;
-      margin-right: 0.4em;
+      font-size: 1.5em;
+      margin-right: 0.6em;
     }
   }
 
   &__msg {
-    padding: 1.5em;
-    margin-bottom: 2em;
+    @extend %box-radius, %break-word;
+
+    padding: 1em 1.2em;
+    margin-bottom: 1em;
+    border: theme.$border;
 
     &__header {
       @extend %flex-between;
 
-      margin-bottom: 2em;
+      margin-bottom: 0.8em;
+
+      .user-link {
+        margin-left: -0.3em;
+        font-weight: bold;
+      }
+
+      time {
+        font-size: 0.9em;
+        color: theme.$c-font-dim;
+      }
     }
 
     &--mod {
       background: theme.$c-bg-zebra;
+      border-left: 4px solid theme.$c-primary;
     }
 
-    &--suspect {
-      border-right: 10px solid theme.$c-bg-zebra;
+    .translator-container {
+      margin-top: 0.5em;
     }
+  }
+
+  .form3 {
+    margin-top: 2em;
   }
 
   &__actions {
-    display: flex;
-    padding-top: 2em;
+    padding-top: 1.5em;
     border-top: theme.$border;
     margin-top: 2em;
-
-    .button {
-      margin-right: 1em;
-    }
   }
 
-  .translator-container {
-    margin: 0.5rem 0 1rem 0;
+  &__action {
+    display: grid;
+    grid-template-columns: 9em minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5em 1.2em;
+    margin-bottom: 1em;
 
-    .translate-btn {
-      font-size: 0.85em;
-      padding: 0.1em;
-    }
-
-    .translator-error {
-      margin-right: 0.5em;
-      font-size: 0.85em;
-      color: theme.$c-bad;
-    }
-
-    small {
-      font-size: 0.9em;
+    p {
+      margin: 0;
       color: theme.$c-font-dim;
-      margin-left: 0.25em;
     }
 
-    .translated-text {
-      color: theme.$c-font-dim;
-      font-style: italic;
+    @include breakpoint.breakpoint(media-queries.$mq-not-x-small) {
+      grid-template-columns: 1fr;
     }
   }
 }

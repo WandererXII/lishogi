@@ -87,12 +87,14 @@ object list {
       streamers: Int,
       appeals: Int,
       puzzles: Int,
+      moreJs: Frag = emptyFrag,
   )(
       body: Frag,
   )(implicit ctx: Context) =
     views.html.base.layout(
       title = "Reports",
       moreCss = cssTag("user.mod.report"),
+      moreJs = moreJs,
     ) {
       main(cls := "page-menu")(
         views.html.mod.menu("report"),

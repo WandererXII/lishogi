@@ -40,21 +40,37 @@ object appeal2 {
         div(cls := "appeal__actions")(
           if (appeal.isOpen)
             frag(
-              postForm(action := routes.Appeal.act(suspect.user.username, "close"))(
-                submitButton("Close")(cls := "button button-red"),
+              actionForm(
+                appeal,
+                "close",
+                "Close",
+                "button-red",
+                "The case is settled. If the user writes again, the appeal reopens as unread.",
               ),
               if (appeal.isMuted)
-                postForm(action := routes.Appeal.act(suspect.user.username, "open"))(
-                  submitButton("Un-mute")(cls := "button button-green"),
+                actionForm(
+                  appeal,
+                  "open",
+                  "Un-mute",
+                  "button-green",
+                  "New messages from the user mark the appeal as unread again.",
                 )
               else
-                postForm(action := routes.Appeal.act(suspect.user.username, "mute"))(
-                  submitButton("Mute")(cls := "button button-red"),
+                actionForm(
+                  appeal,
+                  "mute",
+                  "Mute",
+                  "button-red button-empty",
+                  "The user can keep writing, but new messages don't mark the appeal as unread.",
                 ),
             )
           else
-            postForm(action := routes.Appeal.act(suspect.user.username, "open"))(
-              submitButton("Open")(cls := "button button-green"),
+            actionForm(
+              appeal,
+              "open",
+              "Open",
+              "button-green",
+              "Continue the appeal. It also reopens if the user writes again.",
             ),
           isGranted(_.UserSpy) option a(
             href     := s"${routes.User.show(suspect.user.username)}?mod",
@@ -65,6 +81,18 @@ object appeal2 {
       )
     }
 
+  private def actionForm(
+      appeal: Appeal,
+      act: String,
+      name: String,
+      buttonCls: String,
+      help: String,
+  ) =
+    postForm(cls := "appeal__action", action := routes.Appeal.act(appeal.id, act))(
+      submitButton(cls := s"button $buttonCls")(name),
+      p(help),
+    )
+
   def queue(
       appeals: List[Appeal],
       counts: lila.report.Room.Counts,
@@ -72,26 +100,42 @@ object appeal2 {
       nbAppeals: Int,
       puzzles: Int,
   )(implicit ctx: Context) =
-    views.html.report.list.layout("appeal", counts, streamers, nbAppeals, puzzles)(
-      table(cls := "slist slist-pad see")(
+    views.html.report.list.layout(
+      "appeal",
+      counts,
+      streamers,
+      nbAppeals,
+      puzzles,
+      moreJs = jsTag("user.appeal"),
+    )(
+      table(cls := "slist slist-pad see appeals")(
         thead(
           tr(
             th("By"),
             th("Last message"),
+            th("Status"),
             th,
           ),
         ),
         tbody(
           appeals.map { appeal =>
-            tr(cls := List("new" -> appeal.isOpen))(
+            tr(cls := List("new" -> appeal.isUnread))(
               td(
                 showUsernameById(appeal.id.some),
               ),
               td(appeal.msgs.lastOption map { msg =>
-                shorten(msg.text, 140)
+                div(cls := "appeal__msg__text")(shorten(msg.text, 140))
               }),
+              td(cls := "status")(
+                appeal.status.toString,
+                br,
+                momentFromNowOnce(appeal.updatedAt),
+              ),
               td(
-                a(href := routes.Appeal.show(appeal.id), cls := "button")("View"),
+                a(
+                  href := routes.Appeal.show(appeal.id),
+                  cls  := List("button" -> true, "button-empty" -> !appeal.isUnread),
+                )("View"),
               ),
             )
           },
@@ -120,8 +164,10 @@ object appeal2 {
       h1(
         if (asMod)
           frag(
-            if (appeal.isOpen) "Ongoing appeal" else "Closed appeal",
-            " : ",
+            if (appeal.isMuted) "Muted appeal"
+            else if (appeal.isOpen) "Ongoing appeal"
+            else "Closed appeal",
+            ": ",
             showUsernameById(appeal.id.some),
           )
         else if (appeal.isOpen) trans.contact.ongoingAppeal()

@@ -13,6 +13,7 @@ case class Appeal(
 ) {
   def id                       = _id
   def isOpen                   = status != Appeal.Status.Closed
+  def isUnread                 = status == Appeal.Status.Unread
   def isMuted                  = status == Appeal.Status.Muted
   def isAbout(userId: User.ID) = _id == userId
 

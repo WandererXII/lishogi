@@ -251,7 +251,7 @@ function makeReady<E extends HTMLElement = HTMLElement>(
 if (location.search.startsWith('?mod')) toggle.click();
 window.lishogi.mousetrap.bind('m', () => toggle.click());
 
-setupTranslator('.player_chats .chat');
+setupTranslator('#communication .text-body');
 window.lishogi.pubsub.on('content_loaded', () => {
   setupTranslator('#mz_reports .atom-text');
 });
