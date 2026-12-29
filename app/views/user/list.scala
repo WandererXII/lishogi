@@ -32,22 +32,21 @@ object list {
     ) {
       main(cls := "page-menu")(
         bits.communityMenu("leaderboard"),
-        div(cls := "community page-menu__content box box-pad")(
-          st.section(cls := "community__online")(
-            h2(trans.onlinePlayers()),
-            ol(cls := "user-top")(online map { u =>
-              li(
-                showUsername(u),
-                showBestPerf(u),
-              )
-            }),
-          ),
-          div(cls := "community__leaders")(
-            h2(trans.leaderboard()),
+        div(cls := "page-menu__content box box-pad")(
+          h1(trans.leaderboard()),
+          div(cls := "community")(
+            bits.leaderboard(h2(trans.onlinePlayers()))(
+              online map { u =>
+                li(
+                  showUsername(u),
+                  showBestPerf(u),
+                )
+              },
+            ),
             div(cls := "leaderboards")(
               userTopPerf(leaderboards.realTime, PerfType.RealTime),
               userTopPerf(leaderboards.correspondence, PerfType.Correspondence),
-              userTopActive(nbAllTime, trans.activePlayers(), icon = Icons.challenge.some),
+              userTopActive(nbAllTime),
               tournamentWinners(tourneyWinners),
               userTopPerf(leaderboards.minishogi, PerfType.Minishogi),
               userTopPerf(leaderboards.chushogi, PerfType.Chushogi),
@@ -62,44 +61,41 @@ object list {
     }
 
   private def tournamentWinners(winners: List[lila.tournament.Winner])(implicit ctx: Context) =
-    st.section(cls := "user-top")(
-      h2(cls := "text", dataIcon := Icons.trophy)(
-        a(href := routes.Tournament.leaderboard)(trans.tournament()),
-      ),
-      ol(winners take 10 map { w =>
+    bits.leaderboard(
+      h2(cls := "text", dataIcon := Icons.trophy)(trans.tournamentWinners()),
+      routes.Tournament.leaderboard.some,
+    )(
+      winners take 10 map { w =>
         val name = w.trans
         li(
           showUsernameById(w.userId.some),
-          a(cls := "tourname", title := name, href := routes.Tournament.show(w.tourId))(
-            name,
-          ),
+          a(title := name, href := routes.Tournament.show(w.tourId))(name),
         )
-      }),
+      },
     )
 
   private def userTopPerf(users: List[User.LightPerf], perfType: PerfType)(implicit lang: Lang) =
-    st.section(cls := "user-top")(
-      h2(cls := "text", dataIcon := perfType.icon)(
-        a(href := routes.User.topNb(200, perfType.key))(perfType.trans),
-      ),
-      ol(users map { l =>
+    bits.leaderboard(
+      h2(cls := "text", dataIcon := perfType.icon)(perfType.trans),
+      routes.User.topNb(200, perfType.key).some,
+    )(
+      users map { l =>
         li(
           showUsernameLight(l.user, rating = l.rating.some),
-          l.rating,
+          span(l.rating),
         )
-      }),
+      },
     )
 
-  private def userTopActive(users: List[User.LightCount], hTitle: Frag, icon: Option[String])(
-      implicit ctx: Context,
-  ) =
-    st.section(cls := "user-top")(
-      h2(cls := "text", dataIcon := icon)(hTitle),
-      ol(users map { u =>
+  private def userTopActive(users: List[User.LightCount])(implicit ctx: Context) =
+    bits.leaderboard(
+      h2(cls := "text", dataIcon := Icons.challenge)(trans.activePlayers()),
+    )(
+      users map { u =>
         li(
           showUsernameLight(u.user),
           span(title := trans.gamesPlayed.txt())(s"#${u.count.localize}"),
         )
-      }),
+      },
     )
 }

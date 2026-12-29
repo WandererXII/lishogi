@@ -9,8 +9,6 @@ import lila.tournament.TournamentShield
 
 object shields {
 
-  private val section = st.section(cls := "tournament-shields__item")
-
   def apply(history: TournamentShield.History)(implicit ctx: Context) =
     views.html.base.layout(
       title = trans.tournamentShields.txt(),
@@ -20,24 +18,22 @@ object shields {
         views.html.user.bits.communityMenu("shield"),
         div(cls := "page-menu__content box box-pad")(
           h1(trans.tournamentShields()),
-          div(cls := "tournament-shields")(
-            history.sorted.map {
-              case (categ, awards) => {
-                section(
-                  h2(
-                    a(href := routes.Tournament.categShields(categ.key))(
-                      span(cls := "shield-trophy")(categ.icon),
-                      categ.trans,
-                    ),
-                  ),
-                  ol(awards.map { aw =>
-                    li(
-                      showUsernameById(aw.owner.value.some),
-                      a(href := routes.Tournament.show(aw.tourId))(showDate(aw.date)),
-                    )
-                  }),
-                )
-              }
+          div(cls := "leaderboards tournament-shields")(
+            history.sorted.map { case (categ, awards) =>
+              views.html.user.bits.leaderboard(
+                frag(
+                  span(cls := "shield-trophy")(categ.icon),
+                  h2(categ.trans),
+                ),
+                routes.Tournament.categShields(categ.key).some,
+              )(
+                awards.map { aw =>
+                  li(
+                    showUsernameById(aw.owner.value.some),
+                    a(href := routes.Tournament.show(aw.tourId))(showDate(aw.date)),
+                  )
+                },
+              )
             },
           ),
         ),

@@ -14,30 +14,18 @@ object leaderboard {
     li(
       showUsernameById(w.userId.some),
       a(
-        cls   := "tourname",
-        title := showDate(w.date),
+        title := s"${w.trans} - ${showDate(w.date)}",
         href  := routes.Tournament.show(w.tourId),
       )(w.trans),
     )
 
-  private val section = st.section(cls := "tournament-leaderboards__item")
-
   private def freqWinners(fws: lila.tournament.FreqWinners, perfType: PerfType)(implicit
       lang: Lang,
   ) =
-    section(
+    views.html.user.bits.leaderboard(
       h2(cls := "text", dataIcon := perfType.icon)(perfType.trans),
-      ul(
-        fws.yearly.map { w =>
-          freqWinner(w)
-        },
-        fws.monthly.map { w =>
-          freqWinner(w)
-        },
-        fws.custom.map { w =>
-          freqWinner(w)
-        },
-      ),
+    )(
+      List(fws.yearly, fws.monthly, fws.custom).flatten.map(freqWinner),
     )
 
   def apply(winners: lila.tournament.AllWinners)(implicit ctx: Context) =
@@ -50,7 +38,7 @@ object leaderboard {
         views.html.user.bits.communityMenu("tournament"),
         div(cls := "page-menu__content box box-pad")(
           h1(trans.tournamentWinners()),
-          div(cls := "tournament-leaderboards")(
+          div(cls := "leaderboards")(
             freqWinners(winners.realTime, PerfType.RealTime),
             freqWinners(winners.correspondence, PerfType.Correspondence),
             lila.tournament.WinnersApi.variants.map { v =>

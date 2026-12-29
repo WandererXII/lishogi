@@ -1,104 +1,19 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
-@use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/media-queries';
-@use 'pkg:common/theme';
-
-$user-list-width: 30ch;
+@use 'pkg:common/abstract/variables';
 
 .community {
   display: grid;
-  grid-gap: 2rem;
-  grid-template-areas: 'online' 'leaders';
+  align-items: start;
+  align-content: start;
+  gap: variables.$block-gap;
 
-  @include breakpoint.breakpoint(media-queries.$mq-xx-small) {
-    grid-template-columns: $user-list-width 1fr;
-    grid-template-rows: min-content;
-    grid-template-areas:
-      'online leaders'
-      'online .';
+  @include breakpoint.breakpoint(media-queries.$mq-x-small) {
+    grid-template-columns: calc((100% - #{variables.$block-gap}) / 2) minmax(0, 1fr);
   }
 
-  h2 {
-    font-size: 1.7em;
-    margin-bottom: 2rem;
-  }
-
-  .user-top {
-    li {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      white-space: nowrap;
-    }
-
-    .user-link {
-      @extend %ellipsis;
-    }
-  }
-
-  &__online {
-    grid-area: online;
-
-    li {
-      padding: 0.6rem 0;
-    }
-
-    .user-link {
-      margin-right: 1em;
-    }
-  }
-
-  &__leaders {
-    grid-area: leaders;
-
-    .leaderboards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax($user-list-width, 1fr));
-      gap: 1rem;
-
-      section {
-        @extend %box-radius, %box-shadow;
-
-        border: 1px solid theme.$c-brag;
-        overflow: hidden;
-      }
-
-      h2 {
-        @extend %flex-center-nowrap, %nowrap-hidden;
-
-        font-size: 1.45em;
-        line-height: 2.5em;
-        letter-spacing: -1px;
-        padding-left: 0.8rem;
-        text-transform: uppercase;
-        margin: 0;
-        background: theme.$c-brag;
-        color: theme.$c-brag-over;
-
-        a {
-          color: theme.$c-brag-over;
-        }
-      }
-
-      li {
-        padding: 0.7rem 1.2rem 0.7rem 0.5rem;
-      }
-
-      li:nth-child(even) {
-        background: theme.$c-bg-zebra;
-      }
-    }
-  }
-
-  ol:empty {
-    position: relative;
-  }
-
-  ol:empty::before {
-    content: '-';
-    display: block;
-    text-align: center;
-    padding: 1.2rem 0;
+  @include breakpoint.breakpoint(media-queries.$mq-large) {
+    grid-template-columns: calc((100% - 2 * #{variables.$block-gap}) / 3) minmax(0, 1fr);
   }
 }
 

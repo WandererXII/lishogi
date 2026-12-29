@@ -2,6 +2,7 @@ package views.html.user
 
 import controllers.routes
 import play.api.i18n.Lang
+import play.api.mvc.Call
 
 import lila.api.Context
 import lila.app.templating.Environment._
@@ -26,6 +27,14 @@ object bits {
         trans.tournamentShields(),
       ),
       a(cls := active.active("bots"), href := routes.PlayApi.botOnline)(trans.onlineBots()),
+    )
+
+  def leaderboard(header: Frag, url: Option[Call] = none)(rows: Seq[Frag]) =
+    st.section(cls := "leaderboard")(
+      url.fold(div(cls := "leaderboard__top")(header)) { u =>
+        a(cls := "leaderboard__top", href := u)(header)
+      },
+      ol(rows),
     )
 
   def miniClosed(u: User)(implicit ctx: Context) =

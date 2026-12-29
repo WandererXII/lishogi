@@ -1,0 +1,53 @@
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/functions';
+@use 'pkg:common/theme';
+
+.shield-trophy {
+  flex: none;
+  width: 1.675em;
+  height: 2em;
+  background: functions.img-url('trophy/shield-gold.png') no-repeat;
+  background-size: contain;
+  font-family: lishogi !important;
+  font-size: 28px;
+  line-height: 1.875em;
+  text-align: center;
+  letter-spacing: normal;
+  color: #333;
+  text-shadow: 0 0 6px #fff;
+  filter: drop-shadow(0 0 4px theme.$c-brag);
+}
+
+.tournament-shields .leaderboard__top {
+  gap: 0.8rem;
+  height: 5em;
+}
+
+.tournament-categ-shields {
+  font-size: 1.1em;
+
+  .shield-trophy {
+    position: absolute;
+    top: 4px;
+    left: var(--box-padding);
+  }
+
+  li {
+    @extend %flex-between;
+
+    position: relative;
+    height: 60px;
+    padding: 0 var(--box-padding) 0 calc(var(--box-padding) + 70px);
+
+    &:nth-child(odd) {
+      background: theme.$c-bg-zebra;
+    }
+  }
+
+  ol:empty::before {
+    content: '-';
+    display: block;
+    text-align: center;
+    padding: 1.2rem 0;
+  }
+}

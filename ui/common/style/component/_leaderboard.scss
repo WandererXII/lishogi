@@ -1,0 +1,92 @@
+@use '../abstract/extends';
+@use '../abstract/mixins';
+@use '../abstract/variables';
+@use '../theme/generated/theme';
+
+.leaderboards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  align-content: start;
+  gap: variables.$block-gap;
+}
+
+.leaderboard {
+  @extend %box-neat-force;
+
+  min-width: 0;
+  border: theme.$border;
+  background: theme.$c-bg-box;
+
+  &__top {
+    @extend %flex-center-nowrap;
+
+    height: 3em;
+    padding: 0 1.25rem;
+    background: theme.$c-bg-zebra;
+    color: theme.$c-font;
+
+    @include mixins.transition;
+
+    h2 {
+      @extend %base-font, %nowrap-ellipsis;
+
+      margin: 0;
+      font-size: 1em;
+      font-weight: bold;
+    }
+  }
+
+  a.leaderboard__top:hover {
+    background: theme.$c-bg-zebra2;
+    color: theme.$c-font-clear;
+  }
+
+  li {
+    @extend %flex-between-nowrap;
+
+    position: relative;
+    gap: 1em;
+    height: 3em;
+    padding: 0 1.25rem;
+    color: theme.$c-font-dim;
+    white-space: nowrap;
+
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      inset: auto 1.25rem 0;
+      border-bottom: theme.$border;
+    }
+
+    > :last-child:not(.user-link) {
+      @extend %ellipsis;
+
+      flex: none;
+      text-align: right;
+    }
+
+    > a:last-child:not(.user-link) {
+      flex: 1 1 0;
+      min-width: 45%;
+      color: theme.$c-font-dim;
+
+      @include mixins.transition(color);
+
+      &:hover {
+        color: theme.$c-primary;
+      }
+    }
+  }
+
+  .user-link {
+    @extend %ellipsis;
+  }
+
+  ol:empty::before {
+    content: '-';
+    display: block;
+    line-height: 3em;
+    text-align: center;
+    color: theme.$c-font-dim;
+  }
+}
