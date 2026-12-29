@@ -152,6 +152,9 @@ final private[api] class RoundApi(
 
   private def withMoves(pov: Pov)(json: JsObject)(implicit ctx: Context) =
     (json + ("usis" -> Json.toJson(pov.game.usis.map(_.usi))))
+      .add("moveClocks" -> pov.game.moveClocks.ifFalse(HTTPRequest.acceptsApiJson(ctx.req)).map {
+        _.map(c => Json.arr(c.time.centis, c.periods))
+      })
       .add("steps" -> HTTPRequest.acceptsApiJson(ctx.req).option(RoundApi.steps(pov.game)))
 
   private def withBookmark(v: Boolean)(json: JsObject) =

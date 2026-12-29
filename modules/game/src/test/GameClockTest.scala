@@ -94,6 +94,41 @@ class GameClockTest extends Specification {
       next.clockHistory.get.last(Sente) must_== Some(Centis(5900))
       next.corresMoveTimes must beNone
     }
+    "list the clocks after each move, with the periods spent so far" in {
+      val time = new Time
+      val game = opening(make(time, config = Clock.Config(60, 0, 10, 3)))
+      time.advance(1000)
+      val inMain = play(game, "2g2f")
+      time.advance(100)
+      val replied = play(inMain, "8c8d")
+      time.advance(6500)
+      val inByoyomi = play(replied, "2f2e")
+      time.advance(200)
+      inByoyomi
+        .finish(Status.Resign, Some(Sente))
+        .moveClocks
+        .get
+        .map(c => (c.time.centis, c.periods)) must_== Vector(
+        (6000, 0),
+        (6000, 0),
+        (5000, 0),
+        (5900, 0),
+        (1000, 2),
+      )
+    }
+    "list the unfilled byoyomi of a move that ended the game" in {
+      val time = new Time
+      val game = make(
+        time,
+        Some(Sfen("9/3gk4/9/2b6/9/6B2/9/4KG3/9 b - 12")),
+        shogi.variant.Checkshogi,
+        Clock.Config(0, 0, 10, 1),
+      )
+      val ended  = play(play(game, "4h4g"), "7d8e").finish(Status.Check, Some(Gote))
+      val clocks = ended.moveClocks.get
+      clocks.size must_== 2
+      clocks.last must_== ended.clock.get.currentClockFor(Gote)
+    }
     "start from the relative ply and actual color of a gote SFEN" in {
       val time    = new Time
       val sfen    = Sfen(Standard.initialSfen.value.replace(" b ", " w ").replace(" 1", " 42"))

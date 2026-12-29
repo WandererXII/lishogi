@@ -18,6 +18,7 @@ import lila.common.Centis
 import lila.common.Sequence
 import lila.db.ByteArray
 import lila.game.clock.Clock
+import lila.game.clock.CurrentClockInfo
 import lila.game.clock.LagMetrics
 import lila.rating.PerfType
 import lila.user.User
@@ -193,6 +194,28 @@ case class Game(
 
   def bothClockStates: Option[Vector[Centis]] =
     clockHistory.map(_.bothClockStates(startColor, clock ?? (_.byoyomi)))
+
+  // time and spent periods of the player after each of their moves
+  def moveClocks: Option[Vector[CurrentClockInfo]] =
+    for {
+      clk     <- clock
+      history <- clockHistory
+    } yield {
+      val clocks = Sequence
+        .interleave(history(startColor), history(!startColor))
+        .take(playedPlies)
+        .zipWithIndex
+        .map { case (time, index) =>
+          val plies   = position.startedAtPly + index
+          val color   = Color.fromPly(plies)
+          val periods = history.countPeriodsUntil(color, plies / 2 + 1)
+          CurrentClockInfo(if (periods > 0) clk.byoyomi else time, periods)
+        }
+      // byoyomi isn't refilled by a move that ends the game
+      if (finished && history.size <= playedPlies && clocks.nonEmpty)
+        clocks.init :+ clk.currentClockFor(!turnColor)
+      else clocks
+    }
 
   def usis(color: Color): Usis = {
     val pivot = if (color == startColor) 0 else 1
@@ -1040,6 +1063,9 @@ case class ClockHistory(
 
   def countSpentPeriods(color: Color, turn: Int) =
     periodEntries(color).count(_ == turn)
+
+  def countPeriodsUntil(color: Color, turn: Int) =
+    periodEntries(color).count(_ <= turn)
 
   def refundSpentPeriods(color: Color, turn: Int) =
     updatePeriods(color, _.filterNot(_ == turn))
