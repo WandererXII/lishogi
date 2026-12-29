@@ -80,6 +80,7 @@
 	<string name="computerAnalysisAvailable" comment="Note on a game in a game list: this game already has a computer (engine) analysis.">Datamaskinanalyse tilgjengelig</string>
 	<string name="analysis" comment="Noun: the analysis board. Top menu link, page title, link for a position and button after a game.">Analysebrett</string>
 	<string name="analysisDescription" comment="Description in the link preview of the analysis board page; variations means alternative move sequences.">Analyse shogi positions and variations on an interactive shogi board</string>
+	<string name="evaluation" comment="Noun: label of the switch that turns the engine on, next to the score it gives the position (e.g. +0.8). Keep short.">Evaluation</string>
 	<string name="depthX" comment="Engine status: how many moves deep it has searched. %s is a number or a fraction such as 12/18. Keep short.">Dybde %s</string>
 	<string name="serverAnalysis" comment="Noun: status text with a spinner while Lishogi's server is analysing the game.">Server analysis</string>
 	<string name="usingServerAnalysis" comment="Engine status text: showing the evaluation from the server while the local engine is not ready.">Bruker serveranalyse</string>
@@ -475,6 +476,7 @@
 	<string name="handicaps" comment="Plural noun: handicap starting positions (teai). Heading of a group in the board editor's position dropdown, and tooltip of an information link in the game setup.">Handicaps</string>
 	<string name="handicap" comment="Noun: shogi handicap (teai, the stronger player removes pieces). Label of the handicap selector and filters, followed by ?: in the setup dialog.">Handicap</string>
 	<string name="startPosition" comment="Noun phrase: the position a game starts from. Label in simul and tournament forms, and a board editor button that resets to it.">Utgangsstilling</string>
+	<string name="clearVariations" comment="Analysis board menu action. Remove side lines and keep the main line.">Clear variations</string>
 	<string name="clearBoard" comment="Button in the board editor that removes all pieces from the board. Imperative.">Tøm brett</string>
 	<string name="fillXHand" comment="Button in the board editor that puts all remaining unused pieces into one player's hand (pieces available to drop). %s is that player's side, e.g. Gote or White.">Fill hand of %s</string>
 	<string name="isPrivate" comment="Adjective: not public. Heading shown when a user's Insights statistics page is hidden from others, and tooltip of the lock icon on a private tournament.">Privat</string>
@@ -1179,7 +1181,7 @@
 	<string name="tourDurationTooLong" comment="Error in the tournament form.">Reduce tournament duration</string>
 	<string name="tourTeamBattleArenaOnly" comment="Error in the tournament form.">Team battle supports only arena format</string>
 	<string name="tourTeamBattleNoCandidates" comment="Error in the tournament form. Candidates are players waiting for the organizer's approval.">Team battle doesn\'t support candidates only option</string>
-	<string name="tourInvalidMaxPlayers" comment="Error in the tournament form. The defaults are listed in the tournament FAQ.">Invalid max players - limit must be less than format default (faq) and greater than 1</string>
+	<string name="tourInvalidMaxPlayers" comment="Error in the tournament form. %s is the largest allowed number of players, e.g. 50.">Invalid max players - must be between 2 and %s</string>
 	<string name="tourInvalidRatings" comment="Error in the tournament form: the minimum rating is above the maximum.">Invalid ratings</string>
 	<string name="xTournamentStats" comment="Heading of a user's tournament statistics. %s is a username.">%s tournament stats</string>
 	<string name="rankAvgExplanation" comment="Explains the column 'Rank avg' of a user's tournament statistics.">The rank avg is a percentage of your ranking. Lower is better.</string>
