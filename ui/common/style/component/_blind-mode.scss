@@ -14,7 +14,9 @@
 .blind-mode {
   .is::before,
   .is::after,
-  [data-icon]::before {
+  [data-icon]::before,
+  .user-link .line::before,
+  #user_tag::after {
     content: none;
     display: none;
     visibility: hidden;

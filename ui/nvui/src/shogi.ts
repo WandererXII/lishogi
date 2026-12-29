@@ -1,12 +1,14 @@
 import { useJapanese } from 'common/common';
 import { roleToForsyth } from 'common/shogiops';
+import { i18n } from 'i18n';
 import { toMoveOrDrop } from 'keyboard-move/util';
 import { allKeys, files, ranks } from 'shogiground/constants';
 import { boardToSfen } from 'shogiground/sfen';
 import type { Hands, Pieces } from 'shogiground/types';
 import { opposite } from 'shogiground/util';
+import { usiToSquareNames } from 'shogiops/compat';
 import { makeKifBoard } from 'shogiops/notation/game/kif';
-import { toKanjiDigit } from 'shogiops/notation/util';
+import { numberToKanji } from 'shogiops/notation/util';
 import { dimensions, handRoles } from 'shogiops/position/util';
 import { parseBoardSfen, parseSfen, pieceToForsyth } from 'shogiops/sfen';
 import type { Piece, Role, SquareName } from 'shogiops/types';
@@ -55,14 +57,10 @@ export function renderMove(
   const move = parseUsi(usi);
   if (pos.isErr || !move) return '';
   const piece = pos.value.board.pieceAt(move.to)!;
-  if (isDrop(move)) {
-    const to = usi.slice(2, 4) as Key;
-    return `${renderRole(piece.role, style)} * ${renderKey(to, style)}`;
-  } else {
-    const from = usi.slice(0, 2) as Key;
-    const to = usi.slice(2, 4) as Key;
-    return [renderRole(piece.role, style), renderKey(from, style), renderKey(to, style)].join(' ');
-  }
+  const role = renderRole(piece.role, style);
+  const squares = usiToSquareNames(usi).map(k => renderKey(k, style));
+  const text = isDrop(move) ? `${role} * ${squares[0]}` : [role, ...squares].join(' ');
+  return pos.value.isCheck() ? `${text}, ${i18n('check')}` : text;
 }
 
 export function renderPieces(pieces: Pieces, style: Style): VNode {
@@ -70,7 +68,7 @@ export function renderPieces(pieces: Pieces, style: Style): VNode {
     'div',
     (['sente', 'gote'] as const).map(color => {
       const lists: any = [];
-      [
+      const roles: Role[] = [
         'king',
         'rook',
         'bishop',
@@ -85,14 +83,15 @@ export function renderPieces(pieces: Pieces, style: Style): VNode {
         'promotedlance',
         'horse',
         'dragon',
-      ].forEach(role => {
+      ];
+      roles.forEach(role => {
         const keys: SquareName[] = [];
         for (const [key, piece] of pieces) {
           if (piece.color === color && piece.role === role) keys.push(key);
         }
         let name: string;
         if (style === 'japanese') name = rolesJP[role];
-        else name = `${role}${keys.length > 1 ? 's' : ''}`;
+        else name = `${renderRole(role, style)}${keys.length > 1 ? 's' : ''}`;
         if (keys.length) lists.push([name, ...keys]);
       });
       return h('div', [
@@ -115,13 +114,12 @@ export function renderPieceKeys(pieces: Pieces, hands: Hands, p: string, style: 
   const role = letterToRole(p);
   if (!role) return 'Invalid piece';
   const color = p === p.toUpperCase() ? 'sente' : 'gote';
-  const name = `${color} ${role}`;
   const res: Key[] = [];
   for (const [k, piece] of pieces) {
-    if (piece && `${piece.color} ${piece.role}` === name) res.push(k);
+    if (piece && piece.color === color && piece.role === role) res.push(k);
   }
   const handStr = `${hands.get(color)?.get(role) || 'none'} in hand`;
-  return `${style === 'japanese' ? `${renderColor(color, style)} ${rolesJP[role]}` : name}: ${
+  return `${renderPiece(color, role, style)}: ${
     res.length ? res.map(k => renderKey(k, style)).join(', ') : 'none'
   }; ${handStr}`;
 }
@@ -282,6 +280,9 @@ const nato: { [letter: string]: string } = {
   g: 'golf',
   h: 'hotel',
   i: 'india',
+  j: 'juliett',
+  k: 'kilo',
+  l: 'lima',
 };
 const anna: { [letter: string]: string } = {
   a: 'anna',
@@ -293,15 +294,19 @@ const anna: { [letter: string]: string } = {
   g: 'gustav',
   h: 'hector',
   i: 'ivan',
+  j: 'julia',
+  k: 'karl',
+  l: 'leon',
 };
 
 function renderFile(f: string, style: Style): string {
-  if (style === 'japanese') return String.fromCharCode(f.charCodeAt(0) + 0xfee0);
+  if (style === 'japanese')
+    return f.replace(/\d/g, d => String.fromCharCode(d.charCodeAt(0) + 0xfee0));
   else return f;
 }
 
 function renderRank(f: string, style: Style): string {
-  if (style === 'japanese') return toKanjiDigit((f.toLowerCase().charCodeAt(0) - 96).toString());
+  if (style === 'japanese') return numberToKanji(f.toLowerCase().charCodeAt(0) - 96);
   else if (style === 'nato') return nato[f];
   else if (style === 'anna') return anna[f];
   else return f;
@@ -309,5 +314,5 @@ function renderRank(f: string, style: Style): string {
 
 function renderKey(key: Key, style: Style): string {
   if (style === 'usi') return key;
-  else return `${renderFile(key[0], style)} ${renderRank(key[1], style)} `;
+  else return `${renderFile(key.slice(0, -1), style)} ${renderRank(key.slice(-1), style)}`;
 }

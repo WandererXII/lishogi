@@ -185,9 +185,11 @@ object layout {
         ),
       ),
       div(
-        a(
-          id  := "notify-toggle",
-          cls := "toggle link",
+        button(
+          id                    := "notify-toggle",
+          cls                   := "toggle link",
+          attr("aria-label")    := trans.notifications.txt(),
+          attr("aria-expanded") := "false",
         )(
           span(
             title     := trans.notifications.txt(),

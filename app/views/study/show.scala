@@ -19,7 +19,10 @@ object show {
   )(implicit ctx: Context) =
     views.html.base.layout(
       title = sc.study.name.value,
-      moreCss = cssTag("analyse.study"),
+      moreCss = frag(
+        cssTag("analyse.study"),
+        ctx.blind option cssTag("round.nvui"),
+      ),
       moreJs = frag(
         ctx.blind option analyseNvuiTag,
         moduleJsTag(

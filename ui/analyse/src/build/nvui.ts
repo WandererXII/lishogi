@@ -64,6 +64,9 @@ function main(redraw: Redraw) {
         variantWarned = true;
         setTimeout(() => notify.set(variantNope), 3000);
       }
+      const analysis = renderAcpl(ctrl, d.game.variant.key, style) || [
+        requestAnalysisButton(ctrl, analysisInProgress, notify.set),
+      ];
 
       return h('main.analyse', [
         h('div.nvui', [
@@ -146,10 +149,7 @@ function main(redraw: Redraw) {
             ],
           ),
           notify.render(),
-          h('h2', i18n('computerAnalysis')),
-          ...(renderAcpl(ctrl, ctrl.data.game.variant.key, style) || [
-            requestAnalysisButton(ctrl, analysisInProgress, notify.set),
-          ]),
+          ...(analysis.some(Boolean) ? [h('h2', i18n('computerAnalysis')), ...analysis] : []),
           h('h2', [i18n('nvui:board'), ' & ', i18n('nvui:hands')]),
           h(
             'pre.hand',
@@ -225,6 +225,8 @@ function onSubmit(
     else {
       const usi = validUsi(command, ctrl.node.sfen, ctrl.data.game.variant.key);
       if (usi) ctrl.sendUsi(usi);
+      else if (!supportedVariant(ctrl.data.game.variant.key))
+        notify(i18n('nvui:variantNotSupported'));
       else notify(i18n('nvui:invalidCommand'));
     }
     input.value = '';
@@ -548,8 +550,9 @@ function renderCurrentNode(
   offset: number,
 ): string {
   return [
-    node.ply - offset,
-    renderMove(node.usi, node.sfen, variant, style),
+    node.usi
+      ? `${node.ply - offset} ${renderMove(node.usi, node.sfen, variant, style)}`
+      : i18n('initialPosition'),
     renderComments(node, parentNode, variant),
   ].join(' ');
 }

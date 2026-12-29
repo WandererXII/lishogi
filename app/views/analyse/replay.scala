@@ -89,7 +89,7 @@ object replay {
           div(cls := "analyse__controls"),
           if (ctx.blind)
             div(cls := "blind-content none")(
-              h2(s"DOWNLOAD"),
+              h2(trans.export()),
               a(
                 href := s"${routes.Game.exportOne(game.id)}",
               )(trans.kif()),
