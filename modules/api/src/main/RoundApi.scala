@@ -42,7 +42,8 @@ final private[api] class RoundApi(
       forecastApi.loadForDisplay(pov) zip
       bookmarkApi.exists(pov.game, ctx.me) map { case (((json, simul), forecast), bookmarked) =>
         (
-          withTournament(pov, tour) _ compose
+          slimForApp _ compose
+            withTournament(pov, tour) compose
             withSimul(simul) compose
             withMoves(pov) compose
             withBookmark(bookmarked) compose
@@ -58,7 +59,7 @@ final private[api] class RoundApi(
       jsonView.playerJson(pov, Pref.default, user, WithFlags(), nvui = false) zip
         tourApi.gameView.mobile(pov.game) map { case (json, tour) =>
           withTournament(pov, tour)(RoundApi.withoutPerfs(json) - "pref") +
-            ("steps" -> RoundApi.shortSteps(pov.game))
+            ("usis" -> Json.toJson(pov.game.usis.map(_.usi)))
         }
     }
 
@@ -77,7 +78,8 @@ final private[api] class RoundApi(
       (pov.game.simulId ?? simulApi.find) zip
       bookmarkApi.exists(pov.game, ctx.me) map { case ((json, simul), bookmarked) =>
         (
-          withTournament(pov, tour) _ compose
+          slimForApp _ compose
+            withTournament(pov, tour) compose
             withSimul(simul) compose
             withBookmark(bookmarked) compose
             withMoves(pov)
@@ -143,6 +145,14 @@ final private[api] class RoundApi(
       blurs = ctx.me ?? Granter(_.ViewBlurs),
     )
 
+  // only requests made with the app's token
+  private def slimForApp(json: JsObject)(implicit ctx: Context) =
+    if (
+      ctx.isAuth && HTTPRequest.mobileBearer(ctx.req).isDefined &&
+      HTTPRequest.acceptsApiJson(ctx.req)
+    ) RoundApi.forApp(json)
+    else json
+
   private def withTree(pov: Pov, analysis: Option[Analysis], withFlags: WithFlags)(
       obj: JsObject,
   ) =
@@ -155,7 +165,6 @@ final private[api] class RoundApi(
       .add("moveClocks" -> pov.game.moveClocks.ifFalse(HTTPRequest.acceptsApiJson(ctx.req)).map {
         _.map(c => Json.arr(c.time.centis, c.periods))
       })
-      .add("steps" -> HTTPRequest.acceptsApiJson(ctx.req).option(RoundApi.steps(pov.game)))
 
   private def withBookmark(v: Boolean)(json: JsObject) =
     json.add("bookmarked" -> v)
@@ -226,23 +235,26 @@ final private[api] class RoundApi(
 
 private object RoundApi {
 
-  // starts with the initial position, which has no usi
-  def steps(game: Game): JsArray = {
-    val ply = game.position.startedAtPly
-    JsArray(
-      Json.obj("ply" -> ply) +: game.usis.zipWithIndex.map { case (usi, i) =>
-        Json.obj("ply" -> (ply + i + 1), "usi" -> usi.usi)
-      },
-    )
-  }
-
   def withoutPerfs(json: JsObject): JsObject =
     List("player", "opponent").foldLeft(json) { (js, side) =>
       js.transform((__ \ side \ "user" \ "perfs").json.prune) getOrElse js
     }
 
-  def shortSteps(game: Game): JsArray =
-    JsArray(JsObject.empty +: game.usis.map(usi => Json.obj("usi" -> usi.usi)))
+  private val unreadGameFields =
+    List("sfen", "player", "plies", "lastMove", "startedAtStep", "startedAtPly", "byoEntry")
+  private val appPrefs = Set("enablePremove", "confirmResign", "submitMove", "zen")
+
+  // without what the app never reads
+  def forApp(json: JsObject): JsObject = {
+    def update(js: JsObject, key: String)(f: JsObject => JsObject) =
+      (js \ key).asOpt[JsObject].fold(js)(o => js + (key -> f(o)))
+    def withoutUserFields(js: JsObject, side: String) =
+      update(js, side)(update(_, "user")(_ - "perfs" - "language"))
+
+    val game    = update(json, "game")(unreadGameFields.foldLeft(_)(_ - _))
+    val players = List("player", "opponent").foldLeft(game)(withoutUserFields)
+    update(players, "pref")(p => JsObject(p.fields.filter(f => appPrefs(f._1))))
+  }
 
   def forecast(pov: Pov, forecast: Option[Forecast]): JsObject =
     if (pov.forecastable)
