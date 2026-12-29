@@ -162,7 +162,7 @@ object communication {
     val (icon, link) = source match {
       case PublicSource.Tournament(id) =>
         Icons.trophy -> a(href := routes.Tournament.show(id))(tournamentIdToName(id))
-      case PublicSource.Simul(id) => Icons.simul -> views.html.simul.bits.link(id)
+      case PublicSource.Simul(id) => Icons.simul  -> views.html.simul.bits.link(id)
       case PublicSource.Team(id)  => Icons.people -> views.html.team.bits.link(id)
       case PublicSource.Game(id) =>
         Icons.challenge -> a(href := routes.Round.gameOrChallengeDefault(id))("Game #", id)
