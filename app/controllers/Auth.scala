@@ -50,7 +50,7 @@ final class Auth(env: Env) extends LilaController(env) {
           result.fold(Redirect(redirectTo))(_(redirectTo))
         },
         json = mobileUserOk(u, sessionId),
-      ) map authenticateCookie(sessionId)
+      ) map authenticateCookie(sessionId) map keepBlindMode(u.id)
     } recoverWith authRecovery
 
   private def authenticateCookie(sessionId: String)(result: Result)(implicit req: RequestHeader) =
@@ -283,7 +283,7 @@ final class Auth(env: Env) extends LilaController(env) {
       negotiate(
         html = Redirect(routes.User.newPlayer).fuccess,
         json = mobileUserOk(user, sessionId),
-      ) map authenticateCookie(sessionId)
+      ) map authenticateCookie(sessionId) map keepBlindMode(user.id)
     } recoverWith authRecovery
   }
 

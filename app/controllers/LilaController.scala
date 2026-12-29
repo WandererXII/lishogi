@@ -549,6 +549,20 @@ abstract private[controllers] class LilaController(val env: Env)
     }
   }
 
+  protected def blindCookie(value: String)(implicit req: RequestHeader): Cookie =
+    env.lilaCookie.cookie(
+      env.api.config.accessibility.blindCookieName,
+      value,
+      maxAge = env.api.config.accessibility.blindCookieMaxAge.toSeconds.toInt.some,
+      httpOnly = true.some,
+    )
+
+  // the cookie is only valid for one user, or for anons
+  protected def keepBlindMode(userId: UserModel.ID)(result: Result)(implicit ctx: Context): Result =
+    if (ctx.blind)
+      result.withCookies(blindCookie(env.api.config.accessibility.hash(userId.some))(ctx.req))
+    else result
+
   private def blindMode(implicit ctx: UserContext) =
     ctx.req.cookies.get(env.api.config.accessibility.blindCookieName) ?? { c =>
       c.value.nonEmpty && c.value == env.api.config.accessibility.hash

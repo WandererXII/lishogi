@@ -18,9 +18,11 @@ object ApiConfig {
       val blindCookieMaxAge: FiniteDuration,
       blindCookieSalt: Secret,
   ) {
-    def hash(implicit ctx: lila.user.UserContext) = {
+    def hash(implicit ctx: lila.user.UserContext): String = hash(ctx.userId)
+
+    def hash(userId: Option[lila.user.User.ID]): String = {
       import com.roundeights.hasher.Implicits._
-      (ctx.userId | "anon").salt(blindCookieSalt.value).md5.hex
+      (userId | "anon").salt(blindCookieSalt.value).md5.hex
     }
   }
 

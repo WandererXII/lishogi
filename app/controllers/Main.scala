@@ -42,11 +42,8 @@ final class Main(
               val redirectTo =
                 if (referrerRedirect.sillyLoginReferrers(redirect)) redirect
                 else referrerRedirect.valid(redirect) getOrElse routes.Lobby.home.url
-              Redirect(redirectTo) withCookies env.lilaCookie.cookie(
-                env.api.config.accessibility.blindCookieName,
+              Redirect(redirectTo) withCookies blindCookie(
                 if (enable == "0") "" else env.api.config.accessibility.hash,
-                maxAge = env.api.config.accessibility.blindCookieMaxAge.toSeconds.toInt.some,
-                httpOnly = true.some,
               )
             },
           )
