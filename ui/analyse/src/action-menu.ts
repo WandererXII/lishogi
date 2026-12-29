@@ -7,6 +7,7 @@ import { modal } from 'common/modal';
 import { bind, bindNonPassive, dataIcon, type MaybeVNodes } from 'common/snabbdom';
 import { imported } from 'game/game';
 import { i18n } from 'i18n';
+import { hasImpasse } from 'shogi/impasse';
 import { h, type VNode } from 'snabbdom';
 import type { AutoplayDelay } from './autoplay';
 import type AnalyseCtrl from './ctrl';
@@ -194,6 +195,20 @@ export function view(ctrl: AnalyseCtrl): VNode {
               attrs: dataIcon(icons.challenge),
             },
             i18n('continueFromHere'),
+          )
+        : null,
+      hasImpasse(d.game.variant.key)
+        ? h(
+            'button',
+            {
+              attrs: { type: 'button', 'data-icon': icons.book },
+              hook: bind('click', () => {
+                ctrl.actionMenu.open = false;
+                ctrl.impasseHelp = true;
+                ctrl.redraw();
+              }),
+            },
+            i18n('impasse'),
           )
         : null,
       !ctrl.study && ctrl.mainline.some(node => node.children.length > 1)

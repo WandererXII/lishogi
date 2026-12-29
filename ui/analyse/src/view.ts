@@ -17,6 +17,8 @@ import { studyModal } from 'game/view/post-game-study';
 import { renderResult } from 'game/view/result';
 import { i18n, i18nPluralSame } from 'i18n';
 import { i18nVariant } from 'i18n/variant';
+import { colorName } from 'shogi/color-name';
+import { impasseModal } from 'shogi/impasse-modal';
 import { RULES } from 'shogiops/constants';
 import { parseSfen } from 'shogiops/sfen';
 import { h, type VNode } from 'snabbdom';
@@ -58,6 +60,21 @@ function renderGameResult(ctrl: AnalyseCtrl): MaybeVNode {
       isHandicap,
     });
   return null;
+}
+
+function renderImpasse(ctrl: AnalyseCtrl): MaybeVNode {
+  const { variant, initialSfen } = ctrl.data.game;
+  const isHandicap = ctrl.isHandicap();
+  return impasseModal({
+    rules: variant.key,
+    sfen: ctrl.node.sfen,
+    initialSfen,
+    names: { sente: colorName('sente', isHandicap), gote: colorName('gote', isHandicap) },
+    onClose() {
+      ctrl.impasseHelp = false;
+      ctrl.redraw();
+    },
+  });
 }
 
 function makeConcealOf(ctrl: AnalyseCtrl): ConcealOf | undefined {
@@ -446,6 +463,7 @@ export default function (ctrl: AnalyseCtrl): VNode {
         : null,
       study ? studyView.overboard(study) : null,
       ctrl.continueWith ? continueWithModal(ctrl) : null,
+      ctrl.impasseHelp ? renderImpasse(ctrl) : null,
       h(
         'div.analyse__board',
         h(

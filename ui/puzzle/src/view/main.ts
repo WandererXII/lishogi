@@ -10,6 +10,7 @@ import { h, type VNode } from 'snabbdom';
 import * as control from '../control';
 import type { Controller } from '../interfaces';
 import feedbackView from './feedback';
+import { renderImpasse, renderMenu } from './menu';
 import { renderMoves } from './moves';
 import * as shogiground from './shogiground';
 import * as side from './side';
@@ -38,8 +39,15 @@ function controls(ctrl: Controller): VNode {
     }, 500);
   }
 
-  return h(
-    'div.puzzle__controls',
+  const menu = {
+    act: 'menu',
+    title: i18n('menu'),
+    icon: icons.menu,
+    expanded: ctrl.menu.open,
+    cls: { active: ctrl.menu.open },
+  };
+
+  return h('div.puzzle__controls', [
     boardControls({
       col1: [
         ...(loading
@@ -72,6 +80,7 @@ function controls(ctrl: Controller): VNode {
                     cls: { 'vote-down': true },
                   },
                 ]),
+        menu,
       ],
       col2: {
         left: {
@@ -83,12 +92,7 @@ function controls(ctrl: Controller): VNode {
             disabled: !ctrl.canPractice(),
           },
         },
-        right: {
-          act: 'menu',
-          title: i18n('menu'),
-          cls: { active: false, disabled: true },
-          icon: icons.menu,
-        },
+        right: menu,
       },
       onClick(act) {
         if (act === 'solution' && canViewSolution()) {
@@ -101,6 +105,10 @@ function controls(ctrl: Controller): VNode {
           setLoading();
           ctrl.vote(false);
         } else if (act === 'practice') ctrl.togglePractice();
+        else if (act === 'menu') {
+          ctrl.menu.open = !ctrl.menu.open;
+          ctrl.redraw();
+        }
       },
       jumps: {
         first: {
@@ -132,7 +140,8 @@ function controls(ctrl: Controller): VNode {
         redraw: ctrl.redraw,
       },
     }),
-  );
+    renderMenu(ctrl),
+  ]);
 }
 
 let cevalShown = false;
@@ -206,6 +215,7 @@ export default function (ctrl: Controller): VNode {
       ]),
       controls(ctrl),
       session(ctrl),
+      renderImpasse(ctrl),
       ctrl.keyboardMove ? renderKeyboardMove(ctrl.keyboardMove) : null,
     ],
   );

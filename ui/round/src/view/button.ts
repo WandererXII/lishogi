@@ -8,6 +8,7 @@ import { game as gameRoute } from 'game/router';
 import * as status from 'game/status';
 import { studyModal } from 'game/view/post-game-study';
 import { i18n, i18nPluralSame, i18nVdomPlural } from 'i18n';
+import { hasImpasse } from 'shogi/impasse';
 import { isHandicap } from 'shogiops/handicaps';
 import { initialSfen } from 'shogiops/sfen';
 import { type Hooks, h, type VNode } from 'snabbdom';
@@ -345,7 +346,7 @@ function menuActions(ctrl: RoundController): VNode[] {
             ctrl.impasseHelp = !ctrl.impasseHelp;
             ctrl.redraw();
           },
-          disabled: !['standard', 'annanshogi', 'checkshogi'].includes(d.game.variant.key),
+          disabled: !hasImpasse(d.game.variant.key),
           active: ctrl.impasseHelp,
         })
       : null,

@@ -81,6 +81,13 @@ export interface Controller extends KeyboardController {
   session: PuzzleSession;
   allThemes?: AllThemes;
   keyboardMove?: KeyboardMove;
+  menu: Menu;
+}
+
+export interface Menu {
+  open: boolean;
+  impasse: boolean;
+  unbind?: () => void;
 }
 
 export interface Vm {

@@ -7,6 +7,7 @@
 @use 'pkg:common/component/modal';
 @use 'pkg:common/form/cmn-toggle';
 @use 'pkg:shogi/move-list';
+@use 'pkg:shogi/impasse-modal';
 @use 'pkg:ceval/ceval';
 @use 'pkg:ceval/eval-gauge';
 @use 'pkg:keyboard-move/keyboard-move';

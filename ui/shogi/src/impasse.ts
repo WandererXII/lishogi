@@ -4,7 +4,7 @@ import { parseSfen } from 'shogiops/sfen';
 import type { Rules } from 'shogiops/types';
 import { sfenColor } from './common';
 
-interface ImpasseInfo {
+export interface ImpasseInfo {
   king: boolean;
   nbOfPieces: number;
   pieceValue: number;
@@ -19,12 +19,15 @@ export const impasseNecessarySenteScore = 28;
 export const impasseNecessaryGoteScore = 27;
 export const impasseNecessaryEnteredPieces = 10;
 
+export const hasImpasse = (rules: Rules): boolean =>
+  ['standard', 'annanshogi', 'checkshogi'].includes(rules);
+
 export function impasseInfo(
   rules: Rules,
   sfen: Sfen,
   initialSfen?: Sfen,
 ): ImpasseInfoByColor | undefined {
-  if (!['standard', 'annanshogi', 'checkshogi'].includes(rules)) return;
+  if (!hasImpasse(rules)) return;
 
   const shogi = parseSfen(rules, sfen, false);
 

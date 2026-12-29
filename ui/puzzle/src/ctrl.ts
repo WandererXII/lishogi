@@ -28,6 +28,7 @@ import { fromNodeList } from 'tree/path';
 import computeAutoShapes from './auto-shape';
 import type {
   Controller,
+  Menu,
   MoveTest,
   PuzzleData,
   PuzzleOpts,
@@ -51,6 +52,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
   const autoNext = storedProp('puzzle.autoNext', false);
   const shogiground = Shogiground();
   const threatMode = prop(false);
+  const menu: Menu = { open: false, impasse: false };
   const session = new PuzzleSession(opts.data.theme.key, opts.data.user?.id);
 
   vm.showComputer = () => vm.mode === 'view';
@@ -91,6 +93,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     vm.next = defer();
     vm.round = undefined;
     vm.resultSent = false;
+    menu.open = menu.impasse = false;
     completion = Promise.resolve(false);
     voting = false;
     autoNexting = false;
@@ -750,6 +753,7 @@ export default function (opts: PuzzleOpts, redraw: Redraw): Controller {
     redraw,
     playBestMove,
     session,
+    menu,
     allThemes: opts.themes && {
       dynamic: opts.themes.dynamic.split(' ') as ThemeKey[],
       static: new Set(opts.themes.static.split(' ') as ThemeKey[]),

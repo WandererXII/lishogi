@@ -99,6 +99,7 @@ export default class AnalyseCtrl {
   showComments = true; // whether to display comments in the move tree
   showComputer: StoredBooleanProp = storedProp('analyse.show-computer', true);
   keyboardHelp: boolean = location.hash === '#keyboard';
+  impasseHelp = false;
   continueWith: boolean = location.hash === '#continue-with';
   studyModal: Prop<boolean> = prop(false);
   threatMode: Prop<boolean> = prop(false);

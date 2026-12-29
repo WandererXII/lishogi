@@ -2,6 +2,7 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/mixins';
+@use 'pkg:common/component/dropdown-menu';
 @use 'pkg:common/theme';
 @use 'local';
 
@@ -195,10 +196,16 @@
 }
 
 .puzzle__controls {
+  position: relative;
+
   .col1-controls-scrollable {
     .fbt {
       flex: 1;
       border-radius: 0;
+
+      &[data-act='menu'] {
+        flex: 0 0 3.5em;
+      }
 
       &.vote-up {
         background-color: theme.$c-good;
@@ -228,5 +235,16 @@
 
   .fbt.glowing {
     color: theme.$c-font-clearer;
+  }
+}
+
+.dropdown-menu.puzzle__menu {
+  width: 14em;
+  max-width: 100%;
+
+  button {
+    @extend %button-none, %dropdown-menu-item;
+
+    text-align: left;
   }
 }
