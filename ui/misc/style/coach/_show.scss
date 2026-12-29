@@ -1,81 +1,67 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 
 .coach-show {
-  &__side {
-    > .button {
-      display: block;
-    }
-  }
-
-  &__main {
-    @extend %box-neat-force;
-  }
-
-  .coach-widget {
-    @extend %metal;
-
-    height: auto;
+  &__status {
+    margin: 0;
+    padding: 0.7rem var(--box-padding);
+    background: theme.$c-bg-zebra;
     border-bottom: theme.$border;
+    border-left: 4px solid theme.$c-brag;
 
-    .overview {
-      padding-bottom: 0.5em;
+    &.public {
+      border-left-color: theme.$c-good;
     }
+  }
+
+  .coach-message {
+    margin-top: 0.5rem;
+  }
+
+  h2 {
+    margin: 0 0 0.6rem;
+    color: theme.$c-brag;
+    font-size: 1.5em;
   }
 
   &__sections {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    grid-auto-flow: dense;
-    grid-gap: 3em;
-    margin: var(--box-padding);
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 2.5rem 3rem;
+    padding: 2.5rem var(--box-padding);
+    border-top: theme.$border;
 
     section {
-      font-size: 1.2em;
-    }
-
-    @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
-      grid-template-columns: auto;
+      min-width: 0;
+      font-size: 1.1em;
+      overflow-wrap: anywhere;
     }
   }
 
-  h2 {
-    margin: 0 0 12px 0;
-    color: theme.$c-brag;
-    font-size: 1.6em;
-  }
-
+  &__studies,
   &__youtube {
-    padding: 2em;
-    background: #000;
-    border: theme.$border;
-    border-width: 0 1px 1px 1px;
-
-    .list {
-      display: flex;
-      flex-flow: row wrap;
-      justify-content: space-between;
-    }
-
-    iframe {
-      margin-bottom: 10px;
-      width: 256px;
-      height: 192px;
-      background: #000;
-    }
-  }
-
-  &__studies {
-    margin-top: 20px;
-
-    .studies {
-      border-top: theme.$border;
-    }
+    padding-top: 2rem;
+    border-top: theme.$border;
 
     h2 {
-      padding: 1em 0 0 2em;
+      padding: 0 var(--box-padding);
     }
+  }
+
+  .studies {
+    border-top: theme.$border;
+  }
+
+  &__youtube .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 1rem;
+    padding: 0 var(--box-padding) 2rem;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
   }
 }

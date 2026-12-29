@@ -43,7 +43,7 @@ object edit {
         .some,
     )(
       div(cls := "account coach-edit box")(
-        h1(widget.titleName(c)),
+        h1(trans.coach.lishogiCoach()),
         postForm(cls := "box__pad form3 async", action := routes.Coach.edit)(
           form3.group(form("picturePath"), trans.profilePicture()) { f =>
             form3.imageUploader(

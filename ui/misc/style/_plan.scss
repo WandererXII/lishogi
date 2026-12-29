@@ -7,8 +7,6 @@
 @use 'pkg:common/theme';
 
 .plan {
-  grid-gap: variables.$block-gap;
-
   .banner {
     @extend %box-radius-top, %flex-center-nowrap;
 
@@ -204,6 +202,7 @@
 
   .recent-patrons {
     display: none;
+    padding-right: variables.$block-gap;
 
     @include breakpoint.breakpoint(media-queries.$mq-medium) {
       display: block;

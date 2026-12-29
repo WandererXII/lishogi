@@ -8,59 +8,46 @@
     font-size: 1.2em;
   }
 
-  &__side {
-    @extend %page-text;
+  .none-yet {
+    padding-bottom: 5vh;
+  }
 
-    text-align: center;
-    margin-top: 2rem;
+  .coach-widget {
+    border-top: theme.$border;
 
-    img {
-      width: 140px;
-      height: 140px;
+    &:nth-child(even) {
+      background: theme.$c-bg-zebra;
     }
 
-    h1 {
-      font: 1.95em Roboto;
-      text-transform: uppercase;
-      color: #639b24;
-      white-space: nowrap;
-      margin-bottom: 1em;
-    }
-
-    p {
-      margin-top: 1em;
-      font-size: 1.1em;
+    &:hover {
+      background: theme.$m-accent_bg-box_mix_12;
     }
   }
 
-  &__main {
-    overflow: hidden;
+  &__side {
+    display: flex;
+    flex-direction: column-reverse;
 
-    .none-yet {
-      padding-bottom: 5vh;
+    @include breakpoint.breakpoint(media-queries.$mq-subnav-side) {
+      display: block;
+    }
+  }
+
+  &__about {
+    @extend %flex-column, %page-text;
+
+    gap: 0.8rem;
+    padding: 0 1rem 0.7rem;
+    color: theme.$c-font-page;
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+
+    p {
+      margin: 0;
     }
 
-    .coach-widget {
-      border-top: theme.$border;
-
-      &:nth-child(even) {
-        background: theme.$c-bg-zebra;
-        justify-content: space-between;
-
-        .picture {
-          order: 3;
-        }
-      }
-
-      &:hover {
-        background: theme.$m-accent_bg-box_mix_12;
-      }
-    }
-
-    @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
-      .rating {
-        display: none;
-      }
+    @include breakpoint.breakpoint(media-queries.$mq-subnav-side) {
+      padding: 1.5rem 1.2rem 0 0.8rem;
     }
   }
 }

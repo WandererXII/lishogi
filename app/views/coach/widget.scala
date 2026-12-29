@@ -47,56 +47,48 @@ object widget {
         )
       }
 
-  def apply(c: lila.coach.Coach.WithUser, link: Boolean)(implicit ctx: Context) = {
-    val profile = c.user.profileOrDefault
+  def apply(c: lila.coach.Coach.WithUser, link: Boolean, action: Option[Frag] = None)(implicit
+      ctx: Context,
+  ) = {
+    val profile  = c.user.profileOrDefault
+    val location = profile.nonEmptyLocation
+    val country  = profile.countryInfo
+    val perfs    = c.user.best8Perfs.take(6).filter(c.user.hasEstablishedRating)
     frag(
       link option a(cls := "overlay", href := routes.Coach.show(c.user.username)),
       pic(c),
       div(cls := "overview")(
         (if (link) h2 else h1) (cls := "coach-name")(titleName(c)),
-        c.coach.profile.headline
-          .map { h =>
-            p(
-              cls := s"headline ${if (h.sizeIs < 60) "small"
-                else if (h.sizeIs < 120) "medium"
-                else "large"}",
-            )(h)
-          },
+        c.coach.profile.headline.map { p(cls := "headline")(_) },
         table(
           tbody(
-            tr(
-              th(location()),
+            (location.isDefined || country.isDefined) option tr(
+              th(trans.coach.location()),
               td(
-                profile.nonEmptyLocation.map { l =>
-                  span(cls := "location")(l)
-                },
-                profile.countryInfo.map { country =>
-                  frag(
-                    span(cls := "country")(
-                      flagImage(country.code),
-                      " ",
-                      lila.user.Countries.name(country, ctx.lang),
-                    ),
+                location.map { span(cls := "location")(_) },
+                country.map { country =>
+                  span(cls := "country")(
+                    flagImage(country.code),
+                    " ",
+                    lila.user.Countries.name(country, ctx.lang),
                   )
                 },
               ),
             ),
-            tr(cls := "languages")(
+            c.coach.languages.nonEmpty option tr(
               th(languages()),
               td(c.coach.languages.map(LangList.name) mkString ", "),
             ),
-            tr(cls := "rating")(
+            perfs.nonEmpty option tr(cls := "rating")(
               th(rating()),
               td(
                 a(href := routes.User.show(c.user.username))(
-                  c.user.best8Perfs.take(6).filter(c.user.hasEstablishedRating).map {
-                    showPerfRating(c.user, _)
-                  },
+                  perfs.map { showPerfRating(c.user, _) },
                 ),
               ),
             ),
             c.coach.profile.hourlyRate.map { r =>
-              tr(cls := "rate")(
+              tr(
                 th(hourlyRate()),
                 td(r),
               )
@@ -104,18 +96,17 @@ object widget {
             tr(cls := "available")(
               th(availability()),
               td(
-                if (c.coach.available.value) span(accepting())
-                else span(notAccepting()),
+                if (c.coach.available.value)
+                  span(cls := "text", dataIcon := Icons.correct)(accepting())
+                else notAccepting(),
               ),
             ),
-            c.user.seenAt.map { seen =>
-              tr(cls := "seen")(
-                th,
-                td(trans.lastSeenActive(momentFromNow(seen))),
-              )
-            },
           ),
         ),
+        c.user.seenAt.map { seen =>
+          p(cls := "seen")(trans.lastSeenActive(momentFromNow(seen)))
+        },
+        action,
       ),
     )
   }

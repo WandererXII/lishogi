@@ -17,7 +17,6 @@ object index {
   def apply(
       pager: Paginator[lila.coach.Coach.WithUser],
       lang: Option[Lang],
-      order: lila.coach.CoachPager.Order,
       langCodes: Set[String],
   )(implicit
       ctx: Context,
@@ -27,29 +26,32 @@ object index {
       moreCss = cssTag("misc.coach"),
       moreJs = infiniteScrollTag,
     ) {
-      val langSelections = ("all", trans.allLanguages.txt()) :: lila.i18n.I18nLangPicker
+      val langSelections = (none[String], trans.allLanguages.txt()) :: lila.i18n.I18nLangPicker
         .sortFor(
           (LangList.translatedPopular ++ LangList.untranslated.keys.toList.sortBy(_.code))
             .filter(l => langCodes(l.code)),
           ctx.req,
         )
         .map { l =>
-          l.code -> LangList.name(l)
+          l.code.some -> LangList.name(l)
         }
-      main(cls := "coach-list coach-full-page")(
-        st.aside(cls := "coach-list__side coach-side")(
-          p(
-            becomeACoach(),
-            br,
-            sendApplication(contactEmailLink),
-            br,
-            br,
-            lishogiOnlyFeatures(),
-            br,
-            lishogiNoFees(),
+      main(cls := "page-menu")(
+        st.aside(cls := "page-menu__menu coach-list__side")(
+          st.nav(cls := "subnav")(
+            a(cls := "active", href := routes.Coach.all())(trans.coaches()),
+            isGranted(_.Coach) option a(href := routes.Coach.edit)(editMyCoachProfile()),
+          ),
+          div(cls := "coach-list__about")(
+            !isGranted(_.Coach) option p(
+              becomeACoach(),
+              " ",
+              sendApplication(contactEmailLink),
+            ),
+            p(lishogiOnlyFeatures()),
+            p(lishogiNoFees()),
           ),
         ),
-        div(cls := "coach-list__main coach-main box")(
+        div(cls := "page-menu__content box coach-list")(
           div(cls := "box__top")(
             h1(trans.coaches()),
             div(cls := "box__top__actions")(
@@ -59,22 +61,10 @@ object index {
                 langSelections
                   .map { case (code, name) =>
                     a(
-                      href := routes.Coach.search(code, order.key),
-                      cls  := (code == lang.fold("all")(_.code)).option("current"),
+                      href := routes.Coach.all(code),
+                      cls  := (code == lang.map(_.code)).option("current"),
                     )(name)
                   },
-              ),
-              views.html.base.bits.mselect(
-                "coach-sort",
-                order.name.txt(),
-                lila.coach.CoachPager.Order.all map { o =>
-                  a(
-                    href := routes.Coach.search(lang.fold("all")(_.code), o.key),
-                    cls  := (order == o).option("current"),
-                  )(
-                    o.name(),
-                  )
-                },
               ),
             ),
           ),
@@ -90,7 +80,7 @@ object index {
               pager,
               np =>
                 addQueryParameter(
-                  routes.Coach.search(lang.fold("all")(_.code), order.key).url,
+                  routes.Coach.all(lang.map(_.code)).url,
                   "page",
                   np,
                 ),

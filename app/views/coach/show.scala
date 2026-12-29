@@ -50,36 +50,39 @@ object show {
         )
         .some,
     ) {
-      main(cls := "coach-show coach-full-page")(
-        st.aside(cls := "coach-show__side coach-side")(
-          a(cls := "button button-empty", href := routes.User.show(c.user.username))(
-            viewXProfile(c.user.username),
-          ),
-          if (ctx.me.exists(c.coach.is))
-            frag(
-              if (c.coach.isListed) p(thisPageIsNowPublic())
-              else frag(thisPageIsNotPublicYet(), " "),
-              a(href := routes.Coach.edit, cls := "text", dataIcon := Icons.pencil)(
-                editMyCoachProfile(),
-              ),
-            )
-          else
-            ctx.noKid option a(
-              cls      := "text button button-empty",
-              dataIcon := Icons.talk,
-              href     := s"${routes.Msg.convo(c.user.username)}",
-            )(sendPM()),
+      val isMe = ctx.me.exists(c.coach.is)
+      val sections = List(
+        section(aboutMe(), profile.description),
+        section(playingExperience(), profile.playingExperience),
+        section(teachingExperience(), profile.teachingExperience),
+        section(otherExperiences(), profile.otherExperience),
+        section(bestSkills(), profile.skills),
+        section(teachingMethod(), profile.methodology),
+      ).flatten
+      main(cls := "page-menu")(
+        st.nav(cls := "page-menu__menu subnav")(
+          a(href := routes.Coach.all())(trans.coaches()),
+          a(cls := "active", href := routes.Coach.show(c.user.username))(widget.titleName(c)),
+          isMe option a(href := routes.Coach.edit)(editMyCoachProfile()),
+          div(cls := "sep"),
+          a(href := routes.User.show(c.user.username))(viewXProfile(c.user.username)),
         ),
-        div(cls := "coach-show__main coach-main box")(
-          div(cls := "coach-widget")(widget(c, link = false)),
-          div(cls := "coach-show__sections")(
-            section(aboutMe(), profile.description),
-            section(playingExperience(), profile.playingExperience),
-            section(teachingExperience(), profile.teachingExperience),
-            section(otherExperiences(), profile.otherExperience),
-            section(bestSkills(), profile.skills),
-            section(teachingMethod(), profile.methodology),
+        div(cls := "page-menu__content box coach-show")(
+          isMe option p(cls := s"coach-show__status${c.coach.isListed ?? " public"}")(
+            if (c.coach.isListed) thisPageIsNowPublic() else thisPageIsNotPublicYet(),
           ),
+          div(cls := "coach-widget")(
+            widget(
+              c,
+              link = false,
+              action = (!isMe && ctx.noKid) option a(
+                cls      := "coach-message button text",
+                dataIcon := Icons.talk,
+                href     := s"${routes.Msg.convo(c.user.username)}",
+              )(sendPM()),
+            ),
+          ),
+          sections.nonEmpty option div(cls := "coach-show__sections")(sections),
           studies.nonEmpty option st.section(cls := "coach-show__studies")(
             h2(publicStudies()),
             div(cls := "studies")(
@@ -97,8 +100,6 @@ object show {
             div(cls := "list")(
               profile.youtubeUrls.map { url =>
                 iframe(
-                  width               := "256",
-                  height              := "192",
                   src                 := url.value,
                   attr("frameborder") := "0",
                   frame.allowfullscreen,

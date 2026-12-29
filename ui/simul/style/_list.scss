@@ -7,8 +7,7 @@
 .simul-list {
   &__help {
     color: theme.$c-font-page;
-    max-width: 350px;
-    margin: 1rem variables.$block-gap 0 0;
+    padding: 1rem variables.$block-gap 0 0;
 
     img {
       @extend %box-radius;

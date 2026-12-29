@@ -1,15 +1,16 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/icons';
+@use 'pkg:common/abstract/fluid-size';
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/mixins';
 @use 'pkg:common/theme';
-@use 'local';
+
+$pic-size: 240px;
+$pic-size-small: 88px;
 
 .coach-widget {
   position: relative;
   display: flex;
-  height: 300px;
 
   @include mixins.transition;
 
@@ -18,97 +19,99 @@
   }
 
   .picture {
+    flex: 0 0 $pic-size;
+    width: $pic-size;
+    min-height: $pic-size;
     background-color: theme.$c-brag;
-    height: 300px;
-    width: 300px;
     object-fit: cover;
   }
 
   .overview {
-    flex: 1;
-    margin: 1.3em 2.5vw 0 2.5vw;
-  }
+    @extend %flex-column;
 
-  @include breakpoint.breakpoint(media-queries.$mq-not-x-small) {
-    flex-direction: column;
-  }
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1.2rem var(--box-padding) 1.2rem 2.5vw;
+    overflow-wrap: anywhere;
 
-  @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
-    .picture {
-      width: 100vw;
-      height: 100vw;
+    p {
+      margin: 0;
     }
   }
 
   .coach-name {
     @extend %roboto;
 
-    font-size: 2em;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    margin: 0 0 0.6rem 0;
+    margin: 0;
+
+    @include fluid-size.fluid-size('font-size', 22px, 34px);
   }
 
   .headline {
     font-style: italic;
-    font-size: 1.2em;
-    margin: 0 0 1.5em 0;
-
-    &.medium {
-      font-size: 1em;
-      margin-bottom: 0.8em;
-    }
-
-    &.large {
-      font-size: 0.9em;
-      margin-bottom: 0.7em;
-    }
+    font-size: 1.1em;
   }
 
   table {
     line-height: 1.7;
+  }
 
-    th {
-      color: theme.$c-font-dim;
-      padding-right: 1.2em;
-      text-align: right;
+  th {
+    color: theme.$c-font-dim;
+    padding-right: 1.2em;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: normal;
+
+    @include breakpoint.breakpoint(media-queries.$mq-x-small) {
+      white-space: nowrap;
+    }
+  }
+
+  .rating a {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.8em;
+    color: theme.$c-font;
+  }
+
+  .location {
+    margin-right: 0.5em;
+  }
+
+  img.flag {
+    height: 1.2em;
+    margin-left: 0;
+  }
+
+  .available [data-icon]::before {
+    color: theme.$c-good;
+  }
+
+  .seen {
+    color: theme.$c-font-dim;
+
+    time {
+      font-size: inherit;
+      opacity: inherit;
+    }
+  }
+
+  @include breakpoint.breakpoint(media-queries.$mq-not-x-small) {
+    .picture {
+      flex-basis: $pic-size-small;
+      margin: 1.2rem 0 0 var(--box-padding);
+      width: $pic-size-small;
+      min-height: 0;
+      height: $pic-size-small;
+      border-radius: 50%;
     }
 
-    .seen {
-      color: theme.$c-font-dim;
-
-      time {
-        font-size: inherit;
-        opacity: inherit;
-      }
-    }
-
-    .rating td {
-      @extend %flex-center;
-
-      a {
-        display: flex;
-        color: theme.$c-font;
-      }
-    }
-
-    .location {
-      margin-right: 0.5em;
-    }
-
-    img.flag {
-      height: 1.2em;
-      margin-left: 0;
-    }
-
-    .available {
-      span[data-icon='#{icons.$correct}']::before {
-        color: theme.$c-good;
-      }
-    }
-
-    [data-icon] {
-      @extend %flex-center;
+    .overview {
+      padding-left: 1rem;
     }
   }
 }

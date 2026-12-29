@@ -1,11 +1,12 @@
 package controllers
 
+import scala.annotation.nowarn
+
 import play.api.mvc._
 import views._
 
 import lila.api.Context
 import lila.app._
-import lila.coach.CoachPager
 import lila.coach.CoachProfileForm
 import lila.coach.{ Coach => CoachModel }
 
@@ -13,18 +14,21 @@ final class Coach(env: Env) extends LilaController(env) {
 
   private def api = env.coach.api
 
-  def all(page: Int) = search("all", CoachPager.Order.Login.key, page)
-
-  def search(l: String, o: String, page: Int) =
+  def all(l: Option[String], page: Int) =
     Open { implicit ctx =>
       pageHit
-      val order = CoachPager.Order(o)
-      val lang  = (l != "all") ?? play.api.i18n.Lang.get(l)
-      env.coach.api.allLanguages flatMap { langCodes =>
-        env.coach.pager(lang, order, page) map { pager =>
-          Ok(html.coach.index(pager, lang, order, langCodes))
+      val lang = l flatMap play.api.i18n.Lang.get
+      api.allLanguages flatMap { langCodes =>
+        env.coach.pager(lang, page) map { pager =>
+          Ok(html.coach.index(pager, lang, langCodes))
         }
       }
+    }
+
+  // links from when the list could be sorted
+  def sorted(l: String, @nowarn("cat=unused") order: String) =
+    Action {
+      MovedPermanently(routes.Coach.all(l.some.filter(_ != "all")).url)
     }
 
   def show(username: String) =

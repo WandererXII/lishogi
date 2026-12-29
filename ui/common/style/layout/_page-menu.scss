@@ -1,6 +1,7 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use '../abstract/extends';
 @use '../abstract/media-queries';
+@use '../abstract/variables';
 @use '../component/subnav';
 
 .page-menu {
@@ -20,14 +21,18 @@
     min-width: 100px;
 
     /* same width no matter how long the labels are */
-    &.subnav {
-      @include breakpoint.breakpoint(media-queries.$mq-subnav-side) {
-        width: calc(160px + 2vw);
+    @include breakpoint.breakpoint(media-queries.$mq-subnav-side) {
+      width: variables.$page-menu-width;
 
-        a {
-          white-space: normal;
-          overflow-wrap: anywhere;
-        }
+      /* leaves room for the subnav margin */
+      &.subnav {
+        width: calc(#{variables.$page-menu-width} - 10px);
+      }
+
+      &.subnav a,
+      .subnav a {
+        white-space: normal;
+        overflow-wrap: anywhere;
       }
     }
   }

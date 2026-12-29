@@ -19,9 +19,8 @@ final class CoachPager(
 
   import BsonHandlers._
   import Coach.{ BSONFields => F }
-  import CoachPager._
 
-  def apply(lang: Option[Lang], order: Order, page: Int): Fu[Paginator[Coach.WithUser]] = {
+  def apply(lang: Option[Lang], page: Int): Fu[Paginator[Coach.WithUser]] = {
     val adapter = new Adapter[Coach](
       collection = coll,
       selector = $doc(
@@ -31,7 +30,7 @@ final class CoachPager(
         $doc(F.languages -> l.code)
       },
       projection = none,
-      sort = order.predicate,
+      sort = $sort desc F.userSeenAt,
     ) mapFutureList withUsers
     Paginator(
       adapter = adapter,
@@ -54,38 +53,4 @@ final class CoachPager(
         Coach.WithUser(coach, user)
       }
     }
-}
-
-object CoachPager {
-
-  sealed abstract class Order(
-      val key: String,
-      val name: lila.i18n.I18nKey,
-      val predicate: Bdoc,
-  )
-
-  object Order {
-    case object Login
-        extends Order(
-          "login",
-          lila.i18n.I18nKeys.coach.lastLogin,
-          $sort desc Coach.BSONFields.userSeenAt,
-        )
-    case object LishogiRating
-        extends Order(
-          "rating",
-          lila.i18n.I18nKeys.coach.lishogiRating,
-          $sort desc Coach.BSONFields.userRating,
-        )
-    case object Alphabetical
-        extends Order(
-          "alphabetical",
-          lila.i18n.I18nKeys.coach.alphabetical,
-          $sort asc Coach.BSONFields.id,
-        )
-
-    val default                   = Login
-    val all                       = List(Login, LishogiRating, Alphabetical)
-    def apply(key: String): Order = all.find(_.key == key) | default
-  }
 }

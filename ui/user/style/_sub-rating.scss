@@ -2,7 +2,6 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/mixins';
-@use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
 
 .sub-ratings {
@@ -11,8 +10,8 @@
   .perf-item {
     @extend %box-radius, %flex-center-nowrap, %page-text;
 
-    padding: 0.7em variables.$block-gap 0.7em 0.4em;
-    white-space: nowrap;
+    position: relative;
+    padding: 0.7em 0.4em;
     margin-bottom: 0.25rem;
 
     @include mixins.transition;
@@ -51,10 +50,9 @@
 
     > div {
       flex: 1 1 100%;
+      min-width: 0;
 
       @extend %flex-column;
-
-      margin-right: 0.5em;
     }
 
     .perf-cnt,
@@ -66,7 +64,9 @@
       margin-left: 0.35em;
     }
 
-    i {
+    > i {
+      position: absolute;
+      right: 0.5em;
       font-size: 0.75em;
       opacity: 0.2;
       color: theme.$c-font-dim;
@@ -101,11 +101,11 @@
   h3 {
     @extend %roboto;
 
-    font-size: 1.1em;
+    font-size: 1em;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
     margin: 0;
-    display: inline-block;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   strong {
