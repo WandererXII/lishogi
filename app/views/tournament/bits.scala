@@ -15,9 +15,9 @@ object bits {
     val all = if (active == "finished") Order.allButHot else Order.all
     views.html.base.bits.mselect(
       "orders",
-      span(order.name()),
+      trans.search.sortBy.txt(),
       all map { o =>
-        a(href := url(o.key), cls := (order == o).option("current"))(o.name())
+        views.html.base.bits.MselectItem(url(o.key).url, o.name.txt(), order == o)
       },
     )
   }

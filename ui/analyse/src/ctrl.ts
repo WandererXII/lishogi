@@ -12,7 +12,6 @@ import throttle from 'common/throttle';
 import { debounce } from 'common/timings';
 import * as game from 'game';
 import { i18n, i18nFormat, i18nPluralSame } from 'i18n';
-import { i18nVariant } from 'i18n/variant';
 import { plyColor, usiToRole } from 'shogi/common';
 import { isImpasse as impasse } from 'shogi/impasse';
 import { makeNotation } from 'shogi/notation';
@@ -464,12 +463,11 @@ export default class AnalyseCtrl {
         this.reloadData(data, false);
         this.localWork = true;
         const icon = getPerfIcon(data.game.variant.key);
-        document.querySelectorAll<HTMLElement>('.mselect__label span').forEach(el => {
+        document.querySelectorAll<HTMLElement>('.analyse__side .mselect').forEach(el => {
           el.dataset.icon = icon;
-          el.textContent = i18nVariant(data.game.variant.key);
-        });
-        document.querySelectorAll<HTMLElement>('nav.mselect__list a').forEach(el => {
-          el.classList.toggle('current', el.dataset.icon === icon);
+          el.querySelectorAll('option').forEach(option => {
+            option.defaultSelected = option.selected = option.dataset.icon === icon;
+          });
         });
         this.userJump(this.mainlinePathToPly(this.tree.lastPly()));
         this.redraw();

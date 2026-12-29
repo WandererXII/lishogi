@@ -90,18 +90,6 @@
     flex: 1 1 auto;
     font-size: 1.2em;
     min-width: 10rem;
-
-    &__label::after {
-      margin-left: 0.6em;
-    }
-  }
-
-  .mselect {
     height: $top-height;
-    white-space: nowrap;
-  }
-
-  .mselect__label {
-    height: 100%;
   }
 }

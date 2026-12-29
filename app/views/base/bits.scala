@@ -6,20 +6,35 @@ import play.api.i18n.Lang
 import shogi.format.forsyth.Sfen
 import shogi.variant.Variant
 
+import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
 
 object bits {
 
-  def mselect(id: String, current: Frag, items: List[Frag]) =
-    div(cls := "mselect")(
-      input(
-        tpe   := "checkbox",
-        cls   := "mselect__toggle fullscreen-toggle",
-        st.id := s"mselect-$id",
+  case class MselectItem(
+      url: String,
+      name: String,
+      current: Boolean,
+      icon: Option[String] = None,
+  )
+
+  // site/src/init.ts opens the url of the picked item
+  def mselect(id: String, label: String, items: List[MselectItem]) =
+    div(cls := "mselect", dataIcon := items.find(_.current).flatMap(_.icon))(
+      st.select(
+        st.id              := s"mselect-$id",
+        cls                := "mselect__select",
+        attr("aria-label") := label,
+        autocomplete       := "off",
+      )(
+        items map { item =>
+          option(
+            value    := item.url,
+            dataIcon := item.icon,
+            item.current option selected,
+          )(item.name)
+        },
       ),
-      label(`for` := s"mselect-$id", cls := "mselect__label")(current),
-      label(`for` := s"mselect-$id", cls := "fullscreen-mask"),
-      st.nav(cls := "mselect__list")(items),
     )
 
   lazy val stage = a(

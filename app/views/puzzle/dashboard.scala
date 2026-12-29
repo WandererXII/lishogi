@@ -121,13 +121,15 @@ object dashboard {
               strong(subtitle),
             ),
             views.html.base.bits.mselect(
-              s"${baseClass}__day-select box__top__actions",
-              span(trans.nbDays.pluralSame(days)),
+              "puzzle-days",
+              trans.insights.period.txt(),
               PuzzleDashboard.dayChoices map { d =>
-                a(
-                  cls := (d == days).option("current"),
-                  href := s"${routes.Puzzle.dashboard(d, path)}${!(ctx is user) ?? s"?u=${user.username}"}",
-                )(trans.nbDays.pluralSame(d))
+                views.html.base.bits.MselectItem(
+                  url =
+                    s"${routes.Puzzle.dashboard(d, path)}${!(ctx is user) ?? s"?u=${user.username}"}",
+                  name = trans.nbDays.pluralSameTxt(d),
+                  current = d == days,
+                )
               },
             ),
           ),

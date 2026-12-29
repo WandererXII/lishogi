@@ -17,6 +17,7 @@ import { studyModal } from 'game/view/post-game-study';
 import { renderResult } from 'game/view/result';
 import { i18n, i18nPluralSame } from 'i18n';
 import { i18nVariant } from 'i18n/variant';
+import { RULES } from 'shogiops/constants';
 import { parseSfen } from 'shogiops/sfen';
 import { h, type VNode } from 'snabbdom';
 import { path as treePath } from 'tree';
@@ -248,6 +249,26 @@ function scrollToElement(selector: string) {
   document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+function variantSelect(current: VariantKey): VNode {
+  return h(
+    'select.mselect__select',
+    { key: current, attrs: { 'aria-label': i18n('variant'), autocomplete: 'off' } },
+    RULES.map(variant =>
+      h(
+        'option',
+        {
+          attrs: {
+            value: `/analysis/${variant}`,
+            selected: variant === current,
+            'data-icon': getPerfIcon(variant),
+          },
+        },
+        i18nVariant(variant),
+      ),
+    ),
+  );
+}
+
 function allControls(ctrl: AnalyseCtrl) {
   const menu = {
     act: 'menu',
@@ -277,6 +298,7 @@ function allControls(ctrl: AnalyseCtrl) {
               icon: getPerfIcon(ctrl.data.game.variant.key),
               text: i18nVariant(ctrl.data.game.variant.key),
               cls: { 'variant-selector': true, text: true },
+              select: ctrl.synthetic ? variantSelect(ctrl.data.game.variant.key) : undefined,
             },
             practice,
             menu,
@@ -321,8 +343,6 @@ function allControls(ctrl: AnalyseCtrl) {
       } else if (act === 'practice') {
         ctrl.togglePractice();
         ctrl.redraw();
-      } else if (act === 'variant-selector') {
-        document.querySelector<HTMLElement>('.mselect__label')?.click();
       } else if (act === 'members') {
         ctrl.study?.vm.toolTab('members');
         ctrl.redraw();

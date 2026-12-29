@@ -57,13 +57,14 @@ object index {
             div(cls := "box__top__actions")(
               views.html.base.bits.mselect(
                 "coach-lang",
-                lang.fold(trans.allLanguages.txt())(LangList.name),
+                trans.language.txt(),
                 langSelections
                   .map { case (code, name) =>
-                    a(
-                      href := routes.Coach.all(code),
-                      cls  := (code == lang.map(_.code)).option("current"),
-                    )(name)
+                    views.html.base.bits.MselectItem(
+                      url = routes.Coach.all(code).url,
+                      name = name,
+                      current = code == lang.map(_.code),
+                    )
                   },
               ),
             ),

@@ -19,7 +19,7 @@ $top-height: 3.2rem;
     }
 
     .search {
-      flex: 3 1 auto;
+      flex: 3 1 10rem;
       display: flex;
 
       input {
@@ -43,12 +43,9 @@ $top-height: 3.2rem;
     }
 
     .mselect {
-      flex: 1 1 5rem;
+      flex: 1 0 auto;
+      max-width: 100%;
       font-size: 1.2em;
-
-      &__label::after {
-        margin-left: 0.6em;
-      }
     }
 
     .new-study {
@@ -63,10 +60,6 @@ $top-height: 3.2rem;
     .mselect {
       height: $top-height;
       white-space: nowrap;
-    }
-
-    .mselect__label {
-      height: 100%;
     }
 
     .new-study .button {

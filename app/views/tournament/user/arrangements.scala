@@ -14,8 +14,8 @@ object arrangements {
       ctx: Context,
   ) = {
     val orders = List(
-      ("upcoming", trans.broadcast.upcoming()),
-      ("updated", trans.study.recentlyUpdated()),
+      ("upcoming", trans.broadcast.upcoming.txt()),
+      ("updated", trans.study.recentlyUpdated.txt()),
     )
     val curOrder = orders.find(_._1 == order).getOrElse(orders.head)
 
@@ -35,9 +35,13 @@ object arrangements {
             h1(title),
             views.html.base.bits.mselect(
               "arrangements-orders",
-              span(curOrder._2),
-              orders map { o =>
-                a(href := s"${routes.UserTournament.arrangements(o._1, 1)}")(o._2)
+              trans.search.sortBy.txt(),
+              orders map { case (key, name) =>
+                views.html.base.bits.MselectItem(
+                  routes.UserTournament.arrangements(key, 1).url,
+                  name,
+                  key == curOrder._1,
+                )
               },
             ),
           ),

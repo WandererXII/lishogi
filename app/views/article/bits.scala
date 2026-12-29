@@ -18,18 +18,16 @@ object bits {
   )(implicit ctx: Context) = {
     views.html.base.bits.mselect(
       "langs",
-      if (Article.Lang.allCode == langCode) trans.allLanguages.txt()
-      else span(LangList.nameByStr(langCode)),
+      trans.language.txt(),
       ((
         Article.Lang.allCode,
         trans.allLanguages.txt(),
       ) :: LangList.allByLangCodesSorted.toList) map { case (code, name) =>
         val url = listUrl(code).url
-        a(
-          href := categoryKey.fold(url)(addQueryParameter(url, "category", _)),
-          cls  := (langCode == code).option("current"),
-        )(
-          name,
+        views.html.base.bits.MselectItem(
+          url = categoryKey.fold(url)(addQueryParameter(url, "category", _)),
+          name = name,
+          current = langCode == code,
         )
       },
     )

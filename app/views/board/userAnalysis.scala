@@ -47,15 +47,14 @@ object userAnalysis {
         pov.game.synthetic option st.aside(cls := "analyse__side")(
           views.html.base.bits.mselect(
             "analyse-variant",
-            span(cls := "text", dataIcon := variantIcon(pov.game.variant))(
-              span(cls := "inner")(variantName(pov.game.variant)),
-            ),
+            trans.variant.txt(),
             shogi.variant.Variant.all.map { v =>
-              a(
-                dataIcon := variantIcon(v),
-                cls      := (pov.game.variant == v).option("current"),
-                href     := routes.UserAnalysis.parseArg(v.key),
-              )(span(cls := "inner")(variantName(v)))
+              views.html.base.bits.MselectItem(
+                url = routes.UserAnalysis.parseArg(v.key).url,
+                name = variantName(v),
+                current = pov.game.variant == v,
+                icon = variantIcon(v).some,
+              )
             },
           ),
         ),

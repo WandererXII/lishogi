@@ -287,6 +287,17 @@ export function init(): void {
       link.querySelector('span')!.textContent = count > 0 ? `${count}` : '';
     });
 
+    delegate<HTMLSelectElement>(mainWrap, 'change', '.mselect__select', select => {
+      location.href = select.value;
+    });
+    // going back can restore the page with the picked option still selected
+    window.addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      document.querySelectorAll<HTMLOptionElement>('.mselect__select option').forEach(option => {
+        option.selected = option.defaultSelected;
+      });
+    });
+
     mousetrap.bind('esc', () => {
       const closeButtons = document.querySelectorAll<HTMLElement>('#modal-wrap .close');
       closeButtons.forEach(button => {

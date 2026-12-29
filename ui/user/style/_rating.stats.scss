@@ -24,11 +24,11 @@
   }
 
   .mselect {
-    display: inline-block;
+    display: inline-flex;
+    vertical-align: middle;
 
-    &__list > * {
+    option {
       font-size: 1.3rem;
-      padding: 0.3em 1em 0.3em 0.7em;
     }
   }
 

@@ -20,9 +20,9 @@ object bits {
       else Order.all
     views.html.base.bits.mselect(
       "orders",
-      span(order.name()),
+      trans.search.sortBy.txt(),
       orders map { o =>
-        a(href := url(langCode, o.key), cls := (order == o).option("current"))(o.name())
+        views.html.base.bits.MselectItem(url(langCode, o.key).url, o.name.txt(), order == o)
       },
     )
   }
@@ -32,13 +32,10 @@ object bits {
   ) = {
     views.html.base.bits.mselect(
       "langs",
-      if (langCode == "all") trans.allLanguages.txt()
-      else span(lila.i18n.LangList.nameByStr(langCode)),
+      trans.language.txt(),
       (("all", trans.allLanguages.txt()) :: lila.i18n.LangList.allByLangCodesSorted.toList) map {
         case (code, name) =>
-          a(href := url(code, order.key), cls := (langCode == code).option("current"))(
-            name,
-          )
+          views.html.base.bits.MselectItem(url(code, order.key).url, name, langCode == code)
       },
     )
   }

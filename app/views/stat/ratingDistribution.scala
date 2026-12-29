@@ -33,13 +33,14 @@ object ratingDistribution {
             trans.monthlyPerfTypeRatingDistribution(
               views.html.base.bits.mselect(
                 "variant-stats",
-                span(perfType.trans),
+                trans.variant.txt(),
                 PerfType.leaderboardable map { pt =>
-                  a(
-                    dataIcon := pt.icon,
-                    cls      := (perfType == pt).option("current"),
-                    href     := routes.Stat.ratingDistribution(pt.key),
-                  )(pt.trans)
+                  views.html.base.bits.MselectItem(
+                    url = routes.Stat.ratingDistribution(pt.key).url,
+                    name = pt.trans,
+                    current = perfType == pt,
+                    icon = pt.icon.some,
+                  )
                 },
               ),
             ),

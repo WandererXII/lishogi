@@ -93,6 +93,7 @@ interface Button {
   title?: string;
   icon?: string;
   text?: string;
+  select?: VNode; // invisible, covers the button
   expanded?: boolean;
   cls?: Record<string, boolean>;
 }
@@ -114,7 +115,7 @@ function createButton(b: Button | undefined): MaybeVNode {
         'data-icon': b.icon || false,
       },
     },
-    b.text,
+    [b.text, b.select],
   );
 }
 

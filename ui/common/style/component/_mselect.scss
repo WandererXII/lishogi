@@ -1,100 +1,106 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
 @use '../abstract/extends';
 @use '../abstract/icons';
-@use '../abstract/mixins';
-@use '../abstract/uniboard';
-@use '../abstract/variables';
-@use '../abstract/z-index' as z;
 @use '../theme/generated/theme';
 
 .mselect {
   position: relative;
+  display: flex;
   white-space: nowrap;
 
-  &__toggle {
-    @include mixins.hide;
+  &[data-icon]::before,
+  &::after {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+    pointer-events: none;
   }
 
-  &__label {
-    @extend %box-radius, %flex-between;
+  &[data-icon]::before {
+    inset-inline-start: 0.8rem;
+  }
 
-    background: theme.$c-bg-input;
-    border: theme.$border;
-    flex-flow: row nowrap;
-    padding: 0.3rem 0.3rem 0.3rem 1rem;
+  &::after {
+    @extend %data-icon;
+
+    content: icons.$expand;
+    inset-inline-end: 0.8rem;
+    font-size: 70%;
+    color: theme.$c-font;
+  }
+
+  &__select {
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding-block: 0.3rem;
+    padding-inline: 1rem calc(1.2rem + 0.8em);
+    text-overflow: ellipsis;
     cursor: pointer;
 
-    &::after {
-      @extend %data-icon;
-
-      content: icons.$expand;
-      font-size: 70%;
-      color: theme.$c-font;
-      margin-left: 0.4em;
-      margin-inline: 0.4em 0;
+    &:hover {
+      border-color: theme.$c-font-dimmer;
     }
   }
 
-  &__toggle:checked ~ .mselect__label {
-    @include mixins.transition(opacity);
+  &[data-icon] &__select {
+    padding-inline-start: calc(1.6rem + 1.2em);
+  }
+}
 
-    opacity: 0;
+// browsers that can style the list, others show their native one
+@supports (appearance: base-select) {
+  .mselect__select,
+  .mselect__select::picker(select) {
+    appearance: base-select;
   }
 
-  &__list {
-    @extend %base-font, %box-radius, %flex-column;
+  .mselect__select {
+    align-items: center;
 
-    position: absolute;
-    top: 0;
-    left: 0;
-    min-width: 100%;
-    max-height: 60vh;
-    overflow-y: auto;
-    z-index: z.get('mselect');
-    background: theme.$c-bg-popup;
-    transform: scale(1, 0);
-    transform-origin: top;
-    border: theme.$border;
+    &::picker-icon {
+      display: none;
+    }
 
-    @include mixins.transition(transform);
+    &::picker(select) {
+      @extend %box-radius;
 
-    a {
-      @include mixins.transition;
-
-      white-space: nowrap;
-      display: block;
-      padding: 0.45rem calc(1rem - 6px);
-      color: theme.$c-font;
+      max-height: min(60vh, 24rem);
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: theme.$c-font-dimmer transparent;
+      margin: 4px 0;
+      padding: 0.3rem;
       background: theme.$c-bg-popup;
-
-      &:hover {
-        @extend %metal-hover;
-      }
-
-      &.current {
-        color: theme.$c-primary-over;
-        background: theme.$c-primary;
-      }
-
-      &::before {
-        margin-right: 0.4em;
-      }
-
-      opacity: 0;
+      backdrop-filter: blur(10px);
+      border: theme.$border;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
-    .mselect__toggle:checked ~ & {
-      transform: scale(1, 1);
+    option {
+      @extend %box-radius;
 
-      @include breakpoint.breakpoint(uniboard.$mq-col1-uniboard) {
-        position: fixed;
-        top: 50%;
-        transform: translateY(-50%) scale(1, 1);
+      padding: 0.45rem 0.9rem;
+      background: none;
+      color: theme.$c-font;
+
+      &::checkmark {
+        display: none;
       }
 
-      > * {
-        opacity: 1;
-        transition: opacity 125ms ease-in-out 125ms;
+      &:hover,
+      &:focus-visible {
+        background: theme.$m-font-dim_c-alpha_20;
+        color: theme.$c-font-clear;
+        outline: none;
+      }
+
+      &:checked {
+        color: theme.$c-font-clearer;
+        font-weight: bold;
+        border-radius: 0;
+        box-shadow: inset 3px 0 0 theme.$c-primary;
       }
     }
   }
