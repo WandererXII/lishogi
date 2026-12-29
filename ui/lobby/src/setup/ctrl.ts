@@ -66,6 +66,8 @@ export default class SetupCtrl {
     if (key === 'handicap') {
       this.data.sfen = value as string;
       this.invalidSfen = false;
+      if (this.key === 'hook')
+        this.data.position = value ? Position.fromPosition : Position.initial;
       this.redraw();
     } else if (key === 'sfen') {
       this.data.handicap =
@@ -158,6 +160,11 @@ export default class SetupCtrl {
 
   canChooseColor(): boolean {
     return this.key !== 'hook' || this.data.mode !== Mode.Rated;
+  }
+
+  // the giver of a lobby handicap has to be known before someone joins
+  canChooseRandom(): boolean {
+    return this.key !== 'hook' || !this.hasSfen();
   }
 
   isAnon(): boolean {
@@ -273,6 +280,16 @@ export default class SetupCtrl {
       this.data = SetupCtrl.defaultData;
     }
 
+    // lobby offers can only start from a known handicap
+    if (key === 'hook') {
+      this.data.handicap =
+        (this.hasSfen() &&
+          findHandicap({ rules: this.variantKey(), sfen: this.data.sfen })?.sfen) ||
+        '';
+      this.data.sfen = this.data.handicap;
+      this.data.position = this.data.handicap ? Position.fromPosition : Position.initial;
+    }
+
     this.updateData();
 
     this.validateSfen();
@@ -319,7 +336,7 @@ export default class SetupCtrl {
   };
 
   submit = (color: Color | 'random'): void => {
-    if (!this.canSubmit()) return;
+    if (!this.canSubmit() || (color === 'random' && !this.canChooseRandom())) return;
     const key = this.key;
     const formId = this.formId;
     const isCurrent = () => this.isOpen && this.formId === formId;
@@ -336,7 +353,8 @@ export default class SetupCtrl {
       increment: this.data.increment,
       periods: this.data.periods,
       days: Math.max(this.data.days, 1),
-      sfen: this.data.position === Position.fromPosition ? this.data.sfen : '',
+      [key === 'hook' ? 'handicap' : 'sfen']:
+        this.data.position === Position.fromPosition ? this.data.sfen : '',
       level: this.data.level,
       mode: this.data.mode,
       proMode: this.data.proMode,
@@ -357,6 +375,7 @@ export default class SetupCtrl {
       })
       .then(data => {
         if (key === 'hook') {
+          if (!data.hook.seek) this.root.browserTabs.hookCreated(data.hook.id);
           this.root.setTab(postData.timeMode !== TimeMode.RealTime ? 'seeks' : 'real_time');
           if (isCurrent()) this.close();
         } else window.lishogi.redirect(data);

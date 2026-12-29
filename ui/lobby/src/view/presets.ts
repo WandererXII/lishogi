@@ -155,8 +155,7 @@ function isSameHook(h: Hook, clk: string, perf: Perf, ctrl: LobbyController): bo
     h.clock === clk &&
     !!h.u === isAuth &&
     (h.ra === 1) === isAuth &&
-    h.sri !== window.lishogi.sri &&
-    (!isAuth || h.u !== ctrl.data.me?.username) &&
+    h.action !== 'cancel' &&
     (!isAuth || ratingInRange(perf, h.rr, h.rating, ctrl.presetOpts))
   );
 }

@@ -29,6 +29,8 @@ private object HookRepo {
 
   def bySid(sid: String) = hooks find (_.sid has sid)
 
+  def byUserId(userId: String): Vector[Hook] = hooks.filter(_.userId has userId)
+
   def notInSris(sris: Set[Sri]): Vector[Hook] = hooks.filterNot(h => sris(h.sri))
 
   def save(hook: Hook): Unit = {

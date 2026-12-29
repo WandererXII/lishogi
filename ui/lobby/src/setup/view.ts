@@ -97,38 +97,16 @@ function variant(ctrl: SetupCtrl): VNode {
           radioGroup(ctrl, 'position', positionChoicesTranslated),
           ctrl.data.position == Position.fromPosition ? positionInput(ctrl) : undefined,
         ])
-      : undefined,
+      : h('div.setup-position', [
+          handicapSelect(ctrl),
+          ctrl.hasSfen() ? positionBoard(ctrl) : undefined,
+        ]),
   ]);
 }
 
 function positionInput(ctrl: SetupCtrl): VNode {
-  const ja = useJapanese();
-  const handicapLink = ja
-    ? 'https://ja.wikipedia.org/wiki/%E5%B0%86%E6%A3%8B%E3%81%AE%E6%89%8B%E5%90%88%E5%89%B2'
-    : 'https://en.wikipedia.org/wiki/Handicap_(shogi)';
-  const variant = ctrl.variantKey();
-
   return h('div.setup-position-input', [
-    h('div.setup-handicap.select', [
-      h('a.info', {
-        attrs: {
-          href: handicapLink,
-          target: '_blank',
-          'data-icon': icons.infoCircle,
-          title: i18n('handicaps'),
-        },
-      }),
-      h('label', { attrs: { for: 'ls-handicap' } }, `${i18n('handicap')}?:`),
-      select(
-        ctrl,
-        'handicap',
-        findHandicaps({ rules: variant }).map(h => {
-          const name = ja ? h.japaneseName : h.englishName;
-          return [h.sfen, name];
-        }),
-        true,
-      ),
-    ]),
+    handicapSelect(ctrl),
     h('div.setup-sfen', [
       h('a.info', {
         attrs: {
@@ -140,35 +118,70 @@ function positionInput(ctrl: SetupCtrl): VNode {
       }),
       sfenInput(ctrl),
     ]),
-    h(
-      'div.setup-position-board',
-      ctrl.data.sfen
-        ? h(`div.mini-board.v-${ctrl.variantKey()}`, {
-            key: ctrl.data.sfen,
-            hook: {
-              insert: vnode => {
-                initOneWithState(vnode.elm as HTMLElement, {
-                  sfen: ctrl.data.sfen,
-                  orientation: sfenColor(ctrl.data.sfen),
-                  variant: ctrl.variantKey(),
-                });
-              },
-              update: vnode => {
-                const el = vnode.elm as HTMLElement;
-
-                if (!ctrl.data.sfen || parseSfen(ctrl.variantKey(), ctrl.data.sfen, false).isErr)
-                  el.classList.add('none');
-                else {
-                  el.classList.remove('none');
-                  update(el, ctrl.data.sfen);
-                }
-              },
-              destroy: vnode => destroy(vnode.elm as HTMLElement),
-            },
-          })
-        : null,
-    ),
+    positionBoard(ctrl),
   ]);
+}
+
+function handicapChoices(ctrl: SetupCtrl): [string, string][] {
+  const ja = useJapanese();
+  return findHandicaps({ rules: ctrl.variantKey() }).map(h => [
+    h.sfen,
+    ja ? h.japaneseName : h.englishName,
+  ]);
+}
+
+function hookHandicapChoices(ctrl: SetupCtrl): [string, string][] {
+  return [['', i18n('none')], ...handicapChoices(ctrl)];
+}
+
+function handicapSelect(ctrl: SetupCtrl): VNode {
+  const isHook = ctrl.key === 'hook';
+  const handicapLink = useJapanese()
+    ? 'https://ja.wikipedia.org/wiki/%E5%B0%86%E6%A3%8B%E3%81%AE%E6%89%8B%E5%90%88%E5%89%B2'
+    : 'https://en.wikipedia.org/wiki/Handicap_(shogi)';
+  return h('div.setup-handicap.select', [
+    h('a.info', {
+      attrs: {
+        href: handicapLink,
+        target: '_blank',
+        'data-icon': icons.infoCircle,
+        title: i18n('handicaps'),
+      },
+    }),
+    h('label', { attrs: { for: fieldId('handicap') } }, `${i18n('handicap')}${isHook ? '' : '?'}:`),
+    select(ctrl, 'handicap', isHook ? hookHandicapChoices(ctrl) : handicapChoices(ctrl), !isHook),
+  ]);
+}
+
+function positionBoard(ctrl: SetupCtrl): VNode {
+  return h(
+    'div.setup-position-board',
+    ctrl.data.sfen
+      ? h(`div.mini-board.v-${ctrl.variantKey()}`, {
+          key: ctrl.data.sfen,
+          hook: {
+            insert: vnode => {
+              initOneWithState(vnode.elm as HTMLElement, {
+                sfen: ctrl.data.sfen,
+                orientation: sfenColor(ctrl.data.sfen),
+                variant: ctrl.variantKey(),
+              });
+            },
+            update: vnode => {
+              const el = vnode.elm as HTMLElement;
+
+              if (!ctrl.data.sfen || parseSfen(ctrl.variantKey(), ctrl.data.sfen, false).isErr)
+                el.classList.add('none');
+              else {
+                el.classList.remove('none');
+                update(el, ctrl.data.sfen);
+              }
+            },
+            destroy: vnode => destroy(vnode.elm as HTMLElement),
+          },
+        })
+      : null,
+  );
 }
 
 function sfenInput(ctrl: SetupCtrl): VNode {
@@ -303,6 +316,9 @@ function levels(ctrl: SetupCtrl): VNode {
   ]);
 }
 
+const canChoose = (ctrl: SetupCtrl, color: Color | 'random'): boolean =>
+  color === 'random' ? ctrl.canChooseRandom() : ctrl.canChooseColor();
+
 function submitButtons(ctrl: SetupCtrl): VNode {
   const allDisabled = !ctrl.canSubmit();
   return h(
@@ -310,7 +326,7 @@ function submitButtons(ctrl: SetupCtrl): VNode {
     colorChoices
       .map(color => {
         const name = color === 'random' ? i18n('randomColor') : colorName(color, ctrl.isHandicap());
-        const disabled = allDisabled || (color !== 'random' && !ctrl.canChooseColor());
+        const disabled = allDisabled || !canChoose(ctrl, color);
         return h(`div.button-wrap${ctrl.submitted ? '.hidden' : ''}`, [
           h(`button.button.button-clear.color-icon.${color}${disabled ? '.disabled' : ''}`, {
             attrs: {
@@ -351,7 +367,7 @@ function rating(ctrl: SetupCtrl): VNode {
 }
 
 function innerModalNvui(ctrl: SetupCtrl): MaybeVNodes {
-  let color: Color | 'random' = 'random';
+  const nvuiColors = colorChoices.filter(c => c !== 'random' || ctrl.canChooseRandom());
   return [
     h(
       'h2',
@@ -374,7 +390,7 @@ function innerModalNvui(ctrl: SetupCtrl): MaybeVNodes {
             ? h('div', [h('label', { attrs: { for: fieldId('sfen') } }, 'SFEN'), sfenInput(ctrl)])
             : undefined,
         ])
-      : undefined,
+      : selectNvui(ctrl, i18n('handicap'), 'handicap', hookHandicapChoices(ctrl)),
     selectNvui(
       ctrl,
       i18n('timeControl'),
@@ -418,14 +434,11 @@ function innerModalNvui(ctrl: SetupCtrl): MaybeVNodes {
             id: 'ls-color-submit',
             name: 'color',
           },
-          hook: bind('change', e => {
-            color = (e.target as HTMLSelectElement).value as Color | 'random';
-          }),
         },
-        colorChoices.map(c =>
+        nvuiColors.map(c =>
           h(
             'option',
-            { attrs: { value: c, selected: c === 'random' } },
+            { key: c, attrs: { value: c, selected: c === 'random' } },
             c === 'random' ? i18n('randomColor') : colorName(c, ctrl.isHandicap()),
           ),
         ),
@@ -435,7 +448,11 @@ function innerModalNvui(ctrl: SetupCtrl): MaybeVNodes {
         {
           attrs: { type: 'submit', disabled: !ctrl.canSubmit() },
           hook: bind('click', () => {
-            ctrl.submit(color);
+            ctrl.submit(
+              document.querySelector<HTMLSelectElement>('#ls-color-submit')!.value as
+                | Color
+                | 'random',
+            );
           }),
         },
         i18n('createAGame'),

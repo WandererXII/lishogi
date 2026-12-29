@@ -166,9 +166,11 @@ final class LobbySocket(
           lobby ! BiteHook(id, member.sri, member.user)
         }
       }
-    case ("cancel", _) =>
+    case ("cancel", o) =>
       HookLimit(member, cost = 1, msg = "cancel") {
-        lobby ! CancelHook(member.sri)
+        lobby ! (o str "d").fold[Any](CancelHook(member.sri)) {
+          CancelHookById(_, member.sri, member.user)
+        }
       }
     case ("joinSeek", o) if !member.bot =>
       HookLimit(member, cost = 5, msg = s"joinSeek $o") {

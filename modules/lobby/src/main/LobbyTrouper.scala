@@ -73,6 +73,11 @@ final private class LobbyTrouper(
     case CancelHook(sri) =>
       HookRepo bySri sri foreach remove
 
+    case CancelHookById(hookId, sri, user) =>
+      HookRepo byId hookId filter { h =>
+        h.sri == sri || h.userId.exists(id => user.exists(_.id == id))
+      } foreach remove
+
     case CancelSeek(seekId, user) =>
       seekApi.removeBy(seekId, user.id).logFailure(logger) foreach { removed =>
         if (removed) socket ! RemoveSeek(seekId)
@@ -133,7 +138,7 @@ final private class LobbyTrouper(
     case RemoveHooks(hooks) => hooks foreach remove
 
     case RemoveUserHooks(userId) =>
-      HookRepo.vector.filter(_.userId has userId) foreach remove
+      HookRepo byUserId userId foreach remove
 
     case Resync => socket ! HookIds(HookRepo.vector.map(_.id))
 
@@ -155,6 +160,8 @@ final private class LobbyTrouper(
     HookRepo byId hookId filter { biter.canJoin(_, user) } foreach { hook =>
       remove(hook)
       HookRepo bySri sri foreach remove
+      // offers from other tabs or devices would start a second game
+      List(user.map(_.id), hook.userId).flatten foreach { HookRepo byUserId _ foreach remove }
       biter(hook, sri, user) foreach this.!
     }
 

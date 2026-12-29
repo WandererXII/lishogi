@@ -13,6 +13,10 @@
     font-size: 1.5em;
   }
 
+  .mod-zone {
+    @extend %box-radius;
+  }
+
   > :not(.mod-zone) .user-link {
     margin-left: -0.5em;
     font-weight: bold;

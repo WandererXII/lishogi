@@ -4,13 +4,18 @@ import { withinRatingRange } from './util';
 
 export const tabs: Tab[] = ['real_time', 'presets'];
 
+// from this tab or another one
+function isOwn(ctrl: LobbyController, hook: Hook): boolean {
+  if (hook.sri === window.lishogi.sri) return true;
+  return hook.u
+    ? hook.u.toLowerCase() === ctrl.data.me?.username.toLowerCase()
+    : ctrl.browserTabs.isAnonHook(hook.id);
+}
+
 function init(ctrl: LobbyController, hook: Hook): void {
   if (!hook.variant) hook.variant = 'standard';
 
-  if (hook.sri === window.lishogi.sri) hook.action = 'cancel';
-  // own account's hook from another tab: the server won't pair a player with themselves
-  else if (hook.u && hook.u.toLowerCase() === ctrl.data.me?.username.toLowerCase())
-    hook.action = 'unjoinable';
+  if (isOwn(ctrl, hook)) hook.action = 'cancel';
   else {
     const isAuth = !!hook.u;
     const perfRating = ctrl.ratings?.[hook.perf];
@@ -36,6 +41,12 @@ export function setAll(ctrl: LobbyController, hooks: Hook[]): void {
     init(ctrl, h);
   });
   ctrl.data.hooks = hooks;
+}
+
+export function refreshActions(ctrl: LobbyController): void {
+  ctrl.data.hooks.forEach(h => {
+    init(ctrl, h);
+  });
 }
 
 export function remove(ctrl: LobbyController, id: string): void {

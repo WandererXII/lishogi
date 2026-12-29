@@ -2,6 +2,7 @@ import { loadPieceSpriteByVariants } from 'common/assets';
 import { storedProp } from 'common/storage';
 import throttle from 'common/throttle';
 import { wsOnOpen } from 'common/ws';
+import BrowserTabs from './browser-tabs';
 import Filter from './filter';
 import * as hookRepo from './hook-repo';
 import type {
@@ -33,6 +34,7 @@ export default class LobbyController {
   isBot: boolean;
   socket: LobbySocket;
   stores: Stores;
+  browserTabs: BrowserTabs;
   tab: Tab;
   sort: Sort;
   stepHooks: Hook[] = [];
@@ -79,6 +81,7 @@ export default class LobbyController {
     });
 
     this.socket = new LobbySocket(opts.socketSend, this);
+    this.browserTabs = new BrowserTabs(this);
 
     this.stores = makeStores(this.data.me ? this.data.me.username.toLowerCase() : null);
     this.tab = this.isBot ? 'now_playing' : this.stores.tab.get();
@@ -110,7 +113,10 @@ export default class LobbyController {
           })
           .then(res => {
             if (res.hook.seek) this.setTab('seeks', false);
-            else this.setTab('real_time', false);
+            else {
+              this.browserTabs.hookCreated(res.hook.id);
+              this.setTab('real_time', false);
+            }
             this.redraw();
           })
           .catch(xhr.announceFailure);
@@ -226,7 +232,7 @@ export default class LobbyController {
     if (hook.action === 'cancel') {
       hook.disabled = true;
       this.redraw();
-      this.socket.send('cancel', hook.id);
+      this.browserTabs.cancel(hook);
     } else this.askJoin(hook);
   };
 
@@ -279,14 +285,19 @@ export default class LobbyController {
       : preset.timeMode === 2
         ? 'seeks'
         : 'real_time';
-    xhr.setupFromPreset(preset, this.presetOpts).catch(err => {
-      // nothing was created: put the player back where they can try again
-      if (this.currentPresetId === preset.id) this.currentPresetId = undefined;
-      this.redirecting = false;
-      if (this.tab === toTab) this.setTab(fromTab, false);
-      xhr.announceFailure(err);
-      this.redraw();
-    });
+    xhr
+      .setupFromPreset(preset, this.presetOpts)
+      .then(res => {
+        if (toTab === 'real_time') this.browserTabs.hookCreated(res.hook.id);
+      })
+      .catch(err => {
+        // nothing was created: put the player back where they can try again
+        if (this.currentPresetId === preset.id) this.currentPresetId = undefined;
+        this.redirecting = false;
+        if (this.tab === toTab) this.setTab(fromTab, false);
+        xhr.announceFailure(err);
+        this.redraw();
+      });
     if (preset.ai) {
       this.setRedirecting();
     } else {
@@ -307,7 +318,7 @@ export default class LobbyController {
     if (this.data.me) this.refreshNowPlaying();
   };
 
-  private refreshNowPlaying() {
+  refreshNowPlaying(): void {
     xhr.nowPlaying().then(res => {
       this.data.nowPlaying = this.setDeadlines(res.nowPlaying);
       if (res.nbNowPlaying !== undefined) this.data.nbNowPlaying = res.nbNowPlaying;
@@ -368,5 +379,6 @@ export default class LobbyController {
         this.seeksNow();
         break;
     }
+    if (this.tab !== 'presets' && this.tab !== 'seeks') this.reloadSeeks = true;
   };
 }

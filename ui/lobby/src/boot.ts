@@ -49,6 +49,7 @@ export default function boot(
         window.lishogi.pubsub.emit('content_loaded');
       },
       redirect: (e: any) => {
+        ctrl?.browserTabs.gameStarted();
         ctrl?.setRedirecting();
         window.lishogi.redirect(e);
       },
