@@ -5,7 +5,6 @@ import { i18n } from 'i18n';
 import { reload } from './navigation';
 import { pubsub } from './pubsub';
 import { storage as makeStorage } from './storage';
-import { text } from './xhr';
 
 export class StrongSocket implements IStrongSocket {
   private ws: WebSocket | undefined;
@@ -201,9 +200,6 @@ export class StrongSocket implements IStrongSocket {
       case 'versionCheck':
         this.lastVersionTime = performance.now();
         if (this.version !== false && m.d > this.version) {
-          text('POST', '/jsmon/socketVersion', {
-            url: { v: `${window.location.pathname}:${m.d}:${this.version}` },
-          });
           this.debug('socket version mismatch');
           reload();
         }

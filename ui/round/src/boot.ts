@@ -63,11 +63,6 @@ export function boot(
 
   if (data.player.version !== opts.socketVersion) {
     console.error('Socket version mismatch:', data.player.version, opts.socketVersion);
-    setTimeout(() => {
-      window.lishogi.xhr.text('POST', '/jsmon/playerVersion', {
-        url: { v: `${window.location.pathname}:${opts.socketVersion}:${data.player.version}` },
-      });
-    }, 3000);
   }
 
   opts.socketSend = wsConnect(socketUrl, opts.socketVersion, {
