@@ -640,6 +640,11 @@ export default class AnalyseCtrl {
     else this.shogiground.playPremove();
   }
 
+  clearVariations(): void {
+    for (const node of this.mainline) node.children.splice(1);
+    this.userJump(this.tree.longestValidPath(this.path));
+  }
+
   deleteNode(path: Tree.Path): void {
     const node = this.tree.nodeAtPath(path);
     if (!node) return;

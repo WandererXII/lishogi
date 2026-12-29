@@ -688,6 +688,7 @@ declare global {
     | 'handicaps'
     | 'handicap'
     | 'startPosition'
+    | 'clearVariations'
     | 'clearBoard'
     | 'isPrivate'
     | 'profile'

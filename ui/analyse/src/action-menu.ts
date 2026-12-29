@@ -196,6 +196,24 @@ export function view(ctrl: AnalyseCtrl): VNode {
             i18n('continueFromHere'),
           )
         : null,
+      !ctrl.study && ctrl.mainline.some(node => node.children.length > 1)
+        ? h(
+            'button',
+            {
+              attrs: dataIcon(icons.trashBin),
+              hook: bind(
+                'click',
+                () => {
+                  if (!confirm(`${i18n('clearVariations')}?`)) return;
+                  ctrl.actionMenu.open = false;
+                  ctrl.clearVariations();
+                },
+                ctrl.redraw,
+              ),
+            },
+            i18n('clearVariations'),
+          )
+        : null,
       studyButton(ctrl),
     ]),
   ];
