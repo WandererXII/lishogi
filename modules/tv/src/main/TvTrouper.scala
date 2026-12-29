@@ -77,8 +77,14 @@ final private[tv] class TvTrouper(
         } else r
       }.lastOption
       champion match {
-        case Some((_, u, r)) =>
-          channelChampions += (channel -> Tv.Champion(u, r, game.id, game.firstColor))
+        case Some((p, u, r)) =>
+          channelChampions += (channel -> Tv.Champion(
+            u,
+            r,
+            p.provisional,
+            game.id,
+            game.firstColor,
+          ))
           anonymousChannels -= channel
         case None =>
           channelChampions -= channel
@@ -90,12 +96,15 @@ final private[tv] class TvTrouper(
         "channel" -> channel.key,
         "id"      -> game.id,
         "color"   -> game.firstColor.name,
-        "player" -> champion.map { case (_, u, r) =>
-          Json.obj(
-            "name"   -> u.name,
-            "title"  -> u.title,
-            "rating" -> r,
-          )
+        "player" -> champion.map { case (p, u, r) =>
+          Json
+            .obj(
+              "name"   -> u.name,
+              "title"  -> u.title,
+              "rating" -> r,
+            )
+            .add("countryCode" -> u.countryCode)
+            .add("provisional" -> p.provisional)
         },
       )
       Bus.publish(lila.hub.actorApi.tv.TvSelect(game.id, data), "tvSelect")

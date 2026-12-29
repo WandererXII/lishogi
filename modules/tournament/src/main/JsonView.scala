@@ -252,7 +252,7 @@ final class JsonView(
               .obj(
                 "id"     -> pov.gameId,
                 "color"  -> pov.color.name,
-                "op"     -> gameUserJson(pov.opponent.userId, pov.opponent.rating),
+                "op"     -> gameUserJson(pov.opponent),
                 "win"    -> score.flatMap(_.isWin),
                 "status" -> pov.game.status.id,
                 "score"  -> score.map(sheetScoreJson),
@@ -296,7 +296,7 @@ final class JsonView(
               .obj(
                 "id"     -> pov.gameId,
                 "color"  -> pov.color.name,
-                "op"     -> gameUserJson(pov.opponent.userId, pov.opponent.rating),
+                "op"     -> gameUserJson(pov.opponent),
                 "win"    -> pov.win,
                 "status" -> pov.game.status.id,
                 // get score from arrangs
@@ -397,12 +397,15 @@ final class JsonView(
       )
       .add("pauseDelay", delay.map(_.seconds))
 
-  private def gameUserJson(userId: Option[String], rating: Option[Int]): JsObject = {
-    val light = userId flatMap lightUserApi.sync
+  private def gameUserJson(player: lila.game.Player): JsObject = {
+    val light = player.userId flatMap lightUserApi.sync
     Json
-      .obj("rating" -> rating)
+      .obj("rating" -> player.rating)
+      .add("id" -> player.userId)
       .add("name" -> light.map(_.name))
       .add("title" -> light.flatMap(_.title))
+      .add("countryCode" -> light.flatMap(_.countryCode))
+      .add("provisional" -> player.provisional)
   }
 
   private val podiumJsonCache =

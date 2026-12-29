@@ -76,7 +76,13 @@ object Tv {
 
   import lila.rating.{ PerfType => P }
 
-  case class Champion(user: LightUser, rating: Int, gameId: Game.ID, color: shogi.Color)
+  case class Champion(
+      user: LightUser,
+      rating: Int,
+      provisional: Boolean,
+      gameId: Game.ID,
+      color: shogi.Color,
+  )
   case class Champions(channels: Map[Channel, Champion], anonymous: Set[Channel]) {
     def get = channels.get _
   }

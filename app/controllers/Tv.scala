@@ -29,7 +29,16 @@ final class Tv(
 
   private[controllers] def channelsJson: Fu[JsValue] = {
     import lila.game.JsonView.colorWrites
-    implicit val championWrites = Json.writes[lila.tv.Tv.Champion]
+    implicit val championWrites: OWrites[lila.tv.Tv.Champion] = OWrites { c =>
+      Json
+        .obj(
+          "user"   -> c.user,
+          "rating" -> c.rating,
+          "gameId" -> c.gameId,
+          "color"  -> c.color,
+        )
+        .add("provisional" -> c.provisional)
+    }
     env.tv.tv.getChampions map {
       _.channels map { case (chan, champ) => chan.key -> champ }
     } map { Json.toJson(_) }

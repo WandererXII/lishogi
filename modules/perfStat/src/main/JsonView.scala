@@ -18,11 +18,13 @@ final class JsonView(getLightUser: LightUser.GetterSync) {
 
   implicit private val userIdWriter: OWrites[UserId] = OWrites { u =>
     val light = getLightUser(u.value)
-    Json.obj(
-      "id"    -> u.value,
-      "name"  -> light.fold(u.value)(_.name),
-      "title" -> light.flatMap(_.title),
-    )
+    Json
+      .obj(
+        "id"    -> u.value,
+        "name"  -> light.fold(u.value)(_.name),
+        "title" -> light.flatMap(_.title),
+      )
+      .add("countryCode" -> light.flatMap(_.countryCode))
   }
 
   implicit val ratingAtWrites: OWrites[RatingAt]                      = Json.writes[RatingAt]
