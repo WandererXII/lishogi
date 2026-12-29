@@ -424,7 +424,7 @@ export function boardMenu(ctrl: RoundController): MaybeVNode {
 export function opponentGone(ctrl: RoundController): MaybeVNode {
   const gone = ctrl.opponentGone();
   return gone === true
-    ? h('div.suggestion', [
+    ? h('div.suggestion', { key: 'gone' }, [
         h('p', { hook: onSuggestionHook }, i18n('opponentLeftChoices')),
         h(
           'button.button',

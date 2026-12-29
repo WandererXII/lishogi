@@ -1,7 +1,9 @@
+import { separateTimestamp, translateMessage } from 'chat/system-message';
 import * as game from 'game';
 import type { Player } from 'game/interfaces';
 import * as status from 'game/status';
 import { i18n, i18nFormat } from 'i18n';
+import { i18nPerf } from 'i18n/perf';
 import { renderTimeControl } from 'nvui/clock';
 import { commands } from 'nvui/command';
 import { Notify } from 'nvui/notify';
@@ -39,10 +41,15 @@ import { renderTableEnd, renderTablePlay, renderTableWatch } from '../view/table
 function main(redraw: Redraw) {
   const notify = new Notify(redraw);
   const moveStyle = styleSetting();
-  let variantWarned = false;
+  let offers: string[] | undefined;
+  let spectator = false;
 
   window.lishogi.pubsub.on('socket.in.message', line => {
-    if (line.u === 'lishogi') notify.set(line.t);
+    if (line.u !== 'lishogi') return;
+    const text = separateTimestamp(line.t)[1];
+    // doesn't say who made the offer, players get it from offerTexts
+    if (!spectator && /^key:(takebackPropositionSent|rematchOfferSent)\b/.test(text)) return;
+    notify.set(translateMessage(text));
   });
   window.lishogi.pubsub.on('round.suggestion', notify.set);
 
@@ -53,10 +60,11 @@ function main(redraw: Redraw) {
       const style = moveStyle.get();
       const handicap = handicapOf(d);
       const variantNope = !supportedVariant(d.game.variant.key) && i18n('nvui:variantNotSupported');
-      if (variantNope && !variantWarned) {
-        variantWarned = true;
-        setTimeout(() => notify.set(variantNope), 3000);
-      }
+      spectator = !!d.player.spectator;
+      const newOffers = offerTexts(d);
+      const announced = newOffers.filter(o => offers && !offers.includes(o));
+      if (announced.length) setTimeout(() => notify.set(announced.join('. ')), 0);
+      offers = newOffers;
       return h(
         'div.nvui',
         {
@@ -72,7 +80,7 @@ function main(redraw: Redraw) {
               playerHtml(ctrl, ctrl.playerByColor(color)),
             ]),
           ),
-          h('p', `${d.game.rated ? i18n('rated') : i18n('casual')} ${d.game.perf}`),
+          h('p', `${d.game.rated ? i18n('rated') : i18n('casual')} ${i18nPerf(d.game.perf)}`),
           d.clock ? h('p', `${i18n('clock')}: ${renderTimeControl(d.clock)}`) : null,
           h('h2', i18n('nvui:moves')),
           h(
@@ -145,8 +153,6 @@ function main(redraw: Redraw) {
                           type: 'text',
                           autocomplete: 'off',
                           autofocus: true,
-                          disabled: !!variantNope,
-                          title: variantNope,
                         },
                       }),
                     ]),
@@ -230,6 +236,16 @@ function main(redraw: Redraw) {
   };
 }
 
+function offerTexts(d: RoundController['data']): string[] {
+  if (d.player.spectator) return [];
+  return [
+    d.opponent.proposingTakeback && i18n('yourOpponentProposesATakeback'),
+    d.player.proposingTakeback && i18n('takebackPropositionSent'),
+    d.opponent.offeringRematch && i18n('yourOpponentWantsToPlayANewGameWithYou'),
+    d.player.offeringRematch && i18n('rematchOfferSent'),
+  ].filter((t): t is string => !!t);
+}
+
 function handicapOf(d: RoundController['data']): boolean {
   return isHandicap({ rules: d.game.variant.key, sfen: d.game.initialSfen });
 }
@@ -251,8 +267,10 @@ function onSubmit(
       const d = ctrl.data;
       if (!game.isPlayerTurn(d)) notify(i18n('nvui:notYourTurn'));
       else {
+        if (ctrl.replaying()) ctrl.userJumpToEnd();
         const usi = validUsi(command, ctrl.node.sfen, d.game.variant.key);
         if (usi) ctrl.sendUsiData({ u: usi });
+        else if (!supportedVariant(d.game.variant.key)) notify(i18n('nvui:variantNotSupported'));
         else notify(i18nFormat('nvui:invalidMoveX', command));
       }
     }
@@ -282,18 +300,29 @@ function isShortCommand(input: string): boolean {
 
 const textOf = (selector: string) => document.querySelector(selector)?.textContent ?? '';
 
-const clickOn = (selector: string) => document.querySelector<HTMLElement>(selector)?.click();
+function clickOn(selector: string): boolean {
+  const button = document.querySelector<HTMLButtonElement>(selector);
+  if (!button || button.disabled) return false;
+  button.click();
+  return true;
+}
+
+const buttonCommands: Record<string, string> = {
+  abort: '.nvui button.abort',
+  resign: '.nvui button.resign',
+  draw: '.nvui button.draw-yes',
+  takeback: '.nvui button.takeback-yes',
+};
 
 function onCommand(ctrl: RoundController, notify: (txt: string) => void, c: string, style: Style) {
   const lowered = c.toLowerCase();
   if (lowered == 'c' || lowered == 'clock')
     notify(`${textOf('.nvui .botc')}, ${textOf('.nvui .topc')}`);
-  else if (lowered == 'l' || lowered == 'last') notify(textOf('.lastMove'));
-  else if (lowered == 'abort') clickOn('.nvui button.abort');
-  else if (lowered == 'resign') clickOn('.nvui button.resign');
-  else if (lowered == 'draw') clickOn('.nvui button.draw-yes');
-  else if (lowered == 'takeback') clickOn('.nvui button.takeback-yes');
-  else if (lowered == 'o' || lowered == 'opponent') notify(playerText(ctrl, ctrl.data.opponent));
+  else if (lowered == 'l' || lowered == 'last')
+    notify(textOf('.lastMove') || i18n('initialPosition'));
+  else if (buttonCommands[lowered]) {
+    if (!clickOn(buttonCommands[lowered])) notify(i18nFormat('nvui:invalidCommandX', c));
+  } else if (lowered == 'o' || lowered == 'opponent') notify(playerText(ctrl, ctrl.data.opponent));
   else {
     const pieces = ctrl.shogiground.state.pieces;
     const hands = ctrl.shogiground.state.hands.handMap;
@@ -385,7 +414,13 @@ function playerText(ctrl: RoundController, player: Player) {
 
 function introText(ctrl: RoundController) {
   const deadline = game.isPlayerTurn(ctrl.data) && expirationText(ctrl);
-  return deadline ? `${gameText(ctrl)}. ${deadline}` : gameText(ctrl);
+  return [
+    gameText(ctrl),
+    deadline,
+    !supportedVariant(ctrl.data.game.variant.key) && i18n('nvui:variantNotSupported'),
+  ]
+    .filter(Boolean)
+    .join('. ');
 }
 
 function gameText(ctrl: RoundController) {
@@ -400,7 +435,7 @@ function gameText(ctrl: RoundController) {
         : `${i18n('gameOver')}.`,
     d.game.rated ? i18n('rated') : i18n('casual'),
     d.clock ? `${renderTimeControl(d.clock)},` : '',
-    `${d.game.perf}.`,
+    `${i18nPerf(d.game.perf)}.`,
     i18nFormat('gameAgainstX', playerText(ctrl, ctrl.data.opponent)),
   ].join(' ');
 }

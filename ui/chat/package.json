@@ -11,6 +11,10 @@
     "./interfaces": {
       "types": "./src/interfaces.ts"
     },
+    "./system-message": {
+      "types": "./src/system-message.ts",
+      "import": "./src/system-message.ts"
+    },
     "./*": {
       "sass": "./style/_*.scss"
     }
