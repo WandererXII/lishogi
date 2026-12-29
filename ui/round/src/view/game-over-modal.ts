@@ -23,6 +23,7 @@ export function gameOverModal(d: RoundData): void {
 
   modalJs({
     class: 'game-over',
+    animated: true,
     content: `
     <div class="game-over__banner ${result}">
       <h2>${i18n(result)}</h2>

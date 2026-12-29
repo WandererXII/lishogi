@@ -4,11 +4,44 @@
 @use '../abstract/variables';
 @use '../theme/generated/theme';
 
+@keyframes modal-mask {
+  from {
+    background-color: transparent;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes modal-close {
+  to {
+    opacity: 0;
+  }
+}
+
 #modal {
   &-overlay {
     @extend %fullscreen-mask, %flex-center;
 
     justify-content: center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      &.animated {
+        animation: modal-mask 300ms ease-out;
+
+        > #modal-wrap {
+          animation: modal-rise 350ms cubic-bezier(0.2, 0.7, 0.3, 1);
+        }
+      }
+
+      &.animated.closing {
+        animation: modal-close 150ms ease-in forwards;
+      }
+    }
   }
 
   &-wrap {

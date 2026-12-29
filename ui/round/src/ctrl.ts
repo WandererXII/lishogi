@@ -861,7 +861,8 @@ export default class RoundController {
     if (perf && o.provisionals) perf.prov = o.provisionals[d.player.color];
     if (!d.player.spectator && d.game.plies > 1)
       li.sound.play(o.winner ? (d.player.color === o.winner ? 'victory' : 'defeat') : 'draw');
-    if (!this.nvui && hasGameOverModal(d)) gameOverModal(d);
+    // lets the final position be seen first
+    if (!this.nvui && hasGameOverModal(d)) setTimeout(() => gameOverModal(this.data), 600);
     this.setTitle();
     this.moveOn.next();
     this.setQuietMode();

@@ -41,6 +41,7 @@ export function modal(d: Modal): VNode {
 interface ModalJs {
   class?: string;
   content: string | HTMLElement;
+  animated?: boolean;
   onInsert?: (el: HTMLElement) => void;
   onClose?(): void;
 }
@@ -51,6 +52,7 @@ export function modalJs(d: ModalJs): void {
 
   const overlay = document.createElement('div');
   overlay.id = 'modal-overlay';
+  if (d.animated) overlay.className = 'animated';
 
   const wrap = document.createElement('div');
   wrap.id = 'modal-wrap';
@@ -78,7 +80,10 @@ export function modalJs(d: ModalJs): void {
     overlay.removeEventListener('mousedown', close);
     wrap.removeEventListener('mousedown', e => e.stopPropagation());
     closeBtn.removeEventListener('click', close);
-    document.body.removeChild(overlay);
+    if (d.animated) {
+      overlay.classList.add('closing');
+      setTimeout(() => overlay.remove(), 150); // same as in _modal.scss
+    } else overlay.remove();
     d.onClose?.();
   }
 }
