@@ -1,6 +1,5 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
@@ -25,83 +24,9 @@ $mq-col3: uniboard.$mq-col3-uniboard;
   display: grid;
   grid-template-areas:
     'board'
-    'progress'
-    'button'
     'table'
     'side';
-  grid-row-gap: variables.$block-gap;
-  overflow: hidden; // coords cause mobile to have horiz scrolling
-
-  &__side {
-    grid-area: side;
-
-    .scores {
-      padding: 0 1rem;
-
-      canvas {
-        display: block;
-        box-sizing: border-box;
-        width: 100%;
-      }
-    }
-  }
-
-  &__board {
-    grid-area: board;
-  }
-
-  &.play &__board {
-    sg-squares sq.hover {
-      background: theme.$c-selected-hover;
-    }
-  }
-
-  &.wrong.play &__board {
-    sg-squares sq.hover {
-      background: theme.$c-bad;
-    }
-  }
-
-  &__table {
-    @extend %flex-center;
-
-    grid-area: table;
-    justify-content: space-around;
-
-    .explanation li {
-      list-style: outside disc;
-      margin: 0.5em 0 0.5em 1em;
-    }
-
-    @include mixins.has-bg-img {
-      @extend %box-neat;
-
-      padding: 1rem;
-      background: theme.$c-bg-box;
-    }
-  }
-
-  &__progress {
-    grid-area: progress;
-  }
-
-  &__button {
-    @extend %flex-center;
-
-    grid-area: button;
-    justify-content: center;
-  }
-
-  &__score,
-  &__timer {
-    font-family: 'Segment7';
-    font-size: 5em;
-    margin: variables.$block-gap;
-  }
-
-  &.play .hurry {
-    color: theme.$c-bad !important;
-  }
+  row-gap: variables.$block-gap;
 
   @include breakpoint.breakpoint($mq-col1) {
     .main-board {
@@ -112,156 +37,236 @@ $mq-col3: uniboard.$mq-col3-uniboard;
         gap: 0;
       }
     }
+
+    &.play &__side {
+      display: none;
+    }
   }
 
   @include breakpoint.breakpoint($mq-col2) {
     grid-template-columns:
       var(--col2-uniboard-main-size)
       variables.$block-gap uniboard.$col2-uniboard-table;
-    grid-template-rows: fit-content(0);
     grid-template-areas:
-      'board    . table'
-      'board    . button'
-      'progress . side'
-      '.        . side';
+      'board . table'
+      'side  side side';
   }
 
   @include breakpoint.breakpoint($mq-col3) {
-    grid-template-areas:
-      'side . board    . table'
-      'side . board    . button'
-      'side . progress . .';
-    grid-template-rows: fit-content(0);
     grid-template-columns:
       uniboard.$col3-uniboard-side variables.$block-gap var(--col3-uniboard-main-size)
       variables.$block-gap uniboard.$col3-uniboard-table;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'side . board . table'
+      'side . .     . .';
   }
 
-  .box {
-    padding: 2vmin 0 1vmin 0;
-    margin-top: variables.$block-gap;
+  &__board {
+    grid-area: board;
+  }
 
-    h1,
-    h2 {
-      font-size: 1.5em;
-      padding: 0 !important;
-      text-align: center;
+  &__side {
+    grid-area: side;
+    align-self: start;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: variables.$block-gap;
+  }
+
+  .explanation,
+  .scores {
+    @extend %box-neat;
+
+    min-width: 0;
+    padding: 1.2rem;
+    background: theme.$c-bg-box;
+  }
+
+  .explanation {
+    line-height: 1.5;
+
+    h1 {
+      font-size: 1.8em;
+      line-height: 1.2;
+      margin-bottom: 0.5em;
     }
 
     p {
-      margin: 1em;
+      margin: 0;
     }
 
-    &.current-status {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    li {
+      list-style: outside disc;
+      margin: 0.6em 0 0 1.2em;
     }
   }
 
-  &__side .box {
-    margin-top: 0;
+  .scores {
+    canvas {
+      width: 100%;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .chart_container:not(:empty) + .chart_container:not(:empty) {
+      margin-top: 1rem;
+    }
+  }
+
+  &__table {
+    @extend %box-neat-force, %flex-column;
+
+    grid-area: table;
+    background: theme.$c-bg-box;
   }
 
   form.color {
-    margin-top: variables.$block-gap;
-
-    .color-icon {
-      @extend %flex-center;
-
-      text-align: center;
-      justify-content: center;
-      font-size: 2rem;
-
-      &.random {
-        font-size: 2.5rem;
-      }
+    group.radio {
+      border-width: 0 0 1px;
+      border-radius: 0;
     }
+
+    .radio > div {
+      flex-basis: 0;
+    }
+  }
+
+  .color-icon {
+    @extend %flex-center;
+
+    justify-content: center;
+    height: 2.5rem;
+    font-size: 2rem;
+
+    &.random {
+      font-size: 2.5rem;
+    }
+  }
+
+  .current-color {
+    @extend %flex-center;
+
+    justify-content: center;
+    gap: 0.5em;
+    height: calc(2.5rem + 20px);
+    font-size: 1.2em;
+    border-bottom: theme.$border;
+
+    &::before {
+      font: 1.4em lishogi;
+    }
+  }
+
+  &.sente .current-color::before {
+    content: theme.$sente-symbol;
+  }
+
+  &.gote .current-color::before {
+    content: theme.$gote-symbol;
+  }
+
+  &__status {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 1.2rem;
+    text-align: center;
+
+    h2 {
+      font-size: 1.1em;
+      color: theme.$c-font-dim;
+    }
+
+    @include breakpoint.breakpoint($mq-col2) {
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+    }
+  }
+
+  .instructions {
+    margin: 0;
+    font-size: 1.1em;
+    line-height: 1.5;
+  }
+
+  &__score,
+  &__timer {
+    font-variant-numeric: tabular-nums;
+    font-size: 3em;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  &__score {
+    color: theme.$c-primary;
+
+    @include breakpoint.breakpoint($mq-col2) {
+      font-size: 5em;
+    }
+  }
+
+  .start,
+  .stop {
+    margin: 0 1.2rem 1.2rem;
+  }
+
+  &__progress {
+    height: 5px;
+  }
+
+  .progress_bar {
+    background: theme.$c-primary;
+    height: 100%;
+  }
+
+  &.play sg-squares sq.hover {
+    background: theme.$c-selected-hover;
+  }
+
+  &.play sg-squares sq.hit {
+    background: theme.$c-good;
+  }
+
+  &.play sg-squares sq.miss {
+    background: theme.$c-bad;
   }
 
   .next_coord {
     @extend %flex-center;
 
+    position: absolute;
+    inset: 0;
     z-index: 2;
     justify-content: center;
-    position: absolute;
-    top: 0;
-    left: 5%;
-    width: 90%;
-    height: 100%;
-    font-size: 160px;
+    font-size: clamp(5rem, 18vmin, 10rem);
     font-weight: bold;
     pointer-events: none;
+    user-select: none;
     color: #fff;
-    text-shadow: 0 10px 10px #222;
-    opacity: 0.9;
-  }
-
-  #next_coord1 {
-    display: none; // Remove completely, if no one wants it back
+    text-shadow: 0 3px 12px #222;
   }
 
   #next_coord1,
-  #next_coord0 {
-    user-select: none;
-  }
-
-  .progress_bar {
-    @extend %box-radius;
-
-    width: 100%;
-    height: 10px;
-    background-color: theme.$c-font-dim;
-  }
-
-  &.wrong .coord-trainer__score,
-  &.wrong #next_coord0 {
-    color: theme.$c-bad !important;
-  }
-
+  .scores:not(:has(p)),
+  &.init .current-score,
+  &:not(.init) .instructions,
+  &:not(.play) .current-color,
+  &:not(.play) .current-time,
+  &:not(.play) .stop,
+  &:not(.play) &__progress,
   &.play .start,
   &.play form.color {
     display: none;
   }
 
-  &.play .coord-trainer__button .current-color {
-    display: flex;
-    align-items: center;
-    font-size: 3rem;
-
-    &::before {
-      font-size: 4rem;
-      font-family: lishogi;
-      margin-right: 2rem;
-      vertical-align: middle;
-    }
-  }
-
-  &.play.sente .coord-trainer__button .current-color::before {
-    content: theme.$sente-symbol;
-  }
-
-  &.play.gote .coord-trainer__button .current-color::before {
-    content: theme.$gote-symbol;
-  }
-
-  &.init {
-    @include breakpoint.breakpoint($mq-col1) {
-      .explanation {
-        margin: 1em;
-      }
-    }
-
-    .coord-trainer__score,
-    .coord-trainer__progress,
-    .current-color,
-    .current-status {
-      display: none;
-    }
-
-    form.color {
-      margin-bottom: variables.$block-gap;
-    }
+  &.wrong &__score,
+  &.wrong #next_coord0,
+  .hurry {
+    color: theme.$c-bad;
   }
 }

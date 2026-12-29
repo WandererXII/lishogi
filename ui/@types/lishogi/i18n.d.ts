@@ -1521,6 +1521,7 @@ declare global {
     | 'coordinates:youCanAnalyseAGameMoreEffectively'
     | 'coordinates:aSquareNameAppears'
     | 'coordinates:startTraining'
+    | 'coordinates:stopTraining'
     | 'emails:emailConfirm_click'
     | 'emails:emailConfirm_ignore'
     | 'emails:passwordReset_intro'

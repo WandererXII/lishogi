@@ -374,6 +374,7 @@ object I18nKeys {
   val `handicaps` = new I18nKey("handicaps")
   val `handicap` = new I18nKey("handicap")
   val `startPosition` = new I18nKey("startPosition")
+  val `clearVariations` = new I18nKey("clearVariations")
   val `clearBoard` = new I18nKey("clearBoard")
   val `fillXHand` = new I18nKey("fillXHand")
   val `isPrivate` = new I18nKey("isPrivate")
@@ -1442,6 +1443,7 @@ object I18nKeys {
     val `youCanAnalyseAGameMoreEffectively` = new I18nKey("coordinates:youCanAnalyseAGameMoreEffectively")
     val `aSquareNameAppears` = new I18nKey("coordinates:aSquareNameAppears")
     val `startTraining` = new I18nKey("coordinates:startTraining")
+    val `stopTraining` = new I18nKey("coordinates:stopTraining")
 }
 
   object emails {

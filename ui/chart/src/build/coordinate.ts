@@ -25,6 +25,7 @@ function main(canvas: HTMLCanvasElement, data: number[]): Chart {
     },
     options: {
       animation: false,
+      aspectRatio: 3.5,
       layout: {
         padding: 10,
       },

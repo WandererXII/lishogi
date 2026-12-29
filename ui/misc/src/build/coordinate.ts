@@ -1,6 +1,7 @@
 import { prefs } from 'common/prefs';
 import { capitalize } from 'common/string';
 import { colorName } from 'shogi/color-name';
+import { notationFiles, notationRanks } from 'shogi/notation';
 import { COLORS } from 'shogiops/constants';
 import { handRoles } from 'shogiops/position/util';
 
@@ -18,11 +19,11 @@ function main(opts: CoordinatesOpts): void {
   const find = (selector: string) => trainer.querySelector<HTMLElement>(selector)!;
   const board = find('.coord-trainer__board .sg-wrap');
   const side = find('.coord-trainer__side');
-  const currentColor = find('.coord-trainer__button .current-color');
+  const currentColor = find('.current-color');
   const bar = find('.progress_bar');
   const coords = [find('#next_coord0'), find('#next_coord1')];
-  const start = find('.coord-trainer__button .start');
-  const explanation = find('.coord-trainer__table .explanation');
+  const start = find('.start');
+  const stopButton = find('.stop');
   const scoreEl = find('.coord-trainer__score');
   const timer = find('.coord-trainer__timer');
 
@@ -35,7 +36,8 @@ function main(opts: CoordinatesOpts): void {
   let color: Color;
   let startAt: Date;
   let score: number;
-  let wrongTimeout: Timeout;
+  let flashTimeout: Timeout;
+  let gameTimeout: Timeout;
 
   board.classList.remove('preload');
   const showColor = () => {
@@ -49,11 +51,8 @@ function main(opts: CoordinatesOpts): void {
       ground = window.Shogiground(
         {
           activeColor: undefined,
-          hands: {
-            roles: handRoles('standard'),
-            inlined: true,
-          },
-          coordinates: { enabled: false },
+          hands: { roles: handRoles('standard'), inlined: true },
+          coordinates: { enabled: true, files: notationFiles(), ranks: notationRanks() },
           blockTouchScroll: true,
           drawable: { enabled: false },
           movable: {
@@ -135,15 +134,34 @@ function main(opts: CoordinatesOpts): void {
     coords.push(lastElement);
   };
 
+  const clearFlash = () => {
+    clearTimeout(flashTimeout);
+    trainer.classList.remove('wrong');
+    ground.set({ drawable: { squares: [] } });
+  };
+
+  const flash = (key: Key, hit: boolean) => {
+    clearFlash();
+    trainer.classList.toggle('wrong', !hit);
+    ground.set({ drawable: { squares: [{ key, className: hit ? 'hit' : 'miss' }] } });
+    flashTimeout = setTimeout(clearFlash, hit ? 250 : 500);
+  };
+
   const stop = () => {
+    clearTimeout(gameTimeout);
     clearCoords();
-    trainer.classList.remove('play', 'wrong');
-    currentColor.textContent = '';
+    clearFlash();
+    trainer.classList.remove('play');
     ground.set({
+      coordinates: { enabled: true },
       events: {
         select: undefined,
       },
     });
+  };
+
+  const finish = () => {
+    stop();
     if (scoreUrl)
       window.lishogi.xhr
         .text('POST', scoreUrl, {
@@ -167,8 +185,8 @@ function main(opts: CoordinatesOpts): void {
     }
     timer.textContent = left;
     bar.style.width = `${(100 * spent) / duration}%`;
-    if (spent < duration) setTimeout(tick, tickDelay);
-    else stop();
+    if (spent < duration) gameTimeout = setTimeout(tick, tickDelay);
+    else finish();
   };
 
   function codeCoords(key: string) {
@@ -221,33 +239,31 @@ function main(opts: CoordinatesOpts): void {
     }
   }
 
+  stopButton.addEventListener('click', stop);
+
   start.addEventListener('click', () => {
-    explanation.remove();
     trainer.classList.add('play');
     trainer.classList.remove('init');
+    window.scrollTo(0, 0);
     timer.classList.remove('hurry');
     showColor();
+    ground.set({ coordinates: { enabled: false } });
+    timer.textContent = (duration / 1000).toFixed(1);
     clearCoords();
     score = 0;
     scoreEl.textContent = `${score}`;
     bar.style.width = '0';
-    setTimeout(() => {
+    gameTimeout = setTimeout(() => {
       startAt = new Date();
       ground.set({
         events: {
-          select: (key: string) => {
+          select: (key: Key) => {
             const hit = key[0] + (key.charCodeAt(1) - 96).toString() === coords[0].dataset.key;
+            flash(key, hit);
             if (hit) {
               score++;
               scoreEl.textContent = `${score}`;
               advanceCoords();
-            } else {
-              clearTimeout(wrongTimeout);
-              trainer.classList.add('wrong');
-
-              wrongTimeout = setTimeout(() => {
-                trainer.classList.remove('wrong');
-              }, 500);
             }
           },
         },

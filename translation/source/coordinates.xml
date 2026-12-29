@@ -9,4 +9,5 @@
 	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">You can analyse a game more effectively if you can quickly recognise coordinates.</string>
 	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">A coordinate appears on the board and you must click on the corresponding square. You have 30 seconds to correctly map as many squares as possible!</string>
 	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">Start training</string>
+	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
 </resources>

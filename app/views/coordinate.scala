@@ -38,12 +38,28 @@ object coordinate {
         cls := "coord-trainer training init",
       )(
         div(cls := "coord-trainer__side")(
-          div(cls := "box")(
+          div(cls := "explanation")(
             h1(trans.coordinates.coordinates()),
-            if (ctx.isAuth) scoreOption.map { score =>
-              div(cls := "scores")(scoreCharts(score))
-            },
+            p(trans.coordinates.knowingTheShogiBoard()),
+            ul(
+              li(trans.coordinates.mostShogiCourses()),
+              li(trans.coordinates.talkToYourShogiFriends()),
+              li(trans.coordinates.youCanAnalyseAGameMoreEffectively()),
+            ),
           ),
+          if (ctx.isAuth) scoreOption.map { score =>
+            div(cls := "scores")(scoreCharts(score))
+          },
+        ),
+        div(cls := "coord-trainer__board main-board")(
+          div(cls := "next_coord", id := "next_coord0"),
+          div(cls := "next_coord", id := "next_coord1"),
+          shogigroundEmpty(
+            shogi.variant.Standard,
+            shogi.Color.Sente,
+          ),
+        ),
+        div(cls := "coord-trainer__table")(
           form(cls := "color buttons")(
             st.group(cls := "radio")(
               List("sente", "random", "gote").zipWithIndex.map { case (colorName, id) =>
@@ -63,41 +79,22 @@ object coordinate {
               },
             ),
           ),
-        ),
-        div(cls := "coord-trainer__board main-board")(
-          div(cls := "next_coord", id := "next_coord0"),
-          div(cls := "next_coord", id := "next_coord1"),
-          shogigroundEmpty(
-            shogi.variant.Standard,
-            shogi.Color.Sente,
-          ),
-        ),
-        div(cls := "coord-trainer__table")(
-          div(cls := "explanation")(
-            p(trans.coordinates.knowingTheShogiBoard()),
-            ul(
-              li(trans.coordinates.mostShogiCourses()),
-              li(trans.coordinates.talkToYourShogiFriends()),
-              li(trans.coordinates.youCanAnalyseAGameMoreEffectively()),
-            ),
-            p(trans.coordinates.aSquareNameAppears()),
-          ),
-          div(cls := "box current-status")(
-            h2(trans.storm.score()),
-            div(cls := "coord-trainer__score")(0),
-          ),
-          div(cls := "box current-status")(
-            h2(trans.time()),
-            div(cls := "coord-trainer__timer")(30.0),
-          ),
-        ),
-        div(cls := "coord-trainer__button")(
-          div(cls := "coord-start")(
-            button(cls := "start button button-fat")(trans.coordinates.startTraining()),
-          ),
           div(cls := "current-color"),
+          div(cls := "coord-trainer__status")(
+            p(cls := "instructions")(trans.coordinates.aSquareNameAppears()),
+            div(cls := "current-score")(
+              h2(trans.storm.score()),
+              div(cls := "coord-trainer__score")(0),
+            ),
+            div(cls := "current-time")(
+              h2(trans.time()),
+              div(cls := "coord-trainer__timer")(30.0),
+            ),
+          ),
+          button(cls := "start button button-fat")(trans.coordinates.startTraining()),
+          button(cls := "stop button button-empty button-red")(trans.coordinates.stopTraining()),
+          div(cls := "coord-trainer__progress")(div(cls := "progress_bar")),
         ),
-        div(cls := "coord-trainer__progress")(div(cls := "progress_bar")),
       ),
     )
 
