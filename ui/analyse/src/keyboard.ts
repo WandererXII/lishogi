@@ -31,7 +31,7 @@ export function bind(ctrl: AnalyseCtrl): void {
   kbd.bind(
     ['right', 'k'],
     preventing(() => {
-      if (!ctrl.fork.proceed()) control.next(ctrl);
+      control.next(ctrl);
       ctrl.redraw();
     }),
   );
@@ -45,14 +45,14 @@ export function bind(ctrl: AnalyseCtrl): void {
   kbd.bind(
     ['up', '0', 'home'],
     preventing(() => {
-      if (!ctrl.fork.prev()) control.first(ctrl);
+      control.first(ctrl);
       ctrl.redraw();
     }),
   );
   kbd.bind(
     ['down', '$', 'end'],
     preventing(() => {
-      if (!ctrl.fork.next()) control.last(ctrl);
+      control.last(ctrl);
       ctrl.redraw();
     }),
   );

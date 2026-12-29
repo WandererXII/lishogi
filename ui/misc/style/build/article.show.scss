@@ -55,28 +55,19 @@
   }
 
   .chip-list {
-    margin-top: 1rem;
+    margin: 1rem var(--box-padding) 0;
     justify-content: center;
   }
 
   &.editable {
     .chip-list {
       .chip {
-        opacity: 0.5;
         cursor: pointer;
-
-        &:hover {
-          opacity: 0.75;
-        }
-
-        &.selected {
-          opacity: 1;
-        }
       }
 
       &.full .chip {
         &:not(.selected) {
-          cursor: default;
+          opacity: 0.5;
           pointer-events: none;
         }
       }

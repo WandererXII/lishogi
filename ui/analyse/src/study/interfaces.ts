@@ -140,6 +140,7 @@ export interface StudyChapterConfig extends StudyChapterMeta {
   practice: boolean;
   gamebook: boolean;
   conceal?: number;
+  canConceal: boolean;
 }
 
 export interface StudyChapter {

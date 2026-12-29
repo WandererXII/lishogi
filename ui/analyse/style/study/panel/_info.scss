@@ -19,7 +19,9 @@
     .icon {
       width: 24px;
       height: 24px;
-      margin: 0 0 0 0.5rem;
+      flex: 0 0 auto;
+      margin-left: 1rem;
+      color: theme.$c-primary;
     }
 
     h1 {
@@ -27,7 +29,7 @@
 
       font-size: 1.3em;
       font-weight: 400;
-      margin: 0 2rem 0 0.5rem;
+      margin: 0 1rem 0 0.7rem;
     }
 
     .actions {
@@ -43,7 +45,7 @@
         cursor: pointer;
         border-radius: 50%;
         padding: 0.75em;
-        opacity: 0.3;
+        opacity: 0.6;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -56,8 +58,6 @@
     }
 
     &:hover .actions .action {
-      opacity: 0.8;
-
       &:hover {
         opacity: 1;
       }
@@ -79,39 +79,44 @@
   }
 
   .study__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.5rem 1rem;
+    padding: 1rem;
+
+    &-desc {
+      margin: 0 0 0.8rem;
+      line-height: 1.5;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
 
     &-info {
       display: flex;
       flex-wrap: wrap;
-      font-weight: 600;
-      font-size: 1.05rem;
+      font-size: 0.95em;
+      color: theme.$c-font-dim;
 
-      li {
-        list-style: disc;
-        margin-left: 2rem;
-
-        &:first-child {
-          list-style: none;
-          margin-left: 0;
-        }
+      li + li::before {
+        content: '•';
+        margin: 0 0.5em;
+        opacity: 0.6;
       }
-    }
 
-    &-desc {
-      display: block;
-      width: 100%;
+      .user-link {
+        font-weight: bold;
+      }
     }
   }
 
   .study__topics {
-    display: flex;
-    margin: 1rem;
-    margin-top: 0;
+    margin: 0 1rem 1rem;
+
+    &:empty {
+      display: none;
+    }
+
+    .chip {
+      font-size: 0.9em;
+      cursor: pointer;
+    }
   }
 }
 

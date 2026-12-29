@@ -1,0 +1,148 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/variables';
+@use 'pkg:common/theme';
+@use '../local';
+
+$modes-col1-height: 48px;
+
+@include breakpoint.breakpoint(local.$mq-col1) {
+  // the board leaves room for the switches on short screens, with a bit extra for the controls
+  #main-wrap:has(.study__modes) {
+    --study-modes-height: #{$modes-col1-height + 18px};
+  }
+}
+
+.study__modes {
+  @include mixins.box-shadow;
+
+  grid-area: modes;
+  display: flex;
+  background: theme.$c-bg-box;
+  border-top: theme.$border;
+
+  @include breakpoint.breakpoint(local.$mq-col1) {
+    box-sizing: border-box;
+    min-height: $modes-col1-height;
+  }
+
+  @include breakpoint.breakpoint(local.$mq-col2) {
+    &:last-child {
+      overflow: hidden;
+      border-radius: 0 0 variables.$box-radius-size variables.$box-radius-size;
+    }
+  }
+
+  .mode {
+    flex: 1 1 0;
+    display: flex;
+    position: relative;
+    min-width: 0;
+
+    + .mode {
+      border-left: theme.$border;
+    }
+
+    input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    // the dot takes the first column
+    label {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr);
+      align-content: center;
+      align-items: center;
+      column-gap: 8px;
+      min-height: 46px;
+      padding: 0 8px 0 12px;
+      line-height: 1.3;
+      cursor: pointer;
+
+      @include mixins.transition;
+
+      &::before {
+        content: '';
+        box-sizing: border-box;
+        width: 10px;
+        height: 10px;
+        border: 2px solid theme.$c-font-dimmer;
+        border-radius: 50%;
+
+        @include mixins.transition;
+      }
+
+      &:hover {
+        background: theme.$m-primary_bg-box_mix_10;
+      }
+    }
+
+    input:focus-visible + label {
+      outline: 2px solid theme.$c-primary;
+      outline-offset: -2px;
+    }
+
+    input:checked + label::before {
+      border-color: theme.$c-good;
+      background: theme.$c-good;
+    }
+  }
+
+  strong {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mode__info {
+    @extend %nowrap-ellipsis;
+
+    grid-column: 2;
+    font-size: 0.8rem;
+    color: theme.$c-font-dim;
+  }
+
+  .warn label {
+    &,
+    &:hover {
+      background: theme.$m-bad_bg-box_mix_15;
+    }
+
+    &::before {
+      border-color: theme.$c-bad;
+    }
+
+    strong {
+      color: theme.$c-bad;
+    }
+
+    .mode__info {
+      color: theme.$c-font;
+    }
+  }
+
+  .mode__count {
+    padding: 0 6px;
+    border-radius: 9px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    background: theme.$c-bad;
+    color: theme.$c-bad-over;
+  }
+}
+
+.study__table > .analyse__tools:has(~ .study__modes) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.study__table > .eval-gauge:has(~ .study__modes) {
+  border-bottom-left-radius: 0;
+}

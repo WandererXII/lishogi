@@ -1,9 +1,9 @@
 import { type Prop, prop } from 'common/common';
 import { icons } from 'common/icons';
-import { bind, dataIcon, flagImage, onInsert } from 'common/snabbdom';
+import { bind, dataIcon, flagImage, type MaybeVNodes } from 'common/snabbdom';
 import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
-import { iconTag, scrollTo, titleNameToId } from '../util';
+import { titleNameToId } from '../util';
 import type {
   StudyCtrl,
   StudyData,
@@ -43,6 +43,10 @@ export function ctrl(opts: Opts): StudyMembersCtrl {
   let online: { [id: string]: boolean } = {};
   let spectatorIds: string[] = [];
   const max = 30;
+
+  // a changed role doesn't move anyone
+  const rank = (m: StudyMember): number =>
+    m.user.id === opts.ownerId ? 0 : m.user.id === opts.myId ? 1 : 2;
 
   function owner() {
     return dict()[opts.ownerId];
@@ -135,7 +139,7 @@ export function ctrl(opts: Opts): StudyMembersCtrl {
       const d = dict();
       return Object.keys(d)
         .map(id => d[id])
-        .sort((a, _b) => (a.user.id === this.myId ? -1 : 0));
+        .sort((a, b) => rank(a) - rank(b) || a.user.id.localeCompare(b.user.id));
     },
     size() {
       return Object.keys(dict()).length;
@@ -177,92 +181,64 @@ export function view(ctrl: StudyCtrl): VNode {
     );
   }
 
-  function statusIcon(member: StudyMember) {
-    const contrib = member.role === 'w';
+  const canManage = (id: string) =>
+    id !== members.myId &&
+    (isOwner || (canInvite && id !== ctrl.data.ownerId && !isPostGameStudyPlayer(ctrl.data, id)));
+
+  function roleButton(member: StudyMember, role: 'r' | 'w', name: string): VNode {
+    const id = member.user.id;
+    const active = member.role === role;
     return h(
-      'span.status',
+      'button',
       {
-        class: {
-          contrib,
-          active: members.isActive(member.user.id),
-          online: members.isOnline(member.user.id),
-        },
-        attrs: {
-          title: contrib ? i18n('study:contributor') : i18n('study:spectator'),
-        },
+        class: { active },
+        attrs: { type: 'button', 'aria-pressed': `${active}` },
+        hook: bind(
+          'click',
+          () => {
+            if (members.dict()[id]?.role !== role) members.setRole(id, role);
+          },
+          ctrl.redraw,
+        ),
       },
-      [iconTag(contrib ? icons.person : icons.view)],
+      name,
     );
   }
 
-  function memberConfig(member: StudyMember): VNode {
-    const roleId = `member-role-${member.user.id}`;
-    const canUpdateMembers =
-      (isOwner ||
-        (canInvite &&
-          member.user.id !== ctrl.data.ownerId &&
-          !isPostGameStudyPlayer(ctrl.data, member.user.id))) &&
-      member.user.id !== members.myId;
-
-    return h(
-      'm-config',
-      {
-        key: `${member.user.id}-config`,
-        hook: onInsert(el => scrollTo(el.closest<HTMLElement>('.members') ?? undefined, el)),
-      },
-      canUpdateMembers
-        ? [
-            h('div.role', [
-              h('label', { attrs: { for: roleId } }, i18n('study:contributor')),
-              h('div.switch', [
-                h('input.cmn-toggle', {
-                  attrs: {
-                    id: roleId,
-                    type: 'checkbox',
-                    checked: member.role === 'w',
-                  },
-                  hook: bind(
-                    'change',
-                    e => {
-                      members.setRole(
-                        member.user.id,
-                        (e.target as HTMLInputElement).checked ? 'w' : 'r',
-                      );
-                    },
-                    ctrl.redraw,
-                  ),
-                }),
-                h('label', { attrs: { for: roleId } }),
-              ]),
-            ]),
-            h(
-              'div.kick',
-              h('a.button', {
-                attrs: dataIcon(icons.cancel),
-                title: i18n('study:kick'),
-                hook: bind(
-                  'click',
-                  _ => {
-                    members.kick(member.user.id);
-                  },
-                  ctrl.redraw,
-                ),
-              }),
-            ),
-          ]
-        : !isOwner && member.user.id === members.myId
-          ? [
-              h('act.leave', {
-                key: 'leave',
-                attrs: {
-                  'data-icon': icons.exit,
-                  title: i18n('study:leaveTheStudy'),
-                },
-                hook: bind('click', members.leave, ctrl.redraw),
-              }),
-            ]
-          : [],
-    );
+  function memberConfig(member: StudyMember): MaybeVNodes {
+    const id = member.user.id;
+    if (canManage(id))
+      return [
+        h('div.roles', { key: 'roles' }, [
+          roleButton(member, 'r', i18n('study:spectator')),
+          roleButton(member, 'w', i18n('study:contributor')),
+        ]),
+        h('button.kick', {
+          key: 'kick',
+          attrs: { ...dataIcon(icons.cancel), type: 'button', title: i18n('study:kick') },
+          hook: bind('click', () => members.kick(id), ctrl.redraw),
+        }),
+      ];
+    const role =
+      id === ctrl.data.ownerId
+        ? i18n('study:owner')
+        : member.role === 'w'
+          ? i18n('study:contributor')
+          : i18n('study:spectator');
+    return [
+      h('span.role', { key: 'role' }, role),
+      !isOwner && id === members.myId
+        ? h(
+            'button.leave.text',
+            {
+              key: 'leave',
+              attrs: { ...dataIcon(icons.exit), type: 'button' },
+              hook: bind('click', members.leave, ctrl.redraw),
+            },
+            i18n('study:leaveTheStudy'),
+          )
+        : undefined,
+    ];
   }
 
   const ordered = members.ordered();
@@ -278,29 +254,28 @@ export function view(ctrl: StudyCtrl): VNode {
       },
     },
     [
-      ...ordered.map((member: any) => {
-        return h(
-          'div.member',
-          {
-            key: member.user.id,
-          },
-          [h('div.left', [statusIcon(member), username(member)]), memberConfig(member)],
-        );
-      }),
-      canInvite && ordered.length < members.max
-        ? h(
-            'div.add',
-            h(
-              'button.button.text',
+      h('div.study__members__title', [
+        h('h2', i18n('study:members')),
+        canInvite && ordered.length < members.max
+          ? h(
+              'button.study__members__add.text',
               {
-                key: 'add',
-                attrs: dataIcon(icons.createNew),
+                attrs: { ...dataIcon(icons.createNew), type: 'button' },
                 hook: bind('click', members.inviteForm.toggle, ctrl.redraw),
               },
               i18n('study:addMembers'),
-            ),
-          )
-        : null,
+            )
+          : null,
+      ]),
+      ...ordered.map((member: StudyMember) => {
+        const id = member.user.id;
+        const online = members.isOnline(id);
+        return h('div.member', { key: id, class: { online, active: members.isActive(id) } }, [
+          h('span.status', { attrs: online ? { title: i18n('online') } : {} }),
+          username(member),
+          h('div.config', memberConfig(member)),
+        ]);
+      }),
       ctrl.data.admin && !members.isOwnerOrAdmin()
         ? h(
             'form.admin',

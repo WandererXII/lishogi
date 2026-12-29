@@ -27,7 +27,6 @@ import { render as acplView } from './acpl';
 import { view as actionMenu, continueWithModal } from './action-menu';
 import * as control from './control';
 import type AnalyseCtrl from './ctrl';
-import { view as forkView } from './fork';
 import * as shogiground from './ground';
 import type { ConcealOf } from './interfaces';
 import { view as keyboardView } from './keyboard';
@@ -419,26 +418,43 @@ export default function (ctrl: AnalyseCtrl): VNode {
   const gamebookPlay = ctrl.gamebookPlay();
   const gamebookPlayView = gamebookPlay && gbPlay.render(gamebookPlay);
   const gamebookEditView = gbEdit.running(ctrl) ? gbEdit.render(ctrl) : undefined;
-  const playerBars = renderPlayerBars(ctrl);
   const gaugeOn = ctrl.showEvalGauge();
-  const needsInnerCoords = !!playerBars;
+  const gauge = gaugeOn ? cevalView.renderGauge(ctrl.ceval) : null;
+  const playerBars = renderPlayerBars(ctrl);
+  const [topBar, bottomBar] = ctrl.bottomIsSente()
+    ? [playerBars?.gote, playerBars?.sente]
+    : [playerBars?.sente, playerBars?.gote];
+  const barsAroundBoard = !!playerBars && !study;
+  const tools =
+    gamebookPlayView ||
+    h(addChapterId(study, 'div.analyse__tools'), [
+      cevalView.renderCeval(ctrl.ceval),
+      ctrl.practice
+        ? renderPractice(ctrl.practice)
+        : ctrl.retro?.isSolving()
+          ? null
+          : cevalView.renderPvs(ctrl.ceval),
+      renderAnalyseMoves(ctrl, concealOf),
+      gamebookEditView,
+      retroView(ctrl),
+    ]);
 
   return h(
     `main.sb-insert.analyse.main-v-${ctrl.data.game.variant.key}.mode-${ctrl.opts.mode}`, // sb-insert - to force snabbdom to call insert
     {
       hook: {
         insert: () => {
-          forceInnerCoords(ctrl, needsInnerCoords);
-          if (!!playerBars != document.body.classList.contains('header-margin')) {
+          forceInnerCoords(ctrl, barsAroundBoard);
+          if (barsAroundBoard != document.body.classList.contains('header-margin')) {
             requestAnimationFrame(() => {
-              document.body.classList.toggle('header-margin', !!playerBars);
+              document.body.classList.toggle('header-margin', barsAroundBoard);
               ctrl.shogiground.refreshBounds();
               ctrl.redraw();
             });
           }
         },
         update(_, _2) {
-          forceInnerCoords(ctrl, needsInnerCoords);
+          forceInnerCoords(ctrl, barsAroundBoard);
         },
         postpatch(old) {
           const classes = old.data?.class;
@@ -491,25 +507,15 @@ export default function (ctrl: AnalyseCtrl): VNode {
                   ),
           },
           [
-            playerBars ? playerBars[ctrl.bottomIsSente() ? 1 : 0] : null,
+            barsAroundBoard ? topBar : null,
             shogiground.renderBoard(ctrl),
-            playerBars ? playerBars[ctrl.bottomIsSente() ? 0 : 1] : null,
+            barsAroundBoard ? bottomBar : null,
           ],
         ),
       ),
-      gaugeOn ? cevalView.renderGauge(ctrl.ceval) : null,
-      gamebookPlayView ||
-        h(addChapterId(study, 'div.analyse__tools'), [
-          cevalView.renderCeval(ctrl.ceval),
-          ctrl.practice
-            ? renderPractice(ctrl.practice)
-            : ctrl.retro?.isSolving()
-              ? null
-              : cevalView.renderPvs(ctrl.ceval),
-          renderAnalyseMoves(ctrl, concealOf),
-          gamebookEditView || forkView(ctrl, concealOf),
-          retroView(ctrl),
-        ]),
+      ...(study
+        ? [h('div.study__table', [topBar, gauge, tools, studyView.modes(study), bottomBar])]
+        : [gauge, tools]),
       gamebookPlayView ? null : controls(ctrl),
       h(
         'div.analyse__underboard',

@@ -47,7 +47,6 @@ import { Ctrl as ActionMenuCtrl } from './action-menu';
 import { compute as computeAutoShapes, getIllegalShape } from './auto-shape';
 import { Autoplay, type AutoplayDelay } from './autoplay';
 import { type EvalCache, make as makeEvalCache } from './eval-cache';
-import { type ForkCtrl, make as makeFork } from './fork';
 import { makeConfig } from './ground';
 import type { AnalyseData, AnalyseOpts, NvuiPlugin, ServerEvalData } from './interfaces';
 import * as keyboard from './keyboard';
@@ -80,7 +79,6 @@ export default class AnalyseCtrl {
   actionMenu!: ActionMenuCtrl;
   autoplay!: Autoplay;
   retro?: RetroCtrl;
-  fork!: ForkCtrl;
   practice?: PracticeCtrl;
   study?: StudyCtrl;
 
@@ -219,7 +217,6 @@ export default class AnalyseCtrl {
       this.synthetic || this.ongoing
         ? undefined
         : treePath.fromNodeList(treeOps.mainlineNodeList(this.tree.root));
-    this.fork = makeFork(this);
 
     li.sound.loadGameSounds();
   }

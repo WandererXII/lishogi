@@ -327,7 +327,7 @@ export default class MsgCtrl {
         this.data.contacts = data.contacts;
         this.redraw();
       });
-    alert(i18n(d.reason == 'limit' ? 'tooManyMessagesNotSent' : 'messageNotSent'));
+    alert(d.reason == 'limit' ? i18n('tooManyMessagesNotSent') : i18n('messageNotSent'));
   };
 
   changeBlockBy = (userId: string): void => {

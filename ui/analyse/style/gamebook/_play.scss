@@ -9,37 +9,38 @@
   @extend %flex-column;
 
   grid-area: tools;
+  min-height: 0;
+  padding: 1rem;
+  background: theme.$c-bg-box;
 
   @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
-    justify-content: flex-end;
+    border-radius: inherit;
   }
 
   .comment {
-    @extend %flex-column, %box-shadow;
+    @extend %flex-column;
 
     flex: 2 1 0;
     justify-content: space-between;
     font-size: 1.1em;
-    background: theme.$c-bg-box;
-    border: 1px solid theme.$c-font-dimmer;
+    background: theme.$c-bg-zebra;
+    border: theme.$border;
     border-radius: 1rem;
-    margin-top: 1em;
     position: relative;
 
     /* fixes firefox overflow when comment is long https://stackoverflow.com/questions/28636832/firefox-overflow-y-not-working-with-nested-flexbox */
     min-height: 0;
-    max-height: 25rem;
 
     &::after {
       position: absolute;
       content: '';
-      bottom: -9px;
-      right: 20%;
+      bottom: -8px;
+      right: 15%;
       width: 15px;
       height: 15px;
-      background: theme.$c-bg-box;
-      border-right: 1px solid theme.$c-font-dimmer;
-      border-bottom: 2px solid theme.$c-font-dimmer;
+      background: theme.$c-bg-zebra;
+      border-right: theme.$border;
+      border-bottom: theme.$border;
       transform: skew(45deg) rotate(45deg);
       z-index: 1;
     }
@@ -85,8 +86,8 @@
   }
 
   .floor {
-    margin-top: 1em;
-    flex: 0 0 8rem;
+    margin-top: 1.2rem;
+    flex: 0 0 7rem;
     display: flex;
   }
 
@@ -115,12 +116,12 @@
     @extend %flex-column, %box-radius;
 
     flex: 2;
-    height: 8rem;
+    height: 7rem;
     text-align: center;
     justify-content: center;
 
     &.info {
-      font-size: 1.6em;
+      font-size: 1.4em;
     }
 
     &.good.init {
@@ -128,9 +129,7 @@
     }
 
     &.act {
-      @extend %box-neat;
-
-      font-size: 2em;
+      font-size: 1.6em;
       cursor: pointer;
       opacity: 0.85;
 
@@ -153,8 +152,7 @@
     &.play > div {
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin: 0 10px;
+      margin: 0;
     }
 
     .instruction > * {

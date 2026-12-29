@@ -1,0 +1,9 @@
+@use '../theme/generated/theme';
+
+@mixin chip {
+  border: theme.$border;
+  border-radius: 1.2rem;
+  background: theme.$c-bg-zebra;
+  color: theme.$c-font;
+  font-weight: 500;
+}

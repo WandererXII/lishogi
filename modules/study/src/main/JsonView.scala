@@ -69,6 +69,7 @@ final class JsonView(
         "id"          -> c.id,
         "name"        -> c.name,
         "orientation" -> c.setup.orientation,
+        "canConceal"  -> c.canConceal,
       )
       .add("description", c.description) pipe addChapterMode(c)
 

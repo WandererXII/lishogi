@@ -4,14 +4,13 @@ import { colorName } from 'shogi/color-name';
 import { engineNameFromCode } from 'shogi/engine-name';
 import { rankFromRating } from 'shogi/rank';
 import { type UsernameData, usernameDataFromName, usernameVNodes } from 'shogi/username';
-import { COLORS } from 'shogiops/constants';
 import { h, type VNode } from 'snabbdom';
 import { ops as treeOps } from 'tree';
 import { renderClockOf } from './clocks';
 import type AnalyseCtrl from './ctrl';
 import { findTag } from './study/study-chapters';
 
-export function renderPlayerBars(ctrl: AnalyseCtrl): VNode[] | undefined {
+export function renderPlayerBars(ctrl: AnalyseCtrl): Record<Color, VNode> | undefined {
   const sente = findPlayer(ctrl, 'sente');
   const gote = findPlayer(ctrl, 'gote');
 
@@ -25,43 +24,45 @@ export function renderPlayerBars(ctrl: AnalyseCtrl): VNode[] | undefined {
   )
     return;
 
-  return COLORS.map(color =>
-    renderPlayer(ctrl, color === 'sente' ? sente : gote, color, ctrl.bottomColor() !== color),
-  );
+  return {
+    sente: renderPlayer(ctrl, sente, 'sente'),
+    gote: renderPlayer(ctrl, gote, 'gote'),
+  };
 }
 
-function renderPlayer(
-  ctrl: AnalyseCtrl,
-  usernameData: UsernameData,
-  color: Color,
-  top: boolean,
-): VNode {
-  return h(`div.player-bar.player-bar-${top ? 'top' : 'bot'}`, [
-    h(
-      'div.name-wrap',
+function renderPlayer(ctrl: AnalyseCtrl, usernameData: UsernameData, color: Color): VNode {
+  const position = ctrl.bottomColor() === color ? 'bot' : 'top';
+  return h(
+    `div.player-bar.player-bar-${position}`,
+    { class: { active: ctrl.turnColor() === color } },
+    [
       h(
-        `span.name.color-icon.${color}.is.text.user-link`,
-        {
-          attrs: {
-            title: colorName(color, ctrl.isHandicap()),
+        'div.name-wrap',
+        h(
+          `span.name.color-icon.${color}.is.text.user-link`,
+          {
+            attrs: {
+              title: colorName(color, ctrl.isHandicap()),
+            },
+            class: {
+              online:
+                !!usernameData.username && !!ctrl.onlineUsers?.includes(usernameData.username),
+            },
           },
-          class: {
-            online: !!usernameData.username && !!ctrl.onlineUsers?.includes(usernameData.username),
-          },
-        },
-        [
-          ctrl.opts.mode === 'replay' && !ctrl.imported
-            ? h(`i.line${usernameData.patron ? '.patron' : ''}`)
-            : undefined,
-          ...usernameVNodes(usernameData),
-        ],
+          [
+            ctrl.opts.mode === 'replay' && !ctrl.imported
+              ? h(`i.line${usernameData.patron ? '.patron' : ''}`)
+              : undefined,
+            ...usernameVNodes(usernameData),
+          ],
+        ),
       ),
-    ),
-    h(
-      'div.clock-wrap',
-      ctrl.onMainline || ctrl.node.clock ? renderClockOf(ctrl, color) : undefined,
-    ),
-  ]);
+      h(
+        'div.clock-wrap',
+        ctrl.onMainline || ctrl.node.clock ? renderClockOf(ctrl, color) : undefined,
+      ),
+    ],
+  );
 }
 
 function findPlayer(ctrl: AnalyseCtrl, color: Color): UsernameData {

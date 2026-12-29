@@ -283,8 +283,11 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
   }
 
   const onSetPath = throttle(300, (path: Tree.Path, ch: string) => {
-    if (vm.mode.sticky && ch === data.chapter.id && path !== data.position.path)
+    if (vm.mode.sticky && ch === data.chapter.id && path !== data.position.path) {
       makeChange('setPath', { path, ch });
+      // throttled, so the page may already be drawn as synced
+      if (!vm.mode.sticky) requestAnimationFrame(redraw);
+    }
   });
 
   if (members.canContribute()) form.openIfNew();

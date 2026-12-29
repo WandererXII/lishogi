@@ -4,7 +4,6 @@ import { renderIndex, renderMove, type Score } from 'shogi/move-list/move';
 import type AnalyseCtrl from './ctrl';
 
 interface Opts {
-  showEval?: boolean;
   showGlyphs?: boolean;
   offset?: number;
 }
@@ -22,7 +21,6 @@ export function renderIndexAndMove(node: Tree.Node, opts: Opts): MaybeVNodes | u
   return [
     renderIndex(node.ply, opts.offset, true),
     ...renderMove(node, {
-      score: opts.showEval ? bestEval(node) : undefined,
       showGlyphs: opts.showGlyphs,
     }),
   ];

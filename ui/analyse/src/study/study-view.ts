@@ -148,6 +148,7 @@ function info(ctrl: StudyCtrl): VNode {
     ]),
     chapterView(ctrl),
     h('div.study__meta', [
+      ctrl.data.description ? h('p.study__meta-desc', ctrl.data.description) : undefined,
       h('ul.study__meta-info', [
         h(
           'li',
@@ -190,60 +191,89 @@ function info(ctrl: StudyCtrl): VNode {
             )
           : undefined,
       ]),
-      ctrl.data.description
-        ? h('div.study__meta-desc', [h('p', ctrl.data.description)])
-        : undefined,
     ]),
     topicsView(ctrl),
   ]);
 }
 
 export function side(ctrl: StudyCtrl): VNode {
-  return h('div.study__side', [h('div.chapter__side', chapterView(ctrl)), modes(ctrl)]);
+  return h('div.study__side', [h('div.chapter__side', chapterView(ctrl))]);
 }
 
-function showModeRec(ctrl: StudyCtrl): boolean {
-  return ctrl.members.canContribute();
+interface ModeSwitchOpts {
+  id: string;
+  label: string;
+  title: string;
+  info: string;
+  on: boolean;
+  warn: boolean;
+  count?: number;
+  toggle: () => void;
+  redraw: Redraw;
 }
 
-function showSyncRec(ctrl: StudyCtrl): boolean {
-  return ctrl.data.features.sticky && (ctrl.members.canContribute() || ctrl.isUpdatedRecently());
+function modeSwitch(opts: ModeSwitchOpts): VNode {
+  const id = `study-mode-${opts.id}`;
+  return h('div.mode', { key: opts.id, class: { warn: opts.warn }, attrs: { title: opts.title } }, [
+    h(`input#${id}`, {
+      attrs: { type: 'checkbox', checked: opts.on },
+      hook: {
+        // sync can turn off without a click
+        postpatch: (_, vnode) => {
+          (vnode.elm as HTMLInputElement).checked = opts.on;
+        },
+        insert: vnode => {
+          const el = vnode.elm as HTMLElement;
+          el.addEventListener('change', () => {
+            // a focused input blocks the keyboard shortcuts
+            if (!el.matches(':focus-visible')) el.blur();
+            opts.toggle();
+            opts.redraw();
+          });
+        },
+      },
+    }),
+    h('label', { attrs: { for: id } }, [
+      h('strong', [opts.label, opts.count ? h('span.mode__count', opts.count) : undefined]),
+      h('span.mode__info', opts.info),
+    ]),
+  ]);
 }
 
-function modes(ctrl: StudyCtrl): MaybeVNode {
+export function modes(ctrl: StudyCtrl): MaybeVNode {
   const canContribute = ctrl.members.canContribute();
+  const inLesson = !!ctrl.gamebookPlay();
+  const { sticky, write } = ctrl.vm.mode;
 
-  const showRecord = showModeRec(ctrl);
-  const showSticky = showSyncRec(ctrl);
+  const showSync = ctrl.data.features.sticky && (canContribute || ctrl.isUpdatedRecently());
+  const showRec = canContribute && !inLesson;
+  if (!showSync && !showRec) return;
 
-  if (!showRecord && !showSticky) return;
-
-  return h('div.study__actions', [
-    showSticky
-      ? h(
-          'div.mode',
-
-          {
-            attrs: {
-              title: i18n('study:allSyncMembersRemainOnTheSamePosition'),
-              'data-count': ctrl.vm.behind ? ctrl.vm.behind : false,
-            },
-            class: { on: ctrl.vm.mode.sticky },
-            hook: bind('click', ctrl.toggleSticky),
-          },
-          'SYNC',
-        )
+  return h('div.study__modes', [
+    showSync
+      ? modeSwitch({
+          id: 'sync',
+          label: 'SYNC',
+          title: i18n('study:allSyncMembersRemainOnTheSamePosition'),
+          info: sticky ? i18n('study:syncOnInfo') : i18n('study:syncOffInfo'),
+          on: sticky,
+          warn: !sticky && !inLesson,
+          count: ctrl.vm.behind,
+          toggle: ctrl.toggleSticky,
+          redraw: ctrl.redraw,
+        })
       : undefined,
-    canContribute
-      ? h(
-          'div.mode',
-          {
-            attrs: { title: i18n('study:shareChanges') },
-            class: { on: ctrl.vm.mode.write },
-            hook: bind('click', ctrl.toggleWrite),
-          },
-          'REC',
-        )
+    showRec
+      ? modeSwitch({
+          id: 'rec',
+          label: 'REC',
+          title: i18n('study:shareChanges'),
+          info: write ? i18n('study:recOnInfo') : i18n('study:recOffInfo'),
+          on: write,
+          warn: !write,
+          toggle: ctrl.toggleWrite,
+          redraw: ctrl.redraw,
+        })
       : undefined,
   ]);
 }

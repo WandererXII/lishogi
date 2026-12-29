@@ -99,7 +99,7 @@ final private class ChapterMaker(
       ownerId = userId,
       practice = data.isPractice,
       gamebook = data.isGamebook,
-      conceal = data.isConceal option Chapter.Ply(parsed.root.ply),
+      conceal = data.concealFrom(parsed.root),
     )
 
   private def fromSfenOrBlank(study: Study, data: Data, order: Int, userId: User.ID): Chapter = {
@@ -162,7 +162,7 @@ final private class ChapterMaker(
       ownerId = userId,
       practice = data.isPractice,
       gamebook = data.isGamebook,
-      conceal = data.isConceal option Chapter.Ply(root.ply),
+      conceal = data.concealFrom(root),
     )
 
   private[study] def fromGame(
@@ -201,7 +201,7 @@ final private class ChapterMaker(
       ownerId = userId,
       practice = data.isPractice,
       gamebook = data.isGamebook,
-      conceal = data.isConceal option Chapter.Ply(root.ply),
+      conceal = data.concealFrom(root),
     )
 
   private val UrlRegex = {
@@ -253,6 +253,9 @@ private[study] object ChapterMaker {
       initial: Boolean = false,
       isDefaultName: Boolean = true,
   ) extends ChapterData {
+
+    def concealFrom(root: Node.Root) =
+      (isConceal && root.children.nodes.nonEmpty) option Chapter.Ply(root.ply)
 
     def manyGames =
       game

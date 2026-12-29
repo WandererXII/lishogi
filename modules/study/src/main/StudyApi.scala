@@ -729,7 +729,7 @@ final class StudyApi(
               practice = data.isPractice option true,
               gamebook = data.isGamebook option true,
               conceal = (chapter.conceal, data.isConceal) match {
-                case (None, true)     => Chapter.Ply(chapter.root.ply).some
+                case (None, true)     => chapter.canConceal option Chapter.Ply(chapter.root.ply)
                 case (Some(_), false) => None
                 case _                => chapter.conceal
               },

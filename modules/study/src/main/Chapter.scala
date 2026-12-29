@@ -87,6 +87,10 @@ case class Chapter(
   def isGamebook = ~gamebook
   def isConceal  = conceal.isDefined
 
+  // hiding moves only works when they are there from the start
+  def canConceal =
+    (setup.gameId.isDefined || setup.fromNotation) && root.children.nodes.nonEmpty
+
   def isFirstGameRootChapter = root.gameMainline.exists(_.part == 0)
   // otherwise the analysis is stored under the chapter id
   def usesGameAnalysis   = setup.gameId.isDefined && isFirstGameRootChapter

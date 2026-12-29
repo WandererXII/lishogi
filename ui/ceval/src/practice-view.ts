@@ -72,7 +72,9 @@ function renderBest(ctrl: PracticeCtrl, { best, prev, prevPath, verdict }: Comme
     },
     makeNotation(prev.sfen, ctrl.opts.getVariant(), best, prev.usi),
   );
-  return [h('span', i18nVdom(verdict === 'goodMove' ? 'anotherWasX' : 'bestWasX', move))];
+  return [
+    h('span', verdict === 'goodMove' ? i18nVdom('anotherWasX', move) : i18nVdom('bestWasX', move)),
+  ];
 }
 
 function renderComment(ctrl: PracticeCtrl, end: Outcome | undefined): MaybeVNode {

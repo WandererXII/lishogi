@@ -152,148 +152,150 @@ export function view(ctrl: StudyFormCtrl): VNode {
           }, ctrl.redraw),
         },
         [
-          h('div.form-split.icon-name', [
-            h('div.form-group', [
-              h('label.form-label', { attrs: { for: 'study-icon' } }, i18n('icon')),
-              h('input#study-icon.none', {
-                hook: {
-                  insert: vnode => {
-                    if (data.icon) (vnode.elm as HTMLInputElement).value = data.icon;
-                  },
-                },
-              }),
-              h(
-                'div#icon-selector.icon-select',
-                {
-                  hook: bind('click', () => {
-                    if (iconSelector) iconSelector.toggle();
-                    else
-                      iconSelector = createIconSelector(
-                        document.getElementById('icon-selector')!,
-                        data.icon || 'study',
-                        'study',
-                        key => {
-                          const input = document.getElementById('study-icon') as HTMLInputElement;
-                          input.value = key;
-                          ctrl.redraw();
-                        },
-                      );
-                  }),
-                },
-                h('div.icon', {
-                  key: icon,
+          h('div.form-body', [
+            h('div.form-split.icon-name', [
+              h('div.form-group', [
+                h('label.form-label', { attrs: { for: 'study-icon' } }, i18n('icon')),
+                h('input#study-icon.none', {
                   hook: {
                     insert: vnode => {
-                      (vnode.elm as HTMLElement).innerHTML = svgSprite('study', icon);
+                      if (data.icon) (vnode.elm as HTMLInputElement).value = data.icon;
                     },
                   },
                 }),
+                h(
+                  'div#icon-selector.icon-select',
+                  {
+                    hook: bind('click', () => {
+                      if (iconSelector) iconSelector.toggle();
+                      else
+                        iconSelector = createIconSelector(
+                          document.getElementById('icon-selector')!,
+                          data.icon || 'study',
+                          'study',
+                          key => {
+                            const input = document.getElementById('study-icon') as HTMLInputElement;
+                            input.value = key;
+                            ctrl.redraw();
+                          },
+                        );
+                    }),
+                  },
+                  h('div.icon', {
+                    key: icon,
+                    hook: {
+                      insert: vnode => {
+                        (vnode.elm as HTMLElement).innerHTML = svgSprite('study', icon);
+                      },
+                    },
+                  }),
+                ),
+              ]),
+              h('div.form-group', [
+                h('label.form-label', { attrs: { for: 'study-name' } }, i18n('name')),
+                h('input#study-name.form-control', {
+                  attrs: {
+                    minlength: 3,
+                    maxlength: 100,
+                  },
+                  hook: {
+                    insert: vnode => updateName(vnode, false),
+                    postpatch: (_, vnode) => updateName(vnode, true),
+                  },
+                }),
+              ]),
+            ]),
+            h('div.form-split', [
+              h(
+                'div.form-group.form-half',
+                select({
+                  key: 'lang',
+                  name: i18n('language'),
+                  choices: [
+                    ['', ''],
+                    userLang ? [userLangCode, userLang] : undefined,
+                    ...Object.entries(allLangs),
+                  ],
+                  selected: data.lang || '',
+                }),
+              ),
+              h(
+                'div.form-group.form-half',
+                select({
+                  key: 'visibility',
+                  name: i18n('study:visibility'),
+                  choices: [
+                    ['public', i18n('study:public')],
+                    ['unlisted', i18n('study:unlisted')],
+                    ['private', i18n('study:inviteOnly')],
+                  ],
+                  selected: data.visibility,
+                }),
               ),
             ]),
-            h('div.form-group', [
-              h('label.form-label', { attrs: { for: 'study-name' } }, i18n('name')),
-              h('input#study-name.form-control', {
-                attrs: {
-                  minlength: 3,
-                  maxlength: 100,
-                },
-                hook: {
-                  insert: vnode => updateName(vnode, false),
-                  postpatch: (_, vnode) => updateName(vnode, true),
-                },
-              }),
+            h('div.form-split', [
+              h(
+                'div.form-group.form-half',
+                select({
+                  key: 'cloneable',
+                  name: i18n('study:allowCloning'),
+                  choices: userSelectionChoices,
+                  selected: data.settings.cloneable,
+                }),
+              ),
+              h(
+                'div.form-group.form-half',
+                select({
+                  key: 'computer',
+                  name: i18n('computerAnalysis'),
+                  choices: userSelectionChoices.map(c => [c[0], c[1]]),
+                  selected: data.settings.computer,
+                }),
+              ),
             ]),
-          ]),
-          h('div.form-split', [
+            h('div.form-split', [
+              h(
+                'div.form-group.form-half',
+                select({
+                  key: 'chat',
+                  name: i18n('chat'),
+                  choices: userSelectionChoices,
+                  selected: data.settings.chat,
+                }),
+              ),
+              h(
+                'div.form-group.form-half',
+                select({
+                  key: 'sticky',
+                  name: i18n('study:enableSync'),
+                  choices: [
+                    ['true', i18n('study:yesKeepEveryoneOnTheSamePosition')],
+                    ['false', i18n('study:noLetPeopleBrowseFreely')],
+                  ],
+                  selected: `${data.settings.sticky}`,
+                }),
+              ),
+            ]),
             h(
-              'div.form-group.form-half',
-              select({
-                key: 'lang',
-                name: i18n('language'),
-                choices: [
-                  ['', ''],
-                  userLang ? [userLangCode, userLang] : undefined,
-                  ...Object.entries(allLangs),
-                ],
-                selected: data.lang || '',
-              }),
-            ),
-            h(
-              'div.form-group.form-half',
-              select({
-                key: 'visibility',
-                name: i18n('study:visibility'),
-                choices: [
-                  ['public', i18n('study:public')],
-                  ['unlisted', i18n('study:unlisted')],
-                  ['private', i18n('study:inviteOnly')],
-                ],
-                selected: data.visibility,
-              }),
-            ),
-          ]),
-          h('div.form-split', [
-            h(
-              'div.form-group.form-half',
-              select({
-                key: 'cloneable',
-                name: i18n('study:allowCloning'),
-                choices: userSelectionChoices,
-                selected: data.settings.cloneable,
-              }),
-            ),
-            h(
-              'div.form-group.form-half',
-              select({
-                key: 'computer',
-                name: i18n('computerAnalysis'),
-                choices: userSelectionChoices.map(c => [c[0], c[1]]),
-                selected: data.settings.computer,
-              }),
-            ),
-          ]),
-          h('div.form-split', [
-            h(
-              'div.form-group.form-half',
-              select({
-                key: 'chat',
-                name: i18n('chat'),
-                choices: userSelectionChoices,
-                selected: data.settings.chat,
-              }),
-            ),
-            h(
-              'div.form-group.form-half',
-              select({
-                key: 'sticky',
-                name: i18n('study:enableSync'),
-                choices: [
-                  ['true', i18n('study:yesKeepEveryoneOnTheSamePosition')],
-                  ['false', i18n('study:noLetPeopleBrowseFreely')],
-                ],
-                selected: `${data.settings.sticky}`,
-              }),
-            ),
-          ]),
-          h(
-            'div.form-split',
-            h('div.form-group.form-full', [
-              h('label.form-label', { attrs: { for: 'study-description' } }, i18n('description')),
-              h('textarea.form-control', {
-                attrs: {
-                  id: 'study-description',
-                  value: data.description || '',
-                  rows: 4,
-                },
-                hook: {
-                  insert(vnode: VNode) {
-                    const el = vnode.elm as HTMLInputElement;
-                    el.value = data.description || '';
+              'div.form-split',
+              h('div.form-group.form-full', [
+                h('label.form-label', { attrs: { for: 'study-description' } }, i18n('description')),
+                h('textarea.form-control', {
+                  attrs: {
+                    id: 'study-description',
+                    value: data.description || '',
+                    rows: 4,
                   },
-                },
-              }),
-            ]),
-          ),
+                  hook: {
+                    insert(vnode: VNode) {
+                      const el = vnode.elm as HTMLInputElement;
+                      el.value = data.description || '';
+                    },
+                  },
+                }),
+              ]),
+            ),
+          ]),
           formButton(isNew ? i18n('study:start') : i18n('save')),
         ],
       ),

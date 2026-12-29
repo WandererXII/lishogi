@@ -28,7 +28,7 @@ export function renderJumps(ctrl: AnalyseCtrl): VNode {
 }
 
 function jumpButton(icon: string, effect: 'prev' | 'next', enabled: boolean): VNode {
-  const label = i18n(effect);
+  const label = effect === 'prev' ? i18n('prev') : i18n('next');
   return h('button.fbt', {
     class: { disabled: !enabled },
     attrs: {

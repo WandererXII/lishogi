@@ -6,7 +6,7 @@ import { bind, dataIcon } from 'common/snabbdom';
 import { i18n, i18nFormat } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
-import { iconTag, scrollTo } from '../util';
+import { scrollTo } from '../util';
 import { ctrl as chapterEditForm } from './chapter-edit-form';
 import { ctrl as chapterNewForm, type StudyChapterNewFormCtrl } from './chapter-new-form';
 import type {
@@ -101,36 +101,38 @@ export function view(ctrl: StudyCtrl): VNode {
     }
   }
 
-  return h(
-    'div.study__chapters',
-    {
-      hook: {
-        insert(vnode) {
-          (vnode.elm as HTMLElement).addEventListener('click', e => {
-            const target = e.target as HTMLElement;
-            const id =
-              (target.parentNode as HTMLElement).getAttribute('data-id') ||
-              target.getAttribute('data-id');
-            if (!id) return;
-            if (target.tagName === 'ACT') ctrl.chapters.editForm.toggle(ctrl.chapters.get(id));
-            else ctrl.setChapter(id);
-          });
-          vnode.data!.li = {};
-          update(vnode);
-        },
-        postpatch(old, vnode) {
-          vnode.data!.li = old.data!.li;
-          update(vnode);
-        },
-        destroy: vnode => {
-          const sortable = vnode.data!.li!.sortable;
-          if (sortable) sortable.destroy();
+  const chapters = ctrl.chapters.list();
+
+  return h('div.study__chapters', [
+    h('h2.study__chapters__title', i18n('study:chapters')),
+    h(
+      'div.study__chapters__list',
+      {
+        hook: {
+          insert(vnode) {
+            (vnode.elm as HTMLElement).addEventListener('click', e => {
+              const target = e.target as HTMLElement;
+              const id =
+                (target.parentNode as HTMLElement).getAttribute('data-id') ||
+                target.getAttribute('data-id');
+              if (!id) return;
+              if (target.tagName === 'ACT') ctrl.chapters.editForm.toggle(ctrl.chapters.get(id));
+              else ctrl.setChapter(id);
+            });
+            vnode.data!.li = {};
+            update(vnode);
+          },
+          postpatch(old, vnode) {
+            vnode.data!.li = old.data!.li;
+            update(vnode);
+          },
+          destroy: vnode => {
+            const sortable = vnode.data!.li!.sortable;
+            if (sortable) sortable.destroy();
+          },
         },
       },
-    },
-    ctrl.chapters
-      .list()
-      .map((chapter, i) => {
+      chapters.map((chapter, i) => {
         const editing = ctrl.chapters.editForm.isEditing(chapter.id);
         const loading = ctrl.vm.loading && chapter.id === ctrl.vm.nextChapterId;
         const active = !ctrl.vm.loading && current && current.id === chapter.id;
@@ -147,19 +149,17 @@ export function view(ctrl: StudyCtrl): VNode {
             canContribute ? h('act', { attrs: dataIcon(icons.gear) }) : null,
           ],
         );
-      })
-      .concat(
-        ctrl.members.canContribute()
-          ? [
-              h(
-                'div.add',
-                {
-                  hook: bind('click', ctrl.chapters.toggleNewForm, ctrl.redraw),
-                },
-                [h('span', iconTag(icons.createNew)), h('h3', i18n('study:addNewChapter'))],
-              ),
-            ]
-          : [],
-      ),
-  );
+      }),
+    ),
+    canContribute
+      ? h(
+          'div.study__chapters__add.text',
+          {
+            attrs: dataIcon(icons.createNew),
+            hook: bind('click', ctrl.chapters.toggleNewForm, ctrl.redraw),
+          },
+          i18n('study:addNewChapter'),
+        )
+      : null,
+  ]);
 }

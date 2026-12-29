@@ -2,19 +2,15 @@
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
-@use 'pkg:common/theme';
 @use 'ui/editor/style/actions';
 @use 'ui/editor/style/links';
 @use 'ui/editor/style/spare';
 @use 'ui/editor/style/underboard';
 @use 'ui/editor/style/variant';
-@use '../local';
 
 .board-editor-wrap {
   min-height: 280px;
   margin-bottom: 1em;
-  padding-bottom: 1em;
-  border-bottom: theme.$border;
 
   .spinner,
   .load-failed {
@@ -23,10 +19,6 @@
 
   .load-failed {
     text-align: center;
-  }
-
-  @include breakpoint.breakpoint(local.$mq-col2) {
-    min-width: var(--col2-uniboard-main-size);
   }
 }
 

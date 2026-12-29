@@ -1,4 +1,6 @@
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
 
 .study__members {
@@ -6,150 +8,149 @@
 
   background: theme.$c-bg-box;
 
-  .member {
-    @extend %box-radius;
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 
-    display: flex;
-    margin: 0.5rem;
-    height: 3.5rem;
-    border: theme.$border;
+    @include mixins.transition;
+  }
 
-    &:hover {
-      color: theme.$c-font-clear;
-      background: theme.$m-primary_bg-box_mix_10;
+  &__title {
+    @extend %flex-between-nowrap;
+
+    align-items: stretch;
+    height: calc(#{uniboard.$col2-uniboard-controls} + 0.5rem);
+    background: theme.$c-bg-zebra;
+
+    h2 {
+      @extend %flex-center, %roboto;
+
+      margin: 0 1rem;
+      font-size: 1.3em;
+      font-weight: 400;
     }
   }
 
-  .editable {
-    cursor: pointer;
+  button.study__members__add {
+    padding: 0 1rem;
+    color: theme.$c-primary;
+
+    &:hover {
+      background: theme.$c-primary;
+      color: theme.$c-primary-over;
+    }
   }
 
-  .left {
-    @extend %flex-center-nowrap;
+  .member {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.7rem;
+    min-height: 3.4rem;
+    padding: 0.4rem 0.6rem 0.4rem 1rem;
+    border-top: theme.$border;
 
-    align-items: stretch;
-    flex: 0 1 auto;
-    overflow: hidden;
-  }
+    &:not(.online) .user-link {
+      color: theme.$c-font-dim;
+    }
 
-  .user-link {
-    @extend %flex-center;
+    &.online .status {
+      border-color: theme.$c-good;
+      background: theme.$c-good;
+    }
 
-    font-size: 1.1em;
+    &.active .status {
+      box-shadow: 0 0 0 4px theme.$c-primary;
+      transition-duration: 0s;
+    }
   }
 
   .status {
-    @extend %flex-center;
-
-    font-size: 1.2rem;
-    justify-content: center;
-    width: 2.4em;
-    margin-right: 0.25em;
-    transition: 2.5s;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border: 2px solid theme.$c-font-dimmer;
+    border-radius: 50%;
+    transition:
+      background-color 0.3s,
+      box-shadow 1.5s;
   }
 
-  i {
-    opacity: 0.5;
+  .user-link {
+    @extend %nowrap-ellipsis;
+
+    flex: 0 1 auto;
+    font-size: 1.1em;
   }
 
-  .contrib i {
-    opacity: 0.7;
-  }
-
-  .online i {
-    opacity: 0.8;
-    color: theme.$c-good;
-  }
-
-  .online.contrib i {
-    opacity: 1;
-  }
-
-  > div:nth-child(4n-3) .status.active i {
-    color: #42a5f5;
-  }
-
-  > div:nth-child(4n-2) .status.active i {
-    color: #f44336;
-  }
-
-  > div:nth-child(4n-1) .status.active i {
-    color: #fdd835;
-  }
-
-  > div:nth-child(4n-0) .status.active i {
-    color: #4caf50;
-  }
-
-  > div:hover .leave:hover {
-    background-color: theme.$c-bad;
-  }
-
-  .add {
+  .config {
     display: flex;
-    margin: 1rem 0.5rem 0.5rem 0.5rem;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+
+  .role {
+    padding: 0 0.4rem;
+    color: theme.$c-font-dim;
+  }
+
+  .roles {
+    @extend %box-radius;
+
+    display: flex;
+    overflow: hidden;
+    border: theme.$border;
 
     button {
-      width: 100%;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.9em;
+      color: theme.$c-font-dim;
+
+      + button {
+        border-left: theme.$border;
+      }
+
+      &:hover {
+        background: theme.$m-primary_bg-box_mix_20;
+      }
+
+      &.active {
+        background: theme.$c-primary;
+        color: theme.$c-primary-over;
+        cursor: default;
+      }
     }
+  }
+
+  .kick,
+  .leave {
+    @extend %box-radius;
+
+    padding: 0.5rem 0.7rem;
+
+    &:hover {
+      background: theme.$c-bad;
+      color: theme.$c-bad-over;
+    }
+  }
+
+  .kick {
+    color: theme.$c-font-dim;
+  }
+
+  .leave {
+    font-size: 0.9em;
+    color: theme.$c-bad;
   }
 
   .admin {
+    padding: 0.7rem;
+    border-top: theme.$border;
     text-align: center;
-
-    button {
-      margin-bottom: 0.5em;
-    }
-  }
-
-  m-config {
-    @extend %flex-between;
-
-    margin-left: auto;
-    height: 100%;
-
-    .role {
-      @extend %flex-center;
-
-      label {
-        cursor: pointer;
-      }
-    }
-
-    .kick {
-      height: 100%;
-
-      a {
-        @extend %box-radius-right, %flex-center;
-
-        background: transparent;
-        margin-left: 0.5em;
-        height: 100%;
-        color: theme.$c-bad;
-
-        &:hover {
-          background-color: theme.$c-bad;
-          color: theme.$c-bad-over;
-        }
-      }
-    }
-
-    .leave {
-      @extend %box-radius-right, %flex-center;
-
-      cursor: pointer;
-      color: theme.$c-bad;
-      height: 100%;
-      padding: 1rem;
-
-      &:hover {
-        background-color: theme.$c-bad;
-        color: theme.$c-bad-over;
-      }
-    }
-
-    .switch {
-      margin-left: 0.5em;
-    }
   }
 }

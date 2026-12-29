@@ -1,64 +1,68 @@
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
 
 .gamebook-edit {
-  @extend %flex-column, %box-radius-top;
+  @extend %flex-column;
 
-  background: theme.$c-bg-low;
-  overflow: hidden;
-
-  .deviation,
-  .hint {
-    @extend %flex-column;
-  }
-
-  label {
-    display: block;
-    padding: 0 0 8px 10px;
-  }
-
-  .hint textarea {
-    height: 7em;
-  }
+  flex: 0 1 auto;
+  max-height: 65%; // the moves keep the rest
+  overflow-y: auto;
+  background: theme.$c-bg-zebra;
+  border-top: theme.$border;
+  font-size: 0.9em;
 
   .legend {
     display: flex;
-    border-bottom: theme.$border;
-    min-height: 3.5em;
+    align-items: flex-start;
+    gap: 0.7em;
+    padding: 0.6em uniboard.$table-padding;
+    line-height: 1.35;
 
-    i {
-      @extend %flex-center;
-
-      flex: 0 0 1.8em;
-      font-size: 1.8em;
-      opacity: 0.7;
-      justify-content: center;
+    + .legend,
+    + .deviation {
+      border-top: theme.$border;
     }
 
-    &.clickable:hover {
-      cursor: pointer;
-      background: theme.$c-primary;
-      color: theme.$c-primary-over;
-
-      i {
-        opacity: 0.9;
-      }
+    i {
+      flex: 0 0 auto;
+      font-size: 1.2em;
+      line-height: 1.15;
+      color: theme.$c-font-dim;
     }
 
     p {
-      @extend %flex-center;
-
       flex: 1 1 100%;
-      padding: 8px 10px;
+      margin: 0;
+    }
+
+    &.clickable {
+      cursor: pointer;
+
+      &:hover {
+        background: theme.$m-primary_bg-box_mix_20;
+      }
     }
   }
 
   .todo i {
-    background: theme.$c-bad;
-    color: theme.$c-bad-over;
+    color: theme.$c-bad;
   }
 
   .done i {
-    background: theme.$c-good;
+    color: theme.$c-good;
+  }
+
+  .hint {
+    border-top: theme.$border;
+  }
+
+  textarea {
+    display: block;
+    width: calc(100% - 2 * #{uniboard.$table-padding});
+    height: 4.5em;
+    margin: 0 uniboard.$table-padding 0.7em;
+    padding: 0.4em 0.6em;
+    resize: vertical;
   }
 }

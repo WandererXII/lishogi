@@ -1,0 +1,125 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/uniboard';
+@use 'pkg:common/abstract/variables';
+@use 'pkg:common/theme';
+@use '../local';
+
+.study__table {
+  @include breakpoint.breakpoint(local.$mq-col1) {
+    display: contents; // the bars go above and below the board
+  }
+
+  @include breakpoint.breakpoint(local.$mq-col2) {
+    grid-area: tools;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'player-top'
+      'tools'
+      'modes'
+      'player-bot';
+    background: theme.$c-bg-zebra;
+
+    @include mixins.box-neat;
+
+    > .player-bar,
+    > .study__modes,
+    > .analyse__tools {
+      box-shadow: none;
+    }
+  }
+
+  .player-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8em;
+    height: local.$player-bar-height;
+    padding: 0 0.3em;
+    font-size: 1.1em;
+    white-space: nowrap;
+
+    @include breakpoint.breakpoint(local.$mq-col1) {
+      @include mixins.has-bg-img {
+        background: theme.$c-bg-box;
+      }
+    }
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      @include mixins.box-shadow;
+
+      box-sizing: border-box;
+      height: 44px;
+      padding: 0 uniboard.$table-padding 0 (uniboard.$table-padding - 3px);
+      border-left: 3px solid transparent;
+      background: linear-gradient(theme.$c-bg-zebra, theme.$c-bg-zebra) border-box theme.$c-bg-box;
+
+      @media (max-height: 800px) {
+        height: 36px;
+      }
+
+      &.active {
+        border-left-color: theme.$c-secondary;
+      }
+    }
+  }
+
+  .player-bar-top {
+    grid-area: player-top;
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      border-radius: variables.$box-radius-size variables.$box-radius-size 0 0;
+    }
+  }
+
+  .player-bar-bot {
+    grid-area: player-bot;
+
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      border-radius: 0 0 variables.$box-radius-size variables.$box-radius-size;
+    }
+  }
+
+  .name-wrap {
+    display: flex;
+    min-width: 0;
+
+    > .name {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .name .name {
+      @extend %nowrap-ellipsis;
+    }
+  }
+
+  .analyse__clock {
+    font-size: 1.1em;
+
+    tenths {
+      font-size: 80%;
+    }
+  }
+}
+
+@include breakpoint.breakpoint(local.$mq-col1) {
+  .analyse {
+    grid-template-rows: repeat(5, auto) minmax(20em, 30vh);
+    grid-template-areas:
+      'player-top'
+      'board'
+      'player-bot'
+      'controls'
+      'modes'
+      'tools'
+      'under'
+      'acpl'
+      'side'
+      'uchat';
+  }
+}

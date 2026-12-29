@@ -31,7 +31,7 @@
 }
 
 .article-index .chip-list {
-  margin: 0 calc(var(--box-padding) - 0.3rem);
+  margin: 0 var(--box-padding);
 }
 
 .mselect {

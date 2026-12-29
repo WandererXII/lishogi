@@ -1,4 +1,4 @@
-import { defined, type Prop, prop } from 'common/common';
+import { type Prop, prop } from 'common/common';
 import { modal } from 'common/modal';
 import { bind, bindSubmit, onInsert } from 'common/snabbdom';
 import spinner from 'common/spinner';
@@ -12,6 +12,7 @@ import { formButton } from './util';
 
 interface StudyChapterEditFormCtrl {
   current: Prop<StudyChapterMeta | StudyChapterConfig | null>;
+  mode: Prop<string | null>;
   toggle(data: StudyChapterMeta): void;
   submit(data: any): void;
   delete(id: string): void;
@@ -27,6 +28,7 @@ export function ctrl(
   redraw: Redraw,
 ): StudyChapterEditFormCtrl {
   const current = prop<StudyChapterMeta | StudyChapterConfig | null>(null);
+  const mode = prop<string | null>(null);
 
   function open(data: StudyChapterMeta) {
     const loading: StudyChapterMeta = {
@@ -40,6 +42,7 @@ export function ctrl(
       redraw();
     };
     current(loading);
+    mode(null);
     chapterConfig(data.id).then(onLoad, () => onLoad(null));
   }
 
@@ -54,6 +57,7 @@ export function ctrl(
       else open(data);
     },
     current,
+    mode,
     submit(data) {
       const c = current();
       if (c) {
@@ -83,7 +87,7 @@ export function view(ctrl: StudyChapterEditFormCtrl): VNode | undefined {
   const data = ctrl.current();
   return data
     ? modal({
-        class: `study__modal.edit-${data.id}`, // full redraw when changing chapter
+        class: `study__modal.chapter-edit.edit-${data.id}`, // full redraw when changing chapter
         onClose() {
           ctrl.current(null);
           ctrl.redraw();
@@ -102,29 +106,32 @@ export function view(ctrl: StudyChapterEditFormCtrl): VNode | undefined {
               }, ctrl.redraw),
             },
             [
-              h('div.form-group', [
-                h(
-                  'label.form-label',
-                  {
-                    attrs: { for: 'chapter-name' },
-                  },
-                  i18n('name'),
-                ),
-                h('input#chapter-name.form-control', {
-                  attrs: {
-                    minlength: 2,
-                    maxlength: 80,
-                  },
-                  hook: onInsert<HTMLInputElement>(el => {
-                    if (!el.value) {
-                      el.value = data.name;
-                      el.select();
-                      el.focus();
-                    }
+              h('div.form-body', [
+                h('div.form-group', [
+                  h(
+                    'label.form-label',
+                    {
+                      attrs: { for: 'chapter-name' },
+                    },
+                    i18n('name'),
+                  ),
+                  h('input#chapter-name.form-control', {
+                    attrs: {
+                      minlength: 2,
+                      maxlength: 80,
+                    },
+                    hook: onInsert<HTMLInputElement>(el => {
+                      if (!el.value) {
+                        el.value = data.name;
+                        el.select();
+                        el.focus();
+                      }
+                    }),
                   }),
-                }),
+                ]),
+                ...(isLoaded(data) ? viewLoaded(ctrl, data) : [spinner()]),
               ]),
-              ...(isLoaded(data) ? viewLoaded(data) : [spinner()]),
+              formButton(i18n('study:saveChapter'), !isLoaded(data)),
             ],
           ),
           h('div.destructive', [
@@ -188,14 +195,11 @@ function isLoaded(data: StudyChapterMeta | StudyChapterConfig): data is StudyCha
   return Object.prototype.hasOwnProperty.call(data, 'orientation');
 }
 
-function viewLoaded(data: StudyChapterConfig): VNode[] {
-  const mode = data.practice
-    ? 'practice'
-    : defined(data.conceal)
-      ? 'conceal'
-      : data.gamebook
-        ? 'gamebook'
-        : 'normal';
+function viewLoaded(ctrl: StudyChapterEditFormCtrl, data: StudyChapterConfig): VNode[] {
+  const savedMode = chapterForm.chapterMode(data);
+  const modes = chapterForm.modeChoices(data.canConceal);
+  if (!modes.includes(savedMode)) modes.push(savedMode);
+
   return [
     h('div.form-split', [
       h('div.form-group.form-half', [
@@ -217,34 +221,19 @@ function viewLoaded(data: StudyChapterConfig): VNode[] {
         h(
           'label.form-label',
           {
-            attrs: { for: 'chapter-mode' },
+            attrs: { for: 'chapter-description' },
           },
-          i18n('study:analysisMode'),
+          i18n('study:pinnedChapterComment'),
         ),
         h(
-          'select#chapter-mode.form-control',
-          chapterForm.modeChoices.map(c => {
-            return option(c[0], mode, c[1]);
-          }),
+          'select#chapter-description.form-control',
+          [
+            ['', i18n('study:noPinnedComment')],
+            ['1', i18n('study:rightUnderTheBoard')],
+          ].map(v => option(v[0], data.description ? '1' : '', v[1])),
         ),
       ]),
     ]),
-    h('div.form-group', [
-      h(
-        'label.form-label',
-        {
-          attrs: { for: 'chapter-description' },
-        },
-        i18n('study:pinnedChapterComment'),
-      ),
-      h(
-        'select#chapter-description.form-control',
-        [
-          ['', i18n('study:noPinnedComment')],
-          ['1', i18n('study:rightUnderTheBoard')],
-        ].map(v => option(v[0], data.description ? '1' : '', v[1])),
-      ),
-    ]),
-    formButton(i18n('study:saveChapter')),
+    chapterForm.modeField(modes, ctrl.mode() ?? savedMode, ctrl.mode, ctrl.redraw),
   ];
 }

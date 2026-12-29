@@ -1,17 +1,9 @@
-@use 'pkg:common/abstract/extends';
-@use 'pkg:common/theme';
-@use './topic';
-
 .study-topics {
   h2 {
     margin: 1em 0;
   }
 }
 
-.topic-list {
-  @extend %flex-wrap;
-
-  .box__pad & {
-    margin-bottom: 2em;
-  }
+.study-index .chip-list {
+  margin-bottom: 1.5rem;
 }

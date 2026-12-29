@@ -1,4 +1,5 @@
 @use 'sass:math';
+@use '../abstract/chip';
 @use '../abstract/extends';
 @use '../abstract/variables';
 @use '../theme/generated/theme';
@@ -22,10 +23,10 @@
   $tag-min-width: 1ch !default;
   $tag-max-width: auto !default;
 
-  $tag-text-color: theme.$c-font-clearer !default;
-  $tag-text-color--edit: theme.$c-font-clearer !default;
-  $tag-bg: theme.$m-primary_alpha_neg80 !default;
-  $tag-hover: theme.$m-primary_alpha_neg75 !default;
+  $tag-text-color: theme.$c-font !default;
+  $tag-text-color--edit: theme.$c-font !default;
+  $tag-bg: theme.$c-bg-zebra !default;
+  $tag-hover: theme.$m-primary_bg-box_mix_20 !default;
   $tag-remove: theme.$m-bad_bg-zebra2_mix_60 !default;
   $tag-remove-btn-color: theme.$c-font-clear !default;
   $tag-remove-btn-bg: none !default;
@@ -213,6 +214,8 @@
   }
 
   &__tag {
+    @include chip.chip;
+
     display: inline-flex;
     align-items: center;
     margin: $tagMargin;
@@ -226,14 +229,11 @@
       vertical-align: top;
       box-sizing: border-box;
       max-width: 100%;
-      padding: $tag-pad;
-      padding: var(--tag-pad, $tag-pad);
+      padding: 0.3rem 0.4rem 0.3rem 0.8rem;
       color: $tag-text-color;
       color: var(--tag-text-color, $tag-text-color);
-      font-size: 1.1em;
-      font-weight: bold;
       line-height: inherit;
-      border-radius: variables.$box-radius-size;
+      border-radius: inherit;
       white-space: nowrap;
       transition: 0.13s ease-out;
 

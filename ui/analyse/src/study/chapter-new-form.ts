@@ -11,19 +11,69 @@ import { RULES } from 'shogiops/constants';
 import { h, type VNode } from 'snabbdom';
 import type AnalyseCtrl from '../ctrl';
 import { option } from '../util';
-import type { StudyChapterMeta } from './interfaces';
+import type { StudyChapterConfig, StudyChapterMeta } from './interfaces';
 import { importNotation } from './study-xhr';
 import { formButton } from './util';
 
-export const modeChoices: [string, string][] = [
-  ['normal', i18n('study:normalAnalysis')],
-  ['practice', i18n('practiceWithComputer')],
-  ['conceal', i18n('study:hideNextMoves')],
-  ['gamebook', i18n('study:interactiveLesson')],
-];
+const modeNames: Record<string, string> = {
+  normal: i18n('study:normalAnalysis'),
+  practice: i18n('practiceWithComputer'),
+  conceal: i18n('study:hideNextMoves'),
+  gamebook: i18n('study:interactiveLesson'),
+};
+
+const modeInfos: Record<string, string> = {
+  normal: i18n('study:normalAnalysisInfo'),
+  practice: i18n('study:practiceWithComputerInfo'),
+  conceal: i18n('study:hideNextMovesInfo'),
+  gamebook: i18n('study:interactiveLessonInfo'),
+};
+
+export const chapterMode = (
+  c: Pick<StudyChapterConfig, 'practice' | 'conceal' | 'gamebook'>,
+): string =>
+  c.practice ? 'practice' : defined(c.conceal) ? 'conceal' : c.gamebook ? 'gamebook' : 'normal';
+
+// there has to be something to hide
+export const modeChoices = (canConceal: boolean): string[] =>
+  canConceal ? ['normal', 'conceal', 'gamebook'] : ['normal', 'gamebook'];
+
+export const modeField = (
+  choices: string[],
+  mode: string,
+  onChange: (mode: string) => void,
+  redraw: Redraw,
+): VNode =>
+  h('div.form-group', { key: `mode-${choices}` }, [
+    h('span#chapter-mode-label.form-label', i18n('study:analysisMode')),
+    h(
+      'group.radio.chapter-modes',
+      {
+        attrs: {
+          role: 'radiogroup',
+          'aria-labelledby': 'chapter-mode-label',
+          'aria-describedby': 'chapter-mode-info',
+        },
+        hook: bind('change', e => onChange((e.target as HTMLInputElement).value), redraw),
+      },
+      choices.map(value =>
+        h('div', [
+          h(`input#chapter-mode-${value}`, {
+            attrs: { type: 'radio', name: 'chapter-mode', value, checked: value === mode },
+          }),
+          h('label', { attrs: { for: `chapter-mode-${value}` } }, modeNames[value]),
+        ]),
+      ),
+    ),
+    h('p#chapter-mode-info.form-help', modeInfos[mode]),
+  ]);
 
 export const fieldValue = (e: Event, id: string): string =>
-  ((e.target as HTMLElement).querySelector(`#chapter-${id}`) as HTMLInputElement)?.value;
+  (
+    (e.target as HTMLElement).querySelector(
+      `#chapter-${id}, [name="chapter-${id}"]:checked`,
+    ) as HTMLInputElement
+  )?.value;
 
 export interface StudyChapterNewFormCtrl {
   root: AnalyseCtrl;
@@ -31,6 +81,7 @@ export interface StudyChapterNewFormCtrl {
     open: boolean;
     initial: Prop<boolean>;
     tab: StoredProp<string>;
+    mode: Prop<string | null>;
     editor: any;
     editorFailed: boolean;
     editorSfen: Prop<Sfen | null>;
@@ -55,6 +106,7 @@ export function ctrl(
     open: false,
     initial: prop(false),
     tab: storedProp('study.form.tab', 'init'),
+    mode: prop<string | null>(null),
     editor: null,
     editorFailed: false,
     editorSfen: prop<Sfen | null>(null),
@@ -65,6 +117,7 @@ export function ctrl(
   function open() {
     vm.open = true;
     vm.initial(false);
+    vm.mode(null);
   }
   function close() {
     vm.open = false;
@@ -111,13 +164,9 @@ export function view(ctrl: StudyChapterNewFormCtrl): VNode {
   const currentChapter = ctrl.root.study!.data.chapter;
   const notVariantTab = activeTab === 'game' || activeTab === 'notation' || activeTab === 'edit';
   const notOrientationTab = activeTab === 'edit';
-  const mode = currentChapter.practice
-    ? 'practice'
-    : defined(currentChapter.conceal)
-      ? 'conceal'
-      : currentChapter.gamebook
-        ? 'gamebook'
-        : 'normal';
+  const modes = modeChoices(activeTab === 'game' || activeTab === 'notation');
+  const preferredMode = ctrl.vm.mode() ?? chapterMode(currentChapter);
+  const mode = modes.includes(preferredMode) ? preferredMode : 'normal';
   let isDefaultName = true;
 
   return modal({
@@ -150,34 +199,6 @@ export function view(ctrl: StudyChapterNewFormCtrl): VNode {
           }, ctrl.redraw),
         },
         [
-          h('div.form-group', [
-            h(
-              'label.form-label',
-              {
-                attrs: { for: 'chapter-name' },
-              },
-              i18n('name'),
-            ),
-            h('input#chapter-name.form-control', {
-              attrs: {
-                minlength: 2,
-                maxlength: 80,
-              },
-              hook: onInsert<HTMLInputElement>(el => {
-                if (!el.value) {
-                  el.value = i18nFormat(
-                    'study:chapterX',
-                    ctrl.vm.initial() ? 1 : ctrl.chapters().length + 1,
-                  );
-                  el.onchange = () => {
-                    isDefaultName = false;
-                  };
-                  el.select();
-                  el.focus();
-                }
-              }),
-            }),
-          ]),
           h('div.tabs-horiz', [
             makeTab('init', i18n('study:empty'), i18n('study:startFromInitialPosition')),
             makeTab('edit', i18n('study:editor'), i18n('study:startFromCustomPosition')),
@@ -185,171 +206,191 @@ export function view(ctrl: StudyChapterNewFormCtrl): VNode {
             makeTab('sfen', 'SFEN', i18n('study:loadAPositionFromSfen')),
             makeTab('notation', 'KIF/CSA', 'KIF/CSA'),
           ]),
-          activeTab === 'edit' && ctrl.vm.editorFailed ? editorFailedView(ctrl) : null,
-          activeTab === 'edit' && !ctrl.vm.editorFailed
-            ? h('div.board-editor-wrap', {
-                hook: {
-                  insert(vnode) {
-                    const container = document.createElement('div');
-                    container.innerHTML = spinnerHtml;
-                    (vnode.elm as HTMLElement).appendChild(container);
-                    Promise.all([
-                      loadLishogiScript('editor'),
-                      window.lishogi.xhr.json('GET', '/editor.json', {
-                        url: {
-                          sfen: ctrl.root.node.sfen,
-                          variant: currentChapter.setup.variant.key,
-                        },
-                      }),
-                    ])
-                      .then(([_, data]) => {
-                        // closed or switched to another tab in the meantime
-                        if (!container.isConnected) return;
-                        data.embed = true;
-                        data.options = {
-                          orientation: currentChapter.setup.orientation,
-                          onChange: (sfen: string, variant: VariantKey, orientation: Color) => {
-                            ctrl.vm.editorSfen(sfen);
-                            ctrl.vm.editorVariant(variant);
-                            ctrl.vm.editorOrientation(orientation);
-                          },
-                        };
-                        ctrl.vm.editor = window.lishogi.modules.editor?.({
-                          element: container,
-                          ...data,
-                        });
-                        ctrl.vm.editorSfen(ctrl.vm.editor.getSfen());
-                        ctrl.vm.editorVariant(ctrl.vm.editor.rules);
-                        ctrl.vm.editorOrientation(ctrl.vm.editor.bottomColor());
-                      })
-                      .catch(err => {
-                        console.error(err);
-                        if (container.isConnected) ctrl.vm.editorFailed = true;
-                      })
-                      .then(ctrl.redraw);
-                  },
-                  destroy: _ => {
-                    ctrl.vm.editor?.destroy();
-                    ctrl.vm.editor = null;
-                  },
+          h('div.form-body', [
+            h('div.form-group', [
+              h(
+                'label.form-label',
+                {
+                  attrs: { for: 'chapter-name' },
                 },
-              })
-            : null,
-          activeTab === 'game'
-            ? h('div.form-group', [
+                i18n('name'),
+              ),
+              h('input#chapter-name.form-control', {
+                attrs: {
+                  minlength: 2,
+                  maxlength: 80,
+                },
+                hook: onInsert<HTMLInputElement>(el => {
+                  if (!el.value) {
+                    el.value = i18nFormat(
+                      'study:chapterX',
+                      ctrl.vm.initial() ? 1 : ctrl.chapters().length + 1,
+                    );
+                    el.onchange = () => {
+                      isDefaultName = false;
+                    };
+                    el.select();
+                    el.focus();
+                  }
+                }),
+              }),
+            ]),
+            activeTab === 'edit' && ctrl.vm.editorFailed ? editorFailedView(ctrl) : null,
+            activeTab === 'edit' && !ctrl.vm.editorFailed
+              ? h('div.board-editor-wrap', {
+                  hook: {
+                    insert(vnode) {
+                      const container = document.createElement('div');
+                      container.innerHTML = spinnerHtml;
+                      (vnode.elm as HTMLElement).appendChild(container);
+                      Promise.all([
+                        loadLishogiScript('editor'),
+                        window.lishogi.xhr.json('GET', '/editor.json', {
+                          url: {
+                            sfen: ctrl.root.node.sfen,
+                            variant: currentChapter.setup.variant.key,
+                          },
+                        }),
+                      ])
+                        .then(([_, data]) => {
+                          // closed or switched to another tab in the meantime
+                          if (!container.isConnected) return;
+                          data.embed = true;
+                          data.options = {
+                            orientation: currentChapter.setup.orientation,
+                            onChange: (sfen: string, variant: VariantKey, orientation: Color) => {
+                              ctrl.vm.editorSfen(sfen);
+                              ctrl.vm.editorVariant(variant);
+                              ctrl.vm.editorOrientation(orientation);
+                            },
+                          };
+                          ctrl.vm.editor = window.lishogi.modules.editor?.({
+                            element: container,
+                            ...data,
+                          });
+                          ctrl.vm.editorSfen(ctrl.vm.editor.getSfen());
+                          ctrl.vm.editorVariant(ctrl.vm.editor.rules);
+                          ctrl.vm.editorOrientation(ctrl.vm.editor.bottomColor());
+                        })
+                        .catch(err => {
+                          console.error(err);
+                          if (container.isConnected) ctrl.vm.editorFailed = true;
+                        })
+                        .then(ctrl.redraw);
+                    },
+                    destroy: _ => {
+                      ctrl.vm.editor?.destroy();
+                      ctrl.vm.editor = null;
+                    },
+                  },
+                })
+              : null,
+            activeTab === 'game'
+              ? h('div.form-group', [
+                  h(
+                    'label.form-label',
+                    {
+                      attrs: { for: 'chapter-game' },
+                    },
+                    i18nFormat('study:loadAGameFromX', 'lishogi.org'),
+                  ),
+                  h('textarea#chapter-game.form-control', {
+                    attrs: { placeholder: i18n('study:urlOfTheGame') },
+                  }),
+                ])
+              : null,
+            activeTab === 'sfen'
+              ? h('div.form-group', [
+                  h('label.form-label', { attrs: { for: 'chapter-sfen' } }, 'SFEN'),
+                  h('input#chapter-sfen.form-control', {
+                    attrs: {
+                      value: ctrl.root.node.sfen,
+                      placeholder: i18n('study:loadAPositionFromSfen'),
+                    },
+                  }),
+                ])
+              : null,
+            activeTab === 'notation'
+              ? h('div.form-group', [
+                  h('label.form-label', { attrs: { for: 'chapter-notation' } }, 'KIF/CSA'),
+                  h('textarea#chapter-notation.form-control', {
+                    attrs: {
+                      placeholder: i18n('pasteTheKifCsaStringHere'),
+                    },
+                  }),
+                  window.FileReader
+                    ? h('input#chapter-notation-file.form-control', {
+                        attrs: {
+                          type: 'file',
+                          accept: '.kif, .kifu, .csa',
+                        },
+                        hook: bind('change', e => {
+                          function readFile(file: File, encoding: string) {
+                            if (!file) return;
+                            const reader = new FileReader();
+                            reader.onload = () => {
+                              const res = reader.result as string;
+                              if (encoding === 'UTF-8' && res.match(/�/)) {
+                                console.log(
+                                  "UTF-8 didn't work, trying shift-jis, if you still have problems with your import, try converting the file to a different encoding",
+                                );
+                                readFile(file, 'shift-jis');
+                              } else {
+                                (
+                                  document.getElementById('chapter-notation') as HTMLTextAreaElement
+                                ).value = res;
+                              }
+                            };
+                            reader.readAsText(file, encoding);
+                          }
+                          const file = (e.target as HTMLInputElement).files![0];
+                          readFile(file, 'UTF-8');
+                        }),
+                      })
+                    : null,
+                ])
+              : null,
+            h('div.form-split', [
+              h('div.form-group.form-half', [
                 h(
                   'label.form-label',
                   {
-                    attrs: { for: 'chapter-game' },
+                    attrs: { for: 'chapter-variant' },
                   },
-                  i18nFormat('study:loadAGameFromX', 'lishogi.org'),
+                  i18n('variant'),
                 ),
-                h('textarea#chapter-game.form-control', {
-                  attrs: { placeholder: i18n('study:urlOfTheGame') },
-                }),
-              ])
-            : null,
-          activeTab === 'sfen'
-            ? h('div.form-group', [
-                h('input#chapter-sfen.form-control', {
-                  attrs: {
-                    value: ctrl.root.node.sfen,
-                    placeholder: i18n('study:loadAPositionFromSfen'),
+                h(
+                  'select#chapter-variant.form-control',
+                  {
+                    attrs: { disabled: notVariantTab },
                   },
-                }),
-              ])
-            : null,
-          activeTab === 'notation'
-            ? h('div.form-groupabel', [
-                h('textarea#chapter-notation.form-control', {
-                  attrs: {
-                    placeholder: i18n('pasteTheKifCsaStringHere'),
+                  notVariantTab
+                    ? [h('option', i18n('study:automatic'))]
+                    : RULES.map(r => option(r, currentChapter.setup.variant.key, i18nVariant(r))),
+                ),
+              ]),
+              h('div.form-group.form-half', [
+                h(
+                  'label.form-label',
+                  {
+                    attrs: { for: 'chapter-orientation' },
                   },
-                }),
-                window.FileReader
-                  ? h('input#chapter-notation-file.form-control', {
-                      attrs: {
-                        type: 'file',
-                        accept: '.kif, .kifu, .csa',
-                      },
-                      hook: bind('change', e => {
-                        function readFile(file: File, encoding: string) {
-                          if (!file) return;
-                          const reader = new FileReader();
-                          reader.onload = () => {
-                            const res = reader.result as string;
-                            if (encoding === 'UTF-8' && res.match(/�/)) {
-                              console.log(
-                                "UTF-8 didn't work, trying shift-jis, if you still have problems with your import, try converting the file to a different encoding",
-                              );
-                              readFile(file, 'shift-jis');
-                            } else {
-                              (
-                                document.getElementById('chapter-notation') as HTMLTextAreaElement
-                              ).value = res;
-                            }
-                          };
-                          reader.readAsText(file, encoding);
-                        }
-                        const file = (e.target as HTMLInputElement).files![0];
-                        readFile(file, 'UTF-8');
-                      }),
-                    })
-                  : null,
-              ])
-            : null,
-          h('div.form-split', [
-            h('div.form-group.form-half', [
-              h(
-                'label.form-label',
-                {
-                  attrs: { for: 'chapter-variant' },
-                },
-                i18n('variant'),
-              ),
-              h(
-                'select#chapter-variant.form-control',
-                {
-                  attrs: { disabled: notVariantTab },
-                },
-                notVariantTab
-                  ? [h('option', i18n('study:automatic'))]
-                  : RULES.map(r => option(r, currentChapter.setup.variant.key, i18nVariant(r))),
-              ),
+                  i18n('study:orientation'),
+                ),
+                h(
+                  'select#chapter-orientation.form-control',
+                  {
+                    attrs: { disabled: notOrientationTab },
+                  },
+                  notOrientationTab
+                    ? [h('option', i18n('study:automatic'))]
+                    : (['sente', 'gote'] as const).map(color =>
+                        option(color, currentChapter.setup.orientation, colorName(color, false)),
+                      ),
+                ),
+              ]),
             ]),
-            h('div.form-group.form-half', [
-              h(
-                'label.form-label',
-                {
-                  attrs: { for: 'chapter-orientation' },
-                },
-                i18n('study:orientation'),
-              ),
-              h(
-                'select#chapter-orientation.form-control',
-                {
-                  attrs: { disabled: notOrientationTab },
-                },
-                notOrientationTab
-                  ? [h('option', i18n('study:automatic'))]
-                  : (['sente', 'gote'] as const).map(color =>
-                      option(color, currentChapter.setup.orientation, colorName(color, false)),
-                    ),
-              ),
-            ]),
-          ]),
-          h('div.form-group', [
-            h(
-              'label.form-label',
-              {
-                attrs: { for: 'chapter-mode' },
-              },
-              i18n('study:analysisMode'),
-            ),
-            h(
-              'select#chapter-mode.form-control',
-              modeChoices.map(c => option(c[0], mode, c[1])),
-            ),
+            modeField(modes, mode, ctrl.vm.mode, ctrl.redraw),
           ]),
           formButton(i18n('study:createChapter'), editorMissing(ctrl)),
         ],

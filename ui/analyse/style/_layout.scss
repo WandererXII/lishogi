@@ -10,7 +10,8 @@
     --main-max-width: calc(
       (
           100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
-            #{uniboard.$hands-gap} - #{2 * local.$player-bar-height}
+            #{uniboard.$hands-gap} - #{2 *
+            local.$player-bar-height} - var(--study-modes-height, 0px)
         ) /
         12 * 9
     );
@@ -23,7 +24,8 @@
       width: calc(
         (
             100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
-              #{uniboard.$hands-gap} - #{2 * local.$player-bar-height}
+              #{uniboard.$hands-gap} - #{2 *
+              local.$player-bar-height} - var(--study-modes-height, 0px)
           ) /
           7 * 5 / 12 * 11
       );
@@ -34,7 +36,8 @@
       width: calc(
         (
             100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
-              #{uniboard.$hands-gap} - #{2 * local.$player-bar-height}
+              #{uniboard.$hands-gap} - #{2 *
+              local.$player-bar-height} - var(--study-modes-height, 0px)
           ) /
           6 * 3 / 12 * 11
       );
@@ -45,7 +48,8 @@
       --main-max-width: calc(
         (
             100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
-              #{uniboard.$hands-gap} - #{2 * local.$player-bar-height}
+              #{uniboard.$hands-gap} - #{2 *
+              local.$player-bar-height} - var(--study-modes-height, 0px)
           ) /
           12 * 11
       );

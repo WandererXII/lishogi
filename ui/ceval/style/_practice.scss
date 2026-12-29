@@ -19,6 +19,10 @@
     border-bottom: theme.$border;
   }
 
+  &__status {
+    border-top: theme.$border;
+  }
+
   + div {
     border-top: none;
   }

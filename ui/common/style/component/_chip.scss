@@ -1,36 +1,29 @@
+@use '../abstract/chip';
+@use '../abstract/mixins';
 @use '../theme/generated/theme';
-@use '../abstract/extends';
 
 .chip-list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 1rem;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .chip {
-  @extend %box-neat-force;
+  @include chip.chip;
+  @include mixins.transition;
 
-  padding: 0.75rem;
-  background: theme.$c-bg-zebra;
-  color: theme.$c-font-clearer;
-  font-weight: 500;
-  margin: 0.3rem;
-  min-width: 4rem;
-  text-align: center;
+  padding: 0.3rem 0.8rem;
+  overflow-wrap: anywhere;
 
-  &:hover {
-    color: theme.$c-font-clearer;
+  &:is(a, [data-categ]):hover {
+    background: theme.$m-primary_bg-box_mix_20;
+    color: theme.$c-font-clear;
   }
 
-  &.selected {
-    color: theme.$c-font-shadow;
-    background: theme.$c-font-clearer;
+  &.selected,
+  &.selected:hover {
+    border-color: theme.$c-primary;
+    background: theme.$c-primary;
+    color: theme.$c-primary-over;
   }
 }
