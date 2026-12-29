@@ -92,9 +92,11 @@ function main(opts: CoordinatesOpts): void {
     charts.forEach(c => {
       c.destroy();
     });
-    charts = Array.from(side.querySelectorAll<HTMLCanvasElement>('.user_chart'), canvas => {
+    charts = [];
+    side.querySelectorAll<HTMLCanvasElement>('.user_chart').forEach(canvas => {
       const data: number[] = JSON.parse(canvas.dataset.points || '[]');
-      return (window.lishogi.modules as any).chartCoordinate(canvas, data);
+      if (data.length < 2) canvas.remove();
+      else charts.push((window.lishogi.modules as any).chartCoordinate(canvas, data));
     });
   };
   showCharts();
