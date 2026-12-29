@@ -197,7 +197,7 @@ object mod {
             val withForum = isGranted(_.ModerateForum)
             val deleted = List(
               "all PMs",
-              "messages in the chatroom, running official tournaments and featured simuls",
+              "messages in the chatroom, their teams' chats, running official tournaments and featured simuls",
             ) ::: withForum.??(List("all forum posts, with the whole topic if it's the first post"))
             val hint = s"Permanently delete ${deleted.mkString("; ")}."
             actionForm(routes.Mod.deletePmsAndChats(u.username).url, hint)(

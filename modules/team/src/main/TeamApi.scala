@@ -105,6 +105,17 @@ final class TeamApi(
       _ foreach { kickFromChat(_, List(userId)) }
     }
 
+  // closed teams included, they can be reopened with their chat
+  def deleteChatLinesOf(user: User): Funit =
+    memberRepo.teamIdsByUser(user.id) flatMap { teamIds =>
+      chatApi.findAll(teamIds map lila.chat.Chat.Id.apply)
+    } flatMap {
+      _.filter(_ hasLinesOf user)
+        .map(chatApi.deleteLinesAndNotify(_, user, _.Team))
+        .sequenceFu
+        .void
+    }
+
   def mine(me: User): Fu[List[Team]] =
     cached teamIdsList me.id flatMap teamRepo.byIdsSortPopular
 

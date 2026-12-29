@@ -121,6 +121,7 @@ final class Mod(
         val withForum = isGranted(_.ModerateForum, me)
         modLogApi.deletePmsAndChats(me.id, sus.user.id, withForum) >>
           env.mod.publicChat.delete(sus) >>
+          env.team.api.deleteChatLinesOf(sus.user) >>
           (withForum ?? env.forum.postApi.deleteAllByUser(sus.user, me)) >>
           env.msg.api.deleteAllBy(sus.user) map some
       }
