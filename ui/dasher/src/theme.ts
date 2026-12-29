@@ -81,7 +81,7 @@ function themeView(ctrl: ThemeCtrl, t: Theme | 'thickGrid') {
 
 function thickGrid(ctrl: ThemeCtrl): VNode {
   const title = i18n('gridThick');
-  const disabled = ['blue', 'gray', 'dobutsu'].includes(ctrl.data.current);
+  const disabled = ['blue', 'gray', 'dobutsu', 'custom'].includes(ctrl.data.current);
   return h(`div.thick-switch${disabled ? '.disabled' : ''}`, [
     h('label', { attrs: { for: 'thickGrid' } }, title),
     h('div.switch', [

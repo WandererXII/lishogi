@@ -154,6 +154,25 @@
   }
 }
 
+#dasher_app .load-failed {
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: center;
+
+  // the id is needed to override dasher's own button reset
+  .retry {
+    padding: 0.8em 1em;
+    background: theme.$c-primary;
+    color: theme.$c-primary-over;
+    text-align: center;
+
+    &:hover {
+      background: theme.$m-primary_lightness_10;
+    }
+  }
+}
+
 #notify-app .initiating {
   width: 25rem;
 }

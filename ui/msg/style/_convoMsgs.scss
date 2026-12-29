@@ -76,6 +76,12 @@
       }
     }
 
+    .translator-error {
+      padding-left: 0.5rem;
+      font-size: 0.8em;
+      color: theme.$c-bad;
+    }
+
     .translated-text {
       font-style: italic;
       color: theme.$c-font-dim;

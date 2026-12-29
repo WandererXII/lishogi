@@ -138,6 +138,12 @@
     padding: 0.1em;
   }
 
+  .translator-error {
+    margin-right: 0.5em;
+    font-size: 0.85em;
+    color: theme.$c-bad;
+  }
+
   small {
     font-size: 0.9em;
     color: theme.$c-font-dim;

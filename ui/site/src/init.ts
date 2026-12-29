@@ -179,15 +179,19 @@ export function init(): void {
           .then(() => window.lishogi.modules.dasher!())
           .catch(() => {
             booted = false;
+            const error = document.createElement('p');
+            error.textContent = i18n('error.unknown');
             const retry = document.createElement('button');
-            retry.className = 'retry';
-            retry.textContent = `${i18n('error.unknown')} — ${i18n('retry')}`;
+            retry.className = 'button retry';
+            retry.textContent = i18n('retry');
             retry.addEventListener('click', e => {
               e.stopPropagation();
               boot();
             });
-            app.innerHTML = '';
-            app.append(retry);
+            const failed = document.createElement('div');
+            failed.className = 'initiating load-failed';
+            failed.append(error, retry);
+            app.replaceChildren(failed);
           });
       };
       for (const event of ['mouseover', 'click']) toggle?.addEventListener(event, boot);
