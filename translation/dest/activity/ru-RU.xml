@@ -3,28 +3,28 @@
   <string name="activity">Активность</string>
   <string name="hostedALiveStream">Проведён стрим</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">Продлена поддержка (%2$s) lishogi.org на %1$s месяц</item>
-    <item quantity="few">Продлена поддержка (%2$s) lishogi.org на %1$s месяца</item>
-    <item quantity="many">Продлена поддержка (%2$s) lishogi.org на %1$s месяцев</item>
-    <item quantity="other">Продлена поддержка (%2$s) lishogi.org на %1$s месяцев</item>
+    <item quantity="one">%2$s — поддержка lishogi.org в течение %1$s месяца</item>
+    <item quantity="few">%2$s — поддержка lishogi.org в течение %1$s месяцев</item>
+    <item quantity="many">%2$s — поддержка lishogi.org в течение %1$s месяцев</item>
+    <item quantity="other">%2$s — поддержка lishogi.org в течение %1$s месяцев</item>
   </plurals>
   <plurals name="solvedNbPuzzles">
     <item quantity="one">Решена %s тактическая задача</item>
     <item quantity="few">Решены %s тактические задачи</item>
-    <item quantity="many">Решены %s тактических задач</item>
-    <item quantity="other">Решены %s тактических задач</item>
+    <item quantity="many">Решено %s тактических задач</item>
+    <item quantity="other">Решено %s тактических задач</item>
   </plurals>
   <plurals name="playedNbGames">
-    <item quantity="one">Сыграна %1$s игра в %2$s</item>
-    <item quantity="few">Сыграны %1$s игры в %2$s</item>
-    <item quantity="many">Сыграны %1$s игр в %2$s</item>
-    <item quantity="other">Сыграны %1$s игр в %2$s</item>
+    <item quantity="one">Сыграна %1$s партия (%2$s)</item>
+    <item quantity="few">Сыграно %1$s партии (%2$s)</item>
+    <item quantity="many">Сыграно %1$s партий (%2$s)</item>
+    <item quantity="other">Сыграно %1$s партий (%2$s)</item>
   </plurals>
   <plurals name="postedNbMessages">
     <item quantity="one">Опубликовано %1$s сообщение в теме %2$s</item>
-    <item quantity="few">Опубликованы %1$s сообщения в теме %2$s</item>
-    <item quantity="many">Опубликованы %1$s сообщений в теме %2$s</item>
-    <item quantity="other">Опубликованы %1$s сообщений в теме %2$s</item>
+    <item quantity="few">Опубликовано %1$s сообщения в теме %2$s</item>
+    <item quantity="many">Опубликовано %1$s сообщений в теме %2$s</item>
+    <item quantity="other">Опубликовано %1$s сообщений в теме %2$s</item>
   </plurals>
   <plurals name="playedNbMoves">
     <item quantity="one">Сделан %1$s ход</item>
@@ -33,34 +33,34 @@
     <item quantity="other">Сделано %1$s ходов</item>
   </plurals>
   <plurals name="inNbCorrespondenceGames">
-    <item quantity="one">в %1$s игре по переписке</item>
-    <item quantity="few">в %1$s играх по переписке</item>
-    <item quantity="many">в %1$s играх по переписке</item>
-    <item quantity="other">в %1$s играх по переписке</item>
+    <item quantity="one">в %1$s партии по переписке</item>
+    <item quantity="few">в %1$s партиях по переписке</item>
+    <item quantity="many">в %1$s партиях по переписке</item>
+    <item quantity="other">в %1$s партиях по переписке</item>
   </plurals>
   <plurals name="completedNbGames">
-    <item quantity="one">Завершена %s игра по переписке</item>
-    <item quantity="few">Завершены %s игры по переписке</item>
-    <item quantity="many">Завершены %s игр по переписке</item>
-    <item quantity="other">Завершены %s игр по переписке</item>
+    <item quantity="one">Завершена %s партия по переписке</item>
+    <item quantity="few">Завершено %s партии по переписке</item>
+    <item quantity="many">Завершено %s партий по переписке</item>
+    <item quantity="other">Завершено %s партий по переписке</item>
   </plurals>
   <plurals name="followedNbPlayers">
-    <item quantity="one">%s игрок добавлен в подписку</item>
-    <item quantity="few">%s игрока добавлены в подписку</item>
-    <item quantity="many">%s игроков добавлены в подписку</item>
-    <item quantity="other">%s игроков добавлены в подписку</item>
+    <item quantity="one">%s новая подписка на игрока</item>
+    <item quantity="few">%s новые подписки на игроков</item>
+    <item quantity="many">%s новых подписок на игроков</item>
+    <item quantity="other">%s новых подписок на игроков</item>
   </plurals>
   <plurals name="gainedNbFollowers">
-    <item quantity="one">Добавился %s новый подписчик</item>
-    <item quantity="few">Добавились %s новых подписчика</item>
-    <item quantity="many">Добавились %s новых подписчиков</item>
-    <item quantity="other">Добавились %s новых подписчиков</item>
+    <item quantity="one">%s новый подписчик</item>
+    <item quantity="few">%s новых подписчика</item>
+    <item quantity="many">%s новых подписчиков</item>
+    <item quantity="other">%s новых подписчиков</item>
   </plurals>
   <plurals name="hostedNbSimuls">
     <item quantity="one">Проведён %s сеанс одновременной игры</item>
-    <item quantity="few">Проведены %s сеанса одновременной игры</item>
-    <item quantity="many">Проведены %s сеансов одновременной игры</item>
-    <item quantity="other">Проведены %s сеансов одновременной игры</item>
+    <item quantity="few">Проведено %s сеанса одновременной игры</item>
+    <item quantity="many">Проведено %s сеансов одновременной игры</item>
+    <item quantity="other">Проведено %s сеансов одновременной игры</item>
   </plurals>
   <plurals name="joinedNbSimuls">
     <item quantity="one">Принято участие в %s сеансе одновременной игры</item>
@@ -71,26 +71,26 @@
   <plurals name="createdNbStudies">
     <item quantity="one">Создана %s новая студия</item>
     <item quantity="few">Созданы %s новые студии</item>
-    <item quantity="many">Созданы %s новых студий</item>
-    <item quantity="other">Созданы %s новых студий</item>
+    <item quantity="many">Создано %s новых студий</item>
+    <item quantity="other">Создано %s новых студий</item>
   </plurals>
   <plurals name="competedInNbTournaments">
-    <item quantity="one">Завершён %s турнир</item>
-    <item quantity="few">Завершены %s турнира</item>
-    <item quantity="many">Завершены %s турниров</item>
-    <item quantity="other">Завершены %s турниров</item>
+    <item quantity="one">Участие в %s турнире</item>
+    <item quantity="few">Участие в %s турнирах</item>
+    <item quantity="many">Участие в %s турнирах</item>
+    <item quantity="other">Участие в %s турнирах</item>
   </plurals>
   <plurals name="rankedInTournament">
-    <item quantity="one">%1$s место (%2$s %% лучших), по результатам %3$s игры в турнире %4$s</item>
-    <item quantity="few">%1$s место (%2$s %% лучших), по результатам %3$s игр в турнире %4$s</item>
-    <item quantity="many">%1$s место (%2$s %% лучших), по результатам %3$s игр в турнире %4$s</item>
-    <item quantity="other">%1$s место (%2$s %% лучших), по результатам %3$s игр в турнире %4$s</item>
+    <item quantity="one">%1$s-е место в турнире %4$s (топ-%2$s%%, %3$s партия)</item>
+    <item quantity="few">%1$s-е место в турнире %4$s (топ-%2$s%%, %3$s партии)</item>
+    <item quantity="many">%1$s-е место в турнире %4$s (топ-%2$s%%, %3$s партий)</item>
+    <item quantity="other">%1$s-е место в турнире %4$s (топ-%2$s%%, %3$s партий)</item>
   </plurals>
   <string name="signedUp">Регистрация на lishogi.org</string>
   <plurals name="joinedNbTeams">
-    <item quantity="one">Принят в %s клуб</item>
-    <item quantity="few">Принят в %s клуба</item>
-    <item quantity="many">Принят в %s клубов</item>
-    <item quantity="other">Принят в %s клубов</item>
+    <item quantity="one">Вступление в %s клуб</item>
+    <item quantity="few">Вступление в %s клуба</item>
+    <item quantity="many">Вступление в %s клубов</item>
+    <item quantity="other">Вступление в %s клубов</item>
   </plurals>
 </resources>

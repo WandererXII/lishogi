@@ -16,22 +16,22 @@
 	</plurals>
 	<string name="opponentName">Имя соперника</string>
 	<string name="loser">Проигравший</string>
-	<string name="from">С</string>
+	<string name="from">От</string>
 	<string name="to">До</string>
-	<string name="humanOrComputer">Соперник был человеком или компьютером</string>
+	<string name="humanOrComputer">Кто был соперником — человек или компьютер?</string>
 	<string name="aiLevel">Уровень ИИ</string>
 	<string name="source">Источник</string>
 	<string name="nbTurns">Количество ходов</string>
 	<string name="result">Результат</string>
-	<string name="winnerColor">Цвет победителя</string>
+	<string name="winnerColor">Сторона победителя</string>
 	<string name="date">Дата</string>
-	<string name="moves">Moves</string>
-	<string name="sortBy">Сортировать по</string>
+	<string name="moves">Число ходов</string>
+	<string name="sortBy">Сортировка</string>
 	<string name="analysis">Анализ</string>
 	<string name="onlyAnalysed">Только партии, для которых выполнен компьютерный анализ</string>
-	<string name="descending">Descending</string>
-	<string name="ascending">Ascending</string>
-	<string name="permalink">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
-	<string name="averageRatingHelp">The average rating of both players</string>
+	<string name="descending">По убыванию</string>
+	<string name="ascending">По возрастанию</string>
+	<string name="permalink">Постоянная ссылка</string>
+	<string name="oneSearchAtATime">Дождитесь завершения поиска, прежде чем отправлять новый запрос.</string>
+	<string name="averageRatingHelp">Средний рейтинг обоих игроков</string>
 </resources>

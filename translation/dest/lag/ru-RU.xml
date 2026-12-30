@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="isLishogiLagging">Есть ли задержки на Lishogi?</string>
-  <string name="measurementInProgressThreeDot">Измерение выполняется...</string>
-  <string name="noAndYourNetworkIsGood">Нет, и ваша сеть в порядке.</string>
-  <string name="noAndYourNetworkIsBad">Нет, но ваша сеть не в порядке.</string>
-  <string name="yesItWillBeFixedSoon">Да. Но мы это уже чиним!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">А сейчас подробное объяснение. Задержки складываются из двух независимых величин (чем значение меньше, тем лучше):</string>
+  <string name="measurementInProgressThreeDot">Идут измерения…</string>
+  <string name="noAndYourNetworkIsGood">Нет. С вашим подключением тоже всё в порядке.</string>
+  <string name="noAndYourNetworkIsBad">Нет, но у вас проблемы с подключением.</string>
+  <string name="yesItWillBeFixedSoon">Да. Скоро исправим!</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues">А теперь подробнее. Задержка во время партии складывается из двух независимых величин (чем меньше каждая из них, тем лучше):</string>
   <string name="lishogiServerLatency">Задержка сервера Lishogi</string>
-  <string name="lishogiServerLatencyExplanation">Время, которое занимает обработка каждого хода на сервере. Оно одинаковое для всех и зависит исключительно от нагрузки на сервере. Чем больше игроков, тем больше это время. Разработчики делают всё возможное, чтобы это время было минимальным, и оно редко превышает 10 мс.</string>
-  <string name="networkBetweenLishogiAndYou">Сеть между сервером Lishogi и вашим компьютером</string>
-  <string name="networkBetweenLishogiAndYouExplanation">Время, необходимое для передачи информации о ходе между вашим компьютером и сервером Lishogi, и обратным ответом. Оно зависит от расстояния до сервера Lishogi во Франции и от качества и скорости вашего Интернет-соединения. Разработчики ничего не могут с этим сделать: ни починить ваш Wi-Fi-роутер, ни заставить свет в оптоволокне двигаться быстрее.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Вы можете вычислить оба этих значения в любое время, открыв меню вашего профиля в верхней панели.</string>
+  <string name="lishogiServerLatencyExplanation">Это время, которое сервер тратит на обработку хода. Оно одинаково для всех и зависит только от нагрузки на сервер. Чем больше игроков, тем выше задержка, но разработчики Lishogi стараются свести её к минимуму. Она редко превышает 10 мс.</string>
+  <string name="networkBetweenLishogiAndYou">Ваше соединение с сервером Lishogi</string>
+  <string name="networkBetweenLishogiAndYouExplanation">Это время, за которое ваш компьютер отправляет ход на сервер Lishogi и получает ответ. Оно зависит от расстояния до сервера Lishogi в Великобритании и качества вашего интернет-соединения. Разработчики Lishogi не могут починить ваш Wi-Fi или увеличить скорость света.</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Чтобы в любой момент посмотреть оба показателя, нажмите на своё имя в верхней панели.</string>
   <string name="lagCompensation">Компенсация задержки</string>
-  <string name="lagCompensationExplanation">Lishogi компенсирует на часах время задержки в сети. Сюда входят как постоянное отставание, так и временные пики. Существуют определённые лимиты и некий эвристический анализ, зависимость от контроля времени в игре и предыдущих компенсаций, поэтому результат должен быть приемлемым для обоих игроков. Поэтому не стоит расслабляться, если у соперника плохой Интернет!</string>
-  <string name="pingInMs">Ping in milliseconds</string>
-  <string name="serverLatencyInMs">Server latency in milliseconds</string>
+  <string name="lagCompensationExplanation">Lishogi компенсирует время, потерянное как из-за постоянной сетевой задержки, так и из-за её резких скачков. Размер компенсации и её предел зависят от контроля времени и от того, сколько времени уже вернули игроку. Так условия остаются справедливыми для обоих игроков, даже если у вас задержка больше, чем у соперника!</string>
+  <string name="pingInMs">Пинг в миллисекундах</string>
+  <string name="serverLatencyInMs">Задержка сервера в миллисекундах</string>
 </resources>

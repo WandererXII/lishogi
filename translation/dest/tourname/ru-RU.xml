@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="hourlyX">Ежечасный %s</string>
-  <string name="dailyX">Ежедневный %s</string>
-  <string name="easternX">Восточный %s</string>
-  <string name="weeklyX">Еженедельный %s</string>
-  <string name="monthlyX">Ежемесячный %s</string>
-  <string name="yearlyX">Ежегодный %s</string>
-  <string name="xShield">Щит по %s</string>
-  <string name="xTeamBattle">%s межклубный турнир</string>
-  <string name="weekendX">Weekend %s</string>
-  <string name="xArena">%s Арена</string>
-  <string name="xRobin">%s Round-robin</string>
-  <string name="xRevolution">%s Revolution</string>
+  <string name="hourlyX">%s каждый час</string>
+  <string name="dailyX">%s каждый день</string>
+  <string name="easternX">%s для Восточного полушария</string>
+  <string name="weeklyX">%s каждую неделю</string>
+  <string name="monthlyX">%s каждый месяц</string>
+  <string name="yearlyX">%s каждый год</string>
+  <string name="xShield">Щит «%s»</string>
+  <string name="xTeamBattle">Межклубный турнир «%s»</string>
+  <string name="weekendX">%s в выходные</string>
+  <string name="xArena">Арена — %s</string>
+  <string name="xRobin">Круговой турнир «%s»</string>
+  <string name="xRevolution">Революция «%s»</string>
 </resources>

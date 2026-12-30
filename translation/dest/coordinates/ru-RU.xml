@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="coordinates">Координаты</string>
-	<string name="coordinateTraining">Запоминание координат полей</string>
-	<string name="averageScoreAsXY">Средний счёт за %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard">Знание координат на доске для сёги — очень важный навык:</string>
-	<string name="mostShogiCourses">Все курсы и упражнения по сёги используют специальную нотацию. Вы можете выбрать между японской и западной.</string>
-	<string name="talkToYourShogiFriends">Вам будет проще общаться с другом по сёги, если вы оба будете понимать «язык сёги».</string>
-	<string name="youCanAnalyseAGameMoreEffectively">Анализировать игры гораздо проще, когда не тратится время на поиск полей по их координатам.</string>
-	<string name="aSquareNameAppears">Когда появится название поля, вы должны кликнуть по нужному полю на доске. У вас есть 30 секунд, чтобы правильно указать как можно больше полей!</string>
+	<string name="coordinateTraining">Тренировка на знание координат</string>
+	<string name="averageScoreAsXY">Средний результат (%1$s): %2$s</string>
+	<string name="knowingTheShogiBoard">В сёги важно знать координаты полей на доске:</string>
+	<string name="mostShogiCourses">Во всех курсах и упражнениях по сёги ходы записывают с помощью нотации. Вы можете выбрать японскую или западную нотацию.</string>
+	<string name="talkToYourShogiFriends">Вам будет проще общаться с друзьями, которые тоже играют в сёги, ведь вы будете говорить на одном языке.</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Если вы быстро определяете координаты полей, вам легче анализировать партии.</string>
+	<string name="aSquareNameAppears">На доске появятся координаты поля. Нажмите на соответствующее поле. Постарайтесь за 30 секунд найти как можно больше полей!</string>
 	<string name="startTraining">Начать тренировку</string>
-	<string name="stopTraining">Stop training</string>
+	<string name="stopTraining">Остановить тренировку</string>
 </resources>

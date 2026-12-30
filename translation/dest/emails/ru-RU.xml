@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">%s, пожалуйста, подтвердите вашу учётную запись на lishogi.org</string>
-  <string name="emailConfirm_click">Нажмите на ссылку, чтоб активировать учётную запись Lishogi:</string>
+  <string name="emailConfirm_subject">%s, подтвердите свою учётную запись на lishogi.org</string>
+  <string name="emailConfirm_click">Чтобы активировать учётную запись Lishogi, перейдите по ссылке:</string>
   <string name="emailConfirm_ignore">Если вы не регистрировались на Lishogi, просто проигнорируйте это сообщение.</string>
-  <string name="passwordReset_subject">Сброс пароля %s на lishogi.org</string>
+  <string name="passwordReset_subject">%s, сбросьте пароль на lishogi.org</string>
   <string name="passwordReset_intro">Мы получили запрос на сброс пароля для вашей учётной записи.</string>
-  <string name="passwordReset_clickOrIgnore">Если вы делали такой запрос, нажмите на ссылку ниже. Если нет, просто проигнорируйте это письмо.</string>
-  <string name="emailChange_subject">Подтверждение нового адреса электронной почты %s</string>
-  <string name="emailChange_intro">Мы получили запрос на смену адреса вашей электронной почты.</string>
-  <string name="emailChange_click">Чтобы подтвердить, что вы имеете доступ к этому адресу электронной почты, нажмите на ссылку ниже:</string>
-  <string name="logInToLishogi">Вход на lishogi.org, %s</string>
+  <string name="passwordReset_clickOrIgnore">Если запрос отправили вы, перейдите по ссылке ниже. В противном случае просто проигнорируйте это письмо.</string>
+  <string name="emailChange_subject">%s, подтвердите новый адрес электронной почты</string>
+  <string name="emailChange_intro">Вы запросили смену адреса электронной почты.</string>
+  <string name="emailChange_click">Чтобы подтвердить доступ к этому почтовому ящику, перейдите по ссылке ниже:</string>
+  <string name="logInToLishogi">%s, войдите на lishogi.org</string>
   <string name="common_orPaste">(Ссылка в письме не работает? Попробуйте скопировать её и вставить в адресную строку браузера!)</string>
-  <string name="common_note">Это служебное письмо, связанное с вашим использованием %s.</string>
-  <string name="common_contact">Воспользуйтесь %s для связи с нами.</string>
-  <string name="reopen_subject">Reopen your lishogi.org account: %s</string>
-  <string name="emailConfirm_action">Activate account</string>
+  <string name="common_note">Это служебное письмо по поводу вашей учётной записи на %s.</string>
+  <string name="common_contact">Связаться с нами можно на странице %s.</string>
+  <string name="reopen_subject">%s, восстановите свою учётную запись на lishogi.org</string>
+  <string name="emailConfirm_action">Активировать учётную запись</string>
 </resources>

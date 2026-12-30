@@ -1,61 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="arena">Арена</string>
-  <string name="isItRated">Что будет с рейтингом?</string>
-  <string name="isRated">Это рейтинговый турнир, каждая игра в нём повлияет на ваш рейтинг.</string>
-  <string name="isNotRated">Это товарищеский турнир, игра в нём не повлияет на ваш рейтинг.</string>
-  <string name="someRated">Если турнир рейтинговый, то все игры в нём будут рейтинговыми, и это повлияет на ваш рейтинг.</string>
+  <string name="isItRated">Влияет ли турнир на рейтинг?</string>
+  <string name="isRated">Это рейтинговый турнир. Партии в нём повлияют на ваш рейтинг.</string>
+  <string name="isNotRated">Это товарищеский турнир. Партии в нём не повлияют на ваш рейтинг.</string>
+  <string name="someRated">Некоторые турниры проводятся с обсчётом рейтинга. Партии в них влияют на ваш рейтинг.</string>
   <string name="howAreScoresCalculated">Как начисляются очки?</string>
-  <string name="howAreScoresCalculatedAnswer">По умолчанию победа приносит 2 очка, ничья — 1 очко, а проигрыш не приносит очков вовсе. Если вы одержите 2 победы подряд, то активируется удвоение очков, отображающееся значком с пламенем. Последующие игры будут приносить вдвое больше очков, пока вы побеждаете. Таким образом, победа принесёт 4 очка, ничья принесёт 2 очка и погасит пламя, а поражение просто погасит пламя.
+  <string name="howAreScoresCalculatedAnswer">За победу начисляется 2 очка, за ничью — 1 очко, за поражение — 0 очков.
+После двух побед подряд рядом с вашим именем появится значок пламени, а очки начнут удваиваться.
+Очки за каждую следующую партию удваиваются до первой ничьей или поражения включительно.
+Победа принесёт 4 очка, ничья — 2 очка, а поражение по-прежнему не принесёт очков.
 
-Например, две победы при последующей ничьей принесут 6 очков: 2 + 2 + (2 × 1)</string>
-  <string name="berserk">Берсерк на Aрене</string>
-  <string name="berserkAnswer">Если один из игроков нажмёт на кнопку Берсерка до того, как сделает первый ход, он потеряет половину времени, но победа принесёт ему дополнительное турнирное очко (которое не удваивается в режиме удвоения). Также будет убрано добавление времени на ход. Исключение составляет контроль 1+2, который превращается в 1+0 в режиме Берсерка.
+Например, за две победы подряд и следующую за ними ничью вы получите 6 очков (2 + 2 + 2 × 1).</string>
+  <string name="berserk">Берсерк на арене</string>
+  <string name="berserkAnswer">Если в начале партии нажать кнопку «Берсерк», у вас останется половина времени на часах, а за победу вы получите дополнительное турнирное очко.
 
-Режим Берсерка недоступен для игр с нулевым начальным временем (0+1, 0+2).
+В режиме «Берсерк» также отменяются добавление времени за ход и бёёми. Исключение — контроль 1+2, который превращается в 1+0.
 
-Дополнительное очко добавляется, только если оба игрока сделали хотя бы 7 ходов.</string>
+Режим «Берсерк» недоступен в партиях с нулевым начальным временем (0+1, 0+2).
+
+Чтобы получить дополнительное очко, нужно сделать в партии не менее 7 ходов.</string>
   <string name="howIsTheWinnerDecided">Как определяется победитель?</string>
-  <string name="howIsTheWinnerDecidedAnswer">Игрок(и) с наибольшим количеством очков в момент окончания времени турнира будет(-ут) объявлен(ы) победителем(-ями).</string>
+  <string name="howIsTheWinnerDecidedAnswer">Побеждает тот, кто к концу турнира наберёт больше всех очков.
+
+При равенстве очков выше окажется игрок с лучшим турнирным перформансом.</string>
   <string name="howDoesPairingWork">Как проходит жеребьёвка?</string>
-  <string name="howDoesPairingWorkAnswer">В начале турнира пары образуются согласно рейтингу. По окончании каждой партии игроки возвращаются на страницу турнира, и им предоставляется свободный соперник с близким количеством турнирных очков. Это обеспечивает маленькое время ожидания соперника, однако в результате вы можете встретиться с некоторыми участниками много раз или же не встретиться с кем-то ни разу.
-Играйте быстро и возвращайтесь на страницу турнира, чтобы сыграть больше игр и заработать больше очков.</string>
+  <string name="howDoesPairingWorkAnswer">В начале турнира пары подбираются по рейтингу.
+Как только закончите партию, вернитесь на страницу турнира. Вам подберут соперника, который занимает близкое к вашему место в турнирной таблице. Так вы потратите меньше времени на ожидание, хотя, возможно, сыграете не со всеми участниками.
+Играйте быстро и сразу возвращайтесь на страницу турнира, чтобы успеть сыграть больше партий и набрать больше очков.</string>
   <string name="howDoesItEnd">Как завершается турнир?</string>
-  <string name="howDoesItEndAnswer">В турнире установлен обратный отсчёт времени. Когда он достигает нуля, очки в турнире замораживаются, и объявляется победитель. Все партии, играющиеся в этот момент, должны быть закончены (и повлияют на рейтинг, если турнир рейтинговый), однако они не засчитываются в турнире.</string>
+  <string name="howDoesItEndAnswer">Когда время на таймере турнира истекает, фиксируются итоговые места и объявляется победитель. Незавершённые партии нужно доиграть, хотя их результаты уже не повлияют на итоги турнира.</string>
   <string name="otherRules">Другие важные правила</string>
-  <string name="thereIsACountdown">Обратный отсчёт до вашего первого хода. Если вы не сделаете ход за это время, победа будет присуждена сопернику.</string>
+  <string name="thereIsACountdown">Время на первый ход ограничено. Если вы не успеете сделать ход, победу присудят сопернику.</string>
   <plurals name="drawingWithinNbMoves">
-    <item quantity="one">Ничья в первых %s ходах не принесёт очков.</item>
-    <item quantity="few">Ничья в первых %s ходах не принесёт очков.</item>
-    <item quantity="many">Ничья в первых %s ходах не принесёт очков.</item>
-    <item quantity="other">Ничья в первых %s ходах не принесёт очков.</item>
+    <item quantity="one">Если партия закончится вничью за %s ход или меньше, ни один из игроков не получит очков.</item>
+    <item quantity="few">Если партия закончится вничью за %s хода или меньше, ни один из игроков не получит очков.</item>
+    <item quantity="many">Если партия закончится вничью за %s ходов или меньше, ни один из игроков не получит очков.</item>
+    <item quantity="other">Если партия закончится вничью за %s ходов или меньше, ни один из игроков не получит очков.</item>
   </plurals>
   <string name="thisIsPrivate">Это закрытый турнир</string>
-  <string name="shareUrl">Поделитесь этой ссылкой, чтоб пригласить игроков: %s</string>
-  <string name="drawStreak">Серия ничьих: Если игрок имеет несколько последовательных ничьих на Арене, то очко зачтётся только за первую ничью, или ничью, которая продлится больше, чем %s ходов. Серию ничьих можно прервать только победой, но не проигрышем или ещё одной ничьей.</string>
-  <string name="noBerserkAllowed">Берсерк не допускается</string>
-  <string name="noArenaStreaks">Серии не допускаются</string>
-  <string name="averagePerformance">Средняя результативность</string>
-  <string name="averageScore">Средний счет</string>
+  <string name="shareUrl">Чтобы пригласить игроков, поделитесь этой ссылкой: %s</string>
+  <string name="drawStreak">Серия ничьих. Если на арене вы сыграете вничью несколько партий подряд, очко вы получите только за первую ничью и за те ничьи, в которых сделано больше %s ходов. Прервать серию можно только победой. Поражение или ещё одна ничья её не прерывают.</string>
+  <string name="noBerserkAllowed">Берсерк отключён</string>
+  <string name="noArenaStreaks">Без удвоения очков за серию побед</string>
+  <string name="averagePerformance">Средний перформанс</string>
+  <string name="averageScore">Среднее число очков</string>
   <plurals name="viewAllXTeams">
-    <item quantity="one">Посмотреть клуб</item>
-    <item quantity="few">Посмотреть все %s клуба</item>
-    <item quantity="many">Посмотреть все %s клубов</item>
-    <item quantity="other">Посмотреть все %s клубов</item>
+    <item quantity="one">Показать все клубы (%s)</item>
+    <item quantity="few">Показать все клубы (%s)</item>
+    <item quantity="many">Показать все клубы (%s)</item>
+    <item quantity="other">Показать все клубы (%s)</item>
   </plurals>
   <string name="howManyPlayersCanJoin">Сколько игроков может присоединиться?</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">По умолчанию, к соревнованию этого формата может присоединиться %s игроков.</string>
-  <string name="howManyPlayersCanJoinAnswer">К этому соревнованию может присоединиться %s игроков.</string>
-  <string name="howManyPlayersCanJoinDenied">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
-  <string name="defender">Defender</string>
-  <string name="berserkHelp">Let players halve their clock time to gain an extra point</string>
-  <string name="streaks">Streaks</string>
-  <string name="streaksHelp">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
-  <string name="berserked">Berserk</string>
-  <string name="goBerserk">GO BERSERK!</string>
-  <string name="halfTheTime">Half the time</string>
-  <string name="fullMainTime">Full main time</string>
-  <string name="noIncrement">no increment</string>
-  <string name="noByoyomi">no byoyomi</string>
-  <string name="bonusPoint">bonus point</string>
+  <string name="howManyPlayersCanJoinAnswerDefault">В турнирах этого формата максимальное число участников по умолчанию — %s.</string>
+  <string name="howManyPlayersCanJoinAnswer">Максимальное число участников этого турнира — %s.</string>
+  <string name="howManyPlayersCanJoinDenied">После начала турнира исключённые игроки по-прежнему учитываются при подсчёте участников.</string>
+  <string name="defender">Обладатель щита</string>
+  <string name="berserkHelp">Разрешить игрокам сократить своё время вдвое ради дополнительного очка за победу</string>
+  <string name="streaks">Серии побед</string>
+  <string name="streaksHelp">После двух побед подряд каждая следующая победа в серии приносит 4 очка вместо 2.</string>
+  <string name="berserked">Берсерк</string>
+  <string name="goBerserk">ВКЛЮЧИТЕ РЕЖИМ «БЕРСЕРК»!</string>
+  <string name="halfTheTime">Половина времени</string>
+  <string name="fullMainTime">Всё основное время</string>
+  <string name="noIncrement">без добавления времени</string>
+  <string name="noByoyomi">без бёёми</string>
+  <string name="bonusPoint">дополнительное очко за победу</string>
 </resources>

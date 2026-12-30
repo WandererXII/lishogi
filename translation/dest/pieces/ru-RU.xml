@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="pawn">Пешка</string>
-  <string name="lance">Копье</string>
+  <string name="lance">Копьё</string>
   <string name="knight">Конь</string>
   <string name="silver">Серебро</string>
   <string name="gold">Золото</string>
@@ -9,15 +9,15 @@
   <string name="rook">Ладья</string>
   <string name="king">Король</string>
   <string name="tokin">Токин</string>
-  <string name="promotedlance">Перевернутая стрелка</string>
+  <string name="promotedlance">Перевёрнутое копьё</string>
   <string name="promotedknight">Перевёрнутый конь</string>
-  <string name="promotedsilver">Перевернутое серебро</string>
+  <string name="promotedsilver">Перевёрнутое серебро</string>
   <string name="horse">Лошадь</string>
   <string name="dragon">Дракон</string>
-  <string name="promotedpawn">Перевернутая пешка</string>
+  <string name="promotedpawn">Перевёрнутая пешка</string>
   <string name="leopard">Леопард</string>
-  <string name="copper">Медный</string>
-  <string name="elephant">Слон</string>
+  <string name="copper">Медный генерал</string>
+  <string name="elephant">Пьяный слон</string>
   <string name="chariot">Контрстрелка</string>
   <string name="tiger">Тигр</string>
   <string name="kirin">Единорог</string>
@@ -28,20 +28,20 @@
   <string name="queen">Ферзь</string>
   <string name="gobetween">Посредник</string>
   <string name="whitehorse">Белый конь</string>
-  <string name="lionpromoted">Перевернутый лев</string>
-  <string name="queenpromoted">Перевернутый ферзь</string>
-  <string name="bishoppromoted">Кронпринц</string>
-  <string name="sidemoverpromoted">Бегающий вепрь</string>
-  <string name="verticalmoverpromoted">Летающий бык</string>
-  <string name="rookpromoted">Перевёрнутая ладья</string>
-  <string name="prince">Принц</string>
+  <string name="lionpromoted">Лев (из единорога)</string>
+  <string name="queenpromoted">Ферзь (из феникса)</string>
+  <string name="bishoppromoted">Слон (из леопарда)</string>
+  <string name="sidemoverpromoted">Горизонтальный ходок (из меди)</string>
+  <string name="verticalmoverpromoted">Вертикальный ходок (из серебра)</string>
+  <string name="rookpromoted">Ладья (из золота)</string>
+  <string name="prince">Кронпринц</string>
   <string name="whale">Кит</string>
-  <string name="horsepromoted">Рогатый сокол</string>
-  <string name="elephantpromoted">Кронпринц</string>
+  <string name="horsepromoted">Лошадь (из слона)</string>
+  <string name="elephantpromoted">Пьяный слон (из посредника)</string>
   <string name="stag">Летающий олень</string>
   <string name="boar">Бегающий вепрь</string>
   <string name="ox">Летающий бык</string>
   <string name="falcon">Рогатый сокол</string>
-  <string name="eagle">Парящий орел</string>
-  <string name="dragonpromoted">Перевернутый дракон</string>
+  <string name="eagle">Парящий орёл</string>
+  <string name="dragonpromoted">Дракон (из ладьи)</string>
 </resources>
