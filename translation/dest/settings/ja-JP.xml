@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings">設定</string>
-  <string name="closeAccount">アカウント停止</string>
-  <string name="closingIsDefinitive">アカウント停止は不可逆で、元には戻せません。ほんとうに停止しますか？</string>
-  <string name="cantOpenSimilarAccount">ケースが異なっていても、同じ名前で新しいアカウントを開設することはできません。</string>
+  <string name="closeAccount">アカウントを停止</string>
+  <string name="closingIsDefinitive">本当にアカウントを停止しますか？</string>
+  <string name="cantOpenSimilarAccount">大文字と小文字を変えても、同じユーザー名で新しいアカウントを作成することはできません。</string>
   <string name="changedMindDoNotCloseAccount">気が変わったのでアカウントを停止しない</string>
-  <string name="closeAccountExplanation">本当にアカウントを停止しますか？　一度削除されたアカウントは復元できません。</string>
-  <string name="thisAccountIsClosed">このアカウントは閉鎖されました。</string>
+  <string name="closeAccountExplanation">本当にアカウントを停止しますか？停止するとログインできなくなります。後で気が変わった場合は、登録メールアドレスを使ってアカウントを再開できます。ただし、アカウントが制限されていた場合や、再開時にそのメールアドレスが別のアカウントで使われている場合は再開できません。</string>
+  <string name="thisAccountIsClosed">このアカウントは停止されています。</string>
 </resources>

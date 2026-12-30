@@ -3,11 +3,11 @@
 	<string name="coordinates">符号</string>
 	<string name="coordinateTraining">符号トレーニング</string>
 	<string name="averageScoreAsXY">%1$sでの平均スコア: %2$s</string>
-	<string name="knowingTheShogiBoard">将棋盤の符号を知ることは、とても重要なスキルです。</string>
-	<string name="mostShogiCourses">すべての将棋講座、問題では、何らかの表記法が用いられています。日本式と西洋式のいずれかを選ぶことができます。</string>
-	<string name="talkToYourShogiFriends">また将棋の友人と話をするのも簡単になります。双方がいわば「将棋語」を理解しているからです。</string>
+	<string name="knowingTheShogiBoard">将棋を指すうえで、盤上のマスを表す符号を覚えることはとても大切です。</string>
+	<string name="mostShogiCourses">将棋の講座や練習問題では、必ず何らかの方法で指し手を表します。ここでは日本式と西洋式のどちらかを選べます。</string>
+	<string name="talkToYourShogiFriends">「将棋の言葉」が通じるので、将棋仲間と話しやすくなります。</string>
 	<string name="youCanAnalyseAGameMoreEffectively">符号を素早く把握できれば、より効果的に対局を検討できます。</string>
-	<string name="aSquareNameAppears">盤上にマスの名前が表示されるので、そのマスをクリックしてください。30 秒間でできるだけ正しく多くのマスをクリックしてください！</string>
+	<string name="aSquareNameAppears">盤上に表示される符号に対応するマスをクリックしてください。30秒間でできるだけ多く正解しましょう！</string>
 	<string name="startTraining">トレーニングを開始</string>
-	<string name="stopTraining">Stop training</string>
+	<string name="stopTraining">トレーニングを中止</string>
 </resources>

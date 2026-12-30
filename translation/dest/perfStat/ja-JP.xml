@@ -6,13 +6,13 @@
   <string name="notEnoughRatedGames">レート戦が少なすぎて信頼できるレーティングが算出できません。</string>
   <string name="progressOverLastXGames">過去 %s 戦での変動：</string>
   <string name="ratingDeviation">レーティング偏差：%s</string>
-  <string name="ratingDeviationHelp">数値が低いほどレーティングが信頼できます。%s 以上だと暫定的なレーティングです。</string>
+  <string name="ratingDeviationHelp">数値が小さいほどレーティングは安定しています。%s を超えると暫定レーティングとなります。</string>
   <string name="totalGames">総対局数</string>
   <string name="ratedGames">レート戦対局数</string>
-  <string name="tournamentGames">トーナメント対局数</string>
+  <string name="tournamentGames">大会での対局数</string>
   <string name="berserkedGames">バーサーク対局数</string>
   <string name="timeSpentPlaying">総プレイ時間</string>
-  <string name="averageOpponent">対局相手の平均</string>
+  <string name="averageOpponent">対局相手の平均レーティング</string>
   <string name="victories">勝ち</string>
   <string name="defeats">負け</string>
   <string name="disconnections">接続切れ</string>
@@ -24,10 +24,10 @@
   <string name="losingStreak">連敗</string>
   <string name="longestStreak">最長：%s</string>
   <string name="currentStreak">現在：%s</string>
-  <string name="bestRated">勝った相手の最高レート</string>
-  <string name="worstRated">負けた相手の最低レート</string>
+  <string name="bestRated">高レートの相手に勝った対局</string>
+  <string name="worstRated">低レートの相手に負けた対局</string>
   <string name="gamesInARow">連続対局数</string>
-  <string name="lessThanOneHour">対局間隔 1 時間以内</string>
+  <string name="lessThanOneHour">対局間隔が 1 時間未満</string>
   <string name="maxTimePlaying">最長連続プレイ時間</string>
   <string name="now">現在</string>
 </resources>

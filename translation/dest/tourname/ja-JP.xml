@@ -8,8 +8,8 @@
   <string name="yearlyX">毎年の %s</string>
   <string name="xShield">%s シールド戦</string>
   <string name="xTeamBattle">%s チームバトル</string>
-  <string name="weekendX">毎週の %s</string>
+  <string name="weekendX">週末の %s</string>
   <string name="xArena">%s アリーナ</string>
   <string name="xRobin">%s 総当たり戦</string>
-  <string name="xRevolution">%s Revolution</string>
+  <string name="xRevolution">%s レボリューション</string>
 </resources>

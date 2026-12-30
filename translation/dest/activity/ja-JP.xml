@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="activity">活動</string>
-  <string name="hostedALiveStream">主催したライブ配信</string>
+  <string name="hostedALiveStream">ライブ配信を実施</string>
   <plurals name="supportedNbMonths">
     <item quantity="other">%2$s として lishogi.org を %1$s か月間支援</item>
   </plurals>
   <plurals name="solvedNbPuzzles">
-    <item quantity="other">%s 問の次の一手に解答</item>
+    <item quantity="other">次の一手で %s 問に正解</item>
   </plurals>
   <plurals name="playedNbGames">
-    <item quantity="other">%1$s 局の %2$s をプレイ</item>
+    <item quantity="other">%2$s で %1$s 局対局</item>
   </plurals>
   <plurals name="postedNbMessages">
     <item quantity="other">%1$s 件のメッセージを %2$s に投稿</item>
   </plurals>
   <plurals name="playedNbMoves">
-    <item quantity="other">%1$s 手をプレイ</item>
+    <item quantity="other">%1$s 手指しました</item>
   </plurals>
   <plurals name="inNbCorrespondenceGames">
-    <item quantity="other">（通信戦 %1$s 局で）</item>
+    <item quantity="other">（通信将棋 %1$s 局）</item>
   </plurals>
   <plurals name="completedNbGames">
-    <item quantity="other">%s 局の通信戦を完了</item>
+    <item quantity="other">通信将棋 %s 局が終局</item>
   </plurals>
   <plurals name="followedNbPlayers">
     <item quantity="other">%s 人をフォロー開始</item>
@@ -39,10 +39,10 @@
     <item quantity="other">%s 件の研究を作成</item>
   </plurals>
   <plurals name="competedInNbTournaments">
-    <item quantity="other">%s 回のトーナメントに参加</item>
+    <item quantity="other">%s 件の大会に参加</item>
   </plurals>
   <plurals name="rankedInTournament">
-    <item quantity="other">%1$s 位（上位 %2$s %%）（%4$s %3$s 局で）</item>
+    <item quantity="other">%4$s で %3$s 局指し、%1$s 位（上位 %2$s%%）</item>
   </plurals>
   <string name="signedUp">Lishogi.org に登録</string>
   <plurals name="joinedNbTeams">

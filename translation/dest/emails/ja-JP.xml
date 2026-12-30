@@ -4,15 +4,15 @@
   <string name="emailConfirm_click">リンクをクリックして Lishogi のアカウントを有効化してください：</string>
   <string name="emailConfirm_ignore">もし Lishogi に登録した覚えがなければ、このメッセージは無視して大丈夫です。</string>
   <string name="passwordReset_subject">%s さんの lishogi.org パスワードをリセットする</string>
-  <string name="passwordReset_intro">あなたの Lishogi アカウントのパスワード変更申請を受け付けました。</string>
-  <string name="passwordReset_clickOrIgnore">申請した覚えがあれば、下のリンクをクリックしてください。そうでないなら無視して大丈夫です。</string>
+  <string name="passwordReset_intro">アカウントのパスワードのリセット申請を受け付けました。</string>
+  <string name="passwordReset_clickOrIgnore">ご自身で申請された場合は、下のリンクをクリックしてください。お心当たりがない場合は、このメールを無視してください。</string>
   <string name="emailChange_subject">%s さん 新しいメールアドレスの認証をしてください</string>
   <string name="emailChange_intro">メールアドレスの変更を申請しました。</string>
   <string name="emailChange_click">このメールアドレスが利用できることを確認するため、下のリンクをクリックしてください。</string>
-  <string name="logInToLishogi">%s でlishogi.orgにログインする</string>
-  <string name="common_orPaste">（クリックでうまくいかない場合、URLをブラウザにペーストしてください）</string>
+  <string name="logInToLishogi">%s さん、lishogi.org にログインしてください</string>
+  <string name="common_orPaste">（クリックしても開かない場合は、リンクをブラウザのアドレスバーに貼り付けてください）</string>
   <string name="common_note">これは %s のご利用に関するメールです。</string>
   <string name="common_contact">当方へのご連絡には %s をお使いください。</string>
-  <string name="reopen_subject">Reopen your lishogi.org account: %s</string>
-  <string name="emailConfirm_action">Activate account</string>
+  <string name="reopen_subject">%s さんの lishogi.org アカウントの再開</string>
+  <string name="emailConfirm_action">アカウントを有効にする</string>
 </resources>

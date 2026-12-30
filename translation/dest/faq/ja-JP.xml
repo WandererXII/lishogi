@@ -7,61 +7,67 @@
 	<string name="beingAPatron">パトロンになる</string>
 	<string name="otherWaysToContribute">他にも様々な方法で Lishogi への貢献が可能です。</string>
 	<string name="fairPlay">フェアプレイについて</string>
-	<string name="whyFlaggedRatingManipulationOrCheater">なぜ私にレーティング不正操作（恣意的なレート下げやブースト）／コンピュータ不正使用のマークが付いたのですか？</string>
-	<string name="cheatDetectionMethods">Lishogi には強力な検知手段と、すべての証拠を検討した上で判断を下す念入りなプロセスがあります。このプロセスにはたいてい複数のモデレーターが関与し、長時間かかることもあります。マークを付ける以外、個々のケースについて証拠や判断プロセスの詳細は開示しません。開示すれば今後の検知が難しくなるし、実りのない議論を招くだけでしょう。その時間と努力は他のだいじなケースに向けるべきです。ユーザーは%1$sに電子メールを送って不服申し立てを行なえますが、判断がくつがえることはめったにありません。</string>
+	<string name="whyFlaggedRatingManipulationOrCheater">レーティングの不正操作（意図的に下げる、または不正に上げる行為）やソフト指しのマークが付いたのはなぜですか？</string>
+	<string name="cheatDetectionMethods">Lishogi では高度な検出手法を用い、すべての証拠を慎重に検討した上で判断を下しています。多くの場合、複数のモデレーターが関わり、時間がかかることもあります。個別の事例については、マークの表示を除き、証拠や判断の過程を公表しません。詳細を明かすと今後の検出をかいくぐりやすくなり、実りのない議論を招きかねません。その時間と労力を他の重要な事例への対応に充てたいと考えています。%1$s 宛てにメールで異議を申し立てることはできますが、判断が覆ることはまれです。</string>
 	<string name="whenAmIEligibleRatinRefund">不正行為によって相手に奪われたレーティングが自動的に回復するのはいつですか？</string>
-	<string name="ratingRefundExplanation">あるプレイヤーに不正行為のマークが付いたら、1 分後に、その人の最近 3 日間の最新の勝局 40 局について回復が行われます。あなたがこれらの対局の相手で、レーティングが暫定でない場合、数字が回復します。ただしあなたの最高レーティングとその後の変動によって回復の幅には上限があります。
-  （たとえばその人との対局後にあなたのレーティングが大きく上がっていれば、回復は部分的かゼロになることもあります。）また回復は 150 点が上限です。</string>
-	<string name="preventLeavingGameWithoutResigning">投了せず対局からいなくなる人はどう対処されますか？</string>
+	<string name="ratingRefundExplanation">不正行為のマークが付いた 1 分後に、そのプレイヤーが過去 3 日間に指した直近 40 局のレート戦が調査対象になります。その対局であなたが相手を務め、負けまたは引き分けでレーティングが下がり、かつレーティングが暫定でなかった場合は、下がった分が補填されます。補填の上限は、自己最高レーティングと対局後のレーティングの変動によって決まります。
+  （たとえば対局後にレーティングが大幅に上がっていれば、補填がないか、一部のみになることがあります。）いずれの場合も補填は最大 150 点です。</string>
+	<string name="preventLeavingGameWithoutResigning">投了せずに対局を放棄するプレイヤーには、どのように対処していますか？</string>
 	<string name="leavingGameWithoutResigningExplanation">何度も対局を中止／放置する人は対局禁止 (play ban) になります。つまり対局が一時的にできなくなります。このことはプロフィールには表示されません。同じ行為がさらに続くと対局禁止の期間は長くなっていき、最後にはアカウントが停止されることがあります。</string>
 	<string name="howCanIBecomeModerator">どうすればモデレーターになれますか？</string>
-	<string name="youCannotApply">自分から申請してモデレーターになることはできません。当方から、適任だと思った人に直接コンタクトを取ります。</string>
-	<string name="isCorrespondenceDifferent">通信戦は通常の将棋と異なりますか？</string>
-	<string name="youCanUseOpeningBookNoEngine">Lishogi では、通信戦のルール上の主な違いは序盤の定跡調査が認められていることです。ソフトの使用はそれでも禁止されており、使うとソフト使用者の表示が付くことがあります。[チェスの通信戦の国際団体] ICCF は通信戦でのソフト使用を認めていますが、Lishogi は認めません。</string>
+	<string name="youCannotApply">モデレーターの公募は行っていません。適任と思われる方にはこちらから直接ご連絡します。</string>
+	<string name="isCorrespondenceDifferent">通信将棋は通常の将棋とどう違いますか？</string>
+	<string name="youCanUseOpeningBookNoEngine">Lishogi の通信将棋では、定跡書や定跡データベースを参照できる点が主な違いです。将棋エンジンの使用は通信将棋でも禁止されており、使用するとソフト指しのマークが付きます。ICCF では通信チェスでのエンジン使用を認めていますが、Lishogi では認めていません。</string>
 	<string name="accounts">アカウントについて</string>
 	<string name="canIbecomeLM">私も Lishogi Master (LM) になれますか？</string>
-	<string name="noUpperCaseDot">原則としてできません。</string>
-	<string name="lMtitleComesToYouDoNotRequestIt">この名誉称号は非公式で、Lishogi にしかないものです。
- Lishogi では非常に注目すべきプレイヤーで本サイトでの行動に問題のない人にこの称号を贈ります。LM はあなたが勝って得るものではなく、LMタイトルがあなたを選ぶのです。条件にかなった人に Lishogi からメッセージが送られ、受けるかどうかはその人次第です。
- LM がほしいというメールは送らないでください。</string>
+	<string name="noUpperCaseDot">いいえ。</string>
+	<string name="lMtitleComesToYouDoNotRequestIt">この名誉称号は Lishogi 独自の非公式なものです。
+
+Lishogi では、コミュニティの模範となる特に優れたプレイヤーに、運営の判断でごくまれにこの称号を贈ります。LM は自分で獲得する称号ではなく、LM の方からあなたを選ぶのです。選ばれた方にはこちらからメッセージをお送りします。称号を受けるかどうかはご自身でお決めください。
+
+LM の称号を希望する旨のご連絡はお控えください。</string>
 	<string name="whatUsernameCanIchoose">ユーザー名にはどんなものが使えますか？</string>
 	<string name="usernamesNotOffensive">一般的に、ユーザー名として攻撃的なもの、別人になりすますもの、宣伝的なものは禁止です。詳しくは%1$sをお読みください。</string>
 	<string name="guidelines">ガイドライン</string>
 	<string name="lishogiRatings">Lishogi レーティング</string>
 	<string name="whichRatingSystemUsedByLishogi">Lishogi の使うレーティングシステムは何ですか？</string>
-	<string name="ratingSystemUsedByLishogi">レーティングは Mark Glickman が考案した Glicko-2 方式で計算されています。これは非常に普及したレーティング方式で、かなりの数のチェス組織が採用しています（ただ注目すべき例外として、チェス団体FIDE は今も古い Elo 方式を使っています）。
-Glicko 方式ではレーティングの算出と表示に「信頼区間」を使います。Lishogi を使い始めた人のレーティングは「1500 ± 700」となります。ここでは 1500 がレーティング、700 が信頼区間です。
-これはつまり「あなたのレーティングは 90% の確率で 800 と 2200 の間にある」ということです。ずいぶん幅がありますね。そのため、プレイを始めたばかりのプレイヤーのレーティングは非常に速く変動し、一度に数百点動くこともあります。しかしレーティングの安定した相手と何局も指すうちに信頼区間は狭まり、1 局の勝ち負けで動く点数も小さくなっていきます。
-もうひとつだいじな点は [プレイしないでいると] 時間とともに信頼区間が広くなることです。対局しなかった期間の棋力の変化に合わせて、点数の動きが速くなるようにしてあるのです。</string>
-	<string name="ratingSystemUsedByLishogiDraw">引き分けはレート変動しません</string>
+	<string name="ratingSystemUsedByLishogi">レーティングは Mark Glickman が考案した Glicko-2 方式で計算されます。広く普及している方式で、多くのチェス団体が採用しています（代表的な例外は、今も従来の Elo 方式を使っている FIDE です）。
+
+Glicko 方式ではレーティングの算出と表示に「信頼区間」を使います。Lishogi を使い始めたときの数値は「1500 ± 700」です。1500 がレーティングで、± 700 が信頼区間を表します。
+
+つまり、レーティングが 800 から 2200 の間にある確率は 90% と推定されます。かなり幅があります。そのため、最初のうちはレーティングが大きく変動し、一度に数百点動くこともあります。しかし、レーティングの安定した相手と何局か指すうちに信頼区間は狭まり、1 局ごとに動く点数も小さくなります。
+
+もう一つ大切なのは、時間がたつにつれて信頼区間が広がることです。これにより、その間の棋力の変化をレーティングに素早く反映できます。</string>
+	<string name="ratingSystemUsedByLishogiDraw">引き分けではレーティングは変動しません。</string>
 	<string name="whatIsProvisionalRating">レーティングに「?」が付いているのは？</string>
 	<string name="provisionalRatingExplanation">「?」はレーティングが暫定であることを示します。理由は以下の通りです：</string>
 	<string name="notPlayedEnoughRatedGamesAgainstX">まだそのカテゴリーで%1$sと十分な数のレート戦を指していないから。</string>
 	<string name="similarOpponents">同レベルの相手</string>
-	<string name="notPlayedRecently">最近に十分な数のレート戦を指していないから。対局数にもよりますが、指さずにいてもレーティングが再び暫定になるには一年近くかかることもあります。</string>
-	<string name="ratingDeviationMorethanOneHundredTen">具体的には、Glicko-2 での偏差 (deviation) が 110 を超えているということです。ここで言う偏差とはレーティングの信頼区間です。偏差が小さいほどレーティングは安定しています。</string>
+	<string name="notPlayedRecently">最近の対局数が少ないためです。これまでの対局数によっては、対局しなくなってからレーティングが再び暫定になるまでに 1 年ほどかかることもあります。</string>
+	<string name="ratingDeviationMorethanOneHundredTen">具体的には、Glicko-2 のレーティング偏差が 130 以上であることを意味します。偏差はレーティングの信頼度を表す指標で、小さいほどレーティングが安定しています。</string>
 	<string name="howDoLeaderoardsWork">レーティング順位やランキングの仕組みは？</string>
-	<string name="inOrderToAppearsYouMust">%1$sに入るための条件は：</string>
-	<string name="ratingLeaderboards">レーティングのランキング</string>
-	<string name="havePlayedARatedGameAtLeastOneMonthAgo">そのカテゴリーで過去 1 か月以内にレート戦を指し、</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">本将棋ではレーティング偏差が%1$sより小さく、変則将棋では%2$sよりも小さい</string>
-	<string name="beInTopTen">そのカテゴリーで上位 10 人に入っていることです。</string>
+	<string name="inOrderToAppearsYouMust">%1$sに掲載されるには、以下の条件を満たす必要があります。</string>
+	<string name="ratingLeaderboards">レーティングランキング</string>
+	<string name="havePlayedARatedGameAtLeastOneMonthAgo">そのカテゴリーで過去 1 か月以内にレート戦を指していること。</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">レーティング偏差が本将棋では %1$s 以下、変則将棋では %2$s 以下であること。</string>
+	<string name="beInTopTen">そのカテゴリーで上位 10 人に入っていること。</string>
 	<string name="clickHereRatingRanks">レーティングと段級位の対応を見る。</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">2 番目の要件は、アカウントを使わなくなった人がランキングの中に残らないようにするためです。</string>
-	<string name="whyAreRatingHigher">レーティングの数字が他のチェスサイトや団体 (FIDE, USCFなど) より高いのはなぜ？</string>
-	<string name="whyAreRatingHigherExplanation">レーティングは絶対的な評価と考えてはいけませんし、他の団体のレーティングとそのまま比べるのも間違いです。プレイヤーのレベルは団体によって違うし、レーティング方式も違います（Elo、Glicko、Glicko-2、これらの修正版など）。こういった要因はレーティングの数値を大きく左右します。
- レーティングは相対的な数字と見るべきです。同じ集団の中でなら、プレイヤーのレーティングはどちらが何％くらいの勝率を上げるかの手がかりになります。「自分のレーティングは X 点だ」と言っても、比較対象となる他のプレイヤーがいなければ意味はないのです。</string>
+	<string name="whyAreRatingHigher">81Dojo や将棋倶楽部24 など、他のサイトや団体とレーティングが異なるのはなぜですか？</string>
+	<string name="whyAreRatingHigherExplanation">レーティングは絶対的な評価ではなく、他の団体のレーティングと単純に比較することもできません。団体によってプレイヤーの棋力やレーティング方式（Elo、Glicko、Glicko-2、これらの修正版など）が異なり、その違いが数値を大きく左右するためです。
+
+レーティングは相対的な数値と考えるのがよいでしょう。同じ集団の中であれば、レーティングの差から、どちらがどの程度の確率で勝つか、引き分けるか、負けるかを推測できます。「自分のレーティングは X 点だ」と言っても、比較する相手がいなければ意味がありません。</string>
 	<string name="howToHideRatingWhilePlaying">対局の際にレーティングを隠すには？</string>
-	<string name="enableZenMode">%1$sで集中モード (Zen-mode) を「はい」にするか、対局中に「%2$s」キーを押します。</string>
+	<string name="enableZenMode">%1$sで集中モードを有効にするか、対局中に「%2$s」キーを押してください。</string>
 	<string name="displayPreferences">表示設定</string>
 	<string name="connexionLostCanIGetMyRatingBack">ラグ／接続切れのせいで負けました。レーティングは戻ってきますか？</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">あいにくですがラグや接続切れで負けてもレーティングは戻せません。接続上の問題があなたの方にあったか当方にあったかを問わずです（Lishogi に問題があることはまれですが）。なお Lishogi の再起動の際に時間切れで負けた対局は、不当な負けを防ぐために中止扱いになります。</string>
 	<string name="howToThreeDots">さまざまな操作</string>
 	<string name="enableDisableNotificationPopUps">通知ポップアップの有無を設定するには？</string>
 	<string name="viewSiteInformationPopUp">サイト情報ポップアップを表示</string>
-	<string name="lishogiCanOptionnalySendPopUps">Lishogi では、例えば自分の手番やメッセージを受信時にポップアップ通知を送信するかどうかを選ぶことができます。
+	<string name="lishogiCanOptionnalySendPopUps">Lishogi では、自分の手番が来たときやプライベートメッセージを受信したときなどに、ポップアップ通知を受け取ることができます。
 
-ブラウザ上でURLバーの lishogi.org アドレス隣にある鍵のアイコンをクリックしてください。
+ブラウザのアドレスバーで、lishogi.org の横にある鍵のアイコンをクリックしてください。
 
-そして Lishogi からの通知を許可するかブロックするかを選びます。</string>
+次に、Lishogi からの通知を許可するかブロックするかを選びます。</string>
 </resources>

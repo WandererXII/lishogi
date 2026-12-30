@@ -8,17 +8,17 @@
 	<string name="newPatrons">新しいパトロン</string>
 	<string name="freeShogi">無料の将棋をあらゆる人に、いつまでも！</string>
 	<string name="noAdsNoSubs">広告なし、課金なし。オープンソースと情熱あり。</string>
-	<string name="thankYou">寄付をありがとう！</string>
-	<string name="youHaveLifetime">あなたに永久パトロンアカウントを所持しています。すばらしい！</string>
-	<string name="patronUntil">%s までのパトロン・アカウントを贈ります。</string>
+	<string name="thankYou">ご寄付ありがとうございます！</string>
+	<string name="youHaveLifetime">永久パトロンとしてご支援いただいています。ありがとうございます！</string>
+	<string name="patronUntil">パトロンの有効期限は %s です。</string>
 	<string name="ifNotRenewed">更新しないと無料アカウントに戻ります。</string>
-	<string name="weRelyOnSupport">そのためにはあなたのような方からのサポートが必要です。Lishogi を楽しんでいるのなら、寄付をしてパトロンになることを考えてみてください！</string>
-	<string name="donationSupport">もしLishogiやオープンソース開発をサポートしたい場合は、寄付を検討してください！Lishogiはすべてのユーザーを平等に扱うため何も見返りはありませんが、あなたの寄付はとても感謝されます！</string>
+	<string name="weRelyOnSupport">Lishogi は皆さんのご支援で成り立っています。Lishogi を楽しんでいただけているなら、ぜひ寄付をしてパトロンになることをご検討ください。</string>
+	<string name="donationSupport">Lishogi やオープンソースの開発を応援したい方は、ぜひ寄付をご検討ください。すべてのユーザーを平等に扱うため、寄付への特典はありませんが、皆さんのご支援は大きな励みになります！</string>
 	<string name="lifetime">永久</string>
-	<string name="payLifetimeOnce">%s を一度に寄付すれば、永久に Lihosig パトロンです！</string>
+	<string name="payLifetimeOnce">%s を一度寄付するだけで、永久に Lishogi パトロンになれます！</string>
 	<string name="makeExtraDonation">さらに寄付しますか？</string>
 	<string name="monthly">毎月</string>
-	<string name="recurringBilling">月ぎめの請求で毎月パトロンの翼マークを更新します。</string>
+	<string name="recurringBilling">毎月の自動決済でパトロンの翼マークを更新します。</string>
 	<string name="onetime">1 回限り</string>
 	<string name="singleDonation">1 回の寄付でパトロンの翼マークを 1 か月間表示します。</string>
 	<string name="otherAmount">その他</string>
@@ -27,18 +27,18 @@
 	<string name="weAreSmallTeam">小さな団体なので、あなたのサポートは本当に大きな助けになります！</string>
 	<string name="celebratedPatrons">Lishogi の実現に貢献しているパトロンのみなさん</string>
 	<string name="changeMonthlySupport">毎月の寄付を変更／キャンセルできますか？</string>
-	<string name="changeOrContact">はい、PayPalまたはPatreonのページでいつでも。
-あるいは %s を。</string>
-	<string name="contactSupport">Lishogi サポートに連絡</string>
+	<string name="changeOrContact">はい、PayPal または Patreon のページでいつでも変更・キャンセルできます。
+または、%s。</string>
+	<string name="contactSupport">Lishogi サポートにご連絡ください</string>
 	<string name="otherMethods">寄付するのにほかの方法は？</string>
 	<string name="patronFeatures">パトロン限定の機能はありますか？</string>
 	<string name="noPatronFeatures">いいえ、Lishogi は誰に対しても永久に無料です。これは約束です。
 ただパトロンになるとプロフィールに翼マークがついて自慢できます。</string>
 	<string name="featuresComparison">詳しい機能比較はこちら</string>
-	<string name="tyvm">ご支援ほんとうにありがとう。すごいよ！</string>
-	<string name="transactionCompleted">トランザクション完了、寄付の領収書があなたにメール送信されました。</string>
-	<string name="permanentPatron">アカウントが永久パトロン・アカウントになります。</string>
-	<string name="checkOutProfile">自分のプロフィールのページを見て！</string>
+	<string name="tyvm">ご支援いただき、本当にありがとうございます！とても心強いです。</string>
+	<string name="transactionCompleted">決済が完了しました。寄付の領収書をメールでお送りしました。</string>
+	<string name="permanentPatron">アカウントが永久パトロンになりました。</string>
+	<string name="checkOutProfile">プロフィールを確認してみましょう！</string>
 	<string name="nowLifetime">あなたは Lishogi の永久パトロンです！</string>
 	<string name="nowOneMonth">あなたはこれから 1 か月の間 Lishogi パトロンです！</string>
 	<string name="justBecamePatron">Lishogi パトロンになりました。</string>
@@ -46,7 +46,7 @@
 	<string name="donationPolicy">寄付のポリシー</string>
 	<string name="expired">Lishogi パトロンの有効期限が切れました</string>
 	<string name="considerRenewing">ぜひ更新をご検討ください！</string>
-	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
-	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
-	<string name="patronSinceX">Patron since %s</string>
+	<string name="youSupportThroughPatreon">Patreon を通じて Lishogi をご支援いただいています。</string>
+	<string name="patreonDonationsHandledManually">Patreon 経由の寄付は、数日以内にスタッフが手作業で反映します。</string>
+	<string name="patronSinceX">%s からパトロン</string>
 </resources>

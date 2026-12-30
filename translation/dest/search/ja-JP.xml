@@ -10,14 +10,14 @@
 	</plurals>
 	<string name="opponentName">対局相手</string>
 	<string name="loser">敗者</string>
-	<string name="from">From</string>
-	<string name="to">To</string>
+	<string name="from">下限</string>
+	<string name="to">上限</string>
 	<string name="humanOrComputer">対局相手が人間かコンピューターか</string>
 	<string name="aiLevel">AI レベル</string>
-	<string name="source">検索対象</string>
+	<string name="source">対局の出所</string>
 	<string name="nbTurns">手数</string>
 	<string name="result">結果</string>
-	<string name="winnerColor">勝者の色</string>
+	<string name="winnerColor">勝者の先後</string>
 	<string name="date">日付</string>
 	<string name="moves">手数</string>
 	<string name="sortBy">並べ替え基準</string>
@@ -25,7 +25,7 @@
 	<string name="onlyAnalysed">コンピューター解析のある棋譜だけが対象</string>
 	<string name="descending">降順</string>
 	<string name="ascending">昇順</string>
-	<string name="permalink">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
-	<string name="averageRatingHelp">The average rating of both players</string>
+	<string name="permalink">固定リンク</string>
+	<string name="oneSearchAtATime">検索は一度に 1 件ずつ行ってください。</string>
+	<string name="averageRatingHelp">両対局者のレーティングの平均</string>
 </resources>
