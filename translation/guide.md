@@ -2,7 +2,9 @@
 
 ## Shogi terminology
 
-**Established local shogi usage comes first.** This includes English loanwords and spellings that differ from the language’s usual transcription of Japanese. Local shogi associations’ rules, teaching materials and tournament commentary are good examples of community usage. A chess term fits only when shogi players use it for the same concept.
+**Established local shogi usage comes first.** This includes English loanwords and spellings that differ from the language’s usual transcription of Japanese. Local shogi associations’ rules, teaching materials and tournament commentary are good examples of community usage. The target language’s Wikipedia article on shogi is a useful reference for the game’s name and terminology. If it differs from established local shogi usage, follow the community.
+
+**Keep shogi and chess distinct.** Never translate *shogi* as *chess* or *Japanese chess*. Mention chess only where the source refers to it or compares the two games. Shared names for pieces and concepts are appropriate when local shogi players use them with the same meaning.
 
 **When there is no good local equivalent, use the Japanese shogi term.** Base the spelling on the Japanese reading and the target language’s own transcription conventions, including script, consonants, long vowels, diacritics and spacing. English romanization can obscure these distinctions. For Latin-script languages without an established convention, use Hepburn romanization.
 
@@ -25,7 +27,16 @@ Lishogi offers three naming options. The two translated pairs must remain distin
 | Sente / Gote | `sente` and `gote` use the local forms of the Japanese terms. In Japanese these are 先手 and 後手. |
 | 先手 / 後手 | These labels are hardcoded in every locale. In Japanese the last two settings intentionally look identical. |
 
-The [introductory lesson](learn.xml) (`senteGoesFirst`) uses both translated pairs together to teach the relationship between them.
+The [introductory lesson](source/learn.xml) (`senteGoesFirst`) uses both translated pairs together to teach the relationship between them.
+
+In handicap games, *shitate* receives the handicap and *uwate* gives it. Whenever the source uses *sente/gote* or *shitate/uwate*, preserve the corresponding pair in the local spelling. Never substitute colour names for either pair.
+
+| English | Japanese | Czech |
+| --- | --- | --- |
+| Sente | 先手 | Sente |
+| Gote | 後手 | Gote |
+| Shitate | 下手 | Šitate |
+| Uwate | 上手 | Uwate |
 
 ## Tone and form of address
 
@@ -41,12 +52,12 @@ For languages without specific guidance, follow the same level of courtesy using
 - **Labels.** A button names an action. A game result states an outcome. Follow local capitalization and punctuation. Preserve conditions, negation, numbers and consequences.
 - **Names.** Translate ordinary interface language and descriptive feature names naturally. Use the same feature name on the button, destination page and help screen. Keep *Lishogi*, usernames and technical identifiers intact.
 - **Literal input.** Preserve commands, URLs, file format names and typed examples exactly, including `/help`, `KIF`, `CSA`, `SFEN` and the screen reader command `p N`.
-- **Fragments.** Grammar and punctuation depend on the complete sentence. For example, the application adds a period after the `closeYourAccount` link in [contact.xml](contact.xml), so the link text ends without one.
+- **Fragments.** Grammar and punctuation depend on the complete sentence. For example, the application adds a period after the `closeYourAccount` link in [contact.xml](source/contact.xml), so the link text ends without one.
 
 ## Placeholders and plurals
 
 A placeholder can stand for a name, link, number or another translated phrase. The source `comment` describes its role. Phrase sentences so that usernames can remain unchanged and the wording makes no assumptions about a player’s gender.
 
-- Preserve `%s`, `%1$s`, `%2$s` and `%%`. Numbered placeholders can move with their meaning. In [site.xml](site.xml) (`xPlayedY`), `%1$s` still refers to the first player even if mentioned second. Unnumbered placeholders take arguments in order. Keep the two styles separate.
-- Plural forms follow the target locale’s whole-number rules on the [server](../../modules/i18n/src/main/I18nQuantity.scala) and [client](../../ui/@build/i18n/src/quantity.ts). For Czech `nbMoves`, `one` covers 1, `few` covers 2–4 and `other` covers 0 and 5 or more. Japanese uses `other` alone.
-- Each form must work for every count it covers. English `xGamesFound` in [search.xml](search.xml) uses “One game found” and “%s games found”. In a language where `one` also covers 21, the translation needs `%s` in that form so 21 never displays as 1.
+- Preserve `%s`, `%1$s`, `%2$s` and `%%`. Numbered placeholders can move with their meaning. In [site.xml](source/site.xml) (`xPlayedY`), `%1$s` still refers to the first player even if mentioned second. Unnumbered placeholders take arguments in order. Keep the two styles separate.
+- Plural forms follow the target locale’s whole-number rules on the [server](../modules/i18n/src/main/I18nQuantity.scala) and [client](../ui/@build/i18n/src/quantity.ts). For Czech `nbMoves`, `one` covers 1, `few` covers 2–4 and `other` covers 0 and 5 or more. Japanese uses `other` alone.
+- Each form must work for every count it covers. English `xGamesFound` in [search.xml](source/search.xml) uses “One game found” and “%s games found”. In a language where `one` also covers 21, the translation needs `%s` in that form so 21 never displays as 1.
