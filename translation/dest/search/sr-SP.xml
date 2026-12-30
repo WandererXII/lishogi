@@ -7,10 +7,10 @@
 		<item quantity="few">Search in %s shogi games</item>
 		<item quantity="other">Search in %s shogi games</item>
 	</plurals>
-	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
-		<item quantity="one">One game found</item>
-		<item quantity="few">%s games found</item>
-		<item quantity="other">%s games found</item>
+	<plurals name="xGamesFound">
+		<item quantity="one">Пронађена је %s партија</item>
+		<item quantity="few">Пронађене су %s партије</item>
+		<item quantity="other">Пронађено је %s партија</item>
 	</plurals>
 	<string name="opponentName" comment="Row label in the game search form on a user profile.">Opponent name</string>
 	<string name="loser" comment="Row label of a player dropdown in the game search form: the player who lost the game (noun).">Loser</string>

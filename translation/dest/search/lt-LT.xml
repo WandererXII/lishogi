@@ -8,8 +8,8 @@
 		<item quantity="many">Paieška tarp %s šachmatų partijų</item>
 		<item quantity="other">Paieška tarp %s šachmatų partijų</item>
 	</plurals>
-	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
-		<item quantity="one">Rasta viena partija</item>
+	<plurals name="xGamesFound">
+		<item quantity="one">Rasta %s partija</item>
 		<item quantity="few">Rastos %s partijos</item>
 		<item quantity="many">Rasta %s partijų</item>
 		<item quantity="other">Rasta %s partijų</item>

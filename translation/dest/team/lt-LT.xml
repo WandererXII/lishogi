@@ -16,11 +16,12 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">Free for all</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">A confirmation is required to join</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Joining policy</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
-    <item quantity="one">Komandos kapitonas</item>
+  <string name="teamLeadersHeading">Komandos kapitonai</string>
+  <plurals name="teamLeaders">
+    <item quantity="one">Komandos vadovybė</item>
     <item quantity="few">Komandos kapitonai</item>
-    <item quantity="many">Komandos kapitono</item>
-    <item quantity="other">Komandos kapitonų</item>
+    <item quantity="many">Komandos kapitonai</item>
+    <item quantity="other">Komandos kapitonai</item>
   </plurals>
   <string name="teamRecentMembers" comment="Heading above the list of a team's members, newest first.">Naujausi nariai</string>
   <string name="kickSomeone" comment="Button and page heading (imperative): remove a member from the team.">Išmesti ką nors iš komandos</string>

@@ -16,11 +16,12 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">Кожен може приєднатися</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">Потрібен дозвіл на приєднання</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Правила приєднання</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
-    <item quantity="one">Лідер команди</item>
-    <item quantity="few">Лідери команд</item>
-    <item quantity="many">Лідери команд</item>
-    <item quantity="other">Лідер команди</item>
+  <string name="teamLeadersHeading">Лідери команди</string>
+  <plurals name="teamLeaders">
+    <item quantity="one">Керівництво команди</item>
+    <item quantity="few">Лідери команди</item>
+    <item quantity="many">Лідери команди</item>
+    <item quantity="other">Лідери команди</item>
   </plurals>
   <string name="teamRecentMembers" comment="Heading above the list of a team's members, newest first.">Нові гравці команди</string>
   <string name="kickSomeone" comment="Button and page heading (imperative): remove a member from the team.">Виключити когось з команди</string>

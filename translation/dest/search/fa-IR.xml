@@ -6,8 +6,8 @@
 		<item quantity="one">جستجو در %s بازی</item>
 		<item quantity="other">جستجو در %s بازی</item>
 	</plurals>
-	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
-		<item quantity="one">یک بازی یافت شد</item>
+	<plurals name="xGamesFound">
+		<item quantity="one">%s بازی یافت شد</item>
 		<item quantity="other">%s بازی یافت شد</item>
 	</plurals>
 	<string name="opponentName" comment="Row label in the game search form on a user profile.">نام حریف</string>

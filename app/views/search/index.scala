@@ -80,24 +80,17 @@ object index {
               a(cls := "permalink", href := routes.Search.index(), rel := "nofollow")(
                 trans.search.permalink(),
               )
-            if (pager.nbResults > 0)
-              frag(
-                div(cls := "search__status box__pad")(
-                  strong(xGamesFound.plural(pager.nbResults, pager.nbResults.localize)),
-                  " - ",
-                  permalink,
-                ),
-                div(cls := "search__rows")(
-                  pagerNext(pager, np => routes.Search.index(np).url),
-                  views.html.game.widgets(pager.currentPageResults),
-                ),
-              )
-            else
+            frag(
               div(cls := "search__status box__pad")(
-                strong(xGamesFound(0)),
+                strong(xGamesFound.plural(pager.nbResults, pager.nbResults.localize)),
                 " - ",
                 permalink,
-              )
+              ),
+              (pager.nbResults > 0) option div(cls := "search__rows")(
+                pagerNext(pager, np => routes.Search.index(np).url),
+                views.html.game.widgets(pager.currentPageResults),
+              ),
+            )
           },
         ),
       )

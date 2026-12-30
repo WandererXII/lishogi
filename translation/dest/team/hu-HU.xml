@@ -14,7 +14,8 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">Bárki csatlakozhat</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">A csatlakozáshoz visszaigazolás szükséges</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Csatlakozási irányelvek</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
+  <string name="teamLeadersHeading">Csapatvezetők</string>
+  <plurals name="teamLeaders">
     <item quantity="one">Csapatvezető</item>
     <item quantity="other">Csapatvezetők</item>
   </plurals>

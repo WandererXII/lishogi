@@ -16,8 +16,9 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">Кожны можа далучыцца</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">Патрэбна пацвярджэнне , каб далучыцца</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Умовы далучэння</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
-    <item quantity="one">Лідар каманды</item>
+  <string name="teamLeadersHeading">Лідары каманды</string>
+  <plurals name="teamLeaders">
+    <item quantity="one">Кіраўніцтва каманды</item>
     <item quantity="few">Лідары каманды</item>
     <item quantity="many">Лідары каманды</item>
     <item quantity="other">Лідары каманды</item>

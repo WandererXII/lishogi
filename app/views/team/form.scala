@@ -52,7 +52,9 @@ object form {
           h1(title),
           t.enabled option postForm(cls := "form3", action := routes.Team.update(t.id))(
             div(cls := "form-group")(
-              a(cls := "button button-empty", href := routes.Team.leaders(t.id))(teamLeaders()),
+              a(cls := "button button-empty", href := routes.Team.leaders(t.id))(
+                teamLeadersHeading(),
+              ),
               a(cls := "button button-empty", href := routes.Team.kick(t.id))(kickSomeone()),
             ),
             form3.group(form("open"), joiningPolicy()) { f =>
@@ -72,7 +74,7 @@ object form {
                 f,
                 Seq(
                   Team.ChatFor.NONE    -> noChat.txt(),
-                  Team.ChatFor.LEADERS -> teamLeaders.txt(),
+                  Team.ChatFor.LEADERS -> teamLeadersHeading.txt(),
                   Team.ChatFor.MEMBERS -> teamMembers.txt(),
                 ),
               )

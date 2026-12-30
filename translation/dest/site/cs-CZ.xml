@@ -876,13 +876,13 @@
 	<plurals name="nbSeconds" comment="Duration; %s is the number of seconds (may be a decimal such as 3.5). Used in time setting dropdowns, spoken/text time controls and the move time chart tooltip.">
 		<item quantity="one">%s sekunda</item>
 		<item quantity="few">%s sekundy</item>
-		<item quantity="many">%s sekund</item>
+		<item quantity="many">%s sekundy</item>
 		<item quantity="other">%s sekund</item>
 	</plurals>
 	<plurals name="nbMinutes" comment="Duration; %s is the number of minutes (e.g. 5, sometimes 1.5). Used in time setting dropdowns, the simul page and spoken/text time control descriptions.">
 		<item quantity="one">%s minuta</item>
 		<item quantity="few">%s minuty</item>
-		<item quantity="many">%s minut</item>
+		<item quantity="many">%s minuty</item>
 		<item quantity="other">%s minut</item>
 	</plurals>
 	<string name="registerToSendChallenges" comment="Error shown when a visitor who is not logged in tries to challenge someone to a game. Register means create an account.">Pro poslání výzvy se musíte zaregistrovat.</string>

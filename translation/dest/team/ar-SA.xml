@@ -18,13 +18,14 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">مفتوح للجميع</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">الانضمام بموافقة قائد الفريق</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">قوانين الانضمام</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
-    <item quantity="zero">Team leaders</item>
-    <item quantity="one">Team leader</item>
-    <item quantity="two">Team leaders</item>
-    <item quantity="few">Team leaders</item>
-    <item quantity="many">Team leaders</item>
-    <item quantity="other">Team leaders</item>
+  <string name="teamLeadersHeading">قادة الفريق</string>
+  <plurals name="teamLeaders">
+    <item quantity="zero">قادة الفريق</item>
+    <item quantity="one">قائد الفريق</item>
+    <item quantity="two">قائدا الفريق</item>
+    <item quantity="few">قادة الفريق</item>
+    <item quantity="many">قادة الفريق</item>
+    <item quantity="other">قادة الفريق</item>
   </plurals>
   <string name="teamRecentMembers" comment="Heading above the list of a team's members, newest first.">آخر الأعضاء</string>
   <string name="kickSomeone" comment="Button and page heading (imperative): remove a member from the team.">طرد أحداً ما من الفريق</string>

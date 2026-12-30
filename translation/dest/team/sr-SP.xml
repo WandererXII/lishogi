@@ -15,10 +15,11 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">Свако може да се прикључи</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">Потврда је потребна за прикључење</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Полиса прикључења</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
-    <item quantity="one">Team leader</item>
-    <item quantity="few">Team leaders</item>
-    <item quantity="other">Team leaders</item>
+  <string name="teamLeadersHeading">Вође тима</string>
+  <plurals name="teamLeaders">
+    <item quantity="one">Руководство тима</item>
+    <item quantity="few">Вође тима</item>
+    <item quantity="other">Вође тима</item>
   </plurals>
   <string name="teamRecentMembers" comment="Heading above the list of a team's members, newest first.">Скорашњи чланови тима</string>
   <string name="kickSomeone" comment="Button and page heading (imperative): remove a member from the team.">Kick someone out of the team</string>

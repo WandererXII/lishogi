@@ -14,7 +14,8 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">De acceso libre</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">Precísase unha confirmación para unirse</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Política de admisión</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
+  <string name="teamLeadersHeading">Líderes do equipo</string>
+  <plurals name="teamLeaders">
     <item quantity="one">Líder do equipo</item>
     <item quantity="other">Líderes do equipo</item>
   </plurals>

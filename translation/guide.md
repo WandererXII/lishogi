@@ -48,8 +48,11 @@ For languages without specific guidance, follow the same level of courtesy using
 
 ## Interface language
 
+- **English variants.** The source uses British English (en-GB). Use American English in en-US, for example *color* for *colour* and *canceled* for *cancelled*. Keep wording that works in both variants.
+- **Typography.** Follow local conventions for quotation marks, apostrophes, spacing, punctuation and capitalization. Keep literal input intact.
+- **Space.** Keep board controls, chart labels and mobile buttons short. Respect length limits in source comments and check the available space with realistic values.
 - **Warnings.** Account warnings and moderation messages should reflect the seriousness of the situation.
-- **Labels.** A button names an action. A game result states an outcome. Follow local capitalization and punctuation. Preserve conditions, negation, numbers and consequences.
+- **Labels.** A button names an action. A game result states an outcome. Preserve conditions, negation, numbers and consequences.
 - **Names.** Translate ordinary interface language and descriptive feature names naturally. Use the same feature name on the button, destination page and help screen. Keep *Lishogi*, usernames and technical identifiers intact.
 - **Literal input.** Preserve commands, URLs, file format names and typed examples exactly, including `/help`, `KIF`, `CSA`, `SFEN` and the screen reader command `p N`.
 - **Fragments.** Grammar and punctuation depend on the complete sentence. For example, the application adds a period after the `closeYourAccount` link in [contact.xml](source/contact.xml), so the link text ends without one.
@@ -58,6 +61,10 @@ For languages without specific guidance, follow the same level of courtesy using
 
 A placeholder can stand for a name, link, number or another translated phrase. The source `comment` describes its role. Phrase sentences so that usernames can remain unchanged and the wording makes no assumptions about a player’s gender.
 
-- Preserve `%s`, `%1$s`, `%2$s` and `%%`. Numbered placeholders can move with their meaning. In [site.xml](source/site.xml) (`xPlayedY`), `%1$s` still refers to the first player even if mentioned second. Unnumbered placeholders take arguments in order. Keep the two styles separate.
+- Test side names with each naming setting and with *shitate* and *uwate* in handicap games. Choose wording that works with the inserted label as supplied, without inflecting it or assuming its grammatical gender.
+- Preserve every placeholder and its number of occurrences. Numbered placeholders such as `%1$s`, `%2$s` and `%3$s` can move with their meaning. In [site.xml](source/site.xml) (`xPlayedY`), `%1$s` still refers to the first player even if mentioned second. Unnumbered `%s` placeholders take arguments in order. Keep the two styles separate.
+- Copy percent signs as written. Plain text such as `3%` uses a single percent sign. The server formatter uses `%%` for a literal percent sign when formatting arguments.
 - Plural forms follow the target locale’s whole-number rules on the [server](../modules/i18n/src/main/I18nQuantity.scala) and [client](../ui/@build/i18n/src/quantity.ts). For Czech `nbMoves`, `one` covers 1, `few` covers 2–4 and `other` covers 0 and 5 or more. Japanese uses `other` alone.
-- Each form must work for every count it covers. English `xGamesFound` in [search.xml](source/search.xml) uses “One game found” and “%s games found”. In a language where `one` also covers 21, the translation needs `%s` in that form so 21 never displays as 1.
+- Each form must work for every count it covers. English `xGamesFound` in [search.xml](source/search.xml) uses “One game found” and “%s games found”. When `one` also covers 0 (French) or 21 (Russian), keep `%s` in that form so the actual count is displayed.
+- For fractional durations (`nbSeconds` and `nbMinutes`), the client uses `Intl.PluralRules`. Check values such as 0.25, 1.5 and 3.5. Czech uses `many` for these fractions, as in *1,5 minuty* and *3,5 sekundy*.
+- Use a separate string for a label without a count. In [team.xml](source/team.xml), `teamLeadersHeading` names the management page. The list label `teamLeaders` uses the number of names to select its form even though the number itself is hidden.

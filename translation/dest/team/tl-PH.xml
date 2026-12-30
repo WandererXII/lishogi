@@ -14,8 +14,9 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">Libre para sa lahat</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">Isang kompirmasyon ang kailangan para makasali</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Patakaran ng Pagsali</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
-    <item quantity="one">Pinuno ng Koponan</item>
+  <string name="teamLeadersHeading">Mga pinuno ng koponan</string>
+  <plurals name="teamLeaders">
+    <item quantity="one">Pamunuan ng koponan</item>
     <item quantity="other">Mga pinuno ng koponan</item>
   </plurals>
   <string name="teamRecentMembers" comment="Heading above the list of a team's members, newest first.">Mga bagong miyembro</string>

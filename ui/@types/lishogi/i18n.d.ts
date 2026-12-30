@@ -2379,6 +2379,7 @@ declare global {
     | 'team:anyoneCanJoin'
     | 'team:aConfirmationIsRequiredToJoin'
     | 'team:joiningPolicy'
+    | 'team:teamLeadersHeading'
     | 'team:teamRecentMembers'
     | 'team:kickSomeone'
     | 'team:whoToKick'

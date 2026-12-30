@@ -13,7 +13,8 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">誰でも参加可能</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">参加には確認が必要</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">参加条件</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
+  <string name="teamLeadersHeading">チームリーダー</string>
+  <plurals name="teamLeaders">
     <item quantity="other">チームリーダー</item>
   </plurals>
   <string name="teamRecentMembers" comment="Heading above the list of a team's members, newest first.">最新のチームメンバー</string>

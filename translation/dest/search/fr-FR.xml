@@ -6,8 +6,8 @@
 		<item quantity="one">Rechercher dans %s partie de shogi</item>
 		<item quantity="other">Rechercher dans %s parties de shogi</item>
 	</plurals>
-	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
-		<item quantity="one">Une partie trouvée</item>
+	<plurals name="xGamesFound">
+		<item quantity="one">%s partie trouvée</item>
 		<item quantity="other">%s parties trouvées</item>
 	</plurals>
 	<string name="opponentName" comment="Row label in the game search form on a user profile.">Nom de l\'adversaire</string>

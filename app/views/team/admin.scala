@@ -12,7 +12,7 @@ object admin {
   import trans.team._
 
   def leaders(t: lila.team.Team, form: Form[_])(implicit ctx: Context) = {
-    val title = s"${t.name} - ${trans.team.teamLeaders.txt()}"
+    val title = s"${t.name} - ${trans.team.teamLeadersHeading.txt()}"
     views.html.base.layout(
       title = title,
       moreCss = frag(cssTag("team"), cssTag("misc.tagify")),

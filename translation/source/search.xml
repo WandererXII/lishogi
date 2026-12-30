@@ -6,7 +6,7 @@
 		<item quantity="one">Search in %s shogi game</item>
 		<item quantity="other">Search in %s shogi games</item>
 	</plurals>
-	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
+	<plurals name="xGamesFound" comment="Result count above game search results, including zero. %s is a formatted number. Keep %s in any form that can refer to more than one possible count.">
 		<item quantity="one">One game found</item>
 		<item quantity="other">%s games found</item>
 	</plurals>

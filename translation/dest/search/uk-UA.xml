@@ -8,11 +8,11 @@
 		<item quantity="many">Search in %s shogi games</item>
 		<item quantity="other">Search in %s shogi games</item>
 	</plurals>
-	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
-		<item quantity="one">Знайдено одну гру</item>
-		<item quantity="few">%s ігор знайдено</item>
-		<item quantity="many">%s ігор знайдено</item>
-		<item quantity="other">%s ігор знайдено</item>
+	<plurals name="xGamesFound">
+		<item quantity="one">Знайдено %s гру</item>
+		<item quantity="few">Знайдено %s гри</item>
+		<item quantity="many">Знайдено %s ігор</item>
+		<item quantity="other">Знайдено %s гри</item>
 	</plurals>
 	<string name="opponentName" comment="Row label in the game search form on a user profile.">Ім\'я суперника</string>
 	<string name="loser" comment="Row label of a player dropdown in the game search form: the player who lost the game (noun).">Той, хто програв</string>

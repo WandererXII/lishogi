@@ -14,9 +14,10 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">Enige persoon mag aansluit</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">\'n Bevestiging is nodig om aan te sluit</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Voorwaardes vir aansluiting</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
-    <item quantity="one">Team leader</item>
-    <item quantity="other">Team leaders</item>
+  <string name="teamLeadersHeading">Spanleiers</string>
+  <plurals name="teamLeaders">
+    <item quantity="one">Spanleier</item>
+    <item quantity="other">Spanleiers</item>
   </plurals>
   <string name="teamRecentMembers" comment="Heading above the list of a team's members, newest first.">Onlangse spanlede</string>
   <string name="kickSomeone" comment="Button and page heading (imperative): remove a member from the team.">Skop iemand uit die span uit</string>

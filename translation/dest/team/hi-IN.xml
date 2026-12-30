@@ -14,7 +14,8 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">कोई भी शामिल हो सकते हैं</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">शामिल होने के लिए एक पुष्टिकरण (confirmation) जरूरी है</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">नीति में शामिल होना</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
+  <string name="teamLeadersHeading">टीम के नेता</string>
+  <plurals name="teamLeaders">
     <item quantity="one">टीम के नेता</item>
     <item quantity="other">टीम के नेता</item>
   </plurals>

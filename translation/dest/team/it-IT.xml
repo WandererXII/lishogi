@@ -14,9 +14,10 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">Aperto a tutti</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">È richiesta una conferma per unirsi</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Regole di adesione</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
+  <string name="teamLeadersHeading">Capigruppo</string>
+  <plurals name="teamLeaders">
     <item quantity="one">Capogruppo</item>
-    <item quantity="other">Capogruppo</item>
+    <item quantity="other">Capigruppo</item>
   </plurals>
   <string name="teamRecentMembers" comment="Heading above the list of a team's members, newest first.">Membri più recenti</string>
   <string name="kickSomeone" comment="Button and page heading (imperative): remove a member from the team.">Calcia qualcuno fuori dalla squadra</string>

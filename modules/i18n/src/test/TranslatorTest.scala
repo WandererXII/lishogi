@@ -37,8 +37,40 @@ class TranslatorTest extends Specification {
     "xGamesFound" in {
       Translator.frag.plural("search:xGamesFound", 1, Seq("1"), en).render must_== "One game found"
       Translator.frag.plural("search:xGamesFound", 3, Seq("3"), cs).render must_== "Nalezeny 3 hry"
-      Translator.frag.literal("search:xGamesFound", Seq(0), en).render must_== "0 games found"
-      Translator.frag.literal("search:xGamesFound", Seq(0), fr).render must_== "0 parties trouvées"
+      Translator.frag.plural("search:xGamesFound", 0, Seq("0"), en).render must_== "0 games found"
+      Translator.frag
+        .plural("search:xGamesFound", 0, Seq("0"), fr)
+        .render must_== "0 partie trouvée"
+      Translator.frag
+        .plural("search:xGamesFound", 1, Seq("1"), fr)
+        .render must_== "1 partie trouvée"
+    }
+    "show the actual search count when a form covers multiple numbers" in {
+      val omitted = for {
+        lang   <- Registry.langs.toList
+        counts <- (0 to 200).groupBy(n => I18nQuantity(lang, n)).values
+        if counts.size > 1
+        n = counts.head
+        if !Translator.txt.plural("search:xGamesFound", n, Seq(n), lang).contains(n.toString)
+      } yield (lang.code, n)
+      omitted must beEmpty
+    }
+    "cover every selected form without fallback" in {
+      val missing = for {
+        (lang, messages) <- Registry.all.toList
+        key              <- List("search:xGamesFound", "team:teamLeaders")
+        quantity         <- (0 to 200).map(n => I18nQuantity(lang, n)).distinct
+        if !(messages.get(key) match {
+          case p: Plurals => p.messages.contains(quantity)
+          case _          => false
+        })
+      } yield (lang.code, key, quantity)
+      missing must beEmpty
+    }
+    "use a standalone team management label" in {
+      Translator.txt.literal("team:teamLeadersHeading", Nil, en) must_== "Team leaders"
+      Translator.txt.plural("team:teamLeaders", 1, Seq(1), en) must_== "Team leader"
+      Translator.txt.plural("team:teamLeaders", 2, Seq(2), en) must_== "Team leaders"
     }
   }
 }

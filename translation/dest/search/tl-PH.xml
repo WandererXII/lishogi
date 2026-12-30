@@ -6,9 +6,9 @@
 		<item quantity="one">Hanapin sa %s larong shogi</item>
 		<item quantity="other">Hanapin sa %s mga larong shogi</item>
 	</plurals>
-	<plurals name="xGamesFound" comment="Result count above game search results. %s is a formatted number; the plural form is also used for zero.">
-		<item quantity="one">Isang nahanap na laro</item>
-		<item quantity="other">%s mga nahanap na laro</item>
+	<plurals name="xGamesFound">
+		<item quantity="one">%s na laro ang nahanap</item>
+		<item quantity="other">%s na laro ang nahanap</item>
 	</plurals>
 	<string name="opponentName" comment="Row label in the game search form on a user profile.">Pangalan ng Kalaban</string>
 	<string name="loser" comment="Row label of a player dropdown in the game search form: the player who lost the game (noun).">Talunan</string>

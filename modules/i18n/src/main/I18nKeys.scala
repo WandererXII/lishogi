@@ -2426,6 +2426,7 @@ object I18nKeys {
     val `anyoneCanJoin` = new I18nKey("team:anyoneCanJoin")
     val `aConfirmationIsRequiredToJoin` = new I18nKey("team:aConfirmationIsRequiredToJoin")
     val `joiningPolicy` = new I18nKey("team:joiningPolicy")
+    val `teamLeadersHeading` = new I18nKey("team:teamLeadersHeading")
     val `teamRecentMembers` = new I18nKey("team:teamRecentMembers")
     val `kickSomeone` = new I18nKey("team:kickSomeone")
     val `whoToKick` = new I18nKey("team:whoToKick")

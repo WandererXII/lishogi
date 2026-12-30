@@ -14,7 +14,8 @@
   <string name="anyoneCanJoin" comment="Option of the team joining policy dropdown: anybody may join without approval. Free here does not refer to price.">Kuka tahansa voi liittyä</string>
   <string name="aConfirmationIsRequiredToJoin" comment="Option of the team joining policy dropdown: a team leader has to approve each new member.">Liittymiseen vaaditaan vahvistus</string>
   <string name="joiningPolicy" comment="Label of a dropdown in the team form: the rule for who may join.">Liittymissäännöt</string>
-  <plurals name="teamLeaders" comment="People who manage a team. Heading of the leader list, button, page title and team chat setting option; the other form is also used with no number, as a general plural.">
+  <string name="teamLeadersHeading">Joukkueen johtajat</string>
+  <plurals name="teamLeaders">
     <item quantity="one">Joukkueen johtaja</item>
     <item quantity="other">Joukkueen johtajat</item>
   </plurals>
