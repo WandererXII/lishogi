@@ -15,6 +15,7 @@
   <string name="dateAddedOldest" comment="Sort option for study lists: by creation date, oldest first.">新增日期(由舊到新)</string>
   <string name="recentlyUpdated" comment="Sort option or tab for study lists and tournament games: latest changes first.">最近更新</string>
   <string name="mostPopular" comment="Sort option in a dropdown for study and tournament lists.">最受歡迎</string>
+  <string name="chapters" comment="Title bar above the list of chapters in a study.">Chapters</string>
   <string name="addNewChapter" comment="Button below the chapter list of a study. A chapter is one board with its own moves inside a study.">新增章節</string>
   <plurals name="nbChapters" comment="Number of chapters, shown in the study's info line and as a screen reader heading. %s is the number.">
     <item quantity="other">第%s章</item>
@@ -23,6 +24,7 @@
   <string name="inviteToTheStudy" comment="Heading of the dialog for inviting a user to the study.">邀請加入研究</string>
   <string name="pleaseOnlyInvitePeopleYouKnow" comment="Notice in the invite-to-study dialog.">只邀請你所認識的人，以及願意積極投入的人來共同研究</string>
   <string name="searchByUsername" comment="Placeholder of username inputs (invite to a study, may be followed by '(optional)') and label of a search button on the tournament games page. Imperative; keep short.">透過帳號名稱搜尋</string>
+  <string name="owner" comment="Role shown next to the study member who created the study. Singular noun.">Owner</string>
   <string name="spectator" comment="Tooltip on the status icon of a study member who can only watch. Singular noun.">觀眾</string>
   <string name="contributor" comment="Tooltip on the status icon of a study member who can edit, and label of the on/off switch giving a member that role. Singular noun.">共同研究者</string>
   <string name="kick" comment="Tooltip of the button that removes a member from the study. Verb.">踢出</string>
@@ -38,8 +40,12 @@
   <string name="getAFullComputerAnalysis" comment="Text above the button requesting computer analysis of a study chapter. The mainline is the main move sequence, without side variations.">請求伺服器完整的分析主要走法</string>
   <string name="makeSureTheChapterIsComplete" comment="Warning above the request computer analysis button: each chapter can be analysed only once.">確認此章節已完成。您只能要求分析一次。</string>
   <string name="analysisRequestDeclined" comment="Popup alert or screen reader notice after a computer analysis request is refused by rate limits.">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
-  <string name="allSyncMembersRemainOnTheSamePosition" comment="Tooltip of the SYNC toggle button in a study. Keep SYNC as is; it is the button's label.">所有的SYNC成員都在相同局面</string>
-  <string name="shareChanges" comment="Tooltip of the REC toggle button: while on, the reader's moves and edits are sent to everyone watching and saved.">向旁觀者分享這些變動並將其保留在伺服器中</string>
+  <string name="allSyncMembersRemainOnTheSamePosition" comment="Tooltip of the SYNC switch in a study. Keep SYNC as is; it is the switch's label.">所有的SYNC成員都在相同局面</string>
+  <string name="shareChanges" comment="Tooltip of the REC switch: while on, the reader's moves and edits are sent to everyone watching and saved.">向旁觀者分享這些變動並將其保留在伺服器中</string>
+  <string name="syncOnInfo" comment="Short caption next to the SYNC switch while it is on: the reader's board follows the same position as the other members. Keep it short.">Shared position</string>
+  <string name="syncOffInfo" comment="Short caption next to the SYNC switch while it is off: the reader moves through the study alone. Keep it short.">Browsing alone</string>
+  <string name="recOnInfo" comment="Short caption next to the REC switch while it is on: the reader's moves and edits are saved in the study. Keep it short.">Changes are saved</string>
+  <string name="recOffInfo" comment="Short caption next to the REC switch while it is off: the reader's moves and edits stay on their own screen. Keep it short.">Changes not saved</string>
   <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table).">第一個</string>
   <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications).">上一個</string>
   <string name="next" comment="Tooltip of a pager button: go to the next page (tournaments, notifications).">下一個</string>
@@ -74,6 +80,10 @@
   <string name="normalAnalysis" comment="Option in the analysis mode dropdown of a chapter: ordinary analysis board.">一般解析</string>
   <string name="hideNextMoves" comment="Option in the analysis mode dropdown of a chapter: viewers cannot see upcoming moves.">隱藏下一步</string>
   <string name="interactiveLesson" comment="Option in the chapter analysis mode dropdown and screen reader heading: the viewer has to find the correct moves.">互動式課程</string>
+  <string name="normalAnalysisInfo" comment="Explanation under the analysis mode dropdown when 'Normal analysis' is selected.">All moves are visible and everyone can browse them freely.</string>
+  <string name="practiceWithComputerInfo" comment="Explanation under the analysis mode dropdown when 'Practice with computer' is selected.">Viewers play the position against the computer, which comments on their moves.</string>
+  <string name="hideNextMovesInfo" comment="Explanation under the analysis mode dropdown when 'Hide next moves' is selected. The chapter author still sees all moves; the others see a move once it has been reached in the study.">Upcoming moves are hidden from viewers until you reveal them by playing through the chapter.</string>
+  <string name="interactiveLessonInfo" comment="Explanation under the analysis mode dropdown when 'Interactive lesson' is selected. The author can add hints and comments for the learner.">Viewers have to find the correct moves themselves, guided by your comments and hints.</string>
   <string name="chapterX" comment="Default name of a new study chapter, e.g. Chapter 2, and screen reader announcement of the current chapter. %s is a number or a chapter name.">第 %s 章</string>
   <string name="empty" comment="Short tab label in the new chapter dialog: start with a blank chapter at the normal starting position. Keep short.">空的</string>
   <string name="startFromInitialPosition" comment="Tooltip of the 'Empty' tab in the new chapter dialog.">從起始局面開始</string>
