@@ -14,34 +14,34 @@
   <string name="promotedsilver">Povýšený stříbrný generál</string>
   <string name="horse">Povýšený střelec</string>
   <string name="dragon">Povýšená věž</string>
-  <string comment="Chushogi piece - not tokin" name="promotedpawn">Promoted pawn</string>
-  <string comment="Chushogi piece, low priority for translation" name="leopard">Leopard</string>
-  <string comment="Chushogi piece, low priority for translation" name="copper">Copper</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephant">Elephant</string>
-  <string comment="Chushogi piece, low priority for translation" name="chariot">Chariot</string>
-  <string comment="Chushogi piece, low priority for translation" name="tiger">Tiger</string>
-  <string comment="Chushogi piece, low priority for translation" name="kirin">Kirin</string>
-  <string comment="Chushogi piece, low priority for translation" name="phoenix">Phoenix</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemover">Side mover</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmover">Vertical mover</string>
-  <string comment="Chushogi piece, low priority for translation" name="lion">Lion</string>
-  <string comment="Chushogi piece, low priority for translation" name="queen">Queen</string>
-  <string comment="Chushogi piece, low priority for translation" name="gobetween">Go-between</string>
-  <string comment="Chushogi piece, low priority for translation" name="whitehorse">White horse</string>
-  <string comment="Chushogi piece, low priority for translation" name="lionpromoted">Promoted lion</string>
-  <string comment="Chushogi piece, low priority for translation" name="queenpromoted">Promoted queen</string>
-  <string comment="Chushogi piece, low priority for translation" name="bishoppromoted">Promoted bishop</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemoverpromoted">Promoted side mover</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmoverpromoted">Promoted vertical mover</string>
-  <string comment="Chushogi piece, low priority for translation" name="rookpromoted">Promoted rook</string>
-  <string comment="Chushogi piece, low priority for translation" name="prince">Prince</string>
-  <string comment="Chushogi piece, low priority for translation" name="whale">Whale</string>
-  <string comment="Chushogi piece, low priority for translation" name="horsepromoted">Promoted horse</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephantpromoted">Promoted elephant</string>
-  <string comment="Chushogi piece, low priority for translation" name="stag">Stag</string>
-  <string comment="Chushogi piece, low priority for translation" name="boar">Boar</string>
-  <string comment="Chushogi piece, low priority for translation" name="ox">Ox</string>
-  <string comment="Chushogi piece, low priority for translation" name="falcon">Falcon</string>
-  <string comment="Chushogi piece, low priority for translation" name="eagle">Eagle</string>
-  <string comment="Chushogi piece, low priority for translation" name="dragonpromoted">Promoted dragon</string>
+  <string name="promotedpawn">Promoted pawn</string>
+  <string name="leopard">Leopard</string>
+  <string name="copper">Copper</string>
+  <string name="elephant">Elephant</string>
+  <string name="chariot">Chariot</string>
+  <string name="tiger">Tiger</string>
+  <string name="kirin">Kirin</string>
+  <string name="phoenix">Phoenix</string>
+  <string name="sidemover">Side mover</string>
+  <string name="verticalmover">Vertical mover</string>
+  <string name="lion">Lion</string>
+  <string name="queen">Queen</string>
+  <string name="gobetween">Go-between</string>
+  <string name="whitehorse">White horse</string>
+  <string name="lionpromoted">Promoted lion</string>
+  <string name="queenpromoted">Promoted queen</string>
+  <string name="bishoppromoted">Promoted bishop</string>
+  <string name="sidemoverpromoted">Promoted side mover</string>
+  <string name="verticalmoverpromoted">Promoted vertical mover</string>
+  <string name="rookpromoted">Promoted rook</string>
+  <string name="prince">Prince</string>
+  <string name="whale">Whale</string>
+  <string name="horsepromoted">Promoted horse</string>
+  <string name="elephantpromoted">Promoted elephant</string>
+  <string name="stag">Stag</string>
+  <string name="boar">Boar</string>
+  <string name="ox">Ox</string>
+  <string name="falcon">Falcon</string>
+  <string name="eagle">Eagle</string>
+  <string name="dragonpromoted">Promoted dragon</string>
 </resources>

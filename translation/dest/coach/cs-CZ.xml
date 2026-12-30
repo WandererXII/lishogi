@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="lishogiCoach">Lishogi trenér</string>
+	<string name="lishogiCoach">Trenér na Lishogi</string>
 	<string name="editMyCoachProfile">Edit my coach profile</string>
 	<string name="lishogiOnlyFeatures">Lishogi only features independent coaches and is not responsible for their conduct or the quality of their teaching.</string>
 	<string name="lishogiNoFees">Coaching fees are strictly between coaches and students - Lishogi takes nothing.</string>
-	<string name="becomeACoach">Jste skvělý šogi trenér se zkušenostmi a chcete být prezentován na Lishogi?</string>
-	<string name="sendApplication">Pošlete nám e-mail na %s a my Vaši žádost zkontrolujeme.</string>
-	<string name="location">Poloha</string>
+	<string name="becomeACoach">Jste zkušený trenér šógi s výbornými výsledky a chcete se představit na Lishogi?</string>
+	<string name="sendApplication">Pošlete nám e-mail na %s a my vaši žádost posoudíme.</string>
+	<string name="location">Působiště</string>
 	<string name="languages">Jazyky</string>
 	<string name="rating">Hodnocení</string>
 	<string name="hourlyRate">Hodinová sazba</string>
 	<string name="availability">Dostupnost</string>
 	<string name="accepting">Přijímá studenty</string>
 	<string name="notAccepting">Momentálně nepřijímá studenty</string>
-	<string name="xCoachesStudents">%s trénuje šógi studenty</string>
-	<string name="viewXProfile">Zobrazit Lishogi profil %s</string>
+	<string name="xCoachesStudents">%s vyučuje šógi</string>
+	<string name="viewXProfile">Zobrazit profil uživatele %s na Lishogi</string>
 	<string name="sendPM">Odeslat soukromou zprávu</string>
 	<string name="aboutMe">O mně</string>
 	<string name="playingExperience">Hráčské zkušenosti</string>
-	<string name="teachingExperience">Zkušenost s výukou</string>
+	<string name="teachingExperience">Zkušenosti s výukou</string>
 	<string name="otherExperiences">Jiné zkušenosti</string>
 	<string name="bestSkills">Nejlepší dovednosti</string>
 	<string name="teachingMethod">Metodika výuky</string>
 	<string name="publicStudies">Veřejné studie</string>
-	<string name="youtubeVideos">YouTube videa</string>
+	<string name="youtubeVideos">Videa na YouTube</string>
 	<string name="headline">Short and inspiring headline</string>
 	<string name="publishOnList">Publish on the coaches list</string>
 	<string name="publishOnListHelp">Enable when your profile is ready</string>
