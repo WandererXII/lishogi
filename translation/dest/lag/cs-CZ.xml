@@ -13,6 +13,6 @@
   <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Obě tyto hodnoty můžete zjistit kdykoli kliknutím na své uživatelské jméno v horní liště.</string>
   <string name="lagCompensation">Kompenzace zpoždění</string>
   <string name="lagCompensationExplanation">Lishogi vyrovnává jak trvalé zpoždění sítě, tak občasné výkyvy. Kolik času vám vrátí, závisí na tempu hry a na tom, kolik času vám už v partii vrátilo. Aby byla hra spravedlivá pro oba hráče, má tato kompenzace své meze. Nejste tak v nevýhodě, ani když máte delší odezvu než soupeř!</string>
-  <string name="pingInMs">Ping in milliseconds</string>
-  <string name="serverLatencyInMs">Server latency in milliseconds</string>
+  <string name="pingInMs">Odezva spojení v milisekundách</string>
+  <string name="serverLatencyInMs">Doba zpracování na serveru v milisekundách</string>
 </resources>

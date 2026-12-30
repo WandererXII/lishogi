@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="arena">Arena</string>
+  <string name="arena">Aréna</string>
   <string name="isItRated">Ovlivní turnaj mé hodnocení?</string>
   <string name="isRated">Tento turnaj se započítává do vašeho hodnocení.</string>
   <string name="isNotRated">Tento turnaj se do vašeho hodnocení nezapočítává.</string>
@@ -51,19 +51,19 @@ Hrajte rychle a co nejdříve se vracejte do turnajové místnosti, abyste stihl
     <item quantity="many">Zobrazit seznam všech %s týmů</item>
     <item quantity="other">Zobrazit seznam všech %s týmů</item>
   </plurals>
-  <string name="howManyPlayersCanJoin">How many players can join?</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">By default, a tournament of this format can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinAnswer">This tournament can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinDenied">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
-  <string name="defender">Defender</string>
-  <string name="berserkHelp">Let players halve their clock time to gain an extra point</string>
-  <string name="streaks">Streaks</string>
-  <string name="streaksHelp">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
+  <string name="howManyPlayersCanJoin">Kolik hráčů se může přihlásit?</string>
+  <string name="howManyPlayersCanJoinAnswerDefault">Výchozí limit počtu hráčů pro tento typ turnaje je %s.</string>
+  <string name="howManyPlayersCanJoinAnswer">Maximální počet účastníků tohoto turnaje je %s.</string>
+  <string name="howManyPlayersCanJoinDenied">Po zahájení turnaje se do celkového limitu dál započítávají i hráči, které pořadatel vyloučí.</string>
+  <string name="defender">Obhájce titulu</string>
+  <string name="berserkHelp">Umožnit hráčům zkrátit si čas na polovinu a získat za výhru bod navíc</string>
+  <string name="streaks">Série výher</string>
+  <string name="streaksHelp">Po dvou výhrách v řadě získáte za každou další výhru v sérii 4 body místo 2.</string>
   <string name="berserked">Berserk</string>
-  <string name="goBerserk">GO BERSERK!</string>
-  <string name="halfTheTime">Half the time</string>
-  <string name="fullMainTime">Full main time</string>
-  <string name="noIncrement">no increment</string>
-  <string name="noByoyomi">no byoyomi</string>
-  <string name="bonusPoint">bonus point</string>
+  <string name="goBerserk">ZAPNOUT BERSERK!</string>
+  <string name="halfTheTime">Polovina času</string>
+  <string name="fullMainTime">Celý základní čas</string>
+  <string name="noIncrement">bez časového přídavku</string>
+  <string name="noByoyomi">bez bjójomi</string>
+  <string name="bonusPoint">bod navíc</string>
 </resources>

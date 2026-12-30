@@ -41,12 +41,12 @@
   <string name="weekday">Den v týdnu</string>
   <string name="timeOfDay">Denní doba</string>
   <string name="earlyBishopExchange">Časná výměna střelců</string>
-  <string name="morning">Morning</string>
-  <string name="afternoon">Afternoon</string>
-  <string name="evening">Evening</string>
-  <string name="night">Night</string>
-  <string name="yByX">%1$s by %2$s</string>
-  <string name="notAvailable">Insights are not currently available. Sorry about that! If this keeps happening please report this on GitHub.</string>
-  <string name="period">Period</string>
-  <string name="promotion">Promotion</string>
+  <string name="morning">Ráno</string>
+  <string name="afternoon">Odpoledne</string>
+  <string name="evening">Večer</string>
+  <string name="night">Noc</string>
+  <string name="yByX">%1$s – členění: %2$s</string>
+  <string name="notAvailable">Omlouváme se, statistiky jsou momentálně nedostupné. Pokud se problém opakuje, nahlaste ho prosím na GitHubu.</string>
+  <string name="period">Období</string>
+  <string name="promotion">Povýšení</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="donate">Přispět</string>
-	<string name="lishogiPatron">Lishogi Patron</string>
+	<string name="lishogiPatron">Patron Lishogi</string>
 	<string name="freeAccount">Účet zdarma</string>
 	<string name="becomePatron">Staňte se patronem Lishogi</string>
 	<string name="xBecamePatron">%s je nyní patronem Lishogi</string>
@@ -41,12 +41,12 @@ Patroni se ale mohou pochlubit parádní novou ikonou na profilu.</string>
 	<string name="checkOutProfile">Podívejte se na svůj profil!</string>
 	<string name="nowLifetime">Nyní jste doživotním patronem Lishogi!</string>
 	<string name="nowOneMonth">Odteď jste na měsíc patronem Lishogi!</string>
-	<string name="justBecamePatron">You just became a lishogi Patron.</string>
+	<string name="justBecamePatron">Nyní jste patronem Lishogi.</string>
 	<string name="downgradeNextMonth">Za měsíc vám už NIC dalšího nenaúčtujeme a váš účet na Lishogi se vrátí k běžné verzi.</string>
 	<string name="donationPolicy">Darovací podmínky</string>
-	<string name="expired">Patron account expired</string>
-	<string name="considerRenewing">Please consider renewing it!</string>
-	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
-	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
-	<string name="patronSinceX">Patron since %s</string>
+	<string name="expired">Platnost statusu patrona vypršela</string>
+	<string name="considerRenewing">Zvažte prosím jeho obnovení!</string>
+	<string name="youSupportThroughPatreon">Podporujete Lishogi prostřednictvím služby Patreon.</string>
+	<string name="patreonDonationsHandledManually">Příspěvky přes Patreon zpracováváme ručně během několika dnů.</string>
+	<string name="patronSinceX">Patronem od %s</string>
 </resources>

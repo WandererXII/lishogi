@@ -8,8 +8,8 @@
   <string name="yearlyX">%s každý rok</string>
   <string name="xShield">Štít – %s</string>
   <string name="xTeamBattle">Týmová bitva %s</string>
-  <string name="weekendX">Weekend %s</string>
+  <string name="weekendX">%s o víkendu</string>
   <string name="xArena">Aréna – %s</string>
-  <string name="xRobin">%s Round-robin</string>
-  <string name="xRevolution">%s Revolution</string>
+  <string name="xRobin">Každý s každým – %s</string>
+  <string name="xRevolution">Revoluce – %s</string>
 </resources>

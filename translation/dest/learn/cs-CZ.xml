@@ -24,14 +24,14 @@ Klikněte vpravo nahoře na ozubené kolečko nebo na své uživatelské jméno 
 	<string name="grabAllTheStarsRemember">Seberte všechny hvězdy! Nezapomeňte se podívat i mimo desku.</string>
 	<string name="rookPromotion">Věž se povyšuje na mocného draka. Nezapomeňte, že kámen můžete povýšit i při opuštění povyšovací zóny.</string>
 	<string name="rookSummary">Věž může táhnout o libovolný počet polí nahoru, dolů, doleva nebo doprava.</string>
-	<string name="dragonSummaryTwo">The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
+	<string name="dragonSummaryTwo">Drak táhne stejně jako nepovýšená věž, ale navíc se může posunout o jedno pole v libovolném směru po úhlopříčce. Je tak mnohem silnější.</string>
 	<string name="grabAllTheStars">Seberte všechny hvězdy!</string>
 	<string name="theFewerMoves">Čím méně tahů uděláte, tím více bodů vyhrajete!</string>
 	<string name="rookComplete">Gratulujeme! Teď už věž ovládáte.</string>
 	<string name="theBishop">Střelec</string>
 	<string name="itMovesDiagonally">Pohybuje se diagonálně</string>
 	<string name="bishopIntro">Nyní se naučíme pohybovat střelcem!</string>
-	<string name="ehThereIsNoPiece">Eh? There is no piece on the board. But look outside the board, a bishop! This area is where the pieces you captured go. You can place the piece back on the board. As usual, grab all the stars.</string>
+	<string name="ehThereIsNoPiece">Co to? Na desce není ani jeden kámen. Ale podívejte se vedle desky, je tam střelec! Sem se odkládají zajaté kameny. Střelce můžete vložit zpět na desku. Jako obvykle seberte všechny hvězdy.</string>
 	<string name="bishopPromotion">Povýšením střelec zesílí a promění se v kámen zvaný „kůň“.</string>
 	<string name="bishopSummary">Střelec se pohybuje po úhlopříčkách všemi směry.</string>
 	<string name="horseSummary">Povýšený střelec se kromě pohybu po úhlopříčkách může posunout i o jedno pole nahoru, dolů, doleva nebo doprava.</string>
@@ -64,7 +64,7 @@ Klikněte vpravo nahoře na ozubené kolečko nebo na své uživatelské jméno 
 	<string name="lancesAreStraighforward">Stačí se posunout co nejvíce dopředu, nic těžkého.</string>
 	<string name="lancePromotion">Po povýšení se kopiník pohybuje jinak. Tyto tahy už znáte od zlatého generála.</string>
 	<string name="lanceSummary">Táhne jen vpřed. To je opravdu snadné.</string>
-	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
+	<string name="planceSummaryTwo">Povýšený kopiník táhne stejně jako zlatý generál.</string>
 	<string name="lanceComplete">Dobrá práce!</string>
 	<string name="theGold">Zlatý generál</string>
 	<string name="itMovesInAnyDirectionExceptDiagonallyBack">Zlatý generál táhne všemi směry, jen šikmo vzad NESMÍ.</string>
@@ -83,16 +83,16 @@ Klikněte vpravo nahoře na ozubené kolečko nebo na své uživatelské jméno 
 	<string name="capture">Zajímání kamenů</string>
 	<string name="takeTheEnemyPieces">Zajměte soupeřovy kameny</string>
 	<string name="captureIntro">Najděte soupeřovy nechráněné kameny a zajměte je!</string>
-	<string name="takeTheEnemyPiecesAndDontLoseYours">Take the enemy pieces!
-And don\'t lose yours.</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours">Zajměte soupeřovy kameny!
+A nepřijďte o své.</string>
 	<string name="captureComplete">Gratulujeme! Teď už víte, jak v šógi využít kameny v boji!</string>
 	<string name="pieceDrops">Vkládání kamenů</string>
-	<string name="reuseCapturedPieces">Reuse captured pieces!</string>
-	<string name="dropIntro">Once again, capture all the opponent\'s pieces, without losing yours!</string>
-	<string name="capturedPiecesCanBeDropped">Captured pieces can be dropped back on the board on your turn!</string>
-	<string name="dropLimitations">You cannot drop a piece on another piece or drop it where it cannot have any legal moves. Dropping a piece in promotion zone doesn\'t result in promotion.
-Take the enemy pieces!</string>
-	<string name="youCannotHaveTwoUnpromotedPawns">You cannot have two unpromoted pawns in the same file.</string>
+	<string name="reuseCapturedPieces">Využijte znovu zajaté kameny!</string>
+	<string name="dropIntro">Znovu zajměte všechny soupeřovy kameny, aniž byste přišli o své!</string>
+	<string name="capturedPiecesCanBeDropped">Když jste na tahu, můžete zajatý kámen vložit zpět na desku!</string>
+	<string name="dropLimitations">Kámen nesmíte vložit na obsazené pole ani na pole, ze kterého by už nemohl táhnout. Vložením do povyšovací zóny se kámen nepovýší.
+Zajměte soupeřovy kameny!</string>
+	<string name="youCannotHaveTwoUnpromotedPawns">V jednom sloupci nesmíte mít dva nepovýšené pěšce.</string>
 	<string name="protection">Ochrana</string>
 	<string name="keepYourPiecesSafe">Chraňte své kameny</string>
 	<string name="protectionIntro">Najděte kameny, na které soupeř útočí, a ochraňte je!</string>
@@ -101,8 +101,8 @@ Take the enemy pieces!</string>
 Přesuňte ho do bezpečí!</string>
 	<string name="noEscape">Není kam ustoupit,
 ale můžete se bránit!</string>
-	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
-	<string name="dontForgetYouCanDropToDefend">Don\'t forget you can drop pieces to defend!</string>
+	<string name="makeSureAllSafe">Postarejte se o to, aby všechny vaše kameny byly v bezpečí!</string>
+	<string name="dontForgetYouCanDropToDefend">Nezapomeňte, že vložením kamene se můžete i bránit!</string>
 	<string name="dontLetThemTakeAnyUndefendedPiece">Nedovolte soupeři zajmout
 žádný nechráněný kámen!</string>
 	<string name="checkInOne">Šach jedním tahem</string>
@@ -114,25 +114,25 @@ jediným tahem!</string>
 	<string name="outOfCheck">Pryč ze šachu!</string>
 	<string name="defendYourKing">Chraňte svého krále</string>
 	<string name="outOfCheckIntro">Jste v šachu! Musíte uniknout nebo zablokovat útok.</string>
-	<string name="ifYourKingIsAttacked">If your king is attacked, you must deal with the attack.</string>
+	<string name="ifYourKingIsAttacked">Pokud soupeř napadne vašeho krále, musíte útok odvrátit.</string>
 	<string name="escapeWithTheKing">Unikněte s králem!</string>
 	<string name="theKingCannotEscapeButBlock">Král nemůže uniknout,
 ale můžete útok zablokovat!</string>
 	<string name="youCanGetOutOfCheckByTaking">Ze šachu se můžete dostat
 zajetím útočícího kamene.</string>
-	<string name="getOutOfCheck">Get out of check!</string>
-	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
+	<string name="getOutOfCheck">Dostaňte se ze šachu!</string>
+	<string name="watchOutForYourOpponentsReply">Pozor na soupeřovu odpověď!</string>
 	<string name="outOfCheckComplete">Gratulujeme! Svého krále nesmíte nikdy nechat zajmout. Vždy se ujistěte, že se proti šachu dokážete ubránit!</string>
 	<string name="mateInOne">Mat jedním tahem</string>
 	<string name="defeatTheOpponentsKing">Poražte soupeřova krále</string>
 	<string name="mateInOneIntro">Pokud se soupeř nemůže bránit proti šachu, tak jste vyhráli.</string>
-	<string name="toWinInShogi">To win in shogi, check your opponent\'s king such that they cannot defend. This is mate, or tsume.</string>
-	<string name="dropsCommonDeliverMate">Drops are a very common way to deliver mate.</string>
+	<string name="toWinInShogi">Chcete-li v šógi vyhrát, dejte soupeřovu králi šach, který soupeř nemůže odvrátit. To je mat neboli tsume.</string>
+	<string name="dropsCommonDeliverMate">Mat se velmi často dává vložením kamene.</string>
 	<string name="attackYourOpponentsKing">Napadněte soupeřova krále tak,
 aby se nemohl bránit!</string>
-	<string name="chooseYourPieceCarefully">Choose your piece carefully!</string>
-	<string name="mateWithADroppedPawnIs">Mate with a dropped pawn is illegal - in a real game you would be forfeited!</string>
-	<string name="mateWithAPushedPawnIs">Mate with a pushed pawn is fine.</string>
+	<string name="chooseYourPieceCarefully">Dobře si rozmyslete, který kámen použijete!</string>
+	<string name="mateWithADroppedPawnIs">Dát mat vložením pěšce je zakázáno. Ve skutečné partii byste za to prohráli!</string>
+	<string name="mateWithAPushedPawnIs">Posunem pěšce ale mat dát můžete.</string>
 	<string name="mateInOneComplete">Gratulujeme! Tak se vyhrávají partie šógi!</string>
 	<string name="intermediate">Středně pokročilé</string>
 	<string name="boardSetup">Rozestavení kamenů</string>
@@ -141,39 +141,39 @@ aby se nemohl bránit!</string>
 	<string name="thisIsTheInitialPosition">Takto vypadá výchozí pozice
 každé partie šógi!
 Pokračujte libovolným tahem.</string>
-	<string name="firstPlaceTheKing">There are two traditional ways of setting up pieces before a game. We will be teaching the Oohashi (大橋) style, most commonly used by professionals. The king goes first. Move the king to the back rank\'s center square.
+	<string name="firstPlaceTheKing">Kameny se před partií tradičně rozmisťují dvěma způsoby. Naučíme vás styl Óhaši (大橋), který profesionálové používají nejčastěji. Začíná se králem. Umístěte ho na prostřední pole zadní řady.
 </string>
-	<string name="dropAGold">Drop a gold on the left side of the king, then place another gold on the right.</string>
-	<string name="thenPlaceASilver">Then place the silver next to the left-side gold, and a silver beside the right gold.</string>
-	<string name="dropTheKnights">Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.</string>
-	<string name="dropTheLances">Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.</string>
-	<string name="placeTheBishopThenRook">Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.</string>
-	<string name="placeThePawns">Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.</string>
-	<string name="pushingThe3rdPawn">Pushing the 3rd pawn to open the bishop\'s diagonal is the most common first move. Make this move to continue.</string>
+	<string name="dropAGold">Položte jednoho zlatého generála vlevo od krále a druhého vpravo.</string>
+	<string name="thenPlaceASilver">Poté položte jednoho stříbrného generála vedle levého zlatého generála a druhého vedle pravého.</string>
+	<string name="dropTheKnights">Jezdce rozmístěte stejně jako stříbrné generály. Soupeř bude postupovat podle stylu Itó (伊藤).</string>
+	<string name="dropTheLances">Rozmístěte kopiníky. Soupeř začne ještě před kopiníky stavět pěšce zleva doprava. Tak se postupuje ve stylu Itó.</string>
+	<string name="placeTheBishopThenRook">Před levého jezdce postavte střelce a před pravého věž. Ve skutečné partii samozřejmě nemusíte rozmisťovat kameny současně se soupeřem.</string>
+	<string name="placeThePawns">Nakonec rozestavte pěšce na třetí řadě ve stejném pořadí jako kameny v zadní řadě. Napoví vám kroužek.</string>
+	<string name="pushingThe3rdPawn">Nejčastějším prvním tahem je posun třetího pěšce, který otevře střelci úhlopříčku. Pokračujte tímto tahem.</string>
 	<string name="boardSetupComplete">Gratulujeme! Nyní víte, jak na začátku partie rozestavit kameny.</string>
-	<string name="repetition">Repetition</string>
-	<string name="fourfoldRepetitionIsADrawExcept">Fourfold repetition is a draw, EXCEPT...</string>
-	<string name="repetitionIntro">Fourfold repetition is a draw Perpetual check is a loss.</string>
-	<string name="ifTheSamePositionOccurs">If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.</string>
-	<string name="perpetualCheckIsALoss">But, perpetually checking the opponent\'s king is a loss for the checking side. Unfortunately for your opponent, they don\'t know! Make the only legal move.</string>
-	<string name="boardFlippedFindBestMove">The board was just flipped. What is the best move here?</string>
-	<string name="repetitionComplete">The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.</string>
+	<string name="repetition">Opakování pozice</string>
+	<string name="fourfoldRepetitionIsADrawExcept">Čtyřikrát stejná pozice znamená remízu, LEDAŽE…</string>
+	<string name="repetitionIntro">Čtyřikrát stejná pozice znamená remízu. Za věčný šach se prohrává.</string>
+	<string name="ifTheSamePositionOccurs">Pokud v šógi nastane stejná pozice čtyřikrát, partie automaticky končí remízou. Této situaci se říká senničite (千日手). Zahrajte jediný přípustný tah.</string>
+	<string name="perpetualCheckIsALoss">Kdo ale dává soupeřovu králi věčný šach, prohrává. Váš soupeř to ke své smůle neví! Zahrajte jediný přípustný tah.</string>
+	<string name="boardFlippedFindBestMove">Deska se právě otočila. Jaký je teď nejlepší tah?</string>
+	<string name="repetitionComplete">Za věčný šach se prohrává proto, aby si nikdo nemohl vynutit remízu.</string>
 	<string name="advanced">Pokročilé</string>
 	<string name="pieceValue">Hodnota kamenů</string>
 	<string name="evaluatePieceStrength">Posuďte sílu kamenů</string>
-	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
-The king is priceless! Losing it means losing the game.</string>
-	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
-Take the most valuable piece.</string>
-	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
-Take the most valuable piece without losing your own.</string>
-	<string name="goldBishopRook">Gold &lt; Bishop &lt; Rook
-Take the most valuable piece.</string>
-	<string name="takeAllThePiecesStartingFromTheMost">Take all the pieces in order, starting from the most valuable until the least valuable!</string>
-	<string name="anExchangeIs">An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?</string>
-	<string name="theOpponentJustGaveAway">The opponent just gave away his valuable rook for free! Do you take it?</string>
-	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
-	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
+	<string name="pieceValueIntroNew">Čím pohyblivější kámen, tím vyšší má hodnotu.
+Král je k nezaplacení! Když o něj přijdete, prohrajete partii.</string>
+	<string name="pawnsAreTheLeastValuable">Nejméně cenní jsou pěšci, po nich následují kopiníci. Jezdci mají o něco vyšší hodnotu než kopiníci.
+Zajměte nejcennější kámen.</string>
+	<string name="knightSilverGold">Jezdec &lt; stříbrný generál &lt; zlatý generál
+Zajměte nejcennější kámen, aniž byste přišli o vlastní.</string>
+	<string name="goldBishopRook">Zlatý generál &lt; střelec &lt; věž
+Zajměte nejcennější kámen.</string>
+	<string name="takeAllThePiecesStartingFromTheMost">Zajměte všechny kameny v pořadí od nejcennějšího po nejméně cenný!</string>
+	<string name="anExchangeIs">Při výměně zajmete soupeřův kámen a přijdete o jeden ze svých. Co se víc vyplatí? Dát stříbrného generála za věž, nebo zlatého generála za jezdce?</string>
+	<string name="theOpponentJustGaveAway">Soupeř vám právě nabídl svou cennou věž úplně zadarmo! Vezmete ji?</string>
+	<string name="yourKingsValueIsInfinite">Ve srovnání s věží má váš král nekonečnou hodnotu. Jaký tah je tu nejlepší?</string>
+	<string name="twoGeneralsAreBetter">Dva generálové mohou mít větší hodnotu než věž nebo střelec. Jezdec s kopiníkem zase mohou být cennější než generál. Najděte způsob, jak obětovat střelce a získat dva generály.</string>
 	<string name="rememberWhichPieceIsTheMostValuable">Pamatujete si, který kámen je nejcennější?</string>
 	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">Král je cennější než všechny ostatní kameny dohromady. Při útoku na soupeřova krále se může vyplatit obětovat kameny. Nezapomeňte ale ani na bezpečí vlastního krále!</string>
 	<string name="whatNext">A co dál?</string>
@@ -204,6 +204,6 @@ Take the most valuable piece.</string>
 	<string name="backToMenu">Zpět do nabídky</string>
 	<string name="puzzleFailed">Úloha nevyřešena!</string>
 	<string name="retry">Zkusit znovu</string>
-	<string name="failedToSaveScore">Failed to save your score</string>
-	<string name="failedToResetProgress">Failed to reset your progress</string>
+	<string name="failedToSaveScore">Skóre se nepodařilo uložit</string>
+	<string name="failedToResetProgress">Dosavadní postup se nepodařilo vynulovat</string>
 </resources>

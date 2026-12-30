@@ -25,13 +25,13 @@
 	<string name="result">Výsledek</string>
 	<string name="winnerColor">Barva vítěze</string>
 	<string name="date">Datum</string>
-	<string name="moves">Moves</string>
+	<string name="moves">Počet tahů</string>
 	<string name="sortBy">Seřadit podle</string>
 	<string name="analysis">Analýza</string>
 	<string name="onlyAnalysed">Pouze partie s počítačovou analýzou</string>
-	<string name="descending">Descending</string>
-	<string name="ascending">Ascending</string>
-	<string name="permalink">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
-	<string name="averageRatingHelp">The average rating of both players</string>
+	<string name="descending">Sestupně</string>
+	<string name="ascending">Vzestupně</string>
+	<string name="permalink">Trvalý odkaz</string>
+	<string name="oneSearchAtATime">Před dalším vyhledáváním prosím počkejte na dokončení předchozího.</string>
+	<string name="averageRatingHelp">Průměrné hodnocení obou hráčů</string>
 </resources>

@@ -9,5 +9,5 @@
 	<string name="youCanAnalyseAGameMoreEffectively">Když rychle rozpoznáte souřadnice polí, můžete partie analyzovat efektivněji.</string>
 	<string name="aSquareNameAppears">Na desce se objeví souřadnice. Klikněte na odpovídající pole. Za 30 sekund najděte co nejvíce správných polí!</string>
 	<string name="startTraining">Začít trénink</string>
-	<string name="stopTraining">Stop training</string>
+	<string name="stopTraining">Ukončit trénink</string>
 </resources>

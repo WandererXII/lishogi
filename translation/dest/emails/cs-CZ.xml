@@ -13,6 +13,6 @@
   <string name="common_orPaste">(Nefunguje kliknutí na odkaz? Zkuste ho zkopírovat a vložit do prohlížeče.)</string>
   <string name="common_note">Tohle je automatický e-mail související s vaším používáním %s.</string>
   <string name="common_contact">Kontaktovat nás můžete přes %s.</string>
-  <string name="reopen_subject">Reopen your lishogi.org account: %s</string>
-  <string name="emailConfirm_action">Activate account</string>
+  <string name="reopen_subject">Opětovné otevření účtu %s na lishogi.org</string>
+  <string name="emailConfirm_action">Aktivovat účet</string>
 </resources>

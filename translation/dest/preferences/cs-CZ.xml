@@ -3,7 +3,7 @@
 	<string name="preferences">Předvolby</string>
 	<string name="gameDisplay">Zobrazení hry</string>
 	<string name="boardLayout">Rozložení herní stránky</string>
-	<string name="defaultBoardLayout">Default</string>
+	<string name="defaultBoardLayout">Výchozí</string>
 	<string name="clearHands">Skrýt obrysy kamenů, které nemáte v ruce</string>
 	<string name="handsBackground">Zobrazit pozadí za kameny v ruce</string>
 	<string name="pieceAnimation">Animace kamenů</string>
@@ -39,16 +39,16 @@
 	<string name="scrollOnTheBoardToReplayMoves">Přehrávat tahy kolečkem myši nad hrací deskou</string>
 	<string name="westernNotation">Západní notace</string>
 	<string name="japaneseNotation">Japonská notace</string>
-	<string name="kitaoKawasakiNotation">Notace Kitao-Kawasaki</string>
-	<string name="kifNotation">Notace KIF</string>
-	<string name="yorozuyaNotation">Yorozuya notation</string>
+	<string name="kitaoKawasakiNotation">Kitao-Kawasaki notace</string>
+	<string name="kifNotation">KIF notace</string>
+	<string name="yorozuyaNotation">Yorozuya notace</string>
 	<string name="yourPreferencesHaveBeenSaved">Vaše předvolby byly uloženy.</string>
-	<string name="traditional">Traditional</string>
-	<string name="audibleClocks">Clocks allowed to make sounds</string>
-	<string name="systemSound">System</string>
-	<string name="myClock">My clock</string>
-	<string name="myAndOpponentClock">My and my opponent\'s clock</string>
-	<string name="allClocks">All clocks</string>
-	<string name="noFlags">Hide all flags</string>
-	<string name="noRanks">Hide all ranks</string>
+	<string name="traditional">Tradiční</string>
+	<string name="audibleClocks">Které hodiny mohou vydávat zvuky?</string>
+	<string name="systemSound">Systém</string>
+	<string name="myClock">Moje hodiny</string>
+	<string name="myAndOpponentClock">Moje i soupeřovy hodiny</string>
+	<string name="allClocks">Všechny hodiny</string>
+	<string name="noFlags">Skrýt všechny vlajky</string>
+	<string name="noRanks">Skrýt všechny výkonnostní stupně</string>
 </resources>

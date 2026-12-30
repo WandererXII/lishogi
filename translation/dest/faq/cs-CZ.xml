@@ -2,10 +2,10 @@
 <resources>
 	<string name="faqAbbreviation">Časté dotazy</string>
 	<string name="frequentlyAskedQuestions">Často kladené otázky</string>
-	<string name="howCanIContributeToLishogi">How can I contribute to Lishogi?</string>
-	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi is powered by donations from patrons and the efforts of a team of volunteers.</string>
+	<string name="howCanIContributeToLishogi">Jak mohu podpořit Lishogi?</string>
+	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi funguje díky příspěvkům patronů a práci týmu dobrovolníků.</string>
 	<string name="beingAPatron">Staňte se patronem.</string>
-	<string name="otherWaysToContribute">Here are many other ways you could contribute to Lishogi.</string>
+	<string name="otherWaysToContribute">Zde najdete řadu dalších způsobů, jak Lishogi podpořit.</string>
 	<string name="fairPlay">Férová hra</string>
 	<string name="whyFlaggedRatingManipulationOrCheater">Proč byl můj účet označen kvůli manipulaci s hodnocením (úmyslnému prohrávání nebo umělému zvyšování hodnocení) či kvůli využití počítačové pomoci?</string>
 	<string name="cheatDetectionMethods">Lishogi používá účinné metody odhalování podvodů. Před rozhodnutím důkladně prověřujeme všechny důkazy. Často se na tom podílí více moderátorů a může to trvat dlouho. Kromě samotného označení účtu nezveřejňujeme v jednotlivých případech podrobnosti o důkazech ani o tom, jak jsme k rozhodnutí dospěli. Usnadnili bychom tím podvodníkům, aby se v budoucnu vyhnuli odhalení, a otevřeli prostor pro neplodné debaty. Čas a úsilí raději věnujeme dalším důležitým případům. Odvolat se můžete e-mailem na %1$s, rozhodnutí však měníme jen zřídka.</string>
@@ -19,55 +19,55 @@
 	<string name="isCorrespondenceDifferent">Liší se korespondenční šógi od běžného šógi?</string>
 	<string name="youCanUseOpeningBookNoEngine">Hlavní rozdíl je v tom, že při hraní korespondenčního šógi na Lishogi můžete používat knihy a databáze zahájení. Pomoc enginu je i zde zakázána. Pokud ji využijete, označíme váš účet kvůli používání enginu. ICCF sice v korespondenčním šachu použití enginů povoluje, ale na Lishogi je zakázáno.</string>
 	<string name="accounts">Účty</string>
-	<string name="canIbecomeLM">Can I get the Lishogi Master (LM) title?</string>
+	<string name="canIbecomeLM">Mohu získat titul Lishogi Master (LM)?</string>
 	<string name="noUpperCaseDot">Ne.</string>
-	<string name="lMtitleComesToYouDoNotRequestIt">This honorific title is unofficial and only exists on Lishogi.
+	<string name="lMtitleComesToYouDoNotRequestIt">Tento čestný titul je neoficiální a existuje pouze na Lishogi.
 
-We rarely award it to highly notable players who are good citizens of Lishogi, at our discretion. You don\'t get the LM title, the LM title gets to you. If you qualify, you will get a message from us regarding it and the choice to accept or decline.
+Udělujeme ho podle vlastního uvážení jen výjimečně, a to mimořádně významným hráčům, kteří jdou ostatním na Lishogi příkladem. O titul LM se neucházíte, titul LM si najde vás. Pokud splníte podmínky, napíšeme vám a vy se budete moci rozhodnout, zda titul přijmete, nebo odmítnete.
 
-Do not ask for the LM title.</string>
+O titul LM nežádejte.</string>
 	<string name="whatUsernameCanIchoose">Jaké uživatelské jméno si mohu zvolit?</string>
-	<string name="usernamesNotOffensive">In general, usernames should not be: offensive, impersonating someone else, or advertising. You can read more about the %1$s.</string>
-	<string name="guidelines">guidelines</string>
+	<string name="usernamesNotOffensive">Uživatelská jména by obecně neměla být urážlivá, sloužit k vydávání se za někoho jiného ani obsahovat reklamu. Více se dočtete v %1$s.</string>
+	<string name="guidelines">pravidlech pro uživatelská jména</string>
 	<string name="lishogiRatings">Hodnocení na Lishogi</string>
 	<string name="whichRatingSystemUsedByLishogi">Jaký systém hodnocení Lishogi využívá?</string>
-	<string name="ratingSystemUsedByLishogi">Ratings are calculated using the Glicko-2 rating method developed by Mark Glickman. This is a very popular rating method, and is used by a significant number of chess organisations (FIDE being a notable counter-example, as they still use the dated Elo rating system).
+	<string name="ratingSystemUsedByLishogi">Hodnocení počítáme pomocí systému Glicko-2, který vyvinul Mark Glickman. Tato metoda je velmi oblíbená a používá ji řada šachových organizací. Významnou výjimkou je FIDE, která stále používá zastaralý systém Elo.
 
-Fundamentally, Glicko ratings use \"confidence intervals\" when calculating and representing your rating. When you first start using the site, your rating starts at 1500 ± 700. The 1500 represents your rating, and the 700 represents the confidence interval.
+Systém Glicko při výpočtu a vyjádření hodnocení pracuje s „intervaly spolehlivosti“. Když na webu začínáte, máte hodnocení 1500 ± 700. Číslo 1500 představuje vaše hodnocení a číslo 700 udává, jak daleko na obě strany od této hodnoty sahá interval spolehlivosti.
 
-Basically, the system is 90% sure that your rating is somewhere between 800 and 2200. It is incredibly uncertain. Because of this, when a player is just starting out, their rating will change very dramatically, potentially several hundred points at a time. But after some games against established players the confidence interval will narrow, and the amount of points gained/lost after each game will decrease.
+Systém tedy s 90% jistotou odhaduje, že vaše hodnocení leží někde mezi 800 a 2200. Tento odhad je velmi nejistý. Proto se zpočátku vaše hodnocení výrazně mění, třeba i o několik set bodů najednou. Po několika partiích s hráči s ustáleným hodnocením se interval spolehlivosti zúží a po každé partii budete získávat či ztrácet méně bodů.
 
-Another point to note is that, as time passes, the confidence interval will increase. This allows you to gain/lose points points more rapidly to match any changes in your skill level over that time.</string>
-	<string name="ratingSystemUsedByLishogiDraw">Draws do not affect ratings.</string>
-	<string name="whatIsProvisionalRating">Why is there a question mark (?) next to a rating?</string>
-	<string name="provisionalRatingExplanation">The question mark means the rating is provisional. Reasons include:</string>
-	<string name="notPlayedEnoughRatedGamesAgainstX">The player has not yet finished enough rated games against %1$s in the rating category.</string>
-	<string name="similarOpponents">opponents of similar strength</string>
-	<string name="notPlayedRecently">The player hasn\'t played enough recent games. Depending on the number of games you\'ve played, it might take around a year of inactivity for your rating to become provisional again.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concretely, it means that the Glicko-2 deviation is 130 or higher. The deviation is the level of confidence the system has in the rating. The lower the deviation, the more stable is a rating.</string>
-	<string name="howDoLeaderoardsWork">How do leaderboards work?</string>
-	<string name="inOrderToAppearsYouMust">In order to get on the %1$s you must:</string>
-	<string name="ratingLeaderboards">rating leaderboard</string>
-	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
-	<string name="beInTopTen">be in the top 10 in this rating.</string>
-	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
-	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">The 2nd requirement is so that players who no longer use their accounts stop populating leaderboards.</string>
-	<string name="whyAreRatingHigher">Why are ratings different compared to other sites and organisations such as 81Dojo and Shogi Club 24?</string>
-	<string name="whyAreRatingHigherExplanation">It is best not to think of ratings as absolute numbers, or compare them against other organisations. Different organisations have different levels of players, different rating systems (Elo, Glicko, Glicko-2, or a modified version of the aforementioned). These factors can drastically affect the absolute numbers (ratings).
+Interval spolehlivosti se postupem času opět rozšiřuje. Díky tomu můžete rychleji získávat či ztrácet body, aby hodnocení odpovídalo případným změnám vaší herní úrovně.</string>
+	<string name="ratingSystemUsedByLishogiDraw">Remízy nemají na hodnocení vliv.</string>
+	<string name="whatIsProvisionalRating">Proč je u hodnocení otazník (?)?</string>
+	<string name="provisionalRatingExplanation">Otazník označuje prozatímní hodnocení. Může to mít například tyto důvody:</string>
+	<string name="notPlayedEnoughRatedGamesAgainstX">Hráč v dané kategorii zatím nedokončil dost hodnocených partií proti %1$s.</string>
+	<string name="similarOpponents">soupeřům podobné síly</string>
+	<string name="notPlayedRecently">Hráč v poslední době neodehrál dost partií. V závislosti na počtu odehraných partií se vaše hodnocení může znovu stát prozatímním zhruba po roce nečinnosti.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Konkrétně to znamená, že odchylka hodnocení v systému Glicko-2 je alespoň 130. Odchylka vyjadřuje, nakolik si je systém hodnocením jistý. Čím je odchylka menší, tím je hodnocení stabilnější.</string>
+	<string name="howDoLeaderoardsWork">Jak fungují žebříčky?</string>
+	<string name="inOrderToAppearsYouMust">Abyste se dostali na %1$s, musíte:</string>
+	<string name="ratingLeaderboards">žebříček hráčů podle hodnocení</string>
+	<string name="havePlayedARatedGameAtLeastOneMonthAgo">mít za poslední měsíc odehranou alespoň jednu hodnocenou partii v dané kategorii,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">mít odchylku hodnocení nejvýše %1$s ve standardním šógi a nejvýše %2$s v jeho variantách,</string>
+	<string name="beInTopTen">patřit mezi 10 nejlépe hodnocených hráčů v dané kategorii.</string>
+	<string name="clickHereRatingRanks">Zde zjistíte, jakým výkonnostním stupňům jednotlivá hodnocení odpovídají.</string>
+	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Druhá podmínka zajišťuje, aby v žebříčcích nezůstávali hráči, kteří už své účty nepoužívají.</string>
+	<string name="whyAreRatingHigher">Proč se hodnocení liší od hodnocení na jiných webech a v jiných organizacích, jako jsou 81Dojo a Shogi Club 24?</string>
+	<string name="whyAreRatingHigherExplanation">Hodnocení nemá smysl chápat jako absolutní číslo ani ho porovnávat s hodnocením u jiných organizací. V každé organizaci hrají hráči různé úrovně a liší se i používané systémy hodnocení (Elo, Glicko, Glicko-2 nebo některá z jejich upravených verzí). To vše může výsledná čísla výrazně ovlivnit.
 
-It\'s best to think of ratings as \"relative\" figures (as opposed to \"absolute\" figures): Within a pool of players, their relative differences in ratings will help you estimate who will win/draw/lose, and how often. Saying \"I have X rating\" means nothing unless there are other players to compare that rating to.</string>
-	<string name="howToHideRatingWhilePlaying">How to hide ratings while playing?</string>
-	<string name="enableZenMode">Enable Zen-mode in the %1$s, or by pressing %2$s during a game.</string>
-	<string name="displayPreferences">display preferences</string>
-	<string name="connexionLostCanIGetMyRatingBack">I lost a game due to lag/disconnection. Can I get my rating points back?</string>
-	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Unfortunately, we cannot give back rating points for games lost due to lag or disconnection, regardless of whether the problem was at your end or our end. The latter is very rare though. Also note that when Lishogi restarts and you lose on time because of that, we abort the game to prevent an unfair loss.</string>
-	<string name="howToThreeDots">How to...</string>
-	<string name="enableDisableNotificationPopUps">Enable or disable notification popups?</string>
-	<string name="viewSiteInformationPopUp">View site information popup</string>
-	<string name="lishogiCanOptionnalySendPopUps">Lishogi can optionally send popup notifications, for example when it is your turn or you received a private message.
+Hodnocení je proto lepší chápat jako relativní údaj. Rozdíly v hodnocení hráčů v rámci jedné skupiny vám pomohou odhadnout, kdo a jak často vyhraje, remizuje či prohraje. Výrok „Mám hodnocení X“ sám o sobě nic neříká, pokud nemáte s kým své hodnocení porovnat.</string>
+	<string name="howToHideRatingWhilePlaying">Jak během hry skrýt hodnocení?</string>
+	<string name="enableZenMode">Zapněte si režim Zen v %1$s nebo během partie stiskněte klávesu %2$s.</string>
+	<string name="displayPreferences">nastavení zobrazení</string>
+	<string name="connexionLostCanIGetMyRatingBack">Po prohře kvůli zpoždění nebo výpadku připojení mi kleslo hodnocení. Mohu získat ztracené body zpět?</string>
+	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Body ztracené kvůli zpoždění nebo výpadku připojení bohužel nemůžeme vrátit, ať už byl problém na vaší, nebo na naší straně. Na naší straně se to ale stává velmi zřídka. Pokud vám kvůli restartu Lishogi vyprší čas, partii zrušíme, abyste nezaslouženě neprohráli.</string>
+	<string name="howToThreeDots">Jak na to…</string>
+	<string name="enableDisableNotificationPopUps">Jak zapnout nebo vypnout vyskakovací oznámení?</string>
+	<string name="viewSiteInformationPopUp">Zobrazení okna s informacemi o webu</string>
+	<string name="lishogiCanOptionnalySendPopUps">Pokud si to přejete, může vám Lishogi zobrazovat vyskakovací oznámení, například když jste na tahu nebo vám přijde soukromá zpráva.
 
-Click the lock icon next to the lishogi.org address in the URL bar of your browser.
+V adresním řádku prohlížeče klikněte na ikonu zámku vedle adresy lishogi.org.
 
-Then select whether to allow or block notifications from Lishogi.</string>
+Poté zvolte, zda chcete oznámení z Lishogi povolit, nebo blokovat.</string>
 </resources>

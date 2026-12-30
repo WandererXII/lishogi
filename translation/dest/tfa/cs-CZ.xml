@@ -12,5 +12,5 @@
   <string name="twoFactorEnabled">Dvoufaktorové ověření je zapnuté</string>
   <string name="twoFactorDisable">K vypnutí dvoufaktorového ověření potřebujete heslo a ověřovací kód z aplikace.
 Pokud jste ztratili přístup k ověřovacím kódům, můžete si také obnovit heslo e-mailem.</string>
-  <string name="openAppToViewCode">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
+  <string name="openAppToViewCode">Otevřete na svém zařízení aplikaci pro dvoufaktorové ověření. Zobrazí se v ní kód, kterým ověříte svou totožnost.</string>
 </resources>

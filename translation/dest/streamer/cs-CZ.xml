@@ -2,7 +2,7 @@
 <resources>
   <string name="xStreamsShogi">%s streamuje šógi</string>
   <string name="lishogiStreamers">Streameři na Lishogi</string>
-  <string name="lishogiStreamer">Lishogi streamer</string>
+  <string name="lishogiStreamer">Streamer na Lishogi</string>
   <string name="live">ŽIVĚ!</string>
   <string name="currentlyStreaming">Nyní streamuje: %s</string>
   <string name="lastStream">Poslední stream %s</string>
@@ -30,7 +30,7 @@
   <string name="requestReview">požádejte moderátory o kontrolu</string>
   <string name="twitchUsername">Vaše uživatelské jméno na Twitchi nebo adresa URL kanálu</string>
   <string name="optionalOrEmpty">Nepovinné. Pokud kanál nemáte, ponechte pole prázdné.</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
+  <string name="youtubeChannelId">ID vašeho kanálu na YouTube</string>
   <string name="streamerName">Vaše jméno streamera na Lishogi</string>
   <plurals name="keepItShort">
     <item quantity="one">Krátce: nejvýše %s znak</item>
@@ -43,8 +43,8 @@
   <string name="headline">Titulek</string>
   <string name="tellUsAboutTheStream">Popište svůj stream jednou větou</string>
   <string name="longDescription">Podrobný popis</string>
-  <string name="invalidTwitchUsername">Invalid Twitch username</string>
-  <string name="invalidYoutubeChannel">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
-  <string name="tooSoon">Too soon</string>
-  <string name="notAllowedYet">You are not yet allowed to create a streamer profile.</string>
+  <string name="invalidTwitchUsername">Neplatné uživatelské jméno na Twitchi</string>
+  <string name="invalidYoutubeChannel">Neplatné ID kanálu na YouTube (musí začínat písmeny UC, po kterých následuje 22 znaků)</string>
+  <string name="tooSoon">Ještě je příliš brzy</string>
+  <string name="notAllowedYet">Zatím si nemůžete vytvořit profil streamera.</string>
 </resources>
