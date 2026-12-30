@@ -35,9 +35,15 @@ const i18nPlural = (key: I18nKeyPlural, count: number, ...args: any[]): string =
   return str ? interpolate(str, args) : `${key} ${count} ${args.join(', ')}`;
 };
 
-// count is both quantity and arg
+let decimalFormat: Intl.NumberFormat | undefined;
+
 export const i18nPluralSame = (key: I18nKeyPlural, count: number): string => {
-  return i18nPlural(key, count, count);
+  if (Number.isInteger(count)) return i18nPlural(key, count, count);
+  // Select the plural with the number, localize only the displayed argument.
+  decimalFormat ??= new Intl.NumberFormat(document.documentElement.lang || undefined, {
+    useGrouping: false,
+  });
+  return i18nPlural(key, count, decimalFormat.format(count));
 };
 
 const vdomInterpolate = (str: string, args: any[]): string[] => {

@@ -225,6 +225,11 @@ function movetime(
 
 const toBlurArray = (player: Player) => (player.blurs?.bits ? player.blurs.bits.split('') : []);
 
+// Keep the clock's fixed-width digits consistent across minutes and seconds.
+const clockDecimal = new Intl.NumberFormat(document.documentElement.lang || undefined)
+  .formatToParts(1.5)
+  .find(part => part.type === 'decimal')!.value;
+
 const formatClock = (centis: number) => {
   let result = '';
   if (centis >= 60 * 60 * 100) result += `${Math.floor(centis / 60 / 6000)}:`;
@@ -232,7 +237,7 @@ const formatClock = (centis: number) => {
     .toString()
     .padStart(2, '0')}:`;
   const secs = (centis % 6000) / 100;
-  if (centis < 6000) result += secs.toFixed(2).padStart(5, '0');
+  if (centis < 6000) result += secs.toFixed(2).padStart(5, '0').replace('.', clockDecimal);
   else result += Math.floor(secs).toString().padStart(2, '0');
   return result;
 };
