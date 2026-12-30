@@ -15,6 +15,7 @@
   <string name="dateAddedOldest" comment="Sort option for study lists: by creation date, oldest first.">Data adicionada (mais antiga)</string>
   <string name="recentlyUpdated" comment="Sort option or tab for study lists and tournament games: latest changes first.">Atualizado recentemente</string>
   <string name="mostPopular" comment="Sort option in a dropdown for study and tournament lists.">Mais populares</string>
+  <string name="chapters" comment="Title bar above the list of chapters in a study.">Chapters</string>
   <string name="addNewChapter" comment="Button below the chapter list of a study. A chapter is one board with its own moves inside a study.">Adicionar um novo capítulo</string>
   <plurals name="nbChapters" comment="Number of chapters, shown in the study's info line and as a screen reader heading. %s is the number.">
     <item quantity="one">%s Capítulo</item>
@@ -24,6 +25,7 @@
   <string name="inviteToTheStudy" comment="Heading of the dialog for inviting a user to the study.">Convidar para o estudo</string>
   <string name="pleaseOnlyInvitePeopleYouKnow" comment="Notice in the invite-to-study dialog.">Por favor, convide apenas pessoas que você conhece e que queiram participar efetivamente deste estudo.</string>
   <string name="searchByUsername" comment="Placeholder of username inputs (invite to a study, may be followed by '(optional)') and label of a search button on the tournament games page. Imperative; keep short.">Pesquisar por nome de usuário</string>
+  <string name="owner" comment="Role shown next to the study member who created the study. Singular noun.">Owner</string>
   <string name="spectator" comment="Tooltip on the status icon of a study member who can only watch. Singular noun.">Espectador</string>
   <string name="contributor" comment="Tooltip on the status icon of a study member who can edit, and label of the on/off switch giving a member that role. Singular noun.">Colaborador</string>
   <string name="kick" comment="Tooltip of the button that removes a member from the study. Verb.">Expulsar</string>
@@ -39,8 +41,12 @@
   <string name="getAFullComputerAnalysis" comment="Text above the button requesting computer analysis of a study chapter. The mainline is the main move sequence, without side variations.">Obter uma análise completa dos movimentos pelo servidor.</string>
   <string name="makeSureTheChapterIsComplete" comment="Warning above the request computer analysis button: each chapter can be analysed only once.">Certifique-se de que o capítulo está completo. Você só pode solicitar análise uma vez.</string>
   <string name="analysisRequestDeclined" comment="Popup alert or screen reader notice after a computer analysis request is refused by rate limits.">The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.</string>
-  <string name="allSyncMembersRemainOnTheSamePosition" comment="Tooltip of the SYNC toggle button in a study. Keep SYNC as is; it is the button's label.">Todos os membros do SYNC permanecem na mesma posição</string>
-  <string name="shareChanges" comment="Tooltip of the REC toggle button: while on, the reader's moves and edits are sent to everyone watching and saved.">Compartilhe as alterações com os espectadores e salve-as no servidor</string>
+  <string name="allSyncMembersRemainOnTheSamePosition" comment="Tooltip of the SYNC switch in a study. Keep SYNC as is; it is the switch's label.">Todos os membros do SYNC permanecem na mesma posição</string>
+  <string name="shareChanges" comment="Tooltip of the REC switch: while on, the reader's moves and edits are sent to everyone watching and saved.">Compartilhe as alterações com os espectadores e salve-as no servidor</string>
+  <string name="syncOnInfo" comment="Short caption next to the SYNC switch while it is on: the reader's board follows the same position as the other members. Keep it short.">Shared position</string>
+  <string name="syncOffInfo" comment="Short caption next to the SYNC switch while it is off: the reader moves through the study alone. Keep it short.">Browsing alone</string>
+  <string name="recOnInfo" comment="Short caption next to the REC switch while it is on: the reader's moves and edits are saved in the study. Keep it short.">Changes are saved</string>
+  <string name="recOffInfo" comment="Short caption next to the REC switch while it is off: the reader's moves and edits stay on their own screen. Keep it short.">Changes not saved</string>
   <string name="first" comment="Tooltip of a pager button: go to the first page (tournament standings or table).">Primeiro</string>
   <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications).">Anterior</string>
   <string name="next" comment="Tooltip of a pager button: go to the next page (tournaments, notifications).">Próximo</string>
@@ -75,6 +81,10 @@
   <string name="normalAnalysis" comment="Option in the analysis mode dropdown of a chapter: ordinary analysis board.">Análise normal</string>
   <string name="hideNextMoves" comment="Option in the analysis mode dropdown of a chapter: viewers cannot see upcoming moves.">Ocultar próximos movimentos</string>
   <string name="interactiveLesson" comment="Option in the chapter analysis mode dropdown and screen reader heading: the viewer has to find the correct moves.">Lição interativa</string>
+  <string name="normalAnalysisInfo" comment="Explanation under the analysis mode dropdown when 'Normal analysis' is selected.">All moves are visible and everyone can browse them freely.</string>
+  <string name="practiceWithComputerInfo" comment="Explanation under the analysis mode dropdown when 'Practice with computer' is selected.">Viewers play the position against the computer, which comments on their moves.</string>
+  <string name="hideNextMovesInfo" comment="Explanation under the analysis mode dropdown when 'Hide next moves' is selected. The chapter author still sees all moves; the others see a move once it has been reached in the study.">Upcoming moves are hidden from viewers until you reveal them by playing through the chapter.</string>
+  <string name="interactiveLessonInfo" comment="Explanation under the analysis mode dropdown when 'Interactive lesson' is selected. The author can add hints and comments for the learner.">Viewers have to find the correct moves themselves, guided by your comments and hints.</string>
   <string name="chapterX" comment="Default name of a new study chapter, e.g. Chapter 2, and screen reader announcement of the current chapter. %s is a number or a chapter name.">Capítulo %s</string>
   <string name="empty" comment="Short tab label in the new chapter dialog: start with a blank chapter at the normal starting position. Keep short.">Vazio</string>
   <string name="startFromInitialPosition" comment="Tooltip of the 'Empty' tab in the new chapter dialog.">Reiniciar para posição inicial</string>
