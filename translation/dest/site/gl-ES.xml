@@ -80,7 +80,7 @@
 	<string name="computerAnalysisAvailable" comment="Note on a game in a game list: this game already has a computer (engine) analysis.">Análise por computador dispoñible</string>
 	<string name="analysis" comment="Noun: the analysis board. Top menu link, page title, link for a position and button after a game.">Taboleiro de análise</string>
 	<string name="analysisDescription" comment="Description in the link preview of the analysis board page; variations means alternative move sequences.">Analiza as posicións e variantes nun taboleiro de shogi interactivo</string>
-	<string name="evaluation" comment="Noun: label of the switch that turns the engine on, next to the score it gives the position (e.g. +0.8). Keep short.">Evaluation</string>
+	<string name="evaluation" comment="Noun: label of the switch that turns the engine on, next to the score it gives the position (e.g. +0.8). Keep short.">Avaliación</string>
 	<string name="depthX" comment="Engine status: how many moves deep it has searched. %s is a number or a fraction such as 12/18. Keep short.">Profundidade %s</string>
 	<string name="serverAnalysis" comment="Noun: status text with a spinner while Lishogi's server is analysing the game.">Análise do servidor</string>
 	<string name="usingServerAnalysis" comment="Engine status text: showing the evaluation from the server while the local engine is not ready.">Usando análise do servidor</string>
@@ -476,7 +476,7 @@
 	<string name="handicaps" comment="Plural noun: handicap starting positions (teai). Heading of a group in the board editor's position dropdown, and tooltip of an information link in the game setup.">Desvantaxes</string>
 	<string name="handicap" comment="Noun: shogi handicap (teai, the stronger player removes pieces). Label of the handicap selector and filters, followed by ?: in the setup dialog.">Desvantaxe</string>
 	<string name="startPosition" comment="Noun phrase: the position a game starts from. Label in simul and tournament forms, and a board editor button that resets to it.">Posición inicial</string>
-	<string name="clearVariations" comment="Analysis board menu action. Remove side lines and keep the main line.">Clear variations</string>
+	<string name="clearVariations" comment="Analysis board menu action. Remove side lines and keep the main line.">Borrar as variantes</string>
 	<string name="clearBoard" comment="Button in the board editor that removes all pieces from the board. Imperative.">Limpar o taboleiro</string>
 	<string name="fillXHand" comment="Button in the board editor that puts all remaining unused pieces into one player's hand (pieces available to drop). %s is that player's side, e.g. Gote or White.">Completar a man de %s</string>
 	<string name="isPrivate" comment="Adjective: not public. Heading shown when a user's Insights statistics page is hidden from others, and tooltip of the lock icon on a private tournament.">Privado</string>
@@ -697,7 +697,7 @@
 	<string name="glicko2Rating" comment="Axis title on the rating distribution chart. Glicko-2 is the name of the rating system.">Puntuación Glicko-2</string>
 	<string name="checkYourEmail" comment="Heading and success message telling the reader to look in their email inbox.">Revisa o teu correo</string>
 	<string name="weHaveSentYouAnEmailClickTheLink" comment="Text on the page shown after registration.">Enviámosche un correo electrónico. Preme na ligazón do correo para activares a túa conta.</string>
-	<string name="ifYourEmailMatchesWeHaveSentYouALink" comment="Text shown after requesting a password reset, login link or account reopening.">If your email address matches an eligible account, we\'ve sent you an email with a link.</string>
+	<string name="ifYourEmailMatchesWeHaveSentYouALink" comment="Text shown after requesting a password reset, login link or account reopening.">Se o teu enderezo de correo está asociado a unha conta existente enviámosche un email cunha ligazón.</string>
 	<string name="ifYouDoNotSeeTheEmailCheckOtherPlaces" comment="Help text under a message saying an email was sent; folders are email folders.">Se non ves o correo, revisa noutros cartafoles onde poida estar, coma no lixo, co correo non desexado ou de redes sociais.</string>
 	<string name="byRegisteringYouAgreeToBeBoundByOur" comment="Note under the registration form. %s is a link with the text Terms of Service.">Ó rexistrarte, aceptas os nosos %s.</string>
 	<string name="networkLagBetweenYouAndLishogi" comment="Tooltip on the ping value (network delay) in the user settings dropdown; follows 'PING: '.">Retardo da conexión entre ti e máis Lishogi</string>
@@ -1181,7 +1181,7 @@
 	<string name="tourDurationTooLong" comment="Error in the tournament form.">Reduce a duración do torneo</string>
 	<string name="tourTeamBattleArenaOnly" comment="Error in the tournament form.">A batalla por equipos só admite o formato arena</string>
 	<string name="tourTeamBattleNoCandidates" comment="Error in the tournament form. Candidates are players waiting for the organizer's approval.">A batalla por equipos non admite a opción de só candidatos</string>
-	<string name="tourInvalidMaxPlayers" comment="Error in the tournament form. %s is the largest allowed number of players, e.g. 50.">Número máximo de xogadores non válido: o límite debe ser inferior ó número por defecto do formato (ver Preguntas Frecuentes) e maior ca 1</string>
+	<string name="tourInvalidMaxPlayers" comment="Error in the tournament form. %s is the largest allowed number of players, e.g. 50.">Número máximo de xogadores non válido: debe estar comprendido entre 2 e %s</string>
 	<string name="tourInvalidRatings" comment="Error in the tournament form: the minimum rating is above the maximum.">Puntuacións non válidas</string>
 	<string name="xTournamentStats" comment="Heading of a user's tournament statistics. %s is a username.">Estatísticas de torneo de %s</string>
 	<string name="rankAvgExplanation" comment="Explains the column 'Rank avg' of a user's tournament statistics.">A clasificación media é unha porcentaxe da túa posición no torneo. Canto máis baixa mellor.</string>
