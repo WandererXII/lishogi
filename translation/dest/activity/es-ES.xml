@@ -11,40 +11,40 @@
     <item quantity="other">Ha resuelto %s ejercicios de táctica</item>
   </plurals>
   <plurals name="playedNbGames">
-    <item quantity="one">Ha jugado %1$s partida %2$s</item>
-    <item quantity="other">Ha jugado %1$s partidas %2$s</item>
+    <item quantity="one">Ha jugado %1$s partida (%2$s)</item>
+    <item quantity="other">Ha jugado %1$s partidas (%2$s)</item>
   </plurals>
   <plurals name="postedNbMessages">
     <item quantity="one">Ha publicado %1$s mensaje en %2$s</item>
     <item quantity="other">Ha publicado %1$s mensajes en %2$s</item>
   </plurals>
   <plurals name="playedNbMoves">
-    <item quantity="one">Ha hecho %1$s movimiento</item>
-    <item quantity="other">Ha hecho %1$s movimientos</item>
+    <item quantity="one">Ha hecho %1$s jugada</item>
+    <item quantity="other">Ha hecho %1$s jugadas</item>
   </plurals>
   <plurals name="inNbCorrespondenceGames">
     <item quantity="one">en %1$s partida por correspondencia</item>
     <item quantity="other">en %1$s partidas por correspondencia</item>
   </plurals>
   <plurals name="completedNbGames">
-    <item quantity="one">Ha jugado %s partida por correspondencia</item>
-    <item quantity="other">Ha jugado %s partidas por correspondencia</item>
+    <item quantity="one">Ha terminado %s partida por correspondencia</item>
+    <item quantity="other">Ha terminado %s partidas por correspondencia</item>
   </plurals>
   <plurals name="followedNbPlayers">
-    <item quantity="one">Sigue a %s jugador</item>
-    <item quantity="other">Sigue a %s jugadores</item>
+    <item quantity="one">Ha empezado a seguir a %s jugador</item>
+    <item quantity="other">Ha empezado a seguir a %s jugadores</item>
   </plurals>
   <plurals name="gainedNbFollowers">
-    <item quantity="one">Tiene %s seguidor nuevo</item>
-    <item quantity="other">Tiene %s seguidores nuevos</item>
+    <item quantity="one">Ha ganado %s seguidor nuevo</item>
+    <item quantity="other">Ha ganado %s seguidores nuevos</item>
   </plurals>
   <plurals name="hostedNbSimuls">
-    <item quantity="one">Ha ofrecido %s exhibición simultánea</item>
-    <item quantity="other">Ha ofrecido %s exhibiciones simultáneas</item>
+    <item quantity="one">Ha ofrecido %s sesión de simultáneas</item>
+    <item quantity="other">Ha ofrecido %s sesiones de simultáneas</item>
   </plurals>
   <plurals name="joinedNbSimuls">
-    <item quantity="one">Ha participado en %s exhibición simultánea</item>
-    <item quantity="other">Ha participado en %s exhibiciones simultáneas</item>
+    <item quantity="one">Ha participado en %s sesión de simultáneas</item>
+    <item quantity="other">Ha participado en %s sesiones de simultáneas</item>
   </plurals>
   <plurals name="createdNbStudies">
     <item quantity="one">Ha creado %s estudio</item>
@@ -55,12 +55,12 @@
     <item quantity="other">Ha competido en %s torneos</item>
   </plurals>
   <plurals name="rankedInTournament">
-    <item quantity="one">%1$sº en la clasificación (dentro del %2$s%% mejor) con %3$s partida en %4$s</item>
-    <item quantity="other">%1$sº en la clasificación (dentro del %2$s%% mejor) con %3$s partidas en %4$s</item>
+    <item quantity="one">Puesto %1$s (entre el %2$s %% de los mejores) con %3$s partida en %4$s</item>
+    <item quantity="other">Puesto %1$s (entre el %2$s %% de los mejores) con %3$s partidas en %4$s</item>
   </plurals>
-  <string name="signedUp">Registrado en Lishogi</string>
+  <string name="signedUp">Se ha registrado en lishogi.org</string>
   <plurals name="joinedNbTeams">
-    <item quantity="one">Miembro de %s equipo</item>
-    <item quantity="other">Miembro de %s equipos</item>
+    <item quantity="one">Se ha unido a %s equipo</item>
+    <item quantity="other">Se ha unido a %s equipos</item>
   </plurals>
 </resources>

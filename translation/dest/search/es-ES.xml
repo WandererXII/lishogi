@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="search">Búsqueda</string>
+	<string name="search">Buscar</string>
 	<string name="advancedSearch">Búsqueda avanzada</string>
 	<plurals name="searchInXGames">
-		<item quantity="one">Busca en %s partida</item>
-		<item quantity="other">Busca en %s partidas</item>
+		<item quantity="one">Buscar en %s partida de shogi</item>
+		<item quantity="other">Buscar en %s partidas de shogi</item>
 	</plurals>
 	<plurals name="xGamesFound">
 		<item quantity="one">Se ha encontrado %s partida</item>
@@ -15,19 +15,19 @@
 	<string name="from">Desde</string>
 	<string name="to">Hasta</string>
 	<string name="humanOrComputer">Si el oponente era humano o un ordenador</string>
-	<string name="aiLevel">Nivel I.A</string>
+	<string name="aiLevel">Nivel de la IA</string>
 	<string name="source">Origen</string>
-	<string name="nbTurns">Número de turnos</string>
+	<string name="nbTurns">Número de jugadas</string>
 	<string name="result">Resultado</string>
-	<string name="winnerColor">Color del ganador</string>
+	<string name="winnerColor">Bando ganador</string>
 	<string name="date">Fecha</string>
-	<string name="moves">Movimientos</string>
+	<string name="moves">Jugadas</string>
 	<string name="sortBy">Ordenar por</string>
 	<string name="analysis">Análisis</string>
-	<string name="onlyAnalysed">Solo partidas que tengan un análisis por ordenador disponible</string>
-	<string name="descending">Descendiente</string>
-	<string name="ascending">Ascendiente</string>
-	<string name="permalink">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
-	<string name="averageRatingHelp">The average rating of both players</string>
+	<string name="onlyAnalysed">Solo partidas con análisis por ordenador disponible</string>
+	<string name="descending">Descendente</string>
+	<string name="ascending">Ascendente</string>
+	<string name="permalink">Enlace permanente</string>
+	<string name="oneSearchAtATime">Espere a que termine la búsqueda antes de iniciar otra.</string>
+	<string name="averageRatingHelp">La puntuación media de ambos jugadores</string>
 </resources>

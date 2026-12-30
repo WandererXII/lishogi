@@ -1,73 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="faqAbbreviation">Preguntas frecuentes</string>
+	<string name="faqAbbreviation">FAQ</string>
 	<string name="frequentlyAskedQuestions">Preguntas frecuentes</string>
 	<string name="howCanIContributeToLishogi">¿Cómo puedo contribuir a Lishogi?</string>
-	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi se mantiene mediante donaciones de patrocinadores y los esfuerzos de un equipo de voluntarios.</string>
-	<string name="beingAPatron">Conviértete en un mecenas</string>
-	<string name="otherWaysToContribute">Aquí puedes encontrar muchas otras formas de contribuir a Lishogi.</string>
+	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi se mantiene gracias a las donaciones de sus mecenas y al trabajo de un equipo de voluntarios.</string>
+	<string name="beingAPatron">Hágase mecenas.</string>
+	<string name="otherWaysToContribute">Aquí encontrará muchas otras formas de contribuir a Lishogi.</string>
 	<string name="fairPlay">Juego limpio</string>
-	<string name="whyFlaggedRatingManipulationOrCheater">¿Por qué estoy marcado por manipulación de la puntuación (perder a propósito o no ganar limpiamente) o asistencia informática?</string>
-	<string name="cheatDetectionMethods">Lishogi tiene métodos de detección fuertes y un proceso muy exhaustivo para revisar todas las pruebas antes de tomar una decisión. Normalmente, el proceso implica a muchos moderadores y lleva bastante tiempo. Aparte de la marca en sí, no facilitamos más detalles sobre las pruebas o el proceso de toma de decisiones para casos individuales. Hacerlo haría más fácil evitar la detección en el futuro y abre debates improductivos. Es mejor invertir ese tiempo y esfuerzo en otras cosas importantes. Los usuarios pueden apelar enviando un correo electrónico a %1$s, pero las decisiones rara vez se revierten.</string>
+	<string name="whyFlaggedRatingManipulationOrCheater">¿Por qué se ha marcado mi cuenta por manipular la puntuación (perder a propósito o inflar la puntuación de forma fraudulenta) o por usar un motor?</string>
+	<string name="cheatDetectionMethods">Lishogi cuenta con métodos de detección eficaces y un proceso exhaustivo de revisión de todas las pruebas antes de tomar una decisión. En este proceso suelen participar muchos moderadores y puede llevar bastante tiempo. Aparte de la marca en la cuenta, no damos detalles sobre las pruebas ni sobre cómo se tomó la decisión en casos concretos. Hacerlo facilitaría que se eludiera la detección en el futuro y daría pie a debates improductivos. Es preferible dedicar ese tiempo y esfuerzo a otros casos importantes. Los usuarios pueden apelar enviando un correo electrónico a %1$s, pero rara vez se revocan las decisiones.</string>
 	<string name="whenAmIEligibleRatinRefund">¿En qué casos se me devuelven automáticamente los puntos perdidos contra un tramposo?</string>
-	<string name="ratingRefundExplanation">Un minuto después de marcar a un jugador como tramposo, se toman sus últimas 40 partidas por puntos de los tres últimos días. Si tú fuiste su oponente en esas partidas, perdiste puntos en ellas (bien porque perdiste, bien porque empataste), y tu puntuación no era provisional, entonces se te devuelven puntos. Este reembolso está limitado por tu puntuación máxima y por cómo haya progresado tu puntuación después de aquella partida.
-  (Por ejemplo, si tu puntuación ha subido mucho después de aquellas partidas, puede que no se te devuelvan los puntos o sólo se te devuelvan algunos). La devolución en ningún caso será de más de 150 puntos.</string>
+	<string name="ratingRefundExplanation">Un minuto después de que se marque a un jugador por hacer trampas, Lishogi revisa hasta 40 de sus partidas por puntos más recientes que hayan terminado y que empezaran en los últimos 7 días. Si perdió puntos contra ese jugador en alguna de esas partidas y su puntuación no era provisional en ese momento, es posible que recupere esos puntos.
+  La devolución depende de la puntuación máxima que alcanzó antes de esas pérdidas y de su puntuación actual. Si su puntuación ha subido mucho desde entonces, puede que solo recupere parte de los puntos o que no recupere ninguno. El máximo que se devuelve es de 150 puntos por categoría.</string>
 	<string name="preventLeavingGameWithoutResigning">¿Qué se hace con los jugadores que abandonan las partidas sin rendirse?</string>
-	<string name="leavingGameWithoutResigningExplanation">Si tu oponente abandona habitualmente partidas se le marca como \"prohibido jugar\", lo que significa que está temporalmente suspendido para jugar. Esto no se indica públicamente en su perfil. Si persiste en este comportamiento, la duración de la suspensión aumenta y puede conllevar el cierre de su cuenta.</string>
+	<string name="leavingGameWithoutResigningExplanation">Si su rival cancela partidas o se marcha sin rendirse con frecuencia, se le prohíbe jugar temporalmente. Esta sanción no se muestra en su perfil público. Si persiste en ese comportamiento, la duración de la suspensión aumentará y podría llegar a cerrarse su cuenta.</string>
 	<string name="howCanIBecomeModerator">¿Cómo puedo convertirme en moderador?</string>
-	<string name="youCannotApply">No se puede solicitar ser moderador. Si vemos a alguien que pensamos que sería un buen moderador, nos ponemos en contacto con él directamente.</string>
-	<string name="isCorrespondenceDifferent">¿El ajedrez por correspondencia es diferente del shogi normal?</string>
-	<string name="youCanUseOpeningBookNoEngine">En Lishogi, la principal diferencia en las reglas del shogi por correspondencia es que se permite un libro de aperturas. El uso de motores sigue estando prohibido y dará lugar a que se etiquete al usuario como tramposo. Aunque la ICCF permite el uso del motor en partidas por correspondencia, Lishogi no lo permite.</string>
+	<string name="youCannotApply">No se admiten solicitudes para ser moderador. Si creemos que alguien sería un buen moderador, nos pondremos en contacto con esa persona directamente.</string>
+	<string name="isCorrespondenceDifferent">¿En qué se diferencia el shogi por correspondencia del shogi habitual?</string>
+	<string name="youCanUseOpeningBookNoEngine">En Lishogi, la principal diferencia en las reglas del shogi por correspondencia es que se permite consultar un libro de aperturas. Sigue estando prohibido usar motores y, si lo hace, se marcará su cuenta por recibir ayuda de un motor. Aunque la ICCF permite el uso de motores en partidas por correspondencia, Lishogi no lo permite.</string>
 	<string name="accounts">Cuentas</string>
 	<string name="canIbecomeLM">¿Puedo obtener el título de Maestro Lishogi (LM)?</string>
 	<string name="noUpperCaseDot">No.</string>
-	<string name="lMtitleComesToYouDoNotRequestIt">Este título honorífico no es oficial y sólo existe en Lishogi.
+	<string name="lMtitleComesToYouDoNotRequestIt">Este título honorífico no es oficial y solo existe en Lishogi.
 
-Rara vez lo otorgamos a jugadores muy destacados que son buenos ciudadanos de Lishogi, a nuestra discreción. No obtienes el título de LM, el título de LM te llega. Si cumples los requisitos, recibirás un mensaje nuestro al respecto y la opción de aceptar o rechazar el título.
+Lo concedemos a nuestro criterio en contadas ocasiones a jugadores muy destacados que dan ejemplo en la comunidad de Lishogi. El título de LM no se busca, llega solo. Si cumple los requisitos, le enviaremos un mensaje y podrá aceptar o rechazar el título.
 
-No solicites obtener el título de LM.</string>
+No solicite el título de LM.</string>
 	<string name="whatUsernameCanIchoose">¿Cuál puede ser mi nombre de usuario?</string>
-	<string name="usernamesNotOffensive">En general, los nombres de usuario no deben: ser ofensivos, suplantar a alguien o hacer publicidad. Puedes leer más sobre las %1$s.</string>
+	<string name="usernamesNotOffensive">En general, los nombres de usuario no deben ser ofensivos ni utilizarse para suplantar la identidad de otra persona o hacer publicidad. Puede consultar las %1$s para obtener más información.</string>
 	<string name="guidelines">pautas</string>
 	<string name="lishogiRatings">Puntuaciones de Lishogi</string>
 	<string name="whichRatingSystemUsedByLishogi">¿Qué sistema de puntuación utiliza Lishogi?</string>
-	<string name="ratingSystemUsedByLishogi">Las puntuaciones se calculan utilizando el método de clasificación Glicko-2 desarrollado por Mark Glickman. Es un método de puntuación muy popular y que utilizan muchas organizaciones de ajedrez (la FIDE es un contraejemplo notable, ya que todavía utilizan el sistema de puntuación Elo).
+	<string name="ratingSystemUsedByLishogi">Las puntuaciones se calculan con el método Glicko-2, desarrollado por Mark Glickman. Es un método muy popular que utilizan muchas organizaciones de ajedrez. Una excepción destacada es la FIDE, que aún utiliza el antiguo sistema de puntuación Elo.
 
-En síntesis, las puntuaciones de Glicko usan \"intervalos de confianza\" al calcular y representar tu puntuación. Cuando comienzas a utilizar por primera vez el la página, tu puntuación es de 1500 ± 700. El 1500 representa tu puntuación, y el 700 representa el intervalo de confianza, que es una medida de la incertidumbre que el sistema tiene sobre tu puntuación real.
+Glicko utiliza «intervalos de confianza» para calcular y representar su puntuación. Cuando empieza a usar el sitio, su puntuación inicial es de 1500 ± 700. El 1500 representa su puntuación y el 700, el margen del intervalo de confianza.
 
-Básicamente, el sistema tiene un 90% de seguridad de que tu puntuación está entre 800 y 2200. Es un intervalo muy amplio y poco preciso (hay mucha incertidumbre). Por eso, cuando un jugador acaba de empezar, su puntuación cambiará de forma muy brusca, incluso puede que varios cientos de puntos cada vez. Pero después de algunas partidas contra jugadores más veteranos, el intervalo de confianza se irá reduciendo (el sistema tendrá cada vez más clara cuál es su puntuación exacta), y la cantidad de puntos ganados o perdidos después de cada partida disminuirá.
+En otras palabras, el sistema estima con un 90% de confianza que su puntuación está entre 800 y 2200. El grado de incertidumbre es enorme. Por eso, al principio la puntuación de un jugador puede variar mucho, incluso varios cientos de puntos en una sola partida. Tras unas cuantas partidas contra jugadores con puntuaciones consolidadas, el intervalo de confianza se estrecha y se ganan o pierden menos puntos en cada partida.
 
-Otro punto que cabe señalar es que, si pasa un tiempo sin jugar, el intervalo de confianza volverá aumentar. Esto te permite ganar o perder puntos más rápidamente para igualar cualquier cambio en tu fuerza de juego durante ese tiempo que has pasado sin jugar.</string>
-	<string name="ratingSystemUsedByLishogiDraw">Los empates no afectan a las puntuaciones.</string>
+También conviene tener en cuenta que el intervalo de confianza se amplía con el paso del tiempo. Así podrá ganar o perder puntos más deprisa para que su puntuación refleje los cambios en su nivel de juego durante ese periodo.</string>
+	<string name="ratingSystemUsedByLishogiDraw">Las tablas no afectan a la puntuación.</string>
 	<string name="whatIsProvisionalRating">¿Por qué hay un signo de interrogación (?) junto a una puntuación?</string>
-	<string name="provisionalRatingExplanation">El signo de interrogación significa que la puntuación es provisional. Las razones incluyen:</string>
-	<string name="notPlayedEnoughRatedGamesAgainstX">El jugador aún no ha finalizado suficientes partidas por puntos contra %1$s en la categoría de puntuación.</string>
-	<string name="similarOpponents">oponentes de fuerza similar</string>
-	<string name="notPlayedRecently">El jugador no ha jugado suficientes partidas recientes. Dependiendo de la cantidad de partidas que hayas jugado, puede tardar alrededor de un año de inactividad para que tu puntuación vuelva a ser provisional.</string>
+	<string name="provisionalRatingExplanation">El signo de interrogación indica que la puntuación es provisional. Estos son algunos de los posibles motivos:</string>
+	<string name="notPlayedEnoughRatedGamesAgainstX">El jugador aún no ha terminado suficientes partidas por puntos contra %1$s en esta categoría.</string>
+	<string name="similarOpponents">rivales de nivel similar</string>
+	<string name="notPlayedRecently">El jugador no ha disputado suficientes partidas últimamente. Según el número de partidas que haya jugado, puede hacer falta alrededor de un año de inactividad para que su puntuación vuelva a ser provisional.</string>
 	<string name="ratingDeviationMorethanOneHundredTen">En concreto, significa que la desviación de la puntuación en el sistema Glicko-2 es de 130 o más. La desviación indica el nivel de confianza que tiene el sistema en la puntuación. Cuanto más baja sea la desviación, más estable será la puntuación.</string>
-	<string name="howDoLeaderoardsWork">¿Cómo funcionan los rangos y los tableros de liderazgo?</string>
-	<string name="inOrderToAppearsYouMust">Para llegar al %1$s deberías:</string>
-	<string name="ratingLeaderboards">tablero de liderazgo</string>
-	<string name="havePlayedARatedGameAtLeastOneMonthAgo">haber jugado una partida clasificatoria en el último mes para esta puntuación</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">tener una desviación de la puntuación de como máximo %1$s en shogi estándar y de como máximo %2$s en las variantes,</string>
+	<string name="howDoLeaderoardsWork">¿Cómo funcionan las clasificaciones?</string>
+	<string name="inOrderToAppearsYouMust">Para aparecer en la %1$s debe:</string>
+	<string name="ratingLeaderboards">clasificación por puntuación</string>
+	<string name="havePlayedARatedGameAtLeastOneMonthAgo">haber jugado una partida por puntos en esa categoría durante el último mes,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">tener una desviación de la puntuación de %1$s como máximo en shogi estándar y de %2$s como máximo en las variantes,</string>
 	<string name="beInTopTen">estar entre los 10 primeros de esta clasificación.</string>
-	<string name="clickHereRatingRanks">Haz clic aquí para ver como las puntuaciones se relacionan con los rangos</string>
-	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">El segundo requisito es que los jugadores que ya no usan sus cuentas dejen de poblar los tableros de liderazgo.</string>
-	<string name="whyAreRatingHigher">¿Por qué son más altas las puntuaciones en comparación con otros sitios y organizaciones como FIDE, USCF y el CIC?</string>
-	<string name="whyAreRatingHigherExplanation">Lo mejor es no considerar las puntuaciones como cifras absolutas ni compararlas con otras organizaciones. Diferentes organizaciones tienen diferentes niveles de jugadores, diferentes sistemas de puntuación (Elo, Glicko, Glicko-2 o una versión modificada de los primeros). Estos factores pueden afectar drásticamente los números absolutos (puntuaciones).
+	<string name="clickHereRatingRanks">Haga clic aquí para ver la correspondencia entre puntuaciones y rangos.</string>
+	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">El segundo requisito evita que los jugadores que ya no utilizan sus cuentas sigan apareciendo en las clasificaciones.</string>
+	<string name="whyAreRatingHigher">¿Por qué las puntuaciones son distintas de las de otros sitios y organizaciones como 81Dojo y Shogi Club 24?</string>
+	<string name="whyAreRatingHigherExplanation">Conviene evitar tomar las puntuaciones como cifras absolutas o compararlas con las de otras organizaciones. El nivel de los jugadores y el sistema de puntuación (Elo, Glicko, Glicko-2 o una versión modificada de alguno de ellos) varían de una organización a otra. Estos factores pueden influir mucho en los valores absolutos de las puntuaciones.
 
-Es mejor pensar en las puntuaciones como cifras \"relativas\" (a diferencia de las \"cifras absolutas\"): dentro de un conjunto de jugadores, sus diferencias relativas en las puntuaciones te ayudarán a estimar quién gana/empata/pierde, y con qué frecuencia. Decir \"tengo puntuación X\" significa nada a menos que haya otros jugadores a los que comparar esa puntuación.</string>
-	<string name="howToHideRatingWhilePlaying">¿Cómo ocultar mis puntajes durante las partidas?</string>
-	<string name="enableZenMode">Habilita el modo Zen en %1$s, o presionando %2$s durante una partida.</string>
+Es mejor considerar las puntuaciones como cifras relativas. En un grupo de jugadores, las diferencias de puntuación permiten estimar quién ganará, hará tablas o perderá y con qué frecuencia. Decir «Tengo una puntuación de X» no significa nada si no hay otros jugadores con los que compararse.</string>
+	<string name="howToHideRatingWhilePlaying">¿Cómo puedo ocultar las puntuaciones durante una partida?</string>
+	<string name="enableZenMode">Active el modo zen en las %1$s o pulse %2$s durante una partida.</string>
 	<string name="displayPreferences">preferencias de visualización</string>
-	<string name="connexionLostCanIGetMyRatingBack">He perdido un juego debido a un retraso/desconexión. ¿Puedo recuperar mis puntajes?</string>
-	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Desafortunadamente, no podemos devolver puntajes para las partidas perdidas debido a retraso o desconexión, independientemente de si el problema estaba de tu lado o del nuestro. Sin embargo, esto último es muy raro. También ten en cuenta que cuando Lishogi se reinicia y pierdes el tiempo debido a eso, abortamos el juego para prevenir una pérdida injusta.</string>
+	<string name="connexionLostCanIGetMyRatingBack">He perdido una partida por un problema de latencia o una desconexión. ¿Puedo recuperar los puntos?</string>
+	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Lamentablemente, no podemos devolver los puntos de las partidas perdidas por problemas de latencia o desconexiones, tanto si el problema está en su conexión como si está en nuestro servidor. Esto último es muy poco frecuente. Tenga en cuenta que, si se le agota el tiempo a causa de un reinicio de Lishogi, anulamos la partida para evitar una derrota injusta.</string>
 	<string name="howToThreeDots">Cómo...</string>
-	<string name="enableDisableNotificationPopUps">¿Activar o desactivar ventanas emergentes de notificación?</string>
-	<string name="viewSiteInformationPopUp">Ver ventana emergente de información del sitio</string>
-	<string name="lishogiCanOptionnalySendPopUps">Opcionalmente, Lishogi puede enviar notificaciones emergentes, por ejemplo cuando sea tu turno o hayas recibido un mensaje privado.
+	<string name="enableDisableNotificationPopUps">¿Cómo activo o desactivo las notificaciones emergentes?</string>
+	<string name="viewSiteInformationPopUp">Ventana emergente de información del sitio</string>
+	<string name="lishogiCanOptionnalySendPopUps">Si lo desea, Lishogi puede enviarle notificaciones emergentes, por ejemplo, cuando sea su turno o reciba un mensaje privado.
 
- Haz clic en el icono de bloqueo junto a la dirección de lishogi.org, en la barra de URL de tu navegador.
+Haga clic en el icono del candado que aparece junto a lishogi.org en la barra de direcciones del navegador.
 
- Luego selecciona si permitir o bloquear notificaciones de Lishogi.</string>
+A continuación, elija si quiere permitir o bloquear las notificaciones de Lishogi.</string>
 </resources>

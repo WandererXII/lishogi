@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="broadcasts">Emisiones</string>
-  <string name="upcoming">Próximamente</string>
+  <string name="upcoming">Próximas</string>
 </resources>

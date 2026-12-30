@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Preferencias</string>
+  <string name="settings">Ajustes</string>
   <string name="closeAccount">Cerrar cuenta</string>
-  <string name="closingIsDefinitive">¿Seguro que quieres cerrar tu cuenta?</string>
-  <string name="cantOpenSimilarAccount">No se te permitirá abrir una nueva cuenta con el mismo nombre, ni cambiando letras mayúsculas y minúsculas.</string>
+  <string name="closingIsDefinitive">¿Seguro que quiere cerrar su cuenta?</string>
+  <string name="cantOpenSimilarAccount">No podrá abrir otra cuenta con el mismo nombre, aunque cambie las mayúsculas y minúsculas.</string>
   <string name="changedMindDoNotCloseAccount">He cambiado de opinión, no cierren mi cuenta</string>
-  <string name="closeAccountExplanation">¿Seguro que quieres cerrar tu cuenta? Ya no podrás iniciar sesión. Si más adelante cambias de opinión, podrás reabrir tu cuenta con la dirección de correo electrónico asociada, salvo que se hayan aplicado restricciones a la cuenta o que otra cuenta utilice esa dirección en ese momento.</string>
-  <string name="thisAccountIsClosed">Esta cuenta fue cerrada.</string>
+  <string name="closeAccountExplanation">¿Seguro que quiere cerrar su cuenta? Ya no podrá iniciar sesión. Si más adelante cambia de opinión, podrá reabrirla con la dirección de correo electrónico asociada, salvo que se hayan aplicado restricciones a la cuenta o que otra cuenta utilice esa dirección en ese momento.</string>
+  <string name="thisAccountIsClosed">Esta cuenta está cerrada.</string>
 </resources>
