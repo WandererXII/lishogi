@@ -14,34 +14,34 @@
   <string name="promotedsilver">Beförderter Silbergeneral</string>
   <string name="horse">Pferd</string>
   <string name="dragon">Drache</string>
-  <string comment="Chushogi piece - not tokin" name="promotedpawn">Beförderter Bauer</string>
-  <string comment="Chushogi piece, low priority for translation" name="leopard">Leopard</string>
-  <string comment="Chushogi piece, low priority for translation" name="copper">Bronzegeneral</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephant">Elefant</string>
-  <string comment="Chushogi piece, low priority for translation" name="chariot">Streitwagen</string>
-  <string comment="Chushogi piece, low priority for translation" name="tiger">Tiger</string>
-  <string comment="Chushogi piece, low priority for translation" name="kirin">Kirin</string>
-  <string comment="Chushogi piece, low priority for translation" name="phoenix">Phönix</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemover">Reihenzieher</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmover">Linienzieher</string>
-  <string comment="Chushogi piece, low priority for translation" name="lion">Löwe</string>
-  <string comment="Chushogi piece, low priority for translation" name="queen">Dame</string>
-  <string comment="Chushogi piece, low priority for translation" name="gobetween">Zwischenzieher</string>
-  <string comment="Chushogi piece, low priority for translation" name="whitehorse">Schimmelpferd</string>
-  <string comment="Chushogi piece, low priority for translation" name="lionpromoted">Beförderter Löwe</string>
-  <string comment="Chushogi piece, low priority for translation" name="queenpromoted">Beförderte Dame</string>
-  <string comment="Chushogi piece, low priority for translation" name="bishoppromoted">Beförderter Läufer</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemoverpromoted">Beförderter Reihenzieher</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmoverpromoted">Beförderter Linienzieher</string>
-  <string comment="Chushogi piece, low priority for translation" name="rookpromoted">Beförderter Turm</string>
-  <string comment="Chushogi piece, low priority for translation" name="prince">Prinz</string>
-  <string comment="Chushogi piece, low priority for translation" name="whale">Wal</string>
-  <string comment="Chushogi piece, low priority for translation" name="horsepromoted">Befördertes Pferd</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephantpromoted">Beförderter Elefant</string>
-  <string comment="Chushogi piece, low priority for translation" name="stag">Hirsch</string>
-  <string comment="Chushogi piece, low priority for translation" name="boar">Wildschwein</string>
-  <string comment="Chushogi piece, low priority for translation" name="ox">Ochse</string>
-  <string comment="Chushogi piece, low priority for translation" name="falcon">Falke</string>
-  <string comment="Chushogi piece, low priority for translation" name="eagle">Adler</string>
-  <string comment="Chushogi piece, low priority for translation" name="dragonpromoted">Beförderter Drache</string>
+  <string name="promotedpawn">Beförderter Bauer</string>
+  <string name="leopard">Leopard</string>
+  <string name="copper">Bronzegeneral</string>
+  <string name="elephant">Elefant</string>
+  <string name="chariot">Streitwagen</string>
+  <string name="tiger">Tiger</string>
+  <string name="kirin">Kirin</string>
+  <string name="phoenix">Phönix</string>
+  <string name="sidemover">Reihenzieher</string>
+  <string name="verticalmover">Linienzieher</string>
+  <string name="lion">Löwe</string>
+  <string name="queen">Dame</string>
+  <string name="gobetween">Zwischenzieher</string>
+  <string name="whitehorse">Schimmelpferd</string>
+  <string name="lionpromoted">Beförderter Löwe</string>
+  <string name="queenpromoted">Beförderte Dame</string>
+  <string name="bishoppromoted">Beförderter Läufer</string>
+  <string name="sidemoverpromoted">Beförderter Reihenzieher</string>
+  <string name="verticalmoverpromoted">Beförderter Linienzieher</string>
+  <string name="rookpromoted">Beförderter Turm</string>
+  <string name="prince">Prinz</string>
+  <string name="whale">Wal</string>
+  <string name="horsepromoted">Befördertes Pferd</string>
+  <string name="elephantpromoted">Beförderter Elefant</string>
+  <string name="stag">Hirsch</string>
+  <string name="boar">Wildschwein</string>
+  <string name="ox">Ochse</string>
+  <string name="falcon">Falke</string>
+  <string name="eagle">Adler</string>
+  <string name="dragonpromoted">Beförderter Drache</string>
 </resources>

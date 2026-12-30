@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="playAgain" comment="Button (imperative) that restarts a finished interactive study lesson.">Rigioca</string>
-  <string name="score" comment="Noun: heading of the score box in the coordinate trainer.">Punteggio</string>
+  <string name="playAgain">Rigioca</string>
+  <string name="score">Punteggio</string>
 </resources>

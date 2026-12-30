@@ -14,34 +14,34 @@
   <string name="promotedsilver">Promowany srebrny</string>
   <string name="horse">Koń</string>
   <string name="dragon">Smok</string>
-  <string comment="Chushogi piece - not tokin" name="promotedpawn">Promowany pionek</string>
-  <string comment="Chushogi piece, low priority for translation" name="leopard">Lampart</string>
-  <string comment="Chushogi piece, low priority for translation" name="copper">Miedziany</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephant">Słoń</string>
-  <string comment="Chushogi piece, low priority for translation" name="chariot">Rydwan</string>
-  <string comment="Chushogi piece, low priority for translation" name="tiger">Tygrys</string>
-  <string comment="Chushogi piece, low priority for translation" name="kirin">Kirin</string>
-  <string comment="Chushogi piece, low priority for translation" name="phoenix">Feniks</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemover">Poziomochodzący</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmover">Pionowochodzący</string>
-  <string comment="Chushogi piece, low priority for translation" name="lion">Lew</string>
-  <string comment="Chushogi piece, low priority for translation" name="queen">Hetman</string>
-  <string comment="Chushogi piece, low priority for translation" name="gobetween">Pośrednik</string>
-  <string comment="Chushogi piece, low priority for translation" name="whitehorse">Biały koń</string>
-  <string comment="Chushogi piece, low priority for translation" name="lionpromoted">Promowany lew</string>
-  <string comment="Chushogi piece, low priority for translation" name="queenpromoted">Promowany hetman</string>
-  <string comment="Chushogi piece, low priority for translation" name="bishoppromoted">Promowany goniec</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemoverpromoted">Promowany poziomochodzący</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmoverpromoted">Promowany pionowochodzący</string>
-  <string comment="Chushogi piece, low priority for translation" name="rookpromoted">Promowana wieża</string>
-  <string comment="Chushogi piece, low priority for translation" name="prince">Książę</string>
-  <string comment="Chushogi piece, low priority for translation" name="whale">Wieloryb</string>
-  <string comment="Chushogi piece, low priority for translation" name="horsepromoted">Promowany koń</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephantpromoted">Promowany słoń</string>
-  <string comment="Chushogi piece, low priority for translation" name="stag">Jeleń</string>
-  <string comment="Chushogi piece, low priority for translation" name="boar">Dzik</string>
-  <string comment="Chushogi piece, low priority for translation" name="ox">Wół</string>
-  <string comment="Chushogi piece, low priority for translation" name="falcon">Sokół</string>
-  <string comment="Chushogi piece, low priority for translation" name="eagle">Orzeł</string>
-  <string comment="Chushogi piece, low priority for translation" name="dragonpromoted">Promowany smok</string>
+  <string name="promotedpawn">Promowany pionek</string>
+  <string name="leopard">Lampart</string>
+  <string name="copper">Miedziany</string>
+  <string name="elephant">Słoń</string>
+  <string name="chariot">Rydwan</string>
+  <string name="tiger">Tygrys</string>
+  <string name="kirin">Kirin</string>
+  <string name="phoenix">Feniks</string>
+  <string name="sidemover">Poziomochodzący</string>
+  <string name="verticalmover">Pionowochodzący</string>
+  <string name="lion">Lew</string>
+  <string name="queen">Hetman</string>
+  <string name="gobetween">Pośrednik</string>
+  <string name="whitehorse">Biały koń</string>
+  <string name="lionpromoted">Promowany lew</string>
+  <string name="queenpromoted">Promowany hetman</string>
+  <string name="bishoppromoted">Promowany goniec</string>
+  <string name="sidemoverpromoted">Promowany poziomochodzący</string>
+  <string name="verticalmoverpromoted">Promowany pionowochodzący</string>
+  <string name="rookpromoted">Promowana wieża</string>
+  <string name="prince">Książę</string>
+  <string name="whale">Wieloryb</string>
+  <string name="horsepromoted">Promowany koń</string>
+  <string name="elephantpromoted">Promowany słoń</string>
+  <string name="stag">Jeleń</string>
+  <string name="boar">Dzik</string>
+  <string name="ox">Wół</string>
+  <string name="falcon">Sokół</string>
+  <string name="eagle">Orzeł</string>
+  <string name="dragonpromoted">Promowany smok</string>
 </resources>

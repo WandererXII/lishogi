@@ -14,34 +14,34 @@
   <string name="promotedsilver">Terfi edilmiş gümüş general</string>
   <string name="horse">Şövalye</string>
   <string name="dragon">Ejderha</string>
-  <string comment="Chushogi piece - not tokin" name="promotedpawn">Terfi edilmiş piyon</string>
-  <string comment="Chushogi piece, low priority for translation" name="leopard">Leopar</string>
-  <string comment="Chushogi piece, low priority for translation" name="copper">Bakır General</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephant">Fil (chushogi)</string>
-  <string comment="Chushogi piece, low priority for translation" name="chariot">Savaş Arabası</string>
-  <string comment="Chushogi piece, low priority for translation" name="tiger">Kaplan</string>
-  <string comment="Chushogi piece, low priority for translation" name="kirin">Kirin</string>
-  <string comment="Chushogi piece, low priority for translation" name="phoenix">Anka</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemover">Yan gidici</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmover">Dikey gidici</string>
-  <string comment="Chushogi piece, low priority for translation" name="lion">Aslan</string>
-  <string comment="Chushogi piece, low priority for translation" name="queen">Vezir</string>
-  <string comment="Chushogi piece, low priority for translation" name="gobetween">Arasında giden</string>
-  <string comment="Chushogi piece, low priority for translation" name="whitehorse">Beyaz At</string>
-  <string comment="Chushogi piece, low priority for translation" name="lionpromoted">Terfi ettirilmiş aslan</string>
-  <string comment="Chushogi piece, low priority for translation" name="queenpromoted">Terfi edilmiş vezir</string>
-  <string comment="Chushogi piece, low priority for translation" name="bishoppromoted">Terfi edilmiş fil</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemoverpromoted">Terfi edilmiş yan gidici</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmoverpromoted">Terfi edilmiş dikey gidici</string>
-  <string comment="Chushogi piece, low priority for translation" name="rookpromoted">Terfi edilmiş kale</string>
-  <string comment="Chushogi piece, low priority for translation" name="prince">Prens</string>
-  <string comment="Chushogi piece, low priority for translation" name="whale">Balina</string>
-  <string comment="Chushogi piece, low priority for translation" name="horsepromoted">Terfi edilmiş şövalye</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephantpromoted">Terfi edilmiş fil (chushogi)</string>
-  <string comment="Chushogi piece, low priority for translation" name="stag">Geyik</string>
-  <string comment="Chushogi piece, low priority for translation" name="boar">Ayı</string>
-  <string comment="Chushogi piece, low priority for translation" name="ox">Öküz</string>
-  <string comment="Chushogi piece, low priority for translation" name="falcon">Şahin</string>
-  <string comment="Chushogi piece, low priority for translation" name="eagle">Kartal</string>
-  <string comment="Chushogi piece, low priority for translation" name="dragonpromoted">Terfi edilmiş ejderha</string>
+  <string name="promotedpawn">Terfi edilmiş piyon</string>
+  <string name="leopard">Leopar</string>
+  <string name="copper">Bakır General</string>
+  <string name="elephant">Fil (chushogi)</string>
+  <string name="chariot">Savaş Arabası</string>
+  <string name="tiger">Kaplan</string>
+  <string name="kirin">Kirin</string>
+  <string name="phoenix">Anka</string>
+  <string name="sidemover">Yan gidici</string>
+  <string name="verticalmover">Dikey gidici</string>
+  <string name="lion">Aslan</string>
+  <string name="queen">Vezir</string>
+  <string name="gobetween">Arasında giden</string>
+  <string name="whitehorse">Beyaz At</string>
+  <string name="lionpromoted">Terfi ettirilmiş aslan</string>
+  <string name="queenpromoted">Terfi edilmiş vezir</string>
+  <string name="bishoppromoted">Terfi edilmiş fil</string>
+  <string name="sidemoverpromoted">Terfi edilmiş yan gidici</string>
+  <string name="verticalmoverpromoted">Terfi edilmiş dikey gidici</string>
+  <string name="rookpromoted">Terfi edilmiş kale</string>
+  <string name="prince">Prens</string>
+  <string name="whale">Balina</string>
+  <string name="horsepromoted">Terfi edilmiş şövalye</string>
+  <string name="elephantpromoted">Terfi edilmiş fil (chushogi)</string>
+  <string name="stag">Geyik</string>
+  <string name="boar">Ayı</string>
+  <string name="ox">Öküz</string>
+  <string name="falcon">Şahin</string>
+  <string name="eagle">Kartal</string>
+  <string name="dragonpromoted">Terfi edilmiş ejderha</string>
 </resources>

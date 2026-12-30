@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">Координати</string>
-	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">Координатне тренування</string>
-	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">Середній рахунок за %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">Знання координат шахівниці - дуже важлива навичка у шьоґі:</string>
-	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">Усі курси і вправи використовують якийсь вид шьоґі нотації, ви можете вибрати між японською та західною.</string>
-	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">Це спрощує розмову з друзями-шьоґістами, бо Ви обидва розумієте «мову шьоґі».</string>
-	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">Ви можете більш ефективно аналізувати ігри, якщо вам не потрібно шукати назви квадратів.</string>
-	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">Назви квадратів з\'являються на дошці, де Ви повинні натиснути конкретний квадрат. У вас є 30 секунд, щоб визначити якомога більше квадратів!</string>
-	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">Розпочати тренування</string>
-	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
+	<string name="coordinates">Координати</string>
+	<string name="coordinateTraining">Координатне тренування</string>
+	<string name="averageScoreAsXY">Середній рахунок за %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Знання координат шахівниці - дуже важлива навичка у шьоґі:</string>
+	<string name="mostShogiCourses">Усі курси і вправи використовують якийсь вид шьоґі нотації, ви можете вибрати між японською та західною.</string>
+	<string name="talkToYourShogiFriends">Це спрощує розмову з друзями-шьоґістами, бо Ви обидва розумієте «мову шьоґі».</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Ви можете більш ефективно аналізувати ігри, якщо вам не потрібно шукати назви квадратів.</string>
+	<string name="aSquareNameAppears">Назви квадратів з\'являються на дошці, де Ви повинні натиснути конкретний квадрат. У вас є 30 секунд, щоб визначити якомога більше квадратів!</string>
+	<string name="startTraining">Розпочати тренування</string>
+	<string name="stopTraining">Stop training</string>
 </resources>

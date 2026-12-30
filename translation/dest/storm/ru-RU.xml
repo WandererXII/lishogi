@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="playAgain" comment="Button (imperative) that restarts a finished interactive study lesson.">Сыграть ещё раз</string>
-  <string name="score" comment="Noun: heading of the score box in the coordinate trainer.">Очки</string>
+  <string name="playAgain">Сыграть ещё раз</string>
+  <string name="score">Очки</string>
 </resources>

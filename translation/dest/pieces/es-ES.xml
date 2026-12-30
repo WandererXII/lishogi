@@ -14,34 +14,34 @@
   <string name="promotedsilver">Plata coronada</string>
   <string name="horse">Caballo</string>
   <string name="dragon">Dragón</string>
-  <string comment="Chushogi piece - not tokin" name="promotedpawn">Peón coronado</string>
-  <string comment="Chushogi piece, low priority for translation" name="leopard">Leopardo</string>
-  <string comment="Chushogi piece, low priority for translation" name="copper">Cobre</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephant">Elefante</string>
-  <string comment="Chushogi piece, low priority for translation" name="chariot">Carro</string>
-  <string comment="Chushogi piece, low priority for translation" name="tiger">Tigre</string>
-  <string comment="Chushogi piece, low priority for translation" name="kirin">Kirin</string>
-  <string comment="Chushogi piece, low priority for translation" name="phoenix">Fénix</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemover">Andador lateral</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmover">Andador vertical</string>
-  <string comment="Chushogi piece, low priority for translation" name="lion">León</string>
-  <string comment="Chushogi piece, low priority for translation" name="queen">Reina</string>
-  <string comment="Chushogi piece, low priority for translation" name="gobetween">Medianero</string>
-  <string comment="Chushogi piece, low priority for translation" name="whitehorse">Caballo blanco</string>
-  <string comment="Chushogi piece, low priority for translation" name="lionpromoted">León coronado</string>
-  <string comment="Chushogi piece, low priority for translation" name="queenpromoted">Reina coronada</string>
-  <string comment="Chushogi piece, low priority for translation" name="bishoppromoted">Alfil coronado</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemoverpromoted">Andador lateral coronado</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmoverpromoted">Andador vertical coronado</string>
-  <string comment="Chushogi piece, low priority for translation" name="rookpromoted">Torre coronada</string>
-  <string comment="Chushogi piece, low priority for translation" name="prince">Príncipe</string>
-  <string comment="Chushogi piece, low priority for translation" name="whale">Ballena</string>
-  <string comment="Chushogi piece, low priority for translation" name="horsepromoted">Caballo coronado</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephantpromoted">Elefante coronado</string>
-  <string comment="Chushogi piece, low priority for translation" name="stag">Ciervo</string>
-  <string comment="Chushogi piece, low priority for translation" name="boar">Jabalí</string>
-  <string comment="Chushogi piece, low priority for translation" name="ox">Buey</string>
-  <string comment="Chushogi piece, low priority for translation" name="falcon">Halcón</string>
-  <string comment="Chushogi piece, low priority for translation" name="eagle">Águila</string>
-  <string comment="Chushogi piece, low priority for translation" name="dragonpromoted">Dragón coronado</string>
+  <string name="promotedpawn">Peón coronado</string>
+  <string name="leopard">Leopardo</string>
+  <string name="copper">Cobre</string>
+  <string name="elephant">Elefante</string>
+  <string name="chariot">Carro</string>
+  <string name="tiger">Tigre</string>
+  <string name="kirin">Kirin</string>
+  <string name="phoenix">Fénix</string>
+  <string name="sidemover">Andador lateral</string>
+  <string name="verticalmover">Andador vertical</string>
+  <string name="lion">León</string>
+  <string name="queen">Reina</string>
+  <string name="gobetween">Medianero</string>
+  <string name="whitehorse">Caballo blanco</string>
+  <string name="lionpromoted">León coronado</string>
+  <string name="queenpromoted">Reina coronada</string>
+  <string name="bishoppromoted">Alfil coronado</string>
+  <string name="sidemoverpromoted">Andador lateral coronado</string>
+  <string name="verticalmoverpromoted">Andador vertical coronado</string>
+  <string name="rookpromoted">Torre coronada</string>
+  <string name="prince">Príncipe</string>
+  <string name="whale">Ballena</string>
+  <string name="horsepromoted">Caballo coronado</string>
+  <string name="elephantpromoted">Elefante coronado</string>
+  <string name="stag">Ciervo</string>
+  <string name="boar">Jabalí</string>
+  <string name="ox">Buey</string>
+  <string name="falcon">Halcón</string>
+  <string name="eagle">Águila</string>
+  <string name="dragonpromoted">Dragón coronado</string>
 </resources>

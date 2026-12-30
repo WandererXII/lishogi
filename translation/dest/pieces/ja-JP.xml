@@ -14,34 +14,34 @@
   <string name="promotedsilver">成銀</string>
   <string name="horse">竜馬</string>
   <string name="dragon">竜王</string>
-  <string comment="Chushogi piece - not tokin" name="promotedpawn">と金</string>
-  <string comment="Chushogi piece, low priority for translation" name="leopard">猛豹</string>
-  <string comment="Chushogi piece, low priority for translation" name="copper">銅将</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephant">醉象</string>
-  <string comment="Chushogi piece, low priority for translation" name="chariot">反車</string>
-  <string comment="Chushogi piece, low priority for translation" name="tiger">盲虎</string>
-  <string comment="Chushogi piece, low priority for translation" name="kirin">麒麟</string>
-  <string comment="Chushogi piece, low priority for translation" name="phoenix">鳳凰</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemover">横行</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmover">竪行</string>
-  <string comment="Chushogi piece, low priority for translation" name="lion">獅子</string>
-  <string comment="Chushogi piece, low priority for translation" name="queen">奔王</string>
-  <string comment="Chushogi piece, low priority for translation" name="gobetween">仲人</string>
-  <string comment="Chushogi piece, low priority for translation" name="whitehorse">白駒</string>
-  <string comment="Chushogi piece, low priority for translation" name="lionpromoted">獅子（成）</string>
-  <string comment="Chushogi piece, low priority for translation" name="queenpromoted">奔王（成）</string>
-  <string comment="Chushogi piece, low priority for translation" name="bishoppromoted">角行（成）</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemoverpromoted">横行（成）</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmoverpromoted">竪行（成）</string>
-  <string comment="Chushogi piece, low priority for translation" name="rookpromoted">飛車（成）</string>
-  <string comment="Chushogi piece, low priority for translation" name="prince">太子</string>
-  <string comment="Chushogi piece, low priority for translation" name="whale">鯨鯢</string>
-  <string comment="Chushogi piece, low priority for translation" name="horsepromoted">竜馬（成）</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephantpromoted">醉象（成）</string>
-  <string comment="Chushogi piece, low priority for translation" name="stag">飛鹿</string>
-  <string comment="Chushogi piece, low priority for translation" name="boar">奔猪</string>
-  <string comment="Chushogi piece, low priority for translation" name="ox">飛牛</string>
-  <string comment="Chushogi piece, low priority for translation" name="falcon">角鷹</string>
-  <string comment="Chushogi piece, low priority for translation" name="eagle">飛鷲</string>
-  <string comment="Chushogi piece, low priority for translation" name="dragonpromoted">竜王（成）</string>
+  <string name="promotedpawn">と金</string>
+  <string name="leopard">猛豹</string>
+  <string name="copper">銅将</string>
+  <string name="elephant">醉象</string>
+  <string name="chariot">反車</string>
+  <string name="tiger">盲虎</string>
+  <string name="kirin">麒麟</string>
+  <string name="phoenix">鳳凰</string>
+  <string name="sidemover">横行</string>
+  <string name="verticalmover">竪行</string>
+  <string name="lion">獅子</string>
+  <string name="queen">奔王</string>
+  <string name="gobetween">仲人</string>
+  <string name="whitehorse">白駒</string>
+  <string name="lionpromoted">獅子（成）</string>
+  <string name="queenpromoted">奔王（成）</string>
+  <string name="bishoppromoted">角行（成）</string>
+  <string name="sidemoverpromoted">横行（成）</string>
+  <string name="verticalmoverpromoted">竪行（成）</string>
+  <string name="rookpromoted">飛車（成）</string>
+  <string name="prince">太子</string>
+  <string name="whale">鯨鯢</string>
+  <string name="horsepromoted">竜馬（成）</string>
+  <string name="elephantpromoted">醉象（成）</string>
+  <string name="stag">飛鹿</string>
+  <string name="boar">奔猪</string>
+  <string name="ox">飛牛</string>
+  <string name="falcon">角鷹</string>
+  <string name="eagle">飛鷲</string>
+  <string name="dragonpromoted">竜王（成）</string>
 </resources>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">Tầm nhìn</string>
-	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">Luyện tập tầm nhìn</string>
-	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">Điểm trung bình quân %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">Biết tọa độ của bàn cờ Shogi là một kỹ năng quan trọng:</string>
-	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">Tất cả các bài học hay bài tập về Shogi đều sử dụng kí hiệu. Bạn có thể lựa chọn kí hiệu của Nhật Bản hoặc của phương Tây.</string>
-	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">Nó giúp cho bạn dễ nói chuyện với bạn cờ hơn do cả hai đã hiểu \"ngôn ngữ của cờ Shogi\".</string>
-	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">Bạn sẽ phân tích ván cờ hiệu quả hơn nếu bạn có thể tìm ra ngay ô của quân cờ từ tọa độ.</string>
-	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">Từng tọa độ sẽ xuất hiện trên bàn cờ và bạn phải chọn đúng ô cờ. Bạn có 30 giây để xác định nhiều ô cờ nhất có thể!</string>
-	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">Bắt đầu luyện tập</string>
-	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
+	<string name="coordinates">Tầm nhìn</string>
+	<string name="coordinateTraining">Luyện tập tầm nhìn</string>
+	<string name="averageScoreAsXY">Điểm trung bình quân %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Biết tọa độ của bàn cờ Shogi là một kỹ năng quan trọng:</string>
+	<string name="mostShogiCourses">Tất cả các bài học hay bài tập về Shogi đều sử dụng kí hiệu. Bạn có thể lựa chọn kí hiệu của Nhật Bản hoặc của phương Tây.</string>
+	<string name="talkToYourShogiFriends">Nó giúp cho bạn dễ nói chuyện với bạn cờ hơn do cả hai đã hiểu \"ngôn ngữ của cờ Shogi\".</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Bạn sẽ phân tích ván cờ hiệu quả hơn nếu bạn có thể tìm ra ngay ô của quân cờ từ tọa độ.</string>
+	<string name="aSquareNameAppears">Từng tọa độ sẽ xuất hiện trên bàn cờ và bạn phải chọn đúng ô cờ. Bạn có 30 giây để xác định nhiều ô cờ nhất có thể!</string>
+	<string name="startTraining">Bắt đầu luyện tập</string>
+	<string name="stopTraining">Stop training</string>
 </resources>

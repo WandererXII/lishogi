@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">निर्देशांक</string>
-	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">निर्देशांक प्रशिक्षण</string>
-	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">Average score as %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">शोगी बोर्ड निर्देशांक जानना एक बहुत महत्वपूर्ण शोगी कौशल है:</string>
-	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">सभी शोगी पाठ्यक्रम और अभ्यास किसी प्रकार के शोगी अंकन का उपयोग करते हैं। आप जापानी और पश्चिमी के बीच चुन सकते हैं।</string>
-	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">यह आपके शोगी मित्रों से बात करना आसान बनाता है, क्योंकि आप दोनों \"शोगी की भाषा\" को समझते हैं।</string>
-	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">यदि आप वर्ग के नामों की खोज करने की आवश्यकता नहीं है, तो आप एक गेम को और अधिक प्रभावी ढंग से विश्लेषण कर सकते हैं।</string>
-	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">बोर्ड पर एक स्क्वायर नाम दिखाई देता है और आपको सही वर्ग पर क्लिक करना होगा। आपके पास जितना संभव हो उतने वर्गों को पहचानने में 30 सेकंड हैं!</string>
-	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">प्रशिक्षण शुरू करो</string>
-	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
+	<string name="coordinates">निर्देशांक</string>
+	<string name="coordinateTraining">निर्देशांक प्रशिक्षण</string>
+	<string name="averageScoreAsXY">Average score as %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">शोगी बोर्ड निर्देशांक जानना एक बहुत महत्वपूर्ण शोगी कौशल है:</string>
+	<string name="mostShogiCourses">सभी शोगी पाठ्यक्रम और अभ्यास किसी प्रकार के शोगी अंकन का उपयोग करते हैं। आप जापानी और पश्चिमी के बीच चुन सकते हैं।</string>
+	<string name="talkToYourShogiFriends">यह आपके शोगी मित्रों से बात करना आसान बनाता है, क्योंकि आप दोनों \"शोगी की भाषा\" को समझते हैं।</string>
+	<string name="youCanAnalyseAGameMoreEffectively">यदि आप वर्ग के नामों की खोज करने की आवश्यकता नहीं है, तो आप एक गेम को और अधिक प्रभावी ढंग से विश्लेषण कर सकते हैं।</string>
+	<string name="aSquareNameAppears">बोर्ड पर एक स्क्वायर नाम दिखाई देता है और आपको सही वर्ग पर क्लिक करना होगा। आपके पास जितना संभव हो उतने वर्गों को पहचानने में 30 सेकंड हैं!</string>
+	<string name="startTraining">प्रशिक्षण शुरू करो</string>
+	<string name="stopTraining">Stop training</string>
 </resources>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">Coordonnées</string>
-	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">Entrainement des coordonnées</string>
-	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">Moyenne %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">Connaître les coordonnées des cases du shogiban est une compétence clé :</string>
-	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">Tous les cours et les exercices de shogi utilisent un système de notation. Vous pouvez choisir entre le système japonais et le système occidental.</string>
-	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">Cela facilite la communication avec vos amis, puisque vous comprenez tous les deux \"la langue du shogi\".</string>
-	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">L\'analyse des parties est facilité si vous visualisez l\'emplacement des cases.</string>
-	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">Les coordonnées d\'une case apparaissent sur l\'échiquier, à vous de cliquer sur son emplacement correct. Vous avez 30 secondes pour trouver un maximum de cases possibles !</string>
-	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">Démarrer l\'entrainement</string>
-	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
+	<string name="coordinates">Coordonnées</string>
+	<string name="coordinateTraining">Entrainement des coordonnées</string>
+	<string name="averageScoreAsXY">Moyenne %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Connaître les coordonnées des cases du shogiban est une compétence clé :</string>
+	<string name="mostShogiCourses">Tous les cours et les exercices de shogi utilisent un système de notation. Vous pouvez choisir entre le système japonais et le système occidental.</string>
+	<string name="talkToYourShogiFriends">Cela facilite la communication avec vos amis, puisque vous comprenez tous les deux \"la langue du shogi\".</string>
+	<string name="youCanAnalyseAGameMoreEffectively">L\'analyse des parties est facilité si vous visualisez l\'emplacement des cases.</string>
+	<string name="aSquareNameAppears">Les coordonnées d\'une case apparaissent sur l\'échiquier, à vous de cliquer sur son emplacement correct. Vous avez 30 secondes pour trouver un maximum de cases possibles !</string>
+	<string name="startTraining">Démarrer l\'entrainement</string>
+	<string name="stopTraining">Stop training</string>
 </resources>

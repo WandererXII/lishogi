@@ -14,34 +14,34 @@
   <string name="promotedsilver">Argent promu</string>
   <string name="horse">Pégase</string>
   <string name="dragon">Dragon</string>
-  <string comment="Chushogi piece - not tokin" name="promotedpawn">Pion promu</string>
-  <string comment="Chushogi piece, low priority for translation" name="leopard">Léopard</string>
-  <string comment="Chushogi piece, low priority for translation" name="copper">Bronze</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephant">Éléphant</string>
-  <string comment="Chushogi piece, low priority for translation" name="chariot">Chariot</string>
-  <string comment="Chushogi piece, low priority for translation" name="tiger">Tigre</string>
-  <string comment="Chushogi piece, low priority for translation" name="kirin">Kirin</string>
-  <string comment="Chushogi piece, low priority for translation" name="phoenix">Phénix</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemover">Déplaceur horizontal</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmover">Déplaceur vertical</string>
-  <string comment="Chushogi piece, low priority for translation" name="lion">Lion</string>
-  <string comment="Chushogi piece, low priority for translation" name="queen">Dame</string>
-  <string comment="Chushogi piece, low priority for translation" name="gobetween">Intermédiaire</string>
-  <string comment="Chushogi piece, low priority for translation" name="whitehorse">Cheval blanc</string>
-  <string comment="Chushogi piece, low priority for translation" name="lionpromoted">Lion promu</string>
-  <string comment="Chushogi piece, low priority for translation" name="queenpromoted">Dame promue</string>
-  <string comment="Chushogi piece, low priority for translation" name="bishoppromoted">Fou promu</string>
-  <string comment="Chushogi piece, low priority for translation" name="sidemoverpromoted">Déplaceur horizontal promu</string>
-  <string comment="Chushogi piece, low priority for translation" name="verticalmoverpromoted">Déplaceur vertical promu</string>
-  <string comment="Chushogi piece, low priority for translation" name="rookpromoted">Tour promue</string>
-  <string comment="Chushogi piece, low priority for translation" name="prince">Prince</string>
-  <string comment="Chushogi piece, low priority for translation" name="whale">Baleine</string>
-  <string comment="Chushogi piece, low priority for translation" name="horsepromoted">Pégase promu</string>
-  <string comment="Chushogi piece, low priority for translation" name="elephantpromoted">Éléphant promu</string>
-  <string comment="Chushogi piece, low priority for translation" name="stag">Cerf</string>
-  <string comment="Chushogi piece, low priority for translation" name="boar">Sanglier</string>
-  <string comment="Chushogi piece, low priority for translation" name="ox">Bœuf</string>
-  <string comment="Chushogi piece, low priority for translation" name="falcon">Faucon</string>
-  <string comment="Chushogi piece, low priority for translation" name="eagle">Aigle</string>
-  <string comment="Chushogi piece, low priority for translation" name="dragonpromoted">Dragon promu</string>
+  <string name="promotedpawn">Pion promu</string>
+  <string name="leopard">Léopard</string>
+  <string name="copper">Bronze</string>
+  <string name="elephant">Éléphant</string>
+  <string name="chariot">Chariot</string>
+  <string name="tiger">Tigre</string>
+  <string name="kirin">Kirin</string>
+  <string name="phoenix">Phénix</string>
+  <string name="sidemover">Déplaceur horizontal</string>
+  <string name="verticalmover">Déplaceur vertical</string>
+  <string name="lion">Lion</string>
+  <string name="queen">Dame</string>
+  <string name="gobetween">Intermédiaire</string>
+  <string name="whitehorse">Cheval blanc</string>
+  <string name="lionpromoted">Lion promu</string>
+  <string name="queenpromoted">Dame promue</string>
+  <string name="bishoppromoted">Fou promu</string>
+  <string name="sidemoverpromoted">Déplaceur horizontal promu</string>
+  <string name="verticalmoverpromoted">Déplaceur vertical promu</string>
+  <string name="rookpromoted">Tour promue</string>
+  <string name="prince">Prince</string>
+  <string name="whale">Baleine</string>
+  <string name="horsepromoted">Pégase promu</string>
+  <string name="elephantpromoted">Éléphant promu</string>
+  <string name="stag">Cerf</string>
+  <string name="boar">Sanglier</string>
+  <string name="ox">Bœuf</string>
+  <string name="falcon">Faucon</string>
+  <string name="eagle">Aigle</string>
+  <string name="dragonpromoted">Dragon promu</string>
 </resources>

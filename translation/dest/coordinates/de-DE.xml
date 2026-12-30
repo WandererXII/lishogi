@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">Koordinaten</string>
-	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">Koordinatentraining</string>
-	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">Durchschnittliche Punktzahl als %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">Das Shogibrett Koordinatensystem zu beherrschen ist eine wichtige Fähigkeit:</string>
-	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">Alle Shogi-Kurse und Übungen verwenden eine Art Shogi-Notation. Du kannst dich zwischen die Japanische und Westliche Version Entscheiden.</string>
-	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">Es macht es einfacher, dich mit deinen Shogifreunden zu unterhalten, da ihr beide die \"Shogisprache\" versteht.</string>
-	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">Du kannst ein Spiel effektiver analysieren, wenn du nicht immer nach den Feldbezeichnungen suchen musst.</string>
-	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">Der Feldname wird auf dem Brett angezeigt und du musst auf das zugehörige Feld klicken. Du hast 30 Sekunden, um möglichst viele Felder zu erkennen!</string>
-	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">Training beginnen</string>
-	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
+	<string name="coordinates">Koordinaten</string>
+	<string name="coordinateTraining">Koordinatentraining</string>
+	<string name="averageScoreAsXY">Durchschnittliche Punktzahl als %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Das Shogibrett Koordinatensystem zu beherrschen ist eine wichtige Fähigkeit:</string>
+	<string name="mostShogiCourses">Alle Shogi-Kurse und Übungen verwenden eine Art Shogi-Notation. Du kannst dich zwischen die Japanische und Westliche Version Entscheiden.</string>
+	<string name="talkToYourShogiFriends">Es macht es einfacher, dich mit deinen Shogifreunden zu unterhalten, da ihr beide die \"Shogisprache\" versteht.</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Du kannst ein Spiel effektiver analysieren, wenn du nicht immer nach den Feldbezeichnungen suchen musst.</string>
+	<string name="aSquareNameAppears">Der Feldname wird auf dem Brett angezeigt und du musst auf das zugehörige Feld klicken. Du hast 30 Sekunden, um möglichst viele Felder zu erkennen!</string>
+	<string name="startTraining">Training beginnen</string>
+	<string name="stopTraining">Stop training</string>
 </resources>

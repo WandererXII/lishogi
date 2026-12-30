@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">Coordenadas</string>
-	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">Adestramento de coordenadas</string>
-	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">Puntuación media con %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">Coñecer as coordenadas do taboleiro de shogi é unha habilidade moi importante:</string>
-	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">Todos os cursos e exercicios de shogi empregan algún tipo de notación. Podes escoller entre a notación xaponesa ou a occidental.</string>
-	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">Isto facilita a comunicación con outros xogadores, xa que todos entendedes a \"linguaxe do shogi\".</string>
-	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">Podes analizar unha partida con máis eficacia se recoñeces con rapidez as coordenadas.</string>
-	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">Unhas coordenadas aparecen no taboleiro e debes facer clic no cadro correspondente. Tes 30 segundos para marcar correctamente tantos cadros como sexa posible!</string>
-	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">Comezar o adestramento</string>
-	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Parar de adestrar</string>
+	<string name="coordinates">Coordenadas</string>
+	<string name="coordinateTraining">Adestramento de coordenadas</string>
+	<string name="averageScoreAsXY">Puntuación media con %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Coñecer as coordenadas do taboleiro de shogi é unha habilidade moi importante:</string>
+	<string name="mostShogiCourses">Todos os cursos e exercicios de shogi empregan algún tipo de notación. Podes escoller entre a notación xaponesa ou a occidental.</string>
+	<string name="talkToYourShogiFriends">Isto facilita a comunicación con outros xogadores, xa que todos entendedes a \"linguaxe do shogi\".</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Podes analizar unha partida con máis eficacia se recoñeces con rapidez as coordenadas.</string>
+	<string name="aSquareNameAppears">Unhas coordenadas aparecen no taboleiro e debes facer clic no cadro correspondente. Tes 30 segundos para marcar correctamente tantos cadros como sexa posible!</string>
+	<string name="startTraining">Comezar o adestramento</string>
+	<string name="stopTraining">Parar de adestrar</string>
 </resources>

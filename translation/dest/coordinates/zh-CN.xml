@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">坐标</string>
-	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">坐标训练</string>
-	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">%1$s方平均得分：%2$s</string>
-	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">了解棋盘坐标是一门很重要的将棋技能：</string>
-	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">所有将棋课程和练习都使用某种将棋符号。你可以从日语课程和西方课程之间挑选。</string>
-	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">这能让你更便捷地与棋友交谈，因为你们都懂这门“将棋语言”。</string>
-	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">快速识别格子可以高效的分析对局。</string>
-	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">棋盘中间出现格子的名称之后，您必须点击正确的格子。在30秒内认出尽可能多的格子！</string>
-	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">开始训练</string>
-	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
+	<string name="coordinates">坐标</string>
+	<string name="coordinateTraining">坐标训练</string>
+	<string name="averageScoreAsXY">%1$s方平均得分：%2$s</string>
+	<string name="knowingTheShogiBoard">了解棋盘坐标是一门很重要的将棋技能：</string>
+	<string name="mostShogiCourses">所有将棋课程和练习都使用某种将棋符号。你可以从日语课程和西方课程之间挑选。</string>
+	<string name="talkToYourShogiFriends">这能让你更便捷地与棋友交谈，因为你们都懂这门“将棋语言”。</string>
+	<string name="youCanAnalyseAGameMoreEffectively">快速识别格子可以高效的分析对局。</string>
+	<string name="aSquareNameAppears">棋盘中间出现格子的名称之后，您必须点击正确的格子。在30秒内认出尽可能多的格子！</string>
+	<string name="startTraining">开始训练</string>
+	<string name="stopTraining">Stop training</string>
 </resources>
