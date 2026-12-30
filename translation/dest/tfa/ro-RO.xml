@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Autentificare în doi pași</string>
-  <string name="twoFactorHelp">Autentificarea în doi pași adaugă un alt strat de protecție pentru contul dvs.</string>
-  <string name="twoFactorApp">Obține o aplicație pentru autentificarea în doi pași, de exemplu Google Authenticator pentru %1$s sau %2$s.</string>
-  <string name="scanTheCode">Scanează codul QR cu aplicația.</string>
-  <string name="enterPassword">Introdu parola și codul de autentificare generat de aplicație pentru a completa configurarea. Vei avea nevoie de un cod de autentificare de fiecare dată când te conectezi.</string>
-  <string name="authenticationCode">Cod de autentificare</string>
-  <string name="ifYouLoseAccess">Notă: Dacă pierzi accesul la codurile de autentificare în doi pași, poți reseta parola prin email.</string>
-  <string name="enableTwoFactor">Activează autentificarea în doi pași</string>
-  <string name="disableTwoFactor">Dezactivează autentificarea în doi pași</string>
-  <string name="twoFactorEnabled">Autentificare în doi pași activată</string>
-  <string name="twoFactorDisable">Ai nevoie de parolă și de un cod de autentificare din aplicație pentru a dezactiva autentificarea în doi pași. Dacă ai pierdut accesul la codurile tale de autentificare, poți reseta parola prin email.</string>
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Autentificare în doi pași</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">Autentificarea în doi pași adaugă un alt strat de protecție pentru contul dvs.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Obține o aplicație pentru autentificarea în doi pași, de exemplu Google Authenticator pentru %1$s sau %2$s.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Scanează codul QR cu aplicația.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Introdu parola și codul de autentificare generat de aplicație pentru a completa configurarea. Vei avea nevoie de un cod de autentificare de fiecare dată când te conectezi.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Cod de autentificare</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Notă: Dacă pierzi accesul la codurile de autentificare în doi pași, poți reseta parola prin email.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Activează autentificarea în doi pași</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Dezactivează autentificarea în doi pași</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Autentificare în doi pași activată</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Ai nevoie de parolă și de un cod de autentificare din aplicație pentru a dezactiva autentificarea în doi pași. Dacă ai pierdut accesul la codurile tale de autentificare, poți reseta parola prin email.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

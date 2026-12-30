@@ -1,34 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="moveToStart">Mossa iniziale</string>
-  <string name="puzzlesSolved">problema risolto</string>
-  <string name="newDailyHighscore">Nuovo record giornaliero!</string>
-  <string name="newWeeklyHighscore">Nuovo record settimanale!</string>
-  <string name="newMonthlyHighscore">Nuovo record mensile!</string>
-  <string name="newAllTimeHighscore">Nuovo record assoluto!</string>
-  <string name="previousHighscoreWasX">Il punteggio precedente era %s</string>
-  <string name="playAgain">Rigioca</string>
-  <plurals name="xRuns">
-    <item quantity="one">Un tentativo</item>
-    <item quantity="other">%s tentativi</item>
-  </plurals>
-  <plurals name="playedNbRunsOfPuzzleStorm">
-    <item quantity="one">Giocato un tentativo di %2$s</item>
-    <item quantity="other">Giocati %1$s tentativi di %2$s</item>
-  </plurals>
-  <string name="highscoreX">Record: %s</string>
-  <string name="score">Punteggio</string>
-  <string name="moves">Mosse</string>
-  <string name="accuracy">Precisione</string>
-  <string name="combo">Combinazione</string>
-  <string name="time">Tempo</string>
-  <string name="timePerMove">Tempo per mossa</string>
-  <string name="highestSolved">Più alto risolto</string>
-  <string name="puzzlesPlayed">Problemi giocati</string>
-  <string name="newRun">Nuovo tentativo (scorciatoia: Spazio)</string>
-  <string name="endRun">Fine tentativo (scorciatoia: Invio)</string>
-  <string name="highscores">Classifica</string>
-  <string name="viewBestRuns">Guarda i migliori tentativi</string>
-  <string name="bestRunOfDay">Miglior tentativo del giorno</string>
-  <string name="runs">Tentativi</string>
+  <string name="playAgain" comment="Button (imperative) that restarts a finished interactive study lesson.">Rigioca</string>
+  <string name="score" comment="Noun: heading of the score box in the coordinate trainer.">Punteggio</string>
 </resources>

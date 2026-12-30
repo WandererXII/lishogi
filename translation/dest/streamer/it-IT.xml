@@ -1,54 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s dirette di Shogi</string>
-  <string name="lishogiStreamers">Streamer su Lishogi</string>
-  <string name="lishogiStreamer">Streamer su Lishogi</string>
-  <string name="live">DIRETTA!</string>
-  <string name="offline">OFFLINE</string>
-  <string name="currentlyStreaming">In streaming ora: %s</string>
-  <string name="lastStream">Ultimo stream %s</string>
-  <string name="becomeStreamer">Diventa uno streamer su Lishogi</string>
-  <string name="doYouHaveStream">Hai un canale Twitch o YouTube?</string>
-  <string name="hereWeGo">Eccoci qui!</string>
-  <string name="allStreamers">Tutti gli streamer</string>
-  <string name="editPage">Modifica la pagina streamer</string>
-  <string name="yourPage">La tua pagina streamer</string>
-  <string name="downloadKit">Scarica lo streamer kit</string>
-  <string name="xIsStreaming">%s è in diretta streaming</string>
-  <string name="rules">Regole di streaming</string>
-  <string name="rule1">Includi la parola chiave \"lishogi.org\" nel titolo del tuo stream quando fai streaming su Lishogi.</string>
-  <string name="rule2">Rimuovi la parola chiave quando fai streaming di materiale non-Lishogi.</string>
-  <string name="rule3">Lishogi rileverà automaticamente il tuo stream e riceverai i seguenti vantaggi:</string>
-  <string name="perks">Vantaggi di fare streaming con la parola chiave</string>
-  <string name="perk1">Ricevi un\'icona di streamer sul tuo profilo Lishogi.</string>
-  <string name="perk2">Vieni messo in primo piano nella lista degli streamer.</string>
-  <string name="perk3">Informa i tuoi follower su Lishogi.</string>
-  <string name="perk4">Mostra il tuo stream nei tuoi giochi, tornei e studi.</string>
-  <string name="youHaveBeenSelectedFrontpage">Sei stato selezionato/a per apparire sulla prima pagina!</string>
-  <string name="noteThatOnlyLimited">Tieni conto che possiamo mostrare solo un numero limitato di dirette sulla homepage, </string>
-  <string name="soYoursMayNotAlwaysAppear">perciò la tua potrebbe non apparire</string>
-  <string name="approved">Il tuo stream è approvato.</string>
-  <string name="pendingReview">Il tuo stream è in fase di revisione da parte dei moderatori.</string>
-  <string name="pleaseFillIn">Per favore compila le tue informazioni da streamer e carica un\'immagine.</string>
-  <string name="whenReady">Quando sei pronto per essere inserito nell\'elenco dei Lishogi streamer, %s</string>
-  <string name="requestReview">richiedi la revisione di un moderatore</string>
-  <string name="twitchUsername">Il tuo nome utente Twitch o URL</string>
-  <string name="optionalOrEmpty">Opzionale. Lasciare vuoto se nessuno</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
-  <string name="streamerName">Il tuo nome da streamer su Lishogi</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s dirette di Shogi</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Streamer su Lishogi</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Streamer su Lishogi</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">DIRETTA!</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">In streaming ora: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">Ultimo stream %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Diventa uno streamer su Lishogi</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">Hai un canale Twitch o YouTube?</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">Eccoci qui!</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">Tutti gli streamer</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">Modifica la pagina streamer</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">La tua pagina streamer</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s è in diretta streaming</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">Regole di streaming</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Includi la parola chiave \"lishogi.org\" nel titolo del tuo stream quando fai streaming su Lishogi.</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">Rimuovi la parola chiave quando fai streaming di materiale non-Lishogi.</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Lishogi rileverà automaticamente il tuo stream e riceverai i seguenti vantaggi:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">Vantaggi di fare streaming con la parola chiave</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">Ricevi un\'icona di streamer sul tuo profilo Lishogi.</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">Vieni messo in primo piano nella lista degli streamer.</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">Informa i tuoi follower su Lishogi.</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">Mostra il tuo stream nei tuoi giochi, tornei e studi.</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">Sei stato selezionato/a per apparire sulla prima pagina!</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">Il tuo stream è approvato.</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">Il tuo stream è in fase di revisione da parte dei moderatori.</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">Per favore compila le tue informazioni da streamer e carica un\'immagine.</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">Quando sei pronto per essere inserito nell\'elenco dei Lishogi streamer, %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">richiedi la revisione di un moderatore</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">Il tuo nome utente Twitch o URL</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">Opzionale. Lasciare vuoto se nessuno</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">Your YouTube channel ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Il tuo nome da streamer su Lishogi</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="one">Mantienilo corto: max caratteri %s</item>
     <item quantity="other">Mantienilo corto: %s caratteri al massimo</item>
   </plurals>
-  <string name="visibility">Visibile sulla pagina degli streamer</string>
-  <string name="whenApproved">Quando approvato dai moderatori</string>
-  <string name="headline">Intestazione</string>
-  <string name="tellUsAboutTheStream">Parlaci del tuo stream in una frase</string>
-  <string name="longDescription">Descrizione estesa</string>
-  <string name="maxSize">Dimensione massima: %s</string>
-  <string name="installBlocker">Installa un blocco malware!</string>
-  <string name="beSafe">Proteggiti dagli annunci e dai tracker
-che infestano Twitch and YouTube.
-Lishogi consiglia uBlock Origin:
-è gratuita e open-source.</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">Visibile sulla pagina degli streamer</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">Quando approvato dai moderatori</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">Intestazione</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">Parlaci del tuo stream in una frase</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">Descrizione estesa</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>

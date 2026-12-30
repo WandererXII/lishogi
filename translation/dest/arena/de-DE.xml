@@ -1,57 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="arena">Arena</string>
-  <string name="arenaTournaments">Arena-Turniere</string>
-  <string name="isItRated">Sind die Partien gewertet?</string>
-  <string name="willBeNotified">Du wirst benachrichtigt, wenn das Turnier beginnt. Es ist somit möglich, während der Wartezeit in einem anderen Tab zu spielen.</string>
-  <string name="isRated">Dieses Turnier ist gewertet und wird deine Wertungszahl beeinflussen.</string>
-  <string name="isNotRated">Dieses Turnier ist *nicht* gewertet und wird deine Wertungszahl *nicht* beeinflussen.</string>
-  <string name="someRated">Manche Turniere sind gewertet und werden deine Wertungszahl beeinflussen.</string>
-  <string name="howAreScoresCalculated">Wie werden die Punkte berechnet?</string>
-  <string name="howAreScoresCalculatedAnswer">Grundsätzlich gibt es für einen Sieg 2 Punkte, 1 Punkt für Remis und 0 Punkte für eine Niederlage.
+  <string name="arena" comment="Name of a tournament format (players are re-paired continuously until time runs out). Shown as format label and FAQ tab, next to Round-robin and Organized.">Arena</string>
+  <string name="isItRated" comment="Question heading in the tournament FAQ: whether games of this tournament affect ratings.">Sind die Partien gewertet?</string>
+  <string name="isRated" comment="Answer paragraph in the tournament FAQ and on the tournament page: the tournament counts for player ratings.">Dieses Turnier ist gewertet und wird deine Wertungszahl beeinflussen.</string>
+  <string name="isNotRated" comment="Tournament FAQ answer: the tournament does not count for ratings. Asterisks are shown literally as emphasis; keep them around the negating words or drop them.">Dieses Turnier ist *nicht* gewertet und wird deine Wertungszahl *nicht* beeinflussen.</string>
+  <string name="someRated" comment="Answer paragraph in the tournament FAQ when not about one specific tournament.">Manche Turniere sind gewertet und werden deine Wertungszahl beeinflussen.</string>
+  <string name="howAreScoresCalculated" comment="Question heading in the tournament FAQ about Arena scoring.">Wie werden die Punkte berechnet?</string>
+  <string name="howAreScoresCalculatedAnswer" comment="FAQ answer on Arena scoring. The first line (base points) is also shown alone when streaks are off, so keep it self-contained and keep the line breaks. A streak is consecutive wins.">Grundsätzlich gibt es für einen Sieg 2 Punkte, 1 Punkt für Remis und 0 Punkte für eine Niederlage.
 Gewinnst du zwei Partien in Folge, beginnst du eine Serie mit verdoppelter Punktzahl (dargestellt durch ein Flammensymbol). Für die nachfolgenden Partien erhältst du solange die doppelte Punktzahl, bis du eine Partie nicht gewinnst.
 Das bedeutet, dass du für einen Sieg vier, für ein Remis zwei und für eine Niederlage keine Punkte bekommst.
 
 Beispiel: Zwei Siege, gefolgt von einem Remis sind 6 Punkte wert: 2 + 2 + (2 * 1)</string>
-  <string name="berserk">Arena Berserk</string>
-  <string name="berserkAnswer">Wenn ein Spieler den \"Berserk\"-Knopf zu Beginn der Partie drückt, verliert er die Hälfte seiner Zeit auf der Uhr, aber ein Sieg wird mit einem zusätzlichen Turnierpunkt honoriert.
+  <string name="berserk" comment="Name of the Arena option to halve your own clock for a bonus point. Used as FAQ section heading and as checkbox label in the tournament creation form. Berserk is usually kept as a name.">Arena Berserk</string>
+  <string name="berserkAnswer" comment="FAQ explanation of Berserk. 1+2, 0+1 are time controls (initial minutes + seconds); increment and byoyomi are shogi clock terms; moves means single player moves. Keep the line breaks.">Wenn ein Spieler den \"Berserk\"-Knopf zu Beginn der Partie drückt, verliert er die Hälfte seiner Zeit auf der Uhr, aber ein Sieg wird mit einem zusätzlichen Turnierpunkt honoriert.
 
 In einem Zeitmodus mit Inkrement entfernt \"Berserk\" das Inkrement. (1+2 ist eine Ausnahme, es wird zu 1+0.)
 
 Für Partien ohne Grundbedenkzeit (0+1, 0+2) ist \"Berserk\" nicht verfügbar.
 
 Der zusätzliche Punkt für \"Berserk\" wird nur vergeben, wenn du mindestens sieben Züge in der Partie gemacht hast.</string>
-  <string name="howIsTheWinnerDecided">Wie wird der Gewinner ermittelt?</string>
-  <string name="howIsTheWinnerDecidedAnswer">Der oder die Spieler mit den meisten Punkten am Turnierende werden als Gewinner bekanntgegeben.
+  <string name="howIsTheWinnerDecided" comment="Question heading in the tournament FAQ for Arena and Organized tournaments.">Wie wird der Gewinner ermittelt?</string>
+  <string name="howIsTheWinnerDecidedAnswer" comment="Answer paragraph in the tournament FAQ for Arena and Organized tournaments. Tournament performance is the performance rating achieved in the tournament.">Der oder die Spieler mit den meisten Punkten am Turnierende werden als Gewinner bekanntgegeben.
 
 Wenn zwei oder mehr Spieler die gleiche Punktzahl besitzen, entscheidet die Turnierleistung als Feinwertung.</string>
-  <string name="howDoesPairingWork">Wie werden die Turnierpaarungen ermittelt?</string>
-  <string name="howDoesPairingWorkAnswer">Zu Beginn des Turniers werden die Spieler auf Grundlage der Wertungszahl zugeteilt.
+  <string name="howDoesPairingWork" comment="Question heading in the tournament FAQ: how opponents are matched in an Arena.">Wie werden die Turnierpaarungen ermittelt?</string>
+  <string name="howDoesPairingWorkAnswer" comment="Answer paragraph in the tournament FAQ about Arena pairing. Lobby means the tournament page where players wait for their next game.">Zu Beginn des Turniers werden die Spieler auf Grundlage der Wertungszahl zugeteilt.
 Sobald du ein Spiel beendet hast, kannst du zur Turnierübersicht zurückkehren. Dir wird dann ein Spieler mit ähnlichem Rang zugeteilt. Dadurch wird eine kurze Wartezeit erreicht, allerdings kann es sein, dass du nicht gegen alle anderen Spieler in diesem Turnier spielen wirst.
 Spiele schnell und kehre zur Turnierübersicht zurück, um mehr Spiele zu spielen und eine höhere Punktzahl zu erzielen.</string>
-  <string name="howDoesItEnd">Wann endet das Turnier?</string>
-  <string name="howDoesItEndAnswer">Während des Turniers wird die Zeit heruntergezählt. Wenn sie null erreicht, wird die Rangliste eingefroren und der Gewinner bekanntgegeben.
+  <string name="howDoesItEnd" comment="Question heading in the tournament FAQ (all formats); it refers to the tournament.">Wann endet das Turnier?</string>
+  <string name="howDoesItEndAnswer" comment="Answer paragraph in the tournament FAQ for all tournament formats: what happens when the tournament time runs out.">Während des Turniers wird die Zeit heruntergezählt. Wenn sie null erreicht, wird die Rangliste eingefroren und der Gewinner bekanntgegeben.
 Laufende Partien müssen beendet werden, zählen aber nicht mehr für das Turnier.</string>
-  <string name="otherRules">Andere wichtige Regeln</string>
-  <string name="thereIsACountdown">Es gibt einen Countdown für deinen ersten Zug. Ziehst du nicht innerhalb dieser Zeit, wird der Sieg deinem Gegner zugesprochen.</string>
-  <plurals name="drawingWithinNbMoves">
+  <string name="otherRules" comment="Section heading in the Arena FAQ.">Andere wichtige Regeln</string>
+  <string name="thereIsACountdown" comment="Arena FAQ rule: each game has a time limit for making your first move, otherwise you lose that game.">Es gibt einen Countdown für deinen ersten Zug. Ziehst du nicht innerhalb dieser Zeit, wird der Sieg deinem Gegner zugesprochen.</string>
+  <plurals name="drawingWithinNbMoves" comment="Arena FAQ rule. %s is a number of moves (e.g. 10). Draw here is a tied game.">
     <item quantity="one">Remis innerhalb des ersten Zugs wird keinem Spieler Punkte einbringen.</item>
     <item quantity="other">Bei Remis innerhalb der ersten %s Züge werden keinem Spieler Punkte gut geschrieben.</item>
   </plurals>
-  <string name="thisIsPrivate">Dies ist ein privates Turnier</string>
-  <string name="shareUrl">Teile diese URL, um andere einzuladen: %s</string>
-  <string name="drawStreak">Remis-Strähnen: Wenn ein Spieler aufeinanderfolgende Remis in einer Arena oder einem Teamkampf erzielt, wird nur für das erste Remis ein Punkt vergeben, oder aber für ein Remis mit mehr als %s Zügen. Eine Remis-Strähne kann nur durch einen Sieg unterbrochen werden, nicht durch eine verlorene Partie oder ein Unentschieden.</string>
-  <string name="noBerserkAllowed">Kein Berserken erlaubt.</string>
-  <string name="noArenaStreaks">Keine Arena-Siegesserien</string>
-  <string name="averagePerformance">Durchschnittliche Leistung</string>
-  <string name="averageScore">Durchschnittliche Punktzahl</string>
-  <plurals name="viewAllXTeams" comment="viewAllXTeams [one] [other]&#10;&#10;%s is the number of teams that can be viewed">
+  <string name="thisIsPrivate" comment="Heading in the tournament info shown for a private (invite link only) tournament.">Dies ist ein privates Turnier</string>
+  <string name="shareUrl" comment="Shown under the private tournament heading. %s is the tournament URL.">Teile diese URL, um andere einzuladen: %s</string>
+  <string name="drawStreak" comment="Arena FAQ rule about consecutive drawn games. Draw means a tied game; %s is a number of moves (e.g. 30).">Remis-Strähnen: Wenn ein Spieler aufeinanderfolgende Remis in einer Arena oder einem Teamkampf erzielt, wird nur für das erste Remis ein Punkt vergeben, oder aber für ein Remis mit mehr als %s Zügen. Eine Remis-Strähne kann nur durch einen Sieg unterbrochen werden, nicht durch eine verlorene Partie oder ein Unentschieden.</string>
+  <string name="noBerserkAllowed" comment="Note on the tournament page and FAQ: the Berserk option is disabled in this tournament. Keep it short.">Kein Berserken erlaubt.</string>
+  <string name="noArenaStreaks" comment="Note on the tournament page and FAQ: this tournament gives no double points for winning streaks. Keep it short.">Keine Arena-Siegesserien</string>
+  <string name="averagePerformance" comment="Row label in a team statistics table of a team battle tournament: average performance rating of the team players.">Durchschnittliche Leistung</string>
+  <string name="averageScore" comment="Row label in a team statistics table of a team battle tournament: average tournament points of the team players.">Durchschnittliche Punktzahl</string>
+  <plurals name="viewAllXTeams" comment="Link under the team standings of a team battle to show every team. %s is the number of teams.">
     <item quantity="one">Das Team ansehen</item>
     <item quantity="other">Alle %s Teams ansehen</item>
   </plurals>
-  <string name="howManyPlayersCanJoin">Wie viele Spieler können teilnehmen?</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">By default, a tournament of this format can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinAnswer">This tournament can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinDenied">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
-  <string name="defender" comment="Player defenfing shield won last shield tournament, the player who won last time">Defender</string>
+  <string name="howManyPlayersCanJoin" comment="Question heading in the tournament FAQ about the player limit.">Wie viele Spieler können teilnehmen?</string>
+  <string name="howManyPlayersCanJoinAnswerDefault" comment="Tournament FAQ answer giving the usual player limit of a format. %s is a number (e.g. 64).">By default, a tournament of this format can be joined by %s players.</string>
+  <string name="howManyPlayersCanJoinAnswer" comment="Tournament FAQ answer on a specific tournament page. %s is the maximum number of players.">This tournament can be joined by %s players.</string>
+  <string name="howManyPlayersCanJoinDenied" comment="Sentence following the player limit answer in the tournament FAQ. Kicked out means removed by the organizer.">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
+  <string name="defender" comment="Label followed by a colon and a username on a Shield tournament page: the current holder of the Shield trophy, who won the previous one. A noun for a person (title holder).">Defender</string>
+  <string name="berserkHelp" comment="Help below the option 'Arena Berserk' in the tournament form.">Let players halve their clock time to gain an extra point</string>
+  <string name="streaks" comment="Name of an option in the tournament form: several wins in a row give more points.">Streaks</string>
+  <string name="streaksHelp" comment="Help below the option 'Streaks' in the tournament form.">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
+  <string name="berserked" comment="Tooltip on an icon next to a player who used Berserk: gave up half of the clock time for an extra point.">Berserk</string>
+  <string name="goBerserk" comment="Button tooltip, first part of a comma separated list describing Berserk. An excited call to action.">GO BERSERK!</string>
+  <string name="halfTheTime" comment="Effect of Berserk, part of a comma separated list: the player's time is halved.">Half the time</string>
+  <string name="fullMainTime" comment="Effect of Berserk, part of a comma separated list: the main time stays the same.">Full main time</string>
+  <string name="noIncrement" comment="Effect of Berserk, part of a comma separated list.">no increment</string>
+  <string name="noByoyomi" comment="Effect of Berserk, part of a comma separated list.">no byoyomi</string>
+  <string name="bonusPoint" comment="Effect of Berserk, part of a comma separated list: an extra point for a win.">bonus point</string>
 </resources>

@@ -1,54 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s streams shogi</string>
-  <string name="lishogiStreamers">Lishogi streamers</string>
-  <string name="lishogiStreamer">Lishogi streamer</string>
-  <string name="live">ΖΩΝΤΑΝΑ!</string>
-  <string name="offline">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ</string>
-  <string name="currentlyStreaming">Αυτή τη στιγμή μεταδίδουν: %s</string>
-  <string name="lastStream">Τελευταία μετάδοση %s</string>
-  <string name="becomeStreamer">Γίνετε Lishogi μεταδότης</string>
-  <string name="doYouHaveStream">Έχετε μια μετάδοση Twitch ή YouTube;</string>
-  <string name="hereWeGo">Ξεκινάμε!</string>
-  <string name="allStreamers">Όλοι οι μεταδότες</string>
-  <string name="editPage">Διόρθωση σελίδας μεταδότη</string>
-  <string name="yourPage">Η σελίδα σας ως μεταδότης</string>
-  <string name="downloadKit">Κατέβασμα πακέτου μετάδοσης</string>
-  <string name="xIsStreaming">%s μεταδίδει</string>
-  <string name="rules">Κανόνες μετάδοσης</string>
-  <string name="rule1">Συμπεριλάβετε την λέξη \"lishogi.org\" στο τίτλο μετάδοσης όταν μεταδίδετε στο Lishogi.</string>
-  <string name="rule2">Διαγράψτε την λέξη όταν μεταδίδετε μη-Lishogi θέματα.</string>
-  <string name="rule3">Το Lishogi θα ανιχνεύσει την μετάδοσή σας αυτόματα και θα ενεργοποιήσει τα ακόλουθα σημάδια:</string>
-  <string name="perks">Πλεονεκτήματα μετάδοσης με λέξη</string>
-  <string name="perk1">Λήψη φλεγόμενου εικονιδίου στο προφίλ σας στο Lishogi.</string>
-  <string name="perk2">Ανεβείτε στη κορυφή της λίστας μεταδοτών.</string>
-  <string name="perk3">Ενημέρωση των ακολούθων σας στο Lishogi.</string>
-  <string name="perk4">Εμφάνιση της μετάδοσής σας στα παιχνίδια, τουρνουά και μελέτες.</string>
-  <string name="youHaveBeenSelectedFrontpage">You have been selected for frontpage featuring!</string>
-  <string name="noteThatOnlyLimited">Note that we can only show a limited number of streams on the homepage, </string>
-  <string name="soYoursMayNotAlwaysAppear">so yours may not always appear.</string>
-  <string name="approved">Η μετάδοσή σας εγκρίθηκε.</string>
-  <string name="pendingReview">Η μετάδοσή σας αξιολογείται από τους διαχειριστές.</string>
-  <string name="pleaseFillIn">Παρακαλώ συμπληρώστε τις πληροφορίες μεταδότη, και ανεβάστε μια εικόνα.</string>
-  <string name="whenReady">Όταν είστε έτοιμος να εμφανίζεστε ως Lishogi μεταδότης, %s</string>
-  <string name="requestReview">αιτηθείτε μια αξιολόγηση από διαχειριστή</string>
-  <string name="twitchUsername">Το όνομα χρήστη σας στο Twitch ή URL</string>
-  <string name="optionalOrEmpty">Προαιρετικό. Αφήστε το κενό αν δεν υπάρχει</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
-  <string name="streamerName">Το όνομα μεταδότη στο Lishogi</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s streams shogi</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Lishogi streamers</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Lishogi streamer</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">ΖΩΝΤΑΝΑ!</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">Αυτή τη στιγμή μεταδίδουν: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">Τελευταία μετάδοση %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Γίνετε Lishogi μεταδότης</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">Έχετε μια μετάδοση Twitch ή YouTube;</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">Ξεκινάμε!</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">Όλοι οι μεταδότες</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">Διόρθωση σελίδας μεταδότη</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">Η σελίδα σας ως μεταδότης</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s μεταδίδει</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">Κανόνες μετάδοσης</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Συμπεριλάβετε την λέξη \"lishogi.org\" στο τίτλο μετάδοσης όταν μεταδίδετε στο Lishogi.</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">Διαγράψτε την λέξη όταν μεταδίδετε μη-Lishogi θέματα.</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Το Lishogi θα ανιχνεύσει την μετάδοσή σας αυτόματα και θα ενεργοποιήσει τα ακόλουθα σημάδια:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">Πλεονεκτήματα μετάδοσης με λέξη</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">Λήψη φλεγόμενου εικονιδίου στο προφίλ σας στο Lishogi.</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">Ανεβείτε στη κορυφή της λίστας μεταδοτών.</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">Ενημέρωση των ακολούθων σας στο Lishogi.</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">Εμφάνιση της μετάδοσής σας στα παιχνίδια, τουρνουά και μελέτες.</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">You have been selected for frontpage featuring!</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">Η μετάδοσή σας εγκρίθηκε.</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">Η μετάδοσή σας αξιολογείται από τους διαχειριστές.</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">Παρακαλώ συμπληρώστε τις πληροφορίες μεταδότη, και ανεβάστε μια εικόνα.</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">Όταν είστε έτοιμος να εμφανίζεστε ως Lishogi μεταδότης, %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">αιτηθείτε μια αξιολόγηση από διαχειριστή</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">Το όνομα χρήστη σας στο Twitch ή URL</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">Προαιρετικό. Αφήστε το κενό αν δεν υπάρχει</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">Your YouTube channel ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Το όνομα μεταδότη στο Lishogi</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="one">Σύντομη περιγραφή: %s χαρακτήρας το πολύ</item>
     <item quantity="other">Σύντομη περιγραφή: %s χαρακτήρες το πολύ</item>
   </plurals>
-  <string name="visibility">Ορατή στη σελίδα μεταδοτών</string>
-  <string name="whenApproved">Όταν εγκριθεί από τους διαχειριστές</string>
-  <string name="headline">Κεφαλίδα</string>
-  <string name="tellUsAboutTheStream">Σε μια πρόταση, περιγράψτε μας την μετάδοσή σας</string>
-  <string name="longDescription">Πλήρης περιγραφή</string>
-  <string name="maxSize">Μέγιστο μέγεθος: %s</string>
-  <string name="installBlocker">Εγκαταστήστε έναν malware blocker!</string>
-  <string name="beSafe">Για να είστε ασφαλείς από διαφημίσεις και
-παρακολούθηση από το Twitch και το YouTube.
-To Lishogi προτείνει το uBlock Origin που είναι
-δωρεάν και ανοικτού κώδικα λογισμικό.</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">Ορατή στη σελίδα μεταδοτών</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">Όταν εγκριθεί από τους διαχειριστές</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">Κεφαλίδα</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">Σε μια πρόταση, περιγράψτε μας την μετάδοσή σας</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">Πλήρης περιγραφή</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>

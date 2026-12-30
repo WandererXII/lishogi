@@ -1,75 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="advantage">Преимущество</string>
-  <string name="advantageDescription">Воспользуйтесь шансом получить решающее преимущество.</string>
-  <string name="castling">Рокировка</string>
-  <string name="castlingDescription">Отведите короля в безопасное место.</string>
-  <string name="crushing">Сокрушение</string>
-  <string name="crushingDescription">Используйте зевок противника для получения сокрушительного преимущества</string>
-  <string name="equality">Уравнивание</string>
-  <string name="equalityDescription">Отыграйтесь из проигранной позиции: сведите партию на ничью или получите позиционное равенство.</string>
-  <string name="defensiveMove">Защитный ход</string>
-  <string name="defensiveMoveDescription">Точный ход или последовательность ходов, которые необходимы во избежание потери фигуры или другого преимущества.</string>
-  <string name="deflection">Отвлечение</string>
-  <string name="deflectionDescription">Ход, отвлекающий фигуру противника от важной задачи, например, от защиты ключевого поля.</string>
-  <string name="discoveredAttack">Вскрытое нападение</string>
-  <string name="discoveredAttackDescription">Ход фигурой, которая закрывает линию атаки дальнобойной фигуры. Например, ход конём, вскрывающий линию для стоящей за ним ладьи.</string>
-  <string name="doubleCheck">Двойной шах</string>
-  <string name="doubleCheckDescription">Шах двумя фигурами одновременно при помощи вскрытого нападения. Нельзя сбить обе атакующие фигуры и нельзя закрыться от них, поэтому король может только уйти от шаха.</string>
-  <string name="endgame">Эндшпиль</string>
-  <string name="endgameDescription">Тактика на последней стадии игры.</string>
-  <string name="fork">Вилка</string>
-  <string name="forkDescription">Ход, при котором под удар попадают две фигуры противника.</string>
-  <string name="hangingPiece">Висячая фигура</string>
-  <string name="hangingPieceDescription">Тактика, при которой фигура соперника не защищена или недостаточно защищена и может быть взята.</string>
-  <string name="long">Многоходовая задача</string>
-  <string name="longDescription">Пять ходов до победы.</string>
-  <string name="mate">Мат</string>
-  <string name="mateDescription">Выиграйте игру красиво.</string>
-  <string name="mateIn1">Мат в 1 ход</string>
-  <string name="mateIn1Description">Поставьте мат в один ход.</string>
-  <string name="mateIn2">Мат в 2 хода</string>
-  <string name="mateIn2Description">Поставьте мат в два хода.</string>
-  <string name="mateIn3">Мат в 3 хода</string>
-  <string name="mateIn3Description">Поставьте мат в три хода.</string>
-  <string name="mateIn4">Мат в 4 хода</string>
-  <string name="mateIn4Description">Поставьте мат за четыре хода.</string>
-  <string name="mateIn5">Мат в 5 ходов</string>
-  <string name="mateIn5Description">Поставьте мат в пять ходов.</string>
-  <string name="mateIn7">Мат в 7 ходов</string>
-  <string name="mateIn7Description">Поставьте мат в семь ходов.</string>
-  <string name="mateIn9">Мат в 9 или более ходов</string>
-  <string name="mateIn9Description">Найдите последовательность ходов, ведущую к мату.</string>
-  <string name="middlegame">Миттельшпиль</string>
-  <string name="middlegameDescription">Тактика во второй стадии игры.</string>
-  <string name="oneMove">Задача в один ход</string>
-  <string name="oneMoveDescription">Задача, где нужно сделать только один выигрывающий ход.</string>
-  <string name="opening">Дебют</string>
-  <string name="openingDescription">Тактика в первой стадии игры.</string>
-  <string name="pin">Связка</string>
-  <string name="pinDescription">Тактика, использующая связку, когда фигура не может сделать ход, иначе под атаку попадёт стоящая за ней более ценная фигура.</string>
-  <string name="quietMove">Тихий ход</string>
-  <string name="quietMoveDescription">Ход, на первый взгляд бесполезный: без шаха, взятия или нападения, но он подготавливает следующий ход, в котором заключается настоящая угроза.</string>
-  <string name="sacrifice">Жертва</string>
-  <string name="sacrificeDescription">Тактика, при которой происходит отдача какой-либо фигуры для получения преимущества, объявления мата или сведения игры вничью.</string>
-  <string name="short">Короткая задача</string>
-  <string name="shortDescription">Три хода до победы.</string>
-  <string name="healthyMix">Сборная солянка</string>
-  <string name="healthyMixDescription">Всего понемногу. Вы не знаете, чего ожидать, так что будьте готовы ко всему! Прямо как в настоящей партии.</string>
-  <string name="tsume">Цумэ</string>
-  <string name="tsumeDescription">Ваша цель состоит в том, чтобы поставить мат противнику. Каждый ход должен быть шахом.</string>
-  <string name="strikingPawn">Ударная пешка</string>
-  <string name="strikingPawnDescription">Тактика, связанная с выбросом пешки перед фигурой противника и атакуя ее.</string>
-  <string name="joiningPawn">Присоединение пешки</string>
-  <string name="joiningPawnDescription">Тактика, в которой вы жертвуете пешка сбросив ее перед фигурой противника.</string>
-  <string name="dancingPawns">Танцующие пешки</string>
-  <string name="dancingPawnsDescription">Тактика захвата золота противника с принесением в жертву пешки.</string>
-  <string name="edgeAttack">Краевая атака</string>
-  <string name="edgeAttackDescription">Тактика, предполагающая атаку первой или девятой шеренги противника.</string>
-  <string name="veryLong">Многоходовая задача</string>
-  <string name="veryLongDescription">Семь или более ходов для победы.</string>
-  <string name="lishogiGames">Из игр lishogi</string>
-  <string name="lishogiGamesDescription">Задачи, созданные из игр на lishogi.</string>
-  <string name="otherSources">Из других источников</string>
-  <string name="otherSourcesDescription">Большое спасибо всем, кто позволил lishogi использовать эти головоломки, или предложил свои!</string>
+  <string name="advantage" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: a clear but not winning-outright edge the solver reaches.">Преимущество</string>
+  <string name="advantageDescription" comment="Description of the puzzle theme Advantage, addressed to the solver. A sentence telling them to take the chance to get a decisive advantage.">Воспользуйтесь шансом получить решающее преимущество.</string>
+  <string name="crushing" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category for puzzles that gain an overwhelming advantage; adjective-like, use a short noun or adjective such as overwhelming (Japanese: 圧倒).">Сокрушение</string>
+  <string name="crushingDescription" comment="Description of the puzzle theme Crushing: find the opponent blunder (bad move) and win a huge advantage.">Используйте зевок противника для получения сокрушительного преимущества</string>
+  <string name="equality" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: puzzles where a losing position is saved to a level one (Japanese: 互角).">Уравнивание</string>
+  <string name="equalityDescription" comment="Description of the puzzle theme Equality. Draw means a drawn game (repetition or impasse in shogi); a balanced position is an even one.">Отыграйтесь из проигранной позиции: сведите партию на ничью или получите позиционное равенство.</string>
+  <string name="endgame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: last phase of a shogi game (Japanese: 終盤). Use the shogi or board game term.">Эндшпиль</string>
+  <string name="endgameDescription" comment="Description of the puzzle theme Endgame. Tactic means a shogi tactical combination (tesuji).">Тактика на последней стадии игры.</string>
+  <string name="fork" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic of attacking two pieces at once (Japanese: 両取り). Not the eating utensil.">Вилка</string>
+  <string name="forkDescription" comment="Description of the puzzle theme Fork: the piece just moved or dropped attacks two enemy pieces.">Ход, при котором под удар попадают две фигуры противника.</string>
+  <string name="long" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: long puzzles.">Многоходовая задача</string>
+  <string name="longDescription" comment="Description of the puzzle theme Long puzzle: the win takes five moves, counted with both sides moves included (5-te).">Пять ходов до победы.</string>
+  <string name="mate" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: checkmate puzzles of any length (Japanese: 詰み). Not the noun for a friend or partner.">Мат</string>
+  <string name="mateDescription" comment="Description of the puzzle theme Mate: an encouraging phrase, win by checkmating elegantly.">Выиграйте игру красиво.</string>
+  <string name="mateIn1" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 1手詰). Keep short; use the usual tsume term.">Мат в 1 ход</string>
+  <string name="mateIn1Description" comment="Description of the puzzle theme Mate in 1: the solver checkmates in one move in total, counting the opponent replies.">Поставьте мат в один ход.</string>
+  <string name="mateIn3" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 3手詰). Keep short; use the usual tsume term.">Мат в 3 хода</string>
+  <string name="mateIn3Description" comment="Description of the puzzle theme Mate in 3: the solver checkmates in three moves in total, counting the opponent replies.">Поставьте мат в три хода.</string>
+  <string name="mateIn5" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 5手詰). Keep short; use the usual tsume term.">Мат в 5 ходов</string>
+  <string name="mateIn5Description" comment="Description of the puzzle theme Mate in 5: the solver checkmates in five moves in total, counting the opponent replies.">Поставьте мат в пять ходов.</string>
+  <string name="mateIn7" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 7手詰). Keep short; use the usual tsume term.">Мат в 7 ходов</string>
+  <string name="mateIn7Description" comment="Description of the puzzle theme Mate in 7: the solver checkmates in seven moves in total, counting the opponent replies.">Поставьте мат в семь ходов.</string>
+  <string name="mateIn9" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of nine moves or longer, both sides moves counted (Japanese: 9手詰以上). Keep short.">Мат в 9 или более ходов</string>
+  <string name="mateIn9Description" comment="Description of the puzzle theme Mate in 9 or more: asks the solver to work out a long checkmate sequence.">Найдите последовательность ходов, ведущую к мату.</string>
+  <string name="middlegame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: middle phase of a shogi game (Japanese: 中盤).">Миттельшпиль</string>
+  <string name="middlegameDescription" comment="Description of the puzzle theme Middlegame. Tactic means a shogi tactical combination.">Тактика во второй стадии игры.</string>
+  <string name="oneMove" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. A puzzle solved with a single move. Plural-neutral category label.">Задача в один ход</string>
+  <string name="oneMoveDescription" comment="Description of the puzzle theme One-move puzzle.">Задача, где нужно сделать только один выигрывающий ход.</string>
+  <string name="opening" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: first phase of a shogi game (Japanese: 序盤), not the verb to open and not a named opening.">Дебют</string>
+  <string name="openingDescription" comment="Description of the puzzle theme Opening (first phase of the game). Tactic means a shogi tactical combination.">Тактика в первой стадии игры.</string>
+  <string name="pin" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic where a piece cannot move without exposing a more valuable one (Japanese: ピン). Not a needle or PIN code.">Связка</string>
+  <string name="pinDescription" comment="Description of the puzzle theme Pin. Higher value piece means a more important piece behind the pinned one.">Тактика, использующая связку, когда фигура не может сделать ход, иначе под атаку попадёт стоящая за ней более ценная фигура.</string>
+  <string name="sacrifice" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: deliberately giving up a piece for a later gain (Japanese: 捨て駒).">Жертва</string>
+  <string name="sacrificeDescription" comment="Description of the puzzle theme Sacrifice. Material means pieces; a forced sequence is one the opponent cannot deviate from.">Тактика, при которой происходит отдача какой-либо фигуры для получения преимущества, объявления мата или сведения игры вничью.</string>
+  <string name="short" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: short puzzles.">Короткая задача</string>
+  <string name="shortDescription" comment="Description of the puzzle theme Short puzzle: the win takes three moves, counted as in shogi with both sides moves included (3-te).">Три хода до победы.</string>
+  <string name="healthyMix" comment="Name of the default puzzle theme that mixes all kinds of puzzles. Healthy means well-balanced, as in a varied diet, not medical health.">Сборная солянка</string>
+  <string name="healthyMixDescription" comment="Description of the puzzle theme Healthy mix, addressed to the solver; shown on the themes page and puzzle sidebar.">Всего понемногу. Вы не знаете, чего ожидать, так что будьте готовы ко всему! Прямо как в настоящей партии.</string>
+  <string name="tsume" comment="Tsume (shogi checkmate problems where every move is check, Japanese: 詰将棋). Theme name, also a link in the top menu and puzzle side menu. Keep the loanword tsume where shogi players use it.">Цумэ</string>
+  <string name="tsumeDescription" comment="Description of the puzzle theme Tsume, explaining the rules to the solver: checkmate the opponent and give check with every single move.">Ваша цель состоит в том, чтобы поставить мат противнику. Каждый ход должен быть шахом.</string>
+  <string name="strikingPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji of dropping a pawn right in front of an enemy piece (Japanese: 叩きの歩, tataki no fu). Use the established shogi term.">Ударная пешка</string>
+  <string name="strikingPawnDescription" comment="Description of the puzzle theme Striking pawn: a pawn is dropped (from hand) directly in front of an enemy piece to attack it.">Тактика, связанная с выбросом пешки перед фигурой противника и атакуя ее.</string>
+  <string name="joiningPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji where follow-up pawns are dropped on the same file after a pawn sacrifice (Japanese: 継ぎ歩, tsugi-fu). Use the established shogi term.">Присоединение пешки</string>
+  <string name="joiningPawnDescription" comment="Description of the puzzle theme Joining pawn: a pawn is dropped in front of an enemy piece as a sacrifice.">Тактика, в которой вы жертвуете пешка сбросив ее перед фигурой противника.</string>
+  <string name="edgeAttack" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: attacking along the edge files (Japanese: 端攻め).">Краевая атака</string>
+  <string name="edgeAttackDescription" comment="Description of the puzzle theme Edge attack: attacking on the first or ninth file of the shogi board, on the opponent side.">Тактика, предполагающая атаку первой или девятой шеренги противника.</string>
+  <string name="veryLong" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: very long puzzles.">Многоходовая задача</string>
+  <string name="veryLongDescription" comment="Description of the puzzle theme Very long puzzle: the win takes seven or more moves, counted with both sides moves included.">Семь или более ходов для победы.</string>
+  <string name="lishogiGames" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles taken from games played on Lishogi (site name, keep as is).">Из игр lishogi</string>
+  <string name="lishogiGamesDescription" comment="Description of the puzzle theme From Lishogi games.">Задачи, созданные из игр на lishogi.</string>
+  <string name="otherSources" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles not taken from Lishogi games, e.g. submitted by people.">Из других источников</string>
+  <string name="otherSourcesDescription" comment="Description of the puzzle theme From other sources: thanks to the people who submitted puzzles or permitted their use.">Большое спасибо всем, кто позволил lishogi использовать эти головоломки, или предложил свои!</string>
 </resources>

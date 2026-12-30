@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Есть ли задержки на Lishogi?</string>
-  <string name="measurementInProgressThreeDot">Измерение выполняется...</string>
-  <string name="noAndYourNetworkIsGood">Нет, и ваша сеть в порядке.</string>
-  <string name="noAndYourNetworkIsBad">Нет, но ваша сеть не в порядке.</string>
-  <string name="yesItWillBeFixedSoon">Да. Но мы это уже чиним!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">А сейчас подробное объяснение. Задержки складываются из двух независимых величин (чем значение меньше, тем лучше):</string>
-  <string name="lishogiServerLatency">Задержка сервера Lishogi</string>
-  <string name="lishogiServerLatencyExplanation">Время, которое занимает обработка каждого хода на сервере. Оно одинаковое для всех и зависит исключительно от нагрузки на сервере. Чем больше игроков, тем больше это время. Разработчики делают всё возможное, чтобы это время было минимальным, и оно редко превышает 10 мс.</string>
-  <string name="networkBetweenLishogiAndYou">Сеть между сервером Lishogi и вашим компьютером</string>
-  <string name="networkBetweenLishogiAndYouExplanation">Время, необходимое для передачи информации о ходе между вашим компьютером и сервером Lishogi, и обратным ответом. Оно зависит от расстояния до сервера Lishogi во Франции и от качества и скорости вашего Интернет-соединения. Разработчики ничего не могут с этим сделать: ни починить ваш Wi-Fi-роутер, ни заставить свет в оптоволокне двигаться быстрее.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Вы можете вычислить оба этих значения в любое время, открыв меню вашего профиля в верхней панели.</string>
-  <string name="lagCompensation">Компенсация задержки</string>
-  <string name="lagCompensationExplanation">Lishogi компенсирует на часах время задержки в сети. Сюда входят как постоянное отставание, так и временные пики. Существуют определённые лимиты и некий эвристический анализ, зависимость от контроля времени в игре и предыдущих компенсаций, поэтому результат должен быть приемлемым для обоих игроков. Поэтому не стоит расслабляться, если у соперника плохой Интернет!</string>
+  <string name="isLishogiLagging" comment="Page heading, browser tab title and help sidebar link of the network lag page. The heading is followed by a short yes or no answer.">Есть ли задержки на Lishogi?</string>
+  <string name="measurementInProgressThreeDot" comment="Lag page: status shown after the heading 'Is Lishogi lagging?' while ping is being measured.">Измерение выполняется...</string>
+  <string name="noAndYourNetworkIsGood" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Нет, и ваша сеть в порядке.</string>
+  <string name="noAndYourNetworkIsBad" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Нет, но ваша сеть не в порядке.</string>
+  <string name="yesItWillBeFixedSoon" comment="Lag page: short answer after the heading 'Is Lishogi lagging?', when the server is slow. 'It' is the server problem.">Да. Но мы это уже чиним!</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues" comment="Lag page: introduces the two measurements below, after the short answer. 'Lower is better' refers to the values.">А сейчас подробное объяснение. Задержки складываются из двух независимых величин (чем значение меньше, тем лучше):</string>
+  <string name="lishogiServerLatency" comment="Lag page: heading above a gauge showing the server's processing delay.">Задержка сервера Lishogi</string>
+  <string name="lishogiServerLatencyExplanation" comment="Lag page: text under the server latency gauge. 'Move' is a shogi move.">Время, которое занимает обработка каждого хода на сервере. Оно одинаковое для всех и зависит исключительно от нагрузки на сервере. Чем больше игроков, тем больше это время. Разработчики делают всё возможное, чтобы это время было минимальным, и оно редко превышает 10 мс.</string>
+  <string name="networkBetweenLishogiAndYou" comment="Lag page: heading above a gauge showing the delay of the connection between the reader and the server.">Сеть между сервером Lishogi и вашим компьютером</string>
+  <string name="networkBetweenLishogiAndYouExplanation" comment="Lag page: text under the network gauge. United Kingdom is where the server is. 'Make light go faster' is a joke about physical distance.">Время, необходимое для передачи информации о ходе между вашим компьютером и сервером Lishogi, и обратным ответом. Оно зависит от расстояния до сервера Lishogi во Франции и от качества и скорости вашего Интернет-соединения. Разработчики ничего не могут с этим сделать: ни починить ваш Wi-Fi-роутер, ни заставить свет в оптоволокне двигаться быстрее.</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername" comment="Lag page: tip below the two gauges. The top bar is the site header.">Вы можете вычислить оба этих значения в любое время, открыв меню вашего профиля в верхней панели.</string>
+  <string name="lagCompensation" comment="Lag page: subheading; giving back clock time lost to network delay.">Компенсация задержки</string>
+  <string name="lagCompensationExplanation" comment="Lag page: text about lag compensation. 'Handicap' means a general disadvantage here, not a shogi handicap game: do not use the komaochi term.">Lishogi компенсирует на часах время задержки в сети. Сюда входят как постоянное отставание, так и временные пики. Существуют определённые лимиты и некий эвристический анализ, зависимость от контроля времени в игре и предыдущих компенсаций, поэтому результат должен быть приемлемым для обоих игроков. Поэтому не стоит расслабляться, если у соперника плохой Интернет!</string>
+  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Ping in milliseconds</string>
+  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Server latency in milliseconds</string>
 </resources>

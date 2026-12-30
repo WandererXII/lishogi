@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates">Coordenadas</string>
-	<string name="coordinateTraining">Entrenar coordenadas</string>
-	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">Puntuación media con %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard">Conocer las coordenadas de los escaques es esencial en el shogi:</string>
-	<string name="mostShogiCourses">Todos los cursos y ejercicios de shogi emplegan algún tipo de notación. Puedes escoger entre la notación japonesa o la occidental.</string>
-	<string name="talkToYourShogiFriends">Facilita la comunicación con otros jugadores, que también hablan el \"lenguaje del shogi\".</string>
-	<string name="youCanAnalyseAGameMoreEffectively">Puedes analizar partidas de forma más eficiente si no tienes que andar buscando los nombres de los escaques.</string>
-	<string name="aSquareNameAppears">El nombre de un escaque aparece en la pantalla y debes hacer clic en el escaque correcto. ¡Tienes 30 segundos para identificar tantos escaques como puedas!</string>
-	<string name="startTraining">Comenzar entrenamiento</string>
+	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">Coordenadas</string>
+	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">Entrenar coordenadas</string>
+	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">Puntuación media con %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">Conocer las coordenadas de los escaques es esencial en el shogi:</string>
+	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">Todos los cursos y ejercicios de shogi emplegan algún tipo de notación. Puedes escoger entre la notación japonesa o la occidental.</string>
+	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">Facilita la comunicación con otros jugadores, que también hablan el \"lenguaje del shogi\".</string>
+	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">Puedes analizar partidas de forma más eficiente si no tienes que andar buscando los nombres de los escaques.</string>
+	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">El nombre de un escaque aparece en la pantalla y debes hacer clic en el escaque correcto. ¡Tienes 30 segundos para identificar tantos escaques como puedas!</string>
+	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">Comenzar entrenamiento</string>
+	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
 </resources>

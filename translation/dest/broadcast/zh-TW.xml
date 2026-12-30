@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="broadcasts">比賽實況</string>
-  <string name="liveBroadcasts">錦標賽實況</string>
-  <string name="newBroadcast">新的實況轉播</string>
-  <string name="ongoing">進行中</string>
-  <string name="upcoming">即將舉行</string>
-  <string name="completed">已結束</string>
-  <string name="eventName">活動名稱</string>
-  <string name="eventDescription">簡短活動說明</string>
-  <string name="fullDescription">完整活動說明</string>
-  <string name="fullDescriptionHelp">實況內容的詳細描述。可以使用 %1$s，字數必須在%2$s字以下。</string>
-  <string name="sourceUrl">來源網址</string>
-  <string name="sourceUrlHelp">URL that Lishogi will check to get PGN updates. It must be publicly accessible from the Internet.</string>
-  <string name="roundNumber">回合數</string>
-  <string name="startDate">開始日期 (當地時間)</string>
-  <string name="startDateHelp">可選，如果知道比賽開始時間</string>
-  <string name="credits">提及來源</string>
-  <string name="cloneBroadcast">複製轉播</string>
-  <string name="resetBroadcast">重置轉播</string>
+  <string name="broadcasts" comment="Plural noun: name of the game source for games imported from live tournament broadcasts, shown on game pages and in the source selector of game search.">比賽實況</string>
+  <string name="upcoming" comment="Adjective: option in the sort menu of the My arranged games page, listing games that are about to be played (describes games, plural).">即將舉行</string>
 </resources>

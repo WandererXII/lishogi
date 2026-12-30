@@ -1,117 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="faqAbbreviation">OSS</string>
-	<string name="frequentlyAskedQuestions">Spørsmål og svar</string>
-	<string name="whyIsLishogiCalledLishogi">Hvorfor navnet Lishogi?</string>
-	<string name="forkedFromLichess">Lishogi is open source project forked from Lichess, but since it\'s for playing shogi, it\'s called Lishogi.</string>
-	<string name="lishogiCombinationLiveLightLibrePronounced">Lishogi er sammensatt av live/light/libre og chess. Uttalen er %1$s.</string>
-	<string name="leeshogi">lee-shogi</string>
-	<string name="whyLiveLightLibre">Live, fordi partiene spilles og ses på i sanntid døgnet rundt; light og libre fordi Lishogi er åpen kildekode og ikke nedtynget av slikt proprietært skrot som hjemsøker andre nettsteder.</string>
-	<string name="whyIsLilaCalledLila">Like ens står %1$s, kildekoden til Lishogi, for li[chess in sca]la, ettersom det meste av Lishogi er skrevet i %2$s, et intuitivt programmeringsspråk.</string>
-	<string name="howCanIContributeToLishogi">Hvordan kan jeg bidra til Lishogi?</string>
-	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi drives av pengegaver fra patroner og arbeidsinnsats fra frivillige.</string>
-	<string name="beingAPatron">å være patron</string>
-	<string name="otherWaysToContribute">Here are many other ways you could contribute to Lishogi.</string>
-	<string name="breakdownOfOurCosts">oversikt over kostnadene våre</string>
-	<string name="otherWaysToHelp">andre sett å hjelpe til på</string>
-	<string name="fairPlay">Sportslig opptreden</string>
-	<string name="whyFlaggedRatingManipulationOrCheater">Why am I flagged for artificial rating manipulation (sandbagging and boosting) or computer assistance?</string>
-	<string name="cheatDetectionMethods">Lishogi has strong detection methods and a very thorough process for reviewing all the evidence and making a decision. The process often involves many moderators and can take a long time. Other than the mark itself, we will not go into details about evidence or the decision making process for individual cases. Doing so would make it easier to avoid detection in the future, and be an invitation to unproductive debates. That time and effort is better spent on other important cases. Users can appeal by emailing %1$s, but decisions are rarely overturned.</string>
-	<string name="whenAmIEligibleRatinRefund">Når er jeg kvalifisert til automatisk ratingrefusjon fra juksemakere?</string>
-	<string name="ratingRefundExplanation">Ett minutt etter at en spiller er markert, blir de 40 siste ratede partiene de siste 3 dagene betraktet. Hvis du var motstander i disse partiene, du mistet rating (på grunn av tap eller remis) og ratingen din ikke var provisorisk, får du refusjon. Refusjonen er begrenset oppad basert på toppratingen din og ratingprogresjonen din etter partiet.
+	<string name="faqAbbreviation" comment="Short for frequently asked questions; use the usual short form. Footer and sidebar link, tournament menu tab and headings, and part of a tournament form help link.">OSS</string>
+	<string name="frequentlyAskedQuestions" comment="Main heading and browser tab title of the FAQ page.">Spørsmål og svar</string>
+	<string name="howCanIContributeToLishogi" comment="FAQ page: question heading asked by the reader.">Hvordan kan jeg bidra til Lishogi?</string>
+	<string name="lishogiPoweredByDonationsAndVolunteers" comment="FAQ answer to 'How can I contribute to Lishogi?'. Patrons are donors.">Lishogi drives av pengegaver fra patroner og arbeidsinnsats fra frivillige.</string>
+	<string name="beingAPatron" comment="FAQ answer to 'How can I contribute': link to the donation page. Invitation to the reader; Patron is the Lishogi donor status.">å være patron</string>
+	<string name="otherWaysToContribute" comment="FAQ answer to 'How can I contribute': the whole sentence is a link to the contribute page.">Here are many other ways you could contribute to Lishogi.</string>
+	<string name="fairPlay" comment="FAQ page: section heading for questions about cheating and behaviour.">Sportslig opptreden</string>
+	<string name="whyFlaggedRatingManipulationOrCheater" comment="FAQ page: question heading. Sandbagging is losing on purpose, boosting is raising a rating unfairly, computer assistance is engine cheating.">Why am I flagged for artificial rating manipulation (sandbagging and boosting) or computer assistance?</string>
+	<string name="cheatDetectionMethods" comment="FAQ answer to why the reader was flagged for cheating or rating manipulation. 'The mark' is the public cheater mark. %1$s is the contact email address.">Lishogi has strong detection methods and a very thorough process for reviewing all the evidence and making a decision. The process often involves many moderators and can take a long time. Other than the mark itself, we will not go into details about evidence or the decision making process for individual cases. Doing so would make it easier to avoid detection in the future, and be an invitation to unproductive debates. That time and effort is better spent on other important cases. Users can appeal by emailing %1$s, but decisions are rarely overturned.</string>
+	<string name="whenAmIEligibleRatinRefund" comment="FAQ page: question heading. Rating refund means getting back rating points lost against a player later marked as a cheater.">Når er jeg kvalifisert til automatisk ratingrefusjon fra juksemakere?</string>
+	<string name="ratingRefundExplanation" comment="FAQ answer about rating refunds from cheaters. 'Marked' means flagged as a cheater, 'you' is the cheater's opponent. Keep the line break.">Ett minutt etter at en spiller er markert, blir de 40 siste ratede partiene de siste 3 dagene betraktet. Hvis du var motstander i disse partiene, du mistet rating (på grunn av tap eller remis) og ratingen din ikke var provisorisk, får du refusjon. Refusjonen er begrenset oppad basert på toppratingen din og ratingprogresjonen din etter partiet.
   (Hvis for eksempel ratingen din økte sterkt etter disse partiene, kan det hende du ikke får refusjon eller bare delvis refusjon.) En refusjon vil aldri overstige 150 poeng.</string>
-	<string name="preventLeavingGameWithoutResigning">Hva gjør dere med spillere som forlater partiet uten å gi opp?</string>
-	<string name="leavingGameWithoutResigningExplanation">Dersom motspilleren din har som vane å avbryte/forlate partiet, får vedkommende \"spillenekt\", noe som innebærer et midlertidig forbud mot å spille. Dette blir ikke kunngjort på spillerprofilen. Dersom oppførselen ikke opphører, blir lengden av spillenekten lengre. En vedvarende oppførsel av dette slaget kan føre til at kontoen blir avsluttet.</string>
-	<string name="howCanIBecomeModerator">Hvordan kan jeg bli moderator?</string>
-	<string name="youCannotApply">Det er ikke mulig å søke om å bli moderator. Hvis vi ser noen som vi tror kan gjøre en god jobb som moderator, så kontakter vi vedkommende direkte.</string>
-	<string name="isCorrespondenceDifferent">Er fjernsjakk forskjellig fra vanlig sjakk?</string>
-	<string name="youCanUseOpeningBookNoEngine">Hos Lishogi er den viktigste regelforskjellen for fjernsjakk at det er lov å bruke åpningsbøker. Maskinanalyse er fremdeles forbudt og vil føre til at man får anmerkning for maskinbistand. Selv om ICCF tillater bruk av maskinanalyse i fjernsjakk, så er ikke det tilfellet hos Lishogi.</string>
-	<string name="gameplay">Spillforløp</string>
-	<string name="howBulletBlitzEtcDecided">Hvor går skillene mellom Bullet, Blitz og andre tidskontroller?</string>
-	<string name="basedOnGameDuration">Tidskontrollene hos Lishogi er basert på estimert varighet av partiet = %1$s.
-For eksempel er den estimerte varigheten av et 5+3-parti 5 · 60 + 40 · 3 = 420 sekunder.</string>
-	<string name="formulaOfDuration">60 × (clock initial time in minutes) + 60 × (clock increment) + 25 × (clock byoyomi) × (clock periods)</string>
-	<string name="inferiorThanXsEqualYtimeControl">&lt; %1$ss = %2$s</string>
-	<string name="superiorThanXsEqualYtimeControl">≥ %1$ss = %2$s</string>
-	<string name="whatVariantsCanIplay">Hvilke varianter kan jeg spille hos Lishogi?</string>
-	<string name="lishogiSupportShogiAnd">Lishogi supports standard shogi and %1$s.</string>
-	<string name="whatIsACPL">Hva er gjennomsnittlig centibondetap (ACPL)?</string>
-	<string name="acplExplanation">En centibonde er en målenhet i sjakk for fordelen en spiller har i en stilling. En centibonde er lik en hundredels bonde. Altså 100 centibønder = 1 bonde. Disse verdiene har ingen formell rolle i partiet, men de er nyttige for spillerne og vesentlige for maskinsjakk ved evaluering av stillinger.
-
-Det beste maskintrekket taper null centibønder, mens svakere trekk vil medføre en svekkelse av stillingen, målt i centibønder.
-
-Denne verdien kan brukes til å indikere spillkvaliteten. Jo færre centibønder man taper pr. trekk, dess sterkere spill.
-
-Lishogi bruker YaneuraOu/Fairy-Stockfish til maskinanalyse.</string>
-	<string name="insufficientMaterial">Tap på tid, remis og utilstrekkelig materiell</string>
-	<string name="goodIntroduction">god innføring</string>
-	<string name="officialRulesPDF">official rules (PDF)</string>
-	<string name="lishogiTraining">Lishogi-øvelsene</string>
-	<string name="fourfoldRepetition">Fourfold repetition</string>
-	<string name="handBookPDF">handbook (PDF)</string>
-	<string name="notRepeatedMoves">Vi gjentok ikke trekk. Hvorfor ble partiet remis ved trekkgjentakelse?</string>
-	<string name="repeatedPositionsThatMatters">Trekkgjentakelse dreier seg om gjentatte %1$s, ikke trekk. Gjentakelsene trenger ikke skje rett etter hverandre.</string>
-	<string name="positions">stillinger</string>
-	<string name="configure">konfigurere</string>
-	<string name="accounts">Kontoer</string>
-	<string name="titlesAvailableOnLishogi">Hvilke titler finnes hos Lishogi?</string>
-	<string name="showYourTitle">Hvis du har en OTB-tittel, kan du søke om få vist den på kontoen din ved å fylle ut %1$s, inkludert et tydelig bilde av et identifikasjonsdokument/-kort og et bilde av deg der du holder ID-en.
-
-Spillere med verifiserte titler hos Lishogi kan delta i tittelarenabegivenheter.
-
-Dessuten finnes ærestittelen %2$s.</string>
-	<string name="verificationForm">verifiseringsskjemaet</string>
-	<string name="canIbecomeLM">Kan jeg få tittelen Lishogi Master (LM)?</string>
-	<string name="noUpperCaseDot">Nei.</string>
-	<string name="lMtitleComesToYouDoNotRequestIt">Denne ærestittelen er uoffisiell og finnes bare hos Lishogi.
+	<string name="preventLeavingGameWithoutResigning" comment="FAQ page: question heading about what the site does against players abandoning games.">Hva gjør dere med spillere som forlater partiet uten å gi opp?</string>
+	<string name="leavingGameWithoutResigningExplanation" comment="FAQ answer about players leaving games without resigning. A play ban is a temporary ban from playing.">Dersom motspilleren din har som vane å avbryte/forlate partiet, får vedkommende \"spillenekt\", noe som innebærer et midlertidig forbud mot å spille. Dette blir ikke kunngjort på spillerprofilen. Dersom oppførselen ikke opphører, blir lengden av spillenekten lengre. En vedvarende oppførsel av dette slaget kan føre til at kontoen blir avsluttet.</string>
+	<string name="howCanIBecomeModerator" comment="FAQ page: question heading asked by the reader.">Hvordan kan jeg bli moderator?</string>
+	<string name="youCannotApply" comment="FAQ answer to 'How can I become a moderator?'.">Det er ikke mulig å søke om å bli moderator. Hvis vi ser noen som vi tror kan gjøre en god jobb som moderator, så kontakter vi vedkommende direkte.</string>
+	<string name="isCorrespondenceDifferent" comment="FAQ page: question heading. Correspondence shogi is played over days, unlike normal real time shogi.">Er fjernsjakk forskjellig fra vanlig sjakk?</string>
+	<string name="youCanUseOpeningBookNoEngine" comment="FAQ answer on how correspondence differs. Opening book means opening reference books or databases, engine a shogi program. ICCF is the international correspondence chess federation.">Hos Lishogi er den viktigste regelforskjellen for fjernsjakk at det er lov å bruke åpningsbøker. Maskinanalyse er fremdeles forbudt og vil føre til at man får anmerkning for maskinbistand. Selv om ICCF tillater bruk av maskinanalyse i fjernsjakk, så er ikke det tilfellet hos Lishogi.</string>
+	<string name="accounts" comment="FAQ page: section heading for questions about user accounts.">Kontoer</string>
+	<string name="canIbecomeLM" comment="FAQ page: question heading. 'Lishogi Master (LM)' is a site title; keep LM.">Kan jeg få tittelen Lishogi Master (LM)?</string>
+	<string name="noUpperCaseDot" comment="FAQ: bold one word answer 'no' to 'Can I get the Lishogi Master (LM) title?', followed by an explanation.">Nei.</string>
+	<string name="lMtitleComesToYouDoNotRequestIt" comment="FAQ answer about the Lishogi Master title, after the word No. 'The LM title gets to you' is wordplay: it is offered, never requested. Keep LM and the line breaks.">Denne ærestittelen er uoffisiell og finnes bare hos Lishogi.
 
 En sjelden gang deler vi den ut til bemerkelsesverdige spillere som etter vårt skjønn er gode medborgere hos Lishogi. Du finner ikke veien til LM-tittelen, LM-tittelen finner veien til deg. Hvis du er kvalifisert, får du en melding fra oss, og det er da opp til deg å godta eller avslå tittelen.
 
 Ikke be om LM-tittelen.</string>
-	<string name="whatUsernameCanIchoose">Hva kan brukernavnet mitt være?</string>
-	<string name="usernamesNotOffensive">Brukernavnet skal ikke være støtende, det skal ikke gi seg ut for å tilhøre en annen enn deg selv og det skal ikke inneholde reklame. Du kan lese mer om %1$s.</string>
-	<string name="guidelines">retningslinjene</string>
-	<string name="uniqueTrophies">Unike trofeer</string>
-	<string name="ownerUniqueTrophies">Det trofeet er unikt i Lishogi-historien, ingen andre enn %1$s vil noensinne få det.</string>
-	<string name="aHourlyBulletTournament">timens Bullet-arena</string>
-	<string name="lishogiRatings">Lishogi-ratinger</string>
-	<string name="whichRatingSystemUsedByLishogi">Hvilket ratingsystem bruker Lishogi?</string>
-	<string name="ratingSystemUsedByLishogi">Ratingene beregnes ved Glicko-2-ratingmetoden, som er utviklet av Mark Glickman. Dette er en veldig populær ratingmetode og den brukes av et stort antall sjakkorganisasjoner (FIDE er et prominent moteksempel, siden de fremdeles bruker det utdaterte Elo-ratingsystemet).
+	<string name="whatUsernameCanIchoose" comment="FAQ page: question heading asking which usernames are allowed.">Hva kan brukernavnet mitt være?</string>
+	<string name="usernamesNotOffensive" comment="FAQ answer about allowed usernames. %1$s is a link with the translated word 'guidelines'; make it fit this sentence.">Brukernavnet skal ikke være støtende, det skal ikke gi seg ut for å tilhøre en annen enn deg selv og det skal ikke inneholde reklame. Du kan lese mer om %1$s.</string>
+	<string name="guidelines" comment="Link text inserted into the FAQ sentence 'You can read more about the %1$s', linking to the username policy. Use the form that fits there.">retningslinjene</string>
+	<string name="lishogiRatings" comment="FAQ page: section heading for questions about ratings on Lishogi.">Lishogi-ratinger</string>
+	<string name="whichRatingSystemUsedByLishogi" comment="FAQ page: question heading about the rating method.">Hvilket ratingsystem bruker Lishogi?</string>
+	<string name="ratingSystemUsedByLishogi" comment="FAQ answer about the rating system. Keep the names Glicko-2, Mark Glickman, FIDE, Elo and the numbers. Keep the line breaks.">Ratingene beregnes ved Glicko-2-ratingmetoden, som er utviklet av Mark Glickman. Dette er en veldig populær ratingmetode og den brukes av et stort antall sjakkorganisasjoner (FIDE er et prominent moteksempel, siden de fremdeles bruker det utdaterte Elo-ratingsystemet).
 
 Glicko-ratingene bygger på «konfidensintervaller» når ratingen din skal beregnes og presenteres. Når du begynner å bruke nettstedet, starter ratingen din på 1500 ± 1000. Tallet 1500 representerer ratingen din, og tallet 1000 representerer konfidensintervallet.
 
 I bunn og grunn er systemet 95 % sikkert på at ratingen din ligger mellom 500 og 2500. Dette er utrolig usikkert. Det betyr at ratingen vil endre seg dramatisk for spillere i oppstarten, potensielt med flere hundre poeng om gangen. Etter noen partier mot etablerte spillere vil konfidensintervallet innsnevres, og antall poeng som oppnås/tapes etter hvert parti, vil avta.
 
 Vær oppmerksom på at konfidensintervallet øker når du ikke spiller. Slik oppnår/taper du poeng hurtigere for å tilpasse ratingen til eventuelle endringer i ferdighetsnivået ditt i perioden du ikke spilte.</string>
-	<string name="ratingSystemUsedByLishogiDraw">Draws do not affect ratings.</string>
-	<string name="whatIsProvisionalRating">Hvorfor er det spørsmålstegn (?) ved siden av ratingen?</string>
-	<string name="provisionalRatingExplanation">Spørsmålstegnet betyr at ratingen er provisorisk. Grunnen til dette kan være:</string>
-	<string name="notPlayedEnoughRatedGamesAgainstX">Spilleren har så langt ikke fullført mange nok ratede partier mot %1$s i ratingkategorien.</string>
-	<string name="similarOpponents">motstandere med om lag lik spillestyrke</string>
-	<string name="notPlayedRecently">Spilleren har ikke spilt mange nok partier i det siste. Avhengig av hvor mange partier du har spilt, kan det ta rundt ett års inaktivitet før ratingen din blir provisorisk igjen.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Det innebærer konkret at Glicko-2-avviket er større enn 110. Avviket er et mål på den tiltroen systemet har til ratingen. Jo lavere avvik, dess mer stabil er ratingen.</string>
-	<string name="howDoLeaderoardsWork">Hvordan fungerer rangeringer og ledertabeller?</string>
-	<string name="inOrderToAppearsYouMust">For å bli ført opp i %1$s må du:</string>
-	<string name="ratingLeaderboards">ratingledertabellene</string>
-	<string name="havePlayedMoreThanThirtyGamesInThatRating">ha spilt minst 30 ratede partier for en gitt ratingkategori,</string>
-	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation lower than %1$s, in standard shogi, and lower than %2$s in variants,</string>
-	<string name="beInTopTen">være blant topp ti i denne ratingkategorien.</string>
-	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
-	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Det andre kravet er slik at spillere som ikke lenger bruker kontoen sin, faller ut av ledertabellene.</string>
-	<string name="whyAreRatingHigher">Hvorfor er ratingene høyere sammenlignet med andre nettsteder og organisasjoner som FIDE, USCF og ICC?</string>
-	<string name="whyAreRatingHigherExplanation">Det beste er å ikke se på ratinger som absolutte tall eller å sammenligne dem med andre organisasjoner. De forskjellige organisasjonene har forskjellige nivåer på spillerne og forskjellige ratingsystemer (Elo, Glicko, Glicko-2 eller modifiserte versjoner av disse). Disse forholdene kan ha avgjørende innvirkning på de absolutte ratingtallene.
+	<string name="ratingSystemUsedByLishogiDraw" comment="FAQ: line after the rating system explanation. A draw is a drawn game, such as by repetition or impasse.">Draws do not affect ratings.</string>
+	<string name="whatIsProvisionalRating" comment="FAQ page: question heading. Keep the (?) mark that is shown next to uncertain ratings.">Hvorfor er det spørsmålstegn (?) ved siden av ratingen?</string>
+	<string name="provisionalRatingExplanation" comment="FAQ answer about the question mark next to a rating; followed by a bulleted list of reasons.">Spørsmålstegnet betyr at ratingen er provisorisk. Grunnen til dette kan være:</string>
+	<string name="notPlayedEnoughRatedGamesAgainstX" comment="FAQ: first bullet of reasons a rating is provisional. %1$s is the emphasised phrase 'opponents of similar strength'. Rating category means time control or variant.">Spilleren har så langt ikke fullført mange nok ratede partier mot %1$s i ratingkategorien.</string>
+	<string name="similarOpponents" comment="FAQ: emphasised phrase inserted into 'The player has not yet finished enough rated games against %1$s in the rating category'. Use the form that fits there.">motstandere med om lag lik spillestyrke</string>
+	<string name="notPlayedRecently" comment="FAQ: second bullet of reasons a rating is provisional. 'Your' is the reader.">Spilleren har ikke spilt mange nok partier i det siste. Avhengig av hvor mange partier du har spilt, kan det ta rundt ett års inaktivitet før ratingen din blir provisorisk igjen.</string>
+	<string name="ratingDeviationMorethanOneHundredTen" comment="FAQ: paragraph below the reasons a rating is provisional. Deviation is the Glicko statistical term. Keep the number.">Det innebærer konkret at Glicko-2-avviket er større enn 110. Avviket er et mål på den tiltroen systemet har til ratingen. Jo lavere avvik, dess mer stabil er ratingen.</string>
+	<string name="howDoLeaderoardsWork" comment="FAQ page: question heading. Leaderboards are lists of the highest rated players.">Hvordan fungerer rangeringer og ledertabeller?</string>
+	<string name="inOrderToAppearsYouMust" comment="FAQ answer about leaderboards, followed by a numbered list of requirements. %1$s is a link with the translated 'rating leaderboard'.">For å bli ført opp i %1$s må du:</string>
+	<string name="ratingLeaderboards" comment="Link text inserted into the FAQ sentence 'In order to get on the %1$s you must:', linking to the player leaderboards. Use the form that fits there.">ratingledertabellene</string>
+	<string name="havePlayedARatedGameAtLeastOneMonthAgo" comment="FAQ: second item of the leaderboard requirements, completing 'you must:'. 'This rating' is the rating category of that leaderboard.">have played a rated game within the last month for this rating,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants" comment="FAQ: first item of the leaderboard requirements, completing 'you must:'. %1$s and %2$s are numbers (85 and 90).">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="beInTopTen" comment="FAQ: last item of the leaderboard requirements, completing 'you must:'.">være blant topp ti i denne ratingkategorien.</string>
+	<string name="clickHereRatingRanks" comment="FAQ: link to the page showing which rating corresponds to which kyu or dan rank.">Click here to see how ratings map to ranks.</string>
+	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards" comment="FAQ: note below the numbered leaderboard requirements; it refers to the second item, having played within the last month.">Det andre kravet er slik at spillere som ikke lenger bruker kontoen sin, faller ut av ledertabellene.</string>
+	<string name="whyAreRatingHigher" comment="FAQ page: question heading. Keep the site names 81Dojo and Shogi Club 24.">Hvorfor er ratingene høyere sammenlignet med andre nettsteder og organisasjoner som FIDE, USCF og ICC?</string>
+	<string name="whyAreRatingHigherExplanation" comment="FAQ answer to why ratings differ from other shogi sites. Keep system names and the line break.">Det beste er å ikke se på ratinger som absolutte tall eller å sammenligne dem med andre organisasjoner. De forskjellige organisasjonene har forskjellige nivåer på spillerne og forskjellige ratingsystemer (Elo, Glicko, Glicko-2 eller modifiserte versjoner av disse). Disse forholdene kan ha avgjørende innvirkning på de absolutte ratingtallene.
 
 Det beste er å se på ratinger som \"relative\" tall (i motsetning til \"absolutte\" tall): Innen en pulje med spillere vil den relative forskjellen i rating hjelpe deg med å anslå hvem som vil vinne/spille remis/tape og hvor ofte. Å si \"jeg har X i rating\" betyr ingenting med mindre det er andre spillere å sammenligne ratingen med.</string>
-	<string name="howToHideRatingWhilePlaying">Hvordan skjuler man ratingen mens man spiller?</string>
-	<string name="enableZenMode">Aktiver zen-modus i %1$s eller trykk %2$s under partiet.</string>
-	<string name="displayPreferences">visningsinnstillingene</string>
-	<string name="connexionLostCanIGetMyRatingBack">Jeg tapte et parti på grunn av forsinket/mistet forbindelse. Kan jeg få tilbake ratingpoengene mine?</string>
-	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Vi kan dessverre ikke gi tilbake ratingpoeng for tapte partier etter forsinket eller tapt forbindelse, uansett om problemet var hos deg eller oss. Det siste er dog meget sjeldent. Legg også merke til at når Lishogi starter på nytt og det fører til at du taper på tid, avbryter vi partiet for å avverge et urettferdig tap.</string>
-	<string name="howToThreeDots">Hvordan kan jeg...</string>
-	<string name="enableDisableNotificationPopUps">Aktivere eller deaktivere varselforgrunnsvinduer?</string>
-	<string name="viewSiteInformationPopUp">Vis nettstedsinformasjonsforgrunnsvindu</string>
-	<string name="lishogiCanOptionnalySendPopUps">Lishogi kan etter ønske sende varsler som forgrunnsvinduer, for eksempel når det er ditt trekk eller når du mottar private meldinger.
+	<string name="howToHideRatingWhilePlaying" comment="FAQ page: question heading asked by the reader.">Hvordan skjuler man ratingen mens man spiller?</string>
+	<string name="enableZenMode" comment="FAQ answer about hiding ratings. %1$s is a link reading 'display preferences', %2$s is the keyboard key z. Use the same term for Zen mode as the preference.">Aktiver zen-modus i %1$s eller trykk %2$s under partiet.</string>
+	<string name="displayPreferences" comment="Link text inserted into the FAQ sentence 'Enable Zen-mode in the %1$s', linking to the display settings. Use the form that fits there.">visningsinnstillingene</string>
+	<string name="connexionLostCanIGetMyRatingBack" comment="FAQ page: question heading asked by the reader.">Jeg tapte et parti på grunn av forsinket/mistet forbindelse. Kan jeg få tilbake ratingpoengene mine?</string>
+	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare" comment="FAQ answer about losing a game to lag or disconnection. Aborted games do not count.">Vi kan dessverre ikke gi tilbake ratingpoeng for tapte partier etter forsinket eller tapt forbindelse, uansett om problemet var hos deg eller oss. Det siste er dog meget sjeldent. Legg også merke til at når Lishogi starter på nytt og det fører til at du taper på tid, avbryter vi partiet for å avverge et urettferdig tap.</string>
+	<string name="howToThreeDots" comment="FAQ page: heading of the last section of practical how-to questions.">Hvordan kan jeg...</string>
+	<string name="enableDisableNotificationPopUps" comment="FAQ page: question heading about browser popup notifications; 'how do I' is implied.">Aktivere eller deaktivere varselforgrunnsvinduer?</string>
+	<string name="viewSiteInformationPopUp" comment="FAQ: alternative text of a screenshot showing the browser panel with site information and permissions.">Vis nettstedsinformasjonsforgrunnsvindu</string>
+	<string name="lishogiCanOptionnalySendPopUps" comment="FAQ answer about notification popups, below a screenshot of the browser lock icon. 'Your turn' means your move in a game. Keep the line breaks.">Lishogi kan etter ønske sende varsler som forgrunnsvinduer, for eksempel når det er ditt trekk eller når du mottar private meldinger.
 
 Klikk på hengelåsikonet ved siden av lishogi.org-adressen i nettleserens URL-felt.
 

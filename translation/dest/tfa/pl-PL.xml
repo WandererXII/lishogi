@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Uwierzytelnienie dwuetapowe</string>
-  <string name="twoFactorHelp">Uwierzytelnianie dwuetapowe dodaje kolejną warstwę zabezpieczeń do Twojego konta.</string>
-  <string name="twoFactorApp">Pobierz aplikację do uwierzytelniania dwuetapowego, na przykład Google Authenticator dla %1$s lub %2$s.</string>
-  <string name="scanTheCode">Zeskanuj kod QR za pomocą aplikacji.</string>
-  <string name="enterPassword">Wprowadź hasło i kod uwierzytelniający wygenerowany przez aplikację, aby zakończyć konfigurację. Będziesz potrzebował kodu uwierzytelniającego za każdym razem, gdy się zalogujesz.</string>
-  <string name="authenticationCode">Kod uwierzytelniania</string>
-  <string name="ifYouLoseAccess">Uwaga: Jeśli utracisz dostęp do kodów uwierzytelniania dwuetapowego, możesz zresetować hasło za pomocą wiadomości e-mail.</string>
-  <string name="enableTwoFactor">Włącz uwierzytelnianie dwuetapowe</string>
-  <string name="disableTwoFactor">Wyłącz uwierzytelnianie dwuetapowe</string>
-  <string name="twoFactorEnabled">Uwierzytelnianie dwuetapowe włączone</string>
-  <string name="twoFactorDisable">Potrzebujesz hasła i kodu uwierzytelniającego z aplikacji uwierzytelniającej, aby wyłączyć uwierzytelnianie dwuetapowe.
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Uwierzytelnienie dwuetapowe</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">Uwierzytelnianie dwuetapowe dodaje kolejną warstwę zabezpieczeń do Twojego konta.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Pobierz aplikację do uwierzytelniania dwuetapowego, na przykład Google Authenticator dla %1$s lub %2$s.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Zeskanuj kod QR za pomocą aplikacji.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Wprowadź hasło i kod uwierzytelniający wygenerowany przez aplikację, aby zakończyć konfigurację. Będziesz potrzebował kodu uwierzytelniającego za każdym razem, gdy się zalogujesz.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Kod uwierzytelniania</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Uwaga: Jeśli utracisz dostęp do kodów uwierzytelniania dwuetapowego, możesz zresetować hasło za pomocą wiadomości e-mail.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Włącz uwierzytelnianie dwuetapowe</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Wyłącz uwierzytelnianie dwuetapowe</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Uwierzytelnianie dwuetapowe włączone</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Potrzebujesz hasła i kodu uwierzytelniającego z aplikacji uwierzytelniającej, aby wyłączyć uwierzytelnianie dwuetapowe.
 Jeśli utraciłeś dostęp do swoich kodów uwierzytelniających, możesz również zresetować hasło poprzez e-mail.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

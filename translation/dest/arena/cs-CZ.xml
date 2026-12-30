@@ -1,58 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="arena">Arena</string>
-  <string name="arenaTournaments">Otevřené turnaje</string>
-  <string name="isItRated">Započítává se turnaj do ratingu?</string>
-  <string name="willBeNotified">Upozorníme Vás, až turnaj začne. Během čekání můžete klidně hrát v jiné záložce prohlížeče.</string>
-  <string name="isRated">Tento turnaj je hodnocený a odehrané partie budou mít vliv na Váš rating.</string>
-  <string name="isNotRated">Tento turnaj není hodnocený a odehrané partie nebudou mít vliv na Váš rating.</string>
-  <string name="someRated">Některé turnaje jsou hodnoceny a budou mít vliv na váš rating.</string>
-  <string name="howAreScoresCalculated">Jak se počítají turnajové body?</string>
-  <string name="howAreScoresCalculatedAnswer">Výhra je v základu hodnocena 2 body, remíza 1 bodem a za prohru nezískáte žádný bod. 
+  <string name="arena" comment="Name of a tournament format (players are re-paired continuously until time runs out). Shown as format label and FAQ tab, next to Round-robin and Organized.">Arena</string>
+  <string name="isItRated" comment="Question heading in the tournament FAQ: whether games of this tournament affect ratings.">Započítává se turnaj do ratingu?</string>
+  <string name="isRated" comment="Answer paragraph in the tournament FAQ and on the tournament page: the tournament counts for player ratings.">Tento turnaj je hodnocený a odehrané partie budou mít vliv na Váš rating.</string>
+  <string name="isNotRated" comment="Tournament FAQ answer: the tournament does not count for ratings. Asterisks are shown literally as emphasis; keep them around the negating words or drop them.">Tento turnaj není hodnocený a odehrané partie nebudou mít vliv na Váš rating.</string>
+  <string name="someRated" comment="Answer paragraph in the tournament FAQ when not about one specific tournament.">Některé turnaje jsou hodnoceny a budou mít vliv na váš rating.</string>
+  <string name="howAreScoresCalculated" comment="Question heading in the tournament FAQ about Arena scoring.">Jak se počítají turnajové body?</string>
+  <string name="howAreScoresCalculatedAnswer" comment="FAQ answer on Arena scoring. The first line (base points) is also shown alone when streaks are off, so keep it self-contained and keep the line breaks. A streak is consecutive wins.">Výhra je v základu hodnocena 2 body, remíza 1 bodem a za prohru nezískáte žádný bod. 
 Jestliže ale vyhrajete dvě hry v řadě, začne Vám \"dvojitá\" série - poznáte ji podle ikony ohně u Vašeho jména.
 Dokud budete vyhrávat, budou následující hry ohodnoceny dvojnásobným počtem bodů.
 
 Například - dvě výhry následované remízou budou ohodnoceny 6 body: 2 + 2 + (2*1)</string>
-  <string name="berserk">Tlačítko Berserk</string>
-  <string name="berserkAnswer">Pokud hráč stiskne před začátkem partie tlačítko \"Berserk\", ztratí polovinu svého času na hodinách, ale pokud vyhraje, získá za partii o 1 bod navíc.
+  <string name="berserk" comment="Name of the Arena option to halve your own clock for a bonus point. Used as FAQ section heading and as checkbox label in the tournament creation form. Berserk is usually kept as a name.">Tlačítko Berserk</string>
+  <string name="berserkAnswer" comment="FAQ explanation of Berserk. 1+2, 0+1 are time controls (initial minutes + seconds); increment and byoyomi are shogi clock terms; moves means single player moves. Keep the line breaks.">Pokud hráč stiskne před začátkem partie tlačítko \"Berserk\", ztratí polovinu svého času na hodinách, ale pokud vyhraje, získá za partii o 1 bod navíc.
 
 Berserk v partiích hraných s přídavkem rovněž zruší hráči tento přídavek (např. partie hraná 4+2 se změní na 2+0, výjimkou je časová kontrola 1+2, kterou Berserk změní na 1+0)
 
 Tlačítko Berserk není přístupné pro partie s nulovým základním časem (0+1, 0+2).
 
 Hráč získá za Berserk bod navíc pouze v případě, že partie měla alespoň 7 tahů.</string>
-  <string name="howIsTheWinnerDecided">Kdo se stane vítězem?</string>
-  <string name="howIsTheWinnerDecidedAnswer">Hráč s nejvyšším počtem bodů na konci stanoveného časového limitu pro turnaj se stane jeho vítězem.</string>
-  <string name="howDoesPairingWork">Jak funguje párování?</string>
-  <string name="howDoesPairingWorkAnswer">Na začátku turnaje jsou hráči spárováni podle svých ratingů.
+  <string name="howIsTheWinnerDecided" comment="Question heading in the tournament FAQ for Arena and Organized tournaments.">Kdo se stane vítězem?</string>
+  <string name="howIsTheWinnerDecidedAnswer" comment="Answer paragraph in the tournament FAQ for Arena and Organized tournaments. Tournament performance is the performance rating achieved in the tournament.">Hráč s nejvyšším počtem bodů na konci stanoveného časového limitu pro turnaj se stane jeho vítězem.</string>
+  <string name="howDoesPairingWork" comment="Question heading in the tournament FAQ: how opponents are matched in an Arena.">Jak funguje párování?</string>
+  <string name="howDoesPairingWorkAnswer" comment="Answer paragraph in the tournament FAQ about Arena pairing. Lobby means the tournament page where players wait for their next game.">Na začátku turnaje jsou hráči spárováni podle svých ratingů.
 Jakmile skončíte svou partii, vraťte se do turnajové místnosti - budete spárováni s hráčem, který má podobný rating jako Vy. Díky tomu budete na další spárování čekat velmi krátce, ale pravděpodobně nebudete hrát se všemi ostatními hráči v turnaji.
 Hrajte rychle a vraťte se vždy co nejdříve do turnajové místnosti - stihnete tak odehrát více her a získat více bodů.</string>
-  <string name="howDoesItEnd">Jak turnaj končí?</string>
-  <string name="howDoesItEndAnswer">Turnaj má hodiny s časovým odpočtem. Jakmile dosáhnou nuly, je žebříček turnaje zmrazen a je vyhlášen vítěz. Nedokončené hry se musí dohrát, ale nezapočítávají se již do turnajových výsledků.</string>
-  <string name="otherRules">Další důležitá pravidla</string>
-  <string name="thereIsACountdown">Než uděláte svůj první tah, běží časový odpočet. Pokud nestihnete během odpočtu udělat svůj první tah, partii prohrajete.</string>
-  <plurals name="drawingWithinNbMoves">
+  <string name="howDoesItEnd" comment="Question heading in the tournament FAQ (all formats); it refers to the tournament.">Jak turnaj končí?</string>
+  <string name="howDoesItEndAnswer" comment="Answer paragraph in the tournament FAQ for all tournament formats: what happens when the tournament time runs out.">Turnaj má hodiny s časovým odpočtem. Jakmile dosáhnou nuly, je žebříček turnaje zmrazen a je vyhlášen vítěz. Nedokončené hry se musí dohrát, ale nezapočítávají se již do turnajových výsledků.</string>
+  <string name="otherRules" comment="Section heading in the Arena FAQ.">Další důležitá pravidla</string>
+  <string name="thereIsACountdown" comment="Arena FAQ rule: each game has a time limit for making your first move, otherwise you lose that game.">Než uděláte svůj první tah, běží časový odpočet. Pokud nestihnete během odpočtu udělat svůj první tah, partii prohrajete.</string>
+  <plurals name="drawingWithinNbMoves" comment="Arena FAQ rule. %s is a number of moves (e.g. 10). Draw here is a tied game.">
     <item quantity="one">Remíza během prvních %s tahů znamená, že body nezíská ani jeden ze soupeřů.</item>
     <item quantity="few">Remíza během prvních %s tahů znamená, že body nezíská ani jeden ze soupeřů.</item>
     <item quantity="many">Remíza během prvních %s tahů znamená, že body nezíská ani jeden ze soupeřů.</item>
     <item quantity="other">Remíza během prvních %s tahů znamená, že body nezíská ani jeden ze soupeřů.</item>
   </plurals>
-  <string name="thisIsPrivate">Toto je soukromý turnaj</string>
-  <string name="shareUrl">Sdílejte tuto adresu URL, aby se mohli lidé připojit: %s</string>
-  <string name="drawStreak">Série remíz: Když hráč několikrát po sobě skončí hru remízou v aréně, pouze první remíza mu dá bod, nebo pokud k remíze dojde po více než %s tazích. Série může být ukončena pouze výhrou, ne prohrou nebo další remízou.</string>
-  <string name="noBerserkAllowed">Berserk mód není povolen</string>
-  <string name="noArenaStreaks">Žádné arénové série</string>
-  <string name="averagePerformance">Průměrný výkon</string>
-  <string name="averageScore">Průměrné skóre</string>
-  <plurals name="viewAllXTeams" comment="viewAllXTeams [one] [other]&#10;&#10;%s is the number of teams that can be viewed">
+  <string name="thisIsPrivate" comment="Heading in the tournament info shown for a private (invite link only) tournament.">Toto je soukromý turnaj</string>
+  <string name="shareUrl" comment="Shown under the private tournament heading. %s is the tournament URL.">Sdílejte tuto adresu URL, aby se mohli lidé připojit: %s</string>
+  <string name="drawStreak" comment="Arena FAQ rule about consecutive drawn games. Draw means a tied game; %s is a number of moves (e.g. 30).">Série remíz: Když hráč několikrát po sobě skončí hru remízou v aréně, pouze první remíza mu dá bod, nebo pokud k remíze dojde po více než %s tazích. Série může být ukončena pouze výhrou, ne prohrou nebo další remízou.</string>
+  <string name="noBerserkAllowed" comment="Note on the tournament page and FAQ: the Berserk option is disabled in this tournament. Keep it short.">Berserk mód není povolen</string>
+  <string name="noArenaStreaks" comment="Note on the tournament page and FAQ: this tournament gives no double points for winning streaks. Keep it short.">Žádné arénové série</string>
+  <string name="averagePerformance" comment="Row label in a team statistics table of a team battle tournament: average performance rating of the team players.">Průměrný výkon</string>
+  <string name="averageScore" comment="Row label in a team statistics table of a team battle tournament: average tournament points of the team players.">Průměrné skóre</string>
+  <plurals name="viewAllXTeams" comment="Link under the team standings of a team battle to show every team. %s is the number of teams.">
     <item quantity="one">Zobrazit tým</item>
     <item quantity="few">Zobrazit seznam všech %s týmů</item>
     <item quantity="many">Zobrazit seznam všech %s týmů</item>
     <item quantity="other">Zobrazit seznam všech %s týmů</item>
   </plurals>
-  <string name="howManyPlayersCanJoin">How many players can join?</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">By default, a tournament of this format can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinAnswer">This tournament can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinDenied">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
-  <string name="defender" comment="Player defenfing shield won last shield tournament, the player who won last time">Defender</string>
+  <string name="howManyPlayersCanJoin" comment="Question heading in the tournament FAQ about the player limit.">How many players can join?</string>
+  <string name="howManyPlayersCanJoinAnswerDefault" comment="Tournament FAQ answer giving the usual player limit of a format. %s is a number (e.g. 64).">By default, a tournament of this format can be joined by %s players.</string>
+  <string name="howManyPlayersCanJoinAnswer" comment="Tournament FAQ answer on a specific tournament page. %s is the maximum number of players.">This tournament can be joined by %s players.</string>
+  <string name="howManyPlayersCanJoinDenied" comment="Sentence following the player limit answer in the tournament FAQ. Kicked out means removed by the organizer.">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
+  <string name="defender" comment="Label followed by a colon and a username on a Shield tournament page: the current holder of the Shield trophy, who won the previous one. A noun for a person (title holder).">Defender</string>
+  <string name="berserkHelp" comment="Help below the option 'Arena Berserk' in the tournament form.">Let players halve their clock time to gain an extra point</string>
+  <string name="streaks" comment="Name of an option in the tournament form: several wins in a row give more points.">Streaks</string>
+  <string name="streaksHelp" comment="Help below the option 'Streaks' in the tournament form.">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
+  <string name="berserked" comment="Tooltip on an icon next to a player who used Berserk: gave up half of the clock time for an extra point.">Berserk</string>
+  <string name="goBerserk" comment="Button tooltip, first part of a comma separated list describing Berserk. An excited call to action.">GO BERSERK!</string>
+  <string name="halfTheTime" comment="Effect of Berserk, part of a comma separated list: the player's time is halved.">Half the time</string>
+  <string name="fullMainTime" comment="Effect of Berserk, part of a comma separated list: the main time stays the same.">Full main time</string>
+  <string name="noIncrement" comment="Effect of Berserk, part of a comma separated list.">no increment</string>
+  <string name="noByoyomi" comment="Effect of Berserk, part of a comma separated list.">no byoyomi</string>
+  <string name="bonusPoint" comment="Effect of Berserk, part of a comma separated list: an extra point for a win.">bonus point</string>
 </resources>

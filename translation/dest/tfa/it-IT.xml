@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Autenticazione due fattori</string>
-  <string name="twoFactorHelp">L\'autenticazione a due fattori aggiunge un altro livello di sicurezza al tuo account.</string>
-  <string name="twoFactorApp">Ottieni un\'app per l\'autenticazione a due fattori, ad esempio Google Authenticator per %1$s o %2$s.</string>
-  <string name="scanTheCode">Scansiona il codice QR con l\'app.</string>
-  <string name="enterPassword">Inserisci la tua password e il codice di autenticazione generato dall\'app per completare l\'installazione. Avrai bisogno di un codice di autenticazione ogni volta che effettui l\'accesso.</string>
-  <string name="authenticationCode">Codice di autenticazione</string>
-  <string name="ifYouLoseAccess">Nota: Se perdi l\'accesso ai tuoi codici di autenticazione a due fattori, puoi reimpostare la password via email.</string>
-  <string name="enableTwoFactor">Abilita l\'autenticazione a due fattori</string>
-  <string name="disableTwoFactor">Disabilita l\'autenticazione a due fattori</string>
-  <string name="twoFactorEnabled">Autenticazione a due fattori attivata</string>
-  <string name="twoFactorDisable">Hai bisogno della tua password e di un codice di autenticazione dalla tua app di autenticazione per disattivare l\'autenticazione a due fattori.
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Autenticazione due fattori</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">L\'autenticazione a due fattori aggiunge un altro livello di sicurezza al tuo account.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Ottieni un\'app per l\'autenticazione a due fattori, ad esempio Google Authenticator per %1$s o %2$s.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Scansiona il codice QR con l\'app.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Inserisci la tua password e il codice di autenticazione generato dall\'app per completare l\'installazione. Avrai bisogno di un codice di autenticazione ogni volta che effettui l\'accesso.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Codice di autenticazione</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Nota: Se perdi l\'accesso ai tuoi codici di autenticazione a due fattori, puoi reimpostare la password via email.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Abilita l\'autenticazione a due fattori</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Disabilita l\'autenticazione a due fattori</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Autenticazione a due fattori attivata</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Hai bisogno della tua password e di un codice di autenticazione dalla tua app di autenticazione per disattivare l\'autenticazione a due fattori.
 Se hai perso l\'accesso ai tuoi codici di autenticazione, puoi anche reimpostare la password per email.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

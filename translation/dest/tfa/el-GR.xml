@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Ταυτοποίηση δύο παραγόντων</string>
-  <string name="twoFactorHelp">Η ταυτοποίηση δύο παραγόντων προσθέτει επιπλέον επίπεδο ασφάλειας στο λογαριασμό σας.</string>
-  <string name="twoFactorApp">Κάντε λήψη ενός app ταυτοποίησης δύο παραγόντων, για παράδειγμα Google Authenticator για %1$s ή %2$s.</string>
-  <string name="scanTheCode">Σαρώστε το κωδικό QR με την εφαρμογή.</string>
-  <string name="enterPassword">Εισάγετε κωδικό και κωδικό ταυτοποίησης που δημιουργήθηκε από το app για να ολοκληρώσετε την ρύθμιση. Θα χρειάζεστε ένα κωδικό ταυτοποίησης κάθε φορά που εισέρχεστε.</string>
-  <string name="authenticationCode">Κωδικός ταυτοποίησης</string>
-  <string name="ifYouLoseAccess">Σημείωση: Αν χάσετε τους κωδικούς ταυτοποίησης δύο παραγόντων, μπορείτε να επαναφέρετε το κωδικό σας με email.</string>
-  <string name="enableTwoFactor">Ενεργοποίηση ταυτοποίησης δύο παραγόντων</string>
-  <string name="disableTwoFactor">Απενεργοποίηση ταυτοποίησης δύο παραγόντων</string>
-  <string name="twoFactorEnabled">Η ταυτοποίηση δύο παραγόντων ενεργοποιήθηκε</string>
-  <string name="twoFactorDisable">Χρειάζεστε το κωδικό σας και ένα κωδικό ταυτοποίησης από την εφαρμογή σας για να απενεργοποιήσετε την ταυτοποίηση δύο παραγόντων.
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Ταυτοποίηση δύο παραγόντων</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">Η ταυτοποίηση δύο παραγόντων προσθέτει επιπλέον επίπεδο ασφάλειας στο λογαριασμό σας.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Κάντε λήψη ενός app ταυτοποίησης δύο παραγόντων, για παράδειγμα Google Authenticator για %1$s ή %2$s.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Σαρώστε το κωδικό QR με την εφαρμογή.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Εισάγετε κωδικό και κωδικό ταυτοποίησης που δημιουργήθηκε από το app για να ολοκληρώσετε την ρύθμιση. Θα χρειάζεστε ένα κωδικό ταυτοποίησης κάθε φορά που εισέρχεστε.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Κωδικός ταυτοποίησης</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Σημείωση: Αν χάσετε τους κωδικούς ταυτοποίησης δύο παραγόντων, μπορείτε να επαναφέρετε το κωδικό σας με email.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Ενεργοποίηση ταυτοποίησης δύο παραγόντων</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Απενεργοποίηση ταυτοποίησης δύο παραγόντων</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Η ταυτοποίηση δύο παραγόντων ενεργοποιήθηκε</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Χρειάζεστε το κωδικό σας και ένα κωδικό ταυτοποίησης από την εφαρμογή σας για να απενεργοποιήσετε την ταυτοποίηση δύο παραγόντων.
 Αν χάσατε τους κωδικούς ταυτοποίησης, μπορείτε να επαναφέρετε τον κωδικό με email.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

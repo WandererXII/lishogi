@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">การตั้งค่า</string>
-  <string name="closeAccount">ปิดบัญชี</string>
-  <string name="closingIsDefinitive">การปิดจะย้อนกลับมาไม่ได้ คุณแน่ใจหรือไม่?</string>
-  <string name="cantOpenSimilarAccount">คุณไม่ได้รับอนุญาตให้เปิดบัญชีใหม่ด้วยที่ชื่อเหมือนกัน แม้อักษรจะต่างขนาดตัวพิมพ์</string>
-  <string name="changedMindDoNotCloseAccount">ฉันเปลี่ยนใจแล้ว, อย่าปิดบัญชีของฉัน</string>
-  <string name="closeAccountExplanation">คุณแน่ใจว่าต้องการปิดบัญชีของคุณ? การปิดบัญชีเป็นการตัดสินใจที่ถาวร คุณจะไม่สามารถเข้าสู่ระบบได้อีก</string>
-  <string name="thisAccountIsClosed">บัญชีนี้ถูกปิดแล้ว</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">การตั้งค่า</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">ปิดบัญชี</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">การปิดจะย้อนกลับมาไม่ได้ คุณแน่ใจหรือไม่?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">คุณไม่ได้รับอนุญาตให้เปิดบัญชีใหม่ด้วยที่ชื่อเหมือนกัน แม้อักษรจะต่างขนาดตัวพิมพ์</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">ฉันเปลี่ยนใจแล้ว, อย่าปิดบัญชีของฉัน</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">คุณแน่ใจว่าต้องการปิดบัญชีของคุณ? การปิดบัญชีเป็นการตัดสินใจที่ถาวร คุณจะไม่สามารถเข้าสู่ระบบได้อีก</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">บัญชีนี้ถูกปิดแล้ว</string>
 </resources>

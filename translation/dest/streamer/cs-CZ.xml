@@ -1,56 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="xStreamsShogi">%s streamuje šógi</string>
-  <string name="lishogiStreamers">Lishogi streameři</string>
-  <string name="lishogiStreamer">Lishogi streamer</string>
-  <string name="live">ŽIVĚ!</string>
-  <string name="offline">OFFLINE</string>
-  <string name="currentlyStreaming">Nyní streamuje: %s</string>
-  <string name="lastStream">Poslední stream %s</string>
-  <string name="becomeStreamer">Staňte se Lishogi streamerem</string>
-  <string name="doYouHaveStream">Máte Twitch nebo YouTube kanál?</string>
-  <string name="hereWeGo">Jdeme na to!</string>
-  <string name="allStreamers">Všichni streameři</string>
-  <string name="editPage">Upravit stránku streamera</string>
-  <string name="yourPage">Vaše stránka streamera</string>
-  <string name="downloadKit">Stáhnout sadu streamera</string>
-  <string name="xIsStreaming">%s streamuje</string>
-  <string name="rules">Pravidla streamování</string>
-  <string name="rule1">Zahrnout klíčové slovo \"lishogi.org\" do názvu svého streamu, když budete streamovat na Lishogi.</string>
-  <string name="rule2">Odstraňte klíčové slovo, pokud streamujete neLishogi věci.</string>
-  <string name="rule3">Lishogi automaticky rozpozná váš stream a zapne následující vychytávky:</string>
-  <string name="perks">Výhody streamování s klíčovým slovem</string>
-  <string name="perk1">Získejte žhavou ikonu streamera na svém Lishogi profilu.</string>
-  <string name="perk2">Dostaň se na vrchol seznamu streamerů.</string>
-  <string name="perk3">Upozornit své Lishogi následovatele.</string>
-  <string name="perk4">Ukažte svůj stream ve svých hrách, turnajích a studiích.</string>
-  <string name="youHaveBeenSelectedFrontpage">Byli jste vybráni pro zobrazení na hlavní stránce!</string>
-  <string name="noteThatOnlyLimited">Vemte na vědomí, že na hlavní stránce můžeme zobrazit pouze omezený počet streamerů, </string>
-  <string name="soYoursMayNotAlwaysAppear">takže se nemusíte vždy objevit.</string>
-  <string name="approved">Váš stream je schválen.</string>
-  <string name="pendingReview">Váš stream je přezkoumáván moderátory.</string>
-  <string name="pleaseFillIn">Vyplňte prosím informace o vysílání a nahrajte obrázek.</string>
-  <string name="whenReady">Když jste připraveni být uvedeni jako Lishogi streamer, %s</string>
-  <string name="requestReview">požádal moderátora o schválení</string>
-  <string name="twitchUsername">Vaše uživatelské jméno na Twitch nebo URL</string>
-  <string name="optionalOrEmpty">Nepovinné. Ponechte prázdné, pokud nemáte</string>
-  <string name="youtubeChannelId">Your YouTube channel ID</string>
-  <string name="streamerName">Vaše jméno streamera na Lishogi</string>
-  <plurals name="keepItShort">
+  <string name="xStreamsShogi" comment="Browser page title and link preview title of a streamer's page. %s is the streamer's name; 'streams' is a verb: broadcasts live video of shogi.">%s streamuje šógi</string>
+  <string name="lishogiStreamers" comment="Title and heading of the page listing the live video streamers on Lishogi. Plural.">Lishogi streameři</string>
+  <string name="lishogiStreamer" comment="Singular noun. Tooltip of the streamer icon on a user profile, alternative text of a streamer's picture, and part of a page title after the username.">Lishogi streamer</string>
+  <string name="live" comment="Badge across a streamer's card, and tooltip on the profile icon, while they are broadcasting live. Short.">ŽIVĚ!</string>
+  <string name="currentlyStreaming" comment="On a streamer's card. %s is the title of the live stream, written by the streamer.">Nyní streamuje: %s</string>
+  <string name="lastStream" comment="On a streamer's card. %s is a relative time such as '3 days ago' when they last broadcast.">Poslední stream %s</string>
+  <string name="becomeStreamer" comment="Browser page title of the page where a user signs up as a streamer.">Staňte se Lishogi streamerem</string>
+  <string name="doYouHaveStream" comment="Heading of the streamer sign-up page, asking the reader.">Máte Twitch nebo YouTube kanál?</string>
+  <string name="hereWeGo" comment="Large button that creates the reader's streamer page; an enthusiastic 'let's start'.">Jdeme na to!</string>
+  <string name="allStreamers" comment="Tab in the streamer pages menu that shows the full list.">Všichni streameři</string>
+  <string name="editPage" comment="Tab in the streamer pages menu that opens the editor of a streamer page (imperative).">Upravit stránku streamera</string>
+  <string name="yourPage" comment="Tab in the streamer pages menu that leads the reader to create or edit their own streamer page.">Vaše stránka streamera</string>
+  <string name="xIsStreaming" comment="Link with a microphone icon shown on game, tournament, study and streamer pages. %s is the name of a streamer who is broadcasting live now.">%s streamuje</string>
+  <string name="rules" comment="Heading above the list of rules for streamers.">Pravidla streamování</string>
+  <string name="rule1" comment="Rule in the streaming rules list. Keep lishogi.org and Shogi (a category name on Twitch or YouTube) in English, with the quote marks written as in the English text.">Zahrnout klíčové slovo \"lishogi.org\" do názvu svého streamu, když budete streamovat na Lishogi.</string>
+  <string name="rule2" comment="Rule in the streaming rules list: the keyword is lishogi.org in the stream title.">Odstraňte klíčové slovo, pokud streamujete neLishogi věci.</string>
+  <string name="rule3" comment="Last item of the streaming rules; introduces the list of perks shown after the next heading.">Lishogi automaticky rozpozná váš stream a zapne následující vychytávky:</string>
+  <string name="perks" comment="Heading above the list of benefits; the keyword is lishogi.org in the stream title.">Výhody streamování s klíčovým slovem</string>
+  <string name="perk1" comment="Item in the list of streamer benefits. A flaming icon is an icon shown on fire while live.">Získejte žhavou ikonu streamera na svém Lishogi profilu.</string>
+  <string name="perk2" comment="Item in the list of streamer benefits.">Dostaň se na vrchol seznamu streamerů.</string>
+  <string name="perk3" comment="Item in the list of streamer benefits, phrased like the others: your followers get notified when you stream.">Upozornit své Lishogi následovatele.</string>
+  <string name="perk4" comment="Item in the list of streamer benefits. Study is Lishogi's shareable analysis board feature.">Ukažte svůj stream ve svých hrách, turnajích a studiích.</string>
+  <string name="youHaveBeenSelectedFrontpage" comment="Bold line in the status box of the reader's streamer page: their stream may be shown on the home page.">Byli jste vybráni pro zobrazení na hlavní stránce!</string>
+  <string name="approved" comment="Status box on the reader's own streamer page: moderators approved it.">Váš stream je schválen.</string>
+  <string name="pendingReview" comment="Status box on the reader's own streamer page while approval is pending.">Váš stream je přezkoumáván moderátory.</string>
+  <string name="pleaseFillIn" comment="Status box on the reader's own streamer page while required information is missing.">Vyplňte prosím informace o vysílání a nahrajte obrázek.</string>
+  <string name="whenReady" comment="Status box on the reader's streamer page. %s is a button reading 'request a moderator review', so the sentence leads into it.">Když jste připraveni být uvedeni jako Lishogi streamer, %s</string>
+  <string name="requestReview" comment="Button text (imperative) that completes the sentence 'When you are ready to be listed..., ...'; lowercase in English for that reason.">požádal moderátora o schválení</string>
+  <string name="twitchUsername" comment="Field label in the streamer page editor. Twitch is a brand name.">Vaše uživatelské jméno na Twitch nebo URL</string>
+  <string name="optionalOrEmpty" comment="Help text under the Twitch and YouTube fields in the streamer page editor.">Nepovinné. Ponechte prázdné, pokud nemáte</string>
+  <string name="youtubeChannelId" comment="Field label in the streamer page editor, followed by a help link. ID means the channel identifier.">Your YouTube channel ID</string>
+  <string name="streamerName" comment="Field label in the streamer page editor: the name shown for this streamer.">Vaše jméno streamera na Lishogi</string>
+  <plurals name="keepItShort" comment="Help text under the streamer name field. %s is the maximum number of characters, e.g. 25.">
     <item quantity="one">Krátce: nejvýše %s znak</item>
     <item quantity="few">Krátce: nejvýše %s znaky</item>
     <item quantity="many">Krátce: nejvýše %s znaků</item>
     <item quantity="other">Krátce: nejvýše %s znaků</item>
   </plurals>
-  <string name="visibility">Viditelné na stránce streamera</string>
-  <string name="whenApproved">Při schválení moderátory</string>
-  <string name="headline">Titulek</string>
-  <string name="tellUsAboutTheStream">Řekněte nám o vašem streamu v jedné větě</string>
-  <string name="longDescription">Podrobný popis</string>
-  <string name="maxSize">Maximální velikost: %s</string>
-  <string name="installBlocker">Nainstalujte si malware blokátor!</string>
-  <string name="beSafe">Buďte v bezpečí před reklamami a sledovači,
-kteří zaplavují Twitch a YouTube.
-Lishogi doporučuje uBlock Origin,
-který je zdarma a open-source.</string>
+  <string name="visibility" comment="Checkbox label in the streamer page editor: make this page visible in the list of streamers.">Viditelné na stránce streamera</string>
+  <string name="whenApproved" comment="Help text under the visibility checkbox: it only takes effect once moderators approve.">Při schválení moderátory</string>
+  <string name="headline" comment="Field label in the streamer page editor. A headline is the one-sentence summary shown under the streamer's name.">Titulek</string>
+  <string name="tellUsAboutTheStream" comment="Help text under the headline field in the streamer page editor.">Řekněte nám o vašem streamu v jedné větě</string>
+  <string name="longDescription" comment="Field label in the streamer page editor, above a large text box.">Podrobný popis</string>
+  <string name="invalidTwitchUsername" comment="Error below the Twitch field of the streamer form.">Invalid Twitch username</string>
+  <string name="invalidYoutubeChannel" comment="Error below the YouTube field of the streamer form.">Invalid YouTube channel ID (Starts with UC and then 22 characters)</string>
+  <string name="tooSoon" comment="Heading shown to new accounts that try to become a streamer.">Too soon</string>
+  <string name="notAllowedYet" comment="Shown to new accounts that try to become a streamer.">You are not yet allowed to create a streamer profile.</string>
 </resources>

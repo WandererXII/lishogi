@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates">符号</string>
-	<string name="coordinateTraining">符号トレーニング</string>
-	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">%1$sでの平均スコア: %2$s</string>
-	<string name="knowingTheShogiBoard">将棋盤の符号を知ることは、とても重要なスキルです。</string>
-	<string name="mostShogiCourses">すべての将棋講座、問題では、何らかの表記法が用いられています。日本式と西洋式のいずれかを選ぶことができます。</string>
-	<string name="talkToYourShogiFriends">また将棋の友人と話をするのも簡単になります。双方がいわば「将棋語」を理解しているからです。</string>
-	<string name="youCanAnalyseAGameMoreEffectively">符号を素早く把握できれば、より効果的に対局を検討できます。</string>
-	<string name="aSquareNameAppears">盤上にマスの名前が表示されるので、そのマスをクリックしてください。30 秒間でできるだけ正しく多くのマスをクリックしてください！</string>
-	<string name="startTraining">トレーニングを開始</string>
+	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">符号</string>
+	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">符号トレーニング</string>
+	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">%1$sでの平均スコア: %2$s</string>
+	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">将棋盤の符号を知ることは、とても重要なスキルです。</string>
+	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">すべての将棋講座、問題では、何らかの表記法が用いられています。日本式と西洋式のいずれかを選ぶことができます。</string>
+	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">また将棋の友人と話をするのも簡単になります。双方がいわば「将棋語」を理解しているからです。</string>
+	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">符号を素早く把握できれば、より効果的に対局を検討できます。</string>
+	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">盤上にマスの名前が表示されるので、そのマスをクリックしてください。30 秒間でできるだけ正しく多くのマスをクリックしてください！</string>
+	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">トレーニングを開始</string>
+	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
 </resources>

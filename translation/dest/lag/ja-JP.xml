@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Lishogi にラグが発生？</string>
-  <string name="measurementInProgressThreeDot">測定中です…</string>
-  <string name="noAndYourNetworkIsGood">いいえ。あなたの接続も良好です。</string>
-  <string name="noAndYourNetworkIsBad">いいえ。あなたの接続が悪いようです。</string>
-  <string name="yesItWillBeFixedSoon">そうです。間もなく直します！</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">では詳しい説明を。対局時の通信ラグは 2 つの関係のない数値で決まります（小さいほどよい）：</string>
-  <string name="lishogiServerLatency">Lishogi サーバーの処理時間</string>
-  <string name="lishogiServerLatencyExplanation">サーバー上で指し手を処理するのにかかる時間です。これはどの人でも同じで、サーバーの負荷だけで決まります。対局者が増えるほど大きくなりますが、なるべく小さくなるように開発陣は努力しています。10ms を超えることはまれです。</string>
-  <string name="networkBetweenLishogiAndYou">Lishogi とあなたの通信時間</string>
-  <string name="networkBetweenLishogiAndYouExplanation">あなたの機器から Lishogi のサーバーまで手の情報が往復するのに要する時間です。これは Lishogi のサーバー（フランス国内）までの距離と、あなたの接続の質で決まります。あなたの Wi-Fi や光回線の問題は、Lishogi の開発者にはどうしようもありません。</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">これらの値は右上の自分のユーザー名をクリックするといちばん下に表示されます。</string>
-  <string name="lagCompensation">ラグ補償</string>
-  <string name="lagCompensationExplanation">Lishogi ではラグ補償（lag compensation）による消費時間調整を行なっています。その対象は継続的なラグと突発的なラグ・スパイクの両方です。時間設定と補正されたラグに基づく限界と経験則があるので、その結果は両対局者が納得と感じるはずのものです。ですのでラグが相手より大きくとも時間で不利になることはありません。</string>
+  <string name="isLishogiLagging" comment="Page heading, browser tab title and help sidebar link of the network lag page. The heading is followed by a short yes or no answer.">Lishogi にラグが発生？</string>
+  <string name="measurementInProgressThreeDot" comment="Lag page: status shown after the heading 'Is Lishogi lagging?' while ping is being measured.">測定中です…</string>
+  <string name="noAndYourNetworkIsGood" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">いいえ。あなたの接続も良好です。</string>
+  <string name="noAndYourNetworkIsBad" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">いいえ。あなたの接続が悪いようです。</string>
+  <string name="yesItWillBeFixedSoon" comment="Lag page: short answer after the heading 'Is Lishogi lagging?', when the server is slow. 'It' is the server problem.">そうです。間もなく直します！</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues" comment="Lag page: introduces the two measurements below, after the short answer. 'Lower is better' refers to the values.">では詳しい説明を。対局時の通信ラグは 2 つの関係のない数値で決まります（小さいほどよい）：</string>
+  <string name="lishogiServerLatency" comment="Lag page: heading above a gauge showing the server's processing delay.">Lishogi サーバーの処理時間</string>
+  <string name="lishogiServerLatencyExplanation" comment="Lag page: text under the server latency gauge. 'Move' is a shogi move.">サーバー上で指し手を処理するのにかかる時間です。これはどの人でも同じで、サーバーの負荷だけで決まります。対局者が増えるほど大きくなりますが、なるべく小さくなるように開発陣は努力しています。10ms を超えることはまれです。</string>
+  <string name="networkBetweenLishogiAndYou" comment="Lag page: heading above a gauge showing the delay of the connection between the reader and the server.">Lishogi とあなたの通信時間</string>
+  <string name="networkBetweenLishogiAndYouExplanation" comment="Lag page: text under the network gauge. United Kingdom is where the server is. 'Make light go faster' is a joke about physical distance.">あなたの機器から Lishogi のサーバーまで手の情報が往復するのに要する時間です。これは Lishogi のサーバー（フランス国内）までの距離と、あなたの接続の質で決まります。あなたの Wi-Fi や光回線の問題は、Lishogi の開発者にはどうしようもありません。</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername" comment="Lag page: tip below the two gauges. The top bar is the site header.">これらの値は右上の自分のユーザー名をクリックするといちばん下に表示されます。</string>
+  <string name="lagCompensation" comment="Lag page: subheading; giving back clock time lost to network delay.">ラグ補償</string>
+  <string name="lagCompensationExplanation" comment="Lag page: text about lag compensation. 'Handicap' means a general disadvantage here, not a shogi handicap game: do not use the komaochi term.">Lishogi ではラグ補償（lag compensation）による消費時間調整を行なっています。その対象は継続的なラグと突発的なラグ・スパイクの両方です。時間設定と補正されたラグに基づく限界と経験則があるので、その結果は両対局者が納得と感じるはずのものです。ですのでラグが相手より大きくとも時間で不利になることはありません。</string>
+  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Ping in milliseconds</string>
+  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Server latency in milliseconds</string>
 </resources>

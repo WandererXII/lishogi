@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Laggt Lishogi?</string>
-  <string name="measurementInProgressThreeDot">Messungen werden durchgeführt...</string>
-  <string name="noAndYourNetworkIsGood">Nein. Zudem ist deine Netzwerkverbindung gut.</string>
-  <string name="noAndYourNetworkIsBad">Nein. Zudem ist deine Netzwerkverbindung schlecht.</string>
-  <string name="yesItWillBeFixedSoon">Ja. Es wird bald behoben werden!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">Und jetzt die lange Antwort! Der Spiel-Lag besteht aus zwei voneinander unabhängigen Werten (niedriger ist besser):</string>
-  <string name="lishogiServerLatency">Lishogi Server-Latenz</string>
-  <string name="lishogiServerLatencyExplanation">Die Zeit, die benötigt wird, um einen Zug auf dem Server zu verarbeiten. Sie ist für alle gleich und hängt nur von der Serverlast ab. Je mehr Spieler, desto höher wird sie, aber Lishogi-Entwickler geben ihr Bestes, um diese niedrig zu halten. Sie übersteigt selten 10ms.</string>
-  <string name="networkBetweenLishogiAndYou">Netzwerkverbindung zwischen Lishogi und dir</string>
-  <string name="networkBetweenLishogiAndYouExplanation">Die Zeit, die benötigt wird, um einen Zug von deinem Computer zum Lishogi-Server zu senden und die Antwort zurück zu erhalten. Sie ist abhängig von deiner Entfernung zu Lishogi (Frankreich) und der Qualität deiner Internetverbindung. Lishogi-Entwickler können dein WLAN nicht reparieren oder Licht schneller machen.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Beide Werte können jederzeit eingesehen werden indem du auf deinen Benutzernamen in der oberen Leiste klickst.</string>
-  <string name="lagCompensation">Lag-Kompensation</string>
-  <string name="lagCompensationExplanation">Lishogi kompensiert den Netzwerk-Lag. Dazu gehören anhaltende Verzögerungen und gelegentliche Lag-Spitzen. Es existieren Grenzen und Heuristik auf der Grundlage der Zeitkontrolle und der bisher ausgeglichenen Verzögerung, so dass sich das Ergebnis für beide Spieler vernünftig anfühlen sollte. Infolgedessen ist es kein Handicap einen höheren Netzwerk-Lag als der Gegner zu haben!</string>
+  <string name="isLishogiLagging" comment="Page heading, browser tab title and help sidebar link of the network lag page. The heading is followed by a short yes or no answer.">Laggt Lishogi?</string>
+  <string name="measurementInProgressThreeDot" comment="Lag page: status shown after the heading 'Is Lishogi lagging?' while ping is being measured.">Messungen werden durchgeführt...</string>
+  <string name="noAndYourNetworkIsGood" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Nein. Zudem ist deine Netzwerkverbindung gut.</string>
+  <string name="noAndYourNetworkIsBad" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Nein. Zudem ist deine Netzwerkverbindung schlecht.</string>
+  <string name="yesItWillBeFixedSoon" comment="Lag page: short answer after the heading 'Is Lishogi lagging?', when the server is slow. 'It' is the server problem.">Ja. Es wird bald behoben werden!</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues" comment="Lag page: introduces the two measurements below, after the short answer. 'Lower is better' refers to the values.">Und jetzt die lange Antwort! Der Spiel-Lag besteht aus zwei voneinander unabhängigen Werten (niedriger ist besser):</string>
+  <string name="lishogiServerLatency" comment="Lag page: heading above a gauge showing the server's processing delay.">Lishogi Server-Latenz</string>
+  <string name="lishogiServerLatencyExplanation" comment="Lag page: text under the server latency gauge. 'Move' is a shogi move.">Die Zeit, die benötigt wird, um einen Zug auf dem Server zu verarbeiten. Sie ist für alle gleich und hängt nur von der Serverlast ab. Je mehr Spieler, desto höher wird sie, aber Lishogi-Entwickler geben ihr Bestes, um diese niedrig zu halten. Sie übersteigt selten 10ms.</string>
+  <string name="networkBetweenLishogiAndYou" comment="Lag page: heading above a gauge showing the delay of the connection between the reader and the server.">Netzwerkverbindung zwischen Lishogi und dir</string>
+  <string name="networkBetweenLishogiAndYouExplanation" comment="Lag page: text under the network gauge. United Kingdom is where the server is. 'Make light go faster' is a joke about physical distance.">Die Zeit, die benötigt wird, um einen Zug von deinem Computer zum Lishogi-Server zu senden und die Antwort zurück zu erhalten. Sie ist abhängig von deiner Entfernung zu Lishogi (Frankreich) und der Qualität deiner Internetverbindung. Lishogi-Entwickler können dein WLAN nicht reparieren oder Licht schneller machen.</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername" comment="Lag page: tip below the two gauges. The top bar is the site header.">Beide Werte können jederzeit eingesehen werden indem du auf deinen Benutzernamen in der oberen Leiste klickst.</string>
+  <string name="lagCompensation" comment="Lag page: subheading; giving back clock time lost to network delay.">Lag-Kompensation</string>
+  <string name="lagCompensationExplanation" comment="Lag page: text about lag compensation. 'Handicap' means a general disadvantage here, not a shogi handicap game: do not use the komaochi term.">Lishogi kompensiert den Netzwerk-Lag. Dazu gehören anhaltende Verzögerungen und gelegentliche Lag-Spitzen. Es existieren Grenzen und Heuristik auf der Grundlage der Zeitkontrolle und der bisher ausgeglichenen Verzögerung, so dass sich das Ergebnis für beide Spieler vernünftig anfühlen sollte. Infolgedessen ist es kein Handicap einen höheren Netzwerk-Lag als der Gegner zu haben!</string>
+  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Ping in milliseconds</string>
+  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Server latency in milliseconds</string>
 </resources>

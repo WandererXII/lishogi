@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Ustawienia</string>
-  <string name="closeAccount">Zamknij konto</string>
-  <string name="closingIsDefinitive">Zamknięcie jest ostateczne. Nie ma odwrotu. Czy jesteś pewien?</string>
-  <string name="cantOpenSimilarAccount">Nie będziesz mógł otworzyć nowego konta z tą samą nazwą, nawet jeśli wielkość liter jest inna.</string>
-  <string name="changedMindDoNotCloseAccount">Zmieniłem zdanie, nie chcę zamykać swojego konta</string>
-  <string name="closeAccountExplanation">Jesteś pewien, że chcesz zamknąć swoje konto? Zamknięcie konta jest decyzją nieodwracalną. Już NIGDY nie będziesz mógł się na nie zalogować.</string>
-  <string name="thisAccountIsClosed">Konto zostało zamknięte.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Ustawienia</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Zamknij konto</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Zamknięcie jest ostateczne. Nie ma odwrotu. Czy jesteś pewien?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Nie będziesz mógł otworzyć nowego konta z tą samą nazwą, nawet jeśli wielkość liter jest inna.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Zmieniłem zdanie, nie chcę zamykać swojego konta</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Jesteś pewien, że chcesz zamknąć swoje konto? Zamknięcie konta jest decyzją nieodwracalną. Już NIGDY nie będziesz mógł się na nie zalogować.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Konto zostało zamknięte.</string>
 </resources>

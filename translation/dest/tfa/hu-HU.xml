@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Kétlépcsős azonosítás</string>
-  <string name="twoFactorHelp">Kétlépcsős azonosítás használatával a fiók biztonsága tovább növelhető.</string>
-  <string name="twoFactorApp">Tölts le egy alkalmazást a kétlépcsős azonosításhoz, például Google Authenticator-t %1$s vagy %2$s-hoz.</string>
-  <string name="scanTheCode">Olvasd be a QR kódot az app-al.</string>
-  <string name="enterPassword">Add meg a jelszót és az hitelesítő kódot amit az alkalmazás generált a beállítás befejezéséhez. Minden bejelentkezéskor szükséged lesz hitelesítő kódra.</string>
-  <string name="authenticationCode">Hitelesítő kód</string>
-  <string name="ifYouLoseAccess">Megjegyzés: ha elvész a hozzáférés a kétlépcsős azonosítási kódokhoz, email-ben lehet új jelszót igényelni.</string>
-  <string name="enableTwoFactor">Kétlépcsős azonosítás engedélyezése</string>
-  <string name="disableTwoFactor">Kétlépcsős azonosítás letiltása</string>
-  <string name="twoFactorEnabled">Kétlépcsős azonosítás engedélyezve</string>
-  <string name="twoFactorDisable">Szükség van a jelszóra és egy hitelesítő kódra a hitelesítő alkalmazásból, hogy kikapcsold a kétlépcsős azonosítást. Ha nincs hozzáférésed a hitelesítő kódokhoz, email-ben lehet a jelszót visszaállítani.</string>
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">Kétlépcsős azonosítás</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">Kétlépcsős azonosítás használatával a fiók biztonsága tovább növelhető.</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">Tölts le egy alkalmazást a kétlépcsős azonosításhoz, például Google Authenticator-t %1$s vagy %2$s-hoz.</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">Olvasd be a QR kódot az app-al.</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">Add meg a jelszót és az hitelesítő kódot amit az alkalmazás generált a beállítás befejezéséhez. Minden bejelentkezéskor szükséged lesz hitelesítő kódra.</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">Hitelesítő kód</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">Megjegyzés: ha elvész a hozzáférés a kétlépcsős azonosítási kódokhoz, email-ben lehet új jelszót igényelni.</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">Kétlépcsős azonosítás engedélyezése</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">Kétlépcsős azonosítás letiltása</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">Kétlépcsős azonosítás engedélyezve</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">Szükség van a jelszóra és egy hitelesítő kódra a hitelesítő alkalmazásból, hogy kikapcsold a kétlépcsős azonosítást. Ha nincs hozzáférésed a hitelesítő kódokhoz, email-ben lehet a jelszót visszaállítani.</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

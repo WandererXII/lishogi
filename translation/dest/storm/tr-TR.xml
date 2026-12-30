@@ -1,34 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="moveToStart">Başlamak için hamle yap</string>
-  <string name="puzzlesSolved">bulmaca çözüldü</string>
-  <string name="newDailyHighscore">Günün rekoru kırıldı!</string>
-  <string name="newWeeklyHighscore">Haftanın rekoru kırıldı!</string>
-  <string name="newMonthlyHighscore">Ayın rekoru kırıldı!</string>
-  <string name="newAllTimeHighscore">Tüm zamanların rekoru kırıldı!</string>
-  <string name="previousHighscoreWasX">Eski rekor: %s</string>
-  <string name="playAgain">Yeniden oyna</string>
-  <plurals name="xRuns">
-    <item quantity="one">1 tur</item>
-    <item quantity="other">%s tur</item>
-  </plurals>
-  <plurals name="playedNbRunsOfPuzzleStorm">
-    <item quantity="one">Bir kez %2$s oynadı</item>
-    <item quantity="other">%1$s kez %2$s oynadı</item>
-  </plurals>
-  <string name="highscoreX">Rekor: %s</string>
-  <string name="score">Puan</string>
-  <string name="moves">Hamleler</string>
-  <string name="accuracy">Doğruluk</string>
-  <string name="combo">Seri vuruş</string>
-  <string name="time">Zaman</string>
-  <string name="timePerMove">Hamle başı süre</string>
-  <string name="highestSolved">Çözülen en yüksek</string>
-  <string name="puzzlesPlayed">Oynanan bulmacalar</string>
-  <string name="newRun">Yeni tur (kısayol: Boşluk tuşu)</string>
-  <string name="endRun">Turu bitir (kısayol: Enter)</string>
-  <string name="highscores">Rekorlar</string>
-  <string name="viewBestRuns">En iyi turları göster</string>
-  <string name="bestRunOfDay">Günün en iyi turu</string>
-  <string name="runs">Turlar</string>
+  <string name="playAgain" comment="Button (imperative) that restarts a finished interactive study lesson.">Yeniden oyna</string>
+  <string name="score" comment="Noun: heading of the score box in the coordinate trainer.">Puan</string>
 </resources>

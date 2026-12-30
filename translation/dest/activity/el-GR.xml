@@ -1,69 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="activity">Δραστηριότητα</string>
-  <string name="hostedALiveStream">Μεταδίδει ζωντανά</string>
-  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+  <string name="activity" comment="Noun, 'recent actions of this user'. Tab label on a user profile above the activity feed, also used after the username in the browser page title.">Δραστηριότητα</string>
+  <string name="hostedALiveStream" comment="Entry in a user's profile activity feed; a link to their stream. The subject is that user (past tense): they broadcast a live video stream.">Μεταδίδει ζωντανά</string>
+  <plurals name="supportedNbMonths" comment="Profile activity feed entry about that user. %1$s is the number of months, %2$s is a link reading Lishogi Patron (title of a paying supporter).">
     <item quantity="one">Υποστήριξε το lishogi για %1$s μήνα ως %2$s</item>
     <item quantity="other">Υποστήριξε το lishogi για %1$s μήνες ως %2$s</item>
   </plurals>
-  <plurals name="practicedNbPositions">
-    <item quantity="one">Εξασκήθηκε %1$s θέση σε %2$s</item>
-    <item quantity="other">Εξασκήθηκε %1$s θέσεις σε %2$s</item>
-  </plurals>
-  <plurals name="solvedNbPuzzles">
+  <plurals name="solvedNbPuzzles" comment="Profile activity feed entry about that user (past tense). %s is the number of shogi tactics puzzles (next-move problems) solved.">
     <item quantity="one">Έλυσε %s τακτικό γρίφο</item>
     <item quantity="other">Έλυσε %s τακτικούς γρίφους</item>
   </plurals>
-  <plurals name="playedNbGames">
+  <plurals name="playedNbGames" comment="Profile activity feed entry about that user. %1$s is the number of games, %2$s is an already translated game type or variant such as Rapid, Correspondence or Minishogi.">
     <item quantity="one">Έπαιξε %1$s παρτίδα %2$s</item>
     <item quantity="other">Έπαιξε %1$s παρτίδες %2$s</item>
   </plurals>
-  <plurals name="postedNbMessages">
+  <plurals name="postedNbMessages" comment="Profile activity feed entry about that user. %1$s is the number of forum posts, %2$s is a link with the title of the forum topic.">
     <item quantity="one">Δημοσίευσε %1$s μήνυμα στο %2$s</item>
     <item quantity="other">Δημοσίευσε %1$s μηνύματα στο %2$s</item>
   </plurals>
-  <plurals name="playedNbMoves">
+  <plurals name="playedNbMoves" comment="Profile activity feed entry about that user, %1$s is the number of moves. A space and the phrase for 'in N correspondence games' follow directly.">
     <item quantity="one">Έπαιξε %1$s κίνηση</item>
     <item quantity="other">Έπαιξε %1$s κινήσεις</item>
   </plurals>
-  <plurals name="inNbCorrespondenceGames">
+  <plurals name="inNbCorrespondenceGames" comment="Lowercase end of a profile activity sentence, right after 'Played N moves'. %1$s is the number of games, possibly with a plus sign such as 10+. Correspondence means days per move.">
     <item quantity="one">σε %1$s παρτίδα αλληλογραφίας</item>
     <item quantity="other">σε %1$s παρτίδες αλληλογραφίας</item>
   </plurals>
-  <plurals name="completedNbGames">
+  <plurals name="completedNbGames" comment="Profile activity feed entry about that user. %s is the number of correspondence (days per move) games that ended, possibly like 10+. A variant name in parentheses may follow.">
     <item quantity="one">Ολοκλήρωσε %s παρτίδα αλληλογραφίας</item>
     <item quantity="other">Ολοκλήρωσε %s παρτίδες αλληλογραφίας</item>
   </plurals>
-  <plurals name="followedNbPlayers">
+  <plurals name="followedNbPlayers" comment="Profile activity feed entry: this user began following %s other players (%s is a number). The player names are listed below.">
     <item quantity="one">Άρχισε να ακολουθεί %s παίκτη</item>
     <item quantity="other">Άρχισε να ακολουθεί %s παίκτες</item>
   </plurals>
-  <plurals name="gainedNbFollowers">
+  <plurals name="gainedNbFollowers" comment="Profile activity feed entry: %s other players began following this user (%s is a number). Their names are listed below.">
     <item quantity="one">Απέκτησε %s νέο ακόλουθο</item>
     <item quantity="other">Απέκτησε %s νέους ακόλουθους</item>
   </plurals>
-  <plurals name="hostedNbSimuls">
+  <plurals name="hostedNbSimuls" comment="Profile activity feed entry: the user was the host (the single player facing all others) of %s simultaneous exhibitions, a number. Links to them follow.">
     <item quantity="one">Φιλοξένησε %s ταυτόχρονη έκθεση</item>
     <item quantity="other">Φιλοξένησε %s ταυτόχρονες εκθέσεις</item>
   </plurals>
-  <plurals name="joinedNbSimuls">
+  <plurals name="joinedNbSimuls" comment="Profile activity feed entry: the user played as a challenger in %s simultaneous exhibitions (a number) hosted by others. Links to them follow.">
     <item quantity="one">Συμμετείχε σε %s ταυτόχρονη έκθεση</item>
     <item quantity="other">Συμμετείχε σε %s ταυτόχρονες εκθέσεις</item>
   </plurals>
-  <plurals name="createdNbStudies">
+  <plurals name="createdNbStudies" comment="Profile activity feed entry about that user. %s is a number. Study is Lishogi's shareable analysis board feature; the study names are listed below.">
     <item quantity="one">Δημιούργησε %s νέα μελέτη</item>
     <item quantity="other">Δημιούργησε %s νέες μελέτες</item>
   </plurals>
-  <plurals name="competedInNbTournaments">
+  <plurals name="competedInNbTournaments" comment="Profile activity feed entry about that user. %s is the number of tournaments; the best results are listed below.">
     <item quantity="one">Αγωνίστηκε σε %s πρωτάθλημα</item>
     <item quantity="other">Αγωνίστηκε σε %s πρωταθλήματα</item>
   </plurals>
-  <plurals name="rankedInTournament">
+  <plurals name="rankedInTournament" comment="Line in the profile activity feed. %1$s is the final rank, %2$s the percentile as a number, %3$s the number of games played (the plural follows it), %4$s a link with the tournament name.">
     <item quantity="one">Κατατάχθηκε #%1$s (κορυφαίος %2$s%%) με %3$s παιχνίδι σε %4$s</item>
     <item quantity="other">Κατατάχθηκε #%1$s (κορυφαίος %2$s%%) με %3$s παιχνίδια σε %4$s</item>
   </plurals>
-  <string name="signedUp">Εγγεγραμμένοι στο lishogi</string>
-  <plurals name="joinedNbTeams">
+  <string name="signedUp" comment="Profile activity feed entry: this user created their account on lishogi.org (past tense).">Εγγεγραμμένοι στο lishogi</string>
+  <plurals name="joinedNbTeams" comment="Profile activity feed entry about that user. %s is the number of teams (player groups) joined; the team names are listed below.">
     <item quantity="one">Έγινε μέλος %s ομάδας</item>
     <item quantity="other">Έγινε μέλος %s ομαδών</item>
   </plurals>

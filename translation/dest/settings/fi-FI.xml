@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="settings">Asetukset</string>
-  <string name="closeAccount">Sulje tili</string>
-  <string name="closingIsDefinitive">Sulkeminen on lopullista. Paluuta ei ole. Oletko varma?</string>
-  <string name="cantOpenSimilarAccount">Et voi luoda uutta käyttäjätiliä samalla nimellä, et vaikka muuttaisit isoja kirjaimia pieniksi tai päinvastoin.</string>
-  <string name="changedMindDoNotCloseAccount">Muutin mieleni, älä sulje tiliäni</string>
-  <string name="closeAccountExplanation">Haluatko varmasti sulkea tilisi? Sulkeminen on pysyvä päätös. Et voi ENÄÄ KOSKAAN kirjautua sisään.</string>
-  <string name="thisAccountIsClosed">Tämä tili on suljettu.</string>
+  <string name="settings" comment="Plural noun: button to team settings on a team page and heading of the settings section in the screen reader view of games and analysis.">Asetukset</string>
+  <string name="closeAccount" comment="Close (deactivate) your own account: page heading, account menu link and red confirm button, so use a form that works for all (verb phrase).">Sulje tili</string>
+  <string name="closingIsDefinitive" comment="Browser confirmation popup after pressing the close account button.">Sulkeminen on lopullista. Paluuta ei ole. Oletko varma?</string>
+  <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">Et voi luoda uutta käyttäjätiliä samalla nimellä, et vaikka muuttaisit isoja kirjaimia pieniksi tai päinvastoin.</string>
+  <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">Muutin mieleni, älä sulje tiliäni</string>
+  <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Haluatko varmasti sulkea tilisi? Sulkeminen on pysyvä päätös. Et voi ENÄÄ KOSKAAN kirjautua sisään.</string>
+  <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">Tämä tili on suljettu.</string>
 </resources>

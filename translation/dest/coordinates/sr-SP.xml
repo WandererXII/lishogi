@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates">Координате</string>
-	<string name="coordinateTraining">Тренинг координата</string>
-	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">Average score as %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard">Познавање координата на шоги табли је врло важна вештина</string>
-	<string name="mostShogiCourses">Сви шоги курсеви и вежбе користе неку врсту шоги нотације. Можете бирати између јапанске и западњачке нотације.</string>
-	<string name="talkToYourShogiFriends">Олакшава вам разговор са вашим шоги пријатељима јер сви разумете \"шоги језик\".</string>
-	<string name="youCanAnalyseAGameMoreEffectively">Можете да анализирате игре ефикасније ако не морате тражити имена поља.</string>
-	<string name="aSquareNameAppears">Име поља се појави на табли и морате кликнути на исправан квадрат. Имате 30 секунди да препознате што више поља!</string>
-	<string name="startTraining">Почните тренинг</string>
+	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">Координате</string>
+	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">Тренинг координата</string>
+	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">Average score as %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">Познавање координата на шоги табли је врло важна вештина</string>
+	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">Сви шоги курсеви и вежбе користе неку врсту шоги нотације. Можете бирати између јапанске и западњачке нотације.</string>
+	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">Олакшава вам разговор са вашим шоги пријатељима јер сви разумете \"шоги језик\".</string>
+	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">Можете да анализирате игре ефикасније ако не морате тражити имена поља.</string>
+	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">Име поља се појави на табли и морате кликнути на исправан квадрат. Имате 30 секунди да препознате што више поља!</string>
+	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">Почните тренинг</string>
+	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
 </resources>

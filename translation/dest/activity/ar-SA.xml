@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="activity">النشاط</string>
-  <string name="hostedALiveStream">Hosted a live stream</string>
-  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+  <string name="activity" comment="Noun, 'recent actions of this user'. Tab label on a user profile above the activity feed, also used after the username in the browser page title.">النشاط</string>
+  <string name="hostedALiveStream" comment="Entry in a user's profile activity feed; a link to their stream. The subject is that user (past tense): they broadcast a live video stream.">Hosted a live stream</string>
+  <plurals name="supportedNbMonths" comment="Profile activity feed entry about that user. %1$s is the number of months, %2$s is a link reading Lishogi Patron (title of a paying supporter).">
     <item quantity="zero">دعم ليتشيس لمدة %1$s شهر ك%2$s</item>
     <item quantity="one">دعم lishogi.org لمدة %1$s شهر ك%2$s</item>
     <item quantity="two">دعم lishogi.org لمدة %1$s أشهر ك%2$s</item>
@@ -10,15 +10,7 @@
     <item quantity="many">دعم lishogi.org لمدة %1$s اشهر ك%2$s</item>
     <item quantity="other">دعم lishogi.org لمدة %1$s أشهر ك %2$s</item>
   </plurals>
-  <plurals name="practicedNbPositions">
-    <item quantity="zero">تم التدريب %1$s موقف على %2$s</item>
-    <item quantity="one">تدرّب على %1$s موقف في %2$s</item>
-    <item quantity="two">تم التدريب %1$s موقفان على %2$s</item>
-    <item quantity="few">تم التدريب عدد %1$s مواقف على %2$s</item>
-    <item quantity="many">تم التدريب عدد %1$s مواقف على %2$s</item>
-    <item quantity="other">تم التدريب عدد %1$s مواقف على %2$s</item>
-  </plurals>
-  <plurals name="solvedNbPuzzles">
+  <plurals name="solvedNbPuzzles" comment="Profile activity feed entry about that user (past tense). %s is the number of shogi tactics puzzles (next-move problems) solved.">
     <item quantity="zero">تم حل %s لغز تكتيكي</item>
     <item quantity="one">تم حل %s لغز تكتيكي</item>
     <item quantity="two">تم حل %s من الالغاز التكتيكية</item>
@@ -26,7 +18,7 @@
     <item quantity="many">تم حل %s لغز تكتيكي</item>
     <item quantity="other">تم حل %s لغز تكتيكي</item>
   </plurals>
-  <plurals name="playedNbGames">
+  <plurals name="playedNbGames" comment="Profile activity feed entry about that user. %1$s is the number of games, %2$s is an already translated game type or variant such as Rapid, Correspondence or Minishogi.">
     <item quantity="zero">تم لعب %1$s مباراة %2$s</item>
     <item quantity="one">تم لعب %1$s مباراة %2$s</item>
     <item quantity="two">تم لعب %1$s مباراة %2$s</item>
@@ -34,7 +26,7 @@
     <item quantity="many">تم لعب %1$s مباراة %2$s</item>
     <item quantity="other">تم لعب %1$s مباراة %2$s</item>
   </plurals>
-  <plurals name="postedNbMessages">
+  <plurals name="postedNbMessages" comment="Profile activity feed entry about that user. %1$s is the number of forum posts, %2$s is a link with the title of the forum topic.">
     <item quantity="zero">تم ارسال %1$s رسالة في %2$s</item>
     <item quantity="one">تم ارسال %1$s رسالة في %2$s</item>
     <item quantity="two">تم ارسال %1$s رسالة في %2$s</item>
@@ -42,7 +34,7 @@
     <item quantity="many">تم ارسال %1$s رسالة في %2$s</item>
     <item quantity="other">تم ارسال %1$s رسالة في %2$s</item>
   </plurals>
-  <plurals name="playedNbMoves">
+  <plurals name="playedNbMoves" comment="Profile activity feed entry about that user, %1$s is the number of moves. A space and the phrase for 'in N correspondence games' follow directly.">
     <item quantity="zero">لعب %1$s نقلة</item>
     <item quantity="one">لعب %1$s نقلة</item>
     <item quantity="two">لعب %1$s نقلتين</item>
@@ -50,7 +42,7 @@
     <item quantity="many">لعب %1$s من النقلات</item>
     <item quantity="other">لعب %1$s من النقلات</item>
   </plurals>
-  <plurals name="inNbCorrespondenceGames">
+  <plurals name="inNbCorrespondenceGames" comment="Lowercase end of a profile activity sentence, right after 'Played N moves'. %1$s is the number of games, possibly with a plus sign such as 10+. Correspondence means days per move.">
     <item quantity="zero">في %1$s مباريات مراسلة</item>
     <item quantity="one">في %1$s مباريات مراسلة</item>
     <item quantity="two">في %1$s مباريات مراسلة</item>
@@ -58,7 +50,7 @@
     <item quantity="many">في %1$s من مباريات المراسلة</item>
     <item quantity="other">في %1$s من مباريات المراسلة</item>
   </plurals>
-  <plurals name="completedNbGames">
+  <plurals name="completedNbGames" comment="Profile activity feed entry about that user. %s is the number of correspondence (days per move) games that ended, possibly like 10+. A variant name in parentheses may follow.">
     <item quantity="zero">تم اكمال %s مباراة بالمراسلة</item>
     <item quantity="one">تم اكمال %s مباراة بالمراسلة</item>
     <item quantity="two">تم اكمال %s مباراة بالمراسلة</item>
@@ -66,7 +58,7 @@
     <item quantity="many">تم اكمال %s مباراة بالمراسلة</item>
     <item quantity="other">تم اكمال %s مباراة بالمراسلة</item>
   </plurals>
-  <plurals name="followedNbPlayers">
+  <plurals name="followedNbPlayers" comment="Profile activity feed entry: this user began following %s other players (%s is a number). The player names are listed below.">
     <item quantity="zero">تم البدء في متابعة %s لاعب</item>
     <item quantity="one">تم البدء في متابعة %s لاعب</item>
     <item quantity="two">تم البدء في متابعة %s لاعبان</item>
@@ -74,7 +66,7 @@
     <item quantity="many">تم البدء في متابعة %s لاعبين</item>
     <item quantity="other">تم البدء في متابعة %s لاعب</item>
   </plurals>
-  <plurals name="gainedNbFollowers">
+  <plurals name="gainedNbFollowers" comment="Profile activity feed entry: %s other players began following this user (%s is a number). Their names are listed below.">
     <item quantity="zero">اكتسب %s متابع جديد</item>
     <item quantity="one">اكتسب %s متابع جديد</item>
     <item quantity="two">اكتسب %s متابعان جديدان</item>
@@ -82,7 +74,7 @@
     <item quantity="many">اكتسب %s متابع جديد</item>
     <item quantity="other">اكتسب %s متابع جديد</item>
   </plurals>
-  <plurals name="hostedNbSimuls">
+  <plurals name="hostedNbSimuls" comment="Profile activity feed entry: the user was the host (the single player facing all others) of %s simultaneous exhibitions, a number. Links to them follow.">
     <item quantity="zero">استضافة %s مباراة استعراضية في نفس الوقت</item>
     <item quantity="one">استضافة %s مباراة استعراضية في نفس الوقت</item>
     <item quantity="two">استضافة %s مباراة استعراضية في نفس الوقت</item>
@@ -90,7 +82,7 @@
     <item quantity="many">استضافة %s مباراة استعراضية في نفس الوقت</item>
     <item quantity="other">استضافة %s مباراة استعراضية في نفس الوقت</item>
   </plurals>
-  <plurals name="joinedNbSimuls">
+  <plurals name="joinedNbSimuls" comment="Profile activity feed entry: the user played as a challenger in %s simultaneous exhibitions (a number) hosted by others. Links to them follow.">
     <item quantity="zero">المشاركة في %s مباراة استعراضية في نفس الوقت</item>
     <item quantity="one">المشاركة في %s مباراة استعراضية في نفس الوقت</item>
     <item quantity="two">المشاركة في %s مباراة استعراضية في نفس الوقت</item>
@@ -98,7 +90,7 @@
     <item quantity="many">المشاركة في %s مباراة استعراضية في نفس الوقت</item>
     <item quantity="other">المشاركة في %s مباراة استعراضية في نفس الوقت</item>
   </plurals>
-  <plurals name="createdNbStudies">
+  <plurals name="createdNbStudies" comment="Profile activity feed entry about that user. %s is a number. Study is Lishogi's shareable analysis board feature; the study names are listed below.">
     <item quantity="zero">تم إنشاء %s دراسة جديدة</item>
     <item quantity="one">تم إنشاء %s دراسة جديدة</item>
     <item quantity="two">تم إنشاء %s دراسة جديدة</item>
@@ -106,7 +98,7 @@
     <item quantity="many">تم إنشاء %s دراسة جديدة</item>
     <item quantity="other">تم إنشاء %s دراسة جديدة</item>
   </plurals>
-  <plurals name="competedInNbTournaments">
+  <plurals name="competedInNbTournaments" comment="Profile activity feed entry about that user. %s is the number of tournaments; the best results are listed below.">
     <item quantity="zero">تنافس في %s بطولة</item>
     <item quantity="one">تنافس في %s بطولة</item>
     <item quantity="two">تنافس في %s بطولة</item>
@@ -114,7 +106,7 @@
     <item quantity="many">تنافس في %s بطولة</item>
     <item quantity="other">تنافس في %s بطولة</item>
   </plurals>
-  <plurals name="rankedInTournament">
+  <plurals name="rankedInTournament" comment="Line in the profile activity feed. %1$s is the final rank, %2$s the percentile as a number, %3$s the number of games played (the plural follows it), %4$s a link with the tournament name.">
     <item quantity="zero">المركز #%1$s (أفضل %2$s%%) ل %3$s مباراة في %4$s</item>
     <item quantity="one">المركز #%1$s (أفضل %2$s%%) ل %3$s مباراة في %4$s</item>
     <item quantity="two">المركز #%1$s (أفضل %2$s%%) ل %3$s مباراة في %4$s</item>
@@ -122,8 +114,8 @@
     <item quantity="many">المركز #%1$s (أفضل %2$s%%) ل %3$s مباراة في %4$s</item>
     <item quantity="other">المركز #%1$s (أفضل %2$s%%) ل %3$s مباراة في %4$s</item>
   </plurals>
-  <string name="signedUp">إنشيء حساب ليتشيس جديد</string>
-  <plurals name="joinedNbTeams">
+  <string name="signedUp" comment="Profile activity feed entry: this user created their account on lishogi.org (past tense).">إنشيء حساب ليتشيس جديد</string>
+  <plurals name="joinedNbTeams" comment="Profile activity feed entry about that user. %s is the number of teams (player groups) joined; the team names are listed below.">
     <item quantity="zero">إنضم ل %s فريق</item>
     <item quantity="one">إنضم ل %s فريق</item>
     <item quantity="two">إنضم لفريقين %s</item>

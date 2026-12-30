@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="coordinates">Souřadnice</string>
-	<string name="coordinateTraining">Trénink souřadnic</string>
-	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">Průměrné skóre jako %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard">Naučit se správně souřadnice na desce je velmi důležitá šógi dovednost:</string>
-	<string name="mostShogiCourses">Všechny šógi kurzy a cvičení používají nějaký druh šógi notace. Můžete si vybrat mezi japonskou a západní.</string>
-	<string name="talkToYourShogiFriends">Snadněji se dorozumíte se svými šógi přáteli, protože oba budete mluvit \"řečí šógi\".</string>
-	<string name="youCanAnalyseAGameMoreEffectively">Můžete efektivněji analyzovat partie, pokud nebudete muset neustále hledat jména polí.</string>
-	<string name="aSquareNameAppears">Označení pole se objeví na šachovnici a Vy musíte kliknout na správné pole. Kolik polí stihnete správně určit během 30 vteřin?</string>
-	<string name="startTraining">Začít trénink</string>
+	<string name="coordinates" comment="Heading of the board coordinate training page and link in the site's top menu. Noun: the names of board squares; keep short.">Souřadnice</string>
+	<string name="coordinateTraining" comment="Page title of the trainer where players practise finding board squares by their coordinate names.">Trénink souřadnic</string>
+	<string name="averageScoreAsXY" comment="Caption above a score chart on the coordinate trainer. %1$s is the side played, in capitals (e.g. SENTE, GOTE, BLACK, WHITE or Japanese terms); %2$s is the bold average score, e.g. 12.50.">Průměrné skóre jako %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard" comment="Coordinate trainer page: sentence introducing a bulleted list of reasons why knowing square coordinates matters.">Naučit se správně souřadnice na desce je velmi důležitá šógi dovednost:</string>
+	<string name="mostShogiCourses" comment="Coordinate trainer page: first bullet. Notation means shogi move notation; Japanese and western are the two styles.">Všechny šógi kurzy a cvičení používají nějaký druh šógi notace. Můžete si vybrat mezi japonskou a západní.</string>
+	<string name="talkToYourShogiFriends" comment="Coordinate trainer page: second bullet. 'It' refers to knowing the board coordinates.">Snadněji se dorozumíte se svými šógi přáteli, protože oba budete mluvit \"řečí šógi\".</string>
+	<string name="youCanAnalyseAGameMoreEffectively" comment="Coordinate trainer page: third bullet about why coordinates matter. Analyse means reviewing a shogi game.">Můžete efektivněji analyzovat partie, pokud nebudete muset neustále hledat jména polí.</string>
+	<string name="aSquareNameAppears" comment="Coordinate trainer instructions, also the page's description for link previews. 'Map' means finding and clicking the matching square.">Označení pole se objeví na šachovnici a Vy musíte kliknout na správné pole. Kolik polí stihnete správně určit během 30 vteřin?</string>
+	<string name="startTraining" comment="Button that starts the 30-second coordinate training run. Imperative verb.">Začít trénink</string>
+	<string name="stopTraining" comment="Button that ends the running 30-second coordinate training run early, without saving the score. Imperative verb.">Stop training</string>
 </resources>

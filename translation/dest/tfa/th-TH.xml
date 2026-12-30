@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">การรับรองความถูกต้องแบบสองชั้น</string>
-  <string name="twoFactorHelp">การรับรองความถูกต้องแบบสองชั้น จะเพิ่มความปลอดภัยอีกชั้นให้กับบัญชีของคุณ</string>
-  <string name="twoFactorApp">จัดหาแอปที่มีการรับรองความถูกต้องแบบสองชั้น เช่น Google Authenticator สำหรับ %1$s หรือ %2$s</string>
-  <string name="scanTheCode">สแกน QR code ด้วยแอป</string>
-  <string name="enterPassword">ใส่รหัสผ่านของคุณและรหัสรับรองความถูกต้องที่สร้างโดยแอปเพื่อให้การติดตั้งเสร็จสมบูรณ์ คุณจำเป็นต้องมีรหัสรับรองฯทุกครั้งที่เข้าสู่ระบบ</string>
-  <string name="authenticationCode">รหัสรับรองความถูกต้อง</string>
-  <string name="ifYouLoseAccess">โปรดทราบ: ถ้าคุณไม่สามารถเข้าถึงรหัสรับรองความถูกต้องแบบสองชั้นได้ คุณสามารถตั้งรหัสผ่านใหม่ได้ผ่านทางอีเมล</string>
-  <string name="enableTwoFactor">ใช้การรับรองความถูกต้องแบบสองชั้น</string>
-  <string name="disableTwoFactor">ไม่ใช้การรับรองความถูกต้องแบบสองชั้น</string>
-  <string name="twoFactorEnabled">การรับรองความถูกต้องแบบสองชั้นถูกใช้งาน</string>
-  <string name="twoFactorDisable">คุณต้องมีรหัสผ่านและรหัสรับรองความถูกต้องจากแอปผู้รับรองความถูกต้องของคุณ เพื่อที่จะปิดการใช้การรับรองความถูกต้องแบบสองชั้น
+  <string name="twoFactorAuth" comment="Page heading and account menu link.">การรับรองความถูกต้องแบบสองชั้น</string>
+  <string name="twoFactorHelp" comment="Introduction on the two-factor setup page.">การรับรองความถูกต้องแบบสองชั้น จะเพิ่มความปลอดภัยอีกชั้นให้กับบัญชีของคุณ</string>
+  <string name="twoFactorApp" comment="Setup step. %1$s is a link reading Android and %2$s a link reading iOS, each to an authenticator app.">จัดหาแอปที่มีการรับรองความถูกต้องแบบสองชั้น เช่น Google Authenticator สำหรับ %1$s หรือ %2$s</string>
+  <string name="scanTheCode" comment="Setup instruction above a QR code; the app is the authenticator app.">สแกน QR code ด้วยแอป</string>
+  <string name="enterPassword" comment="Setup instruction above the password and code fields.">ใส่รหัสผ่านของคุณและรหัสรับรองความถูกต้องที่สร้างโดยแอปเพื่อให้การติดตั้งเสร็จสมบูรณ์ คุณจำเป็นต้องมีรหัสรับรองฯทุกครั้งที่เข้าสู่ระบบ</string>
+  <string name="authenticationCode" comment="Label of the field for the 6-digit code from the authenticator app.">รหัสรับรองความถูกต้อง</string>
+  <string name="ifYouLoseAccess" comment="Note above the enable button on the setup page.">โปรดทราบ: ถ้าคุณไม่สามารถเข้าถึงรหัสรับรองความถูกต้องแบบสองชั้นได้ คุณสามารถตั้งรหัสผ่านใหม่ได้ผ่านทางอีเมล</string>
+  <string name="enableTwoFactor" comment="Submit button (verb).">ใช้การรับรองความถูกต้องแบบสองชั้น</string>
+  <string name="disableTwoFactor" comment="Submit button (verb).">ไม่ใช้การรับรองความถูกต้องแบบสองชั้น</string>
+  <string name="twoFactorEnabled" comment="Status heading with a green check mark: two-factor authentication is currently on.">การรับรองความถูกต้องแบบสองชั้นถูกใช้งาน</string>
+  <string name="twoFactorDisable" comment="Explanation above the form that turns two-factor authentication off. Keep the line break.">คุณต้องมีรหัสผ่านและรหัสรับรองความถูกต้องจากแอปผู้รับรองความถูกต้องของคุณ เพื่อที่จะปิดการใช้การรับรองความถูกต้องแบบสองชั้น
 ถ้าคุณไม่สามารถเข้าถึงรหัสรับรองความถูกต้องแบบสองชั้นได้ คุณสามารถตั้งรหัสผ่านใหม่ได้ผ่านทางอีเมล</string>
+  <string name="openAppToViewCode" comment="Help below the code field when logging in.">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
 </resources>

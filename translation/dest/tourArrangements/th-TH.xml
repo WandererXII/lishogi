@@ -1,41 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="roundRobin" comment="https://en.wikipedia.org/wiki/Round-robin_tournament">Round-robin</string>
-	<string name="startGameNow">Start game now</string>
-	<string name="goToGame">Go to game</string>
-	<string name="gameScheduling">Game scheduling</string>
-	<string name="suggestTime" comment="Time that you suggest to your opponent to start a game">Suggest time</string>
-	<string name="suggestDifferentTime" comment="Time to start a game that you want to suggest, if some time was already suggested">Suggest different time</string>
-	<string name="acceptSuggestedTime" comment="Accept time opponent suggested to start a game">Accept suggested time</string>
-	<string name="xAcceptedTime" comment="Notification when player accepts suggested time">%s accepted your suggested time</string>
-	<string name="suggestedTime" comment="Currently suggested time to start a game">Suggested time</string>
-	<string name="scheduledAt" comment="Date/time when game is scheduled for">Scheduled at</string>
-	<string name="startedAt" comment="Date/time when game started">Started at</string>
-	<string name="upcomingGameWithX" comment="Upcoming game with username">Upcoming game with %s</string>
-	<string name="yourUpcomingGames">Your upcoming games</string>
-	<string name="allUpcomingAndOngoingGames">All upcoming and ongoing games</string>
-	<string name="myArrangedGames" comment="My arranged games from round-robin and organized tournaments">My arranged games</string>
-	<string name="gameWillNotStart">Game will not start automatically!</string>
-	<string name="organized" comment="Tournament format - organized, players can only play games created by the organizer">Organized</string>
-	<string name="existingGamesBetweenPlayers" comment="For tour organizers, title for a list of upcoming games between two selected players">Existing games between players</string>
-	<string name="pointsWDL" comment="points awarded for: W - win, D - draw, L - loss">Points (W/D/L)</string>
-	<string name="gameName" comment="Name of arranged game">Game name</string>
-	<string name="howDoesRoundRobinWork">How does round-robin work?</string>
-	<string name="howDoesRoundRobinWorkAnswerNew">In a round-robin tournament, each player can play one game against every other player.</string>
-	<string name="howToPlayGames">How do I play a game?</string>
-	<string name="howToPlayGamesAnswerNew">To play, click the cell in the table where you and the opponent you want to play against meet. You can schedule a date and time of the game or start the game right away by sending a challenge to your opponent.</string>
-	<string name="roundRobinScoring">How are points given?</string>
-	<string name="roundRobinScoringAnswer">You get 3 points for a win, 2 for a draw, and 1 for a loss. Every match counts toward your total score.</string>
-	<string name="roundRobinWinner">How is the winner decided?</string>
-	<string name="roundRobinWinnerAnswer">The player with the most points at the end wins. If players have the same number of points, the one who joined the tournament earlier is ranked higher.</string>
-	<string name="howDoOrganizedTournamentsWork">How do organized tournaments work?</string>
-	<string name="howDoOrganizedTournamentsWorkAnswerNew">In organized tournaments, only the tournament organizer can create matches between players.</string>
-	<string name="whoStartsMatches">Who starts the match?</string>
-	<string name="whoStartsMatchesAnswerNew">The match starts once a challenge is issued and accepted. Organizer cannot start a game.</string>
-	<string name="organizedScoring">How are points given?</string>
-	<string name="organizedScoringAnswer">The organizer decides how many points are awarded for a win, draw, or loss.</string>
-	<string name="howManyGames">How many games can be played?</string>
-	<string name="howManyGamesAnswer">The organizer can create at most %s games.</string>
-	<string name="annulResults">Annul results</string>
-	<string name="annulledGames">Annulled games</string>
+	<string name="roundRobin" comment="Name of the tournament format where everyone plays everyone (league). Format label and FAQ tab next to Arena and Organized.">Round-robin</string>
+	<string name="goToGame" comment="Button in the arranged game popup that opens the already started or finished game.">Go to game</string>
+	<string name="gameScheduling" comment="Noun phrase: heading of the arranged game popup when the game has no name, and title of a related notification.">Game scheduling</string>
+	<string name="suggestTime" comment="Placeholder of the date-time picker where you propose to your opponent when to play (verb). Time means date and time.">Suggest time</string>
+	<string name="suggestDifferentTime" comment="Tooltip of the date-time picker when you already proposed a time: propose another one.">Suggest different time</string>
+	<string name="acceptSuggestedTime" comment="Tooltip of the check mark button that accepts the date and time proposed by your opponent (verb).">Accept suggested time</string>
+	<string name="xAcceptedTime" comment="Notification. %s is the username of the opponent who accepted the date and time you proposed.">%s accepted your suggested time</string>
+	<string name="suggestedTime" comment="Noun phrase: placeholder and tooltip of the field showing the date and time a player has proposed.">Suggested time</string>
+	<string name="scheduledAt" comment="Label before the date and time an arranged game is planned for, also a form field label for organizers.">Scheduled at</string>
+	<string name="startedAt" comment="Label before the date and time the game actually started.">Started at</string>
+	<string name="upcomingGameWithX" comment="Notification that a scheduled game is coming soon. %s is the opponent username.">Upcoming game with %s</string>
+	<string name="yourUpcomingGames" comment="Page heading for your scheduled games and title of the reminder notification about one of them.">Your upcoming games</string>
+	<string name="myArrangedGames" comment="Menu link and page heading: your games in round-robin and organized tournaments, which are set up in advance.">My arranged games</string>
+	<string name="gameWillNotStart" comment="Warning under the challenge button: a scheduled game does not begin by itself, a player must send a challenge.">Game will not start automatically!</string>
+	<string name="organized" comment="Name of the tournament format where the organizer creates the pairings. Format label and FAQ tab next to Arena and Round-robin (adjective describing a tournament).">Organized</string>
+	<string name="existingGamesBetweenPlayers" comment="Heading in the organizer form for creating a game: games already set up between the two selected players.">Existing games between players</string>
+	<string name="pointsWDL" comment="Label of the points awarded for win, draw and loss; three numbers follow. Abbreviate win/draw/loss in that order.">Points (W/D/L)</string>
+	<string name="gameName" comment="Organizer form label for the optional name of one arranged game.">Game name</string>
+	<string name="howDoesRoundRobinWork" comment="Question heading in the tournament FAQ about round-robin tournaments.">How does round-robin work?</string>
+	<string name="howDoesRoundRobinWorkAnswerNew" comment="Answer paragraph in the tournament FAQ about round-robin tournaments.">In a round-robin tournament, each player can play one game against every other player.</string>
+	<string name="howToPlayGames" comment="Question heading and link to a help article in the tournament FAQ (round-robin and organized).">How do I play a game?</string>
+	<string name="howToPlayGamesAnswerNew" comment="FAQ answer for round-robin. The table is the cross table with players as rows and columns; challenge is a game invitation.">To play, click the cell in the table where you and the opponent you want to play against meet. You can schedule a date and time of the game or start the game right away by sending a challenge to your opponent.</string>
+	<string name="roundRobinScoring" comment="Question heading in the tournament FAQ about round-robin scoring.">How are points given?</string>
+	<string name="roundRobinScoringAnswer" comment="Answer paragraph in the tournament FAQ about round-robin scoring. Draw means a tied game.">You get 3 points for a win, 2 for a draw, and 1 for a loss. Every match counts toward your total score.</string>
+	<string name="roundRobinWinner" comment="Question heading in the tournament FAQ for round-robin.">How is the winner decided?</string>
+	<string name="roundRobinWinnerAnswer" comment="Answer paragraph in the tournament FAQ for round-robin.">The player with the most points at the end wins. If players have the same number of points, the one who joined the tournament earlier is ranked higher.</string>
+	<string name="howDoOrganizedTournamentsWork" comment="Question heading in the tournament FAQ about organized tournaments.">How do organized tournaments work?</string>
+	<string name="howDoOrganizedTournamentsWorkAnswerNew" comment="Answer paragraph in the tournament FAQ: match means one game between two players.">In organized tournaments, only the tournament organizer can create matches between players.</string>
+	<string name="whoStartsMatches" comment="Question heading in the tournament FAQ for organized tournaments. Match means one game.">Who starts the match?</string>
+	<string name="whoStartsMatchesAnswerNew" comment="Answer paragraph in the tournament FAQ. Challenge is a game invitation sent by one of the two players.">The match starts once a challenge is issued and accepted. Organizer cannot start a game.</string>
+	<string name="organizedScoring" comment="Question heading in the tournament FAQ about scoring in organized tournaments.">How are points given?</string>
+	<string name="organizedScoringAnswer" comment="Answer paragraph in the tournament FAQ about scoring in organized tournaments.">The organizer decides how many points are awarded for a win, draw, or loss.</string>
+	<string name="howManyGames" comment="Question heading in the tournament FAQ for organized tournaments: the maximum number of games in one tournament.">How many games can be played?</string>
+	<string name="howManyGamesAnswer" comment="FAQ answer for organized tournaments. %s is the maximum number of games.">The organizer can create at most %s games.</string>
+	<string name="annulResults" comment="Verb phrase: tooltip and button for the organizer to void the result of a game so it can be replayed; also starts the confirmation popup.">Annul results</string>
+	<string name="annulledGames" comment="Label before links to games of this pairing whose results were voided.">Annulled games</string>
 </resources>

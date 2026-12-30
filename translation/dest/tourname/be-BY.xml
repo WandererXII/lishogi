@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="hourlyX" comment="adjective">Штогадзінны %s</string>
-  <string name="dailyX" comment="adjective">Штодзённы %s</string>
-  <string name="easternX">Усходні %s</string>
-  <string name="weeklyX" comment="adjective">Штотыднёвы %s</string>
-  <string name="monthlyX" comment="adjective">Штомесячны %s</string>
-  <string name="yearlyX" comment="adjective">Штогадовы %s</string>
-  <string name="xShieldArena">%s Арэна за Шчыт</string>
-  <string name="xShield">Шчыт па %s</string>
-  <string name="xTeamBattle">Камандная бітва %s</string>
-  <string name="weekendX">Weekend %s</string>
-  <string name="eliteX">Элітны %s</string>
-  <string name="xArena">%s Арэна</string>
-  <string name="xRobin">%s Round-robin</string>
+  <string name="hourlyX" comment="Scheduled tournament name. %s is a variant or speed name (e.g. Minishogi, Fast shogi, Correspondence). Adjective: held every hour. The result is usually further wrapped as %s Arena, so mind word order and agreement.">Штогадзінны %s</string>
+  <string name="dailyX" comment="Scheduled tournament name. %s is a variant or speed name (e.g. Minishogi, Fast shogi, Correspondence). Adjective: held every day. The result is usually further wrapped as %s Arena, so mind word order and agreement.">Штодзённы %s</string>
+  <string name="easternX" comment="Scheduled tournament name. %s is a variant or speed name (e.g. Minishogi, Fast shogi, Correspondence). Adjective: held at times convenient for the eastern hemisphere (Asia). The result is usually further wrapped as %s Arena, so mind word order and agreement.">Усходні %s</string>
+  <string name="weeklyX" comment="Scheduled tournament name. %s is a variant or speed name (e.g. Minishogi, Fast shogi, Correspondence). Adjective: held every week. The result is usually further wrapped as %s Arena, so mind word order and agreement.">Штотыднёвы %s</string>
+  <string name="monthlyX" comment="Scheduled tournament name. %s is a variant or speed name (e.g. Minishogi, Fast shogi, Correspondence). Adjective: held every month. The result is usually further wrapped as %s Arena, so mind word order and agreement.">Штомесячны %s</string>
+  <string name="yearlyX" comment="Scheduled tournament name. %s is a variant or speed name (e.g. Minishogi, Fast shogi, Correspondence). Adjective: held every year. The result is usually further wrapped as %s Arena, so mind word order and agreement.">Штогадовы %s</string>
+  <string name="xShield" comment="Name of a Shield, a trophy tournament series (title defended monthly). %s is a variant or speed name (e.g. Minishogi, Fast shogi, Correspondence). Used in tournament names and as trophy tooltip on profiles.">Шчыт па %s</string>
+  <string name="xTeamBattle" comment="Tournament name where teams compete against each other. %s is the name chosen by the organizer.">Камандная бітва %s</string>
+  <string name="weekendX" comment="Scheduled tournament name. %s is a variant or speed name (e.g. Minishogi, Fast shogi, Correspondence). Held at the weekend. The result is usually further wrapped as %s Arena, so mind word order and agreement.">Weekend %s</string>
+  <string name="xArena" comment="Tournament name in Arena format. %s is an already translated phrase such as Hourly Fast shogi or Minishogi Shield.">%s Арэна</string>
+  <string name="xRobin" comment="Tournament name in round-robin format. %s is an already translated phrase such as Weekly Minishogi.">%s Round-robin</string>
+  <string name="xRevolution" comment="Trophy tooltip on a user profile: winner of a Revolution, a yearly 24-hour variant tournament. %s is a variant name.">%s Revolution</string>
 </resources>

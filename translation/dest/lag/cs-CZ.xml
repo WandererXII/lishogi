@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Zasekává se Lishogi?</string>
-  <string name="measurementInProgressThreeDot">Probíhá měření...</string>
-  <string name="noAndYourNetworkIsGood">Ne. Vaše připojení je dostatečné.</string>
-  <string name="noAndYourNetworkIsBad">Ne. Vaše připojení není dostatečné.</string>
-  <string name="yesItWillBeFixedSoon">Ano. Brzy bude opraveno!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">A nyní dlouhá odpověď! Zpožďování hry se skládá ze dvou spolu nesouvisejících hodnot (nižší je lepší):</string>
-  <string name="lishogiServerLatency">Zpoždění Lishogi serveru</string>
-  <string name="lishogiServerLatencyExplanation">Čas který trvá zpracovat tah. Je stejný pro všechny, a závisí pouze na vytížení serveru. Čím více hráčů, tím větší bude, ale Lishogi vývojáři dělají vše, co je v jejich silách, aby tento čas zůstal nízký. Zřídka přesahuje 10 ms.</string>
-  <string name="networkBetweenLishogiAndYou">Připojení mezi Lishogi a vámi</string>
-  <string name="networkBetweenLishogiAndYouExplanation">Čas, který trvá odeslat váš tah z počítače na Lishogi server a odpovědět. Je to specifické pro vaši vzdálenost od Lishogi (Francie) a pro kvalitu vašeho internetového připojení. Lishogi vývojáři nemohou opravit vaši wifi nebo zrychlit připojení.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Obě tyto hodnoty můžete zjistit kdykoli kliknutím na své uživatelské jméno v horní liště.</string>
-  <string name="lagCompensation">Kompezace lagu</string>
-  <string name="lagCompensationExplanation">Lishogi kompenzuje prodlevu (lag) vašeho připojení, a to jak zpoždění setrvalé, a i zpoždění občasné. Důsledkem toho není větší zpoždění Vašeho připojení než Vašeho soupeře nevýhodou!</string>
+  <string name="isLishogiLagging" comment="Page heading, browser tab title and help sidebar link of the network lag page. The heading is followed by a short yes or no answer.">Zasekává se Lishogi?</string>
+  <string name="measurementInProgressThreeDot" comment="Lag page: status shown after the heading 'Is Lishogi lagging?' while ping is being measured.">Probíhá měření...</string>
+  <string name="noAndYourNetworkIsGood" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Ne. Vaše připojení je dostatečné.</string>
+  <string name="noAndYourNetworkIsBad" comment="Lag page: short answer after the heading 'Is Lishogi lagging?'. Network means the reader's internet connection.">Ne. Vaše připojení není dostatečné.</string>
+  <string name="yesItWillBeFixedSoon" comment="Lag page: short answer after the heading 'Is Lishogi lagging?', when the server is slow. 'It' is the server problem.">Ano. Brzy bude opraveno!</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues" comment="Lag page: introduces the two measurements below, after the short answer. 'Lower is better' refers to the values.">A nyní dlouhá odpověď! Zpožďování hry se skládá ze dvou spolu nesouvisejících hodnot (nižší je lepší):</string>
+  <string name="lishogiServerLatency" comment="Lag page: heading above a gauge showing the server's processing delay.">Zpoždění Lishogi serveru</string>
+  <string name="lishogiServerLatencyExplanation" comment="Lag page: text under the server latency gauge. 'Move' is a shogi move.">Čas který trvá zpracovat tah. Je stejný pro všechny, a závisí pouze na vytížení serveru. Čím více hráčů, tím větší bude, ale Lishogi vývojáři dělají vše, co je v jejich silách, aby tento čas zůstal nízký. Zřídka přesahuje 10 ms.</string>
+  <string name="networkBetweenLishogiAndYou" comment="Lag page: heading above a gauge showing the delay of the connection between the reader and the server.">Připojení mezi Lishogi a vámi</string>
+  <string name="networkBetweenLishogiAndYouExplanation" comment="Lag page: text under the network gauge. United Kingdom is where the server is. 'Make light go faster' is a joke about physical distance.">Čas, který trvá odeslat váš tah z počítače na Lishogi server a odpovědět. Je to specifické pro vaši vzdálenost od Lishogi (Francie) a pro kvalitu vašeho internetového připojení. Lishogi vývojáři nemohou opravit vaši wifi nebo zrychlit připojení.</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername" comment="Lag page: tip below the two gauges. The top bar is the site header.">Obě tyto hodnoty můžete zjistit kdykoli kliknutím na své uživatelské jméno v horní liště.</string>
+  <string name="lagCompensation" comment="Lag page: subheading; giving back clock time lost to network delay.">Kompezace lagu</string>
+  <string name="lagCompensationExplanation" comment="Lag page: text about lag compensation. 'Handicap' means a general disadvantage here, not a shogi handicap game: do not use the komaochi term.">Lishogi kompenzuje prodlevu (lag) vašeho připojení, a to jak zpoždění setrvalé, a i zpoždění občasné. Důsledkem toho není větší zpoždění Vašeho připojení než Vašeho soupeře nevýhodou!</string>
+  <string name="pingInMs" comment="Title above the gauge for the network delay between the reader and Lishogi.">Ping in milliseconds</string>
+  <string name="serverLatencyInMs" comment="Title above the gauge for the time the Lishogi server needs to process a move.">Server latency in milliseconds</string>
 </resources>
