@@ -546,6 +546,12 @@
 	<string name="previouslyOnLishogiTV">Anksčiau per „lishogi TV“</string>
 	<string name="onlinePlayers">Prisijungę žaidėjai</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s prisijungęs botas</item>
+		<item quantity="few">%s prisijungę botai</item>
+		<item quantity="many">%s prisijungusio boto</item>
+		<item quantity="other">%s prisijungusių botų</item>
+	</plurals>
 	<string name="activePlayers">Aktyvumas</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Dėmesio, partija yra vertinama, tačiau neturi laikrodžio!</string>
 	<string name="goodMove">Good move</string>
@@ -777,8 +783,8 @@
 	<string name="enableKidMode">Įjungti vaiko veikseną</string>
 	<string name="disableKidMode">Išjungti vaiko veikseną</string>
 	<string name="security">Saugumas</string>
-	<string name="alternativelyYouCanX">Alternatively you can %s.</string>
-	<string name="revokeAllSessions">atšaukti visus seansus</string>
+	<string name="alternativelyYouCanX">Taip pat galite %s.</string>
+	<string name="revokeAllSessions">baigti visus seansus, išskyrus dabartinį</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Kiekvienas gauna visas galimybes už dyką</string>

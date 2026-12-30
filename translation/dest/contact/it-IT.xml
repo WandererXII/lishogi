@@ -15,10 +15,10 @@
   <string name="wantTitle">Voglio che il mio titolo sia mostrato su Lishogi</string>
   <string name="visitTitleConfirmation">Per mostrare il tuo titolo sul profilo di Lishogi e partecipare ai tornei riservati ai titolati, visita la pagina per la conferma del tuo titolo</string>
   <string name="wantCloseAccount">Voglio eliminare il mio account</string>
-  <string name="closeYourAccount">Puoi eliminare il tuo account tramite questa pagina</string>
+  <string name="closeYourAccount">Puoi chiudere il tuo account tramite questa pagina</string>
   <string name="doNotAskByEmail">Non chiederci via email di eliminare un account, non lo faremo.</string>
   <string name="wantReopen">Voglio ripristinare il mio account</string>
-  <string name="reopenOnThisPage">Puoi ripristinare il tuo account tramite questa pagina. Funziona solo una volta.</string>
+  <string name="reopenOnThisPage">Puoi riaprire il tuo account tramite questa pagina.</string>
   <string name="doNotAskByEmailToReopen">Non chiederci via email di ripristinare un account, non lo faremo.</string>
   <string name="wantChangeUsername">Voglio cambiare il mio nome utente</string>
   <string name="changeUsernameCase">Visita questa pagina per modificare le maiuscole/minuscole del tuo nome utente</string>

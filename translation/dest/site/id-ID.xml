@@ -468,6 +468,9 @@
 	<string name="previouslyOnLishogiTV">Sebelumnya di Lishogi TV</string>
 	<string name="onlinePlayers">Pemain online</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="other">%s bot daring</item>
+	</plurals>
 	<string name="activePlayers">Pemain aktif</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Awas, permainan ini pake rating namun tanpa pake waktu!</string>
 	<string name="goodMove">Good move</string>
@@ -681,8 +684,8 @@
 	<string name="enableKidMode">Mengaktifkan mode anak</string>
 	<string name="disableKidMode">Menonaktifkan modus anak</string>
 	<string name="security">Keamanan</string>
-	<string name="alternativelyYouCanX">Alternatively you can %s.</string>
-	<string name="revokeAllSessions">mencabut semua sesi</string>
+	<string name="alternativelyYouCanX">Atau, Anda dapat %s.</string>
+	<string name="revokeAllSessions">mengakhiri semua sesi kecuali sesi saat ini</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Semua pengguna mendapatkan seluruh fitur dengan gratis</string>

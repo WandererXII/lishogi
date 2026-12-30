@@ -2,9 +2,9 @@
 <resources>
   <string name="settings">Innstillinger</string>
   <string name="closeAccount">Avslutt konto</string>
-  <string name="closingIsDefinitive">Å lukke kontoen er en beslutning som ikke kan reverseres. Er du helt sikker?</string>
+  <string name="closingIsDefinitive">Er du sikker på at du vil avslutte kontoen din?</string>
   <string name="cantOpenSimilarAccount">Du har ikke mulighet til å opprette en ny konto med samme brukernavn, selv om du endrer små bokstaver til STORE, eller STORE bokstaver til små.</string>
   <string name="changedMindDoNotCloseAccount">Jeg angrer, ikke avslutt kontoen min</string>
-  <string name="closeAccountExplanation">Er du helt sikker på at du vil lukke denne kontoen? Det er en permanent beslutning. Du vil ikke ha mulighet til å logge inn igjen noen gang.</string>
+  <string name="closeAccountExplanation">Er du sikker på at du vil avslutte kontoen din? Når kontoen er avsluttet, kan du ikke lenger logge inn. Hvis du senere ombestemmer deg, kan du gjenåpne kontoen med e-postadressen som er knyttet til den. Dette er ikke mulig hvis kontoen var underlagt begrensninger eller en annen konto da bruker samme e-postadresse.</string>
   <string name="thisAccountIsClosed">Denne kontoen er avsluttet.</string>
 </resources>

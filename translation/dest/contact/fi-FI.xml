@@ -18,7 +18,7 @@
   <string name="closeYourAccount">Voit sulkea tilisi tältä sivulta</string>
   <string name="doNotAskByEmail">Älä pyydä meitä sähköpostitse sulkemaan tiliäsi, sitä me emme tee.</string>
   <string name="wantReopen">Haluan avata tilini uudestaan</string>
-  <string name="reopenOnThisPage">Voit avata tilisi uudestaan tältä sivulta. Se toimii vain kerran.</string>
+  <string name="reopenOnThisPage">Voit avata tilisi uudestaan tältä sivulta.</string>
   <string name="doNotAskByEmailToReopen">Älä pyydä meitä sähköpostitse avaamaan tiliä uudestaan, sitä me emme tee.</string>
   <string name="wantChangeUsername">Haluan vaihtaa käyttäjänimeni</string>
   <string name="changeUsernameCase">Tällä sivulla voit vaihtaa käyttäjänimesi pieniä kirjaimia isoiksi tai päinvastoin</string>

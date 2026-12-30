@@ -6,7 +6,8 @@
   <string name="isNotRated">Hayır, bu turnuva puanlı *değildir* ve oyun puanınızı *etkilemeyecektir*.</string>
   <string name="someRated">Bazı turnuvalar puanlıdır ve oyun puanınızı etkiler.</string>
   <string name="howAreScoresCalculated">Maçlardan alınan puanlar nasıl hesaplanıyor?</string>
-  <string name="howAreScoresCalculatedAnswer">Kazanılan bir oyun temelde 2 puan, beraberlik 1 puan değerindedir. Kaybedilen bir oyun ise hiçbir puan getirmez. Üst üste iki oyun kazandığınız takdirde alev ikonu ile simgelenen çifte puan serisine girersiniz.
+  <string name="howAreScoresCalculatedAnswer">Kazanılan bir oyun temelde 2 puan, beraberlik 1 puan değerindedir. Kaybedilen bir oyun ise hiçbir puan getirmez.
+Üst üste iki oyun kazandığınız takdirde alev ikonu ile simgelenen çifte puan serisine girersiniz.
 
 Mağlup olana veya berabere kalana kadar yapılan maçlardan iki katı puan kazanırsınız. Yani seride iken bir galibiyet 4 puan, beraberlik 2 puan getirirken kaybedilen oyundan hiçbir puan alınmaz.
 

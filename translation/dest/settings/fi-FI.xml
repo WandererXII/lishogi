@@ -2,9 +2,9 @@
 <resources>
   <string name="settings">Asetukset</string>
   <string name="closeAccount">Sulje tili</string>
-  <string name="closingIsDefinitive">Sulkeminen on lopullista. Paluuta ei ole. Oletko varma?</string>
+  <string name="closingIsDefinitive">Haluatko varmasti sulkea tilisi?</string>
   <string name="cantOpenSimilarAccount">Et voi luoda uutta käyttäjätiliä samalla nimellä, et vaikka muuttaisit isoja kirjaimia pieniksi tai päinvastoin.</string>
   <string name="changedMindDoNotCloseAccount">Muutin mieleni, älä sulje tiliäni</string>
-  <string name="closeAccountExplanation">Haluatko varmasti sulkea tilisi? Sulkeminen on pysyvä päätös. Et voi ENÄÄ KOSKAAN kirjautua sisään.</string>
+  <string name="closeAccountExplanation">Haluatko varmasti sulkea tilisi? Et voi enää kirjautua sisään. Jos muutat myöhemmin mielesi, voit avata tilisi uudelleen siihen liitetyllä sähköpostiosoitteella. Tämä ei kuitenkaan onnistu, jos tilin käyttöä oli rajoitettu tai jos osoite on silloin käytössä toisella tilillä.</string>
   <string name="thisAccountIsClosed">Tämä tili on suljettu.</string>
 </resources>

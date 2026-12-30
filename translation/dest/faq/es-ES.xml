@@ -44,12 +44,12 @@ Otro punto que cabe señalar es que, si pasa un tiempo sin jugar, el intervalo d
 	<string name="notPlayedEnoughRatedGamesAgainstX">El jugador aún no ha finalizado suficientes partidas por puntos contra %1$s en la categoría de puntuación.</string>
 	<string name="similarOpponents">oponentes de fuerza similar</string>
 	<string name="notPlayedRecently">El jugador no ha jugado suficientes partidas recientes. Dependiendo de la cantidad de partidas que hayas jugado, puede tardar alrededor de un año de inactividad para que tu puntuación vuelva a ser provisional.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concretamente, significa que la desviación Glicko-2 es mayor que 110. La desviación es el nivel de confianza que tiene el sistema en la clasificación. Cuanto más baja sea la desviación, más estable será una puntuación.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">En concreto, significa que la desviación de la puntuación en el sistema Glicko-2 es de 130 o más. La desviación indica el nivel de confianza que tiene el sistema en la puntuación. Cuanto más baja sea la desviación, más estable será la puntuación.</string>
 	<string name="howDoLeaderoardsWork">¿Cómo funcionan los rangos y los tableros de liderazgo?</string>
 	<string name="inOrderToAppearsYouMust">Para llegar al %1$s deberías:</string>
 	<string name="ratingLeaderboards">tablero de liderazgo</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">haber jugado una partida clasificatoria en el último mes para esta puntuación</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">tener una desviación de la puntuación menor que %1$s en shogi estándar, y menor que %2$s en variantes,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">tener una desviación de la puntuación de como máximo %1$s en shogi estándar y de como máximo %2$s en las variantes,</string>
 	<string name="beInTopTen">estar entre los 10 primeros de esta clasificación.</string>
 	<string name="clickHereRatingRanks">Haz clic aquí para ver como las puntuaciones se relacionan con los rangos</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">El segundo requisito es que los jugadores que ya no usan sus cuentas dejen de poblar los tableros de liderazgo.</string>

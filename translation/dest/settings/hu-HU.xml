@@ -2,9 +2,9 @@
 <resources>
   <string name="settings">Beállítások</string>
   <string name="closeAccount">Fiók zárolása</string>
-  <string name="closingIsDefinitive">A fiók törlése végleges. Nem lehet visszavonni. Biztos benne?</string>
+  <string name="closingIsDefinitive">Biztosan zárolni szeretné a fiókját?</string>
   <string name="cantOpenSimilarAccount">Nem fog tudni új fiókot nyitni ugyanezzel a névvel, még eltérő kis- és nagybetűkkel sem.</string>
   <string name="changedMindDoNotCloseAccount">Meggondoltam magam, mégsem zárolom a fiókomat</string>
-  <string name="closeAccountExplanation">Biztos, hogy zárolni akarja a fiókját? A döntés végleges és visszavonhatatlan. Nem fog tudni belépni SOHA TÖBBÉ.</string>
+  <string name="closeAccountExplanation">Biztosan zárolni szeretné a fiókját? A zárolás után nem fog tudni bejelentkezni. Ha később meggondolja magát, a fiókjához tartozó e-mail-címmel újraaktiválhatja a fiókot, kivéve, ha a fiókot korlátozták, vagy addigra egy másik fiók használja ezt a címet.</string>
   <string name="thisAccountIsClosed">Ez a fiók zárolva van.</string>
 </resources>

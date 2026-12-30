@@ -2,9 +2,9 @@
 <resources>
   <string name="settings">Cài đặt</string>
   <string name="closeAccount">Đóng tài khoản</string>
-  <string name="closingIsDefinitive">Việc đóng tài khoản là vĩnh viễn. Không thể lấy lại. Bạn chắc chắn đóng chứ?</string>
+  <string name="closingIsDefinitive">Bạn có chắc chắn muốn đóng tài khoản của mình không?</string>
   <string name="cantOpenSimilarAccount">Bạn không được phép tạo tài khoản trùng tên, kể cả khác chữ hoa, thường.</string>
   <string name="changedMindDoNotCloseAccount">Tôi đã đổi ý, đừng đóng tài khoản của tôi</string>
-  <string name="closeAccountExplanation">Bạn có chắc muốn đóng tài khoản? Việc đóng tài khoản là quyết định vĩnh viễn. Bạn sẽ KHÔNG BAO GIỜ có thể ĐĂNG NHẬP LẠI.</string>
+  <string name="closeAccountExplanation">Bạn có chắc chắn muốn đóng tài khoản của mình không? Bạn sẽ không thể đăng nhập được nữa. Nếu sau này đổi ý, bạn có thể mở lại tài khoản bằng địa chỉ email liên kết với tài khoản đó. Tuy nhiên, bạn không thể mở lại nếu tài khoản đã bị hạn chế hoặc nếu lúc đó một tài khoản khác đang sử dụng địa chỉ email này.</string>
   <string name="thisAccountIsClosed">Tài khoản này đã đóng</string>
 </resources>

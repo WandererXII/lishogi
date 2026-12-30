@@ -6,7 +6,8 @@
   <string name="isNotRated">Turneringen er *ikke* ratet og vil *ikke* påvirke ratingen din.</string>
   <string name="someRated">Noen turneringer er ratet og vil påvirke ratingen din.</string>
   <string name="howAreScoresCalculated">Hvordan beregnes poengene?</string>
-  <string name="howAreScoresCalculatedAnswer">En seier gir to basispoeng, en remis ett poeng og et tap null poeng. Vinner du to partier på rad startes en dobbelpoeng-serie som illustreres ved hjelp av et flammelignende ikon. Etterfølgende partier er da verd doble poeng inntil du mislykkes i å vinne et parti. Dette innebærer at en seier er verdt fire poeng, en remis to poeng og et tap null poeng.
+  <string name="howAreScoresCalculatedAnswer">En seier gir to basispoeng, en remis ett poeng og et tap null poeng.
+Vinner du to partier på rad startes en dobbelpoeng-serie som illustreres ved hjelp av et flammelignende ikon. Etterfølgende partier er da verd doble poeng inntil du mislykkes i å vinne et parti. Dette innebærer at en seier er verdt fire poeng, en remis to poeng og et tap null poeng.
 
 Eksempelvis gir to seire etterfulgt av en remis seks poeng: 2 + 2 + (2 *1)</string>
   <string name="berserk">Arena Berserk</string>

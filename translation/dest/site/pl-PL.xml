@@ -546,6 +546,12 @@
 	<string name="previouslyOnLishogiTV">Poprzednio w Lishogi TV</string>
 	<string name="onlinePlayers">Gracze online</string>
 	<string name="onlineBots">Boty online</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s bot online</item>
+		<item quantity="few">%s boty online</item>
+		<item quantity="many">%s botów online</item>
+		<item quantity="other">%s bota online</item>
+	</plurals>
 	<string name="activePlayers">Aktywni gracze</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Miej na uwadze, że partia jest rankingowa, ale nie ma limitu czasu!</string>
 	<string name="goodMove">Dobry ruch</string>
@@ -778,7 +784,7 @@
 	<string name="disableKidMode">Wyłącz tryb dla dzieci</string>
 	<string name="security">Bezpieczeństwo</string>
 	<string name="alternativelyYouCanX">Możesz również %s.</string>
-	<string name="revokeAllSessions">unieważnić wszystkie sesje</string>
+	<string name="revokeAllSessions">zakończyć wszystkie sesje oprócz bieżącej</string>
 	<string name="features">Funkcje</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Stworzona z miłości do shogi, nie dla pieniędzy</string>
 	<string name="everybodyGetsAllFeaturesForFree">Wszystkie funkcje za darmo dla każdego</string>

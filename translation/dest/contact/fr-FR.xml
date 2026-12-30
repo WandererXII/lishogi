@@ -18,7 +18,7 @@
   <string name="closeYourAccount">Vous pouvez fermer votre compte sur cette page</string>
   <string name="doNotAskByEmail">Ne nous demandez pas par courriel de fermer un compte, nous ne le ferons pas.</string>
   <string name="wantReopen">Je veux rouvrir mon compte</string>
-  <string name="reopenOnThisPage">Vous pouvez rouvrir votre compte sur cette page. Cela ne fonctionne qu\'une seule fois.</string>
+  <string name="reopenOnThisPage">Vous pouvez rouvrir votre compte sur cette page.</string>
   <string name="doNotAskByEmailToReopen">Ne nous demandez pas par courriel pour rouvrir un compte, nous ne le ferons pas.</string>
   <string name="wantChangeUsername">Je veux changer mon nom d\'utilisateur</string>
   <string name="changeUsernameCase">Allez sur cette page pour modifier la casse de votre nom d\'utilisateur</string>

@@ -44,12 +44,12 @@ Another point to note is that, as time passes, the confidence interval will incr
 	<string name="notPlayedEnoughRatedGamesAgainstX">Spilleren har endnu ikke afsluttet nok ratede partier mod %1$s i rating-kategorien.</string>
 	<string name="similarOpponents">modstandere af tilsvarende styrke</string>
 	<string name="notPlayedRecently">Spilleren har ikke spillet nok partier fornylig. Afhængigt af antallet af partier du har spillet, kan det tage omkring et års inaktivitet for din rating at blive provisorisk igen.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Konkret betyder det, at Glicko-2 afvigelsen er større end 110. Afvigelsen er et udtryk for den tiltro, som systemet har til ratingen. Desto lavere afvigelse, desto mere stabil er en rating.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Konkret betyder det, at Glicko-2-afvigelsen er mindst 130. Afvigelsen er et udtryk for den tiltro, som systemet har til ratingen. Jo lavere afvigelsen er, desto mere stabil er ratingen.</string>
 	<string name="howDoLeaderoardsWork">Hvordan fungerer rangering og klassementerne?</string>
 	<string name="inOrderToAppearsYouMust">For at blive opført i %1$s skal du:</string>
 	<string name="ratingLeaderboards">rating-klassementer:</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">have en ratingafvigelse på højst %1$s i standardshogi og højst %2$s i varianter,</string>
 	<string name="beInTopTen">være i top 10 for denne rating.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Det andet krav sikrer at spillere, som ikke længere benytter deres konto, ikke fylder i klassementer.</string>

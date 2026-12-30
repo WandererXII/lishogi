@@ -546,6 +546,12 @@
 	<string name="previouslyOnLishogiTV">Ранее на Lishogi TV</string>
 	<string name="onlinePlayers">Игроки в сети</string>
 	<string name="onlineBots">Боты в сети</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s бот в сети</item>
+		<item quantity="few">%s бота в сети</item>
+		<item quantity="many">%s ботов в сети</item>
+		<item quantity="other">%s ботов в сети</item>
+	</plurals>
 	<string name="activePlayers">Активные игроки</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Внимание! Партия рейтинговая, но время не ограничено!</string>
 	<string name="goodMove">Хороший ход</string>

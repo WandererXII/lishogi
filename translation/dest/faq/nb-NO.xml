@@ -44,12 +44,12 @@ Vær oppmerksom på at konfidensintervallet øker når du ikke spiller. Slik opp
 	<string name="notPlayedEnoughRatedGamesAgainstX">Spilleren har så langt ikke fullført mange nok ratede partier mot %1$s i ratingkategorien.</string>
 	<string name="similarOpponents">motstandere med om lag lik spillestyrke</string>
 	<string name="notPlayedRecently">Spilleren har ikke spilt mange nok partier i det siste. Avhengig av hvor mange partier du har spilt, kan det ta rundt ett års inaktivitet før ratingen din blir provisorisk igjen.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Det innebærer konkret at Glicko-2-avviket er større enn 110. Avviket er et mål på den tiltroen systemet har til ratingen. Jo lavere avvik, dess mer stabil er ratingen.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Det innebærer konkret at Glicko-2-avviket er minst 130. Avviket er et mål på hvor stor tillit systemet har til ratingen. Jo lavere avviket er, desto mer stabil er ratingen.</string>
 	<string name="howDoLeaderoardsWork">Hvordan fungerer rangeringer og ledertabeller?</string>
 	<string name="inOrderToAppearsYouMust">For å bli ført opp i %1$s må du:</string>
 	<string name="ratingLeaderboards">ratingledertabellene</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">ha et ratingavvik på høyst %1$s i standardshogi og høyst %2$s i varianter,</string>
 	<string name="beInTopTen">være blant topp ti i denne ratingkategorien.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Det andre kravet er slik at spillere som ikke lenger bruker kontoen sin, faller ut av ledertabellene.</string>

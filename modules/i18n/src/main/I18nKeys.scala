@@ -1142,6 +1142,7 @@ object I18nKeys {
   val `nbImportedGames` = new I18nKey("nbImportedGames")
   val `nbFollowers` = new I18nKey("nbFollowers")
   val `nbFollowing` = new I18nKey("nbFollowing")
+  val `nbOnlineBots` = new I18nKey("nbOnlineBots")
   val `playedXTimes` = new I18nKey("playedXTimes")
   val `nbGamesInPlay` = new I18nKey("nbGamesInPlay")
   val `maximumNbCharacters` = new I18nKey("maximumNbCharacters")

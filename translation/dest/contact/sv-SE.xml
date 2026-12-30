@@ -18,7 +18,7 @@
   <string name="closeYourAccount">Du kan stänga ditt konto på denna sida</string>
   <string name="doNotAskByEmail">Be oss inte via e-post att stänga ett konto, det kommer vi inte att göra.</string>
   <string name="wantReopen">Jag vill öppna mitt konto igen</string>
-  <string name="reopenOnThisPage">Du kan öppna ditt konto på denna sida. Det fungerar bara en gång.</string>
+  <string name="reopenOnThisPage">Du kan öppna ditt konto igen på den här sidan.</string>
   <string name="doNotAskByEmailToReopen">Be oss inte via e-post att öppna ett konto igen, det gör vi inte.</string>
   <string name="wantChangeUsername">Jag vill ändra mitt användarnamn</string>
   <string name="changeUsernameCase">Besök denna sida för att ändra gemener till versaler eller versaler till gemener i ditt användarnamn</string>

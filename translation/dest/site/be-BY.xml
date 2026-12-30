@@ -546,6 +546,12 @@
 	<string name="previouslyOnLishogiTV">Раней на Lishogi TV</string>
 	<string name="onlinePlayers">Гульцы анлайн</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s бот у сетцы</item>
+		<item quantity="few">%s боты ў сетцы</item>
+		<item quantity="many">%s ботаў у сетцы</item>
+		<item quantity="other">%s бота ў сетцы</item>
+	</plurals>
 	<string name="activePlayers">Актыўныя гульцы</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Увага! Гэта гульня на рэйтынг, але без абмежавання часу!</string>
 	<string name="goodMove">Добры ход</string>
@@ -778,7 +784,7 @@
 	<string name="disableKidMode">Адключыць дзіцячы рэжым</string>
 	<string name="security">Бяспека</string>
 	<string name="alternativelyYouCanX">У якасці альтэрнатывы вы можаце %s.</string>
-	<string name="revokeAllSessions">скасаваць усе сесіі</string>
+	<string name="revokeAllSessions">завяршыць усе сеансы, акрамя бягучага</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Створана дзеля сёгі, а не дзеля грошай</string>
 	<string name="everybodyGetsAllFeaturesForFree">Кожны атрымлівае ўсе магчымасці бясплатна</string>

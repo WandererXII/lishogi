@@ -41,12 +41,12 @@ Another point to note is that, as time passes, the confidence interval will incr
 	<string name="notPlayedEnoughRatedGamesAgainstX">Pemain belum menyelesaikan game dengan rating cukup terhadap %1$s dalam kategori rating.</string>
 	<string name="similarOpponents">lawan dengan kekuatan yang sama</string>
 	<string name="notPlayedRecently">Pemain belum memainkan cukup banyak game terbaru. Bergantung pada jumlah game yang anda mainkan, mungkin perlu waktu sekitar 1 tahun tidak aktif untuk rating anda menjadi sementara lagi.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Konkretnya, itu berarti bahwa deviasi Glicko-2 lebih besar dari 110. Deviasi adalah tingkat kepercayaan sistem terhadap rating. Semakin rendah penyimpangan, semakin stabil rating.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Artinya, deviasi rating dalam sistem Glicko-2 adalah 130 atau lebih. Deviasi menunjukkan tingkat kepercayaan sistem terhadap rating. Semakin rendah deviasi, semakin stabil rating.</string>
 	<string name="howDoLeaderoardsWork">Bagaimana daftar peringkat diperhitungkan?</string>
 	<string name="inOrderToAppearsYouMust">Agar mencapai %1$s anda harus:</string>
 	<string name="ratingLeaderboards">daftar Peringkat Rating</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">memiliki deviasi rating paling tinggi %1$s dalam shogi standar dan paling tinggi %2$s dalam varian lainnya,</string>
 	<string name="beInTopTen">menjadi top 10 dalam rating ini.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Persyaratan kedua adalah agar pemain yang tidak lagi menggunakan akunnya berhenti mengisi papan peringkat.</string>

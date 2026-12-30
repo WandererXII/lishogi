@@ -44,12 +44,12 @@ Another point to note is that, as time passes, the confidence interval will incr
 	<string name="notPlayedEnoughRatedGamesAgainstX">The player has not yet finished enough rated games against %1$s in the rating category.</string>
 	<string name="similarOpponents">opponents of similar strength</string>
 	<string name="notPlayedRecently">The player hasn\'t played enough recent games. Depending on the number of games you\'ve played, it might take around a year of inactivity for your rating to become provisional again.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concretely, it means that the Glicko-2 deviation is 130 or higher. The deviation is the level of confidence the system has in the rating. The lower the deviation, the more stable is a rating.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Ibig sabihin, ang paglihis ng marka sa sistemang Glicko-2 ay 130 o higit pa. Ipinapakita ng paglihis kung gaano kalaki ang tiwala ng sistema sa marka. Habang lumiliit ang paglihis, lalong nagiging matatag ang marka.</string>
 	<string name="howDoLeaderoardsWork">How do leaderboards work?</string>
 	<string name="inOrderToAppearsYouMust">In order to get on the %1$s you must:</string>
 	<string name="ratingLeaderboards">rating leaderboard</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">ang paglihis ng inyong marka ay hindi dapat lumampas sa %1$s sa karaniwang shogi at sa %2$s sa ibang mga bersiyon,</string>
 	<string name="beInTopTen">maging parte ng top 10 sa rating na ito.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">The 2nd requirement is so that players who no longer use their accounts stop populating leaderboards.</string>

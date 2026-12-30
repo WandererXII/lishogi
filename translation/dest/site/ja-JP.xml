@@ -468,6 +468,9 @@
 	<string name="previouslyOnLishogiTV">過去のLishogi TV対局</string>
 	<string name="onlinePlayers">接続中のプレイヤー</string>
 	<string name="onlineBots">オンラインのボット</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="other">オンラインのボット（%s）</item>
+	</plurals>
 	<string name="activePlayers">総対局数上位</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">注意！レーティング対象ですが時間無制限です</string>
 	<string name="goodMove">好手</string>

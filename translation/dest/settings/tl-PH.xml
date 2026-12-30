@@ -2,9 +2,9 @@
 <resources>
   <string name="settings">Mga Setting</string>
   <string name="closeAccount">Close account</string>
-  <string name="closingIsDefinitive">Are you sure you want to close your account?</string>
+  <string name="closingIsDefinitive">Sigurado ka bang gusto mong isara ang iyong account?</string>
   <string name="cantOpenSimilarAccount">You will not be allowed to open a new account with the same name, even if the case is different.</string>
   <string name="changedMindDoNotCloseAccount">I changed my mind, don\'t close my account</string>
-  <string name="closeAccountExplanation">Are you sure you want to close your account? You will no longer be able to log in. If you change your mind later, you can reopen it with its email address, unless the account was restricted or another account uses that address by then.</string>
+  <string name="closeAccountExplanation">Sigurado ka bang gusto mong isara ang iyong account? Hindi ka na makakapag-log in. Kung magbago ang isip mo, maaari mong buksang muli ang iyong account gamit ang email address na nauugnay dito. Hindi ito posible kung pinatawan ng mga limitasyon ang iyong account o kung ginagamit na ng ibang account ang email address na iyon sa oras na gusto mo itong buksang muli.</string>
   <string name="thisAccountIsClosed">This account is closed.</string>
 </resources>

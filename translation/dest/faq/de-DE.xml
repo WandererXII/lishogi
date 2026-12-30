@@ -44,12 +44,12 @@ Ein weiterer Punkt ist, dass sich das Konfidenzintervall im Laufe der Zeit erhö
 	<string name="notPlayedEnoughRatedGamesAgainstX">Der Spieler hat noch nicht genug gewertete Partien gegen %1$s in der Wertungskategorie beendet.</string>
 	<string name="similarOpponents">Gegner ähnlicher Spielstärke</string>
 	<string name="notPlayedRecently">Der Spieler hat nicht genug aktuelle Partien gespielt. Abhängig von der Anzahl der Partien, die du gespielt hast, benötigt es ungefähr ein Jahr der Inaktivität, bis deine Wertung wieder vorläufig wird.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Konkret bedeutet dies, dass die Abweichung in Glicko-2 größer als 110 ist. Die Abweichung ist das Vertrauen, dass das System in die Wertung hat. Je niedriger die Abweichung, desto stabiler ist eine Wertung.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Konkret bedeutet dies, dass die Wertungsabweichung im Glicko-2-System mindestens 130 beträgt. Die Abweichung gibt an, wie viel Vertrauen das System in die Wertung hat. Je niedriger die Abweichung, desto stabiler ist die Wertung.</string>
 	<string name="howDoLeaderoardsWork">Wie funktionieren Ränge und Ranglisten?</string>
 	<string name="inOrderToAppearsYouMust">Um auf die %1$s zu kommen, musst du:</string>
 	<string name="ratingLeaderboards">Wertungs-Ranglisten</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">eine Wertungsabweichung kleiner als %1$s im Standardshogi und niedriger als %2$s in Varianten besitzen,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">eine Wertungsabweichung von höchstens %1$s im Standardshogi und höchstens %2$s in Varianten haben,</string>
 	<string name="beInTopTen">in den Top 10 dieser Wertungskategorie sein.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Die zweite Bedingung dient dazu, dass Spieler, welche ihre Konten nicht mehr verwenden, aufhören in Ranglisten aufzutauchen.</string>

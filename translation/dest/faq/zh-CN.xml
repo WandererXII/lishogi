@@ -43,12 +43,12 @@
 	<string name="notPlayedEnoughRatedGamesAgainstX">该用户还没有在评分对局中对%1$s完成足够多的评分对局。</string>
 	<string name="similarOpponents">相近实力的对手</string>
 	<string name="notPlayedRecently">用户最近没有下足够多的棋局。根据你下过的对局数量，您的评分可能需要一年左右的不活跃状态才会再次变成暂时性的。</string>
-	<string name="ratingDeviationMorethanOneHundredTen">具体地说，这表示 Glicko-2 的偏差大于110。偏差是评分的可靠性。偏差越低，评分越稳定。</string>
+	<string name="ratingDeviationMorethanOneHundredTen">具体来说，这表示 Glicko-2 系统中的评分偏差大于或等于 130。偏差反映了系统对评分的信心。偏差越小，评分越稳定。</string>
 	<string name="howDoLeaderoardsWork">排名及排行榜是如何运作的呢？</string>
 	<string name="inOrderToAppearsYouMust">为了登上%1$s您必须：</string>
 	<string name="ratingLeaderboards">排行榜：</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">标准将棋对局的排名偏差小于 %1$s，变体棋局的排名偏差小于 %2$s，</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">标准将棋的评分偏差不超过 %1$s，变体将棋的评分偏差不超过 %2$s，</string>
 	<string name="beInTopTen">在此排名中获得前十。</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">第二项要求是为了让不再使用它们的帐号的棋手停止占用排行榜。</string>

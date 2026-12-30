@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">Lishogi TV\'de bunlar da vardı</string>
 	<string name="onlinePlayers">Çevrimiçi oyuncular</string>
 	<string name="onlineBots">Çevrimiçi botlar</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s çevrimiçi bot</item>
+		<item quantity="other">%s çevrimiçi bot</item>
+	</plurals>
 	<string name="activePlayers">Aktif oyuncular</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Dikkat, oyun puanlı ama süresizdir!</string>
 	<string name="goodMove">İyi hamle</string>
@@ -713,8 +717,8 @@
 	<string name="enableKidMode">Çocuk modunu aktifleştir</string>
 	<string name="disableKidMode">Çocuk modunu devre dışı bırak</string>
 	<string name="security">Güvenlik</string>
-	<string name="alternativelyYouCanX">Ayrıca %s de yapabilirsiniz.</string>
-	<string name="revokeAllSessions">tüm oturumları kaldır</string>
+	<string name="alternativelyYouCanX">Ayrıca %s.</string>
+	<string name="revokeAllSessions">geçerli oturum dışındaki tüm oturumları sonlandırabilirsiniz</string>
 	<string name="features">Özellikler</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Para için değil, shogi sevgisi için geliştirilmiştir</string>
 	<string name="everybodyGetsAllFeaturesForFree">Bütün özellikler ücretsizdir</string>

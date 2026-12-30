@@ -18,7 +18,7 @@
   <string name="closeYourAccount">Pots tancar el compte en aquesta pàgina</string>
   <string name="doNotAskByEmail">No ens demanis tancar el teu compte per correu electrònic, no ho farem.</string>
   <string name="wantReopen">Vull reobrir el meu compte</string>
-  <string name="reopenOnThisPage">Pots reobrir el teu compte en aquesta pàgina. Només funciona una vegada.</string>
+  <string name="reopenOnThisPage">Pots reobrir el teu compte en aquesta pàgina.</string>
   <string name="doNotAskByEmailToReopen">No ens demanis reobrir el teu compte per correu electrònic, no ho farem.</string>
   <string name="wantChangeUsername">Vull canviar el meu nom d\'usuari</string>
   <string name="changeUsernameCase">Visita aquesta pàgina per canviar majúscules/minúscules en el teu nom d\'usuari</string>

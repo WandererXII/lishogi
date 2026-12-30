@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">Συνδεδεμένοι παίκτες</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s bot σε σύνδεση</item>
+		<item quantity="other">%s bot σε σύνδεση</item>
+	</plurals>
 	<string name="activePlayers">Ενεργοί παίκτες</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Προσοχή, το παιχνίδι βαθμολογείται αλλά του λείπει ρολόι!</string>
 	<string name="goodMove">Καλή κίνηση</string>
@@ -714,7 +718,7 @@
 	<string name="disableKidMode">Απενεργοποίηση λειτουργίας παιδιού</string>
 	<string name="security">Ασφάλεια</string>
 	<string name="alternativelyYouCanX">Εναλλακτικά, μπορείτε να %s.</string>
-	<string name="revokeAllSessions">ανακαλέστε όλες τις συνεδρίες</string>
+	<string name="revokeAllSessions">τερματίσετε όλες τις συνεδρίες εκτός από την τρέχουσα</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Όλα τα στοιχεία είναι δωρεάν για όλους</string>

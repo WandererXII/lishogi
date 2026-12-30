@@ -58,7 +58,7 @@ class TranslatorTest extends Specification {
     "cover every selected form without fallback" in {
       val missing = for {
         (lang, messages) <- Registry.all.toList
-        key              <- List("search:xGamesFound", "team:teamLeaders")
+        key              <- List("search:xGamesFound", "team:teamLeaders", "nbOnlineBots")
         quantity         <- (0 to 200).map(n => I18nQuantity(lang, n)).distinct
         if !(messages.get(key) match {
           case p: Plurals => p.messages.contains(quantity)

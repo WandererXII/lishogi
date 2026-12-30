@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">Tidligere på Lishogi TV</string>
 	<string name="onlinePlayers">Påloggede spillere</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s robotspiller på nett</item>
+		<item quantity="other">%s robotspillere på nett</item>
+	</plurals>
 	<string name="activePlayers">Aktive spillere</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Legg merke til at partiet er ratet, men ikke tidsbegrenset!</string>
 	<string name="goodMove">Good move</string>
@@ -713,8 +717,8 @@
 	<string name="enableKidMode">Skru på barnemodus</string>
 	<string name="disableKidMode">Skru av barnemodus</string>
 	<string name="security">Sikkerhet</string>
-	<string name="alternativelyYouCanX">Alternatively you can %s.</string>
-	<string name="revokeAllSessions">lukke alle økter</string>
+	<string name="alternativelyYouCanX">Du kan også %s.</string>
+	<string name="revokeAllSessions">avslutte alle økter unntatt den nåværende</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Alle får alle funksjoner gratis</string>

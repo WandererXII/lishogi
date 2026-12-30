@@ -46,12 +46,12 @@ Another point to note is that, as time passes, the confidence interval will incr
 	<string name="notPlayedEnoughRatedGamesAgainstX">O jogador ainda não terminou um número suficiente de jogos a valer pontos contra %1$s na categoria de pontuação em questão.</string>
 	<string name="similarOpponents">adversários de nível semelhante</string>
 	<string name="notPlayedRecently">O jogador não jogou um número suficiente de partidas recentes. Dependendo do número de jogos que já jogaste, pode demorar cerca de um ano de inatividade para que a tua pontuação se torne provisória novamente.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concretamente, significa que o desvio do Glicko-2 é maior do que 110. O desvio é o nível de confiança que o sistema tem na pontuação. Quando mais baixo for o desvio, mais estável é a pontuação.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Isto significa que o desvio da pontuação no sistema Glicko-2 é igual ou superior a 130. O desvio indica o grau de confiança que o sistema tem na pontuação. Quanto menor for o desvio, mais estável será a pontuação.</string>
 	<string name="howDoLeaderoardsWork">Como é que funcionam as posições e as tabelas de liderança?</string>
 	<string name="inOrderToAppearsYouMust">Para entrares na %1$s, tens de:</string>
 	<string name="ratingLeaderboards">tabela de liderança</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">ter um desvio de pontuação de, no máximo, %1$s no shogi padrão e de, no máximo, %2$s nas variantes,</string>
 	<string name="beInTopTen">estar entre os 10 melhores (que satisfazem as condições acima) nesse modo.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">O segundo requisito é para que jogadores que já não usam as suas contas não estejam a preencher as tabelas de liderança.</string>

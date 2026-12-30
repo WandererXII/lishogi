@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">Paikalla olevat pelaajat</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s botti paikalla</item>
+		<item quantity="other">%s bottia paikalla</item>
+	</plurals>
 	<string name="activePlayers">Aktiiviset pelaajat</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Huomaa, että peli on pisteytetty, vaikka siinä ei olekaan aikarajoitetta!</string>
 	<string name="goodMove">Hyvä siirto</string>
@@ -714,7 +718,7 @@
 	<string name="disableKidMode">Lapsitila käytöstä</string>
 	<string name="security">Turvallisuus</string>
 	<string name="alternativelyYouCanX">Tai voit %s.</string>
-	<string name="revokeAllSessions">katkaista kaikki sessiot</string>
+	<string name="revokeAllSessions">lopettaa kaikki muut istunnot paitsi nykyisen</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Jokainen saa kaikki ominaisuudet ilmaiseksi</string>

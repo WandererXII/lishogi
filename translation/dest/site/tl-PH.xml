@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">Online players</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">Mga bot na online (%s)</item>
+		<item quantity="other">Mga bot na online (%s)</item>
+	</plurals>
 	<string name="activePlayers">Active players</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Beware, the game is rated but has no clock!</string>
 	<string name="goodMove">Good move</string>
@@ -714,7 +718,7 @@
 	<string name="disableKidMode">Huwag paganahin ang mode ng Pambata</string>
 	<string name="security">Seguridad</string>
 	<string name="alternativelyYouCanX">Ang isang alternatibong paraan ay %s.</string>
-	<string name="revokeAllSessions">bawiin ang lahat ng mga sesyon</string>
+	<string name="revokeAllSessions">tapusin ang lahat ng sesyon maliban sa kasalukuyan</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Everybody gets all features for free</string>

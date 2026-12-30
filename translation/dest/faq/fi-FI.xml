@@ -44,12 +44,12 @@ Another point to note is that, as time passes, the confidence interval will incr
 	<string name="notPlayedEnoughRatedGamesAgainstX">Pelaaja ei ole vielä pelannut kyseisessä vahvuuslukukategoriassa tarpeeksi pisteytettyjä pelejä %1$s vastaan.</string>
 	<string name="similarOpponents">vahvuudeltaan samankaltaisia pelaajia</string>
 	<string name="notPlayedRecently">Pelaaja ei ole pelannut viime aikoina tarpeeksi pelejä. Pelattujen pelien määrästä riippuen noin vuoden mittainen tauko peleistä johtaa siihen, että vahvuusluvusta tulee jälleen tilapäinen.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Käytännössä se tarkoittaa, että Glicko-2-poikkeama on suurempi kuin 110. Poikkeama kuvaa järjestelmän luottamuksen tasoa vahvuuslukua kohtaan. Mitä alhaisempi poikkeama, sitä vakaampi vahvuusluku on.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Käytännössä se tarkoittaa, että Glicko-2-poikkeama on vähintään 130. Poikkeama kuvaa sitä, kuinka paljon järjestelmä luottaa vahvuuslukuun. Mitä pienempi poikkeama, sitä vakaampi vahvuusluku on.</string>
 	<string name="howDoLeaderoardsWork">Miten sijoitukset ja pistetaulukot toimivat?</string>
 	<string name="inOrderToAppearsYouMust">Päästäksesi %1$s:</string>
 	<string name="ratingLeaderboards">pistetaulukkoihin</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">vahvuusluvun poikkeama saa olla tavallisessa shogissa enintään %1$s ja muunnelmissa enintään %2$s,</string>
 	<string name="beInTopTen">sinun tulee kuulua kyseisen kategorian kärkikymmenikköön.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Toinen ehdoista on asetettu sitä varten, etteivät ne pelaajat, jotka eivät enää käytä tunnuksiaan, jäisi kansoittamaan pistetaulukkoja.</string>

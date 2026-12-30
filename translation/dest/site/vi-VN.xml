@@ -469,6 +469,9 @@ phân tích bằng máy tính, trò chuyện trong ván đấu và có một URL
 	<string name="previouslyOnLishogiTV">Ván trước được lên Lishogi TV</string>
 	<string name="onlinePlayers">Các kỳ thủ có mặt</string>
 	<string name="onlineBots">Các Bot đang trực tuyến</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="other">%s bot đang trực tuyến</item>
+	</plurals>
 	<string name="activePlayers">Các kỳ thủ tích cực</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Lưu ý, ván cờ có xếp hạng nhưng không tính thời gian!</string>
 	<string name="goodMove">Nước tốt</string>
@@ -683,7 +686,7 @@ phân tích bằng máy tính, trò chuyện trong ván đấu và có một URL
 	<string name="disableKidMode">Tắt chế độ trẻ em</string>
 	<string name="security">Bảo mật</string>
 	<string name="alternativelyYouCanX">Ngoài ra, bạn có thể %s.</string>
-	<string name="revokeAllSessions">xóa toàn bộ phiên đăng nhập</string>
+	<string name="revokeAllSessions">kết thúc tất cả các phiên đăng nhập trừ phiên hiện tại</string>
 	<string name="features">Tính năng</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Xây dựng trên nền tảng tình yêu dành cho shogi, không phải vì tiền bạc</string>
 	<string name="everybodyGetsAllFeaturesForFree">Mọi người có tất cả các ứng dụng miễn phí</string>

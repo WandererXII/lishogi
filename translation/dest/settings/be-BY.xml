@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings">Налады</string>
-  <string name="closeAccount">Выдаліць уліковы запіс</string>
-  <string name="closingIsDefinitive">Зачыненне немагчыма будзе адмяніць. Не будзе шляху назад. Вы ўпэўнены?</string>
+  <string name="closeAccount">Закрыць уліковы запіс</string>
+  <string name="closingIsDefinitive">Вы сапраўды хочаце закрыць свой уліковы запіс?</string>
   <string name="cantOpenSimilarAccount">Вам не будзе дазволена стварыць новы ўліковы запіс з тым жа імем, нават калі рэгістр сімвалаў адрозніваецца.</string>
-  <string name="changedMindDoNotCloseAccount">Я перадумаў, не выдаляйце мой уліковы запіс</string>
-  <string name="closeAccountExplanation">Вы сапраўды хочаце выдаліць свой уліковы запіс? Гэта неадваротнае дзеянне: увайсці ў яго будзе немагчыма.</string>
+  <string name="changedMindDoNotCloseAccount">Не закрываць мой уліковы запіс</string>
+  <string name="closeAccountExplanation">Вы сапраўды хочаце закрыць свой уліковы запіс? Вы больш не зможаце ўвайсці ў яго. Калі пазней перадумаеце, вы зможаце зноў адкрыць уліковы запіс з дапамогай прывязанага да яго адраса электроннай пошты. Гэта немагчыма, калі на ўліковы запіс былі накладзены абмежаванні або калі на той момант гэты адрас будзе выкарыстоўвацца ў іншым уліковым запісе.</string>
   <string name="thisAccountIsClosed">Гэты ўліковы запіс зачынены.</string>
 </resources>

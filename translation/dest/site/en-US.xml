@@ -495,6 +495,10 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">Online players</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s online bot</item>
+		<item quantity="other">%s online bots</item>
+	</plurals>
 	<string name="activePlayers">Active players</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Beware, the game is rated but has no clock!</string>
 	<string name="goodMove">Good move</string>
@@ -715,7 +719,7 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="disableKidMode">Disable Kid mode</string>
 	<string name="security">Security</string>
 	<string name="alternativelyYouCanX">Alternatively you can %s.</string>
-	<string name="revokeAllSessions">revoke all sessions</string>
+	<string name="revokeAllSessions">revoke all sessions except the current one</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Everybody gets all features for free</string>

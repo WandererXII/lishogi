@@ -468,6 +468,9 @@
 	<string name="previouslyOnLishogiTV">過去的Lishogi TV對局</string>
 	<string name="onlinePlayers">在線棋手</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="other">%s 個線上機器人</item>
+	</plurals>
 	<string name="activePlayers">活躍棋手</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">注意，這盤棋是計分的，但是沒有計時！</string>
 	<string name="goodMove">好棋</string>
@@ -682,7 +685,7 @@
 	<string name="disableKidMode">停用兒童模式</string>
 	<string name="security">資訊安全相關設定</string>
 	<string name="alternativelyYouCanX">或者，您可以%s</string>
-	<string name="revokeAllSessions">登出所有裝置</string>
+	<string name="revokeAllSessions">結束目前工作階段以外的所有工作階段</string>
 	<string name="features">特點</string>
 	<string name="builtForTheLoveOfShogiNotMoney">為熱愛將棋而建，而非金錢</string>
 	<string name="everybodyGetsAllFeaturesForFree">每個人都能免費使用所有功能</string>

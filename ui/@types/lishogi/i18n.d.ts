@@ -29,6 +29,7 @@ declare global {
     | 'nbImportedGames'
     | 'nbFollowers'
     | 'nbFollowing'
+    | 'nbOnlineBots'
     | 'playedXTimes'
     | 'nbGamesInPlay'
     | 'maximumNbCharacters'

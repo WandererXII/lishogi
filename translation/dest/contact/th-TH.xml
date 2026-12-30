@@ -18,7 +18,7 @@
   <string name="closeYourAccount">คุณสามารถปิดบัญชีของคุณบนหน้านี้ได้</string>
   <string name="doNotAskByEmail">อย่าขอเราด้วยอีเมลเพื่อที่จะปิดบัญชี เราจะไม่ทำให้</string>
   <string name="wantReopen">ฉันต้องการเปิดบัญชีของฉันอีกครั้ง</string>
-  <string name="reopenOnThisPage">คุณสามารถเปิดบัญชีของคุณอีกครั้งได้ที่หน้านี้ ทำได้ครั้งเดียวเท่านั้น</string>
+  <string name="reopenOnThisPage">คุณสามารถเปิดบัญชีของคุณอีกครั้งได้ที่หน้านี้</string>
   <string name="doNotAskByEmailToReopen">อย่าขอเราด้วยอีเมลเพื่อที่จะเปิดบัญชีอีกครั้ง เราจะไม่ทำให้</string>
   <string name="wantChangeUsername">ฉันต้องการเปลี่ยนชื่อผู้ใช้ของฉัน</string>
   <string name="changeUsernameCase">แวะไปหน้านี้เพื่อเปลี่ยนตัวอักษรพิมพ์ใหญ่พิมพ์เล็กของชื่อผู้ใช้ของคุณ</string>

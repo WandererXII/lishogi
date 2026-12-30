@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">Online játékosok</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s online bot</item>
+		<item quantity="other">%s online bot</item>
+	</plurals>
 	<string name="activePlayers">Aktív játékosok</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">A játszma értékelt, de nincs időmérés!</string>
 	<string name="goodMove">Jó lépés</string>
@@ -713,8 +717,8 @@
 	<string name="enableKidMode">Gyereküzemmód bekapcsolása</string>
 	<string name="disableKidMode">Gyereküzemmód kikapcsolása</string>
 	<string name="security">Biztonság</string>
-	<string name="alternativelyYouCanX">Ha úgy gondolod %s.</string>
-	<string name="revokeAllSessions">eltávolíthatod az összes eszközt</string>
+	<string name="alternativelyYouCanX">Ha szeretnéd, %s.</string>
+	<string name="revokeAllSessions">a jelenlegi kivételével az összes munkamenetet lezárhatod</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Az összes funkció ingyenes, mindenki számára</string>

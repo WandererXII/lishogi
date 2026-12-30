@@ -44,12 +44,12 @@ Il faut également noter que l\'intervalle de confiance augmente avec le temps. 
 	<string name="notPlayedEnoughRatedGamesAgainstX">Le joueur n\'a pas encore terminé suffisamment de parties notées contre des %1$s dans la catégorie de notation.</string>
 	<string name="similarOpponents">adversaires de niveau proche</string>
 	<string name="notPlayedRecently">Le joueur n\'a pas joué assez de parties récentes. Selon le nombre de parties que vous avez jouées, il peut s\'écouler environ un an d\'inactivité avant que votre classement ne redevienne provisoire.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concrètement, cela signifie que l\'écart Glicko-2 est supérieur à 110. L\'écart est le niveau de confiance que le système accorde à la note. Plus l\'écart est faible, plus la notation est stable.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Concrètement, cela signifie que l’écart de classement dans le système Glicko-2 est supérieur ou égal à 130. Cet écart indique le degré de confiance que le système accorde au classement. Plus l’écart est faible, plus le classement est stable.</string>
 	<string name="howDoLeaderoardsWork">Comment fonctionnent les classements et les listes des leaders ?</string>
 	<string name="inOrderToAppearsYouMust">Pour être sur la %1$s vous devez:</string>
 	<string name="ratingLeaderboards">classement des leaders</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">Avoir joué une partie classée au cours du mois précédent pour ce classement</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">avoir un écart de classement inférieur à %1$s, en shogi standard, et inférieur à %2$s dans les variantes,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">avoir un écart de classement inférieur ou égal à %1$s en shogi standard et à %2$s dans les variantes,</string>
 	<string name="beInTopTen">être dans le top 10 de ce classement.</string>
 	<string name="clickHereRatingRanks">Cliquez ici pour voir comment les classements sont liés aux niveaux.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">La deuxième exigence est pour que les joueurs qui n\'utilisent plus leur compte cessent de remplir les classements.</string>

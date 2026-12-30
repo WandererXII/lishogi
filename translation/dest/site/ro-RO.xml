@@ -520,6 +520,11 @@
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">Jucători online</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s bot online</item>
+		<item quantity="few">%s boți online</item>
+		<item quantity="other">%s de boți online</item>
+	</plurals>
 	<string name="activePlayers">Jucători activi</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Atenție, partida este oficială, dar se joaca fară ceas!</string>
 	<string name="goodMove">Mutare bună.</string>
@@ -746,7 +751,7 @@
 	<string name="disableKidMode">Dezactivează modul „copil”</string>
 	<string name="security">Securitate</string>
 	<string name="alternativelyYouCanX">Alternativ, puteți %s.</string>
-	<string name="revokeAllSessions">revocați toate sesiunile</string>
+	<string name="revokeAllSessions">încheia toate sesiunile, cu excepția celei curente</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Toata lumea are access la toate opțiunile, gratis</string>

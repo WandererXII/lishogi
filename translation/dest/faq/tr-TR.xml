@@ -38,12 +38,12 @@ LM unvanı için sorma.</string>
 	<string name="notPlayedEnoughRatedGamesAgainstX">Oyuncu henüz derecelendirmeli oyun kategorisinde %1$s karşısında yeterince puanlı oyun bitirmedi.</string>
 	<string name="similarOpponents">benzer puanlı oyuncular</string>
 	<string name="notPlayedRecently">Oyuncu yeterince yeni oyun oynamadı. Oynadığınız oyun sayısına bağlı olarak, derecelendirmenizin tekrar geçici hale gelmesi yaklaşık bir yıl sürebilir.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Somut olarak, Glicko - 2 sapmasının 110\'dan büyük olduğu anlamına gelir. Sapma, sistemin derecelendirmede sahip olduğu güven seviyesidir. Alt sapma, daha istikrarlı bir derecelendirmedir.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Bu, Glicko-2 sisteminde derecelendirme sapmasının 130 veya daha yüksek olduğu anlamına gelir. Sapma, sistemin derecelendirmeye ne kadar güvendiğini gösterir. Sapma ne kadar düşükse derecelendirme o kadar istikrarlıdır.</string>
 	<string name="howDoLeaderoardsWork">Sıralamalar ve lider tabloları nasıl çalışır?</string>
 	<string name="inOrderToAppearsYouMust">%1$s\'e girebilmek için yapmanız gerekenler:</string>
 	<string name="ratingLeaderboards">liderlik tablosu</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">son bir ay içinde bu derecelendirme için derecelendirilmiş oyun oynayın.</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">standart shogi\'de %1$s\'den düşük ve varyantlarda %2$s\'den düşük derecelendirme sapmasına sahip olmak,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">derecelendirme sapmanız standart shogide en fazla %1$s, diğer varyantlarda ise en fazla %2$s olmalıdır,</string>
 	<string name="beInTopTen">bu derecelendirmede ilk 10 içerisinde yer almak.</string>
 	<string name="clickHereRatingRanks">Ratinglerin sıralamalara nasıl yansıdığını görmek için buraya tıklayın.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">2. şart, artık hesaplarını kullanmayan oyuncuların skor tablolarını doldurmayı bırakmasıdır.</string>

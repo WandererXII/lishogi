@@ -44,12 +44,12 @@ Một điểm cần lưu ý nữa là, khi thời gian trôi qua, khoảng tin c
 	<string name="notPlayedEnoughRatedGamesAgainstX">Người chơi vẫn chưa hoàn thành đủ các ván đấu xếp hạng so với %1$s trong danh mục xếp hạng.</string>
 	<string name="similarOpponents">đối thủ có năng lực tương đương</string>
 	<string name="notPlayedRecently">Người chơi không có đủ các ván đấu gần đây. Tùy thuộc vào số ván đấu bạn đã chơi, có thể mất khoảng một năm không hoạt động để xếp hạng của bạn trở lại tạm thời.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Một cách cụ thể, điều đó có nghĩa là độ lệch Glicko-2 lớn hơn 110. Độ lệch thể hiện mức độ tin cậy của hệ thống trong xếp hạng. Độ lệch càng thấp, xếp hạng càng ổn định.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Cụ thể, điều này có nghĩa là độ lệch xếp hạng trong hệ thống Glicko-2 là 130 trở lên. Độ lệch cho biết mức độ tin cậy của hệ thống đối với xếp hạng. Độ lệch càng thấp, xếp hạng càng ổn định.</string>
 	<string name="howDoLeaderoardsWork">Thứ hạng và bảng thành tích hoạt động như thế nào?</string>
 	<string name="inOrderToAppearsYouMust">Để nhận được %1$s, bạn phải:</string>
 	<string name="ratingLeaderboards">thứ hạng trên bảng xếp hạng</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">Có độ lệch xếp hạng thấp hơn %1$s, trong Shogi tiêu chuẩn và thấp hơn %2$s trong các biến thể,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">có độ lệch xếp hạng không quá %1$s trong shogi tiêu chuẩn và không quá %2$s trong các biến thể,</string>
 	<string name="beInTopTen">Nằm trong top 10 trong bảng xếp hạng này.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Yêu cầu thứ hai là những người chơi không còn sử dụng tài khoản sẽ không được đưa vào bảng xếp hạng.</string>

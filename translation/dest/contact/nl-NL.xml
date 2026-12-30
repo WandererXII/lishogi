@@ -18,7 +18,7 @@
   <string name="closeYourAccount">Op deze pagina kun je je account sluiten</string>
   <string name="doNotAskByEmail">Vraag ons niet per e-mail om een account te sluiten, we doen het niet.</string>
   <string name="wantReopen">Ik wil mijn account herstellen</string>
-  <string name="reopenOnThisPage">Je kunt je account herstellen op deze pagina. Het werkt maar één keer.</string>
+  <string name="reopenOnThisPage">Je kunt je account op deze pagina heropenen.</string>
   <string name="doNotAskByEmailToReopen">Vraag ons niet per e-mail om een account te herstellen, we doen het niet.</string>
   <string name="wantChangeUsername">Ik wil mijn gebruikersnaam wijzigen</string>
   <string name="changeUsernameCase">Ga naar deze pagina om je gebruikersnaam te veranderen</string>

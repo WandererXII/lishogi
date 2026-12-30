@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">Aanlyn spelers</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s aanlyn bot</item>
+		<item quantity="other">%s aanlyn bots</item>
+	</plurals>
 	<string name="activePlayers">Aktiewe spelers</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Pasop, dié spel is gegradeer, maar sonder \'n klok!</string>
 	<string name="goodMove">Goeie skuif</string>
@@ -715,7 +719,7 @@ Jou verslag sal vinniger geantwoord word as dit in Engels geskryf is.</string>
 	<string name="disableKidMode">Skakel kindermodus aan</string>
 	<string name="security">Sekuriteit</string>
 	<string name="alternativelyYouCanX">Andersins kan jy %s.</string>
-	<string name="revokeAllSessions">alle sessies herroep</string>
+	<string name="revokeAllSessions">alle sessies behalwe die huidige een beëindig</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Almal kry al die funksies gratis</string>

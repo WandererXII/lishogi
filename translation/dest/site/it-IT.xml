@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">Precedentemente sulla TV di Lishogi</string>
 	<string name="onlinePlayers">Giocatori online</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s bot online</item>
+		<item quantity="other">%s bot online</item>
+	</plurals>
 	<string name="activePlayers">Giocatori attivi</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Attenzione, la partita è classificata ma senza limite di tempo!</string>
 	<string name="goodMove">Buona mossa</string>
@@ -715,7 +719,7 @@ Bullet, Blitz, Classico e altre opzioni sono disponibili per un divertimento sfr
 	<string name="disableKidMode">Disattiva \"modalità bambino\"</string>
 	<string name="security">Sicurezza</string>
 	<string name="alternativelyYouCanX">In alternativa è possibile %s.</string>
-	<string name="revokeAllSessions">rimuovi tutte le sessioni</string>
+	<string name="revokeAllSessions">terminare tutte le sessioni tranne quella corrente</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Creato per l\'amore dello Shogi, non per soldi</string>
 	<string name="everybodyGetsAllFeaturesForFree">Tutti hanno le stesse funzionalità gratis</string>

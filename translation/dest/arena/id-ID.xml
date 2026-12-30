@@ -6,7 +6,8 @@
   <string name="isNotRated">Turnamen ini adalah * tidak * berperingkat dan akan * tidak * mempengaruhi peringkat Anda.</string>
   <string name="someRated">Beberapa turnamen berperingkat, dan akan mempengaruhi peringkat Anda.</string>
   <string name="howAreScoresCalculated">Bagaimana menghitung Skor?</string>
-  <string name="howAreScoresCalculatedAnswer">Menang memiliki nilai dasar 2 poin, remis: 1 poin, dan kalah bernilai 0 poin. Jika Anda memenangkan dua pertandingan berturut-turut, Anda akan mulai tahap nilai ganda, diwakili oleh sebuah ikon api. Permainan berikut akan terus bernilai poin ganda sampai Anda gagal untuk memenangkan permainan. Yang menang akan bernilai 4 poin, remis: 2 poin, dan kalah akan tetap tidak ada poin. Misalnya, dua menang, diikuti oleh seri akan bernilai 6 poin: 2 + 2 + (2 x 1)</string>
+  <string name="howAreScoresCalculatedAnswer">Menang memiliki nilai dasar 2 poin, remis: 1 poin, dan kalah bernilai 0 poin.
+Jika Anda memenangkan dua pertandingan berturut-turut, Anda akan mulai tahap nilai ganda, diwakili oleh sebuah ikon api. Permainan berikut akan terus bernilai poin ganda sampai Anda gagal untuk memenangkan permainan. Yang menang akan bernilai 4 poin, remis: 2 poin, dan kalah akan tetap tidak ada poin. Misalnya, dua menang, diikuti oleh seri akan bernilai 6 poin: 2 + 2 + (2 x 1)</string>
   <string name="berserk">Arena Berserk</string>
   <string name="berserkAnswer">Ketika seorang pemain mengklik tombol Berserk pada awal permainan, mereka kehilangan setengah dari mereka jam waktu, tapi menang bernilai satu nilai turnamen tambahan. Berserk dengan waktu kontrol berjenjang juga membatalkan kenaikan berjenjang tersebut. (1 + 2 pengecualian, itu memberikan 1 + 0) Berserk ini tidak tersedia untuk game dengan waktu nol awal (0 + 1, 0 + 2). Berserk hanya ada nilai tambahan jika Anda bermain minimal 7 langkah dalam permainan.</string>
   <string name="howIsTheWinnerDecided">Bagaimana pemenang ditentukan?</string>

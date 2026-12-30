@@ -18,7 +18,7 @@
   <string name="closeYourAccount">Savo paskyrą galite uždaryti šiame puslapyje</string>
   <string name="doNotAskByEmail">Neprašykite uždaryti savo paskyros el. paštu, mes to nedarysime.</string>
   <string name="wantReopen">Noriu iš naujo atverti savo paskyrą</string>
-  <string name="reopenOnThisPage">Savo paskyrą dar kartą atidaryti galite šiame puslapyje. Tai suveiks tik kartą.</string>
+  <string name="reopenOnThisPage">Šiame puslapyje galite vėl atidaryti savo paskyrą.</string>
   <string name="doNotAskByEmailToReopen">Neprašykite atidaryti paskyros el. paštu, mes to nedarysime.</string>
   <string name="wantChangeUsername">Noriu pasikeisti savo vartotojo vardą</string>
   <string name="changeUsernameCase">Aplankykite šį puslapį norėdami pakeisti savo vartotojo vardo mažąsias ir didžiąsias raides</string>

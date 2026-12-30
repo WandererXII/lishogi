@@ -2,9 +2,9 @@
 <resources>
   <string name="settings">Подешавања</string>
   <string name="closeAccount">Затворите налог</string>
-  <string name="closingIsDefinitive">Are you sure you want to close your account?</string>
+  <string name="closingIsDefinitive">Да ли сте сигурни да желите да затворите свој налог?</string>
   <string name="cantOpenSimilarAccount">You will not be allowed to open a new account with the same name, even if the case is different.</string>
   <string name="changedMindDoNotCloseAccount">Предомислио сам се. Не мој затвор рачун</string>
-  <string name="closeAccountExplanation">Јесте ли сигурни? Затварање рачуна је трајна одлука. Више нећете моћи да се пријавите на свој рачун и ваша страница профила више неће бити доступна.</string>
+  <string name="closeAccountExplanation">Да ли сте сигурни да желите да затворите свој налог? Више нећете моћи да се пријавите. Ако се касније предомислите, можете поново да отворите налог помоћу адресе е-поште повезане с њим. То неће бити могуће ако је налог био ограничен или ако се у том тренутку та адреса користи за други налог.</string>
   <string name="thisAccountIsClosed">Овај налог је затворен</string>
 </resources>

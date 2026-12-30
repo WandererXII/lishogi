@@ -46,12 +46,12 @@ Another point to note is that, as time passes, the confidence interval will incr
 	<string name="notPlayedEnoughRatedGamesAgainstX">The player has not yet finished enough rated games against %1$s in the rating category.</string>
 	<string name="similarOpponents">實力相近的對手</string>
 	<string name="notPlayedRecently">The player hasn\'t played enough recent games. Depending on the number of games you\'ve played, it might take around a year of inactivity for your rating to become provisional again.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concretely, it means that the Glicko-2 deviation is 130 or higher. The deviation is the level of confidence the system has in the rating. The lower the deviation, the more stable is a rating.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">具體來說，這表示 Glicko-2 系統中的評級偏差大於或等於 130。偏差反映了系統對評級的信心。偏差越小，評級越穩定。</string>
 	<string name="howDoLeaderoardsWork">排名和排行榜是如何運作的?</string>
 	<string name="inOrderToAppearsYouMust">In order to get on the %1$s you must:</string>
 	<string name="ratingLeaderboards">評分排行表</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">標準將棋的評級偏差不超過 %1$s，變體將棋的評級偏差不超過 %2$s，</string>
 	<string name="beInTopTen">在此模式下得到前10的積分</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">The 2nd requirement is so that players who no longer use their accounts stop populating leaderboards.</string>

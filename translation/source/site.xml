@@ -493,7 +493,11 @@
 	<string name="watchLishogiTVDescription" comment="Link preview description of the Lishogi TV page.">Sit back, relax, and watch the best Lishogi players compete on Lishogi TV</string>
 	<string name="previouslyOnLishogiTV" comment="Heading above games recently shown on Lishogi TV.">Previously on Lishogi TV</string>
 	<string name="onlinePlayers" comment="Heading of the list of players currently online on the players page.">Online players</string>
-	<string name="onlineBots" comment="Computer player accounts currently online. Community menu link and page title, where a number is put before it (e.g. 5 Online bots).">Online bots</string>
+	<string name="onlineBots" comment="Community menu link to the list of computer players currently online.">Online bots</string>
+	<plurals name="nbOnlineBots" comment="Page title and heading of the online bots list. %s is the number of computer players currently online.">
+		<item quantity="one">%s online bot</item>
+		<item quantity="other">%s online bots</item>
+	</plurals>
 	<string name="activePlayers" comment="Heading of the leaderboard ranking players by total number of games played.">Active players</string>
 	<string name="bewareTheGameIsRatedButHasNoClock" comment="Warning shown before accepting a challenge: the game affects ratings (rated) but has no time limit.">Beware, the game is rated but has no clock!</string>
 	<string name="goodMove" comment="Noun: verdict for a good move (!) in analysis symbols, practice, lessons and learning from mistakes.">Good move</string>

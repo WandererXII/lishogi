@@ -18,7 +18,7 @@
   <string name="closeYourAccount">شما می‌توانید در این صفحه حساب کاربری خود را ببندید</string>
   <string name="doNotAskByEmail">از طریق رایانامه از ما نخواهید که یک حساب کاربری را ببندیم، ما آن را انجام نخواهیم داد.</string>
   <string name="wantReopen">می خواهم حساب کاربری ام را بازگشایی کنم</string>
-  <string name="reopenOnThisPage">شما می‌توانید حساب کاربری خود را در این صفحه بازگشایی کنید. این امکان یک بار کار می‌کند.</string>
+  <string name="reopenOnThisPage">شما می‌توانید حساب کاربری خود را در این صفحه بازگشایی کنید.</string>
   <string name="doNotAskByEmailToReopen">از طریق رایانامه از ما نخواهید که یک حساب کاربری را بازگشایی کنیم، ما آن را انجام نخواهیم داد.</string>
   <string name="wantChangeUsername">می خواهم نام کاربری ام را عوض کنم</string>
   <string name="changeUsernameCase">از این صفحه برای تغییر بزرگی یا کوچکیِ حروفِ نام کاربری خود استفاده کنید</string>

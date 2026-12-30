@@ -18,7 +18,7 @@
   <string name="closeYourAccount">אתה יכול לסגור את חשבונך בעמוד זה</string>
   <string name="doNotAskByEmail">אל תבקשו מאיתנו לסגור את החשבון ע\"י אימייל, אנחנו לא נעשה את זה.</string>
   <string name="wantReopen">אני רוצה לפתוח מחדש את חשבוני</string>
-  <string name="reopenOnThisPage">אתה יכול לפתוח מחדש את חשבונך בעמוד זה. זה עובד רק פעם אחת.</string>
+  <string name="reopenOnThisPage">ניתן לפתוח מחדש את החשבון בעמוד זה.</string>
   <string name="doNotAskByEmailToReopen">אל תבקשו מאיתנו לפתוח מחדש את חשבונכם ע\"י אימייל, אנחנו לא נעשה את זה.</string>
   <string name="wantChangeUsername">אני רוצה לשנות את שם המשתמש שלי</string>
   <string name="changeUsernameCase">בקר בדף זה כדי לשנות את מקרה שם המשתמש שלך</string>

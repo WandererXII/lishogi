@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">Anteriormente en Lishogi TV</string>
 	<string name="onlinePlayers">Xogadores conectados</string>
 	<string name="onlineBots">Máquinas conectadas</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s máquina conectada</item>
+		<item quantity="other">%s máquinas conectadas</item>
+	</plurals>
 	<string name="activePlayers">Xogadores activos</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Atención, a partida é puntuada pero sen límite de tempo!</string>
 	<string name="goodMove">Boa xogada</string>

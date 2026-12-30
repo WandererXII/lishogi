@@ -546,6 +546,12 @@
 	<string name="previouslyOnLishogiTV">Nedávné partie na Lishogi TV</string>
 	<string name="onlinePlayers">Hráči online</string>
 	<string name="onlineBots">Online boti</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s online bot</item>
+		<item quantity="few">%s online boti</item>
+		<item quantity="many">%s online bota</item>
+		<item quantity="other">%s online botů</item>
+	</plurals>
 	<string name="activePlayers">Aktivní hráči</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Pozor, partie je hodnocená, ale hraje se bez hodin!</string>
 	<string name="goodMove">Dobrý tah</string>

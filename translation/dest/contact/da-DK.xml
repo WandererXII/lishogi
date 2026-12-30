@@ -18,7 +18,7 @@
   <string name="closeYourAccount">Du kan lukke din konto på denne side</string>
   <string name="doNotAskByEmail">Bed os ikke på e-mail om at lukke en konto, vi vil ikke gøre det.</string>
   <string name="wantReopen">Jeg vil genåbne min konto</string>
-  <string name="reopenOnThisPage">Du kan genåbne din konto på denne side. Det virker kun én gang.</string>
+  <string name="reopenOnThisPage">Du kan genåbne din konto på denne side.</string>
   <string name="doNotAskByEmailToReopen">Bed os ikke på e-mail om at genåbne en konto, vi vil ikke gøre det.</string>
   <string name="wantChangeUsername">Jeg vil ændre mit brugernavn</string>
   <string name="changeUsernameCase">Besøg denne side for at ændre skriftstørrelse i dit brugernavn</string>

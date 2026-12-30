@@ -468,6 +468,9 @@
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">접속한 플레이어</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="other">접속 중인 봇 %s개</item>
+	</plurals>
 	<string name="activePlayers">활동적인 플레이어</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">조심하세요, 레이팅 게임이며 시간 제한이 없습니다!</string>
 	<string name="goodMove">괜찮은 수입니다.</string>
@@ -681,8 +684,8 @@
 	<string name="enableKidMode">아이 모드 활성화하기</string>
 	<string name="disableKidMode">아이 모드 비활성화하기</string>
 	<string name="security">보안</string>
-	<string name="alternativelyYouCanX">%s를 하셔도 됩니다.</string>
-	<string name="revokeAllSessions">모든 세션 비활성화</string>
+	<string name="alternativelyYouCanX">또는 %s할 수 있습니다.</string>
+	<string name="revokeAllSessions">현재 세션을 제외한 모든 세션을 종료</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">모두가 모든 기능을 무료로 이용할 수 있습니다</string>

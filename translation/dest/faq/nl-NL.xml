@@ -44,12 +44,12 @@ Another point to note is that, as time passes, the confidence interval will incr
 	<string name="notPlayedEnoughRatedGamesAgainstX">De speler heeft nog niet genoeg partijen met rating gespeeld tegen %1$s in de ratingcategorie.</string>
 	<string name="similarOpponents">tegenstanders van gelijke sterkte</string>
 	<string name="notPlayedRecently">De speler heeft niet genoeg recente partijen gespeeld. Afhankelijk van het aantal partijen dat je hebt gespeeld, kan het ongeveer een jaar duren voordat je rating weer voorlopig wordt.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concreet betekent dit dat de afwijking van Glicko-2 groter is dan 110. De afwijking is het niveau van vertrouwen dat het systeem heeft in de rating. Hoe kleiner de afwijking, hoe stabieler een rating.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Concreet betekent dit dat de ratingafwijking in Glicko-2 minstens 130 is. De afwijking geeft aan hoeveel vertrouwen het systeem in de rating heeft. Hoe kleiner de afwijking, hoe stabieler de rating.</string>
 	<string name="howDoLeaderoardsWork">Hoe werken ranglijsten en scoreborden?</string>
 	<string name="inOrderToAppearsYouMust">Om op de %1$s te komen moet je:</string>
 	<string name="ratingLeaderboards">ranglijst</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">een ratingafwijking hebben van maximaal %1$s in standaardshogi en maximaal %2$s in varianten,</string>
 	<string name="beInTopTen">deel uitmaken van de top 10 van deze rating.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">De tweede vereiste is dat spelers die hun accounts niet meer gebruiken, niet langer in de scoreborden worden vermeld.</string>

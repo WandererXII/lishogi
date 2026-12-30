@@ -44,12 +44,12 @@ LM शीर्षक के लिए मत पूछो।</string>
 	<string name="notPlayedEnoughRatedGamesAgainstX">खिलाड़ी ने अभी तक रेटिंग श्रेणी में %1$s के खिलाफ पर्याप्त रेटेड गेम समाप्त नहीं किए हैं।</string>
 	<string name="similarOpponents">समान ताकत के विरोधी</string>
 	<string name="notPlayedRecently">खिलाड़ी ने हाल के खेल नहीं खेले हैं। आपके द्वारा खेले जाने वाले खेलों की संख्या के आधार पर, आपकी रेटिंग के फिर से अनंतिम बनने में लगभग एक वर्ष लग सकता है।</string>
-	<string name="ratingDeviationMorethanOneHundredTen">अफसोस, इसका मतलब है कि Glicko-2 विचलन 110 से अधिक है। विचलन रेटिंग में सिस्टम के विश्वास का स्तर है। कम विचलन, अधिक स्थिर एक रेटिंग है।</string>
+	<string name="ratingDeviationMorethanOneHundredTen">इसका मतलब है कि Glicko-2 प्रणाली में रेटिंग का विचलन 130 या उससे अधिक है। विचलन बताता है कि प्रणाली को रेटिंग पर कितना भरोसा है। विचलन जितना कम होगा, रेटिंग उतनी ही स्थिर होगी।</string>
 	<string name="howDoLeaderoardsWork">रैंक और लीडरबोर्ड कैसे काम करते हैं ?</string>
 	<string name="inOrderToAppearsYouMust">%1$s पर पाने के लिए आपको चाहिए:</string>
 	<string name="ratingLeaderboards">रेटिंग लीडरबोर्ड</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">आपकी रेटिंग का विचलन मानक शोगी में अधिकतम %1$s और अन्य प्रकारों में अधिकतम %2$s होना चाहिए,</string>
 	<string name="beInTopTen">इस रेटिंग में शीर्ष 10 में रहें।</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">दूसरी आवश्यकता इतनी है कि जो खिलाड़ी अब अपने खातों का उपयोग नहीं करते हैं वे लीडरबोर्ड को आबाद करना बंद कर देते हैं।</string>

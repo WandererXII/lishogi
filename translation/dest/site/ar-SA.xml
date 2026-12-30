@@ -598,6 +598,14 @@
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">لاعبين متصلين</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="zero">الروبوتات المتصلة (%s)</item>
+		<item quantity="one">الروبوتات المتصلة (%s)</item>
+		<item quantity="two">الروبوتات المتصلة (%s)</item>
+		<item quantity="few">الروبوتات المتصلة (%s)</item>
+		<item quantity="many">الروبوتات المتصلة (%s)</item>
+		<item quantity="other">الروبوتات المتصلة (%s)</item>
+	</plurals>
 	<string name="activePlayers">لاعبين نشطين</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">كن على حذر, هذه المباراة مقيمة وبدون توقيت!</string>
 	<string name="goodMove">نقلة جيدة</string>
@@ -842,7 +850,7 @@
 	<string name="disableKidMode">تعطيل نمط الطفل</string>
 	<string name="security">الأمان</string>
 	<string name="alternativelyYouCanX">وبدلاً من ذلك يمكنك %s.</string>
-	<string name="revokeAllSessions">إلغاء كافة جلسات العمل</string>
+	<string name="revokeAllSessions">إنهاء جميع الجلسات باستثناء الجلسة الحالية</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">كل المميزات لكل الأعضاء مجاناً</string>

@@ -494,6 +494,10 @@
 	<string name="previouslyOnLishogiTV">بازی قبلی در لیچس</string>
 	<string name="onlinePlayers">بازکنان آنلاین</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s ربات آنلاین</item>
+		<item quantity="other">%s ربات آنلاین</item>
+	</plurals>
 	<string name="activePlayers">بازیکنان فعال</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">مراقب باشید،این بازی رتبه بندی میشود اما بدون ساعت!</string>
 	<string name="goodMove">Good move</string>
@@ -713,8 +717,8 @@
 	<string name="enableKidMode">فعال کردن حالت کودکانه</string>
 	<string name="disableKidMode">غیر فعال کردن حالت کودکانه</string>
 	<string name="security">امنیت</string>
-	<string name="alternativelyYouCanX">Alternatively you can %s.</string>
-	<string name="revokeAllSessions">باطل کردن تمامی موارد</string>
+	<string name="alternativelyYouCanX">همچنین می‌توانید %s.</string>
+	<string name="revokeAllSessions">به همهٔ نشست‌ها به‌جز نشست فعلی پایان دهید</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">همگی از مزایا بصورت رایگان استفاده می کنند</string>

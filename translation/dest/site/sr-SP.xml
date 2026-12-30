@@ -520,6 +520,11 @@
 	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
 	<string name="onlinePlayers">Играчи на мрежи</string>
 	<string name="onlineBots">Online bots</string>
+	<plurals name="nbOnlineBots">
+		<item quantity="one">%s бот на мрежи</item>
+		<item quantity="few">%s бота на мрежи</item>
+		<item quantity="other">%s ботова на мрежи</item>
+	</plurals>
 	<string name="activePlayers">Активни играчи</string>
 	<string name="bewareTheGameIsRatedButHasNoClock">Пажња, партија је рангирана али се не игра на време!</string>
 	<string name="goodMove">Добар потез</string>
@@ -746,7 +751,7 @@
 	<string name="disableKidMode">Онемогућите Дечији режим рада</string>
 	<string name="security">Сигурност</string>
 	<string name="alternativelyYouCanX">Алтернативно, можете %s.</string>
-	<string name="revokeAllSessions">опозвати све сесије</string>
+	<string name="revokeAllSessions">да завршите све сесије осим тренутне</string>
 	<string name="features">Features</string>
 	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
 	<string name="everybodyGetsAllFeaturesForFree">Сви добијају све функције бесплатно</string>

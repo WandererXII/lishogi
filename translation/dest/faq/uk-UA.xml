@@ -44,12 +44,12 @@
 	<string name="notPlayedEnoughRatedGamesAgainstX">Гравець ще не закінчив достатньо рейтингових ігор проти %1$s в категорії рейтингу.</string>
 	<string name="similarOpponents">суперники подібної сили</string>
 	<string name="notPlayedRecently">Гравець не зіграв достатньо ігор останнім часом. Залежно від кількості зіграних Вами ігор, це може зайняти рік бездіяльності, щоб ваш рейтинг знову став умовним.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Це означає, що відхилення Glicko-2 більше 110. Відмова - це рівень довіри, яку система має у рейтингу. Чим нижче відхилення, тим стабільнішим є рейтинг.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Це означає, що відхилення рейтингу в системі Glicko-2 становить 130 або більше. Відхилення показує, наскільки система впевнена в точності рейтингу. Що менше відхилення, то стабільніший рейтинг.</string>
 	<string name="howDoLeaderoardsWork">Як працюють звання і таблиці лідерів?</string>
 	<string name="inOrderToAppearsYouMust">Для того, щоб потрапити до %1$s ви повинні:</string>
 	<string name="ratingLeaderboards">таблиця рейтингу лідерів</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">мати відхилення рейтингу нижче, ніж %1$s у стандартних шьоґі та нижче, ніж %2$s у варіантах,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">мати відхилення рейтингу не більше ніж %1$s у стандартних шьоґі та не більше ніж %2$s у варіантах,</string>
 	<string name="beInTopTen">бути в топ-10 у даному списку.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Другою вимогою є те, щоб гравці, які більше не користувалися своїми обліковими записами, припинили населяти таблицю лідерів.</string>

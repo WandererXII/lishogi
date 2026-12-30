@@ -6,7 +6,8 @@
   <string name="isNotRated">本锦标赛*不*计分，所以它*不*会影响您的排名。</string>
   <string name="someRated">有些锦标赛是计分的并会影响您的排名。</string>
   <string name="howAreScoresCalculated">分数是如何计算的？</string>
-  <string name="howAreScoresCalculatedAnswer">赢局的基础分数是2 分，平局的基础分数是1分，输局不得分。连续胜利两局将开始双倍计分，并以火焰图标作为提示。接下来的对局将继续双倍积分，直至出现负局。也就是说，在双倍计分的情况下一场赢局值 4 分，而一场平局值2分。输局仍然不得分。 
+  <string name="howAreScoresCalculatedAnswer">赢局的基础分数是2 分，平局的基础分数是1分，输局不得分。
+连续胜利两局将开始双倍计分，并以火焰图标作为提示。接下来的对局将继续双倍积分，直至出现负局。也就是说，在双倍计分的情况下一场赢局值 4 分，而一场平局值2分。输局仍然不得分。
 
 例如两场胜利紧接着一场平局得 6 分： 2 + 2 + (2 x 1)。</string>
   <string name="berserk">神速锦标赛</string>

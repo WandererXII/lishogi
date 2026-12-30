@@ -44,12 +44,12 @@ Outro ponto importante é que, à medida que o tempo passa, o intervalo de confi
 	<string name="notPlayedEnoughRatedGamesAgainstX">O jogador ainda não finalizou um número suficiente de jogos com rating contra %1$s na categoria em questão.</string>
 	<string name="similarOpponents">oponentes de nível semelhante</string>
 	<string name="notPlayedRecently">O jogador não jogou um número suficiente de partidas recentes. Dependendo do número de partidas que você jogou, pode demorar cerca de um ano de inatividade para que sua pontuação se torne provisória novamente.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concretamente, significa que o desvio do Glicko-2 é maior do que 110. O desvio é o nível de confiança que o sistema tem na pontuação. Quando mais baixo for o desvio, mais estável é a pontuação.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Isso significa que o desvio da pontuação no sistema Glicko-2 é igual ou superior a 130. O desvio indica o nível de confiança que o sistema tem na pontuação. Quanto menor o desvio, mais estável é a pontuação.</string>
 	<string name="howDoLeaderoardsWork">Como é que funcionam as posições e as tabelas de liderança?</string>
 	<string name="inOrderToAppearsYouMust">Para entrares na %1$s, você deve:</string>
 	<string name="ratingLeaderboards">tabela de liderança</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">ter um desvio de pontuação de no máximo %1$s no shogi padrão e de no máximo %2$s nas variantes,</string>
 	<string name="beInTopTen">esteja entre os 10 melhores desta classificação.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">O segundo requisito existe para que jogadores que já não usam mais suas contas não estejam presentes nas tabelas de liderança.</string>

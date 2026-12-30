@@ -43,12 +43,12 @@ Another point to note is that, as time passes, the confidence interval will incr
 	<string name="notPlayedEnoughRatedGamesAgainstX">The player has not yet finished enough rated games against %1$s in the rating category.</string>
 	<string name="similarOpponents">بازیکنان با قدرت یکسان</string>
 	<string name="notPlayedRecently">The player hasn\'t played enough recent games. Depending on the number of games you\'ve played, it might take around a year of inactivity for your rating to become provisional again.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concretely, it means that the Glicko-2 deviation is 130 or higher. The deviation is the level of confidence the system has in the rating. The lower the deviation, the more stable is a rating.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">به‌طور مشخص، یعنی انحراف ریتینگ در سیستم Glicko-2 برابر با 130 یا بیشتر است. این انحراف نشان می‌دهد که سیستم چقدر به ریتینگ اطمینان دارد. هرچه انحراف کمتر باشد، ریتینگ پایدارتر است.</string>
 	<string name="howDoLeaderoardsWork">رتبه ها و تابلو امتیازات چگونه کار می کنند؟</string>
 	<string name="inOrderToAppearsYouMust">برای اینکه وارد %1$s شوید شما باید:</string>
 	<string name="ratingLeaderboards">تابلوی امتیازات</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">انحراف ریتینگ شما در شوگی استاندارد حداکثر %1$s و در گونه‌های دیگر حداکثر %2$s باشد،</string>
 	<string name="beInTopTen">جزو 10 نفر برتر این ریتینگ بودن.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">شرط دوم این است که بازیکنانی که دیگر از حساب‌های خود استفاده نمی‌کنند، از پر کردن تابلوهای امتیازات خودداری کنند.</string>

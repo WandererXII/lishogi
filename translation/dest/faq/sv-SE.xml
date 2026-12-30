@@ -45,12 +45,12 @@ Another point to note is that, as time passes, the confidence interval will incr
 	<string name="notPlayedEnoughRatedGamesAgainstX">Spelaren har ännu inte avslutat tillräckligt många rankade partier mot %1$s i ratingkategorin.</string>
 	<string name="similarOpponents">motståndare med liknande styrka</string>
 	<string name="notPlayedRecently">Spelaren har inte spelat nog många nyliga partier. Beroende på hur många partier du har spelat kan det ta runt ett års inaktivitet för att din rating ska bli provisorisk igen.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Konkret innebär det att Glicko-2-avvikelsen är större än 110. Avvikelsen är den nivå av konfidens som systemet har i ratingen. Ju lägre avvikelse, desto stabilare är en rating.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Konkret innebär det att Glicko-2-avvikelsen är minst 130. Avvikelsen visar hur stor tilltro systemet har till ratingen. Ju lägre avvikelsen är, desto stabilare är ratingen.</string>
 	<string name="howDoLeaderoardsWork">Hur fungerar rankningar och rankningslistor?</string>
 	<string name="inOrderToAppearsYouMust">För att komma in på %1$s måste du:</string>
 	<string name="ratingLeaderboards">rankinglistor</string>
 	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">have a rating deviation of at most %1$s in standard shogi, and at most %2$s in variants,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">ha en ratingavvikelse på högst %1$s i standardshogi och högst %2$s i varianter,</string>
 	<string name="beInTopTen">vara i topp 10 i denna rating.</string>
 	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
 	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Det andra kravet är så att spelare som inte längre använder sina konton populerar rankinglistorna.</string>

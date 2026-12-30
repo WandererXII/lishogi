@@ -13,7 +13,7 @@ object bots {
 
   def apply(users: List[User])(implicit ctx: Context) = {
 
-    val title = s"${users.size} ${trans.onlineBots.txt()}"
+    val title = trans.nbOnlineBots.pluralSameTxt(users.size)
 
     views.html.base.layout(
       title = title,

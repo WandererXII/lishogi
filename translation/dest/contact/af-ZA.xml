@@ -18,7 +18,7 @@
   <string name="closeYourAccount">Jy kan jou rekening op hierdie blad sluit</string>
   <string name="doNotAskByEmail">Moet ons nie per e-pos vra om \'n rekening te sluit nie, ons gaan nie dit doen nie.</string>
   <string name="wantReopen">Ek wil my rekening heropen</string>
-  <string name="reopenOnThisPage">Jy kan jou rekening heropen op hierdie blad. Dit werk net eenkeer.</string>
+  <string name="reopenOnThisPage">Jy kan jou rekening heropen op hierdie blad.</string>
   <string name="doNotAskByEmailToReopen">Moet ons nie per e-pos vra om jou rekening te heropen nie, ons gaan dit nie doen nie.</string>
   <string name="wantChangeUsername">Ek wil my gebruikersnaam verander</string>
   <string name="changeUsernameCase">Besoek die blad vir veranderinge aan jou gebruikersnaam</string>

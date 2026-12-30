@@ -18,7 +18,7 @@
   <string name="closeYourAccount">Можеш закрити обліківку на цій сторінці</string>
   <string name="doNotAskByEmail">Не проси закрити обліківку по е-пошті, цього не робитимемо.</string>
   <string name="wantReopen">Хочу перевідкрити свою обліківку</string>
-  <string name="reopenOnThisPage">Можеш перевідкрити обліківку на цій сторінці. Це лише на один раз.</string>
+  <string name="reopenOnThisPage">На цій сторінці ви можете відновити свій обліковий запис.</string>
   <string name="doNotAskByEmailToReopen">Не проси перевідкрити обліківку по е-пошті, цього не робитимемо.</string>
   <string name="wantChangeUsername">Хочу змінити своє прізвисько</string>
   <string name="changeUsernameCase">Відвідай цю сторінку, щоб змінити величину букв свого прізвиська</string>
