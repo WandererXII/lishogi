@@ -3,71 +3,71 @@
 	<string name="faqAbbreviation">FAQ</string>
 	<string name="frequentlyAskedQuestions">Häufig gestellte Fragen</string>
 	<string name="howCanIContributeToLishogi">Wie kann ich zu Lishogi beitragen?</string>
-	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi wird durch Spenden von Unterstützern und der Leistung eines Teams von Freiwilligen betrieben.</string>
-	<string name="beingAPatron">Werde ein Patron!</string>
-	<string name="otherWaysToContribute">Hier sind viele andere Möglichkeiten, wie Sie zu Lishogi beitragen könnten.</string>
+	<string name="lishogiPoweredByDonationsAndVolunteers">Spenden und die Arbeit eines ehrenamtlichen Teams machen Lishogi möglich.</string>
+	<string name="beingAPatron">Werden Sie Lishogi-Patron.</string>
+	<string name="otherWaysToContribute">Hier finden Sie viele weitere Möglichkeiten, Lishogi zu unterstützen.</string>
 	<string name="fairPlay">Fair Play</string>
-	<string name="whyFlaggedRatingManipulationOrCheater">Warum wurde ich für künstliche Wertungsmanipulation (Tiefstapelei und Hochtreiben) oder Computerunterstützung markiert?</string>
-	<string name="cheatDetectionMethods">Lishogi verfügt über starke Erkennungsmethoden und ein sehr gründliches Verfahren, um alle Beweise zu überprüfen und eine Entscheidung zu treffen. Der Prozess umfasst oft viele Moderatoren und kann eine lange Zeit dauern. Außer der Markierung selbst werden wir für einzelne Fälle nicht auf Einzelheiten über Beweise oder das Entscheidungsverfahren eingehen. Dies würde es in Zukunft einfacher machen, eine Erkennung zu vermeiden, und wäre eine Einladung zu unproduktiven Debatten. Diese Zeit und Mühe sind besser für andere wichtige Fälle aufgewendet. Benutzer können Widerspruch einlegen, indem sie eine  E-Mail an %1$s schicken, jedoch werden Entscheidungen selten rückgängig gemacht.</string>
-	<string name="whenAmIEligibleRatinRefund">Wann qualifiziere ich mich für die automatische Wertungs-Rückerstattung von Betrügern?</string>
-	<string name="ratingRefundExplanation">Eine Minute, nachdem ein Spieler markiert wurde, werden seine 40 neuesten Partien in den letzten 3 Tagen betrachtet. Wenn du in diesen Partien unter den Gegnern warst, damit deine Wertung (wegen einer Niederlage oder eines Remis) verschlechtert hast und deine Wertung nicht vorläufig war, erhältst du eine Wertungsrückerstattung. Die Rückerstattung ist begrenzt von deiner Spitzenwertung und deinen Wertungsfortschritten nach der Partie.
-  (Wenn deine Wertung nach diesen Partien stark gestiegen ist, erhältst du möglicherweise keine Rückerstattung oder nur eine Teilrückerstattung.) Eine Rückerstattung beträgt nie mehr als 150 Punkte.</string>
-	<string name="preventLeavingGameWithoutResigning">Was geschieht mit Spielern, die Partien verlassen ohne aufzugeben?</string>
-	<string name="leavingGameWithoutResigningExplanation">Falls dein Gegner häufig Partien abbricht/verlässt, erhält er einen \"Spiel-Bann\", was bedeutet, dass er temporär keine Partien mehr spielen kann. Dies wird nicht öffentlich auf der Profilseite vermerkt. Falls dieses Verhalten fortbesteht, wird die Länge des Spiel-Banns verlängert. Weitere dieser Vergehen können schließlich zur Schließung des Kontos führen.</string>
+	<string name="whyFlaggedRatingManipulationOrCheater">Warum wurde mein Konto wegen Manipulation der Wertungszahl (absichtliches Verlieren oder künstliches Erhöhen der Wertungszahl) oder Computerunterstützung gekennzeichnet?</string>
+	<string name="cheatDetectionMethods">Lishogi verfügt über zuverlässige Verfahren zur Erkennung von Verstößen. Wir prüfen alle Belege sehr sorgfältig, bevor wir eine Entscheidung treffen. Daran sind oft viele Moderatoren beteiligt, und die Prüfung kann lange dauern. Über die Kennzeichnung hinaus geben wir im Einzelfall keine Auskunft über die Belege oder darüber, wie die Entscheidung zustande kam. Solche Angaben würden es künftig erleichtern, unentdeckt zu bleiben, und zu wenig hilfreichen Debatten führen. Diese Zeit und Mühe widmen wir lieber anderen wichtigen Fällen. Sie können per E-Mail an %1$s Einspruch einlegen. Entscheidungen werden allerdings nur selten aufgehoben.</string>
+	<string name="whenAmIEligibleRatinRefund">Wann erhalte ich nach einer Partie gegen einen Betrüger automatisch Wertungspunkte zurück?</string>
+	<string name="ratingRefundExplanation">Eine Minute nachdem ein Spieler wegen Betrugs gekennzeichnet wurde, überprüft Lishogi bis zu 40 seiner zuletzt abgeschlossenen gewerteten Partien, die in den vergangenen 7 Tagen begonnen haben. Wenn Sie in einer dieser Partien gegen diesen Spieler Wertungspunkte verloren haben und Ihre Wertungszahl zu diesem Zeitpunkt nicht vorläufig war, erhalten Sie diese Punkte möglicherweise zurück.
+  Wie viele Punkte Sie zurückerhalten, hängt von Ihrer höchsten Wertungszahl vor diesen Punktverlusten und Ihrer aktuellen Wertungszahl ab. Ist Ihre Wertungszahl seither deutlich gestiegen, erhalten Sie möglicherweise nur einen Teil der Punkte oder gar keine zurück. Pro Wertungskategorie werden höchstens 150 Punkte erstattet.</string>
+	<string name="preventLeavingGameWithoutResigning">Was geschieht mit Spielern, die Partien verlassen, ohne aufzugeben?</string>
+	<string name="leavingGameWithoutResigningExplanation">Wenn Ihr Gegner häufig Partien abbricht oder verlässt, erhält er eine vorübergehende Spielsperre. Diese ist in seinem Profil nicht öffentlich sichtbar. Bei wiederholten Verstößen verlängert sich die Sperre. Hält das Verhalten an, kann das Konto geschlossen werden.</string>
 	<string name="howCanIBecomeModerator">Wie kann ich Moderator werden?</string>
-	<string name="youCannotApply">Es ist nicht möglich, sich als Moderator zu bewerben. Wenn wir jemanden sehen, von dem wir glauben, dass er als Moderator gut wäre, werden wir ihn direkt kontaktieren.</string>
+	<string name="youCannotApply">Sie können sich nicht als Moderator bewerben. Wenn wir jemanden für geeignet halten, nehmen wir direkt Kontakt auf.</string>
 	<string name="isCorrespondenceDifferent">Unterscheidet sich Fernshogi von normalem Shogi?</string>
-	<string name="youCanUseOpeningBookNoEngine">Bei Lishogi besteht der Hauptunterschied bei den Regeln für Fernshogi darin, dass hier zwar ein Eröffnungsbuch erlaubt ist. Die Verwendung von Schachcomputern ist jedoch immer noch verboten und führt zu einer Markierung des Kontos wegen unerlaubter Unterstützung durch Schachcomputer. Obwohl die ICCF die Verwendung von Schachcomputern in Fernschachpartien erlaubt, ist dies auf Lishogi nicht gestattet.</string>
+	<string name="youCanUseOpeningBookNoEngine">Der wichtigste Regelunterschied beim Fernshogi auf Lishogi ist, dass Sie ein Eröffnungsbuch verwenden dürfen. Engines bleiben verboten. Wer sie nutzt, wird wegen unerlaubter Engine-Unterstützung gekennzeichnet. Die ICCF erlaubt den Einsatz von Engines im Fernschach, auf Lishogi ist er jedoch nicht gestattet.</string>
 	<string name="accounts">Konten</string>
-	<string name="canIbecomeLM">Kann ich den Lishogi Meister (LM) Titel bekommen?</string>
+	<string name="canIbecomeLM">Kann ich den Titel „Lishogi Master“ (LM) erhalten?</string>
 	<string name="noUpperCaseDot">Nein.</string>
 	<string name="lMtitleComesToYouDoNotRequestIt">Dieser Ehrentitel ist inoffiziell und existiert nur auf Lishogi.
 
-Wir belohnen nur selten äußerst bemerkenswerte Spieler, die nach unserem Ermessen gute Bürger von Lishogi sind. Diese erhalten den LM Titel nicht, der LM Titel kommt zu ihnen. Wenn du dich qualifizierst, erhälst du von uns eine Nachricht zu diesem Thema und hast die Möglichkeit, diesen Titel anzunehmen oder abzulehnen.
+Wir verleihen ihn nach eigenem Ermessen nur selten an herausragende Spieler, die sich in der Lishogi-Gemeinschaft vorbildlich verhalten. Sie kommen nicht zum LM-Titel, der LM-Titel kommt zu Ihnen. Wenn Sie dafür infrage kommen, erhalten Sie eine Nachricht von uns und können den Titel annehmen oder ablehnen.
 
-Bitte nicht darum, den LM-Titel zu erhalten.</string>
-	<string name="whatUsernameCanIchoose">Was kann mein Benutzername sein?</string>
-	<string name="usernamesNotOffensive">Im Allgemeinen sollten Nutzernamen nicht anstößig, jemand anderen imitierend oder Werbung sein. Du kannst mehr über die %1$s lesen.</string>
+Bitte fragen Sie nicht nach dem LM-Titel.</string>
+	<string name="whatUsernameCanIchoose">Welche Benutzernamen sind erlaubt?</string>
+	<string name="usernamesNotOffensive">Grundsätzlich sollten Benutzernamen weder anstößig sein noch der Werbung dienen. Sie sollten sich damit auch nicht als jemand anderes ausgeben. Näheres finden Sie in den %1$s.</string>
 	<string name="guidelines">Richtlinien</string>
-	<string name="lishogiRatings">Lishogi-Bewertungen</string>
+	<string name="lishogiRatings">Wertungszahlen auf Lishogi</string>
 	<string name="whichRatingSystemUsedByLishogi">Welches Wertungssystem nutzt Lishogi?</string>
-	<string name="ratingSystemUsedByLishogi">Wertungen (\"Wertungszahlen\", \"Ratings\") werden mit der von Mark Glickman entwickelten Glicko-2-Wertungsmethode berechnet. Dies ist eine sehr beliebte Wertungsmethode und wird von einer bedeutenden Anzahl von Schachorganisationen verwendet (FIDE ist ein bemerkenswertes Gegenbeispiel da sie immer noch das veraltete Elo-Wertungs-System verwenden).
+	<string name="ratingSystemUsedByLishogi">Die Wertungszahlen werden nach dem von Mark Glickman entwickelten Glicko-2-Verfahren berechnet. Dieses Verfahren ist weit verbreitet und wird von vielen Schachorganisationen genutzt. Eine bekannte Ausnahme ist die FIDE, die weiterhin das veraltete Elo-System verwendet.
 
-Grundsätzlich verwenden Glicko-Wertungen \"Konfidenzintervalle\" bei der Berechnung deiner Wertung. Wenn du das erste Mal auf der Website spielst, beginnt deine Wertung bei 1500 ± 700. Die 1500 stellt deine Wertung dar, und die 700 stellt das Konfidenzintervall dar.
+Glicko verwendet bei der Berechnung und Darstellung Ihrer Wertungszahl sogenannte Konfidenzintervalle. Auf Lishogi beginnen Sie mit 1500 ± 700. Dabei ist 1500 Ihre Wertungszahl und ± 700 gibt das Konfidenzintervall an.
 
-Grundsätzlich ist sich das System zu 90% sicher, dass deine Wertung zwischen 800 und 2200 liegt. Das ist unglaublich ungewiss. Aus diesem Grund wird sich die Wertung, wenn ein Spieler gerade beginnt drastisch ändern, möglicherweise um mehrere hundert Punkte pro Stunde. Aber nach einigen Spielen gegen etablierte Spieler wird sich das Konfidenzintervall verkleinern und die Anzahl der gewonnenen/verlorenen Punkte nach jedem Spiel sinken.
+Die Wahrscheinlichkeit, dass Ihre Wertungszahl zwischen 800 und 2200 liegt, beträgt nach dieser Schätzung 90 %. Die Unsicherheit ist anfangs sehr groß. Deshalb kann sich Ihre Wertungszahl zu Beginn um mehrere Hundert Punkte auf einmal ändern. Nach einigen Partien gegen Spieler mit gefestigter Wertungszahl wird das Konfidenzintervall enger und Sie gewinnen oder verlieren pro Partie weniger Punkte.
 
-Ein weiterer Punkt ist, dass sich das Konfidenzintervall im Laufe der Zeit erhöhen wird. Dies erlaubt es dir, Punkte schneller zu gewinnen oder zu verlieren, um alle Änderungen in deinem Fertigkeitslevel über diese Zeit hinweg zu berücksichtigen.</string>
-	<string name="ratingSystemUsedByLishogiDraw">Draws do not affect ratings.</string>
-	<string name="whatIsProvisionalRating">Warum gibt es ein Fragezeichen (?) neben einer Wertung?</string>
-	<string name="provisionalRatingExplanation">Das Fragezeichen bedeutet, dass die Wertung vorläufig ist. Zu den Gründen gehört:</string>
-	<string name="notPlayedEnoughRatedGamesAgainstX">Der Spieler hat noch nicht genug gewertete Partien gegen %1$s in der Wertungskategorie beendet.</string>
+Mit der Zeit wird das Konfidenzintervall wieder größer. So können Sie schneller Punkte gewinnen oder verlieren, damit sich Ihre Wertungszahl an Veränderungen Ihrer Spielstärke anpasst.</string>
+	<string name="ratingSystemUsedByLishogiDraw">Ein Remis hat keinen Einfluss auf die Wertungszahlen.</string>
+	<string name="whatIsProvisionalRating">Was bedeutet das Fragezeichen (?) neben einer Wertungszahl?</string>
+	<string name="provisionalRatingExplanation">Das Fragezeichen bedeutet, dass die Wertungszahl vorläufig ist. Dafür gibt es mehrere mögliche Gründe:</string>
+	<string name="notPlayedEnoughRatedGamesAgainstX">Der Spieler hat in dieser Wertungskategorie noch nicht genügend gewertete Partien gegen %1$s abgeschlossen.</string>
 	<string name="similarOpponents">Gegner ähnlicher Spielstärke</string>
-	<string name="notPlayedRecently">Der Spieler hat nicht genug aktuelle Partien gespielt. Abhängig von der Anzahl der Partien, die du gespielt hast, benötigt es ungefähr ein Jahr der Inaktivität, bis deine Wertung wieder vorläufig wird.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Konkret bedeutet dies, dass die Wertungsabweichung im Glicko-2-System mindestens 130 beträgt. Die Abweichung gibt an, wie viel Vertrauen das System in die Wertung hat. Je niedriger die Abweichung, desto stabiler ist die Wertung.</string>
-	<string name="howDoLeaderoardsWork">Wie funktionieren Ränge und Ranglisten?</string>
-	<string name="inOrderToAppearsYouMust">Um auf die %1$s zu kommen, musst du:</string>
-	<string name="ratingLeaderboards">Wertungs-Ranglisten</string>
-	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">eine Wertungsabweichung von höchstens %1$s im Standardshogi und höchstens %2$s in Varianten haben,</string>
-	<string name="beInTopTen">in den Top 10 dieser Wertungskategorie sein.</string>
-	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
-	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Die zweite Bedingung dient dazu, dass Spieler, welche ihre Konten nicht mehr verwenden, aufhören in Ranglisten aufzutauchen.</string>
-	<string name="whyAreRatingHigher">Warum sind die Wertungen im Vergleich zu anderen Websites und Organisationen wie FIDE, USCF und dem ICC höher?</string>
-	<string name="whyAreRatingHigherExplanation">Es ist am besten, Wertungen nicht als absolute Zahlen zu betrachten oder sie mit anderen Organisationen zu vergleichen. Verschiedene Organisationen haben unterschiedliche Spielerklassen, verschiedene Wertungssysteme (Elo, Glicko, Glicko-2, oder eine modifizierte Version der genannten). Diese Faktoren können die absoluten Zahlen (Wertungen) drastisch beeinflussen.
- 
-Es ist am besten, Wertungen als \"relative\" Werte zu betrachten (im Gegensatz zu \"absoluten\" Werten): Innerhalb eines Spielerpools helfen dir relative Unterschiede in den Wertungen dabei abzuschätzen, wer gewinnt/verliert und wie oft. Zu sagen \"Ich habe eine X-Wertung\" bedeutet nichts, es sei denn, es gibt andere Spieler, mit denen man diese Wertung vergleicht.</string>
-	<string name="howToHideRatingWhilePlaying">Wie kann man Wertungen während des Spiels ausblenden?</string>
-	<string name="enableZenMode">Aktiviere den Zen-Modus in den %1$s oder durch Drücken von %2$s während einer Partie.</string>
+	<string name="notPlayedRecently">Der Spieler hat in letzter Zeit zu wenige Partien gespielt. Je nachdem, wie viele Partien Sie bereits gespielt haben, kann es etwa ein Jahr ohne weitere Partien dauern, bis Ihre Wertungszahl wieder vorläufig wird.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Konkret bedeutet dies, dass die Wertungsabweichung im Glicko-2-System mindestens 130 beträgt. Die Abweichung gibt an, wie zuverlässig die Wertungszahl ist. Je geringer die Abweichung, desto stabiler ist die Wertungszahl.</string>
+	<string name="howDoLeaderoardsWork">Wie funktionieren Ranglisten?</string>
+	<string name="inOrderToAppearsYouMust">Um in die %1$s aufgenommen zu werden, müssen Sie:</string>
+	<string name="ratingLeaderboards">Rangliste nach Wertungszahl</string>
+	<string name="havePlayedARatedGameAtLeastOneMonthAgo">innerhalb des letzten Monats eine gewertete Partie in dieser Kategorie gespielt haben und</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">eine Wertungsabweichung von höchstens %1$s im Standard-Shogi und höchstens %2$s in Varianten haben,</string>
+	<string name="beInTopTen">in dieser Wertungskategorie zu den besten 10 gehören.</string>
+	<string name="clickHereRatingRanks">Hier sehen Sie, welche Wertungszahlen welchen Kyū- und Dan-Graden entsprechen.</string>
+	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">Die zweite Voraussetzung verhindert, dass Spieler, die ihr Konto nicht mehr nutzen, weiterhin in den Ranglisten stehen.</string>
+	<string name="whyAreRatingHigher">Warum unterscheiden sich die Wertungszahlen von denen anderer Websites und Organisationen wie 81Dojo und Shogi Club 24?</string>
+	<string name="whyAreRatingHigherExplanation">Wertungszahlen sind keine absoluten Größen und lassen sich nur schwer mit denen anderer Organisationen vergleichen. Die Spielstärke der Teilnehmer variiert von Organisation zu Organisation. Auch die Wertungssysteme unterscheiden sich (Elo, Glicko, Glicko-2 oder abgewandelte Formen dieser Systeme). Diese Faktoren können die Höhe der Wertungszahlen stark beeinflussen.
+
+Betrachten Sie Wertungszahlen am besten als relative Größen. Anhand der Unterschiede innerhalb einer Spielergruppe können Sie abschätzen, wer wie oft gewinnt, remis spielt oder verliert. Die Aussage „Meine Wertungszahl ist X“ sagt wenig aus, solange der Vergleich mit anderen Spielern fehlt.</string>
+	<string name="howToHideRatingWhilePlaying">Wie kann ich die Wertungszahlen während einer Partie ausblenden?</string>
+	<string name="enableZenMode">Aktivieren Sie den Zen-Modus in den %1$s oder drücken Sie während einer Partie die Taste %2$s.</string>
 	<string name="displayPreferences">Anzeigeeinstellungen</string>
-	<string name="connexionLostCanIGetMyRatingBack">Ich habe eine Partie wegen Lag/Internetproblemen verloren. Kann ich meine Wertungspunkte zurück bekommen?</string>
-	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Leider können wir keine Wertungspunkte für Partien zurückgeben, die aufgrund von Lag oder Internetproblemen verloren gehen, unabhängig davon, ob das Problem von deiner oder von unserer Seite verursacht wurde. Letzteres ist jedoch sehr selten. Beachte auch, dass wir die Partie abbrechen, wenn Lishogi neu gestartet wird und du deshalb auf Zeit verlieren würdest.</string>
-	<string name="howToThreeDots">Wie kann ich...</string>
-	<string name="enableDisableNotificationPopUps">Benachrichtigungs-Popups aktivieren oder deaktivieren?</string>
-	<string name="viewSiteInformationPopUp">Seiteninformations-Popup anzeigen</string>
-	<string name="lishogiCanOptionnalySendPopUps">Lishogi kann optional Popup-Benachrichtigungen versenden, zum Beispiel wenn du am Zug bist oder eine private Nachricht erhalten hast.
+	<string name="connexionLostCanIGetMyRatingBack">Ich habe wegen einer Verzögerung oder eines Verbindungsabbruchs eine Partie verloren. Kann ich meine Wertungspunkte zurückbekommen?</string>
+	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Leider können wir keine Wertungspunkte für Partien erstatten, die Sie wegen einer Verzögerung oder eines Verbindungsabbruchs verloren haben. Das gilt unabhängig davon, ob die Ursache bei Ihnen oder bei uns lag. Letzteres kommt allerdings sehr selten vor. Wenn Sie wegen eines Neustarts von Lishogi auf Zeit verlieren würden, brechen wir die Partie ab, um eine unfaire Niederlage zu verhindern.</string>
+	<string name="howToThreeDots">Wie kann ich …</string>
+	<string name="enableDisableNotificationPopUps">Pop-up-Benachrichtigungen aktivieren oder deaktivieren?</string>
+	<string name="viewSiteInformationPopUp">Pop-up-Fenster mit Website-Informationen</string>
+	<string name="lishogiCanOptionnalySendPopUps">Auf Wunsch kann Lishogi Sie per Pop-up benachrichtigen, etwa wenn Sie am Zug sind oder eine private Nachricht erhalten haben.
 
-Klicke auf das Schlosssymbol neben der lishogi.org Adresse in der URL-Leiste deines Browsers.
+Klicken Sie in der Adressleiste Ihres Browsers auf das Schlosssymbol neben lishogi.org.
 
-Wähle dann aus, ob Benachrichtigungen von Lishogi erlaubt oder blockiert werden sollen.</string>
+Wählen Sie anschließend aus, ob Sie Benachrichtigungen von Lishogi zulassen oder blockieren möchten.</string>
 </resources>

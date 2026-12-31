@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="twoFactorAuth">Zwei-Faktor Authentifizierung</string>
-  <string name="twoFactorHelp">Zwei-Faktor Authentifizierung fügt deinem Konto ein zusätzliches Sicherheitsmerkmal hinzu.</string>
-  <string name="twoFactorApp">Installiere eine App für Zwei-Faktor-Authentifizierung, zum Beispiel Google Authenticator für %1$s oder %2$s.</string>
-  <string name="scanTheCode">Scanne den QR Code mit der App.</string>
-  <string name="enterPassword">Gib dein Passwort und den Authentifizierungscode ein, der von der App generiert wurde, um die Einrichtung abzuschließen. Du benötigst für jede weitere Anmeldung einen Authentifizierungscode.</string>
+  <string name="twoFactorAuth">Zwei-Faktor-Authentifizierung</string>
+  <string name="twoFactorHelp">Die Zwei-Faktor-Authentifizierung schützt Ihr Konto zusätzlich.</string>
+  <string name="twoFactorApp">Installieren Sie eine App für die Zwei-Faktor-Authentifizierung, zum Beispiel Google Authenticator für %1$s oder %2$s.</string>
+  <string name="scanTheCode">Scannen Sie den QR-Code mit der App.</string>
+  <string name="enterPassword">Geben Sie Ihr Passwort und den von der App erzeugten Authentifizierungscode ein, um die Einrichtung abzuschließen. Bei jeder Anmeldung benötigen Sie einen Authentifizierungscode.</string>
   <string name="authenticationCode">Authentifizierungscode</string>
-  <string name="ifYouLoseAccess">Hinweis: Wenn du den Zugang zu deinen Zwei-Faktor-Authentifizierungscodes verloren hast, kannst du dein Passwort per E-Mail zurücksetzen.</string>
-  <string name="enableTwoFactor">Aktiviere die Zwei-Faktor-Authentifizierung</string>
-  <string name="disableTwoFactor">Deaktiviere die Zwei-Faktor-Authentifizierung</string>
-  <string name="twoFactorEnabled">Zwei-Faktor Authentifizierung aktiviert</string>
-  <string name="twoFactorDisable">Du benötigst dein Passwort und einen Authentifizierungscode aus deiner Authentifizierungs-App, um die Zwei-Faktor-Authentifizierung zu deaktivieren.
-Wenn du den Zugang zu deinen Authentifizierungscodes verloren hast, kannst du dein Passwort auch per E-Mail zurücksetzen.</string>
-  <string name="openAppToViewCode">Open the two-factor authentication app on your device to view your authentication code and verify your identity.</string>
+  <string name="ifYouLoseAccess">Hinweis: Wenn Sie den Zugriff auf Ihre Authentifizierungscodes verlieren, können Sie Ihr Passwort per E-Mail zurücksetzen.</string>
+  <string name="enableTwoFactor">Zwei-Faktor-Authentifizierung aktivieren</string>
+  <string name="disableTwoFactor">Zwei-Faktor-Authentifizierung deaktivieren</string>
+  <string name="twoFactorEnabled">Zwei-Faktor-Authentifizierung aktiviert</string>
+  <string name="twoFactorDisable">Um die Zwei-Faktor-Authentifizierung zu deaktivieren, benötigen Sie Ihr Passwort und einen Authentifizierungscode aus Ihrer App.
+Wenn Sie keinen Zugriff mehr auf Ihre Authentifizierungscodes haben, können Sie Ihr Passwort auch per E-Mail zurücksetzen.</string>
+  <string name="openAppToViewCode">Öffnen Sie auf Ihrem Gerät die App für die Zwei-Faktor-Authentifizierung, um Ihren Authentifizierungscode abzurufen und Ihre Identität zu bestätigen.</string>
 </resources>

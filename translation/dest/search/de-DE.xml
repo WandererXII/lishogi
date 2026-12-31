@@ -3,8 +3,8 @@
 	<string name="search">Suche</string>
 	<string name="advancedSearch">Erweiterte Suche</string>
 	<plurals name="searchInXGames">
-		<item quantity="one">Suche in %s Partie</item>
-		<item quantity="other">Suche in %s Partien</item>
+		<item quantity="one">Suche in %s Shogi-Partie</item>
+		<item quantity="other">Suche in %s Shogi-Partien</item>
 	</plurals>
 	<plurals name="xGamesFound">
 		<item quantity="one">Eine Partie gefunden</item>
@@ -14,20 +14,20 @@
 	<string name="loser">Verlierer</string>
 	<string name="from">Von</string>
 	<string name="to">Bis</string>
-	<string name="humanOrComputer">Ob der Gegenspieler menschlich oder ein Computer war</string>
+	<string name="humanOrComputer">Ob der Gegner ein Mensch oder ein Computer war</string>
 	<string name="aiLevel">KI-Stärke</string>
 	<string name="source">Quelle</string>
 	<string name="nbTurns">Zuganzahl</string>
 	<string name="result">Ergebnis</string>
-	<string name="winnerColor">Siegerfarbe</string>
+	<string name="winnerColor">Gewinnerseite</string>
 	<string name="date">Datum</string>
-	<string name="moves">Moves</string>
+	<string name="moves">Züge</string>
 	<string name="sortBy">Sortieren nach</string>
 	<string name="analysis">Analyse</string>
 	<string name="onlyAnalysed">Nur Partien, für die eine Computeranalyse verfügbar ist</string>
-	<string name="descending">Descending</string>
-	<string name="ascending">Ascending</string>
+	<string name="descending">Absteigend</string>
+	<string name="ascending">Aufsteigend</string>
 	<string name="permalink">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
-	<string name="averageRatingHelp">The average rating of both players</string>
+	<string name="oneSearchAtATime">Bitte stellen Sie jeweils nur eine Suchanfrage.</string>
+	<string name="averageRatingHelp">Durchschnittliche Wertungszahl der beiden Spieler</string>
 </resources>

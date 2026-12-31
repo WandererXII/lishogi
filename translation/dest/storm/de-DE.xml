@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="playAgain">Nochmal spielen</string>
+  <string name="playAgain">Erneut spielen</string>
   <string name="score">Punktzahl</string>
 </resources>

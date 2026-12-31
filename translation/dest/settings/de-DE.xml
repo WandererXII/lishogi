@@ -2,9 +2,9 @@
 <resources>
   <string name="settings">Einstellungen</string>
   <string name="closeAccount">Benutzerkonto schließen</string>
-  <string name="closingIsDefinitive">Möchtest du dein Benutzerkonto wirklich schließen?</string>
-  <string name="cantOpenSimilarAccount">Du darfst kein neues Benutzerkonto mit dem gleichen Namen eröffnen, selbst wenn die Groß-/Kleinschreibung unterschiedlich ist.</string>
-  <string name="changedMindDoNotCloseAccount">Ich habe meine Meinung geändert, mein Benutzerkonto doch nicht schließen</string>
-  <string name="closeAccountExplanation">Möchtest du dein Benutzerkonto wirklich schließen? Du kannst dich dann nicht mehr anmelden. Falls du es dir später anders überlegst, kannst du dein Konto mit der zugehörigen E-Mail-Adresse wieder öffnen. Das ist nur dann nicht möglich, wenn dein Konto eingeschränkt war oder die Adresse inzwischen für ein anderes Konto verwendet wird.</string>
+  <string name="closingIsDefinitive">Möchten Sie Ihr Benutzerkonto wirklich schließen?</string>
+  <string name="cantOpenSimilarAccount">Sie dürfen kein neues Benutzerkonto mit demselben Namen eröffnen, auch wenn Sie die Groß- und Kleinschreibung ändern.</string>
+  <string name="changedMindDoNotCloseAccount">Ich habe es mir anders überlegt und möchte mein Konto behalten</string>
+  <string name="closeAccountExplanation">Möchten Sie Ihr Benutzerkonto wirklich schließen? Sie können sich danach nicht mehr anmelden. Falls Sie es sich später anders überlegen, können Sie Ihr Konto mit der zugehörigen E-Mail-Adresse wiedereröffnen. Das ist nur dann nicht möglich, wenn Ihr Konto eingeschränkt war oder die Adresse inzwischen für ein anderes Konto verwendet wird.</string>
   <string name="thisAccountIsClosed">Dieses Benutzerkonto ist geschlossen.</string>
 </resources>

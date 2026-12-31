@@ -3,11 +3,11 @@
 	<string name="coordinates">Koordinaten</string>
 	<string name="coordinateTraining">Koordinatentraining</string>
 	<string name="averageScoreAsXY">Durchschnittliche Punktzahl als %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard">Das Shogibrett Koordinatensystem zu beherrschen ist eine wichtige Fähigkeit:</string>
-	<string name="mostShogiCourses">Alle Shogi-Kurse und Übungen verwenden eine Art Shogi-Notation. Du kannst dich zwischen die Japanische und Westliche Version Entscheiden.</string>
-	<string name="talkToYourShogiFriends">Es macht es einfacher, dich mit deinen Shogifreunden zu unterhalten, da ihr beide die \"Shogisprache\" versteht.</string>
-	<string name="youCanAnalyseAGameMoreEffectively">Du kannst ein Spiel effektiver analysieren, wenn du nicht immer nach den Feldbezeichnungen suchen musst.</string>
-	<string name="aSquareNameAppears">Der Feldname wird auf dem Brett angezeigt und du musst auf das zugehörige Feld klicken. Du hast 30 Sekunden, um möglichst viele Felder zu erkennen!</string>
+	<string name="knowingTheShogiBoard">Es ist im Shogi sehr wichtig, die Koordinaten der Felder zu kennen:</string>
+	<string name="mostShogiCourses">In allen Shogi-Kursen und -Übungen werden Züge in einer bestimmten Notation angegeben. Sie können zwischen der japanischen und der westlichen Notation wählen.</string>
+	<string name="talkToYourShogiFriends">Sie können sich leichter mit Ihren Shogi-Freunden austauschen, weil Sie alle die „Sprache des Shogi“ verstehen.</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Wenn Sie Koordinaten schnell erkennen, können Sie eine Partie effektiver analysieren.</string>
+	<string name="aSquareNameAppears">Auf dem Brett erscheinen Koordinaten. Klicken Sie jeweils auf das passende Feld. Sie haben 30 Sekunden Zeit, um möglichst viele Felder richtig zuzuordnen!</string>
 	<string name="startTraining">Training beginnen</string>
-	<string name="stopTraining">Stop training</string>
+	<string name="stopTraining">Training abbrechen</string>
 </resources>

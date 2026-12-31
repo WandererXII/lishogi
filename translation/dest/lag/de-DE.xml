@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Laggt Lishogi?</string>
-  <string name="measurementInProgressThreeDot">Messungen werden durchgeführt...</string>
-  <string name="noAndYourNetworkIsGood">Nein. Zudem ist deine Netzwerkverbindung gut.</string>
-  <string name="noAndYourNetworkIsBad">Nein. Zudem ist deine Netzwerkverbindung schlecht.</string>
-  <string name="yesItWillBeFixedSoon">Ja. Es wird bald behoben werden!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">Und jetzt die lange Antwort! Der Spiel-Lag besteht aus zwei voneinander unabhängigen Werten (niedriger ist besser):</string>
-  <string name="lishogiServerLatency">Lishogi Server-Latenz</string>
-  <string name="lishogiServerLatencyExplanation">Die Zeit, die benötigt wird, um einen Zug auf dem Server zu verarbeiten. Sie ist für alle gleich und hängt nur von der Serverlast ab. Je mehr Spieler, desto höher wird sie, aber Lishogi-Entwickler geben ihr Bestes, um diese niedrig zu halten. Sie übersteigt selten 10ms.</string>
-  <string name="networkBetweenLishogiAndYou">Netzwerkverbindung zwischen Lishogi und dir</string>
-  <string name="networkBetweenLishogiAndYouExplanation">Die Zeit, die benötigt wird, um einen Zug von deinem Computer zum Lishogi-Server zu senden und die Antwort zurück zu erhalten. Sie ist abhängig von deiner Entfernung zu Lishogi (Frankreich) und der Qualität deiner Internetverbindung. Lishogi-Entwickler können dein WLAN nicht reparieren oder Licht schneller machen.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Beide Werte können jederzeit eingesehen werden indem du auf deinen Benutzernamen in der oberen Leiste klickst.</string>
-  <string name="lagCompensation">Lag-Kompensation</string>
-  <string name="lagCompensationExplanation">Lishogi kompensiert den Netzwerk-Lag. Dazu gehören anhaltende Verzögerungen und gelegentliche Lag-Spitzen. Es existieren Grenzen und Heuristik auf der Grundlage der Zeitkontrolle und der bisher ausgeglichenen Verzögerung, so dass sich das Ergebnis für beide Spieler vernünftig anfühlen sollte. Infolgedessen ist es kein Handicap einen höheren Netzwerk-Lag als der Gegner zu haben!</string>
-  <string name="pingInMs">Ping in milliseconds</string>
-  <string name="serverLatencyInMs">Server latency in milliseconds</string>
+  <string name="isLishogiLagging">Ist Lishogi langsam?</string>
+  <string name="measurementInProgressThreeDot">Messung läuft …</string>
+  <string name="noAndYourNetworkIsGood">Nein. Auch Ihre Internetverbindung ist gut.</string>
+  <string name="noAndYourNetworkIsBad">Nein. Ihre Internetverbindung ist allerdings schlecht.</string>
+  <string name="yesItWillBeFixedSoon">Ja. Wir beheben das Problem in Kürze!</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues">Und nun die ausführliche Antwort! Die Verzögerung beim Spielen setzt sich aus zwei unabhängigen Werten zusammen. Je niedriger, desto besser:</string>
+  <string name="lishogiServerLatency">Latenz des Lishogi-Servers</string>
+  <string name="lishogiServerLatencyExplanation">So lange braucht der Server, um einen Zug zu verarbeiten. Diese Zeit ist für alle gleich und hängt nur von der Serverlast ab. Je mehr Spieler online sind, desto länger dauert die Verarbeitung. Die Lishogi-Entwickler tun ihr Bestes, um die Latenz gering zu halten. Sie liegt selten über 10 ms.</string>
+  <string name="networkBetweenLishogiAndYou">Ihre Verbindung zu Lishogi</string>
+  <string name="networkBetweenLishogiAndYouExplanation">So lange dauert es, bis ein Zug von Ihrem Computer zum Lishogi-Server gelangt und Sie die Antwort erhalten. Diese Zeit hängt von Ihrer Entfernung zum Server im Vereinigten Königreich und von der Qualität Ihrer Internetverbindung ab. Die Lishogi-Entwickler können weder Ihr WLAN reparieren noch das Licht schneller machen.</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Sie können beide Werte jederzeit abrufen, indem Sie in der oberen Leiste auf Ihren Benutzernamen klicken.</string>
+  <string name="lagCompensation">Ausgleich von Verzögerungen</string>
+  <string name="lagCompensationExplanation">Lishogi gleicht sowohl anhaltende Verzögerungen im Netzwerk als auch gelegentliche Verzögerungsspitzen aus. Damit der Ausgleich für beide Spieler fair bleibt, gelten bestimmte Grenzen und Faustregeln. Sie richten sich nach der gewählten Bedenkzeit und den bisher ausgeglichenen Verzögerungen. Eine höhere Netzwerkverzögerung als die Ihres Gegners ist also kein Nachteil für Sie!</string>
+  <string name="pingInMs">Ping in Millisekunden</string>
+  <string name="serverLatencyInMs">Serverlatenz in Millisekunden</string>
 </resources>

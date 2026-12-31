@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">Bestätige dein Benutzerkonto auf lishogi.org, %s</string>
-  <string name="emailConfirm_click">Klicke auf den Link, um dein Benutzerkonto bei Lishogi zu aktivieren:</string>
-  <string name="emailConfirm_ignore">Wenn Du dich nicht bei Lishogi registriert hast, kannst Du diese Nachricht ignorieren.</string>
-  <string name="passwordReset_subject">Setze dein Passwort für lishogi.org zurück, %s</string>
-  <string name="passwordReset_intro">Wir haben eine Anfrage zum Zurücksetzen deines Passworts erhalten.</string>
-  <string name="passwordReset_clickOrIgnore">Wenn Du diese Anfrage gemacht hast, klicke auf den untenstehenden Link. Falls nicht, ignoriere diese E-Mail.</string>
-  <string name="emailChange_subject">Bestätige die neue E-Mail-Adresse, %s</string>
-  <string name="emailChange_intro">Du hast eine Änderung deiner E-Mail-Adresse angefordert.</string>
-  <string name="emailChange_click">Um zu bestätigen, dass Du Zugriff auf diese E-Mail hast, klicke bitte auf den untenstehenden Link:</string>
-  <string name="logInToLishogi">Bei lishogi.org anmelden, %s</string>
-  <string name="common_orPaste">(Klicken funktioniert nicht? Versuche den Link in deinen Browser einzufügen!)</string>
-  <string name="common_note">Dies ist eine Service-E-Mail im Zusammenhang mit deiner Nutzung von %s.</string>
-  <string name="common_contact">Um uns zu kontaktieren, benutze bitte %s.</string>
-  <string name="reopen_subject">Reopen your lishogi.org account: %s</string>
-  <string name="emailConfirm_action">Activate account</string>
+  <string name="emailConfirm_subject">Bestätigen Sie Ihr Konto auf lishogi.org, %s</string>
+  <string name="emailConfirm_click">Klicken Sie auf den folgenden Link, um Ihr Lishogi-Konto zu aktivieren:</string>
+  <string name="emailConfirm_ignore">Wenn Sie sich nicht bei Lishogi registriert haben, können Sie diese Nachricht bedenkenlos ignorieren.</string>
+  <string name="passwordReset_subject">Setzen Sie Ihr Passwort für lishogi.org zurück, %s</string>
+  <string name="passwordReset_intro">Wir haben eine Anfrage zum Zurücksetzen des Passworts für Ihr Konto erhalten.</string>
+  <string name="passwordReset_clickOrIgnore">Wenn die Anfrage von Ihnen stammt, klicken Sie auf den folgenden Link. Andernfalls können Sie diese E-Mail ignorieren.</string>
+  <string name="emailChange_subject">Bestätigen Sie Ihre neue E-Mail-Adresse, %s</string>
+  <string name="emailChange_intro">Sie haben die Änderung Ihrer E-Mail-Adresse beantragt.</string>
+  <string name="emailChange_click">Klicken Sie auf den folgenden Link, um zu bestätigen, dass Sie Zugriff auf diese E-Mail-Adresse haben:</string>
+  <string name="logInToLishogi">Melden Sie sich bei lishogi.org an, %s</string>
+  <string name="common_orPaste">(Der Link lässt sich nicht öffnen? Kopieren Sie ihn in die Adressleiste Ihres Browsers.)</string>
+  <string name="common_note">Sie erhalten diese automatische E-Mail, weil Sie %s nutzen.</string>
+  <string name="common_contact">Um uns zu kontaktieren, nutzen Sie bitte %s.</string>
+  <string name="reopen_subject">Ihr Konto auf lishogi.org wiedereröffnen, %s</string>
+  <string name="emailConfirm_action">Konto aktivieren</string>
 </resources>
