@@ -58,6 +58,7 @@ final private class FirebasePush(
       extra: FirebasePush.Extra,
   ): Funit =
     ws.url(config.url)
+      .withRequestTimeout(10.seconds)
       .withHttpHeaders(
         "Authorization" -> s"Bearer ${token.getTokenValue}",
         "Accept"        -> "application/json",

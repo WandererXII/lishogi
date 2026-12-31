@@ -112,7 +112,7 @@ final class PostApi(
       val edited  = post.editPost(DateTime.now, spam replace newText)
       val changed = edited.text != post.text
       for {
-        lang  <- changed ?? detectLanguage(newText)
+        lang  <- changed ?? detectLanguage.ifAvailable(newText)
         categ <- changed ?? env.categRepo.bySlug(topic.categId)
         newPost = edited.copy(lang = lang.map(_.language) orElse post.lang)
         _ <- env.postRepo.coll.update.one(

@@ -67,8 +67,14 @@ final class EmailAddressValidator(
       else Valid
     }
 
+  // emails refused by the last preload, so that a slow second lookup can't accept them
+  private val refusedByDns = new lila.memo.ExpireSetMemo(1 minute)
+
   // make sure the cache is warmed up, so next call can be synchronous
-  def preloadDns(e: EmailAddress): Funit = hasAcceptableDns(e).void
+  def preloadDns(e: EmailAddress): Funit =
+    hasAcceptableDns(e) dmap { ok =>
+      if (ok) refusedByDns remove e.value else refusedByDns put e.value
+    }
 
   // only compute valid and non-whitelisted email domains
   private def hasAcceptableDns(e: EmailAddress): Fu[Boolean] =
@@ -80,15 +86,16 @@ final class EmailAddressValidator(
         }
     }
 
-  // the DNS emails should have been preloaded
+  // The DNS records should have been preloaded.
+  // They're not cached if the DNS service failed: assume the best, like DnsApi does.
   private[security] val withAcceptableDns = Constraint[String]("constraint.email_acceptable") { e =>
-    val ok = hasAcceptableDns(EmailAddress(e)).awaitOrElse(
+    val ok = !refusedByDns.get(e) && hasAcceptableDns(EmailAddress(e)).awaitOrElse(
       90.millis,
       "dns", {
         logger.warn(
           s"EmailAddressValidator.withAcceptableDns timeout! ${e} records should have been preloaded",
         )
-        false
+        true
       },
     )
     if (ok) Valid

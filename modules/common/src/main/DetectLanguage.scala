@@ -1,5 +1,6 @@
 package lila.common
 
+import scala.concurrent.duration._
 import scala.math.Ordering.Float.TotalOrdering
 
 import play.api.ConfigLoader
@@ -9,6 +10,7 @@ import play.api.libs.ws.WSClient
 
 import io.methvin.play.autoconfig._
 
+import lila.base.LilaException
 import lila.common.config.Secret
 
 // http://detectlanguage.com
@@ -25,10 +27,31 @@ final class DetectLanguage(
 
   private val defaultLang = Lang("en")
 
+  private val requestTimeout = 3.seconds
+
+  // None if the language can't be reliably detected.
+  // Falls back to the default language if the service fails.
   def apply(message: String): Fu[Option[Lang]] =
+    detect(message) recover { case e: Exception =>
+      logFailure(e)
+      defaultLang.some
+    }
+
+  // None if the language can't be reliably detected, or if the service fails
+  def ifAvailable(message: String): Fu[Option[Lang]] =
+    detect(message) recover { case e: Exception =>
+      logFailure(e)
+      none
+    }
+
+  private def logFailure(e: Exception) =
+    lila.log("DetectLanguage").warn(e.getMessage, e)
+
+  private def detect(message: String): Fu[Option[Lang]] =
     if (config.key.value.isEmpty) fuccess(defaultLang.some)
     else
       ws.url(config.url)
+        .withRequestTimeout(requestTimeout)
         .post(
           Map(
             "key" -> config.key.value,
@@ -37,17 +60,15 @@ final class DetectLanguage(
         ) map { response =>
         (response.json \ "data" \ "detections").asOpt[List[Detection]] match {
           case None =>
-            lila.log("DetectLanguage").warn(s"Invalide service response ${response.json}")
-            None
+            throw LilaException(
+              s"Invalid service response ${response.status} ${response.body take 200}",
+            )
           case Some(res) =>
             res
               .filter(_.isReliable)
               .sortBy(-_.confidence)
               .headOption map (_.language) flatMap Lang.get
         }
-      } recover { case e: Exception =>
-        lila.log("DetectLanguage").warn(e.getMessage, e)
-        defaultLang.some
       }
 }
 

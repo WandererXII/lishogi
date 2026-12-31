@@ -1,6 +1,7 @@
 package lila.streamer
 
 import scala.concurrent.ExecutionContext
+import scala.concurrent.duration._
 
 import play.api.libs.json._
 import play.api.libs.ws.WSClient
@@ -11,6 +12,8 @@ final private class TwitchApi(ws: WSClient, config: TwitchConfig)(implicit ec: E
 
   import Stream.Twitch
   import Twitch.Reads._
+
+  private val requestTimeout = 10.seconds
 
   private var tmpToken = Secret("init")
 
@@ -38,6 +41,7 @@ final private class TwitchApi(ws: WSClient, config: TwitchConfig)(implicit ec: E
           "Client-ID"     -> config.clientId,
           "Authorization" -> s"Bearer ${tmpToken.value}",
         )
+        .withRequestTimeout(requestTimeout)
         .get()
         .flatMap {
           case res if res.status == 200 =>
@@ -65,6 +69,7 @@ final private class TwitchApi(ws: WSClient, config: TwitchConfig)(implicit ec: E
         "client_secret" -> config.secret.value,
         "grant_type"    -> "client_credentials",
       )
+      .withRequestTimeout(requestTimeout)
       .post(Map.empty[String, String])
       .flatMap {
         case res if res.status == 200 =>

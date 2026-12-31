@@ -1,5 +1,7 @@
 package lila.push
 
+import scala.concurrent.duration._
+
 import play.api.ConfigLoader
 import play.api.libs.json._
 import play.api.libs.ws.WSClient
@@ -24,6 +26,7 @@ final private class WebPush(
     if (config.url.isEmpty) funit
     else
       ws.url(config.url)
+        .withRequestTimeout(10.seconds)
         .post(
           Json.obj(
             "subs" -> JsArray(subscriptions.map { sub =>

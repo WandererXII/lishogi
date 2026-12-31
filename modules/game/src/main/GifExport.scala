@@ -1,5 +1,7 @@
 package lila.game
 
+import scala.concurrent.duration._
+
 import play.api.libs.json._
 import play.api.libs.ws.WSClient
 
@@ -25,6 +27,9 @@ final class GifExport(
 )(implicit ec: scala.concurrent.ExecutionContext) {
   private val targetMedianTime = Centis(100)
   private val targetMaxTime    = Centis(250)
+
+  // full game gifs can take longer to render
+  private val thumbnailTimeout = 10.seconds
 
   def fromPov(pov: Pov): Fu[Option[Source[ByteString, _]]] = {
     if (Game.gifVariants.contains(pov.game.variant))
@@ -82,6 +87,7 @@ final class GifExport(
         gifRequest {
           ws.url(s"${url}/image.gif")
             .withMethod("GET")
+            .withRequestTimeout(thumbnailTimeout)
             .withQueryStringParameters(query: _*)
             .stream() flatMap {
             case res if res.status != 200 => gifError(s"gameThumbnail ${game.id}", res.status)
@@ -107,6 +113,7 @@ final class GifExport(
     gifRequest {
       ws.url(s"${url}/image.gif")
         .withMethod("GET")
+        .withRequestTimeout(thumbnailTimeout)
         .withQueryStringParameters(query: _*)
         .stream() flatMap {
         case res if res.status != 200 => gifError(s"thumbnail ${sfen}", res.status)

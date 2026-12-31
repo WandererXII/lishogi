@@ -159,6 +159,7 @@ final private class Streaming(
           "maxResults" -> "50",
           "key"        -> googleApiKey.value,
         )
+        .withRequestTimeout(10.seconds)
         .get()
         .flatMap { res =>
           res.json.validate[YouTube.Result](youtubeResultReads) match {
