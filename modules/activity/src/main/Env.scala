@@ -50,10 +50,10 @@ final class Env(
     case lila.simul.Simul.OnStart(simul)                            => write.simul(simul).unit
     case CorresMoveEvent(move, Some(userId), _, _, false) =>
       write.corresMove(move.gameId, userId).unit
-    case lila.hub.actorApi.plan.MonthInc(userId, months) => write.plan(userId, months).unit
-    case lila.hub.actorApi.relation.Follow(from, to)     => write.follow(from, to).unit
-    case lila.hub.actorApi.relation.UnFollow(from, to)   => write.unfollow(from, to).unit
-    case lila.study.actorApi.StartStudy(id)              =>
+    case lila.hub.actorApi.plan.PlanDonation(userId, months) => write.plan(userId, months).unit
+    case lila.hub.actorApi.relation.Follow(from, to)         => write.follow(from, to).unit
+    case lila.hub.actorApi.relation.UnFollow(from, to)       => write.unfollow(from, to).unit
+    case lila.study.actorApi.StartStudy(id)                  =>
       // wait some time in case the study turns private
       system.scheduler.scheduleOnce(5 minutes) { write.study(id).unit }.unit
     case lila.hub.actorApi.team.CreateTeam(id, _, userId) => write.team(id, userId).unit

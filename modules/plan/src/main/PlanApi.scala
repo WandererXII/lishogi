@@ -112,7 +112,7 @@ final class PlanApi(
 
   private def setDbUserPlanOnDonation(user: User, plan: lila.user.Plan): Funit =
     setDbUserPlan(user, plan) >>- {
-      Bus.publish(lila.hub.actorApi.plan.MonthInc(user.id, plan.months), "plan")
+      Bus.publish(lila.hub.actorApi.plan.PlanDonation(user.id, plan.months), "plan")
     }
 
   import PlanApi.SyncResult.ReloadUser

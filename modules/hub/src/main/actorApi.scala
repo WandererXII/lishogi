@@ -283,5 +283,5 @@ package study {
 }
 
 package plan {
-  case class MonthInc(userId: String, months: Int)
+  case class PlanDonation(userId: String, months: Int)
 }
