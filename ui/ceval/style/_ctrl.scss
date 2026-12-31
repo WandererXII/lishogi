@@ -39,19 +39,6 @@
 
     flex: 0 0 32px;
 
-    label {
-      width: 32px;
-      height: 18px;
-    }
-
-    label::after {
-      width: 16px;
-    }
-
-    .cmn-toggle:checked + label::after {
-      margin-left: 14px;
-    }
-
     &.disabled {
       cursor: not-allowed;
 
