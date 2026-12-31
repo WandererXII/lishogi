@@ -3,31 +3,31 @@
 	<string name="search">Buscar</string>
 	<string name="advancedSearch">Busca avançada</string>
 	<plurals name="searchInXGames">
-		<item quantity="one">Buscar em %s jogo de shogi</item>
-		<item quantity="other">Buscar em %s jogos de shogi</item>
+		<item quantity="one">Buscar em %s partida de shogi</item>
+		<item quantity="other">Buscar em %s partidas de shogi</item>
 	</plurals>
 	<plurals name="xGamesFound">
-		<item quantity="one">%s jogo encontrado</item>
-		<item quantity="other">%s jogos encontrados</item>
+		<item quantity="one">%s partida encontrada</item>
+		<item quantity="other">%s partidas encontradas</item>
 	</plurals>
 	<string name="opponentName">Nome do oponente</string>
 	<string name="loser">Perdedor</string>
 	<string name="from">De</string>
 	<string name="to">Até</string>
-	<string name="humanOrComputer">Oponente era humano ou um computador</string>
-	<string name="aiLevel">Nível de inteligência artificial</string>
-	<string name="source">Fonte</string>
+	<string name="humanOrComputer">Indica se o oponente era uma pessoa ou um computador</string>
+	<string name="aiLevel">Nível da IA</string>
+	<string name="source">Origem</string>
 	<string name="nbTurns">Número de lances</string>
 	<string name="result">Resultado</string>
-	<string name="winnerColor">Cor do vencedor</string>
+	<string name="winnerColor">Lado vencedor</string>
 	<string name="date">Data</string>
-	<string name="moves">Moves</string>
+	<string name="moves">Lances</string>
 	<string name="sortBy">Ordenar por</string>
 	<string name="analysis">Análise</string>
-	<string name="onlyAnalysed">Apenas jogos onde a análise do computador está disponível</string>
-	<string name="descending">Descending</string>
-	<string name="ascending">Ascending</string>
-	<string name="permalink">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
-	<string name="averageRatingHelp">The average rating of both players</string>
+	<string name="onlyAnalysed">Apenas partidas com análise do computador disponível</string>
+	<string name="descending">Decrescente</string>
+	<string name="ascending">Crescente</string>
+	<string name="permalink">Link permanente</string>
+	<string name="oneSearchAtATime">Faça apenas uma busca por vez.</string>
+	<string name="averageRatingHelp">Média dos ratings dos dois jogadores</string>
 </resources>

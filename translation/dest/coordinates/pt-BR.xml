@@ -2,12 +2,12 @@
 <resources>
 	<string name="coordinates">Coordenadas</string>
 	<string name="coordinateTraining">Treinamento de coordenadas</string>
-	<string name="averageScoreAsXY">Pontuação média como %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard">Saber as coordenadas do tabuleiro é habilidade muito importante no shogi:</string>
+	<string name="averageScoreAsXY">Pontuação média (%1$s): %2$s</string>
+	<string name="knowingTheShogiBoard">Conhecer as coordenadas do tabuleiro é muito importante no shogi:</string>
 	<string name="mostShogiCourses">Todos os cursos e exercícios de shogi usam algum tipo de notação. Você pode escolher entre a notação japonesa e a ocidental.</string>
-	<string name="talkToYourShogiFriends">Isso torna mais fácil conversar com seus amigos de shogi, desde que ambos entendam a \"linguagem do shogi\".</string>
-	<string name="youCanAnalyseAGameMoreEffectively">Você pode analisar um jogo mais eficientemente se não precisar ficar procurando os nomes das casas.</string>
-	<string name="aSquareNameAppears">Uma coordenada aparece no tabuleiro e você deve clicar na casa correspondente. Você tem 30 segundos para reconhecer o máximo possível de casas!</string>
-	<string name="startTraining">Começar treino</string>
-	<string name="stopTraining">Stop training</string>
+	<string name="talkToYourShogiFriends">Fica mais fácil conversar com seus amigos que jogam shogi, pois todos falam a mesma “língua”.</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Reconhecer as coordenadas rapidamente ajuda você a analisar as partidas com mais eficiência.</string>
+	<string name="aSquareNameAppears">Uma coordenada aparece no tabuleiro e você deve clicar na casa correspondente. Você tem 30 segundos para acertar o maior número possível de casas!</string>
+	<string name="startTraining">Iniciar treino</string>
+	<string name="stopTraining">Interromper treino</string>
 </resources>

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">O Lishogi está com atraso de rede?</string>
+  <string name="isLishogiLagging">O Lishogi está lento?</string>
   <string name="measurementInProgressThreeDot">Medições em andamento...</string>
-  <string name="noAndYourNetworkIsGood">Não. E a sua rede é boa.</string>
-  <string name="noAndYourNetworkIsBad">Não. E a sua rede está ruim.</string>
+  <string name="noAndYourNetworkIsGood">Não. E a sua conexão está boa.</string>
+  <string name="noAndYourNetworkIsBad">Não. Mas a sua conexão está ruim.</string>
   <string name="yesItWillBeFixedSoon">Sim. Será corrigido em breve!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">E agora, a resposta longa. O atraso de jogo é composto por dois valores não relacionados (quanto mais baixos melhor):</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues">Agora, a resposta completa! O atraso durante a partida depende de dois valores independentes (quanto menores, melhor):</string>
   <string name="lishogiServerLatency">Latência do servidor do Lishogi</string>
-  <string name="lishogiServerLatencyExplanation">É o tempo que leva para processar um lance no servidor. É o mesmo para todos, e só depende da carga do servidor. Quanto mais jogadores, mais alto fica, mas os desenvolvedores do Lishogi dão o seu melhor para mantê-lo baixo. Raramente excede 10 ms.</string>
-  <string name="networkBetweenLishogiAndYou">Rede entre o Lishogi e você</string>
-  <string name="networkBetweenLishogiAndYouExplanation">É o tempo que leva para enviar um lance do seu computador para o servidor do Lishogi e receber a resposta de volta. Depende da sua distância ao Lishogi (Reino Unido) e da qualidade da sua conexão à Internet. Os desenvolvedores do Lishogi não podem consertar o seu WiFi nem fazer a luz viajar mais rápido.</string>
+  <string name="lishogiServerLatencyExplanation">É o tempo que o servidor leva para processar um lance. É igual para todos e depende apenas da carga do servidor. Quanto mais jogadores, maior a latência, mas os desenvolvedores do Lishogi fazem o possível para mantê-la baixa. Ela raramente ultrapassa 10 ms.</string>
+  <string name="networkBetweenLishogiAndYou">Conexão entre você e o Lishogi</string>
+  <string name="networkBetweenLishogiAndYouExplanation">É o tempo que seu computador leva para enviar um lance ao servidor do Lishogi e receber a resposta. Depende da sua distância até o servidor, que fica no Reino Unido, e da qualidade da sua conexão com a internet. Os desenvolvedores do Lishogi não podem consertar seu Wi-Fi nem fazer a luz viajar mais rápido.</string>
   <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Você pode encontrar ambos os valores a qualquer momento, clicando em seu nome de usuário na barra superior.</string>
   <string name="lagCompensation">Compensação do atraso</string>
-  <string name="lagCompensationExplanation">O Lishogi compensa os atrasos da rede. Isto inclui atrasos constantes e ocasionais. Existem limites e heurística baseados no controle de tempo e no atraso compensado até o momento, para que o resultado seja razoável para ambos os jogadores. Assim, ter mais atraso de rede do que seu oponente não é uma desvantagem!</string>
-  <string name="pingInMs">Ping in milliseconds</string>
-  <string name="serverLatencyInMs">Server latency in milliseconds</string>
+  <string name="lagCompensationExplanation">O Lishogi compensa tanto os atrasos constantes da rede quanto os picos ocasionais. Para que a compensação seja justa para os dois jogadores, o sistema aplica limites e critérios que levam em conta o controle de tempo e o atraso já compensado na partida. Assim, ter mais atraso na rede do que o seu oponente não é uma desvantagem!</string>
+  <string name="pingInMs">Ping em milissegundos</string>
+  <string name="serverLatencyInMs">Latência do servidor em milissegundos</string>
 </resources>

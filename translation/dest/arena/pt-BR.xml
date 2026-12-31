@@ -1,62 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="arena">Arena</string>
-  <string name="isItRated">Valendo pontos?</string>
-  <string name="isRated">Este torneio vale pontos e afetará o seu rating.</string>
-  <string name="isNotRated">Este torneio *não* está valendo pontos e *não* afetará seu rating.</string>
-  <string name="someRated">Alguns torneios valem pontos e afetarão seu rating.</string>
+  <string name="isItRated">O torneio afeta o rating?</string>
+  <string name="isRated">As partidas deste torneio contam para o seu rating.</string>
+  <string name="isNotRated">As partidas deste torneio *não* contam para o seu rating.</string>
+  <string name="someRated">Em alguns torneios, as partidas contam para o seu rating.</string>
   <string name="howAreScoresCalculated">Como os pontos são calculados?</string>
-  <string name="howAreScoresCalculatedAnswer">Uma vitória vale 2 pontos, um empate, 1 ponto, e uma derrota não valerá ponto algum.
-Se você conseguir ganhar 2 jogos em seguida, iniciará uma sequência de pontos em dobro, representada por um ícone de chamas na sua pontuação.
-Os jogos seguintes valerão o dobro de pontos até que você perca uma partida.
-Ou seja, uma vitoriá valerá 4 pontos, um empate 2 e uma derrota continuará valendo nenhum ponto.
+  <string name="howAreScoresCalculatedAnswer">Cada vitória vale 2 pontos, cada empate vale 1 ponto e as derrotas não dão pontos.
+Ao vencer duas partidas seguidas, você começa a ganhar pontos em dobro. Um ícone de chama indica essa sequência.
+As partidas seguintes valem o dobro de pontos até que você empate ou perca uma partida.
+Assim, uma vitória vale 4 pontos, um empate vale 2 pontos e uma derrota continua sem dar pontos.
 
-Por exemplo, 2 vitórias seguidas por um empate valerão 6 pontos: 2 + 2 + (2 x 1)</string>
-  <string name="berserk">Arena Berserk</string>
-  <string name="berserkAnswer">Quando o jogador clica no botão Berserk no começo de um jogo, ele tem seu tempo reduzido pela metade. Nesse caso, uma vitória valerá um ponto a mais.
+Por exemplo, duas vitórias seguidas de um empate valem 6 pontos: 2 + 2 + (2 x 1)</string>
+  <string name="berserk">Berserk na Arena</string>
+  <string name="berserkAnswer">Ao clicar no botão Berserk no início da partida, você abre mão de metade do seu tempo, mas ganha um ponto extra no torneio se vencer.
 
-Fazendo o Berserk em jogos com controle de tempo com incremento, cancelará o mesmo. (a exceção é 1+2, que ficará 1+0)
+Ativar o Berserk também elimina o incremento e o byoyomi (a exceção é 1+2, que passa a ser 1+0).
 
-Berserk não está disponível em jogos sem tempo inicial (0+1, 0+2).
+O Berserk não está disponível em partidas sem tempo inicial (0+1, 0+2).
 
-Berserk só garante um ponto extra se você jogar pelo menos 7 movimentos na partida.</string>
+O Berserk só dá um ponto extra se você fizer pelo menos 7 lances na partida.</string>
   <string name="howIsTheWinnerDecided">Como se decide o vencedor do torneio?</string>
-  <string name="howIsTheWinnerDecidedAnswer">O(s) jogador(es) com mais pontos no fim da duração do torneio é(são) declarado(s) vencedor(es).</string>
-  <string name="howDoesPairingWork">Como o emparceiramento funciona?</string>
-  <string name="howDoesPairingWorkAnswer">No início do torneio, os jogadores serão emparceirados baseando-se nos seus ratings.
-Assim que terminar a sua partida, você voltará a aguardar o emparceiramento com um jogador de rating próximo ao seu. Terminando a sua partida logo, você poderá jogar mais vezes e, acumular mais pontos do que seus adversários.</string>
+  <string name="howIsTheWinnerDecidedAnswer">Vence quem tiver mais pontos quando o tempo do torneio acabar.
+
+Se dois ou mais jogadores tiverem a mesma pontuação, o critério de desempate será o desempenho no torneio.</string>
+  <string name="howDoesPairingWork">Como funciona o emparceiramento?</string>
+  <string name="howDoesPairingWorkAnswer">No início do torneio, o emparceiramento é feito com base no rating dos jogadores.
+Assim que terminar uma partida, volte à sala de espera do torneio para enfrentar alguém com uma posição próxima à sua na classificação. Isso reduz o tempo de espera, mas talvez você não enfrente todos os outros participantes do torneio.
+Jogue rápido e volte à sala de espera para disputar mais partidas e ganhar mais pontos.</string>
   <string name="howDoesItEnd">Como termina?</string>
-  <string name="howDoesItEndAnswer">O torneio tem um relógio de contagem regressiva. Quando ele chega a zero, as classificações do torneio são congeladas, e o vencedor é anunciado. Jogos em andamento devem ser finalizados, no entanto, eles não contam para o torneio.</string>
+  <string name="howDoesItEndAnswer">O torneio tem um relógio em contagem regressiva. Quando ele chega a zero, a classificação se torna definitiva e o vencedor é anunciado. As partidas em andamento devem ser concluídas, mas não contam para o torneio.</string>
   <string name="otherRules">Outras regras importantes</string>
-  <string name="thereIsACountdown">Existe um tempo limite para a sua primeira jogada. Não realizá-la no período determinado significará uma vitória para o seu oponente.</string>
+  <string name="thereIsACountdown">Você tem um tempo limitado para fazer o primeiro lance. Se não jogar a tempo, seu adversário vence a partida.</string>
   <plurals name="drawingWithinNbMoves">
-    <item quantity="one">Empatar o jogo na %sª jogada não garantirá pontos a nenhum dos jogadores.</item>
-    <item quantity="other">Empatar o jogo nas primeiras %s jogadas não garantirá pontos a nenhum dos jogadores.</item>
+    <item quantity="one">Se a partida terminar empatada em até %s lance, nenhum dos jogadores ganha pontos.</item>
+    <item quantity="other">Se a partida terminar empatada nos primeiros %s lances, nenhum dos jogadores ganha pontos.</item>
   </plurals>
   <string name="thisIsPrivate">Este é um torneio privado</string>
   <string name="shareUrl">Compartilhe este endereço para permitir que outras pessoas entrem: %s</string>
-  <string name="drawStreak">Sequências de empates: Quando um jogador empata consecutivos jogos em uma arena, apenas o primeiro empate será pontuado, ou empates que durarem mais que %s movimentos. A sequência de empates pode ser quebrada somente por uma vitória, não por uma derrota ou outro empate.</string>
-  <string name="noBerserkAllowed">No Berserk allowed</string>
-  <string name="noArenaStreaks">No Arena streaks</string>
-  <string name="averagePerformance">Average performance</string>
-  <string name="averageScore">Average score</string>
+  <string name="drawStreak">Sequências de empates: se você empatar várias partidas seguidas em uma arena, só ganhará pontos pelo primeiro empate e pelos que durarem mais de %s lances. Só uma vitória interrompe a sequência de empates. Uma derrota ou outro empate não a interrompe.</string>
+  <string name="noBerserkAllowed">Berserk desativado</string>
+  <string name="noArenaStreaks">Sem pontos em dobro</string>
+  <string name="averagePerformance">Desempenho médio</string>
+  <string name="averageScore">Pontuação média</string>
   <plurals name="viewAllXTeams">
-    <item quantity="one">View the team</item>
-    <item quantity="other">View all %s teams</item>
+    <item quantity="one">Ver %s equipe</item>
+    <item quantity="other">Ver todas as %s equipes</item>
   </plurals>
-  <string name="howManyPlayersCanJoin">How many players can join?</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">By default, a tournament of this format can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinAnswer">This tournament can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinDenied">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
-  <string name="defender">Defender</string>
-  <string name="berserkHelp">Let players halve their clock time to gain an extra point</string>
-  <string name="streaks">Streaks</string>
-  <string name="streaksHelp">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
+  <string name="howManyPlayersCanJoin">Quantos jogadores podem participar?</string>
+  <string name="howManyPlayersCanJoinAnswerDefault">Por padrão, torneios deste formato aceitam até %s jogadores.</string>
+  <string name="howManyPlayersCanJoinAnswer">Até %s jogadores podem participar deste torneio.</string>
+  <string name="howManyPlayersCanJoinDenied">Após o início do torneio, os jogadores expulsos continuam contando para o limite de participantes.</string>
+  <string name="defender">Defensor do título</string>
+  <string name="berserkHelp">Permite que os jogadores abram mão de metade do tempo para ganhar um ponto extra em caso de vitória</string>
+  <string name="streaks">Sequências de vitórias</string>
+  <string name="streaksHelp">Após 2 vitórias seguidas, cada nova vitória na sequência vale 4 pontos em vez de 2.</string>
   <string name="berserked">Berserk</string>
-  <string name="goBerserk">GO BERSERK!</string>
-  <string name="halfTheTime">Half the time</string>
-  <string name="fullMainTime">Full main time</string>
-  <string name="noIncrement">no increment</string>
-  <string name="noByoyomi">no byoyomi</string>
-  <string name="bonusPoint">bonus point</string>
+  <string name="goBerserk">ATIVE O BERSERK!</string>
+  <string name="halfTheTime">Metade do tempo</string>
+  <string name="fullMainTime">Tempo principal integral</string>
+  <string name="noIncrement">sem incremento</string>
+  <string name="noByoyomi">sem byoyomi</string>
+  <string name="bonusPoint">ponto extra</string>
 </resources>
