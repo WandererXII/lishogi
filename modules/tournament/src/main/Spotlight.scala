@@ -15,17 +15,27 @@ object Spotlight {
   import Schedule.Freq._
 
   def select(tours: List[Tournament], user: Option[User], max: Int): List[Tournament] =
-    sort(filter(tours, user)) take max
+    sort(filter(tours, user), user) take max
 
-  private def sort(tours: List[Tournament]) =
-    tours.sortBy { t =>
-      -(if (t.schedule.isDefined) 100 else t.nbPlayers) // ugly...
-    }
+  // official tournaments get a head start, but don't hide what's being played right now
+  private val officialBonus = 25
+
+  // Variants the user doesn't play come last instead of being hidden,
+  // often there is nothing else to show
+  private def sort(tours: List[Tournament], user: Option[User]) = {
+    val now = DateTime.now
+    val (played, others) = tours
+      .map(t => t -> -(Hotness.score(t, now) + t.isScheduled.??(officialBonus)))
+      .sortBy(_._2)
+      .map(_._1)
+      .partition(t => user.fold(true)(playsVariant(t, _)))
+    played ::: others
+  }
 
   private def filter(tours: List[Tournament], user: Option[User]) =
     tours.filter { t =>
-      !t.isFinished &&
-      user.fold(true)(validVariant(t, _)) &&
+      !Hotness.isOver(t) &&
+      !Hotness.endsSoon(t) &&
       t.spotlight
         .flatMap(_.homepageHours)
         .map(hours => t.startsAt.minusHours(hours).isBeforeNow)
@@ -34,7 +44,10 @@ object Spotlight {
 
   private def automatically(tour: Tournament, isAnon: Boolean): Boolean =
     tour.schedule.fold(
-      !isAnon && (tour.popular || tour.isNowOrSoon) && (tour.notFull || tour.nearImportantMoment),
+      (!isAnon || tour.popular) && !Hotness.isPrivate(tour) && {
+        (Hotness.isJoinable(tour) && worthJoining(tour)) ||
+        (tour.popular && tour.nearImportantMoment) // worth watching
+      },
     ) { schedule =>
       tour.startsAt isBefore DateTime.now.plusMinutes {
         schedule.freq match {
@@ -49,7 +62,25 @@ object Spotlight {
       }
     }
 
-  private def validVariant(tour: Tournament, user: User): Boolean =
+  // User tournaments need to be announced early enough to gather players,
+  // long events even more so, but those also shouldn't stay for weeks
+  private def worthJoining(tour: Tournament): Boolean = {
+    val isSession = Hotness.isSession(tour)
+    if (Hotness.hasBegun(tour))
+      isSession || {
+        val maxDays = if (tour.popular) 7 else 1
+        Hotness.minutesRunning(tour) < (tour.minutes / 3 atMost maxDays * 24 * 60)
+      }
+    else {
+      val hoursBefore =
+        if (isSession) { if (tour.popular) 24 else 2 }
+        else if (tour.popular) 7 * 24
+        else 24
+      tour.startsAt.minusHours(hoursBefore).isBeforeNow
+    }
+  }
+
+  private def playsVariant(tour: Tournament, user: User): Boolean =
     tour.variant.standard || user.perfs(tour.perfType).latest ?? { l =>
       l.plusWeeks(4).isAfterNow
     }

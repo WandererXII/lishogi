@@ -28,7 +28,7 @@ final class KeyPages(env: Env)(implicit ec: scala.concurrent.ExecutionContext) {
         puzzle = ctx.noBot ?? env.puzzle.daily.get.withTimeoutDefault(widgetTimeout, none),
         articles = env.article.api.lobby(ctx.lang).withTimeoutDefault(widgetTimeout, Nil).nevermind,
         posts = env.forum.recent(ctx.me, env.team.cached.teamIdsList).nevermind,
-        tours = env.tournament.pager.Featured.getHomepage.nevermind,
+        tours = env.tournament.pager.Featured.get.nevermind,
         simuls = env.simul.allCreatedFeaturable.get {}.nevermind,
         studies = env.study.hotFeaturable.getUnit.nevermind,
         streamerSpots = env.streamer.homepageMaxSetting.get(),

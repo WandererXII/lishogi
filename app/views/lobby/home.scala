@@ -161,7 +161,7 @@ object home {
         bits.rankings(leaderboard, tournamentWinners),
         bits.shogiDescription,
         bits.articles(articles),
-        bits.tournaments(tours),
+        bits.tournaments(tours take 6),
         bits.studies(studies),
         bits.forumRecent(forumRecent),
         div(cls := "lobby__about")(

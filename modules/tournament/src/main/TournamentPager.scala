@@ -2,8 +2,6 @@ package lila.tournament
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-
 import lila.common.paginator._
 import lila.db.dsl._
 import lila.db.paginator.Adapter
@@ -78,45 +76,20 @@ final class TournamentPager(
     }
 
   object Featured {
-    private val hoursBeforeScore = 24
-    private val timeConstant     = 0.15
-    private val playerScaler     = 2.0
-    private val daysCutoff       = 21
-
     private val max = 128
 
-    def get = featuredCache.getUnit
+    // tournaments can end while cached
+    def get = featuredCache.getUnit.dmap(_.filterNot(Hotness.isOver))
 
-    def getHomepage = get.dmap(_.take(6))
-
-    // scala sort is stable
-    private def featured = repo.enterable.map(
-      _.filter(worthSomething).sortBy(_.startsAt.getSeconds).sortBy(calcScore).take(max),
-    )
-
-    private def worthSomething(tour: Tournament) =
-      tour.nbPlayers > 0 ||
-        tour.startsAt.plusHours(2).isAfterNow ||
-        tour.finishesAt.plusHours(2).isAfterNow
-
-    private def calcScore(t: Tournament): Int = {
-      val minuteDistance = math.abs(t.startsAt.getMillis - DateTime.now.getMillis) / 60000
-      val hourDistance   = minuteDistance / 60.0
-      val daysDistance   = hourDistance / 24.0
-
-      // closer to start date, closer to top
-      val timeScore = math.exp(timeConstant * (hoursBeforeScore - hourDistance)) atLeast 0
-      // popular tours near the top
-      val playerScore = (t.nbPlayers > 1) ?? t.nbPlayers * playerScaler
-      // far off tours closer to bottom
-      val penaltyScore    = (daysDistance > daysCutoff) ?? (daysDistance atMost 30)
-      val noPlayerStarted = (t.isStarted && t.nbPlayers == 0) ?? 5
-
-      -(timeScore + playerScore - penaltyScore - noPlayerStarted).toInt
+    private def featured = repo.enterable.map { tours =>
+      Hotness.sort(tours.filterNot(t => Hotness.isOver(t) || Hotness.isDead(t))) take max
     }
 
+    // With little traffic a refresh alone would serve the first visitor very old data,
+    // expiration makes them wait for the (cheap) query instead
     private val featuredCache = cacheApi.unit[List[Tournament]] {
-      _.refreshAfterWrite(10 minutes)
+      _.refreshAfterWrite(1 minute)
+        .expireAfterWrite(5 minutes)
         .buildAsyncFuture(_ => featured)
     }
   }
