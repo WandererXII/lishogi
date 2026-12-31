@@ -14,7 +14,7 @@ function withdraw(ctrl: TournamentController): MaybeVNode {
     const candidate = ctrl.data.isCandidate;
     const pause = ctrl.data.isStarted && !candidate;
     const title = pause ? i18n('pause') : i18n('withdraw');
-    const useTitle = !candidate && !ctrl.isCreator();
+    const useTitle = !candidate && !ctrl.isOrganizer();
 
     if (pause && !ctrl.isArena()) return;
     const button = h(
@@ -48,7 +48,7 @@ function join(ctrl: TournamentController): MaybeVNode {
       !ctrl.data.isBot &&
       !blocked &&
       !(askToJoin && ctrl.data.candidatesFull);
-    const highlightable = joinable && !ctrl.isCreator();
+    const highlightable = joinable && !ctrl.isOrganizer();
     const button = h(
       `button.fbt.text${highlightable ? '.highlight' : ''}`,
       {

@@ -19,6 +19,8 @@ export function playerManagementView(ctrl: TournamentController): VNodes {
 
 let toKick: LightUser | undefined;
 function playerManagement(ctrl: TournamentController): VNode {
+  // co-organizers can't kick the creator
+  const canKick = !!toKick && (ctrl.isCreator() || toKick.id !== ctrl.data.createdBy);
   return h('div.player-manage', [
     ctrl.data.candidatesOnly ? renderCandidates(ctrl) : null,
     renderDenied(ctrl),
@@ -59,9 +61,9 @@ function playerManagement(ctrl: TournamentController): VNode {
         h(
           'button.button.button-red',
           {
-            attrs: { disabled: !toKick },
+            attrs: { disabled: !canKick },
             class: {
-              disabled: !toKick,
+              disabled: !canKick,
             },
             on: {
               click: () => {
@@ -111,6 +113,8 @@ function renderCandidates(ctrl: TournamentController): MaybeVNode {
         h(
           'tbody',
           (ctrl.data.candidates || []).map(c => {
+            // co-organizers can't deny the creator
+            const canDecline = ctrl.isCreator() || c.id !== ctrl.data.createdBy;
             return h(
               'tr',
               {
@@ -138,7 +142,12 @@ function renderCandidates(ctrl: TournamentController): MaybeVNode {
                     i18n('accept'),
                   ),
                   h('button.button.button-red', {
-                    attrs: { 'data-icon': icons.cancel, title: i18n('decline') },
+                    attrs: {
+                      'data-icon': icons.cancel,
+                      title: i18n('decline'),
+                      disabled: !canDecline,
+                    },
+                    class: { disabled: !canDecline },
                     on: {
                       click: () => {
                         ctrl.processCandidate(c.id, false);

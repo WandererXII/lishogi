@@ -41,6 +41,7 @@ case class Tournament(
     nbPlayers: Int,
     createdAt: DateTime,
     createdBy: User.ID,
+    coOrganizers: List[User.ID] = Nil,
     startsAt: DateTime,
     winnerId: Option[User.ID] = None,
     featuredId: Option[String] = None,
@@ -142,6 +143,21 @@ case class Tournament(
       )
     }
 
+  // the creator and co-organizers run the tournament together,
+  // only the creator can delete it or choose the co-organizers
+  def organizerIds                   = createdBy :: coOrganizers
+  def isCreator(userId: User.ID)     = createdBy == userId
+  def isCoOrganizer(userId: User.ID) = coOrganizers contains userId
+  def isOrganizer(userId: User.ID)   = isCreator(userId) || isCoOrganizer(userId)
+
+  // applies only what was changed compared to the `shown` list,
+  // keeping co-organizers who joined or left in the meantime
+  def editCoOrganizers(shown: List[User.ID], accepted: List[User.ID]): List[User.ID] = {
+    val kept  = coOrganizers.filter(id => accepted.contains(id) || !shown.contains(id))
+    val added = accepted.filterNot(id => shown.contains(id) || kept.contains(id))
+    (kept ::: added) take Tournament.maxCoOrganizers
+  }
+
   def nonLishogiCreatedBy = (createdBy != User.lishogiId) option createdBy
 
   lazy val looksLikePrize = !isScheduled && lila.common.String.looksLikePrize(s"$name $description")
@@ -153,6 +169,8 @@ case class Tournament(
 object Tournament {
 
   type ID = String
+
+  val maxCoOrganizers = 10
 
   def make(
       by: Either[User.ID, User],

@@ -116,6 +116,7 @@ export interface FeaturedPlayer extends BasePlayer {
 export interface TournamentDataFull extends TournamentDataBase {
   id: string;
   createdBy: string;
+  coOrganizers?: string[];
   startsAt: string;
   system: 'arena' | 'robin' | 'organized';
   fullName: string;

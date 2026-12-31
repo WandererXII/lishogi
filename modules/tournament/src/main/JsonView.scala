@@ -85,13 +85,13 @@ final class JsonView(
           case Some(user) => verify(tour.conditions, user, tour.perfType, getUserTeamIds) map some
         }
       }
-      isCreator = me.exists(_.id == tour.createdBy)
+      isOrganizer = me.exists(u => tour.isOrganizer(u.id))
       candidates <-
-        if (isCreator)
+        if (isOrganizer)
           lightUserApi.asyncManyFallback(tour.candidates).map(Some.apply)
         else fuccess(none)
       denied <-
-        if (isCreator)
+        if (isOrganizer)
           lightUserApi.asyncManyFallback(tour.denied).map(Some.apply)
         else fuccess(none)
       stats       <- statsApi(tour)
@@ -153,6 +153,7 @@ final class JsonView(
             "variant"   -> tour.variant.key,
             "rated"     -> tour.isRated,
           )
+          .add("coOrganizers" -> tour.coOrganizers.some.filter(_.nonEmpty))
           .add("maxGames" -> tour.isOrganized.option(lila.tournament.Format.Organized.maxGames))
           .add("spotlight" -> tour.spotlight)
           .add("berserkable" -> tour.berserkable)

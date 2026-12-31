@@ -95,8 +95,14 @@
 
   .tour-creator-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.2rem;
     margin-bottom: 0.3rem;
+
+    form {
+      display: flex;
+      flex: 1;
+    }
 
     .button-thin {
       flex: 1;

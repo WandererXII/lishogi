@@ -91,7 +91,7 @@ function loadOnlineStatus(ctrl: TournamentController): void {
 
 function header(ctrl: TournamentController, a: Arrangement): VNode {
   return h('div.arr-header', [
-    ctrl.isCreator() && ctrl.isOrganized() && !ctrl.data.isFinished
+    ctrl.isOrganizer() && ctrl.isOrganized() && !ctrl.data.isFinished
       ? h(
           'a.edit-icon',
           {
@@ -112,7 +112,7 @@ function header(ctrl: TournamentController, a: Arrangement): VNode {
           }),
         )
       : null,
-    ctrl.isCreator() && !ctrl.isOrganized() && a.gameId && !ctrl.data.isFinished
+    ctrl.isOrganizer() && !ctrl.isOrganized() && a.gameId && !ctrl.data.isFinished
       ? h(
           'a.annul-icon',
           {

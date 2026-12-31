@@ -139,10 +139,10 @@ final class Env(
 
   // is that user playing a game of this tournament
   // or hanging out in the tournament lobby (joined or not)
-  // or the creator of the tournament
+  // or an organizer of the tournament
   def hasUser(tourId: Tournament.ID, userId: User.ID): Fu[Boolean] =
     fuccess(socket.hasUser(tourId, userId)) >>|
-      tournamentRepo.isCreator(tourId, userId) >>|
+      tournamentRepo.isOrganizer(tourId, userId) >>|
       pairingRepo.isPlaying(tourId, userId) >>|
       arrangementRepo.isPlaying(tourId, userId)
 

@@ -36,7 +36,9 @@ object show {
                 name = trans.chatRoom.txt(),
                 timeout = c.timeout,
                 resourceId = lila.chat.Chat.ResourceId(s"tournament/${c.chat.id}"),
-                localMod = tour.nonLishogiCreatedBy.exists(ctx.userId.has),
+                localMod = tour.nonLishogiCreatedBy.exists(ctx.userId.has) ||
+                  ctx.userId.exists(tour.isCoOrganizer),
+                localProtected = if (ctx.userId.exists(tour.isCreator)) Nil else tour.organizerIds,
               )
             },
             "challenges" -> challengesDataOption,

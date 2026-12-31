@@ -45,6 +45,14 @@ final class Notifier(
     }
   }
 
+  def coOrganizer(tour: Tournament, userId: String, by: String): Funit =
+    notifyApi.addNotification(
+      Notification.make(
+        Notifies(userId),
+        lila.notify.TournamentCoOrganizer(id = tour.id, name = tour.name, by = by),
+      ),
+    )
+
   // to avoid notifying directly after confirmation
   val arrangementsAgreedTimeCache = new lila.memo.ExpireSetMemo(3 hour)
   def arrangements = {

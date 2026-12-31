@@ -12,6 +12,8 @@ import lila.chat.Chat
 import lila.common.HTTPRequest
 import lila.common.paginator.PaginatorJson
 import lila.hub.LightTeam._
+import lila.i18n.{ I18nKeys => trans }
+import lila.tournament.TournamentForm
 import lila.tournament.TournamentPager.Order
 import lila.tournament.{ Tournament => Tour }
 import lila.user.{ User => UserModel }
@@ -90,7 +92,7 @@ final class Tournament(
       ctx.me.fold(!tour.isPrivate && HTTPRequest.isHuman(ctx.req)) {
         _ => // anon can see public chats, except for private tournaments
           // private tournament that I joined or has ChatTimeout
-          !tour.isPrivate || json.fold(true)(jsonHasMe) || ctx.userId.has(tour.createdBy) ||
+          !tour.isPrivate || json.fold(true)(jsonHasMe) || ctx.userId.exists(tour.isOrganizer) ||
           isGranted(_.ChatTimeout)
       }
 
@@ -136,6 +138,7 @@ final class Tournament(
                 _ <- tour.teamBattle ?? { b =>
                   env.team.cached.preloadSet(b.teams)
                 }
+                _           <- env.user.lightUserApi.preloadMany(tour.coOrganizers)
                 streamers   <- streamerCache get tour.id
                 shieldOwner <- env.tournament.shieldApi currentOwner tour
               } yield Ok(
@@ -398,7 +401,7 @@ final class Tournament(
     Auth { implicit ctx => me =>
       repo byId id flatMap {
         _ ?? {
-          case tour if tour.createdBy == me.id || isGranted(_.ManageTournament) =>
+          case tour if tour.isOrganizer(me.id) || isGranted(_.ManageTournament) =>
             tour.teamBattle ?? { battle =>
               env.team.teamRepo.byOrderedIds(battle.sortedTeamIds) flatMap { teams =>
                 env.user.lightUserApi.preloadMany(teams.map(_.createdBy)) >> {
@@ -424,7 +427,7 @@ final class Tournament(
       repo byId id flatMap {
         _ ?? {
           case tour
-              if (tour.createdBy == me.id || isGranted(_.ManageTournament)) && !tour.isFinished &&
+              if (tour.isOrganizer(me.id) || isGranted(_.ManageTournament)) && !tour.isFinished &&
                 tour.isTeamBattle && tour.isArena =>
             implicit val req = ctx.body
             val bound        = lila.tournament.TeamBattle.DataForm.empty.bindFromRequest()
@@ -514,9 +517,51 @@ final class Tournament(
       }
     }
 
+  def coOrganizersForm(id: String) =
+    Auth { implicit ctx => me =>
+      WithOwnedTournament(id, me) { tour =>
+        env.user.lightUserApi.asyncManyFallback(tour.coOrganizers) map { users =>
+          val form = TournamentForm.coOrganizers.fill(
+            users.map(_.name).mkString(", ") -> tour.coOrganizers.mkString(","),
+          )
+          Ok(html.tournament.form.coOrganizers(tour, form))
+        }
+      }
+    }
+
+  def coOrganizers(id: String) =
+    AuthBody { implicit ctx => me =>
+      WithOwnedTournament(id, me) { tour =>
+        implicit val req = ctx.body
+        TournamentForm.coOrganizers
+          .bindFromRequest()
+          .fold(
+            err => BadRequest(html.tournament.form.coOrganizers(tour, err)).fuccess,
+            { case (input, shown) =>
+              api.setCoOrganizers(
+                tour,
+                shown = TournamentForm.parseUserIds(shown),
+                requested = TournamentForm.parseUserIds(input),
+                me,
+                env.relation.api.fetchBlocks,
+              ) map { ignored =>
+                val redirect = Redirect(routes.Tournament.show(tour.id))
+                if (ignored.isEmpty) redirect.flashSuccess
+                else redirect.flashSuccess(trans.coOrganizersSavedWithoutSome.txt())
+              }
+            },
+          )
+      }
+    }
+
+  def leaveCoOrganizers(id: String) =
+    Auth { _ => me =>
+      api.leaveCoOrganizers(id, me.id) inject Redirect(routes.Tournament.show(id)).flashSuccess
+    }
+
   def terminate(id: String) =
     Auth { implicit ctx => me =>
-      WithEditableTournament(id, me) { tour =>
+      WithOwnedTournament(id, me) { tour =>
         (api kill tour) >>
           (tour.createdBy != me.id) ?? {
             env.mod.logApi.terminateTournament(me.id, tour.name)
@@ -549,11 +594,23 @@ final class Tournament(
       }
     }
 
+  // creator and co-organizers
   private def WithEditableTournament(id: String, me: UserModel)(
       f: Tour => Fu[Result],
   )(implicit ctx: Context): Fu[Result] =
+    WithTournamentOf(id, _ isOrganizer me.id)(f)
+
+  // creator only
+  private def WithOwnedTournament(id: String, me: UserModel)(
+      f: Tour => Fu[Result],
+  )(implicit ctx: Context): Fu[Result] =
+    WithTournamentOf(id, _ isCreator me.id)(f)
+
+  private def WithTournamentOf(id: String, allowed: Tour => Boolean)(
+      f: Tour => Fu[Result],
+  )(implicit ctx: Context): Fu[Result] =
     repo byId id flatMap {
-      case Some(t) if (t.createdBy == me.id && !t.isFinished) || isGranted(_.ManageTournament) =>
+      case Some(t) if (allowed(t) && !t.isFinished) || isGranted(_.ManageTournament) =>
         f(t)
       case Some(t) => Redirect(routes.Tournament.show(t.id)).fuccess
       case _       => notFound

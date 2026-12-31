@@ -80,6 +80,14 @@ export const renderers: Renderers = {
     },
     text: n => i18nFormat('tourArrangements:xAcceptedTime', userFullName(n.content.user)),
   },
+  tournamentCoOrganizer: {
+    html: n =>
+      generic(n, `/tournament/${n.content.id}`, icons.trophy, [
+        h('span', [h('strong', userFullName(n.content.by)), drawTime(n)]),
+        h('span', i18nFormat('madeYouCoOrganizerOfX', n.content.name)),
+      ]),
+    text: n => i18nFormat('xMadeYouCoOrganizerOfY', userFullName(n.content.by), n.content.name),
+  },
   reportedBanned: {
     html: n =>
       generic(n, undefined, icons.infoCircle, [

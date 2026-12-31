@@ -30,6 +30,7 @@ interface CtrlTeamInfo {
 }
 
 const fullOptionalKeys = [
+  'coOrganizers',
   'berserkable',
   'maxGames',
   'verdicts',
@@ -155,7 +156,7 @@ export default class TournamentController {
   };
 
   askReload = (): void => {
-    if (this.joinSpinner || this.isCreator()) xhr.reloadNow(this);
+    if (this.joinSpinner || this.isOrganizer()) xhr.reloadNow(this);
     else setTimeout(() => xhr.reloadSoon(this), randomNumber(5000));
   };
 
@@ -204,7 +205,7 @@ export default class TournamentController {
     }
 
     if (this.activeTab?.() === 'challenges' && data.isFinished) this.activeTab('games');
-    if (data.isFinished) this.playerManagement = false;
+    if (data.isFinished || !this.isOrganizer()) this.playerManagement = false;
 
     sound.end(this.data);
     sound.countDown(this.data);
@@ -245,6 +246,9 @@ export default class TournamentController {
   isArena = (): boolean => this.data.system === 'arena';
 
   isCreator = (): boolean => this.data.createdBy === this.opts.userId;
+  // creator or co-organizer
+  isOrganizer = (): boolean =>
+    this.isCreator() || !!this.data.coOrganizers?.includes(this.opts.userId!);
 
   isCorres = (): boolean => 'days' in this.data.clock;
 

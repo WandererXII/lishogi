@@ -150,6 +150,50 @@ final class TournamentApi(
       }
     }
 
+  private val coOrganizerNotifyLimit = new lila.memo.RateLimit[User.ID](
+    credits = 50,
+    duration = 1 day,
+    key = "tournament.coOrganizer.notify",
+  )
+
+  // `shown` is the list the form was filled with, so that co-organizers
+  // who left since then are not added back
+  // returns the requested users that can't be co-organizers
+  def setCoOrganizers(
+      old: Tournament,
+      shown: List[User.ID],
+      requested: List[User.ID],
+      by: User,
+      hasBlocked: (User.ID, User.ID) => Fu[Boolean],
+  ): Fu[List[User.ID]] = {
+    val candidates = requested.distinct.filterNot(old.isCreator)
+    for {
+      users <- userRepo.enabledByIds(candidates)
+      eligible = users.filterNot(u => u.lame || u.isBot || u.id == User.lishogiId).map(_.id)
+      allowed <- eligible.map(id => hasBlocked(id, old.createdBy).dmap(!_ option id)).sequenceFu
+      accepted = candidates.filter(allowed.flatten.contains) take Tournament.maxCoOrganizers
+      _ <- Sequencing(old.id)(tournamentRepo.byId) { tour =>
+        val updated = tour.editCoOrganizers(shown = shown, accepted = accepted)
+        tournamentRepo.setCoOrganizers(tour.id, updated) >>- {
+          socket.foreach(_.reloadFull(tour.id))
+          if (!by.marks.troll) updated.filterNot(tour.isCoOrganizer).foreach { userId =>
+            coOrganizerNotifyLimit(by.id) {
+              notifier.coOrganizer(tour, userId, tour.createdBy).unit
+            }(())
+          }
+        }
+      }
+    } yield candidates diff accepted
+  }
+
+  def leaveCoOrganizers(tourId: Tournament.ID, userId: User.ID): Funit =
+    Sequencing(tourId)(tournamentRepo.byId) { tour =>
+      tour.isCoOrganizer(userId) ?? {
+        tournamentRepo.setCoOrganizers(tour.id, tour.coOrganizers.filterNot(_ == userId)) >>-
+          socket.foreach(_.reloadFull(tour.id))
+      }
+    }
+
   def teamBattleUpdate(
       tour: Tournament,
       data: TeamBattle.DataForm.Setup,
@@ -325,7 +369,7 @@ final class TournamentApi(
       close: Boolean,
       by: User.ID,
   ): Funit = Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
-    (tour.createdBy == by) ??
+    tour.isOrganizer(by) ??
       tournamentRepo.setClosed(tour.id, close) >>-
       socket.foreach(_.reload(tour.id))
   }
@@ -340,7 +384,12 @@ final class TournamentApi(
       val askedToJoin = tour.candidates.contains(userId) || tour.denied.contains(userId)
       // a kicked player still has a document, so readmitting them takes no extra place
       def hasRoom = if (!accept || tour.notFull) fuTrue else playerRepo.exists(tour.id, userId)
-      (tour.createdBy == by && askedToJoin) ?? hasRoom.flatMap {
+      // co-organizers can't deny the creator
+      def allowed = accept || tour.isCreator(by) || !tour.isCreator(userId)
+      def canProcess =
+        if (askedToJoin && allowed) hasRoom
+        else fuFalse // e.g. already processed by another organizer
+      tour.isOrganizer(by) ?? canProcess.flatMap {
         case false => fuccess(socket.foreach(_.reloadUsers(tour.id, List(by))))
         case true =>
           userRepo.byId(userId) flatMap {
@@ -355,7 +404,7 @@ final class TournamentApi(
                     tour.id,
                     candidates = updatedCandidates,
                     denied = tour.denied,
-                  ) >>- socket.foreach(_.reloadUsers(tour.id, List(userId, by)))
+                  ) >>- socket.foreach(_.reloadUsers(tour.id, userId :: tour.organizerIds))
                 case true =>
                   playerRepo.join(
                     tour.id,
@@ -377,7 +426,7 @@ final class TournamentApi(
                   tour.id,
                   candidates = updatedCandidates,
                   denied = if (tour.denied.contains(userId)) tour.denied else userId :: tour.denied,
-                ) >>- socket.foreach(_.reloadUsers(tour.id, List(userId, by)))
+                ) >>- socket.foreach(_.reloadUsers(tour.id, userId :: tour.organizerIds))
             }
           }
       }
@@ -408,7 +457,7 @@ final class TournamentApi(
                       me.id :: tour.candidates,
                     ) >>-
                       socket.foreach(
-                        _.reloadUsers(tour.id, List(me.id, tour.createdBy)),
+                        _.reloadUsers(tour.id, me.id :: tour.organizerIds),
                       )) inject !tour.candidatesFull
                   def proceedWithTeam(team: Option[String]) =
                     playerRepo.join(
@@ -566,7 +615,7 @@ final class TournamentApi(
       userId: User.ID,
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
-      (tour.createdBy == userId && tour.isOrganized) ?? {
+      (tour.isOrganizer(userId) && tour.isOrganized) ?? {
         (arrIdOpt.fold {
           arrangementRepo.countByTour(tour.id) map { count =>
             (count < Format.Organized.maxGames) ?? {
@@ -609,7 +658,7 @@ final class TournamentApi(
       userId: User.ID,
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
-      (tour.isOrganized && tour.createdBy == userId) ?? {
+      (tour.isOrganized && tour.isOrganizer(userId)) ?? {
         arrangementRepo.byIdAndTour(arrId, tour.id) flatMap {
           _ ?? { arr =>
             (!arr.hasGame) ?? {
@@ -635,7 +684,7 @@ final class TournamentApi(
       userId: User.ID,
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
-      (tour.createdBy == userId) ?? {
+      tour.isOrganizer(userId) ?? {
         arrangementRepo.byIdAndTour(arrId, tour.id) flatMap {
           _ ?? { arr =>
             (arr.gameId.has(gameId)) ?? {
@@ -699,7 +748,7 @@ final class TournamentApi(
       case tour if tour.candidates.contains(userId) =>
         tournamentRepo.setCandidates(tour.id, tour.candidates.filterNot(_ == userId)) >>- socket
           .foreach(
-            _.reloadUsers(tour.id, List(tour.createdBy, userId)),
+            _.reloadUsers(tour.id, userId :: tour.organizerIds),
           )
       case tour if tour.isCreated =>
         playerRepo.remove(tour.id, userId) >> updateNbPlayers(tour.id) >>- {
@@ -785,7 +834,7 @@ final class TournamentApi(
                       cached.arrangement.invalidateArrangements(tour.id)
                       socket.foreach { s =>
                         s.arrangementChange(started)
-                        s.reloadUsers(tour.id, List(userIds._1, userIds._2, tour.createdBy))
+                        s.reloadUsers(tour.id, userIds._1 :: userIds._2 :: tour.organizerIds)
                       }
                     }
                 }
@@ -943,7 +992,9 @@ final class TournamentApi(
       by: User.ID,
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
-      (tour.createdBy == by && !tour.denied.contains(userId)) ?? {
+      // co-organizers can't kick the creator
+      def canKick = tour.isCreator(by) || (tour.isCoOrganizer(by) && !tour.isCreator(userId))
+      (canKick && !tour.denied.contains(userId)) ?? {
         playerRepo.exists(tour.id, userId) flatMap { exists =>
           exists ?? {
             kickOrRemove(tour, userId) >> {

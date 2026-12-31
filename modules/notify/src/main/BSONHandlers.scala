@@ -75,6 +75,9 @@ private object BSONHandlers {
   implicit val ArrangementConfirmationHandler: BSONDocumentHandler[ArrangementConfirmation] =
     Macros.handler[ArrangementConfirmation]
 
+  implicit val TournamentCoOrganizerHandler: BSONDocumentHandler[TournamentCoOrganizer] =
+    Macros.handler[TournamentCoOrganizer]
+
   implicit val PlanStartHandler: BSONDocumentHandler[PlanStart]   = Macros.handler[PlanStart]
   implicit val PlanExpireHandler: BSONDocumentHandler[PlanExpire] = Macros.handler[PlanExpire]
 
@@ -109,6 +112,7 @@ private object BSONHandlers {
           case x: TournamentReminder         => TournamentReminderHandler.writeTry(x).get
           case x: ArrangementReminder        => ArrangementReminderHandler.writeTry(x).get
           case x: ArrangementConfirmation    => ArrangementConfirmationHandler.writeTry(x).get
+          case x: TournamentCoOrganizer      => TournamentCoOrganizerHandler.writeTry(x).get
           case x: GameEnd                    => GameEndHandler.writeTry(x).get
           case x: PausedGame                 => PausedGameHandler.writeTry(x).get
           case x: PlanStart                  => PlanStartHandler.writeTry(x).get
@@ -149,6 +153,7 @@ private object BSONHandlers {
           case "tournamentReminder"  => TournamentReminderHandler.readTry(reader.doc).get
           case "arrangementReminder" => ArrangementReminderHandler.readTry(reader.doc).get
           case "arrangementConfirmation" => ArrangementConfirmationHandler.readTry(reader.doc).get
+          case "tournamentCoOrganizer"   => TournamentCoOrganizerHandler.readTry(reader.doc).get
           case "gameEnd"                 => GameEndHandler.readTry(reader.doc).get
           case "pausedGame"              => PausedGameHandler.readTry(reader.doc).get
           case "planStart"               => PlanStartHandler.readTry(reader.doc).get

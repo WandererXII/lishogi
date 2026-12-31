@@ -910,6 +910,12 @@
 	<string name="offTopicDiscussionForum" comment="Forum category title: talk about subjects other than shogi.">Off-Topic Discussion</string>
 	<string name="kickPlayer" comment="Verb: button for the tournament organizer to remove a player.">Kick player</string>
 	<string name="managePlayers" comment="Verb phrase: button for the tournament creator that opens management of the players. Keep short.">Manage players</string>
+	<string name="coOrganizers" comment="Heading, button and label before a list of usernames: users who help the creator run a tournament. No count is supplied. Keep short.">Co-organisers</string>
+	<string name="coOrganizersHelp" comment="Help below the text box where the tournament creator lists the co-organisers.">Co-organisers can edit the tournament, manage its players and games, and moderate the chat. Only the creator can delete the tournament or change its co-organisers.</string>
+	<string name="coOrganizersSavedWithoutSome" comment="Success notice after saving the co-organisers of a tournament when some entered users were skipped, e.g. closed accounts or bots.">Saved, without the users who can't be co-organisers.</string>
+	<string name="stopCoOrganizing" comment="Verb: button for a co-organiser of a tournament to give up the role. Keep short.">Stop co-organising</string>
+	<string name="madeYouCoOrganizerOfX" comment="Notification line shown under the username of the person who added the reader. %s is the name of a tournament.">made you a co-organiser of « %s ».</string>
+	<string name="xMadeYouCoOrganizerOfY" comment="Browser popup notification text. %1$s is a username, %2$s is the name of a tournament.">%1$s made you a co-organiser of « %2$s ».</string>
 	<string name="notReversible" comment="Warning that an action cannot be undone: confirmation popup on its own, or appended after an action name such as Delete.">Not reversible</string>
 	<string name="shareMainlineUrl" comment="Help text under a URL field on the analysis board: the link contains only the main line of moves, without side variations.">Share mainline URL</string>
 	<string name="tourCreated" comment="Tab title on a user's tournament pages: tournaments created by that user (plural, describes tournaments).">Created</string>

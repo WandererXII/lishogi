@@ -118,8 +118,22 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
   def isUnfinished(tourId: Tournament.ID): Fu[Boolean] =
     coll.exists($id(tourId) ++ unfinishedSelect)
 
-  def isCreator(tourId: Tournament.ID, userId: User.ID) =
-    coll.exists($id(tourId) ++ $doc("createdBy" -> userId))
+  def isOrganizer(tourId: Tournament.ID, userId: User.ID): Fu[Boolean] =
+    coll.exists(
+      $id(tourId) ++ $or($doc("createdBy" -> userId), $doc("coOrganizers" -> userId)),
+    )
+
+  // co-organizers can't time out the creator or each other
+  def canTimeout(tourId: Tournament.ID, userId: User.ID, suspectId: User.ID): Fu[Boolean] =
+    coll.exists(
+      $id(tourId) ++ $or(
+        $doc("createdBy" -> userId),
+        $doc(
+          "createdBy" $ne suspectId,
+          "coOrganizers" -> $doc("$eq" -> userId, "$ne" -> suspectId),
+        ),
+      ),
+    )
 
   def byTeamCursor(teamId: TeamID) =
     coll
@@ -209,6 +223,10 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
 
   def setDenied(tourId: Tournament.ID, denied: List[User.ID]) =
     coll.updateField($id(tourId), "denied", denied).void
+
+  def setCoOrganizers(tourId: Tournament.ID, userIds: List[User.ID]): Funit =
+    if (userIds.isEmpty) coll.unsetField($id(tourId), "coOrganizers").void
+    else coll.updateField($id(tourId), "coOrganizers", userIds).void
 
   def setProcessedCandidate(
       tourId: Tournament.ID,

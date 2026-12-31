@@ -101,6 +101,8 @@ final class NotifyApi(
           repo.hasRecentNotificationsInThread(notification.notifies, topicId)
         case InvitedToStudy(_, _, studyId) =>
           repo.hasRecentStudyInvitation(notification.notifies, studyId)
+        case TournamentCoOrganizer(id, _, _) =>
+          repo.hasRecentCoOrganizer(notification.notifies, id)
         case PrivateMessage(sender, _) =>
           repo.hasRecentPrivateMessageFrom(notification.notifies, sender)
         case _ => fuFalse

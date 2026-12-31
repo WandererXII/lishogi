@@ -196,6 +196,27 @@ final class TournamentForm {
 
 object TournamentForm {
 
+  import play.api.libs.json._
+
+  // `shown` keeps the user ids the form was filled with
+  val coOrganizers = Form(
+    tuple(
+      "coOrganizers" -> text(maxLength = 5000),
+      "shown"        -> text(maxLength = 5000),
+    ),
+  )
+
+  // json from the tag input, or plain comma separated names without js
+  def parseUserIds(input: String): List[User.ID] =
+    scala.util
+      .Try(Json.parse(input))
+      .toOption
+      .flatMap(_.asOpt[List[JsObject]])
+      .fold(input.split(',').toList)(_.flatMap(o => (o \ "value").asOpt[String]))
+      .map(name => User.normalize(name.trim))
+      .filter(_.nonEmpty)
+      .distinct
+
   import shogi.variant._
 
   val minutes =

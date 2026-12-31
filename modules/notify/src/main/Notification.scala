@@ -99,6 +99,12 @@ case class ArrangementConfirmation(
     user: String,
 ) extends NotificationContent("arrangementConfirmation")
 
+case class TournamentCoOrganizer(
+    id: String,
+    name: String,
+    by: String,
+) extends NotificationContent("tournamentCoOrganizer")
+
 case class GameEnd(
     gameId: GameEnd.GameId,
     opponentId: Option[GameEnd.OpponentId],

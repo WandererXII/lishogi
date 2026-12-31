@@ -1001,9 +1001,6 @@ importers:
 
   ui/team:
     dependencies:
-      '@yaireo/tagify':
-        specifier: ^4.39.0
-        version: 4.39.0(prop-types@15.8.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       breakpoint-sass:
         specifier: 'catalog:'
         version: https://codeload.github.com/WandererXII/breakpoint/tar.gz/ec62164affacb6a0ed084b17ec22fe091baf2e47
@@ -1013,16 +1010,6 @@ importers:
       common:
         specifier: workspace:*
         version: link:../common
-      debounce-promise:
-        specifier: ^3.1.2
-        version: 3.1.2
-    devDependencies:
-      '@types/debounce-promise':
-        specifier: ^3.1.9
-        version: 3.1.9
-      '@types/yaireo__tagify':
-        specifier: ^4.27.0
-        version: 4.27.0
 
   ui/tournament:
     dependencies:

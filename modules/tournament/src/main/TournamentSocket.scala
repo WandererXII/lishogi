@@ -108,8 +108,8 @@ final private class TournamentSocket(
       chat,
       logger,
       roomId => _.Tournament(roomId.value).some,
-      localTimeout = Some { (roomId, modId, _) =>
-        tournamentRepo.isCreator(roomId.value, modId)
+      localTimeout = Some { (roomId, modId, suspectId) =>
+        tournamentRepo.canTimeout(roomId.value, modId, suspectId)
       },
       chatBusChan = _.Tournament,
     )
@@ -119,7 +119,7 @@ final private class TournamentSocket(
   private def canChat(tourId: Tournament.ID, userId: User.ID): Fu[Boolean] =
     tournamentRepo byId tourId flatMap {
       case Some(tour) if tour.hasChat =>
-        if (!tour.isPrivate || tour.createdBy == userId) fuTrue
+        if (!tour.isPrivate || tour.isOrganizer(userId)) fuTrue
         else
           playerRepo.exists(tour.id, userId) flatMap {
             case true => fuTrue

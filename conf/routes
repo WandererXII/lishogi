@@ -305,6 +305,9 @@ GET   /tournament/$id<\w{8}>/team/:team       controllers.Tournament.teamInfo(id
 POST  /tournament/$id<\w{8}>/terminate        controllers.Tournament.terminate(id: String)
 GET   /tournament/$id<\w{8}>/edit             controllers.Tournament.edit(id: String)
 POST  /tournament/$id<\w{8}>/edit             controllers.Tournament.update(id: String)
+GET   /tournament/$id<\w{8}>/co-organizers    controllers.Tournament.coOrganizersForm(id: String)
+POST  /tournament/$id<\w{8}>/co-organizers    controllers.Tournament.coOrganizers(id: String)
+POST  /tournament/$id<\w{8}>/co-organizers/leave controllers.Tournament.leaveCoOrganizers(id: String)
 GET   /tournament/$id<\w{8}>/teams            controllers.Tournament.battleTeams(id: String)
 GET   /tournament/help                        controllers.Tournament.help
 GET   /tournament/leaderboard                 controllers.Tournament.leaderboard

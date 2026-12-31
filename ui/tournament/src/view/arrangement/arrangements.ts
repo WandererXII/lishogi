@@ -47,10 +47,10 @@ export function arrangements(ctrl: TournamentController): VNode {
   const trimArrs = arrs.length > maxlength && !expanded;
   const trimmedArrs = trimArrs ? arrs.slice(0, maxlength) : arrs;
 
-  const withNewGameButton = ctrl.isOrganized() && ctrl.isCreator() && !ctrl.data.isFinished;
+  const withNewGameButton = ctrl.isOrganized() && ctrl.isOrganizer() && !ctrl.data.isFinished;
 
   return h('div.slist-wrap', [
-    trimmedArrs.length || (ctrl.isOrganized() && ctrl.isCreator())
+    trimmedArrs.length || (ctrl.isOrganized() && ctrl.isOrganizer())
       ? renderGames(ctrl, trimmedArrs, withNewGameButton)
       : h(
           'div.text.empty-tab',

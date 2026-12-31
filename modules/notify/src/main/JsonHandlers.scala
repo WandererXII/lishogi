@@ -56,6 +56,12 @@ final class JSONHandlers(getLightUser: LightUser.GetterSync) {
             "tid"  -> tid,
             "user" -> getLightUser(user),
           )
+        case TournamentCoOrganizer(id, name, by) =>
+          Json.obj(
+            "id"   -> id,
+            "name" -> name,
+            "by"   -> getLightUser(by),
+          )
         case GameEnd(gameId, opponentId, win) =>
           Json.obj(
             "id"       -> gameId.value,

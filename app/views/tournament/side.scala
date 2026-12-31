@@ -35,7 +35,7 @@ object side {
             separator,
             tour.format.trans,
             (isGranted(_.ManageTournament) || (ctx.userId
-              .has(tour.createdBy) && !tour.isFinished)) option frag(
+              .exists(tour.isOrganizer) && !tour.isFinished)) option frag(
               " ",
               a(href := routes.Tournament.edit(tour.id), title := trans.edit.txt())(
                 iconTag(Icons.gear),
@@ -43,7 +43,7 @@ object side {
             ),
           ),
         ),
-        ctx.userId.has(tour.createdBy) option div(cls := "tour-creator-buttons")(
+        ctx.userId.exists(tour.isOrganizer) option div(cls := "tour-creator-buttons")(
           button(cls := "button button-thin manage-players")(
             trans.managePlayers(),
           ),
@@ -52,6 +52,17 @@ object side {
             href := routes.Tournament.teamBattleEdit(tour.id),
           )(
             trans.team.editTeamBattle(),
+          ),
+          (ctx.userId.exists(tour.isCreator) && !tour.isFinished) option a(
+            cls  := "button button-thin",
+            href := routes.Tournament.coOrganizersForm(tour.id),
+          )(trans.coOrganizers()),
+          ctx.userId.exists(tour.isCoOrganizer) option postForm(
+            action := routes.Tournament.leaveCoOrganizers(tour.id),
+          )(
+            submitButton(cls := "button button-thin button-red confirm")(
+              trans.stopCoOrganizing(),
+            ),
           ),
         ),
         tour.teamBattle map { battle =>
@@ -107,6 +118,11 @@ object side {
           trans.proMode(),
         ),
         !tour.isScheduled option frag(trans.by(showUsernameById(tour.createdBy.some)), br),
+        tour.coOrganizers.nonEmpty option div(cls := "tour-co-organizers")(
+          trans.coOrganizers(),
+          ": ",
+          fragList(tour.coOrganizers.map(id => showUsernameById(id.some))),
+        ),
         frag(
           absClientDateTime(
             tour.startsAt,

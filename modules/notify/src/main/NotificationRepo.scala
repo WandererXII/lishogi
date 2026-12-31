@@ -49,6 +49,15 @@ final private class NotificationRepo(val coll: Coll)(implicit
       ) ++ hasOldOrUnread,
     )
 
+  def hasRecentCoOrganizer(userId: Notification.Notifies, tourId: String): Fu[Boolean] =
+    coll.exists(
+      $doc(
+        "notifies"     -> userId,
+        "content.type" -> "tournamentCoOrganizer",
+        "content.id"   -> tourId,
+      ) ++ hasOldOrUnread,
+    )
+
   def hasRecentNotificationsInThread(
       userId: Notification.Notifies,
       topicId: MentionedInThread.TopicId,
