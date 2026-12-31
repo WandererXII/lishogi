@@ -31,6 +31,19 @@ case class Patron(
   def isLifetime = ~lifetime
 
   def isPatreon = ~patreon
+
+  // What is in effect, first match wins: lifetime and Patreon ignore expiresAt (see Expiration)
+  def describe: String =
+    if (isLifetime) "lifetime, never expires"
+    else if (isPatreon) "Patreon, until cancelled"
+    else
+      expiresAt.fold("no current plan") { date =>
+        val until = s"until ${date.toString("yyyy-MM-dd")}"
+        if (payPal.exists(_.renew)) s"PayPal subscription, $until unless renewed"
+        else if (free.isDefined) s"free month, $until"
+        else if (payPal.isDefined) s"PayPal donation, $until"
+        else s"cancelled Patreon, $until"
+      }
 }
 
 object Patron {

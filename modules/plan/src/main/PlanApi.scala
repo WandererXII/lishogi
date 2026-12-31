@@ -76,39 +76,69 @@ final class PlanApi(
         if (recorded) fuccess(logger.info(s"Paypal charge $txnId of $userId already recorded"))
         else addCharge(charge)
       } >>
-        (userId ?? userRepo.named) flatMap { userOption =>
-          userOption ?? { user =>
-            val payPal = Patron.PayPal(email, subId, DateTime.now)
-            userPatron(user).flatMap {
-              case None =>
-                patronColl.insert.one(
-                  Patron(
-                    _id = Patron.UserId(user.id),
-                    payPal = payPal.some,
-                  ).expireInOneMonth,
-                ) >>
-                  setDbUserPlanOnDonation(user, lila.user.Plan.start) >>
-                  notifier.onStart(user)
-              case Some(patron) =>
-                // a one-time donation doesn't end the running subscription
-                val runningSub = patron.payPal.filter(_.renew && subId.isEmpty)
-                val p2 = patron
-                  .copy(
-                    payPal = runningSub.fold(payPal)(_.copy(lastCharge = payPal.lastCharge)).some,
-                    free = none,
-                  )
-                  .expireInOneMonth
-                // a returning patron (plan inactive) is announced like a new one; renewals
-                // and PayPal retries find the plan already active and are not
-                patronColl.update.one($id(patron.id), p2) >>
-                  setDbUserPlanOnDonation(user, user.plan.enable) >>
-                  (!user.plan.active ?? notifier.onStart(user))
-            } >> {
-              charge.lifetimeWorthy ?? setLifetime(user)
-            } >>- logger.info(s"Charged ${user.username} with paypal: $cents")
-          }
+        (userId ?? userRepo.named) flatMap {
+          _ ?? { applyPaypalCharge(_, charge) }
         }
     }
+
+  // A payment we got no usable IPN for, or that was made while logged off (recorded without user).
+  // Without txnId we can't tell if it is already recorded, so it is always added.
+  def addMissedPaypalCharge(user: User, cents: Cents, txnId: Option[String]): Funit =
+    txnId.??(id => chargeColl.one[Charge]($doc("payPal.txnId" -> id))) flatMap {
+      case Some(charge) if charge.userId.exists(_ != user.id) =>
+        fufail(s"Transaction ${~txnId} is already recorded for ${~charge.userId}")
+      case Some(charge) if charge.cents != cents =>
+        fufail(s"Transaction ${~txnId} is already recorded with amount ${charge.cents}")
+      case Some(charge) =>
+        charge.userId.isEmpty ?? {
+          chargeColl.updateField($id(charge.id), "userId", user.id).void
+        } inject charge
+      case None =>
+        val charge = Charge.make(
+          userId = user.id.some,
+          payPal = Charge
+            .PayPal(ip = none, name = none, email = none, txnId = txnId, subId = none)
+            .some,
+          cents = cents,
+        )
+        addCharge(charge) inject charge
+    } flatMap { applyPaypalCharge(user, _) }
+
+  private def applyPaypalCharge(user: User, charge: Charge): Funit = {
+    val subId = charge.payPal.flatMap(_.subId) map Patron.PayPal.SubId.apply
+    val payPal = Patron.PayPal(
+      email = charge.payPal.flatMap(_.email) map Patron.PayPal.Email.apply,
+      subId = subId,
+      lastCharge = DateTime.now,
+    )
+    userPatron(user).flatMap {
+      case None =>
+        patronColl.insert.one(
+          Patron(
+            _id = Patron.UserId(user.id),
+            payPal = payPal.some,
+          ).expireInOneMonth,
+        ) >>
+          setDbUserPlanOnDonation(user, lila.user.Plan.start) >>
+          notifier.onStart(user)
+      case Some(patron) =>
+        // a one-time donation doesn't end the running subscription
+        val runningSub = patron.payPal.filter(_.renew && subId.isEmpty)
+        val p2 = patron
+          .copy(
+            payPal = runningSub.fold(payPal)(_.copy(lastCharge = payPal.lastCharge)).some,
+            free = none,
+          )
+          .expireInOneMonth
+        // a returning patron (plan inactive) is announced like a new one; renewals
+        // and PayPal retries find the plan already active and are not
+        patronColl.update.one($id(patron.id), p2) >>
+          setDbUserPlanOnDonation(user, user.plan.enable) >>
+          (!user.plan.active ?? notifier.onStart(user))
+    } >> {
+      charge.lifetimeWorthy ?? setLifetime(user)
+    } >>- logger.info(s"Charged ${user.username} with paypal: ${charge.cents}")
+  }
 
   private def setDbUserPlanOnDonation(user: User, plan: lila.user.Plan): Funit =
     setDbUserPlan(user, plan) >>- {
@@ -207,10 +237,10 @@ final class PlanApi(
         .void >>- lightUserApi.invalidate(user.id)
     }
 
-  def setPatreon(user: User, amount: Int): Funit = {
+  def setPatreon(user: User, cents: Cents): Funit = {
     val charge = Charge.make(
       userId = Some(user.id),
-      cents = Cents(amount * 100), // dollars to cents
+      cents = cents,
     )
     addCharge(charge) >>
       setDbUserPlanOnDonation(user, user.plan.enable) >> patronColl.update

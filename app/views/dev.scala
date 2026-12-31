@@ -66,7 +66,7 @@ object dev {
             form3.input(form("command"))(autofocus),
           ),
           h2("Command examples:"),
-          pre("""uptime
+          pre(s"""uptime
 announce 10 minutes Lishogi will restart!
 announce cancel
 delete lishogi database
@@ -75,8 +75,7 @@ team disable foobar
 team enable foobar
 shoginet client create {username}
 gdpr erase {username} forever
-patron lifetime {username}
-patron month {username}
+${lila.plan.PlanCli.usage}
 eval-cache drop 9/9/9/2k6/9/3K5/2P6/9/9 b - 1
 """),
         ),

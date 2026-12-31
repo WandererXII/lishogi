@@ -70,27 +70,5 @@ final class Env(
     expiration.run.unit
   }
 
-  def cli =
-    new lila.common.Cli {
-      def process = {
-        case "patron" :: "lifetime" :: user :: Nil =>
-          userRepo named user flatMap { _ ?? api.setLifetime } inject "ok"
-        // someone donated while logged off.
-        // we cannot bind the charge to the user so they get their precious wings.
-        // instead, give them a free month.
-        case "patron" :: "month" :: user :: Nil =>
-          userRepo named user flatMap { _ ?? api.giveMonth } inject "ok"
-        case "patron" :: "patreon" :: "cancel" :: user :: Nil =>
-          userRepo named user flatMap { _ ?? api.unsetPatreon } inject "ok"
-        case "patron" :: "patreon" :: user :: price :: Nil =>
-          price.toIntOption.filter(_ > 0) match {
-            case None => fuccess(s"Invalid price: $price (whole dollars, > 0)")
-            case Some(p) =>
-              userRepo named user flatMap {
-                case Some(u) => api.setPatreon(u, p) inject "ok"
-                case None    => fuccess("User not found")
-              }
-          }
-      }
-    }
+  def cli: lila.common.Cli = wire[PlanCli]
 }
