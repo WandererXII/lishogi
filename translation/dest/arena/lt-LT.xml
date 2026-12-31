@@ -31,7 +31,7 @@ Kai tik baigiate partiją, grįžkite į turnyro laukiamąjį: tuomet būsite su
   <string name="otherRules">Kitos svarbios taisyklės</string>
   <string name="thereIsACountdown">Jūsų pirmajam ėjimui yra laiko limitas. Jei per šį laiką neatliksite ėjimo, jūsų varžovui bus įskaityta pergalė.</string>
   <plurals name="drawingWithinNbMoves">
-    <item quantity="one">Lygiosios per pirmąjį ėjimą nesuteiks taškų nė vienam žaidėjui.</item>
+    <item quantity="one">Lygiosios per pirmąjį %s ėjimą nesuteiks taškų nė vienam žaidėjui.</item>
     <item quantity="few">Lygiosios per pirmuosius %s ėjimus nesuteiks taškų nė vienam žaidėjui.</item>
     <item quantity="many">Lygiosios per pirmuosius %s ėjimų nesuteiks taškų nė vienam žaidėjui.</item>
     <item quantity="other">Lygiosios per pirmuosius %s ėjimų nesuteiks taškų nė vienam žaidėjui.</item>
@@ -44,7 +44,7 @@ Kai tik baigiate partiją, grįžkite į turnyro laukiamąjį: tuomet būsite su
   <string name="averagePerformance">Average performance</string>
   <string name="averageScore">Average score</string>
   <plurals name="viewAllXTeams">
-    <item quantity="one">View the team</item>
+    <item quantity="one">View all %s teams</item>
     <item quantity="few">View all %s teams</item>
     <item quantity="many">View all %s teams</item>
     <item quantity="other">View all %s teams</item>

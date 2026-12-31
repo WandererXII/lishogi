@@ -23,9 +23,9 @@
     <item quantity="other">Поставили %1$s порука у %2$s</item>
   </plurals>
   <plurals name="playedNbMoves">
-    <item quantity="one">Одиграо\ла %1$s потез</item>
-    <item quantity="few">Одиграо\ла %1$s потеза</item>
-    <item quantity="other">Одиграо\ла %1$s потеза</item>
+    <item quantity="one">Одиграо/ла %1$s потез</item>
+    <item quantity="few">Одиграо/ла %1$s потеза</item>
+    <item quantity="other">Одиграо/ла %1$s потеза</item>
   </plurals>
   <plurals name="inNbCorrespondenceGames">
     <item quantity="one">у %1$s дописној партији</item>

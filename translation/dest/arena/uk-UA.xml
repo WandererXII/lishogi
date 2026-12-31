@@ -33,7 +33,7 @@
   <string name="otherRules">Інші важливі правила</string>
   <string name="thereIsACountdown">Твій перший хід має обмежений час. Якщо не зробиш тоді хід, то віддаш цю гру супернику.</string>
   <plurals name="drawingWithinNbMoves">
-    <item quantity="one">Нічия за один хід не дасть гравцям жодного очка.</item>
+    <item quantity="one">Нічия за перший %s хід не дасть гравцям жодного очка.</item>
     <item quantity="few">Нічия за перші %s ходи не дасть гравцям жодного очка.</item>
     <item quantity="many">Нічия за перші %s ходів не дасть гравцям жодного очка.</item>
     <item quantity="other">Нічия за перші %s ходів не дасть гравцям жодного очка.</item>
@@ -46,7 +46,7 @@
   <string name="averagePerformance">Середній рівень продуктивності</string>
   <string name="averageScore">Середній результат</string>
   <plurals name="viewAllXTeams">
-    <item quantity="one">Переглянути команду</item>
+    <item quantity="one">Переглянути %s команду</item>
     <item quantity="few">Переглянути усі %s команди</item>
     <item quantity="many">Переглянути усі %s команди</item>
     <item quantity="other">Переглянути усі %s команди</item>

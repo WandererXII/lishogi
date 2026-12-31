@@ -202,7 +202,7 @@
 	<string name="rankGrade">Rank</string>
 	<string name="rankX">رتبه:%s</string>
 	<plurals name="rankIsUpdatedEveryNbMinutes">
-		<item quantity="one">رتبه در هر دقیقه بروز می‌شود</item>
+		<item quantity="one">رتبه در هر %s دقیقه به روز می‌شود</item>
 		<item quantity="other">رتبه در هر %s دقیقه به روز می‌شود</item>
 	</plurals>
 	<plurals name="nbPuzzles">

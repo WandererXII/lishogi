@@ -44,6 +44,7 @@
     "ui:format:fix": "biome format --write && prettier --cache --write .",
     "server:run": "./lila.sh",
     "server:i18n": "pnpm -F @bin/utils run trans:dump",
+    "i18n:lint": "pnpm -F @bin/utils run i18n:lint",
     "server:icons": "pnpm -F @bin/utils run icons:dump",
     "server:modules": "pnpm -F @bin/utils run module-deps",
     "ui:modules": "pnpm -F @bin/utils run ui-module-deps",

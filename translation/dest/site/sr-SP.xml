@@ -209,7 +209,7 @@
 	<string name="rankGrade">Rank</string>
 	<string name="rankX">Ранг: %s</string>
 	<plurals name="rankIsUpdatedEveryNbMinutes">
-		<item quantity="one">Ранг се ажурира сваки минут</item>
+		<item quantity="one">Ранг се ажурира сваки %s минут</item>
 		<item quantity="few">Ранг се ажурира сваке %s минуте</item>
 		<item quantity="other">Ранг се ажурира сваких %s минута</item>
 	</plurals>

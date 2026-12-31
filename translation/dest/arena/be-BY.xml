@@ -29,7 +29,7 @@
   <string name="otherRules">Іншыя важныя правілы</string>
   <string name="thereIsACountdown">Тут ёсць зваротны адлік для вашага першага ходу. Калі вы не зробіце ход за гэты час, то перамога будзе прысуджана вашаму суперніку.</string>
   <plurals name="drawingWithinNbMoves">
-    <item quantity="one">Нічыя ў першым ходзе не прынясе балаў ні аднаму з гульцоў.</item>
+    <item quantity="one">Нічыя ў першым %s ходзе не прынясе балаў ні аднаму з гульцоў.</item>
     <item quantity="few">Нічыя ў першых %s хадах не прынясе балаў ні аднаму з гульцоў.</item>
     <item quantity="many">Нічыя ў першых %s хадах не прынясе балаў ні аднаму з гульцоў.</item>
     <item quantity="other">Нічыя ў першых %s хадах не прынясе балаў ні аднаму з гульцоў.</item>
@@ -42,7 +42,7 @@
   <string name="averagePerformance">Average performance</string>
   <string name="averageScore">Average score</string>
   <plurals name="viewAllXTeams">
-    <item quantity="one">View the team</item>
+    <item quantity="one">View all %s teams</item>
     <item quantity="few">View all %s teams</item>
     <item quantity="many">View all %s teams</item>
     <item quantity="other">View all %s teams</item>

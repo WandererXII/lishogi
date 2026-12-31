@@ -216,7 +216,7 @@
 	<string name="rankGrade">Rank</string>
 	<string name="rankX">Reitingas: %s</string>
 	<plurals name="rankIsUpdatedEveryNbMinutes">
-		<item quantity="one">Reitingas atnaujinamas kas minutę</item>
+		<item quantity="one">Reitingas atnaujinamas kas %s minutę</item>
 		<item quantity="few">Reitingas atnaujinamas kas %s minutes</item>
 		<item quantity="many">Reitingas atnaujinamas kas %s minučių</item>
 		<item quantity="other">Reitingas atnaujinamas kas %s minučių</item>

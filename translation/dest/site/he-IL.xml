@@ -714,7 +714,7 @@
 	<string name="keyMoveBackwardOrForward">זוז אחורה/קדימה</string>
 	<string name="keyGoToStartOrEnd">ללכת להתחלה/ לסיום</string>
 	<string name="keyShowOrHideComments">הצג/הסתר הערות</string>
-	<string name="keyEnterOrExitVariation">כנס לגרסה\ צא מגרסה</string>
+	<string name="keyEnterOrExitVariation">כנס לגרסה/צא מגרסה</string>
 	<string name="newTournament">טורניר חדש</string>
 	<string name="tournamentHomeTitle">Shogi tournaments featuring various time controls and variants</string>
 	<string name="tournamentHomeDescription">Play fast-paced shogi tournaments! Join an official scheduled tournament, or create your own. Bullet, Blitz, Classical and more options available for endless shogi fun.</string>

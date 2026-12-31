@@ -216,7 +216,7 @@
 	<string name="rankGrade">Rank</string>
 	<string name="rankX">Ранг: %s</string>
 	<plurals name="rankIsUpdatedEveryNbMinutes">
-		<item quantity="one">Rank is updated every minute</item>
+		<item quantity="one">Rank is updated every %s minutes</item>
 		<item quantity="few">Rank is updated every %s minutes</item>
 		<item quantity="many">Rank is updated every %s minutes</item>
 		<item quantity="other">Рэйтынг абнаўляецца кожныя %s хвілін</item>

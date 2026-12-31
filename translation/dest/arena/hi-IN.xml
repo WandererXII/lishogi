@@ -44,7 +44,7 @@
   <string name="averagePerformance">Average performance</string>
   <string name="averageScore">Average score</string>
   <plurals name="viewAllXTeams">
-    <item quantity="one">View the team</item>
+    <item quantity="one">View all %s teams</item>
     <item quantity="other">View all %s teams</item>
   </plurals>
   <string name="howManyPlayersCanJoin">How many players can join?</string>

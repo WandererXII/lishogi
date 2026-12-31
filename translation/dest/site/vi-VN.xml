@@ -924,7 +924,7 @@ phân tích bằng máy tính, trò chuyện trong ván đấu và có một URL
 	<string name="translationUnavailable">Translation unavailable</string>
 	<string name="newPlayerIntro">Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.</string>
 	<string name="newPlayerRegisterCta">Create an account to unlock all features</string>
-	<string name="newPlayerPreferences"></string>
+	<string name="newPlayerPreferences">Customize the look and feel of the site - piece sets, boards, notation, sounds and more.</string>
 	<string name="newPlayerLearn">Learn how each piece moves, understand the basic rules, and practice with guided lessons.</string>
 	<string name="newPlayerPlayPeople">Play rated or casual games against other players, or challenge your friends.</string>
 	<string name="newPlayerPlayAi">Practice against the computer and choose a difficulty that matches your level.</string>

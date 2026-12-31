@@ -3,31 +3,31 @@
   <string name="activity">Діяльність</string>
   <string name="hostedALiveStream">Провели струм наживо</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">Підтримали lishogi.org на місяць як %2$s</item>
+    <item quantity="one">Підтримали lishogi.org на %1$s місяць як %2$s</item>
     <item quantity="few">Підтримали lishogi.org на %1$s місяці як %2$s</item>
     <item quantity="many">Підтримали lishogi.org на %1$s місяців як %2$s</item>
     <item quantity="other">Підтримали lishogi.org на %1$s місяців як %2$s</item>
   </plurals>
   <plurals name="solvedNbPuzzles">
-    <item quantity="one">Вирішили задачу</item>
+    <item quantity="one">Вирішили %s задачу</item>
     <item quantity="few">Вирішили %s задачі</item>
     <item quantity="many">Вирішили %s задач</item>
     <item quantity="other">Вирішили %s задач</item>
   </plurals>
   <plurals name="playedNbGames">
-    <item quantity="one">Зіграли в %2$s</item>
+    <item quantity="one">Зіграли %1$s раз в %2$s</item>
     <item quantity="few">Зіграли %1$s рази в %2$s</item>
     <item quantity="many">Зіграли %1$s разів в %2$s</item>
     <item quantity="other">Зіграли %1$s разів в %2$s</item>
   </plurals>
   <plurals name="postedNbMessages">
-    <item quantity="one">Оприлюднили допис в %2$s</item>
+    <item quantity="one">Оприлюднили %1$s допис в %2$s</item>
     <item quantity="few">Оприлюднили %1$s дописи в %2$s</item>
     <item quantity="many">Оприлюднили %1$s дописів в %2$s</item>
     <item quantity="other">Оприлюднили %1$s дописів в %2$s</item>
   </plurals>
   <plurals name="playedNbMoves">
-    <item quantity="one">Зробили хід</item>
+    <item quantity="one">Зробили %1$s хід</item>
     <item quantity="few">Зіграно %1$s ходи</item>
     <item quantity="many">Зробили %1$s ходів</item>
     <item quantity="other">Зробили %1$s ходів</item>
@@ -39,25 +39,25 @@
     <item quantity="other">в %1$s заочних іграх</item>
   </plurals>
   <plurals name="completedNbGames">
-    <item quantity="one">Завершили заочну гру</item>
+    <item quantity="one">Завершили %s заочну гру</item>
     <item quantity="few">Завершили %s заочні ігри</item>
     <item quantity="many">Завершили %s заочних ігор</item>
     <item quantity="other">Завершили %s заочних ігор</item>
   </plurals>
   <plurals name="followedNbPlayers">
-    <item quantity="one">Застежили гравця</item>
+    <item quantity="one">Застежили %s гравця</item>
     <item quantity="few">Застежили %s гравця</item>
     <item quantity="many">Застежили %s гравців</item>
     <item quantity="other">Застежили %s гравців</item>
   </plurals>
   <plurals name="gainedNbFollowers">
-    <item quantity="one">Набули нового стежника</item>
+    <item quantity="one">Набули %s нового стежника</item>
     <item quantity="few">Набули %s нових стежників</item>
     <item quantity="many">Набули %s нових стежників</item>
     <item quantity="other">Набули %s нових стежників</item>
   </plurals>
   <plurals name="hostedNbSimuls">
-    <item quantity="one">Провели одночасну гру</item>
+    <item quantity="one">Провели %s одночасну гру</item>
     <item quantity="few">Провели %s одночасні ігри</item>
     <item quantity="many">Провели %s одночасних ігор</item>
     <item quantity="other">Провели %s одночасних ігор</item>
@@ -69,13 +69,13 @@
     <item quantity="other">Мали %s одночасних ігор</item>
   </plurals>
   <plurals name="createdNbStudies">
-    <item quantity="one">Створили новий дослід</item>
+    <item quantity="one">Створили %s новий дослід</item>
     <item quantity="few">Створили %s нові досліди</item>
     <item quantity="many">Створили %s нових дослідів</item>
     <item quantity="other">Створили %s нових дослідів</item>
   </plurals>
   <plurals name="competedInNbTournaments">
-    <item quantity="one">Змагалися в турнірі</item>
+    <item quantity="one">Змагалися в %s турнірі</item>
     <item quantity="few">Змагалися в %s турнірах</item>
     <item quantity="many">Змагалися в %s турнірах</item>
     <item quantity="other">Змагалися в %s турнірах</item>
@@ -88,7 +88,7 @@
   </plurals>
   <string name="signedUp">Записалися на lishogi.org</string>
   <plurals name="joinedNbTeams">
-    <item quantity="one">Долучилися до дружини</item>
+    <item quantity="one">Долучилися до %s дружини</item>
     <item quantity="few">Долучилися до %s дружин</item>
     <item quantity="many">Долучилися до %s дружин</item>
     <item quantity="other">Долучилися до %s дружин</item>
