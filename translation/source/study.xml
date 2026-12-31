@@ -83,7 +83,8 @@
   <string name="practiceWithComputerInfo" comment="Explanation under the analysis mode dropdown when 'Practice with computer' is selected.">Viewers play the position against the computer, which comments on their moves.</string>
   <string name="hideNextMovesInfo" comment="Explanation under the analysis mode dropdown when 'Hide next moves' is selected. The chapter author still sees all moves; the others see a move once it has been reached in the study.">Upcoming moves are hidden from viewers until you reveal them by playing through the chapter.</string>
   <string name="interactiveLessonInfo" comment="Explanation under the analysis mode dropdown when 'Interactive lesson' is selected. The author can add hints and comments for the learner.">Viewers have to find the correct moves themselves, guided by your comments and hints.</string>
-  <string name="chapterX" comment="Default name of a new study chapter, e.g. Chapter 2, and screen reader announcement of the current chapter. %s is a number or a chapter name.">Chapter %s</string>
+  <string name="chapterX" comment="Default name of a new study chapter, e.g. Chapter 2. %s is a number.">Chapter %s</string>
+  <string name="currentChapterX" comment="Screen reader announcement of the current study chapter. %s is the chapter's name, which may itself be e.g. Chapter 2.">Current chapter: %s</string>
   <string name="empty" comment="Short tab label in the new chapter dialog: start with a blank chapter at the normal starting position. Keep short.">Empty</string>
   <string name="startFromInitialPosition" comment="Tooltip of the 'Empty' tab in the new chapter dialog.">Start from initial position</string>
   <string name="editor" comment="Short tab label in the new chapter dialog: set up a position with the board editor. Noun.">Editor</string>

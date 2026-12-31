@@ -355,6 +355,7 @@ declare global {
     | 'study:studyByX'
     | 'study:startAtX'
     | 'study:chapterX'
+    | 'study:currentChapterX'
     | 'study:loadAGameFromX'
     | 'study:xTeamTag'
     | 'study:xStudy'

@@ -2397,6 +2397,7 @@ object I18nKeys {
     val `hideNextMovesInfo` = new I18nKey("study:hideNextMovesInfo")
     val `interactiveLessonInfo` = new I18nKey("study:interactiveLessonInfo")
     val `chapterX` = new I18nKey("study:chapterX")
+    val `currentChapterX` = new I18nKey("study:currentChapterX")
     val `empty` = new I18nKey("study:empty")
     val `startFromInitialPosition` = new I18nKey("study:startFromInitialPosition")
     val `editor` = new I18nKey("study:editor")

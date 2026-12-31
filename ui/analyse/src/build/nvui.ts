@@ -48,7 +48,7 @@ function main(redraw: Redraw) {
       const variantNope = !supportedVariant(d.game.variant.key) && i18n('nvui:variantNotSupported');
       const chapter = ctrl.study?.currentChapter();
       if (chapter && lastChapterId && chapter.id !== lastChapterId)
-        setTimeout(() => notify.set(i18nFormat('study:chapterX', chapter.name)), 0);
+        setTimeout(() => notify.set(i18nFormat('study:currentChapterX', chapter.name)), 0);
       const gamebook = ctrl.gamebookPlay();
       const lessonState = gamebook?.state;
       if (lessonState) {
@@ -516,7 +516,7 @@ function renderChapters(study: StudyCtrl): MaybeVNodes {
   const chapters = study.chapters.list();
   return [
     h('h2', i18nPluralSame('study:nbChapters', chapters.length)),
-    current ? h('p', i18nFormat('study:chapterX', current.name)) : null,
+    current ? h('p', i18nFormat('study:currentChapterX', current.name)) : null,
     chapters.length > 1
       ? h(
           'ul.chapters',
