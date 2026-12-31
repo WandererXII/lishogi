@@ -59,7 +59,7 @@ object layout {
           a(href := routes.Plan.index)(trans.patron.lishogiPatron()),
           div(cls := "sep"),
           a(activeCls("oauth.token"), href := routes.OAuthToken.index)(
-            "API Access tokens",
+            trans.oauth.apiAccessTokens(),
           ),
           div(cls := "sep"),
           a(activeCls("close"), href := routes.Account.close)(

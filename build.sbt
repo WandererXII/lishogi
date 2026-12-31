@@ -52,7 +52,7 @@ lazy val i18nM = module("i18n", Seq(commonM)).settings(
     MessageCompiler(
       sourceDir = new File("translation/source"),
       destDir = new File("translation/dest"),
-      dbs = Seq("activity", "arena", "article", "broadcast", "coach", "contact", "coordinates", "emails", "faq", "insights", "lag", "learn", "nvui", "patron", "perfStat", "pieces", "preferences", "puzzle", "puzzleTheme", "search", "settings", "site", "storm", "streamer", "study", "team", "tfa", "tourArrangements", "tourname"),
+      dbs = Seq("activity", "arena", "article", "broadcast", "coach", "contact", "coordinates", "emails", "faq", "insights", "lag", "learn", "nvui", "oauth", "patron", "perfStat", "pieces", "preferences", "puzzle", "puzzleTheme", "search", "settings", "site", "storm", "streamer", "study", "team", "tfa", "tourArrangements", "tourname"),
       compileTo = (Compile / sourceManaged).value
     )
   }.taskValue

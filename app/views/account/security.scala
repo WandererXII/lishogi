@@ -95,7 +95,7 @@ object security {
             strong(client.origin),
             p(cls := "ua")(
               if (client.scopes.nonEmpty)
-                trans.thirdPartyAppPermissionsX(client.scopes.map(_.name).mkString(", "))
+                trans.thirdPartyAppPermissionsX(views.html.oAuth.bits.scopeNames(client.scopes))
               else trans.thirdPartyAppPublicData(),
             ),
             client.usedAt map { usedAt =>
@@ -117,14 +117,13 @@ object security {
       (personalAccessTokens > 0) option tr(
         td(cls := "icon")(span(cls := "is-green", dataIcon := Icons.tools)),
         td(cls := "info")(
-          strong("Personal access tokens"),
-          " can be used to access your account. Revoke any that you do not recognize.",
+          trans.oauth.personalTokensSecurityX(strong(trans.oauth.personalAccessTokens())),
         ),
         td(
           a(
             href     := routes.OAuthToken.index,
             cls      := "button",
-            title    := "API access tokens",
+            title    := trans.oauth.apiAccessTokens.txt(),
             dataIcon := Icons.patron,
           ),
         ),

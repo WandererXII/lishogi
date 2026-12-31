@@ -12,6 +12,7 @@ import scalatags.Text.all.stringFrag
 import lila.api.Context
 import lila.app._
 import lila.common.HTTPRequest
+import lila.i18n.{ I18nKeys => trans }
 import lila.oauth.AccessTokenRequest
 import lila.oauth.AuthorizationRequest
 import lila.oauth.Protocol
@@ -34,7 +35,9 @@ final class OAuth(env: Env) extends LilaController(env) {
       case Validated.Valid(prompt) => f(prompt)
       case Validated.Invalid(error) =>
         BadRequest(
-          html.site.message("Bad authorization request")(stringFrag(error.description)),
+          html.site.message(trans.oauth.badAuthorizationRequest.txt())(
+            stringFrag(error.description),
+          ),
         ).fuccess
     }
 
@@ -44,7 +47,9 @@ final class OAuth(env: Env) extends LilaController(env) {
         prompt.validScopes match {
           case Validated.Invalid(error) =>
             BadRequest(
-              html.site.message("Bad authorization request")(stringFrag(error.description)),
+              html.site.message(trans.oauth.badAuthorizationRequest.txt())(
+                stringFrag(error.description),
+              ),
             ).fuccess
           case Validated.Valid(scopes) =>
             fuccess(

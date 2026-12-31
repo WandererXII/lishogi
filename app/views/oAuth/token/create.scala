@@ -9,12 +9,14 @@ import lila.app.ui.ScalatagsTemplate._
 
 object create {
 
+  import trans.oauth._
+
   def apply(
       form: Form[lila.oauth.OAuthTokenForm.Data],
       me: lila.user.User,
   )(implicit ctx: Context) = {
 
-    val title = "New personal API access token"
+    val title = newPersonalToken.txt()
 
     // form.value is empty after a failed binding
     val selectedScopes = {
@@ -27,24 +29,23 @@ object create {
         h1(title),
         postForm(cls := "form3", action := routes.OAuthToken.create)(
           div(cls := "form-group")(
-            "Personal access tokens function like ordinary Lishogi OAuth access tokens. ",
-            "They can be used to authenticate to the API with an \"Authorization: Bearer\" header.",
+            personalTokensHelpX(code("Authorization: Bearer")),
           ),
           form3.group(
             form("description"),
-            raw("Token description"),
-            help = raw("For you to remember what this token is for").some,
+            tokenDescription(),
+            help = tokenDescriptionHelp().some,
           )(form3.input(_)),
           br,
           br,
-          h2("Scopes define the access for personal tokens:"),
+          h2(scopesHeading()),
           div(cls := "scopes")(
             lila.oauth.OAuthScope.allButWeb.map { scope =>
               val disabledReason =
                 if (me.noBot && scope == lila.oauth.OAuthScope.Bot.Play && me.count.game > 0)
-                  "You already have played games!".some
+                  alreadyPlayedGames.txt().some
                 else if (me.isBot && scope == lila.oauth.OAuthScope.Board.Play)
-                  "Bot accounts can't use the Board API".some
+                  botsCannotUseBoardApi.txt().some
                 else none
               val id = s"oauth-scope-${scope.key.replace(":", "_")}"
               div(
@@ -58,13 +59,13 @@ object create {
                   ),
                 ),
                 label(`for` := id, st.title := disabledReason)(
-                  scope.name,
+                  views.html.oAuth.bits.scopeName(scope),
                 ),
               )
             },
           ),
           form3.actions(
-            a(href := routes.OAuthToken.index)("Cancel"),
+            a(href := routes.OAuthToken.index)(trans.cancel()),
             form3.submit(trans.apply()),
           ),
           br,
@@ -72,18 +73,17 @@ object create {
             val url =
               s"${netBaseUrl}${routes.OAuthToken.create}?scopes[]=challenge:write&scopes[]=preference:read&description=Prefilled+token+example"
             frag(
-              h2("Note for the attention of developers only:"),
+              h2(forDevelopersOnly()),
               p(
-                "It is possible to pre-fill this form by tweaking the query parameters of the URL.",
+                prefillForm(),
                 br,
-                "For example: ",
-                a(href := url)(url),
+                forExampleX(a(href := url)(url)),
                 br,
-                "ticks the challenge:write and preference:read permissions, and sets the token description.",
+                prefillResultXY(code("challenge:write"), code("preference:read")),
                 br,
-                "The permission codes can be found in the HTML code of the form.",
+                permissionCodes(),
                 br,
-                "Giving these pre-filled URLs to your users will help them get the right token permissions.",
+                prefillBenefit(),
               ),
             )
           },

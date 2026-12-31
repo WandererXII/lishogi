@@ -9,63 +9,61 @@ import lila.oauth.OAuthScope
 import lila.user.User
 
 object authorize {
+
+  import trans.oauth.{ authorize => authorizeVerb, _ }
+
   def apply(prompt: AuthorizationRequest.Prompt, scopes: List[OAuthScope], me: User)(implicit
       ctx: Context,
   ) =
     views.html.base.layout(
-      title = "Authorization",
+      title = authorization.txt(),
       moreCss = cssTag("user.oauth"),
       moreJs = jsTag("user.oauth-authorize"),
     ) {
       main(cls := "oauth box box-pad")(
         h1(dataIcon := Icons.lock, cls := "text")(
-          if (prompt.isMobileApp) "Sign in to the Lishogi app" else "Authorize third party",
+          if (prompt.isMobileApp) signInToApp() else authorizeThirdParty(),
         ),
         postForm(
           if (prompt.isMobileApp) mobileApp(me) else thirdParty(prompt, scopes, me),
           form3.actions(
-            a(href := prompt.cancelUrl)("Cancel"),
-            submitButton(cls := "button", disabled := true, id := "oauth-authorize")("Authorize"),
+            a(href := prompt.cancelUrl)(trans.cancel()),
+            submitButton(cls := "button", disabled := true, id := "oauth-authorize")(
+              authorizeVerb(),
+            ),
           ),
         ),
       )
     }
 
-  private def mobileApp(me: User) =
+  private def mobileApp(me: User)(implicit ctx: Context) =
     frag(
-      p("The Lishogi app will be signed in as ", strong(me.username), "."),
-      p(cls := "warning")(
-        "Only continue if you just tapped Sign in or Register in the Lishogi app.",
-      ),
+      p(appSignedInAsX(strong(me.username))),
+      p(cls := "warning")(appSignInWarning()),
     )
 
   private def thirdParty(
       prompt: AuthorizationRequest.Prompt,
       scopes: List[OAuthScope],
       me: User,
-  ) =
+  )(implicit ctx: Context) =
     frag(
       p(
-        strong(code(prompt.redirectUri.clientOrigin)),
-        " wants to access your ",
-        strong(me.username),
-        " account:",
+        xWantsToAccessAccountY(
+          strong(code(prompt.redirectUri.clientOrigin)),
+          strong(me.username),
+        ),
       ),
-      if (scopes.isEmpty) ul(li("Only public data"))
+      if (scopes.isEmpty) ul(li(onlyPublicData()))
       else
         ul(
           scopes map { scope =>
-            li(scope.name)
+            li(bits.scopeName(scope))
           },
         ),
-      p(cls := "warning")(
-        "Not owned or operated by lishogi.org",
-      ),
+      p(cls := "warning")(notOperatedByLishogi()),
       p(
-        "This prompt will redirect to ",
-        code(
-          prompt.redirectUri.withoutQuery,
-        ),
+        redirectToX(code(prompt.redirectUri.withoutQuery)),
       ),
     )
 }

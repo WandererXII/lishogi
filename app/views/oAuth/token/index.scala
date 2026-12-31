@@ -8,11 +8,13 @@ import lila.app.ui.ScalatagsTemplate._
 
 object index {
 
+  import trans.oauth._
+
   def apply(tokens: List[lila.oauth.AccessToken], created: Option[lila.common.Bearer] = None)(
       implicit ctx: Context,
   ) = {
 
-    val title = "Personal API access tokens"
+    val title = personalApiAccessTokens.txt()
 
     views.html.account.layout(title = title, active = "oauth.token")(
       div(cls := "account oauth box")(
@@ -22,40 +24,33 @@ object index {
             submitButton(
               cls      := "button button-green text",
               dataIcon := Icons.createNew,
-            )("New access token"),
+            )(newAccessToken()),
           ),
         ),
         p(cls := "box__pad")(
-          "You can make OAuth requests without going through the authorization code flow.",
+          withoutAuthorizationCodeFlow(),
           br,
           br,
-          "Instead, ",
-          a(href := routes.OAuthToken.create)("generate a personal token"),
-          " that you can directly use in API requests.",
+          insteadX(a(href := routes.OAuthToken.create)(generatePersonalToken())),
           br,
           br,
-          "Be careful, these tokens are like passwords so you should guard them carefully. ",
-          "The advantage to using a token over putting your password into a script is that a token can be revoked, ",
-          "and you can generate lots of them.",
+          guardTokensCarefully(),
           br,
           br,
-          "Here's a ",
-          a(href := "https://github.com/lichess-org/api/tree/master/example/oauth-personal-token")(
-            "personal token app example",
+          exampleXAndDocumentationY(
+            a(
+              href := "https://github.com/lichess-org/api/tree/master/example/oauth-personal-token",
+            )(
+              personalTokenAppExample(),
+            ),
+            a(href := routes.Api.index)(apiDocumentation()),
           ),
-          " and the ",
-          a(href := routes.Api.index)("API documentation (WIP)"),
-          ".",
         ),
         created.map { plain =>
           div(cls := "box__pad brand")(
             iconTag(Icons.correct)(cls := "is-green"),
             div(
-              p(
-                "Make sure to copy your new personal access token now.",
-                br,
-                "You won’t be able to see it again!",
-              ),
+              p(copyTokenNow()),
               code(plain.secret),
             ),
           )
@@ -64,24 +59,24 @@ object index {
           tokens.map { t =>
             tr(
               td(
-                strong(t.description | "Unnamed"),
+                strong(t.description | unnamedToken.txt()),
                 br,
-                em(t.scopes.map(_.name).mkString(", ")),
+                em(views.html.oAuth.bits.scopeNames(t.scopes)),
               ),
               td(cls := "date")(
                 t.createdAt.map { created =>
-                  frag("Created ", momentFromNow(created), br)
+                  frag(createdX(momentFromNow(created)), br)
                 },
                 t.usedAt.map { used =>
-                  frag("Last used ", momentFromNow(used))
+                  trans.lastUsedX(momentFromNow(used))
                 },
               ),
               td(cls := "action")(
                 postForm(action := routes.OAuthToken.delete(t.id.value))(
                   submitButton(
                     cls      := "button button-red button-empty confirm",
-                    st.title := "Delete this access token",
-                  )("Delete"),
+                    st.title := deleteToken.txt(),
+                  )(trans.delete()),
                 ),
               ),
             )

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+  <string name="authorization" comment="Noun: browser title of the page where the user allows an external application to access their account.">Authorisation</string>
+  <string name="badAuthorizationRequest" comment="Error page heading: the external application sent an invalid request. A technical description in English follows.">Bad authorisation request</string>
+  <string name="authorizeThirdParty" comment="Heading of the authorisation page. Imperative. The third party is an external application or website that is not part of Lishogi.">Authorise third party</string>
+  <string name="authorize" comment="Verb: button that gives the application access to the account.">Authorise</string>
+  <string name="signInToApp" comment="Heading of the authorisation page when the request comes from the official Lishogi mobile app. Imperative.">Sign in to the Lishogi app</string>
+  <string name="appSignedInAsX" comment="Authorisation page for the mobile app. %s is the username.">The Lishogi app will be signed in as %s.</string>
+  <string name="appSignInWarning" comment="Warning on the authorisation page for the mobile app, protecting against phishing. 'Sign in' and 'Register' are buttons in the app.">Only continue if you just tapped Sign in or Register in the Lishogi app.</string>
+  <string name="xWantsToAccessAccountY" comment="Authorisation page, followed by a list of permissions. %1$s is the web address of the external application, %2$s is the username of the reader.">%1$s wants to access your %2$s account:</string>
+  <string name="onlyPublicData" comment="Only item of the permission list when the external application asks for no special permissions.">Only public data</string>
+  <string name="notOperatedByLishogi" comment="Warning on the authorisation page about the external application. Keep lishogi.org as it is.">Not owned or operated by lishogi.org</string>
+  <string name="redirectToX" comment="Authorisation page. 'This prompt' is the page itself: after a choice is made, the browser goes to %s, a web address.">This prompt will redirect to %s</string>
+  <string name="apiAccessTokens" comment="Account menu link and tooltip. An API access token is a secret code that lets a script or program use the account.">API access tokens</string>
+  <string name="personalApiAccessTokens" comment="Title and heading of the page listing the access tokens the user has created.">Personal API access tokens</string>
+  <string name="personalAccessTokens" comment="Security page, inserted in bold at the start of 'personalTokensSecurityX'.">Personal access tokens</string>
+  <string name="personalTokensSecurityX" comment="Security page. %s is 'Personal access tokens' in bold.">%s can be used to access your account. Revoke any that you do not recognise.</string>
+  <string name="newAccessToken" comment="Button that opens the form for a new access token.">New access token</string>
+  <string name="withoutAuthorizationCodeFlow" comment="First sentence on the access token page, for developers. The authorisation code flow is the standard OAuth sign-in procedure.">You can make OAuth requests without going through the authorisation code flow.</string>
+  <string name="insteadX" comment="Follows 'You can make OAuth requests without going through the authorisation code flow'. %s is the link 'generate a personal token'.">Instead, %s that you can directly use in API requests.</string>
+  <string name="generatePersonalToken" comment="Link text inserted into 'Instead, %s that you can directly use in API requests'.">generate a personal token</string>
+  <string name="guardTokensCarefully" comment="Warning on the access token page.">Be careful, these tokens are like passwords so you should guard them carefully. The advantage to using a token over putting your password into a script is that a token can be revoked, and you can generate lots of them.</string>
+  <string name="exampleXAndDocumentationY" comment="Access token page. %1$s is the link 'personal token app example', %2$s is the link 'API documentation (WIP)'.">Here's a %1$s and the %2$s.</string>
+  <string name="personalTokenAppExample" comment="Link text inserted into 'Here's a %1$s and the %2$s': example code of an application using a personal token.">personal token app example</string>
+  <string name="apiDocumentation" comment="Link text inserted into 'Here's a %1$s and the %2$s'. WIP means work in progress.">API documentation (WIP)</string>
+  <string name="copyTokenNow" comment="Shown above a newly created access token. Keep the line break.">Make sure to copy your new personal access token now.
+You won't be able to see it again!</string>
+  <string name="unnamedToken" comment="Shown in the token list in place of a missing description of an access token.">Unnamed</string>
+  <string name="createdX" comment="Token list: when an access token was created. %s is a relative time such as '3 days ago'.">Created %s</string>
+  <string name="deleteToken" comment="Tooltip on the delete button in the token list. Imperative.">Delete this access token</string>
+  <string name="newPersonalToken" comment="Title and heading of the form for a new access token.">New personal API access token</string>
+  <string name="personalTokensHelpX" comment="Introduction above the new access token form, for developers. %s is the literal text of an HTTP header, Authorization: Bearer.">Personal access tokens function like ordinary Lishogi OAuth access tokens. They can be used to authenticate to the API with an %s header.</string>
+  <string name="tokenDescription" comment="Form field label: the user's own note about the access token.">Token description</string>
+  <string name="tokenDescriptionHelp" comment="Help below the token description field.">For you to remember what this token is for</string>
+  <string name="scopesHeading" comment="Heading above the list of permissions in the new access token form. Scopes are the permissions a token has.">Scopes define the access for personal tokens:</string>
+  <string name="alreadyPlayedGames" comment="Tooltip explaining why the bot permission cannot be chosen: only accounts without any games can become bots.">You have already played games!</string>
+  <string name="botsCannotUseBoardApi" comment="Tooltip explaining why the board permission cannot be chosen by a bot account. Board API is a technical name.">Bot accounts can't use the Board API</string>
+  <string name="forDevelopersOnly" comment="Heading of a technical note below the new access token form.">Note for the attention of developers only:</string>
+  <string name="prefillForm" comment="Technical note below the new access token form.">It is possible to pre-fill this form by tweaking the query parameters of the URL.</string>
+  <string name="forExampleX" comment="Technical note below the new access token form. %s is a link showing its full web address.">For example: %s</string>
+  <string name="prefillResultXY" comment="Technical note, describes the effect of the example link on the line above. %1$s and %2$s are permission codes such as challenge:write.">This link ticks the %1$s and %2$s permissions, and sets the token description.</string>
+  <string name="permissionCodes" comment="Technical note below the new access token form.">The permission codes can be found in the HTML code of the form.</string>
+  <string name="prefillBenefit" comment="Technical note below the new access token form.">Giving these pre-filled URLs to your users will help them get the right token permissions.</string>
+  <string name="scopePreferenceRead" comment="Permission in a list: what a token or an external application may do. All scope strings share the same grammatical form. Preferences are the account settings.">Read preferences</string>
+  <string name="scopePreferenceWrite" comment="Permission in a list: change the account settings.">Write preferences</string>
+  <string name="scopeEmailRead" comment="Permission in a list.">Read email address</string>
+  <string name="scopeChallengeRead" comment="Permission in a list. Challenges are invitations to play a game.">Read incoming challenges</string>
+  <string name="scopeChallengeWrite" comment="Permission in a list. Challenges are invitations to play a game.">Create, accept, decline challenges</string>
+  <string name="scopeStudyRead" comment="Permission in a list. Studies are shared analysis boards.">Read private studies and broadcasts</string>
+  <string name="scopeStudyWrite" comment="Permission in a list. Studies are shared analysis boards.">Create, update, delete studies and broadcasts</string>
+  <string name="scopeTournamentWrite" comment="Permission in a list.">Create tournaments</string>
+  <string name="scopePuzzleRead" comment="Permission in a list: see which puzzles the user has solved.">Read puzzle activity</string>
+  <string name="scopeTeamRead" comment="Permission in a list.">Read private team information</string>
+  <string name="scopeTeamWrite" comment="Permission in a list.">Join, leave, and manage teams</string>
+  <string name="scopeMsgWrite" comment="Permission in a list.">Send private messages to other players</string>
+  <string name="scopeBoardPlay" comment="Permission in a list. Board API is a technical name: the interface for people playing through external boards and applications.">Play games with the board API</string>
+  <string name="scopeBotPlay" comment="Permission in a list. Bot API is a technical name: the interface for computer players.">Play games with the bot API</string>
+  <string name="scopeWebLogin" comment="Permission in a list: sign in to the website on behalf of the user.">Create authenticated website sessions</string>
+  <string name="scopeWebMobile" comment="Permission in a list, shown for the official mobile app. 'You' is the reader.">Act as you in the Lishogi mobile app</string>
+</resources>

@@ -1,59 +1,58 @@
 package lila.oauth
 
-sealed abstract class OAuthScope(val key: String, val name: String) {
+sealed abstract class OAuthScope(val key: String) {
   override def toString = s"Scope($key)"
 }
 
 object OAuthScope {
 
   object Preference {
-    case object Read  extends OAuthScope("preference:read", "Read preferences")
-    case object Write extends OAuthScope("preference:write", "Write preferences")
+    case object Read  extends OAuthScope("preference:read")
+    case object Write extends OAuthScope("preference:write")
   }
 
   object Email {
-    case object Read extends OAuthScope("email:read", "Read email address")
+    case object Read extends OAuthScope("email:read")
   }
 
   object Challenge {
-    case object Read  extends OAuthScope("challenge:read", "Read incoming challenges")
-    case object Write extends OAuthScope("challenge:write", "Create, accept, decline challenges")
+    case object Read  extends OAuthScope("challenge:read")
+    case object Write extends OAuthScope("challenge:write")
   }
 
   object Study {
-    case object Read extends OAuthScope("study:read", "Read private studies and broadcasts")
-    case object Write
-        extends OAuthScope("study:write", "Create, update, delete studies and broadcasts")
+    case object Read  extends OAuthScope("study:read")
+    case object Write extends OAuthScope("study:write")
   }
 
   object Tournament {
-    case object Write extends OAuthScope("tournament:write", "Create tournaments")
+    case object Write extends OAuthScope("tournament:write")
   }
 
   object Puzzle {
-    case object Read extends OAuthScope("puzzle:read", "Read puzzle activity")
+    case object Read extends OAuthScope("puzzle:read")
   }
 
   object Team {
-    case object Read  extends OAuthScope("team:read", "Read private team information")
-    case object Write extends OAuthScope("team:write", "Join, leave, and manage teams")
+    case object Read  extends OAuthScope("team:read")
+    case object Write extends OAuthScope("team:write")
   }
 
   object Msg {
-    case object Write extends OAuthScope("msg:write", "Send private messages to other players")
+    case object Write extends OAuthScope("msg:write")
   }
 
   object Board {
-    case object Play extends OAuthScope("board:play", "Play games with the board API")
+    case object Play extends OAuthScope("board:play")
   }
 
   object Bot {
-    case object Play extends OAuthScope("bot:play", "Play games with the bot API")
+    case object Play extends OAuthScope("bot:play")
   }
 
   object Web {
-    case object Login  extends OAuthScope("web:login", "Create authenticated website sessions")
-    case object Mobile extends OAuthScope("web:mobile", "Act as you in the Lishogi mobile app")
+    case object Login  extends OAuthScope("web:login")
+    case object Mobile extends OAuthScope("web:mobile")
   }
 
   case class Scoped(user: lila.user.User, scopes: List[OAuthScope])

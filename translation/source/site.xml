@@ -1079,7 +1079,7 @@
 	<string name="checkYourRecoveryEmail" comment="Link text inserted into 'make sure to %1$s and %2$s'.">check your recovery email address</string>
 	<string name="changeYourPassword" comment="Link text inserted into 'make sure to %1$s and %2$s'.">change your password</string>
 	<string name="currentSession" comment="Security page: marks the device the reader is using now. Uppercase in English, shown in square brackets.">CURRENT</string>
-	<string name="thirdPartyAppPermissionsX" comment="Security page: an external application connected to the account. %s is a list of permissions in English.">Third party application with permissions: %s</string>
+	<string name="thirdPartyAppPermissionsX" comment="Security page: an external application connected to the account. %s is a list of permissions, translated in the oauth category.">Third party application with permissions: %s</string>
 	<string name="thirdPartyAppPublicData" comment="Security page: an external application connected to the account that has no special permissions.">Third party application using only public data.</string>
 	<string name="lastUsedX" comment="Security page: when an application last accessed the account. %s is a relative time such as '3 days ago'.">Last used %s</string>
 	<string name="revoke" comment="Tooltip on a button that takes access to the account away from an external application. Imperative.">Revoke</string>
