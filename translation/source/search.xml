@@ -19,7 +19,7 @@
 	<string name="source" comment="Noun, row label in the game search form: where the game came from (lobby, friend challenge, tournament, import and so on).">Source</string>
 	<string name="nbTurns" comment="Row label in the game search form: number of moves played in the game (shogi move count, single moves).">Number of turns</string>
 	<string name="result" comment="Noun: how a game ended (checkmate, resignation, time out etc.). Row label in game search and a data dimension in player statistics.">Result</string>
-	<string name="winnerColor" comment="Row label in the game search form: which side won (Sente or Gote).">Winner color</string>
+	<string name="winnerColor" comment="Row label in the game search form: which side won (Sente or Gote).">Winner colour</string>
 	<string name="date" comment="Noun, calendar date: row label and sort option in game search, column heading in tournament lists, placeholder of a date field.">Date</string>
 	<string name="moves" comment="Sort option in game search: by number of moves in the game (plural noun).">Moves</string>
 	<string name="sortBy" comment="Label before the sort field and sort order dropdowns in game search.">Sort by</string>

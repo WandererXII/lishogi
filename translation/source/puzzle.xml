@@ -12,7 +12,7 @@
   <string name="voteToLoadNextOne" comment="Instruction under the did you like this puzzle question: casting a thumbs vote loads the next puzzle.">Vote to load the next one!</string>
   <string name="yourPuzzleRatingX" comment="Puzzle sidebar. %s is the reader rating number, possibly with a gain or loss such as 1520 +12, shown in bold.">Your puzzle rating: %s</string>
   <string name="findTheBestMoveForX" comment="Puzzle and study lesson instruction. %s is the side to move as a color name (Sente, Gote, Black, White, Shitate, Uwate, or 先手/後手), capitalized if at the start. Also used in the page preview description.">Find the best move for %s.</string>
-  <string name="toGetPersonalizedPuzzles" comment="Puzzle sidebar text for visitors who are not logged in, followed by a sign up button.">To get personalized puzzles:</string>
+  <string name="toGetPersonalizedPuzzles" comment="Puzzle sidebar text for visitors who are not logged in, followed by a sign up button.">To get personalised puzzles:</string>
   <string name="puzzleId" comment="Puzzle sidebar line and title of the report puzzle popup. %s is the puzzle id with a hash, e.g. #x7Kp2 (a link in the sidebar).">Puzzle %s</string>
   <string name="puzzleOfTheDay" comment="Caption on the embeddable mini board that shows the daily puzzle.">Puzzle of the day</string>
   <string name="clickToSolve" comment="Hover tooltip on the embedded daily puzzle board, inviting the reader to click and solve it.">Click to solve</string>
@@ -41,7 +41,7 @@
   <string name="puzzleDashboard" comment="Page title, side menu link and top menu link: page with the player puzzle statistics. Also shown as username - title.">Puzzle dashboard</string>
   <string name="puzzleDashboardSubtitle" comment="Subtitle of the puzzle dashboard page: three short imperatives to the reader.">Train, analyse, improve</string>
   <string name="improvementAreas" comment="Noun phrase: title and side menu link of the dashboard page listing themes the player is weakest at. Also shown as username - title.">Improvement areas</string>
-  <string name="improvementAreasSubtitle" comment="Subtitle of the improvement areas page. These refers to puzzle themes; train is imperative.">Train these to optimize your progress!</string>
+  <string name="improvementAreasSubtitle" comment="Subtitle of the improvement areas page. These refers to puzzle themes; train is imperative.">Train these to optimise your progress!</string>
   <string name="strengths" comment="Plural noun: title and side menu link of the dashboard page listing the themes the player is best at. Also shown as username - title.">Strengths</string>
   <string name="strengthsSubtitle" comment="Subtitle of the strengths page, addressed to the reader. Themes means puzzle themes.">You perform the best in these themes</string>
   <string name="history" comment="Page title and side menu link: list of puzzles the player has played. Also shown as username - title.">Puzzle history</string>

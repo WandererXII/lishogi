@@ -29,7 +29,7 @@
 	<string name="howDoOrganizedTournamentsWork">How do organized tournaments work?</string>
 	<string name="howDoOrganizedTournamentsWorkAnswerNew">In organized tournaments, only the tournament organizer can create matches between players.</string>
 	<string name="whoStartsMatches">Who starts the match?</string>
-	<string name="whoStartsMatchesAnswerNew">The match starts once a challenge is issued and accepted. Organizer cannot start a game.</string>
+	<string name="whoStartsMatchesAnswerNew">The match starts once a challenge is issued and accepted. The organizer cannot start a game.</string>
 	<string name="organizedScoring">How are points given?</string>
 	<string name="organizedScoringAnswer">The organizer decides how many points are awarded for a win, draw, or loss.</string>
 	<string name="howManyGames">How many games can be played?</string>

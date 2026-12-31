@@ -79,7 +79,7 @@
 	<string name="computerAnalysis">Computer analysis</string>
 	<string name="computerAnalysisAvailable">Computer analysis available</string>
 	<string name="analysis">Analysis board</string>
-	<string name="analysisDescription">Analyse shogi positions and variations on an interactive shogi board</string>
+	<string name="analysisDescription">Analyze shogi positions and variations on an interactive shogi board</string>
 	<string name="evaluation">Evaluation</string>
 	<string name="depthX">Depth %s</string>
 	<string name="serverAnalysis">Server analysis</string>
@@ -220,12 +220,12 @@
 	<string name="timeOut">Time out</string>
 	<string name="drawOfferSent">Draw offer sent</string>
 	<string name="drawOfferAccepted">Draw offer accepted</string>
-	<string name="drawOfferCanceled">Draw offer cancelled</string>
+	<string name="drawOfferCanceled">Draw offer canceled</string>
 	<string name="adjournmentOfferSent">Adjournment offer sent</string>
-	<string name="adjournmentOfferCanceled">Adjournment offer cancelled</string>
+	<string name="adjournmentOfferCanceled">Adjournment offer canceled</string>
 	<string name="adjournmentOfferAccepted">Adjournment offer accepted</string>
 	<string name="resumptionOfferSent">Resumption offer sent</string>
-	<string name="resumptionOfferCanceled">Resumption offer cancelled</string>
+	<string name="resumptionOfferCanceled">Resumption offer canceled</string>
 	<string name="xOffersDraw">%s offers draw</string>
 	<string name="xDeclinesDraw">%s declines draw</string>
 	<string name="yourOpponentOffersADraw">Your opponent offers a draw</string>
@@ -275,7 +275,7 @@
 	<string name="rematch">Rematch</string>
 	<string name="rematchOfferSent">Rematch offer sent</string>
 	<string name="rematchOfferAccepted">Rematch offer accepted</string>
-	<string name="rematchOfferCanceled">Rematch offer cancelled</string>
+	<string name="rematchOfferCanceled">Rematch offer canceled</string>
 	<string name="rematchOfferDeclined">Rematch offer declined</string>
 	<string name="viewRematch">View rematch</string>
 	<string name="confirmMove">Confirm move</string>
@@ -329,7 +329,7 @@
 	<string name="takebackPropositionSent">Takeback sent</string>
 	<string name="takebackPropositionDeclined">Takeback declined</string>
 	<string name="takebackPropositionAccepted">Takeback accepted</string>
-	<string name="takebackPropositionCanceled">Takeback cancelled</string>
+	<string name="takebackPropositionCanceled">Takeback canceled</string>
 	<string name="yourOpponentProposesATakeback">Your opponent proposes a takeback</string>
 	<string name="bookmarkThisGame">Bookmark this game</string>
 	<string name="tournament">Tournament</string>
@@ -409,7 +409,7 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="retry">Retry</string>
 	<string name="reconnecting">Reconnecting</string>
 	<string name="noFriendsOnline">No friends online</string>
-	<string name="favoriteOpponents">Favourite opponents</string>
+	<string name="favoriteOpponents">Favorite opponents</string>
 	<string name="follow">Follow</string>
 	<string name="following">Following</string>
 	<string name="followingList">Following</string>
@@ -551,7 +551,7 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="insult">Insult</string>
 	<string name="troll">Troll</string>
 	<string name="other">Other</string>
-	<string name="reportDescriptionHelp">Paste the link to the game(s) and explain what is wrong about this user\'s behaviour. Don\'t just say \"they cheat\", but tell us how you came to this conclusion. Your report will be processed faster if written in English.</string>
+	<string name="reportDescriptionHelp">Paste the link to the game(s) and explain what is wrong about this user\'s behavior. Don\'t just say \"they cheat\", but tell us how you came to this conclusion. Your report will be processed faster if written in English.</string>
 	<string name="error.provideOneCheatedGameLink">Please provide at least one link to a cheated game.</string>
 	<string name="by">by %s</string>
 	<string name="thisTopicIsNowClosed">This topic is now closed.</string>
@@ -597,7 +597,7 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="starting">Starting:</string>
 	<string name="ending">Ending:</string>
 	<string name="allInformationIsPublicAndOptional">All information is public and optional.</string>
-	<string name="biographyDescription">Talk about yourself, your interests, what you like in shogi, your favourite openings, players, ...</string>
+	<string name="biographyDescription">Talk about yourself, your interests, what you like in shogi, your favorite openings, players, ...</string>
 	<plurals name="maximumNbCharacters">
 		<item quantity="one">Maximum: %s character.</item>
 		<item quantity="other">Maximum: %s characters.</item>
@@ -686,7 +686,7 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="tournamentHomeDescription">Play fast-paced shogi tournaments! Join an official scheduled tournament, or create your own. Bullet, Blitz, Classical and more options available for endless shogi fun.</string>
 	<string name="tournamentNotFound">Tournament not found</string>
 	<string name="tournamentDoesNotExist">This tournament does not exist.</string>
-	<string name="tournamentMayHaveBeenCanceled">The tournament may have been cancelled if all players left before it started.</string>
+	<string name="tournamentMayHaveBeenCanceled">The tournament may have been canceled if all players left before it started.</string>
 	<string name="returnToTournamentsHomepage">Return to tournaments homepage</string>
 	<string name="monthlyPerfTypeRatingDistribution">Monthly %s rating distribution</string>
 	<plurals name="nbPerfTypePlayersThisMonth">
@@ -860,7 +860,7 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="important">Important</string>
 	<string name="yourQuestionMayHaveBeenAnswered">Your question may already have an answer %1$s</string>
 	<string name="inTheFAQ">in the F.A.Q.</string>
-	<string name="toReportSomeoneForCheatingOrBadBehavior">To report a user for cheating or bad behaviour, %1$s</string>
+	<string name="toReportSomeoneForCheatingOrBadBehavior">To report a user for cheating or bad behavior, %1$s</string>
 	<string name="useTheReportForm">use the report form</string>
 	<string name="toRequestSupport">To request support, %1$s</string>
 	<string name="tryTheContactPage">try the contact page</string>
@@ -898,8 +898,8 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="xChallengesY">%1$s challenges %2$s</string>
 	<string name="pressXtoFocus">Press %s to focus</string>
 	<string name="pressXtoSubmit">Press %s to submit</string>
-	<string name="clickGame">Click to replay, analyse, and discuss the game!</string>
-	<string name="analyse">Analyse</string>
+	<string name="clickGame">Click to replay, analyze, and discuss the game!</string>
+	<string name="analyse">Analyze</string>
 	<string name="back">Back</string>
 	<string name="preview">Preview</string>
 	<string name="variantNotSupported">Variant not supported</string>
@@ -1141,7 +1141,7 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="variantTimeControlUnavailable">Can\'t play that time control with this variant</string>
 	<string name="noRatedUnlimited">Can\'t create rated unlimited in lobby</string>
 	<string name="invalidHandicap">Invalid handicap</string>
-	<string name="chooseColorForHandicap">Choose a colour for a handicap game</string>
+	<string name="chooseColorForHandicap">Choose a color for a handicap game</string>
 	<string name="invalidCharacters">Invalid characters</string>
 	<string name="mustNotContainLishogi">Must not contain \"lishogi\"</string>
 	<string name="atLeastOneVariant">At least one variant</string>
@@ -1223,7 +1223,7 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="failedToSavePremoves">Failed to save conditional premoves. Reload the page to check the saved ones.</string>
 	<string name="moveAnnotation">Move annotation</string>
 	<string name="noEngineSupported">No engine supported</string>
-	<string name="cannotAnalysePosition">Cannot analyse this position</string>
+	<string name="cannotAnalysePosition">Cannot analyze this position</string>
 	<string name="cloud">Cloud</string>
 	<string name="fileSizeLimitX">File size must not exceed %sMB.</string>
 	<string name="onlyJpgAndPng">Only JPG and PNG images are allowed.</string>

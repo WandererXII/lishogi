@@ -676,7 +676,7 @@
 	<string name="tournamentShields" comment="Title, heading and menu link of the page listing holders of tournament shields, trophies awarded to winners of certain recurring tournaments.">Tournament shields</string>
 	<string name="averageCentipawnLoss" comment="Row label after a number in the computer analysis summary. Centipawn loss measures how far moves were from the engine's best.">Average centipawn loss</string>
 	<string name="keyboardShortcuts" comment="Heading of the list of keyboard shortcuts.">Keyboard shortcuts</string>
-	<string name="keyMoveBackwardOrForward" comment="Description next to keys in the keyboard shortcut list (lowercase): step one move back or forward.">move backward/forward</string>
+	<string name="keyMoveBackwardOrForward" comment="Description next to keys in the keyboard shortcut list (lowercase): step one move back or forward.">move backwards/forwards</string>
 	<string name="keyGoToStartOrEnd" comment="Description next to keys in the keyboard shortcut list (lowercase): jump to the first or last move.">go to start/end</string>
 	<string name="keyShowOrHideComments" comment="Description next to keys in the keyboard shortcut list (lowercase).">show/hide comments</string>
 	<string name="keyEnterOrExitVariation" comment="Description next to keys in the keyboard shortcut list (lowercase): go into or out of a side variation of moves.">enter/exit variation</string>
@@ -780,7 +780,7 @@
 		<item quantity="one">%s second to play the first move</item>
 		<item quantity="other">%s seconds to play the first move</item>
 	</plurals>
-	<string name="practiceWithComputer" comment="Button tooltip, box title and lesson mode option: train a position by playing it against the computer engine.">Practice with computer</string>
+	<string name="practiceWithComputer" comment="Button tooltip, box title and lesson mode option: train a position by playing it against the computer engine.">Practise with computer</string>
 	<string name="anotherWasX" comment="Practice feedback after a good move: there was also another good move. %s is that move in notation (clickable).">Another was %s</string>
 	<string name="bestWasX" comment="Analysis and practice feedback: the best move would have been %s, a move in notation.">Best was %s</string>
 	<string name="youBrowsedAway" comment="Status text in practice and learn-from-mistakes modes: you navigated to a different position than the exercise.">You browsed away</string>
@@ -889,7 +889,7 @@
 	<string name="gameInProgressDescription" comment="Explanation at the bottom of the unfinished game notice.">You can't start a new game until this one is finished.</string>
 	<string name="challengeDeclined" comment="Heading on a challenge page: the invitation to play was turned down.">Challenge declined</string>
 	<string name="challengeAccepted" comment="Heading on a challenge page: the invitation to play was accepted.">Challenge accepted</string>
-	<string name="challengeCanceled" comment="Heading on a challenge page: the invitation to play was withdrawn.">Challenge canceled</string>
+	<string name="challengeCanceled" comment="Heading on a challenge page: the invitation to play was withdrawn.">Challenge cancelled</string>
 	<string name="challengeCorrespondenceDescription" comment="Note shown to the creator of a correspondence (days per move) challenge. A challenge is an invitation to play.">Correspondence challenges stay active, even when you leave this page.</string>
 	<string name="openChallenge" comment="Noun phrase: a challenge that any two players can join. Page heading and title, and shown in a challenge list in place of the opponent's name.">Open challenge</string>
 	<string name="challengeDescription" comment="Description in the link preview of a game challenge: invites the reader to accept the challenge or watch the game.">Join the challenge or watch the game</string>
@@ -962,11 +962,11 @@
 	<string name="translationUnavailable" comment="Error shown in place of a translation when the browser's built-in translator cannot translate between the two languages.">Translation unavailable</string>
 	<string name="newPlayerIntro" comment="Intro paragraph at the top of the new player welcome page.">Welcome to lishogi. If you're new here, this quick overview will help you get started and discover what the site offers.</string>
 	<string name="newPlayerRegisterCta" comment="Button on the welcome page for new players, shown to visitors who are not logged in; leads to sign-up.">Create an account to unlock all features</string>
-	<string name="newPlayerPreferences" comment="Description under the Preferences link on the welcome page for new players.">Customize the look and feel of the site - piece sets, boards, notation, sounds and more.</string>
-	<string name="newPlayerLearn" comment="Description under the Learn shogi link on the welcome page for new players.">Learn how each piece moves, understand the basic rules, and practice with guided lessons.</string>
+	<string name="newPlayerPreferences" comment="Description under the Preferences link on the welcome page for new players.">Customise the look and feel of the site - piece sets, boards, notation, sounds and more.</string>
+	<string name="newPlayerLearn" comment="Description under the Learn shogi link on the welcome page for new players.">Learn how each piece moves, understand the basic rules, and practise with guided lessons.</string>
 	<string name="newPlayerPlayPeople" comment="Description under the link for playing other players, on the welcome page for new players.">Play rated or casual games against other players, or challenge your friends.</string>
-	<string name="newPlayerPlayAi" comment="Description under the Play with the computer link on the welcome page for new players.">Practice against the computer and choose a difficulty that matches your level.</string>
-	<string name="newPlayerTournaments" comment="Description under the Tournaments link on the welcome page for new players.">Play in shogi tournaments against other players or organize your own tournaments.</string>
+	<string name="newPlayerPlayAi" comment="Description under the Play with the computer link on the welcome page for new players.">Practise against the computer and choose a difficulty that matches your level.</string>
+	<string name="newPlayerTournaments" comment="Description under the Tournaments link on the welcome page for new players.">Play in shogi tournaments against other players or organise your own tournaments.</string>
 	<string name="newPlayerPuzzles" comment="Description under the Puzzles link on the welcome page for new players.">Improve your skills by solving shogi puzzles.</string>
 	<string name="newPlayerStudies" comment="Description under the Studies link (shared study boards) on the welcome page for new players.">Studies and lessons created by the community - or create and share your own.</string>
 	<string name="allLanguages" comment="Option in a language filter dropdown (coaches, articles, studies): do not filter by language.">All languages</string>
@@ -1108,7 +1108,7 @@
 	<string name="failedToCreateRematch" comment="Error popup when a rematch challenge cannot be sent.">Sorry, couldn't create the rematch.</string>
 	<string name="thereIsAGameInProgress" comment="Browser warning when leaving the page during a game with a clock.">There is a game in progress!</string>
 	<string name="accessDenied" comment="Title of an error page. 403 is the error code.">403 - Access denied!</string>
-	<string name="notAuthorizedToAccessPage" comment="Text of the access denied page.">You tried to visit a page you're not authorized to access.</string>
+	<string name="notAuthorizedToAccessPage" comment="Text of the access denied page.">You tried to visit a page you're not authorised to access.</string>
 	<string name="simultaneousExhibition" comment="Link to a simul from a game in game lists. Singular noun: one player plays many opponents at once.">Simultaneous exhibition</string>
 	<string name="simulLabel" comment="Short uppercase link above a host's games, leading back to the simul (simultaneous exhibition).">SIMUL</string>
 	<string name="nbWinsShort" comment="Score of a simul host while playing. %s is a number, W stands for wins. Keep very short.">%s W</string>
@@ -1128,7 +1128,7 @@
 	<string name="cannotPostToCategory" comment="Error when writing in a forum category reserved for others.">You cannot post to this category</string>
 	<string name="postLengthXToY" comment="Error when saving an edited forum post. %1$s and %2$s are numbers.">A post must have between %1$s and %2$s characters.</string>
 	<string name="postNoLongerExists" comment="Error when saving an edited forum post.">Post no longer exists.</string>
-	<string name="notAuthorizedToEditPost" comment="Error when saving an edited forum post.">You are not authorized to modify this post.</string>
+	<string name="notAuthorizedToEditPost" comment="Error when saving an edited forum post.">You are not authorised to modify this post.</string>
 	<string name="postCannotBeEdited" comment="Error when saving an edited forum post: it is too old.">Post can no longer be edited</string>
 	<string name="editWasNotSaved" comment="After the reason why an edited forum post was refused; followed by the text the user wrote.">Your edit was not saved:</string>
 	<string name="tooManyRequests" comment="Error after repeating an action too often.">Too many requests. Try again later.</string>
@@ -1166,7 +1166,7 @@
 	<string name="leaveEmptyToStartNow" comment="Help below the start date field of the tournament form.">Leave empty to start now</string>
 	<string name="tournamentDescriptionHelp" comment="Help below the description field of the tournament form.">Anything special you want to tell the participants? Try to keep it short.</string>
 	<string name="cannotReceiveChallenges" comment="Warning on a tournament where players challenge each other; links to the privacy settings.">You cannot receive challenges from all users</string>
-	<string name="notOrganizedByLishogi" comment="Notice on a user's tournament that seems to offer prizes.">This tournament is NOT organized by Lishogi.</string>
+	<string name="notOrganizedByLishogi" comment="Notice on a user's tournament that seems to offer prizes.">This tournament is NOT organised by Lishogi.</string>
 	<string name="notResponsibleForPrizes" comment="Follows 'This tournament is NOT organized by Lishogi.'">If it has prizes, Lishogi is NOT responsible for paying them.</string>
 	<string name="tourFinishInFuture" comment="Error in the tournament form.">Finish date needs to be in the future</string>
 	<string name="tourVariantLocked" comment="Error when editing a tournament.">Can't change variant after players have joined</string>
@@ -1249,7 +1249,7 @@
 	<string name="failedToSavePreference" comment="Error popup when a setting such as background, sound or piece set could not be saved.">Failed to save preference</string>
 	<string name="failedToLoadPage" comment="Error popup on a user profile.">Failed to load the page. Please try again.</string>
 	<string name="fontColor" comment="Label of a colour picker in the custom background settings: colour of the text.">Font:</string>
-	<string name="colorNumberX" comment="Label of a colour picker in the custom background settings. %s is a number from 1 to 3.">Color #%s:</string>
+	<string name="colorNumberX" comment="Label of a colour picker in the custom background settings. %s is a number from 1 to 3.">Colour #%s:</string>
 	<string name="notSupportedByBrowser" comment="Tooltip on a disabled setting.">Your browser does not support this</string>
 	<string name="helpTranslateLishogi" comment="Link at the bottom of the language list. Imperative.">Help translate Lishogi</string>
 	<string name="keyboardX" comment="Tooltip naming the keyboard shortcut of a button. %s is a key.">Keyboard: %s</string>

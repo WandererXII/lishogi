@@ -118,7 +118,7 @@
   <string name="deleteTheEntireStudy" comment="Confirmation popup before deleting a whole study with all chapters.">Delete the entire study? There is no going back!</string>
   <string name="whereDoYouWantToStudyThat" comment="Heading of the page for choosing a new or existing study for the game or position the reader was looking at.">Where do you want to study that?</string>
   <string name="studyTopics" comment="Page title and heading of the study topics page, and heading of the topic editing dialog. Topics are tags that categorise studies.">Study topics</string>
-  <string name="topicsDescription" comment="Label above the text box where the reader enters their study topics.">Topics to organize your studies with</string>
+  <string name="topicsDescription" comment="Label above the text box where the reader enters their study topics.">Topics to organise your studies with</string>
   <string name="myTopics" comment="Heading above the reader's own topics on the study topics page.">My topics</string>
   <string name="popularTopics" comment="Heading above the list of popular topics on the study topics page.">Popular topics</string>
   <string name="manageTopics" comment="Button in a study that opens the topic editing dialog.">Manage topics</string>

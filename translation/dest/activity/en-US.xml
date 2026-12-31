@@ -4,7 +4,7 @@
   <string name="hostedALiveStream">Hosted a live stream</string>
   <plurals name="supportedNbMonths">
     <item quantity="one">Supported lishogi.org for %1$s month as a %2$s</item>
-    <item quantity="other">Supported lishogi.org for %1$s month as a %2$s</item>
+    <item quantity="other">Supported lishogi.org for %1$s months as a %2$s</item>
   </plurals>
   <plurals name="solvedNbPuzzles">
     <item quantity="one">Solved %s tactical puzzle</item>

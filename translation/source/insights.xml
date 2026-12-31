@@ -8,7 +8,7 @@
   <string name="count" comment="Noun 'number of items', not a verb. Chart tooltip line followed by a number, e.g. 'Count: 11'.">Count</string>
   <string name="average" comment="Noun: average value. Chart tooltip line followed by a number, e.g. 'Average: 12.3'.">Average</string>
   <string name="outcomes" comment="Plural noun: game results (win, draw, loss). Insights tab heading and axis option of the custom chart.">Outcomes</string>
-  <string name="color" comment="Which side the player had, sente or gote (moves first or second), not a paint colour. Filter label and axis option in insights; follow shogi usage.">Color</string>
+  <string name="color" comment="Which side the player had, sente or gote (moves first or second), not a paint colour. Filter label and axis option in insights; follow shogi usage.">Colour</string>
   <string name="termination" comment="Heading of a chart showing how games ended: checkmate, resignation, repetition, timeout and so on.">Termination</string>
   <string name="game" comment="Singular noun. Option in a dropdown of the custom insights chart that selects whether the chart measures whole games or individual moves.">Game</string>
   <string name="opponents" comment="Plural noun. Insights tab with statistics about the players faced.">Opponents</string>

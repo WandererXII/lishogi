@@ -38,7 +38,7 @@
 	<string name="inputMovesWithTheKeyboard" comment="Setting label in game behaviour preferences (yes/no).">Input moves with the keyboard</string>
 	<string name="scrollOnTheBoardToReplayMoves" comment="Setting label in game behaviour preferences (yes/no): use the mouse wheel over the board to step through moves.">Scroll on the board to replay moves</string>
 	<string name="westernNotation" comment="Name of a move notation in the notation menu; an example in brackets such as (76) or (7f) is added after it.">Western notation</string>
-	<string name="japaneseNotation" comment="Name of a move notation in the notation menu (Japanese characters, e.g. 7六歩).">Japanese notatation</string>
+	<string name="japaneseNotation" comment="Name of a move notation in the notation menu (Japanese characters, e.g. 7六歩).">Japanese notation</string>
 	<string name="kitaoKawasakiNotation" comment="Name of a move notation in the notation menu, named after two people; keep the names.">Kitao-Kawasaki notation</string>
 	<string name="kifNotation" comment="Name of a move notation in the notation menu. KIF is a Japanese game record format; keep the abbreviation.">Kif notation</string>
 	<string name="yorozuyaNotation" comment="Name of a move notation in the notation menu. Yorozuya (萬屋) is a proper name.">Yorozuya notation</string>
