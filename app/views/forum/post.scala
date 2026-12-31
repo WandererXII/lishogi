@@ -12,7 +12,7 @@ import lila.forum.Post
 object post {
 
   def recent(posts: List[lila.forum.MiniForumPost])(implicit ctx: Context) =
-    table(cls := "posts")(
+    table(cls := "posts slist slist-compact")(
       posts map { p =>
         val url = routes.ForumPost.redirect(p.postId)
         tr(

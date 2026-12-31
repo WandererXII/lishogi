@@ -48,13 +48,7 @@
 }
 
 #modlog_table {
-  tr {
-    &.alert {
-      background: theme.$m-bg-zebra_bad_mix_80;
-    }
-
-    &:nth-child(odd).alert {
-      background: theme.$m-bad_bg-zebra2_mix_20;
-    }
+  tr.alert {
+    background: theme.$m-bg-zebra_bad_mix_80;
   }
 }

@@ -21,10 +21,6 @@
       background: theme.$m-secondary_bg-box_mix_10;
     }
 
-    .sticky:nth-child(even) {
-      background: theme.$m-secondary_bg-zebra_mix_10;
-    }
-
     .bar-top {
       @extend %box-padding;
 

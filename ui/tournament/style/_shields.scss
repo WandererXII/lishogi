@@ -1,5 +1,6 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/functions';
+@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/theme';
 
 .shield-trophy {
@@ -39,8 +40,8 @@
     height: 60px;
     padding: 0 var(--box-padding) 0 calc(var(--box-padding) + 70px);
 
-    &:nth-child(odd) {
-      background: theme.$c-bg-zebra;
+    &:not(:last-child)::after {
+      @include mixins.row-divider(var(--box-padding));
     }
   }
 

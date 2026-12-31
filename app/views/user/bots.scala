@@ -17,7 +17,7 @@ object bots {
 
     views.html.base.layout(
       title = title,
-      moreCss = frag(cssTag("misc.slist"), cssTag("user.list")),
+      moreCss = cssTag("user.list"),
     )(
       main(cls := "page-menu bots")(
         user.bits.communityMenu("bots"),

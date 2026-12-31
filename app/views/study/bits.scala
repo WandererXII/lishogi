@@ -124,7 +124,7 @@ object bits {
     )
 
   def home(studies: List[lila.study.Study.MiniStudy]) =
-    table(cls := "studies")(
+    table(cls := "studies slist slist-compact")(
       studies map { s =>
         tr(
           td(cls := "name")(

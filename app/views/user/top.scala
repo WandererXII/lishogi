@@ -34,13 +34,13 @@ object top {
       main(cls := "box")(
         h1(a(cls := "text", href := routes.User.list, dataIcon := Icons.left), title),
         p(cls := "box__pad")(desc),
-        table(cls := "slist slist-pad")(
+        table(cls := "slist slist-pad slist-compact")(
           tbody(
             users.isEmpty option tr(td(trans.study.noneYet())),
             users.zipWithIndex.map { case (u, i) =>
               tr(
-                td(i + 1),
-                td(showUsernameLight(u.user, rating = u.rating.some)),
+                th(i + 1),
+                td(cls := "name")(showUsernameLight(u.user, rating = u.rating.some)),
                 td(u.rating),
                 td(showRatingProgress(u.progress)),
               )

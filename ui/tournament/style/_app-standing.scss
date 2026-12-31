@@ -4,7 +4,7 @@
 @use 'pkg:common/theme';
 
 .tour__standing {
-  border: none;
+  --slist-pad: 10px;
 
   .player {
     padding-left: 0;

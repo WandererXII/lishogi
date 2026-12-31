@@ -39,7 +39,7 @@ object bits {
           h2(cls := "title text", dataIcon := Icons.toriGate)(trans.leaderboard()),
         ),
         div(cls := "lobby__box__content")(
-          table(
+          table(cls := "slist slist-compact")(
             tbody(
               leaderboard map { l =>
                 tr(
@@ -59,7 +59,7 @@ object bits {
           h2(cls := "title text", dataIcon := Icons.trophy)(trans.tournamentWinners()),
         ),
         div(cls := "lobby__box__content")(
-          table(
+          table(cls := "slist slist-compact")(
             tbody(
               tournamentWinners take 10 map { w =>
                 val name = w.trans

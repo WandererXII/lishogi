@@ -1,71 +1,102 @@
 @use '../abstract/extends';
-@use '../abstract/variables';
+@use '../abstract/mixins';
 @use '../theme/generated/theme';
 
 .slist {
+  --slist-pad: 1.25rem;
+
   width: 100%;
 
-  thead {
-    @extend %metal, %roboto;
+  &-pad {
+    --slist-pad: var(--box-padding);
+  }
 
-    th {
-      border-top: theme.$border;
-      border-bottom: theme.$border;
-      padding: 0.5rem 1rem;
-    }
+  thead {
+    @extend %base-font;
+
+    background: theme.$c-bg-zebra;
+    color: theme.$c-font;
+    font-weight: bold;
 
     th.large {
       font-size: 1.2rem;
     }
   }
 
+  th,
   td {
-    padding: 1rem;
+    padding: 0.75rem;
+  }
 
-    .label {
-      font-family: monospace;
-      font-size: 0.8rem;
+  /* short single-line rows, everything but the first td is dimmed */
+  &-compact {
+    th,
+    td {
+      @extend %nowrap-ellipsis;
+
+      height: 3em;
+      padding: 0 0.5em;
+      max-width: 21ch; /* prevent overflow due to long usernames */
+      color: theme.$c-font-dim;
+    }
+
+    td:last-child {
+      text-align: right;
+    }
+
+    /* takes the remaining width, then ellipsis */
+    td.name {
+      width: 100%;
+      max-width: 0;
+    }
+
+    time {
+      font-size: 0.9em;
+    }
+
+    td a {
+      color: theme.$c-font-dim;
+
+      @include mixins.transition(color);
+    }
+
+    td:first-of-type a {
+      color: theme.$c-font;
+    }
+
+    td a:hover,
+    td:first-of-type a:hover {
+      color: theme.$c-primary;
     }
   }
 
-  tbody tr:nth-child(even) {
-    background: theme.$c-bg-zebra;
+  td .label {
+    font-family: monospace;
+    font-size: 0.8rem;
+  }
+
+  /* rows without cells of their own (infinite scroll pager) get no divider */
+  tbody tr:has(td) {
+    position: relative;
+
+    &:not(:last-child)::after {
+      @include mixins.row-divider(var(--slist-pad));
+    }
   }
 
   td:first-child,
   th:first-child {
-    padding-left: 1.5rem;
+    padding-left: var(--slist-pad);
   }
 
-  &-pad {
-    td:first-child,
-    th:first-child {
-      padding-left: var(--box-padding);
-    }
-
-    td:last-child,
-    th:last-child {
-      padding-right: var(--box-padding);
-    }
+  /* low specificity, so that columns can set their own end padding */
+  td:where(:last-child),
+  th:where(:last-child) {
+    padding-right: var(--slist-pad);
   }
 
-  &-invert {
-    tbody tr:nth-child(odd) {
-      background: theme.$c-bg-zebra;
-    }
-
-    tbody tr:nth-child(even) {
-      background: none;
-    }
-  }
-
-  &-clean {
-    tbody tr:nth-child(odd) {
-      background: none;
-    }
-
-    tbody tr:nth-child(even) {
-      background: none;
-    }
+  &-pad td:last-child,
+  &-pad th:last-child {
+    padding-right: var(--slist-pad);
   }
 }

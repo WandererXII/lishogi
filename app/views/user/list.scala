@@ -37,9 +37,9 @@ object list {
           div(cls := "community")(
             bits.leaderboard(h2(trans.onlinePlayers()))(
               online map { u =>
-                li(
-                  showUsername(u),
-                  showBestPerf(u),
+                tr(
+                  td(cls := "name")(showUsername(u)),
+                  td(showBestPerf(u)),
                 )
               },
             ),
@@ -67,9 +67,11 @@ object list {
     )(
       winners take 10 map { w =>
         val name = w.trans
-        li(
-          showUsernameById(w.userId.some),
-          a(title := name, href := routes.Tournament.show(w.tourId))(name),
+        tr(
+          td(showUsernameById(w.userId.some)),
+          td(cls := "name")(
+            a(title := name, href := routes.Tournament.show(w.tourId))(name),
+          ),
         )
       },
     )
@@ -80,9 +82,9 @@ object list {
       routes.User.topNb(200, perfType.key).some,
     )(
       users map { l =>
-        li(
-          showUsernameLight(l.user, rating = l.rating.some),
-          span(l.rating),
+        tr(
+          td(cls := "name")(showUsernameLight(l.user, rating = l.rating.some)),
+          td(l.rating),
         )
       },
     )
@@ -92,9 +94,9 @@ object list {
       h2(cls := "text", dataIcon := Icons.challenge)(trans.activePlayers()),
     )(
       users map { u =>
-        li(
-          showUsernameLight(u.user),
-          span(title := trans.gamesPlayed.txt())(s"#${u.count.localize}"),
+        tr(
+          td(cls := "name")(showUsernameLight(u.user)),
+          td(title := trans.gamesPlayed.txt())(s"#${u.count.localize}"),
         )
       },
     )

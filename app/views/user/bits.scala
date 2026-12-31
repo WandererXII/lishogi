@@ -34,7 +34,12 @@ object bits {
       url.fold(div(cls := "leaderboard__top")(header)) { u =>
         a(cls := "leaderboard__top", href := u)(header)
       },
-      ol(rows),
+      table(cls := "slist slist-compact")(
+        tbody(
+          if (rows.isEmpty) tr(td(cls := "empty")("-"))
+          else rows,
+        ),
+      ),
     )
 
   def miniClosed(u: User)(implicit ctx: Context) =

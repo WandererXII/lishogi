@@ -135,7 +135,7 @@ export function renderGames(
   });
 
   return h(
-    'table.slist.slist-clean',
+    'table.slist',
     h(
       'tbody',
       {

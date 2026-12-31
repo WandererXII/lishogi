@@ -10,10 +10,6 @@
     padding: 0.5em 1em;
   }
 
-  table {
-    border-bottom: none;
-  }
-
   td {
     @extend %nowrap-ellipsis;
 

@@ -135,7 +135,6 @@ html.light {
   --m-secondary_bg-header-dropdown_mix_15: #{color.mix($c-secondary,$c-bg-header-dropdown,15%)};
   --m-secondary_bg-header-dropdown_mix_27: #{color.mix($c-secondary,$c-bg-header-dropdown,27%)};
   --m-secondary_bg-header-dropdown_mix_36: #{color.mix($c-secondary,$c-bg-header-dropdown,36%)};
-  --m-secondary_bg-zebra_mix_10: #{color.mix($c-secondary,$c-bg-zebra,10%)};
 }
 
 @media (prefers-color-scheme: light) {
@@ -268,6 +267,5 @@ html.light {
   --m-secondary_bg-header-dropdown_mix_15: #{color.mix($c-secondary,$c-bg-header-dropdown,15%)};
   --m-secondary_bg-header-dropdown_mix_27: #{color.mix($c-secondary,$c-bg-header-dropdown,27%)};
   --m-secondary_bg-header-dropdown_mix_36: #{color.mix($c-secondary,$c-bg-header-dropdown,36%)};
-  --m-secondary_bg-zebra_mix_10: #{color.mix($c-secondary,$c-bg-zebra,10%)};
   }
 }

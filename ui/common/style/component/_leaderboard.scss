@@ -13,6 +13,7 @@
 .leaderboard {
   @extend %box-neat-force;
 
+  container-type: inline-size;
   min-width: 0;
   border: theme.$border;
   background: theme.$c-bg-box;
@@ -41,52 +42,12 @@
     color: theme.$c-font-clear;
   }
 
-  li {
-    @extend %flex-between-nowrap;
-
-    position: relative;
-    gap: 1em;
-    height: 3em;
-    padding: 0 1.25rem;
-    color: theme.$c-font-dim;
-    white-space: nowrap;
-
-    &:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      inset: auto 1.25rem 0;
-      border-bottom: theme.$border;
-    }
-
-    > :last-child:not(.user-link) {
-      @extend %ellipsis;
-
-      flex: none;
-      text-align: right;
-    }
-
-    > a:last-child:not(.user-link) {
-      flex: 1 1 0;
-      min-width: 45%;
-      color: theme.$c-font-dim;
-
-      @include mixins.transition(color);
-
-      &:hover {
-        color: theme.$c-primary;
-      }
-    }
+  /* the username leaves half of the box to a tournament name */
+  .slist td:not(.name) {
+    max-width: 50cqi;
   }
 
-  .user-link {
-    @extend %ellipsis;
-  }
-
-  ol:empty::before {
-    content: '-';
-    display: block;
-    line-height: 3em;
+  td.empty {
     text-align: center;
-    color: theme.$c-font-dim;
   }
 }

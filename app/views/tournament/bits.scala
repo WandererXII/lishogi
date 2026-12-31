@@ -37,7 +37,7 @@ object bits {
     }
 
   def enterable(tours: List[Tournament])(implicit ctx: Context) =
-    table(cls := "tournaments")(
+    table(cls := "tournaments slist slist-compact")(
       tours map { tour =>
         tr(
           td(cls := "name")(

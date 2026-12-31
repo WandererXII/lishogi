@@ -298,6 +298,8 @@
 }
 
 .mz-section .slist {
+  --slist-pad: 0.8em;
+
   font-size: 0.9em;
 
   th,
@@ -305,12 +307,8 @@
     padding: 0.5em;
 
     &:first-child {
-      padding-left: 0.8em;
+      padding-left: var(--slist-pad);
     }
-  }
-
-  thead th {
-    border-top: none;
   }
 
   .same {
@@ -345,6 +343,8 @@
   }
 
   .slist {
+    --slist-pad: 0.5em;
+
     white-space: nowrap;
 
     td {

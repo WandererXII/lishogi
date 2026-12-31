@@ -46,7 +46,7 @@ export function players(ctrl: TournamentController): VNode {
 
 function renderPlayers(ctrl: TournamentController, players: ArrangementPlayer[]): VNode {
   return h(
-    'table.slist.slist-clean.tour__standing',
+    'table.slist.tour__standing',
     h(
       'tbody',
       players.map((p, i) => playerTr(ctrl, p as ArrangementPlayer, i + 1)),

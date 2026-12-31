@@ -42,16 +42,6 @@ team {
 }
 
 .tour__team-standing {
-  tbody tr {
-    &:nth-child(odd) {
-      background: theme.$c-bg-zebra;
-    }
-
-    &:nth-child(even) {
-      background: theme.$c-bg-box;
-    }
-  }
-
   .team {
     cursor: pointer;
 
@@ -95,7 +85,7 @@ team {
   }
 
   .tour__main & tr:hover {
-    background: theme.$m-primary_bg-box_mix_30 !important;
+    background: theme.$m-primary_bg-box_mix_30;
   }
 
   td {

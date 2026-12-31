@@ -27,7 +27,7 @@ export function challenges(ctrl: TournamentController): VNode {
 
 function renderChallenges(ctrl: TournamentController, inC: Challenge[], outC: Challenge[]): VNode {
   return h(
-    'table.slist.slist-clean',
+    'table.slist',
     h(
       'tbody',
       {

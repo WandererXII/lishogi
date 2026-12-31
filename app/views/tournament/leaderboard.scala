@@ -11,12 +11,14 @@ import lila.rating.PerfType
 object leaderboard {
 
   private def freqWinner(w: lila.tournament.Winner)(implicit lang: Lang) =
-    li(
-      showUsernameById(w.userId.some),
-      a(
-        title := s"${w.trans} - ${showDate(w.date)}",
-        href  := routes.Tournament.show(w.tourId),
-      )(w.trans),
+    tr(
+      td(showUsernameById(w.userId.some)),
+      td(cls := "name")(
+        a(
+          title := s"${w.trans} - ${showDate(w.date)}",
+          href  := routes.Tournament.show(w.tourId),
+        )(w.trans),
+      ),
     )
 
   private def freqWinners(fws: lila.tournament.FreqWinners, perfType: PerfType)(implicit

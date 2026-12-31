@@ -28,9 +28,9 @@ object shields {
                 routes.Tournament.categShields(categ.key).some,
               )(
                 awards.map { aw =>
-                  li(
-                    showUsernameById(aw.owner.value.some),
-                    a(href := routes.Tournament.show(aw.tourId))(showDate(aw.date)),
+                  tr(
+                    td(cls := "name")(showUsernameById(aw.owner.value.some)),
+                    td(a(href := routes.Tournament.show(aw.tourId))(showDate(aw.date))),
                   )
                 },
               )
@@ -45,7 +45,7 @@ object shields {
   ) =
     views.html.base.layout(
       title = trans.tournamentShields.txt(),
-      moreCss = frag(cssTag("tournament.leaderboard"), cssTag("misc.slist")),
+      moreCss = cssTag("tournament.leaderboard"),
     ) {
       main(cls := "page-menu tournament-categ-shields")(
         views.html.user.bits.communityMenu("shield"),

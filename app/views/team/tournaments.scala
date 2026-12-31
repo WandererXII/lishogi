@@ -25,7 +25,7 @@ object tournaments {
           div(cls := "team-tournaments team-tournaments--both")(
             div(cls := "team-tournaments__next")(
               h2(trans.team.upcomingTourns()),
-              table(cls := "slist slist-pad slist-invert")(
+              table(cls := "slist slist-pad")(
                 renderList(tours.next),
               ),
             ),
