@@ -1,12 +1,9 @@
 import { expandMentions, linkRegex, linkReplace, newLineRegex } from 'common/rich-text';
 import { escapeHtml } from 'common/string';
-import { i18n } from 'i18n';
 
 const imgurRegex = /https?:\/\/(?:i\.)?imgur\.com\/(?!gallery\b)(\w{7})(?:\.jpe?g|\.png|\.gif)?/;
 const giphyRegex =
   /https:\/\/(?:media\.giphy\.com\/media\/|giphy\.com\/gifs\/(?:\w+-)*)(\w+)(?:\/giphy\.gif)?/;
-const teamMessageRegex =
-  /You received this because you are subscribed to messages of the team <a(?:[^>]+)>(?:[^/]+)(.+)<\/a>\.$/;
 
 const img = (src: string): string => `<img src="${src}"/>`;
 
@@ -33,15 +30,6 @@ const expandUrl = (url: string) =>
 const expandUrls = (html: string) =>
   html.replace(linkRegex, (_, space: string, url: string) => `${space}${expandUrl(url)}`);
 
-const expandTeamMessage = (html: string) =>
-  html.replace(
-    teamMessageRegex,
-    (_: string, url: string) =>
-      `${expandLink(
-        url,
-      )} <form action="${url}/subscribe" class="unsub" method="post"><button type="submit" class="button button-empty button-thin button-red">${i18n('team:unsubscribeFromMessages')}</button></form>`,
-  );
-
 // a URL may contain @name, it must not become a mention
 const expandMentionsOutsideLinks = (html: string) =>
   html
@@ -50,7 +38,4 @@ const expandMentionsOutsideLinks = (html: string) =>
     .join('');
 
 export const msgEnhance = (str: string): string =>
-  expandTeamMessage(expandMentionsOutsideLinks(expandUrls(escapeHtml(str)))).replace(
-    newLineRegex,
-    '<br>',
-  );
+  expandMentionsOutsideLinks(expandUrls(escapeHtml(str))).replace(newLineRegex, '<br>');

@@ -557,13 +557,13 @@ final class Team(
         msg =>
           Right {
             PmAllLimitPerUser[Boolean](me.id) {
-              // kept in English: ui/msg enhance.ts replaces it with a translated unsubscribe button
               val url = s"${env.net.baseUrl}${routes.Team.show(team.id)}"
-              val full = s"""$msg
----
-You received this because you are subscribed to messages of the team $url."""
-              env.msg.api
-                .multiPost(me, env.team.memberStream.subscribedIds(team, MaxPerSecond(50)), full)
+              env.msg.api.multiPost(
+                me,
+                env.team.memberStream.subscribedIds(team, MaxPerSecond(50)),
+                lang =>
+                  s"$msg\n---\n${trans.receivedBecauseSubscribed.txt(url)(lang | lila.i18n.defaultLang)}",
+              )
               true // we don't wait for the stream to complete, it would make lishogi time out
             }(false)
           },

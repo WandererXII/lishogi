@@ -52,7 +52,7 @@ Los jugadores que no deseen recibir sus mensajes podrían cancelar la suscripci�
   <string name="cannotJoinTeam">No se puede unir al equipo</string>
   <string name="tooManyTeamsJoined">Ya se ha unido a demasiados equipos.</string>
   <string name="subscribeToMessages">Suscribirse a los mensajes del equipo</string>
-  <string name="unsubscribeFromMessages">Dejar de recibir estos mensajes</string>
+  <string name="receivedBecauseSubscribed">Ha recibido este mensaje por su suscripción a los mensajes del equipo %s.</string>
   <string name="messageAllLimit">No se ha enviado el mensaje porque ha escrito a los miembros del equipo con demasiada frecuencia. Inténtelo de nuevo más tarde.</string>
   <string name="teamChat">Chat del equipo</string>
   <string name="leadersChatHistoryHelp">Si cambia esta opción, se borrará el historial del chat de líderes.</string>

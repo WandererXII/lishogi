@@ -58,7 +58,7 @@ Hráči, kterým vaše zprávy vadí, se mohou z odběru odhlásit nebo tým opu
   <string name="cannotJoinTeam">K týmu se nelze připojit</string>
   <string name="tooManyTeamsJoined">Už jste členem příliš mnoha týmů.</string>
   <string name="subscribeToMessages">Odebírat týmové zprávy</string>
-  <string name="unsubscribeFromMessages">Odhlásit odběr těchto zpráv</string>
+  <string name="receivedBecauseSubscribed">Tuto zprávu jste dostali, protože odebíráte zprávy týmu %s.</string>
   <string name="messageAllLimit">Zpráva se neodeslala, protože jste členům týmu posílali zprávy příliš často. Zkuste to prosím později.</string>
   <string name="teamChat">Týmový chat</string>
   <string name="leadersChatHistoryHelp">Změnou tohoto nastavení smažete historii chatu vedoucích týmu.</string>

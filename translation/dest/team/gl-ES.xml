@@ -50,7 +50,7 @@
   <string name="cannotJoinTeam">Non podes unirte ó equipo</string>
   <string name="tooManyTeamsJoined">Unícheste a demasiados equipos.</string>
   <string name="subscribeToMessages">Subscribirse ás mensaxes do equipo</string>
-  <string name="unsubscribeFromMessages">Deixar de estar subscrito a estas mensaxes</string>
+  <string name="receivedBecauseSubscribed">Recibiches esta mensaxe pola túa subscrición ás mensaxes do equipo %s.</string>
   <string name="messageAllLimit">A túa mensaxe non se enviou debido a que enviaches demasiadas mensaxes de equipo. Por favor, téntao máis tarde.</string>
   <string name="teamChat">Sala de conversa do equipo</string>
   <string name="leadersChatHistoryHelp">Ó cambiar este axuste bórrase o historial da sala de conversa dos líderes.</string>

@@ -52,7 +52,7 @@ Quem não gostar de receber suas mensagens poderá cancelar a inscrição ou sai
   <string name="cannotJoinTeam">Não é possível entrar na equipe</string>
   <string name="tooManyTeamsJoined">Você já faz parte de equipes demais.</string>
   <string name="subscribeToMessages">Receber mensagens da equipe</string>
-  <string name="unsubscribeFromMessages">Parar de receber estas mensagens</string>
+  <string name="receivedBecauseSubscribed">Você recebeu esta mensagem porque optou por receber mensagens da equipe %s.</string>
   <string name="messageAllLimit">Sua mensagem não foi enviada porque você enviou mensagens aos membros da equipe com muita frequência. Tente novamente mais tarde.</string>
   <string name="teamChat">Chat da equipe</string>
   <string name="leadersChatHistoryHelp">Alterar esta configuração apaga o histórico do chat dos líderes.</string>

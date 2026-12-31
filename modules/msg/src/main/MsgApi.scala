@@ -3,6 +3,8 @@ package lila.msg
 import scala.concurrent.duration._
 import scala.util.Try
 
+import play.api.i18n.Lang
+
 import akka.stream.scaladsl._
 import org.joda.time.DateTime
 
@@ -184,11 +186,21 @@ final class MsgApi(
   def systemPost(destId: User.ID, text: String): Funit =
     post(User.lishogiId, destId, text, multi = true).void
 
-  def multiPost(orig: User, destSource: Source[User.ID, _], text: String): Funit =
+  // text is made for the language of each recipient, if known
+  def multiPost(
+      orig: User,
+      destSource: Source[User.ID, _],
+      text: Option[Lang] => String,
+  ): Funit =
     destSource
       .filter(orig.id !=)
-      .mapAsync(4) {
-        post(orig.id, _, text, multi = true).void.logFailure(logger).nevermind
+      .mapAsync(4) { dest =>
+        userRepo
+          .langOf(dest)
+          .flatMap { lang => post(orig.id, dest, text(lang), multi = true) }
+          .void
+          .logFailure(logger)
+          .nevermind
       }
       .toMat(Sink.ignore)(Keep.right)
       .run()
@@ -197,7 +209,7 @@ final class MsgApi(
   def cliMultiPost(orig: String, dests: Seq[User.ID], text: String): Fu[String] =
     userRepo named orig flatMap {
       case None         => fuccess(s"Unknown sender $orig")
-      case Some(sender) => multiPost(sender, Source(dests), text) inject "done"
+      case Some(sender) => multiPost(sender, Source(dests), _ => text) inject "done"
     }
 
   def recentByForMod(user: User, nb: Int): Fu[List[MsgConvo]] =

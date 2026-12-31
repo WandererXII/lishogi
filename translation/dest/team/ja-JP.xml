@@ -49,7 +49,7 @@
   <string name="cannotJoinTeam">チームに参加できません</string>
   <string name="tooManyTeamsJoined">参加できるチーム数の上限に達しました。</string>
   <string name="subscribeToMessages">チームからのメッセージを受け取る</string>
-  <string name="unsubscribeFromMessages">このチームからのメッセージの受信を停止</string>
+  <string name="receivedBecauseSubscribed">このメッセージは、チーム %s からのメッセージを受け取る設定にしている方に送信されています。</string>
   <string name="messageAllLimit">メンバーへの一斉送信が多すぎるため、メッセージを送信できませんでした。しばらくしてからもう一度お試しください。</string>
   <string name="teamChat">チームチャット</string>
   <string name="leadersChatHistoryHelp">この設定を変更すると、リーダー用チャットの履歴が削除されます。</string>

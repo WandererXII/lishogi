@@ -52,7 +52,7 @@ Wer Ihre Nachrichten nicht erhalten möchte, kann sie abbestellen oder das Team 
   <string name="cannotJoinTeam">Beitritt zum Team nicht möglich</string>
   <string name="tooManyTeamsJoined">Sie sind bereits zu vielen Teams beigetreten.</string>
   <string name="subscribeToMessages">Teamnachrichten abonnieren</string>
-  <string name="unsubscribeFromMessages">Diese Nachrichten abbestellen</string>
+  <string name="receivedBecauseSubscribed">Sie erhalten diese Nachricht, weil Sie die Nachrichten des Teams %s abonniert haben.</string>
   <string name="messageAllLimit">Ihre Nachricht wurde nicht gesendet, weil Sie den Teammitgliedern zu oft geschrieben haben. Bitte versuchen Sie es später erneut.</string>
   <string name="teamChat">Teamchat</string>
   <string name="leadersChatHistoryHelp">Wenn Sie diese Einstellung ändern, wird der Verlauf des Teamleiter-Chats gelöscht.</string>

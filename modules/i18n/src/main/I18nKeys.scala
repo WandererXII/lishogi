@@ -2529,7 +2529,7 @@ object I18nKeys {
     val `cannotJoinTeam` = new I18nKey("team:cannotJoinTeam")
     val `tooManyTeamsJoined` = new I18nKey("team:tooManyTeamsJoined")
     val `subscribeToMessages` = new I18nKey("team:subscribeToMessages")
-    val `unsubscribeFromMessages` = new I18nKey("team:unsubscribeFromMessages")
+    val `receivedBecauseSubscribed` = new I18nKey("team:receivedBecauseSubscribed")
     val `messageAllLimit` = new I18nKey("team:messageAllLimit")
     val `teamChat` = new I18nKey("team:teamChat")
     val `leadersChatHistoryHelp` = new I18nKey("team:leadersChatHistoryHelp")

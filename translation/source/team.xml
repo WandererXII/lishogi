@@ -52,7 +52,7 @@ Players who don't like receiving your messages might unsubscribe or leave the te
   <string name="cannotJoinTeam" comment="Heading of an error page shown when a user belongs to too many teams.">Cannot join the team</string>
   <string name="tooManyTeamsJoined" comment="Explanation on the error page for not being able to join a team.">You have already joined too many teams.</string>
   <string name="subscribeToMessages" comment="Label of an on/off switch on a team page: receive the messages leaders send to all members.">Subscribe to team messages</string>
-  <string name="unsubscribeFromMessages" comment="Button under a private message that was sent to all team members; stops such messages from that team.">Unsubscribe from these messages</string>
+  <string name="receivedBecauseSubscribed" comment="Last line of a private message sent to all team members, in the language of the recipient. %s is the full web address of the team page. Keep a space before it, and after it unless a full stop follows, so that it becomes a link.">You received this because you are subscribed to messages of the team %s.</string>
   <string name="messageAllLimit" comment="Error shown to a team leader who sent messages to all members too often.">Your message was not sent, because you have messaged team members too often. Please try again later.</string>
   <string name="teamChat" comment="Label of the dropdown in team settings that chooses who can use the team chat.">Team chat</string>
   <string name="leadersChatHistoryHelp" comment="Help below the team chat setting, shown while only leaders can chat: changing the setting erases the past leader chat messages.">Changing this setting deletes the leaders chat history.</string>

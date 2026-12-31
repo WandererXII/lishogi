@@ -52,7 +52,7 @@ Les joueurs qui n’apprécient pas vos messages risquent de se désabonner ou d
   <string name="cannotJoinTeam">Impossible de rejoindre l’équipe</string>
   <string name="tooManyTeamsJoined">Vous avez déjà rejoint trop d’équipes.</string>
   <string name="subscribeToMessages">S’abonner aux messages de l’équipe</string>
-  <string name="unsubscribeFromMessages">Se désabonner de ces messages</string>
+  <string name="receivedBecauseSubscribed">Vous recevez ce message en raison de votre abonnement aux messages de l’équipe %s.</string>
   <string name="messageAllLimit">Votre message n’a pas été envoyé, car vous avez écrit trop souvent aux membres de l’équipe. Veuillez réessayer plus tard.</string>
   <string name="teamChat">Discussion de l’équipe</string>
   <string name="leadersChatHistoryHelp">Toute modification de ce paramètre efface l’historique de la discussion des chefs d’équipe.</string>

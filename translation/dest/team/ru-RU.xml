@@ -58,7 +58,7 @@
   <string name="cannotJoinTeam">Не удалось вступить в клуб</string>
   <string name="tooManyTeamsJoined">Вы уже состоите в слишком большом числе клубов.</string>
   <string name="subscribeToMessages">Подписаться на рассылку клуба</string>
-  <string name="unsubscribeFromMessages">Отписаться от этой рассылки</string>
+  <string name="receivedBecauseSubscribed">Вы получили это сообщение, потому что подписаны на рассылку клуба %s.</string>
   <string name="messageAllLimit">Сообщение не отправлено. Вы слишком часто пишете всем участникам клуба. Попробуйте позже.</string>
   <string name="teamChat">Чат клуба</string>
   <string name="leadersChatHistoryHelp">При изменении этой настройки история чата руководителей будет удалена.</string>
