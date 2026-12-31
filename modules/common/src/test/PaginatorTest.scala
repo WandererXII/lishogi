@@ -11,7 +11,9 @@ import lila.common.config.MaxPerPage
 
 class PaginatorTest extends Specification {
 
-  private class RecordingAdapter(total: Int = 100) extends AdapterLike[Int] {
+  private class RecordingAdapter(total: Int = 100, cap: Int = Paginator.maxOffset)
+      extends AdapterLike[Int] {
+    override def maxOffset       = cap
     var slices: List[(Int, Int)] = Nil
     def offsets                  = slices.map(_._1)
     def nbResults                = fuccess(total)
@@ -40,6 +42,13 @@ class PaginatorTest extends Specification {
       val p = page(new RecordingAdapter, 11)
       p.currentPageResults must beEmpty
       p.nextPage must beNone
+    }
+    "go back to the last page from past the end" in {
+      page(new RecordingAdapter, 11).previousPage must beSome(10)
+      page(new RecordingAdapter, 500).previousPage must beSome(10)
+      page(new RecordingAdapter, Int.MaxValue).previousPage must beSome(10)
+      page(new RecordingAdapter(total = 0), 5).previousPage must beSome(1)
+      page(new RecordingAdapter, 1).previousPage must beNone
     }
     "never pass a negative offset when page * perPage overflows" in {
       val adapter = new RecordingAdapter
@@ -88,6 +97,39 @@ class PaginatorTest extends Specification {
       val p = page(new RecordingAdapter(total = max * 2), 1)
       p.nbPages must_== max / 10
       p.nbResults must_== max * 2
+    }
+    "follow a lower cap of the adapter" in {
+      // 15 per page: page 667 starts at 9990, only 10 results stay under the cap
+      val adapter = new RecordingAdapter(total = max, cap = 10_000)
+      val p       = page(adapter, 667, perPage = 15)
+      adapter.slices must_== List(9990 -> 10)
+      p.nbPages must_== 667
+      p.nextPage must beNone
+      page(adapter, 668, perPage = 15).currentPageResults must beEmpty
+      adapter.slices must haveSize(1)
+    }
+    "keep the adapter cap when mapped" in {
+      val adapter = new RecordingAdapter(total = max, cap = 100)
+      val mapped = List(
+        adapter.map(identity),
+        adapter.mapFuture(fuccess(_)),
+        adapter.mapFutureList(fuccess(_)),
+      )
+      mapped.map(_.maxOffset) must_== List(100, 100, 100)
+    }
+  }
+
+  "paginator max page" should {
+    "not link past the last allowed page" in {
+      page(new RecordingAdapter, 4).withMaxPage(5).nextPage must beSome(5)
+      val last = page(new RecordingAdapter, 5).withMaxPage(5)
+      last.nextPage must beNone
+      last.nbPages must_== 5
+      last.nbResults must_== 100
+      last.mapResults(_ + 1).nextPage must beNone
+    }
+    "not add pages" in {
+      page(new RecordingAdapter, 1).withMaxPage(40).nbPages must_== 10
     }
   }
 }

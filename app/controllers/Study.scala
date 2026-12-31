@@ -42,7 +42,9 @@ final class Study(
     OpenBody { implicit ctx =>
       Reasonable(page) {
         if (text.trim.isEmpty)
-          env.study.pager.all(ctx.me, Lang.default, Order.default, page) flatMap { pag =>
+          env.study.pager
+            .all(ctx.me, Lang.default, Order.default, page)
+            .dmap(reasonablePages(_)) flatMap { pag =>
             negotiate(
               html = Ok(html.study.list.all(pag, Lang.default, Order.default)).fuccess,
               json = apiStudies(pag),
@@ -50,7 +52,7 @@ final class Study(
           }
         else
           SearchRateLimitPerIP(HTTPRequest lastRemoteAddress ctx.req) {
-            env.studySearch(ctx.me)(text, page) flatMap { pag =>
+            env.studySearch(ctx.me)(text, page).dmap(reasonablePages(_)) flatMap { pag =>
               negotiate(
                 html = Ok(html.study.list.search(pag, text)).fuccess,
                 json = apiStudies(pag),
@@ -68,7 +70,7 @@ final class Study(
         Order(order) match {
           case Order.Oldest => Redirect(routes.Study.allDefault(page)).fuccess
           case order =>
-            env.study.pager.all(ctx.me, lang, order, page) flatMap { pag =>
+            env.study.pager.all(ctx.me, lang, order, page).dmap(reasonablePages(_)) flatMap { pag =>
               negotiate(
                 html = Ok(html.study.list.all(pag, lang, order)).fuccess,
                 json = apiStudies(pag),

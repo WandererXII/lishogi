@@ -37,6 +37,7 @@ final class Env(
       adapter = new AdapterLike[Study] {
         def query                           = Query(text, me.map(_.id))
         def nbResults                       = api count query
+        override def maxOffset              = maxResultWindow
         def slice(offset: Int, length: Int) = api.search(query, From(offset), Size(length))
       } mapFutureList pager.withChaptersAndLiking(me),
       currentPage = page,

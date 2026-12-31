@@ -120,13 +120,15 @@ final class User(
               html = for {
                 nbs <- env.userNbGames(u, ctx, withCrosstable = true)
                 filters = GameFilterMenu(u, nbs, filter)
-                pag <- env.gamePaginator(
-                  user = u,
-                  nbs = nbs.some,
-                  filter = filters.current,
-                  me = ctx.me,
-                  page = page,
-                )(ctx.body, formBinding)
+                pag <- env
+                  .gamePaginator(
+                    user = u,
+                    nbs = nbs.some,
+                    filter = filters.current,
+                    me = ctx.me,
+                    page = page,
+                  )(ctx.body, formBinding)
+                  .dmap(reasonablePages(_))
                 _ <- env.user.lightUserApi preloadMany pag.currentPageResults.flatMap(_.userIds)
                 _ <- env.tournament.cached.nameCache preloadMany {
                   pag.currentPageResults.flatMap(_.tournamentId).map(_ -> ctxLang)
@@ -259,13 +261,15 @@ final class User(
     ) {
       lila.mon.http.userGamesCost.increment(page.toLong)
       for {
-        pagFromDb <- env.gamePaginator(
-          user = u,
-          nbs = none,
-          filter = GameFilterMenu.currentOf(GameFilterMenu.all, filterName),
-          me = ctx.me,
-          page = page,
-        )(ctx.body, formBinding)
+        pagFromDb <- env
+          .gamePaginator(
+            user = u,
+            nbs = none,
+            filter = GameFilterMenu.currentOf(GameFilterMenu.all, filterName),
+            me = ctx.me,
+            page = page,
+          )(ctx.body, formBinding)
+          .dmap(reasonablePages(_))
         pag <- pagFromDb.mapFutureResults(env.round.proxyRepo.upgradeIfPresent)
         _ <- env.tournament.cached.nameCache preloadMany {
           pag.currentPageResults.flatMap(_.tournamentId).map(_ -> ctxLang)

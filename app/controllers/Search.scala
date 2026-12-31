@@ -41,10 +41,12 @@ final class Search(env: Env) extends LilaController(env) {
   private[controllers] def concurrentSearchJson(implicit ctx: Context): Fu[Result] =
     TooManyRequests(jsonError(trans.search.oneSearchAtATime.txt())).fuccess
 
+  private val maxPages = 100
+
   def index(p: Int) =
     OpenBody { implicit ctx =>
       val page = p atLeast 1
-      Reasonable(page, 100) {
+      Reasonable(page, maxPages) {
         implicit def req = ctx.body
         env.game.cached.nbTotal flatMap { nbGames =>
           def limited =
@@ -65,7 +67,9 @@ final class Search(env: Env) extends LilaController(env) {
                   failure => Ok(html.search.index(failure, none, nbGames)).fuccess,
                   data =>
                     data.nonEmptyQuery ?? { query =>
-                      env.gameSearch.paginator(query, page) map some
+                      env.gameSearch.paginator(query, page) map {
+                        reasonablePages(_, maxPages).some
+                      }
                     } map { pager =>
                       Ok(html.search.index(searchForm fill data, pager, nbGames))
                     },
@@ -76,7 +80,9 @@ final class Search(env: Env) extends LilaController(env) {
                   _ => BadRequest(jsonError("Could not process search query")).fuccess,
                   data =>
                     data.nonEmptyQuery ?? { query =>
-                      env.gameSearch.paginator(query, page) dmap some
+                      env.gameSearch.paginator(query, page) dmap {
+                        reasonablePages(_, maxPages).some
+                      }
                     } flatMap {
                       case Some(s) =>
                         env.api.userGameApi.jsPaginator(s) dmap {

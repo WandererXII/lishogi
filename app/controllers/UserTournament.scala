@@ -29,19 +29,23 @@ final class UserTournament(env: Env) extends LilaController(env) {
           } { user =>
             path match {
               case "recent" =>
-                env.tournament.leaderboardApi.recentByUser(user, page).map { pager =>
-                  Ok(html.tournament.user.bits.recent(query, user, pager))
-                }
+                env.tournament.leaderboardApi
+                  .recentByUser(user, page)
+                  .dmap(reasonablePages(_))
+                  .map { pager =>
+                    Ok(html.tournament.user.bits.recent(query, user, pager))
+                  }
               case "best" =>
-                env.tournament.leaderboardApi.bestByUser(user, page).map { pager =>
-                  Ok(html.tournament.user.bits.best(query, user, pager))
+                env.tournament.leaderboardApi.bestByUser(user, page).dmap(reasonablePages(_)).map {
+                  pager =>
+                    Ok(html.tournament.user.bits.best(query, user, pager))
                 }
               case "chart" =>
                 env.tournament.leaderboardApi.chart(user).map { data =>
                   Ok(html.tournament.user.chart(query, user, data))
                 }
               case "created" =>
-                env.tournament.api.byOwnerPager(user, page).map { pager =>
+                env.tournament.api.byOwnerPager(user, page).dmap(reasonablePages(_)).map { pager =>
                   Ok(html.tournament.user.created(query, user, pager))
                 }
               case "upcoming" if ctx is user =>
@@ -76,7 +80,7 @@ final class UserTournament(env: Env) extends LilaController(env) {
           if (order == "updated") env.tournament.api.arrangemenstUpdated(me, page)
           else env.tournament.api.arrangementsUpcoming(me, page)
         for {
-          p <- pager
+          p <- pager.dmap(reasonablePages(_))
           _ <- env.user.lightUserApi preloadMany p.currentPageResults.flatMap(_.userIds)
           _ <- env.tournament.cached.nameCache preloadMany {
             p.currentPageResults.map(_.tourId -> ctxLang)

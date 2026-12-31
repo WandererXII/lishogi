@@ -26,6 +26,7 @@ import lila.app._
 import lila.app.ui.EmbedConfig
 import lila.common.HTTPRequest
 import lila.common.Nonce
+import lila.common.paginator.Paginator
 import lila.i18n.I18nLangPicker
 import lila.notify.Notification.Notifies
 import lila.oauth.OAuthScope
@@ -610,6 +611,10 @@ abstract private[controllers] class LilaController(val env: Env)
       errorPage: => Fu[Result] = BadRequest("resource too old").fuccess,
   )(result: => Fu[Result]): Fu[Result] =
     if (page < max && page > 0) result else errorPage
+
+  // for the pages served by Reasonable with the same max: don't link to a page it refuses
+  protected def reasonablePages[A](pag: Paginator[A], max: Int = 40): Paginator[A] =
+    pag withMaxPage (max - 1)
 
   protected def NotForKids(f: => Fu[Result])(implicit ctx: Context) =
     if (ctx.kid) notFound else f

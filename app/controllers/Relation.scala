@@ -97,7 +97,7 @@ final class Relation(
 
   def following(username: String, page: Int) =
     Open { implicit ctx =>
-      Reasonable(page, 20) {
+      Reasonable(page, maxPages) {
         OptionFuResult(env.user.repo named username) { user =>
           RelatedPager(api.followingPaginatorAdapter(user.id), page) flatMap { pag =>
             negotiate(
@@ -131,7 +131,7 @@ final class Relation(
 
   def followers(username: String, page: Int) =
     Open { implicit ctx =>
-      Reasonable(page, 20) {
+      Reasonable(page, maxPages) {
         OptionFuResult(env.user.repo named username) { user =>
           RelatedPager(api.followersPaginatorAdapter(user.id), page) flatMap { pag =>
             negotiate(
@@ -178,19 +178,21 @@ final class Relation(
 
   def blocks(page: Int) =
     Auth { implicit ctx => me =>
-      Reasonable(page, 20) {
+      Reasonable(page, maxPages) {
         RelatedPager(api.blockingPaginatorAdapter(me.id), page) map { pag =>
           html.relation.bits.blocks(me, pag)
         }
       }
     }
 
+  private val maxPages = 20
+
   private def RelatedPager(adapter: AdapterLike[String], page: Int)(implicit ctx: Context) =
     Paginator(
       adapter = adapter mapFutureList followship,
       currentPage = page,
       maxPerPage = lila.common.config.MaxPerPage(30),
-    )
+    ).dmap(reasonablePages(_, maxPages))
 
   private def followship(userIds: Seq[String])(implicit ctx: Context): Fu[List[Related]] =
     env.user.repo usersFromSecondary userIds.map(UserModel.normalize) flatMap { users =>

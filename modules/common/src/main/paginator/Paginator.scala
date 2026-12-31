@@ -14,21 +14,24 @@ final class Paginator[A] private[paginator] (
     /** Returns the number of results. The result is cached.
       */
     val nbResults: Int,
+    /** The last page that can be served, however many results there are.
+      */
+    maxPage: Int,
 ) {
 
-  /** Returns the previous page.
+  /** Returns the previous page, which is the last one when the current page is past it.
     */
-  def previousPage: Option[Int] = (currentPage > 1) option (currentPage - 1)
+  def previousPage: Option[Int] =
+    (currentPage > 1) option (currentPage - 1).min(nbPages).max(1)
 
   /** Returns the next page.
     */
   def nextPage: Option[Int] = (currentPage < nbPages) option (currentPage + 1)
 
-  /** Returns the number of reachable pages: results past Paginator.maxOffset are never served.
+  /** Returns the number of reachable pages: pages past maxPage are never served.
     */
   def nbPages: Int =
-    if (maxPerPage.value > 0)
-      (nbResults.min(Paginator.maxOffset) + maxPerPage.value - 1) / maxPerPage.value
+    if (maxPerPage.value > 0) Paginator.pagesFor(nbResults, maxPerPage) min maxPage
     else 0
 
   /** Returns whether we have to paginate or not. This is true if the number of results is higher
@@ -46,6 +49,18 @@ final class Paginator[A] private[paginator] (
       maxPerPage = maxPerPage,
       currentPageResults = newResults,
       nbResults = nbResults,
+      maxPage = maxPage,
+    )
+
+  /** For callers that refuse pages past a limit: never link to those pages.
+    */
+  def withMaxPage(max: Int): Paginator[A] =
+    new Paginator(
+      currentPage = currentPage,
+      maxPerPage = maxPerPage,
+      currentPageResults = currentPageResults,
+      nbResults = nbResults,
+      maxPage = maxPage min max,
     )
 
   def mapResults[B](f: A => B): Paginator[B] =
@@ -70,7 +85,10 @@ object Paginator {
       validate(adapter, 1, maxPerPage) getOrElse
       fuccess(empty[A])
 
-  def empty[A]: Paginator[A] = new Paginator(0, MaxPerPage(0), Nil, 0)
+  def empty[A]: Paginator[A] = new Paginator(0, MaxPerPage(0), Nil, 0, 0)
+
+  private def pagesFor(nbResults: Int, maxPerPage: MaxPerPage): Int =
+    (nbResults + maxPerPage.value - 1) / maxPerPage.value
 
   def fromResults[A](
       currentPageResults: Seq[A],
@@ -83,6 +101,7 @@ object Paginator {
       maxPerPage = maxPerPage,
       currentPageResults = currentPageResults,
       nbResults = nbResults,
+      maxPage = if (maxPerPage.value > 0) pagesFor(maxOffset, maxPerPage) else 0,
     )
 
   def validate[A](
@@ -93,10 +112,18 @@ object Paginator {
     if (currentPage < 1) Validated.invalid("Current page must be greater than zero")
     else if (maxPerPage.value <= 0) Validated.invalid("Max per page must be greater than zero")
     else
-      Validated.valid(for {
-        results   <- sliceOf(adapter, currentPage, maxPerPage)
-        nbResults <- adapter.nbResults
-      } yield new Paginator(currentPage, maxPerPage, results, nbResults))
+      Validated.valid(
+        for {
+          results   <- sliceOf(adapter, currentPage, maxPerPage)
+          nbResults <- adapter.nbResults
+        } yield new Paginator(
+          currentPage,
+          maxPerPage,
+          results,
+          nbResults,
+          maxPage = pagesFor(adapter.maxOffset, maxPerPage),
+        ),
+      )
 
   private[paginator] def sliceOf[A](
       adapter: AdapterLike[A],
@@ -104,7 +131,7 @@ object Paginator {
       maxPerPage: MaxPerPage,
   ): Fu[Seq[A]] = {
     val offset = (currentPage - 1).toLong * maxPerPage.value
-    if (offset >= maxOffset) fuccess(Nil)
-    else adapter.slice(offset.toInt, maxPerPage.value min (maxOffset - offset.toInt))
+    if (offset >= adapter.maxOffset) fuccess(Nil)
+    else adapter.slice(offset.toInt, maxPerPage.value min (adapter.maxOffset - offset.toInt))
   }
 }

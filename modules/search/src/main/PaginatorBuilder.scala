@@ -22,6 +22,8 @@ final class PaginatorBuilder[A, Q: Writes](
 
     def nbResults = searchApi count query
 
+    override def maxOffset = maxResultWindow
+
     def slice(offset: Int, length: Int) =
       searchApi.search(query, From(offset), Size(length))
   }

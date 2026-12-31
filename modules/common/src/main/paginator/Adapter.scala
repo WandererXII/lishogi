@@ -7,6 +7,10 @@ abstract class AdapterLike[A](implicit ec: scala.concurrent.ExecutionContext) {
     */
   def nbResults: Fu[Int]
 
+  /** Results from this offset on are never requested.
+    */
+  def maxOffset: Int = Paginator.maxOffset
+
   /** Returns a slice of the results.
     *
     * @param offset
@@ -21,6 +25,8 @@ abstract class AdapterLike[A](implicit ec: scala.concurrent.ExecutionContext) {
 
       def nbResults = AdapterLike.this.nbResults
 
+      override def maxOffset = AdapterLike.this.maxOffset
+
       def slice(offset: Int, length: Int) =
         AdapterLike.this.slice(offset, length) dmap { _ map f }
     }
@@ -30,6 +36,8 @@ abstract class AdapterLike[A](implicit ec: scala.concurrent.ExecutionContext) {
 
       def nbResults = AdapterLike.this.nbResults
 
+      override def maxOffset = AdapterLike.this.maxOffset
+
       def slice(offset: Int, length: Int) =
         AdapterLike.this.slice(offset, length) flatMap { _.map(f).sequenceFu }
     }
@@ -38,6 +46,8 @@ abstract class AdapterLike[A](implicit ec: scala.concurrent.ExecutionContext) {
     new AdapterLike[B] {
 
       def nbResults = AdapterLike.this.nbResults
+
+      override def maxOffset = AdapterLike.this.maxOffset
 
       def slice(offset: Int, length: Int) =
         AdapterLike.this.slice(offset, length) flatMap f

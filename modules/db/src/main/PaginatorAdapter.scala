@@ -15,6 +15,8 @@ final class CachedAdapter[A](
 )(implicit ec: scala.concurrent.ExecutionContext)
     extends AdapterLike[A] {
 
+  override def maxOffset = adapter.maxOffset
+
   def slice(offset: Int, length: Int): Fu[Seq[A]] =
     adapter.slice(offset, length)
 }
