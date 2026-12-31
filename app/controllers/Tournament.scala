@@ -481,13 +481,6 @@ final class Tournament(
       }
     }
 
-  def calendar =
-    Open { implicit ctx =>
-      api.calendar map { tours =>
-        Ok(html.tournament.calendar(env.tournament.apiJsonView calendar tours))
-      }
-    }
-
   def edit(id: String) =
     Auth { implicit ctx => me =>
       WithEditableTournament(id, me) { tour =>

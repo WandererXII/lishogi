@@ -330,22 +330,6 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
 
   def exists(id: Tournament.ID) = coll exists $id(id)
 
-  def calendar(from: DateTime, to: DateTime): Fu[List[Tournament]] =
-    coll
-      .find(
-        $and(
-          // long tournaments that started before `from` are still running
-          $or($doc("startsAt" $gte from $lte to), startedSelect),
-          $or(
-            "schedule.freq" $in Schedule.Freq.all.filter(_.isWeeklyOrBetter),
-            "nbPlayers" $gte 5,
-          ),
-        ),
-      )
-      .sort($sort asc "startsAt")
-      .cursor[Tournament](ReadPreference.secondaryPreferred)
-      .list(128)
-
   private[tournament] def sortedCursor(
       owner: lila.user.User,
       batchSize: Int,

@@ -443,7 +443,6 @@
 	<string name="winner">Νικητής</string>
 	<string name="standing">Κατάταξη</string>
 	<string name="createANewTournament">Δημιουργήστε νέο πρωτάθλημα</string>
-	<string name="tournamentCalendar">Ημερολόγιο τουρνουά</string>
 	<string name="conditionOfEntry">Προϋπόθεση εισόδου:</string>
 	<string name="advancedSettings">Ρυθμίσεις για προχωρημένους</string>
 	<string name="safeTournamentName">Διαλέξτε ένα πολύ ασφαλές όνομα για το τουρνουά.</string>

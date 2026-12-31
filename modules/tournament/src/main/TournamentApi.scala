@@ -1180,11 +1180,6 @@ final class TournamentApi(
       }
     }
 
-  def calendar: Fu[List[Tournament]] = {
-    val from = DateTime.now.minusDays(1)
-    tournamentRepo.calendar(from = from, to = from plusYears 1)
-  }
-
   def resultStream(tour: Tournament, perSecond: MaxPerSecond, nb: Int): Source[Player.Result, _] =
     playerRepo
       .sortedCursor(tour.id, perSecond.value)

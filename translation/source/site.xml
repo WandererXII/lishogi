@@ -443,7 +443,6 @@
 	<string name="winner" comment="Noun: label of the game search field choosing which player won the game.">Winner</string>
 	<string name="standing" comment="Noun: title of the tab next to a tournament game showing the tournament standings (ranking table).">Standing</string>
 	<string name="createANewTournament" comment="Verb phrase: button on the tournament page, heading of the new tournament form and its submit button.">Create a new tournament</string>
-	<string name="tournamentCalendar" comment="Title, heading and menu link of the page showing a calendar of scheduled tournaments.">Tournament calendar</string>
 	<string name="conditionOfEntry" comment="Line above the list of requirements a player must meet to join a tournament (e.g. minimum rating).">Entry requirements:</string>
 	<string name="advancedSettings" comment="Heading that expands more engine settings.">Advanced settings</string>
 	<string name="safeTournamentName" comment="Help text under the tournament name field: choose an inoffensive, uncontroversial name.">Pick a very safe name for the tournament.</string>

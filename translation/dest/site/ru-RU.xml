@@ -495,7 +495,6 @@
 	<string name="winner">Победитель</string>
 	<string name="standing">Турнирная таблица</string>
 	<string name="createANewTournament">Создать турнир</string>
-	<string name="tournamentCalendar">Турнирный календарь</string>
 	<string name="conditionOfEntry">Условия участия:</string>
 	<string name="advancedSettings">Дополнительные настройки</string>
 	<string name="safeTournamentName">Выберите для турнира нейтральное название.</string>

@@ -495,7 +495,6 @@
 	<string name="winner">Пераможца</string>
 	<string name="standing">Турнірная табліца</string>
 	<string name="createANewTournament">Стварыць новы турнір</string>
-	<string name="tournamentCalendar">Каляндар турніру</string>
 	<string name="conditionOfEntry">Умовы для ўваходу:</string>
 	<string name="advancedSettings">Пашыраныя налады</string>
 	<string name="safeTournamentName">Абярыце назву для турніру (бяспечную, калі ласка).</string>

@@ -469,7 +469,6 @@
 	<string name="winner">מנצח</string>
 	<string name="standing">דירוג</string>
 	<string name="createANewTournament">צור טורניר חדש</string>
-	<string name="tournamentCalendar">לו\"ז טורניר בוטל</string>
 	<string name="conditionOfEntry">תנאי הכניסה:</string>
 	<string name="advancedSettings">הגדרות מתקדמות</string>
 	<string name="safeTournamentName">בחר שם בטוח מאוד לטורניר.</string>

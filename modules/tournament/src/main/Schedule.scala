@@ -94,8 +94,7 @@ object Schedule {
 
     def compare(other: Freq) = Integer.compare(importance, other.importance)
 
-    def isDailyOrBetter  = this >= Schedule.Freq.Daily
-    def isWeeklyOrBetter = this >= Schedule.Freq.Weekly
+    def isDailyOrBetter = this >= Schedule.Freq.Daily
   }
   object Freq {
     case object Hourly  extends Freq(10, 10)

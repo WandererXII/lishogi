@@ -443,7 +443,6 @@
 	<string name="winner">Kazanan</string>
 	<string name="standing">Sıralama</string>
 	<string name="createANewTournament">Yeni bir turnuva oluştur</string>
-	<string name="tournamentCalendar">Turnuva takvimi</string>
 	<string name="conditionOfEntry">Katılma şartı:</string>
 	<string name="advancedSettings">Gelişmiş ayarlar</string>
 	<string name="safeTournamentName">Turnuva için oldukça güvenli bir isim seçin.</string>

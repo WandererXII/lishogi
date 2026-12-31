@@ -443,7 +443,6 @@
 	<string name="winner">Vinder</string>
 	<string name="standing">Stilling</string>
 	<string name="createANewTournament">Opret en ny turnering</string>
-	<string name="tournamentCalendar">Turneringskalender</string>
 	<string name="conditionOfEntry">Betingelser for deltagelse:</string>
 	<string name="advancedSettings">Avancerede indstillinger</string>
 	<string name="safeTournamentName">Vælg et meget sikkert navn til turneringen.</string>

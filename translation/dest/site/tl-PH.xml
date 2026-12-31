@@ -443,7 +443,6 @@
 	<string name="winner">Panalo</string>
 	<string name="standing">Katayuan</string>
 	<string name="createANewTournament">Gumawa ng baong torneo</string>
-	<string name="tournamentCalendar">Kalendaryo ng mga torneo</string>
 	<string name="conditionOfEntry">Entry requirements:</string>
 	<string name="advancedSettings">Advanced settings</string>
 	<string name="safeTournamentName">Pick a very safe name for the tournament.</string>

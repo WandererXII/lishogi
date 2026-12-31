@@ -120,9 +120,6 @@ object home {
           trans.tourArrangements.myArrangedGames(),
         )
       },
-      a(cls := active.active("calendar"), href := routes.Tournament.calendar)(
-        trans.tournamentCalendar(),
-      ),
       a(cls := active.active("faq"), href := routes.Tournament.help)(
         trans.faq.faqAbbreviation(),
       ),

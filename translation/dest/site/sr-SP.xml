@@ -469,7 +469,6 @@
 	<string name="winner">Победник</string>
 	<string name="standing">Позиција</string>
 	<string name="createANewTournament">Направите нови турнир</string>
-	<string name="tournamentCalendar">Календар турнира</string>
 	<string name="conditionOfEntry">Услови за улаз:</string>
 	<string name="advancedSettings">Напредна подешавања</string>
 	<string name="safeTournamentName">Изаберите веома сигурно име за турнир.</string>

@@ -495,7 +495,6 @@
 	<string name="winner">Vítěz</string>
 	<string name="standing">Pořadí</string>
 	<string name="createANewTournament">Vytvořit turnaj</string>
-	<string name="tournamentCalendar">Kalendář turnajů</string>
 	<string name="conditionOfEntry">Podmínky účasti:</string>
 	<string name="advancedSettings">Pokročilá nastavení</string>
 	<string name="safeTournamentName">Vyberte pro turnaj zcela nezávadný název.</string>

@@ -418,7 +418,6 @@ phân tích bằng máy tính, trò chuyện trong ván đấu và có một URL
 	<string name="winner">Người chiến thắng</string>
 	<string name="standing">Đang suy nghĩ</string>
 	<string name="createANewTournament">Tạo giải đấu mới</string>
-	<string name="tournamentCalendar">Lịch giải đấu</string>
 	<string name="conditionOfEntry">Điều kiện tham gia:</string>
 	<string name="advancedSettings">Thiết lập nâng cao</string>
 	<string name="safeTournamentName">Hãy chọn tên chuẩn mực cho giải đấu.</string>

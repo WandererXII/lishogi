@@ -676,7 +676,6 @@ declare global {
     | 'winner'
     | 'standing'
     | 'createANewTournament'
-    | 'tournamentCalendar'
     | 'conditionOfEntry'
     | 'advancedSettings'
     | 'safeTournamentName'

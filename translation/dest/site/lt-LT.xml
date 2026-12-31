@@ -495,7 +495,6 @@
 	<string name="winner">Nugalėtojas</string>
 	<string name="standing">Turmyrinė lentelė</string>
 	<string name="createANewTournament">Sukurti naują turnyrą</string>
-	<string name="tournamentCalendar">Turnyrų kalendorius</string>
 	<string name="conditionOfEntry">Dalyvavimo sąlyga:</string>
 	<string name="advancedSettings">Papildomos nuostatos</string>
 	<string name="safeTournamentName">Pasirinkite labai saugų turnyro pavadinimą.</string>

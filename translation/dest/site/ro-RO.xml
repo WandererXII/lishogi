@@ -469,7 +469,6 @@
 	<string name="winner">Câștigător</string>
 	<string name="standing">Clasament</string>
 	<string name="createANewTournament">Creați un turneu nou</string>
-	<string name="tournamentCalendar">Calendarul competiției</string>
 	<string name="conditionOfEntry">Condiție de admitere:</string>
 	<string name="advancedSettings">Setări avansate</string>
 	<string name="safeTournamentName">Alege un nume foarte sigur pentru turneu.</string>

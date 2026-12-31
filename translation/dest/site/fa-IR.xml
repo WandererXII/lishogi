@@ -443,7 +443,6 @@
 	<string name="winner">برنده</string>
 	<string name="standing">رتبه بندی</string>
 	<string name="createANewTournament">درست کردن یک مسابقه ی جدید</string>
-	<string name="tournamentCalendar">برنامه ی مسابقات</string>
 	<string name="conditionOfEntry">شرایط ورود:</string>
 	<string name="advancedSettings">تنظیمات پیشرفته</string>
 	<string name="safeTournamentName">یک نام بسیار امن برای مسابقات انتخاب کنید.</string>

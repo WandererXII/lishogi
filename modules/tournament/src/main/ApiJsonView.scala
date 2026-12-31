@@ -18,20 +18,6 @@ final class ApiJsonView(lightUserApi: LightUserApi)(implicit
       Json.obj("featured" -> objs)
     }
 
-  def calendar(tournaments: List[Tournament])(implicit lang: Lang): JsObject =
-    Json.obj(
-      "since" -> tournaments.headOption.map { tour =>
-        // running tours that started long ago don't stretch the calendar back
-        val windowStart = org.joda.time.DateTime.now.minusDays(1).withTimeAtStartOfDay
-        val start       = tour.startsAt.withTimeAtStartOfDay
-        if (start isBefore windowStart) windowStart else start
-      },
-      "to" -> tournaments
-        .maxByOption(_.finishesAt.getMillis)
-        .map(_.finishesAt.withTimeAtStartOfDay plusDays 1),
-      "tournaments" -> JsArray(tournaments.map(baseJson)),
-    )
-
   def baseJson(tour: Tournament)(implicit lang: Lang): JsObject =
     Json
       .obj(

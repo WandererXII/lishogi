@@ -417,7 +417,6 @@
 	<string name="winner">Pemenang</string>
 	<string name="standing">Klasemen</string>
 	<string name="createANewTournament">Buat turnamen baru</string>
-	<string name="tournamentCalendar">Jadwal turnamen</string>
 	<string name="conditionOfEntry">Persyaratan masuk:</string>
 	<string name="advancedSettings">Pengaturan lanjutan</string>
 	<string name="safeTournamentName">Pilih nama yang paling aman untuk turnamen.</string>

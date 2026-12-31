@@ -443,7 +443,6 @@
 	<string name="winner">Voittaja</string>
 	<string name="standing">Sija</string>
 	<string name="createANewTournament">Luo uusi turnaus</string>
-	<string name="tournamentCalendar">Turnauskalenteri</string>
 	<string name="conditionOfEntry">Liittymisehto:</string>
 	<string name="advancedSettings">Lisäasetukset</string>
 	<string name="safeTournamentName">Valitse asiallinen nimi turnaukselle.</string>

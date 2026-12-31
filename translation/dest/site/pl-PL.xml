@@ -495,7 +495,6 @@
 	<string name="winner">Zwycięzca</string>
 	<string name="standing">Miejsce</string>
 	<string name="createANewTournament">Nowy turniej</string>
-	<string name="tournamentCalendar">Kalendarz turniejowy</string>
 	<string name="conditionOfEntry">Warunki przystąpienia:</string>
 	<string name="advancedSettings">Ustawienia zaawansowane</string>
 	<string name="safeTournamentName">Nadaj turniejowi neutralną nazwę.</string>

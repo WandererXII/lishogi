@@ -547,7 +547,6 @@
 	<string name="winner">الفائز</string>
 	<string name="standing">الترتيب</string>
 	<string name="createANewTournament">ابدأ مسابقة جديدة</string>
-	<string name="tournamentCalendar">جدول البطولات</string>
 	<string name="conditionOfEntry">شروط الدخول:</string>
 	<string name="advancedSettings">إعدادات متقدمة</string>
 	<string name="safeTournamentName">اختر اسماً ملائماً لهذه البطولة.</string>

@@ -443,7 +443,6 @@
 	<string name="winner">Guanyador</string>
 	<string name="standing">Resultats</string>
 	<string name="createANewTournament">Crea un nou torneig</string>
-	<string name="tournamentCalendar">Calendari de tornejos</string>
 	<string name="conditionOfEntry">Requisit d\'entrada:</string>
 	<string name="advancedSettings">Configuració avançada</string>
 	<string name="safeTournamentName">Trieu un nom segur per al torneig.</string>

@@ -341,7 +341,6 @@ object I18nKeys {
   val `winner` = new I18nKey("winner")
   val `standing` = new I18nKey("standing")
   val `createANewTournament` = new I18nKey("createANewTournament")
-  val `tournamentCalendar` = new I18nKey("tournamentCalendar")
   val `conditionOfEntry` = new I18nKey("conditionOfEntry")
   val `advancedSettings` = new I18nKey("advancedSettings")
   val `safeTournamentName` = new I18nKey("safeTournamentName")

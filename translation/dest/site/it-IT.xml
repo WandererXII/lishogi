@@ -443,7 +443,6 @@
 	<string name="winner">Vincitore</string>
 	<string name="standing">Classifica</string>
 	<string name="createANewTournament">Crea un nuovo torneo</string>
-	<string name="tournamentCalendar">Elenco dei Tornei</string>
 	<string name="conditionOfEntry">Condizioni di accesso:</string>
 	<string name="advancedSettings">Impostazioni Avanzate</string>
 	<string name="safeTournamentName">Scegli un nome appropriato per il torneo.</string>
