@@ -1,50 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="activity">动态</string>
-  <string name="hostedALiveStream">主持了直播</string>
+  <string name="hostedALiveStream">进行了一场直播</string>
   <plurals name="supportedNbMonths">
-    <item quantity="other">该用户已作为%2$s赞助lishogi.org%1$s个月</item>
+    <item quantity="other">作为 %2$s，已赞助 lishogi.org %1$s 个月</item>
   </plurals>
   <plurals name="solvedNbPuzzles">
-    <item quantity="other">解答了%s道训练题</item>
+    <item quantity="other">解出了 %s 道战术训练题</item>
   </plurals>
   <plurals name="playedNbGames">
-    <item quantity="other">下了%1$s局%2$s棋</item>
+    <item quantity="other">下了 %1$s 局 %2$s</item>
   </plurals>
   <plurals name="postedNbMessages">
-    <item quantity="other">在%2$s发布%1$s条留言</item>
+    <item quantity="other">在 %2$s 中发表了 %1$s 条留言</item>
   </plurals>
   <plurals name="playedNbMoves">
-    <item quantity="other">下了 %1$s 手棋</item>
+    <item quantity="other">共走了 %1$s 手</item>
   </plurals>
   <plurals name="inNbCorrespondenceGames">
-    <item quantity="other">在 %1$s 局通信棋局中</item>
+    <item quantity="other">（%1$s 局通信将棋）</item>
   </plurals>
   <plurals name="completedNbGames">
-    <item quantity="other">结束了%s盘通信棋</item>
+    <item quantity="other">完成了 %s 局通信将棋</item>
   </plurals>
   <plurals name="followedNbPlayers">
-    <item quantity="other">开始关注%s个用户</item>
+    <item quantity="other">开始关注 %s 位棋手</item>
   </plurals>
   <plurals name="gainedNbFollowers">
-    <item quantity="other">新增%s个关注者</item>
+    <item quantity="other">新增 %s 位关注者</item>
   </plurals>
   <plurals name="hostedNbSimuls">
-    <item quantity="other">主持了%s场车轮战</item>
+    <item quantity="other">主持了 %s 场车轮战</item>
   </plurals>
   <plurals name="joinedNbSimuls">
-    <item quantity="other">参与了%s场车轮战</item>
+    <item quantity="other">参加了 %s 场车轮战</item>
   </plurals>
   <plurals name="createdNbStudies">
-    <item quantity="other">创建了%s个新的研讨室</item>
+    <item quantity="other">创建了 %s 个新研讨</item>
   </plurals>
   <plurals name="competedInNbTournaments">
-    <item quantity="other">参与了%s场锦标赛</item>
+    <item quantity="other">参加了 %s 场锦标赛</item>
   </plurals>
   <plurals name="rankedInTournament">
-    <item quantity="other">在 %4$s 里下了 %3$s 盘棋，排名第 %1$s 位 (前 %2$s%%)</item>
+    <item quantity="other">在 %4$s 中下了 %3$s 局，排名第 %1$s 位（前 %2$s%%）</item>
   </plurals>
-  <string name="signedUp">在lishogi.org上注册帐户</string>
+  <string name="signedUp">在 lishogi.org 上注册了账号</string>
   <plurals name="joinedNbTeams">
     <item quantity="other">加入了 %s 个团队</item>
   </plurals>

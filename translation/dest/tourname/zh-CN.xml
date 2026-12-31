@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="hourlyX">每小时 %s 赛</string>
-  <string name="dailyX">每日 %s 赛</string>
-  <string name="easternX">东半球 %s 赛</string>
-  <string name="weeklyX">每周 %s 赛</string>
-  <string name="monthlyX">每月 %s 赛</string>
-  <string name="yearlyX">年度 %s 赛</string>
+  <string name="hourlyX">每小时 %s</string>
+  <string name="dailyX">每日 %s</string>
+  <string name="easternX">东半球 %s</string>
+  <string name="weeklyX">每周 %s</string>
+  <string name="monthlyX">每月 %s</string>
+  <string name="yearlyX">年度 %s</string>
   <string name="xShield">%s 盾牌赛</string>
-  <string name="xTeamBattle">%s 团队战斗</string>
-  <string name="weekendX">Weekend %s</string>
-  <string name="xArena">%s 竞技赛</string>
-  <string name="xRobin">%s Round-robin</string>
-  <string name="xRevolution">%s Revolution</string>
+  <string name="xTeamBattle">%s 团队战</string>
+  <string name="weekendX">周末 %s</string>
+  <string name="xArena">%s 竞技场</string>
+  <string name="xRobin">%s 循环赛</string>
+  <string name="xRevolution">%s “革命”赛</string>
 </resources>

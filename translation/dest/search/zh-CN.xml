@@ -3,29 +3,29 @@
 	<string name="search">搜索</string>
 	<string name="advancedSearch">高级搜索</string>
 	<plurals name="searchInXGames">
-		<item quantity="other">搜索 %s 盘棋</item>
+		<item quantity="other">在 %s 盘将棋中搜索</item>
 	</plurals>
 	<plurals name="xGamesFound">
-		<item quantity="other">找到%s局</item>
+		<item quantity="other">找到 %s 盘棋</item>
 	</plurals>
-	<string name="opponentName">对手昵名</string>
-	<string name="loser">败家</string>
-	<string name="from">来自</string>
+	<string name="opponentName">对手用户名</string>
+	<string name="loser">落败者</string>
+	<string name="from">从</string>
 	<string name="to">至</string>
-	<string name="humanOrComputer">对手玩家是人还是计算机？</string>
-	<string name="aiLevel">人工智能级别</string>
+	<string name="humanOrComputer">对手是真人还是电脑</string>
+	<string name="aiLevel">电脑等级</string>
 	<string name="source">来源</string>
-	<string name="nbTurns">歩数</string>
+	<string name="nbTurns">手数</string>
 	<string name="result">结果</string>
-	<string name="winnerColor">赢家颜色</string>
+	<string name="winnerColor">获胜方</string>
 	<string name="date">日期</string>
-	<string name="moves">Moves</string>
+	<string name="moves">手数</string>
 	<string name="sortBy">排序依据</string>
 	<string name="analysis">分析</string>
-	<string name="onlyAnalysed">仅在电脑分析可用的游戏</string>
-	<string name="descending">Descending</string>
-	<string name="ascending">Ascending</string>
-	<string name="permalink">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
-	<string name="averageRatingHelp">The average rating of both players</string>
+	<string name="onlyAnalysed">仅显示已有电脑分析的对局</string>
+	<string name="descending">降序</string>
+	<string name="ascending">升序</string>
+	<string name="permalink">永久链接</string>
+	<string name="oneSearchAtATime">请一次只提交一个搜索请求。</string>
+	<string name="averageRatingHelp">双方的平均等级分</string>
 </resources>

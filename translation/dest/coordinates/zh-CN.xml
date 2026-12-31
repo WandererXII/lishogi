@@ -2,12 +2,12 @@
 <resources>
 	<string name="coordinates">坐标</string>
 	<string name="coordinateTraining">坐标训练</string>
-	<string name="averageScoreAsXY">%1$s方平均得分：%2$s</string>
-	<string name="knowingTheShogiBoard">了解棋盘坐标是一门很重要的将棋技能：</string>
-	<string name="mostShogiCourses">所有将棋课程和练习都使用某种将棋符号。你可以从日语课程和西方课程之间挑选。</string>
-	<string name="talkToYourShogiFriends">这能让你更便捷地与棋友交谈，因为你们都懂这门“将棋语言”。</string>
-	<string name="youCanAnalyseAGameMoreEffectively">快速识别格子可以高效的分析对局。</string>
-	<string name="aSquareNameAppears">棋盘中间出现格子的名称之后，您必须点击正确的格子。在30秒内认出尽可能多的格子！</string>
+	<string name="averageScoreAsXY">%1$s平均得分：%2$s</string>
+	<string name="knowingTheShogiBoard">熟悉棋盘坐标是下好将棋的一项重要基本功：</string>
+	<string name="mostShogiCourses">所有将棋课程和练习都会用到棋谱记法。您可以选择日式或西式记法。</string>
+	<string name="talkToYourShogiFriends">掌握了这门共同的“将棋语言”，您就能更轻松地与棋友交流。</string>
+	<string name="youCanAnalyseAGameMoreEffectively">能快速识别坐标，就能更高效地分析对局。</string>
+	<string name="aSquareNameAppears">棋盘上会显示一个坐标，请点击对应的格子。看看您能在 30 秒内点对多少个格子！</string>
 	<string name="startTraining">开始训练</string>
-	<string name="stopTraining">Stop training</string>
+	<string name="stopTraining">停止训练</string>
 </resources>

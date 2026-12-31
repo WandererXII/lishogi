@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="playAgain">再玩一次</string>
+  <string name="playAgain">再练一次</string>
   <string name="score">得分</string>
 </resources>

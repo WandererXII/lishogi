@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="isLishogiLagging">Lishogi 卡了吗？</string>
-  <string name="measurementInProgressThreeDot">测量进行中...</string>
-  <string name="noAndYourNetworkIsGood">不。而且您的网络很好。</string>
-  <string name="noAndYourNetworkIsBad">不。但是您的网络不好。</string>
-  <string name="yesItWillBeFixedSoon">是的。它将很快被修好！</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">那么，我们来详细的解释一下吧！游戏延迟由两个互不影响的数值组成（越低越好）：</string>
+  <string name="measurementInProgressThreeDot">正在测量……</string>
+  <string name="noAndYourNetworkIsGood">没有，您的网络状况也很好。</string>
+  <string name="noAndYourNetworkIsBad">没有，但您的网络状况不佳。</string>
+  <string name="yesItWillBeFixedSoon">是的，我们会尽快修复！</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues">下面来详细说明。对局延迟由两个相互独立的数值组成，数值越低越好：</string>
   <string name="lishogiServerLatency">Lishogi 服务器处理延迟</string>
-  <string name="lishogiServerLatencyExplanation">服务器处理一步棋所需花费的时间。此时间对每个人都是一样的，并且它只取决于服务器的负载。玩家越多，此时间会越长，但是 Lishogi 的开发者会尽力让它降低。它很少超过 10毫秒。</string>
-  <string name="networkBetweenLishogiAndYou">您与Lishogi之间的网络延迟</string>
-  <string name="networkBetweenLishogiAndYouExplanation">从您的电脑发送信息到 Lishogi 服务器并得到回复所花费的时间。具体点说取决于您到 Lishogi （英国）的距离，和您的网络连接质量。 Lishogi 开发者无法修理您的无线网络或让光走得快点。</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">您可以随时通过点击顶部栏位中的用户名找到这两个数值。</string>
+  <string name="lishogiServerLatencyExplanation">这是服务器处理一手棋所需的时间。它对所有人都一样，只取决于服务器负载。在线棋手越多，延迟就越高。Lishogi 的开发者会尽力降低延迟，通常不会超过 10 毫秒。</string>
+  <string name="networkBetweenLishogiAndYou">您与 Lishogi 之间的网络延迟</string>
+  <string name="networkBetweenLishogiAndYouExplanation">这是您的电脑将走棋信息发送到 Lishogi 服务器并收到响应所需的时间。它取决于您与 Lishogi 服务器（位于英国）之间的距离，以及您的网络连接质量。Lishogi 的开发者没法帮您修好 Wi-Fi，也没法让光跑得更快。</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">点击顶栏中的用户名，即可随时查看这两个数值。</string>
   <string name="lagCompensation">延迟补偿</string>
-  <string name="lagCompensationExplanation">Lishogi 会补偿网络延迟。它包含持续的延迟和偶然的卡顿。根据时间控制和目前已补偿的时间，会存在一些限制和规则，因此，结果对于双方应该都是合理的。所以，网络延迟比您的对手高不代表您就处于劣势了！</string>
-  <string name="pingInMs">Ping in milliseconds</string>
-  <string name="serverLatencyInMs">Server latency in milliseconds</string>
+  <string name="lagCompensationExplanation">Lishogi 会补偿网络延迟造成的时间损失，无论是持续延迟还是偶尔的卡顿。为了对双方都公平，系统会根据对局的用时规则和已补偿的时长来估算并限制补偿时间。因此，即使您的网络延迟比对手高，也不会吃亏！</string>
+  <string name="pingInMs">网络往返延迟（毫秒）</string>
+  <string name="serverLatencyInMs">服务器延迟（毫秒）</string>
 </resources>

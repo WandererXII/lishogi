@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="pawn">步</string>
+  <string name="pawn">步兵</string>
   <string name="lance">香车</string>
   <string name="knight">桂马</string>
   <string name="silver">银将</string>
   <string name="gold">金将</string>
   <string name="bishop">角行</string>
   <string name="rook">飞车</string>
-  <string name="king">玉</string>
+  <string name="king">王将</string>
   <string name="tokin">成金</string>
   <string name="promotedlance">成香</string>
   <string name="promotedknight">成桂</string>
@@ -28,20 +28,20 @@
   <string name="queen">奔王</string>
   <string name="gobetween">仲人</string>
   <string name="whitehorse">白驹</string>
-  <string name="lionpromoted">已升变的狮子</string>
-  <string name="queenpromoted">已升变的奔王</string>
-  <string name="bishoppromoted">已升变的角行</string>
-  <string name="sidemoverpromoted">已升变的横行</string>
-  <string name="verticalmoverpromoted">已升变的竖行</string>
-  <string name="rookpromoted">已升变的飞车</string>
+  <string name="lionpromoted">狮子（升变）</string>
+  <string name="queenpromoted">奔王（升变）</string>
+  <string name="bishoppromoted">角行（升变）</string>
+  <string name="sidemoverpromoted">横行（升变）</string>
+  <string name="verticalmoverpromoted">竖行（升变）</string>
+  <string name="rookpromoted">飞车（升变）</string>
   <string name="prince">太子</string>
   <string name="whale">鲸鲵</string>
-  <string name="horsepromoted">已升变的龙马</string>
-  <string name="elephantpromoted">已升变的醉象</string>
+  <string name="horsepromoted">龙马（升变）</string>
+  <string name="elephantpromoted">醉象（升变）</string>
   <string name="stag">飞鹿</string>
   <string name="boar">奔猪</string>
   <string name="ox">飞牛</string>
   <string name="falcon">角鹰</string>
   <string name="eagle">飞鹫</string>
-  <string name="dragonpromoted">已升变的龙王</string>
+  <string name="dragonpromoted">龙王（升变）</string>
 </resources>

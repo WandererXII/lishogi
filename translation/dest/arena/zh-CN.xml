@@ -1,61 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="arena">Arena</string>
-  <string name="isItRated">锦标赛有积分吗？</string>
-  <string name="isRated">本锦标赛将会计分并影响您的排名。</string>
-  <string name="isNotRated">本锦标赛*不*计分，所以它*不*会影响您的排名。</string>
-  <string name="someRated">有些锦标赛是计分的并会影响您的排名。</string>
+  <string name="arena">竞技场</string>
+  <string name="isItRated">这是排位赛吗？</string>
+  <string name="isRated">本锦标赛是排位赛，会影响您的等级分。</string>
+  <string name="isNotRated">本锦标赛不是排位赛，不会影响您的等级分。</string>
+  <string name="someRated">部分锦标赛是排位赛，会影响您的等级分。</string>
   <string name="howAreScoresCalculated">分数是如何计算的？</string>
-  <string name="howAreScoresCalculatedAnswer">赢局的基础分数是2 分，平局的基础分数是1分，输局不得分。
-连续胜利两局将开始双倍计分，并以火焰图标作为提示。接下来的对局将继续双倍积分，直至出现负局。也就是说，在双倍计分的情况下一场赢局值 4 分，而一场平局值2分。输局仍然不得分。
+  <string name="howAreScoresCalculatedAnswer">胜一局得 2 分，和一局得 1 分，负一局不得分。
+连胜两局后，您将开启双倍计分，界面上会出现火焰图标。
+从下一局起，系统将持续双倍计分，直到您未能取胜为止。
+也就是说，胜一局得 4 分，和一局得 2 分，负一局仍不得分。
 
-例如两场胜利紧接着一场平局得 6 分： 2 + 2 + (2 x 1)。</string>
-  <string name="berserk">神速锦标赛</string>
-  <string name="berserkAnswer">如果棋手在棋局开始时点击“神速”按钮，他／她将损失一半的时间，但战胜该局将多得1分。
+例如，先连胜两局再和一局，共得 6 分：2 + 2 + (2 × 1)。</string>
+  <string name="berserk">竞技场神速模式</string>
+  <string name="berserkAnswer">在对局开始时点击“神速”按钮，您的用时将减半，但获胜后可在锦标赛中多得 1 分。
 
-如果时限设置包括加秒，那么启动神速会导致神速方加秒被取消。(唯一的例外是1+2, 在这个情况下启动神速会把神速方的时限变为1+0)。
+如果用时规则包含加秒或读秒，开启神速模式后也会取消相应的加秒或读秒（1+2 例外，会变为 1+0）。
 
-在零局时的棋局， (如0+1、0+2等) 神速功能被禁用。
+初始时间为零的对局（如 0+1、0+2）无法使用神速模式。
 
-只有在棋局中起码走过7步棋的情况下启动神速才有加分。</string>
-  <string name="howIsTheWinnerDecided">赢家是如何决定的？</string>
-  <string name="howIsTheWinnerDecidedAnswer">在锦标赛时限结束时积分最多的玩家将成为获胜者。
+使用神速模式时，您必须在对局中至少走 7 手才能获得额外积分。</string>
+  <string name="howIsTheWinnerDecided">如何决出冠军？</string>
+  <string name="howIsTheWinnerDecidedAnswer">锦标赛规定时间结束时，积分最高的棋手获得冠军。
 
-当两个或以上的玩家积分相同时，锦标赛将采取突破僵局制。</string>
+若有两名或更多棋手积分相同，则按本次锦标赛的表现分决定名次。</string>
   <string name="howDoesPairingWork">棋手是怎么配对的？</string>
-  <string name="howDoesPairingWorkAnswer">在锦标赛开始时系统会根据棋手积分进行配对。当一局结束时请回到锦标赛主页。您会被与您锦标赛名次接近的棋手配对。这尽可降低棋手在主页的等待时间。然而您不一定会和锦标赛所有其他棋手下棋。
-
-为了下更多的棋局以得到更多的锦标赛积分请尽量快地下完每一盘棋并回到主页。</string>
+  <string name="howDoesPairingWorkAnswer">锦标赛开始时，系统会根据棋手的等级分进行配对。
+每局结束后，请立即返回锦标赛大厅，系统会为您匹配排名相近的棋手。这样可以尽量缩短等待时间，但您未必能与所有参赛棋手交手。
+加快下棋速度，及时返回大厅，就有机会多下几局，赢得更多积分。</string>
   <string name="howDoesItEnd">锦标赛如何结束？</string>
-  <string name="howDoesItEndAnswer">锦标赛有倒计时。当它到零的时候锦标赛名次不再变动，赢家就确定了。此时未下完的棋局必须下完但这些棋局不计入锦标赛分数。</string>
+  <string name="howDoesItEndAnswer">锦标赛倒计时归零时，排名即告确定，冠军随之揭晓。正在进行的对局必须下完，但结果不计入锦标赛成绩。</string>
   <string name="otherRules">其他重要规则</string>
-  <string name="thereIsACountdown">第一次移动有时间限制。规定时间内未能采取行动将会转由对手操作。</string>
+  <string name="thereIsACountdown">走第一手棋有倒计时限制。若未在规定时间内走棋，您将被判负。</string>
   <plurals name="drawingWithinNbMoves">
-    <item quantity="other">前 %s 次移动玩家并不会获得任何积分。</item>
+    <item quantity="other">若在前 %s 手内和棋，双方均不得分。</item>
   </plurals>
   <string name="thisIsPrivate">这是一个私人锦标赛</string>
   <string name="shareUrl">分享本链接让其他人加入本锦标赛：%s</string>
-  <string name="drawStreak">连和场数：当棋手在竞技场中连续和棋时，只有第一次和棋会被计数，或是下着超过 %s 步的和局。连和场数只能被胜利打破，而不是输棋或和棋。</string>
-  <string name="noBerserkAllowed">禁止使用狂战士弈法</string>
+  <string name="drawStreak">连续和棋：在竞技场中连续和棋时，首局和棋可以得分，此后仅超过 %s 手的和棋才能得分。只有获胜才能中断连和，输棋或和棋都不能。</string>
+  <string name="noBerserkAllowed">禁用神速模式</string>
   <string name="noArenaStreaks">无连胜奖励</string>
-  <string name="averagePerformance">平均表现</string>
+  <string name="averagePerformance">平均表现分</string>
   <string name="averageScore">平均得分</string>
   <plurals name="viewAllXTeams">
-    <item quantity="other">查看所有%s团队</item>
+    <item quantity="other">查看全部 %s 个团队</item>
   </plurals>
-  <string name="howManyPlayersCanJoin">How many players can join?</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">By default, a tournament of this format can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinAnswer">This tournament can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinDenied">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
-  <string name="defender">Defender</string>
-  <string name="berserkHelp">Let players halve their clock time to gain an extra point</string>
-  <string name="streaks">Streaks</string>
-  <string name="streaksHelp">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
-  <string name="berserked">Berserk</string>
-  <string name="goBerserk">GO BERSERK!</string>
-  <string name="halfTheTime">Half the time</string>
-  <string name="fullMainTime">Full main time</string>
-  <string name="noIncrement">no increment</string>
-  <string name="noByoyomi">no byoyomi</string>
-  <string name="bonusPoint">bonus point</string>
+  <string name="howManyPlayersCanJoin">最多可有多少名棋手参赛？</string>
+  <string name="howManyPlayersCanJoinAnswerDefault">这种赛制的锦标赛默认最多允许 %s 名棋手参赛。</string>
+  <string name="howManyPlayersCanJoinAnswer">本锦标赛最多允许 %s 名棋手参赛。</string>
+  <string name="howManyPlayersCanJoinDenied">锦标赛开始后，被移出比赛的棋手仍会占用参赛名额。</string>
+  <string name="defender">卫冕冠军</string>
+  <string name="berserkHelp">允许棋手将自己的用时减半，获胜时额外得 1 分</string>
+  <string name="streaks">连胜奖励</string>
+  <string name="streaksHelp">连胜两局后，每再胜一局可得 4 分，而非 2 分。</string>
+  <string name="berserked">已开启神速模式</string>
+  <string name="goBerserk">开启神速模式！</string>
+  <string name="halfTheTime">用时减半</string>
+  <string name="fullMainTime">基本用时不变</string>
+  <string name="noIncrement">无加秒</string>
+  <string name="noByoyomi">无读秒</string>
+  <string name="bonusPoint">获胜额外得 1 分</string>
 </resources>
