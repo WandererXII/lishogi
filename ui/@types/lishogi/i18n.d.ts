@@ -334,6 +334,8 @@ declare global {
     | 'puzzle:tooManySubmittedX'
     | 'puzzle:sfensRefusedX'
     | 'puzzle:replayingXPuzzles'
+    | 'settings:activeSubscriptionWarning'
+    | 'settings:manageAutomaticPayments'
     | 'streamer:xStreamsShogi'
     | 'streamer:currentlyStreaming'
     | 'streamer:lastStream'

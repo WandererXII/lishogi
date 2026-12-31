@@ -6,5 +6,7 @@
   <string name="cantOpenSimilarAccount" comment="Warning on the close account page. Case means upper or lower case letters in the username.">You will not be allowed to open a new account with the same name, even if the case is different.</string>
   <string name="changedMindDoNotCloseAccount" comment="Link on the close account page that cancels and goes back to the profile.">I changed my mind, don't close my account</string>
   <string name="closeAccountExplanation" comment="Explanation at the top of the close account page.">Are you sure you want to close your account? You will no longer be able to log in. If you change your mind later, you can reopen it with its email address, unless the account was restricted or another account uses that address by then.</string>
+  <string name="activeSubscriptionWarning" comment="Warning on the close account page, shown to donors with a recurring monthly donation. %s is PayPal or Patreon (brand names).">You have an active monthly donation through %s. Closing your Lishogi account will not cancel it, and you will continue to be charged.</string>
+  <string name="manageAutomaticPayments" comment="Link below the warning about an active monthly donation on the close account page. Opens the page on PayPal or Patreon where recurring payments can be cancelled. %s is PayPal or Patreon (brand names).">Manage your automatic payments on %s</string>
   <string name="thisAccountIsClosed" comment="Message shown on the profile of a closed account.">This account is closed.</string>
 </resources>

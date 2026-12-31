@@ -2202,6 +2202,8 @@ object I18nKeys {
     val `cantOpenSimilarAccount` = new I18nKey("settings:cantOpenSimilarAccount")
     val `changedMindDoNotCloseAccount` = new I18nKey("settings:changedMindDoNotCloseAccount")
     val `closeAccountExplanation` = new I18nKey("settings:closeAccountExplanation")
+    val `activeSubscriptionWarning` = new I18nKey("settings:activeSubscriptionWarning")
+    val `manageAutomaticPayments` = new I18nKey("settings:manageAutomaticPayments")
     val `thisAccountIsClosed` = new I18nKey("settings:thisAccountIsClosed")
 }
 

@@ -308,9 +308,10 @@ final class Account(
 
   def close =
     Auth { implicit ctx => me =>
-      env.security.forms closeAccount me map { form =>
-        Ok(html.account.close(me, form))
-      }
+      for {
+        form   <- env.security.forms closeAccount me
+        patron <- env.plan.api userPatron me
+      } yield Ok(html.account.close(me, form, patron))
     }
 
   def closeConfirm =
@@ -321,7 +322,9 @@ final class Account(
           _.bindFromRequest().fold(
             err =>
               negotiate(
-                html = BadRequest(html.account.close(me, err)).fuccess,
+                html = env.plan.api userPatron me map { patron =>
+                  BadRequest(html.account.close(me, err, patron))
+                },
                 json = BadRequest(errorsAsJson(err)).fuccess,
               ),
             _ =>

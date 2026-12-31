@@ -165,4 +165,19 @@
     font-size: 1.1em;
     font-weight: bold;
   }
+
+  .subscription-warning {
+    @extend %box-radius;
+
+    margin-bottom: 2em;
+    padding: 1em 1.5em;
+    background: theme.$m-bad_bg-box_mix_10;
+    border: 1px solid theme.$m-bad_bg-box_mix_30;
+
+    p {
+      margin-bottom: 0.5em;
+      color: theme.$c-bad;
+      font-weight: bold;
+    }
+  }
 }

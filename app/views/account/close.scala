@@ -11,15 +11,25 @@ object close {
 
   import trans.settings._
 
-  def apply(u: lila.user.User, form: play.api.data.Form[_])(implicit
-      ctx: Context,
-  ) =
+  def apply(
+      u: lila.user.User,
+      form: play.api.data.Form[_],
+      patron: Option[lila.plan.Patron],
+  )(implicit ctx: Context) =
     account.layout(
       title = s"${u.username} - ${closeAccount.txt()}",
       active = "close",
     ) {
       div(cls := "account box box-pad")(
         h1(dataIcon := Icons.error, cls := "text")(closeAccount()),
+        patron.map { p =>
+          frag(
+            p.payPal.exists(_.renew) option
+              subscriptionWarning("PayPal", "https://www.paypal.com/myaccount/autopay/"),
+            p.isPatreon option
+              subscriptionWarning("Patreon", "https://www.patreon.com/settings/memberships"),
+          )
+        },
         postForm(cls := "form3", action := routes.Account.closeConfirm)(
           div(cls := "form-group")(closeAccountExplanation()),
           div(cls := "form-group")(cantOpenSimilarAccount()),
@@ -39,4 +49,10 @@ object close {
         ),
       )
     }
+
+  private def subscriptionWarning(service: String, url: String)(implicit ctx: Context) =
+    div(cls := "subscription-warning")(
+      p(dataIcon := Icons.warning, cls := "text")(activeSubscriptionWarning(service)),
+      a(href := url, target := "_blank", rel := "noopener")(manageAutomaticPayments(service)),
+    )
 }
