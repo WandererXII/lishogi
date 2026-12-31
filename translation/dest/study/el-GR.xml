@@ -70,14 +70,11 @@
   <string name="newChapter">Νέο κεφάλαιο</string>
   <string name="orientation">Προσανατολισμός</string>
   <string name="analysisMode">Τύπος ανάλυσης</string>
-  <string name="pinnedChapterComment">Καρφιτσωμένο σχόλιο κεφαλαίου</string>
   <string name="saveChapter">Αποθήκευση κεφαλαίου</string>
   <string name="clearAnnotations">Διαγραφή σχολιασμών</string>
   <string name="deleteChapter">Διαγραφή κεφαλαίου</string>
   <string name="deleteThisChapter">Διαγραφή κεφαλαίου; Μη αναιρέσιμη ενέργεια!</string>
   <string name="clearAllCommentsInThisChapter">Καθαρισμός όλων των σχολίων, συμβόλων και σχεδίων στο τρέχον κεφάλαιο;</string>
-  <string name="rightUnderTheBoard">Κάτω από την σκακιέρα</string>
-  <string name="noPinnedComment">Καμία</string>
   <string name="normalAnalysis">Απλή ανάλυση</string>
   <string name="hideNextMoves">Απόκρυψη επόμενων κινήσεων</string>
   <string name="interactiveLesson">Διαδραστικό μάθημα</string>
@@ -162,7 +159,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

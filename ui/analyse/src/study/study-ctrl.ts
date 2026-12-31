@@ -7,7 +7,6 @@ import type { Config } from 'shogiground/config';
 import { ops as treeOps, path as treePath } from 'tree';
 import type AnalyseCtrl from '../ctrl';
 import { CommentForm } from './comment-form';
-import { DescriptionCtrl } from './description';
 import GamebookPlayCtrl from './gamebook/gamebook-play-ctrl';
 import type {
   ReloadData,
@@ -119,14 +118,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
 
   const commentForm: CommentForm = new CommentForm(ctrl);
   const tags = tagsCtrl(ctrl, () => data.chapter, tagTypes);
-  const chapterDesc = new DescriptionCtrl(
-    data.chapter.description,
-    t => {
-      data.chapter.description = t;
-      if (vm.mode.write) send('descChapter', { id: data.chapter.id, desc: t });
-    },
-    redraw,
-  );
 
   const serverEval = new ServerEval(ctrl, () => data.chapter.id);
 
@@ -212,7 +203,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     keys.forEach(key => {
       (data as any)[key] = s[key];
     });
-    chapterDesc.set(data.chapter.description);
     document.title = data.name;
     members.dict(s.members);
     chapters.list(s.chapters);
@@ -460,15 +450,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
       setMemberActive(d.w);
       xhrReload();
     },
-    descChapter(d: any) {
-      setMemberActive(d.w);
-      if (d.w && d.w.s === li.sri) return;
-      if (data.chapter.id === d.chapterId) {
-        data.chapter.description = d.desc;
-        chapterDesc.set(d.desc);
-      }
-      redraw();
-    },
     setTopics(d: any) {
       setMemberActive(d.w);
       data.topics = d.topics;
@@ -612,7 +593,6 @@ export default function (data: StudyData, ctrl: AnalyseCtrl, tagTypes: TagTypes)
     serverEval,
     share,
     tags,
-    chapterDesc,
     topics,
     vm,
     isUpdatedRecently() {

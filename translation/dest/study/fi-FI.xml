@@ -70,14 +70,11 @@
   <string name="newChapter">Uusi luku</string>
   <string name="orientation">Suunta</string>
   <string name="analysisMode">Analyysitila</string>
-  <string name="pinnedChapterComment">Kiinnitetty lukukommentti</string>
   <string name="saveChapter">Tallenna luku</string>
   <string name="clearAnnotations">Poista kommentit</string>
   <string name="deleteChapter">Poista luku</string>
   <string name="deleteThisChapter">Poista tämä luku? Paluuta ei ole!</string>
   <string name="clearAllCommentsInThisChapter">Poista kaikki kommentit, symbolit ja piirtokuviot tästä luvusta?</string>
-  <string name="rightUnderTheBoard">Heti laudan alla</string>
-  <string name="noPinnedComment">Ei</string>
   <string name="normalAnalysis">Tavallinen analyysi</string>
   <string name="hideNextMoves">Piilota tulevat siirrot</string>
   <string name="interactiveLesson">Interaktiivinen oppitunti</string>
@@ -162,7 +159,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

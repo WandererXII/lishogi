@@ -69,14 +69,11 @@
   <string name="newChapter">Chương mới</string>
   <string name="orientation">Hướng</string>
   <string name="analysisMode">Chế độ phân tích</string>
-  <string name="pinnedChapterComment">Bình luận về chương được ghim</string>
   <string name="saveChapter">Lưu chương</string>
   <string name="clearAnnotations">Xóa chú thích</string>
   <string name="deleteChapter">Xóa chương</string>
   <string name="deleteThisChapter">Bạn muốn xóa chương này? Không thể khôi phục được đâu!</string>
   <string name="clearAllCommentsInThisChapter">Xóa tất cả bình luận, dấu và hình vẽ trong chương này?</string>
-  <string name="rightUnderTheBoard">Ngay dưới bàn cờ</string>
-  <string name="noPinnedComment">Trống</string>
   <string name="normalAnalysis">Phân tích thường</string>
   <string name="hideNextMoves">Ẩn nước tiếp theo</string>
   <string name="interactiveLesson">Bài học tương tác</string>
@@ -161,7 +158,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

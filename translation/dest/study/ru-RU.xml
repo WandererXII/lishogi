@@ -72,14 +72,11 @@
   <string name="newChapter">Новая глава</string>
   <string name="orientation">Ориентация доски</string>
   <string name="analysisMode">Режим анализа</string>
-  <string name="pinnedChapterComment">Закреплённый комментарий к главе</string>
   <string name="saveChapter">Сохранить главу</string>
   <string name="clearAnnotations">Удалить все пометки</string>
   <string name="deleteChapter">Удалить главу</string>
   <string name="deleteThisChapter">Удалить эту главу? Её нельзя будет вернуть!</string>
   <string name="clearAllCommentsInThisChapter">Удалить все комментарии, условные знаки и рисунки на доске в этой главе?</string>
-  <string name="rightUnderTheBoard">Прямо под доской</string>
-  <string name="noPinnedComment">Нет</string>
   <string name="normalAnalysis">Обычный анализ</string>
   <string name="hideNextMoves">Скрыть последующие ходы</string>
   <string name="interactiveLesson">Интерактивный урок</string>
@@ -164,7 +161,6 @@
   <string name="selectMoveToComment">Выберите ход, который хотите прокомментировать</string>
   <string name="pressRecToComment">Нажмите REC, чтобы комментировать ходы</string>
   <string name="onlyMembersCanComment">Только участники студии могут комментировать ходы</string>
-  <string name="deletePinnedComment">Удалить закреплённый комментарий?</string>
   <string name="analysisDisabled">Вы отключили компьютерный анализ.</string>
   <string name="chapterLimitX">В студии достигнут лимит глав (%s). Создайте новую студию.</string>
   <string name="deleteCommentOfX">Удалить комментарий от %s?</string>

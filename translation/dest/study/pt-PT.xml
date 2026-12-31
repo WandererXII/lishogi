@@ -70,14 +70,11 @@
   <string name="newChapter">Novo capítulo</string>
   <string name="orientation">Orientação</string>
   <string name="analysisMode">Modo de análise</string>
-  <string name="pinnedChapterComment">Comentário de capítulo afixado</string>
   <string name="saveChapter">Guardar capítulo</string>
   <string name="clearAnnotations">Limpar anotações</string>
   <string name="deleteChapter">Eliminar capítulo</string>
   <string name="deleteThisChapter">Eliminar este capítulo? Não há volta atrás!</string>
   <string name="clearAllCommentsInThisChapter">Apagar todos os comentários e símbolos após lances neste capítulo?</string>
-  <string name="rightUnderTheBoard">Mesmo por baixo do tabuleiro</string>
-  <string name="noPinnedComment">Nenhum</string>
   <string name="normalAnalysis">Análise normal</string>
   <string name="hideNextMoves">Ocultar os próximos movimentos</string>
   <string name="interactiveLesson">Lição interativa</string>
@@ -162,7 +159,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

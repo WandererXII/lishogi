@@ -99,7 +99,7 @@ export function view(ctrl: StudyChapterEditFormCtrl): VNode | undefined {
             {
               hook: bindSubmit(e => {
                 const o: any = {};
-                'name mode orientation description'.split(' ').forEach(field => {
+                'name mode orientation'.split(' ').forEach(field => {
                   o[field] = chapterForm.fieldValue(e, field);
                 });
                 ctrl.submit(o);
@@ -201,38 +201,14 @@ function viewLoaded(ctrl: StudyChapterEditFormCtrl, data: StudyChapterConfig): V
   if (!modes.includes(savedMode)) modes.push(savedMode);
 
   return [
-    h('div.form-split', [
-      h('div.form-group.form-half', [
-        h(
-          'label.form-label',
-          {
-            attrs: { for: 'chapter-orientation' },
-          },
-          i18n('study:orientation'),
+    h('div.form-group', [
+      h('label.form-label', { attrs: { for: 'chapter-orientation' } }, i18n('study:orientation')),
+      h(
+        'select#chapter-orientation.form-control',
+        (['sente', 'gote'] as const).map(color =>
+          option(color, data.orientation, colorName(color, false)),
         ),
-        h(
-          'select#chapter-orientation.form-control',
-          (['sente', 'gote'] as const).map(color =>
-            option(color, data.orientation, colorName(color, false)),
-          ),
-        ),
-      ]),
-      h('div.form-group.form-half', [
-        h(
-          'label.form-label',
-          {
-            attrs: { for: 'chapter-description' },
-          },
-          i18n('study:pinnedChapterComment'),
-        ),
-        h(
-          'select#chapter-description.form-control',
-          [
-            ['', i18n('study:noPinnedComment')],
-            ['1', i18n('study:rightUnderTheBoard')],
-          ].map(v => option(v[0], data.description ? '1' : '', v[1])),
-        ),
-      ]),
+      ),
     ]),
     chapterForm.modeField(modes, ctrl.mode() ?? savedMode, ctrl.mode, ctrl.redraw),
   ];

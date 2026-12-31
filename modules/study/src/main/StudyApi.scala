@@ -734,9 +734,6 @@ final class StudyApi(
                 case _                => chapter.conceal
               },
               setup = chapter.setup.copy(orientation = data.realOrientation),
-              description = data.hasDescription option {
-                chapter.description | "-"
-              },
             )
             if (chapter == newChapter) funit
             else
@@ -752,32 +749,12 @@ final class StudyApi(
                     val shouldReload =
                       (newChapter.setup.orientation != chapter.setup.orientation) ||
                         (newChapter.practice != chapter.practice) ||
-                        (newChapter.gamebook != chapter.gamebook) ||
-                        (newChapter.description != chapter.description)
+                        (newChapter.gamebook != chapter.gamebook)
                     if (shouldReload) sendTo(study.id)(_.updateChapter(chapter.id, who))
                     else reloadChapters(study)
                   }
               }
           } >>- indexStudy(study)
-        }
-      }
-    }
-
-  def descChapter(studyId: Study.Id, data: ChapterMaker.DescData)(who: Who) =
-    sequenceStudy(studyId) { study =>
-      Contribute(who.u, study) {
-        chapterRepo.byIdAndStudy(data.id, studyId) flatMap {
-          _ ?? { chapter =>
-            val newChapter = chapter.copy(
-              description = data.desc.take(2500).some.filter(_.nonEmpty),
-            )
-            (chapter != newChapter) ?? {
-              chapterRepo.update(newChapter) >>- {
-                sendTo(study.id)(_.descChapter(newChapter.id, newChapter.description, who))
-                indexStudy(study)
-              }
-            }
-          }
         }
       }
     }

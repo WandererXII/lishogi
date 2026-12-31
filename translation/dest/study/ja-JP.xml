@@ -69,14 +69,11 @@
   <string name="newChapter">新しい章</string>
   <string name="orientation">盤の向き</string>
   <string name="analysisMode">解析モード</string>
-  <string name="pinnedChapterComment">章の固定コメント</string>
   <string name="saveChapter">章を保存</string>
   <string name="clearAnnotations">注釈をクリア</string>
   <string name="deleteChapter">章を削除</string>
   <string name="deleteThisChapter">この章を削除しますか？この操作は取り消せません。</string>
   <string name="clearAllCommentsInThisChapter">この章のコメント、注釈記号、盤上に描いた図形をすべて削除しますか？</string>
-  <string name="rightUnderTheBoard">盤のすぐ下に</string>
-  <string name="noPinnedComment">なし</string>
   <string name="normalAnalysis">通常解析</string>
   <string name="hideNextMoves">先の指し手を隠す</string>
   <string name="interactiveLesson">対話形式のレッスン</string>
@@ -161,7 +158,6 @@
   <string name="selectMoveToComment">コメントする指し手を選択してください</string>
   <string name="pressRecToComment">指し手にコメントするにはRECを押してください</string>
   <string name="onlyMembersCanComment">指し手にコメントできるのは、この研究のメンバーだけです</string>
-  <string name="deletePinnedComment">固定コメントを削除しますか？</string>
   <string name="analysisDisabled">コンピューター解析を無効にしました。</string>
   <string name="chapterLimitX">1つの研究に作成できる章の上限（%s章）に達しました。新しい研究を作成してください。</string>
   <string name="deleteCommentOfX">%s のコメントを削除しますか？</string>

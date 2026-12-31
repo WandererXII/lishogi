@@ -2,7 +2,6 @@ import type { Prop } from 'common/common';
 import type { Status } from 'game/interfaces';
 import type { AnalyseData } from '../interfaces';
 import type { CommentForm } from './comment-form';
-import type { DescriptionCtrl } from './description';
 import type GamebookPlayCtrl from './gamebook/gamebook-play-ctrl';
 import type { GamebookOverride } from './gamebook/interfaces';
 import type { NotifCtrl } from './notif';
@@ -24,7 +23,6 @@ export interface StudyCtrl {
   serverEval: ServerEval;
   share: any;
   tags: any;
-  chapterDesc: DescriptionCtrl;
   toggleLike(): void;
   isChapterOwner(): boolean;
   canJumpTo(path: Tree.Path): boolean;
@@ -136,7 +134,6 @@ export interface StudyChapterMeta {
 
 export interface StudyChapterConfig extends StudyChapterMeta {
   orientation: Color;
-  description?: string;
   practice: boolean;
   gamebook: boolean;
   conceal?: number;
@@ -154,7 +151,6 @@ export interface StudyChapter {
   conceal?: number;
   gamebook: boolean;
   features: StudyChapterFeatures;
-  description?: string;
   gameLength?: number;
   serverEval?: StudyChapterServerEval;
 }

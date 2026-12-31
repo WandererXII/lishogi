@@ -99,7 +99,6 @@ final class StudySearchApi(
       c.isConceal option "conceal puzzle",
       c.isGamebook option "lesson",
       !c.setup.variant.standard option c.setup.variant.name,
-      c.description,
     ).flatten
 
   private def nodeText(n: RootOrNode): String =

@@ -69,14 +69,11 @@
   <string name="newChapter">新章节</string>
   <string name="orientation">视角</string>
   <string name="analysisMode">分析模式</string>
-  <string name="pinnedChapterComment">置顶评论</string>
   <string name="saveChapter">保存章节</string>
   <string name="clearAnnotations">清除注释</string>
   <string name="deleteChapter">删除章节</string>
   <string name="deleteThisChapter">删除本章节？本操作无法撤销！</string>
   <string name="clearAllCommentsInThisChapter">清除章节中所有信息？</string>
-  <string name="rightUnderTheBoard">正下方</string>
-  <string name="noPinnedComment">不需要</string>
   <string name="normalAnalysis">普通模式</string>
   <string name="hideNextMoves">隐藏下一步</string>
   <string name="interactiveLesson">互动课</string>
@@ -161,7 +158,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

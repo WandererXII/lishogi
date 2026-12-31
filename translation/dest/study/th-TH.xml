@@ -69,14 +69,11 @@
   <string name="newChapter">บทใหม่</string>
   <string name="orientation">ทิศทาง</string>
   <string name="analysisMode">โหมดวิเคราะห์</string>
-  <string name="pinnedChapterComment">ความคิดเห็นที่ถูกปักของบท</string>
   <string name="saveChapter">บันทึกบท</string>
   <string name="clearAnnotations">ล้างหมายเหตุ</string>
   <string name="deleteChapter">ลบบท</string>
   <string name="deleteThisChapter">ลบบทหรือไม่? จะคืนกลับมาไม่ได้!</string>
   <string name="clearAllCommentsInThisChapter">ล้างความคิดเห็น, สัญลักษณ์, และรูปวาดทั้งหมดในบทนี้?</string>
-  <string name="rightUnderTheBoard">ด้านล่างของกระดาน</string>
-  <string name="noPinnedComment">ไม่มี</string>
   <string name="normalAnalysis">การวิเคราะห์ปกติ</string>
   <string name="hideNextMoves">ซ่อนการเดินถัดไป</string>
   <string name="interactiveLesson">บทเรียนเชิงโต้ตอบ</string>
@@ -161,7 +158,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

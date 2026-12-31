@@ -72,14 +72,11 @@
   <string name="newChapter">Naujas skyrius</string>
   <string name="orientation">Kryptis</string>
   <string name="analysisMode">Analizės režimas</string>
-  <string name="pinnedChapterComment">Prisegtas skyriaus komentaras</string>
   <string name="saveChapter">Išsaugoti skyrių</string>
   <string name="clearAnnotations">Pašalinti anotacijas</string>
   <string name="deleteChapter">Ištrinti skyrių</string>
   <string name="deleteThisChapter">Ištrinti šį skyrių? Nėra kelio atgal!</string>
   <string name="clearAllCommentsInThisChapter">Išvalyti visus komentarus, ženklus ir figūras šiame skyriuje?</string>
-  <string name="rightUnderTheBoard">Iš karto po lenta</string>
-  <string name="noPinnedComment">Jokio</string>
   <string name="normalAnalysis">Įprasta analizė</string>
   <string name="hideNextMoves">Slėpti kitus ėjimus</string>
   <string name="interactiveLesson">Interaktyvi pamoka</string>
@@ -164,7 +161,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

@@ -9,7 +9,6 @@ import { iconTag } from '../util';
 import { view as chapterEditFormView } from './chapter-edit-form';
 import { view as chapterNewFormView } from './chapter-new-form';
 import * as commentForm from './comment-form';
-import { view as descView } from './description';
 import {
   overrideButton as gbOverrideButton,
   playButtons as gbPlayButtons,
@@ -308,7 +307,7 @@ export function overboard(ctrl: StudyCtrl): MaybeVNode {
 export function underboard(ctrl: AnalyseCtrl): MaybeVNodes {
   const study = ctrl.study!;
   const toolTab = study.vm.toolTab();
-  if (study.gamebookPlay()) return [descView(study), gbPlayButtons(ctrl), info(study)];
+  if (study.gamebookPlay()) return [gbPlayButtons(ctrl), info(study)];
   let panel: VNode | undefined;
   switch (toolTab) {
     case 'study':
@@ -337,5 +336,5 @@ export function underboard(ctrl: AnalyseCtrl): MaybeVNodes {
       panel = studyShareView(study.share);
       break;
   }
-  return [notifView(study.notif), descView(study), buttons(ctrl), panel];
+  return [notifView(study.notif), buttons(ctrl), panel];
 }

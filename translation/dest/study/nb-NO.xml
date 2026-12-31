@@ -70,14 +70,11 @@
   <string name="newChapter">Nytt kapittel</string>
   <string name="orientation">Retning</string>
   <string name="analysisMode">Analysemodus</string>
-  <string name="pinnedChapterComment">Fastspikrede kapittelkommenter</string>
   <string name="saveChapter">Lagre kapittelet</string>
   <string name="clearAnnotations">Fjern notater</string>
   <string name="deleteChapter">Slett kapittel</string>
   <string name="deleteThisChapter">Slette dette kapittelet? Du kan ikke angre!</string>
   <string name="clearAllCommentsInThisChapter">Fjern alle kommentarer og figurer i dette kapittelet?</string>
-  <string name="rightUnderTheBoard">Rett under brettet</string>
-  <string name="noPinnedComment">Ingen</string>
   <string name="normalAnalysis">Normal analyse</string>
   <string name="hideNextMoves">Skjul neste trekk</string>
   <string name="interactiveLesson">Interaktiv leksjon</string>
@@ -162,7 +159,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

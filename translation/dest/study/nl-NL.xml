@@ -70,14 +70,11 @@
   <string name="newChapter">Nieuw hoofdstuk</string>
   <string name="orientation">Oriëntatie</string>
   <string name="analysisMode">Analysemodus</string>
-  <string name="pinnedChapterComment">Vastgezet commentaar van het hoofdstuk</string>
   <string name="saveChapter">Hoofdstuk opslaan</string>
   <string name="clearAnnotations">Wis aantekeningen</string>
   <string name="deleteChapter">Verwijder hoofdstuk</string>
   <string name="deleteThisChapter">Wil je dit hoofdstuk verwijderen? Je kan dit niet ongedaan maken!</string>
   <string name="clearAllCommentsInThisChapter">Verwijder alle aantekeningen, tekens en getekende figuren in dit hoofdstuk?</string>
-  <string name="rightUnderTheBoard">Recht onder het bord</string>
-  <string name="noPinnedComment">Geen</string>
   <string name="normalAnalysis">Normale analyse</string>
   <string name="hideNextMoves">Verberg volgende zetten</string>
   <string name="interactiveLesson">Interactieve les</string>
@@ -162,7 +159,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

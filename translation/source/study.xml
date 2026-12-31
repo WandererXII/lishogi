@@ -71,14 +71,11 @@
   <string name="newChapter" comment="Heading of the dialog for creating a study chapter.">New chapter</string>
   <string name="orientation" comment="Dropdown label in the chapter dialog: which side (Sente or Gote) is at the bottom of the board.">Orientation</string>
   <string name="analysisMode" comment="Dropdown label in the chapter dialog; options are normal analysis, practice with computer, hide next moves and interactive lesson.">Analysis mode</string>
-  <string name="pinnedChapterComment" comment="Dropdown label in the chapter edit dialog: whether a comment stays fixed on screen for the whole chapter. Options: none, right under the board.">Pinned chapter comment</string>
   <string name="saveChapter" comment="Submit button of the chapter edit dialog.">Save chapter</string>
   <string name="clearAnnotations" comment="Button in the chapter edit dialog removing all comments, symbols and drawings. Verb.">Clear annotations</string>
   <string name="deleteChapter" comment="Button in the chapter edit dialog. Verb.">Delete chapter</string>
   <string name="deleteThisChapter" comment="Confirmation popup before deleting a study chapter.">Delete this chapter? There is no going back!</string>
   <string name="clearAllCommentsInThisChapter" comment="Confirmation popup. Glyphs are annotation symbols like ! or ?; shapes are arrows and circles drawn on the board.">Clear all comments, glyphs and drawn shapes in this chapter?</string>
-  <string name="rightUnderTheBoard" comment="Dropdown option for the pinned chapter comment: show it just below the board.">Right under the board</string>
-  <string name="noPinnedComment" comment="Dropdown option for the pinned chapter comment: there is no pinned comment.">None</string>
   <string name="normalAnalysis" comment="Option in the analysis mode dropdown of a chapter: ordinary analysis board.">Normal analysis</string>
   <string name="hideNextMoves" comment="Option in the analysis mode dropdown of a chapter: viewers cannot see upcoming moves.">Hide next moves</string>
   <string name="interactiveLesson" comment="Option in the chapter analysis mode dropdown and screen reader heading: the viewer has to find the correct moves.">Interactive lesson</string>
@@ -163,7 +160,6 @@
   <string name="selectMoveToComment" comment="Shown in the comment panel when no move is selected. Imperative.">Select a move to comment</string>
   <string name="pressRecToComment" comment="Shown in the comment panel. REC is the name of the button that saves changes for everyone; keep it.">Press REC to comment moves</string>
   <string name="onlyMembersCanComment" comment="Shown in the comment panel to spectators.">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment" comment="Confirmation question before deleting the text shown below the board of a chapter.">Delete permanent description?</string>
   <string name="analysisDisabled" comment="Shown in the computer analysis panel of a study.">You disabled computer analysis.</string>
   <string name="chapterLimitX" comment="Popup when adding another chapter. %s is a number.">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX" comment="Confirmation question. %s is the author's username in square brackets.">Delete %s's comment?</string>

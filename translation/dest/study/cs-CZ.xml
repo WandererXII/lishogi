@@ -72,14 +72,11 @@
   <string name="newChapter">Nová kapitola</string>
   <string name="orientation">Orientace</string>
   <string name="analysisMode">Režim analýzy</string>
-  <string name="pinnedChapterComment">Připnutý komentář u kapitoly</string>
   <string name="saveChapter">Uložit kapitolu</string>
   <string name="clearAnnotations">Vymazat anotace</string>
   <string name="deleteChapter">Odstranit kapitolu</string>
   <string name="deleteThisChapter">Opravdu chcete odstranit tuto kapitolu? Kapitola bude navždy ztracena!</string>
   <string name="clearAllCommentsInThisChapter">Vymazat všechny komentáře, symboly a nakreslené tvary v této kapitole?</string>
-  <string name="rightUnderTheBoard">Přímo pod hrací deskou</string>
-  <string name="noPinnedComment">Žádný</string>
   <string name="normalAnalysis">Běžná analýza</string>
   <string name="hideNextMoves">Skrýt následující tahy</string>
   <string name="interactiveLesson">Interaktivní lekce</string>
@@ -164,7 +161,6 @@
   <string name="selectMoveToComment">Vyberte tah, který chcete okomentovat</string>
   <string name="pressRecToComment">Chcete-li komentovat tahy, stiskněte REC</string>
   <string name="onlyMembersCanComment">Tahy mohou komentovat pouze členové studie</string>
-  <string name="deletePinnedComment">Smazat trvalý popis?</string>
   <string name="analysisDisabled">Vypnuli jste počítačovou analýzu.</string>
   <string name="chapterLimitX">Dosáhli jste limitu %s kapitol na jednu studii. Vytvořte prosím novou studii.</string>
   <string name="deleteCommentOfX">Smazat komentář uživatele %s?</string>

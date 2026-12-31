@@ -69,14 +69,11 @@
   <string name="newChapter">Bab baru</string>
   <string name="orientation">Orientasi</string>
   <string name="analysisMode">Mode analisa</string>
-  <string name="pinnedChapterComment">Sematkan komentar bagian bab</string>
   <string name="saveChapter">Simpan bab</string>
   <string name="clearAnnotations">Hapus anotasi</string>
   <string name="deleteChapter">Hapus bab</string>
   <string name="deleteThisChapter">Hapus bab ini? Ini tidak akan dapat mengulangkan kembali!</string>
   <string name="clearAllCommentsInThisChapter">Hapus semua komentar dan bentuk di bab ini?</string>
-  <string name="rightUnderTheBoard">Kanan dibawah papan</string>
-  <string name="noPinnedComment">Tidak ada</string>
   <string name="normalAnalysis">Analisa biasa</string>
   <string name="hideNextMoves">Sembunyikan langkah selanjutnya</string>
   <string name="interactiveLesson">Pelajaran interaktif</string>
@@ -161,7 +158,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

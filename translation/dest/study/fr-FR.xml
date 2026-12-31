@@ -70,14 +70,11 @@
   <string name="newChapter">Nouveau chapitre</string>
   <string name="orientation">Orientation</string>
   <string name="analysisMode">Mode d’analyse</string>
-  <string name="pinnedChapterComment">Commentaire épinglé du chapitre</string>
   <string name="saveChapter">Enregistrer le chapitre</string>
   <string name="clearAnnotations">Effacer les annotations</string>
   <string name="deleteChapter">Supprimer le chapitre</string>
   <string name="deleteThisChapter">Supprimer ce chapitre ? Cette action est irréversible !</string>
   <string name="clearAllCommentsInThisChapter">Effacer tous les commentaires, symboles et dessins de ce chapitre ?</string>
-  <string name="rightUnderTheBoard">Juste sous le plateau</string>
-  <string name="noPinnedComment">Aucun</string>
   <string name="normalAnalysis">Analyse normale</string>
   <string name="hideNextMoves">Cacher les coups suivants</string>
   <string name="interactiveLesson">Leçon interactive</string>
@@ -162,7 +159,6 @@
   <string name="selectMoveToComment">Sélectionnez un coup à commenter</string>
   <string name="pressRecToComment">Appuyez sur REC pour commenter les coups</string>
   <string name="onlyMembersCanComment">Seuls les membres de l’étude peuvent commenter les coups</string>
-  <string name="deletePinnedComment">Supprimer la description permanente ?</string>
   <string name="analysisDisabled">Vous avez désactivé l’analyse par ordinateur.</string>
   <string name="chapterLimitX">Vous avez atteint la limite de %s chapitres par étude. Veuillez créer une nouvelle étude.</string>
   <string name="deleteCommentOfX">Supprimer le commentaire de %s ?</string>

@@ -27,7 +27,6 @@ case class Chapter(
     conceal: Option[Chapter.Ply] = None,
     practice: Option[Boolean] = None,
     gamebook: Option[Boolean] = None,
-    description: Option[String] = None,
     serverEval: Option[Chapter.ServerEval] = None,
     createdAt: DateTime,
 ) extends Chapter.Like {
@@ -67,7 +66,7 @@ case class Chapter(
 
   // as made with a new study, never touched
   def isPristine =
-    isEmptyInitial && Chapter.isDefaultName(name) && description.isEmpty && tags.value.isEmpty &&
+    isEmptyInitial && Chapter.isDefaultName(name) && tags.value.isEmpty &&
       setup.gameId.isEmpty && !setup.fromSfen && !setup.fromNotation &&
       root.comments.value.isEmpty && root.shapes.value.isEmpty && root.gamebook.isEmpty &&
       root.glyphs.isEmpty

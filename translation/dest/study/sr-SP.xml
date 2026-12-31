@@ -71,14 +71,11 @@
   <string name="newChapter">Ново поглавље</string>
   <string name="orientation">Оријентација</string>
   <string name="analysisMode">Врста анализе</string>
-  <string name="pinnedChapterComment">Закачен коментар поглавља</string>
   <string name="saveChapter">Сачувајте поглавље</string>
   <string name="clearAnnotations">Избришите анотације</string>
   <string name="deleteChapter">Избришите поглавље</string>
   <string name="deleteThisChapter">Избришите ово поглавље? Нема повратка назад!</string>
   <string name="clearAllCommentsInThisChapter">Избришите све коментаре, глифове и нацртане облике у овом поглављу?</string>
-  <string name="rightUnderTheBoard">Одмах испод табле</string>
-  <string name="noPinnedComment">Ниједан</string>
   <string name="normalAnalysis">Нормална анализа</string>
   <string name="hideNextMoves">Сакријте следеће потезе</string>
   <string name="interactiveLesson">Интерактивне лекције</string>
@@ -163,7 +160,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

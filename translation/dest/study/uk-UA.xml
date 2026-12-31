@@ -72,14 +72,11 @@
   <string name="newChapter">Новий розділ</string>
   <string name="orientation">Орієнтація</string>
   <string name="analysisMode">Режим аналізу</string>
-  <string name="pinnedChapterComment">Закріплений коментар до розділу</string>
   <string name="saveChapter">Зберегти розділ</string>
   <string name="clearAnnotations">Очистити анотацію</string>
   <string name="deleteChapter">Видалити розділ</string>
   <string name="deleteThisChapter">Видалити цей розділ? Відновити буде неможливо!</string>
   <string name="clearAllCommentsInThisChapter">Забрати всі коментарі та позначки з цього розділу?</string>
-  <string name="rightUnderTheBoard">Відразу під шахівницею</string>
-  <string name="noPinnedComment">Немає</string>
   <string name="normalAnalysis">Звичайний аналіз</string>
   <string name="hideNextMoves">Приховати наступні ходи</string>
   <string name="interactiveLesson">Інтерактивний урок</string>
@@ -164,7 +161,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

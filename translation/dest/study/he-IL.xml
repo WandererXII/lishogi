@@ -71,14 +71,11 @@
   <string name="newChapter">פרק חדש</string>
   <string name="orientation">כיוון הלוח</string>
   <string name="analysisMode">מצב ניתוח</string>
-  <string name="pinnedChapterComment">תגובה על הפרק המוצמד</string>
   <string name="saveChapter">שמור פרק</string>
   <string name="clearAnnotations">נקה הערות</string>
   <string name="deleteChapter">מחק פרק</string>
   <string name="deleteThisChapter">למחוק את הפרק? אין דרך חזרה!</string>
   <string name="clearAllCommentsInThisChapter">נקה את כל ההערות, גליפים וצורות מצוירות בפרק זה?</string>
-  <string name="rightUnderTheBoard">ממש מתחת ללוח</string>
-  <string name="noPinnedComment">כלום</string>
   <string name="normalAnalysis">ניתוח נורמאלי</string>
   <string name="hideNextMoves">החבא את המסעים הבאים</string>
   <string name="interactiveLesson">שיעור אינטראקטיבי</string>
@@ -163,7 +160,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

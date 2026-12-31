@@ -134,10 +134,6 @@ final private class StudySocket(
           reading[ChapterMaker.EditData](o) { data =>
             who foreach api.editChapter(studyId, data)
           }
-        case "descChapter" =>
-          reading[ChapterMaker.DescData](o) { data =>
-            who foreach api.descChapter(studyId, data)
-          }
         case "deleteChapter" =>
           o.get[Chapter.Id]("d") foreach { id =>
             who foreach api.deleteChapter(studyId, id)
@@ -365,15 +361,6 @@ final private class StudySocket(
     version("changeChapter", Json.obj("p" -> pos, "w" -> who))
   def updateChapter(chapterId: Chapter.Id, who: Who) =
     version("updateChapter", Json.obj("chapterId" -> chapterId, "w" -> who))
-  def descChapter(chapterId: Chapter.Id, desc: Option[String], who: Who) =
-    version(
-      "descChapter",
-      Json.obj(
-        "chapterId" -> chapterId,
-        "desc"      -> desc,
-        "w"         -> who,
-      ),
-    )
   def setTopics(topics: StudyTopics, who: Who) =
     version("setTopics", Json.obj("topics" -> topics, "w" -> who))
   def addChapter(pos: Position.Ref, sticky: Boolean, who: Who) =
@@ -449,8 +436,6 @@ object StudySocket {
         implicit val ChapterDataReader: Reads[ChapterMaker.Data] = Json.reads[ChapterMaker.Data]
         implicit val ChapterEditDataReader: Reads[ChapterMaker.EditData] =
           Json.reads[ChapterMaker.EditData]
-        implicit val ChapterDescDataReader: Reads[ChapterMaker.DescData] =
-          Json.reads[ChapterMaker.DescData]
         implicit val StudyDataReader: Reads[Study.Data]   = Json.reads[Study.Data]
         implicit val setTagReader: Reads[actorApi.SetTag] = Json.reads[actorApi.SetTag]
         implicit val gamebookReader: Reads[Gamebook]      = Json.reads[Gamebook]

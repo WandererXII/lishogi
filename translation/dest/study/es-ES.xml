@@ -70,14 +70,11 @@
   <string name="newChapter">Capítulo nuevo</string>
   <string name="orientation">Orientación</string>
   <string name="analysisMode">Modo de análisis</string>
-  <string name="pinnedChapterComment">Comentario fijo para el capítulo</string>
   <string name="saveChapter">Guardar capítulo</string>
   <string name="clearAnnotations">Borrar anotaciones</string>
   <string name="deleteChapter">Borrar capítulo</string>
   <string name="deleteThisChapter">¿Desea borrar este capítulo? ¡Esta acción no se puede deshacer!</string>
   <string name="clearAllCommentsInThisChapter">¿Desea borrar todos los comentarios, símbolos y dibujos de este capítulo?</string>
-  <string name="rightUnderTheBoard">Justo debajo del tablero</string>
-  <string name="noPinnedComment">Ninguno</string>
   <string name="normalAnalysis">Análisis normal</string>
   <string name="hideNextMoves">Ocultar las siguientes jugadas</string>
   <string name="interactiveLesson">Lección interactiva</string>
@@ -162,7 +159,6 @@
   <string name="selectMoveToComment">Seleccione una jugada para comentarla</string>
   <string name="pressRecToComment">Pulse REC para comentar las jugadas</string>
   <string name="onlyMembersCanComment">Solo los miembros del estudio pueden comentar las jugadas</string>
-  <string name="deletePinnedComment">¿Desea borrar la descripción fija?</string>
   <string name="analysisDisabled">Ha desactivado el análisis por ordenador.</string>
   <string name="chapterLimitX">Ha alcanzado el límite de %s capítulos por estudio. Cree un estudio nuevo.</string>
   <string name="deleteCommentOfX">¿Desea borrar el comentario de %s?</string>

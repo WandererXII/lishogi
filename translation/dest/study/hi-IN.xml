@@ -70,14 +70,11 @@
   <string name="newChapter">नया अध्याय</string>
   <string name="orientation">ओरिएंटेशन (Orientation)</string>
   <string name="analysisMode">विश्लेषण प्रणाली (Analysis mode)</string>
-  <string name="pinnedChapterComment">अध्याय पर की गयी महत्वपूर्ण टिप्पणी</string>
   <string name="saveChapter">अध्याय को सहेजें</string>
   <string name="clearAnnotations">टिप्पणी मिटाएँ</string>
   <string name="deleteChapter">अध्याय हटाएं</string>
   <string name="deleteThisChapter">इस अध्याय को हटाएं ? हटाने के पश्चात वापसी नहीं होगी !</string>
   <string name="clearAllCommentsInThisChapter">इस अध्याय में सभी टिप्पणियाँ, glyphs और आकृतियाँ साफ़ करें ?</string>
-  <string name="rightUnderTheBoard">बोर्ड के ठीक नीचे</string>
-  <string name="noPinnedComment">कोई नहीं</string>
   <string name="normalAnalysis">सामान्य विश्लेषण</string>
   <string name="hideNextMoves">अगली चालें छिपाएँ</string>
   <string name="interactiveLesson">संवादमूलक पाठ</string>
@@ -162,7 +159,6 @@
   <string name="selectMoveToComment">Select a move to comment</string>
   <string name="pressRecToComment">Press REC to comment moves</string>
   <string name="onlyMembersCanComment">Only the study members can comment on moves</string>
-  <string name="deletePinnedComment">Delete permanent description?</string>
   <string name="analysisDisabled">You disabled computer analysis.</string>
   <string name="chapterLimitX">You have reached the limit of %s chapters per study. Please create a new study.</string>
   <string name="deleteCommentOfX">Delete %s\'s comment?</string>

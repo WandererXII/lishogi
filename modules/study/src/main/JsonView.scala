@@ -54,7 +54,6 @@ final class JsonView(
                 "computer" -> allowed(study.settings.computer),
               ),
             )
-            .add("description", currentChapter.description)
             .add("serverEval", currentChapter.serverEval)
             .add("gameLength", currentChapter.gameMainlineLength)
             .pipe(addChapterMode(currentChapter)),
@@ -64,14 +63,12 @@ final class JsonView(
   }
 
   def chapterConfig(c: Chapter) =
-    Json
-      .obj(
-        "id"          -> c.id,
-        "name"        -> c.name,
-        "orientation" -> c.setup.orientation,
-        "canConceal"  -> c.canConceal,
-      )
-      .add("description", c.description) pipe addChapterMode(c)
+    Json.obj(
+      "id"          -> c.id,
+      "name"        -> c.name,
+      "orientation" -> c.setup.orientation,
+      "canConceal"  -> c.canConceal,
+    ) pipe addChapterMode(c)
 
   def pagerData(s: Study.WithChaptersAndLiked) =
     Json
