@@ -1,3 +1,5 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 
 #modal-wrap.game-over {
@@ -14,7 +16,10 @@
   .game-over {
     &__banner {
       padding: 1.6rem 1rem 1.3rem;
-      border-top: 3px solid currentcolor;
+
+      @include breakpoint.breakpoint(media-queries.$mq-small) {
+        border-top: 3px solid currentcolor;
+      }
 
       h2 {
         font-size: 3rem;
