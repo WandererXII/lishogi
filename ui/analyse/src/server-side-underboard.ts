@@ -18,7 +18,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
   const data = ctrl.data;
   const panels = document.querySelectorAll('.analyse__underboard__panels > div');
   const menu = document.querySelector('.analyse__underboard__menu')!;
-  const tabs = Array.from(menu.querySelectorAll<HTMLElement>('span'));
+  const tabs = Array.from(menu.querySelectorAll<HTMLElement>('[data-panel]'));
   const findTab = (panel: string) => tabs.find(tab => tab.dataset.panel === panel);
 
   const inputSfen = document.querySelector('.analyse__underboard__sfen') as HTMLInputElement;
@@ -148,7 +148,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
   });
 
   function updateNotationLinks(params: Record<string, boolean>): void {
-    const links = document.querySelectorAll<HTMLAnchorElement>('.game-notation a');
+    const links = document.querySelectorAll<HTMLAnchorElement>('a.game-export__notation');
 
     links.forEach(link => {
       const url = new URL(link.href);
@@ -161,7 +161,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
 
   function applyNotationPreferences(): void {
     const checkboxes = document.querySelectorAll<HTMLInputElement>(
-      'form.notation-options input[type="checkbox"]',
+      'form.game-export__options input[type="checkbox"]',
     );
     const params: Record<string, boolean> = {};
 
@@ -177,7 +177,7 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl): void {
     updateNotationLinks(params);
   }
 
-  document.querySelector('form.notation-options')?.addEventListener('change', e => {
+  document.querySelector('form.game-export__options')?.addEventListener('change', e => {
     const target = e.target as HTMLInputElement;
     if (target.tagName === 'INPUT' && target.type === 'checkbox') {
       const param = target.value;

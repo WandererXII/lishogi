@@ -1,5 +1,6 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
 @use 'local';
 
@@ -11,11 +12,14 @@
   }
 
   &__menu > span {
-    @extend %roboto;
+    @extend %flex-center;
 
     flex: 1;
-    height: 2.3em;
-    font-size: 1.15em;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0.4em;
+    height: uniboard.$col2-uniboard-controls;
+    font-size: 1.3rem; // same as .board-controls
   }
 
   &__panels {
@@ -75,55 +79,5 @@
   &:hover .chart-loader span {
     width: 0;
     opacity: 0;
-  }
-
-  .game-export {
-    padding: 1.5em 1.2em;
-  }
-
-  .sfen {
-    display: block;
-    margin-bottom: 2rem;
-
-    input {
-      display: block;
-      width: 100%;
-      margin-top: 0.5rem;
-    }
-  }
-
-  .downloads {
-    display: flex;
-    gap: 1rem;
-
-    .button {
-      flex: 1;
-      padding: 1em 0;
-    }
-  }
-
-  .notation-options {
-    margin: 0.5rem 0 1rem;
-    text-align: center;
-
-    label {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 1rem;
-      padding: 0.1rem 0.3rem 0.3rem;
-      cursor: pointer;
-      user-select: none;
-
-      &.disabled {
-        cursor: default;
-        opacity: 0.7;
-      }
-    }
-
-    input {
-      @extend %checkbox;
-
-      margin-right: 0.3em;
-    }
   }
 }

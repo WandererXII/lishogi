@@ -17,6 +17,17 @@ object replay {
   private[analyse] def titleOf(pov: Pov)(implicit lang: Lang) =
     s"${playerText(pov.game.sentePlayer)} vs ${playerText(pov.game.gotePlayer)}: ${trans.analysis.txt()}"
 
+  private def tabLabel(name: Frag) = span(cls := "tabs-horiz__label")(name)
+
+  private def copyButton(inputId: String)(implicit lang: Lang) =
+    button(
+      tpe      := "button",
+      cls      := "copy",
+      title    := trans.study.copyToClipboard.txt(),
+      dataRel  := inputId,
+      dataIcon := Icons.copy,
+    )
+
   def apply(
       pov: Pov,
       data: play.api.libs.json.JsObject,
@@ -107,19 +118,19 @@ object replay {
                       dataPanel := "computer-analysis",
                       title     := trans.computerAnalysis.txt(),
                       dataIcon  := Icons.barChart,
-                    ),
+                    )(tabLabel(trans.computerAnalysis())),
                   (!game.isNotationImport && game.plies > 3 &&
                     (game.hasClock || game.corresMoveTimes.exists(_.exists(_.isDefined)))) option
                     span(
                       dataPanel := "move-times",
                       title     := trans.moveTimes.txt(),
                       dataIcon  := Icons.clock,
-                    ),
+                    )(tabLabel(trans.moveTimes())),
                   span(
                     dataPanel := "game-export",
                     title     := trans.export.txt(),
                     dataIcon  := Icons.share,
-                  ),
+                  )(tabLabel(trans.export())),
                 ),
                 div(cls := "analyse__underboard__panels")(
                   game.analysable option div(cls := "computer-analysis")(
@@ -145,75 +156,83 @@ object replay {
                     ),
                   ),
                   div(cls := "game-export")(
-                    div(cls := "form-group")(
-                      label(cls := "form-label")("SFEN"),
-                      input(
-                        readonly,
-                        spellcheck := false,
-                        cls        := "form-control autoselect analyse__underboard__sfen",
+                    div(cls := "game-export__fields")(
+                      div(cls := "field")(
+                        label(cls := "field__label", `for` := "game-export-sfen")("SFEN"),
+                        div(cls := "field__value")(
+                          input(
+                            id  := "game-export-sfen",
+                            tpe := "text",
+                            readonly,
+                            spellcheck := false,
+                            cls        := "autoselect analyse__underboard__sfen",
+                          ),
+                          copyButton("game-export-sfen"),
+                        ),
+                      ),
+                      div(cls := "field field--multiline")(
+                        label(cls := "field__label", `for` := "game-export-kif")(trans.kif()),
+                        div(cls := "field__value")(
+                          textarea(
+                            id := "game-export-kif",
+                            readonly,
+                            spellcheck := false,
+                            cls        := "autoselect",
+                          )(kif),
+                          copyButton("game-export-kif"),
+                        ),
                       ),
                     ),
-                    div(cls := "downloads")(
-                      div(cls := "game-notation")(
+                    div(cls := "game-export__section")(
+                      form(cls := "game-export__options")(
+                        List(
+                          ("clocks", trans.clock.txt(), pov.game.imported),
+                          ("evals", trans.search.analysis.txt(), !pov.game.metadata.analysed),
+                          ("shiftJis", "SHIFT-JIS", false),
+                        ).map(v =>
+                          label(
+                            input(
+                              id    := s"notation-option_${v._1}",
+                              value := v._1,
+                              tpe   := "checkbox",
+                            )(v._3 option (st.disabled := true)),
+                            v._2,
+                          ),
+                        ),
+                      ),
+                      div(cls := "game-export__actions")(
                         a(
                           dataIcon := Icons.download,
-                          cls      := "button text",
+                          cls      := "text game-export__notation",
                           href     := s"${routes.Game.exportOne(game.id)}",
                         )(trans.kif()),
                         a(
                           dataIcon := Icons.download,
-                          cls      := s"button text${!(pov.game.variant.standard) ?? " disabled"}",
-                          href     := s"${routes.Game.exportOne(game.id)}?csa=1",
+                          cls := s"text game-export__notation${!(pov.game.variant.standard) ?? " disabled"}",
+                          href := s"${routes.Game.exportOne(game.id)}?csa=1",
                         )(trans.csa()),
-                        form(cls := "notation-options")(
-                          List(
-                            ("clocks", trans.clock.txt(), pov.game.imported),
-                            ("evals", trans.search.analysis.txt(), !pov.game.metadata.analysed),
-                            ("shiftJis", "SHIFT-JIS", false),
-                          ).map(v =>
-                            label(
-                              frag(
-                                input(
-                                  id    := s"notation-option_${v._1}",
-                                  value := v._1,
-                                  tpe   := "checkbox",
-                                  cls   := "regular-checkbox",
-                                )(v._3 option (st.disabled := true)),
-                                v._2,
-                              ),
-                            ),
-                          ),
-                        ),
                       ),
-                      div(cls := "game-other")(
+                    ),
+                    div(cls := "game-export__section")(
+                      div(cls := "game-export__actions")(
                         a(
                           dataIcon := Icons.share,
-                          cls := s"button text${!Game.gifVariants.contains(pov.game.variant) ?? " disabled"}",
+                          cls := s"text${!Game.gifVariants.contains(pov.game.variant) ?? " disabled"}",
                           target := "_blank",
                           href   := cdnUrl(routes.Export.gif(pov.gameId, pov.color.name).url),
                         )("GIF"),
-                        a(
+                        button(
+                          tpe      := "button",
                           dataIcon := Icons.screenFull,
-                          cls      := "button text embed-howto",
-                          target   := "_blank",
+                          cls      := "text embed-howto",
                           title    := trans.embedInYourWebsite.txt(),
-                        )(
-                          "HTML",
-                        ),
+                        )("HTML"),
                         (game.isKifImport || game.isCsaImport) option a(
                           dataIcon := Icons.download,
-                          cls      := "button text",
+                          cls      := "text",
                           href := s"${routes.Game.exportOne(game.id)}?imported=1${game.isCsaImport ?? "&csa=1"}",
                         )(trans.downloadImported()),
                       ),
-                    ),
-                    div(cls := "kif form-group")(
-                      label(cls := "form-label")(trans.kif()),
-                      textarea(
-                        readonly,
-                        spellcheck := false,
-                        cls        := "form-control autoselect",
-                      )(kif),
                     ),
                   ),
                 ),

@@ -33,12 +33,16 @@ export function renderPostGame(ctrl: RoundController): VNode {
     h(
       'div.round__postgame__menu.tabs-horiz',
       panels.map(panel =>
-        h('span', {
-          key: panel,
-          class: { active: panel === active },
-          attrs: { title: tabs[panel].title, 'data-icon': tabs[panel].icon },
-          hook: util.bind('click', () => postGame.setPanel(panel)),
-        }),
+        h(
+          'span',
+          {
+            key: panel,
+            class: { active: panel === active },
+            attrs: { title: tabs[panel].title, 'data-icon': tabs[panel].icon },
+            hook: util.bind('click', () => postGame.setPanel(panel)),
+          },
+          h('span.tabs-horiz__label', tabs[panel].title),
+        ),
       ),
     ),
     h(
@@ -100,61 +104,77 @@ function gameExport(ctrl: RoundController): MaybeVNodes {
   const notationUrl = (...extra: string[]) =>
     `/game/export/${id}?${[...extra, ...params].join('&')}`;
   return [
-    h('label.sfen', [
-      h('strong', 'SFEN'),
-      h('input.autoselect', {
-        attrs: { readonly: true, spellcheck: 'false', value: ctrl.node.sfen },
-      }),
-    ]),
-    h('div.downloads', [
-      link(i18n('kif'), icons.download, notationUrl()),
-      link(i18n('csa'), icons.download, notationUrl('csa=1'), variant.key !== 'standard'),
-    ]),
-    h(
-      'div.notation-options',
-      options.map(({ key, label, disabled }) =>
-        h('label', { class: { disabled: !!disabled } }, [
-          h('input', {
-            attrs: {
-              type: 'checkbox',
-              checked: postGame.notationOption(key),
-              disabled: !!disabled,
-            },
-            hook: util.bind('change', e =>
-              postGame.setNotationOption(key, (e.target as HTMLInputElement).checked),
-            ),
+    h('div.game-export__fields', [
+      h('div.field', [
+        h('label.field__label', { attrs: { for: 'game-export-sfen' } }, 'SFEN'),
+        h('div.field__value', [
+          h('input#game-export-sfen.autoselect', {
+            attrs: { type: 'text', readonly: true, spellcheck: 'false', value: ctrl.node.sfen },
           }),
-          label,
+          h('button.copy', {
+            attrs: {
+              type: 'button',
+              title: i18n('study:copyToClipboard'),
+              'data-icon': icons.copy,
+              'data-rel': 'game-export-sfen',
+            },
+          }),
         ]),
-      ),
-    ),
-    h('div.downloads', [
-      link(
-        'GIF',
-        icons.share,
-        gifUrl(id, ctrl.data.player.color),
-        !gifVariants.includes(variant.key),
-        true,
-      ),
+      ]),
+    ]),
+    h('div.game-export__section', [
       h(
-        'button.button.text',
-        {
-          attrs: {
-            type: 'button',
-            'data-icon': icons.screenFull,
-            title: i18n('embedInYourWebsite'),
-          },
-          hook: util.bind('click', () => embedModal(id)),
-        },
-        'HTML',
+        'div.game-export__options',
+        options.map(({ key, label, disabled }) =>
+          h('label', [
+            h('input', {
+              attrs: {
+                type: 'checkbox',
+                checked: postGame.notationOption(key),
+                disabled: !!disabled,
+              },
+              hook: util.bind('change', e =>
+                postGame.setNotationOption(key, (e.target as HTMLInputElement).checked),
+              ),
+            }),
+            label,
+          ]),
+        ),
       ),
+      h('div.game-export__actions', [
+        link(i18n('kif'), icons.download, notationUrl()),
+        link(i18n('csa'), icons.download, notationUrl('csa=1'), variant.key !== 'standard'),
+      ]),
+    ]),
+    h('div.game-export__section', [
+      h('div.game-export__actions', [
+        link(
+          'GIF',
+          icons.share,
+          gifUrl(id, ctrl.data.player.color),
+          !gifVariants.includes(variant.key),
+          true,
+        ),
+        h(
+          'button.text',
+          {
+            attrs: {
+              type: 'button',
+              'data-icon': icons.screenFull,
+              title: i18n('embedInYourWebsite'),
+            },
+            hook: util.bind('click', () => embedModal(id)),
+          },
+          'HTML',
+        ),
+      ]),
     ]),
   ];
 }
 
 function link(text: string, icon: string, href: string, disabled = false, blank = false): VNode {
   return h(
-    'a.button.text',
+    'a.text',
     { class: { disabled }, attrs: { 'data-icon': icon, href, ...(blank && { target: '_blank' }) } },
     text,
   );

@@ -116,10 +116,10 @@
       width: var(--col2-uniboard-main-size);
     }
 
-    /* next to the controls below the table */
+    /* level with the controls below the table */
     &__postgame {
       width: var(--col2-uniboard-main-size);
-      margin-top: calc(-1 * #{uniboard.$col2-uniboard-controls});
+      margin-top: calc(-1 * (#{uniboard.$col2-uniboard-controls} + #{variables.$block-gap}));
     }
 
     &:has(.keyboard-move) &__postgame {
@@ -154,7 +154,7 @@
 
     &__postgame {
       width: var(--col3-uniboard-main-size);
-      margin-top: calc(#{variables.$block-gap + 1} - #{uniboard.$col3-uniboard-controls});
+      margin-top: calc(-1 * #{uniboard.$col3-uniboard-controls});
     }
 
     &:has(.keyboard-move) &__postgame {

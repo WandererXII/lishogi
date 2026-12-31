@@ -53,6 +53,19 @@ $c-tabs-active: theme.$c-accent !default;
     }
   }
 
+  // next to an icon, which is enough on small screens
+  &__label {
+    @extend %roboto, %nowrap-ellipsis;
+
+    display: none;
+    min-width: 0;
+    font-size: 1.1rem;
+
+    @include breakpoint.breakpoint(media-queries.$mq-small) {
+      display: block;
+    }
+  }
+
   .unread {
     margin-left: 0.3em;
   }

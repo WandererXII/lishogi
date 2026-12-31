@@ -1,8 +1,5 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/icons';
-@use 'pkg:common/abstract/media-queries';
-@use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/share';
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
 
@@ -24,94 +21,19 @@
   }
 
   &__fields {
-    display: grid;
-    gap: 1.1rem;
-    padding: 1.2rem 1rem;
+    @include share.fields;
   }
 
   .field {
-    display: grid;
-    gap: 0.4rem 1rem;
-
-    @include breakpoint.breakpoint(media-queries.$mq-x-small) {
-      grid-template-columns: 11em minmax(0, 1fr);
-
-      &__extra {
-        grid-column: 2;
-      }
-    }
-
-    &__label {
-      align-self: center;
-      font-weight: bold;
-    }
-
-    &__value {
-      display: flex;
-      align-self: center;
-
-      input {
-        flex: 1 1 auto;
-        min-width: 0;
-        height: 2.6em;
-        text-overflow: ellipsis;
-
-        &:not(:last-child) {
-          border-right: 0;
-          border-top-right-radius: 0;
-          border-bottom-right-radius: 0;
-        }
-      }
-    }
-
-    &__extra {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.3rem 1.5rem;
-      font-size: 0.9em;
-      color: theme.$c-font-dim;
-    }
+    @include share.field;
   }
 
   .copy {
-    @extend %box-radius-right, %flex-center;
-
-    flex: 0 0 auto;
-    justify-content: center;
-    width: 2.8em;
-    border: theme.$border;
-    background: theme.$c-bg-zebra;
-    color: theme.$c-font;
-
-    @include mixins.transition;
-
-    &:hover {
-      background: theme.$c-bg-zebra2;
-      color: theme.$c-font-clear;
-    }
-
-    &.copied {
-      color: theme.$c-good;
-
-      &::before {
-        content: icons.$correct;
-      }
-    }
+    @include share.copy;
   }
 
   .ply {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    cursor: pointer;
-
-    input {
-      @extend %checkbox;
-
-      flex: 0 0 auto;
-      cursor: pointer;
-    }
+    @include share.option;
 
     index {
       margin-right: 3px;
@@ -119,31 +41,8 @@
   }
 
   &__actions {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.6rem;
-    padding: 1rem;
+    @include share.actions;
+
     border-top: theme.$border;
-
-    @include breakpoint.breakpoint(media-queries.$mq-x-small) {
-      grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
-    }
-
-    a {
-      @extend %box-radius, %flex-center;
-
-      justify-content: center;
-      min-height: 2.8em;
-      padding: 0.3em 0.6em;
-      background: theme.$c-bg-zebra;
-      color: theme.$c-font;
-
-      @include mixins.transition;
-
-      &:hover {
-        background: theme.$c-bg-zebra2;
-        color: theme.$c-font-clear;
-      }
-    }
   }
 }

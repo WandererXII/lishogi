@@ -1,0 +1,66 @@
+@use 'pkg:common/abstract/share';
+@use 'pkg:common/theme';
+
+.game-export {
+  &__fields {
+    @include share.fields;
+  }
+
+  .field {
+    @include share.field;
+
+    &--multiline .field__label {
+      align-self: start;
+      margin-top: 0.6em;
+    }
+
+    textarea {
+      height: 12rem;
+    }
+  }
+
+  .copy {
+    @include share.copy;
+  }
+
+  &__section {
+    border-top: theme.$border;
+  }
+
+  &__options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    padding: 1rem 1rem 0;
+
+    label {
+      @include share.option;
+
+      user-select: none;
+
+      &:has(input:disabled) {
+        cursor: default;
+        opacity: 0.7;
+
+        input {
+          cursor: default;
+        }
+      }
+    }
+  }
+
+  &__actions {
+    @include share.actions;
+
+    a,
+    button {
+      flex-wrap: nowrap;
+    }
+
+    .disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  }
+}
