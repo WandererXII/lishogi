@@ -174,18 +174,14 @@ $line-height: 24px;
     }
   }
 
-  > interrupt {
-    font-size: 95%;
-  }
-
   comment .by {
-    @extend %nowrap-ellipsis, %roboto;
+    @extend %nowrap-ellipsis;
 
     display: inline-block;
-    vertical-align: -0.3em;
-    font-size: 0.9em;
-    opacity: 0.8;
-    margin-right: 0.4em;
+    vertical-align: bottom; // `overflow: hidden` moves the baseline
+    font-weight: bold;
+    color: theme.$c-font-dim;
+    margin-right: 0.5em;
     max-width: 9em;
   }
 
@@ -198,12 +194,6 @@ $line-height: 24px;
     color: theme.$c-font-dim;
     word-wrap: break-word;
     padding: 0 5px 0 3px;
-    vertical-align: top;
-  }
-
-  line comment .by {
-    font-size: 1em;
-    vertical-align: top;
   }
 
   inline {
@@ -302,22 +292,35 @@ $line-height: 24px;
       padding: 0 8px 6px calc((var(--move-index-width) + var(--gauge-width)) / 2);
 
       > comment {
-        @extend %break-word;
+        @extend %break-word, %box-radius;
 
         display: block;
         overflow-x: hidden;
-        padding: 3px 8px;
+        padding: 5px 10px;
+        background: theme.$c-bg-zebra;
+        font-size: 0.9rem;
+        line-height: 1.45;
+
+        /* same gap as below, so the box doesn't touch a highlighted move */
+        &:first-child {
+          margin-top: 6px;
+        }
+
+        + comment,
+        + lines:not(:empty) {
+          margin-top: 4px;
+        }
 
         &.inaccuracy {
-          border-left: 3px solid theme.$c-inaccuracy;
+          background: theme.$m-inaccuracy_bg-box_mix_15;
         }
 
         &.mistake {
-          border-left: 3px solid theme.$c-mistake;
+          background: theme.$m-mistake_bg-box_mix_15;
         }
 
         &.blunder {
-          border-left: 3px solid theme.$c-blunder;
+          background: theme.$m-blunder_bg-box_mix_15;
         }
       }
     }

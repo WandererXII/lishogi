@@ -86,6 +86,7 @@ html.light {
   --m-bg-page_c-lightness_78: #{color.change($c-bg-page,$lightness:78%)};
   --m-bg-page_primary_mix_40: #{color.mix($c-bg-page,$c-primary,40%)};
   --m-bg-zebra_bad_mix_80: #{color.mix($c-bg-zebra,$c-bad,80%)};
+  --m-blunder_bg-box_mix_15: #{color.mix($c-blunder,$c-bg-box,15%)};
   --m-border_lightness_20: #{color.adjust($c-border,$lightness:20%)};
   --m-brag_alpha_neg50: #{color.adjust($c-brag,$alpha:-0.5)};
   --m-brag_bg-box_mix_15: #{color.mix($c-brag,$c-bg-box,15%)};
@@ -104,8 +105,10 @@ html.light {
   --m-good_bg-box_mix_10: #{color.mix($c-good,$c-bg-box,10%)};
   --m-good_bg-high_mix_80: #{color.mix($c-good,$c-bg-high,80%)};
   --m-good_font_mix_80: #{color.mix($c-good,$c-font,80%)};
+  --m-inaccuracy_bg-box_mix_15: #{color.mix($c-inaccuracy,$c-bg-box,15%)};
   --m-inaccuracy_bg-box_mix_30: #{color.mix($c-inaccuracy,$c-bg-box,30%)};
   --m-interesting_bg-box_mix_30: #{color.mix($c-interesting,$c-bg-box,30%)};
+  --m-mistake_bg-box_mix_15: #{color.mix($c-mistake,$c-bg-box,15%)};
   --m-mistake_bg-box_mix_30: #{color.mix($c-mistake,$c-bg-box,30%)};
   --m-primary_alpha_neg75: #{color.adjust($c-primary,$alpha:-0.75)};
   --m-primary_alpha_neg80: #{color.adjust($c-primary,$alpha:-0.8)};
@@ -215,6 +218,7 @@ html.light {
   --m-bg-page_c-lightness_78: #{color.change($c-bg-page,$lightness:78%)};
   --m-bg-page_primary_mix_40: #{color.mix($c-bg-page,$c-primary,40%)};
   --m-bg-zebra_bad_mix_80: #{color.mix($c-bg-zebra,$c-bad,80%)};
+  --m-blunder_bg-box_mix_15: #{color.mix($c-blunder,$c-bg-box,15%)};
   --m-border_lightness_20: #{color.adjust($c-border,$lightness:20%)};
   --m-brag_alpha_neg50: #{color.adjust($c-brag,$alpha:-0.5)};
   --m-brag_bg-box_mix_15: #{color.mix($c-brag,$c-bg-box,15%)};
@@ -233,8 +237,10 @@ html.light {
   --m-good_bg-box_mix_10: #{color.mix($c-good,$c-bg-box,10%)};
   --m-good_bg-high_mix_80: #{color.mix($c-good,$c-bg-high,80%)};
   --m-good_font_mix_80: #{color.mix($c-good,$c-font,80%)};
+  --m-inaccuracy_bg-box_mix_15: #{color.mix($c-inaccuracy,$c-bg-box,15%)};
   --m-inaccuracy_bg-box_mix_30: #{color.mix($c-inaccuracy,$c-bg-box,30%)};
   --m-interesting_bg-box_mix_30: #{color.mix($c-interesting,$c-bg-box,30%)};
+  --m-mistake_bg-box_mix_15: #{color.mix($c-mistake,$c-bg-box,15%)};
   --m-mistake_bg-box_mix_30: #{color.mix($c-mistake,$c-bg-box,30%)};
   --m-primary_alpha_neg75: #{color.adjust($c-primary,$alpha:-0.75)};
   --m-primary_alpha_neg80: #{color.adjust($c-primary,$alpha:-0.8)};

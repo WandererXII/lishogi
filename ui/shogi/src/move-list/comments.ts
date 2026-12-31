@@ -13,8 +13,11 @@ export interface CommentOpts {
 }
 
 export function commentAuthorText(author: Tree.CommentAuthor): string {
-  if (!author) return '';
-  return `[${typeof author === 'string' ? author : author.name}]`;
+  return author ? `[${commentAuthorName(author)}]` : '';
+}
+
+function commentAuthorName(author: NonNullable<Tree.CommentAuthor>): string {
+  return typeof author === 'string' ? author : author.name;
 }
 
 export function renderMainlineComments(
@@ -64,9 +67,10 @@ function renderComment(
   maxLength: number,
   withAuthor: boolean,
 ): VNode {
-  const by = withAuthor
-    ? `<span class="by">${escapeHtml(commentAuthorText(comment.by))}</span>`
-    : '';
+  const by =
+    withAuthor && comment.by
+      ? `<span class="by">${escapeHtml(commentAuthorName(comment.by))}</span>`
+      : '';
   const text = truncate(comment.text, maxLength);
   return h(sel, {
     hook: innerHTML(
