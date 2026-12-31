@@ -162,10 +162,7 @@ object faq {
           "hide-ratings",
           howToHideRatingWhilePlaying.txt(),
           p(
-            enableZenMode(
-              a(href := routes.Pref.form("game-display"))(displayPreferences()),
-              em("z"),
-            ),
+            enableZenModeInMenu(em("z")),
           ),
         ),
         question(

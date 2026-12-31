@@ -55,8 +55,6 @@ Another point to note is that, as time passes, the confidence interval will incr
 
 Yang terbaik adalah menganggap rating sebagai angka \"relatif\" (sebagai lawan angka \"mutlak\"): Dalam kumpulan pemain, perbedaan relatif dalam rating akan membantu Anda memperkirakan siapa yang akan menang / seri / kalah, dan seberapa sering. Mengatakan \"Saya memiliki rating X\" tidak ada artinya kecuali ada pemain lain yang membandingkan rating tersebut.</string>
 	<string name="howToHideRatingWhilePlaying">Bagaimana menyembunyikan rating ketika bermain?</string>
-	<string name="enableZenMode">Aktfikan Mode-Zen pada %1$s, atau tekan %2$s selama dalam permainan.</string>
-	<string name="displayPreferences">pengaturan tampilan</string>
 	<string name="connexionLostCanIGetMyRatingBack">Saya kehilangan permainan karena lag/kehilangan koneksi. Bisakah saya mendapatkan poin rating saya kembali?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Sayang sekali, kami tidak dapat mengembalikan poin rating untuk permainan yang hilang karena jeda atau terputus koneksi, terlepas dari apakah masalahnya ada di ujung Anda atau di ujung kami. Yang terakhir, kejadian ini sangat jarang. Perhatikan juga bahwa ketika Lishogi memulai kembali dan Anda kehilangan waktu karena itu, kami membatalkan permainan untuk mencegah kerugian yang tidak adil.</string>
 	<string name="howToThreeDots">Bagaimana cara...</string>

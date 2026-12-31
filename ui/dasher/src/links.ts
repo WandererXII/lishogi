@@ -23,7 +23,7 @@ export default function (ctrl: DasherCtrl): VNode {
           h(
             'a.text',
             linkCfg(
-              '/account/preferences/game-display',
+              '/account/preferences/board',
               icons.gear,
               playing ? { target: '_blank' } : undefined,
             ),

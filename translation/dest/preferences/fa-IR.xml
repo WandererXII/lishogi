@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">تنظیمات عملکرد</string>
-	<string name="gameDisplay">Game display</string>
 	<string name="boardLayout">Game board layout</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Hide ghosts of pieces in hand</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">وقتی زمان باقی مانده کمتر از ده ثانیه می باشد</string>
 	<string name="soundWhenTimeGetsCritical">صدا در هنگام زمان بحرانی زده می شود</string>
 	<string name="giveMoreTime">افزایش زمان حریف</string>
-	<string name="gameBehavior">تنظیمات بازی</string>
 	<string name="howDoYouMovePieces">تمایل دارید که چگونه مهره ها را حرکت دهید؟</string>
 	<string name="clickTwoSquares">انتخاب دو مربع مبدا و مقصد</string>
 	<string name="dragPiece">کشیدن یک مهره</string>

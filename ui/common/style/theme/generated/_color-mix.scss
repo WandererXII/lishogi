@@ -47,6 +47,7 @@ html {
   --m-good-move_bg-box_mix_30: color-mix(in srgb, var(--c-good-move) 30%, var(--c-bg-box) 70%);
   --m-good_alpha_neg80: oklch(from var(--c-good) l c h / 0.2);
   --m-good_bg-box_mix_10: color-mix(in srgb, var(--c-good) 10%, var(--c-bg-box) 90%);
+  --m-good_bg-box_mix_15: color-mix(in srgb, var(--c-good) 15%, var(--c-bg-box) 85%);
   --m-good_bg-high_mix_80: color-mix(in srgb, var(--c-good) 80%, var(--c-bg-high) 20%);
   --m-good_darken_mix_50: color-mix(in srgb, var(--c-good) 50%, var(--c-darken) 50%);
   --m-good_darken_mix_85: color-mix(in srgb, var(--c-good) 85%, var(--c-darken) 15%);

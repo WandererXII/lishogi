@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Einstellungen</string>
-	<string name="gameDisplay">Spieldarstellung</string>
 	<string name="boardLayout">Anordnung des Spielbretts</string>
 	<string name="defaultBoardLayout">Standard</string>
 	<string name="clearHands">Umrisse fehlender Handfiguren ausblenden</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Wenn Restzeit &lt; 10 Sekunden</string>
 	<string name="soundWhenTimeGetsCritical">Ton, wenn die Zeit knapp wird</string>
 	<string name="giveMoreTime">Mehr Zeit geben</string>
-	<string name="gameBehavior">Spielverhalten</string>
 	<string name="howDoYouMovePieces">Wie möchten Sie die Figuren bewegen?</string>
 	<string name="clickTwoSquares">Zwei Felder anklicken</string>
 	<string name="dragPiece">Die Figur ziehen</string>

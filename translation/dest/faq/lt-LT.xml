@@ -57,8 +57,6 @@ Dar verta įsidėmėti, kad bėgant laikui pasitikėjimo intervalas plečiasi. T
 
 Geriausia galvoti apie reitingus kaip apie \"reliatyvius\" skaičius (priešingai nei \"absoliučius skaičius\"). Tam tikrame žaidėjų būryje reliatyvūs skirtumai tarp reitingų padės įvertinti, kas laimės/sužais lygiosiomis/pralaimės, ir kaip dažnai. Sakyti, jog \"turite X reitingą\" nesako nieko, jeigu nėra kitų žaidėjų, su kuriais būtų galima palyginti tą reitingą.</string>
 	<string name="howToHideRatingWhilePlaying">Kaip žaidžiant paslėpti reitingus?</string>
-	<string name="enableZenMode">Įgalinkite Zen režimą %1$s, arba spusteldami %2$s žaidimo metu.</string>
-	<string name="displayPreferences">nustatymuose</string>
 	<string name="connexionLostCanIGetMyRatingBack">Pralaimėjau žaidimą dėl delsos/atsijungimo. Ar galiu atgauti reitingo taškus?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Gaila, tačiau negalime grąžinti taškų, prarastų dėl delsos ar atsijungimo, nepriklausomai nuo to, ar problema buvo mūsų pusėje. Antras variantas yra labai retas. Taip pat verta paminėti, kad kai Lishogi persikrauna ir jūs pralaimite žaidimą dėl to, mes atšaukiame tą žaidimą ir užkertame kelią nesąžiningam pralaimėjimui.</string>
 	<string name="howToThreeDots">Kaip...</string>

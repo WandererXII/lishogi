@@ -24,6 +24,8 @@ window.lishogi.ready.then(() => {
   document.querySelectorAll('form.autosubmit').forEach(form => {
     const action = form.getAttribute('action')!;
     const inputs = form.querySelectorAll('input');
+    const currentValue = (input: HTMLInputElement) =>
+      input.type === 'checkbox' ? (input.checked ? '1' : '0') : input.value;
     const onSaved = () => {
       window.lishogi.announce({
         tpe: 'success',
@@ -37,8 +39,10 @@ window.lishogi.ready.then(() => {
         if (input.name === name) input.checked = input.defaultChecked;
       });
     const pending = new Map<string, Promise<void>>();
-    const onChange = ({ name, value }: HTMLInputElement) => {
-      if (name === 'behavior.scrollMoves') {
+    const onChange = (input: HTMLInputElement) => {
+      const name = input.name;
+      const value = currentValue(input);
+      if (name === 'scrollMoves') {
         smStorage.set(value);
         onSaved();
         return;
@@ -50,7 +54,8 @@ window.lishogi.ready.then(() => {
           // without a session we get the signup page
           if (res !== 'saved') throw res;
           inputs.forEach(input => {
-            if (input.name === name) input.defaultChecked = input.value === value;
+            if (input.name === name)
+              input.defaultChecked = value === (input.type === 'checkbox' ? '1' : input.value);
           });
           onSaved();
         })
@@ -66,8 +71,6 @@ window.lishogi.ready.then(() => {
       input.addEventListener('change', () => onChange(input));
     });
   });
-  const scrollMoves = document.querySelector<HTMLInputElement>(
-    `#irbehavior_scrollMoves_${smStorage.get() || 1}`,
-  );
-  if (scrollMoves) scrollMoves.checked = true;
+  const scrollMoves = document.querySelector<HTMLInputElement>('#pref_scrollMoves');
+  if (scrollMoves) scrollMoves.checked = smStorage.get() !== '0';
 });

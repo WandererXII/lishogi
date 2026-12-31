@@ -58,8 +58,6 @@ Outro punto que cabe sinalar é que, se pasa un tempo sen xogares, o intervalo d
 
 É mellor pensar nas puntuacións coma valores\"relativos\" (a diferenza dos valores \"absolutos\"): dentro dun conxunto de xogadores, as súas diferenzas relativas nas puntuacións axudaranche a estimar quen gaña/empata/perde, e con que frecuencia. Dicir \"teño unha puntuación X\" non significa nada a menos que haxa outros xogadores cos que comparar esa puntuación.</string>
 	<string name="howToHideRatingWhilePlaying">Como podo ocultar as puntuacións mentres xogo?</string>
-	<string name="enableZenMode">Activa o modo Zen nas %1$s, ou pulsando %2$s durante a partida.</string>
-	<string name="displayPreferences">Preferencias da interface</string>
 	<string name="connexionLostCanIGetMyRatingBack">Perdín unha partida por retardo/desconexión. Podo recuperar os meus puntos?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Desafortunadamente, non podemos devolver os puntos das partidas perdidas debido ao retraso da rede ou por desconexión, independentemente de se o problema era teu ou noso. Este último caso é moi raro, así e todo. Tamén ten en conta que cando Lishogi se reinicia e perdes por este motivo, abortamos a partida pra previr unha perda inxusta.</string>
 	<string name="howToThreeDots">Como...</string>

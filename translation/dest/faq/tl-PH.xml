@@ -58,8 +58,6 @@ Another point to note is that, as time passes, the confidence interval will incr
 
 It\'s best to think of ratings as \"relative\" figures (as opposed to \"absolute\" figures): Within a pool of players, their relative differences in ratings will help you estimate who will win/draw/lose, and how often. Saying \"I have X rating\" means nothing unless there are other players to compare that rating to.</string>
 	<string name="howToHideRatingWhilePlaying">Paano itago ang mga rating habang naglalaro?</string>
-	<string name="enableZenMode">Enable Zen-mode in the %1$s, or by pressing %2$s during a game.</string>
-	<string name="displayPreferences">ipakita ang mga preperensiya</string>
 	<string name="connexionLostCanIGetMyRatingBack">Natalo ako dahil sa lag/pagdiskonekta. Maaari ko ba na mabawi ang aking mga rating points?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Sa kasamaang palad, hindi namin maaaring maibalik ang mga rating points na nawala dahil sa lag o pagdiskonekta, kahit man ang problema ay nasa iyong panig o kaya naman ay sa amin. Ngunit, ang ikalawa ay bihirang mangyari. Dapat din tandaan na kapag ang Lishogi ay umulit at natalo ikaw dahil sa nawalang oras, pinawawalang bisa namin ang laro upang maiwasan ang hindi patas na mga pagkakatalo.</string>
 	<string name="howToThreeDots">Paano...</string>

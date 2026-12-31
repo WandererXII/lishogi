@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Sửa giao diện</string>
-	<string name="gameDisplay">Chế độ hiển thị</string>
 	<string name="boardLayout">Bố cục bàn cờ</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Ẩn ảnh ảo các quân trên tay</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Khi thời gian còn lại &lt; 10 giây</string>
 	<string name="soundWhenTimeGetsCritical">Âm thanh khi sắp hết thời gian</string>
 	<string name="giveMoreTime">Cho thêm thời gian</string>
-	<string name="gameBehavior">Thao tác chơi</string>
 	<string name="howDoYouMovePieces">Bạn di chuyển quân như thế nào?</string>
 	<string name="clickTwoSquares">Nhấn hai ô</string>
 	<string name="dragPiece">Thả quân cờ</string>

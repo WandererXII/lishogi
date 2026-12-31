@@ -125,7 +125,14 @@ $mq-col3: uniboard.$mq-col3-uniboard;
 
   form.color {
     group.radio {
+      gap: 0;
+      padding: 0;
       border-width: 0 0 1px;
+      border-radius: 0;
+    }
+
+    label {
+      padding: 10px;
       border-radius: 0;
     }
 

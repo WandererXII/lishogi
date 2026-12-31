@@ -79,20 +79,12 @@
 
     group {
       margin-bottom: 2em;
-      gap: 1px;
-      background: theme.$c-border;
-      border-bottom: theme.$border;
-
-      label {
-        border: none;
-      }
     }
 
     group input:checked + label,
     .amount_fixed label,
     .lifetime-check input + label {
       background: theme.$c-good;
-      border-color: theme.$c-border;
       box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15) inset !important;
       color: theme.$c-good-over;
       text-shadow: 0 1px 0 #000 !important;

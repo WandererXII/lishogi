@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">偏好设置</string>
-	<string name="gameDisplay">对局显示</string>
 	<string name="boardLayout">棋盘布局</string>
 	<string name="defaultBoardLayout">默认</string>
 	<string name="clearHands">隐藏未持有棋子的虚影</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">剩余时间不足 10 秒时</string>
 	<string name="soundWhenTimeGetsCritical">时间不足时发出提示音</string>
 	<string name="giveMoreTime">给对手加时</string>
-	<string name="gameBehavior">对局行为</string>
 	<string name="howDoYouMovePieces">您想通过什么方式走棋？</string>
 	<string name="clickTwoSquares">依次点击起点和终点</string>
 	<string name="dragPiece">拖动棋子</string>

@@ -58,8 +58,6 @@ También conviene tener en cuenta que el intervalo de confianza se amplía con e
 
 Es mejor considerar las puntuaciones como cifras relativas. En un grupo de jugadores, las diferencias de puntuación permiten estimar quién ganará, hará tablas o perderá y con qué frecuencia. Decir «Tengo una puntuación de X» no significa nada si no hay otros jugadores con los que compararse.</string>
 	<string name="howToHideRatingWhilePlaying">¿Cómo puedo ocultar las puntuaciones durante una partida?</string>
-	<string name="enableZenMode">Active el modo zen en las %1$s o pulse %2$s durante una partida.</string>
-	<string name="displayPreferences">preferencias de visualización</string>
 	<string name="connexionLostCanIGetMyRatingBack">He perdido una partida por un problema de latencia o una desconexión. ¿Puedo recuperar los puntos?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Lamentablemente, no podemos devolver los puntos de las partidas perdidas por problemas de latencia o desconexiones, tanto si el problema está en su conexión como si está en nuestro servidor. Esto último es muy poco frecuente. Tenga en cuenta que, si se le agota el tiempo a causa de un reinicio de Lishogi, anulamos la partida para evitar una derrota injusta.</string>
 	<string name="howToThreeDots">Cómo...</string>

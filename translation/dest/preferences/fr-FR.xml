@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Préférences</string>
-	<string name="gameDisplay">Affichage de la partie</string>
 	<string name="boardLayout">Disposition du plateau</string>
 	<string name="defaultBoardLayout">Par défaut</string>
 	<string name="clearHands">Masquer les silhouettes des pièces absentes de la réserve</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Quand il reste moins de 10 secondes</string>
 	<string name="soundWhenTimeGetsCritical">Alerte sonore quand le temps vient à manquer</string>
 	<string name="giveMoreTime">Donner plus de temps</string>
-	<string name="gameBehavior">Conduite de la partie</string>
 	<string name="howDoYouMovePieces">Comment voulez-vous déplacer les pièces ?</string>
 	<string name="clickTwoSquares">Cliquer sur deux cases</string>
 	<string name="dragPiece">Faire glisser la pièce</string>

@@ -58,8 +58,6 @@ Another point to note is that, as time passes, the confidence interval will incr
 
 Het is het beste om ratings te zien als \"relatieve\" getallen (in tegenstelling tot \"absolute\" cijfers): binnen een groep spelers, zullen hun relatieve verschillen u helpen in te schatten wie zal winnen /remiseren/verliezen en hoe vaak. Zeggen \"Ik heb rating van X\" betekent niets, tenzij er andere spelers zijn om die rating mee te vergelijken.</string>
 	<string name="howToHideRatingWhilePlaying">Hoe kan ik ratings verbergen tijdens het spelen?</string>
-	<string name="enableZenMode">Zet Zen-modus aan in de %1$s, of door %2$s in te drukken tijdens een partij.</string>
-	<string name="displayPreferences">weergavevoorkeuren</string>
 	<string name="connexionLostCanIGetMyRatingBack">Ik heb een partij verloren als gevolg van een trage of een verbroken verbinding. Kan ik mijn ratingpunten terugkrijgen?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Helaas kunnen we de ratingpunten van partijen die verloren gaan door een trage of verbroken verbinding niet teruggeven, ongeacht of het probleem zich aan uw kant of aan onze kant voordeed. Dat laatste is echter zeer zeldzaam. Merk ook op dat wanneer Lishogi herstart en je daardoor op tijd verliest, we de partij afbreken om oneerlijk verlies te voorkomen.</string>
 	<string name="howToThreeDots">Hoe kan ik...</string>

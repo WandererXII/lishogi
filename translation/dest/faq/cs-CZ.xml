@@ -58,8 +58,6 @@ Interval spolehlivosti se postupem času opět rozšiřuje. Díky tomu můžete 
 
 Hodnocení je proto lepší chápat jako relativní údaj. Rozdíly v hodnocení hráčů v rámci jedné skupiny vám pomohou odhadnout, kdo a jak často vyhraje, remizuje či prohraje. Výrok „Mám hodnocení X“ sám o sobě nic neříká, pokud nemáte s kým své hodnocení porovnat.</string>
 	<string name="howToHideRatingWhilePlaying">Jak během hry skrýt hodnocení?</string>
-	<string name="enableZenMode">Zapněte si režim Zen v %1$s nebo během partie stiskněte klávesu %2$s.</string>
-	<string name="displayPreferences">nastavení zobrazení</string>
 	<string name="connexionLostCanIGetMyRatingBack">Po prohře kvůli zpoždění nebo výpadku připojení mi kleslo hodnocení. Mohu získat ztracené body zpět?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Body ztracené kvůli zpoždění nebo výpadku připojení bohužel nemůžeme vrátit, ať už byl problém na vaší, nebo na naší straně. Na naší straně se to ale stává velmi zřídka. Pokud vám kvůli restartu Lishogi vyprší čas, partii zrušíme, abyste nezaslouženě neprohráli.</string>
 	<string name="howToThreeDots">Jak na to…</string>

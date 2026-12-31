@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Preferințe</string>
-	<string name="gameDisplay">Opțiuni de afișare în joc</string>
 	<string name="boardLayout">Game board layout</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Hide ghosts of pieces in hand</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Când rămân mai puțin de 10 secunde</string>
 	<string name="soundWhenTimeGetsCritical">Sunet când timpul e aproape de expirare</string>
 	<string name="giveMoreTime">Adaugă timp adversarului</string>
-	<string name="gameBehavior">Comportamentul din joc</string>
 	<string name="howDoYouMovePieces">Cum mutați piesele?</string>
 	<string name="clickTwoSquares">Apasă pe două pătrățele</string>
 	<string name="dragPiece">Trage o piesă</string>

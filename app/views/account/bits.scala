@@ -10,9 +10,9 @@ object bits {
 
   def categName(categ: lila.pref.PrefCateg)(implicit ctx: Context): String =
     categ match {
-      case PrefCateg.GameDisplay  => trans.preferences.gameDisplay.txt()
-      case PrefCateg.ShogiClock   => trans.preferences.shogiClock.txt()
-      case PrefCateg.GameBehavior => trans.preferences.gameBehavior.txt()
-      case PrefCateg.Privacy      => trans.privacy.txt()
+      case PrefCateg.Board   => trans.board.txt()
+      case PrefCateg.Players => trans.players.txt()
+      case PrefCateg.Game    => trans.games.txt()
+      case PrefCateg.Privacy => trans.privacy.txt()
     }
 }

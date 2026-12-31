@@ -6,49 +6,135 @@ import controllers.routes
 import lila.api.Context
 import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
+import lila.pref.Pref
 import lila.pref.PrefCateg
 
 object pref {
 
   import trans.preferences._
 
-  private def categFieldset(categ: lila.pref.PrefCateg, active: lila.pref.PrefCateg) =
-    div(cls := List("none" -> (categ != active)))
+  private def section(title: Option[Frag])(settings: Frag*) =
+    st.section(cls := "prefs")(title map { h2(_) }, settings)
 
-  private def setting(name: Frag, body: Frag) =
-    st.section(h2(name), body)
+  private def toggle(key: String, name: Frag, value: Boolean) = {
+    val id = s"pref_$key"
+    div(cls := "pref")(
+      label(cls := "pref__name", `for` := id)(name),
+      form3.cmnToggle(id, key, value, value = "1"),
+    )
+  }
 
-  private def radios(
-      field: play.api.data.Field,
-      options: Iterable[(Any, String)],
-      prefix: String = "ir",
-  ) =
-    st.group(cls := "radio")(
-      options.map { v =>
-        val id      = s"${field.id}_${v._1}"
-        val checked = field.value has v._1.toString
-        div(
-          input(
-            st.id := s"$prefix$id",
-            checked option st.checked,
-            cls    := checked option "active",
-            `type` := "radio",
-            value  := v._1.toString,
-            name   := field.name,
-          ),
-          label(`for` := s"$prefix$id")(v._2),
-        )
-      }.toList,
+  private def radios(key: String, name: Frag, value: Int, options: Iterable[(Int, String)]) = {
+    val id = s"pref_$key"
+    div(cls := "pref pref--choice")(
+      span(cls := "pref__name", st.id := id)(name),
+      st.group(cls := "radio", role := "radiogroup", aria.labelledby := id)(
+        options.map { case (v, text) =>
+          div(
+            input(
+              st.id    := s"${id}_$v",
+              tpe      := "radio",
+              st.name  := key,
+              st.value := v,
+              (v == value) option st.checked,
+            ),
+            label(`for` := s"${id}_$v")(text),
+          )
+        }.toList,
+      ),
+    )
+  }
+
+  private def boardPrefs(p: Pref)(implicit ctx: Context) =
+    frag(
+      section(none)(
+        radios("boardLayout", boardLayout(), p.boardLayout, translatedBoardLayoutChoices),
+        radios("coords", boardCoordinates(), p.coords, translatedBoardCoordinateChoices),
+        radios("animation", pieceAnimation(), p.animation, translatedAnimationChoices),
+        radios(
+          "resizeHandle",
+          displayBoardResizeHandle(),
+          p.resizeHandle,
+          translatedBoardResizeHandleChoices,
+        ),
+        toggle("highlightLastDests", boardHighlightsLastDests(), p.highlightLastDests),
+        toggle("highlightCheck", boardHighlightsCheck(), p.highlightCheck),
+        toggle("handsBackground", handsBackground(), p.handsBackground),
+        toggle("clearHands", clearHands(), p.clearHands),
+      ),
+      section(movingPieces().some)(
+        radios("moveEvent", howDoYouMovePieces(), p.moveEvent, translatedMoveEventChoices),
+        toggle("destination", pieceDestinations(), p.destination),
+        toggle("dropDestination", dropDestinations(), p.dropDestination),
+        toggle("squareOverlay", displayTouchSquareOverlay(), p.squareOverlay),
+        toggle(
+          "keyboardMove",
+          inputMovesWithTheKeyboard(),
+          p.keyboardMove == Pref.KeyboardMove.YES,
+        ),
+        // only stored in the browser, see account.ts
+        toggle("scrollMoves", scrollOnTheBoardToReplayMoves(), value = true),
+      ),
     )
 
-  def apply(u: lila.user.User, form: play.api.data.Form[_], categ: lila.pref.PrefCateg)(implicit
-      ctx: Context,
-  ) =
+  private def playersPrefs(p: Pref)(implicit ctx: Context) =
+    section(none)(
+      radios("colorName", colorName(), p.colorName, translatedColorNameChoices),
+      toggle("noFlags", noFlags(), p.wantsNoFlags),
+      toggle("noRanks", noRanks(), p.wantsNoRanks),
+    )
+
+  private def gamePrefs(p: Pref)(implicit ctx: Context) =
+    frag(
+      section(none)(
+        toggle("premove", premovesPlayingDuringOpponentTurn(), p.premove),
+        radios("replay", moveListWhilePlaying(), p.replay, translatedMoveListWhilePlayingChoices),
+        radios("submitMove", moveConfirmation(), p.submitMove, submitMoveChoices),
+        radios("takeback", takebacksWithOpponentApproval(), p.takeback, translatedTakebackChoices),
+        radios("moretime", giveMoreTime(), p.moretime, translatedMoretimeChoices),
+        toggle(
+          "confirmResign",
+          confirmResignationAndDrawOffers(),
+          p.confirmResign == Pref.ConfirmResign.YES,
+        ),
+      ),
+      section(shogiClock().some)(
+        radios("clockAudible", audibleClocks(), p.clockAudible, translatedClockAudibleChoices),
+        radios("clockTenths", tenthsOfSeconds(), p.clockTenths, translatedClockTenthsChoices),
+        toggle("clockSound", soundWhenTimeGetsCritical(), p.clockSound),
+      ),
+    )
+
+  private def privacyPrefs(p: Pref)(implicit ctx: Context) =
+    section(none)(
+      radios(
+        "challenge",
+        trans.letOtherPlayersChallengeYou(),
+        p.challenge,
+        translatedChallengeChoices,
+      ),
+      radios(
+        "tourChallenge",
+        s"${trans.letOtherPlayersChallengeYou.txt()} - ${trans.tournament.txt()}",
+        p.tourChallenge,
+        translatedTourChallengeChoices,
+      ),
+      radios("message", trans.letOtherPlayersMessageYou(), p.message, translatedMessageChoices),
+      radios(
+        "studyInvite",
+        trans.letOtherPlayersInviteYouToStudy(),
+        p.studyInvite,
+        translatedStudyInviteChoices,
+      ),
+      toggle("follow", trans.letOtherPlayersFollowYou(), p.follow),
+      toggle("insightsShare", trans.shareYourInsightsData(), p.insightsShare),
+    )
+
+  def apply(u: lila.user.User, p: Pref, categ: PrefCateg)(implicit ctx: Context) =
     account.layout(
       title = s"${bits.categName(categ)} - ${u.username} - ${preferences.txt()}",
       active = categ.slug,
     ) {
-      val booleanChoices = Seq(0 -> trans.no.txt(), 1 -> trans.yes.txt())
       div(cls := "account box box-pad")(
         h1(bits.categName(categ)),
         postForm(
@@ -56,146 +142,12 @@ object pref {
           action       := routes.Pref.formApply,
           autocomplete := "off",
         )(
-          categFieldset(PrefCateg.GameDisplay, categ)(
-            setting(
-              pieceAnimation(),
-              radios(form("display.animation"), translatedAnimationChoices),
-            ),
-            setting(
-              boardCoordinates(),
-              radios(form("display.coords"), translatedBoardCoordinateChoices),
-            ),
-            setting(
-              colorName(),
-              radios(form("display.colorName"), translatedColorNameChoices),
-            ),
-            setting(
-              clearHands(),
-              radios(form("display.clearHands"), booleanChoices),
-            ),
-            setting(
-              handsBackground(),
-              radios(form("display.handsBackground"), booleanChoices),
-            ),
-            setting(
-              boardHighlightsLastDests(),
-              radios(form("display.highlightLastDests"), booleanChoices),
-            ),
-            setting(
-              boardHighlightsCheck(),
-              radios(form("display.highlightCheck"), booleanChoices),
-            ),
-            setting(
-              displayTouchSquareOverlay(),
-              radios(form("display.squareOverlay"), booleanChoices),
-            ),
-            setting(
-              pieceDestinations(),
-              radios(form("display.destination"), booleanChoices),
-            ),
-            setting(
-              dropDestinations(),
-              radios(form("display.dropDestination"), booleanChoices),
-            ),
-            setting(
-              moveListWhilePlaying(),
-              radios(form("display.replay"), translatedMoveListWhilePlayingChoices),
-            ),
-            setting(
-              boardLayout(),
-              radios(form("display.boardLayout"), translatedBoardLayoutChoices),
-            ),
-            setting(
-              zenMode(),
-              radios(form("display.zen"), booleanChoices),
-            ),
-            setting(
-              noFlags(),
-              radios(form("display.noFlags"), booleanChoices),
-            ),
-            setting(
-              noRanks(),
-              radios(form("display.noRanks"), booleanChoices),
-            ),
-            setting(
-              displayBoardResizeHandle(),
-              radios(form("display.resizeHandle"), translatedBoardResizeHandleChoices),
-            ),
-          ),
-          categFieldset(PrefCateg.ShogiClock, categ)(
-            setting(
-              audibleClocks(),
-              radios(form("clock.audible"), translatedClockAudibleChoices),
-            ),
-            setting(
-              tenthsOfSeconds(),
-              radios(form("clock.tenths"), translatedClockTenthsChoices),
-            ),
-            setting(
-              soundWhenTimeGetsCritical(),
-              radios(form("clock.sound"), booleanChoices),
-            ),
-            setting(
-              giveMoreTime(),
-              radios(form("clock.moretime"), translatedMoretimeChoices),
-            ),
-          ),
-          categFieldset(PrefCateg.GameBehavior, categ)(
-            setting(
-              howDoYouMovePieces(),
-              radios(form("behavior.moveEvent"), translatedMoveEventChoices),
-            ),
-            setting(
-              premovesPlayingDuringOpponentTurn(),
-              radios(form("behavior.premove"), booleanChoices),
-            ),
-            setting(
-              takebacksWithOpponentApproval(),
-              radios(form("behavior.takeback"), translatedTakebackChoices),
-            ),
-            setting(
-              moveConfirmation(),
-              radios(form("behavior.submitMove"), submitMoveChoices),
-            ),
-            setting(
-              confirmResignationAndDrawOffers(),
-              radios(form("behavior.confirmResign"), confirmResignChoices),
-            ),
-            setting(
-              inputMovesWithTheKeyboard(),
-              radios(form("behavior.keyboardMove"), booleanChoices),
-            ),
-            setting(
-              scrollOnTheBoardToReplayMoves(),
-              radios(form("behavior.scrollMoves"), booleanChoices),
-            ),
-          ),
-          categFieldset(PrefCateg.Privacy, categ)(
-            setting(
-              trans.letOtherPlayersFollowYou(),
-              radios(form("follow"), booleanChoices),
-            ),
-            setting(
-              trans.letOtherPlayersChallengeYou(),
-              radios(form("challenge"), translatedChallengeChoices),
-            ),
-            setting(
-              s"${trans.letOtherPlayersChallengeYou.txt()} - ${trans.tournament.txt()}",
-              radios(form("tourChallenge"), translatedTourChallengeChoices),
-            ),
-            setting(
-              trans.letOtherPlayersMessageYou(),
-              radios(form("message"), translatedMessageChoices),
-            ),
-            setting(
-              trans.letOtherPlayersInviteYouToStudy(),
-              radios(form("studyInvite"), translatedStudyInviteChoices),
-            ),
-            setting(
-              trans.shareYourInsightsData(),
-              radios(form("insightsShare"), booleanChoices),
-            ),
-          ),
+          categ match {
+            case PrefCateg.Board   => boardPrefs(p)
+            case PrefCateg.Players => playersPrefs(p)
+            case PrefCateg.Game    => gamePrefs(p)
+            case PrefCateg.Privacy => privacyPrefs(p)
+          },
         ),
       )
     }

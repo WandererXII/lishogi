@@ -58,8 +58,6 @@ Another point to note is that, as time passes, the confidence interval will incr
 
   Det bedste er at tænke på ratings som \"relative\" tal (modsat \"absolutte\" tal): Indenfor en pulje af spillere vil deres relative rating-forskelle hjælpe dig med at vurdere, hvem der vil vinde/spille remis/tabe, og hvor ofte. At sige \"Jeg har en rating på X\" er meningsløs, medmindre der er andre spillere at sammenligne ratingen med.</string>
 	<string name="howToHideRatingWhilePlaying">Hvordan skjules ratings under spil?</string>
-	<string name="enableZenMode">Slå Zen-tilstand til i %1$s, eller ved at trykke %2$s under spillet.</string>
-	<string name="displayPreferences">indstillinger for visning</string>
 	<string name="connexionLostCanIGetMyRatingBack">Jeg har tabt et parti på grund af forsinket/mistet forbindelse. Kan jeg få mine rating-point tilbage?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Vi kan desværre ikke give ratingpoint tilbage for partier, der tabes på grund af forsinket eller tabt forbindelse, uanset om problemet var hos dig eller os. De sidste er dog meget sjældent. Bemærk også, at når Lishogi genstarter og du taber på tid på grund af dette, vil vi afbryde partiet for at forhindre et urimeligt nederlag.</string>
 	<string name="howToThreeDots">Hvordan kan jeg...</string>

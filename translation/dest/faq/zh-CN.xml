@@ -58,8 +58,6 @@ Glicko 系统在计算和表示等级分时会用到“置信区间”。刚开�
 
 等级分的意义在于相对高低。在同一群棋手中，根据彼此的分差，可以估计谁更有可能获胜，以及胜、和、负各自的概率。如果没有其他棋手作为参照，单说“我的等级分是 X”并没有意义。</string>
 	<string name="howToHideRatingWhilePlaying">如何在对局时隐藏等级分？</string>
-	<string name="enableZenMode">在%1$s中开启禅意模式，也可以在对局时按 %2$s 键开启。</string>
-	<string name="displayPreferences">对局显示设置</string>
 	<string name="connexionLostCanIGetMyRatingBack">我因延迟或断线输棋，能拿回损失的等级分吗？</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">很遗憾，无论问题出在您这边还是我们这边，我们都无法返还因延迟或断线输棋而损失的等级分。不过，问题出在我们这边的情况很少见。另请注意，如果您因 Lishogi 重启而超时，我们会中止该局，避免您因此被判负。</string>
 	<string name="howToThreeDots">操作指南</string>

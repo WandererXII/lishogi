@@ -59,8 +59,6 @@ Another point to note is that, as time passes, the confidence interval will incr
 
   Det är bäst att tänka på ratings som \"relativa\" siffror (i motsats till \"absoluta\" siffror): Inom en pool av spelare, kommer deras relativa skillnader i rating hjälpa dig att beräkna vem som kommer att vinna / förlora, och hur ofta. Att säga \"Jag har X rating\" betyder ingenting om det inte finns andra spelare att jämföra denna rating med.</string>
 	<string name="howToHideRatingWhilePlaying">Hur döljer man rating medans man spelar?</string>
-	<string name="enableZenMode">Aktivera Zen-mode i %1$s, eller genom att trycka %2$s under ett parti.</string>
-	<string name="displayPreferences">spelutseende-inställningar</string>
 	<string name="connexionLostCanIGetMyRatingBack">Jag förlorade ett parti på grund av lagg/frånkoppling. Kan jag få tillbaka mina ratingpoäng?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Tyvärr kan vi inte ge tillbaka ratingpoäng för partier som förlorats på grund av lagg eller frånkoppling, oavsett om problemet var i din ände eller vår ände. Det senare är dock mycket sällsynt. Observera också att när Lishogi startar om och du förlorar på tid på grund av det, så avbryter vi partiet för att förhindra en orättvis förlust.</string>
 	<string name="howToThreeDots">Hur...</string>

@@ -58,8 +58,6 @@ Mit der Zeit wird das Konfidenzintervall wieder größer. So können Sie schnell
 
 Betrachten Sie Wertungszahlen am besten als relative Größen. Anhand der Unterschiede innerhalb einer Spielergruppe können Sie abschätzen, wer wie oft gewinnt, remis spielt oder verliert. Die Aussage „Meine Wertungszahl ist X“ sagt wenig aus, solange der Vergleich mit anderen Spielern fehlt.</string>
 	<string name="howToHideRatingWhilePlaying">Wie kann ich die Wertungszahlen während einer Partie ausblenden?</string>
-	<string name="enableZenMode">Aktivieren Sie den Zen-Modus in den %1$s oder drücken Sie während einer Partie die Taste %2$s.</string>
-	<string name="displayPreferences">Anzeigeeinstellungen</string>
 	<string name="connexionLostCanIGetMyRatingBack">Ich habe wegen einer Verzögerung oder eines Verbindungsabbruchs eine Partie verloren. Kann ich meine Wertungspunkte zurückbekommen?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Leider können wir keine Wertungspunkte für Partien erstatten, die Sie wegen einer Verzögerung oder eines Verbindungsabbruchs verloren haben. Das gilt unabhängig davon, ob die Ursache bei Ihnen oder bei uns lag. Letzteres kommt allerdings sehr selten vor. Wenn Sie wegen eines Neustarts von Lishogi auf Zeit verlieren würden, brechen wir die Partie ab, um eine unfaire Niederlage zu verhindern.</string>
 	<string name="howToThreeDots">Wie kann ich …</string>

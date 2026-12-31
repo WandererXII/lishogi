@@ -138,6 +138,7 @@ html {
   --m-good-move_bg-box_mix_30: #{color.mix($c-good-move,$c-bg-box,30%)};
   --m-good_alpha_neg80: #{color.adjust($c-good,$alpha:-0.8)};
   --m-good_bg-box_mix_10: #{color.mix($c-good,$c-bg-box,10%)};
+  --m-good_bg-box_mix_15: #{color.mix($c-good,$c-bg-box,15%)};
   --m-good_bg-high_mix_80: #{color.mix($c-good,$c-bg-high,80%)};
   --m-good_darken_mix_50: #{color.mix($c-good,$c-darken,50%)};
   --m-good_darken_mix_85: #{color.mix($c-good,$c-darken,85%)};

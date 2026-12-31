@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">設定</string>
-	<string name="gameDisplay">表示設定</string>
 	<string name="boardLayout">盤面のレイアウト</string>
 	<string name="defaultBoardLayout">標準</string>
 	<string name="clearHands">駒台にない駒の影を隠す</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">残り時間が10秒未満のとき</string>
 	<string name="soundWhenTimeGetsCritical">時間が迫ってきたら音を鳴らす</string>
 	<string name="giveMoreTime">相手の持ち時間を追加</string>
-	<string name="gameBehavior">対局中の動作</string>
 	<string name="howDoYouMovePieces">駒の動かし方</string>
 	<string name="clickTwoSquares">2 つのマスをクリック</string>
 	<string name="dragPiece">駒をドラッグ</string>

@@ -147,6 +147,15 @@ $c-danger-over: #fff;
       opacity: 0.5;
       cursor: not-allowed;
     }
+
+    &.zen::before {
+      opacity: 0.3;
+    }
+
+    &.zen.active::before {
+      color: theme.$c-good;
+      opacity: 1;
+    }
   }
 
   a {

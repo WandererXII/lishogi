@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">प्राथमिकताएं</string>
-	<string name="gameDisplay">खेल का प्रदर्शन</string>
 	<string name="boardLayout">Game board layout</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Hide ghosts of pieces in hand</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">जब बचा हुआ समय &lt; 10 सेकेंड</string>
 	<string name="soundWhenTimeGetsCritical">ध्वनि जब समय महत्वपूर्ण (कम) हो जाता है</string>
 	<string name="giveMoreTime">अधिक समय दें</string>
-	<string name="gameBehavior">खेल का व्यवहार</string>
 	<string name="howDoYouMovePieces">आप टुकड़ों को कैसे चलाते हैं?</string>
 	<string name="clickTwoSquares">दो चौकों पर क्लिक करें</string>
 	<string name="dragPiece">एक टुकड़ा खींचें</string>

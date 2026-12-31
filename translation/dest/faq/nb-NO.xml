@@ -58,8 +58,6 @@ Vær oppmerksom på at konfidensintervallet øker når du ikke spiller. Slik opp
 
 Det beste er å se på ratinger som \"relative\" tall (i motsetning til \"absolutte\" tall): Innen en pulje med spillere vil den relative forskjellen i rating hjelpe deg med å anslå hvem som vil vinne/spille remis/tape og hvor ofte. Å si \"jeg har X i rating\" betyr ingenting med mindre det er andre spillere å sammenligne ratingen med.</string>
 	<string name="howToHideRatingWhilePlaying">Hvordan skjuler man ratingen mens man spiller?</string>
-	<string name="enableZenMode">Aktiver zen-modus i %1$s eller trykk %2$s under partiet.</string>
-	<string name="displayPreferences">visningsinnstillingene</string>
 	<string name="connexionLostCanIGetMyRatingBack">Jeg tapte et parti på grunn av forsinket/mistet forbindelse. Kan jeg få tilbake ratingpoengene mine?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Vi kan dessverre ikke gi tilbake ratingpoeng for tapte partier etter forsinket eller tapt forbindelse, uansett om problemet var hos deg eller oss. Det siste er dog meget sjeldent. Legg også merke til at når Lishogi starter på nytt og det fører til at du taper på tid, avbryter vi partiet for å avverge et urettferdig tap.</string>
 	<string name="howToThreeDots">Hvordan kan jeg...</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Налаштування</string>
-	<string name="gameDisplay">Вигляд шахівниці</string>
 	<string name="boardLayout">Game board layout</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Hide ghosts of pieces in hand</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Коли часу залишається &lt; 10 секунд</string>
 	<string name="soundWhenTimeGetsCritical">Звук, коли часу стає зовсім обмаль</string>
 	<string name="giveMoreTime">Додати часу</string>
-	<string name="gameBehavior">Хід гри</string>
 	<string name="howDoYouMovePieces">Як Ви пересуваєте фігури?</string>
 	<string name="clickTwoSquares">Натискання на дві клітинки</string>
 	<string name="dragPiece">Перетягування фігури</string>

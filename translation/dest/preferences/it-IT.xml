@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Preferenze</string>
-	<string name="gameDisplay">Schermata di gioco</string>
 	<string name="boardLayout">Layout di tastiera</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Nascondi i fantasmi dei pezzi in mano</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Quando il tempo rimanente è &lt; 10 secondi</string>
 	<string name="soundWhenTimeGetsCritical">Suono quando sei a corto di tempo</string>
 	<string name="giveMoreTime">Dai più tempo</string>
-	<string name="gameBehavior">Preferenze di gioco</string>
 	<string name="howDoYouMovePieces">Come vuoi muovere i pezzi?</string>
 	<string name="clickTwoSquares">Click sulle caselle</string>
 	<string name="dragPiece">Trascina il pezzo</string>

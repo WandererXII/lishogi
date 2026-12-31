@@ -126,8 +126,59 @@
     color: theme.$c-accent;
   }
 
-  form section {
-    margin-bottom: 4rem;
+  .prefs {
+    margin-bottom: 3rem;
+
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .pref {
+    @extend %flex-between;
+
+    position: relative; // contains the hidden toggle input
+    gap: 0.5rem 2rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0;
+    border-bottom: theme.$border;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &__name {
+      flex: 1 1 0;
+    }
+
+    label.pref__name {
+      cursor: pointer;
+    }
+
+    .cmn-toggle + label {
+      flex: 0 0 auto;
+    }
+
+    &--choice {
+      flex-wrap: wrap;
+
+      .pref__name {
+        flex-basis: 14rem;
+      }
+
+      group.radio {
+        flex: 0 1 auto;
+      }
+
+      @include breakpoint.breakpoint(media-queries.$mq-not-x-small) {
+        padding: 1rem 0;
+
+        .pref__name,
+        group.radio {
+          flex: 1 1 100%;
+        }
+      }
+    }
   }
 
   h2 {

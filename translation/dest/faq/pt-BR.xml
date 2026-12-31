@@ -58,8 +58,6 @@ Outro detalhe importante é que o intervalo de confiança aumenta com o passar d
 
 É melhor pensar nos ratings como valores relativos. Dentro de um mesmo grupo de jogadores, a diferença entre os ratings ajuda a estimar quem vai ganhar, empatar ou perder e com que frequência. Dizer “meu rating é X” não significa nada se não houver outros jogadores com quem comparar esse valor.</string>
 	<string name="howToHideRatingWhilePlaying">Como ocultar os ratings enquanto jogo?</string>
-	<string name="enableZenMode">Ative o modo Zen nas %1$s ou pressione %2$s durante uma partida.</string>
-	<string name="displayPreferences">preferências de exibição</string>
 	<string name="connexionLostCanIGetMyRatingBack">Perdi uma partida por causa de atraso na rede ou queda de conexão. Posso recuperar meus pontos de rating?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Infelizmente, não podemos devolver pontos de rating por derrotas causadas por atraso na rede ou queda de conexão, seja o problema do seu lado ou do nosso. É muito raro que o problema seja do nosso lado. Se o Lishogi reiniciar e o seu tempo acabar por causa disso, cancelamos a partida para evitar uma derrota injusta.</string>
 	<string name="howToThreeDots">Como...</string>

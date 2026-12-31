@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Налады</string>
-	<string name="gameDisplay">Выгляд дошкі</string>
 	<string name="boardLayout">Расклад дошкі</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Схаваць фігуры, калі яны на руцэ</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Калі засталося менш за 10 с</string>
 	<string name="soundWhenTimeGetsCritical">Гукавое апавяшчэнне пры нястачы часу</string>
 	<string name="giveMoreTime">Дадаць часу</string>
-	<string name="gameBehavior">Налады гульні</string>
 	<string name="howDoYouMovePieces">Як вы перасоўваеце фігуры?</string>
 	<string name="clickTwoSquares">Націскам на дзве клеткі</string>
 	<string name="dragPiece">Перацягваннем фігуры</string>

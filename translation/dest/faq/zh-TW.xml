@@ -58,8 +58,6 @@ Glicko 系統以「信賴區間」來計算和表示您的評級。剛開始使�
 
 評級的意義在於相對高低。在同一群棋手中，從彼此的評級差距，可以推估誰的勝算較大，以及勝、和、負的機率各是多少。如果沒有其他棋手可供比較，光說「我的評級是 X」並沒有意義。</string>
 	<string name="howToHideRatingWhilePlaying">如何在對局時隱藏評級？</string>
-	<string name="enableZenMode">您可以在「%1$s」中啟用禪意模式，或在對局時按下 %2$s 鍵。</string>
-	<string name="displayPreferences">顯示設定</string>
 	<string name="connexionLostCanIGetMyRatingBack">我因為延遲或斷線輸了棋，可以拿回被扣的評級分數嗎？</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">很遺憾，如果您因為延遲或斷線而輸棋，無論問題出在您這邊還是我們這邊，我們都無法退還被扣的評級分數。不過，問題出在我們這邊的情況非常少見。另外，如果您因為 Lishogi 重新啟動而超時，我們會中止該局，以免您因此被判負。</string>
 	<string name="howToThreeDots">操作說明</string>

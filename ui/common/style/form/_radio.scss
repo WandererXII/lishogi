@@ -1,44 +1,50 @@
 @use '../abstract/extends';
-@use '../abstract/variables';
 @use '../theme/generated/theme';
 
 group.radio {
   @extend %box-radius, %flex-wrap;
 
+  gap: 2px;
+  padding: 3px;
   border: theme.$border;
-  overflow: hidden;
+  background: theme.$c-bg-input;
 
   div {
     flex: 1 1 auto;
     position: relative;
-    margin: -1px 0 0 -1px; // outer label borders get clipped
   }
 
   input {
     position: absolute;
-    left: -99999px;
+    opacity: 0;
+    pointer-events: none;
   }
 
   label {
-    @extend %flex-center;
+    @extend %flex-center, %box-radius;
 
-    background: theme.$c-bg-input;
-    color: theme.$c-font-clear;
     justify-content: center;
-    padding: 10px;
+    padding: 6px 12px;
     height: 100%;
+    color: theme.$c-font;
+    text-align: center;
     cursor: pointer;
-    border-top: theme.$border;
-    border-left: theme.$border;
     user-select: none;
 
     &:hover {
-      @extend %metal-hover;
+      background: theme.$m-font_bg-box_mix_15;
+      color: theme.$c-font-clear;
     }
   }
 
   input:checked + label {
-    background: theme.$c-accent;
-    color: theme.$c-accent-over;
+    background: theme.$m-good_bg-box_mix_15;
+    box-shadow: inset 0 0 0 1px theme.$c-good;
+    color: theme.$c-font-clearer;
+  }
+
+  input:focus-visible + label {
+    outline: 2px solid theme.$c-primary;
+    outline-offset: 1px;
   }
 }

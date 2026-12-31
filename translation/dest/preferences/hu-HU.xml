@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Testreszabás</string>
-	<string name="gameDisplay">Játék megjelenítése</string>
 	<string name="boardLayout">Game board layout</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Hide ghosts of pieces in hand</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Amikor a hátralévő idő &lt; 10 másodperc</string>
 	<string name="soundWhenTimeGetsCritical">Figyelmeztető hang, ha nagyon kevés idő maradt</string>
 	<string name="giveMoreTime">Több idő adása</string>
-	<string name="gameBehavior">Játék működése</string>
 	<string name="howDoYouMovePieces">Hogyan mozgatod a bábukat?</string>
 	<string name="clickTwoSquares">Kattintással</string>
 	<string name="dragPiece">Egérhúzással</string>

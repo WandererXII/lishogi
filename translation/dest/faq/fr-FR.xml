@@ -58,8 +58,6 @@ L’intervalle de confiance s’élargit aussi avec le temps. Vous pouvez alors 
 
 Les classements sont avant tout des valeurs relatives. Au sein d’un groupe de joueurs, les écarts de classement permettent d’estimer les chances de victoire, de nulle ou de défaite de chacun. Dire « J’ai un classement de X » n’a de sens que si l’on peut comparer ce classement à celui d’autres joueurs.</string>
 	<string name="howToHideRatingWhilePlaying">Comment masquer les classements pendant une partie ?</string>
-	<string name="enableZenMode">Activez le mode Zen dans les %1$s ou appuyez sur %2$s pendant une partie.</string>
-	<string name="displayPreferences">préférences d\'affichage</string>
 	<string name="connexionLostCanIGetMyRatingBack">J’ai perdu une partie à cause d’un problème de latence ou d’une déconnexion. Puis-je récupérer mes points de classement ?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Malheureusement, nous ne pouvons pas rendre les points de classement perdus à cause d’un problème de latence ou d’une déconnexion, que le problème vienne de votre côté ou du nôtre. Ce dernier cas est toutefois très rare. Si un redémarrage de Lishogi vous fait perdre au temps, nous annulons la partie pour vous éviter une défaite injuste.</string>
 	<string name="howToThreeDots">Comment...</string>

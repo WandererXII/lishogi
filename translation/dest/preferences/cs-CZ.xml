@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Předvolby</string>
-	<string name="gameDisplay">Zobrazení hry</string>
 	<string name="boardLayout">Rozložení herní stránky</string>
 	<string name="defaultBoardLayout">Výchozí</string>
 	<string name="clearHands">Skrýt obrysy kamenů, které nemáte v ruce</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Když zbývá méně než 10 sekund</string>
 	<string name="soundWhenTimeGetsCritical">Zvuk, když zbývá velmi málo času</string>
 	<string name="giveMoreTime">Přidat soupeři čas</string>
-	<string name="gameBehavior">Chování hry</string>
 	<string name="howDoYouMovePieces">Způsob provádění tahů</string>
 	<string name="clickTwoSquares">Kliknutím na dvě pole</string>
 	<string name="dragPiece">Přetažením kamene</string>

@@ -1517,8 +1517,7 @@ object I18nKeys {
     val `whyAreRatingHigher` = new I18nKey("faq:whyAreRatingHigher")
     val `whyAreRatingHigherExplanation` = new I18nKey("faq:whyAreRatingHigherExplanation")
     val `howToHideRatingWhilePlaying` = new I18nKey("faq:howToHideRatingWhilePlaying")
-    val `enableZenMode` = new I18nKey("faq:enableZenMode")
-    val `displayPreferences` = new I18nKey("faq:displayPreferences")
+    val `enableZenModeInMenu` = new I18nKey("faq:enableZenModeInMenu")
     val `connexionLostCanIGetMyRatingBack` = new I18nKey("faq:connexionLostCanIGetMyRatingBack")
     val `weCannotDoThatEvenIfItIsServerSideButThatsRare` = new I18nKey("faq:weCannotDoThatEvenIfItIsServerSideButThatsRare")
     val `howToThreeDots` = new I18nKey("faq:howToThreeDots")
@@ -2027,7 +2026,6 @@ object I18nKeys {
 
   object preferences {
     val `preferences` = new I18nKey("preferences:preferences")
-    val `gameDisplay` = new I18nKey("preferences:gameDisplay")
     val `boardLayout` = new I18nKey("preferences:boardLayout")
     val `defaultBoardLayout` = new I18nKey("preferences:defaultBoardLayout")
     val `clearHands` = new I18nKey("preferences:clearHands")
@@ -2049,7 +2047,6 @@ object I18nKeys {
     val `whenTimeRemainingLessThanTenSeconds` = new I18nKey("preferences:whenTimeRemainingLessThanTenSeconds")
     val `soundWhenTimeGetsCritical` = new I18nKey("preferences:soundWhenTimeGetsCritical")
     val `giveMoreTime` = new I18nKey("preferences:giveMoreTime")
-    val `gameBehavior` = new I18nKey("preferences:gameBehavior")
     val `howDoYouMovePieces` = new I18nKey("preferences:howDoYouMovePieces")
     val `clickTwoSquares` = new I18nKey("preferences:clickTwoSquares")
     val `dragPiece` = new I18nKey("preferences:dragPiece")

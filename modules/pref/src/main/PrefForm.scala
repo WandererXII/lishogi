@@ -7,210 +7,83 @@ import lila.common.Form.urlText
 
 object PrefForm {
 
-  private def checkedNumber(choices: Seq[(Int)]) =
-    number.verifying(choices contains _)
+  type Change = Pref => Pref
 
-  private lazy val booleanNumber =
-    number.verifying(Pref.BooleanPref.verify)
+  private type Parser = String => Option[Change]
 
-  private def boolToInt(b: Boolean) = if (b) 1 else 0
+  private def choice(choices: Seq[Int])(set: (Pref, Int) => Pref): Parser =
+    _.toIntOption.filter(choices.contains) map { v => set(_, v) }
 
-  // A save only has the changed preference, missing ones keep their current value
-  val pref = Form(
-    mapping(
-      "display" -> mapping(
-        "animation"          -> optional(checkedNumber(Pref.Animation.choices)),
-        "coords"             -> optional(checkedNumber(Pref.Coords.choices)),
-        "colorName"          -> optional(checkedNumber(Pref.ColorName.choices)),
-        "clearHands"         -> optional(booleanNumber),
-        "handsBackground"    -> optional(booleanNumber),
-        "highlightLastDests" -> optional(booleanNumber),
-        "highlightCheck"     -> optional(booleanNumber),
-        "squareOverlay"      -> optional(booleanNumber),
-        "destination"        -> optional(booleanNumber),
-        "dropDestination"    -> optional(booleanNumber),
-        "replay"             -> optional(checkedNumber(Pref.Replay.choices)),
-        "boardLayout"        -> optional(checkedNumber(Pref.BoardLayout.choices)),
-        "zen"                -> optional(booleanNumber),
-        "noFlags"            -> optional(booleanNumber),
-        "noRanks"            -> optional(booleanNumber),
-        "resizeHandle"       -> optional(checkedNumber(Pref.ResizeHandle.choices)),
-      )(DisplayData.apply)(DisplayData.unapply),
-      "behavior" -> mapping(
-        "moveEvent"     -> optional(checkedNumber(Pref.MoveEvent.choices)),
-        "premove"       -> optional(booleanNumber),
-        "takeback"      -> optional(checkedNumber(Pref.Takeback.choices)),
-        "submitMove"    -> optional(checkedNumber(Pref.SubmitMove.choices)),
-        "confirmResign" -> optional(checkedNumber(Pref.ConfirmResign.choices)),
-        "keyboardMove"  -> optional(booleanNumber),
-      )(BehaviorData.apply)(BehaviorData.unapply),
-      "clock" -> mapping(
-        "audible"  -> optional(checkedNumber(Pref.ClockAudible.choices)),
-        "tenths"   -> optional(checkedNumber(Pref.ClockTenths.choices)),
-        "sound"    -> optional(booleanNumber),
-        "moretime" -> optional(checkedNumber(Pref.Moretime.choices)),
-      )(ClockData.apply)(ClockData.unapply),
-      "follow"        -> optional(booleanNumber),
-      "challenge"     -> optional(checkedNumber(Pref.Challenge.choices)),
-      "tourChallenge" -> optional(checkedNumber(Pref.Challenge.tourChoices)),
-      "message"       -> optional(checkedNumber(Pref.Message.choices)),
-      "studyInvite"   -> optional(checkedNumber(Pref.StudyInvite.choices)),
-      "insightsShare" -> optional(booleanNumber),
-    )(PrefData.apply)(PrefData.unapply),
-  )
-
-  private val pathOfKey = Map(
-    "zen"           -> "display.zen",
-    "premove"       -> "behavior.premove",
-    "takeback"      -> "behavior.takeback",
-    "submitMove"    -> "behavior.submitMove",
-    "confirmResign" -> "behavior.confirmResign",
-    "moretime"      -> "clock.moretime",
-    "clockTenths"   -> "clock.tenths",
-    "clockSound"    -> "clock.sound",
-    "follow"        -> "follow",
-    "challenge"     -> "challenge",
-    "message"       -> "message",
-  )
-
-  // key as in the json of the preferences, none if the key or the value is invalid
-  def changeOf(key: String, value: String): Option[Pref => Pref] =
-    if (key == "notation")
-      notation.bind(Map(key -> value)).value map { v => (p: Pref) => p.set(key, v) | p }
-    else
-      pathOfKey.get(key).filter(_ => value.nonEmpty) flatMap { path =>
-        pref.bind(Map(path -> value)).value map { data => data.apply(_: Pref) }
-      }
-
-  case class DisplayData(
-      animation: Option[Int],
-      coords: Option[Int],
-      colorName: Option[Int],
-      clearHands: Option[Int],
-      handsBackground: Option[Int],
-      highlightLastDests: Option[Int],
-      highlightCheck: Option[Int],
-      squareOverlay: Option[Int],
-      destination: Option[Int],
-      dropDestination: Option[Int],
-      replay: Option[Int],
-      boardLayout: Option[Int],
-      zen: Option[Int],
-      noFlags: Option[Int],
-      noRanks: Option[Int],
-      resizeHandle: Option[Int],
-  )
-
-  case class BehaviorData(
-      moveEvent: Option[Int],
-      premove: Option[Int],
-      takeback: Option[Int],
-      submitMove: Option[Int],
-      confirmResign: Option[Int],
-      keyboardMove: Option[Int],
-  )
-
-  case class ClockData(
-      audible: Option[Int],
-      tenths: Option[Int],
-      sound: Option[Int],
-      moretime: Option[Int],
-  )
-
-  case class PrefData(
-      display: DisplayData,
-      behavior: BehaviorData,
-      clock: ClockData,
-      follow: Option[Int],
-      challenge: Option[Int],
-      tourChallenge: Option[Int],
-      message: Option[Int],
-      studyInvite: Option[Int],
-      insightsShare: Option[Int],
-  ) {
-
-    def apply(pref: Pref) =
-      pref.copy(
-        takeback = behavior.takeback | pref.takeback,
-        moretime = clock.moretime | pref.moretime,
-        clockAudible = clock.audible | pref.clockAudible,
-        clockTenths = clock.tenths | pref.clockTenths,
-        clockSound = clock.sound.fold(pref.clockSound)(_ == 1),
-        follow = follow.fold(pref.follow)(_ == 1),
-        highlightLastDests = display.highlightLastDests.fold(pref.highlightLastDests)(_ == 1),
-        highlightCheck = display.highlightCheck.fold(pref.highlightCheck)(_ == 1),
-        squareOverlay = display.squareOverlay.fold(pref.squareOverlay)(_ == 1),
-        destination = display.destination.fold(pref.destination)(_ == 1),
-        dropDestination = display.dropDestination.fold(pref.dropDestination)(_ == 1),
-        replay = display.replay | pref.replay,
-        colorName = display.colorName | pref.colorName,
-        challenge = challenge | pref.challenge,
-        tourChallenge = tourChallenge | pref.tourChallenge,
-        message = message | pref.message,
-        studyInvite = studyInvite | pref.studyInvite,
-        premove = behavior.premove.fold(pref.premove)(_ == 1),
-        boardLayout = display.boardLayout | pref.boardLayout,
-        animation = display.animation | pref.animation,
-        coords = display.coords | pref.coords,
-        clearHands = display.clearHands.fold(pref.clearHands)(_ == 1),
-        handsBackground = display.handsBackground.fold(pref.handsBackground)(_ == 1),
-        submitMove = behavior.submitMove | pref.submitMove,
-        insightsShare = insightsShare.fold(pref.insightsShare)(_ == 1),
-        confirmResign = behavior.confirmResign | pref.confirmResign,
-        keyboardMove = behavior.keyboardMove | pref.keyboardMove,
-        zen = display.zen | pref.zen,
-        noFlags = display.noFlags | pref.noFlags,
-        noRanks = display.noRanks | pref.noRanks,
-        resizeHandle = display.resizeHandle | pref.resizeHandle,
-        moveEvent = behavior.moveEvent | pref.moveEvent,
-      )
+  private def bool(set: (Pref, Boolean) => Pref): Parser = {
+    case "1" | "true"  => Some(set(_, true))
+    case "0" | "false" => Some(set(_, false))
+    case _             => none
   }
 
-  object PrefData {
-    def apply(pref: Pref): PrefData =
-      PrefData(
-        display = DisplayData(
-          highlightLastDests = boolToInt(pref.highlightLastDests).some,
-          highlightCheck = boolToInt(pref.highlightCheck).some,
-          squareOverlay = boolToInt(pref.squareOverlay).some,
-          destination = boolToInt(pref.destination).some,
-          dropDestination = boolToInt(pref.dropDestination).some,
-          boardLayout = pref.boardLayout.some,
-          animation = pref.animation.some,
-          coords = pref.coords.some,
-          clearHands = boolToInt(pref.clearHands).some,
-          handsBackground = boolToInt(pref.handsBackground).some,
-          replay = pref.replay.some,
-          colorName = pref.colorName.some,
-          zen = pref.zen.some,
-          noFlags = pref.noFlags.some,
-          noRanks = pref.noRanks.some,
-          resizeHandle = pref.resizeHandle.some,
-        ),
-        behavior = BehaviorData(
-          moveEvent = pref.moveEvent.some,
-          premove = boolToInt(pref.premove).some,
-          takeback = pref.takeback.some,
-          submitMove = pref.submitMove.some,
-          confirmResign = pref.confirmResign.some,
-          keyboardMove = pref.keyboardMove.some,
-        ),
-        clock = ClockData(
-          audible = pref.clockAudible.some,
-          tenths = pref.clockTenths.some,
-          sound = boolToInt(pref.clockSound).some,
-          moretime = pref.moretime.some,
-        ),
-        follow = boolToInt(pref.follow).some,
-        challenge = pref.challenge.some,
-        tourChallenge = pref.tourChallenge.some,
-        message = pref.message.some,
-        studyInvite = pref.studyInvite.some,
-        insightsShare = boolToInt(pref.insightsShare).some,
-      )
-  }
+  private def boolInt(set: (Pref, Int) => Pref): Parser =
+    bool((p, v) => set(p, if (v) 1 else 0))
 
-  def prefOf(p: Pref): Form[PrefData] = pref fill PrefData(p)
+  private def string(key: String, form: Form[String], field: String = "set"): (String, Parser) =
+    key -> { v =>
+      form.bind(Map(field -> v)).value map { valid => (p: Pref) => p.set(key, valid) | p }
+    }
+
+  // keys as in the json of the preferences
+  private lazy val parsers: Map[String, Parser] = Map(
+    "animation"          -> choice(Pref.Animation.choices)((p, v) => p.copy(animation = v)),
+    "coords"             -> choice(Pref.Coords.choices)((p, v) => p.copy(coords = v)),
+    "colorName"          -> choice(Pref.ColorName.choices)((p, v) => p.copy(colorName = v)),
+    "clearHands"         -> bool((p, v) => p.copy(clearHands = v)),
+    "handsBackground"    -> bool((p, v) => p.copy(handsBackground = v)),
+    "highlightLastDests" -> bool((p, v) => p.copy(highlightLastDests = v)),
+    "highlightCheck"     -> bool((p, v) => p.copy(highlightCheck = v)),
+    "squareOverlay"      -> bool((p, v) => p.copy(squareOverlay = v)),
+    "destination"        -> bool((p, v) => p.copy(destination = v)),
+    "dropDestination"    -> bool((p, v) => p.copy(dropDestination = v)),
+    "replay"             -> choice(Pref.Replay.choices)((p, v) => p.copy(replay = v)),
+    "boardLayout"        -> choice(Pref.BoardLayout.choices)((p, v) => p.copy(boardLayout = v)),
+    "zen"                -> boolInt((p, v) => p.copy(zen = v)),
+    "noFlags"            -> boolInt((p, v) => p.copy(noFlags = v)),
+    "noRanks"            -> boolInt((p, v) => p.copy(noRanks = v)),
+    "resizeHandle"       -> choice(Pref.ResizeHandle.choices)((p, v) => p.copy(resizeHandle = v)),
+    "moveEvent"          -> choice(Pref.MoveEvent.choices)((p, v) => p.copy(moveEvent = v)),
+    "premove"            -> bool((p, v) => p.copy(premove = v)),
+    "takeback"           -> choice(Pref.Takeback.choices)((p, v) => p.copy(takeback = v)),
+    "submitMove"         -> choice(Pref.SubmitMove.choices)((p, v) => p.copy(submitMove = v)),
+    "confirmResign"      -> boolInt((p, v) => p.copy(confirmResign = v)),
+    "keyboardMove"       -> boolInt((p, v) => p.copy(keyboardMove = v)),
+    "clockAudible"       -> choice(Pref.ClockAudible.choices)((p, v) => p.copy(clockAudible = v)),
+    "clockTenths"        -> choice(Pref.ClockTenths.choices)((p, v) => p.copy(clockTenths = v)),
+    "clockSound"         -> bool((p, v) => p.copy(clockSound = v)),
+    "moretime"           -> choice(Pref.Moretime.choices)((p, v) => p.copy(moretime = v)),
+    "follow"             -> bool((p, v) => p.copy(follow = v)),
+    "challenge"          -> choice(Pref.Challenge.choices)((p, v) => p.copy(challenge = v)),
+    "tourChallenge"      -> choice(Pref.Challenge.tourChoices)((p, v) => p.copy(tourChallenge = v)),
+    "message"            -> choice(Pref.Message.choices)((p, v) => p.copy(message = v)),
+    "studyInvite"        -> choice(Pref.StudyInvite.choices)((p, v) => p.copy(studyInvite = v)),
+    "insightsShare"      -> bool((p, v) => p.copy(insightsShare = v)),
+    string("theme", theme, field = "theme"),
+    string("pieceSet", pieceSet),
+    string("chuPieceSet", chuPieceSet),
+    string("kyoPieceSet", kyoPieceSet),
+    string("dobutsuPieceSet", dobutsuPieceSet),
+    string("soundSet", soundSet),
+    string("clockSoundSet", clockSoundSet),
+    string("thickGrid", thickGrid, field = "thickGrid"),
+    string("notation", notation, field = "notation"),
+  )
+
+  // Any number of preferences at once, the ones not sent keep their current value.
+  // Unknown keys are ignored, an invalid value refuses the whole change.
+  def changeOf(data: Map[String, String]): Either[String, Change] = {
+    val parsed = data.toList.flatMap { case (key, value) =>
+      parsers.get(key).map(parse => key -> parse(value))
+    }
+    val invalid = parsed.collect { case (key, None) => key }
+    if (parsed.isEmpty) Left("No known preference")
+    else if (invalid.nonEmpty) Left(s"Invalid value for ${invalid.sorted mkString ", "}")
+    else Right(pref => parsed.flatMap(_._2).foldLeft(pref)((p, change) => change(p)))
+  }
 
   val theme = Form(
     single(

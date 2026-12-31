@@ -3,6 +3,7 @@ package controllers
 import play.api.mvc._
 import views._
 
+import lila.api.BodyContext
 import lila.api.Context
 import lila.app._
 
@@ -24,36 +25,39 @@ final class Pref(env: Env) extends LilaController(env) {
 
   def apiSet(key: String) =
     AuthBody { implicit ctx => me =>
-      import play.api.data._
-      implicit val req = ctx.body
-      Form(Forms.single(key -> Forms.text))
-        .bindFromRequest()
-        .value
-        .flatMap(forms.changeOf(key, _))
-        .fold(BadRequest(jsonError("Invalid preference")).fuccess) { change =>
-          api.setPref(me, change) inject NoContent
-        }
+      savePrefs(me, _.view.filterKeys(_ == key).toMap)(
+        err => BadRequest(jsonError(err)),
+        NoContent,
+      )
     }
 
   def form(categSlug: String) =
     Auth { implicit ctx => me =>
-      lila.pref.PrefCateg(categSlug) match {
-        case None => notFound
-        case Some(categ) =>
-          Ok(html.account.pref(me, forms prefOf ctx.pref, categ)).fuccess
+      import lila.pref.PrefCateg
+      PrefCateg(categSlug) match {
+        case Some(categ) => Ok(html.account.pref(me, ctx.pref, categ)).fuccess
+        case None =>
+          PrefCateg.renamed.get(categSlug) match {
+            case Some(categ) => Redirect(routes.Pref.form(categ.slug)).fuccess
+            case None        => notFound
+          }
       }
     }
 
   def formApply =
     AuthBody { implicit ctx => me =>
-      implicit val req = ctx.body
-      forms.pref
-        .bindFromRequest()
-        .fold(
-          err => BadRequest(err.toString).fuccess,
-          data => api.setPref(me, data.apply _) inject Ok("saved"),
-        )
+      savePrefs(me, identity)(err => BadRequest(err), Ok("saved"))
     }
+
+  private def savePrefs(
+      me: lila.user.User,
+      select: Map[String, String] => Map[String, String],
+  )(refused: String => Result, saved: => Result)(implicit ctx: BodyContext[_]): Fu[Result] = {
+    val data = formBinding(ctx.body).collect { case (key, value +: _) => key -> value }
+    forms
+      .changeOf(select(data))
+      .fold(err => refused(err).fuccess, change => api.setPref(me, change) inject saved)
+  }
 
   def set(name: String) =
     OpenBody { implicit ctx =>

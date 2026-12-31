@@ -7,7 +7,7 @@ import * as game from 'game';
 import { game as gameRoute } from 'game/router';
 import * as status from 'game/status';
 import { studyModal } from 'game/view/post-game-study';
-import { i18n, i18nPluralSame, i18nVdomPlural } from 'i18n';
+import { i18n, i18nFormat, i18nPluralSame, i18nVdomPlural } from 'i18n';
 import { hasImpasse } from 'shogi/impasse';
 import { isHandicap } from 'shogiops/handicaps';
 import { initialSfen } from 'shogiops/sfen';
@@ -327,6 +327,24 @@ export function abortOrResign(ctrl: RoundController): VNode {
       });
 }
 
+function zenButton(ctrl: RoundController): VNode {
+  const active = document.body.classList.contains('zen');
+  return h(
+    'button.text.zen',
+    {
+      class: { active },
+      attrs: {
+        type: 'button',
+        'data-icon': icons.correct,
+        'aria-pressed': `${active}`,
+        title: i18nFormat('keyboardX', 'z'),
+      },
+      hook: util.bind('click', () => window.lishogi.pubsub.emit('zen'), ctrl.redraw),
+    },
+    i18n('preferences:zenMode'),
+  );
+}
+
 function menuActions(ctrl: RoundController): VNode[] {
   const d = ctrl.data;
   return [
@@ -370,6 +388,7 @@ function menuActions(ctrl: RoundController): VNode[] {
           confirming: () => ctrl.isConfirming('pause'),
         })
       : null,
+    !ctrl.nvui && ctrl.isPlaying() ? zenButton(ctrl) : null,
   ].filter((b): b is VNode => !!b);
 }
 

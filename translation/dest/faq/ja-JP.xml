@@ -58,8 +58,6 @@ Glicko 方式ではレーティングの算出と表示に「信頼区間」を�
 
 レーティングは相対的な数値と考えるのがよいでしょう。同じ集団の中であれば、レーティングの差から、どちらがどの程度の確率で勝つか、引き分けるか、負けるかを推測できます。「自分のレーティングは X 点だ」と言っても、比較する相手がいなければ意味がありません。</string>
 	<string name="howToHideRatingWhilePlaying">対局の際にレーティングを隠すには？</string>
-	<string name="enableZenMode">%1$sで集中モードを有効にするか、対局中に「%2$s」キーを押してください。</string>
-	<string name="displayPreferences">表示設定</string>
 	<string name="connexionLostCanIGetMyRatingBack">ラグ／接続切れのせいで負けました。レーティングは戻ってきますか？</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">あいにくですがラグや接続切れで負けてもレーティングは戻せません。接続上の問題があなたの方にあったか当方にあったかを問わずです（Lishogi に問題があることはまれですが）。なお Lishogi の再起動の際に時間切れで負けた対局は、不当な負けを防ぐために中止扱いになります。</string>
 	<string name="howToThreeDots">さまざまな操作</string>

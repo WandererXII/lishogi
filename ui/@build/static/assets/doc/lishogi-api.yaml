@@ -38,7 +38,7 @@ tags:
 - name: Account
   description: |
     Read and write account information and preferences.
-    <https://lishogi.org/account/preferences/game-display>
+    <https://lishogi.org/account/preferences/board>
 - name: Users
   description: |
     Access registered users on Lishogi.
@@ -663,7 +663,7 @@ paths:
       description: |
         Read the preferences of the logged in user.
 
-        - <https://lishogi.org/account/preferences/game-display>
+        - <https://lishogi.org/account/preferences/board>
         - <https://github.com/WandererXII/lishogi/blob/master/modules/pref/src/main/Pref.scala>
       tags:
         - Account

@@ -57,8 +57,6 @@ Another point to note is that, as time passes, the confidence interval will incr
 
 بهتر است رتبه‌بندی‌ها را به‌عنوان اعداد «نسبی» در نظر بگیرید، در میان مجموعه‌ای از بازیکنان، تفاوت‌های نسبی آن‌ها در رتبه‌بندی به شما کمک می‌کند تخمین بزنید که اغلب چه کسی برنده/تساوی/بازنده خواهد شد. گفتن \"من رتبه بندی X دارم\" معنایی ندارد مگر اینکه بازیکنان دیگری وجود داشته باشند که آن رتبه را با آن مقایسه کنند.</string>
 	<string name="howToHideRatingWhilePlaying">چگونه وقتی بازی می کنیم ریتینگ ها را پنهان کنیم؟</string>
-	<string name="enableZenMode">فعال کردن حالت امن در %1$s ، یا فشرده ان %2$s در طول بازی</string>
-	<string name="displayPreferences">تنظیمات نمایش</string>
 	<string name="connexionLostCanIGetMyRatingBack">من یک بازی را بخاطر قطعی اینترنت باختم. آیا می توانم ریتینگ از دست رفته ام را بازگردانی کنم؟</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">متأسفانه ما نمیتوانیم امتیاز بازی هایی که به دلیل لگ یا قطع اتصال از دست داده اید را برگردانیم، صرف نظر از اینکه مشکل از طرف شما بوده یا ما. هرچند مورد دوم بسیار نادر است. همچنین توجه داشته باشید زمانی که لیچس مجددا راه‌اندازی میشود، ما بازی را لغو میکنیم تا از باخت ناعادلانه شما جلوگیری کنیم.</string>
 	<string name="howToThreeDots">چگونه...</string>

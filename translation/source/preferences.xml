@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences" comment="Plural noun (user settings): menu link, header gear button tooltip and row title on the new player page.">Preferences</string>
-	<string name="gameDisplay" comment="Heading and menu link of the preferences category about how games look.">Game display</string>
 	<string name="boardLayout" comment="Setting label in display preferences: choice of how the game page is arranged.">Game board layout</string>
 	<string name="defaultBoardLayout" comment="Choice for the game board layout setting; adjective describing the layout.">Default</string>
 	<string name="clearHands" comment="Setting label in display preferences (yes/no). Ghosts are the faint outlines shown in the hand (captured pieces area) for piece types you do not currently hold.">Hide ghosts of pieces in hand</string>
@@ -15,15 +14,14 @@
 	<string name="moveListWhilePlaying" comment="Setting label in display preferences (never, in slow games, always): whether the list of moves is visible during your game.">Move list while playing</string>
 	<string name="colorName" comment="Setting label in display preferences: how the two sides are called (Sente/Gote, Black/White and so on).">Name used for individual players</string>
 	<string name="displayTouchSquareOverlay" comment="Setting label in display preferences (yes/no): on touch screens, show a large highlight around the square under your finger.">Square highlight overlay on touch devices</string>
-	<string name="zenMode" comment="Name of the distraction-free mode: setting label (yes/no) and toggle link in the user menu.">Zen mode</string>
+	<string name="zenMode" comment="Name of the distraction-free mode: toggle in the user menu and in the menu of a game.">Zen mode</string>
 	<string name="displayBoardResizeHandle" comment="Setting label in display preferences (never, only on initial position, always): the draggable corner mark that changes the board size.">Show board resize handle</string>
 	<string name="onlyOnInitialPosition" comment="Choice for the board resize handle setting: show it only before any move is played.">Only on initial position</string>
-	<string name="shogiClock" comment="Heading and menu link of the preferences category about the game clock (noun).">Shogi clock</string>
+	<string name="shogiClock" comment="Heading in the game preferences, above the settings about the game clock (noun).">Shogi clock</string>
 	<string name="tenthsOfSeconds" comment="Setting label in clock preferences (never, under 10 seconds, always): whether the clock shows tenths of a second.">Tenths of seconds</string>
 	<string name="whenTimeRemainingLessThanTenSeconds" comment="Choice for the tenths of seconds setting, between Never and Always.">When time remaining &lt; 10 seconds</string>
 	<string name="soundWhenTimeGetsCritical" comment="Setting label in clock preferences (yes/no): play a warning when little time is left.">Sound when time gets critical</string>
 	<string name="giveMoreTime" comment="Adding time to the opponent clock: setting label in clock preferences (never, always, casual only) and tooltip of the button during a game.">Give more time</string>
-	<string name="gameBehavior" comment="Heading and menu link of the preferences category about how you play moves and interact in games.">Game behaviour</string>
 	<string name="howDoYouMovePieces" comment="Setting label in game behaviour preferences, answered by the choices click two squares, drag a piece, or either.">How do you move pieces?</string>
 	<string name="clickTwoSquares" comment="Choice answering how you move pieces: click the start square, then the target square.">Click two squares</string>
 	<string name="dragPiece" comment="Choice answering how you move pieces: drag and drop with the mouse or finger (drag, not a shogi drop).">Drag a piece</string>
@@ -58,7 +56,7 @@
 	<string name="clockSound" comment="Chart title on the popular preferences page: the sound or voice of the game clock counting down.">Clock sound</string>
 	<string name="sideNames" comment="Chart title on the popular preferences page: how the two sides are called, e.g. Sente/Gote or Black/White. Keep short.">Side names</string>
 	<string name="sideNamesByLanguage" comment="Choice in the Side names chart: the names follow the language of the site. Keep short.">Based on language</string>
-	<string name="movingPieces" comment="Chart title on the popular preferences page: whether players click, drag or do both to move pieces. Keep short.">Moving pieces</string>
+	<string name="movingPieces" comment="Heading in the board preferences, above the settings about how you move pieces. Also a chart title on the popular preferences page: whether players click, drag or do both. Keep short.">Moving pieces</string>
 	<string name="clickOrDrag" comment="Choice in the Moving pieces chart: the player can both click and drag to move pieces. Keep short.">Click or drag</string>
 	<string name="defaultOption" comment="Small label next to the choice of a setting that is used unless the player changes it. Keep short.">default</string>
 </resources>

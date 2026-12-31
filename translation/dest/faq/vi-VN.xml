@@ -58,8 +58,6 @@ Một điểm cần lưu ý nữa là, khi thời gian trôi qua, khoảng tin c
 
 Tốt nhất bạn nên coi xếp hạng là số liệu \"tương đối\" (trái ngược với số liệu \"tuyệt đối\"): Trong một nhóm người chơi, sự khác biệt tương đối về xếp hạng của họ sẽ giúp bạn ước tính ai sẽ thắng / hòa / thua và tần suất ra sao. Nói \"Tôi có xếp hạng X\" chẳng có nghĩa gì trừ khi có người chơi khác so sánh xếp hạng đó với bạn.</string>
 	<string name="howToHideRatingWhilePlaying">Làm thế nào để ẩn hệ số Elo trong lúc chơi?</string>
-	<string name="enableZenMode">Bật chế độ Tập trung (Zen) trong khi %1$s, hoặc nhấn %2$s trong khi chơi.</string>
-	<string name="displayPreferences">tùy chọn hiển thị</string>
 	<string name="connexionLostCanIGetMyRatingBack">Tôi đã thua một ván đấu do lag/mất kết nối. Tôi có thể lấy lại điểm xếp hạng của mình không?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Rất tiếc là không, kể cả vấn đề là do bạn hay do chúng tôi. Cũng lưu ý rằng Lishogi khởi động lại mà điều đó làm bạn thua do hết giờ, chúng tôi sẽ hủy ván cờ để tránh gây mất oan điểm.</string>
 	<string name="howToThreeDots">Làm thế nào để...</string>

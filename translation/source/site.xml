@@ -158,7 +158,7 @@
 	<string name="youNeedAnAccountToDoThat" comment="Shown to visitors who are not logged in when a feature such as computer analysis or a study needs an account; also a confirm dialog offering sign-up.">You need an account to do that</string>
 	<string name="signUp" comment="Verb: create an account. Button, link, page title and heading.">Register</string>
 	<string name="computersAreNotAllowedToPlay" comment="Notice on the registration page. Engines means shogi computer programs.">Computers and computer-assisted players are not allowed to play. Please do not get assistance from engines, databases, or from other players while playing. Also note that making multiple accounts is strongly discouraged and excessive multi-accounting will lead to being banned.</string>
-	<string name="games" comment="Plural noun (shogi games): table column heading, tab, and tournament form section heading.">Games</string>
+	<string name="games" comment="Plural noun (shogi games): table column heading, tab, tournament form section heading, heading and menu link of the game preferences.">Games</string>
 	<string name="forum" comment="Noun: discussion forum. Menu link, feature list entry, forum page title (preceded by 'Lishogi') and team forum heading and link (preceded by the team name in the link).">Forum</string>
 	<string name="forumDescription" comment="Description of the forum in search results and link previews.">Shogi discussions and feedback about Lishogi development</string>
 	<string name="xPostedInForumY" comment="Timeline entry about another user. %1$s is the username link, %2$s the forum topic title link.">%1$s posted in topic %2$s</string>
@@ -748,7 +748,7 @@
 	<string name="backgroundColor" comment="Label next to a colour picker for the background colour of the page, the board or the pieces-in-hand area.">Background colour:</string>
 	<string name="gridColor" comment="Label next to a colour picker for the colour of the board's grid lines.">Grid colour:</string>
 	<string name="gridWidth" comment="Label of a dropdown for the thickness of the board's grid lines (none, slim, thick, very thick).">Grid width:</string>
-	<string name="board" comment="Noun: the shogi board; section heading in the custom board theme editor.">Board</string>
+	<string name="board" comment="Noun: the shogi board; section heading in the custom board theme editor, heading and menu link of the board preferences.">Board</string>
 	<string name="grid" comment="Noun: heading in the custom theme settings for the board grid lines.">Grid</string>
 	<string name="gridSlim" comment="Option for the thickness of the board's grid lines: thin lines. Adjective.">Slim</string>
 	<string name="gridThick" comment="Thick board grid lines: an option in the grid width dropdown and the label of an on/off switch in the board theme list. Adjective.">Thick</string>

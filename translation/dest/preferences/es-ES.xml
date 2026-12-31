@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Preferencias</string>
-	<string name="gameDisplay">Configuración visual del juego</string>
 	<string name="boardLayout">Diseño del tablero</string>
 	<string name="defaultBoardLayout">Predeterminado</string>
 	<string name="clearHands">Ocultar las siluetas de las piezas que no se tienen en mano</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Cuando queden menos de 10 segundos</string>
 	<string name="soundWhenTimeGetsCritical">Aviso sonoro cuando quede poco tiempo</string>
 	<string name="giveMoreTime">Dar más tiempo</string>
-	<string name="gameBehavior">Comportamiento del juego</string>
 	<string name="howDoYouMovePieces">¿Cómo quiere mover las piezas?</string>
 	<string name="clickTwoSquares">Haciendo clic en dos casillas</string>
 	<string name="dragPiece">Arrastrando la pieza</string>

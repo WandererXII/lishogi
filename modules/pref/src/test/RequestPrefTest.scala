@@ -54,15 +54,6 @@ class RequestPrefTest extends Specification {
     }
   }
 
-  "studyInvite missing from the pref form" should {
-    "keep the current value" in {
-      val cur  = Pref.default.copy(studyInvite = Pref.StudyInvite.NEVER)
-      val f    = PrefForm.pref.fill(PrefForm.PrefData(cur))
-      val data = f.data - "studyInvite"
-      PrefForm.pref.bind(data).value.map(_(cur).studyInvite) must beSome(Pref.StudyInvite.NEVER)
-    }
-  }
-
   "JsonView" should {
     "include studyInvite and resizeHandle" in {
       val js =

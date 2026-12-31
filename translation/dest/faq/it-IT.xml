@@ -59,8 +59,6 @@ Un altro aspetto da notare è che, allo scorrere del tempo, l\'intervallo di sic
 
 È meglio pensare ai rating come parametri \"relativi\" (e non come parametri \"assoluti\"): all\'interno di un bacino di giocatori le differenze relative nei rating ti aiuteranno a stimare chi vincerà/pareggerà/perderà e con che frequenza. Invece, dire \"ho un rating di X\" non significa nulla se non vi sono altri giocatori con cui confrontare il rating.</string>
 	<string name="howToHideRatingWhilePlaying">Come nascondere i rating mentre si gioca?</string>
-	<string name="enableZenMode">Abilita la modalità Zen %1$s, o clicca sulla lettera %2$s durante una partita.</string>
-	<string name="displayPreferences">mostra preferenze</string>
 	<string name="connexionLostCanIGetMyRatingBack">Ho perso una partita a causa di lag/disconnessione. Posso recuperare i punti persi?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Sfortunatamente non possiamo restituire punti di rating per le partite perse a causa di ritardi o disconnessioni indipendentemente dal fatto che il problema dipenda da te o da Lishogi. Peraltro, molto raramente riscontriamo problematiche in capo nostro. Inoltre, qualora il problema dipenda da un riavvio di Lishogi e causi una sconfitta per tempo scaduto, terminiamo automaticamente il gioco per evitare una sconfitta iniqua.</string>
 	<string name="howToThreeDots">Come fare per...</string>

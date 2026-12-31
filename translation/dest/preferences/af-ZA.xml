@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Voorkeure</string>
-	<string name="gameDisplay">Spel vertoon</string>
 	<string name="boardLayout">Game board layout</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Hide ghosts of pieces in hand</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">&lt; 10 sekondes voor tyd uitloop</string>
 	<string name="soundWhenTimeGetsCritical">Klank as tyd noop</string>
 	<string name="giveMoreTime">Gee meer tyd</string>
-	<string name="gameBehavior">Spel gedrag</string>
 	<string name="howDoYouMovePieces">Hoe beweeg jy stukke?</string>
 	<string name="clickTwoSquares">Kliek twee blokkies</string>
 	<string name="dragPiece">Sleep \'n stuk</string>

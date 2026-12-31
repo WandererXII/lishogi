@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="preferences">Indstillinger</string>
-	<string name="gameDisplay">Skakspillets udseende</string>
 	<string name="boardLayout">Game board layout</string>
 	<string name="defaultBoardLayout">Default</string>
 	<string name="clearHands">Hide ghosts of pieces in hand</string>
@@ -23,7 +22,6 @@
 	<string name="whenTimeRemainingLessThanTenSeconds">Når resterende tid &lt; 10 sekunder</string>
 	<string name="soundWhenTimeGetsCritical">Lyd, når tiden bliver kritisk</string>
 	<string name="giveMoreTime">Give mere tid</string>
-	<string name="gameBehavior">Spiladfærd</string>
 	<string name="howDoYouMovePieces">Hvordan flytter du brikker?</string>
 	<string name="clickTwoSquares">Klik på to felter</string>
 	<string name="dragPiece">Træk brik</string>

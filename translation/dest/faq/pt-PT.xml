@@ -60,8 +60,6 @@ Another point to note is that, as time passes, the confidence interval will incr
 
 É melhor pensar nas pontuações como valores \"relativos\" (em vez de valores \"absolutos\"): numa amostra de jogadores, as suas diferenças de pontuações ajudam a estimar quem vai ganhar/empatar/perder, e com que frequência. Dizer \"Eu tenho uma pontuação de X.\" não tem significado a não ser que existam outros jogadores com os quais possamos comparar as pontuações.</string>
 	<string name="howToHideRatingWhilePlaying">Como é que posso esconder as pontuações enquanto jogo?</string>
-	<string name="enableZenMode">Ativando o modo zen nas %1$s ou clicando na tecla %2$s durante a partida.</string>
-	<string name="displayPreferences">definições de apresentação</string>
 	<string name="connexionLostCanIGetMyRatingBack">Perdi uma partida por atraso/desconexão. Posso ter a minha pontuação de volta?</string>
 	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Infelizmente, não podemos devolver a pontuação de partidas perdidas por atraso/desconexão, quer o problema tenha sido da tua parte ou da nossa parte. No entanto, o último é muito raro. Nota também que, quando o Lishogi reinicia e perdes um jogo por tempo por causa disso, nós abortamos o jogo para evitar uma derrota injusta.</string>
 	<string name="howToThreeDots">Como é que...</string>
