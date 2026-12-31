@@ -95,20 +95,13 @@
     flex: 1;
     margin-left: 1em;
     background: theme.$c-primary;
-    mask-image: url('../images/mascot/octopus.svg');
     mask-position: center;
     mask-repeat: no-repeat;
 
-    &.owl {
-      mask-image: url('../images/mascot/owl.svg');
-    }
-
-    &.camel-head {
-      mask-image: url('../images/mascot/camel-head.svg');
-    }
-
-    &.parrot-head {
-      mask-image: url('../images/mascot/parrot-head.svg');
+    @each $mascot in kitsune, orizuru, tortoise, koi, heron, dragonfly, rabbit {
+      &.#{$mascot} {
+        mask-image: url('../images/mascot/#{$mascot}.svg');
+      }
     }
   }
 

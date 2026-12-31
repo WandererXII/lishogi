@@ -16,6 +16,16 @@ const defaultComments: Record<Feedback, string> = {
   end: i18n('learn:goldComplete'), // why not
 };
 
+const mascots: Record<VariantKey, string> = {
+  standard: 'kitsune',
+  minishogi: 'orizuru',
+  chushogi: 'tortoise',
+  annanshogi: 'koi',
+  kyotoshogi: 'heron',
+  checkshogi: 'dragonfly',
+  dobutsu: 'rabbit',
+};
+
 export function render(ctrl: GamebookPlayCtrl): VNode {
   const state = ctrl.state;
   const comment = state.comment || defaultComments[state.feedback];
@@ -37,22 +47,12 @@ export function render(ctrl: GamebookPlayCtrl): VNode {
             [h('div.content', { hook: richHTML(comment) }), hintZone(ctrl)],
           )
         : undefined,
-      h('div.floor', [renderFeedback(ctrl, state), h(`div.mascot.${mascot(ctrl)}`)]),
+      h('div.floor', [
+        renderFeedback(ctrl, state),
+        h(`div.mascot.${mascots[ctrl.root.data.game.variant.key]}`),
+      ]),
     ],
   );
-}
-
-function mascot(ctrl: GamebookPlayCtrl) {
-  switch (ctrl.root.data.game.variant.key) {
-    case 'chushogi':
-      return 'owl';
-    case 'kyotoshogi':
-      return 'camel-head';
-    case 'minishogi':
-      return 'parrot-head';
-    default:
-      return 'octopus';
-  }
 }
 
 function hintZone(ctrl: GamebookPlayCtrl) {
