@@ -33,6 +33,17 @@ class StreamerFormTest extends Specification {
       (a.granted, a.requested, a.ignored, a.tier) must_== ((true, false, false, 3))
       a.lastGrantedAt must beSome
     }
+    "be featured on first approval" in {
+      awaiting.copy(tier = 0).after(Decision.Approve).tier must_== 1
+    }
+    "stay unfeatured when approved again" in {
+      val a = awaiting.after(Decision.Approve).copy(tier = 0)
+      a.after(Decision.Approve).tier must_== 0
+      a.after(Decision.Decline).after(Decision.Approve).tier must_== 0
+    }
+    "not change tier if already approved" in {
+      awaiting.copy(granted = true, tier = 0).after(Decision.Approve).tier must_== 0
+    }
     "be declined, then requested again" in {
       val a = awaiting.after(Decision.Decline)
       a must_== awaiting.copy(requested = false)

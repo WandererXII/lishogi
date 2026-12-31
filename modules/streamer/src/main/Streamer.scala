@@ -99,6 +99,8 @@ object Streamer {
             granted = true,
             requested = false,
             ignored = false,
+            // featured by default, but keep a zero tier set by a mod after an earlier approval
+            tier = if (!granted && lastGrantedAt.isEmpty) tier.max(1) else tier,
             lastGrantedAt = DateTime.now.some,
           )
         case Decision.Decline  => copy(granted = false, requested = false)
