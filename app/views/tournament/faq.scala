@@ -22,15 +22,25 @@ object faq {
         home.menu("faq"),
         div(cls := "page-menu__content box box-pad")(
           h1(trans.faq.faqAbbreviation()),
-          div(cls := "format-selector")(
-            lila.tournament.Format.all.map(f =>
-              a(
-                cls              := s"format-button${(f.key == format.key) ?? " selected"}",
-                href             := s"${routes.Tournament.help}?format=${f.key}",
-                attr("data-key") := f.key,
-                (f.key == format.key) option (attr("aria-current") := "page"),
-              )(f.trans),
-            ),
+          st.group(
+            cls        := "radio format-selector",
+            role       := "radiogroup",
+            aria.label := trans.tourFormat.txt(),
+          )(
+            lila.tournament.Format.all.map { f =>
+              val id = s"format_${f.key}"
+              div(
+                input(
+                  st.id        := id,
+                  tpe          := "radio",
+                  st.name      := "format",
+                  st.value     := f.key,
+                  autocomplete := "off",
+                  (f.key == format.key) option st.checked,
+                ),
+                label(`for` := id)(f.trans),
+              )
+            },
           ),
           div(cls := "body")(
             lila.tournament.Format.all.map(f =>

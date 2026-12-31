@@ -1,23 +1,21 @@
 window.lishogi.ready.then(() => {
-  const allButtons = document.querySelectorAll<HTMLElement>('.format-button');
+  const inputs = Array.from(
+    document.querySelectorAll<HTMLInputElement>('.format-selector input[name="format"]'),
+  );
   const allFaq = document.querySelectorAll('.body > div');
 
   const select = (key: string) => {
-    allButtons.forEach(el => {
-      const selected = el.dataset.key === key;
-      el.classList.toggle('selected', selected);
-      if (selected) el.setAttribute('aria-current', 'page');
-      else el.removeAttribute('aria-current');
+    inputs.forEach(el => {
+      el.checked = el.value === key;
     });
     allFaq.forEach(faqEl => {
       faqEl.classList.toggle('none', !faqEl.classList.contains(key));
     });
   };
 
-  allButtons.forEach((el: HTMLElement) => {
-    el.addEventListener('click', e => {
-      e.preventDefault();
-      const key = el.dataset.key || '';
+  inputs.forEach(el => {
+    el.addEventListener('change', () => {
+      const key = el.value;
       select(key);
 
       const url = new URL(window.location.href);
@@ -29,8 +27,7 @@ window.lishogi.ready.then(() => {
 
   window.addEventListener('popstate', () => {
     const key = new URL(window.location.href).searchParams.get('format');
-    const fallback = allButtons[0]?.dataset.key;
-    const valid = Array.from(allButtons).some(el => el.dataset.key === key);
-    select((valid ? key : fallback) || '');
+    const valid = inputs.some(el => el.value === key);
+    select((valid ? key : inputs[0]?.value) || '');
   });
 });
