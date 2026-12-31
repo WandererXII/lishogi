@@ -1,4 +1,11 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import {
+  copyFileSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { basename, extname, join, sep } from 'node:path';
 import type { CategorizedPieceSets, Ext, PieceSet, PieceSetVariant } from './types.js';
 
@@ -24,6 +31,23 @@ export function dasherCss(path: string, pieceSet: PieceSet, variant: PieceSetVar
     pieceSet,
     variant,
   );
+}
+
+// single image of a piece set, always svg so it can be linked without knowing the set's format
+export function writePreview(file: string, pieceSet: PieceSet, destDir: string): void {
+  const dir = join(destDir, 'preview');
+  mkdirSync(dir, { recursive: true });
+  const dest = join(dir, `${pieceSet.name}.svg`);
+  if (pieceSet.ext === 'svg') copyFileSync(file, dest);
+  else {
+    const style = ['pixel', 'better_8_bit'].includes(pieceSet.name)
+      ? ' style="image-rendering:pixelated"'
+      : '';
+    writeFileSync(
+      dest,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><image width="100" height="100"${style} href="data:image/${types.png}${readImageAsBase64(file)}"/></svg>`,
+    );
+  }
 }
 
 export function readImageAsBase64(path: string): string {

@@ -2012,6 +2012,16 @@ object I18nKeys {
     val `allClocks` = new I18nKey("preferences:allClocks")
     val `noFlags` = new I18nKey("preferences:noFlags")
     val `noRanks` = new I18nKey("preferences:noRanks")
+    val `popularPreferences` = new I18nKey("preferences:popularPreferences")
+    val `popularPreferencesIntro` = new I18nKey("preferences:popularPreferencesIntro")
+    val `popularPreferencesNote` = new I18nKey("preferences:popularPreferencesNote")
+    val `popularPreferencesEmpty` = new I18nKey("preferences:popularPreferencesEmpty")
+    val `clockSound` = new I18nKey("preferences:clockSound")
+    val `sideNames` = new I18nKey("preferences:sideNames")
+    val `sideNamesByLanguage` = new I18nKey("preferences:sideNamesByLanguage")
+    val `movingPieces` = new I18nKey("preferences:movingPieces")
+    val `clickOrDrag` = new I18nKey("preferences:clickOrDrag")
+    val `defaultOption` = new I18nKey("preferences:defaultOption")
 }
 
   object puzzle {

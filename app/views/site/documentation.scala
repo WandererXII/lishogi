@@ -85,7 +85,7 @@ object documentation {
     ),
   )
 
-  private def layout(
+  private[site] def layout(
       title: String,
       active: String,
       contentCls: String,
@@ -113,6 +113,9 @@ object documentation {
           a(activeCls("csa"), href := routes.Article.documentation("csa"))(trans.csa()),
           sep,
           a(activeCls("ranks"), href := routes.Main.ranks)(trans.ranks()),
+          a(activeCls("preferences"), href := routes.Main.prefStats)(
+            trans.preferences.popularPreferences(),
+          ),
           sep,
           frag(
             shogi.variant.Variant.all.withFilter(!_.standard) map { v =>

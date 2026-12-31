@@ -748,6 +748,7 @@ GET   /page/:key                       controllers.Article.page(key: String)
 
 # Docs
 GET   /docs/rating-ranks               controllers.Main.ranks
+GET   /docs/preferences                controllers.Main.prefStats
 GET   /docs/:key                       controllers.Article.documentation(key)
 
 # Monitoring

@@ -51,4 +51,14 @@
 	<string name="allClocks" comment="Choice for which clocks may make sounds: all, including clocks of games I watch.">All clocks</string>
 	<string name="noFlags" comment="Setting label in display preferences (yes/no): hide country flags next to players.">Hide all flags</string>
 	<string name="noRanks" comment="Setting label in display preferences (yes/no): hide the shogi rank (kyu/dan grade) shown next to players.">Hide all ranks</string>
+	<string name="popularPreferences" comment="Title of a public page, and its menu link in the documentation, with charts of which settings (board themes, piece sets, sounds, languages) players use most.">Popular preferences</string>
+	<string name="popularPreferencesIntro" comment="Introduction of the popular preferences page. %s is a number of months.">Settings used by players active in the last %s months.</string>
+	<string name="popularPreferencesNote" comment="Small print on the popular preferences page. An option is one choice of a setting, e.g. one board theme. %s is a percentage such as 1%%.">Choices under %s are hidden. Unchanged settings count as the default. Unknown languages are not counted. Updated at most twice a day.</string>
+	<string name="popularPreferencesEmpty" comment="Shown on the popular preferences page instead of the charts when there is nothing to show.">There is not enough data yet.</string>
+	<string name="clockSound" comment="Chart title on the popular preferences page: the sound or voice of the game clock counting down.">Clock sound</string>
+	<string name="sideNames" comment="Chart title on the popular preferences page: how the two sides are called, e.g. Sente/Gote or Black/White. Keep short.">Side names</string>
+	<string name="sideNamesByLanguage" comment="Choice in the Side names chart: the names follow the language of the site. Keep short.">Based on language</string>
+	<string name="movingPieces" comment="Chart title on the popular preferences page: whether players click, drag or do both to move pieces. Keep short.">Moving pieces</string>
+	<string name="clickOrDrag" comment="Choice in the Moving pieces chart: the player can both click and drag to move pieces. Keep short.">Click or drag</string>
+	<string name="defaultOption" comment="Small label next to the choice of a setting that is used unless the player changes it. Keep short.">default</string>
 </resources>

@@ -1,0 +1,196 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/media-queries';
+@use 'pkg:common/theme';
+
+@mixin two-columns {
+  @include breakpoint.breakpoint(media-queries.$mq-medium) {
+    @content;
+  }
+}
+
+.pref-stats {
+  &__intro {
+    font-size: 1.2em;
+    margin-bottom: 2rem;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 0 1.5rem;
+
+    @include two-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &.thirds {
+      grid-template-columns: minmax(0, 1fr);
+
+      @include breakpoint.breakpoint(media-queries.$mq-large) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  }
+
+  /* one card per chart, tells a two column list apart from two charts */
+  &__chart {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: theme.$border;
+    border-radius: 6px;
+
+    h2 {
+      font-size: 1.4em;
+      margin: 0 0 1.2rem;
+    }
+  }
+
+  &__name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    small {
+      margin-inline-start: 0.4ch;
+      color: theme.$c-font-dim;
+    }
+  }
+
+  &__note {
+    margin: 2rem 0 0;
+    color: theme.$c-font-dim;
+  }
+
+  strong {
+    font-variant-numeric: tabular-nums;
+    color: theme.$c-font-clear;
+  }
+}
+
+.pref-bars {
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    margin-bottom: 1rem;
+    break-inside: avoid;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__bar {
+    grid-column: 1 / -1;
+    height: 10px;
+    border-radius: 3px;
+    background: theme.$c-bg-zebra2;
+
+    span {
+      display: block;
+      height: 100%;
+      min-width: 3px;
+      border-radius: inherit;
+      background: theme.$c-primary;
+    }
+  }
+
+  .wide & {
+    @include two-columns {
+      columns: 2;
+      column-gap: 3rem;
+    }
+  }
+
+  .boards &,
+  .pieces & {
+    li {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 1rem;
+    }
+
+    .pref-bars__icon {
+      grid-row: 1 / 3;
+      align-self: center;
+    }
+
+    .pref-bars__bar {
+      grid-column: 2 / -1;
+      align-self: start;
+    }
+
+    img {
+      display: block;
+    }
+  }
+
+  .boards & .pref-bars__icon {
+    width: 69px;
+    height: 38px;
+  }
+
+  &__custom {
+    display: block;
+    height: 100%;
+    background: linear-gradient(120deg, theme.$c-primary 50%, theme.$c-brag 50%);
+  }
+
+  /* always light, many sets are plain black */
+  .pieces & .pref-bars__icon {
+    padding: 3px;
+    border-radius: 4px;
+    background: #f0dcb4;
+
+    img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+  }
+}
+
+.pref-split {
+  display: flex;
+  gap: 2px;
+  height: 24px;
+
+  span {
+    border-radius: 4px;
+    background: var(--split-color);
+  }
+
+  &__legend li {
+    display: flex;
+    align-items: baseline;
+    gap: 1ch;
+    margin-top: 0.5rem;
+
+    &::before {
+      content: '';
+      flex: 0 0 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--split-color);
+    }
+
+    strong {
+      margin-inline-start: auto;
+    }
+  }
+
+  span,
+  &__legend li {
+    --split-color: #{theme.$c-primary};
+
+    &:nth-child(2) {
+      --split-color: #{theme.$c-brag};
+    }
+
+    &:nth-child(3) {
+      --split-color: #{theme.$c-fancy};
+    }
+
+    &:nth-child(4) {
+      --split-color: #{theme.$c-secondary};
+    }
+  }
+}

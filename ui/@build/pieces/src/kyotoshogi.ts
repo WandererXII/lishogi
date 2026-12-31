@@ -10,6 +10,7 @@ import {
   dasherWrapCss,
   readImageAsBase64,
   types,
+  writePreview,
 } from './util.js';
 
 const roleDict: RoleDict = {
@@ -163,6 +164,7 @@ export function kyotoshogi(sourceDir: string, destDir: string): void {
     const file = path.join(sourceDir, pieceSet.name, `0KY.${pieceSet.ext}`);
 
     dasher.push(dasherCss(file, pieceSet, 'kyotoshogi'));
+    writePreview(file, pieceSet, destDir);
 
     const cls = pieceSetNameCls[pieceSet.name];
     if (cls) dasher.push(dasherWrapCss(cls, pieceSet, 'kyotoshogi'));

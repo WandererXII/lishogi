@@ -96,6 +96,14 @@ final class Main(
       }
     }
 
+  def prefStats =
+    Open { implicit ctx =>
+      pageHit
+      env.pref.stats.get map { stats =>
+        Ok(html.site.prefStats(stats))
+      }
+    }
+
   def jslog(id: String) =
     Open { ctx =>
       env.round.selfReport(

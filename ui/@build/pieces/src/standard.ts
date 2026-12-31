@@ -10,6 +10,7 @@ import {
   dasherWrapCss,
   readImageAsBase64,
   types,
+  writePreview,
 } from './util.js';
 
 const roleDict: RoleDict = {
@@ -175,6 +176,7 @@ export function standard(sourceDir: string, destDir: string): void {
     const file = path.join(sourceDir, pieceSet.name, `0KI.${pieceSet.ext}`);
 
     dasher.push(dasherCss(file, pieceSet, 'standard'));
+    writePreview(file, pieceSet, destDir);
 
     const cls = pieceSetNameCls[pieceSet.name];
     if (cls) dasher.push(dasherWrapCss(cls[0], pieceSet, 'standard'));

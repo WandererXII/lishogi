@@ -10,6 +10,7 @@ import {
   dasherWrapCss,
   readImageAsBase64,
   types,
+  writePreview,
 } from './util.js';
 
 const roles = [
@@ -229,6 +230,7 @@ export function chushogi(sourceDir: string, destDir: string): void {
     const file = path.join(sourceDir, pieceSet.name, `0_KIRIN.${pieceSet.ext}`);
 
     dasher.push(dasherCss(file, pieceSet, 'chushogi'));
+    writePreview(file, pieceSet, destDir);
 
     const cls = pieceSetNameCls[pieceSet.name];
     if (cls) dasher.push(dasherWrapCss(cls, pieceSet, 'chushogi'));

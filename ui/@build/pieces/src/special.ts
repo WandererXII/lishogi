@@ -2,7 +2,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import dedent from 'dedent';
 import type { PieceSet, PieceSetVariant } from './types.js';
-import { dasherCss, readImageAsBase64, types } from './util.js';
+import { dasherCss, readImageAsBase64, types, writePreview } from './util.js';
 
 const variantSelectors: Record<PieceSetVariant, string> = {
   standard: '',
@@ -34,6 +34,14 @@ export function special(variant: PieceSetVariant, sourceDir: string, destDir: st
                 }`;
 
   fs.writeFileSync(path.join(destDir, variant, 'blank.css'), [blankUpCss, blankDownCss].join('\n'));
+
+  const previews = { blank: '0_Blank.svg', invisible: 'invisible.svg' };
+  for (const [name, file] of Object.entries(previews))
+    writePreview(
+      path.join(sourceDir, 'special', file),
+      { name, ext: 'svg' },
+      path.join(destDir, variant),
+    );
 }
 
 export function specialDasher(variant: PieceSetVariant, sourceDir: string): string[] {
