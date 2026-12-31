@@ -134,12 +134,14 @@ final class UserAnalysis(
                         me = ctx.me,
                       )
                     Ok(
-                      baseData ++ Json.obj(
-                        "treeParts" -> lila.study.JsonView.partitionTreeJsonWriter.writes(
-                          root,
-                        ),
-                        "tags" -> tags,
-                      ),
+                      baseData ++ Json
+                        .obj(
+                          "treeParts" -> lila.study.JsonView.partitionTreeJsonWriter.writes(
+                            root,
+                          ),
+                          "tags" -> tags,
+                        )
+                        .add("clock", game.clock.map(lila.game.JsonView.clockWriter.writes)),
                     ).fuccess
                   },
                 ),

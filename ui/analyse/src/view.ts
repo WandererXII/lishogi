@@ -424,7 +424,8 @@ export default function (ctrl: AnalyseCtrl): VNode {
   const [topBar, bottomBar] = ctrl.bottomIsSente()
     ? [playerBars?.gote, playerBars?.sente]
     : [playerBars?.sente, playerBars?.gote];
-  const barsAroundBoard = !!playerBars && !study;
+  const barsInTable = !!study || (!!playerBars && ctrl.opts.mode === 'analyse');
+  const barsAroundBoard = !!playerBars && !barsInTable;
   const tools =
     gamebookPlayView ||
     h(addChapterId(study, 'div.analyse__tools'), [
@@ -513,8 +514,16 @@ export default function (ctrl: AnalyseCtrl): VNode {
           ],
         ),
       ),
-      ...(study
-        ? [h('div.study__table', [topBar, gauge, tools, studyView.modes(study), bottomBar])]
+      ...(barsInTable
+        ? [
+            h('div.analyse__table', [
+              topBar,
+              gauge,
+              tools,
+              study ? studyView.modes(study) : null,
+              bottomBar,
+            ]),
+          ]
         : [gauge, tools]),
       gamebookPlayView ? null : controls(ctrl),
       h(

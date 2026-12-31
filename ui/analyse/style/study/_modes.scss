@@ -138,11 +138,11 @@ $modes-col1-height: 48px;
   }
 }
 
-.study__table > .analyse__tools:has(~ .study__modes) {
+.analyse__table > .analyse__tools:has(~ .study__modes) {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
 
-.study__table > .eval-gauge:has(~ .study__modes) {
+.analyse__table > .eval-gauge:has(~ .study__modes) {
   border-bottom-left-radius: 0;
 }

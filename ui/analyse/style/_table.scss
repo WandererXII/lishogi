@@ -4,9 +4,9 @@
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
-@use '../local';
+@use 'local';
 
-.study__table {
+.analyse__table {
   @include breakpoint.breakpoint(local.$mq-col1) {
     display: contents; // the bars go above and below the board
   }
@@ -29,6 +29,19 @@
     > .study__modes,
     > .analyse__tools {
       box-shadow: none;
+    }
+
+    // continue the bar under the rounded top corners of the tools
+    > .player-bar-top:has(~ .analyse__tools) {
+      box-sizing: content-box;
+      margin-bottom: -#{variables.$box-radius-size};
+      padding-bottom: variables.$box-radius-size;
+      box-shadow: none;
+    }
+
+    > .analyse__tools:has(~ .player-bar-bot) {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
     }
   }
 

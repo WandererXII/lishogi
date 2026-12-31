@@ -5,6 +5,7 @@
 @use 'pkg:common/theme';
 @use 'local';
 @use 'base';
+@use 'table';
 
 .copyables {
   .pair {

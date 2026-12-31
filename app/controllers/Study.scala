@@ -285,7 +285,13 @@ final class Study(
             )
             .some,
         )
-        .add("analysis" -> analysis.map { lila.study.ServerEval.toJson(chapter, _) }),
+        .add("analysis" -> analysis.map { lila.study.ServerEval.toJson(chapter, _) })
+        // moves from notation only have the time spent, the time remaining is based on this
+        .add("clock" -> chapter.setup.fromNotation ?? {
+          lila.game.clock.NotationClock
+            .config(chapter.tags)
+            .map(c => lila.game.JsonView.clockWriter.writes(c.toClock(pov.color)))
+        }),
     )
 
   def show(id: String) =
