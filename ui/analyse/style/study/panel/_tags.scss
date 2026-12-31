@@ -1,6 +1,5 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/theme';
-@use '../topic';
 
 .study__tags {
   @extend %box-neat-force;

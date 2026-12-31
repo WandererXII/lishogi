@@ -2253,6 +2253,7 @@ declare global {
     | 'study:previous'
     | 'study:next'
     | 'study:last'
+    | 'study:copyToClipboard'
     | 'study:shareAndExport'
     | 'study:cloneStudy'
     | 'study:chapterKif'

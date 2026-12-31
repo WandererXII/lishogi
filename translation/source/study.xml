@@ -51,6 +51,7 @@
   <string name="previous" comment="Tooltip of a pager button: go to the previous page (tournaments, notifications).">Previous</string>
   <string name="next" comment="Tooltip of a pager button: go to the next page (tournaments, notifications).">Next</string>
   <string name="last" comment="Tooltip of a pager button: go to the last page (tournament standings or table).">Last</string>
+  <string name="copyToClipboard" comment="Tooltip on the buttons next to links, embed code and SFEN in the study share tab. Imperative.">Copy to clipboard</string>
   <string name="shareAndExport" comment="Tooltip of the study tab with links, embed code and downloads.">Share &amp; export</string>
   <string name="cloneStudy" comment="Button that copies a study into a new one owned by the reader, and title of the confirmation page followed by the study name. Verb.">Clone</string>
   <string name="chapterKif" comment="Button downloading the current chapter as a KIF file. KIF is a shogi record format; do not translate it.">Chapter KIF</string>

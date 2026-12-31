@@ -12,18 +12,19 @@
   @include chip.chip;
   @include mixins.transition;
 
-  padding: 0.3rem 0.8rem;
+  display: flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
   overflow-wrap: anywhere;
 
   &:is(a, [data-categ]):hover {
-    background: theme.$m-primary_bg-box_mix_20;
+    background: theme.$c-bg-zebra2;
     color: theme.$c-font-clear;
   }
 
   &.selected,
   &.selected:hover {
-    border-color: theme.$c-primary;
-    background: theme.$c-primary;
-    color: theme.$c-primary-over;
+    background: theme.$c-font;
+    color: theme.$c-bg-box;
   }
 }

@@ -2287,6 +2287,7 @@ object I18nKeys {
     val `previous` = new I18nKey("study:previous")
     val `next` = new I18nKey("study:next")
     val `last` = new I18nKey("study:last")
+    val `copyToClipboard` = new I18nKey("study:copyToClipboard")
     val `shareAndExport` = new I18nKey("study:shareAndExport")
     val `cloneStudy` = new I18nKey("study:cloneStudy")
     val `chapterKif` = new I18nKey("study:chapterKif")

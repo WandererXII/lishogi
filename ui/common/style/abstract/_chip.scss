@@ -1,9 +1,9 @@
 @use '../theme/generated/theme';
+@use 'variables';
 
 @mixin chip {
-  border: theme.$border;
-  border-radius: 1.2rem;
+  border-radius: variables.$box-radius-size;
   background: theme.$c-bg-zebra;
   color: theme.$c-font;
-  font-weight: 500;
+  line-height: 1.4;
 }
