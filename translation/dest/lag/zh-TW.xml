@@ -1,20 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Is Lishogi lagging?</string>
-  <string name="measurementInProgressThreeDot">正在檢查連線</string>
-  <string name="noAndYourNetworkIsGood">沒有，而且您的網路是正常的</string>
-  <string name="noAndYourNetworkIsBad">沒有，但是您的網路不穩</string>
-  <string name="yesItWillBeFixedSoon">是的，我會盡快被修復!</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">棋局因為以下條件而lag(這些數字越小越好):</string>
+  <string name="isLishogiLagging">Lishogi 有延遲嗎？</string>
+  <string name="measurementInProgressThreeDot">正在測量連線延遲……</string>
+  <string name="noAndYourNetworkIsGood">沒有，您的網路狀況也很好。</string>
+  <string name="noAndYourNetworkIsBad">沒有，但您的網路狀況不佳。</string>
+  <string name="yesItWillBeFixedSoon">有，我們會盡快修復！</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues">以下是詳細說明。對局延遲由兩個互不影響的數值組成，數值越低越好：</string>
   <string name="lishogiServerLatency">Lishogi 伺服器延遲</string>
-  <string name="lishogiServerLatencyExplanation">The time it takes to process a move on the server. It\'s the same for everybody, and only depends on the server load. The more players and the higher it gets, but Lishogi developers do their best to keep it low. It rarely exceeds 10ms.</string>
-  <string name="networkBetweenLishogiAndYou">Network between Lishogi and you</string>
-  <string name="networkBetweenLishogiAndYouExplanation">The time it takes to send a move from your computer to Lishogi server, and get the response back. It\'s specific to your distance to Lishogi (United Kingdom), and to the quality of your Internet connection. Lishogi developers cannot fix your wifi or make light go faster.</string>
-  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">您可以在任何時間找到延遲數據，只要在您的使用者名稱上點一下</string>
+  <string name="lishogiServerLatencyExplanation">這是伺服器處理一手棋所需的時間。這段時間對所有人都一樣，只取決於伺服器的負載。線上棋手越多，延遲就越高。Lishogi 開發團隊會盡力降低延遲，通常不會超過 10 毫秒。</string>
+  <string name="networkBetweenLishogiAndYou">您與 Lishogi 之間的網路延遲</string>
+  <string name="networkBetweenLishogiAndYouExplanation">這是您的電腦將走棋資訊傳送到 Lishogi 伺服器並收到回應所需的時間，取決於您與位於英國的 Lishogi 伺服器之間的距離，以及您的網路連線品質。Lishogi 開發團隊沒辦法幫您修好 Wi-Fi，也沒辦法讓光跑得更快。</string>
+  <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">只要點選頁面頂端的使用者名稱，就能隨時查看這兩個數值。</string>
   <string name="lagCompensation">延遲補償</string>
-  <string name="lagCompensationExplanation">我們彌補了網路延遲，這包括持續的延遲和偶爾的延遲尖峰。
-到目前為止，基於時間控制和補償延遲存在一些限制和啟發，因此，對於兩個玩家來說，結果都應該是公平的。
-所以，比對手高的網路延遲並不是一個障礙！</string>
-  <string name="pingInMs">Ping in milliseconds</string>
-  <string name="serverLatencyInMs">Server latency in milliseconds</string>
+  <string name="lagCompensationExplanation">無論是持續的網路延遲，還是偶爾突然升高的延遲，Lishogi 都會補回因此損失的時間。為了讓雙方都覺得公平，系統會根據對局的用時規則和已補償的時間，估算每次要補回多少時間，並設定上限。因此，即使您的網路延遲比對手高，也不會吃虧！</string>
+  <string name="pingInMs">網路往返延遲（毫秒）</string>
+  <string name="serverLatencyInMs">伺服器延遲（毫秒）</string>
 </resources>

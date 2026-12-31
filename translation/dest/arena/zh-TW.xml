@@ -1,62 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="arena">Arena</string>
-  <string name="isItRated">這一局棋會被計分嗎？</string>
-  <string name="isRated">這場錦標賽將會計分，並且會影響到您的分數</string>
-  <string name="isNotRated">這場錦標賽不會計分，並且不會影響到您的分數</string>
-  <string name="someRated">一些錦標賽將會計分，並且影響到您的分數</string>
-  <string name="howAreScoresCalculated">分數是如何計算的?</string>
-  <string name="howAreScoresCalculatedAnswer">贏家將會得到2點積分，平局1點積分，輸家0分。
-如果您連續贏了2場（或以上）棋局，您將會開始您的連勝機制，以火焰符號標示。
-接下來的棋局您將會的到兩倍的積分直到您沒有獲勝，
-也就是:贏家4點積分，平局2點積分，但是輸家依舊沒有積分。
+  <string name="arena">競技場</string>
+  <string name="isItRated">錦標賽會影響評級嗎？</string>
+  <string name="isRated">本錦標賽為計分賽，會影響您的評級。</string>
+  <string name="isNotRated">本錦標賽為休閒賽，不會影響您的評級。</string>
+  <string name="someRated">部分錦標賽為計分賽，會影響您的評級。</string>
+  <string name="howAreScoresCalculated">如何計算積分？</string>
+  <string name="howAreScoresCalculatedAnswer">每局獲勝得 2 分，和棋得 1 分，落敗不得分。
+連勝兩局後，畫面上會出現火焰圖示，表示積分開始加倍。
+從下一局起，積分加倍，直到連勝中斷為止。
+也就是說，獲勝得 4 分，和棋得 2 分，落敗仍不得分。
 
-例如:連贏兩場加上一局平局，您將會得到 2 + 2 + ( 2 x 1 ) = 6 積分。</string>
-  <string name="berserk">狂暴選項</string>
-  <string name="berserkAnswer">當玩家在棋局開始前點擊了狂暴按鈕，他們的下棋思考時間將會被砍半，但是在獲勝時將會多得到1點積分
+例如，連勝兩局後再和一局，共得 6 分：2 + 2 + (2 × 1)。</string>
+  <string name="berserk">競技場狂暴模式</string>
+  <string name="berserkAnswer">在對局開始時按下「狂暴模式」按鈕，您的可用時間會減半，獲勝時則可在錦標賽中多得 1 分。
 
-在狂暴模式下，時間增加機制將會被取消(1+2是一個例外，它將會改為1+0)
+若對局採用加秒或讀秒制，啟用狂暴模式也會取消加秒或讀秒（1+2 例外，會改為 1+0）。
 
-狂暴模式將不會被允許在 0初始時間模式 時開啟(例如:0+1，0+2)
+初始時間為零的對局（如 0+1、0+2）無法使用狂暴模式。
 
-狂暴模式只會在您下了7步棋以上才會得到加成分數</string>
-  <string name="howIsTheWinnerDecided">贏家是怎麼被決定的?</string>
-  <string name="howIsTheWinnerDecidedAnswer">在錦標賽中獲得最多積分的人將獲勝。當兩位（或以上）玩家擁有相同積分時，這場錦標賽將會被視為平手。</string>
-  <string name="howDoesPairingWork">棋戰配對是如何進行的?</string>
-  <string name="howDoesPairingWorkAnswer">在錦標賽開始時，系統將會以您在該模式下的分數為基礎，為您分配對手。
-在您完成了第一盤棋局後，系統將會分配與您排名相近的玩家作為對手，這會需要一點時間做分配。
-迅速完成棋局並獲勝就可以得到更多積分。</string>
-  <string name="howDoesItEnd">錦標賽會怎麼結束?</string>
-  <string name="howDoesItEndAnswer">每場錦標賽都會有一個倒數計時器，當它歸零時，錦標賽的排名就會固定，排名將會被顯示。如果有比賽在錦標賽結束後還沒完成，您還是得完成它，但是積分將不會被算進錦標賽的積分裡。</string>
+使用狂暴模式時，您必須在對局中至少走 7 手，獲勝時才能額外得分。</string>
+  <string name="howIsTheWinnerDecided">如何決定冠軍？</string>
+  <string name="howIsTheWinnerDecidedAnswer">錦標賽時間結束時，積分最高的棋手即為冠軍。
+
+若有兩名以上的棋手積分相同，則依本次錦標賽的表現分決定名次。</string>
+  <string name="howDoesPairingWork">如何安排對手？</string>
+  <string name="howDoesPairingWorkAnswer">錦標賽開始時，系統會依棋手的評級進行配對。
+每局結束後，請立即回到錦標賽大廳，系統會安排您與排名相近的棋手對局。這樣可以盡量縮短等待時間，但您未必能與所有參賽棋手交手。
+加快走棋速度並儘快回到大廳，就有機會多下幾局，贏得更多積分。</string>
+  <string name="howDoesItEnd">錦標賽如何結束？</string>
+  <string name="howDoesItEndAnswer">錦標賽倒數計時歸零時，排名隨即確定，並公布冠軍。進行中的對局仍須下完，但結果不計入錦標賽成績。</string>
   <string name="otherRules">其他重要的規則</string>
-  <string name="thereIsACountdown">在您開始您的第一步棋前將會有一個倒數計時器，在倒數結束前如果沒有下出您的第一步，您的對手將會直接獲勝</string>
+  <string name="thereIsACountdown">每局走第一手棋都有時間限制。若未在倒數結束前走棋，您就會被判負。</string>
   <plurals name="drawingWithinNbMoves">
-    <item quantity="other">在%s步內平局的棋局將不會得到積分</item>
+    <item quantity="other">若在前 %s 手內和棋，雙方均不得分。</item>
   </plurals>
   <string name="thisIsPrivate">這是一個非公開的錦標賽</string>
-  <string name="shareUrl">分享這個網址讓其他人加入這場錦標賽:%s</string>
-  <string name="drawStreak">連續平手機制:當一位玩家連續在錦標賽中平局，則只有第一場平局會獲得積分，或是在平局前下超過%s步時才會獲得積分。
-連續平手機制只會在獲勝或輸的時候被解除。</string>
-  <string name="noBerserkAllowed">No Berserk allowed</string>
-  <string name="noArenaStreaks">No Arena streaks</string>
-  <string name="averagePerformance">Average performance</string>
-  <string name="averageScore">Average score</string>
+  <string name="shareUrl">分享這個網址，讓其他人加入錦標賽：%s</string>
+  <string name="drawStreak">連續和棋：在競技場連續和棋時，第一局和棋可以得分，之後只有超過 %s 手的和棋才能得分。只有獲勝才能中斷連續和棋，落敗或和棋都無法中斷。</string>
+  <string name="noBerserkAllowed">禁用狂暴模式</string>
+  <string name="noArenaStreaks">無連勝獎勵</string>
+  <string name="averagePerformance">平均表現分</string>
+  <string name="averageScore">平均得分</string>
   <plurals name="viewAllXTeams">
-    <item quantity="other">View all %s teams</item>
+    <item quantity="other">查看全部 %s 個團隊</item>
   </plurals>
-  <string name="howManyPlayersCanJoin">How many players can join?</string>
-  <string name="howManyPlayersCanJoinAnswerDefault">By default, a tournament of this format can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinAnswer">This tournament can be joined by %s players.</string>
-  <string name="howManyPlayersCanJoinDenied">After the tournament starts, players who are kicked out still count toward the total player limit.</string>
-  <string name="defender">Defender</string>
-  <string name="berserkHelp">Let players halve their clock time to gain an extra point</string>
-  <string name="streaks">Streaks</string>
-  <string name="streaksHelp">After 2 wins, consecutive wins grant 4 points instead of 2.</string>
-  <string name="berserked">Berserk</string>
-  <string name="goBerserk">GO BERSERK!</string>
-  <string name="halfTheTime">Half the time</string>
-  <string name="fullMainTime">Full main time</string>
-  <string name="noIncrement">no increment</string>
-  <string name="noByoyomi">no byoyomi</string>
-  <string name="bonusPoint">bonus point</string>
+  <string name="howManyPlayersCanJoin">最多可以有多少名棋手參賽？</string>
+  <string name="howManyPlayersCanJoinAnswerDefault">這種賽制的錦標賽預設最多可有 %s 名棋手參賽。</string>
+  <string name="howManyPlayersCanJoinAnswer">本錦標賽最多可有 %s 名棋手參賽。</string>
+  <string name="howManyPlayersCanJoinDenied">錦標賽開始後，遭主辦人移出比賽的棋手仍會占用參賽名額。</string>
+  <string name="defender">衛冕冠軍</string>
+  <string name="berserkHelp">允許棋手將自己的可用時間減半，獲勝時多得 1 分</string>
+  <string name="streaks">連勝獎勵</string>
+  <string name="streaksHelp">連勝兩局後，只要連勝不中斷，每勝一局的得分就會從 2 分提高到 4 分。</string>
+  <string name="berserked">已啟用狂暴模式</string>
+  <string name="goBerserk">啟用狂暴模式！</string>
+  <string name="halfTheTime">可用時間減半</string>
+  <string name="fullMainTime">基本時間不變</string>
+  <string name="noIncrement">無加秒</string>
+  <string name="noByoyomi">無讀秒</string>
+  <string name="bonusPoint">獲勝多得 1 分</string>
 </resources>

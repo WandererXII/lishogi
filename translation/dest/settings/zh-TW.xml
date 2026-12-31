@@ -3,8 +3,10 @@
   <string name="settings">設定</string>
   <string name="closeAccount">關閉帳號</string>
   <string name="closingIsDefinitive">您確定要關閉帳號嗎？</string>
-  <string name="cantOpenSimilarAccount">即使名稱大小寫不同，您也不能使用相同的名稱開設新帳戶</string>
+  <string name="cantOpenSimilarAccount">您將無法使用相同的使用者名稱註冊新帳號，即使變更字母大小寫也一樣。</string>
   <string name="changedMindDoNotCloseAccount">我改變主意了，不要關閉我的帳號</string>
   <string name="closeAccountExplanation">您確定要關閉帳號嗎？關閉後，您將無法登入。如果您日後改變心意，可以使用與該帳號綁定的電子郵件地址重新啟用帳號。但如果帳號曾受到限制，或屆時已有其他帳號使用該電子郵件地址，就無法重新啟用此帳號。</string>
+  <string name="activeSubscriptionWarning">您目前透過 %s 每月捐款。關閉 Lishogi 帳號不會取消定期捐款，您仍會被扣款。</string>
+  <string name="manageAutomaticPayments">在 %s 管理自動付款</string>
   <string name="thisAccountIsClosed">此帳號已被關閉。</string>
 </resources>

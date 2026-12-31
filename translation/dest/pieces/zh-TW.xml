@@ -7,7 +7,7 @@
   <string name="gold">金將</string>
   <string name="bishop">角行</string>
   <string name="rook">飛車</string>
-  <string name="king">玉將</string>
+  <string name="king">王將</string>
   <string name="tokin">成金</string>
   <string name="promotedlance">成香</string>
   <string name="promotedknight">成桂</string>
@@ -15,7 +15,7 @@
   <string name="horse">龍馬</string>
   <string name="dragon">龍王</string>
   <string name="promotedpawn">成金</string>
-  <string name="leopard">Leopard</string>
+  <string name="leopard">猛豹</string>
   <string name="copper">銅將</string>
   <string name="elephant">醉象</string>
   <string name="chariot">反車</string>
@@ -28,20 +28,20 @@
   <string name="queen">奔王</string>
   <string name="gobetween">仲人</string>
   <string name="whitehorse">白駒</string>
-  <string name="lionpromoted">Promoted lion</string>
-  <string name="queenpromoted">Promoted queen</string>
-  <string name="bishoppromoted">Promoted bishop</string>
-  <string name="sidemoverpromoted">Promoted side mover</string>
-  <string name="verticalmoverpromoted">Promoted vertical mover</string>
-  <string name="rookpromoted">Promoted rook</string>
+  <string name="lionpromoted">獅子（升變）</string>
+  <string name="queenpromoted">奔王（升變）</string>
+  <string name="bishoppromoted">角行（升變）</string>
+  <string name="sidemoverpromoted">橫行（升變）</string>
+  <string name="verticalmoverpromoted">豎行（升變）</string>
+  <string name="rookpromoted">飛車（升變）</string>
   <string name="prince">太子</string>
   <string name="whale">鯨鯢</string>
-  <string name="horsepromoted">Promoted horse</string>
-  <string name="elephantpromoted">Promoted elephant</string>
+  <string name="horsepromoted">龍馬（升變）</string>
+  <string name="elephantpromoted">醉象（升變）</string>
   <string name="stag">飛鹿</string>
   <string name="boar">奔豬</string>
   <string name="ox">飛牛</string>
   <string name="falcon">角鷹</string>
   <string name="eagle">飛鷲</string>
-  <string name="dragonpromoted">Promoted dragon</string>
+  <string name="dragonpromoted">龍王（升變）</string>
 </resources>

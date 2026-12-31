@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="hourlyX">小時制%s錦標賽</string>
-  <string name="dailyX">日常%s模式錦標賽</string>
-  <string name="easternX">東方時間制%s模式錦標賽</string>
-  <string name="weeklyX">每周%s模式錦標賽</string>
-  <string name="monthlyX">每月%s模式錦標賽</string>
-  <string name="yearlyX">年度%s模式錦標賽</string>
-  <string name="xShield">%s模式獎牌錦標賽</string>
-  <string name="xTeamBattle">團隊戰鬥_%s模式</string>
-  <string name="weekendX">Weekend %s</string>
-  <string name="xArena">%s錦標賽賽區</string>
-  <string name="xRobin">%s Round-robin</string>
-  <string name="xRevolution">%s Revolution</string>
+  <string name="hourlyX">每小時 %s</string>
+  <string name="dailyX">每日 %s</string>
+  <string name="easternX">東半球 %s</string>
+  <string name="weeklyX">每週 %s</string>
+  <string name="monthlyX">每月 %s</string>
+  <string name="yearlyX">年度 %s</string>
+  <string name="xShield">%s 盾牌賽</string>
+  <string name="xTeamBattle">%s 團隊戰</string>
+  <string name="weekendX">週末 %s</string>
+  <string name="xArena">%s 競技場</string>
+  <string name="xRobin">%s 循環賽</string>
+  <string name="xRevolution">%s 革命賽</string>
 </resources>

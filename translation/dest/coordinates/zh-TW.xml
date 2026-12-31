@@ -2,12 +2,12 @@
 <resources>
 	<string name="coordinates">座標</string>
 	<string name="coordinateTraining">座標訓練</string>
-	<string name="averageScoreAsXY">%1$s方平均分數: %2$s</string>
-	<string name="knowingTheShogiBoard">知道棋盤上的座標是一項很重要的技巧。</string>
-	<string name="mostShogiCourses">所有將棋課程與練習都仰賴將棋記譜方法。您可以選擇您習慣的記譜方法。</string>
-	<string name="talkToYourShogiFriends">這讓你跟和棋友更容易聊天，因為你們都知道「將棋的語言」。</string>
-	<string name="youCanAnalyseAGameMoreEffectively">如果能夠快速地辨認座標，可以更有效率的分析一場棋局。</string>
-	<string name="aSquareNameAppears">座標會出現在棋盤上，你必須點擊相對應的格子。請在30秒內點擊正確的格子，越多越好！</string>
+	<string name="averageScoreAsXY">%1$s平均分數：%2$s</string>
+	<string name="knowingTheShogiBoard">熟悉棋盤座標是下將棋的重要基本功：</string>
+	<string name="mostShogiCourses">所有將棋課程和練習都會用到棋譜記法。您可以選擇日式或西式記法。</string>
+	<string name="talkToYourShogiFriends">您和棋友都懂這套「將棋語言」，討論棋局就更容易了。</string>
+	<string name="youCanAnalyseAGameMoreEffectively">能快速辨認座標，就能更有效率地分析對局。</string>
+	<string name="aSquareNameAppears">棋盤上會顯示一個座標，請點選對應的格子。看看您能在 30 秒內點對幾格！</string>
 	<string name="startTraining">開始訓練</string>
-	<string name="stopTraining">Stop training</string>
+	<string name="stopTraining">停止訓練</string>
 </resources>

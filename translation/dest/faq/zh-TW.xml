@@ -2,74 +2,72 @@
 <resources>
 	<string name="faqAbbreviation">常見問題</string>
 	<string name="frequentlyAskedQuestions">常見問題</string>
-	<string name="howCanIContributeToLishogi">How can I contribute to Lishogi?</string>
-	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi能夠順利運作是因為有許多人的贊助以及一群自願者的努力。</string>
+	<string name="howCanIContributeToLishogi">我要如何為 Lishogi 盡一份心力？</string>
+	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi 靠贊助者的捐款和一群志工的努力維持運作。</string>
 	<string name="beingAPatron">成為贊助者</string>
-	<string name="otherWaysToContribute">這裡有許多許多其他方法您可以為Lishogi做出貢獻。</string>
-	<string name="fairPlay">公平的下棋</string>
-	<string name="whyFlaggedRatingManipulationOrCheater">為什麼我被警告有人為操控積分(例如：送分) 或是有電腦輔助？</string>
-	<string name="cheatDetectionMethods">Lishogi有強大的檢測方式以及非常徹底的過程來檢閱每一個證據，並作出判決。這過程通常需要很多的仲裁者並可能花上一段時間。
-除了標記，我們將不會公布個案的細節及辦決過程。這樣可能會導致鑽漏洞的情形更容易出現，以及產生許多無意義的辯論。這些時間及精力應該花在更重要的案件上。用戶可以通過電子郵件%1$s來上訴，但裁決被推翻的情況很少出現。</string>
-	<string name="whenAmIEligibleRatinRefund">我什麼時候可以有資格自動取回與作弊者對弈的積分？</string>
-	<string name="ratingRefundExplanation">在一個棋手被標記的一分鐘後，他們最近的40局積分賽將在3天內無效。如過你是他們這幾局的對手並且積分不是浮動的狀態，你輸掉的積分(輸局或和局) 將會退回，退回的積分上限基於你的最高積分及在那些棋局之後的積分變化。
-(例如：你如果在那些棋局之後積分大幅提升，你可能就不會拿回那些積分或是只拿回一部分)。且退回的積分永遠不會超過150分。</string>
-	<string name="preventLeavingGameWithoutResigning">對那些沒有認輸就離開棋局的棋手會怎麼處理？</string>
-	<string name="leavingGameWithoutResigningExplanation">如果你的對手經常放棄／中離棋局，他們會受到＂禁止對弈＂的懲罰。代表他們暫時無法對弈。這不會顯示在他們的個人資料上。如果情況未改善，每次懲罰的時間將會延長，並有可能導致帳號被封鎖。</string>
-	<string name="howCanIBecomeModerator">我要如何成為一個仲裁者？</string>
-	<string name="youCannotApply">你無法主動申請成為一個仲裁者。如果我們看到我們認為有能力擔任仲裁者的人，我們會主動聯繫他們。</string>
-	<string name="isCorrespondenceDifferent">通訊賽和常規賽有差異嗎？</string>
-	<string name="youCanUseOpeningBookNoEngine">在Lishogi，兩者的最大的規則差異在通信賽可以使用序盤資料庫。但電腦輔助一樣是禁止的，並一樣會被標記為電腦輔助的使用者。
-即便在ICCF允許在通信賽中使用電腦輔助，但Lishogi不行。</string>
-	<string name="accounts">帳戶</string>
-	<string name="canIbecomeLM">Can I get the Lishogi Master (LM) title?</string>
-	<string name="noUpperCaseDot">不行</string>
-	<string name="lMtitleComesToYouDoNotRequestIt">This honorific title is unofficial and only exists on Lishogi.
+	<string name="otherWaysToContribute">您還可以透過這些方式幫助 Lishogi。</string>
+	<string name="fairPlay">公平競技</string>
+	<string name="whyFlaggedRatingManipulationOrCheater">為什麼我會被標記為操縱評級（故意輸棋降分或以不正當手段加分）或使用電腦輔助？</string>
+	<string name="cheatDetectionMethods">Lishogi 具備有效的偵測機制，並會依照嚴謹的程序仔細審查所有證據，再做出決定。審查通常需要多位管理員參與，可能相當費時。除了公開標記外，我們不會透露個案的證據或裁決過程，以免有人藉此規避偵測，也避免引發無謂的爭論。我們希望把這些時間和心力用來處理其他重要案件。您可以寄信至 %1$s 提出申訴，但原判很少會被推翻。</string>
+	<string name="whenAmIEligibleRatinRefund">與作弊者對局時損失的評級分數，在什麼情況下會自動退還？</string>
+	<string name="ratingRefundExplanation">棋手被標記為作弊 1 分鐘後，Lishogi 會檢查這名棋手在過去 7 天內開始且已結束的計分對局，最多檢查最近的 40 局。如果您在其中任何一局被扣分，且當時的評級已經確定，就有機會拿回被扣的分數。
+  退還的分數取決於您在這些對局中被扣分前的最高評級，以及您目前的評級。如果您的評級在那之後大幅上升，就可能只退還部分分數，甚至完全不退還。每個評級類別最多退還 150 分。</string>
+	<string name="preventLeavingGameWithoutResigning">棋手未宣告投了就離開對局，Lishogi 會怎麼處理？</string>
+	<string name="leavingGameWithoutResigningExplanation">如果您的對手經常中止對局或中途離開，就會被暫時禁賽。禁賽紀錄不會公開顯示在個人檔案上。若一再發生，禁賽時間會逐次延長，長期下來甚至可能導致帳號遭到關閉。</string>
+	<string name="howCanIBecomeModerator">我要如何成為管理員？</string>
+	<string name="youCannotApply">我們不開放申請成為管理員。如果遇到合適的人選，我們會主動與對方聯絡。</string>
+	<string name="isCorrespondenceDifferent">通信將棋和一般將棋有什麼不同？</string>
+	<string name="youCanUseOpeningBookNoEngine">在 Lishogi 上，兩者在規則上的主要差異是通信將棋允許查閱定跡庫。使用將棋引擎仍屬違規，違者會被標記為使用引擎輔助。雖然 ICCF 允許在通信對局中使用引擎，Lishogi 並不允許。</string>
+	<string name="accounts">帳號</string>
+	<string name="canIbecomeLM">我可以取得 Lishogi 大師（LM）頭銜嗎？</string>
+	<string name="noUpperCaseDot">不行。</string>
+	<string name="lMtitleComesToYouDoNotRequestIt">這是 Lishogi 獨有的非正式榮譽頭銜。
 
-We rarely award it to highly notable players who are good citizens of Lishogi, at our discretion. You don\'t get the LM title, the LM title gets to you. If you qualify, you will get a message from us regarding it and the choice to accept or decline.
+我們極少頒發這個頭銜，只會酌情授予在 Lishogi 社群中表現良好的知名棋手。LM 頭銜求不來，只能等它來找您。如果您符合資格，我們會傳訊息通知您，您可以選擇接受或婉拒。
 
-Do not ask for the LM title.</string>
+請勿主動索取 LM 頭銜。</string>
 	<string name="whatUsernameCanIchoose">我可以取甚麼樣的使用者名稱？</string>
-	<string name="usernamesNotOffensive">In general, usernames should not be: offensive, impersonating someone else, or advertising. You can read more about the %1$s.</string>
-	<string name="guidelines">guidelines</string>
-	<string name="lishogiRatings">Lishogi積分</string>
-	<string name="whichRatingSystemUsedByLishogi">Lishogi 使用什麼評分機制?</string>
-	<string name="ratingSystemUsedByLishogi">Ratings are calculated using the Glicko-2 rating method developed by Mark Glickman. This is a very popular rating method, and is used by a significant number of chess organisations (FIDE being a notable counter-example, as they still use the dated Elo rating system).
+	<string name="usernamesNotOffensive">一般來說，使用者名稱不得冒犯他人、冒用他人身分或用來打廣告。詳情請參閱%1$s。</string>
+	<string name="guidelines">使用者名稱規範</string>
+	<string name="lishogiRatings">Lishogi 評級</string>
+	<string name="whichRatingSystemUsedByLishogi">Lishogi 採用哪種評級制度？</string>
+	<string name="ratingSystemUsedByLishogi">我們採用 Mark Glickman 開發的 Glicko-2 系統計算評級。這套系統廣受歡迎，許多西洋棋組織都在使用。FIDE 是個知名的例外，至今仍沿用較早期的 Elo 評級系統。
 
-Fundamentally, Glicko ratings use \"confidence intervals\" when calculating and representing your rating. When you first start using the site, your rating starts at 1500 ± 700. The 1500 represents your rating, and the 700 represents the confidence interval.
+Glicko 系統以「信賴區間」來計算和表示您的評級。剛開始使用本站時，您的初始評級為 1500 ± 700。其中，1500 是您的評級，700 表示信賴區間往上、往下各延伸的分數。
 
-Basically, the system is 90% sure that your rating is somewhere between 800 and 2200. It is incredibly uncertain. Because of this, when a player is just starting out, their rating will change very dramatically, potentially several hundred points at a time. But after some games against established players the confidence interval will narrow, and the amount of points gained/lost after each game will decrease.
+也就是說，系統有 90% 的把握認為您的評級介於 800 到 2200 之間。這個範圍非常大，因此新棋手的評級變動也很大，一局就可能增減好幾百分。和評級穩定的棋手下過幾局後，信賴區間就會縮小，每局增減的分數也會隨之減少。
 
-Another point to note is that, as time passes, the confidence interval will increase. This allows you to gain/lose points points more rapidly to match any changes in your skill level over that time.</string>
-	<string name="ratingSystemUsedByLishogiDraw">Draws do not affect ratings.</string>
-	<string name="whatIsProvisionalRating">為什麼積分的旁邊有個問號(?)</string>
-	<string name="provisionalRatingExplanation">The question mark means the rating is provisional. Reasons include:</string>
-	<string name="notPlayedEnoughRatedGamesAgainstX">The player has not yet finished enough rated games against %1$s in the rating category.</string>
+另外，信賴區間會隨著時間逐漸擴大。這樣一來，您的評級就能更快地上升或下降，反映這段期間棋力的變化。</string>
+	<string name="ratingSystemUsedByLishogiDraw">和棋不會影響評級。</string>
+	<string name="whatIsProvisionalRating">為什麼評級旁邊有個問號（?）？</string>
+	<string name="provisionalRatingExplanation">問號表示評級仍是暫定的，可能的原因包括：</string>
+	<string name="notPlayedEnoughRatedGamesAgainstX">在這個評級類別中，這名棋手與%1$s完成的計分對局還不夠多。</string>
 	<string name="similarOpponents">實力相近的對手</string>
-	<string name="notPlayedRecently">The player hasn\'t played enough recent games. Depending on the number of games you\'ve played, it might take around a year of inactivity for your rating to become provisional again.</string>
+	<string name="notPlayedRecently">這名棋手最近下的棋不夠多。視您過去的對局數而定，約一年沒下棋，評級就可能回到暫定狀態。</string>
 	<string name="ratingDeviationMorethanOneHundredTen">具體來說，這表示 Glicko-2 系統中的評級偏差大於或等於 130。偏差反映了系統對評級的信心。偏差越小，評級越穩定。</string>
-	<string name="howDoLeaderoardsWork">排名和排行榜是如何運作的?</string>
-	<string name="inOrderToAppearsYouMust">In order to get on the %1$s you must:</string>
-	<string name="ratingLeaderboards">評分排行表</string>
-	<string name="havePlayedARatedGameAtLeastOneMonthAgo">have played a rated game within the last month for this rating,</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">標準將棋的評級偏差不超過 %1$s，變體將棋的評級偏差不超過 %2$s，</string>
-	<string name="beInTopTen">在此模式下得到前10的積分</string>
-	<string name="clickHereRatingRanks">Click here to see how ratings map to ranks.</string>
-	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">The 2nd requirement is so that players who no longer use their accounts stop populating leaderboards.</string>
-	<string name="whyAreRatingHigher">Why are ratings different compared to other sites and organisations such as 81Dojo and Shogi Club 24?</string>
-	<string name="whyAreRatingHigherExplanation">It is best not to think of ratings as absolute numbers, or compare them against other organisations. Different organisations have different levels of players, different rating systems (Elo, Glicko, Glicko-2, or a modified version of the aforementioned). These factors can drastically affect the absolute numbers (ratings).
+	<string name="howDoLeaderoardsWork">排行榜是怎麼運作的？</string>
+	<string name="inOrderToAppearsYouMust">要登上%1$s，您必須符合以下條件：</string>
+	<string name="ratingLeaderboards">評級排行榜</string>
+	<string name="havePlayedARatedGameAtLeastOneMonthAgo">最近一個月內在這個評級類別中至少下過一局計分對局。</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">標準將棋的評級偏差不超過 %1$s，變體將棋的評級偏差不超過 %2$s。</string>
+	<string name="beInTopTen">在這個評級類別中進入前 10 名。</string>
+	<string name="clickHereRatingRanks">點此查看評級與段級位的對照表。</string>
+	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">第 2 項條件是為了避免已不再使用帳號的棋手一直留在排行榜上。</string>
+	<string name="whyAreRatingHigher">為什麼 Lishogi 的評級和 81Dojo、Shogi Club 24 等其他網站或組織的評級不同？</string>
+	<string name="whyAreRatingHigherExplanation">最好別把評級當成絕對數值，也別直接拿來和其他組織的評級比較。各組織的棋手實力分布不同，採用的評級系統也各有差異（例如 Elo、Glicko、Glicko-2 或這些系統的改良版）。這些因素都會大幅影響評級的數值。
 
-It\'s best to think of ratings as \"relative\" figures (as opposed to \"absolute\" figures): Within a pool of players, their relative differences in ratings will help you estimate who will win/draw/lose, and how often. Saying \"I have X rating\" means nothing unless there are other players to compare that rating to.</string>
-	<string name="howToHideRatingWhilePlaying">如何在奕棋時隱藏評分?</string>
-	<string name="enableZenMode">Enable Zen-mode in the %1$s, or by pressing %2$s during a game.</string>
+評級的意義在於相對高低。在同一群棋手中，從彼此的評級差距，可以推估誰的勝算較大，以及勝、和、負的機率各是多少。如果沒有其他棋手可供比較，光說「我的評級是 X」並沒有意義。</string>
+	<string name="howToHideRatingWhilePlaying">如何在對局時隱藏評級？</string>
+	<string name="enableZenMode">您可以在「%1$s」中啟用禪意模式，或在對局時按下 %2$s 鍵。</string>
 	<string name="displayPreferences">顯示設定</string>
-	<string name="connexionLostCanIGetMyRatingBack">我因為斷線或lag而導致我輸了。我可以加回我的分數嗎?</string>
-	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Unfortunately, we cannot give back rating points for games lost due to lag or disconnection, regardless of whether the problem was at your end or our end. The latter is very rare though. Also note that when Lishogi restarts and you lose on time because of that, we abort the game to prevent an unfair loss.</string>
-	<string name="howToThreeDots">如何...</string>
-	<string name="enableDisableNotificationPopUps">Enable or disable notification popups?</string>
-	<string name="viewSiteInformationPopUp">View site information popup</string>
-	<string name="lishogiCanOptionnalySendPopUps">Lishogi can optionally send popup notifications, for example when it is your turn or you received a private message.
+	<string name="connexionLostCanIGetMyRatingBack">我因為延遲或斷線輸了棋，可以拿回被扣的評級分數嗎？</string>
+	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">很遺憾，如果您因為延遲或斷線而輸棋，無論問題出在您這邊還是我們這邊，我們都無法退還被扣的評級分數。不過，問題出在我們這邊的情況非常少見。另外，如果您因為 Lishogi 重新啟動而超時，我們會中止該局，以免您因此被判負。</string>
+	<string name="howToThreeDots">操作說明</string>
+	<string name="enableDisableNotificationPopUps">如何開啟或關閉彈出式通知？</string>
+	<string name="viewSiteInformationPopUp">顯示網站資訊的彈出視窗</string>
+	<string name="lishogiCanOptionnalySendPopUps">您可以選擇讓 Lishogi 在輪到您走棋、收到私人訊息等情況下顯示彈出式通知。
 
-Click the lock icon next to the lishogi.org address in the URL bar of your browser.
+請點選瀏覽器網址列中 lishogi.org 旁邊的鎖頭圖示。
 
-Then select whether to allow or block notifications from Lishogi.</string>
+接著選擇要允許或封鎖來自 Lishogi 的通知。</string>
 </resources>

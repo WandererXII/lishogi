@@ -3,29 +3,29 @@
 	<string name="search">搜尋</string>
 	<string name="advancedSearch">進階搜尋</string>
 	<plurals name="searchInXGames">
-		<item quantity="other">搜尋 %s 盤棋</item>
+		<item quantity="other">在 %s 局將棋中搜尋</item>
 	</plurals>
 	<plurals name="xGamesFound">
-		<item quantity="other">找到了%s盤棋局</item>
+		<item quantity="other">找到 %s 筆對局紀錄</item>
 	</plurals>
 	<string name="opponentName">對手名稱</string>
 	<string name="loser">輸家</string>
 	<string name="from">從</string>
 	<string name="to">到</string>
-	<string name="humanOrComputer">不管您的對手是電腦或是其他玩家</string>
-	<string name="aiLevel">A.I等級</string>
+	<string name="humanOrComputer">對手是真人還是電腦</string>
+	<string name="aiLevel">電腦等級</string>
 	<string name="source">來源</string>
-	<string name="nbTurns">回合數</string>
+	<string name="nbTurns">手數</string>
 	<string name="result">結果</string>
-	<string name="winnerColor">獲勝方棋子顏色</string>
+	<string name="winnerColor">獲勝方</string>
 	<string name="date">日期</string>
-	<string name="moves">Moves</string>
+	<string name="moves">手數</string>
 	<string name="sortBy">排序條件</string>
 	<string name="analysis">分析</string>
-	<string name="onlyAnalysed">僅可進行有電腦分析的遊戲</string>
-	<string name="descending">Descending</string>
-	<string name="ascending">Ascending</string>
-	<string name="permalink">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
-	<string name="averageRatingHelp">The average rating of both players</string>
+	<string name="onlyAnalysed">僅顯示已有電腦分析的對局</string>
+	<string name="descending">遞減</string>
+	<string name="ascending">遞增</string>
+	<string name="permalink">永久連結</string>
+	<string name="oneSearchAtATime">請一次只進行一項搜尋。</string>
+	<string name="averageRatingHelp">雙方的平均評級</string>
 </resources>

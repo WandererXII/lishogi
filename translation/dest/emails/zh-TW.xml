@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">確認您的 lishogi.org 帳戶，%s</string>
-  <string name="emailConfirm_click">按一下連結以啟用您的 lishogi 帳戶:</string>
-  <string name="emailConfirm_ignore">如果您沒有向 lishogi 註冊，則可以安全地忽略此訊息。</string>
-  <string name="passwordReset_subject">重設您的 lishogi.org 密碼，%s</string>
-  <string name="passwordReset_intro">我們收到了重設您帳戶密碼的請求。</string>
-  <string name="passwordReset_clickOrIgnore">如果您提出此請求，請按一下下面的連結。如果沒有，您可以忽略此電子郵件。</string>
-  <string name="emailChange_subject">確認新的電子郵件地址，%s</string>
+  <string name="emailConfirm_subject">%s，請確認您的 lishogi.org 帳號</string>
+  <string name="emailConfirm_click">請點選以下連結，啟用您的 Lishogi 帳號：</string>
+  <string name="emailConfirm_ignore">如果您沒有在 Lishogi 註冊帳號，請忽略這封信。</string>
+  <string name="passwordReset_subject">%s，請重設您的 lishogi.org 密碼</string>
+  <string name="passwordReset_intro">我們收到了重設您帳號密碼的要求。</string>
+  <string name="passwordReset_clickOrIgnore">如果這是您本人的要求，請點選下方連結。否則，請忽略這封信。</string>
+  <string name="emailChange_subject">%s，請確認您的新電子郵件地址</string>
   <string name="emailChange_intro">您已要求更改您的電子郵件地址。</string>
-  <string name="emailChange_click">要確認您是否能夠使用此電子郵件，請點擊以下連結:</string>
-  <string name="logInToLishogi">登入 lishogi.org， %s</string>
-  <string name="common_orPaste">(點擊無效？試著將連結貼上到您的瀏覽器！)</string>
-  <string name="common_note">這是一封與您使用 %s 相關的服務電子郵件。</string>
+  <string name="emailChange_click">請點選下方連結，確認您能使用這個電子郵件信箱：</string>
+  <string name="logInToLishogi">%s，請登入 lishogi.org</string>
+  <string name="common_orPaste">（點選連結沒反應嗎？請試著將連結貼到瀏覽器的網址列！）</string>
+  <string name="common_note">這封服務通知信與您使用 %s 有關。</string>
   <string name="common_contact">如需聯繫我們，請使用 %s。</string>
-  <string name="reopen_subject">Reopen your lishogi.org account: %s</string>
-  <string name="emailConfirm_action">Activate account</string>
+  <string name="reopen_subject">%s，重新啟用您的 lishogi.org 帳號</string>
+  <string name="emailConfirm_action">啟用帳號</string>
 </resources>
