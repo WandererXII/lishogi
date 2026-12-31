@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="activity">Activité</string>
-  <string name="hostedALiveStream">A hébergé une diffusion en direct</string>
+  <string name="hostedALiveStream">A animé un direct</string>
   <plurals name="supportedNbMonths">
     <item quantity="one">A soutenu lishogi.org pendant %1$s mois en tant que %2$s</item>
     <item quantity="other">A soutenu lishogi.org pendant %1$s mois en tant que %2$s</item>
@@ -11,8 +11,8 @@
     <item quantity="other">A résolu %s problèmes tactiques</item>
   </plurals>
   <plurals name="playedNbGames">
-    <item quantity="one">A joué %1$s partie de %2$s</item>
-    <item quantity="other">A joué %1$s parties de %2$s</item>
+    <item quantity="one">A joué %1$s partie (%2$s)</item>
+    <item quantity="other">A joué %1$s parties (%2$s)</item>
   </plurals>
   <plurals name="postedNbMessages">
     <item quantity="one">A posté %1$s message dans %2$s</item>
@@ -27,20 +27,20 @@
     <item quantity="other">dans %1$s parties par correspondance</item>
   </plurals>
   <plurals name="completedNbGames">
-    <item quantity="one">%s partie par correspondance terminée</item>
-    <item quantity="other">%s parties par correspondance terminées</item>
+    <item quantity="one">A terminé %s partie par correspondance</item>
+    <item quantity="other">A terminé %s parties par correspondance</item>
   </plurals>
   <plurals name="followedNbPlayers">
     <item quantity="one">A commencé à suivre %s joueur</item>
     <item quantity="other">A commencé à suivre %s joueurs</item>
   </plurals>
   <plurals name="gainedNbFollowers">
-    <item quantity="one">A obtenu %s nouveau suiveur</item>
-    <item quantity="other">A gagné %s nouveaux suiveurs</item>
+    <item quantity="one">A gagné %s abonné</item>
+    <item quantity="other">A gagné %s abonnés</item>
   </plurals>
   <plurals name="hostedNbSimuls">
-    <item quantity="one">A hébergé %s simultanée</item>
-    <item quantity="other">A hébergé %s simultanées</item>
+    <item quantity="one">A donné %s simultanée</item>
+    <item quantity="other">A donné %s simultanées</item>
   </plurals>
   <plurals name="joinedNbSimuls">
     <item quantity="one">A participé à %s simultanée</item>
@@ -48,17 +48,17 @@
   </plurals>
   <plurals name="createdNbStudies">
     <item quantity="one">A créé %s nouvelle étude</item>
-    <item quantity="other">%s nouvelles études créées</item>
+    <item quantity="other">A créé %s nouvelles études</item>
   </plurals>
   <plurals name="competedInNbTournaments">
     <item quantity="one">A participé à %s tournoi</item>
     <item quantity="other">A participé à %s tournois</item>
   </plurals>
   <plurals name="rankedInTournament">
-    <item quantity="one">Classé #%1$s (pourcentage: %2$s%%) avec %3$s partie en %4$s</item>
-    <item quantity="other">Classé #%1$s (pourcentage: %2$s%%) avec %3$s parties en %4$s</item>
+    <item quantity="one">Rang n° %1$s (top %2$s %%) après %3$s partie dans le tournoi %4$s</item>
+    <item quantity="other">Rang n° %1$s (top %2$s %%) après %3$s parties dans le tournoi %4$s</item>
   </plurals>
-  <string name="signedUp">S\'est inscrit(e) à lishogi.org</string>
+  <string name="signedUp">A créé un compte sur lishogi.org</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">A rejoint %s équipe</item>
     <item quantity="other">A rejoint %s équipes</item>

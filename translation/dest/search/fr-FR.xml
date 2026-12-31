@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="search">Recherche</string>
+	<string name="search">Rechercher</string>
 	<string name="advancedSearch">Recherche avancée</string>
 	<plurals name="searchInXGames">
 		<item quantity="one">Rechercher dans %s partie de shogi</item>
@@ -14,20 +14,20 @@
 	<string name="loser">Perdant</string>
 	<string name="from">De</string>
 	<string name="to">À</string>
-	<string name="humanOrComputer">Si l\'adversaire du joueur était humain ou ordinateur</string>
+	<string name="humanOrComputer">L’adversaire était-il un humain ou un ordinateur ?</string>
 	<string name="aiLevel">Niveau de l\'IA</string>
 	<string name="source">Source</string>
 	<string name="nbTurns">Nombre de coups</string>
 	<string name="result">Résultat</string>
-	<string name="winnerColor">Couleur du vainqueur</string>
+	<string name="winnerColor">Camp vainqueur</string>
 	<string name="date">Date</string>
 	<string name="moves">Coups</string>
 	<string name="sortBy">Trier par</string>
 	<string name="analysis">Analyse</string>
-	<string name="onlyAnalysed">N\'afficher que les parties où l\'analyse de l\'ordinateur est disponible</string>
-	<string name="descending">Descendant</string>
-	<string name="ascending">Ascendant</string>
-	<string name="permalink">Permalink</string>
-	<string name="oneSearchAtATime">Please only send one search request at a time.</string>
-	<string name="averageRatingHelp">The average rating of both players</string>
+	<string name="onlyAnalysed">Afficher uniquement les parties pour lesquelles une analyse par ordinateur est disponible</string>
+	<string name="descending">Ordre décroissant</string>
+	<string name="ascending">Ordre croissant</string>
+	<string name="permalink">Lien permanent</string>
+	<string name="oneSearchAtATime">Veuillez lancer une seule recherche à la fois.</string>
+	<string name="averageRatingHelp">Moyenne des classements des deux joueurs</string>
 </resources>

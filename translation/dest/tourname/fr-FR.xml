@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="hourlyX">%s Horaire</string>
-  <string name="dailyX">%s Journalière</string>
-  <string name="easternX">%s de l\'Est</string>
-  <string name="weeklyX">%s hebdomadaire</string>
-  <string name="monthlyX">%s mensuel</string>
-  <string name="yearlyX">%s annuelle</string>
+  <string name="hourlyX">%s de l’heure</string>
+  <string name="dailyX">%s du jour</string>
+  <string name="easternX">%s (Asie)</string>
+  <string name="weeklyX">%s de la semaine</string>
+  <string name="monthlyX">%s du mois</string>
+  <string name="yearlyX">%s de l’année</string>
   <string name="xShield">Bouclier %s</string>
-  <string name="xTeamBattle">Match en équipe %s</string>
-  <string name="weekendX">Week-end %s</string>
-  <string name="xArena">Arène de %s</string>
-  <string name="xRobin">%s Round-Robin</string>
-  <string name="xRevolution">%s Revolution</string>
+  <string name="xTeamBattle">Bataille par équipes – %s</string>
+  <string name="weekendX">%s du week-end</string>
+  <string name="xArena">Arène – %s</string>
+  <string name="xRobin">Tournoi toutes rondes – %s</string>
+  <string name="xRevolution">Révolution %s</string>
 </resources>

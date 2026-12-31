@@ -3,7 +3,7 @@
   <string name="settings">Paramètres</string>
   <string name="closeAccount">Fermer votre compte</string>
   <string name="closingIsDefinitive">Voulez-vous vraiment fermer votre compte ?</string>
-  <string name="cantOpenSimilarAccount">Vous ne serez pas autorisé à ouvrir un nouveau compte avec le même nom, même si la casse est différente.</string>
+  <string name="cantOpenSimilarAccount">Vous ne pourrez pas ouvrir de nouveau compte sous le même nom, même en changeant les majuscules et les minuscules.</string>
   <string name="changedMindDoNotCloseAccount">J\'ai changé d\'avis, ne fermez pas mon compte</string>
   <string name="closeAccountExplanation">Voulez-vous vraiment fermer votre compte ? Vous ne pourrez plus vous connecter. Si vous changez d’avis par la suite, vous pourrez rouvrir votre compte avec l’adresse e-mail qui lui est associée, sauf si le compte a fait l’objet de restrictions ou si cette adresse est alors utilisée par un autre compte.</string>
   <string name="thisAccountIsClosed">Ce compte a été fermé.</string>

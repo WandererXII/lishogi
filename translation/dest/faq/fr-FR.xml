@@ -1,73 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="faqAbbreviation">FAQ</string>
-	<string name="frequentlyAskedQuestions">Foire Aux Questions</string>
+	<string name="frequentlyAskedQuestions">Foire aux questions</string>
 	<string name="howCanIContributeToLishogi">Comment puis-je contribuer à Lishogi ?</string>
-	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi est alimenté par les dons de mécènes et les efforts d\'une équipe de bénévoles.</string>
+	<string name="lishogiPoweredByDonationsAndVolunteers">Lishogi fonctionne grâce aux dons de ses mécènes et au travail d’une équipe de bénévoles.</string>
 	<string name="beingAPatron">Devenir mécène</string>
-	<string name="otherWaysToContribute">Voici de nombreuses autres façons vous pourriez contribuer à Lishogi.</string>
+	<string name="otherWaysToContribute">Voici bien d’autres façons de contribuer à Lishogi.</string>
 	<string name="fairPlay">Le fair-play</string>
-	<string name="whyFlaggedRatingManipulationOrCheater">Pourquoi suis-je signalé pour une manipulation artificielle de la notation (défaites intentionnelles ou augmentation artificielle) ou pour assistance informatique ?</string>
-	<string name="cheatDetectionMethods">Lishogi dispose de solides méthodes de détection et d\'un processus très complet pour examiner toutes les preuves et prendre une décision. Le processus implique souvent de nombreux modérateurs et peut prendre beaucoup de temps. À part la marque elle-même, nous n\'entrerons pas dans les détails des preuves ou du processus de décision pour les cas individuels. Cela permettrait d\'éviter plus facilement la détection à l\'avenir, et serait une invitation à des débats improductifs. Ce temps et ces efforts seraient mieux utilisés pour d\'autres affaires importantes. Les utilisateurs peuvent faire appel en envoyant un courriel à %1$s, mais les décisions sont rarement annulées.</string>
-	<string name="whenAmIEligibleRatinRefund">Quand puis-je bénéficier du remboursement automatique de la notation subie par les tricheurs ?</string>
-	<string name="ratingRefundExplanation">Une minute après qu\'un joueur a été reconnu comme tricheur, ses 40 derniers jeux classés au cours des 3 derniers jours sont pris. Si vous êtes son adversaire dans ces parties, que vous avez perdu votre classement (en raison d\'une perte ou d\'un match nul) et que votre classement n\'était pas provisoire, vous obtenez un remboursement de votre classement. Le remboursement est plafonné en fonction de votre meilleur classement et de la progression de votre classement après le match.
-  (Par exemple, si votre classement a fortement augmenté après ces matchs, vous pourriez ne pas être remboursé ou ne l\'être que partiellement). Un remboursement n\'excédera jamais 150 points.</string>
-	<string name="preventLeavingGameWithoutResigning">Qu\'est-il fait aux joueurs qui quittent les parties sans abandonner ?</string>
-	<string name="leavingGameWithoutResigningExplanation">Si votre adversaire interrompt ou abandonne fréquemment les parties, il se voit interdire de jouer, ce qui signifie qu\'il est temporairement interdit de jouer. Cela n\'est pas indiqué publiquement sur leur profil. Si ce comportement se poursuit, la durée du bannissement augmente - et un comportement prolongé de cette nature peut entraîner la fermeture du compte.</string>
+	<string name="whyFlaggedRatingManipulationOrCheater">Pourquoi mon compte est-il signalé pour manipulation du classement (défaites volontaires ou hausse artificielle du classement) ou pour assistance informatique ?</string>
+	<string name="cheatDetectionMethods">Lishogi dispose de méthodes de détection efficaces. Avant toute décision, nous examinons minutieusement l’ensemble des preuves. Cet examen fait souvent intervenir plusieurs modérateurs et peut prendre beaucoup de temps. Pour chaque cas, nous nous limitons à la mention affichée sur le profil, sans détailler les preuves ni la façon dont la décision a été prise. Donner ces précisions aiderait les tricheurs à échapper à la détection et ouvrirait la voie à des débats stériles. Nous préférons consacrer ce temps et cette énergie à d’autres dossiers importants. Vous pouvez faire appel en écrivant à %1$s, mais les décisions sont rarement annulées.</string>
+	<string name="whenAmIEligibleRatinRefund">Dans quels cas puis-je récupérer automatiquement les points de classement perdus contre un tricheur ?</string>
+	<string name="ratingRefundExplanation">Une minute après avoir identifié un tricheur, Lishogi examine ses dernières parties classées, dans la limite de 40 parties. Seules les parties terminées qui ont commencé au cours des 7 derniers jours sont prises en compte. Si vous avez perdu des points de classement contre ce joueur dans l’une de ces parties et que votre classement n’était pas provisoire à ce moment-là, vous pouvez récupérer ces points.
+  Le nombre de points rendus dépend de votre meilleur classement avant ces pertes et de votre classement actuel. Si votre classement a beaucoup augmenté depuis, vous pourriez ne récupérer qu’une partie des points, voire aucun. Vous pouvez récupérer au maximum 150 points par catégorie de classement.</string>
+	<string name="preventLeavingGameWithoutResigning">Que risquent les joueurs qui quittent une partie sans abandonner ?</string>
+	<string name="leavingGameWithoutResigningExplanation">Si votre adversaire annule ou quitte fréquemment des parties, il lui est temporairement interdit de jouer. Cette sanction n’apparaît pas publiquement sur son profil. Si ce comportement persiste, la durée de l’interdiction augmente et le compte peut finir par être fermé.</string>
 	<string name="howCanIBecomeModerator">Comment puis-je devenir modérateur ?</string>
-	<string name="youCannotApply">Il n\'est pas possible de postuler pour devenir modérateur. Si nous rencontrons quelqu\'un qui nous semble être efficace comme modérateur, nous le contacterons directement.</string>
-	<string name="isCorrespondenceDifferent">Les parties par correspondance sont-elle différentes de celles du shogi normales ?</string>
-	<string name="youCanUseOpeningBookNoEngine">Sur Lishogi, la principale différence entre les règles des échecs par correspondance est qu\'un livre d\'ouverture est autorisé. L\'utilisation de moteurs est toujours interdite et entraînera le signalement d\'une assistance moteur. Bien que l\'ICCF autorise l\'utilisation des moteurs dans la correspondance, ce n\'est pas le cas du Lishogi.</string>
+	<string name="youCannotApply">Il n’est pas possible de présenter sa candidature. Si nous pensons qu’une personne conviendrait à ce rôle, nous la contactons directement.</string>
+	<string name="isCorrespondenceDifferent">En quoi le shogi par correspondance diffère-t-il du shogi en temps réel ?</string>
+	<string name="youCanUseOpeningBookNoEngine">Sur Lishogi, la principale différence est que vous pouvez consulter un répertoire d’ouvertures pendant une partie par correspondance. L’utilisation d’un moteur reste interdite et entraînera un signalement pour assistance informatique sur votre profil. Contrairement à l’ICCF, Lishogi n’autorise pas l’utilisation de moteurs dans les parties par correspondance.</string>
 	<string name="accounts">Comptes</string>
-	<string name="canIbecomeLM">Puis-je obtenir le titre Lishogi Master (LM) ?</string>
+	<string name="canIbecomeLM">Puis-je obtenir le titre de Lishogi Master (LM) ?</string>
 	<string name="noUpperCaseDot">Non.</string>
-	<string name="lMtitleComesToYouDoNotRequestIt">Ce titre honorifique n\'est pas officiel et n\'existe que sur Lishogi.
+	<string name="lMtitleComesToYouDoNotRequestIt">Ce titre honorifique n’est pas officiel et n’existe que sur Lishogi.
 
-Nous le décernons rarement à des joueurs très connus qui sont de bons citoyens de Lishogi, à notre discrétion. Ce n\'est pas vous qui allez au titre LM, c\'est le titre LM qui vient à vous. Si vous vous qualifiez, vous recevrez un message de notre part concernant ce titre et le choix de l\'accepter ou de le refuser.
+Nous le décernons à notre discrétion, en de rares occasions, à des joueurs de grande renommée dont le comportement sur Lishogi est exemplaire. Le titre de LM ne se demande pas, il vient à vous. Si nous vous le proposons, vous recevrez un message de notre part et pourrez l’accepter ou le refuser.
 
 Ne demandez pas le titre de LM.</string>
-	<string name="whatUsernameCanIchoose">Que peut être mon nom d\'utilisateur ?</string>
-	<string name="usernamesNotOffensive">En général, les noms d\'utilisateur ne doivent pas être : offensants, usurpant l\'identité de quelqu\'un d\'autre, ou publicitaires. Vous pouvez en savoir plus sur les %1$s.</string>
-	<string name="guidelines">lignes directrices</string>
+	<string name="whatUsernameCanIchoose">Quel nom d’utilisateur puis-je choisir ?</string>
+	<string name="usernamesNotOffensive">En règle générale, les noms d’utilisateur ne doivent pas être offensants, usurper l’identité d’autrui ni faire de publicité. Pour en savoir plus, consultez nos %1$s.</string>
+	<string name="guidelines">consignes</string>
 	<string name="lishogiRatings">Classements sur Lishogi</string>
 	<string name="whichRatingSystemUsedByLishogi">Quel système de classement utilise Lishogi ?</string>
-	<string name="ratingSystemUsedByLishogi">Les notations sont calculées selon la méthode de notation Glicko-2 développée par Mark Glickman. Il s\'agit d\'une méthode de notation très populaire, utilisée par un nombre important d\'organisations d\'échecs (la FIDE en est un contre-exemple notable, car elle utilise toujours le système de notation Elo, qui est dépassé).
+	<string name="ratingSystemUsedByLishogi">Les classements sont calculés selon la méthode Glicko-2, mise au point par Mark Glickman. Cette méthode très répandue est utilisée par de nombreuses organisations du monde des échecs. La FIDE fait figure d’exception puisqu’elle utilise encore le système Elo, aujourd’hui dépassé.
 
-Fondamentalement, les notations Glicko utilisent des \"intervalles de confiance\" pour calculer et représenter votre notation. Lorsque vous commencez à utiliser le site, votre cote commence à 1500 ± 700. Le 1500 représente votre note, et le 700 représente l\'intervalle de confiance.
+Le système Glicko utilise des « intervalles de confiance » pour calculer et présenter votre classement. À vos débuts sur le site, votre classement est de 1500 ± 700. Le nombre 1500 représente votre classement et la marge de 700 points de part et d’autre définit l’intervalle de confiance.
 
-Fondamentalement, le système est sûr à 90 % que votre note se situe entre 800 et 2200. Il est incroyablement incertain. C\'est pourquoi, lorsqu\'un joueur débute, sa cote change de façon très importante, potentiellement de plusieurs centaines de points à la fois. Mais après quelques matchs contre des joueurs établis, l\'intervalle de confiance se réduit et le nombre de points gagnés/perdus après chaque match diminue.
+Autrement dit, le système estime avec un degré de confiance de 90 % que votre classement se situe entre 800 et 2200. L’incertitude est donc très grande. C’est pourquoi, à vos débuts, votre classement peut varier considérablement, parfois de plusieurs centaines de points en une seule partie. Après quelques parties contre des joueurs au classement bien établi, l’intervalle de confiance se resserre et vous gagnez ou perdez moins de points à chaque partie.
 
-Il faut également noter que l\'intervalle de confiance augmente avec le temps. Cela vous permet de gagner/perdre des points plus rapidement pour correspondre à tout changement de votre niveau de compétence au cours de cette période.</string>
+L’intervalle de confiance s’élargit aussi avec le temps. Vous pouvez alors gagner ou perdre des points plus rapidement pour que votre classement reflète l’évolution de votre niveau.</string>
 	<string name="ratingSystemUsedByLishogiDraw">Les parties nulles n\'affectent pas le classement.</string>
-	<string name="whatIsProvisionalRating">Pourquoi y a-t-il un point d\'interrogation (?) à côté d\'un de mes classements ?</string>
-	<string name="provisionalRatingExplanation">Le point d\'interrogation indique que le classement est provisoire. Les raisons comprennent :</string>
-	<string name="notPlayedEnoughRatedGamesAgainstX">Le joueur n\'a pas encore terminé suffisamment de parties notées contre des %1$s dans la catégorie de notation.</string>
+	<string name="whatIsProvisionalRating">Pourquoi y a-t-il un point d’interrogation (?) à côté d’un classement ?</string>
+	<string name="provisionalRatingExplanation">Le point d’interrogation indique que le classement est provisoire. Voici quelques raisons possibles :</string>
+	<string name="notPlayedEnoughRatedGamesAgainstX">Dans cette catégorie, le joueur n’a pas encore terminé assez de parties classées contre des %1$s.</string>
 	<string name="similarOpponents">adversaires de niveau proche</string>
-	<string name="notPlayedRecently">Le joueur n\'a pas joué assez de parties récentes. Selon le nombre de parties que vous avez jouées, il peut s\'écouler environ un an d\'inactivité avant que votre classement ne redevienne provisoire.</string>
-	<string name="ratingDeviationMorethanOneHundredTen">Concrètement, cela signifie que l’écart de classement dans le système Glicko-2 est supérieur ou égal à 130. Cet écart indique le degré de confiance que le système accorde au classement. Plus l’écart est faible, plus le classement est stable.</string>
-	<string name="howDoLeaderoardsWork">Comment fonctionnent les classements et les listes des leaders ?</string>
-	<string name="inOrderToAppearsYouMust">Pour être sur la %1$s vous devez:</string>
-	<string name="ratingLeaderboards">classement des leaders</string>
-	<string name="havePlayedARatedGameAtLeastOneMonthAgo">Avoir joué une partie classée au cours du mois précédent pour ce classement</string>
-	<string name="ratingDeviationLowerThanXinShogiYinVariants">avoir un écart de classement inférieur ou égal à %1$s en shogi standard et à %2$s dans les variantes,</string>
-	<string name="beInTopTen">être dans le top 10 de ce classement.</string>
-	<string name="clickHereRatingRanks">Cliquez ici pour voir comment les classements sont liés aux niveaux.</string>
-	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">La deuxième exigence est pour que les joueurs qui n\'utilisent plus leur compte cessent de remplir les classements.</string>
-	<string name="whyAreRatingHigher">Pourquoi les notes sont-elles plus élevées que celles d\'autres sites et organisations tels que la FIDE, l\'USCF et la CPI ?</string>
-	<string name="whyAreRatingHigherExplanation">Il est préférable de ne pas considérer les notations comme des chiffres absolus, ni de les comparer à d\'autres organisations. Les différentes organisations ont différents niveaux d\'acteurs, différents systèmes de notation (Elo, Glicko, Glicko-2, ou une version modifiée de ce qui précède). Ces facteurs peuvent avoir une incidence considérable sur les chiffres absolus (notations).
+	<string name="notPlayedRecently">Le joueur n’a pas joué assez de parties récemment. Selon le nombre de parties que vous avez jouées, votre classement peut redevenir provisoire après environ un an d’inactivité.</string>
+	<string name="ratingDeviationMorethanOneHundredTen">Concrètement, cela signifie que l’écart-type du classement Glicko-2 est supérieur ou égal à 130. Cet écart-type indique le degré de confiance que le système accorde au classement. Plus il est faible, plus le classement est stable.</string>
+	<string name="howDoLeaderoardsWork">Comment sont établies les listes des meilleurs joueurs ?</string>
+	<string name="inOrderToAppearsYouMust">Pour figurer sur la %1$s, vous devez :</string>
+	<string name="ratingLeaderboards">liste des meilleurs joueurs</string>
+	<string name="havePlayedARatedGameAtLeastOneMonthAgo">avoir joué une partie classée dans cette catégorie au cours du dernier mois,</string>
+	<string name="ratingDeviationLowerThanXinShogiYinVariants">avoir un écart-type de classement inférieur ou égal à %1$s en shogi classique et à %2$s dans les variantes,</string>
+	<string name="beInTopTen">faire partie des 10 meilleurs joueurs de cette catégorie.</string>
+	<string name="clickHereRatingRanks">Cliquez ici pour voir à quels grades correspondent les classements.</string>
+	<string name="secondRequirementToStopOldPlayersTrustingLeaderboards">La deuxième condition évite que les joueurs inactifs continuent de figurer parmi les meilleurs joueurs.</string>
+	<string name="whyAreRatingHigher">Pourquoi les classements diffèrent-ils de ceux d’autres sites et organisations comme 81Dojo et Shogi Club 24 ?</string>
+	<string name="whyAreRatingHigherExplanation">Mieux vaut éviter de considérer les classements comme des valeurs absolues ou de les comparer d’une organisation à l’autre. Le niveau des joueurs et le système de classement utilisé (Elo, Glicko, Glicko-2 ou une version modifiée de l’un de ces systèmes) varient selon les organisations. Ces différences peuvent avoir une influence considérable sur les valeurs obtenues.
 
-Il est préférable de considérer les notations comme des chiffres \"relatifs\" (par opposition aux chiffres \"absolus\") : Au sein d\'un groupe de joueurs, les différences relatives de classement vous aideront à estimer qui gagnera, tirera ou perdra, et à quelle fréquence. Dire \"j\'ai une cote X\" ne signifie rien, sauf s\'il y a d\'autres joueurs avec lesquels comparer cette cote.</string>
-	<string name="howToHideRatingWhilePlaying">Comment cacher la côte tout en jouant ?</string>
-	<string name="enableZenMode">Activez le mode Zen dans les %1$s, ou en appuyant sur %2$s pendant une partie.</string>
+Les classements sont avant tout des valeurs relatives. Au sein d’un groupe de joueurs, les écarts de classement permettent d’estimer les chances de victoire, de nulle ou de défaite de chacun. Dire « J’ai un classement de X » n’a de sens que si l’on peut comparer ce classement à celui d’autres joueurs.</string>
+	<string name="howToHideRatingWhilePlaying">Comment masquer les classements pendant une partie ?</string>
+	<string name="enableZenMode">Activez le mode Zen dans les %1$s ou appuyez sur %2$s pendant une partie.</string>
 	<string name="displayPreferences">préférences d\'affichage</string>
-	<string name="connexionLostCanIGetMyRatingBack">J\'ai perdu une partie à cause d\'un décalage ou d\'une déconnexion. Puis-je récupérer mes points de classement ?</string>
-	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Malheureusement, nous ne pouvons pas rendre les points de classement pour les jeux perdus en raison d\'un retard ou d\'une déconnexion, que le problème soit de votre côté ou du nôtre. Ce dernier cas est cependant très rare. Notez également que lorsque Lishogi redémarre et que vous perdez du temps à cause de cela, nous interrompons le jeu pour éviter une perte injuste.</string>
+	<string name="connexionLostCanIGetMyRatingBack">J’ai perdu une partie à cause d’un problème de latence ou d’une déconnexion. Puis-je récupérer mes points de classement ?</string>
+	<string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Malheureusement, nous ne pouvons pas rendre les points de classement perdus à cause d’un problème de latence ou d’une déconnexion, que le problème vienne de votre côté ou du nôtre. Ce dernier cas est toutefois très rare. Si un redémarrage de Lishogi vous fait perdre au temps, nous annulons la partie pour vous éviter une défaite injuste.</string>
 	<string name="howToThreeDots">Comment...</string>
-	<string name="enableDisableNotificationPopUps">Activer ou désactiver les popups de notification ?</string>
-	<string name="viewSiteInformationPopUp">Voir les informations sur les popups du site</string>
-	<string name="lishogiCanOptionnalySendPopUps">Lishogi peut facultativement envoyer des notifications popup, par exemple lorsque c\'est votre tour ou que vous avez reçu un message privé.
+	<string name="enableDisableNotificationPopUps">Activer ou désactiver les notifications du navigateur ?</string>
+	<string name="viewSiteInformationPopUp">Fenêtre d’informations sur le site</string>
+	<string name="lishogiCanOptionnalySendPopUps">Si vous le souhaitez, Lishogi peut afficher des notifications dans votre navigateur, par exemple lorsque c’est à vous de jouer ou que vous recevez un message privé.
 
-Cliquez sur l\'icône du cadenas à côté de l\'adresse lishogi.org dans la barre URL de votre navigateur.
+Cliquez sur le cadenas à côté de lishogi.org dans la barre d’adresse de votre navigateur.
 
-Choisissez ensuite si vous souhaitez autoriser ou bloquer les notifications de Lishogi.</string>
+Choisissez ensuite d’autoriser ou de bloquer les notifications de Lishogi.</string>
 </resources>

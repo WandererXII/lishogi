@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLishogiLagging">Est-ce que Lishogi lag ?</string>
+  <string name="isLishogiLagging">Lishogi est-il lent ?</string>
   <string name="measurementInProgressThreeDot">Mesures en cours...</string>
   <string name="noAndYourNetworkIsGood">Non. Et votre connexion est bonne.</string>
-  <string name="noAndYourNetworkIsBad">Non. Et votre connexion est mauvaise.</string>
+  <string name="noAndYourNetworkIsBad">Non, mais votre connexion est mauvaise.</string>
   <string name="yesItWillBeFixedSoon">Oui. Ce sera bientôt rectifié !</string>
-  <string name="andNowTheLongAnswerLagComposedOfTwoValues">Et maintenant, la réponse développée ! Le lag d\'une partie est composé de deux valeurs indépendantes (une valeur plus petite indique une meilleure connexion) :</string>
-  <string name="lishogiServerLatency">Latence de Lishogi coté serveur</string>
-  <string name="lishogiServerLatencyExplanation">Le temps nécessaire pour traiter un coup sur le serveur. C\'est le même pour tout le monde, et il dépend uniquement de la charge du serveur. Plus le nombre de joueurs est important, plus il augmente, mais les développeurs de Lishogi font de leur mieux pour le maintenir au plus bas.</string>
+  <string name="andNowTheLongAnswerLagComposedOfTwoValues">Et maintenant, quelques précisions ! La latence en jeu dépend de deux valeurs indépendantes. Plus elles sont faibles, mieux c’est :</string>
+  <string name="lishogiServerLatency">Latence du serveur de Lishogi</string>
+  <string name="lishogiServerLatencyExplanation">C’est le temps que met le serveur à traiter un coup. Il est identique pour tout le monde et dépend uniquement de la charge du serveur. Il augmente avec le nombre de joueurs, mais les développeurs de Lishogi font de leur mieux pour le réduire au minimum. Il dépasse rarement 10 ms.</string>
   <string name="networkBetweenLishogiAndYou">Latence du réseau entre vous et Lishogi</string>
-  <string name="networkBetweenLishogiAndYouExplanation">Le temps nécessaire pour envoyer un coup de ordinateur vers le serveur Lishogi et recevoir la réponse. Il est spécifique à votre distance avec Lishogi et à la qualité de votre connexion Internet. Les développeurs de Lishogi ne peuvent pas améliorer votre wifi ou augmenter la vitesse de la lumière.</string>
+  <string name="networkBetweenLishogiAndYouExplanation">C’est le temps nécessaire pour envoyer un coup de votre ordinateur au serveur de Lishogi et en recevoir la réponse. Il dépend de la distance qui vous sépare du serveur, situé au Royaume-Uni, et de la qualité de votre connexion Internet. Les développeurs de Lishogi ne peuvent ni réparer votre Wi-Fi ni augmenter la vitesse de la lumière.</string>
   <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Vous pouvez trouver ces deux valeurs à tout moment, en cliquant sur votre nom d\'utilisateur dans la barre en haut de page.</string>
-  <string name="lagCompensation">Compensation du lag</string>
-  <string name="lagCompensationExplanation">Lishogi compense le lag réseau. Cela inclut le lag continu et les pics de lag occasionnels. Il y a des limites et des stratégies basées sur la cadence et sur le lag déjà compensé, de sorte que le résultat doive être raisonnable pour les deux joueurs. En conséquence, avoir un lag de réseau plus important que votre adversaire n\'est pas un handicap !</string>
-  <string name="pingInMs">Ping in milliseconds</string>
-  <string name="serverLatencyInMs">Server latency in milliseconds</string>
+  <string name="lagCompensation">Compensation de la latence</string>
+  <string name="lagCompensationExplanation">Lishogi compense la latence du réseau, qu’elle soit constante ou qu’elle se manifeste par des pics occasionnels. Pour que la compensation reste équitable pour les deux joueurs, le calcul et les limites appliquées tiennent compte de la cadence de jeu et du temps déjà compensé. Une latence plus élevée que celle de votre adversaire ne vous désavantage donc pas !</string>
+  <string name="pingInMs">Ping en millisecondes</string>
+  <string name="serverLatencyInMs">Latence du serveur en millisecondes</string>
 </resources>

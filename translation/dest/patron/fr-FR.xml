@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="donate">Faire un don</string>
-	<string name="lishogiPatron">Mécène Lishogi</string>
+	<string name="lishogiPatron">Mécène de Lishogi</string>
 	<string name="freeAccount">Compte gratuit</string>
-	<string name="becomePatron">Devenir un mécène de Lishogi</string>
-	<string name="xBecamePatron">%s est devenu un mécène de Lishogi</string>
+	<string name="becomePatron">Devenir mécène de Lishogi</string>
+	<string name="xBecamePatron">%s fait désormais partie des mécènes de Lishogi</string>
 	<string name="newPatrons">Nouveaux mécènes</string>
 	<string name="freeShogi">Le shogi gratuit pour tous, pour toujours !</string>
-	<string name="noAdsNoSubs">Pas de publicité, pas d\'abonnement, mais du code source ouvert et de la passion.</string>
+	<string name="noAdsNoSubs">Ni publicité ni abonnement, mais du logiciel libre et de la passion.</string>
 	<string name="thankYou">Merci pour votre don !</string>
 	<string name="youHaveLifetime">Vous avez un compte mécène à vie ! C\'est génial !</string>
 	<string name="patronUntil">Vous avez un compte mécène jusqu\'au %s.</string>
-	<string name="ifNotRenewed">Si non renouvelé, votre compte ne sera plus un mécène.</string>
-	<string name="weRelyOnSupport">Nous comptons sur le soutien de personnes comme vous pour rendre cela possible. Si vous aimez utiliser Lishogi, pensez à nous soutenir en faisant un don et en devenant un mécène !</string>
-	<string name="donationSupport">Si vous voulez supporter Lishogi et son développement open source, vous pouvez faire un don ! Vous ne recevrez rien en retour, car Lishogi traite également tous ses utilisateurs, mais votre don sera très apprécié !</string>
+	<string name="ifNotRenewed">Sans renouvellement, votre compte redeviendra alors un compte gratuit.</string>
+	<string name="weRelyOnSupport">C’est grâce au soutien de personnes comme vous que tout cela est possible. Si vous aimez Lishogi, pensez à faire un don pour devenir mécène !</string>
+	<string name="donationSupport">Pour soutenir Lishogi et le développement de logiciels libres, pensez à faire un don ! Nous traitons tous les utilisateurs de la même façon, donc votre don ne donne droit à aucune contrepartie, mais il nous sera très précieux !</string>
 	<string name="lifetime">À vie</string>
-	<string name="payLifetimeOnce">Payez %s une fois. Devenez un mécène de Lishogi pour toujours !</string>
-	<string name="makeExtraDonation">Faire un don supplémentaire?</string>
+	<string name="payLifetimeOnce">Versez %s en une seule fois et devenez mécène de Lishogi à vie !</string>
+	<string name="makeExtraDonation">Faire un don supplémentaire ?</string>
 	<string name="monthly">Mensuel</string>
-	<string name="recurringBilling">Facturation récurrente, renouvellement de vos ailes de mécène tous les mois.</string>
+	<string name="recurringBilling">Votre don est prélevé chaque mois et vos ailes de mécène sont renouvelées automatiquement.</string>
 	<string name="onetime">Unique</string>
 	<string name="singleDonation">Un don unique qui vous accorde les ailes de mécène pendant un mois.</string>
-	<string name="otherAmount">Autres</string>
+	<string name="otherAmount">Autre montant</string>
 	<string name="pleaseEnterAmount">Veuillez saisir un montant en USD</string>
 	<string name="withPaypal">PayPal</string>
-	<string name="weAreSmallTeam">Nous sommes une petite équipe, ainsi votre soutien fait une énorme différence !</string>
-	<string name="celebratedPatrons">Les mécènes illustres qui rendent Lishogi possible</string>
-	<string name="changeMonthlySupport">Puis-je changer/annuler mon soutien mensuel ?</string>
-	<string name="changeOrContact">Oui, à n\'importe quel moment, depuis cette page.
-Ou vous pouvez %s.</string>
+	<string name="weAreSmallTeam">Nous sommes une petite équipe et votre soutien fait toute la différence !</string>
+	<string name="celebratedPatrons">À l’honneur, les mécènes qui rendent Lishogi possible</string>
+	<string name="changeMonthlySupport">Puis-je modifier ou annuler mon don mensuel ?</string>
+	<string name="changeOrContact">Oui, à tout moment sur PayPal ou Patreon.
+Vous pouvez aussi %s.</string>
 	<string name="contactSupport">contacter l\'assistance de Lishogi</string>
-	<string name="otherMethods">Y a-t-il d\'autres moyens pour donner ?</string>
+	<string name="otherMethods">Existe-t-il d’autres moyens de faire un don ?</string>
 	<string name="patronFeatures">Certaines fonctionnalités sont-elles réservées aux mécènes ?</string>
-	<string name="noPatronFeatures">Non, parce que Lishogi est entièrement gratuit, pour toujours et pour tout le monde. C\'est une promesse.
-Cependant, les mécènes sont distingués au moyen d\'une nouvelle icône de profil très sympa.</string>
+	<string name="noPatronFeatures">Non, Lishogi est et restera entièrement gratuit pour tout le monde. C’est une promesse.
+Les mécènes peuvent tout de même afficher fièrement une nouvelle icône sur leur profil !</string>
 	<string name="featuresComparison">Voir la comparaison détaillée des fonctionnalités</string>
-	<string name="tyvm">Merci infiniment pour votre soutien !</string>
-	<string name="transactionCompleted">Votre transaction a été complétée et un reçu de votre don vous a été envoyé.</string>
-	<string name="permanentPatron">Vous avez maintenant un compte Patron permanent.</string>
+	<string name="tyvm">Merci infiniment pour votre aide ! Vous êtes formidable !</string>
+	<string name="transactionCompleted">Votre paiement a bien été effectué. Nous vous avons envoyé le reçu de votre don par e-mail.</string>
+	<string name="permanentPatron">Vous avez maintenant un compte mécène permanent.</string>
 	<string name="checkOutProfile">Consultez votre page de profil !</string>
-	<string name="nowLifetime">Vous êtes maintenant un mécène de Lishogi à vie !</string>
-	<string name="nowOneMonth">Vous êtes maintenant un mécène de Lishogi pour un mois !</string>
-	<string name="justBecamePatron">Vous venez de devenir un Mécène de lishogi.</string>
-	<string name="downgradeNextMonth">Dans un mois, vous NE serez PAS à nouveau débité, et votre compte Lishogi redeviendra un compte ordinaire.</string>
+	<string name="nowLifetime">Vous êtes désormais mécène de Lishogi à vie !</string>
+	<string name="nowOneMonth">Vous êtes désormais mécène de Lishogi pour un mois !</string>
+	<string name="justBecamePatron">Vous venez de devenir mécène de Lishogi.</string>
+	<string name="downgradeNextMonth">Dans un mois, il n’y aura AUCUN nouveau prélèvement et votre compte Lishogi redeviendra un compte ordinaire.</string>
 	<string name="donationPolicy">Politique de don</string>
 	<string name="expired">Statut de mécène expiré</string>
 	<string name="considerRenewing">Songez à le renouveler !</string>
-	<string name="youSupportThroughPatreon">You support Lishogi through Patreon.</string>
-	<string name="patreonDonationsHandledManually">Donations through Patreon will be handled manually within a few days.</string>
-	<string name="patronSinceX">Patron since %s</string>
+	<string name="youSupportThroughPatreon">Vous soutenez Lishogi via Patreon.</string>
+	<string name="patreonDonationsHandledManually">Les dons effectués via Patreon seront traités manuellement dans un délai de quelques jours.</string>
+	<string name="patronSinceX">Mécène depuis le %s</string>
 </resources>

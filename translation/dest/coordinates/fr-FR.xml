@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="coordinates">Coordonnées</string>
-	<string name="coordinateTraining">Entrainement des coordonnées</string>
-	<string name="averageScoreAsXY">Moyenne %1$s: %2$s</string>
-	<string name="knowingTheShogiBoard">Connaître les coordonnées des cases du shogiban est une compétence clé :</string>
+	<string name="coordinateTraining">Entraînement aux coordonnées</string>
+	<string name="averageScoreAsXY">Score moyen (%1$s) : %2$s</string>
+	<string name="knowingTheShogiBoard">Au shogi, il est essentiel de connaître les coordonnées des cases du plateau :</string>
 	<string name="mostShogiCourses">Tous les cours et les exercices de shogi utilisent un système de notation. Vous pouvez choisir entre le système japonais et le système occidental.</string>
-	<string name="talkToYourShogiFriends">Cela facilite la communication avec vos amis, puisque vous comprenez tous les deux \"la langue du shogi\".</string>
-	<string name="youCanAnalyseAGameMoreEffectively">L\'analyse des parties est facilité si vous visualisez l\'emplacement des cases.</string>
-	<string name="aSquareNameAppears">Les coordonnées d\'une case apparaissent sur l\'échiquier, à vous de cliquer sur son emplacement correct. Vous avez 30 secondes pour trouver un maximum de cases possibles !</string>
-	<string name="startTraining">Démarrer l\'entrainement</string>
-	<string name="stopTraining">Stop training</string>
+	<string name="talkToYourShogiFriends">Vous échangez plus facilement avec vos amis, car vous parlez tous le « langage du shogi ».</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Vous pouvez analyser une partie plus efficacement si vous repérez vite les cases à partir de leurs coordonnées.</string>
+	<string name="aSquareNameAppears">Des coordonnées s’affichent sur le plateau. Cliquez sur la case correspondante. Vous avez 30 secondes pour trouver le plus de cases possible !</string>
+	<string name="startTraining">Démarrer l’entraînement</string>
+	<string name="stopTraining">Arrêter l’entraînement</string>
 </resources>

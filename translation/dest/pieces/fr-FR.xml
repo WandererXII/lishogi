@@ -12,11 +12,11 @@
   <string name="promotedlance">Lance promue</string>
   <string name="promotedknight">Cavalier promu</string>
   <string name="promotedsilver">Argent promu</string>
-  <string name="horse">Pégase</string>
+  <string name="horse">Cheval-dragon</string>
   <string name="dragon">Dragon</string>
   <string name="promotedpawn">Pion promu</string>
   <string name="leopard">Léopard</string>
-  <string name="copper">Bronze</string>
+  <string name="copper">Cuivre</string>
   <string name="elephant">Éléphant</string>
   <string name="chariot">Chariot</string>
   <string name="tiger">Tigre</string>
@@ -36,7 +36,7 @@
   <string name="rookpromoted">Tour promue</string>
   <string name="prince">Prince</string>
   <string name="whale">Baleine</string>
-  <string name="horsepromoted">Pégase promu</string>
+  <string name="horsepromoted">Cheval-dragon promu</string>
   <string name="elephantpromoted">Éléphant promu</string>
   <string name="stag">Cerf</string>
   <string name="boar">Sanglier</string>
