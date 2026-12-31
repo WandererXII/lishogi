@@ -20,24 +20,23 @@
 
     &.clickable {
       cursor: pointer;
-
-      &:hover {
-        background: theme.$c-bg-zebra;
-      }
     }
   }
 
-  &.victorious .status.clickable:hover {
+  &:not(.active) .status.clickable:hover {
+    background: theme.$c-bg-zebra;
+  }
+
+  &.victorious:not(.active) .status.clickable:hover {
     background: theme.$m-good_bg-box_mix_10;
   }
 
-  &.defeated .status.clickable:hover {
+  &.defeated:not(.active) .status.clickable:hover {
     background: theme.$m-bad_bg-box_mix_10;
   }
 
   &.active .status {
     background: theme.$m-primary_bg-box_mix_20;
-    font-weight: bold;
   }
 
   &.active.victorious .status {
