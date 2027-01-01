@@ -5,7 +5,6 @@ import scala.concurrent.duration._
 
 import akka.actor._
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 
 import lila.common.Bus
 import lila.common.LilaStream
@@ -132,18 +131,18 @@ final private[round] class Titivate(
 
             case Some(clock) if clock.isRunning =>
               val minutes = clock.estimateTotalSeconds / 60
-              gameRepo.setCheckAt(game, DateTime.now plusMinutes minutes).void
+              gameRepo.setCheckAt(game, nowInstant plusMinutes minutes).void
 
             case Some(_) =>
               val hours = Game.unplayedHours
-              gameRepo.setCheckAt(game, DateTime.now plusHours hours).void
+              gameRepo.setCheckAt(game, nowInstant plusHours hours).void
 
             case None =>
               val hours = game.daysPerTurn.fold(
                 if (game.hasAi) Game.aiAbandonedHours
                 else Game.abandonedDays * 24,
               )(_ * 24)
-              gameRepo.setCheckAt(game, DateTime.now plusHours hours).void
+              gameRepo.setCheckAt(game, nowInstant plusHours hours).void
           }
       }
   }

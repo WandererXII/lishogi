@@ -1,7 +1,6 @@
 package lila.game
 
 import cats.data.Validated
-import org.joda.time.DateTime
 
 import shogi.Replay
 
@@ -47,7 +46,7 @@ object Rewind {
                 rewound.adjustTo(color, clk).adjustTo(!color, clk)
               }
             },
-          movedAt = DateTime.now,
+          movedAt = nowInstant,
         )
         Progress(game, newGame)
       }

@@ -6,7 +6,6 @@ import play.api.libs.json._
 
 import akka.actor._
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 
 import lila.challenge.Challenge
 import lila.common.Bus
@@ -93,9 +92,9 @@ final class EventStream(
         case SetOnline =>
           onlineApiUsers.setOnline(me.id)
 
-          if (lastSetSeenAt isBefore DateTime.now.minusMinutes(10)) {
+          if (lastSetSeenAt isBefore nowInstant.minusMinutes(10)) {
             userRepo setSeenAt me.id
-            lastSetSeenAt = DateTime.now
+            lastSetSeenAt = nowInstant
           }
 
           context.system.scheduler

@@ -1,11 +1,12 @@
 package lila.user
 
-import org.joda.time.DateTime
-import org.joda.time.Months
+import java.time.Instant
+
+import lila.common.LilaTime
 
 case class Plan(
     active: Boolean,
-    since: Option[DateTime],
+    since: Option[Instant],
 ) {
 
   def disable = copy(active = false)
@@ -13,26 +14,25 @@ case class Plan(
   def enable =
     copy(
       active = true,
-      since = since orElse DateTime.now.some,
+      since = since orElse nowInstant.some,
     )
 
   def isEmpty = !active && since.isEmpty
 
   def nonEmpty = !isEmpty option this
 
-  def sinceDate = since | DateTime.now
+  def sinceDate = since | nowInstant
 
   def months: Int =
     since.fold(0) { s =>
-      (Months.monthsBetween(s, DateTime.now).getMonths + 1) atLeast 1
+      (LilaTime.monthsBetween(s, nowInstant) + 1) atLeast 1
     }
 }
 
 object Plan {
 
   val empty = Plan(active = false, none)
-  def start = Plan(active = true, DateTime.now.some)
+  def start = Plan(active = true, nowInstant.some)
 
-  import lila.db.dsl._
   private[user] val planBSONHandler = reactivemongo.api.bson.Macros.handler[Plan]
 }

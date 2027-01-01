@@ -1,8 +1,8 @@
 package lila.article
 
-import play.api.i18n.Lang
+import java.time.Instant
 
-import org.joda.time.DateTime
+import play.api.i18n.Lang
 
 import lila.i18n.I18nKeys
 import lila.user.User
@@ -16,9 +16,9 @@ case class Article(
     state: Article.State,
     approvedBy: Option[User.ID],
     rankBoost: Int,
-    createdAt: DateTime,
-    updatedAt: DateTime,
-    publishedAt: Option[DateTime],
+    createdAt: Instant,
+    updatedAt: Instant,
+    publishedAt: Option[Instant],
     systemKey: Option[String], // for system pages
 ) {
 
@@ -44,7 +44,7 @@ case class Article(
 
   def isSystemPage: Boolean = systemKey.isDefined
 
-  def editable = isSystemPage || publishedAt.fold(true)(d => d isAfter DateTime.now.minusDays(14))
+  def editable = isSystemPage || publishedAt.fold(true)(d => d isAfter nowInstant.minusDays(14))
 
   def translatable = isSystemPage || langCodes.size < Article.Lang.Max
 
@@ -158,8 +158,8 @@ object Article {
 
   }
 
-  type Rank = DateTime
-  def calculateRank(likes: Int, publishedAt: DateTime, boost: Int): Rank =
+  type Rank = Instant
+  def calculateRank(likes: Int, publishedAt: Instant, boost: Int): Rank =
     publishedAt.plusDays(likes + boost)
 
   case class Preview(
@@ -168,8 +168,8 @@ object Article {
       translations: Map[Article.Lang.Code, Content.Meta],
       categories: List[Article.Category],
       state: Article.State,
-      publishedAt: Option[DateTime],
-      updatedAt: DateTime,
+      publishedAt: Option[Instant],
+      updatedAt: Instant,
       systemKey: Option[String],
   ) {
 

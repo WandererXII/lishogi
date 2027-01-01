@@ -10,7 +10,7 @@ import lila.tree.Eval._
 
 final class StartEvalTest extends Specification {
 
-  private val now = org.joda.time.DateTime.now
+  private val now = nowInstant
 
   private def ana(startPly: Int, infos: List[Info], startEval: Option[Eval]) =
     Analysis("abcdefgh", None, Set.empty, infos, startPly, None, None, now, startEval)

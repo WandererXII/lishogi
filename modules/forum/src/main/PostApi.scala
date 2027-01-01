@@ -3,7 +3,6 @@ package lila.forum
 import scala.util.chaining._
 
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 
 import lila.common.Bus
@@ -109,7 +108,7 @@ final class PostApi(
     else if (!post.canStillBeEdited || post.shadowbannedSince(user))
       fuccess(Left(trans.postCannotBeEdited))
     else {
-      val edited  = post.editPost(DateTime.now, spam replace newText)
+      val edited  = post.editPost(nowInstant, spam replace newText)
       val changed = edited.text != post.text
       for {
         lang  <- changed ?? detectLanguage.ifAvailable(newText)
@@ -299,7 +298,7 @@ final class PostApi(
         $doc(
           "topicId" -> topic.id,
           "number" $gt (newPostNumber - 10),
-          "createdAt" $gt DateTime.now.minusDays(5),
+          "createdAt" $gt nowInstant.minusDays(5),
         ),
         ReadPreference.secondaryPreferred,
       )
@@ -312,7 +311,7 @@ final class PostApi(
         .one(
           $doc("userId" -> user.id),
           $unset("userId", "editHistory", "lang", "ip") ++
-            $set("text" -> "", "erasedAt" -> DateTime.now),
+            $set("text" -> "", "erasedAt" -> nowInstant),
           multi = true,
         )
     } yield {

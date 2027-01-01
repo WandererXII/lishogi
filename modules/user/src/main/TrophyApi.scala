@@ -2,7 +2,6 @@ package lila.user
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.common.Icons
@@ -55,7 +54,7 @@ final class TrophyApi(
           icon = Icons.agent.some,
           order = 100,
         ),
-        date = org.joda.time.DateTime.now,
+        date = nowInstant,
         url = none,
       ),
       isDev option Trophy(
@@ -69,7 +68,7 @@ final class TrophyApi(
           icon = Icons.tools.some,
           order = 101,
         ),
-        date = org.joda.time.DateTime.now,
+        date = nowInstant,
         url = none,
       ),
       isVerified option Trophy(
@@ -83,7 +82,7 @@ final class TrophyApi(
           icon = Icons.toriGate.some,
           order = 102,
         ),
-        date = org.joda.time.DateTime.now,
+        date = nowInstant,
         url = none,
       ),
     ).flatten
@@ -96,7 +95,7 @@ final class TrophyApi(
           "user" -> userId,
           "kind" -> kindKey,
           "url"  -> trophyUrl,
-          "date" -> DateTime.now,
+          "date" -> nowInstant,
         ),
       ) void
 }

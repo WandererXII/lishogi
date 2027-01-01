@@ -3,7 +3,7 @@ package lila.forum
 import play.api.i18n.Lang
 import play.api.libs.json._
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.common.paginator.Paginator
 import lila.common.paginator.PaginatorJson
 import lila.security.{ Granter => MasterGranter }

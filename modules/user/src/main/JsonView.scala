@@ -2,7 +2,7 @@ package lila.user
 
 import play.api.libs.json._
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.rating.Perf
 import lila.rating.PerfType
 import lila.user.User.LightPerf

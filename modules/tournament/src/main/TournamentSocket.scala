@@ -1,11 +1,11 @@
 package lila.tournament
 
+import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import scala.concurrent.Promise
 import scala.concurrent.duration._
 
 import akka.actor._
-import org.joda.time.DateTime
 
 import lila.game.Game
 import lila.hub.LateMultiThrottler
@@ -154,7 +154,7 @@ final private class TournamentSocket(
             userId <- userIdOpt
             d      <- o obj "d"
             arrId  <- d.str("id")
-            dateTime = d.long("t") map { new DateTime(_) }
+            dateTime = d.long("t") map { Instant.ofEpochMilli(_) }
           } api.arrangementSetTime(tourId.value, arrId, userId, dateTime)
         case "arrangement-organizer" =>
           for {
@@ -169,7 +169,7 @@ final private class TournamentSocket(
               .str("points")
               .flatMap(Arrangement.Points.apply)
               .filterNot(_ == Arrangement.Points.default)
-            scheduledAt = d.long("scheduledAt") map { new DateTime(_) }
+            scheduledAt = d.long("scheduledAt") map { Instant.ofEpochMilli(_) }
             settings    = Arrangement.Settings(name, userId1, userId2, color, points, scheduledAt)
           } api.organizedArrangementSet(tourId.value, arrId, settings, userId)
         case "arrangement-delete" =>

@@ -1,12 +1,12 @@
 package lila.msg
 
+import java.time.Instant
 import scala.concurrent.duration._
 import scala.util.Try
 
 import play.api.i18n.Lang
 
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 
 import lila.common.Bus
 import lila.common.LightUser
@@ -57,7 +57,7 @@ final class MsgApi(
     val userId   = User.normalize(username)
     val threadId = MsgThread.id(me.id, userId)
     val before = beforeMillis flatMap { millis =>
-      Try(new DateTime(millis)).toOption
+      Try(Instant.ofEpochMilli(millis)).toOption
     }
     (userId != me.id && (!me.kid || userId == User.lishogiId)) ?? lightUserApi
       .async(userId)
@@ -284,7 +284,7 @@ final class MsgApi(
   private def threadMsgsFor(
       threadId: MsgThread.Id,
       me: User,
-      before: Option[DateTime],
+      before: Option[Instant],
   ): Fu[List[Msg]] =
     colls.msg
       .find(

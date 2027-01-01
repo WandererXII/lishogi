@@ -1,6 +1,5 @@
 package lila.security
 
-import org.joda.time.DateTime
 import org.uaparser.scala.Client
 import org.uaparser.scala.{ Parser => UAParser }
 import reactivemongo.api.ReadPreference
@@ -8,6 +7,7 @@ import reactivemongo.api.bson._
 
 import lila.common.EmailAddress
 import lila.common.IpAddress
+import lila.common.LilaTime
 import lila.db.dsl._
 import lila.user.User
 import lila.user.UserRepo
@@ -98,7 +98,7 @@ final class UserSpyApi(
                 "fp" $in fpSet,
               ),
               "user" $ne user.id,
-              "date" $gt DateTime.now.minusYears(1),
+              "date" $gt LilaTime.minusYears(nowInstant, 1),
             ),
           ) -> List(
             GroupField("user")(

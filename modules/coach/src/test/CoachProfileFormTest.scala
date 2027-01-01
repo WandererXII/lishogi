@@ -1,6 +1,5 @@
 package lila.coach
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 class CoachProfileFormTest extends Specification {
@@ -12,10 +11,10 @@ class CoachProfileFormTest extends Specification {
     approved = Coach.Approved(true),
     profile = CoachProfile(),
     picturePath = None,
-    user = Coach.User(1500, DateTime.now),
+    user = Coach.User(1500, nowInstant),
     languages = List("ja-JP"),
-    createdAt = DateTime.now,
-    updatedAt = DateTime.now,
+    createdAt = nowInstant,
+    updatedAt = nowInstant,
   )
 
   val okLangs = """[{"value":"English","code":"en-US"}]"""

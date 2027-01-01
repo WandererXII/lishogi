@@ -1,9 +1,8 @@
 package lila.common
 
-import play.api.i18n.Lang
+import java.time.Instant
 
-import org.joda.time.DateTime
-import org.joda.time.DateTimeConstants._
+import play.api.i18n.Lang
 
 case class Holiday(
     key: String,
@@ -28,44 +27,43 @@ object Holiday {
   val Christmas    = Holiday("christmas", "Merry Christmas!", "メリークリスマス！")
   val YearEnd      = Holiday("year-end", "Happy New Year!", "良いお年を")
 
-  def find(date: DateTime): Option[Holiday] =
-    (date.getYear, date.getMonthOfYear, date.getDayOfMonth) match {
-      case (_, JANUARY, 1) =>
+  def find(date: Instant, zone: LilaTime.Zone = LilaTime.zone): Option[Holiday] =
+    LilaTime.yearMonthDay(date, zone) match {
+      case (_, 1, 1) =>
         YearStart.some
 
-      case (2029 | 2033, FEBRUARY, 2) =>
+      case (2029 | 2033, 2, 2) =>
         Setsubun.some
 
-      case (year, FEBRUARY, 3) if year != 2029 && year != 2033 =>
+      case (year, 2, 3) if year != 2029 && year != 2033 =>
         Setsubun.some
 
-      case (_, MARCH, 3) =>
+      case (_, 3, 3) =>
         Hinamatsuri.some
 
-      case (_, MAY, 5) =>
+      case (_, 5, 5) =>
         ChildrensDay.some
 
-      case (_, JULY, 7) =>
+      case (_, 7, 7) =>
         Tanabata.some
 
       // Tsukimi dates are listed up to 2030 only, extend in time
-      case (2026, SEPTEMBER, 25) | (2027, SEPTEMBER, 15) | (2028, OCTOBER, 3) |
-          (2029, SEPTEMBER, 22) | (2030, SEPTEMBER, 12) =>
+      case (2026, 9, 25) | (2027, 9, 15) | (2028, 10, 3) | (2029, 9, 22) | (2030, 9, 12) =>
         Tsukimi.some
 
-      case (_, SEPTEMBER, 29) =>
+      case (_, 9, 29) =>
         Birthday.some
 
-      case (_, OCTOBER, 31) =>
+      case (_, 10, 31) =>
         Halloween.some
 
-      case (_, NOVEMBER, 17) =>
+      case (_, 11, 17) =>
         ShogiDay.some
 
-      case (_, DECEMBER, 24) | (_, DECEMBER, 25) =>
+      case (_, 12, 24) | (_, 12, 25) =>
         Christmas.some
 
-      case (_, DECEMBER, 31) =>
+      case (_, 12, 31) =>
         YearEnd.some
 
       case _ => none

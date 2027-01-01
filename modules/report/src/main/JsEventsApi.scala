@@ -1,9 +1,10 @@
 package lila.report
 
+import java.time.Instant
+
 import play.api.libs.json.JsObject
 import play.api.libs.json.Json
 
-import org.joda.time.DateTime
 import reactivemongo.api._
 import reactivemongo.api.bson._
 
@@ -29,7 +30,7 @@ final class JsEventsApi(
         Json.obj("events" -> (docs flatMap { doc =>
           for {
             id      <- doc.string("_id")
-            updated <- doc.getAsOpt[DateTime]("u")
+            updated <- doc.getAsOpt[Instant]("u")
             count   <- doc.int("c")
             vals = doc.getAsOpt[List[String]]("v")
           } yield Json
@@ -48,7 +49,7 @@ final class JsEventsApi(
       .one(
         $id(s"${~userId}:${eventName.filter(_.isLetterOrDigit).take(32)}"),
         $set(
-          "u" -> DateTime.now,
+          "u" -> nowInstant,
         ) ++ $inc("c" -> 1) ++ {
           value ?? { v =>
             $push("v" -> $doc("$each" -> List(v.take(32)), "$slice" -> -JsEventsApi.maxValues))

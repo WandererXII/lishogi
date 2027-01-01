@@ -1,6 +1,6 @@
 package lila.notify
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.common.paginator.Paginator
 import lila.notify.MentionedInThread.PostId
@@ -10,7 +10,7 @@ case class Notification(
     notifies: Notification.Notifies,
     content: NotificationContent,
     read: Notification.NotificationRead,
-    createdAt: DateTime,
+    createdAt: Instant,
 )
 
 object Notification {
@@ -23,7 +23,7 @@ object Notification {
   def make(notifies: Notification.Notifies, content: NotificationContent): Notification = {
     val idSize = 8
     val id     = lila.common.ThreadLocalRandom nextString idSize
-    new Notification(id, notifies, content, NotificationRead(false), DateTime.now)
+    new Notification(id, notifies, content, NotificationRead(false), nowInstant)
   }
 }
 
@@ -84,7 +84,7 @@ case class TitledTournamentInvitation(
 
 case class TournamentReminder(
     id: String,
-    date: DateTime,
+    date: Instant,
 ) extends NotificationContent("tournamentReminder")
 
 case class ArrangementReminder(

@@ -52,7 +52,6 @@ final class LiveStreamApi(
 
   def all: Fu[LiveStreams] = cache.getUnit
 
-  // import org.joda.time.DateTime
   // def useForTesting(s: LiveStreams) = LiveStreams(
   //   s.streams ::: List(
   //     Stream.Twitch.Stream(
@@ -67,7 +66,7 @@ final class LiveStreamApi(
   //           ignored = false,
   //           tier = 5,
   //           chatEnabled = true,
-  //           lastGrantedAt = DateTime.now.some,
+  //           lastGrantedAt = nowInstant.some,
   //         ),
   //         picturePath = Streamer.PicturePath("test/c288da66-bbda-4c24-8be9-62b4872ccbc5").some,
   //         name = Streamer.Name("Mr. Streamer"),
@@ -75,9 +74,9 @@ final class LiveStreamApi(
   //         description = Streamer.Description("Very long description for a very good streamer").some,
   //         twitch = Streamer.Twitch("test").some,
   //         youTube = Streamer.YouTube("UCtesttesttesttesttestte").some,
-  //         liveAt = DateTime.now.some,
-  //         createdAt = DateTime.now,
-  //         updatedAt = DateTime.now,
+  //         liveAt = nowInstant.some,
+  //         createdAt = nowInstant,
+  //         updatedAt = nowInstant,
   //       ),
   //     ),
   //   ),

@@ -20,7 +20,7 @@ class SetupSfenTest extends Specification {
     roles = Nil,
     title = None,
     playTime = None,
-    createdAt = org.joda.time.DateTime.now,
+    createdAt = nowInstant,
     seenAt = None,
     kid = false,
     lang = None,

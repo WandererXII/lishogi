@@ -1,6 +1,7 @@
 package lila.tournament
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
 
@@ -26,7 +27,7 @@ final class LeaderboardApi(
 
   def bestByUser(user: User, page: Int) = paginator(user, page, $sort asc "w")
 
-  def finishedInRange(userId: User.ID, range: (DateTime, DateTime)): Fu[List[Entry]] =
+  def finishedInRange(userId: User.ID, range: (Instant, Instant)): Fu[List[Entry]] =
     repo.coll
       .find(
         $doc(
@@ -69,7 +70,7 @@ final class LeaderboardApi(
       }
   }
 
-  def getAndDeleteRecent(userId: User.ID, since: DateTime): Fu[List[Tournament.ID]] =
+  def getAndDeleteRecent(userId: User.ID, since: Instant): Fu[List[Tournament.ID]] =
     repo.coll.list[Entry](
       $doc(
         "u" -> userId,
@@ -121,7 +122,7 @@ object LeaderboardApi {
       freq: Option[Schedule.Freq],
       speed: Option[Schedule.Speed],
       perf: PerfType,
-      date: DateTime,
+      date: Instant,
   )
 
   case class ChartData(perfResults: List[(PerfType, ChartData.PerfResult)]) {

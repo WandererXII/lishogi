@@ -1,11 +1,11 @@
 package lila.security
 
+import java.time.Instant
 import scala.concurrent.blocking
 import scala.concurrent.duration._
 
 import play.api.mvc.RequestHeader
 
-import org.joda.time.DateTime
 import reactivemongo.api.CursorProducer
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson.BSONDocumentHandler
@@ -15,6 +15,7 @@ import reactivemongo.api.bson.Macros
 
 import lila.common.HTTPRequest
 import lila.common.IpAddress
+import lila.common.LilaTime
 import lila.common.ThreadLocalRandom
 import lila.db.dsl._
 import lila.user.User
@@ -32,8 +33,8 @@ final class Store(val coll: Coll, cacheApi: lila.memo.CacheApi, localIp: IpAddre
           .one[Bdoc]($doc("_id" -> id, "up" -> true), authInfoProjection)
           .map {
             _.flatMap { doc =>
-              if (doc.getAsOpt[DateTime]("date").fold(true)(_ isBefore DateTime.now.minusHours(12)))
-                coll.updateFieldUnchecked($id(id), "date", DateTime.now)
+              if (doc.getAsOpt[Instant]("date").fold(true)(_ isBefore nowInstant.minusHours(12)))
+                coll.updateFieldUnchecked($id(id), "date", nowInstant)
               doc.getAsOpt[User.ID]("user") map { AuthInfo(_, doc.contains("fp")) }
             }
           }
@@ -76,7 +77,7 @@ final class Store(val coll: Coll, cacheApi: lila.memo.CacheApi, localIp: IpAddre
 
           }),
           "ua"   -> HTTPRequest.userAgent(req).|("?"),
-          "date" -> DateTime.now,
+          "date" -> nowInstant,
           "up"   -> up,
           "fp"   -> fp.flatMap(FingerHash.apply).flatMap(fingerHashBSONHandler.writeOpt),
         ),
@@ -146,7 +147,7 @@ final class Store(val coll: Coll, cacheApi: lila.memo.CacheApi, localIp: IpAddre
       .find(
         $doc(
           "user" -> user.id,
-          "date" $gt (user.createdAt atLeast DateTime.now.minusYears(1)),
+          "date" $gt (user.createdAt atLeast LilaTime.minusYears(nowInstant, 1)),
         ),
         $doc("_id" -> false, "ip" -> true, "ua" -> true, "fp" -> true, "date" -> true).some,
       )
@@ -193,13 +194,13 @@ final class Store(val coll: Coll, cacheApi: lila.memo.CacheApi, localIp: IpAddre
 
   private[security] def recentByIpExists(ip: IpAddress): Fu[Boolean] =
     coll.secondaryPreferred.exists(
-      $doc("ip" -> ip, "date" -> $gt(DateTime.now minusDays 7)),
+      $doc("ip" -> ip, "date" -> $gt(nowInstant minusDays 7)),
     )
 
   private[security] def recentByPrintExists(fp: FingerPrint): Fu[Boolean] =
     FingerHash(fp) ?? { hash =>
       coll.secondaryPreferred.exists(
-        $doc("fp" -> hash, "date" -> $gt(DateTime.now minusDays 7)),
+        $doc("fp" -> hash, "date" -> $gt(nowInstant minusDays 7)),
       )
     }
 }
@@ -220,7 +221,7 @@ object Store {
       .map(_._id)
       .toList
 
-  case class Info(ip: IpAddress, ua: String, fp: Option[FingerHash], date: DateTime) {
+  case class Info(ip: IpAddress, ua: String, fp: Option[FingerHash], date: Instant) {
     def datedIp = Dated(ip, date)
     def datedFp = fp.map { Dated(_, date) }
     def datedUa = Dated(ua, date)

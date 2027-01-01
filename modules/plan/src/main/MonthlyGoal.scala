@@ -1,8 +1,8 @@
 package lila.plan
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson.BSONNull
 
+import lila.common.LilaTime
 import lila.db.dsl._
 
 final private class MonthlyGoalApi(getGoal: () => Usd, chargeColl: Coll)(implicit
@@ -19,7 +19,7 @@ final private class MonthlyGoalApi(getGoal: () => Usd, chargeColl: Coll)(implici
       .aggregateWith() { framework =>
         import framework._
         List(
-          Match($doc("date" $gt DateTime.now.withDayOfMonth(1).withTimeAtStartOfDay)),
+          Match($doc("date" $gt LilaTime.startOfMonth(nowInstant))),
           Group(BSONNull)("cents" -> SumField("cents")),
         )
       }

@@ -38,7 +38,6 @@ object BuildSettings {
     cats.alleycats,
     macwire.macros,
     macwire.util,
-    jodaTime,
     commonsText,
     shogi,
     scaffeine,
@@ -48,7 +47,7 @@ object BuildSettings {
   def extraLibs(name: String) =
     name match {
       case "api"      => Seq(hasher, galimatias)
-      case "common"   => Seq(hasher, play.jodaForms, scalatags, kamon.core)
+      case "common"   => Seq(hasher, scalatags, kamon.core)
       case "i18n"     => Seq(scalatags)
       case "memo"     => Seq(akka.testkit)
       case "oauth"    => Seq(galimatias, hasher)

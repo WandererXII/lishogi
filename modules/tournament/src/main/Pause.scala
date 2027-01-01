@@ -1,8 +1,7 @@
 package lila.tournament
 
+import java.time.Instant
 import scala.concurrent.duration._
-
-import org.joda.time.DateTime
 
 import lila.user.User
 
@@ -54,14 +53,14 @@ final private class Pause {
 
 object Pause {
 
-  case class Record(pauses: Int, pausedAt: DateTime) {
+  case class Record(pauses: Int, pausedAt: Instant) {
     def add =
       copy(
         pauses = pauses + 1,
-        pausedAt = DateTime.now,
+        pausedAt = nowInstant,
       )
   }
-  def newRecord = Record(1, DateTime.now)
+  def newRecord = Record(1, nowInstant)
 
   // pause counter of a player
   case class Delay(seconds: Int) extends AnyVal

@@ -3,7 +3,7 @@ package lila.bot
 import play.api.i18n.Lang
 import play.api.libs.json._
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.game.FairyConversion
 import lila.game.Game
 import lila.game.JsonView._

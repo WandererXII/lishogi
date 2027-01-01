@@ -1,10 +1,17 @@
 package lila.tournament
 
+import java.time.DayOfWeek
+import java.time.DayOfWeek._
+import java.time.Instant
+import java.time.Month
+import java.time.Month._
+import java.time.ZonedDateTime
+import java.time.temporal.TemporalAdjusters.lastDayOfMonth
 import scala.concurrent.ExecutionContextExecutor
 
 import akka.actor._
-import org.joda.time.DateTime
-import org.joda.time.DateTimeConstants._
+
+import lila.common.LilaTime
 
 final private class TournamentScheduler(
     tournamentRepo: TournamentRepo,
@@ -25,40 +32,42 @@ final private class TournamentScheduler(
    * Last week: Monthly tournaments
    */
 
-  private[tournament] def allWithConflicts(rightNow: DateTime): List[Plan] = {
-    val today       = rightNow.withTimeAtStartOfDay
-    val startOfYear = today.dayOfYear.withMinimumValue
+  private[tournament] def allWithConflicts(rightNow: Instant): List[Plan] = {
+    val today       = LilaTime.startOfDay(rightNow) atZone LilaTime.zone
+    val startOfYear = today withDayOfYear 1
 
     class OfMonth(fromNow: Int) {
-      val firstDay = today.plusMonths(fromNow).dayOfMonth.withMinimumValue
-      val lastDay  = firstDay.dayOfMonth.withMaximumValue
+      val firstDay = today.plusMonths(fromNow.toLong) withDayOfMonth 1
+      val lastDay  = firstDay `with` lastDayOfMonth
 
-      val firstWeek  = firstDay.plusDays(7 - (firstDay.getDayOfWeek - 1) % 7)
+      val firstWeek  = firstDay.plusDays(7L - (firstDay.getDayOfWeek.getValue - 1) % 7)
       val secondWeek = firstWeek plusDays 7
       val thirdWeek  = secondWeek plusDays 7
-      val lastWeek   = lastDay.minusDays((lastDay.getDayOfWeek - 1) % 7)
+      val lastWeek   = lastDay.minusDays((lastDay.getDayOfWeek.getValue - 1L) % 7)
     }
     val thisMonth = new OfMonth(0)
     val nextMonth = new OfMonth(1)
 
-    def secondWeekOf(month: Int) = {
-      val start = orNextYear(startOfYear.withMonthOfYear(month))
-      start.plusDays(15 - start.getDayOfWeek)
+    def secondWeekOf(month: Month) = {
+      val start = orNextYear(startOfYear `with` month)
+      start.plusDays(15L - start.getDayOfWeek.getValue)
     }
 
-    def orNextYear(date: DateTime) = if (date isBefore rightNow) date plusYears 1 else date
+    def orNextYear(date: ZonedDateTime) =
+      if (date.toInstant isBefore rightNow) date plusYears 1 else date
 
-    val farFuture = today plusMonths 7
-    // val threeDays = today plusDays 3
+    val farFuture = today.plusMonths(7).toInstant
+    // val threeDays = today.plusDays(3).toInstant
 
-    val birthday = new DateTime(2020, 9, 29, 12, 0, 0)
+    val birthday = LilaTime.date(2020, 9, 29) atZone LilaTime.zone
 
     // all dates UTC
     List(
       List( // legendary tournaments!
-        at(birthday.withYear(today.getYear), 12) map orNextYear map { date =>
-          val yo = date.getYear - 2020
-          Schedule(Format.Arena, Unique, Normal, Standard, date) plan {
+        {
+          val date = orNextYear(birthday withYear today.getYear withHour 12)
+          val yo   = date.getYear - 2020
+          Schedule(Format.Arena, Unique, Normal, Standard, date.toInstant) plan {
             _.copy(
               name = s"${date.getYear} Lishogi Anniversary",
               icon = "li-anniversary".some,
@@ -74,91 +83,77 @@ Thank you all, you rock! ありがとうございます！""",
             )
           }
         },
-      ).flatten,
+      ),
       List( // yearly tournaments!
-        secondWeekOf(FEBRUARY).withDayOfWeek(TUESDAY) -> VeryFast,
-        secondWeekOf(JULY).withDayOfWeek(MONDAY)      -> Fast,
-        secondWeekOf(NOVEMBER).withDayOfWeek(FRIDAY)  -> Normal,
-      ).flatMap { case (day, speed) =>
-        at(day, 13) filter farFuture.isAfter map { date =>
-          Schedule(Format.Arena, Yearly, speed, Standard, date).plan
-        }
-      },
+        secondWeekOf(FEBRUARY).onDay(TUESDAY) -> VeryFast,
+        secondWeekOf(JULY).onDay(MONDAY)      -> Fast,
+        secondWeekOf(NOVEMBER).onDay(FRIDAY)  -> Normal,
+      ).map { case (day, speed) =>
+        Schedule(Format.Arena, Yearly, speed, Standard, at(day, 13)).plan
+      }.filter(_.schedule.at isBefore farFuture),
       List( // yearly variant tournaments!
-        secondWeekOf(JANUARY).withDayOfWeek(WEDNESDAY) -> Minishogi,
-        secondWeekOf(APRIL).withDayOfWeek(WEDNESDAY)   -> Checkshogi,
-        secondWeekOf(MAY).withDayOfWeek(WEDNESDAY)     -> Dobutsu,
-        secondWeekOf(JUNE).withDayOfWeek(WEDNESDAY)    -> Annanshogi,
-        secondWeekOf(AUGUST).withDayOfWeek(WEDNESDAY)  -> Kyotoshogi,
-      ).flatMap { case (day, variant) =>
-        at(day, 17) filter farFuture.isAfter map { date =>
-          Schedule(Format.Arena, Yearly, Fast, variant, date).plan
-        }
-      },
+        secondWeekOf(JANUARY).onDay(WEDNESDAY) -> Minishogi,
+        secondWeekOf(APRIL).onDay(WEDNESDAY)   -> Checkshogi,
+        secondWeekOf(MAY).onDay(WEDNESDAY)     -> Dobutsu,
+        secondWeekOf(JUNE).onDay(WEDNESDAY)    -> Annanshogi,
+        secondWeekOf(AUGUST).onDay(WEDNESDAY)  -> Kyotoshogi,
+      ).map { case (day, variant) =>
+        Schedule(Format.Arena, Yearly, Fast, variant, at(day, 17)).plan
+      }.filter(_.schedule.at isBefore farFuture),
       List(thisMonth, nextMonth).flatMap { month =>
         List(
           List( // monthly standard tournaments!
-            month.lastWeek.withDayOfWeek(MONDAY)    -> Normal,
-            month.lastWeek.withDayOfWeek(WEDNESDAY) -> Fast,
-            month.lastWeek.withDayOfWeek(FRIDAY)    -> VeryFast,
-          ).flatMap { case (day, speed) =>
-            at(day, 13) map { date =>
-              Schedule(Format.Arena, Monthly, speed, Standard, date).plan
-            }
+            month.lastWeek.onDay(MONDAY)    -> Normal,
+            month.lastWeek.onDay(WEDNESDAY) -> Fast,
+            month.lastWeek.onDay(FRIDAY)    -> VeryFast,
+          ).map { case (day, speed) =>
+            Schedule(Format.Arena, Monthly, speed, Standard, at(day, 13)).plan
           },
           List( // monthly variant tournaments!
-            month.firstWeek.withDayOfWeek(MONDAY)    -> Minishogi,
-            month.firstWeek.withDayOfWeek(TUESDAY)   -> Dobutsu,
-            month.firstWeek.withDayOfWeek(WEDNESDAY) -> Annanshogi,
-            month.firstWeek.withDayOfWeek(THURSDAY)  -> Kyotoshogi,
-            month.firstWeek.withDayOfWeek(FRIDAY)    -> Checkshogi,
-          ).flatMap { case (day, variant) =>
-            at(day, 17) map { date =>
-              Schedule(Format.Arena, Monthly, Fast, variant, date).plan
-            }
+            month.firstWeek.onDay(MONDAY)    -> Minishogi,
+            month.firstWeek.onDay(TUESDAY)   -> Dobutsu,
+            month.firstWeek.onDay(WEDNESDAY) -> Annanshogi,
+            month.firstWeek.onDay(THURSDAY)  -> Kyotoshogi,
+            month.firstWeek.onDay(FRIDAY)    -> Checkshogi,
+          ).map { case (day, variant) =>
+            Schedule(Format.Arena, Monthly, Fast, variant, at(day, 17)).plan
           },
           List( // shield tournaments!
-            month.firstWeek.withDayOfWeek(MONDAY)    -> VeryFast,
-            month.firstWeek.withDayOfWeek(WEDNESDAY) -> Fast,
-            month.firstWeek.withDayOfWeek(FRIDAY)    -> Normal,
-          ).flatMap { case (day, speed) =>
-            at(day, 12) map { date =>
-              Schedule(Format.Arena, Shield, speed, Standard, date) plan {
-                _.copy(
-                  icon = "li-shield".some,
-                )
-              }
+            month.firstWeek.onDay(MONDAY)    -> VeryFast,
+            month.firstWeek.onDay(WEDNESDAY) -> Fast,
+            month.firstWeek.onDay(FRIDAY)    -> Normal,
+          ).map { case (day, speed) =>
+            Schedule(Format.Arena, Shield, speed, Standard, at(day, 12)) plan {
+              _.copy(
+                icon = "li-shield".some,
+              )
             }
           },
           List( // shield variant tournaments!
-            month.thirdWeek.withDayOfWeek(MONDAY)    -> Minishogi,
-            month.thirdWeek.withDayOfWeek(TUESDAY)   -> Dobutsu,
-            month.thirdWeek.withDayOfWeek(WEDNESDAY) -> Annanshogi,
-            month.thirdWeek.withDayOfWeek(THURSDAY)  -> Kyotoshogi,
-            month.thirdWeek.withDayOfWeek(FRIDAY)    -> Checkshogi,
-          ).flatMap { case (day, variant) =>
-            at(day, 16) map { date =>
-              Schedule(Format.Arena, Shield, Fast, variant, date) plan {
-                _.copy(
-                  icon = "li-shield".some,
-                )
-              }
+            month.thirdWeek.onDay(MONDAY)    -> Minishogi,
+            month.thirdWeek.onDay(TUESDAY)   -> Dobutsu,
+            month.thirdWeek.onDay(WEDNESDAY) -> Annanshogi,
+            month.thirdWeek.onDay(THURSDAY)  -> Kyotoshogi,
+            month.thirdWeek.onDay(FRIDAY)    -> Checkshogi,
+          ).map { case (day, variant) =>
+            Schedule(Format.Arena, Shield, Fast, variant, at(day, 16)) plan {
+              _.copy(
+                icon = "li-shield".some,
+              )
             }
           },
           // List( // weekend round-robin
-          //   month.firstWeek.withDayOfWeek(SATURDAY)  -> Fast,
-          //   month.secondWeek.withDayOfWeek(SATURDAY) -> Slow,
-          //   month.thirdWeek.withDayOfWeek(SATURDAY)  -> Fast,
-          //   month.lastWeek.withDayOfWeek(SATURDAY)   -> Slow,
-          // ).flatMap { case (day, speed) =>
-          //   at(day, 12) filter threeDays.isAfter map { date =>
-          //     Schedule(Format.Robin, Weekend, speed, Standard, date) plan {
-          //       _.copy(
-          //         icon = "li-weekend".some,
-          //       )
-          //     }
+          //   month.firstWeek.onDay(SATURDAY)  -> Fast,
+          //   month.secondWeek.onDay(SATURDAY) -> Slow,
+          //   month.thirdWeek.onDay(SATURDAY)  -> Fast,
+          //   month.lastWeek.onDay(SATURDAY)   -> Slow,
+          // ).map { case (day, speed) =>
+          //   Schedule(Format.Robin, Weekend, speed, Standard, at(day, 12)) plan {
+          //     _.copy(
+          //       icon = "li-weekend".some,
+          //     )
           //   }
-          // },
+          // }.filter(_.schedule.at isBefore threeDays),
         ).flatten
       },
     ).flatten filter { _.schedule.at isAfter rightNow }
@@ -183,14 +178,13 @@ Thank you all, you rock! ありがとうございます！""",
       }
     }
 
-  private def at(day: DateTime, hour: Int, minute: Int = 0): Option[DateTime] =
-    try {
-      Some(day.withTimeAtStartOfDay plusHours hour plusMinutes minute)
-    } catch {
-      case e: Exception =>
-        logger.error(s"failed to schedule one: ${e.getMessage}")
-        None
-    }
+  implicit private class DayOfSameWeek(date: ZonedDateTime) {
+    // Monday is the first day of the week
+    def onDay(day: DayOfWeek): ZonedDateTime = date `with` day
+  }
+
+  private def at(day: ZonedDateTime, hour: Int): Instant =
+    day.withHour(hour).toInstant
 
   private case class ScheduleNowWith(dbScheds: List[Tournament])
 
@@ -202,17 +196,12 @@ Thank you all, you rock! ありがとうございます！""",
       }
 
     case ScheduleNowWith(dbScheds) =>
-      try {
-        val newTourns = allWithConflicts(DateTime.now) map { _.build }
-        val pruned    = pruneConflicts(dbScheds, newTourns)
-        tournamentRepo
-          .insert(pruned)
-          .logFailure(logger)
-          .unit
-      } catch {
-        case e: org.joda.time.IllegalInstantException =>
-          logger.error(s"failed to schedule all: ${e.getMessage}")
-      }
+      val newTourns = allWithConflicts(nowInstant) map { _.build }
+      val pruned    = pruneConflicts(dbScheds, newTourns)
+      tournamentRepo
+        .insert(pruned)
+        .logFailure(logger)
+        .unit
   }
 }
 

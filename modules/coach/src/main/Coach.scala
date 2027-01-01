@@ -1,6 +1,6 @@
 package lila.coach
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 case class Coach(
     _id: Coach.Id, // user ID
@@ -11,8 +11,8 @@ case class Coach(
     picturePath: Option[Coach.PicturePath],
     user: Coach.User,
     languages: List[String],
-    createdAt: DateTime,
-    updatedAt: DateTime,
+    createdAt: Instant,
+    updatedAt: Instant,
 ) {
 
   def id = _id
@@ -37,8 +37,8 @@ object Coach {
       picturePath = None,
       user = User(user.perfs.bestStandardRating, user.seenAt | user.createdAt),
       languages = user.lang.toList,
-      createdAt = DateTime.now,
-      updatedAt = DateTime.now,
+      createdAt = nowInstant,
+      updatedAt = nowInstant,
     )
 
   case class WithUser(coach: Coach, user: lila.user.User)
@@ -63,5 +63,5 @@ object Coach {
   case class Available(value: Boolean)  extends AnyVal
   case class Approved(value: Boolean)   extends AnyVal
   case class PicturePath(value: String) extends AnyVal with StringValue
-  case class User(rating: Int, seenAt: DateTime)
+  case class User(rating: Int, seenAt: Instant)
 }

@@ -2,8 +2,6 @@ package lila.msg
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-
 import lila.common.Bus
 import lila.db.dsl._
 import lila.hub.actorApi.report.AutoFlag
@@ -159,7 +157,7 @@ final private class MsgSecurity(
           "del" $ne contacts.dest.id,
           $doc(
             "lastMsg.user" -> contacts.dest.id,
-            "lastMsg.date" $gt DateTime.now.minusDays(3),
+            "lastMsg.date" $gt nowInstant.minusDays(3),
           ),
         ),
       )

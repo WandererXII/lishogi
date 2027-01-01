@@ -1,10 +1,10 @@
 package lila.db
 
+import java.time.Instant
 import scala.util.Success
 import scala.util.Try
 
 import alleycats.Zero
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -52,30 +52,30 @@ object BSON extends Handlers {
     def getsD[A: BSONReader](k: String) =
       doc.getAsOpt[List[A]](k) getOrElse Nil
 
-    def str(k: String)                         = get[String](k)(BSONStringHandler)
-    def strO(k: String)                        = getO[String](k)(BSONStringHandler)
-    def strD(k: String)                        = strO(k) getOrElse ""
-    def int(k: String)                         = get[Int](k)
-    def intO(k: String)                        = getO[Int](k)
-    def intD(k: String)                        = intO(k) getOrElse 0
-    def double(k: String)                      = get[Double](k)
-    def doubleO(k: String)                     = getO[Double](k)
-    def floatO(k: String)                      = getO[Float](k)
-    def floatD(k: String)                      = floatO(k) getOrElse 0f
-    def bool(k: String)                        = get[Boolean](k)
-    def boolO(k: String)                       = getO[Boolean](k)
-    def boolD(k: String)                       = boolO(k) getOrElse false
-    def date(k: String)                        = get[DateTime](k)
-    def dateO(k: String)                       = getO[DateTime](k)
-    def dateD(k: String, default: => DateTime) = getD(k, default)
-    def bytes(k: String)                       = get[ByteArray](k)
-    def bytesO(k: String)                      = getO[ByteArray](k)
-    def bytesD(k: String)                      = bytesO(k) getOrElse ByteArray.empty
-    def nInt(k: String)                        = get[BSONNumberLike](k).toInt.get
-    def nIntO(k: String): Option[Int]          = getO[BSONNumberLike](k) flatMap (_.toInt.toOption)
-    def nIntD(k: String): Int                  = nIntO(k) getOrElse 0
-    def intsD(k: String)                       = getO[List[Int]](k) getOrElse Nil
-    def strsD(k: String)                       = getO[List[String]](k) getOrElse Nil
+    def str(k: String)                        = get[String](k)(BSONStringHandler)
+    def strO(k: String)                       = getO[String](k)(BSONStringHandler)
+    def strD(k: String)                       = strO(k) getOrElse ""
+    def int(k: String)                        = get[Int](k)
+    def intO(k: String)                       = getO[Int](k)
+    def intD(k: String)                       = intO(k) getOrElse 0
+    def double(k: String)                     = get[Double](k)
+    def doubleO(k: String)                    = getO[Double](k)
+    def floatO(k: String)                     = getO[Float](k)
+    def floatD(k: String)                     = floatO(k) getOrElse 0f
+    def bool(k: String)                       = get[Boolean](k)
+    def boolO(k: String)                      = getO[Boolean](k)
+    def boolD(k: String)                      = boolO(k) getOrElse false
+    def date(k: String)                       = get[Instant](k)
+    def dateO(k: String)                      = getO[Instant](k)
+    def dateD(k: String, default: => Instant) = getD(k, default)
+    def bytes(k: String)                      = get[ByteArray](k)
+    def bytesO(k: String)                     = getO[ByteArray](k)
+    def bytesD(k: String)                     = bytesO(k) getOrElse ByteArray.empty
+    def nInt(k: String)                       = get[BSONNumberLike](k).toInt.get
+    def nIntO(k: String): Option[Int]         = getO[BSONNumberLike](k) flatMap (_.toInt.toOption)
+    def nIntD(k: String): Int                 = nIntO(k) getOrElse 0
+    def intsD(k: String)                      = getO[List[Int]](k) getOrElse Nil
+    def strsD(k: String)                      = getO[List[String]](k) getOrElse Nil
 
     def contains = doc.contains _
 
@@ -89,7 +89,7 @@ object BSON extends Handlers {
     def strO(s: String): Option[BSONString]    = if (s.nonEmpty) Some(BSONString(s)) else None
     def int(i: Int): BSONInteger               = BSONInteger(i)
     def intO(i: Int): Option[BSONInteger]      = if (i != 0) Some(BSONInteger(i)) else None
-    def date(d: DateTime): BSONValue           = BSONJodaDateTimeHandler.writeTry(d).get
+    def date(d: Instant): BSONValue            = BSONDateTime(d.toEpochMilli)
     def byteArrayO(b: ByteArray): Option[BSONValue] =
       if (b.isEmpty) None else ByteArray.ByteArrayBSONHandler.writeOpt(b)
     def bytesO(b: Array[Byte]): Option[BSONValue] = byteArrayO(ByteArray(b))

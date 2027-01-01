@@ -1,6 +1,5 @@
 package lila.mod
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
 
@@ -35,7 +34,7 @@ final class AssessApi(
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   private def bottomDate =
-    DateTime.now.minusSeconds(3600 * 24 * 30 * 6) // matches a mongo expire index
+    nowInstant.minusSeconds(3600 * 24 * 30 * 6) // matches a mongo expire index
 
   import PlayerFlags.playerFlagsBSONHandler
 

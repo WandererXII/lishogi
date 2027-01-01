@@ -1,6 +1,5 @@
 package lila.tournament
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import shogi.Mode
@@ -301,7 +300,7 @@ object BSONHandlers {
         Arrangement.BSONFields.scheduledAt   -> o.scheduledAt,
         Arrangement.BSONFields.lockedScheduledAt -> w.boolO(o.lockedScheduledAt),
         Arrangement.BSONFields.createdAt         -> o.createdAt,
-        Arrangement.BSONFields.updatedAt         -> !o.finished ?? DateTime.now.some, // updated at
+        Arrangement.BSONFields.updatedAt         -> !o.finished ?? nowInstant.some, // updated at
       )
   }
 

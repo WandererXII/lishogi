@@ -1,7 +1,8 @@
 package lila.oauth
 
+import java.time.Instant
+
 import cats.data.Validated
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -22,7 +23,7 @@ final class AuthorizationApi(val coll: Coll)(implicit ec: scala.concurrent.Execu
         request.redirectUri,
         request.codeChallenge,
         request.scopes,
-        DateTime.now().plusSeconds(120),
+        nowInstant.plusSeconds(120),
       ),
     ) inject code
   }
@@ -36,7 +37,7 @@ final class AuthorizationApi(val coll: Coll)(implicit ec: scala.concurrent.Execu
     coll.findAndModify($doc(F.hashedCode -> request.code.hashed), coll.removeModifier) map {
       _.result[PendingAuthorization]
         .toValid(Protocol.Error.AuthorizationCodeInvalid)
-        .ensure(Protocol.Error.AuthorizationCodeExpired)(_.expires.isAfter(DateTime.now()))
+        .ensure(Protocol.Error.AuthorizationCodeExpired)(_.expires.isAfter(nowInstant))
         .ensure(Protocol.Error.MismatchingRedirectUri)(_.redirectUri.matches(request.redirectUri))
         .ensure(Protocol.Error.MismatchingClient)(_.clientId == request.clientId)
         .ensure(Protocol.Error.MismatchingCodeVerifier(request.codeVerifier))(
@@ -66,7 +67,7 @@ private object AuthorizationApi {
       redirectUri: Protocol.RedirectUri,
       codeChallenge: Protocol.CodeChallenge,
       scopes: List[OAuthScope],
-      expires: DateTime,
+      expires: Instant,
   )
 
   import AuthorizationApi.{ BSONFields => F }
@@ -83,7 +84,7 @@ private object AuthorizationApi {
         redirectUri = Protocol.RedirectUri.unchecked(r.str(F.redirectUri)),
         codeChallenge = Protocol.CodeChallenge(r.str(F.codeChallenge)),
         scopes = r.get[List[OAuthScope]](F.scopes),
-        expires = r.get[DateTime](F.expires),
+        expires = r.get[Instant](F.expires),
       )
 
     def writes(w: BSON.Writer, o: PendingAuthorization) =

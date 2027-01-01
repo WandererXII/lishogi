@@ -2,8 +2,6 @@ package lila.forum
 
 import reactivemongo.api.bson._
 
-import lila.db.dsl._
-
 private object BSONHandlers {
 
   implicit val CategBSONHandler: BSONDocumentHandler[Categ] = Macros.handler[Categ]

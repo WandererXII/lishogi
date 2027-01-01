@@ -2,9 +2,7 @@ package lila.evalCache
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-import org.joda.time.Days
-
+import lila.common.LilaTime
 import lila.security.Granter
 import lila.user.User
 import lila.user.UserRepo
@@ -51,7 +49,7 @@ final private class EvalCacheTruster(
   // 1 year = 2.46
   // 2 years = 3.89
   private def seniorityBonus(user: User) =
-    math.sqrt(Days.daysBetween(user.createdAt, DateTime.now).getDays.toDouble / 30) - 1
+    math.sqrt(LilaTime.elapsedDays(user.createdAt, nowInstant).toDouble / 30) - 1
 
   private def patronBonus(user: User) = user.isPatron ?? 20
 

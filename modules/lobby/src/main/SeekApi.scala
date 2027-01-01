@@ -2,8 +2,6 @@ package lila.lobby
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-
 import lila.common.config._
 import lila.db.dsl._
 import lila.memo.CacheApi._
@@ -25,7 +23,7 @@ final class SeekApi(
     coll
       .find(
         $doc(
-          "createdAt" $gt DateTime.now.minusDays(14), // expire index in db for older entries
+          "createdAt" $gt nowInstant.minusDays(14), // expire index in db for older entries
         ),
       )
       .sort($sort desc "createdAt")
@@ -101,7 +99,7 @@ final class SeekApi(
   def archive(seek: Seek, gameId: String) = {
     val archiveDoc = Seek.seekBSONHandler.writeTry(seek).get ++ $doc(
       "gameId"     -> gameId,
-      "archivedAt" -> DateTime.now,
+      "archivedAt" -> nowInstant,
     )
     archiveColl.insert.one(archiveDoc).void
   }

@@ -12,7 +12,7 @@ import lila.tree.Eval._
 
 final class StudyStartPlyTest extends Specification {
 
-  private val now = org.joda.time.DateTime.now
+  private val now = nowInstant
 
   // same expression as Analyser.study
   private def startPly(sfen: Option[Sfen]) =

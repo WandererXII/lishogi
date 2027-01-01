@@ -1,6 +1,7 @@
 package lila.plan
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import org.specs2.mutable.Specification
 
 class PlanCliTest extends Specification {
@@ -18,8 +19,8 @@ class PlanCliTest extends Specification {
   }
 
   "Patron.describe" should {
-    val now     = DateTime.now
-    val expires = new DateTime(2030, 1, 31, 12, 0)
+    val now     = nowInstant
+    val expires = Instant.parse("2030-01-31T12:00:00Z")
     val paypal  = Patron.PayPal(None, None, now)
     val sub     = paypal.copy(subId = Patron.PayPal.SubId("S1").some)
     val patron  = Patron(Patron.UserId("u"), expiresAt = expires.some)

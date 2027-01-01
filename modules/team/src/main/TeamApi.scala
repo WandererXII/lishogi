@@ -7,11 +7,11 @@ import play.api.libs.json.JsSuccess
 import play.api.libs.json.Json
 import play.api.libs.json.Reads
 
-import org.joda.time.Period
 import reactivemongo.api.Cursor
 import reactivemongo.api.ReadPreference
 
 import lila.common.Bus
+import lila.common.LilaTime
 import lila.db.dsl._
 import lila.hub.LightTeam
 import lila.hub.actorApi.team.CreateTeam
@@ -132,7 +132,7 @@ final class TeamApi(
   def hasTeams(me: User): Fu[Boolean] = cached.teamIds(me.id).map(_.value.nonEmpty)
 
   def countCreatedRecently(me: User): Fu[Int] =
-    teamRepo.countCreatedSince(me.id, Period weeks 1)
+    teamRepo.countCreatedSince(me.id, LilaTime.minusWeeks(nowInstant, 1))
 
   def requestsWithUsers(team: Team): Fu[List[RequestWithUser]] =
     requestRepo findByTeam team.id flatMap withVisibleUsers

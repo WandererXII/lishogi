@@ -1,7 +1,9 @@
 package lila.tournament
 package arena
 
-import org.joda.time.DateTime
+import java.time.Instant
+
+import lila.common.LilaTime
 
 case class Sheet(scores: List[Sheet.Score]) {
   val total  = scores.foldLeft(0)(_ + _.value)
@@ -99,9 +101,9 @@ object Sheet {
       }
     }
 
-  private val v2date = new DateTime(2020, 4, 21, 0, 0, 0)
+  private val v2date = LilaTime.date(2020, 4, 21)
 
-  def versionOf(date: DateTime) =
+  def versionOf(date: Instant) =
     if (date isBefore v2date) V1 else V2
 
   private def isOnFire(scores: List[Score]) =

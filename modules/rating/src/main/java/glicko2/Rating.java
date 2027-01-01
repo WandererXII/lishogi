@@ -6,7 +6,7 @@
  */
 package org.goochjs.glicko2;
 
-import org.joda.time.DateTime;
+import java.time.Instant;
 
 /**
  * Holds an individual's Glicko-2 rating.
@@ -23,7 +23,7 @@ public class Rating {
 	private double ratingDeviation;
 	private double volatility;
 	private int numberOfResults; // the number of results from which the rating has been calculated
-	private DateTime lastRatingPeriodEndDate;
+	private Instant lastRatingPeriodEndDate;
 
 	 // the following variables are used to hold values temporarily whilst running calculations
 	private double workingRating;
@@ -34,7 +34,7 @@ public class Rating {
 		this(initRating, initRatingDeviation, initVolatility, nbResults, null);
 	}
 
-	public Rating(double initRating, double initRatingDeviation, double initVolatility, int nbResults, DateTime lastRatingPeriodEndDate) {
+	public Rating(double initRating, double initRatingDeviation, double initVolatility, int nbResults, Instant lastRatingPeriodEndDate) {
 		this.rating = initRating;
 		this.ratingDeviation = initRatingDeviation;
 		this.volatility = initVolatility;
@@ -90,7 +90,7 @@ public class Rating {
 		this.ratingDeviation = ratingDeviation;
 	}
 
-	public DateTime getLastRatingPeriodEndDate() {
+	public Instant getLastRatingPeriodEndDate() {
 		return lastRatingPeriodEndDate;
 	}
 

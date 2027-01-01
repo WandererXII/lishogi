@@ -1,9 +1,8 @@
 package lila.activity
 
-import org.joda.time.Interval
-
 import lila.activity.activities._
 import lila.common.Day
+import lila.common.TimeInterval
 import lila.user.User
 
 case class Activity(
@@ -24,7 +23,7 @@ case class Activity(
 
   def date = day.toDate
 
-  def interval = new Interval(date, date plusDays 1)
+  def interval = TimeInterval day date
 
   def isEmpty =
     !stream && List(

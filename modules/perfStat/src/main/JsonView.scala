@@ -1,12 +1,12 @@
 package lila.perfStat
 
+import java.time.Instant
+
 import play.api.i18n.Lang
 import play.api.libs.json._
 
-import org.joda.time.DateTime
-import org.joda.time.format.ISODateTimeFormat
-
 import lila.common.LightUser
+import lila.common.LilaTime
 import lila.rating.Glicko
 import lila.rating.Perf
 import lila.rating.PerfType
@@ -56,9 +56,8 @@ object JsonView {
 
   private def round(v: Double, depth: Int = 2) = lila.common.Maths.roundAt(v, depth)
 
-  private val isoFormatter = ISODateTimeFormat.dateTime
-  implicit private val dateWriter: Writes[DateTime] = Writes { d =>
-    JsString(isoFormatter print d)
+  implicit private val dateWriter: Writes[Instant] = Writes { d =>
+    JsString(LilaTime formatIso d)
   }
   implicit private val userWriter: OWrites[User] = OWrites { u =>
     Json.obj("name" -> u.username)

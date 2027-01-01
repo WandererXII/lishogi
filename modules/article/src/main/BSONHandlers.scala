@@ -1,9 +1,9 @@
 package lila.article
 
+import java.time.Instant
 import scala.util.Success
 
 import Article.{ BSONFields => F }
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.BSON
@@ -76,8 +76,8 @@ private object BSONHandlers {
             state = r.getO[State](F.state) | State.Draft,
             approvedBy = r.strO(F.approvedBy),
             rankBoost = r.intD(F.rankBoost),
-            createdAt = r.dateD(F.createdAt, DateTime.now),
-            updatedAt = r.dateD(F.updatedAt, DateTime.now),
+            createdAt = r.dateD(F.createdAt, nowInstant),
+            updatedAt = r.dateD(F.updatedAt, nowInstant),
             publishedAt = r.dateO(F.publishedAt),
             systemKey = r.strO(F.systemKey),
           ),
@@ -99,8 +99,8 @@ private object BSONHandlers {
               translations = readTranslationsMeta(r),
               categories = r.getD[List[Category]](F.categories),
               state = doc.getAsOpt[Article.State](F.state) | Article.State.Draft,
-              publishedAt = doc.getAsOpt[DateTime](F.publishedAt),
-              updatedAt = doc.getAsOpt[DateTime](F.updatedAt) | DateTime.now,
+              publishedAt = doc.getAsOpt[Instant](F.publishedAt),
+              updatedAt = doc.getAsOpt[Instant](F.updatedAt) | nowInstant,
               systemKey = doc.getAsOpt[String](F.systemKey),
             ),
           )

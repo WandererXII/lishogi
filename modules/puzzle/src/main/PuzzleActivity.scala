@@ -1,15 +1,15 @@
 package lila.puzzle
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import play.api.libs.json._
 
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.ReadPreference
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.common.config.MaxPerSecond
 import lila.db.dsl._
 import lila.user.User
@@ -72,7 +72,7 @@ object PuzzleActivity {
   case class Config(
       user: User,
       max: Option[Int] = None,
-      before: Option[DateTime] = None,
+      before: Option[Instant] = None,
       perSecond: MaxPerSecond,
   )
 }

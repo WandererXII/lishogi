@@ -1,5 +1,6 @@
 package lila.tournament
 
+import java.time.Instant
 import scala.util.chaining._
 
 import play.api.data.Forms._
@@ -8,12 +9,11 @@ import play.api.data.validation
 import play.api.data.validation.Constraint
 import play.api.data.validation.Constraints
 
-import org.joda.time.DateTime
-
 import shogi.Mode
 import shogi.format.forsyth.Sfen
 
 import lila.common.Form._
+import lila.common.LilaTime
 import lila.hub.LightTeam._
 import lila.user.User
 
@@ -83,10 +83,10 @@ final class TournamentForm {
     },
   )
 
-  private val notTooFar = Constraint[DateTime] { (date: DateTime) =>
-    val max = DateTime.now plusYears 1
+  private val notTooFar = Constraint[Instant] { (date: Instant) =>
+    val max = LilaTime.plusYears(nowInstant, 1)
     if (date isAfter max)
-      validation.Invalid(validation.ValidationError("error.max", max.toString("yyyy-MM-dd")))
+      validation.Invalid(validation.ValidationError("error.max", LilaTime formatDay max))
     else validation.Valid
   }
 
@@ -224,8 +224,8 @@ object TournamentForm {
   val minutesDefault = 60
 
   // rounds up: the date picker drops the milliseconds, and the seconds once opened
-  def minutesBetween(start: DateTime, finish: DateTime): Int =
-    math.ceil((finish.getMillis - start.getMillis) / 60000d).toInt
+  def minutesBetween(start: Instant, finish: Instant): Int =
+    math.ceil((finish.toEpochMilli - start.toEpochMilli) / 60000d).toInt
 
   val validVariants =
     List(Standard, Minishogi, Chushogi, Annanshogi, Kyotoshogi, Checkshogi, Dobutsu)
@@ -241,8 +241,8 @@ private[tournament] case class TournamentSetup(
     format: Option[String],
     timeControlSetup: TimeControl.DataForm.Setup,
     minutes: Option[Int],
-    startDate: Option[DateTime],
-    finishDate: Option[DateTime],
+    startDate: Option[Instant],
+    finishDate: Option[Instant],
     variant: Option[String],
     position: Option[Sfen],
     rated: Option[Boolean],
@@ -267,7 +267,7 @@ private[tournament] case class TournamentSetup(
 
   def realFormat = format.flatMap(Format.byKey) | Format.Arena
 
-  def realStartDate = startDate.getOrElse(DateTime.now)
+  def realStartDate = startDate.getOrElse(nowInstant)
 
   def realMinutes = finishDate
     .ifTrue(realFormat != Format.Arena)

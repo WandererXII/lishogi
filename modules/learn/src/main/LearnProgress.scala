@@ -1,12 +1,12 @@
 package lila.learn
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 case class LearnProgress(
     _id: LearnProgress.Id,
     stages: Map[String, StageProgress],
-    createdAt: DateTime,
-    updatedAt: DateTime,
+    createdAt: Instant,
+    updatedAt: Instant,
 ) {
 
   def id = _id
@@ -27,7 +27,7 @@ case class LearnProgress(
             .getOrElse(score.stage, StageProgress.empty)
             .withScore(score.level, StageProgress.Score(score.score))
         ),
-        updatedAt = DateTime.now,
+        updatedAt = nowInstant,
       )
 }
 
@@ -64,7 +64,7 @@ object LearnProgress {
     LearnProgress(
       _id = id,
       stages = Map.empty,
-      createdAt = DateTime.now,
-      updatedAt = DateTime.now,
+      createdAt = nowInstant,
+      updatedAt = nowInstant,
     )
 }

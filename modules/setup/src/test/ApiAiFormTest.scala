@@ -16,7 +16,7 @@ class ApiAiFormTest extends Specification {
       roles = Nil,
       title = bot option lila.user.Title.BOT,
       playTime = None,
-      createdAt = org.joda.time.DateTime.now,
+      createdAt = nowInstant,
       seenAt = None,
       kid = false,
       lang = None,

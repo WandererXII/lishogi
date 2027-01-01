@@ -7,7 +7,7 @@ import lila.tree.Eval._
 
 final class EmptyInfoAdviceTest extends Specification {
 
-  private val now = org.joda.time.DateTime.now
+  private val now = nowInstant
 
   private def ana(infos: List[Info]) =
     Analysis("abcdefgh", None, Set.empty, infos, 0, None, None, now)

@@ -1,6 +1,7 @@
 package lila.forum
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.ReadPreference
 
@@ -34,7 +35,7 @@ final class PostRepo(val coll: Coll, filter: Filter = Safe)(implicit
     coll.one[Post](selectCateg(categSlug) ++ $id(id))
 
   // numbers can repeat for troll users, dates match the order of the topic page
-  def countBefore(topicId: String, date: DateTime): Fu[Int] =
+  def countBefore(topicId: String, date: Instant): Fu[Int] =
     coll.countSel(selectTopic(topicId) ++ $doc("createdAt" $lt date))
 
   def lastNumber(topic: Topic): Fu[Int] =
@@ -104,7 +105,7 @@ final class PostRepo(val coll: Coll, filter: Filter = Safe)(implicit
   def findDuplicate(post: Post): Fu[Option[Post]] =
     coll.one[Post](
       $doc(
-        "createdAt" $gt DateTime.now.minusHours(1),
+        "createdAt" $gt nowInstant.minusHours(1),
         "userId"  -> ~post.userId,
         "topicId" -> post.topicId,
         "text"    -> post.text,

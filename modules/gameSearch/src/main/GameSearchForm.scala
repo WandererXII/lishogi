@@ -1,10 +1,9 @@
 package lila.gameSearch
 
+import java.time.Instant
+
 import play.api.data.Forms._
 import play.api.data._
-
-import org.joda.time.DateTime
-import org.joda.time.DateTimeZone
 
 import shogi.Mode
 
@@ -78,8 +77,8 @@ private[gameSearch] case class SearchData(
     durationMin: Option[Int] = None,
     durationMax: Option[Int] = None,
     clock: SearchClock = SearchClock(),
-    dateMin: Option[DateTime] = None,
-    dateMax: Option[DateTime] = None,
+    dateMin: Option[Instant] = None,
+    dateMax: Option[Instant] = None,
     status: Option[Int] = None,
     analysed: Option[Int] = None,
     sort: Option[SearchSort] = None,
@@ -124,8 +123,8 @@ private[gameSearch] case class SearchData(
     Range(
       range.a,
       range.b.map { date =>
-        val utc = date withZone DateTimeZone.UTC
-        if (utc.getMillisOfDay == 0) utc.plusDays(1).minusMillis(1) else date
+        val isDay = Math.floorMod(date.toEpochMilli, 24 * 3600 * 1000L) == 0
+        if (isDay) date.plusDays(1).minusMillis(1) else date
       },
     )
   }

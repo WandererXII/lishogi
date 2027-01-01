@@ -39,7 +39,7 @@ object table {
                       lila.security.Permission(user.roles).map(_.name) mkString ", ",
                     ),
                   ),
-                  td(dataSort := user.seenAt.map(_.getMillis.toString))(
+                  td(dataSort := user.seenAt.map(_.toEpochMilli.toString))(
                     user.seenAt.map(momentFromNowOnce),
                   ),
                 )

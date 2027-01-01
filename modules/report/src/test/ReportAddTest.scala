@@ -1,13 +1,12 @@
 package lila.report
 
 import cats.data.NonEmptyList
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 class ReportAddTest extends Specification {
 
   private def atom(by: String, text: String, score: Double = 20) =
-    Report.Atom(ReporterId(by), text, Report.Score(score), DateTime.now)
+    Report.Atom(ReporterId(by), text, Report.Score(score), nowInstant)
 
   private def report(a: Report.Atom) =
     Report(

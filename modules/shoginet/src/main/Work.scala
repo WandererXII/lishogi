@@ -1,6 +1,6 @@
 package lila.shoginet
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import shogi.format.forsyth.Sfen
 import shogi.format.usi.Usi
@@ -16,7 +16,7 @@ sealed trait Work {
   def tries: Int
   def lastTryByKey: Option[Client.Key]
   def acquired: Option[Work.Acquired]
-  def createdAt: DateTime
+  def createdAt: Instant
 
   def skill: Client.Skill
 
@@ -30,7 +30,7 @@ sealed trait Work {
   def canAcquire(client: Client)   = lastTryByKey.fold(true)(client.key !=)
   def isStandard = game.variant.standard && game.initialSfen.fold(true)(_.initialOf(game.variant))
 
-  def acquiredBefore(date: DateTime) = acquiredAt.??(_ isBefore date)
+  def acquiredBefore(date: Instant) = acquiredAt.??(_ isBefore date)
 }
 
 object Work {
@@ -40,7 +40,7 @@ object Work {
   case class Acquired(
       clientKey: Client.Key,
       userId: Client.UserId,
-      date: DateTime,
+      date: Instant,
   ) {
 
     override def toString = s"by $userId at $date"
@@ -84,7 +84,7 @@ object Work {
       lastTryByKey: Option[Client.Key],
       acquired: Option[Acquired],
       delayMillis: Option[Int],
-      createdAt: DateTime,
+      createdAt: Instant,
   ) extends Work {
     def skill = Client.Skill.Move
 
@@ -95,7 +95,7 @@ object Work {
         acquired = Acquired(
           clientKey = client.key,
           userId = client.userId,
-          date = DateTime.now,
+          date = nowInstant,
         ).some,
         lastTryByKey = client.key.some,
         tries = tries + 1,
@@ -132,7 +132,7 @@ object Work {
       postGameStudies: Set[lila.analyse.Analysis.PostGameStudy], // set of studies to inform
       skipPositions: List[Int],
       puzzleWorthy: Boolean,
-      createdAt: DateTime,
+      createdAt: Instant,
   ) extends Work {
 
     def skill = Client.Skill.Analysis
@@ -155,7 +155,7 @@ object Work {
       tries: Int,
       lastTryByKey: Option[Client.Key],
       acquired: Option[Acquired],
-      createdAt: DateTime,
+      createdAt: Instant,
   ) extends Work {
 
     def skill = Client.Skill.Puzzle
@@ -167,7 +167,7 @@ object Work {
         acquired = Acquired(
           clientKey = client.key,
           userId = client.userId,
-          date = DateTime.now,
+          date = nowInstant,
         ).some,
         lastTryByKey = client.key.some,
         tries = tries + 1,

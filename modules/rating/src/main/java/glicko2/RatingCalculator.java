@@ -6,9 +6,8 @@
  */
 package org.goochjs.glicko2;
 
+import java.time.Instant;
 import java.util.List;
-import org.joda.time.DateTime;
-import org.joda.time.Duration;
 
 /**
  * This is the main calculation engine based on the contents of Glickman's paper.
@@ -118,11 +117,11 @@ public class RatingCalculator {
    * @param reverse
    * @return new rating deviation
    */
-  public double previewDeviation(Rating player, DateTime ratingPeriodEndDate, boolean reverse) {
+  public double previewDeviation(Rating player, Instant ratingPeriodEndDate, boolean reverse) {
     double elapsedRatingPeriods = 0;
     if ( ratingPeriodsPerMilli != 0 && player.getLastRatingPeriodEndDate() != null ) {
-        Duration interval = new Duration(player.getLastRatingPeriodEndDate(), ratingPeriodEndDate);
-        elapsedRatingPeriods = interval.getMillis() * ratingPeriodsPerMilli;
+        long elapsedMillis = ratingPeriodEndDate.toEpochMilli() - player.getLastRatingPeriodEndDate().toEpochMilli();
+        elapsedRatingPeriods = elapsedMillis * ratingPeriodsPerMilli;
     }
     if (reverse) {
         elapsedRatingPeriods = -elapsedRatingPeriods;

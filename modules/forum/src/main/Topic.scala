@@ -1,9 +1,9 @@
 package lila.forum
 
+import java.time.Instant
 import scala.util.chaining._
 
-import org.joda.time.DateTime
-
+import lila.common.LilaTime
 import lila.common.ThreadLocalRandom
 import lila.user.User
 
@@ -12,11 +12,11 @@ case class Topic(
     categId: String,
     slug: String,
     name: String,
-    createdAt: DateTime,
-    updatedAt: DateTime,
+    createdAt: Instant,
+    updatedAt: Instant,
     nbPosts: Int,
     lastPostId: String,
-    updatedAtTroll: DateTime,
+    updatedAtTroll: Instant,
     nbPostsTroll: Int,
     lastPostIdTroll: String,
     troll: Boolean,
@@ -28,7 +28,7 @@ case class Topic(
 
   def id = _id
 
-  def updatedAt(forUser: Option[User]): DateTime =
+  def updatedAt(forUser: Option[User]): Instant =
     if (forUser.exists(_.marks.troll)) updatedAtTroll else updatedAt
   def nbPosts(forUser: Option[User]): Int =
     if (forUser.exists(_.marks.troll)) nbPostsTroll else nbPosts
@@ -51,7 +51,7 @@ case class Topic(
       updatedAtTroll = post.createdAt,
     )
 
-  def isOld = updatedAt isBefore DateTime.now.minusMonths(2)
+  def isOld = updatedAt isBefore LilaTime.minusMonths(nowInstant, 2)
 }
 
 object Topic {
@@ -82,11 +82,11 @@ object Topic {
       categId = categId,
       slug = slug,
       name = name,
-      createdAt = DateTime.now,
-      updatedAt = DateTime.now,
+      createdAt = nowInstant,
+      updatedAt = nowInstant,
       nbPosts = 0,
       lastPostId = "",
-      updatedAtTroll = DateTime.now,
+      updatedAtTroll = nowInstant,
       nbPostsTroll = 0,
       lastPostIdTroll = "",
       troll = troll,

@@ -1,7 +1,8 @@
 package lila.tournament
 
+import java.time.Instant
+
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api._
 import reactivemongo.api.bson._
@@ -42,10 +43,10 @@ final private class LeaderboardIndexer(
   // re-indexing (e.g. after a cheater is removed) keeps the date of the first indexing
   def indexOne(tour: Tournament): Funit =
     leaderboardRepo.coll
-      .primitiveOne[DateTime]($doc("t" -> tour.id), "d")
+      .primitiveOne[Instant]($doc("t" -> tour.id), "d")
       .flatMap { prevDate =>
         leaderboardRepo.coll.delete.one($doc("t" -> tour.id)) >>
-          generateTourEntries(tour, prevDate | DateTime.now) flatMap saveEntries
+          generateTourEntries(tour, prevDate | nowInstant) flatMap saveEntries
       }
 
   private def saveEntries(entries: Seq[Entry]): Funit =
@@ -55,7 +56,7 @@ final private class LeaderboardIndexer(
       )
       .void
 
-  private def generateTourEntries(tour: Tournament, finishedAt: DateTime): Fu[List[Entry]] =
+  private def generateTourEntries(tour: Tournament, finishedAt: Instant): Fu[List[Entry]] =
     for {
       nbGames <-
         if (tour.isArena) pairingRepo.countByTourIdAndUserIds(tour.id)

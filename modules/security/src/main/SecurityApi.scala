@@ -10,13 +10,13 @@ import play.api.data.validation.ValidationError
 import play.api.data.validation.{ Valid => FormValid }
 import play.api.mvc.RequestHeader
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
 
 import lila.common.EmailAddress
 import lila.common.HTTPRequest
 import lila.common.IpAddress
+import lila.common.LilaTime
 import lila.common.Random
 import lila.db.dsl._
 import lila.oauth.OAuthScope
@@ -169,7 +169,7 @@ final class SecurityApi(
       "user",
       $doc(
         field -> value,
-        "date" $gt DateTime.now.minusYears(1),
+        "date" $gt LilaTime.minusYears(nowInstant, 1),
       ),
       ReadPreference.secondaryPreferred,
     )

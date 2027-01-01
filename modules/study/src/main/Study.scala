@@ -1,6 +1,6 @@
 package lila.study
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.common.Iso
 import lila.user.User
@@ -20,8 +20,8 @@ case class Study(
     topics: Option[StudyTopics] = none,
     icon: Option[String] = none,
     lang: Option[String] = none,
-    createdAt: DateTime,
-    updatedAt: DateTime,
+    createdAt: Instant,
+    updatedAt: Instant,
 ) {
 
   import Study._
@@ -68,8 +68,8 @@ case class Study(
       from = Study.From.Study(id),
       postGameStudy = none,
       likes = Likes(1),
-      createdAt = DateTime.now,
-      updatedAt = DateTime.now,
+      createdAt = nowInstant,
+      updatedAt = nowInstant,
     )
   }
 
@@ -126,12 +126,12 @@ object Study {
       name: Name,
       visibility: Visibility,
       icon: Option[String],
-      updatedAt: DateTime,
+      updatedAt: Instant,
   ) {
     def id = _id
   }
 
-  case class MiniStudy(_id: Id, name: String, likes: Likes, createdAt: DateTime) {
+  case class MiniStudy(_id: Id, name: String, likes: Likes, createdAt: Instant) {
     def id = _id
   }
 
@@ -152,9 +152,9 @@ object Study {
   case class Likes(value: Int) extends AnyVal
   case class Liking(likes: Likes, me: Boolean)
 
-  case class Rank(value: DateTime) extends AnyVal
+  case class Rank(value: Instant) extends AnyVal
   object Rank {
-    def compute(likes: Likes, createdAt: DateTime) =
+    def compute(likes: Likes, createdAt: Instant) =
       Rank {
         createdAt plusHours likesToHours(likes)
       }
@@ -249,8 +249,8 @@ object Study {
       likes = Likes(1),
       icon = icon,
       lang = lang,
-      createdAt = DateTime.now,
-      updatedAt = DateTime.now,
+      createdAt = nowInstant,
+      updatedAt = nowInstant,
     )
   }
 }

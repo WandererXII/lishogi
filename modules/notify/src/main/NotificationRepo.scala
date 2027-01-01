@@ -1,6 +1,6 @@
 package lila.notify
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.db.dsl._
 
@@ -16,7 +16,7 @@ final private class NotificationRepo(val coll: Coll)(implicit
   def remove(notifies: Notification.Notifies, selector: Bdoc): Funit =
     coll.delete.one(userNotificationsQuery(notifies) ++ selector).void
 
-  def markAllReadUntil(notifies: Notification.Notifies, until: DateTime): Funit =
+  def markAllReadUntil(notifies: Notification.Notifies, until: Instant): Funit =
     markManyRead(unreadOnlyQuery(notifies) ++ $doc("createdAt" $lte until))
 
   def markManyRead(doc: Bdoc): Funit =
@@ -28,11 +28,11 @@ final private class NotificationRepo(val coll: Coll)(implicit
   private def hasOld =
     $doc(
       "read" -> false,
-      "createdAt" $gt DateTime.now.minusDays(3),
+      "createdAt" $gt nowInstant.minusDays(3),
     )
   private def hasUnread =
     $doc( // recent, read
-      "createdAt" $gt DateTime.now.minusMinutes(10),
+      "createdAt" $gt nowInstant.minusMinutes(10),
     )
   private def hasOldOrUnread =
     $doc("$or" -> List(hasOld, hasUnread))

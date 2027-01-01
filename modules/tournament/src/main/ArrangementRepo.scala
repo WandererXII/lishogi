@@ -1,6 +1,7 @@
 package lila.tournament
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
@@ -52,7 +53,7 @@ final class ArrangementRepo(val coll: Coll)(implicit
   def allByTour(tourId: Tournament.ID): Fu[List[Arrangement]] =
     coll
       .list[Arrangement](selectTour(tourId))
-      .dmap(_.sortBy(_.createdAt.fold(0L)(_.getMillis)))
+      .dmap(_.sortBy(_.createdAt.fold(0L)(_.toEpochMilli)))
 
   def clearUnfinished(tourId: Tournament.ID) =
     coll.update
@@ -122,7 +123,7 @@ final class ArrangementRepo(val coll: Coll)(implicit
         )
         .void
 
-  def setLastNotified(id: Arrangement.ID, date: DateTime) =
+  def setLastNotified(id: Arrangement.ID, date: Instant) =
     coll.updateField($id(id), Arrangement.BSONFields.lastNotified, date).void
 
   def delete(id: Arrangement.ID) = coll.delete.one($id(id)).void
@@ -213,7 +214,7 @@ final class ArrangementRepo(val coll: Coll)(implicit
     new lila.db.paginator.Adapter[Arrangement](
       collection = coll,
       selector = selectUser(user.id) ++ selectWithoutGame ++
-        $doc(Arrangement.BSONFields.scheduledAt $gt DateTime.now.minusHours(48)),
+        $doc(Arrangement.BSONFields.scheduledAt $gt nowInstant.minusHours(48)),
       projection = none,
       sort = $sort asc Arrangement.BSONFields.scheduledAt,
       readPreference = ReadPreference.secondaryPreferred,

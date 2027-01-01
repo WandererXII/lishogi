@@ -1,15 +1,15 @@
 package lila.timeline
 
+import java.time.Instant
 import scala.util.Failure
 import scala.util.Success
 import scala.util.Try
 
 import play.api.libs.json._
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.db.dsl._
 import lila.hub.actorApi.timeline._
 
@@ -18,7 +18,7 @@ case class Entry(
     typ: String,
     chan: Option[String],
     data: Bdoc,
-    date: DateTime,
+    date: Instant,
 ) {
 
   import Entry._
@@ -84,7 +84,7 @@ object Entry {
     }
   } match {
     case (typ, bson) =>
-      new Entry(BSONObjectID.generate(), typ, data.channel.some, bson, DateTime.now)
+      new Entry(BSONObjectID.generate(), typ, data.channel.some, bson, nowInstant)
   }
 
   object atomBsonHandlers {

@@ -2,7 +2,6 @@ package lila.streamer
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 
 import lila.db.dsl._
@@ -52,7 +51,7 @@ final class StreamerApi(
   def allListedIds: Fu[Set[Streamer.Id]] = cache.listedIds.getUnit
 
   def setLiveNow(ids: List[Streamer.Id]): Funit =
-    coll.update.one($doc(F.id $in ids), $set(F.liveAt -> DateTime.now), multi = true) >>
+    coll.update.one($doc(F.id $in ids), $set(F.liveAt -> nowInstant), multi = true) >>
       cache.neverStreamedIds.getUnit.map { neverStreamed =>
         if (ids.exists(neverStreamed.contains)) cache.neverStreamedIds.invalidateUnit()
       }
@@ -148,7 +147,7 @@ final class StreamerApi(
           coll.update
             .one(
               $id(s.streamer.id),
-              $set(F.approvalRequested -> true, F.updatedAt -> DateTime.now),
+              $set(F.approvalRequested -> true, F.updatedAt -> nowInstant),
             )
             .void
         }

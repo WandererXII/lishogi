@@ -4,7 +4,6 @@ import scala.concurrent.Promise
 import scala.concurrent.duration._
 
 import cats.implicits._
-import org.joda.time.DateTime
 
 import lila.common.AtMost
 import lila.common.Bus
@@ -30,7 +29,7 @@ final private class LobbyTrouper(
 
   import LobbyTrouper._
 
-  private var remoteDisconnectAllAt = DateTime.now
+  private var remoteDisconnectAllAt = nowInstant
 
   private var socket: Trouper = Trouper.stub
 
@@ -108,7 +107,7 @@ final private class LobbyTrouper(
       socket ! msg
       socket ! RemoveSeek(seek.id)
 
-    case LeaveAll => remoteDisconnectAllAt = DateTime.now
+    case LeaveAll => remoteDisconnectAllAt = nowInstant
 
     case Tick(promise) =>
       HookRepo.truncateIfNeeded()
@@ -124,7 +123,7 @@ final private class LobbyTrouper(
         .foreach { this ! WithPromise(_, promise) }
 
     case WithPromise(Sris(sris), promise) =>
-      val fewSecondsAgo = DateTime.now minusSeconds 5
+      val fewSecondsAgo = nowInstant minusSeconds 5
       if (remoteDisconnectAllAt isBefore fewSecondsAgo) this ! RemoveHooks({
         (HookRepo notInSris sris).filter { h =>
           !h.boardApi && (h.createdAt isBefore fewSecondsAgo)

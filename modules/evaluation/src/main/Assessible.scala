@@ -1,7 +1,5 @@
 package lila.evaluation
 
-import org.joda.time.DateTime
-
 import shogi.Color
 
 import lila.analyse.Accuracy
@@ -131,7 +129,7 @@ case class Assessible(analysed: Analysed, color: Color) {
       userId = ~game.player(color).userId,
       sente = (color == Color.Sente),
       assessment = rankCheating,
-      date = DateTime.now,
+      date = nowInstant,
       // meta
       flags = mkFlags,
       sfAvg = sfAvg,

@@ -2,7 +2,8 @@ package views
 package html.tournament
 
 import controllers.routes
-import views.html.base.bits.{ metaRow, sfenAnalysisLink }
+import views.html.base.bits.metaRow
+import views.html.base.bits.sfenAnalysisLink
 
 import lila.api.Context
 import lila.app.templating.Environment._

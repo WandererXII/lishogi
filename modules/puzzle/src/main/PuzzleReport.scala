@@ -1,6 +1,6 @@
 package lila.puzzle
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.user.User
 
@@ -9,7 +9,7 @@ case class PuzzleReport(
     puzzle: Puzzle.Id,
     text: Option[String],
     by: User.ID,
-    date: DateTime,
+    date: Instant,
     closed: Boolean,
 ) {}
 
@@ -25,7 +25,7 @@ object PuzzleReport {
       puzzle = puzzle,
       text = text,
       by = by,
-      date = DateTime.now,
+      date = nowInstant,
       closed = false,
     )
 

@@ -1,21 +1,17 @@
 package lila.common
 
 import java.nio.charset.StandardCharsets.UTF_8
+import java.time.Instant
 import scala.util.Try
 
 import play.api.data.Field
 import play.api.data.FormError
 import play.api.data.Forms._
-import play.api.data.JodaForms._
 import play.api.data.Mapping
 import play.api.data.format.Formats._
 import play.api.data.format.Formatter
-import play.api.data.format.JodaFormats
 import play.api.data.validation.Constraint
 import play.api.data.validation.Constraints
-
-import org.joda.time.DateTime
-import org.joda.time.DateTimeZone
 
 import shogi.format.forsyth.Sfen
 
@@ -139,63 +135,59 @@ object Form {
       sfen.toPosition(variant).fold(sfen)(_.toSfen)
   }
 
-  def inTheFuture(m: Mapping[DateTime]) =
+  def inTheFuture(m: Mapping[Instant]) =
     m.verifying(
       "dateMustBeInFuture",
-      DateTime.now.isBefore(_),
+      nowInstant.isBefore(_),
     )
 
-  object UTCDate {
-    val dateTimePattern = "yyyy-MM-dd HH:mm"
-    val utcDate         = jodaDate(dateTimePattern, DateTimeZone.UTC)
-    implicit val dateTimeFormat: Formatter[DateTime] =
-      JodaFormats.jodaDateTimeFormat(dateTimePattern)
-  }
+  private def dateFormatter(parse: String => Option[Instant], print: Instant => String) =
+    new Formatter[Instant] {
+      def bind(key: String, data: Map[String, String]) =
+        stringFormat
+          .bind(key, data)
+          .flatMap(parse(_) toRight Seq(FormError(key, "error.date", Nil)))
+      def unbind(key: String, value: Instant) = Map(key -> print(value))
+    }
+
   object ISODateTime {
-    val dateTimePattern = "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
-    val formatter       = JodaFormats.jodaDateTimeFormat(dateTimePattern, DateTimeZone.UTC)
-    val isoDateTime     = jodaDate(dateTimePattern, DateTimeZone.UTC)
-    implicit val dateTimeFormat: Formatter[DateTime] =
-      JodaFormats.jodaDateTimeFormat(dateTimePattern)
+    val formatter = dateFormatter(LilaTime.parseIsoOffset, LilaTime.formatIsoOffset)
   }
   object ISODate {
-    val datePattern = "yyyy-MM-dd"
-    val formatter   = JodaFormats.jodaDateTimeFormat(datePattern, DateTimeZone.UTC)
-    val isoDateTime = jodaDate(datePattern, DateTimeZone.UTC)
-    implicit val dateFormat: Formatter[DateTime] = JodaFormats.jodaDateTimeFormat(datePattern)
+    val formatter = dateFormatter(LilaTime.parseDay, LilaTime.formatDay)
   }
   object Timestamp {
-    val formatter = new Formatter[org.joda.time.DateTime] {
+    val formatter = new Formatter[Instant] {
       @scala.annotation.nowarn("cat=lint")
       def bind(key: String, data: Map[String, String]) =
         stringFormat
           .bind(key, data)
           .flatMap { str =>
             Try(java.lang.Long.parseLong(str)).toEither.flatMap { long =>
-              Try(new DateTime(long)).toEither
+              Try(Instant.ofEpochMilli(long)).toEither
             }
           }
           .left
           .map(_ => Seq(FormError(key, "Invalid timestamp", Nil)))
-      def unbind(key: String, value: org.joda.time.DateTime) = Map(key -> value.getMillis.toString)
+      def unbind(key: String, value: Instant) = Map(key -> value.toEpochMilli.toString)
     }
-    val timestamp = of[org.joda.time.DateTime](formatter)
+    val timestamp = of[Instant](formatter)
   }
   object ISODateOrTimestamp {
-    val formatter = new Formatter[org.joda.time.DateTime] {
+    val formatter = new Formatter[Instant] {
       def bind(key: String, data: Map[String, String]) =
         ISODate.formatter.bind(key, data) orElse Timestamp.formatter.bind(key, data)
-      def unbind(key: String, value: org.joda.time.DateTime) = ISODate.formatter.unbind(key, value)
+      def unbind(key: String, value: Instant) = ISODate.formatter.unbind(key, value)
     }
-    val isoDateOrTimestamp = of[org.joda.time.DateTime](formatter)
+    val isoDateOrTimestamp = of[Instant](formatter)
   }
   object ISODateTimeOrTimestamp {
-    val formatter = new Formatter[org.joda.time.DateTime] {
+    val formatter = new Formatter[Instant] {
       def bind(key: String, data: Map[String, String]) =
         ISODateTime.formatter.bind(key, data) orElse Timestamp.formatter.bind(key, data)
-      def unbind(key: String, value: org.joda.time.DateTime) =
+      def unbind(key: String, value: Instant) =
         ISODateTime.formatter.unbind(key, value)
     }
-    val isoDateTimeOrTimestamp = of[org.joda.time.DateTime](formatter)
+    val isoDateTimeOrTimestamp = of[Instant](formatter)
   }
 }

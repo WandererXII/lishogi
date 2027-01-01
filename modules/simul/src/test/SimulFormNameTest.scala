@@ -1,6 +1,5 @@
 package lila.simul
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import lila.user.User
@@ -17,7 +16,7 @@ class SimulFormNameTest extends Specification {
       roles = Nil,
       playTime = None,
       title = title.map(lila.user.Title.apply),
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
       seenAt = None,
       kid = false,
       lang = None,

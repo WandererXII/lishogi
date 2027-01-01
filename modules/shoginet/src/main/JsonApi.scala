@@ -2,8 +2,6 @@ package lila.shoginet
 
 import play.api.libs.json._
 
-import org.joda.time.DateTime
-
 import shogi.format.forsyth.Sfen
 import shogi.format.usi.UciToUsi
 import shogi.format.usi.Usi
@@ -26,7 +24,7 @@ object JsonApi {
       Client.Instance(
         shoginet.version,
         ip,
-        DateTime.now,
+        nowInstant,
       )
   }
 

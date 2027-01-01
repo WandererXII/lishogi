@@ -3,7 +3,6 @@ package lila.puzzle
 import scala.concurrent.duration._
 
 import akka.pattern.ask
-import org.joda.time.DateTime
 
 import lila.db.dsl._
 import lila.memo.CacheApi._
@@ -39,7 +38,7 @@ final private[puzzle] class DailyPuzzle(
 
   private def findCurrent =
     colls.puzzle {
-      _.one[Puzzle]($doc(F.day $gt DateTime.now.minusMinutes(24 * 60 - 15)))
+      _.one[Puzzle]($doc(F.day $gt nowInstant.minusMinutes(24 * 60 - 15)))
     }
 
   private def findNew: Fu[Option[Puzzle]] =
@@ -88,7 +87,7 @@ final private[puzzle] class DailyPuzzle(
       .flatMap { docOpt =>
         docOpt.flatMap(PuzzleBSONHandler.readOpt) ?? { puzzle =>
           colls.puzzle {
-            _.update.one($id(puzzle.id), $set(F.day -> DateTime.now))
+            _.update.one($id(puzzle.id), $set(F.day -> nowInstant))
           } inject puzzle.some
         }
       }

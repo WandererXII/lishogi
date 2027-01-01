@@ -1,6 +1,6 @@
 package lila.streamer
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.user.User
 
@@ -14,9 +14,9 @@ case class Streamer(
     description: Option[Streamer.Description],
     twitch: Option[Streamer.Twitch],
     youTube: Option[Streamer.YouTube],
-    liveAt: Option[DateTime], // last seen streaming
-    createdAt: DateTime,
-    updatedAt: DateTime,
+    liveAt: Option[Instant], // last seen streaming
+    createdAt: Instant,
+    updatedAt: Instant,
 ) {
 
   def id = _id
@@ -55,8 +55,8 @@ object Streamer {
       twitch = none,
       youTube = none,
       liveAt = none,
-      createdAt = DateTime.now,
-      updatedAt = DateTime.now,
+      createdAt = nowInstant,
+      updatedAt = nowInstant,
     )
 
   object BSONFields {
@@ -88,7 +88,7 @@ object Streamer {
       ignored: Boolean,     // further requests are ignored
       tier: Int,            // homepage featuring tier
       chatEnabled: Boolean, // embed chat inside lishogi
-      lastGrantedAt: Option[DateTime],
+      lastGrantedAt: Option[Instant],
   ) {
     def inQueue = requested && !ignored
 
@@ -101,7 +101,7 @@ object Streamer {
             ignored = false,
             // featured by default, but keep a zero tier set by a mod after an earlier approval
             tier = if (!granted && lastGrantedAt.isEmpty) tier.max(1) else tier,
-            lastGrantedAt = DateTime.now.some,
+            lastGrantedAt = nowInstant.some,
           )
         case Decision.Decline  => copy(granted = false, requested = false)
         case Decision.Ignore   => copy(granted = false, requested = false, ignored = true)

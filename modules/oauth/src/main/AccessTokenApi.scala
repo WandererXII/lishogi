@@ -1,11 +1,12 @@
 package lila.oauth
 
+import java.time.Instant
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.common.Bearer
+import lila.common.LilaTime
 import lila.db.dsl._
 import lila.user.User
 
@@ -27,7 +28,7 @@ final class AccessTokenApi(
         id = AccessToken.Id.from(plain),
         userId = me.id,
         description = setup.description.some,
-        createdAt = DateTime.now().some,
+        createdAt = nowInstant.some,
         scopes = setup.scopes.flatMap(OAuthScope.grantableByKey.get),
         clientOrigin = None,
         expires = None,
@@ -43,10 +44,10 @@ final class AccessTokenApi(
         id = AccessToken.Id.from(plain),
         userId = granted.userId,
         description = None,
-        createdAt = DateTime.now().some,
+        createdAt = nowInstant.some,
         scopes = granted.storableScopes,
         clientOrigin = granted.redirectUri.clientOrigin.some,
-        expires = DateTime.now().plusMonths(12).some,
+        expires = LilaTime.plusMonths(nowInstant, 12).some,
       ),
       plain,
     )
@@ -93,7 +94,7 @@ final class AccessTokenApi(
       for {
         doc    <- docs
         origin <- doc.getAsOpt[String]("_id")
-        usedAt = doc.getAsOpt[DateTime](F.usedAt)
+        usedAt = doc.getAsOpt[Instant](F.usedAt)
         scopes <- doc.getAsOpt[List[OAuthScope]](F.scopes)
       } yield AccessTokenApi.Client(origin, usedAt, scopes)
     }
@@ -148,7 +149,7 @@ final class AccessTokenApi(
   private def fetchAccessToken(id: AccessToken.Id): Fu[Option[AccessToken.ForAuth]] =
     coll.findAndUpdateEasy[AccessToken.ForAuth](
       selector = $id(id),
-      update = $set(F.usedAt -> DateTime.now()),
+      update = $set(F.usedAt -> nowInstant),
       fields = AccessToken.forAuthProjection.some,
     )
 
@@ -159,7 +160,7 @@ final class AccessTokenApi(
 object AccessTokenApi {
   case class Client(
       origin: String,
-      usedAt: Option[DateTime],
+      usedAt: Option[Instant],
       scopes: List[OAuthScope],
   )
 }

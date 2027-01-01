@@ -2,10 +2,10 @@ package lila.plan
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api._
 
 import lila.common.Bus
+import lila.common.LilaTime
 import lila.common.config.Secret
 import lila.db.dsl._
 import lila.memo.CacheApi._
@@ -109,7 +109,7 @@ final class PlanApi(
     val payPal = Patron.PayPal(
       email = charge.payPal.flatMap(_.email) map Patron.PayPal.Email.apply,
       subId = subId,
-      lastCharge = DateTime.now,
+      lastCharge = nowInstant,
     )
     userPatron(user).flatMap {
       case None =>
@@ -248,7 +248,7 @@ final class PlanApi(
           $id(user.id),
           $set(
             "patreon"   -> true,
-            "expiresAt" -> DateTime.now.plusMonths(1).plusDays(1),
+            "expiresAt" -> LilaTime.plusMonths(nowInstant, 1).plusDays(1),
           ),
           upsert = true,
         )
@@ -264,7 +264,7 @@ final class PlanApi(
         $id(user.id),
         $set(
           "lifetime" -> true,
-          "free"     -> Patron.Free(DateTime.now),
+          "free"     -> Patron.Free(nowInstant),
         ),
         upsert = true,
       )
@@ -278,8 +278,8 @@ final class PlanApi(
       .one(
         $id(user.id),
         $set(
-          "free"      -> Patron.Free(DateTime.now),
-          "expiresAt" -> DateTime.now.plusMonths(1).plusDays(1),
+          "free"      -> Patron.Free(nowInstant),
+          "expiresAt" -> LilaTime.plusMonths(nowInstant, 1).plusDays(1),
         ),
         upsert = true,
       )

@@ -1,6 +1,5 @@
 package lila.relation
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
 
@@ -36,7 +35,7 @@ final private class RelationRepo(coll: Coll, userRepo: lila.user.UserRepo)(impli
                           $doc(
                             "$gt" -> $arr(
                               s"$$${User.BSONFields.seenAt}",
-                              DateTime.now.minusDays(10),
+                              nowInstant.minusDays(10),
                             ),
                           ),
                         ),

@@ -1,13 +1,13 @@
 package lila.msg
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.user.User
 
 case class Msg(
     text: String,
     user: User.ID,
-    date: DateTime,
+    date: Instant,
 ) {
 
   def asLast =
@@ -24,7 +24,7 @@ object Msg {
   case class Last(
       text: String,
       user: User.ID,
-      date: DateTime,
+      date: Instant,
       read: Boolean,
   )
 
@@ -33,7 +33,7 @@ object Msg {
     cleanText.nonEmpty option Msg(
       text = cleanText take 10_000,
       user = user,
-      date = DateTime.now,
+      date = nowInstant,
     )
   }
 }

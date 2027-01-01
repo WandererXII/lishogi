@@ -2,12 +2,12 @@ package lila.tournament
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 
 import shogi.variant.Variant
 
 import lila.common.Icons
+import lila.common.LilaTime
 import lila.db.dsl._
 import lila.memo.CacheApi._
 import lila.user.User
@@ -31,7 +31,7 @@ final class RevolutionApi(
           .find(
             $doc(
               "schedule.freq" -> scheduleFreqHandler.writeTry(Schedule.Freq.Unique).get,
-              "startsAt" $lt DateTime.now $gt DateTime.now.minusYears(1).minusDays(1),
+              "startsAt" $lt nowInstant $gt LilaTime.minusYears(nowInstant, 1).minusDays(1),
               "name" $regex Revolution.namePattern,
               "status" -> statusBSONHandler.writeTry(Status.Finished).get,
             ),

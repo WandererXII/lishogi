@@ -2,10 +2,10 @@ package lila.user
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
 
+import lila.common.LilaTime
 import lila.db.dsl._
 import lila.memo.CacheApi._
 import lila.rating.Perf
@@ -32,7 +32,7 @@ final class RankingApi(
           "rating"    -> perf.intRating,
           "prog"      -> perf.progress,
           "stable"    -> perf.rankable(PerfType variantOf perfType),
-          "expiresAt" -> DateTime.now.plusMonths(1),
+          "expiresAt" -> LilaTime.plusMonths(nowInstant, 1),
         ),
         upsert = true,
       )

@@ -26,7 +26,7 @@ class HookConfigTest extends Specification {
       enabled = true,
       roles = Nil,
       playTime = None,
-      createdAt = org.joda.time.DateTime.now,
+      createdAt = nowInstant,
       seenAt = None,
       kid = false,
       lang = None,

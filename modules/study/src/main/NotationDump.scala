@@ -1,7 +1,6 @@
 package lila.study
 
 import akka.stream.scaladsl._
-import org.joda.time.format.DateTimeFormat
 
 import shogi.Piece
 import shogi.Role
@@ -16,6 +15,7 @@ import shogi.format.forsyth.Sfen
 import shogi.format.kif.Kif
 import shogi.variant.Variant
 
+import lila.common.LilaTime
 import lila.common.String.slugify
 import lila.tree.Node.Comment
 import lila.tree.Node.Comments
@@ -62,7 +62,7 @@ final class NotationDump(
   def ownerName(study: Study) = lightUserApi.sync(study.ownerId).fold(study.ownerId)(_.name)
 
   def filename(study: Study): String = {
-    val date = dateFormat.print(study.createdAt)
+    val date = LilaTime.formatDottedDay(study.createdAt)
     java.net.URLEncoder.encode(
       fileR.replaceAllIn(
         s"lishogi_study_${slugify(study.name.value)}_by_${ownerName(study)}_${date}",
@@ -73,7 +73,7 @@ final class NotationDump(
   }
 
   def filename(study: Study, chapter: Chapter): String = {
-    val date = dateFormat.print(chapter.createdAt)
+    val date = LilaTime.formatDottedDay(chapter.createdAt)
     java.net.URLEncoder.encode(
       fileR.replaceAllIn(
         s"lishogi_study_${slugify(study.name.value)}_${slugify(chapter.name.value)}_by_${ownerName(study)}_${date}",
@@ -85,8 +85,6 @@ final class NotationDump(
 
   private def chapterUrl(studyId: Study.Id, chapterId: Chapter.Id) =
     s"${net.baseUrl}/study/$studyId/$chapterId"
-
-  private val dateFormat = DateTimeFormat forPattern "yyyy.MM.dd"
 
   private def makeTags(study: Study, chapter: Chapter): Tags =
     Tags {

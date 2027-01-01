@@ -4,8 +4,6 @@ import scala.concurrent.duration._
 
 import play.api.libs.json.JsObject
 
-import org.joda.time.DateTime
-
 import shogi.format.forsyth.Sfen
 import shogi.variant.Variant
 
@@ -61,7 +59,7 @@ final class EvalCacheApi(
 
   private def fetchAndSetAccess(id: Id): Fu[Option[EvalCacheEntry]] =
     coll.one[EvalCacheEntry]($id(id)) addEffect { res =>
-      if (res.isDefined) coll.updateFieldUnchecked($id(id), "usedAt", DateTime.now)
+      if (res.isDefined) coll.updateFieldUnchecked($id(id), "usedAt", nowInstant)
     }
 
   private def put(trustedUser: TrustedUser, input: Input, sri: Socket.Sri): Funit =
@@ -78,7 +76,7 @@ final class EvalCacheApi(
                 _id = input.id,
                 nbMoves = destSize(input.id.variant, input.sfen),
                 evals = List(input.eval),
-                usedAt = DateTime.now,
+                usedAt = nowInstant,
               )
               coll.insert
                 .one(entry)

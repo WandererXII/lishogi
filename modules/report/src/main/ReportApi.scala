@@ -3,7 +3,6 @@ package lila.report
 import scala.concurrent.duration._
 
 import com.softwaremill.macwire._
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 
 import lila.db.dsl._
@@ -361,7 +360,7 @@ final class ReportApi(
       "atoms.by",
       $doc(
         "user" -> sus.user.id,
-        "atoms.0.at" $gt DateTime.now.minusDays(6),
+        "atoms.0.at" $gt nowInstant.minusDays(6),
       ),
       ReadPreference.secondaryPreferred,
     ) dmap (_ filterNot ReporterId.lishogi.==)
@@ -476,7 +475,7 @@ final class ReportApi(
 
   private def selectRecent(suspect: SuspectId, reason: Reason): Bdoc =
     $doc(
-      "atoms.0.at" $gt DateTime.now.minusDays(7),
+      "atoms.0.at" $gt nowInstant.minusDays(7),
       "user"   -> suspect.value,
       "reason" -> reason,
     )

@@ -1,11 +1,11 @@
 package lila.shoginet
 
+import java.time.Instant
 import scala.util.Failure
 import scala.util.Success
 import scala.util.Try
 
 import com.gilt.gfc.semver.SemVer
-import org.joda.time.DateTime
 
 import lila.common.IpAddress
 import lila.common.Random
@@ -16,7 +16,7 @@ case class Client(
     skill: Client.Skill,               // what can this client do
     instance: Option[Client.Instance], // last seen instance
     enabled: Boolean,
-    createdAt: DateTime,
+    createdAt: Instant,
 ) {
 
   def key = _id
@@ -45,7 +45,7 @@ object Client {
     skill = Skill.All,
     instance = None,
     enabled = true,
-    createdAt = DateTime.now,
+    createdAt = nowInstant,
   )
 
   case class Key(value: String)     extends AnyVal with StringValue
@@ -55,7 +55,7 @@ object Client {
   case class Instance(
       version: Version,
       ip: IpAddress,
-      seenAt: DateTime,
+      seenAt: Instant,
   ) {
 
     def update(i: Instance, isAnon: Boolean): Option[Instance] =
@@ -69,7 +69,7 @@ object Client {
 
   object Instance {
 
-    def recentSince = DateTime.now.minusMinutes(15)
+    def recentSince = nowInstant.minusMinutes(15)
   }
 
   sealed trait Skill {

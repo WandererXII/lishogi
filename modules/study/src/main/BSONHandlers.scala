@@ -1,8 +1,8 @@
 package lila.study
 
+import java.time.Instant
 import scala.util.Success
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import shogi.Piece
@@ -430,7 +430,7 @@ object BSONHandlers {
   implicit val LikesBSONHandler: BSONHandler[Likes] = intAnyValHandler[Likes](_.value, Likes.apply)
   import Study.Rank
   implicit private[study] val RankBSONHandler: BSONHandler[Rank] =
-    dateIsoHandler[Rank](Iso[DateTime, Rank](Rank.apply, _.value))
+    dateIsoHandler[Rank](Iso[Instant, Rank](Rank.apply, _.value))
 
   import Study.RecentStudy
   implicit val RecentStudyBSONHandler: BSONDocumentHandler[RecentStudy] =

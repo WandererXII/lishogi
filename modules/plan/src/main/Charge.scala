@@ -1,13 +1,13 @@
 package lila.plan
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 case class Charge(
     _id: String, // random
     userId: Option[String],
     payPal: Option[Charge.PayPal] = none,
     cents: Cents,
-    date: DateTime,
+    date: Instant,
 ) {
 
   def id = _id
@@ -33,7 +33,7 @@ object Charge {
       userId = userId,
       payPal = payPal,
       cents = cents,
-      date = DateTime.now,
+      date = nowInstant,
     )
 
   case class PayPal(

@@ -1,6 +1,5 @@
 package lila.streamer
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 class StreamingKeepTest extends Specification {
@@ -26,8 +25,8 @@ class StreamingKeepTest extends Specification {
       twitch = twitch.map(Twitch.apply),
       youTube = youTube.map(YouTube.apply),
       liveAt = None,
-      createdAt = DateTime.now,
-      updatedAt = DateTime.now,
+      createdAt = nowInstant,
+      updatedAt = nowInstant,
     )
 
   val chan  = "UC" + "a" * 22

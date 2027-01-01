@@ -1,5 +1,9 @@
 package lila.search
 
+import java.time.Instant
+
+import lila.common.LilaTime
+
 case class Index(name: String) extends AnyVal
 
 case class Id(value: String) extends AnyVal
@@ -20,8 +24,5 @@ object CountResponse {
 }
 
 object Date {
-  import org.joda.time.format.DateTimeFormat
-  import org.joda.time.format.DateTimeFormatter
-  val format                       = "yyyy-MM-dd HH:mm:ss"
-  val formatter: DateTimeFormatter = DateTimeFormat forPattern format
+  def format(date: Instant): String = LilaTime formatDateTime date
 }

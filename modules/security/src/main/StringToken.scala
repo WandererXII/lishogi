@@ -1,10 +1,10 @@
 package lila.security
 
 import java.nio.charset.StandardCharsets.UTF_8
+import java.time.Instant
 import scala.concurrent.duration._
 
 import com.roundeights.hasher.Algo
-import org.joda.time.DateTime
 import org.mindrot.BCrypt
 
 import lila.common.String.base64
@@ -22,11 +22,11 @@ final class StringToken(
   private val separator     = '|'
   private val dateSeparator = ':'
 
-  def make(payload: String): Fu[String] = makeAt(payload, DateTime.now)
+  def make(payload: String): Fu[String] = makeAt(payload, nowInstant)
 
-  private[security] def makeAt(payload: String, date: DateTime): Fu[String] =
+  private[security] def makeAt(payload: String, date: Instant): Fu[String] =
     hashCurrentValue(payload) map { hash =>
-      val value    = if (lifetime.isDefined) s"${date.getMillis}$dateSeparator$hash" else hash
+      val value    = if (lifetime.isDefined) s"${date.toEpochMilli}$dateSeparator$hash" else hash
       val signed   = signPayload(payload, value)
       val checksum = makeHash(signed)
       val token    = s"$signed$separator$checksum"

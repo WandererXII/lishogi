@@ -1,6 +1,5 @@
 package lila.appeal
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 import reactivemongo.api.bson._
 
@@ -10,12 +9,12 @@ class AppealClosedTest extends Specification {
 
   val base = Appeal(
     _id = "suspect",
-    msgs = Vector(AppealMsg("suspect", "hi", DateTime.now)),
+    msgs = Vector(AppealMsg("suspect", "hi", nowInstant)),
     status = Appeal.Status.Unread,
-    createdAt = DateTime.now,
-    updatedAt = DateTime.now,
+    createdAt = nowInstant,
+    updatedAt = nowInstant,
   )
-  val modMsg = AppealMsg("mod", "answer", DateTime.now)
+  val modMsg = AppealMsg("mod", "answer", nowInstant)
 
   "status handler" should {
     "read every status" in {

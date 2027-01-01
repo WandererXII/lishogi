@@ -9,7 +9,7 @@ import akka.stream.scaladsl._
 import shogi.format.forsyth.Sfen
 
 import lila.common.Bus
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.game.Game
 import lila.game.actorApi.FinishGame
 import lila.game.actorApi.StartGame

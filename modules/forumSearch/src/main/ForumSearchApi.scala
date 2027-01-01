@@ -4,7 +4,7 @@ import play.api.libs.json._
 
 import akka.stream.scaladsl._
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.forum.CategRepo
 import lila.forum.Post
 import lila.forum.PostApi

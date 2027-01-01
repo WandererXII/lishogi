@@ -1,18 +1,13 @@
 package lila.analyse
 
-import org.joda.time._
-
+import lila.common.LilaTime
 import lila.db.dsl._
 import lila.user.User
 
 final class RequesterApi(coll: Coll)(implicit ec: scala.concurrent.ExecutionContext) {
 
-  private val formatter = format.DateTimeFormat.forPattern("yyyy-MM-dd")
-
-  private def today = formatter.print(DateTime.now)
-
   def tryAdd(userId: User.ID, max: Int): Fu[Boolean] = {
-    val day = today
+    val day = LilaTime formatDay nowInstant
     coll
       .findAndUpdateEasy[Bdoc](
         $id(userId),

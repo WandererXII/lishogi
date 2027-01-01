@@ -3,7 +3,6 @@ package lila.tournament
 import scala.concurrent.ExecutionContextExecutor
 
 import akka.actor._
-import org.joda.time.DateTime
 
 import lila.game.actorApi.FinishGame
 import lila.game.actorApi.StartGame
@@ -37,7 +36,7 @@ final private[tournament] class ApiActor(
 
     case lila.hub.actorApi.mod.MarkCheater(userId, true) =>
       ejectLameFromEnterable(userId) >>
-        leaderboard.getAndDeleteRecent(userId, DateTime.now minusDays 14) foreach {
+        leaderboard.getAndDeleteRecent(userId, nowInstant minusDays 14) foreach {
           _.map { tourId => api.ejectLameFromHistory(tourId, userId) }.sequenceFu
         }
 

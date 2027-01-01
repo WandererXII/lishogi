@@ -1,7 +1,8 @@
 package lila.game
 
+import java.time.Instant
+
 import cats.data.Validated
-import org.joda.time.DateTime
 
 import shogi.Color
 import shogi.Color.Gote
@@ -38,8 +39,8 @@ case class Game(
     mode: Mode = Mode.default,
     proMode: Option[ProMode] = None,
     bookmarks: Int = 0,
-    createdAt: DateTime = DateTime.now,
-    movedAt: DateTime = DateTime.now,
+    createdAt: Instant = nowInstant,
+    movedAt: Instant = nowInstant,
     metadata: Metadata,
 ) {
   lazy val clockHistory = clock flatMap loadClockHistory
@@ -232,7 +233,7 @@ case class Game(
         status = Status.Started,
         sealedUsi = none,
         pausedSeconds = pausedSeconds.map(_ + pSeconds).orElse(pSeconds.some),
-        movedAt = DateTime.now, // necessary even when sealed usi was not played - for corres clock
+        movedAt = nowInstant, // necessary even when sealed usi was not played - for corres clock
       )
 
       sealedUsi
@@ -256,7 +257,7 @@ case class Game(
       sentePlayer = sentePlayer.removePauseOffer,
       gotePlayer = gotePlayer.removePauseOffer,
       status = Status.Paused,
-      movedAt = DateTime.now,
+      movedAt = nowInstant,
     )
 
   def prepareMove(usi: Usi, metrics: LagMetrics): Validated[String, Game.PreparedMove] =
@@ -314,12 +315,12 @@ case class Game(
         BinaryFormat.corresMoveTimes.append(
           binaryCorresMoveTimes,
           playedPlies,
-          (nowMillis - movedAt.getMillis) / 1000d,
+          (nowMillis - movedAt.toEpochMilli) / 1000d,
         )
       },
       loadClockHistory = _ => newClockHistory,
       status = newPosition.status | status,
-      movedAt = DateTime.now,
+      movedAt = nowInstant,
     )
 
     val event = newPosition.usis.lastOption.ifFalse(reload).fold[Event](Event.Reload) { usi =>
@@ -615,7 +616,7 @@ case class Game(
       )
     }
 
-  def correspondenceGiveTime = Progress(this, copy(movedAt = DateTime.now))
+  def correspondenceGiveTime = Progress(this, copy(movedAt = nowInstant))
 
   lazy val estimateClockTotalTime = clock.map(_.estimateTotalSeconds)
 
@@ -640,7 +641,7 @@ case class Game(
 
   def timeBeforeExpiration: Option[Centis] =
     expirable option {
-      Centis.ofMillis(movedAt.getMillis - nowMillis + timeForFirstMove.millis).nonNeg
+      Centis.ofMillis(movedAt.toEpochMilli - nowMillis + timeForFirstMove.millis).nonNeg
     }
 
   def playerWhoDidNotMove: Option[Player] = {
@@ -668,9 +669,9 @@ case class Game(
 
   def isBeingPlayed = !isNotationImport && !finishedOrAborted && !paused
 
-  def olderThan(seconds: Int) = movedAt isBefore DateTime.now.minusSeconds(seconds)
+  def olderThan(seconds: Int) = movedAt isBefore nowInstant.minusSeconds(seconds)
 
-  def justCreated = createdAt isAfter DateTime.now.minusSeconds(1)
+  def justCreated = createdAt isAfter nowInstant.minusSeconds(1)
 
   def unplayed = !bothPlayersHaveMoved && (createdAt isBefore Game.unplayedDate)
 
@@ -800,13 +801,13 @@ object Game {
   val fullIdSize   = 12
 
   val unplayedHours = 24
-  def unplayedDate  = DateTime.now minusHours unplayedHours
+  def unplayedDate  = nowInstant minusHours unplayedHours
 
   val abandonedDays = 21
-  def abandonedDate = DateTime.now minusDays abandonedDays
+  def abandonedDate = nowInstant minusDays abandonedDays
 
   val aiAbandonedHours = 6
-  def aiAbandonedDate  = DateTime.now minusHours aiAbandonedHours
+  def aiAbandonedDate  = nowInstant minusHours aiAbandonedHours
 
   def takeGameId(fullId: String)   = fullId take gameIdSize
   def takePlayerId(fullId: String) = fullId drop gameIdSize
@@ -845,7 +846,7 @@ object Game {
       daysPerTurn: Option[Int] = None,
       clock: Option[Clock] = None,
   ): NewGame = {
-    val createdAt = DateTime.now
+    val createdAt = nowInstant
     val positionWithInitialSfen =
       position.withHistory(
         position.history.copy(initialSfen = initialSfen.filterNot(_.initialOf(position.variant))),

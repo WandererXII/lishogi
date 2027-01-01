@@ -1,6 +1,7 @@
 package lila.challenge
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import reactivemongo.api.Cursor
 import reactivemongo.core.errors.DatabaseException
 
@@ -146,7 +147,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
   private[challenge] def countCreatedByDestId(userId: String): Fu[Int] =
     coll.countSel(selectCreated ++ $doc("destUser.id" -> userId))
 
-  private[challenge] def realTimeUnseenSince(date: DateTime, max: Int): Fu[List[Challenge]] = {
+  private[challenge] def realTimeUnseenSince(date: Instant, max: Int): Fu[List[Challenge]] = {
     val selector = $doc(
       "seenAt" $lt date,
       "status" -> Status.Created.id,
@@ -171,7 +172,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
   }
 
   private[challenge] def expired(max: Int): Fu[List[Challenge]] =
-    coll.list[Challenge]($doc("expiresAt" $lt DateTime.now), max)
+    coll.list[Challenge]($doc("expiresAt" $lt nowInstant), max)
 
   // only if still Offline: an accept or cancel may have happened since the status was read
   def setSeenAgain(id: Challenge.ID) =
@@ -181,7 +182,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
         $doc(
           "$set" -> $doc(
             "status"    -> Status.Created.id,
-            "seenAt"    -> DateTime.now,
+            "seenAt"    -> nowInstant,
             "expiresAt" -> inTwoWeeks,
           ),
         ),
@@ -190,7 +191,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
 
   // not for open challenges, so they don't sweep once the first player has joined
   def setSeen(id: Challenge.ID) =
-    coll.updateField($id(id) ++ $doc("open" $ne true), "seenAt", DateTime.now).void
+    coll.updateField($id(id) ++ $doc("open" $ne true), "seenAt", nowInstant).void
 
   def offline(challenge: Challenge) = setStatus(challenge, Status.Offline, Some(_ plusHours 3))
   def cancel(challenge: Challenge)  = setStatus(challenge, Status.Canceled, Some(_ plusHours 3))
@@ -209,7 +210,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
   private def setStatus(
       challenge: Challenge,
       status: Status,
-      expiresAt: Option[DateTime => DateTime],
+      expiresAt: Option[Instant => Instant],
       extra: Bdoc = $empty,
   ): Fu[Boolean] =
     coll.update
@@ -218,7 +219,7 @@ final private class ChallengeRepo(coll: Coll, maxPerUser: Max)(implicit
         $doc(
           "$set" -> $doc(
             "status"    -> status.id,
-            "expiresAt" -> expiresAt.fold(inTwoWeeks) { _(DateTime.now) },
+            "expiresAt" -> expiresAt.fold(inTwoWeeks) { _(nowInstant) },
           ).++(extra),
         ),
       )

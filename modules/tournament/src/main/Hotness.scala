@@ -1,6 +1,6 @@
 package lila.tournament
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 // How much a tournament deserves attention right now.
 // Sessions (arenas, short real time events) are worth joining for as long as they run.
@@ -23,8 +23,8 @@ private[tournament] object Hotness {
 
   def hasBegun(t: Tournament) = !t.startsAt.isAfterNow
 
-  def minutesRunning(t: Tournament, now: DateTime = DateTime.now): Double =
-    (now.getMillis - t.startsAt.getMillis) / 60000d
+  def minutesRunning(t: Tournament, now: Instant = nowInstant): Double =
+    (now.toEpochMilli - t.startsAt.toEpochMilli) / 60000d
 
   // too late to join and get some games in
   def endsSoon(t: Tournament) =
@@ -41,16 +41,16 @@ private[tournament] object Hotness {
 
   // Hottest first. Scores change with time, so they are computed once and not on each comparison
   def sort(tours: List[Tournament]): List[Tournament] = {
-    val now = DateTime.now
+    val now = nowInstant
     tours
-      .sortBy(_.startsAt.getMillis)
+      .sortBy(_.startsAt.toEpochMilli)
       .map(t => t -> -score(t, now))
       .sortBy(_._2)
       .map(_._1)
   }
 
   // higher is hotter
-  def score(t: Tournament, now: DateTime = DateTime.now): Double = {
+  def score(t: Tournament, now: Instant = nowInstant): Double = {
     val players = (t.nbPlayers > 1) ?? (t.nbPlayers * playerScaler atMost maxPlayerScore)
     val base =
       if (!hasBegun(t)) upcomingTimeScore(t, now) + players
@@ -67,14 +67,14 @@ private[tournament] object Hotness {
     base * (if (isJoinable(t)) 1 else 0.5) - emptyPenalty - farOffPenalty(t, now)
   }
 
-  private def upcomingTimeScore(t: Tournament, now: DateTime) =
+  private def upcomingTimeScore(t: Tournament, now: Instant) =
     maxTimeScore * math.exp(-hoursConstant * hoursToStart(t, now))
 
-  private def farOffPenalty(t: Tournament, now: DateTime): Double = {
+  private def farOffPenalty(t: Tournament, now: Instant): Double = {
     val days = hoursToStart(t, now) / 24
     if (days > daysCutoff) days atMost 30 else 0
   }
 
-  private def hoursToStart(t: Tournament, now: DateTime): Double =
+  private def hoursToStart(t: Tournament, now: Instant): Double =
     -minutesRunning(t, now) / 60 atLeast 0
 }

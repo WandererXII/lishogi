@@ -1,16 +1,16 @@
 package lila.studySearch
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import play.api.libs.json._
 
 import akka.actor._
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
-import org.joda.time.format.DateTimeFormat
 
 import shogi.format.Tag
 
+import lila.common.LilaTime
 import lila.hub.LateMultiThrottler
 import lila.search._
 import lila.study.Chapter
@@ -117,8 +117,8 @@ final class StudySearchApi(
     client match {
       case c: ESClientHttp =>
         {
-          val sinceOption: Either[Unit, Option[DateTime]] =
-            if (sinceStr == "reset") Left(()) else Right(parseDate(sinceStr))
+          val sinceOption: Either[Unit, Option[Instant]] =
+            if (sinceStr == "reset") Left(()) else Right(LilaTime parseDay sinceStr)
           val since = sinceOption match {
             case Right(None) => sys error "Missing since date argument"
             case Right(Some(date)) =>
@@ -127,7 +127,7 @@ final class StudySearchApi(
             case _ =>
               logger.info("Reset study index")
               c.putMapping.await(10.seconds, "studyMapping")
-              new DateTime(2020, 9, 1, 0, 0).withTimeAtStartOfDay
+              LilaTime.date(2020, 9, 1)
           }
           logger.info(s"Index to ${c.index.name} since $since")
           val retryLogger = logger.branch("index")
@@ -150,10 +150,4 @@ final class StudySearchApi(
         } >> client.refresh
       case _ => funit
     }
-
-  private def parseDate(str: String): Option[DateTime] = {
-    val datePattern   = "yyyy-MM-dd"
-    val dateFormatter = DateTimeFormat forPattern datePattern
-    scala.util.Try(dateFormatter parseDateTime str).toOption
-  }
 }

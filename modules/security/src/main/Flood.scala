@@ -1,9 +1,9 @@
 package lila.security
 
+import java.time.Instant
 import scala.concurrent.duration.FiniteDuration
 
 import com.github.blemale.scaffeine.Cache
-import org.joda.time.Instant
 
 import lila.common.base.StringUtils.levenshtein
 import lila.user.User
@@ -19,7 +19,7 @@ final class Flood(duration: FiniteDuration) {
     .build[User.ID, Messages]()
 
   def allowMessage(uid: User.ID, text: String): Boolean = {
-    val msg  = Message(text, Instant.now)
+    val msg  = Message(text, nowInstant)
     val msgs = ~cache.getIfPresent(uid)
     !duplicateMessage(msg, msgs) && !quickPost(msg, msgs) ~ {
       _ ?? cache.put(uid, (msg :: msgs).take(floodNumber + 1))
@@ -27,7 +27,7 @@ final class Flood(duration: FiniteDuration) {
   }
 
   private def quickPost(msg: Message, msgs: Messages): Boolean =
-    msgs.lift(floodNumber) ?? (_.date isAfter msg.date.minus(10000L))
+    msgs.lift(floodNumber) ?? (_.date isAfter msg.date.minusMillis(10000L))
 }
 
 private[security] object Flood {

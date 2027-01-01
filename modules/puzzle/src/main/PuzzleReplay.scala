@@ -4,7 +4,6 @@ import scala.concurrent.ExecutionContext
 import scala.concurrent.duration._
 import scala.util.chaining._
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson.BSONNull
 
 import lila.db.dsl._
@@ -80,7 +79,7 @@ final class PuzzleReplayApi(
           Match(
             $doc(
               PuzzleRound.BSONFields.user -> user.id,
-              PuzzleRound.BSONFields.date $gt DateTime.now.minusDays(days),
+              PuzzleRound.BSONFields.date $gt nowInstant.minusDays(days),
               PuzzleRound.BSONFields.win $ne true,
             ),
           ) -> List(

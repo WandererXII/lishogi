@@ -1,7 +1,8 @@
 package lila.rating
 
+import java.time.Instant
+
 import org.goochjs.glicko2.Rating
-import org.joda.time.DateTime
 import reactivemongo.api.bson.BSONDocument
 import reactivemongo.api.bson.BSONDocumentHandler
 import reactivemongo.api.bson.Macros
@@ -12,7 +13,7 @@ case class Perf(
     glicko: Glicko,
     nb: Int,
     recent: List[Int],
-    latest: Option[DateTime],
+    latest: Option[Instant],
 ) {
 
   def intRating    = glicko.rating.toInt
@@ -23,7 +24,7 @@ case class Perf(
       recent.lastOption map (head -)
     }
 
-  def add(g: Glicko, date: DateTime): Perf =
+  def add(g: Glicko, date: Instant): Perf =
     copy(
       glicko = g.cap,
       nb = nb + 1,
@@ -31,7 +32,7 @@ case class Perf(
       latest = date.some,
     )
 
-  def add(r: Rating, date: DateTime): Option[Perf] = {
+  def add(r: Rating, date: Instant): Option[Perf] = {
     val newGlicko = Glicko(
       rating = r.getRating
         .atMost(glicko.rating + Glicko.maxRatingDelta)
@@ -42,7 +43,7 @@ case class Perf(
     newGlicko.sanityCheck option add(newGlicko, date)
   }
 
-  def addOrReset(monitor: lila.mon.CounterPath, msg: => String)(r: Rating, date: DateTime): Perf =
+  def addOrReset(monitor: lila.mon.CounterPath, msg: => String)(r: Rating, date: Instant): Perf =
     add(r, date) | {
       lila.log("rating").error(s"Crazy Glicko2 $msg")
       monitor(lila.mon).increment()

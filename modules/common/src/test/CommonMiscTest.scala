@@ -3,7 +3,6 @@ package lila.common
 import play.api.mvc.Headers
 import play.api.test.FakeRequest
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 class CommonMiscTest extends Specification {
@@ -31,7 +30,7 @@ class CommonMiscTest extends Specification {
   }
 
   "Holiday" should {
-    def at(y: Int, m: Int, d: Int) = Holiday.find(new DateTime(y, m, d, 12, 0))
+    def at(y: Int, m: Int, d: Int) = Holiday.find(LilaTime.date(y, m, d).plusHours(12))
     "tsukimi 2029" in {
       at(2029, 9, 22) must_== Some(Holiday.Tsukimi)
       at(2029, 9, 2) must_== None

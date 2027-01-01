@@ -1,6 +1,5 @@
 package lila.tournament
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import lila.user.User
@@ -22,7 +21,7 @@ class SpotlightTest extends Specification {
     playTime = None,
     kid = false,
     plan = lila.user.Plan.empty,
-    createdAt = DateTime.now,
+    createdAt = nowInstant,
     seenAt = None,
     lang = None,
   )
@@ -50,7 +49,7 @@ class SpotlightTest extends Specification {
         password = None,
         candidatesOnly = false,
         maxPlayers = None,
-        startDate = DateTime.now plusMinutes startsIn,
+        startDate = nowInstant plusMinutes startsIn,
         berserkable = true,
         streakable = true,
         teamBattle = None,
@@ -72,7 +71,7 @@ class SpotlightTest extends Specification {
       startsIn: Int,
       variant: shogi.variant.Variant = shogi.variant.Standard,
   ) = {
-    val at = DateTime.now plusMinutes startsIn
+    val at = nowInstant plusMinutes startsIn
     Schedule(Format.Arena, freq, Schedule.Speed.Fast, variant, at).plan.build
   }
 

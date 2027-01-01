@@ -1,11 +1,11 @@
 package lila.simul
 
+import java.time.Instant
+
 import play.api.data.Forms._
 import play.api.data._
 import play.api.data.validation.Constraint
 import play.api.data.validation.Constraints
-
-import org.joda.time.DateTime
 
 import shogi.format.forsyth.Sfen
 
@@ -134,7 +134,7 @@ object SimulForm {
       color: String,
       proMode: Boolean,
       text: String,
-      estimatedStartAt: Option[DateTime] = None,
+      estimatedStartAt: Option[Instant] = None,
       team: Option[String],
   ) {
     def clock =

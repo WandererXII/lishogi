@@ -1,11 +1,11 @@
 package lila.api
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import play.api.libs.json._
 
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 
 import shogi.Replay
 import shogi.format.Tag
@@ -15,7 +15,7 @@ import shogi.format.usi.Usi
 import lila.analyse.Analysis
 import lila.analyse.{ JsonView => analysisJson }
 import lila.common.HTTPRequest
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.common.LightUser
 import lila.common.config.MaxPerSecond
 import lila.db.dsl._
@@ -106,7 +106,7 @@ final class GameApiV2(
       java.net.URLEncoder.encode(
         fileR.replaceAllIn(
           "lishogi_game_%s_%s_vs_%s_%s.%s".format(
-            Tag.UTCDate.format.format(java.time.Instant.ofEpochMilli(game.createdAt.getMillis)),
+            Tag.UTCDate.format.format(game.createdAt),
             notationDump.dumper.player(game.sentePlayer, su, lila.i18n.defaultLang),
             notationDump.dumper.player(game.gotePlayer, gu, lila.i18n.defaultLang),
             game.id,
@@ -121,7 +121,7 @@ final class GameApiV2(
     java.net.URLEncoder.encode(
       fileR.replaceAllIn(
         "lishogi_tournament_%s_%s_%s.%s".format(
-          Tag.UTCDate.format.format(java.time.Instant.ofEpochMilli(tour.startsAt.getMillis)),
+          Tag.UTCDate.format.format(tour.startsAt),
           tour.id,
           lila.common.String.slugify(tour.name),
           fileType(configInput),
@@ -162,14 +162,14 @@ final class GameApiV2(
           _ -> bookmarks.last._2
         }
       }
-      .concat(Source.single(Nil -> new DateTime(0)))
+      .concat(Source.single(Nil -> Instant.ofEpochMilli(0)))
       .statefulMapConcat { () =>
-        var waiting = List.empty[(Game.ID, DateTime)]
+        var waiting = List.empty[(Game.ID, Instant)]
 
         // a game is older than its bookmark: none of the next ones is after `bookmarkedAt`
         { case (games, bookmarkedAt) =>
           val (ready, others) =
-            (waiting ::: games).sortBy(-_._2.getMillis).span(!_._2.isBefore(bookmarkedAt))
+            (waiting ::: games).sortBy(-_._2.toEpochMilli).span(!_._2.isBefore(bookmarkedAt))
           waiting = others
           ready.map(_._1)
         }
@@ -458,8 +458,8 @@ object GameApiV2 {
       user: User,
       vs: Option[User],
       format: Format,
-      since: Option[DateTime] = None,
-      until: Option[DateTime] = None,
+      since: Option[Instant] = None,
+      until: Option[Instant] = None,
       max: Option[Int] = None,
       rated: Option[Boolean] = None,
       perfType: Set[lila.rating.PerfType],

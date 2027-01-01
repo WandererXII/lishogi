@@ -2,7 +2,6 @@ package lila.mod
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 
 import lila.db.dsl._
@@ -38,7 +37,7 @@ final private class RatingRefund(
           gameRepo.coll
             .find(
               Query.user(sus.user.id) ++ Query.rated ++ Query
-                .createdSince(DateTime.now minusDays 7) ++ Query.finished,
+                .createdSince(nowInstant minusDays 7) ++ Query.finished,
             )
             .sort(Query.sortCreated)
             .cursor[Game](ReadPreference.secondaryPreferred)

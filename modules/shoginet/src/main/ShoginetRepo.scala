@@ -2,7 +2,6 @@ package lila.shoginet
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -74,7 +73,7 @@ final private class ShoginetRepo(
       .one(
         selectWork(id),
         $set(
-          "acquired"     -> Work.Acquired(client.key, client.userId, DateTime.now),
+          "acquired"     -> Work.Acquired(client.key, client.userId, nowInstant),
           "lastTryByKey" -> client.key,
         ) ++ $inc("tries" -> 1),
       )

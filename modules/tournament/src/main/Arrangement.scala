@@ -1,6 +1,6 @@
 package lila.tournament
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import shogi.Color
 
@@ -14,14 +14,14 @@ case class Arrangement(
     points: Option[Arrangement.Points] = none,
     gameId: Option[lila.game.Game.ID] = none,
     prevGameIds: List[lila.game.Game.ID] = Nil,
-    startedAt: Option[DateTime] = none,
+    startedAt: Option[Instant] = none,
     status: Option[shogi.Status] = none,
     winner: Option[lila.user.User.ID] = none,
     plies: Option[Int] = none,
-    scheduledAt: Option[DateTime] = none,
+    scheduledAt: Option[Instant] = none,
     lockedScheduledAt: Boolean = false,
-    lastNotified: Option[DateTime] = none,
-    createdAt: Option[DateTime] = none, // missing on old ones
+    lastNotified: Option[Instant] = none,
+    createdAt: Option[Instant] = none, // missing on old ones
 ) {
 
   def users = List(user1, user2).flatten
@@ -42,10 +42,10 @@ case class Arrangement(
     else if (user2.exists(_.id == userId)) copy(user2 = user2.map(f))
     else this
 
-  def isWithinTolerance(date1: DateTime, date2: DateTime, toleranceSeconds: Int): Boolean =
-    Math.abs(date1.getMillis - date2.getMillis) <= toleranceSeconds * 1000
+  def isWithinTolerance(date1: Instant, date2: Instant, toleranceSeconds: Int): Boolean =
+    Math.abs(date1.toEpochMilli - date2.toEpochMilli) <= toleranceSeconds * 1000
 
-  def setScheduledAt(userId: lila.user.User.ID, userScheduledAt: Option[DateTime]) = {
+  def setScheduledAt(userId: lila.user.User.ID, userScheduledAt: Option[Instant]) = {
     val opponentScheduledAt = opponentUser(userId).flatMap(_.scheduledAt)
     val updated             = updateUser(userId, _.copy(scheduledAt = userScheduledAt))
 
@@ -69,7 +69,7 @@ case class Arrangement(
   }
 
   def startGame(gid: lila.game.Game.ID, color: Color) = {
-    val now = DateTime.now
+    val now = nowInstant
     copy(
       user1 = user1.map(_.clearAll),
       user2 = user2.map(_.clearAll),
@@ -108,7 +108,7 @@ case class Arrangement(
         points = settings.points,
         scheduledAt = settings.scheduledAt,
         lockedScheduledAt = settings.scheduledAt.exists { sa =>
-          lockedScheduledAt || !scheduledAt.exists(_.getMillis == sa.getMillis)
+          lockedScheduledAt || !scheduledAt.exists(_.toEpochMilli == sa.toEpochMilli)
         },
       )
 
@@ -151,7 +151,7 @@ object Arrangement {
 
   case class User(
       id: lila.user.User.ID,
-      scheduledAt: Option[DateTime] = none,
+      scheduledAt: Option[Instant] = none,
   ) {
     def clearAll = copy(scheduledAt = none)
   }
@@ -162,7 +162,7 @@ object Arrangement {
       userId2: Option[lila.user.User.ID],
       color: Option[Color],
       points: Option[Points],
-      scheduledAt: Option[DateTime],
+      scheduledAt: Option[Instant],
   ) {
     def userIds = List(userId1, userId2).flatten
   }

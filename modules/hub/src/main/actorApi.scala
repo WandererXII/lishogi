@@ -1,17 +1,16 @@
 package lila.hub
 package actorApi
 
+import java.time.Instant
 import scala.concurrent.Promise
 
 import play.api.libs.json._
-
-import org.joda.time.DateTime
 
 import shogi.format.forsyth.Sfen
 import shogi.format.usi.Usi
 
 // announce something to all clients
-case class Announce(msg: String, date: DateTime, json: JsObject)
+case class Announce(msg: String, date: Instant, json: JsObject)
 
 package streamer {
   case class StreamStart(userId: String)

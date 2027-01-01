@@ -1,12 +1,12 @@
 package lila.history
 
+import java.time.Instant
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-import org.joda.time.Days
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
 
+import lila.common.LilaTime
 import lila.db.dsl._
 import lila.game.Game
 import lila.rating.Perf
@@ -20,8 +20,9 @@ final class HistoryApi(coll: Coll, userRepo: UserRepo, cacheApi: lila.memo.Cache
 ) {
 
   import History._
+  import LilaTime.daysBetween
 
-  def addPuzzle(user: User, completedAt: DateTime, perf: Perf): Funit = {
+  def addPuzzle(user: User, completedAt: Instant, perf: Perf): Funit = {
     val days = daysBetween(user.createdAt, completedAt)
     coll.update
       .one(
@@ -47,7 +48,7 @@ final class HistoryApi(coll: Coll, userRepo: UserRepo, cacheApi: lila.memo.Cache
       k -> p.intRating
     }
     // called when the game finishes, which can be days after the last move (corres, paused games)
-    val days = daysBetween(user.createdAt, DateTime.now)
+    val days = daysBetween(user.createdAt, nowInstant)
     coll.update
       .one(
         $id(user.id),
@@ -61,7 +62,7 @@ final class HistoryApi(coll: Coll, userRepo: UserRepo, cacheApi: lila.memo.Cache
 
   // used for rating refunds
   def setPerfRating(user: User, perf: PerfType, rating: Int): Funit = {
-    val days = daysBetween(user.createdAt, DateTime.now)
+    val days = daysBetween(user.createdAt, nowInstant)
     coll.update
       .one(
         $id(user.id),
@@ -69,9 +70,6 @@ final class HistoryApi(coll: Coll, userRepo: UserRepo, cacheApi: lila.memo.Cache
       )
       .void
   }
-
-  private def daysBetween(from: DateTime, to: DateTime): Int =
-    Days.daysBetween(from.withTimeAtStartOfDay, to.withTimeAtStartOfDay).getDays
 
   def get(userId: String): Fu[Option[History]] = coll.one[History]($id(userId))
 
@@ -86,7 +84,7 @@ final class HistoryApi(coll: Coll, userRepo: UserRepo, cacheApi: lila.memo.Cache
     )(~_.string("_id")) map { hists =>
       users zip hists map { case (user, doc) =>
         val current      = user.perfs(perfType).intRating
-        val previousDate = daysBetween(user.createdAt, DateTime.now minusDays days)
+        val previousDate = daysBetween(user.createdAt, nowInstant minusDays days)
         val previous =
           doc.flatMap(_ child perfType.key).flatMap(RatingsMapReader.readOpt).fold(current) {
             hist =>
@@ -108,7 +106,7 @@ final class HistoryApi(coll: Coll, userRepo: UserRepo, cacheApi: lila.memo.Cache
         .buildAsyncFuture { case (userId, perf) =>
           userRepo.byId(userId) orFail s"No such user: $userId" flatMap { user =>
             val currentRating = user.perfs(perf).intRating
-            val firstDay      = daysBetween(user.createdAt, DateTime.now minusWeeks 1)
+            val firstDay      = daysBetween(user.createdAt, LilaTime.minusWeeks(nowInstant, 1))
             val days          = firstDay to (firstDay + 6) toList
             val project = BSONDocument {
               ("_id" -> BSONBoolean(false)) :: days.map { d =>

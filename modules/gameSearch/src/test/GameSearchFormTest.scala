@@ -1,6 +1,7 @@
 package lila.gameSearch
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import org.specs2.mutable.Specification
 
 class GameSearchFormTest extends Specification {
@@ -12,9 +13,9 @@ class GameSearchFormTest extends Specification {
 
   private def range(params: (String, String)*) = {
     val date = search.bind(params.toMap).get.query.date
-    (date.a.map(_.getMillis), date.b.map(_.getMillis))
+    (date.a.map(_.toEpochMilli), date.b.map(_.toEpochMilli))
   }
-  private def millis(str: String) = Some(DateTime.parse(str).getMillis)
+  private def millis(str: String) = Some(Instant.parse(str).toEpochMilli)
   private val dayStart            = millis("2026-12-10T00:00:00Z")
   private val dayEnd              = millis("2026-12-10T23:59:59.999Z")
 
@@ -47,6 +48,9 @@ class GameSearchFormTest extends Specification {
     "keep an exact time" in {
       val time = millis("2026-12-10T12:34:56Z")
       range("dateMax" -> time.get.toString) must_== (None -> time)
+    }
+    "survive extreme timestamps" in {
+      range("dateMax" -> Long.MinValue.toString) must_== (None -> Some(Long.MinValue))
     }
     "keep the chosen day in the form" in {
       search.bind(Map("dateMax" -> "2026-12-10"))("dateMax").value must_== Some("2026-12-10")

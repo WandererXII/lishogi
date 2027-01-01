@@ -1,8 +1,9 @@
 package lila.perfStat
 
-import org.joda.time.DateTime
-import org.joda.time.Period
+import java.time.Instant
+import scala.concurrent.duration._
 
+import lila.common.LilaTime
 import lila.game.Pov
 import lila.rating.PerfType
 
@@ -24,7 +25,7 @@ case class PerfStat(
   def agg(pov: Pov) =
     if (!pov.game.finished) this
     else {
-      val thisYear = pov.game.createdAt isAfter DateTime.now.minusYears(1)
+      val thisYear = pov.game.createdAt isAfter LilaTime.minusYears(nowInstant, 1)
       copy(
         highest = RatingAt.agg(highest, pov, 1),
         lowest = if (thisYear) RatingAt.agg(lowest, pov, -1) else lowest,
@@ -70,7 +71,7 @@ case class ResultStreak(win: Streaks, loss: Streaks) {
       )
 }
 
-case class PlayStreak(nb: Streaks, time: Streaks, lastDate: Option[DateTime]) {
+case class PlayStreak(nb: Streaks, time: Streaks, lastDate: Option[Instant]) {
   def agg(pov: Pov) =
     pov.game.durationSeconds.fold(this) { seconds =>
       val cont = seconds < 3 * 60 * 60 && isContinued(pov.game.createdAt)
@@ -81,9 +82,9 @@ case class PlayStreak(nb: Streaks, time: Streaks, lastDate: Option[DateTime]) {
       )
     }
   def checkCurrent =
-    if (isContinued(DateTime.now)) this
+    if (isContinued(nowInstant)) this
     else copy(nb = nb.reset, time = time.reset)
-  private def isContinued(at: DateTime) =
+  private def isContinued(at: Instant) =
     lastDate.fold(true) { ld =>
       at.isBefore(ld plusMinutes PlayStreak.expirationMinutes)
     }
@@ -111,7 +112,7 @@ case class Streak(v: Int, from: Option[RatingAt], to: Option[RatingAt]) {
       from = from orElse pov.player.rating.map { RatingAt(_, pov.game.createdAt, pov.gameId) },
       to = pov.player.ratingAfter.map { RatingAt(_, pov.game.movedAt, pov.gameId) },
     )
-  def period = new Period(v * 1000L)
+  def period = v.seconds
 }
 object Streak {
   val init = Streak(0, none, none)
@@ -147,7 +148,7 @@ case class Count(
         if (~pov.loss && pov.game.status == shogi.Status.Timeout) 1 else 0
       },
     )
-  def period = new Period(seconds * 1000L)
+  def period = seconds.seconds
 }
 object Count {
   val init = Count(
@@ -172,7 +173,7 @@ case class Avg(avg: Double, pop: Int) {
     )
 }
 
-case class RatingAt(int: Int, at: DateTime, gameId: String)
+case class RatingAt(int: Int, at: Instant, gameId: String)
 object RatingAt {
   def agg(cur: Option[RatingAt], pov: Pov, comp: Int) =
     pov.player.stableRatingAfter
@@ -186,7 +187,7 @@ object RatingAt {
       } orElse cur
 }
 
-case class Result(opInt: Int, opId: UserId, at: DateTime, gameId: String)
+case class Result(opInt: Int, opId: UserId, at: Instant, gameId: String)
 
 case class Results(results: List[Result]) extends AnyVal {
   def agg(pov: Pov, comp: Int) =

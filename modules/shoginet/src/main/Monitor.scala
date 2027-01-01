@@ -116,7 +116,7 @@ object Monitor {
 
     work.acquiredAt foreach { acquiredAt =>
       lila.mon.shoginet.queueTime(if (work.sender.system) "system" else "user").record {
-        acquiredAt.getMillis - work.createdAt.getMillis
+        acquiredAt.toEpochMilli - work.createdAt.toEpochMilli
       }
     }
   }

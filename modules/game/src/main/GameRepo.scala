@@ -1,6 +1,7 @@
 package lila.game
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import reactivemongo.akkastream.AkkaStreamCursor
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.ReadPreference
@@ -129,9 +130,9 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   def createdDates(
       ids: Seq[ID],
-      since: Option[DateTime],
-      until: Option[DateTime],
-  ): Fu[List[(ID, DateTime)]] =
+      since: Option[Instant],
+      until: Option[Instant],
+  ): Fu[List[(ID, Instant)]] =
     coll
       .find($inIds(ids) ++ Query.createdBetween(since, until), $doc(F.createdAt -> true).some)
       .cursor[Bdoc](ReadPreference.secondaryPreferred)
@@ -139,7 +140,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       for {
         doc  <- docs
         id   <- doc string "_id"
-        date <- doc.getAsOpt[DateTime](F.createdAt)
+        date <- doc.getAsOpt[Instant](F.createdAt)
       } yield id -> date
     }
 
@@ -241,7 +242,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       .one[Bdoc]
       .dmap { _.flatMap(_.getAsOpt[Game.ID](F.id)) }
 
-  def setTv(id: ID) = coll.updateFieldUnchecked($id(id), F.tvAt, DateTime.now)
+  def setTv(id: ID) = coll.updateFieldUnchecked($id(id), F.tvAt, nowInstant)
 
   def setAnalysed(id: ID): Unit = coll.updateFieldUnchecked($id(id), F.analysed, true)
 
@@ -267,7 +268,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
         $doc(
           F.status    -> Status.Paused.id,
           F.sealedUsi -> sealedUsi.map(_.usi),
-          F.checkAt   -> DateTime.now.plusDays(14),
+          F.checkAt   -> nowInstant.plusDays(14),
         ),
       ) ++ $doc(
         "$unset" -> $doc(
@@ -283,7 +284,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
         "$set",
         $doc(
           F.status        -> Status.Started.id,
-          F.checkAt       -> DateTime.now.plusMinutes(checkAtMinutes),
+          F.checkAt       -> nowInstant.plusMinutes(checkAtMinutes),
           F.playingUids   -> (userIds.nonEmpty).option(userIds),
           F.pausedSeconds -> pausedSeconds,
         ),
@@ -363,7 +364,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       else if (g2.hasAi) (Game.aiAbandonedHours + 1).some
       else (24 * 10).some
     val bson = (gameBSONHandler write g2) ++ $doc(
-      F.checkAt     -> checkInHours.map(DateTime.now.plusHours),
+      F.checkAt     -> checkInHours.map(nowInstant.plusHours),
       F.playingUids -> (g2.started && userIds.nonEmpty).option(userIds),
     )
     coll.insert.one(bson) addFailureEffect {
@@ -371,7 +372,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     } void
   }
 
-  def setCheckAt(g: Game, at: DateTime) =
+  def setCheckAt(g: Game, at: Instant) =
     coll.update.one($id(g.id), $set(F.checkAt -> at))
 
   def unsetCheckAt(id: Game.ID): Funit =
@@ -438,7 +439,7 @@ final class GameRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       $doc(s"${F.notationImport}.h" -> NotationImport.hash(notation)),
     )
 
-  def lastGamesBetween(u1: User, u2: User, since: DateTime, nb: Int): Fu[List[Game]] =
+  def lastGamesBetween(u1: User, u2: User, since: Instant, nb: Int): Fu[List[Game]] =
     List(u1, u2).forall(_.count.game > 0) ??
       coll.secondaryPreferred.list[Game](
         $doc(

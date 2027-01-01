@@ -1,6 +1,5 @@
 package lila.simul
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import shogi.Status
@@ -34,7 +33,7 @@ class SimulScoreTest extends Specification {
     ),
     variants = List(shogi.variant.Standard),
     position = None,
-    createdAt = DateTime.now,
+    createdAt = nowInstant,
     hostId = "host",
     hostRating = 1500,
     hostGameId = None,

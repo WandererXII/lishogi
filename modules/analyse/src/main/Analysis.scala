@@ -1,6 +1,6 @@
 package lila.analyse
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import shogi.Color
 import shogi.format.forsyth.Sfen
@@ -16,7 +16,7 @@ case class Analysis(
     startPly: Int,
     uid: Option[String], // requester lishogi ID
     by: Option[String],  // analyser lishogi ID
-    date: DateTime,
+    date: Instant,
     startEval: Option[Eval] = None,
 ) {
 

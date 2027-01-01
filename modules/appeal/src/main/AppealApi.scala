@@ -1,7 +1,5 @@
 package lila.appeal
 
-import org.joda.time.DateTime
-
 import lila.db.dsl._
 import lila.user.User
 
@@ -18,7 +16,7 @@ final class AppealApi(
 
   // false if the suspect can't add more messages
   def post(text: String, me: User): Fu[Boolean] = {
-    val msg = AppealMsg(by = me.id, text = text, at = DateTime.now)
+    val msg = AppealMsg(by = me.id, text = text, at = nowInstant)
     mine(me) flatMap {
       case None =>
         coll.insert
@@ -42,7 +40,7 @@ final class AppealApi(
     pushMsg(id, msg) >> setStatus(id, List(Status.Read, Status.Closed), Status.Unread) inject true
 
   def reply(text: String, appeal: Appeal, mod: User): Funit =
-    pushMsg(appeal.id, AppealMsg(by = mod.id, text = text, at = DateTime.now)) >>
+    pushMsg(appeal.id, AppealMsg(by = mod.id, text = text, at = nowInstant)) >>
       setStatus(appeal.id, List(Status.Unread), Status.Read)
 
   private def pushMsg(id: User.ID, msg: AppealMsg): Funit =

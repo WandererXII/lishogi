@@ -1,6 +1,5 @@
 package lila.tournament
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import lila.tournament.BSONHandlers._
@@ -21,7 +20,7 @@ class CoOrganizersTest extends Specification {
       password = None,
       candidatesOnly = false,
       maxPlayers = None,
-      startDate = DateTime.now,
+      startDate = nowInstant,
       berserkable = true,
       streakable = true,
       teamBattle = None,

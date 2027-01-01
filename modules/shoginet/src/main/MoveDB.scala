@@ -5,7 +5,6 @@ import scala.concurrent.duration._
 import akka.actor._
 import akka.pattern.ask
 import akka.util.Timeout
-import org.joda.time.DateTime
 
 import lila.common.Bus
 import lila.hub.actorApi.map.Tell
@@ -60,7 +59,7 @@ final class MoveDB(implicit system: ActorSystem) {
           coll += (move.id -> move)
 
       case Acquire(client) => {
-        val now = DateTime.now
+        val now = nowInstant
         sender() ! coll.values
           .filter(m =>
             m.nonAcquired &&
@@ -107,7 +106,7 @@ final class MoveDB(implicit system: ActorSystem) {
       }
 
       case Clean =>
-        val since    = DateTime.now minusSeconds 5
+        val since    = nowInstant minusSeconds 5
         val timedOut = coll.values.filter(_ acquiredBefore since).toList
         if (timedOut.nonEmpty) logger.debug(s"cleaning ${timedOut.size} of ${coll.size} moves")
         timedOut.foreach { m =>

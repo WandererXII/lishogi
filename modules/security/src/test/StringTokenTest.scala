@@ -4,7 +4,6 @@ import scala.concurrent.Await
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import lila.common.String.base64
@@ -23,7 +22,7 @@ class StringTokenTest extends Specification {
       secret: Secret = secret,
   ) = new StringToken(secret, _ => fuccess(currentValue), lifetime)
 
-  private def minutesAgo(m: Int) = await(tokener().makeAt(user, DateTime.now minusMinutes m))
+  private def minutesAgo(m: Int) = await(tokener().makeAt(user, nowInstant minusMinutes m))
 
   "string token" should {
     "keep the payload" in {
@@ -77,7 +76,7 @@ class StringTokenTest extends Specification {
     }
     "be rejected if the date is tampered with" in {
       val decoded = base64.decode(minutesAgo(61)).get
-      val later   = decoded.replaceFirst("""\d{13}""", DateTime.now.getMillis.toString)
+      val later   = decoded.replaceFirst("""\d{13}""", nowInstant.toEpochMilli.toString)
       later must_!= decoded
       await(tokener() read base64.encode(later)) must beNone
     }

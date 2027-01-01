@@ -1,5 +1,6 @@
 package lila
 
+import java.time.Instant
 import scala.concurrent.duration._
 import scala.util.Try
 import scala.util.matching.Regex
@@ -9,7 +10,6 @@ import play.api.libs.json.JsValue
 
 import cats.data.Validated
 import com.typesafe.config.Config
-import org.joda.time.DateTime
 
 import lila.base._
 
@@ -53,7 +53,7 @@ trait Lilaisms
   @inline implicit def toPimpedOption[A](a: Option[A]): PimpedOption[A] = new PimpedOption(a)
   @inline implicit def toPimpedString(s: String): PimpedString          = new PimpedString(s)
   @inline implicit def toPimpedConfig(c: Config): PimpedConfig          = new PimpedConfig(c)
-  @inline implicit def toPimpedDateTime(d: DateTime): PimpedDateTime    = new PimpedDateTime(d)
+  @inline implicit def toPimpedInstant(d: Instant): PimpedInstant       = new PimpedInstant(d)
   @inline implicit def toPimpedTry[A](t: Try[A]): PimpedTry[A]          = new PimpedTry(t)
   @inline implicit def toPimpedEither[A, B](e: Either[A, B]): PimpedEither[A, B] = new PimpedEither(
     e,

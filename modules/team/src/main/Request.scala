@@ -1,6 +1,6 @@
 package lila.team
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.user.User
 
@@ -9,7 +9,7 @@ case class Request(
     team: String,
     user: String,
     message: String,
-    date: DateTime,
+    date: Instant,
 ) {
 
   def id = _id
@@ -25,7 +25,7 @@ object Request {
       user = user,
       team = team,
       message = message.trim,
-      date = DateTime.now,
+      date = nowInstant,
     )
 }
 

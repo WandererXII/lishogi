@@ -1,7 +1,5 @@
 package lila.plan
 
-import org.joda.time.DateTime
-
 import lila.db.dsl._
 import lila.user.UserRepo
 
@@ -35,7 +33,7 @@ final private class Expiration(
   private def getExpired =
     patronColl.list[Patron](
       $doc(
-        "expiresAt" $lt DateTime.now,
+        "expiresAt" $lt nowInstant,
         "lifetime" $ne true,
         "patreon" $ne true,
       ),

@@ -1,19 +1,19 @@
 package lila.round
 
-import play.api.libs.json._
+import java.time.Instant
 
-import org.joda.time.DateTime
+import play.api.libs.json._
 
 import shogi.format.usi.UciToUsi
 import shogi.format.usi.Usi
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.game.Game
 
 case class Forecast(
     _id: String, // player full id
     steps: Forecast.Steps,
-    date: DateTime,
+    date: Instant,
 ) {
 
   def apply(g: Game, lastUsi: Usi): Option[(Forecast, Usi)] =
@@ -24,7 +24,7 @@ case class Forecast(
               if rest.nonEmpty && g.plies == fst.ply && fst.is(lastUsi) && snd.is(usi) =>
             rest
         },
-        date = DateTime.now,
+        date = nowInstant,
       ) -> usi
     }
   // accept up to 30 lines of 30 moves each

@@ -1,5 +1,6 @@
 package lila.tournament
 
+import java.time.Instant
 import scala.concurrent.Promise
 import scala.concurrent.duration._
 import scala.util.chaining._
@@ -7,7 +8,6 @@ import scala.util.chaining._
 import akka.actor.ActorSystem
 import akka.actor.Props
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 
 import lila.common.Bus
 import lila.common.LightUser
@@ -571,7 +571,7 @@ final class TournamentApi(
                   id = robinId.user2Id,
                 )
                 .some,
-              createdAt = DateTime.now.some,
+              createdAt = nowInstant.some,
             ).some
           }
         }
@@ -582,7 +582,7 @@ final class TournamentApi(
       tourId: Tournament.ID,
       arrId: Arrangement.ID,
       userId: User.ID,
-      dateTime: Option[DateTime],
+      dateTime: Option[Instant],
   ): Funit =
     Sequencing(tourId)(tournamentRepo.enterableById) { tour =>
       getArrangementById(tour, arrId) flatMap {
@@ -625,7 +625,7 @@ final class TournamentApi(
                 tourId = tour.id,
                 user1 = none,
                 user2 = none,
-                createdAt = DateTime.now.some,
+                createdAt = nowInstant.some,
               ).some
             }
           }

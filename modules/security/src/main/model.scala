@@ -1,11 +1,11 @@
 package lila.security
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.common.IpAddress
 import lila.user.User
 
-case class Dated[V](value: V, date: DateTime) extends Ordered[Dated[V]] {
+case class Dated[V](value: V, date: Instant) extends Ordered[Dated[V]] {
   def compare(other: Dated[V]) = other.date compareTo date
   def map[X](f: V => X)        = copy(value = f(value))
   def seconds                  = date.getSeconds
@@ -19,7 +19,7 @@ case class UserSession(
     _id: String,
     ip: IpAddress,
     ua: String,
-    date: Option[DateTime],
+    date: Option[Instant],
 ) {
 
   def id = _id

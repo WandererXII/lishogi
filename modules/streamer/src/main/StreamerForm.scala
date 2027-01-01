@@ -5,8 +5,6 @@ import play.api.data._
 import play.api.data.format.Formatter
 import play.api.data.validation.Constraints
 
-import org.joda.time.DateTime
-
 import lila.common.Form.constraint
 import lila.common.Form.formatter
 
@@ -88,7 +86,7 @@ object StreamerForm {
         twitch = twitch.flatMap(Twitch.parseUserId).map(Twitch.apply),
         youTube = youTube.flatMap(YouTube.parseChannelId).map(YouTube.apply),
         listed = Listed(listed),
-        updatedAt = DateTime.now,
+        updatedAt = nowInstant,
       )
   }
 

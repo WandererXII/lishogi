@@ -1,11 +1,12 @@
 package lila.tournament
 
-import play.api.i18n.Lang
+import java.time.Instant
 
-import org.joda.time.DateTime
+import play.api.i18n.Lang
 
 import shogi.variant.Variant
 
+import lila.common.LilaTime
 import lila.i18n.I18nKeys
 import lila.rating.PerfType
 
@@ -14,7 +15,7 @@ case class Schedule(
     freq: Schedule.Freq,
     speed: Schedule.Speed,
     variant: Variant,
-    at: DateTime,
+    at: Instant,
     conditions: Condition.All = Condition.All.empty,
 ) {
 
@@ -33,7 +34,7 @@ case class Schedule(
 
   def nameKeys = List(format.key, freq.key, speed.key, variant.key).mkString(" ")
 
-  def day = at.withTimeAtStartOfDay
+  def day = LilaTime startOfDay at
 
   def sameVariant(other: Schedule) = variant.id == other.variant.id
 
@@ -71,7 +72,7 @@ object Schedule {
       freq = freq,
       speed = speed,
       variant = variant,
-      at = DateTime.now, // whatever
+      at = nowInstant, // whatever
     )
   }
 

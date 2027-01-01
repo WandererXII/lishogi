@@ -7,7 +7,7 @@ import lila.tree.Eval._
 
 final class AdviceCommentTest extends Specification {
 
-  private val now = org.joda.time.DateTime.now
+  private val now = nowInstant
   private val en  = lila.i18n.defaultLang
 
   private def ana(infos: List[Info]) =

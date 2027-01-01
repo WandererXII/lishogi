@@ -1,25 +1,23 @@
 package lila.shutup
 
+import java.time.Instant
 import scala.util.Success
-
-import org.joda.time.DateTime
 
 import lila.hub.actorApi.shutup.{ PublicSource => Source }
 
 case class PublicLine(
     text: String,
     from: Option[Source],
-    date: Option[DateTime],
+    date: Option[Instant],
 )
 
 object PublicLine {
 
   def make(text: String, from: Source): PublicLine =
-    PublicLine(text, from.some, DateTime.now.some)
+    PublicLine(text, from.some, nowInstant.some)
 
   import reactivemongo.api.bson._
 
-  import lila.db.dsl._
   implicit private val SourceHandler: BSONHandler[Source] = lila.db.dsl.quickHandler[Source](
     { case BSONString(v) =>
       v split ':' match {

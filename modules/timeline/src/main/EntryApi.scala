@@ -1,9 +1,11 @@
 package lila.timeline
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
 
+import lila.common.LilaTime
 import lila.common.config.Max
 import lila.db.dsl._
 import lila.user.User
@@ -28,7 +30,7 @@ final class EntryApi(
       .find(
         $doc(
           "users" -> userId,
-          "date" $gt DateTime.now.minusWeeks(2),
+          "date" $gt LilaTime.minusWeeks(nowInstant, 2),
         ),
         projection.some,
       )
@@ -36,7 +38,7 @@ final class EntryApi(
       .cursor[Entry](ReadPreference.secondaryPreferred)
       .vector(max.value)
 
-  def findRecent(typ: String, since: DateTime, max: Max) =
+  def findRecent(typ: String, since: Instant, max: Max) =
     coll
       .find(
         $doc("typ" -> typ, "date" $gt since),
@@ -51,7 +53,7 @@ final class EntryApi(
       $doc(
         "users" -> userId,
         "chan"  -> channel,
-        "date" $gt DateTime.now.minusDays(7),
+        "date" $gt nowInstant.minusDays(7),
       ),
     ) map (0 !=)
 
@@ -63,8 +65,8 @@ final class EntryApi(
   private[timeline] def removeRecentFollowsBy(userId: User.ID): Funit =
     coll.update
       .one(
-        $doc("typ"  -> "follow", "data.u1" -> userId, "date" $gt DateTime.now().minusHours(1)),
-        $set("date" -> DateTime.now().minusDays(365)),
+        $doc("typ"  -> "follow", "data.u1" -> userId, "date" $gt nowInstant.minusHours(1)),
+        $set("date" -> nowInstant.minusDays(365)),
         multi = true,
       )
       .void

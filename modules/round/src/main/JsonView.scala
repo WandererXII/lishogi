@@ -124,7 +124,7 @@ final class JsonView(
             .add("moretimeable" -> moretimeable)
             .add("expiration" -> game.expirable.option {
               Json.obj(
-                "idleMillis"   -> (nowMillis - game.movedAt.getMillis),
+                "idleMillis"   -> (nowMillis - game.movedAt.toEpochMilli),
                 "millisToMove" -> game.timeForFirstMove.millis,
               )
             })
@@ -289,7 +289,7 @@ final class JsonView(
       .obj()
       .add("moveCentis" -> game.moveTimes.map(_.map(_.centis)))
       .add("corresMoveTimes" -> game.corresMoveTimes)
-      .add("turnMillis" -> game.playable.option(nowMillis - game.movedAt.getMillis))
+      .add("turnMillis" -> game.playable.option(nowMillis - game.movedAt.toEpochMilli))
 
   private def blurs(game: Game, player: lila.game.Player) =
     player.blurs.nonEmpty option {

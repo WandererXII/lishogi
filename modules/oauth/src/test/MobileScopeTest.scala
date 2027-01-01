@@ -1,7 +1,6 @@
 package lila.oauth
 
 import cats.data.Validated
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 class MobileScopeTest extends Specification {
@@ -39,7 +38,7 @@ class MobileScopeTest extends Specification {
     enabled = true,
     roles = Nil,
     playTime = None,
-    createdAt = DateTime.now,
+    createdAt = nowInstant,
     seenAt = None,
     kid = false,
     lang = None,

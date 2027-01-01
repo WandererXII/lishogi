@@ -1,11 +1,11 @@
 package lila.db
 
+import java.time.Instant
 import scala.util.Failure
 import scala.util.Success
 import scala.util.Try
 
 import cats.data.NonEmptyList
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 import reactivemongo.api.bson.exceptions.TypeDoesNotMatchException
 
@@ -19,11 +19,6 @@ import lila.common.Iso._
 import lila.common.NormalizedEmailAddress
 
 trait Handlers {
-
-  implicit val BSONJodaDateTimeHandler: BSONHandler[DateTime] = quickHandler[DateTime](
-    { case v: BSONDateTime => new DateTime(v.value) },
-    v => BSONDateTime(v.getMillis),
-  )
 
   def isoHandler[A, B](iso: Iso[B, A])(implicit handler: BSONHandler[B]): BSONHandler[A] =
     new BSONHandler[A] {
@@ -59,8 +54,8 @@ trait Handlers {
   def floatAnyValHandler[A](to: A => Float, from: Float => A): BSONHandler[A] =
     floatIsoHandler(Iso(from, to))
 
-  def dateIsoHandler[A](implicit iso: Iso[DateTime, A]): BSONHandler[A] =
-    BSONJodaDateTimeHandler.as[A](iso.from, iso.to)
+  def dateIsoHandler[A](implicit iso: Iso[Instant, A]): BSONHandler[A] =
+    BSONDateTimeHandler.as[A](iso.from, iso.to)
 
   def quickHandler[T](read: PartialFunction[BSONValue, T], write: T => BSONValue): BSONHandler[T] =
     new BSONHandler[T] {

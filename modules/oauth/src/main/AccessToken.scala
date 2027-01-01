@@ -1,7 +1,8 @@
 package lila.oauth
 
+import java.time.Instant
+
 import com.roundeights.hasher.Algo
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.common.Bearer
@@ -10,12 +11,12 @@ import lila.user.User
 case class AccessToken(
     id: AccessToken.Id,
     userId: User.ID,
-    createdAt: Option[DateTime],
+    createdAt: Option[Instant],
     description: Option[String], // for personal access tokens
-    usedAt: Option[DateTime] = None,
+    usedAt: Option[Instant] = None,
     scopes: List[OAuthScope],
     clientOrigin: Option[String],
-    expires: Option[DateTime],
+    expires: Option[Instant],
 )
 
 object AccessToken {
@@ -32,7 +33,7 @@ object AccessToken {
       userId: User.ID,
       scopes: List[OAuthScope],
       clientOrigin: Option[String],
-      expires: Option[DateTime],
+      expires: Option[Instant],
   ) {
     def isExpired = expires.exists(_.isBeforeNow)
   }
@@ -69,7 +70,7 @@ object AccessToken {
         userId <- doc.getAsTry[User.ID](BSONFields.userId)
         scopes <- doc.getAsTry[List[OAuthScope]](BSONFields.scopes)
         origin  = doc.getAsOpt[String](BSONFields.clientOrigin)
-        expires = doc.getAsOpt[DateTime](BSONFields.expires)
+        expires = doc.getAsOpt[Instant](BSONFields.expires)
       } yield ForAuth(userId, scopes, origin, expires)
   }
 
@@ -81,12 +82,12 @@ object AccessToken {
       AccessToken(
         id = r.get[Id](id),
         userId = r str userId,
-        createdAt = r.getO[DateTime](createdAt),
+        createdAt = r.getO[Instant](createdAt),
         description = r strO description,
-        usedAt = r.getO[DateTime](usedAt),
+        usedAt = r.getO[Instant](usedAt),
         scopes = r.get[List[OAuthScope]](scopes),
         clientOrigin = r strO clientOrigin,
-        expires = r.getO[DateTime](expires),
+        expires = r.getO[Instant](expires),
       )
 
     def writes(w: BSON.Writer, o: AccessToken) =

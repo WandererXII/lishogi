@@ -3,7 +3,6 @@ package lila.puzzle
 import scala.concurrent.ExecutionContext
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson.BSONNull
 
 import lila.db.dsl._
@@ -113,7 +112,7 @@ final class PuzzleDashboardApi(
         Match(
           $doc(
             PuzzleRound.BSONFields.user -> userId,
-            PuzzleRound.BSONFields.date $gt DateTime.now.minusDays(days),
+            PuzzleRound.BSONFields.date $gt nowInstant.minusDays(days),
           ),
         ) -> List(
           Sort(Descending(PuzzleRound.BSONFields.date)),

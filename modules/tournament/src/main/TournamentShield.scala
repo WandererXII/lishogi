@@ -1,10 +1,10 @@
 package lila.tournament
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import play.api.i18n.Lang
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 
 import lila.common.Icons
@@ -88,7 +88,7 @@ object TournamentShield {
   case class Award(
       categ: Category,
       owner: OwnerId,
-      date: DateTime,
+      date: Instant,
       tourId: Tournament.ID,
   )
   // newer entry first

@@ -1,7 +1,8 @@
 package lila.report
 
+import java.time.Instant
+
 import cats.data.NonEmptyList
-import org.joda.time.DateTime
 
 import lila.common.Iso
 import lila.user.User
@@ -104,7 +105,7 @@ object Report {
       by: ReporterId,
       text: String,
       score: Score,
-      at: DateTime,
+      at: Instant,
   ) {
     def simplifiedText = text.linesIterator.filterNot(_ startsWith "[AUTOREPORT]") mkString "\n"
 
@@ -154,7 +155,7 @@ object Report {
           by = candidate.reporter.id,
           text = candidate.text,
           score = score,
-          at = DateTime.now,
+          at = nowInstant,
         )
     }
   }

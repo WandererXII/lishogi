@@ -7,7 +7,7 @@ import reactivemongo.api.bson._
 
 import lila.analyse.Analysis
 import lila.analyse.{ JsonView => analysisJson }
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.common.config._
 import lila.common.paginator.Paginator
 import lila.common.paginator.PaginatorJson

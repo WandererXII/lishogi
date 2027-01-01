@@ -2,8 +2,6 @@ package lila.appeal
 
 import reactivemongo.api.bson._
 
-import lila.db.dsl._
-
 private[appeal] object BsonHandlers {
 
   import Appeal.Status

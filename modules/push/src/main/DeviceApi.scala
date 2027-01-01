@@ -1,6 +1,5 @@
 package lila.push
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -35,7 +34,7 @@ final private class DeviceApi(coll: Coll)(implicit ec: scala.concurrent.Executio
             _id = deviceId,
             platform = platform,
             userId = user.id,
-            seenAt = DateTime.now,
+            seenAt = nowInstant,
           ),
           upsert = true,
         )

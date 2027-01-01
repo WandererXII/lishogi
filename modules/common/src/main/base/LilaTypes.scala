@@ -1,5 +1,6 @@
 package lila.base
 
+import java.time.Instant
 import scala.concurrent.Future
 import scala.concurrent.duration.Duration
 
@@ -7,7 +8,6 @@ import play.api.libs.json.JsError
 import play.api.libs.json.JsObject
 
 import alleycats.Zero
-import org.joda.time.DateTime
 
 trait LilaTypes {
 
@@ -46,7 +46,7 @@ trait LilaTypes {
   implicit val jsObjectZero: Zero[JsObject] = Zero(JsObject(Seq.empty))
   implicit val jsResultZero: Zero[JsError]  = Zero(JsError(Seq.empty))
 
-  implicit val dateTimeOrdering: Ordering[DateTime] = Ordering.fromLessThan(_ isBefore _)
+  implicit val instantOrdering: Ordering[Instant] = Ordering.fromLessThan(_ isBefore _)
 }
 
 object LilaTypes extends LilaTypes {

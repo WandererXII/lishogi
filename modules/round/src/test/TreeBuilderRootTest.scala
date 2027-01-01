@@ -1,6 +1,5 @@
 package lila.round
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import shogi.format.usi.Usi
@@ -57,7 +56,7 @@ class TreeBuilderRootTest extends Specification {
       startPly = startPly,
       uid = None,
       by = None,
-      date = DateTime.now,
+      date = nowInstant,
       startEval = startEval,
     )
 

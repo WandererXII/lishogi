@@ -1,11 +1,11 @@
 package lila.round
 
-import org.joda.time.DateTime
-import org.joda.time.format.DateTimeFormat
+import java.util.Locale
 
 import lila.chat.Chat
 import lila.chat.ChatApi
 import lila.chat.ChatTimeout
+import lila.common.LilaTime
 import lila.game.Game
 import lila.hub.actorApi.shutup.PublicSource
 import lila.i18n.I18nKey
@@ -13,9 +13,8 @@ import lila.user.User
 
 final class Messenger(api: ChatApi) {
 
-  private val dateTimeFormatter = DateTimeFormat forStyle "MS"
   private def timestampMessage(str: String, stepNumber: Int): String =
-    s"[${dateTimeFormatter print DateTime.now} ($stepNumber. move)]$str"
+    s"[${LilaTime.localizedDateTime(nowInstant, Locale.ENGLISH)} ($stepNumber. move)]$str"
 
   private def colorAndHandicapFormat(colorAndHandicap: Option[(shogi.Color, Boolean)]): String =
     colorAndHandicap ?? { ch => s"${ch._1.name}:${ch._2}" }

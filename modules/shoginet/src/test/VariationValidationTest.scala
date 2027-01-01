@@ -9,7 +9,7 @@ import lila.tree.Eval._
 
 final class VariationValidationTest extends Specification {
 
-  private val now = org.joda.time.DateTime.now
+  private val now = nowInstant
 
   "verify USI analysis" should {
     "work :)" in {

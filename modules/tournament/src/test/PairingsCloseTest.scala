@@ -1,7 +1,6 @@
 package lila.tournament
 package arena
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import lila.game.clock.Clock
@@ -22,7 +21,7 @@ class PairingsCloseTest extends Specification {
       password = None,
       candidatesOnly = false,
       maxPlayers = None,
-      startDate = DateTime.now.minusHours(1),
+      startDate = nowInstant.minusHours(1),
       berserkable = true,
       streakable = true,
       teamBattle = teams option TeamBattle(Set("ta", "tb"), 5),
@@ -44,8 +43,8 @@ class PairingsCloseTest extends Specification {
     }
     "close 0+10 byoyomi pairings 100 s before the end" in {
       val t = tour(Clock.Config(0, 0, 10, 1))
-      t.copy(startsAt = DateTime.now.minusMinutes(30).plusSeconds(100)).pairingsClosed must beTrue
-      t.copy(startsAt = DateTime.now.minusMinutes(30).plusSeconds(200)).pairingsClosed must beFalse
+      t.copy(startsAt = nowInstant.minusMinutes(30).plusSeconds(100)).pairingsClosed must beTrue
+      t.copy(startsAt = nowInstant.minusMinutes(30).plusSeconds(200)).pairingsClosed must beFalse
     }
   }
 

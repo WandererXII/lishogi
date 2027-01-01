@@ -2,8 +2,6 @@ package lila.security
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-
 import lila.common.Bus
 import lila.common.EmailAddress
 import lila.common.ThreadLocalRandom
@@ -30,7 +28,7 @@ final class GarbageCollector(
 
   // User just signed up and doesn't have security data yet, so wait a bit
   def delay(user: User, email: EmailAddress): Unit =
-    if (user.createdAt.isAfter(DateTime.now minusDays 3)) {
+    if (user.createdAt.isAfter(nowInstant minusDays 3)) {
       system.scheduler
         .scheduleOnce(6 seconds) {
           val applyData = ApplyData(user, email)
@@ -79,7 +77,7 @@ final class GarbageCollector(
   private def badOtherAccounts(accounts: List[User]): Option[List[User]] = {
     val others = accounts
       .sortBy(-_.createdAt.getSeconds)
-      .takeWhile(_.createdAt.isAfter(DateTime.now minusDays 10))
+      .takeWhile(_.createdAt.isAfter(nowInstant minusDays 10))
       .take(4)
     (others.sizeIs > 1 && others.forall(isBadAccount) && others.headOption.exists(
       _.disabled,

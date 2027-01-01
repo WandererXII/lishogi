@@ -1,12 +1,11 @@
 package lila.forum
 
+import java.time.Instant
 import scala.concurrent.duration._
-
-import org.joda.time.DateTime
 
 import lila.user.User
 
-case class OldVersion(text: String, createdAt: DateTime)
+case class OldVersion(text: String, createdAt: Instant)
 
 case class Post(
     _id: String,
@@ -21,9 +20,9 @@ case class Post(
     hidden: Boolean,
     lang: Option[String],
     editHistory: Option[List[OldVersion]] = None,
-    createdAt: DateTime,
-    updatedAt: Option[DateTime] = None,
-    erasedAt: Option[DateTime] = None,
+    createdAt: Instant,
+    updatedAt: Option[Instant] = None,
+    erasedAt: Option[Instant] = None,
     modIcon: Option[Boolean],
     reactions: Option[Post.Reactions] = None,
 ) {
@@ -42,7 +41,7 @@ case class Post(
   def updatedOrCreatedAt = updatedAt | createdAt
 
   def canStillBeEdited =
-    createdAt.plus(permitEditsFor.toMillis).isAfterNow
+    createdAt.plusMillis(permitEditsFor.toMillis).isAfterNow
 
   def canBeEditedBy(editingId: String): Boolean = userId.fold(false)(editingId == _)
 
@@ -51,9 +50,9 @@ case class Post(
   def shouldShowEditForm(me: User) =
     canBeEditedBy(me.id) &&
       !shadowbannedSince(me) &&
-      createdAt.plus(showEditFormFor.toMillis).isAfterNow
+      createdAt.plusMillis(showEditFormFor.toMillis).isAfterNow
 
-  def editPost(updated: DateTime, newText: String): Post = {
+  def editPost(updated: Instant, newText: String): Post = {
     val oldVersion = new OldVersion(text, updatedOrCreatedAt)
 
     // We only store a maximum of 5 historical versions of the post to prevent abuse of storage space
@@ -108,7 +107,7 @@ object Post {
       lang = lang,
       troll = troll,
       hidden = hidden,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
       categId = categId,
       modIcon = modIcon,
     )

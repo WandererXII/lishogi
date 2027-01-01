@@ -1,7 +1,7 @@
 package lila.team
 
-import org.joda.time.DateTime
-import org.joda.time.Period
+import java.time.Instant
+
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api._
 import reactivemongo.api.bson._
@@ -81,10 +81,10 @@ final class TeamRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
   def mini(id: Team.ID): Fu[Option[Team.Mini]] =
     name(id) map2 { Team.Mini(id, _) }
 
-  private[team] def countCreatedSince(userId: String, duration: Period): Fu[Int] =
+  private[team] def countCreatedSince(userId: String, since: Instant): Fu[Int] =
     coll.countSel(
       $doc(
-        "createdAt" $gt DateTime.now.minus(duration),
+        "createdAt" $gt since,
         "createdBy" -> userId,
       ),
     )

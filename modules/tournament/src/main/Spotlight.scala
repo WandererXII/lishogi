@@ -1,7 +1,6 @@
 package lila.tournament
 
-import org.joda.time.DateTime
-
+import lila.common.LilaTime
 import lila.user.User
 
 case class Spotlight(
@@ -23,7 +22,7 @@ object Spotlight {
   // Variants the user doesn't play come last instead of being hidden,
   // often there is nothing else to show
   private def sort(tours: List[Tournament], user: Option[User]) = {
-    val now = DateTime.now
+    val now = nowInstant
     val (played, others) = tours
       .map(t => t -> -(Hotness.score(t, now) + t.isScheduled.??(officialBonus)))
       .sortBy(_._2)
@@ -49,7 +48,7 @@ object Spotlight {
         (tour.popular && tour.nearImportantMoment) // worth watching
       },
     ) { schedule =>
-      tour.startsAt isBefore DateTime.now.plusMinutes {
+      tour.startsAt isBefore nowInstant.plusMinutes {
         schedule.freq match {
           case Unique           => 5 * 24 * 60
           case Yearly           => 3 * 24 * 60
@@ -82,7 +81,7 @@ object Spotlight {
 
   private def playsVariant(tour: Tournament, user: User): Boolean =
     tour.variant.standard || user.perfs(tour.perfType).latest ?? { l =>
-      l.plusWeeks(4).isAfterNow
+      LilaTime.plusWeeks(l, 4).isAfterNow
     }
 
 }

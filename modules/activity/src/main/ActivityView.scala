@@ -1,16 +1,15 @@
 package lila.activity
 
-import org.joda.time.Interval
-
 import lila.activity.activities._
 import lila.activity.model._
+import lila.common.TimeInterval
 import lila.game.LightPov
 import lila.simul.Simul
 import lila.study.Study
 import lila.tournament.LeaderboardApi.{ Entry => TourEntry }
 
 case class ActivityView(
-    interval: Interval,
+    interval: TimeInterval,
     games: Option[Games] = None,
     puzzles: Option[Puzzles] = None,
     simuls: Option[List[Simul]] = None,

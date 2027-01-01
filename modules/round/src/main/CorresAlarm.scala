@@ -1,9 +1,9 @@
 package lila.round
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.bson.BSONDocumentHandler
 
@@ -23,9 +23,9 @@ final private class CorresAlarm(
 ) {
 
   private case class Alarm(
-      _id: String,       // game id
-      ringsAt: DateTime, // when to notify the player
-      expiresAt: DateTime,
+      _id: String,      // game id
+      ringsAt: Instant, // when to notify the player
+      expiresAt: Instant,
   )
 
   implicit private val AlarmHandler: BSONDocumentHandler[Alarm] =
@@ -50,14 +50,14 @@ final private class CorresAlarm(
           game.bothPlayersHaveMoved ?? {
             game.playableCorrespondenceClock ?? { clock =>
               val remainingTime = clock remainingTime game.turnColor
-              val ringsAt       = DateTime.now.plusSeconds(remainingTime.toInt * 8 / 10)
+              val ringsAt       = nowInstant.plusSeconds(remainingTime.toInt * 8 / 10)
               coll.update
                 .one(
                   $id(game.id),
                   Alarm(
                     _id = game.id,
                     ringsAt = ringsAt,
-                    expiresAt = DateTime.now.plusSeconds(remainingTime.toInt * 2),
+                    expiresAt = nowInstant.plusSeconds(remainingTime.toInt * 2),
                   ),
                   upsert = true,
                 )
@@ -70,7 +70,7 @@ final private class CorresAlarm(
 
   private def run(): Funit =
     coll
-      .find($doc("ringsAt" $lt DateTime.now))
+      .find($doc("ringsAt" $lt nowInstant))
       .cursor[Alarm]()
       .documentSource(200)
       .mapAsyncUnordered(4)(alarm => proxyGame(alarm._id))

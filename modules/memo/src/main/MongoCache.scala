@@ -1,9 +1,9 @@
 package lila.memo
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import com.github.blemale.scaffeine.AsyncLoadingCache
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -19,7 +19,7 @@ final class MongoCache[K, V: BSONHandler] private (
     val coll: Coll,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
-  private case class Entry(_id: String, v: V, e: DateTime)
+  private case class Entry(_id: String, v: V, e: Instant)
 
   implicit private val entryBSONHandler: BSONDocumentHandler[Entry] = Macros.handler[Entry]
 
@@ -41,7 +41,7 @@ final class MongoCache[K, V: BSONHandler] private (
             .flatMap { v =>
               coll.update.one(
                 $id(dbKey),
-                Entry(dbKey, v, DateTime.now.plusSeconds(dbTtl.toSeconds.toInt)),
+                Entry(dbKey, v, nowInstant.plusSeconds(dbTtl.toSeconds.toInt)),
                 upsert = true,
               ) inject v
             }

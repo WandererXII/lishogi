@@ -2,7 +2,6 @@ package lila.security
 
 import play.api.mvc.RequestHeader
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 
 import lila.common.IpAddress
@@ -34,7 +33,7 @@ final class Firewall(
         coll.update
           .one(
             $id(ip),
-            $doc("_id" -> ip, "date" -> DateTime.now),
+            $doc("_id" -> ip, "date" -> nowInstant),
             upsert = true,
           )
           .void

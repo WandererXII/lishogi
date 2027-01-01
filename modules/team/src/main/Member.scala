@@ -1,6 +1,6 @@
 package lila.team
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.user.User
 
@@ -8,7 +8,7 @@ private[team] case class Member(
     _id: String,
     team: String,
     user: String,
-    date: DateTime,
+    date: Instant,
 ) {
 
   def is(userId: String): Boolean = user == userId
@@ -26,6 +26,6 @@ private[team] object Member {
       _id = makeId(team, user),
       user = user,
       team = team,
-      date = DateTime.now,
+      date = nowInstant,
     )
 }

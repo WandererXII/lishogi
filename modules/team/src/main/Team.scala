@@ -1,8 +1,7 @@
 package lila.team
 
+import java.time.Instant
 import scala.util.chaining._
-
-import org.joda.time.DateTime
 
 import lila.user.User
 
@@ -14,7 +13,7 @@ case class Team(
     nbMembers: Int,
     enabled: Boolean,
     open: Boolean,
-    createdAt: DateTime,
+    createdAt: Instant,
     createdBy: User.ID,
     leaders: Set[User.ID],
     chat: Team.ChatFor,
@@ -87,7 +86,7 @@ object Team {
       nbMembers = 1,
       enabled = true,
       open = open,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
       createdBy = createdBy.id,
       leaders = Set(createdBy.id),
       chat = ChatFor.MEMBERS,

@@ -2,8 +2,6 @@ package lila.shoginet
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-
 import shogi.Gote
 import shogi.Sente
 
@@ -95,7 +93,7 @@ final class Player(
             lastTryByKey = none,
             acquired = none,
             delayMillis = delayFor(game).map(_.toMillis.toInt),
-            createdAt = DateTime.now,
+            createdAt = nowInstant,
           ),
         )
       else fufail(s"[shoginet] Too many moves (${game.playedPlies}), won't play ${game.id}")

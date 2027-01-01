@@ -2,8 +2,6 @@ package lila.coach
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-
 import lila.db.dsl._
 import lila.security.Granter
 import lila.user.User
@@ -48,7 +46,7 @@ final class CoachApi(
 
   def setSeenAt(user: User): Funit =
     Granter(_.Coach)(user) ?? coachColl.update
-      .one($id(user.id), $set(F.userSeenAt -> DateTime.now))
+      .one($id(user.id), $set(F.userSeenAt -> nowInstant))
       .void
 
   def setRating(userPre: User): Funit =
@@ -72,7 +70,7 @@ final class CoachApi(
           F.languages   -> data.languages,
           F.profile     -> data.profile,
           F.picturePath -> data.picturePath,
-          F.updatedAt   -> DateTime.now,
+          F.updatedAt   -> nowInstant,
         ) ++ data.picturePath.isEmpty.??($unset(F.picturePath)),
       )
       .void

@@ -1,9 +1,9 @@
 package lila.game
 
+import java.time.Instant
 import scala.util.Success
 import scala.util.Try
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import shogi.Color
@@ -259,7 +259,7 @@ object BSONHandlers {
     } yield BinaryFormat.clockHistory.writeSide(clk.limit, times, flagged has color)
 
   private[game] def clockBSONReader(
-      since: DateTime,
+      since: Instant,
       periodEntries: PeriodEntries,
       senteBerserk: Boolean,
       goteBerserk: Boolean,
@@ -275,7 +275,7 @@ object BSONHandlers {
         }
     }
 
-  private[game] def clockBSONWrite(since: DateTime, clock: Clock) =
+  private[game] def clockBSONWrite(since: Instant, clock: Clock) =
     ByteArrayBSONHandler writeTry {
       BinaryFormat clock since write clock
     }

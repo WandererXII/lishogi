@@ -2,7 +2,6 @@ package lila.security
 
 import scala.concurrent.duration._
 
-import org.joda.time.Instant
 import org.specs2.mutable.Specification
 
 class FloodTest extends Specification {
@@ -11,7 +10,7 @@ class FloodTest extends Specification {
 
   def isDup = duplicateMessage _
 
-  def m(s: String) = Message(s, Instant.now)
+  def m(s: String) = Message(s, nowInstant)
 
   val str = "Implementation uses dynamic programming (Wagner–Fischer algorithm)"
   val msg = m(str)

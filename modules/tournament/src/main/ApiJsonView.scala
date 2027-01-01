@@ -3,7 +3,7 @@ package lila.tournament
 import play.api.i18n.Lang
 import play.api.libs.json._
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.rating.PerfType
 import lila.user.LightUserApi
 

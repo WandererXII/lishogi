@@ -2,10 +2,10 @@ package lila.pref
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson._
 
+import lila.common.LilaTime
 import lila.db.dsl._
 import lila.user.User
 import lila.user.UserRepo
@@ -124,7 +124,7 @@ final class PrefStatsApi(
         import framework._
         Match(
           userRepo.enabledNoBotSelect ++
-            $doc(User.BSONFields.seenAt $gt DateTime.now.minusMonths(activeMonths)),
+            $doc(User.BSONFields.seenAt $gt LilaTime.minusMonths(nowInstant, activeMonths)),
         ) -> List(
           Project($doc(Language.key -> true)),
           PipelineOperator(

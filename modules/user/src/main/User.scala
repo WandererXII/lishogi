@@ -1,10 +1,10 @@
 package lila.user
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import play.api.i18n.Lang
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson.BSONDocumentHandler
 
 import lila.common.EmailAddress
@@ -23,8 +23,8 @@ case class User(
     toints: Int = 0,
     playTime: Option[User.PlayTime],
     title: Option[Title] = None,
-    createdAt: DateTime,
-    seenAt: Option[DateTime],
+    createdAt: Instant,
+    seenAt: Option[Instant],
     kid: Boolean,
     lang: Option[String],
     plan: Plan,
@@ -82,7 +82,7 @@ case class User(
 
   lazy val seenRecently: Boolean = timeNoSee < User.seenRecently
 
-  def timeNoSee: Duration = (nowMillis - (seenAt | createdAt).getMillis).millis
+  def timeNoSee: Duration = (nowMillis - (seenAt | createdAt).toEpochMilli).millis
 
   def lame = marks.boost || marks.engine
 
@@ -111,7 +111,7 @@ case class User(
 
   def activePlan: Option[Plan] = if (plan.active) Some(plan) else None
 
-  def createdSinceDays(days: Int) = createdAt isBefore DateTime.now.minusDays(days)
+  def createdSinceDays(days: Int) = createdAt isBefore nowInstant.minusDays(days)
 
   def is(name: String) = id == User.normalize(name)
   def is(other: User)  = id == other.id
@@ -200,7 +200,7 @@ object User {
       kid: Option[Boolean],
       marks: Option[UserMarks],
       roles: Option[List[String]],
-      createdAt: DateTime,
+      createdAt: Instant,
       enabled: Boolean,
   ) {
     def id                     = _id
@@ -208,15 +208,14 @@ object User {
     def isTroll                = marks.exists(_.troll)
     def isVerified             = roles.exists(_ contains "ROLE_VERIFIED")
     def isApiHog               = roles.exists(_ contains "ROLE_API_HOG")
-    def isDaysOld(days: Int)   = createdAt isBefore DateTime.now.minusDays(days)
-    def isHoursOld(hours: Int) = createdAt isBefore DateTime.now.minusHours(hours)
+    def isDaysOld(days: Int)   = createdAt isBefore nowInstant.minusDays(days)
+    def isHoursOld(hours: Int) = createdAt isBefore nowInstant.minusHours(hours)
   }
   case class Contacts(orig: Contact, dest: Contact)
 
   case class PlayTime(total: Int, tv: Int) {
-    import org.joda.time.Period
-    def totalPeriod      = new Period(total * 1000L)
-    def tvPeriod         = new Period(tv * 1000L)
+    def totalPeriod      = total.seconds
+    def tvPeriod         = tv.seconds
     def nonEmptyTvPeriod = (tv > 0) option tvPeriod
   }
   implicit def playTimeHandler: BSONDocumentHandler[PlayTime] =
@@ -270,7 +269,6 @@ object User {
   }
 
   import lila.db.BSON
-  import lila.db.dsl._
 
   implicit val userBSONHandler: BSON[User] = new BSON[User] {
 

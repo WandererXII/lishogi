@@ -3,12 +3,11 @@ package lila.activity
 import play.api.i18n.Lang
 import play.api.libs.json._
 
-import org.joda.time.Interval
-
 import lila.activity.activities._
 import lila.activity.model._
 import lila.common.Iso
 import lila.common.Json._
+import lila.common.TimeInterval
 import lila.game.JsonView.colorWrites
 import lila.game.LightPov
 import lila.game.Player
@@ -25,8 +24,8 @@ final class JsonView(
 ) {
 
   private object Writers {
-    implicit val intervalWrites: OWrites[Interval] = OWrites[Interval] { i =>
-      Json.obj("start" -> i.getStart, "end" -> i.getEnd)
+    implicit val intervalWrites: OWrites[TimeInterval] = OWrites[TimeInterval] { i =>
+      Json.obj("start" -> i.start, "end" -> i.end)
     }
     implicit val perfTypeWrites: Writes[PerfType] = Writes[PerfType](pt => JsString(pt.key))
     implicit val ratingWrites: Writes[Rating] = intIsoWriter(Iso.int[Rating](Rating.apply, _.value))

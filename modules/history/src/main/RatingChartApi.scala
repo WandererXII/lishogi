@@ -4,6 +4,7 @@ import scala.concurrent.duration._
 
 import play.api.libs.json._
 
+import lila.common.LilaTime
 import lila.rating.PerfType
 import lila.user.User
 
@@ -11,6 +12,8 @@ final class RatingChartApi(
     historyApi: HistoryApi,
     mongoCache: lila.memo.MongoCache.Api,
 )(implicit ec: scala.concurrent.ExecutionContext) {
+
+  import RatingChartApi.ratingsMapToJson
 
   def apply(user: User): Fu[Option[String]] =
     cache.get(user) dmap { chart =>
@@ -36,12 +39,6 @@ final class RatingChartApi(
         }
       }
   }
-
-  private def ratingsMapToJson(user: User, ratingsMap: RatingsMap) =
-    ratingsMap.map { case (days, rating) =>
-      val date = user.createdAt plusDays days
-      Json.arr(date.getYear, date.getMonthOfYear - 1, date.getDayOfMonth, rating)
-    }
 
   private def build(user: User): Fu[Option[String]] =
     historyApi get user.id map2 { (history: History) =>
@@ -72,5 +69,14 @@ final class RatingChartApi(
           }
         }
       }
+    }
+}
+
+object RatingChartApi {
+
+  private[history] def ratingsMapToJson(user: User, ratingsMap: RatingsMap) =
+    ratingsMap.map { case (days, rating) =>
+      val (year, month, day) = LilaTime.yearMonthDay(user.createdAt plusDays days)
+      Json.arr(year, month - 1, day, rating)
     }
 }

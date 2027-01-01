@@ -1,10 +1,10 @@
 package lila.playban
 
+import java.time.Instant
+
 import play.api.libs.json._
 
-import org.joda.time.DateTime
-
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 
 case class UserRecord(
     _id: String,
@@ -44,7 +44,7 @@ case class UserRecord(
       case _     => 4
     }
 
-  def bannable(accountCreationDate: DateTime): Option[TempBan] = {
+  def bannable(accountCreationDate: Instant): Option[TempBan] = {
     rageSitRecidive || {
       outcomes.lastOption.exists(_ != Outcome.Good) && {
         // too many bad overall
@@ -68,7 +68,7 @@ case class UserRecord(
 }
 
 case class TempBan(
-    date: DateTime,
+    date: Instant,
     mins: Int,
 ) {
 
@@ -88,7 +88,7 @@ object TempBan {
 
   private def make(minutes: Int) =
     TempBan(
-      DateTime.now,
+      nowInstant,
       minutes atMost 3 * 24 * 60,
     )
 
@@ -99,10 +99,10 @@ object TempBan {
     *   - 0 - 3 days: linear scale from 3x to 1x
     *   - >3 days quick drop off Account less than 3 days old --> 2x the usual time
     */
-  def make(bans: Vector[TempBan], accountCreationDate: DateTime): TempBan =
+  def make(bans: Vector[TempBan], accountCreationDate: Instant): TempBan =
     make {
       (bans.lastOption ?? { prev =>
-        prev.endsAt.toNow.getStandardHours.toSaturatedInt match {
+        prev.endsAt.toNow.toHours.toSaturatedInt match {
           case h if h < 72 => prev.mins * (132 - h) / 60
           case h           => prev.mins - Math.pow((h / 12).toDouble, 1.5).toInt
         }

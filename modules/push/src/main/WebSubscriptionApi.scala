@@ -1,6 +1,5 @@
 package lila.push
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -37,7 +36,7 @@ final class WebSubscriptionApi(coll: Coll)(implicit ec: scala.concurrent.Executi
           "endpoint" -> subscription.endpoint,
           "auth"     -> subscription.auth,
           "p256dh"   -> subscription.p256dh,
-          "seenAt"   -> DateTime.now,
+          "seenAt"   -> nowInstant,
         ),
         upsert = true,
       )

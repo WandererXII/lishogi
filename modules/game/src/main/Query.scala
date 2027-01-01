@@ -1,6 +1,7 @@
 package lila.game
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import reactivemongo.api.bson._
 
 import shogi.Status
@@ -55,7 +56,7 @@ object Query {
   def nowPlaying(u: String) = $doc(F.playingUids -> u)
 
   def recentlyPlaying(u: String) =
-    nowPlaying(u) ++ $doc(F.movedAt $gt DateTime.now.minusMinutes(5))
+    nowPlaying(u) ++ $doc(F.movedAt $gt nowInstant.minusMinutes(5))
 
   def nowPlayingVs(u1: String, u2: String) = $doc(F.playingUids $all List(u1, u2))
 
@@ -89,9 +90,9 @@ object Query {
 
   def pliesGt(nb: Int) = F.plies $gt nb
 
-  def checkable = F.checkAt $lt DateTime.now
+  def checkable = F.checkAt $lt nowInstant
 
-  def checkableOld = F.checkAt $lt DateTime.now.minusHours(1)
+  def checkableOld = F.checkAt $lt nowInstant.minusHours(1)
 
   def variant(v: shogi.variant.Variant) =
     $doc(F.variant -> (if (v.standard) $exists(false) else $int(v.id)))
@@ -102,10 +103,10 @@ object Query {
   val notFromPosition: Bdoc =
     F.initialSfen $exists false
 
-  def createdSince(d: DateTime): Bdoc =
+  def createdSince(d: Instant): Bdoc =
     F.createdAt $gt d
 
-  def createdBetween(since: Option[DateTime], until: Option[DateTime]): Bdoc =
+  def createdBetween(since: Option[Instant], until: Option[Instant]): Bdoc =
     (since, until) match {
       case (Some(since), None)        => createdSince(since)
       case (None, Some(until))        => F.createdAt $lt until

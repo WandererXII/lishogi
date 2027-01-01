@@ -1,18 +1,16 @@
 package lila.tournament
 
+import java.time.Instant
 import scala.util.chaining._
 
 import play.api.i18n.Lang
-
-import org.joda.time.DateTime
-import org.joda.time.Duration
-import org.joda.time.Interval
 
 import shogi.Mode
 import shogi.format.forsyth.Sfen
 
 import lila.common.Animal
 import lila.common.ThreadLocalRandom
+import lila.common.TimeInterval
 import lila.rating.PerfType
 import lila.user.User
 
@@ -39,10 +37,10 @@ case class Tournament(
     proMode: Boolean = false,
     schedule: Option[Schedule],
     nbPlayers: Int,
-    createdAt: DateTime,
+    createdAt: Instant,
     createdBy: User.ID,
     coOrganizers: List[User.ID] = Nil,
-    startsAt: DateTime,
+    startsAt: Instant,
     winnerId: Option[User.ID] = None,
     featuredId: Option[String] = None,
     spotlight: Option[Spotlight] = None,
@@ -84,8 +82,8 @@ case class Tournament(
   def finishesAt = startsAt plusMinutes minutes
 
   // a few minutes of margin for clock differences and slow confirmations
-  def acceptsGameTime(at: DateTime) =
-    !at.isBefore(startsAt) && !at.isAfter(finishesAt) && at.isAfter(DateTime.now minusMinutes 5)
+  def acceptsGameTime(at: Instant) =
+    !at.isBefore(startsAt) && !at.isAfter(finishesAt) && at.isAfter(nowInstant minusMinutes 5)
 
   def secondsToStart = (startsAt.getSeconds - nowSeconds).toInt atLeast 0
 
@@ -102,7 +100,7 @@ case class Tournament(
 
   def isRecentlyStarted = isStarted && (nowSeconds - startsAt.getSeconds) < 15
 
-  def isNowOrSoon = startsAt.isBefore(DateTime.now plusMinutes 15) && !isFinished
+  def isNowOrSoon = startsAt.isBefore(nowInstant plusMinutes 15) && !isFinished
 
   def nearImportantMoment =
     (isCreated && secondsToStart < 2 * 60 * 60) ||
@@ -110,9 +108,7 @@ case class Tournament(
       (isStarted && secondsToFinish < 3 * 60 * 60) ||
       isRecentlyFinished
 
-  def duration = new Duration(minutes.toLong * 60 * 1000)
-
-  def interval = new Interval(startsAt, duration)
+  def interval = TimeInterval(startsAt, finishesAt)
 
   def overlaps(other: Tournament) = interval overlaps other.interval
 
@@ -185,7 +181,7 @@ object Tournament {
       password: Option[String],
       candidatesOnly: Boolean,
       maxPlayers: Option[Int],
-      startDate: DateTime,
+      startDate: Instant,
       berserkable: Boolean,
       streakable: Boolean,
       teamBattle: Option[TeamBattle],
@@ -201,7 +197,7 @@ object Tournament {
       timeControl = timeControl,
       minutes = minutes,
       createdBy = by.fold(identity, _.id),
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
       nbPlayers = 0,
       variant = variant,
       position = position,
@@ -230,7 +226,7 @@ object Tournament {
       timeControl = Schedule clockFor sched,
       minutes = minutes,
       createdBy = User.lishogiId,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
       nbPlayers = 0,
       variant = sched.variant,
       position = none,

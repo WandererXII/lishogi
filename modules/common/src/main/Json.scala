@@ -1,8 +1,8 @@
 package lila.common
 
-import play.api.libs.json.{ Json => PlayJson, _ }
+import java.time.Instant
 
-import org.joda.time.DateTime
+import play.api.libs.json.{ Json => PlayJson, _ }
 
 import shogi.format.forsyth.Sfen
 
@@ -41,8 +41,9 @@ object Json {
 
   implicit val centisReads: Reads[Centis] = Reads.of[Int] map Centis.apply
 
-  implicit val jodaWrites: Writes[DateTime] = Writes[DateTime] { time =>
-    JsNumber(time.getMillis)
+  // play-json writes an ISO string when this is not imported
+  implicit val instantWrites: Writes[Instant] = Writes[Instant] { time =>
+    JsNumber(time.toEpochMilli)
   }
 
   implicit val sfenFormat: Format[Sfen] = stringIsoFormat[Sfen](Iso.sfenIso)

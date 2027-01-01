@@ -1,13 +1,12 @@
 package controllers
 
+import java.time.Instant
 import scala.concurrent.duration._
 import scala.util.chaining._
 
 import play.api.data.Form
 import play.api.libs.json._
 import views._
-
-import org.joda.time.DateTime
 
 import lila.api.BodyContext
 import lila.api.Context
@@ -305,7 +304,7 @@ final class Puzzle(
       val config = lila.puzzle.PuzzleActivity.Config(
         user = me,
         max = getInt("max", req) map (_ atLeast 1),
-        before = getLong("before", req) map { new DateTime(_) },
+        before = getLong("before", req) map { Instant.ofEpochMilli(_) },
         perSecond = MaxPerSecond(20),
       )
       apiC

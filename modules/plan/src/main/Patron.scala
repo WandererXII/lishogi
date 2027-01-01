@@ -1,12 +1,14 @@
 package lila.plan
 
-import org.joda.time.DateTime
+import java.time.Instant
+
+import lila.common.LilaTime
 
 case class Patron(
     _id: Patron.UserId,
     payPal: Option[Patron.PayPal] = none,
     free: Option[Patron.Free] = none,
-    expiresAt: Option[DateTime] = none,
+    expiresAt: Option[Instant] = none,
     lifetime: Option[Boolean] = None,
     patreon: Option[Boolean] = None,
 ) {
@@ -17,7 +19,7 @@ case class Patron(
 
   def expireInOneMonth: Patron =
     copy(
-      expiresAt = DateTime.now.plusMonths(1).plusDays(7).some,
+      expiresAt = LilaTime.plusMonths(nowInstant, 1).plusDays(7).some,
     )
 
   def removePayPal =
@@ -38,7 +40,7 @@ case class Patron(
     else if (isPatreon) "Patreon, until cancelled"
     else
       expiresAt.fold("no current plan") { date =>
-        val until = s"until ${date.toString("yyyy-MM-dd")}"
+        val until = s"until ${LilaTime formatDay date}"
         if (payPal.exists(_.renew)) s"PayPal subscription, $until unless renewed"
         else if (free.isDefined) s"free month, $until"
         else if (payPal.isDefined) s"PayPal donation, $until"
@@ -53,7 +55,7 @@ object Patron {
   case class PayPal(
       email: Option[PayPal.Email],
       subId: Option[PayPal.SubId],
-      lastCharge: DateTime,
+      lastCharge: Instant,
   ) {
 
     def renew = subId.isDefined
@@ -63,5 +65,5 @@ object Patron {
     case class SubId(value: String) extends AnyVal
   }
 
-  case class Free(at: DateTime)
+  case class Free(at: Instant)
 }

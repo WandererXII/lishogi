@@ -2,7 +2,7 @@ package lila.notify
 
 import play.api.libs.json._
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.common.LightUser
 
 final class JSONHandlers(getLightUser: LightUser.GetterSync) {

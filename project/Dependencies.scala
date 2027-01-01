@@ -16,7 +16,6 @@ object Dependencies {
   val galimatias  = "io.mola.galimatias"  % "galimatias"                      % "0.2.2-NF"
   val googleOAuth = "com.google.auth"     % "google-auth-library-oauth2-http" % "1.61.0"
   val hasher      = "com.roundeights"    %% "hasher"                          % "1.2.1"
-  val jodaTime    = "joda-time"           % "joda-time"                       % "2.14.1"
   val lettuce     = "io.lettuce"          % "lettuce-core"                    % "7.9.0.RELEASE"
   val scaffeine   = "com.github.blemale" %% "scaffeine"                       % "5.3.0" % "compile"
   val scalatags   = "com.lihaoyi"        %% "scalatags"                       % "0.13.1"
@@ -26,12 +25,10 @@ object Dependencies {
   object play {
     import _root_.play.sbt.PlayImport
 
-    val core      = PlayImport.playCore
-    val ws        = PlayImport.ws
-    val json      = "com.typesafe.play" %% "play-json"      % "2.10.8"
-    val jsonJoda  = "com.typesafe.play" %% "play-json-joda" % "2.10.8"
-    val jodaForms = PlayImport.jodaForms
-    val specs2    = PlayImport.specs2    % Test
+    val core   = PlayImport.playCore
+    val ws     = PlayImport.ws
+    val json   = "com.typesafe.play" %% "play-json" % "2.10.8"
+    val specs2 = PlayImport.specs2    % Test
   }
 
   object akka {

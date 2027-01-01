@@ -5,9 +5,7 @@ import scala.util.Try
 
 import play.api.libs.json.Json
 
-import org.joda.time.DateTime
-import org.joda.time.format.ISODateTimeFormat
-
+import lila.common.LilaTime
 import lila.hub.actorApi.Announce
 
 object AnnounceStore {
@@ -32,10 +30,9 @@ object AnnounceStore {
     set(str.split(" ").toList match {
       case length :: unit :: rest =>
         Try {
-          val msg     = rest mkString " "
-          val date    = DateTime.now plusSeconds Duration(s"$length $unit").toSeconds.toInt
-          val isoDate = ISODateTimeFormat.dateTime print date
-          val json    = Json.obj("msg" -> msg, "date" -> isoDate)
+          val msg  = rest mkString " "
+          val date = nowInstant plusSeconds Duration(s"$length $unit").toSeconds.toInt
+          val json = Json.obj("msg" -> msg, "date" -> LilaTime.formatIso(date))
           Announce(msg, date, json)
         }.toOption
       case _ => none
@@ -43,5 +40,5 @@ object AnnounceStore {
     get
   }
 
-  def cancel = Announce("", DateTime.now, Json.obj())
+  def cancel = Announce("", nowInstant, Json.obj())
 }

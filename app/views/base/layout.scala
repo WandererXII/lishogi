@@ -2,9 +2,6 @@ package views.html.base
 
 import controllers.routes
 
-import org.joda.time.DateTime
-import org.joda.time.DateTimeZone
-
 import lila.api.AnnounceStore
 import lila.api.Context
 import lila.app.templating.Environment._
@@ -12,8 +9,10 @@ import lila.app.ui.ScalatagsTemplate._
 import lila.common.CanonicalPath
 import lila.common.ContentSecurityPolicy
 import lila.common.Holiday
+import lila.common.LilaTime
 import lila.common.String.html.safeJsonValue
 import lila.common.base.StringUtils.escapeHtmlRaw
+import lila.common.nowInstant
 
 object layout {
 
@@ -503,7 +502,8 @@ object layout {
       val isRoot = ctx.req.path == "/"
       // date good enough
       val holiday = isRoot ?? Holiday.find(
-        if (ctx.isJapanese) DateTime.now(DateTimeZone.forID("Asia/Tokyo")) else DateTime.now,
+        nowInstant,
+        if (ctx.isJapanese) LilaTime.tokyo else LilaTime.zone,
       )
 
       header(id := "top")(

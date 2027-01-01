@@ -1,7 +1,8 @@
 package lila.evalCache
 
+import java.time.Instant
+
 import cats.data.NonEmptyList
-import org.joda.time.DateTime
 
 import shogi.format.forsyth.Sfen
 import shogi.format.usi.Usi
@@ -14,7 +15,7 @@ case class EvalCacheEntry(
     _id: EvalCacheEntry.Id,
     nbMoves: Int, // multipv cannot be greater than number of legal moves
     evals: List[EvalCacheEntry.Eval],
-    usedAt: DateTime,
+    usedAt: Instant,
 ) {
 
   import EvalCacheEntry._
@@ -24,7 +25,7 @@ case class EvalCacheEntry(
   def add(eval: Eval) =
     copy(
       evals = EvalCacheSelector(eval :: evals),
-      usedAt = DateTime.now,
+      usedAt = nowInstant,
     )
 
   // finds the best eval with at least multiPv pvs,

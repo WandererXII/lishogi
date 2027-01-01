@@ -1,7 +1,5 @@
 package lila.lobby
 
-import org.joda.time.DateTime
-
 import lila.socket.Socket.Sri
 
 private object HookRepo {
@@ -17,7 +15,7 @@ private object HookRepo {
   def truncateIfNeeded() =
     if (size >= hardLimit) {
       logger.warn(s"Found ${size} hooks, cleaning up!")
-      hooks = hooks.sortBy(-_.createdAt.getMillis).take(hardLimit * 2 / 3)
+      hooks = hooks.sortBy(-_.createdAt.toEpochMilli).take(hardLimit * 2 / 3)
       logger.warn(s"Kept ${hooks.size} hooks")
     }
 
@@ -43,7 +41,7 @@ private object HookRepo {
 
   // returns removed hooks
   def cleanupOld = {
-    val limit = DateTime.now minusMinutes 15
+    val limit = nowInstant minusMinutes 15
     partition(_.createdAt isAfter limit)
   }
 

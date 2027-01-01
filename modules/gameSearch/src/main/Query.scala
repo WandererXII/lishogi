@@ -1,12 +1,12 @@
 package lila.gameSearch
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import shogi.Color
 import shogi.Mode
 import shogi.Status
 
-import lila.common.Json.jodaWrites
+import lila.common.Json.instantWrites
 import lila.rating.RatingRange
 import lila.search.Range
 
@@ -24,7 +24,7 @@ case class Query(
     hasAi: Option[Boolean] = None,
     aiLevel: Range[Int] = Range.none,
     rated: Option[Boolean] = None,
-    date: Range[DateTime] = Range.none,
+    date: Range[Instant] = Range.none,
     duration: Range[Int] = Range.none,
     clock: Clocking = Clocking(),
     sorting: Sorting = Sorting.default,

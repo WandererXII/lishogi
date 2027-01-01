@@ -1,6 +1,5 @@
 package lila.simul
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import shogi.Status
@@ -80,7 +79,7 @@ final private[simul] class SimulRepo(simulColl: Coll)(implicit
       .find(
         // hits partial index hostSeenAt_-1
         createdSelect ++ featurableSelect ++ $doc(
-          "hostSeenAt" $gte DateTime.now.minusSeconds(12),
+          "hostSeenAt" $gte nowInstant.minusSeconds(12),
         ),
       )
       .sort(createdSort)
@@ -89,7 +88,7 @@ final private[simul] class SimulRepo(simulColl: Coll)(implicit
       _.foldLeft(List.empty[Simul]) {
         case (acc, sim)
             if !acc.exists(_.hostId == sim.hostId) && (sim.popular || sim.createdAt.isAfter(
-              DateTime.now.minusHours(4),
+              nowInstant.minusHours(4),
             )) =>
           sim :: acc
         case (acc, _) => acc
@@ -150,7 +149,7 @@ final private[simul] class SimulRepo(simulColl: Coll)(implicit
     simulColl.update
       .one(
         $id(simul.id),
-        $set("hostSeenAt" -> DateTime.now),
+        $set("hostSeenAt" -> nowInstant),
       )
       .void
 }

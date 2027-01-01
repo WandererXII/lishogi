@@ -5,7 +5,6 @@ import scala.util.Failure
 import scala.util.Success
 import scala.util.Try
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.common.IpAddress
@@ -283,7 +282,7 @@ final class ShoginetApi(
             tries = 0,
             lastTryByKey = none,
             acquired = none,
-            createdAt = DateTime.now,
+            createdAt = nowInstant,
           )
         }
       (puzs.nonEmpty ?? repo.addPuzzles(puzs)) inject parsed.collect {
@@ -302,7 +301,7 @@ final class ShoginetApi(
       skill = Skill.Analysis,
       instance = None,
       enabled = true,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
     )
     repo addClient client inject client
   }

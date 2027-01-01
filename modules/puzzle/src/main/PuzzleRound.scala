@@ -1,14 +1,14 @@
 package lila.puzzle
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.user.User
 
 case class PuzzleRound(
     id: PuzzleRound.Id,
-    win: Boolean,              // last result
-    fixedAt: Option[DateTime], // date of winning a previously lost puzzle, none if lost again
-    date: DateTime,            // date of first playing the puzzle
+    win: Boolean,             // last result
+    fixedAt: Option[Instant], // date of winning a previously lost puzzle, none if lost again
+    date: Instant,            // date of first playing the puzzle
     vote: Option[Int] = None,
     themes: List[PuzzleRound.Theme] = Nil,
 ) {
@@ -37,7 +37,7 @@ case class PuzzleRound(
 
   def updateWithWin(win: Boolean) = copy(
     win = win,
-    fixedAt = win ?? fixedAt.orElse(!this.win option DateTime.now),
+    fixedAt = win ?? fixedAt.orElse(!this.win option nowInstant),
   )
 
   def firstWin = win && fixedAt.isEmpty

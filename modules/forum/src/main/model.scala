@@ -1,8 +1,8 @@
 package lila.forum
 
-import play.api.i18n.Lang
+import java.time.Instant
 
-import org.joda.time.DateTime
+import play.api.i18n.Lang
 
 import lila.user.User
 
@@ -61,7 +61,7 @@ case class MiniForumPost(
     topicName: String,
     userId: Option[String],
     text: String,
-    createdAt: DateTime,
+    createdAt: Instant,
 )
 
 case class PostUrlData(categ: String, topic: String, page: Int, number: Int)

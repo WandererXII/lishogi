@@ -1,6 +1,5 @@
 package lila.appeal
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 class AppealLimitsTest extends Specification {
@@ -10,11 +9,11 @@ class AppealLimitsTest extends Specification {
   def appeal(suspectMsgs: Int, modMsgs: Int) =
     Appeal(
       _id = "suspect",
-      msgs = (Vector.fill(suspectMsgs)(AppealMsg("suspect", "hi", DateTime.now)) ++
-        Vector.fill(modMsgs)(AppealMsg("mod", "hi", DateTime.now))),
+      msgs = (Vector.fill(suspectMsgs)(AppealMsg("suspect", "hi", nowInstant)) ++
+        Vector.fill(modMsgs)(AppealMsg("mod", "hi", nowInstant))),
       status = Appeal.Status.Unread,
-      createdAt = DateTime.now,
-      updatedAt = DateTime.now,
+      createdAt = nowInstant,
+      updatedAt = nowInstant,
     )
 
   "appeal form" should {

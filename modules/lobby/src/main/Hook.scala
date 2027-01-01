@@ -1,8 +1,8 @@
 package lila.lobby
 
-import play.api.libs.json._
+import java.time.Instant
 
-import org.joda.time.DateTime
+import play.api.libs.json._
 
 import shogi.Mode
 import shogi.format.forsyth.Sfen
@@ -24,7 +24,7 @@ case class Hook(
     color: String,
     user: Option[LobbyUser],
     ratingRange: String,
-    createdAt: DateTime,
+    createdAt: Instant,
     boardApi: Boolean,
 ) {
 
@@ -120,7 +120,7 @@ object Hook {
       user = user map { LobbyUser.make(_, blocking) },
       sid = sid,
       ratingRange = ratingRange.toString,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
       boardApi = boardApi,
     )
 }

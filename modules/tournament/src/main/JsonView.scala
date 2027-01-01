@@ -6,14 +6,12 @@ import scala.concurrent.duration._
 import play.api.i18n.Lang
 import play.api.libs.json._
 
-import org.joda.time.DateTime
-import org.joda.time.format.ISODateTimeFormat
-
 import shogi.format.forsyth.Sfen
 
 import lila.common.Animal
 import lila.common.Json._
 import lila.common.LightUser
+import lila.common.LilaTime
 import lila.common.Uptime
 import lila.game.Game
 import lila.game.LightPov
@@ -148,7 +146,7 @@ final class JsonView(
           .obj(
             "id"        -> tour.id,
             "createdBy" -> tour.createdBy,
-            "startsAt"  -> formatDate(tour.startsAt),
+            "startsAt"  -> LilaTime.formatIso(tour.startsAt),
             "system"    -> tour.format.key,
             "fullName"  -> tour.trans,
             "minutes"   -> tour.minutes,
@@ -696,8 +694,6 @@ object JsonView {
         "id" -> u.id,
       )
       .add("scheduledAt", u.scheduledAt)
-
-  private def formatDate(date: DateTime) = ISODateTimeFormat.dateTime print date
 
   private def arrangementPoints(pts: Arrangement.Points): JsObject =
     Json

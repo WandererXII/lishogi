@@ -3,8 +3,6 @@ package lila.shoginet
 import scala.concurrent.duration._
 import scala.util.chaining._
 
-import org.joda.time.DateTime
-
 import lila.analyse.AnalysisRepo
 import lila.common.Bus
 import lila.game.Game
@@ -163,6 +161,6 @@ final class Analyser(
       skipPositions = Nil,
       postGameStudies = sender.postGameStudy.toSet,
       puzzleWorthy = puzzleWorthy,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
     )
 }

@@ -1,9 +1,11 @@
 package lila.activity
 
-import org.joda.time.DateTime
-import org.joda.time.Interval
+import java.time.Instant
+
 import reactivemongo.api.ReadPreference
 
+import lila.common.LilaTime
+import lila.common.TimeInterval
 import lila.db.dsl._
 import lila.game.LightPov
 import lila.rating.PerfType
@@ -40,26 +42,27 @@ final class ActivityReadApi(
       // with a full page, stop at the oldest shown day; otherwise go back as far as activities are kept
       since = stored.lastOption
         .filter(_ => stored.sizeIs >= recentNb)
-        .fold(DateTime.now.minusDays(Activity.expireAfterDays).withTimeAtStartOfDay)(_.date)
+        .fold(
+          LilaTime.startOfDay(nowInstant minusDays Activity.expireAfterDays),
+        )(_.date)
       tours <- toursByDay(u.id, since)
       views <- activities.map { a =>
-        one(a, tours.get(a.date.getMillis)).mon(_.user segment "activity.view")
+        one(a, tours.get(a.date.toEpochMilli)).mon(_.user segment "activity.view")
       }.sequenceFu
-      storedDays = activities.map(_.date.getMillis).toSet
+      storedDays = activities.map(_.date.toEpochMilli).toSet
       tourDays = tours.collect {
         case (day, t) if !storedDays(day) =>
-          val date = new DateTime(day)
-          ActivityView(interval = new Interval(date, date plusDays 1), tours = t.some)
+          ActivityView(interval = TimeInterval.day(Instant.ofEpochMilli(day)), tours = t.some)
       }
-      all = (views.filterNot(_.isEmpty) ++ tourDays).sortBy(-_.interval.getStartMillis)
+      all = (views.filterNot(_.isEmpty) ++ tourDays).sortBy(-_.interval.start.toEpochMilli)
     } yield addSignup(u.createdAt, all)
 
   // keyed by the millis of the start of the day the tournament ended
-  private def toursByDay(userId: User.ID, since: DateTime): Fu[Map[Long, ActivityView.Tours]] =
+  private def toursByDay(userId: User.ID, since: Instant): Fu[Map[Long, ActivityView.Tours]] =
     tourLeaderApi
-      .finishedInRange(userId, since -> DateTime.now.plusDays(1).withTimeAtStartOfDay)
+      .finishedInRange(userId, since -> LilaTime.startOfDay(nowInstant plusDays 1))
       .dmap {
-        _.groupBy(_.date.withTimeAtStartOfDay.getMillis).view
+        _.groupBy(e => LilaTime.startOfDay(e.date).toEpochMilli).view
           .mapValues { entries =>
             ActivityView.Tours(
               nb = entries.size,
@@ -146,14 +149,14 @@ final class ActivityReadApi(
       stream = a.stream,
     )
 
-  private def addSignup(at: DateTime, recent: Vector[ActivityView]) = {
+  private def addSignup(at: Instant, recent: Vector[ActivityView]) = {
     val (found, views) = recent.foldLeft(false -> Vector.empty[ActivityView]) {
       case ((false, as), a) if a.interval contains at => (true, as :+ a.copy(signup = true))
       case ((found, as), a)                           => (found, as :+ a)
     }
-    if (!found && views.sizeIs < recentNb && DateTime.now.minusDays(recentNb + 1).isBefore(at))
+    if (!found && views.sizeIs < recentNb && nowInstant.minusDays(recentNb + 1).isBefore(at))
       views :+ ActivityView(
-        interval = new Interval(at.withTimeAtStartOfDay, at.withTimeAtStartOfDay plusDays 1),
+        interval = TimeInterval day at,
         signup = true,
       )
     else views

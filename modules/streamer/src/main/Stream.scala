@@ -1,8 +1,8 @@
 package lila.streamer
 
-import play.api.libs.json._
+import java.time.Instant
 
-import org.joda.time.DateTime
+import play.api.libs.json._
 
 import lila.common.String.html.unescapeHtml
 import lila.user.User
@@ -77,7 +77,7 @@ object Stream {
       implicit val youtubeResultReads: Reads[Result]           = Json.reads[Result]
     }
 
-    case class StreamsFetched(list: List[YouTube.Stream], at: DateTime, ok: Boolean = true)
+    case class StreamsFetched(list: List[YouTube.Stream], at: Instant, ok: Boolean = true)
   }
 
   def toJson(stream: Stream) = Json.obj(

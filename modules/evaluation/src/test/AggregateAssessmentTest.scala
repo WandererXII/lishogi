@@ -1,6 +1,5 @@
 package lila.evaluation
 
-import org.joda.time.DateTime
 import org.specs2.mutable._
 import reactivemongo.api.bson._
 
@@ -25,7 +24,7 @@ class AggregateAssessmentTest extends Specification {
       userId = "u",
       sente = true,
       assessment = a,
-      date = DateTime.now,
+      date = nowInstant,
       flags = noFlags.copy(highlyConsistentMoveTimes = hcmt),
       sfAvg = sfAvg,
       sfSd = 0,
@@ -93,7 +92,7 @@ class AggregateAssessmentTest extends Specification {
         "userId"     -> "u",
         "sente"      -> true,
         "assessment" -> 4,
-        "date"       -> DateTime.now,
+        "date"       -> nowInstant,
         "flags"      -> flags,
         "sfAvg"      -> 10,
         "sfSd"       -> 1,

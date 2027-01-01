@@ -1,7 +1,6 @@
 package lila.rating
 
 import org.goochjs.glicko2._
-import org.joda.time.DateTime
 import reactivemongo.api.bson.BSONDocument
 
 import lila.db.BSON
@@ -96,7 +95,7 @@ case object Glicko {
     )
 
   def liveDeviation(p: Perf, reverse: Boolean): Double = {
-    system.previewDeviation(p.toRating, new DateTime, reverse)
+    system.previewDeviation(p.toRating, nowInstant, reverse)
   } atLeast minDeviation atMost maxDeviation
 
   implicit val glickoBSONHandler: BSON[Glicko] = new BSON[Glicko] {

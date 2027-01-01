@@ -1,7 +1,5 @@
 package lila.shoginet
 
-import org.joda.time.DateTime
-
 import shogi.Replay
 
 import lila.analyse.Analysis
@@ -61,7 +59,7 @@ private object PuzzleFinder {
             tries = 0,
             lastTryByKey = none,
             acquired = none,
-            createdAt = DateTime.now,
+            createdAt = nowInstant,
           )
         }
       }

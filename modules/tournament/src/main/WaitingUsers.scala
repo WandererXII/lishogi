@@ -1,15 +1,14 @@
 package lila.tournament
 
+import java.time.Instant
 import scala.concurrent.Promise
-
-import org.joda.time.DateTime
 
 import lila.user.User
 
 private[tournament] case class WaitingUsers(
-    hash: Map[User.ID, DateTime],
+    hash: Map[User.ID, Instant],
     estimateTotalSeconds: Int,
-    date: DateTime,
+    date: Instant,
 ) {
 
   private val waitSeconds: Int =
@@ -24,7 +23,7 @@ private[tournament] case class WaitingUsers(
 
   // skips the most recent user if odd
   def evenNumber: Set[User.ID] = {
-    if (isOdd) all - hash.maxBy(_._2.getMillis)._1
+    if (isOdd) all - hash.maxBy(_._2.toEpochMilli)._1
     else all
   }
 
@@ -35,7 +34,7 @@ private[tournament] case class WaitingUsers(
     }
 
   def update(us: Set[User.ID]) = {
-    val newDate = DateTime.now
+    val newDate = nowInstant
     copy(
       date = newDate,
       hash = {
@@ -50,7 +49,7 @@ private[tournament] case class WaitingUsers(
 
 private[tournament] object WaitingUsers {
 
-  def empty(estimateTotalSeconds: Int) = WaitingUsers(Map.empty, estimateTotalSeconds, DateTime.now)
+  def empty(estimateTotalSeconds: Int) = WaitingUsers(Map.empty, estimateTotalSeconds, nowInstant)
 
   case class WithNext(waiting: WaitingUsers, next: Option[Promise[WaitingUsers]])
 

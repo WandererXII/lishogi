@@ -1,11 +1,11 @@
 package lila.article
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import play.api.i18n.Lang
 
 import com.github.blemale.scaffeine.Cache
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -52,7 +52,7 @@ final class ArticleApi(
       setup: ArticleForm.ContentSetup,
       userId: User.ID,
   ): Fu[Article.ID] = {
-    val now    = DateTime.now
+    val now    = nowInstant
     val id     = lila.common.ThreadLocalRandom.nextString(16)
     val likers = List(userId)
     coll.update.one(
@@ -86,7 +86,7 @@ final class ArticleApi(
           s"${F.intro}.${setup.langCode}"      -> setup.intro,
           s"${F.body}.${setup.langCode}"       -> setup.body,
           s"${F.translator}.${setup.langCode}" -> ~setup.translator,
-          F.updatedAt                          -> DateTime.now,
+          F.updatedAt                          -> nowInstant,
         ) ++ $addToSet(F.langs -> setup.langCode),
       )
       .void
@@ -144,7 +144,7 @@ final class ArticleApi(
       _ ?? { article =>
         (!article.published) ?? {
           val firstPublish = article.publishedAt.isEmpty
-          val publishedAt  = article.publishedAt | DateTime.now
+          val publishedAt  = article.publishedAt | nowInstant
           coll.update
             .one(
               $id(article.id) ++ $doc(F.state $ne Article.State.Published.key),
@@ -261,7 +261,7 @@ final class ArticleApi(
         for {
           doc         <- docOption
           likes       <- doc.getAsOpt[Int](F.likes)
-          publishedAt <- doc.getAsOpt[DateTime](F.publishedAt)
+          publishedAt <- doc.getAsOpt[Instant](F.publishedAt)
           rankBoost = doc.getAsOpt[Int](F.rankBoost) | 0
         } yield (likes, Article.calculateRank(likes atLeast 1, publishedAt, rankBoost))
       }
@@ -272,10 +272,10 @@ final class ArticleApi(
       _ => Markdown.render(a.body(langCode)),
     )
 
-  private val markdownCache: Cache[(Article.ID, Article.Lang.Code, DateTime), String] =
+  private val markdownCache: Cache[(Article.ID, Article.Lang.Code, Instant), String] =
     lila.memo.CacheApi.scaffeineNoScheduler
       .expireAfterWrite(5 minutes)
-      .build[(Article.ID, Article.Lang.Code, DateTime), String]()
+      .build[(Article.ID, Article.Lang.Code, Instant), String]()
 
   def lobby(lang: Lang): Fu[List[Article.Preview]] = {
     val l = Article.Lang.toLangCode(lang)

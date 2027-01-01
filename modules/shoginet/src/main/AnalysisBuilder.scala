@@ -1,7 +1,5 @@
 package lila.shoginet
 
-import org.joda.time.DateTime
-
 import shogi.format.usi.Usi
 
 import lila.analyse.Analysis
@@ -36,7 +34,7 @@ final private class AnalysisBuilder(evalCache: ShoginetEvalCache)(implicit
           startPly = work.startPly,
           uid = work.sender.userId,
           by = !client.lishogi option client.userId.value,
-          date = DateTime.now,
+          date = nowInstant,
           startEval = startEval,
         ).withDefaultStartEval(work.game.variant, work.game.initialSfen),
       ) match {

@@ -12,7 +12,6 @@ import shogi.Sente
 import shogi.Square
 
 import lila.common.Centis
-import lila.db.BSON.BSONJodaDateTimeHandler
 import lila.db.ByteArray
 import lila.db.ByteArray.ByteArrayBSONHandler
 import lila.game.Game.BSONFields._
@@ -136,7 +135,7 @@ object GameDiff {
       dOpt(s"$name$proposeTakebackAt", player(_).proposeTakebackAt, w.intO)
       dTry(s"$name$blursBits", player(_).blurs, Blurs.BlursBSONHandler.writeTry)
     }
-    dTry(movedAt, _.movedAt, BSONJodaDateTimeHandler.writeTry)
+    dTry(movedAt, _.movedAt, BSONDateTimeHandler.writeTry)
 
     (setBuilder.toList, unsetBuilder.toList)
   }

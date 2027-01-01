@@ -1,8 +1,8 @@
 package lila.lobby
 
-import play.api.libs.json._
+import java.time.Instant
 
-import org.joda.time.DateTime
+import play.api.libs.json._
 
 import shogi.Mode
 import shogi.format.forsyth.Sfen
@@ -20,7 +20,7 @@ case class Seek(
     color: String,
     user: LobbyUser,
     ratingRange: String,
-    createdAt: DateTime,
+    createdAt: Instant,
 ) {
 
   def id = _id
@@ -99,7 +99,7 @@ object Seek {
       color = color,
       user = LobbyUser.make(user, blocking),
       ratingRange = ratingRange.toString,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
     )
 
   def renew(seek: Seek, user: LobbyUser) =
@@ -112,12 +112,11 @@ object Seek {
       color = seek.color,
       user = user,
       ratingRange = seek.ratingRange,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
     )
 
   import reactivemongo.api.bson._
 
-  import lila.db.BSON.BSONJodaDateTimeHandler
   implicit val lobbyPerfBSONHandler: BSONHandler[LobbyPerf] =
     BSONIntegerHandler.as[LobbyPerf](
       b => LobbyPerf(b.abs, b < 0),

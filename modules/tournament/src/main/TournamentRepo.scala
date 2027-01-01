@@ -1,6 +1,7 @@
 package lila.tournament
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import reactivemongo.akkastream.AkkaStreamCursor
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.ReadPreference
@@ -252,7 +253,7 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
   def setTeamBattle(tourId: Tournament.ID, battle: TeamBattle) =
     coll.updateField($id(tourId), "teamBattle", battle).void
 
-  def setReminderNotified(tourId: Tournament.ID, date: DateTime) =
+  def setReminderNotified(tourId: Tournament.ID, date: Instant) =
     coll.updateField($id(tourId), "notified", date).void
 
   def teamBattleOf(tourId: Tournament.ID): Fu[Option[TeamBattle]] =
@@ -263,7 +264,7 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
 
   private def startingSoonSelect(aheadMinutes: Int) =
     createdSelect ++
-      $doc("startsAt" $lt (DateTime.now plusMinutes aheadMinutes))
+      $doc("startsAt" $lt (nowInstant plusMinutes aheadMinutes))
 
   def enterable: Fu[List[Tournament]] =
     coll.list[Tournament](enterableSelect)
@@ -279,13 +280,13 @@ final class TournamentRepo(val coll: Coll, playerCollName: CollName)(implicit
 
   private[tournament] def shouldStartCursor =
     coll
-      .find($doc("startsAt" $lt DateTime.now) ++ createdSelect)
+      .find($doc("startsAt" $lt nowInstant) ++ createdSelect)
       .batchSize(1)
       .cursor[Tournament]()
 
   private[tournament] def shouldEndNonArenaCursor =
     coll
-      .find($doc("endsAt" $lt DateTime.now) ++ startedSelect) // endsAt set only for non arenas
+      .find($doc("endsAt" $lt nowInstant) ++ startedSelect) // endsAt set only for non arenas
       .batchSize(1)
       .cursor[Tournament]()
 

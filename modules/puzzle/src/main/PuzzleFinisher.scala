@@ -7,7 +7,6 @@ import cats.implicits._
 import org.goochjs.glicko2.Rating
 import org.goochjs.glicko2.RatingCalculator
 import org.goochjs.glicko2.RatingPeriodResults
-import org.joda.time.DateTime
 
 import lila.common.Bus
 import lila.db.dsl._
@@ -87,7 +86,7 @@ final private[puzzle] class PuzzleFinisher(
         id = PuzzleRound.Id(user.id, id),
         win = result.win,
         fixedAt = none,
-        date = DateTime.now,
+        date = nowInstant,
       ) -> user.perfs.puzzle
     } dmap some
     else
@@ -95,7 +94,7 @@ final private[puzzle] class PuzzleFinisher(
         api.round.find(user, id) flatMap { prevRound =>
           api.puzzle.find(id) flatMap {
             _ ?? { puzzle =>
-              val now              = DateTime.now
+              val now              = nowInstant
               val formerUserRating = user.perfs.puzzle.intRating
 
               val (round, newPuzzleGlicko, userPerf) = prevRound match {
@@ -111,7 +110,7 @@ final private[puzzle] class PuzzleFinisher(
                       id = PuzzleRound.Id(user.id, puzzle.id),
                       win = result.win,
                       fixedAt = none,
-                      date = DateTime.now,
+                      date = nowInstant,
                     )
                   (
                     round,
@@ -149,7 +148,7 @@ final private[puzzle] class PuzzleFinisher(
                       id = PuzzleRound.Id(user.id, puzzle.id),
                       win = result.win,
                       fixedAt = none,
-                      date = DateTime.now,
+                      date = nowInstant,
                     )
                   val userPerf =
                     user.perfs.puzzle

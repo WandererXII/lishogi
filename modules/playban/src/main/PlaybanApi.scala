@@ -1,8 +1,8 @@
 package lila.playban
 
+import java.time.Instant
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import shogi.Color
@@ -301,7 +301,7 @@ final class PlaybanApi(
 
   private def legiferate(
       record: UserRecord,
-      accCreatedAt: DateTime,
+      accCreatedAt: Instant,
       source: Option[Source],
   ): Funit =
     record.bannable(accCreatedAt) ?? { ban =>

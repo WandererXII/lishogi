@@ -2,8 +2,6 @@ package lila.report
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-
 import lila.game.Game
 import lila.game.GameRepo
 
@@ -41,7 +39,7 @@ final class AutoAnalysis(
       gameRepo.lastGamesBetween(
         candidate.suspect.user,
         candidate.reporter.user,
-        DateTime.now.minusHours(2),
+        nowInstant.minusHours(2),
         10,
       ) dmap { as ++ _ }
     }

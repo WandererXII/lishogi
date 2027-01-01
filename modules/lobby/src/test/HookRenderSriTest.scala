@@ -1,6 +1,5 @@
 package lila.lobby
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import lila.socket.Socket.Sri
@@ -18,7 +17,7 @@ class HookRenderSriTest extends Specification {
     color = "random",
     user = None,
     ratingRange = "",
-    createdAt = DateTime.now,
+    createdAt = nowInstant,
     boardApi = false,
   )
 

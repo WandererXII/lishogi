@@ -7,6 +7,7 @@ import controllers.routes
 import lila.api.Context
 import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
+import lila.common.LilaTime
 import lila.common.String.html.richText
 import lila.evaluation.Display
 import lila.playban.RageSit
@@ -587,9 +588,10 @@ object mod {
                   span(
                     pag
                       .pov(result)
-                      .fold("?")(p =>
-                        s"${p.game.movedAt.getDayOfMonth}-${p.game.movedAt.getMonthOfYear}-${p.game.movedAt.getYear}",
-                      ),
+                      .fold("?") { p =>
+                        val (year, month, day) = LilaTime.yearMonthDay(p.game.movedAt)
+                        s"$day.$month.$year"
+                      },
                   ),
                 ),
                 td(
@@ -704,8 +706,8 @@ object mod {
                     else content,
                   )
                 } getOrElse td(dataSort := 0),
-                td(dataSort := o.createdAt.getMillis)(momentFromNowServer(o.createdAt)),
-                td(dataSort := o.seenAt.map(_.getMillis.toString))(
+                td(dataSort := o.createdAt.toEpochMilli)(momentFromNowServer(o.createdAt)),
+                td(dataSort := o.seenAt.map(_.toEpochMilli.toString))(
                   o.seenAt.map(momentFromNowServer),
                 ),
                 isGranted(_.CloseAccount) option td(
@@ -751,7 +753,7 @@ object mod {
                   td(if (device.family == "Other") "Computer" else device.family),
                   td(parts(os.family.some, os.major)),
                   td(parts(userAgent.family.some, userAgent.major)),
-                  td(dataSort := ua.date.getMillis)(momentFromNowServer(ua.date)),
+                  td(dataSort := ua.date.toEpochMilli)(momentFromNowServer(ua.date)),
                   td(
                     if (ua.value.app) "APP"
                     else if (ua.value.mobile) "MOB"
@@ -780,7 +782,7 @@ object mod {
                   else frag(ip.ip.value),
                 ),
                 td(dataSort := ip.alts.score)(altMarks(ip.alts)),
-                td(dataSort := ip.ip.date.getMillis)(momentFromNowServer(ip.ip.date)),
+                td(dataSort := ip.ip.date.toEpochMilli)(momentFromNowServer(ip.ip.date)),
                 canIpBan option td(dataSort := (9999 - ip.alts.cleans))(
                   button(
                     cls := List(
@@ -813,7 +815,7 @@ object mod {
                   else frag(fp.fp.value),
                 ),
                 td(dataSort := fp.alts.score)(altMarks(fp.alts)),
-                td(dataSort := fp.fp.date.getMillis)(momentFromNowServer(fp.fp.date)),
+                td(dataSort := fp.fp.date.toEpochMilli)(momentFromNowServer(fp.fp.date)),
                 canFpBan option td(dataSort := (9999 - fp.alts.cleans))(
                   button(
                     cls := List(

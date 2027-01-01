@@ -1,8 +1,8 @@
 package lila.game
 
-import play.api.i18n.Lang
+import java.time.Instant
 
-import org.joda.time.DateTime
+import play.api.i18n.Lang
 
 import shogi.Color
 import shogi.Replay
@@ -104,10 +104,8 @@ final class NotationDump(
     }
   }
 
-  def dateAndTime(dateTime: DateTime): String = {
-    val instant = java.time.Instant.ofEpochMilli(dateTime.getMillis)
-    s"${Tag.UTCDate.format.format(instant)} ${Tag.UTCTime.format.format(instant)}"
-  }
+  def dateAndTime(date: Instant): String =
+    s"${Tag.UTCDate.format.format(date)} ${Tag.UTCTime.format.format(date)}"
 
   def tags(
       game: Game,

@@ -1,6 +1,6 @@
 package lila.study
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import shogi.Color
 import shogi.Status
@@ -28,7 +28,7 @@ case class Chapter(
     practice: Option[Boolean] = None,
     gamebook: Option[Boolean] = None,
     serverEval: Option[Chapter.ServerEval] = None,
-    createdAt: DateTime,
+    createdAt: Instant,
 ) extends Chapter.Like {
 
   def updateRoot(f: Node.Root => Option[Node.Root]) =
@@ -77,7 +77,7 @@ case class Chapter(
       studyId = study.id,
       ownerId = study.ownerId,
       serverEval = serverEval.ifTrue(usesGameAnalysis),
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
     )
 
   def metadata = Chapter.Metadata(_id = _id, name = name, setup = setup)
@@ -185,6 +185,6 @@ object Chapter {
       practice = practice option true,
       gamebook = gamebook option true,
       conceal = conceal,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
     )
 }

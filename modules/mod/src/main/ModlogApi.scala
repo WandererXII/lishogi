@@ -1,6 +1,5 @@
 package lila.mod
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson.BSONDocumentHandler
 
 import lila.db.dsl._
@@ -90,7 +89,7 @@ final class ModlogApi(repo: ModlogRepo)(implicit
         "mod"    -> mod,
         "user"   -> user,
         "action" -> Modlog.viewPrivateComms,
-        "date" $gt DateTime.now.minusHours(1),
+        "date" $gt nowInstant.minusHours(1),
       ),
     ) flatMap { recently =>
       !recently ?? add {

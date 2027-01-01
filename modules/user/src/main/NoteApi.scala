@@ -1,6 +1,6 @@
 package lila.user
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.db.dsl._
 
@@ -11,7 +11,7 @@ case class Note(
     text: String,
     mod: Boolean,
     dox: Boolean,
-    date: DateTime,
+    date: Instant,
 ) {
   def userIds            = List(from, to)
   def isFrom(user: User) = user.id == from
@@ -70,7 +70,7 @@ final class NoteApi(
       text = text,
       mod = modOnly,
       dox = modOnly && (dox || Title.containsShogiOrJpId(text)),
-      date = DateTime.now,
+      date = nowInstant,
     )
 
     coll.insert.one(note).void

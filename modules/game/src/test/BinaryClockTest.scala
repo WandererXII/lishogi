@@ -14,9 +14,9 @@ import lila.game.clock.Clock
 class BinaryClockTest extends Specification {
 
   val _0_   = "00000000"
-  val since = new org.joda.time.DateTime(1600000000000L)
+  val since = java.time.Instant.ofEpochMilli(1600000000000L)
   val fixedTime = new lila.game.clock.Timestamper {
-    def now = lila.game.clock.Timestamp(since.getMillis + 12340L)
+    def now = lila.game.clock.Timestamp(since.toEpochMilli + 12340L)
   }
   def writeBytes(c: Clock) = BinaryFormat.clock(since) write c
   def readBytes(
@@ -101,16 +101,16 @@ class BinaryClockTest extends Specification {
       }
     }
     "preserve fixed active and legacy timer bytes" in {
-      val active     = clock.copy(timer = Some(lila.game.clock.Timestamp(since.getMillis + 12340L)))
+      val active = clock.copy(timer = Some(lila.game.clock.Timestamp(since.toEpochMilli + 12340L)))
       val timerBytes = List("00000000", "00000000", "00000100", "11010010")
       write(active) must_== bits22 ::: List.fill(6)(_0_) ::: timerBytes ::: bitsA1
       read(bits22 ::: List.fill(6)(_0_) ::: timerBytes ::: bitsA1).timer must_== active.timer
       val legacy = read(bits22 ::: List.fill(6)(_0_))
       legacy.byoyomiSeconds must_== 0
       legacy.timer must beNone
-      val zero = clock.copy(timer = Some(lila.game.clock.Timestamp(since.getMillis)))
+      val zero = clock.copy(timer = Some(lila.game.clock.Timestamp(since.toEpochMilli)))
       write(zero) must_== bits22 ::: List.fill(9)(_0_) ::: List("00000001") ::: bitsA1
-      read(write(zero)).timer.map(_.value) must_== Some(since.getMillis + 10L)
+      read(write(zero)).timer.map(_.value) must_== Some(since.toEpochMilli + 10L)
     }
     "preserve fixed berserk and period-entry representations" in {
       val berserk = Clock(600, 0, 10, 1, Sente).goBerserk(Sente)

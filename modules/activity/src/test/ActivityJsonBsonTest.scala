@@ -2,11 +2,10 @@ package lila.activity
 
 import play.api.i18n.Lang
 
-import org.joda.time.DateTime
-import org.joda.time.Interval
 import org.specs2.mutable.Specification
 import reactivemongo.api.bson._
 
+import lila.common.TimeInterval
 import lila.rating.PerfType
 
 class ActivityJsonBsonTest extends Specification {
@@ -37,8 +36,8 @@ class ActivityJsonBsonTest extends Specification {
       new lila.tournament.GetTourName((_, _) => None),
       new lila.team.GetTeamName(_ => None),
     )
-    val now      = DateTime.now.withTimeAtStartOfDay
-    val interval = new Interval(now, now plusDays 1)
+    val now      = lila.common.LilaTime.startOfDay(nowInstant)
+    val interval = TimeInterval day now
     val user = lila.user.User(
       id = "u",
       username = "u",

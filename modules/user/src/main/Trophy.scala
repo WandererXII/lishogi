@@ -1,16 +1,16 @@
 package lila.user
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 case class Trophy(
     _id: String, // random
     user: String,
     kind: TrophyKind,
-    date: DateTime,
+    date: Instant,
     url: Option[String],
 ) extends Ordered[Trophy] {
 
-  def timestamp = date.getMillis
+  def timestamp = date.toEpochMilli
 
   def compare(other: Trophy) =
     if (kind.order == other.kind.order) date compareTo other.date

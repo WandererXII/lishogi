@@ -1,9 +1,9 @@
 package lila.bookmark
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import akka.stream.scaladsl.Source
-import org.joda.time.DateTime
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.bson._
 
@@ -40,7 +40,7 @@ final class BookmarkApi(
     }
 
   // last bookmarked first, with the date of the bookmark
-  def gameIdsByUser(user: User, since: Option[DateTime]): Source[(Game.ID, DateTime), _] =
+  def gameIdsByUser(user: User, since: Option[Instant]): Source[(Game.ID, Instant), _] =
     coll
       .find(
         userIdQuery(user.id) ++ since.??(s => $doc("d" $gt s)),
@@ -50,7 +50,7 @@ final class BookmarkApi(
       .cursor[Bdoc]()
       .documentSource()
       .mapConcat { doc =>
-        doc.string("g").map(_ -> (doc.getAsOpt[DateTime]("d") | new DateTime(0))).toList
+        doc.string("g").map(_ -> (doc.getAsOpt[Instant]("d") | Instant.ofEpochMilli(0))).toList
       }
 
   def removeByGameId(gameId: Game.ID): Funit =
@@ -69,7 +69,7 @@ final class BookmarkApi(
         else
           gameRepo.exists(gameId) flatMap {
             _ ?? {
-              add(gameId, userId, DateTime.now) inject 1 recover lila.db.recoverDuplicateKey(_ => 0)
+              add(gameId, userId, nowInstant) inject 1 recover lila.db.recoverDuplicateKey(_ => 0)
             }
           }
       } flatMap { inc =>
@@ -93,7 +93,7 @@ final class BookmarkApi(
   def gamePaginatorByUser(user: User, page: Int) =
     paginator.byUser(user, page) dmap { _.mapResults(_.game) }
 
-  private def add(gameId: Game.ID, userId: User.ID, date: DateTime): Funit =
+  private def add(gameId: Game.ID, userId: User.ID, date: Instant): Funit =
     coll.insert
       .one(
         $doc(

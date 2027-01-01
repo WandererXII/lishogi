@@ -1,13 +1,15 @@
 package lila.user
 
+import java.time.Instant
+
 import cats.implicits._
-import org.joda.time.DateTime
 import reactivemongo.akkastream.AkkaStreamCursor
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api._
 import reactivemongo.api.bson._
 
 import lila.common.EmailAddress
+import lila.common.LilaTime
 import lila.common.NormalizedEmailAddress
 import lila.db.dsl._
 import lila.rating.Perf
@@ -48,7 +50,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
 
   def countRecentByPrevEmail(
       email: NormalizedEmailAddress,
-      since: DateTime = DateTime.now.minusWeeks(1),
+      since: Instant = LilaTime.minusWeeks(nowInstant, 1),
   ): Fu[Int] =
     coll.countSel($doc(F.prevEmail -> email, F.createdAt $gt since))
 
@@ -110,7 +112,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     coll.distinctEasy[String, List](F.username, $inIds(ids), ReadPreference.secondaryPreferred)
 
   def createdAtById(id: ID) =
-    coll.primitiveOne[DateTime]($id(id), F.createdAt)
+    coll.primitiveOne[Instant]($id(id), F.createdAt)
 
   def firstGetsSente(u1: User.ID, u2: User.ID): Fu[Boolean] =
     coll
@@ -501,7 +503,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
       }
 
   def setSeenAt(id: ID): Unit =
-    coll.updateFieldUnchecked($id(id), F.seenAt, DateTime.now)
+    coll.updateFieldUnchecked($id(id), F.seenAt, nowInstant)
 
   def langOf(id: ID): Fu[Option[play.api.i18n.Lang]] =
     coll.primitiveOne[String]($id(id), F.lang).map(_ flatMap play.api.i18n.Lang.get)
@@ -578,7 +580,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
         $id(user.id),
         $unset(F.profile) ++ $set(
           F.enabled  -> false,
-          F.erasedAt -> DateTime.now,
+          F.erasedAt -> nowInstant,
         ),
       )
       .void
@@ -591,7 +593,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
   def byIdNotErased(id: ID): Fu[Option[User]] =
     coll.one[User]($id(id) ++ $doc(F.erasedAt $exists false))
 
-  def filterClosedOrInactiveIds(since: DateTime)(ids: Iterable[ID]): Fu[List[ID]] =
+  def filterClosedOrInactiveIds(since: Instant)(ids: Iterable[ID]): Fu[List[ID]] =
     coll.distinctEasy[ID, List](
       F.id,
       $inIds(ids) ++ $or(disabledSelect, F.seenAt $lt since),
@@ -610,7 +612,7 @@ final class UserRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCont
     implicit def countHandler = Count.countBSONHandler
 
     val normalizedEmail = email.normalize
-    val now             = DateTime.now
+    val now             = nowInstant
     $doc(
       F.id               -> normalize(username),
       F.username         -> username,

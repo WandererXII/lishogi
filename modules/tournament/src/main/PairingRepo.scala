@@ -2,7 +2,6 @@ package lila.tournament
 
 import akka.stream.Materializer
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 import reactivemongo.akkastream.AkkaStreamCursor
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.ReadPreference
@@ -179,7 +178,7 @@ final class PairingRepo(coll: Coll)(implicit
 
   def insert(pairing: Pairing) =
     coll.insert.one {
-      pairingHandler.write(pairing) ++ $doc("d" -> DateTime.now)
+      pairingHandler.write(pairing) ++ $doc("d" -> nowInstant)
     }.void
 
   def finish(g: lila.game.Game) =

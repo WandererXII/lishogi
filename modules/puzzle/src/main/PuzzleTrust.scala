@@ -1,8 +1,6 @@
 package lila.puzzle
 
-import org.joda.time.DateTime
-import org.joda.time.Days
-
+import lila.common.LilaTime
 import lila.db.dsl._
 import lila.user.User
 
@@ -49,7 +47,7 @@ final private class PuzzleTrustApi(colls: PuzzleColls)(implicit
   // 1 year = 3.46
   // 2 years = 4.89
   private def seniorityBonus(user: User) =
-    math.sqrt(Days.daysBetween(user.createdAt, DateTime.now).getDays.toDouble / 30) atMost 5
+    math.sqrt(LilaTime.elapsedDays(user.createdAt, nowInstant).toDouble / 30) atMost 5
 
   private def titleBonus(user: User) = user.hasTitle ?? 20
 

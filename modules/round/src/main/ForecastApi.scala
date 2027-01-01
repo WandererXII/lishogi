@@ -2,7 +2,6 @@ package lila.round
 
 import scala.concurrent.Promise
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import shogi.format.usi.UciToUsi
@@ -29,7 +28,7 @@ final class ForecastApi(coll: Coll, tellRound: TellRound)(implicit
         Forecast(
           _id = pov.fullId,
           steps = steps,
-          date = DateTime.now,
+          date = nowInstant,
         ).truncate,
         upsert = true,
       )

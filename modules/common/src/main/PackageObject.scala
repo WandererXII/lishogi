@@ -1,5 +1,7 @@
 package lila
 
+import java.time.Instant
+
 trait PackageObject extends Lilaisms {
 
   def nowNanos: Long  = System.nanoTime()
@@ -7,6 +9,9 @@ trait PackageObject extends Lilaisms {
   def nowCentis: Long = nowMillis / 10
   def nowTenths: Long = nowMillis / 100
   def nowSeconds: Int = (nowMillis / 1000).toInt
+
+  // in millis like stored dates, never use Instant.now
+  def nowInstant: Instant = Instant.ofEpochMilli(nowMillis)
 
   object makeTimeout {
 

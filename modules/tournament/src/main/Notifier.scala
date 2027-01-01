@@ -1,9 +1,9 @@
 package lila.tournament
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.bson._
 
@@ -56,7 +56,7 @@ final class Notifier(
   // to avoid notifying directly after confirmation
   val arrangementsAgreedTimeCache = new lila.memo.ExpireSetMemo(3 hour)
   def arrangements = {
-    val now = DateTime.now
+    val now = nowInstant
     arrangementRepo.coll
       .find(
         $doc(
@@ -102,7 +102,7 @@ final class Notifier(
     )
 
   def tours = {
-    val now = DateTime.now
+    val now = nowInstant
     tourRepo.coll
       .find(
         $doc(
@@ -152,7 +152,7 @@ private object Notifier {
   implicit lazy val arrangementHandler: BSONDocumentHandler[Arrangement] =
     Macros.handler[Arrangement]
 
-  case class Tour(_id: String, startsAt: DateTime)
+  case class Tour(_id: String, startsAt: Instant)
 
   implicit lazy val tourHandler: BSONDocumentHandler[Tour] = Macros.handler[Tour]
 

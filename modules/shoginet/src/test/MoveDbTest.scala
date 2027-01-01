@@ -4,7 +4,6 @@ import scala.concurrent.Await
 import scala.concurrent.duration._
 
 import akka.actor.ActorSystem
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 import org.specs2.specification.AfterAll
 
@@ -40,7 +39,7 @@ class MoveDbTest extends Specification with AfterAll {
     lastTryByKey = None,
     acquired = None,
     delayMillis = None,
-    createdAt = DateTime.now,
+    createdAt = nowInstant,
   )
 
   private def acquire(db: MoveDB, c: Client) = Await.result(db acquire c, 5.seconds)

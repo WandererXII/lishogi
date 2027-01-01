@@ -1,6 +1,5 @@
 package lila.game
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import shogi.Color
@@ -243,7 +242,7 @@ class GameClockTest extends Specification {
     }
     "keep no-clock moves and their binary timing" in {
       val time = new Time
-      val game = make(time).copy(clock = None, movedAt = DateTime.now.minusSeconds(5))
+      val game = make(time).copy(clock = None, movedAt = nowInstant.minusSeconds(5))
       val next = play(game, "7g7f")
       next.clock must beNone
       next.clockHistory must beNone

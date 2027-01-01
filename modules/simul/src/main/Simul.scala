@@ -1,6 +1,6 @@
 package lila.simul
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import shogi.format.forsyth.Sfen
 import shogi.variant.Variant
@@ -17,14 +17,14 @@ case class Simul(
     pairings: List[SimulPairing],
     variants: List[Variant],
     position: Option[Sfen],
-    createdAt: DateTime,
-    estimatedStartAt: Option[DateTime] = None,
+    createdAt: Instant,
+    estimatedStartAt: Option[Instant] = None,
     hostId: String,
     hostRating: Int,
     hostGameId: Option[String], // game the host is focusing on
-    startedAt: Option[DateTime],
-    finishedAt: Option[DateTime],
-    hostSeenAt: Option[DateTime],
+    startedAt: Option[Instant],
+    finishedAt: Option[Instant],
+    hostSeenAt: Option[Instant],
     color: Option[String],
     proMode: Option[Boolean],
     text: String,
@@ -86,7 +86,7 @@ case class Simul(
   def start =
     startable option copy(
       status = SimulStatus.Started,
-      startedAt = DateTime.now.some,
+      startedAt = nowInstant.some,
       applicants = Nil,
       pairings = {
         val accepted = applicants.filter(_.accepted)
@@ -116,7 +116,7 @@ case class Simul(
     if (isStarted && pairings.forall(_.finished))
       copy(
         status = SimulStatus.Finished,
-        finishedAt = DateTime.now.some,
+        finishedAt = nowInstant.some,
         hostGameId = none,
       )
     else this
@@ -169,7 +169,7 @@ object Simul {
       color: String,
       proMode: Boolean,
       text: String,
-      estimatedStartAt: Option[DateTime],
+      estimatedStartAt: Option[Instant],
       team: Option[String],
   ): Simul =
     Simul(
@@ -180,7 +180,7 @@ object Simul {
       hostId = host.id,
       hostRating = hostRatingOf(host, variants),
       hostGameId = none,
-      createdAt = DateTime.now,
+      createdAt = nowInstant,
       estimatedStartAt = estimatedStartAt,
       variants = if (position.isDefined) variants.take(1) else variants,
       position = position,
@@ -188,7 +188,7 @@ object Simul {
       pairings = Nil,
       startedAt = none,
       finishedAt = none,
-      hostSeenAt = DateTime.now.some,
+      hostSeenAt = nowInstant.some,
       color = color.some,
       proMode = proMode.some,
       text = text,

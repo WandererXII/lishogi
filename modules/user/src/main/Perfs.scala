@@ -1,6 +1,6 @@
 package lila.user
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.db.BSON
 import lila.rating.Perf
@@ -108,8 +108,8 @@ case class Perfs(
       case PerfType.Puzzle         => puzzle
     }
 
-  def latest: Option[DateTime] =
-    perfsMap.values.flatMap(_.latest).foldLeft(none[DateTime]) {
+  def latest: Option[Instant] =
+    perfsMap.values.flatMap(_.latest).foldLeft(none[Instant]) {
       case (None, date)                          => date.some
       case (Some(acc), date) if date isAfter acc => date.some
       case (acc, _)                              => acc

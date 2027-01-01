@@ -45,7 +45,7 @@ final class NotifyApi(
     ) dmap (Notification.AndUnread.apply _).tupled
 
   // alerts that arrived after the acknowledged snapshot stay unread
-  def markAllReadUntil(userId: Notification.Notifies, until: org.joda.time.DateTime): Funit =
+  def markAllReadUntil(userId: Notification.Notifies, until: java.time.Instant): Funit =
     repo.markAllReadUntil(userId, until) andThen { case _ =>
       unreadCountCache.invalidate(userId)
     }

@@ -1,11 +1,11 @@
 package lila.tournament
 
+import java.time.Instant
 import scala.concurrent.duration._
 
 import play.api.Mode
 import play.api.i18n.Lang
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 import reactivemongo.api.bson.BSONDocumentHandler
 
@@ -19,7 +19,7 @@ case class Winner(
     userId: String,
     tourName: String,
     schedule: Option[String],
-    date: DateTime,
+    date: Instant,
 ) {
   def trans(implicit lang: Lang) =
     schedule.flatMap(Schedule.fromNameKeys).fold(tourName)(_.trans)
@@ -32,8 +32,8 @@ case class FreqWinners(
 ) {
 
   lazy val top: Option[Winner] =
-    custom.filter(_.date isAfter DateTime.now.minusDays(2)) orElse
-      monthly.filter(_.date isAfter DateTime.now.minusDays(7)) orElse
+    custom.filter(_.date isAfter nowInstant.minusDays(2)) orElse
+      monthly.filter(_.date isAfter nowInstant.minusDays(7)) orElse
       yearly orElse monthly orElse custom
 
   lazy val userIds = List(yearly, monthly, custom).flatten.map(_.userId)
@@ -74,7 +74,7 @@ final class WinnersApi(
   implicit private val AllWinnersHandler: BSONDocumentHandler[AllWinners] =
     reactivemongo.api.bson.Macros.handler[AllWinners]
 
-  private def fetchScheduled(freq: Freq, since: DateTime): Fu[List[Tournament]] =
+  private def fetchScheduled(freq: Freq, since: Instant): Fu[List[Tournament]] =
     tournamentRepo.coll
       .find(
         $doc(
@@ -87,7 +87,7 @@ final class WinnersApi(
       .cursor[Tournament](ReadPreference.secondaryPreferred)
       .list(Int.MaxValue)
 
-  private def fetchCustom(since: DateTime): Fu[List[Tournament]] =
+  private def fetchCustom(since: Instant): Fu[List[Tournament]] =
     tournamentRepo.coll
       .find(
         $doc(
@@ -117,8 +117,8 @@ final class WinnersApi(
     tours.find(_.variant == variant).flatMap(_.winner)
 
   private def sinceDays(days: Int) =
-    if (mode == Mode.Prod) DateTime.now.minusDays(days)
-    else new DateTime(0) // since the dawn of time
+    if (mode == Mode.Prod) nowInstant.minusDays(days)
+    else Instant.ofEpochMilli(0) // since the dawn of time
 
   private def fetchAll: Fu[AllWinners] =
     for {

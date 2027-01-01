@@ -3,7 +3,6 @@ package lila.shoginet
 import scala.concurrent.duration._
 
 import akka.stream.scaladsl._
-import org.joda.time.DateTime
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api.bson._
 
@@ -26,7 +25,7 @@ final private class Cleaner(
 
   private val puzzleTimeout = 90.seconds
 
-  private def durationAgo(d: FiniteDuration) = DateTime.now.minusSeconds(d.toSeconds.toInt)
+  private def durationAgo(d: FiniteDuration) = nowInstant.minusSeconds(d.toSeconds.toInt)
 
   private def cleanPuzzle: Funit =
     colls.puzzle

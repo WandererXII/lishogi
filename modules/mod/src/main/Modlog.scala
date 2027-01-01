@@ -1,6 +1,6 @@
 package lila.mod
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.report.Mod
 import lila.report.Suspect
@@ -10,7 +10,7 @@ case class Modlog(
     user: Option[String],
     action: String,
     details: Option[String] = None,
-    date: DateTime = DateTime.now,
+    date: Instant = nowInstant,
 ) {
 
   def showAction =

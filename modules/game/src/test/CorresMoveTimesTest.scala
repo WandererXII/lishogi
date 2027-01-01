@@ -1,6 +1,5 @@
 package lila.game
 
-import org.joda.time.DateTime
 import org.specs2.matcher.MatchResult
 import org.specs2.mutable.Specification
 
@@ -77,7 +76,7 @@ class CorresMoveTimesTest extends Specification {
       .start
 
   private def play(game: Game, move: String, seconds: Int): Game = {
-    val waited = game.copy(movedAt = DateTime.now.minusSeconds(seconds))
+    val waited = game.copy(movedAt = nowInstant.minusSeconds(seconds))
     waited.applyGame(prepare(waited, move), blur = false).game
   }
 
@@ -109,7 +108,7 @@ class CorresMoveTimesTest extends Specification {
       times(play(game, "2g2f", 5 * minute)) must_== List("5m", "2h", "5m")
     }
     "keep times aligned after a sealed move" in {
-      val waited = opening.copy(movedAt = DateTime.now.minusDays(3))
+      val waited = opening.copy(movedAt = nowInstant.minusDays(3))
       val paused =
         waited.pauseAndSealUsi(Usi("2g2f").get, prepare(waited, "2g2f"), blur = false).game
       paused.playedPlies must_== 2

@@ -18,7 +18,7 @@ object activity {
         ctx.noKid || !a.copy(posts = None, teams = None, stream = false).isEmpty
       } map { a =>
         st.section(
-          h2(semanticDate(a.interval.getStart)),
+          h2(semanticDate(a.interval.start)),
           div(cls := "entries")(
             a.patron map renderPatron,
             a.puzzles map renderPuzzles,

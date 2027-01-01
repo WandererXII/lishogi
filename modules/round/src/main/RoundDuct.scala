@@ -1,5 +1,6 @@
 package lila.round
 
+import java.time.Instant
 import scala.concurrent.Promise
 import scala.concurrent.duration._
 import scala.util.chaining._
@@ -7,7 +8,6 @@ import scala.util.chaining._
 import play.api.libs.json._
 
 import alleycats.Zero
-import org.joda.time.DateTime
 
 import shogi.Color
 import shogi.Gote
@@ -620,13 +620,13 @@ object RoundDuct {
   case class LilaStop(promise: Promise[Unit])
   case class UpdateGame(f: Game => Game, promise: Promise[Unit])
 
-  private[round] case class TakebackSituation(nbDeclined: Int, lastDeclined: Option[DateTime]) {
+  private[round] case class TakebackSituation(nbDeclined: Int, lastDeclined: Option[Instant]) {
 
-    def decline = TakebackSituation(nbDeclined + 1, DateTime.now.some)
+    def decline = TakebackSituation(nbDeclined + 1, nowInstant.some)
 
     def delaySeconds = (math.pow(nbDeclined min 10, 2) * 10).toInt
 
-    def offerable = lastDeclined.fold(true) { _ isBefore DateTime.now.minusSeconds(delaySeconds) }
+    def offerable = lastDeclined.fold(true) { _ isBefore nowInstant.minusSeconds(delaySeconds) }
 
     def reset = takebackSituationZero.zero
   }

@@ -2,8 +2,6 @@ package lila.challenge
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
-
 import lila.common.Bus
 import lila.common.config.Max
 import lila.game.Game
@@ -273,7 +271,7 @@ final class ChallengeApi(
         .dmap(_ exists identity)
 
   private[challenge] def sweep: Funit =
-    repo.realTimeUnseenSince(DateTime.now minusSeconds 20, max = 50).flatMap { cs =>
+    repo.realTimeUnseenSince(nowInstant minusSeconds 20, max = 50).flatMap { cs =>
       lila.common.Future.applySequentially(cs)(offline).void
     } >>
       repo.expired(50).flatMap { cs =>

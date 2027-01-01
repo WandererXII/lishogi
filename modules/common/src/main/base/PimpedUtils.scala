@@ -1,5 +1,6 @@
 package lila.base
 
+import java.time.Instant
 import java.util.concurrent.TimeUnit
 import scala.concurrent.Future
 import scala.concurrent.duration._
@@ -9,10 +10,9 @@ import scala.util.matching.Regex
 import alleycats.Zero
 import cats.data.Validated
 import com.typesafe.config.Config
-import org.joda.time.DateTime
-import org.joda.time.Duration
 
 import lila.base.LilaTypes._
+import lila.common.LilaTime
 
 final class PimpedOption[A](private val self: Option[A]) extends AnyVal {
 
@@ -61,12 +61,22 @@ final class PimpedConfig(private val config: Config) extends AnyVal {
   def duration(name: String): FiniteDuration = millis(name).millis
 }
 
-final class PimpedDateTime(private val date: DateTime) extends AnyVal {
-  def getSeconds: Long         = date.getMillis / 1000
-  def getCentis: Long          = date.getMillis / 10
-  def toNow                    = new Duration(date, DateTime.now)
-  def atMost(other: DateTime)  = if (other isBefore date) other else date
-  def atLeast(other: DateTime) = if (other isAfter date) other else date
+final class PimpedInstant(private val date: Instant) extends AnyVal {
+  def getSeconds: Long        = date.toEpochMilli / 1000
+  def getCentis: Long         = date.toEpochMilli / 10
+  def toNow: FiniteDuration   = (System.currentTimeMillis - date.toEpochMilli).millis
+  def atMost(other: Instant)  = if (other isBefore date) other else date
+  def atLeast(other: Instant) = if (other isAfter date) other else date
+
+  def isBeforeNow: Boolean = date isBefore lila.common.nowInstant
+  def isAfterNow: Boolean  = date isAfter lila.common.nowInstant
+
+  def plusMinutes(minutes: Int): Instant  = date.plusSeconds(minutes * 60L)
+  def minusMinutes(minutes: Int): Instant = date.minusSeconds(minutes * 60L)
+  def plusHours(hours: Int): Instant      = date.plusSeconds(hours * 3600L)
+  def minusHours(hours: Int): Instant     = date.minusSeconds(hours * 3600L)
+  def plusDays(days: Int): Instant        = LilaTime.plusDays(date, days)
+  def minusDays(days: Int): Instant       = LilaTime.minusDays(date, days)
 }
 
 final class PimpedTry[A](private val v: Try[A]) extends AnyVal {

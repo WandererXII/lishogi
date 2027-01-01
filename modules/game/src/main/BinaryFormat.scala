@@ -1,8 +1,7 @@
 package lila.game
 
+import java.time.Instant
 import scala.util.Try
-
-import org.joda.time.DateTime
 
 import shogi.Color
 import shogi.Gote
@@ -204,7 +203,7 @@ object BinaryFormat {
   }
 
   object clock {
-    def apply(start: DateTime) = new clock(Timestamp(start.getMillis))
+    def apply(start: Instant) = new clock(Timestamp(start.toEpochMilli))
   }
 
   object periodEntries {

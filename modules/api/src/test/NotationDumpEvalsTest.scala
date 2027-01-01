@@ -1,6 +1,5 @@
 package lila.api
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 import shogi.format.Initial
@@ -30,7 +29,7 @@ class NotationDumpEvalsTest extends Specification {
       startPly = startPly,
       uid = None,
       by = None,
-      date = DateTime.now,
+      date = nowInstant,
     )
 
   val dumper = new NotationDump(null, null, null)(scala.concurrent.ExecutionContext.global)

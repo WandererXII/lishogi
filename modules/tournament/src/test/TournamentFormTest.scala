@@ -1,6 +1,8 @@
 package lila.tournament
 
-import org.joda.time.DateTime
+import java.time.Instant
+import java.time.temporal.ChronoUnit
+
 import org.specs2.mutable.Specification
 
 import lila.user.User
@@ -15,7 +17,7 @@ class TournamentFormTest extends Specification {
     enabled = true,
     roles = roles,
     playTime = None,
-    createdAt = DateTime.now,
+    createdAt = nowInstant,
     seenAt = None,
     kid = false,
     lang = None,
@@ -65,13 +67,13 @@ class TournamentFormTest extends Specification {
   private val u = user("foo")
 
   private def robin(status: Status) = {
-    val start = DateTime.now.minusHours(2).withSecondOfMinute(17)
+    val start = nowInstant.minusHours(2).truncatedTo(ChronoUnit.MINUTES).plusMillis(17123)
     val setup = forms
       .create(u)
       .bind(
         base - "minutes" ++ Map(
           "format"     -> "robin",
-          "finishDate" -> DateTime.now.plusDays(2).getMillis.toString,
+          "finishDate" -> nowInstant.plusDays(2).toEpochMilli.toString,
         ),
       )
       .fold(e => sys.error(e.errors.toString), identity)
@@ -100,23 +102,23 @@ class TournamentFormTest extends Specification {
       .copy(status = status)
   }
 
-  def bindEdit(tour: Tournament, newStart: DateTime) = {
+  def bindEdit(tour: Tournament, newStart: Instant) = {
     val f = forms.edit(u, tour)
-    f.bind(f.data + ("startDate" -> newStart.getMillis.toString))
+    f.bind(f.data + ("startDate" -> newStart.toEpochMilli.toString))
       .fold(e => sys.error(e.errors.toString), identity)
   }
 
   "edit form" should {
     "keep the start date of a started tournament" in {
       val tour = robin(Status.Started)
-      val data = bindEdit(tour, DateTime.now.plusHours(5))
+      val data = bindEdit(tour, nowInstant.plusHours(5))
       data.startDate must beSome(tour.startsAt)
       data.realMinutes must_== tour.minutes
     }
     "allow moving the start date of a created tournament" in {
       val tour  = robin(Status.Created)
-      val later = DateTime.now.plusHours(5)
-      bindEdit(tour, later).startDate.map(_.getMillis) must beSome(later.getMillis)
+      val later = nowInstant.plusHours(5)
+      bindEdit(tour, later).startDate.map(_.toEpochMilli) must beSome(later.toEpochMilli)
     }
   }
 }

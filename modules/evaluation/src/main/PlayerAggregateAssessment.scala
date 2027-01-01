@@ -1,9 +1,9 @@
 package lila.evaluation
 
+import java.time.Instant
 import scala.math.sqrt
 
 import cats.implicits._
-import org.joda.time.DateTime
 
 import shogi.Color
 
@@ -15,7 +15,7 @@ case class PlayerAssessment(
     userId: String,
     sente: Boolean,
     assessment: GameAssessment,
-    date: DateTime,
+    date: Instant,
     // meta
     flags: PlayerFlags,
     sfAvg: Int,

@@ -2,7 +2,8 @@ package views.html.simul
 
 import controllers.routes
 import play.api.libs.json.Json
-import views.html.base.bits.{ metaRow, sfenAnalysisLink }
+import views.html.base.bits.metaRow
+import views.html.base.bits.sfenAnalysisLink
 
 import lila.api.Context
 import lila.app.templating.Environment._

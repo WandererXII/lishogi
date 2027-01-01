@@ -1,6 +1,6 @@
 package lila.challenge
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import shogi.Color
 import shogi.Mode
@@ -23,9 +23,9 @@ case class Challenge(
     challenger: Challenge.Challenger,
     destUser: Option[Challenge.Challenger.Registered],
     rematchOf: Option[lila.game.Game.ID],
-    createdAt: DateTime,
-    seenAt: Option[DateTime], // None for open challenges, so they don't sweep
-    expiresAt: DateTime,
+    createdAt: Instant,
+    seenAt: Option[Instant], // None for open challenges, so they don't sweep
+    expiresAt: Instant,
     open: Option[Boolean] = none,
     tourInfo: Option[Challenge.TournamentInfo] = none,
     declineReason: Option[Challenge.DeclineReason] = none,
@@ -248,9 +248,9 @@ object Challenge {
       challenger = challenger,
       destUser = destUser map toRegistered(variant, timeControl),
       rematchOf = rematchOf,
-      createdAt = DateTime.now,
-      seenAt = !isOpen option DateTime.now,
-      expiresAt = if (isOpen) DateTime.now.plusDays(1) else inTwoWeeks,
+      createdAt = nowInstant,
+      seenAt = !isOpen option nowInstant,
+      expiresAt = if (isOpen) nowInstant.plusDays(1) else inTwoWeeks,
       open = isOpen option true,
       tourInfo = tourInfo,
     )

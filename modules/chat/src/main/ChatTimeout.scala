@@ -1,8 +1,8 @@
 package lila.chat
 
+import java.time.Instant
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -33,8 +33,8 @@ final class ChatTimeout(
               "mod"       -> mod.id,
               "user"      -> user.id,
               "reason"    -> reason,
-              "createdAt" -> DateTime.now,
-              "expiresAt" -> DateTime.now.plusSeconds(duration.toSeconds.toInt),
+              "createdAt" -> nowInstant,
+              "expiresAt" -> nowInstant.plusSeconds(duration.toSeconds.toInt),
             ),
           )
           .void
@@ -55,7 +55,7 @@ final class ChatTimeout(
   def checkExpired: Fu[List[Reinstate]] =
     coll.list[Reinstate](
       $doc(
-        "expiresAt" $lt DateTime.now,
+        "expiresAt" $lt nowInstant,
       ),
     ) flatMap {
       case Nil => fuccess(Nil)
@@ -89,7 +89,7 @@ object ChatTimeout {
   case class Reinstate(_id: String, chat: String, user: String)
   implicit val ReinstateBSONReader: BSONDocumentReader[Reinstate] = Macros.reader[Reinstate]
 
-  case class UserEntry(mod: String, reason: Reason, createdAt: DateTime)
+  case class UserEntry(mod: String, reason: Reason, createdAt: Instant)
   implicit val UserEntryBSONReader: BSONDocumentReader[UserEntry] = Macros.reader[UserEntry]
 
   sealed trait Scope

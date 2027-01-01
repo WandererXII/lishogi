@@ -2,7 +2,6 @@ package lila.chat
 
 import scala.concurrent.duration._
 
-import org.joda.time.DateTime
 import reactivemongo.api.ReadPreference
 
 import shogi.Color
@@ -243,7 +242,7 @@ final class ChatApi(
               "$slice" -> -maxLinesPerChat.value,
             ),
           ),
-        ) ++ (!permanentChat ?? $set(Chat.BSONFields.updatedAt -> DateTime.now)),
+        ) ++ (!permanentChat ?? $set(Chat.BSONFields.updatedAt -> nowInstant)),
         upsert = true,
       )
       .void

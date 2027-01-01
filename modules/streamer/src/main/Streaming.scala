@@ -1,5 +1,6 @@
 package lila.streamer
 
+import java.time.Instant
 import scala.concurrent.ExecutionContextExecutor
 import scala.concurrent.duration._
 import scala.util.chaining._
@@ -9,7 +10,6 @@ import play.api.libs.ws.WSClient
 
 import akka.actor._
 import akka.pattern.pipe
-import org.joda.time.DateTime
 
 import lila.common.Bus
 import lila.common.config.Secret
@@ -40,7 +40,7 @@ final private class Streaming(
   // state is only read and written in `receive`
   private var liveStreams        = LiveStreams(Nil)
   private var twitchOk           = true
-  private var prevYouTubeStreams = YouTube.StreamsFetched(Nil, new DateTime(0))
+  private var prevYouTubeStreams = YouTube.StreamsFetched(Nil, Instant.ofEpochMilli(0))
 
   implicit def ec: ExecutionContextExecutor = context.dispatcher
 
@@ -147,7 +147,7 @@ final private class Streaming(
       prev: YouTube.StreamsFetched,
   ): Fu[YouTube.StreamsFetched] = {
     val youtubeStreamers = streamers.filter(_.youTube.isDefined)
-    val now              = DateTime.now
+    val now              = nowInstant
     if (youtubeStreamers.isEmpty || googleApiKey.value.isEmpty) fuccess(prev)
     else
       ws.url("https://www.googleapis.com/youtube/v3/search")

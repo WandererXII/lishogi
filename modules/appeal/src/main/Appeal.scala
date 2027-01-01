@@ -1,6 +1,6 @@
 package lila.appeal
 
-import org.joda.time.DateTime
+import java.time.Instant
 
 import lila.user.User
 
@@ -8,8 +8,8 @@ case class Appeal(
     _id: User.ID,
     msgs: Vector[AppealMsg],
     status: Appeal.Status, // from the moderators POV
-    createdAt: DateTime,
-    updatedAt: DateTime,
+    createdAt: Instant,
+    updatedAt: Instant,
 ) {
   def id                       = _id
   def isOpen                   = status != Appeal.Status.Closed
@@ -48,5 +48,5 @@ object Appeal {
 case class AppealMsg(
     by: User.ID,
     text: String,
-    at: DateTime,
+    at: Instant,
 )

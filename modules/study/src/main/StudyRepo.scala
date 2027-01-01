@@ -1,6 +1,7 @@
 package lila.study
 
-import org.joda.time.DateTime
+import java.time.Instant
+
 import reactivemongo.akkastream.AkkaStreamCursor
 import reactivemongo.akkastream.cursorProducer
 import reactivemongo.api._
@@ -88,7 +89,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
             F.settings    -> s.settings,
             F.visibility  -> s.visibility,
             F.description -> ~s.description,
-            F.updatedAt   -> DateTime.now,
+            F.updatedAt   -> nowInstant,
             F.icon        -> s.icon,
             F.lang        -> s.lang,
           ) ++ (if (s.lang.isEmpty) $unset(F.lang) else $empty),
@@ -100,7 +101,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
       _.update
         .one(
           $id(s.id),
-          $set(F.topics -> s.topics, F.updatedAt -> DateTime.now),
+          $set(F.topics -> s.topics, F.updatedAt -> nowInstant),
         )
     }.void
 
@@ -118,7 +119,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
           $id(studyId),
           $set(
             F.position  -> position,
-            F.updatedAt -> DateTime.now,
+            F.updatedAt -> nowInstant,
           ),
         ),
     ).void
@@ -129,7 +130,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
   def incViews(study: Study) = coll.map(_.incFieldUnchecked($id(study.id), F.views))
 
   def updateNow(s: Study): Funit =
-    coll.map(_.updateFieldUnchecked($id(s.id), F.updatedAt, DateTime.now))
+    coll.map(_.updateFieldUnchecked($id(s.id), F.updatedAt, nowInstant))
 
   def addMember(study: Study, member: StudyMember): Funit =
     coll {
@@ -270,7 +271,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
           ~(for {
             id        <- doc.getAsOpt[Study.Id](F.id)
             likes     <- doc.getAsOpt[Study.Likes](F.likes)
-            createdAt <- doc.getAsOpt[DateTime](F.createdAt)
+            createdAt <- doc.getAsOpt[Instant](F.createdAt)
           } yield coll {
             _.update
               .one(
@@ -284,7 +285,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
   private[study] def isAdminMember(study: Study, userId: User.ID): Fu[Boolean] =
     coll(_.exists($id(study.id) ++ $doc(s"${F.members}.$userId.admin" -> true)))
 
-  private def countLikes(studyId: Study.Id): Fu[Option[(Study.Likes, DateTime)]] =
+  private def countLikes(studyId: Study.Id): Fu[Option[(Study.Likes, Instant)]] =
     coll {
       _.aggregateWith[Bdoc]() { framework =>
         import framework._
@@ -303,7 +304,7 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
       for {
         doc       <- docOption
         likes     <- doc.getAsOpt[Study.Likes](F.likes)
-        createdAt <- doc.getAsOpt[DateTime](F.createdAt)
+        createdAt <- doc.getAsOpt[Instant](F.createdAt)
       } yield likes -> createdAt
     }
 }

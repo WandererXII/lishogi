@@ -1,6 +1,5 @@
 package lila.security
 
-import org.joda.time.DateTime
 import reactivemongo.api.bson._
 
 import lila.db.dsl._
@@ -19,7 +18,7 @@ final class PrintBan(coll: Coll)(implicit ec: scala.concurrent.ExecutionContext)
       coll.update
         .one(
           $id(hash.value),
-          $doc("_id" -> hash.value, "date" -> DateTime.now),
+          $doc("_id" -> hash.value, "date" -> nowInstant),
           upsert = true,
         )
         .void

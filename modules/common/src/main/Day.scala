@@ -1,27 +1,22 @@
 package lila.common
 
-import org.joda.time.DateTime
-import org.joda.time.Days
+import java.time.Instant
 
 // number of days since lishogi
 case class Day(value: Int) extends AnyVal {
 
-  def toDate = Day.genesis.plusDays(value).withTimeAtStartOfDay
+  def toDate: Instant = Day.genesis plusDays value
 }
 
 object Day {
 
-  val genesis = new DateTime(2020, 9, 1, 0, 0).withTimeAtStartOfDay
+  val genesis = LilaTime.date(2020, 9, 1)
 
-  def today = Day(Days.daysBetween(genesis, DateTime.now.withTimeAtStartOfDay).getDays)
+  def today = daysAgo(0)
 
-  def daysAgo(days: Int) = Day(
-    Days.daysBetween(genesis, DateTime.now.minusDays(days).withTimeAtStartOfDay).getDays,
-  )
+  def daysAgo(days: Int) =
+    Day(LilaTime.daysBetween(genesis, nowInstant minusDays days))
 
-  def recent(nb: Int): List[Day] =
-    (0 until nb).toList.map { delta =>
-      Day(Days.daysBetween(genesis, DateTime.now.minusDays(delta).withTimeAtStartOfDay).getDays)
-    }
+  def recent(nb: Int): List[Day] = (0 until nb).toList map daysAgo
 
 }

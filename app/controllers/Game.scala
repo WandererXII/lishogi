@@ -1,15 +1,14 @@
 package controllers
 
 import java.nio.charset.StandardCharsets.UTF_8
+import java.time.Instant
 
 import play.api.mvc._
-
-import org.joda.time.DateTime
-import org.joda.time.format.DateTimeFormat
 
 import lila.api.GameApiV2
 import lila.app._
 import lila.common.HTTPRequest
+import lila.common.LilaTime
 import lila.common.String.getBytesShiftJis
 import lila.common.config.MaxPerSecond
 import lila.game.{ Game => GameModel }
@@ -102,8 +101,8 @@ final class Game(
               user = user,
               format = format,
               vs = vs,
-              since = getLong("since", req) map { new DateTime(_) },
-              until = getLong("until", req) map { new DateTime(_) },
+              since = getLong("since", req) map { Instant.ofEpochMilli(_) },
+              until = getLong("until", req) map { Instant.ofEpochMilli(_) },
               max = getInt("max", req) map (_ atLeast 1),
               rated = getBoolOpt("rated", req),
               perfType =
@@ -120,7 +119,7 @@ final class Game(
               playerFile = get("players", req),
               extras = extras,
             )
-            val date = DateTimeFormat forPattern "yyyy-MM-dd" print new DateTime
+            val date = LilaTime formatDay nowInstant
             apiC
               .GlobalConcurrencyLimitPerIpAndUserOption(req, me)(
                 env.api.gameApiV2.exportByUser(config),
@@ -145,8 +144,8 @@ final class Game(
             user = me,
             format = GameApiV2.Format.JSON,
             vs = none,
-            since = getLong("since") map { new DateTime(_) },
-            until = getLong("until") map { new DateTime(_) },
+            since = getLong("since") map { Instant.ofEpochMilli(_) },
+            until = getLong("until") map { Instant.ofEpochMilli(_) },
             max = getInt("max") map (_ atLeast 1),
             perfType = Set.empty,
             color = none,

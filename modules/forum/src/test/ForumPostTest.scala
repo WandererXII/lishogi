@@ -2,7 +2,6 @@ package lila.forum
 
 import scala.concurrent.ExecutionContext.Implicits.global
 
-import org.joda.time.DateTime
 import org.specs2.mutable.Specification
 
 class ForumPostTest extends Specification {
@@ -15,7 +14,7 @@ class ForumPostTest extends Specification {
     enabled = true,
     roles = Nil,
     playTime = None,
-    createdAt = DateTime.now,
+    createdAt = nowInstant,
     seenAt = None,
     kid = false,
     lang = None,
@@ -59,7 +58,7 @@ class ForumPostTest extends Specification {
   "edit window" should {
     "start at creation" in {
       val old =
-        mkPost().copy(createdAt = DateTime.now.minusHours(5), updatedAt = Some(DateTime.now))
+        mkPost().copy(createdAt = nowInstant.minusHours(5), updatedAt = Some(nowInstant))
       old.canStillBeEdited must beFalse
       old.shouldShowEditForm(ann) must beFalse
       mkPost().shouldShowEditForm(ann) must beTrue

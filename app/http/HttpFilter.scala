@@ -6,6 +6,7 @@ import play.api.mvc._
 import akka.stream.Materializer
 
 import lila.common.HTTPRequest
+import lila.common.LilaTime
 
 final class HttpFilter(env: Env)(implicit val mat: Materializer) extends Filter {
 
@@ -46,7 +47,7 @@ final class HttpFilter(env: Env)(implicit val mat: Materializer) extends Filter 
       if (logRequests && !ignoredLogUris.contains(req.uri)) {
         val sessionId = HTTPRequest.userSessionId(req).map(_.take(4)).getOrElse("anon")
         logger.info(
-          s"[$statusCode] ${s"[$client]".padTo(9, ' ')} ${req.method.padTo(6, ' ')} ${req.uri} -> $actionName (${reqTime}ms) [${sessionId}, ${org.joda.time.LocalTime.now.toString("HH:mm:ss")}]",
+          s"[$statusCode] ${s"[$client]".padTo(9, ' ')} ${req.method.padTo(6, ' ')} ${req.uri} -> $actionName (${reqTime}ms) [${sessionId}, ${LilaTime formatTime nowInstant}]",
         )
       }
     } else httpMon.time(actionName, client, req.method, statusCode).record(reqTime)
