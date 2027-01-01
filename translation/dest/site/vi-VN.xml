@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s đã chơi với %2$s</string>
 	<string name="xIsPlayingY">%1$s đang chơi với %2$s</string>
 	<string name="xWon">%s thắng!</string>
-	<string name="xLost">%s thua!</string>
 	<string name="gameWasDraw">Trò chơi đã hòa</string>
 	<string name="winnerIsNotYetDecided">Người chiến thắng vẫn chưa được quyết định.</string>
 	<string name="gote">Hậu thủ</string>
@@ -624,11 +623,11 @@ phân tích bằng máy tính, trò chuyện trong ván đấu và có một URL
 	<string name="noSimulExplanation">Sự kiện cờ đồng loạt này không tồn tại.</string>
 	<string name="returnToSimulHomepage">Trở lại trang chủ sự kiện cờ đồng loạt</string>
 	<string name="aboutSimul">Cờ đồng loạt gồm một người chơi duy nhất chơi cùng lúc với nhiều người khác.</string>
-	<string name="aboutSimulRules">Khi cờ đồng loạt bắt đầu, mỗi người chơi bắt đầu một ván cờ với người chủ trì, người sẽ chơi quân trắng. Cờ đồng loạt kết thúc khi tất cả các ván cờ hoàn tất.</string>
+	<string name="aboutSimulRules">Khi cờ đồng loạt bắt đầu, mỗi người chơi bắt đầu một ván cờ với người chủ trì. Cờ đồng loạt kết thúc khi tất cả các ván cờ hoàn tất.</string>
 	<string name="aboutSimulSettings">Cờ đồng loạt luôn không xếp hạng. Việc tái đấu, đi lại hay cho thêm thời gian đều bị vô hiệu.</string>
 	<string name="whenCreateSimul">Khi bạn tạo một sự kiện đồng loạt, bạn sẽ chơi với nhiều người cùng một lúc.</string>
 	<string name="simulVariantsHint">Nếu bạn chọn nhiều biến thể, mỗi người chơi sẽ được lựa chọn chơi biến thể nào.</string>
-	<string name="simulClockHint">Thiết lập Đồng hồ Fischer. Bạn càng chơi với nhiều người thì càng có thể cần nhiều thời gian.</string>
+	<string name="simulClockHint">Bạn càng chơi với nhiều người thì càng có thể cần nhiều thời gian.</string>
 	<string name="simulAddExtraTime">Bạn có thể thêm thời gian cho đồng hồ của bạn để đấu cờ đồng loạt dễ hơn.</string>
 	<string name="simulHostExtraTime">Thời gian thêm cho người chủ trì</string>
 	<string name="numberOfByoyomiPeriods">Số chu kỳ Byoyomi</string>
@@ -883,14 +882,6 @@ phân tích bằng máy tính, trò chuyện trong ván đấu và có một URL
 	<string name="timeAlmostUp">Time is almost up!</string>
 	<string name="gameAgainstX">Game vs %s</string>
 	<string name="pageReload">Page needs to be reloaded</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="other">%s candidate players</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="other">%s accepted players</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
-	<string name="acceptRandomCandidate">Accept random candidate</string>
 	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation">Help the king escape through the bottom opening of the board by sliding the pieces.</string>

@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s played %2$s</string>
 	<string name="xIsPlayingY">%1$s is playing %2$s</string>
 	<string name="xWon">%s won!</string>
-	<string name="xLost">%s lost!</string>
 	<string name="gameWasDraw">Game was a draw!</string>
 	<string name="winnerIsNotYetDecided">Winner is not yet decided.</string>
 	<string name="gote">Gote</string>
@@ -623,11 +622,11 @@
 	<string name="noSimulExplanation">Eksibisi simultan ini tidak ada</string>
 	<string name="returnToSimulHomepage">Kembali ke halaman Simultan</string>
 	<string name="aboutSimul">Simultan adalah seoran pemain lawan banyak lawan dalam satu saat.</string>
-	<string name="aboutSimulRules">Saat Simultan dimulai, setiap pemain melawan penyedia, yang bermain sebagai buah putih. Simultan berakhir jika seluruh partai telah selesai dimainkan.</string>
+	<string name="aboutSimulRules">Saat Simultan dimulai, setiap pemain melawan penyedia. Simultan berakhir jika seluruh partai telah selesai dimainkan.</string>
 	<string name="aboutSimulSettings">Simultan selalu sederhana, tanding ulang, langkah balik dan tambahan waktu tidak diijinkan.</string>
 	<string name="whenCreateSimul">Ketika anda membuat Simultan, anda akan bertemu banyak lawan dalam satu saat.</string>
 	<string name="simulVariantsHint">Jika anda memilih banyak varian, setiap pemain bisa memilih yang dimainkan.</string>
-	<string name="simulClockHint">Aturan Jam Fischer: Semakin banyak peserta yang ikut, semakin banyak waktu diperlukan.</string>
+	<string name="simulClockHint">Semakin banyak peserta yang ikut, semakin banyak waktu diperlukan.</string>
 	<string name="simulAddExtraTime">Anda bisa menambah waktu pada jam anda untuk membantu simultan anda</string>
 	<string name="simulHostExtraTime">Penyedia waktu tambahan</string>
 	<string name="numberOfByoyomiPeriods">Number of byoyomi periods</string>
@@ -882,14 +881,6 @@
 	<string name="timeAlmostUp">Time is almost up!</string>
 	<string name="gameAgainstX">Game vs %s</string>
 	<string name="pageReload">Page needs to be reloaded</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="other">%s candidate players</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="other">%s accepted players</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
-	<string name="acceptRandomCandidate">Accept random candidate</string>
 	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation">Help the king escape through the bottom opening of the board by sliding the pieces.</string>

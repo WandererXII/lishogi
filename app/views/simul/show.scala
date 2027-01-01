@@ -11,6 +11,8 @@ import lila.app.ui.ScalatagsTemplate._
 
 object show {
 
+  private val whenCls = "simul__when"
+
   def apply(
       sim: lila.simul.Simul,
       socketVersion: lila.socket.Socket.SocketVersion,
@@ -83,10 +85,16 @@ object show {
             ),
             dl(cls := "side-meta__info")(
               metaRow(trans.host(), showUsernameById(sim.hostId.some)),
-              sim.estimatedStartAt map { d =>
-                metaRow(trans.estimatedStart(), absClientDateTime(d))
-              },
-              metaRow(
+              // ui/simul updates this row when the simul starts or ends
+              (sim.finishedAt
+                .map { d => metaRow(trans.finished(), absClientDateTime(d), whenCls) })
+                .orElse(sim.startedAt.map { d =>
+                  metaRow(trans.simulStartedAt(), momentFromNow(d), whenCls)
+                })
+                .orElse(sim.estimatedStartAt.map { d =>
+                  metaRow(trans.estimatedStart(), absClientDateTime(d), whenCls)
+                }),
+              (sim.clock.hostExtraMinutes > 0) option metaRow(
                 trans.simulHostExtraTime(),
                 trans.nbMinutes.pluralSameTxt(sim.clock.hostExtraMinutes),
               ),

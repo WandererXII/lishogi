@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s a %2$s spolu odehráli partii</string>
 	<string name="xIsPlayingY">%1$s hraje proti %2$s</string>
 	<string name="xWon">Vítězí %s!</string>
-	<string name="xLost">Prohra hráče %s!</string>
 	<string name="gameWasDraw">Partie skončila remízou!</string>
 	<string name="winnerIsNotYetDecided">O vítězi zatím není rozhodnuto.</string>
 	<string name="gote">Gote</string>
@@ -719,7 +718,7 @@
 	<string name="noSimulExplanation">Tato simultánka neexistuje.</string>
 	<string name="returnToSimulHomepage">Zpět na přehled simultánek</string>
 	<string name="aboutSimul">V simultánce hraje jeden hráč proti několika soupeřům současně.</string>
-	<string name="aboutSimulRules">V simultánce hraje každý účastník proti pořadateli. Ten hraje ve všech partiích jako sente. Simultánka končí dohráním poslední partie.</string>
+	<string name="aboutSimulRules">V simultánce hraje každý účastník proti pořadateli. Simultánka končí dohráním poslední partie.</string>
 	<string name="aboutSimulSettings">Partie v simultánkách jsou vždy nehodnocené. Nelze nabízet odvety, vracet tahy ani přidávat čas.</string>
 	<string name="whenCreateSimul">Když vytvoříte simultánku, budete hrát proti více hráčům najednou.</string>
 	<string name="simulVariantsHint">Pokud vyberete více variant, každý soupeř si zvolí, kterou bude hrát.</string>
@@ -993,20 +992,6 @@
 	<string name="timeAlmostUp">Čas už skoro vypršel!</string>
 	<string name="gameAgainstX">Partie proti %s</string>
 	<string name="pageReload">Stránku je třeba znovu načíst</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s zájemce</item>
-		<item quantity="few">%s zájemci</item>
-		<item quantity="many">%s zájemce</item>
-		<item quantity="other">%s zájemců</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s přijatý hráč</item>
-		<item quantity="few">%s přijatí hráči</item>
-		<item quantity="many">%s přijatého hráče</item>
-		<item quantity="other">%s přijatých hráčů</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Jakmile přijmete alespoň dva hráče, můžete simultánku zahájit.</string>
-	<string name="acceptRandomCandidate">Přijmout náhodného zájemce</string>
 	<string name="simulIsFull">Obsazeno</string>
 	<string name="exploreSiteAndHaveFun">Prozkoumejte web a dobře se bavte :)</string>
 	<string name="hakoiriMusumeExplanation">Posouvejte kameny tak, aby král mohl uniknout otvorem na spodním okraji desky.</string>

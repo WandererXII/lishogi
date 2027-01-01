@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s played %2$s</string>
 	<string name="xIsPlayingY">%1$s is playing %2$s</string>
 	<string name="xWon">%s won!</string>
-	<string name="xLost">%s lost!</string>
 	<string name="gameWasDraw">Game was a draw!</string>
 	<string name="winnerIsNotYetDecided">Winner is not yet decided.</string>
 	<string name="gote">Gote</string>
@@ -623,11 +622,11 @@
 	<string name="noSimulExplanation">ไม่มีมหกรรมไซมัลเทเนียสนี้</string>
 	<string name="returnToSimulHomepage">กลับสู่หน้าหลักไซมัล</string>
 	<string name="aboutSimul">ไซมัล หมายถึง ผู้เล่นเดี่ยวเล่นกับผู้เล่นหลายคนในครั้งเดียว</string>
-	<string name="aboutSimulRules">เมื่อไซมัลเริ่มต้น ผู้เล่นทุกคนจะเล่นเกมกับโฮสต์ผู้ซึ่งจะเล่นเป็นฝ่ายสีขาว ไซมัลจะจบเมื่อทุกเกมจบอย่างสมบูรณ์</string>
+	<string name="aboutSimulRules">เมื่อไซมัลเริ่มต้น ผู้เล่นทุกคนจะเล่นเกมกับโฮสต์ ไซมัลจะจบเมื่อทุกเกมจบอย่างสมบูรณ์</string>
 	<string name="aboutSimulSettings">ไซมัลจะใช้การเล่นแบบธรรมดา  การขอเล่นอีกครั้ง, การเดินใหม่, หรือ \"เพิ่มเวลา\" จะไม่อนุญาตให้ใช้</string>
 	<string name="whenCreateSimul">เมื่อคุณสร้างไซมัล คุณจะได้เล่นกับหลายผู้เล่นในครั้งเดียว</string>
 	<string name="simulVariantsHint">ถ้าคุณเลือกหลายตัวแปรกติกา ผู้เล่นแต่ละคนจะเลือกได้ว่าจะเล่นอันไหน</string>
-	<string name="simulClockHint">การตั้งนาฬิกาฟิสเชอร์ ยิ่งคุณเล่นกับผู้เล่นหลายคน คุณยิ่งต้องการเวลามากขึ้น</string>
+	<string name="simulClockHint">ยิ่งคุณเล่นกับผู้เล่นหลายคน คุณยิ่งต้องการเวลามากขึ้น</string>
 	<string name="simulAddExtraTime">คุณอาจบวกเวลาพิเศษให้นาฬิกาของคุณ เพื่อช่วยคุณรับมือกับไซมัล</string>
 	<string name="simulHostExtraTime">เวลานาฬิกาพิเศษโฮสต์</string>
 	<string name="numberOfByoyomiPeriods">Number of byoyomi periods</string>
@@ -882,14 +881,6 @@
 	<string name="timeAlmostUp">Time is almost up!</string>
 	<string name="gameAgainstX">Game vs %s</string>
 	<string name="pageReload">Page needs to be reloaded</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="other">%s candidate players</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="other">%s accepted players</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
-	<string name="acceptRandomCandidate">Accept random candidate</string>
 	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation">Help the king escape through the bottom opening of the board by sliding the pieces.</string>

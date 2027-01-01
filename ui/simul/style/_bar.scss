@@ -1,0 +1,89 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/uniboard';
+@use 'pkg:common/theme';
+
+/* status before the simul and score from then on. Same height, so the page doesn't jump at the start */
+.simul__bar {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 5.8rem;
+  padding: 0.8rem var(--box-padding);
+  border-top: theme.$border;
+  border-bottom: theme.$border;
+  background: theme.$c-bg-zebra;
+
+  @include breakpoint.breakpoint(uniboard.$mq-col1-uniboard) {
+    min-height: 7rem;
+  }
+
+  &.status {
+    gap: 1rem;
+
+    &::before {
+      font-size: 1.4em;
+      line-height: 1;
+      color: theme.$c-font-dim;
+    }
+
+    strong {
+      display: block;
+    }
+
+    small {
+      font-size: 0.95em;
+      color: theme.$c-font-dim;
+    }
+
+    &.good {
+      background: theme.$m-good_bg-box_mix_15;
+
+      &::before {
+        color: theme.$c-good;
+      }
+    }
+  }
+
+  &.results {
+    > div {
+      flex: 1 1 0;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .number {
+      font-size: 2em;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .text {
+      color: theme.$c-font-dim;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+      line-height: 1.3;
+    }
+
+    .win.some .number {
+      color: theme.$c-good;
+    }
+
+    .loss.some .number {
+      color: theme.$c-bad;
+    }
+  }
+}
+
+.simul__left-out {
+  padding: 1.2rem var(--box-padding);
+  border-bottom: theme.$border;
+
+  strong {
+    display: block;
+  }
+
+  small {
+    font-size: 0.95em;
+    color: theme.$c-font-dim;
+  }
+}

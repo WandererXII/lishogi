@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s jugó contra %2$s</string>
 	<string name="xIsPlayingY">%1$s está jugando contra %2$s</string>
 	<string name="xWon">¡%s ha ganado!</string>
-	<string name="xLost">¡%s ha perdido!</string>
 	<string name="gameWasDraw">¡La partida ha terminado en tablas!</string>
 	<string name="winnerIsNotYetDecided">Aún no hay ganador.</string>
 	<string name="gote">Gote</string>
@@ -655,7 +654,7 @@
 	<string name="noSimulExplanation">Esta simultánea no existe.</string>
 	<string name="returnToSimulHomepage">Volver a la página de simultáneas</string>
 	<string name="aboutSimul">En las simultáneas, un jugador se enfrenta a varios oponentes al mismo tiempo.</string>
-	<string name="aboutSimulRules">Al comenzar la simultánea, cada participante inicia una partida contra el anfitrión, que juega como sente. La simultánea termina cuando finalizan todas las partidas.</string>
+	<string name="aboutSimulRules">Al comenzar la simultánea, cada participante inicia una partida contra el anfitrión. La simultánea termina cuando finalizan todas las partidas.</string>
 	<string name="aboutSimulSettings">Las partidas de las simultáneas son siempre amistosas. No se puede pedir la revancha, deshacer jugadas ni añadir tiempo.</string>
 	<string name="whenCreateSimul">Al crear una simultánea, puede enfrentarse a varios jugadores a la vez.</string>
 	<string name="simulVariantsHint">Si selecciona varias variantes, cada participante podrá elegir a cuál jugar.</string>
@@ -919,16 +918,6 @@
 	<string name="timeAlmostUp">¡Se acaba el tiempo!</string>
 	<string name="gameAgainstX">Partida contra %s</string>
 	<string name="pageReload">Es necesario recargar la página</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s jugador candidato</item>
-		<item quantity="other">%s jugadores candidatos</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s jugador aceptado</item>
-		<item quantity="other">%s jugadores aceptados</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Cuando haya aceptado a dos o más jugadores, podrá iniciar la simultánea.</string>
-	<string name="acceptRandomCandidate">Aceptar a un candidato al azar</string>
 	<string name="simulIsFull">Completa</string>
 	<string name="exploreSiteAndHaveFun">Explore el sitio y diviértase :)</string>
 	<string name="hakoiriMusumeExplanation">Deslice las piezas para ayudar al rey a escapar por la abertura inferior del tablero.</string>

@@ -55,7 +55,7 @@ object bits {
             " / ",
             span(cls := "loss")(trans.nbLossesShort(s.losses)),
             " / ",
-            trans.nbOngoingShort(s.ongoing),
+            span(cls := "ongoing")(trans.nbOngoingShort(s.ongoing)),
           )
         } getOrElse trans.currentGames(),
         "round-toggle-autoswitch" pipe { id =>

@@ -17,9 +17,10 @@ export interface SimulData {
   variants: VariantKey[];
   applicants: Applicant[];
   pairings: Pairing[];
-  proverb?: Proverb;
   team?: Team;
   isFull?: boolean;
+  startedAt?: number;
+  finishedAt?: number;
 }
 
 interface Team {
@@ -30,6 +31,7 @@ interface Team {
 export interface SimulUser extends LightUser {
   rating: number;
   provisional?: boolean;
+  online?: boolean;
   countryCode?: string;
 }
 
@@ -47,7 +49,7 @@ export interface Applicant {
 }
 
 export interface Pairing {
-  player: { name: string };
+  player: Player;
   hostColor: Color;
   game: Game;
 }

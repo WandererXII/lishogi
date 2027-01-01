@@ -11,6 +11,9 @@ export function makeSocket(ctrl: SimulCtrl): SimulSocket {
       ctrl.reload(data);
       ctrl.redraw();
     },
+    sfen(e: { id: string; sfen: Sfen; lm: Usi }) {
+      ctrl.setSfen(e.id, e.sfen, e.lm);
+    },
     aborted: window.lishogi.reload,
     edited: window.lishogi.reload,
     hostGame(gameId: string) {

@@ -1,9 +1,9 @@
-@use 'pkg:common/abstract/extends';
 @use 'pkg:common/theme';
 @use 'layout';
 @use 'side';
-@use 'created';
-@use 'started';
+@use 'bar';
+@use 'players';
+@use 'games';
 
 .simul {
   h1 {
@@ -15,44 +15,48 @@
     font-size: 1.2em;
   }
 
-  .finished {
-    font-size: 2em;
+  .box__top {
+    padding-bottom: 2rem;
   }
 
-  .game-list {
-    margin: 2em 0;
-    padding: 0 var(--box-padding);
-    grid-gap: 1rem;
-
-    > a {
-      justify-content: flex-start;
-    }
-
-    .vstext {
-      flex-flow: column;
-      border-top: 3px solid transparent;
-      padding: 0.2rem 0.5rem;
-
-      &.win {
-        border-color: theme.$c-good;
-      }
-
-      &.loss {
-        border-color: theme.$c-bad;
-      }
-    }
+  .state {
+    font-size: 1.3em;
+    color: theme.$c-font-dim;
   }
 
-  .simul-desc {
-    padding: 2rem;
-    margin-top: 2rem;
-
-    h2 {
-      margin-bottom: 1rem;
-    }
+  &__text {
+    padding: 0 var(--box-padding) 2rem;
+    overflow-wrap: anywhere;
   }
 
   .spinner {
     margin: 10em auto;
+  }
+}
+
+.continue-with h2 {
+  font-size: 1.6em;
+}
+
+/* a double click on the button that opens the popup would select its title */
+.continue-with h2,
+.simul-start h2 {
+  user-select: none;
+}
+
+.simul-start {
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  p {
+    min-height: 1.5em;
+    margin-bottom: 2rem;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
   }
 }

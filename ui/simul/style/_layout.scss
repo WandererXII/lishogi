@@ -31,6 +31,33 @@
         min-width: 8rem;
         justify-content: center;
       }
+
+      /* same row height with buttons and with the plain label of a running simul */
+      min-height: 3.6rem;
+      align-items: center;
+    }
+
+    @include breakpoint.breakpoint(uniboard.$mq-col1-uniboard) {
+      .box__top {
+        display: block;
+      }
+
+      .box__top__actions {
+        flex-wrap: nowrap;
+        margin-top: 1.2rem;
+
+        > * {
+          margin-left: 0;
+        }
+
+        .button {
+          flex: 1 1 0;
+        }
+
+        .button + .button {
+          margin-left: 1rem;
+        }
+      }
     }
   }
 

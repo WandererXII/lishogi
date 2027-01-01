@@ -2,47 +2,27 @@ import * as status from 'game/status';
 import { i18nPluralSame } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type SimulCtrl from '../ctrl';
+import type { Pairing } from '../interfaces';
 
 export default function (ctrl: SimulCtrl): VNode {
-  return h('div.results', [
-    h(
-      'div',
-      splitNumber(
-        i18nPluralSame(
-          'nbPlaying',
-          ctrl.data.pairings.filter(p => p.game.status < status.ids.aborted).length,
-        ),
-      ),
-    ),
-    h(
-      'div',
-      splitNumber(
-        i18nPluralSame(
-          'nbWins',
-          ctrl.data.pairings.filter(p => p.game.winner === p.hostColor).length,
-        ),
-      ),
-    ),
-    h(
-      'div',
-      splitNumber(
-        i18nPluralSame(
-          'nbDraws',
-          ctrl.data.pairings.filter(p => p.game.status >= status.ids.mate && !p.game.winner).length,
-        ),
-      ),
-    ),
-    h(
-      'div',
-      splitNumber(
-        i18nPluralSame(
-          'nbLosses',
-          ctrl.data.pairings.filter(p => p.game.winner === opposite(p.hostColor)).length,
-        ),
-      ),
-    ),
+  const count = (f: (p: Pairing) => boolean) => ctrl.data.pairings.filter(f).length;
+  const playing = count(p => p.game.status < status.ids.aborted);
+  const wins = count(p => p.game.winner === p.hostColor);
+  const draws = count(p => p.game.status >= status.ids.mate && !p.game.winner);
+  const losses = count(p => !!p.game.winner && p.game.winner !== p.hostColor);
+
+  return h('div.simul__bar.results', [
+    ctrl.data.isRunning
+      ? cell('playing', playing, i18nPluralSame('nbPlaying', playing))
+      : undefined,
+    cell('win', wins, i18nPluralSame('nbWins', wins)),
+    cell('draw', draws, i18nPluralSame('nbDraws', draws)),
+    cell('loss', losses, i18nPluralSame('nbLosses', losses)),
   ]);
 }
+
+const cell = (cls: string, nb: number, text: string): VNode =>
+  h(`div.${cls}`, { key: cls, class: { some: nb > 0 } }, splitNumber(text));
 
 const NumberFirstRegex = /^(\d+)\s(.+)$/;
 const NumberLastRegex = /^(.+)\s(\d+)$/;
@@ -54,5 +34,3 @@ const splitNumber = (s: string) => {
   if (foundLast) return [h('div.number', foundLast[2]), h('div.text', foundLast[1])];
   return h('div.text', s);
 };
-
-const opposite = (c: Color) => (c === 'sente' ? 'gote' : 'sente');

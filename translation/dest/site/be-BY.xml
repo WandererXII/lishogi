@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s played %2$s</string>
 	<string name="xIsPlayingY">%1$s is playing %2$s</string>
 	<string name="xWon">%s won!</string>
-	<string name="xLost">%s lost!</string>
 	<string name="gameWasDraw">Game was a draw!</string>
 	<string name="winnerIsNotYetDecided">Winner is not yet decided.</string>
 	<string name="gote">Gote</string>
@@ -723,7 +722,7 @@
 	<string name="aboutSimulSettings">Сеансы адначасовай гульні заўсёды таварыскія. Нельга перахадзіць ці дадаваць час.</string>
 	<string name="whenCreateSimul">Калі ты ствараеш САГ, ты мусіш гуляць з колькімі гульцамі адразу.</string>
 	<string name="simulVariantsHint">Вы таксама можаце абраць некалькі варыянтаў для гульні: тады кожны гулец абярэ той з іх, у якім ён хоча гуляць з вамі.</string>
-	<string name="simulClockHint">Усталяваць гадзіннік Фішэра. Чым больш гульцоў бярэш, тым больш часу табе спатрэбіцца.</string>
+	<string name="simulClockHint">Чым больш гульцоў бярэш, тым больш часу табе спатрэбіцца.</string>
 	<string name="simulAddExtraTime">Вы можаце ўзяць сабе дадатковы час на роздумы.</string>
 	<string name="simulHostExtraTime">Дадатковы час для арганізатара</string>
 	<string name="numberOfByoyomiPeriods">Колькасць перыядаў бёёмі</string>
@@ -993,20 +992,6 @@
 	<string name="timeAlmostUp">Time is almost up!</string>
 	<string name="gameAgainstX">Game vs %s</string>
 	<string name="pageReload">Page needs to be reloaded</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s candidate player</item>
-		<item quantity="few">%s candidate players</item>
-		<item quantity="many">%s candidate players</item>
-		<item quantity="other">%s candidate players</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s accepted player</item>
-		<item quantity="few">%s accepted players</item>
-		<item quantity="many">%s accepted players</item>
-		<item quantity="other">%s accepted players</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
-	<string name="acceptRandomCandidate">Accept random candidate</string>
 	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation">Help the king escape through the bottom opening of the board by sliding the pieces.</string>

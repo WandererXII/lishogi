@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s grał przeciwko %2$s</string>
 	<string name="xIsPlayingY">%1$s gra przeciwko %2$s</string>
 	<string name="xWon">%s wygrywa!</string>
-	<string name="xLost">%s przegrywa!</string>
 	<string name="gameWasDraw">Partia zakończona remisem!</string>
 	<string name="winnerIsNotYetDecided">Zwycięzca jeszcze nie został wyłoniony.</string>
 	<string name="gote">Gote</string>
@@ -719,11 +718,11 @@
 	<string name="noSimulExplanation">Taka symultana nie istnieje</string>
 	<string name="returnToSimulHomepage">Wróć do do strony głównej symultan</string>
 	<string name="aboutSimul">Symultana to równoczesna gra z wieloma przeciwnikami.</string>
-	<string name="aboutSimulRules">Gdy symultana się rozpocznie, każdy gracz rozgrywa partię przeciwko symultaniście. Symultanista gra zawsze białymi. Symultana kończy się po zakończeniu wszystkich partii.</string>
+	<string name="aboutSimulRules">Gdy symultana się rozpocznie, każdy gracz rozgrywa partię przeciwko symultaniście. Symultana kończy się po zakończeniu wszystkich partii.</string>
 	<string name="aboutSimulSettings">Symultany są zawsze grami towarzyskimi. Rewanż, cofanie ruchów i dodawanie czasu nie są dostępne.</string>
 	<string name="whenCreateSimul">W symultanie będziesz grał równocześnie z kilkoma przeciwnikami.</string>
 	<string name="simulVariantsHint">Gdy zaznaczysz kilka wariantów gry, każdy przeciwnik będzie mógł wybrać, który wariant chce grać.</string>
-	<string name="simulClockHint">Ustawienia zegara Fischera. W przypadku większej liczby graczy możesz potrzebować więcej czasu.</string>
+	<string name="simulClockHint">W przypadku większej liczby graczy możesz potrzebować więcej czasu.</string>
 	<string name="simulAddExtraTime">Aby ułatwić sobie rozegranie symultany możesz ustawić dodatkowy czas dla siebie.</string>
 	<string name="simulHostExtraTime">Dodatkowy czas dla symultanisty</string>
 	<string name="numberOfByoyomiPeriods">Liczba okresów byoyomi</string>
@@ -993,20 +992,6 @@
 	<string name="timeAlmostUp">Czas zaraz minie!</string>
 	<string name="gameAgainstX">Partia przeciwko %s</string>
 	<string name="pageReload">Strona musi zostać odświeżona</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s oczekujący gracz</item>
-		<item quantity="few">%s oczekujący gracze</item>
-		<item quantity="many">%s oczekujących graczy</item>
-		<item quantity="other">%s oczekujących graczy</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s zaakceptowany gracz</item>
-		<item quantity="few">%s zaakceptowani gracze</item>
-		<item quantity="many">%s zaakceptowanych graczy</item>
-		<item quantity="other">%s zaakceptowanych graczy</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
-	<string name="acceptRandomCandidate">Accept random candidate</string>
 	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation">Przesuwając klocki, pomóż królowi uciec przez wyjście na dole planszy.</string>

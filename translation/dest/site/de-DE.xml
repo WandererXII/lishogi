@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s spielte gegen %2$s</string>
 	<string name="xIsPlayingY">%1$s spielt gegen %2$s</string>
 	<string name="xWon">%s hat gewonnen!</string>
-	<string name="xLost">%s hat verloren!</string>
 	<string name="gameWasDraw">Remis!</string>
 	<string name="winnerIsNotYetDecided">Es steht noch kein Sieger fest.</string>
 	<string name="gote">Gote</string>
@@ -655,7 +654,7 @@
 	<string name="noSimulExplanation">Diese Simultanvorstellung existiert nicht.</string>
 	<string name="returnToSimulHomepage">Zurück zur Übersicht der Simultanvorstellungen</string>
 	<string name="aboutSimul">Bei einer Simultanvorstellung spielt ein Spieler gleichzeitig gegen mehrere Gegner.</string>
-	<string name="aboutSimulRules">Bei einer Simultanvorstellung beginnt jeder Teilnehmer eine Partie gegen den Veranstalter. Dieser spielt als Sente und zieht zuerst. Die Simultanvorstellung endet, wenn alle Partien beendet sind.</string>
+	<string name="aboutSimulRules">Bei einer Simultanvorstellung beginnt jeder Teilnehmer eine Partie gegen den Veranstalter. Die Simultanvorstellung endet, wenn alle Partien beendet sind.</string>
 	<string name="aboutSimulSettings">Simultanpartien sind immer ungewertet. Revanchen, Zugrücknahmen und das Gewähren zusätzlicher Bedenkzeit sind deaktiviert.</string>
 	<string name="whenCreateSimul">Bei einer eigenen Simultanvorstellung spielen Sie gegen mehrere Gegner gleichzeitig.</string>
 	<string name="simulVariantsHint">Wurden mehrere Varianten gewählt, kann jeder Spieler sich eine Variante aussuchen.</string>
@@ -925,16 +924,6 @@
 	<string name="timeAlmostUp">Die Zeit läuft ab!</string>
 	<string name="gameAgainstX">Partie gegen %s</string>
 	<string name="pageReload">Die Seite muss neu geladen werden</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s Bewerber</item>
-		<item quantity="other">%s Bewerber</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s zugelassener Spieler</item>
-		<item quantity="other">%s zugelassene Spieler</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Sobald Sie mindestens zwei Spieler zugelassen haben, können Sie die Simultanvorstellung starten.</string>
-	<string name="acceptRandomCandidate">Zufälligen Bewerber zulassen</string>
 	<string name="simulIsFull">Voll</string>
 	<string name="exploreSiteAndHaveFun">Viel Spaß beim Erkunden der Website :)</string>
 	<string name="hakoiriMusumeExplanation">Verschieben Sie die Figuren so, dass der König durch die Öffnung am unteren Brettrand entkommen kann.</string>

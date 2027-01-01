@@ -227,12 +227,32 @@ final class SimulApi(
             )
             update(simul2) >>- {
               publish() // the simul list shows the score
+              sendScore(simul2)
               if (simul2.isFinished) onComplete(simul2)
             }
           }
         }
       }
     }
+
+  // the host's round page shows the score
+  private def sendScore(simul: Simul): Unit =
+    Bus.publish(
+      lila.hub.actorApi.socket.SendTo(
+        simul.hostId,
+        lila.socket.Socket.makeMessage(
+          "simulScore",
+          Json.obj(
+            "id"      -> simul.id,
+            "wins"    -> simul.wins,
+            "draws"   -> simul.draws,
+            "losses"  -> simul.losses,
+            "ongoing" -> simul.ongoing,
+          ),
+        ),
+      ),
+      "socketUsers",
+    )
 
   private def onComplete(simul: Simul): Unit = {
     currentHostIdsCache.invalidateUnit()

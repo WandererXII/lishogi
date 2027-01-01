@@ -31,7 +31,6 @@
 	<string name="xPlayedY">Партия %1$s против %2$s завершена</string>
 	<string name="xIsPlayingY">%1$s играет против %2$s</string>
 	<string name="xWon">%s побеждает!</string>
-	<string name="xLost">%s терпит поражение!</string>
 	<string name="gameWasDraw">Партия завершилась вничью!</string>
 	<string name="winnerIsNotYetDecided">Победитель пока не определён.</string>
 	<string name="gote">Готэ</string>
@@ -719,7 +718,7 @@
 	<string name="noSimulExplanation">Этот сеанс одновременной игры не существует.</string>
 	<string name="returnToSimulHomepage">Вернуться на страницу сеансов</string>
 	<string name="aboutSimul">В сеансе одновременной игры один игрок играет сразу с несколькими соперниками.</string>
-	<string name="aboutSimulRules">В начале сеанса каждый участник начинает партию с сеансёром, который играет за сэнтэ. Сеанс завершается, когда закончены все партии.</string>
+	<string name="aboutSimulRules">В начале сеанса каждый участник начинает партию с сеансёром. Сеанс завершается, когда закончены все партии.</string>
 	<string name="aboutSimulSettings">Все партии в сеансе товарищеские. Предлагать реванш, отменять ходы и добавлять время нельзя.</string>
 	<string name="whenCreateSimul">Создайте сеанс, чтобы сыграть сразу с несколькими соперниками.</string>
 	<string name="simulVariantsHint">Если вы укажете несколько вариантов сёги, каждый участник сможет выбрать, в какой из них играть.</string>
@@ -993,20 +992,6 @@
 	<string name="timeAlmostUp">Время на ход истекает!</string>
 	<string name="gameAgainstX">Партия против %s</string>
 	<string name="pageReload">Нужно перезагрузить страницу</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s кандидат</item>
-		<item quantity="few">%s кандидата</item>
-		<item quantity="many">%s кандидатов</item>
-		<item quantity="other">%s кандидата</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s принятый игрок</item>
-		<item quantity="few">%s принятых игрока</item>
-		<item quantity="many">%s принятых игроков</item>
-		<item quantity="other">%s принятого игрока</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Как только вы примете хотя бы двух игроков, можно будет начать сеанс.</string>
-	<string name="acceptRandomCandidate">Принять случайного кандидата</string>
 	<string name="simulIsFull">Мест нет</string>
 	<string name="exploreSiteAndHaveFun">Знакомьтесь с сайтом и играйте в своё удовольствие :)</string>
 	<string name="hakoiriMusumeExplanation">Передвигайте фигуры, чтобы помочь королю выбраться через проём внизу доски.</string>

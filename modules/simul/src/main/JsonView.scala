@@ -12,6 +12,7 @@ final class JsonView(
     gameRepo: GameRepo,
     getLightUser: LightUser.Getter,
     proxyRepo: lila.round.GameProxyRepo,
+    isOnline: lila.socket.IsOnline,
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   implicit private val colorWriter: Writes[shogi.Color] = Writes { c =>
@@ -26,9 +27,10 @@ final class JsonView(
 
   def apply(simul: Simul, team: Option[SimulTeam]): Fu[JsObject] =
     for {
-      games      <- fetchGames(simul)
-      lightHost  <- getLightUser(simul.hostId)
-      applicants <- simul.applicants.sortBy(-_.player.rating).map(applicantJson).sequenceFu
+      games     <- fetchGames(simul)
+      lightHost <- getLightUser(simul.hostId)
+      // in the order they joined, so accepting or a new player never moves the others
+      applicants <- simul.applicants.map(applicantJson).sequenceFu
       pairingOptions <-
         simul.pairings
           .sortBy(-_.player.rating)
@@ -42,7 +44,8 @@ final class JsonView(
       )
       .add("team", team)
       .add("isFull" -> (simul.isCreated && simul.isFull))
-      .add("proverb" -> simul.isCreated.option(lila.common.Proverb.one(simul.id)))
+      .add("startedAt" -> simul.startedAt)
+      .add("finishedAt" -> simul.finishedAt)
 
   def apiJson(simul: Simul): Fu[JsObject] =
     getLightUser(simul.hostId) map { lightHost =>
@@ -87,6 +90,7 @@ final class JsonView(
             "name"   -> host.name,
             "rating" -> simul.hostRating,
           )
+          .add("provisional" -> simul.hostStableRating.isEmpty)
           .add("gameId" -> simul.hostGameId)
           .add("title" -> host.title)
           .add("patron" -> host.isPatron)
@@ -105,13 +109,14 @@ final class JsonView(
       Json
         .obj(
           "id"      -> player.user,
+          "name"    -> light.fold(player.user)(_.name),
           "rating"  -> player.rating,
           "variant" -> player.variant.key,
         )
-        .add("name" -> light.map(_.name))
         .add("title" -> light.map(_.title))
         .add("provisional" -> ~player.provisional)
         .add("patron" -> light.??(_.isPatron))
+        .add("online" -> isOnline(player.user))
         .add("countryCode" -> light.??(_.countryCode))
     }
 
@@ -139,10 +144,10 @@ final class JsonView(
       p: SimulPairing,
   ): Fu[Option[JsObject]] =
     games.find(_.id == p.gameId) ?? { game =>
-      getLightUser(p.player.user) map { light =>
+      playerJson(p.player) map { player =>
         Json
           .obj(
-            "player"    -> Json.obj("name" -> light.fold(p.player.user)(_.name)),
+            "player"    -> player,
             "hostColor" -> p.hostColor,
             "game"      -> gameJson(hostId, game),
           )

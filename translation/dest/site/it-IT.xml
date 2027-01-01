@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s played %2$s</string>
 	<string name="xIsPlayingY">%1$s is playing %2$s</string>
 	<string name="xWon">%s won!</string>
-	<string name="xLost">%s lost!</string>
 	<string name="gameWasDraw">Game was a draw!</string>
 	<string name="winnerIsNotYetDecided">Winner is not yet decided.</string>
 	<string name="gote">Gote</string>
@@ -655,11 +654,11 @@
 	<string name="noSimulExplanation">Questa esibizione simultanea non esiste.</string>
 	<string name="returnToSimulHomepage">Ritorna alla pagina delle simultanee</string>
 	<string name="aboutSimul">Nelle simultanee un giocatore sfida diversi avversari contemporaneamente.</string>
-	<string name="aboutSimulRules">Quando la simultanea comincia, ogni giocatore comincia una partita con il simultaneista, il quale gioca con i pezzi bianchi. La simultanea finisce quando sono finite tutte le partite.</string>
+	<string name="aboutSimulRules">Quando la simultanea comincia, ogni giocatore comincia una partita con il simultaneista. La simultanea finisce quando sono finite tutte le partite.</string>
 	<string name="aboutSimulSettings">Le simultanee sono sempre amichevoli. Rivincite, ritiri di mossa e aggiunte di tempo sono disabilitate.</string>
 	<string name="whenCreateSimul">Quando crei una simultanea, giochi contro diversi avversari contemporaneamente.</string>
 	<string name="simulVariantsHint">Se selezioni più varianti, ogni giocatore può scegliere quale giocare.</string>
-	<string name="simulClockHint">Modello Fischer Clock. Più giocatori sfidi, più tempo ti potrebbe servire.</string>
+	<string name="simulClockHint">Più giocatori sfidi, più tempo ti potrebbe servire.</string>
 	<string name="simulAddExtraTime">Puoi aggiungere più tempo al tuo orologio per far fronte alla simultanea.</string>
 	<string name="simulHostExtraTime">Tempo aggiuntivo del simultaneista</string>
 	<string name="numberOfByoyomiPeriods">Numero di periodi byoyomi</string>
@@ -920,16 +919,6 @@ Bullet, Blitz, Classico e altre opzioni sono disponibili per un divertimento sfr
 	<string name="timeAlmostUp">Time is almost up!</string>
 	<string name="gameAgainstX">Game vs %s</string>
 	<string name="pageReload">Page needs to be reloaded</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s candidate player</item>
-		<item quantity="other">%s candidate players</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s accepted player</item>
-		<item quantity="other">%s accepted players</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
-	<string name="acceptRandomCandidate">Accept random candidate</string>
 	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation">Help the king escape through the bottom opening of the board by sliding the pieces.</string>

@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s 與 %2$s 的對局已結束</string>
 	<string name="xIsPlayingY">%1$s 正在與 %2$s 對局</string>
 	<string name="xWon">%s 獲勝！</string>
-	<string name="xLost">%s 落敗！</string>
 	<string name="gameWasDraw">和棋！</string>
 	<string name="winnerIsNotYetDecided">勝負未定。</string>
 	<string name="gote">後手</string>
@@ -623,7 +622,7 @@
 	<string name="noSimulExplanation">此多面指不存在。</string>
 	<string name="returnToSimulHomepage">返回多面指首頁</string>
 	<string name="aboutSimul">在多面指中，一位棋手會同時與多位對手對弈。</string>
-	<string name="aboutSimulRules">多面指開始時，每位參賽者都會與主將對弈，由主將擔任先手。所有對局結束後，多面指就告結束。</string>
+	<string name="aboutSimulRules">多面指開始時，每位參賽者都會與主將對弈。所有對局結束後，多面指就告結束。</string>
 	<string name="aboutSimulSettings">多面指一律採用休閒對局，無法要求再來一局、悔棋或為對手加時。</string>
 	<string name="whenCreateSimul">發起多面指後，您就能同時與多位棋手對弈。</string>
 	<string name="simulVariantsHint">如果您選擇多種變體，每位參賽者都可以從中挑選一種。</string>
@@ -888,14 +887,6 @@
 	<string name="timeAlmostUp">時間快到了！</string>
 	<string name="gameAgainstX">與 %s 的對局</string>
 	<string name="pageReload">需要重新載入頁面</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="other">待審核（%s 人）</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="other">已核准（%s 人）</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">核准至少兩位棋手的申請後，您就可以開始多面指。</string>
-	<string name="acceptRandomCandidate">隨機核准一位棋手</string>
 	<string name="simulIsFull">已額滿</string>
 	<string name="exploreSiteAndHaveFun">歡迎四處逛逛，祝您玩得開心 :)</string>
 	<string name="hakoiriMusumeExplanation">滑動棋子，幫助王將從棋盤下方的出口逃脫。</string>

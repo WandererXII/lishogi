@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s played %2$s</string>
 	<string name="xIsPlayingY">%1$s is playing %2$s</string>
 	<string name="xWon">%s won!</string>
-	<string name="xLost">%s lost!</string>
 	<string name="gameWasDraw">Game was a draw!</string>
 	<string name="winnerIsNotYetDecided">Winner is not yet decided.</string>
 	<string name="gote">Gote</string>
@@ -687,11 +686,11 @@
 	<string name="noSimulExplanation">Симултанка не постоји</string>
 	<string name="returnToSimulHomepage">Врати се на почетну страну</string>
 	<string name="aboutSimul">Cимултанке укључује једног играча који игра против више противника одједном.</string>
-	<string name="aboutSimulRules">Када симултанка започне, сваки играч започиње партију против домаћина, који добија беле фигуре. Cимултанка завршава када су и све партије завршене.</string>
+	<string name="aboutSimulRules">Када симултанка започне, сваки играч започиње партију против домаћина. Cимултанка завршава када су и све партије завршене.</string>
 	<string name="aboutSimulSettings">Симултанке су увек неформалне, враћање потеза и додавање времена је онемогућено.</string>
 	<string name="whenCreateSimul">Када креираш симултанку, играш против више играча истовремено.</string>
 	<string name="simulVariantsHint">Ако изабереш неколико варијанти, сваки играч је у могућности да изабере коју ће играти.</string>
-	<string name="simulClockHint">Фишерово подешавање сата. Што више играча примиш, више времена ће ти бити потребно.</string>
+	<string name="simulClockHint">Што више играча примиш, више времена ће ти бити потребно.</string>
 	<string name="simulAddExtraTime">Можеш додати додатно време на свој сат да ти помогне савладати симултанку.</string>
 	<string name="simulHostExtraTime">Додатно време домаћина</string>
 	<string name="numberOfByoyomiPeriods">Number of byoyomi periods</string>
@@ -956,18 +955,6 @@
 	<string name="timeAlmostUp">Time is almost up!</string>
 	<string name="gameAgainstX">Game vs %s</string>
 	<string name="pageReload">Page needs to be reloaded</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s candidate player</item>
-		<item quantity="few">%s candidate players</item>
-		<item quantity="other">%s candidate players</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s accepted player</item>
-		<item quantity="few">%s accepted players</item>
-		<item quantity="other">%s accepted players</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
-	<string name="acceptRandomCandidate">Accept random candidate</string>
 	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation">Help the king escape through the bottom opening of the board by sliding the pieces.</string>

@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s 与 %2$s 已完成对局</string>
 	<string name="xIsPlayingY">%1$s 正在与 %2$s 对弈</string>
 	<string name="xWon">%s 胜！</string>
-	<string name="xLost">%s 负！</string>
 	<string name="gameWasDraw">和棋！</string>
 	<string name="winnerIsNotYetDecided">尚未决出胜者。</string>
 	<string name="gote">后手</string>
@@ -623,7 +622,7 @@
 	<string name="noSimulExplanation">该车轮战不存在。</string>
 	<string name="returnToSimulHomepage">返回车轮战主页</string>
 	<string name="aboutSimul">在车轮战中，一名棋手同时与多名对手对弈。</string>
-	<string name="aboutSimulRules">车轮战开始时，每位参赛者都与主将对弈，主将为先手。所有对局结束后，车轮战随之结束。</string>
+	<string name="aboutSimulRules">车轮战开始时，每位参赛者都与主将对弈。所有对局结束后，车轮战随之结束。</string>
 	<string name="aboutSimulSettings">车轮战均为休闲对局，不能要求再来一局、悔棋或给对手加时。</string>
 	<string name="whenCreateSimul">发起车轮战后，您就可以同时与多名棋手对弈。</string>
 	<string name="simulVariantsHint">如果您选择几种变体，每个棋手都能选择其中之一。</string>
@@ -888,14 +887,6 @@
 	<string name="timeAlmostUp">时间快到了！</string>
 	<string name="gameAgainstX">与 %s 的对局</string>
 	<string name="pageReload">需要重新加载页面</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="other">待审核（%s 人）</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="other">已通过审核（%s 人）</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">批准至少两名棋手的申请后，您就可以开始车轮战了。</string>
-	<string name="acceptRandomCandidate">随机通过一项申请</string>
 	<string name="simulIsFull">已满</string>
 	<string name="exploreSiteAndHaveFun">随意逛逛，祝您玩得开心 :)</string>
 	<string name="hakoiriMusumeExplanation">滑动棋子，帮助王将从棋盘下方的出口逃脱。</string>

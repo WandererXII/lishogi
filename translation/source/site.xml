@@ -28,10 +28,9 @@
 	<string name="lionCaptured" comment="Game end status in dobutsu shogi (animal shogi): the lion, the king-like piece, was captured.">The lion was captured</string>
 	<string name="tryRule" comment="Game result status shown on the game page and in game lists or statistics: a win by the try rule (the king reaches the far rank), as in Dobutsu shogi.">Try rule</string>
 	<string name="illegalMove" comment="Game result status shown on the game page and in game lists or statistics: a player made a move against the rules and lost. Noun.">Illegal move</string>
-	<string name="xPlayedY" comment="Game is over: player %1$s played against player %2$s. Both are player names (may include rating). Used in link preview text of a game and in the list of simul games.">%1$s played %2$s</string>
-	<string name="xIsPlayingY" comment="Game still in progress: player %1$s is playing against player %2$s right now. Both are player names. Used in link preview text of a game and in the list of simul games.">%1$s is playing %2$s</string>
-	<string name="xWon" comment="Result line: %s is the name of the player who won (a username or computer opponent, not a colour). Used for finished games, tournament winners and simul games.">%s won!</string>
-	<string name="xLost" comment="Simul result: %s is the username of the simul host, who lost that game.">%s lost!</string>
+	<string name="xPlayedY" comment="Game is over: player %1$s played against player %2$s. Both are player names (may include rating). Used in link preview text of a game.">%1$s played %2$s</string>
+	<string name="xIsPlayingY" comment="Game still in progress: player %1$s is playing against player %2$s right now. Both are player names. Used in link preview text of a game.">%1$s is playing %2$s</string>
+	<string name="xWon" comment="Result line: %s is the name of the player who won (a username or computer opponent, not a colour). Used for finished games and tournament winners.">%s won!</string>
 	<string name="gameWasDraw" comment="Game result statement: the finished game ended in a draw. Used in link preview text and as the title of a game-over notification.">Game was a draw!</string>
 	<string name="winnerIsNotYetDecided" comment="Sentence in link preview text of a game or tournament that has no winner yet.">Winner is not yet decided.</string>
 	<string name="gote" comment="Name of the second player (white side). Should be Gote unless your language writes it differently (e.g. 後手 in Japanese, gote transliterated in other scripts). Also inserted into other sentences.">Gote</string>
@@ -655,7 +654,7 @@
 	<string name="noSimulExplanation" comment="Text on the simul not found error page.">This simultaneous exhibition does not exist.</string>
 	<string name="returnToSimulHomepage" comment="Link on the simul not found page, back to the simul list.">Return to simul homepage</string>
 	<string name="aboutSimul" comment="Intro sentence in the side panel of the simul list page, also its link preview description. Simul = simultaneous exhibition.">Simuls involve a single player facing several players at once.</string>
-	<string name="aboutSimulRules" comment="Explanation on the simul list page. Sente is the shogi side that moves first.">When the simul starts, every player starts a game with the host, who starts as sente. The simul ends when all games are complete.</string>
+	<string name="aboutSimulRules" comment="Explanation on the simul list page.">When the simul starts, every player starts a game with the host. The simul ends when all games are complete.</string>
 	<string name="aboutSimulSettings" comment="Explanation on the simul list page. Casual means unrated; takeback is undoing a move; adding time means giving the opponent extra clock time.">Simuls are always casual. Rematches, takebacks and adding time are disabled.</string>
 	<string name="whenCreateSimul" comment="Intro text at the top of the new simul form. Simul = simultaneous exhibition.">When you create a Simul, you get to play several players at once.</string>
 	<string name="simulVariantsHint" comment="Label above the shogi variant checkboxes in the new simul form. 'Each player' means each participant joining the simul.">If you select several variants, each player gets to choose which one to play.</string>
@@ -926,16 +925,51 @@
 	<string name="timeAlmostUp" comment="Notification title for a correspondence game: the reader has little time left to make a move.">Time is almost up!</string>
 	<string name="gameAgainstX" comment="Your game against player %s. Used in the activity feed, a time running out notification and the title of the dialog for challenging that player.">Game vs %s</string>
 	<string name="pageReload" comment="Confirmation popup after changing a setting (move notation): the page must be reloaded to apply it.">Page needs to be reloaded</string>
-	<plurals name="nbCandidatePlayers" comment="Simul table heading: players who asked to join and await the host's approval. %s is the number.">
-		<item quantity="one">%s candidate player</item>
-		<item quantity="other">%s candidate players</item>
+	<string name="simulAcceptTwoPlayers" comment="Status line for the simul host before the start: two accepted players are needed.">Accept at least two players to start</string>
+	<string name="simulNewPlayersAppearBelow" comment="Second line under the status line for the simul host, above the list of players who asked to join.">New players appear below as they join.</string>
+	<plurals name="simulReadyWithNbPlayers" comment="Status line for the simul host before the start. %s is the number of accepted players.">
+		<item quantity="one">Ready to start with %s player</item>
+		<item quantity="other">Ready to start with %s players</item>
 	</plurals>
-	<plurals name="nbAcceptedPlayers" comment="Simul table heading: players the host has accepted. %s is the number.">
-		<item quantity="one">%s accepted player</item>
-		<item quantity="other">%s accepted players</item>
+	<plurals name="simulNbWaitingForAnswer" comment="Second line under the status line for the simul host. %s is the number of players the host has not accepted yet.">
+		<item quantity="one">%s still waiting for your answer</item>
+		<item quantity="other">%s still waiting for your answer</item>
 	</plurals>
-	<string name="acceptPlayersStartSimul" comment="Help text shown to the simul host.">Once you've accepted two or more players, you can start the simul.</string>
-	<string name="acceptRandomCandidate" comment="Verb: button for the simul host to accept one of the waiting applicants at random.">Accept random candidate</string>
+	<string name="simulEveryoneAccepted" comment="Second line under the status line for the simul host: no player is left to accept.">Everyone who joined is in.</string>
+	<string name="simulYouAreIn" comment="Status line for a player the simul host has accepted. Short and friendly.">You're in!</string>
+	<string name="simulYouAreInHint" comment="Second line for a player the simul host has accepted.">Stay on this page. Your game opens as soon as the host starts.</string>
+	<string name="simulWaitingForHostToAccept" comment="Status line for a player who asked to join a simul.">Waiting for the host to accept you</string>
+	<string name="simulHostChooses" comment="Second line for a player who asked to join a simul.">The host chooses who plays.</string>
+	<string name="simulWaitingForHostToStart" comment="Status line for a visitor of a simul that has not started and that they have not joined.">Waiting for the host to start</string>
+	<string name="simulJoinUntilThen" comment="Second line after the line saying that the simul waits for the host to start.">You can join until then.</string>
+	<string name="simulStartedWithoutYou" comment="Shown to a player who asked to join a simul, but was not accepted before it started.">The simul started without you</string>
+	<string name="simulStartedWithoutYouHint" comment="Second line after the line saying that the simul started without the reader.">The host picked other players this time. You can still watch the games.</string>
+	<plurals name="simulNbAccepted" comment="Next to the Players heading on the simul page: how many the host has accepted. %s is the number. Short.">
+		<item quantity="one">%s accepted</item>
+		<item quantity="other">%s accepted</item>
+	</plurals>
+	<plurals name="simulNbWaiting" comment="Next to the Players heading on the simul page: how many wait for the host to accept them. %s is the number. Short.">
+		<item quantity="one">%s waiting</item>
+		<item quantity="other">%s waiting</item>
+	</plurals>
+	<string name="simulAccepted" comment="Adjective, mark on a player the simul host has accepted. Short.">Accepted</string>
+	<string name="simulAcceptRandom" comment="Verb: button for the simul host to accept one of the waiting players at random. Short.">Accept random</string>
+	<string name="simulNobodyJoined" comment="Shown in place of the player list of a simul.">Nobody has joined yet.</string>
+	<plurals name="simulStartWithNbPlayers" comment="Title of the popup asking the simul host to confirm the start. %s is the number of accepted players.">
+		<item quantity="one">Start with %s player?</item>
+		<item quantity="other">Start with %s players?</item>
+	</plurals>
+	<plurals name="simulNbWontPlay" comment="Text of the popup asking the simul host to confirm the start. %s is the number of players the host has not accepted.">
+		<item quantity="one">%s player hasn't been accepted and won't play.</item>
+		<item quantity="other">%s players haven't been accepted and won't play.</item>
+	</plurals>
+	<string name="chooseVariant" comment="Title of the popup where a player joining a simul chooses which shogi variant to play.">Choose a variant</string>
+	<string name="signInToJoin" comment="Button on the simul page for visitors who are not signed in.">Sign in to join</string>
+	<string name="simulStartedAt" comment="Label before the time at which the simul started.">Started</string>
+	<string name="hostWon" comment="Result of one simul game: the host won it. Short.">Host won</string>
+	<string name="hostLost" comment="Result of one simul game: the host lost it. Short.">Host lost</string>
+	<string name="hostIsHere" comment="Mark on the simul game the host is looking at right now. Short.">Host is here</string>
+	<string name="you" comment="Pronoun: the reader, in place of their username under a board. Short.">You</string>
 	<string name="simulIsFull" comment="Adjective on a disabled button: the simul has no free places left. Keep short.">Full</string>
 	<string name="exploreSiteAndHaveFun" comment="Closing line at the bottom of the new player welcome page.">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation" comment="Instructions for a sliding block mini game (Hakoiri musume with shogi pieces) on the page not found page.">Help the king escape through the bottom opening of the board by sliding the pieces.</string>

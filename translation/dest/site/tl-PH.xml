@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s played %2$s</string>
 	<string name="xIsPlayingY">%1$s is playing %2$s</string>
 	<string name="xWon">%s won!</string>
-	<string name="xLost">%s lost!</string>
 	<string name="gameWasDraw">Game was a draw!</string>
 	<string name="winnerIsNotYetDecided">Winner is not yet decided.</string>
 	<string name="gote">Gote</string>
@@ -655,11 +654,11 @@
 	<string name="noSimulExplanation">This simultaneous exhibition does not exist.</string>
 	<string name="returnToSimulHomepage">Return to simul homepage</string>
 	<string name="aboutSimul">Simuls involve a single player facing several players at once.</string>
-	<string name="aboutSimulRules">When the simul starts, every player starts a game with the host, who starts as sente. The simul ends when all games are complete.</string>
+	<string name="aboutSimulRules">When the simul starts, every player starts a game with the host. The simul ends when all games are complete.</string>
 	<string name="aboutSimulSettings">Simuls are always casual. Rematches, takebacks and adding time are disabled.</string>
 	<string name="whenCreateSimul">Kapag ikaw ay gumawa ng isang Simul, ikaw ay makakapaglaro sa maraming mga manlalaro ng sabay-sabay.</string>
 	<string name="simulVariantsHint">Kapag ikaw ay pumili ng maraming mga magkakaiba na variant, bawat manlalaro ay pwedeng pumili kung sino ang kanyang makakalaro.</string>
-	<string name="simulClockHint">Fischer na Orasan ng pagaayos. Mas maraming manlalaro na iyong nilaro, mas maraming oras ang iyong maaring kailanganin.</string>
+	<string name="simulClockHint">Mas maraming manlalaro na iyong nilaro, mas maraming oras ang iyong maaring kailanganin.</string>
 	<string name="simulAddExtraTime">Maaring magdadag ng sobrang oras sa iyong orasan upang mapadali ang simul.</string>
 	<string name="simulHostExtraTime">Maghost ng sobrang oras sa orasan</string>
 	<string name="numberOfByoyomiPeriods">Number of byoyomi periods</string>
@@ -919,16 +918,6 @@
 	<string name="timeAlmostUp">Time is almost up!</string>
 	<string name="gameAgainstX">Game vs %s</string>
 	<string name="pageReload">Page needs to be reloaded</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s candidate player</item>
-		<item quantity="other">%s candidate players</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s accepted player</item>
-		<item quantity="other">%s accepted players</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
-	<string name="acceptRandomCandidate">Accept random candidate</string>
 	<string name="simulIsFull">Full</string>
 	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
 	<string name="hakoiriMusumeExplanation">Help the king escape through the bottom opening of the board by sliding the pieces.</string>

@@ -31,6 +31,7 @@ final class Env(
     cacheApi: lila.memo.CacheApi,
     remoteSocketApi: lila.socket.RemoteSocket,
     proxyRepo: lila.round.GameProxyRepo,
+    isOnline: lila.socket.IsOnline,
 )(implicit
     ec: scala.concurrent.ExecutionContext,
     system: ActorSystem,

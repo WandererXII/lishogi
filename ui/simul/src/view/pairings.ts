@@ -1,48 +1,46 @@
 import { destroy, initOneWithState, update } from 'common/mini-board';
 import * as status from 'game/status';
-import { i18n, i18nFormat, i18nVdom } from 'i18n';
+import { i18n } from 'i18n';
+import { i18nVariant } from 'i18n/variant';
+import { rankFromRating } from 'shogi/rank';
+import { usernameVNodes } from 'shogi/username';
 import { h, type VNode } from 'snabbdom';
 import type SimulCtrl from '../ctrl';
 import type { Pairing } from '../interfaces';
 
 export default function (ctrl: SimulCtrl): VNode {
-  return h('div.game-list.now-playing.box__pad', ctrl.data.pairings.map(miniPairing(ctrl)));
+  return h('div.simul__games', ctrl.data.pairings.map(miniPairing(ctrl)));
 }
 
 const miniPairing = (ctrl: SimulCtrl) => (pairing: Pairing) => {
-  const game = pairing.game;
-  const player = pairing.player;
-  const isAborted = pairing.game.status === status.ids.aborted;
-  const isOver = pairing.game.status >= status.ids.aborted;
-  const resultFirstLine = isOver
-    ? i18nVdom('xPlayedY', ctrl.data.host.name, h('strong', player.name))
-    : i18nVdom('xIsPlayingY', ctrl.data.host.name, h('strong', player.name));
-  const resultWinner = isOver
-    ? pairing.game.winner
-      ? pairing.game.winner === pairing.hostColor
-        ? i18nFormat('xWon', ctrl.data.host.name)
-        : i18nFormat('xLost', ctrl.data.host.name)
-      : isAborted
-        ? i18n('gameAborted')
-        : i18n('draw')
-    : undefined;
-  const hostOutcomeKls = pairing.game.winner
-    ? pairing.game.winner === pairing.hostColor
-      ? '.win'
-      : '.loss'
-    : '';
+  const { game, player } = pairing;
+  const isOver = game.status >= status.ids.aborted;
+  const isHost = ctrl.createdByMe();
+  const isMine = ctrl.isMyPairing(pairing);
+  const hostTurn = !isOver && ctrl.isHostTurn(pairing);
+  const myTurn = !isOver && (isHost ? hostTurn : isMine && !hostTurn);
 
   return h(
-    'a',
+    'a.game',
     {
-      class: {
-        host: ctrl.data.host.gameId === game.id && ctrl.data.isRunning,
-      },
+      key: game.id,
+      class: { mine: isMine, todo: myTurn },
       attrs: {
         href: `/${game.id}/${game.orient}`,
       },
     },
     [
+      h('div.row', { class: { turn: !isOver && !hostTurn } }, [
+        h(
+          'span.name-wrap',
+          usernameVNodes({
+            username: player.name,
+            title: player.title,
+            rank: player.rating && !player.provisional ? rankFromRating(player.rating) : undefined,
+            countryCode: player.countryCode,
+          }),
+        ),
+      ]),
       h(
         `span.mini-board.mini-board-${game.id}.parse-sfen.v-${game.variant}`,
         {
@@ -67,10 +65,31 @@ const miniPairing = (ctrl: SimulCtrl) => (pairing: Pairing) => {
         },
         h('div.sg-wrap'),
       ),
-      h(`div.vstext${hostOutcomeKls}`, [
-        h('div.top-row', resultFirstLine),
-        h('div.winner-row', resultWinner),
+      h('div.row', { class: { turn: hostTurn } }, [
+        h('span.name-wrap', [
+          isOver
+            ? result(pairing, isHost, isMine)
+            : myTurn
+              ? h('strong.my-turn', i18n('yourTurn'))
+              : isHost
+                ? i18n('you')
+                : ctrl.data.host.gameId === game.id
+                  ? i18n('hostIsHere')
+                  : i18n('host'),
+          ctrl.data.variants.length > 1 ? ` · ${i18nVariant(game.variant)}` : undefined,
+        ]),
       ]),
     ],
   );
+};
+
+const result = ({ game, hostColor }: Pairing, isHost: boolean, isMine: boolean): VNode => {
+  if (!game.winner)
+    return h('strong', game.status === status.ids.aborted ? i18n('gameAborted') : i18n('draw'));
+  const hostWon = game.winner === hostColor;
+  if (isHost || isMine) {
+    const won = hostWon === isHost;
+    return h(`strong.${won ? 'win' : 'loss'}`, won ? i18n('youWon') : i18n('youLost'));
+  }
+  return h(`strong.${hostWon ? 'win' : 'loss'}`, hostWon ? i18n('hostWon') : i18n('hostLost'));
 };

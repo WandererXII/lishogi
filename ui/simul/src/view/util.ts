@@ -9,6 +9,7 @@ export function player(p: SimulUser, ctrl: SimulCtrl): VNode {
   return h(
     'a.ulpt.user-link',
     {
+      class: { online: !!p.online },
       attrs: {
         href: `/@/${p.id}`,
         'data-user-title': p.title || '',

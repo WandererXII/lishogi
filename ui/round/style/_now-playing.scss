@@ -34,6 +34,11 @@
     .loss {
       color: theme.$c-bad;
     }
+
+    .ongoing {
+      margin: 0;
+      font-weight: normal;
+    }
   }
 
   .switcher {

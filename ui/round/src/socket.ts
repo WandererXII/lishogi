@@ -6,7 +6,7 @@ import throttle from 'common/throttle';
 import { wsVersion } from 'common/ws';
 import * as game from 'game';
 import type { Simul } from 'game/interfaces';
-import { i18n } from 'i18n';
+import { i18n, i18nFormat } from 'i18n';
 import type RoundController from './ctrl';
 import type { RoundData, Untyped } from './interfaces';
 import * as xhr from './xhr';
@@ -21,6 +21,14 @@ export interface RoundSocket extends Untyped {
   versionCheck(): void;
   sendLoading(typ: string, data?: any): void;
   receive(typ: string, data: any): boolean;
+}
+
+interface SimulScore {
+  id: string;
+  wins: number;
+  draws: number;
+  losses: number;
+  ongoing: number;
 }
 
 interface Incoming {
@@ -166,6 +174,17 @@ export function make(send: Socket.Send, ctrl: RoundController): RoundSocket {
           location.href = `/${gameId}`;
         }
       }
+    },
+    simulScore(score: SimulScore) {
+      if (ctrl.data.simul?.id !== score.id) return;
+      const set = (cls: string, text: string) => {
+        const el = document.querySelector(`.round__now-playing .simul .${cls}`);
+        if (el) el.textContent = text;
+      };
+      set('win', i18nFormat('nbWinsShort', score.wins));
+      set('draw', i18nFormat('nbDrawsShort', score.draws));
+      set('loss', i18nFormat('nbLossesShort', score.losses));
+      set('ongoing', i18nFormat('nbOngoingShort', score.ongoing));
     },
     simulEnd(simul: Simul) {
       loadCssPath('misc.modal');

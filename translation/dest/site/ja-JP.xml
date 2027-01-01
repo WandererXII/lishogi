@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s は %2$s と対局しました。</string>
 	<string name="xIsPlayingY">%1$s は今、%2$s と対局中です。</string>
 	<string name="xWon">%s の勝ち！</string>
-	<string name="xLost">%s が負けました！</string>
 	<string name="gameWasDraw">引き分けでした！</string>
 	<string name="winnerIsNotYetDecided">勝者はまだ決まっていません。</string>
 	<string name="gote">後手</string>
@@ -623,7 +622,7 @@
 	<string name="noSimulExplanation">この多面指しは存在しません</string>
 	<string name="returnToSimulHomepage">多面指しトップに戻る</string>
 	<string name="aboutSimul">多面指しでは、1 人が多数の相手と同時に対局します。</string>
-	<string name="aboutSimulRules">多面指しが始まると、全員がホスト（先手）と対局します。多面指しはすべての対局が終わった時に終了します。</string>
+	<string name="aboutSimulRules">多面指しが始まると、全員がホストと対局します。多面指しはすべての対局が終わった時に終了します。</string>
 	<string name="aboutSimulSettings">多面指しは非レート戦です。再対局、待った、持ち時間追加はできません。</string>
 	<string name="whenCreateSimul">多面指しを作成すると、同時に複数の相手と対局できます。</string>
 	<string name="simulVariantsHint">複数のルールを選ぶと、参加者がそれぞれ対局するルールを選べます。</string>
@@ -882,14 +881,6 @@
 	<string name="timeAlmostUp">残り時間わずか！</string>
 	<string name="gameAgainstX">%s との対局</string>
 	<string name="pageReload">ページをリロードする必要があります。</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="other">%s 人の参加希望者</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="other">%s 人の承認済み参加者</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">2人以上の対局者を承認したら、多面指しを開始できます。</string>
-	<string name="acceptRandomCandidate">参加希望者から無作為に1人を承認</string>
 	<string name="simulIsFull">満員</string>
 	<string name="exploreSiteAndHaveFun">サイトのいろいろな機能をお楽しみください :)</string>
 	<string name="hakoiriMusumeExplanation">駒をスライドさせて、王様を盤の下の出口から脱出させましょう。</string>

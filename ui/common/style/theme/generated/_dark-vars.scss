@@ -94,7 +94,6 @@ html {
   --text-shadow: #{none};
   --m-accent_alpha_neg40: #{color.adjust($c-accent,$alpha:-0.4)};
   --m-accent_alpha_neg50: #{color.adjust($c-accent,$alpha:-0.5)};
-  --m-accent_alpha_neg70: #{color.adjust($c-accent,$alpha:-0.7)};
   --m-accent_bg-box_mix_10: #{color.mix($c-accent,$c-bg-box,10%)};
   --m-accent_bg-box_mix_12: #{color.mix($c-accent,$c-bg-box,12%)};
   --m-accent_bg-box_mix_15: #{color.mix($c-accent,$c-bg-box,15%)};
@@ -138,6 +137,7 @@ html {
   --m-good_alpha_neg80: #{color.adjust($c-good,$alpha:-0.8)};
   --m-good_bg-box_mix_10: #{color.mix($c-good,$c-bg-box,10%)};
   --m-good_bg-box_mix_15: #{color.mix($c-good,$c-bg-box,15%)};
+  --m-good_bg-box_mix_35: #{color.mix($c-good,$c-bg-box,35%)};
   --m-good_bg-high_mix_80: #{color.mix($c-good,$c-bg-high,80%)};
   --m-good_darken_mix_50: #{color.mix($c-good,$c-darken,50%)};
   --m-good_darken_mix_85: #{color.mix($c-good,$c-darken,85%)};

@@ -1,0 +1,81 @@
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/theme';
+
+.simul__games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(215px, 100%), 1fr));
+  gap: 2rem 1.5rem;
+  padding: 2rem var(--box-padding);
+
+  .game {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: theme.$c-font;
+    border-radius: 6px;
+    outline: 2px solid transparent;
+    outline-offset: 6px;
+
+    &:hover {
+      outline-color: theme.$c-border;
+    }
+
+    &.mine,
+    &.todo {
+      outline-color: theme.$c-accent;
+    }
+  }
+
+  .mini-board {
+    margin: auto 0;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.6rem;
+
+    /* side to move */
+    &.turn::after {
+      content: '';
+      flex: 0 0 auto;
+      width: 0.9rem;
+      height: 0.9rem;
+      margin-right: 0.3rem;
+      border-radius: 50%;
+      background: theme.$c-good;
+    }
+
+    &:last-child {
+      color: theme.$c-font-dim;
+    }
+
+    .win {
+      color: theme.$c-good;
+    }
+
+    .loss {
+      color: theme.$c-bad;
+    }
+
+    .my-turn {
+      color: theme.$c-accent;
+    }
+  }
+
+  .name-wrap {
+    @extend %nowrap-ellipsis;
+
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .name {
+    font-weight: bold;
+  }
+
+  .flag {
+    vertical-align: middle;
+  }
+}

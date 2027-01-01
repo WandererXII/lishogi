@@ -31,7 +31,6 @@
 	<string name="xPlayedY">%1$s jogou contra %2$s</string>
 	<string name="xIsPlayingY">%1$s está jogando contra %2$s</string>
 	<string name="xWon">%s venceu!</string>
-	<string name="xLost">%s perdeu!</string>
 	<string name="gameWasDraw">A partida terminou em empate!</string>
 	<string name="winnerIsNotYetDecided">Ainda não há vencedor.</string>
 	<string name="gote">Gote</string>
@@ -655,7 +654,7 @@
 	<string name="noSimulExplanation">Esta simultânea não existe.</string>
 	<string name="returnToSimulHomepage">Voltar à página de simultâneas</string>
 	<string name="aboutSimul">A simultânea envolve um único jogador contra vários oponentes ao mesmo tempo.</string>
-	<string name="aboutSimulRules">No início da simultânea, cada jogador começa uma partida contra o simultanista, que joga como sente. A simultânea termina quando todas as partidas acabam.</string>
+	<string name="aboutSimulRules">No início da simultânea, cada jogador começa uma partida contra o simultanista. A simultânea termina quando todas as partidas acabam.</string>
 	<string name="aboutSimulSettings">As partidas das simultâneas são sempre amigáveis. Não é possível pedir revanche, desfazer lances nem adicionar tempo.</string>
 	<string name="whenCreateSimul">Quando cria uma simultânea, você joga com vários adversários ao mesmo tempo.</string>
 	<string name="simulVariantsHint">Se você selecionar diversas variantes, cada jogador poderá escolher qual delas jogar.</string>
@@ -919,16 +918,6 @@
 	<string name="timeAlmostUp">O tempo está quase acabando!</string>
 	<string name="gameAgainstX">Partida contra %s</string>
 	<string name="pageReload">É preciso recarregar a página</string>
-	<plurals name="nbCandidatePlayers">
-		<item quantity="one">%s candidato</item>
-		<item quantity="other">%s candidatos</item>
-	</plurals>
-	<plurals name="nbAcceptedPlayers">
-		<item quantity="one">%s jogador aceito</item>
-		<item quantity="other">%s jogadores aceitos</item>
-	</plurals>
-	<string name="acceptPlayersStartSimul">Você pode iniciar a simultânea assim que aceitar pelo menos dois jogadores.</string>
-	<string name="acceptRandomCandidate">Aceitar um candidato aleatório</string>
 	<string name="simulIsFull">Sem vagas</string>
 	<string name="exploreSiteAndHaveFun">Explore o site e divirta-se :)</string>
 	<string name="hakoiriMusumeExplanation">Deslize as peças para ajudar o rei a escapar pela abertura na parte de baixo do tabuleiro.</string>

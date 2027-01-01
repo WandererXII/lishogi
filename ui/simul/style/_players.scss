@@ -1,0 +1,155 @@
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/mixins';
+@use 'pkg:common/theme';
+
+.simul__players {
+  padding: 1.6rem var(--box-padding) 3rem;
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.4rem;
+    margin-bottom: 1rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1.25em;
+    }
+
+    span {
+      margin-left: 0.5em;
+      font-size: 0.85em;
+      color: theme.$c-font-dim;
+    }
+  }
+
+  button {
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .random {
+    padding: 0.5rem 0;
+    color: theme.$c-primary;
+
+    &:disabled {
+      color: theme.$c-font-dim;
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  .empty {
+    padding: 1rem 0;
+    color: theme.$c-font-dim;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    gap: 0.8rem;
+  }
+
+  .tile {
+    @include mixins.transition(background);
+
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    height: 4.8rem;
+    padding: 0 0.6rem 0 0.7rem;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px theme.$c-border;
+
+    &.accepted {
+      background: theme.$m-good_bg-box_mix_15;
+      box-shadow: inset 0 0 0 1px theme.$m-good_bg-box_mix_35;
+    }
+
+    &.me {
+      box-shadow: inset 0 0 0 2px theme.$c-primary;
+
+      .name {
+        font-weight: bold;
+      }
+    }
+  }
+
+  .who {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .user-link {
+    @extend %nowrap-ellipsis;
+
+    padding-right: 3px;
+
+    .line {
+      width: 1.2em;
+      margin-right: 0.3em;
+      text-align: left;
+    }
+  }
+
+  .sub {
+    @extend %nowrap-ellipsis;
+
+    padding-left: 1.65em;
+    font-size: 0.9em;
+    color: theme.$c-font-dim;
+  }
+
+  .ok {
+    color: theme.$c-good;
+  }
+
+  .decision {
+    display: grid;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-items: end;
+
+    button {
+      grid-area: 1 / 1;
+      padding: 0.6rem 0.55rem;
+      line-height: 1;
+      border-radius: 4px;
+    }
+
+    .off {
+      visibility: hidden;
+    }
+  }
+
+  .accept {
+    color: theme.$c-primary;
+    background: theme.$m-primary_bg-box_mix_12;
+
+    &:hover {
+      color: theme.$c-primary-over;
+      background: theme.$c-primary;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  }
+
+  .decline {
+    color: theme.$c-font-dim;
+
+    &:hover {
+      color: theme.$c-bad;
+    }
+  }
+}

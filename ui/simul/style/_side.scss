@@ -1,4 +1,6 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
 
 .simul__side {
@@ -12,6 +14,10 @@
 
       height: $chat-height;
       max-height: $chat-height;
+
+      @include breakpoint.breakpoint(uniboard.$mq-col1-uniboard) {
+        height: 20rem;
+      }
     }
   }
 }
