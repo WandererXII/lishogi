@@ -1,4 +1,8 @@
+import { initFieldsets } from 'common/fieldset';
+
 window.lishogi.ready.then(() => {
+  initFieldsets();
+
   document.querySelectorAll('main form .flatpickr').forEach(el => {
     window.flatpickr(el, {
       minDate: Date.now(),

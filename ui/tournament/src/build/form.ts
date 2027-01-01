@@ -1,3 +1,4 @@
+import { initFieldsets } from 'common/fieldset';
 import { createIconSelector, svgSprite } from 'common/icon-selector';
 
 window.lishogi.ready.then(() => {
@@ -41,14 +42,7 @@ window.lishogi.ready.then(() => {
       });
   });
 
-  document.querySelectorAll('.form-fieldset--toggle').forEach(fieldset => {
-    const toggle = () => fieldset.classList.toggle('form-fieldset--toggle-off');
-    const legend = fieldset.querySelector<HTMLElement>(':scope > legend');
-    legend?.addEventListener('click', toggle);
-    legend?.addEventListener('keypress', e => {
-      if (e.key === 'Enter') toggle();
-    });
-  });
+  initFieldsets();
 
   document
     .querySelectorAll<HTMLInputElement>('main form .flatpickr')

@@ -1,6 +1,10 @@
 @use 'pkg:common/abstract/extends';
 
 .simul-form {
+  button.submit {
+    min-width: 35%;
+  }
+
   .variants {
     display: flex;
     flex-flow: row wrap;

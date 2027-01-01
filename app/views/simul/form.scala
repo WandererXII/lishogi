@@ -57,69 +57,59 @@ object form {
 
   private def formContent(form: Form[SimulForm.Setup], teams: List[LightTeam])(implicit
       ctx: Context,
-  ) = {
-    import lila.simul.SimulForm._
+  ) =
     frag(
       globalError(form),
+      simulFields(form),
+      gameFields(form),
+      clockFields(form),
+      teams.nonEmpty option conditionFields(form, teams),
+      featuresFields(form),
+    )
+
+  private def simulFields(form: Form[SimulForm.Setup])(implicit ctx: Context) =
+    form3.fieldset(trans.simultaneousExhibition.txt(), toggle = true.some)(
+      form3.split(
+        form3.group(
+          form("name"),
+          trans.name(),
+          help = trans.inappropriateNameWarning().some,
+          half = true,
+        )(form3.input(_)),
+        form3.group(
+          form("estimatedStartAt"),
+          trans.estimatedStart(),
+          half = true,
+        )(form3.flatpickr(_)),
+      ),
       form3.group(
-        form("name"),
-        trans.name(),
-        help = trans.inappropriateNameWarning().some,
-      )(form3.input(_)),
+        form("text"),
+        trans.simulDescription(),
+        help = trans.anythingTellParticipants().some,
+      )(form3.textarea(_)(rows := 5)),
+    )
+
+  private def gameFields(form: Form[SimulForm.Setup])(implicit ctx: Context) =
+    form3.fieldset(trans.games.txt(), toggle = true.some)(
       form3.group(form("variants"), trans.simulVariantsHint()) { _ =>
-        frag(
-          div(cls := "variants")(
-            views.html.setup.filter.renderCheckboxes(
-              form,
-              "variants",
-              translatedVariantChoices,
-              checks = form.value
-                .fold(
-                  form.data.filter(_._1 startsWith "variants").map(_._2),
-                )(_.variants.map(_.toString))
-                .toSet,
-            ),
+        div(cls := "variants")(
+          views.html.setup.filter.renderCheckboxes(
+            form,
+            "variants",
+            translatedVariantChoices,
+            checks = form.value
+              .fold(
+                form.data.filter(_._1 startsWith "variants").map(_._2),
+              )(_.variants.map(_.toString))
+              .toSet,
           ),
         )
       },
       form3.split(
-        form3.group(
-          form("clockTime"),
-          trans.clockInitialTime(),
-          help = trans.simulClockHint().some,
-          half = true,
-        )(form3.select(_, clockTimes.map(min => (min, trans.nbMinutes.pluralSameTxt(min))))),
-        form3.group(
-          form("clockByoyomi"),
-          trans.clockByoyomi(),
-          half = true,
-        )(form3.select(_, translatedSeconds(clockByoyomi, forceSeconds = true))),
-      ),
-      form3.split(
-        form3.group(
-          form("clockIncrement"),
-          trans.clockIncrement(),
-          half = true,
-        )(form3.select(_, translatedSeconds(clockIncrements, forceSeconds = true))),
-        form3.group(
-          form("periods"),
-          trans.numberOfByoyomiPeriods(),
-          half = true,
-        )(form3.select(_, periods.map(v => (v, v.toString)))),
-      ),
-      form3.split(
-        form3.group(
-          form("clockExtra"),
-          trans.simulHostExtraTime(),
-          help = trans.simulAddExtraTime().some,
-          half = true,
-        )(
-          form3.select(_, clockExtras.map(min => (min, trans.nbMinutes.pluralSameTxt(min)))),
-        ),
         form3.group(form("color"), trans.hostColorForEachGame(), half = true)(
           form3.select(
             _,
-            colors.map { c =>
+            SimulForm.colors.map { c =>
               c -> (c match {
                 case "sente" =>
                   s"${standardColorName(shogi.Sente)}/${handicapColorName(shogi.Sente)}"
@@ -129,33 +119,73 @@ object form {
             },
           ),
         ),
-      ),
-      form3.split(
         form3.group(
           form("position"),
           trans.startPosition(),
           klass = "position",
           half = true,
-          help = frag(
-            views.html.tournament.form.positionInputHelp,
-          ).some,
+          help = views.html.tournament.form.positionInputHelp.some,
         )(form3.input(_)),
-        form3.group(
-          form("estimatedStartAt"),
-          trans.estimatedStart(),
-          half = true,
-        )(form3.flatpickr(_)),
       ),
-      teams.nonEmpty option form3.split(
+    )
+
+  private def clockFields(form: Form[SimulForm.Setup])(implicit ctx: Context) = {
+    import lila.simul.SimulForm._
+    form3.fieldset(trans.clock.txt(), toggle = true.some)(
+      form3.split(
+        form3.group(
+          form("clockTime"),
+          trans.clockInitialTime(),
+          help = trans.simulClockHint().some,
+          half = true,
+        )(form3.select(_, clockTimes.map(min => (min, trans.nbMinutes.pluralSameTxt(min))))),
+        form3.group(
+          form("clockExtra"),
+          trans.simulHostExtraTime(),
+          help = trans.simulAddExtraTime().some,
+          half = true,
+        )(
+          form3.select(_, clockExtras.map(min => (min, trans.nbMinutes.pluralSameTxt(min)))),
+        ),
+      ),
+      form3.split(
+        form3.group(
+          form("clockByoyomi"),
+          trans.clockByoyomi(),
+          half = true,
+        )(form3.select(_, translatedSeconds(clockByoyomi, forceSeconds = true))),
+        form3.group(
+          form("periods"),
+          trans.numberOfByoyomiPeriods(),
+          half = true,
+        )(form3.select(_, periods.map(v => (v, v.toString)))),
+      ),
+      form3.split(
+        form3.group(
+          form("clockIncrement"),
+          trans.clockIncrement(),
+          half = true,
+        )(form3.select(_, translatedSeconds(clockIncrements, forceSeconds = true))),
+      ),
+    )
+  }
+
+  private def conditionFields(form: Form[SimulForm.Setup], teams: List[LightTeam])(implicit
+      ctx: Context,
+  ) =
+    form3.fieldset(
+      trans.entryConditions.txt(),
+      toggle = (form("team").value.exists(_.nonEmpty) || form("team").hasErrors).some,
+    )(
+      form3.split(
         form3.group(form("team"), trans.onlyMembersOfTeam(), half = true)(
           form3.select(_, List(("", trans.noRestriction.txt())) ::: teams.map(_.pair)),
         ),
       ),
-      form3.group(
-        form("text"),
-        trans.simulDescription(),
-        help = trans.anythingTellParticipants().some,
-      )(form3.textarea(_)(rows := 10)),
+    )
+
+  private def featuresFields(form: Form[SimulForm.Setup])(implicit ctx: Context) =
+    form3.fieldset(trans.features.txt(), toggle = form("proMode").value.has("true").some)(
       form3.split(
         form3.checkbox(
           form("proMode"),
@@ -165,6 +195,4 @@ object form {
         ),
       ),
     )
-
-  }
 }
