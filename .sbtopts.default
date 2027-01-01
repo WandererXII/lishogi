@@ -1,6 +1,5 @@
 -J-Xms1g
 -J-Xmx2g
 -J-Xss1M
--J-XX:+UseG1GC
--J-XX:InitialCodeCacheSize=512m
--J-XX:ReservedCodeCacheSize=512m
+-J-XX:+UseParallelGC
+-J-XX:ReservedCodeCacheSize=256m
