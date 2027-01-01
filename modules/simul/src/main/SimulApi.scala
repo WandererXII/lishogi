@@ -226,6 +226,7 @@ final class SimulApi(
               _.finish(game.status, game.winnerUserId),
             )
             update(simul2) >>- {
+              publish() // the simul list shows the score
               if (simul2.isFinished) onComplete(simul2)
             }
           }

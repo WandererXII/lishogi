@@ -322,6 +322,7 @@ GET   /simul                                  controllers.Simul.home
 GET   /simul/new                              controllers.Simul.form
 POST  /simul/new                              controllers.Simul.create
 GET   /simul/reload                           controllers.Simul.homeReload
+GET   /simul/finished                         controllers.Simul.finished(page: Int ?= 1)
 GET   /simul/$id<\w{8}>                       controllers.Simul.show(id: String)
 GET   /simul/$id<\w{8}>/edit                  controllers.Simul.edit(id: String)
 POST  /simul/$id<\w{8}>/edit                  controllers.Simul.update(id: String)

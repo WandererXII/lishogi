@@ -23,32 +23,44 @@ final class Simul(
 
   val home = Open { implicit ctx =>
     pageHit
-    fetchSimuls(ctx.me) flatMap { case (((pending, created), started), finished) =>
-      Ok(html.simul.home(pending, created, started, finished)).fuccess
+    fetchHome map { case (((pending, created), started), finished) =>
+      Ok(html.simul.home(pending, created, started, finished))
     }
   }
 
   val apiList = Action.async {
-    fetchSimuls(none) flatMap { case (((pending, created), started), finished) =>
-      env.simul.jsonView.apiAll(pending, created, started, finished) map { json =>
-        Ok(json) as JSON
-      }
+    fetchCurrent(none) zip env.simul.repo.allFinishedFeaturable(20) flatMap {
+      case (((pending, created), started), finished) =>
+        env.simul.jsonView.apiAll(pending, created, started, finished) map { json =>
+          Ok(json) as JSON
+        }
     }
   }
 
   val homeReload = Open { implicit ctx =>
-    fetchSimuls(ctx.me) map { case (((pending, created), started), finished) =>
+    fetchHome map { case (((pending, created), started), finished) =>
       Ok(html.simul.homeInner(pending, created, started, finished))
     }
   }
 
-  private def fetchSimuls(me: Option[lila.user.User]) =
+  def finished(page: Int) =
+    Open { implicit ctx =>
+      Reasonable(page) {
+        env.simul.repo.finishedFeaturablePager(page) map { pag =>
+          Ok(html.simul.home.finished(pag))
+        }
+      }
+    }
+
+  private def fetchHome(implicit ctx: Context) =
+    fetchCurrent(ctx.me) zip env.simul.repo.finishedFeaturablePager(1)
+
+  private def fetchCurrent(me: Option[lila.user.User]) =
     me.?? { u =>
       env.simul.repo.findPending(u.id)
     } zip
       env.simul.allCreatedFeaturable.get {} zip
-      env.simul.repo.allStarted zip
-      env.simul.repo.allFinishedFeaturable(20)
+      env.simul.repo.allStarted
 
   def show(id: String) =
     Open { implicit ctx =>

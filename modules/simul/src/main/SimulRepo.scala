@@ -5,8 +5,10 @@ import reactivemongo.api.bson._
 import shogi.Status
 import shogi.variant.Variant
 
+import lila.common.paginator.Paginator
 import lila.db.BSON
 import lila.db.dsl._
+import lila.db.paginator.Adapter
 import lila.user.User
 
 final private[simul] class SimulRepo(simulColl: Coll)(implicit
@@ -111,6 +113,18 @@ final private[simul] class SimulRepo(simulColl: Coll)(implicit
       .sort($sort desc "finishedAt")
       .cursor[Simul]()
       .list(max)
+
+  def finishedFeaturablePager(page: Int): Fu[Paginator[Simul]] =
+    Paginator(
+      adapter = new Adapter[Simul](
+        collection = simulColl,
+        selector = finishedSelect ++ featurableSelect,
+        projection = none,
+        sort = $sort desc "finishedAt",
+      ),
+      currentPage = page,
+      maxPerPage = lila.common.config.MaxPerPage(20),
+    )
 
   def allNotFinished =
     simulColl.list[Simul]($doc("status" $ne SimulStatus.Finished.id))
