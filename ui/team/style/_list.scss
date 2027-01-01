@@ -42,23 +42,36 @@
     }
   }
 
-  .team-name {
-    font-size: 1.5em;
+  /* takes the remaining width, name and description are cut to a line each to keep rows equally high */
+  .subject {
+    width: 100%;
+    max-width: 0;
+  }
+
+  .team-name,
+  .team-desc {
+    @extend %nowrap-ellipsis;
+
     display: block;
-    margin-bottom: 0.3em;
+    line-height: 1.5; /* same height for every script */
+  }
+
+  .team-name {
+    font-size: 1.3em;
+    margin-bottom: 0.2em;
 
     &.mine {
       color: theme.$c-brag;
     }
   }
 
+  .team-desc {
+    min-height: 1.5em;
+    color: theme.$c-font-dim;
+  }
+
   .info {
     font-size: 0.9em;
-    white-space: nowrap;
-    display: none;
-
-    @include breakpoint.breakpoint(media-queries.$mq-x-small) {
-      display: table-cell;
-    }
+    text-align: right;
   }
 }

@@ -31,7 +31,10 @@ object list {
       main(cls := "team-list page-menu")(
         bits.menu("mine".some),
         div(cls := "page-menu__content box")(
-          div(cls := "box__top")(h1(myTeams())),
+          div(cls := "box__top")(
+            h1(myTeams()),
+            div(cls := "box__top__actions")(bits.newTeamButton),
+          ),
           table(cls := "slist slist-pad")(
             if (teams.nonEmpty) tbody(teams.map(bits.teamTr(_)))
             else noTeam(),
@@ -45,7 +48,10 @@ object list {
       main(cls := "team-list page-menu")(
         bits.menu("leader".some),
         div(cls := "page-menu__content box")(
-          div(cls := "box__top")(h1(teamsIlead())),
+          div(cls := "box__top")(
+            h1(teamsIlead()),
+            div(cls := "box__top__actions")(bits.newTeamButton),
+          ),
           table(cls := "slist slist-pad")(
             if (teams.nonEmpty) tbody(teams.map(bits.teamTr(_)))
             else noTeam(),
@@ -77,6 +83,7 @@ object list {
               st.form(cls := "search", action := routes.Team.search())(
                 input(st.name := "text", value := search, placeholder := trans.search.search.txt()),
               ),
+              bits.newTeamButton,
             ),
           ),
           table(cls := "slist slist-pad")(

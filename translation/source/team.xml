@@ -6,7 +6,7 @@
     <item quantity="other">%s members</item>
   </plurals>
   <string name="allTeams" comment="Tab in the teams menu showing every team.">All teams</string>
-  <string name="newTeam" comment="Creating a team: tab in the teams menu, heading of the creation form and its submit button.">New team</string>
+  <string name="newTeam" comment="Creating a team: button above the team lists, heading of the creation form and its submit button.">New team</string>
   <string name="myTeams" comment="Tab and page heading: teams the reader belongs to.">My teams</string>
   <string name="noTeamFound" comment="Shown in place of an empty team list.">No team found</string>
   <string name="joinTeam" comment="Imperative. Button to join a team, also the heading of the join request page where the team name follows directly.">Join team</string>

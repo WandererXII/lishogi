@@ -19,7 +19,7 @@ object form {
       moreJs = frag(infiniteScrollTag, captchaTag),
     ) {
       main(cls := "page-menu")(
-        bits.menu("form".some),
+        bits.menu(none),
         div(cls := "page-menu__content box box-pad")(
           h1(newTeam()),
           postForm(cls := "form3", action := routes.Team.create)(

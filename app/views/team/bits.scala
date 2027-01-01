@@ -36,12 +36,15 @@ object bits {
         a(cls := tab.active("all"), href := routes.Team.all())(
           allTeams(),
         ),
-        ctx.isAuth option
-          a(cls := tab.active("form"), href := routes.Team.form)(
-            newTeam(),
-          ),
       )
     }
+
+  private[team] def newTeamButton(implicit ctx: Context) =
+    ctx.isAuth option a(
+      href     := routes.Team.form,
+      cls      := "button button-green text",
+      dataIcon := Icons.createNew,
+    )(newTeam())
 
   private[team] def teamTr(t: lila.team.Team)(implicit ctx: Context) =
     tr(cls := "paginated")(
@@ -54,10 +57,10 @@ object bits {
           ),
           href := routes.Team.show(t.id),
         )(t.name),
-        shorten(t.description, 200),
+        div(cls := "team-desc")(shorten(t.description, 200)),
       ),
       td(cls := "info")(
-        p(nbMembers.plural(t.nbMembers, t.nbMembers.localize)),
+        nbMembers.plural(t.nbMembers, t.nbMembers.localize),
       ),
     )
 
