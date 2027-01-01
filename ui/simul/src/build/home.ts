@@ -15,10 +15,32 @@ function main(): void {
       const html = await rsp.text();
       if (id < shown) return;
       shown = id;
-      document.querySelector('.simul-list__content')!.innerHTML = html;
+      update(new DOMParser().parseFromString(html, 'text/html'));
       window.lishogi.pubsub.emit('content_loaded');
     } catch (_) {}
   });
+}
+
+function update(fresh: Document): void {
+  replace(fresh, '.simul-list__current');
+
+  // pages loaded by infinite scroll have to stay, so only add the newly finished simuls
+  const rowSel = '.simul-list__finished .paginated';
+  const rows = Array.from(document.querySelectorAll<HTMLElement>(rowSel));
+  if (!rows.length) {
+    replace(fresh, '.simul-list__finished');
+    return;
+  }
+  const known = new Set(rows.map(row => row.dataset.dedup));
+  const added = Array.from(fresh.querySelectorAll<HTMLElement>(rowSel)).filter(
+    row => !known.has(row.dataset.dedup),
+  );
+  rows[0].before(...added);
+}
+
+function replace(fresh: Document, sel: string): void {
+  const from = fresh.querySelector(sel);
+  if (from) document.querySelector(sel)?.replaceWith(from);
 }
 
 window.lishogi.registerModule(__bundlename__, main);
