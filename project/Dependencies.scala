@@ -14,13 +14,13 @@ object Dependencies {
   val autoconfig  = "io.methvin.play"    %% "autoconfig-macros"               % "0.3.2" % "provided"
   val commonsText = "org.apache.commons"  % "commons-text"                    % "1.15.0"
   val galimatias  = "io.mola.galimatias"  % "galimatias"                      % "0.2.2-NF"
-  val googleOAuth = "com.google.auth"     % "google-auth-library-oauth2-http" % "1.42.1"
+  val googleOAuth = "com.google.auth"     % "google-auth-library-oauth2-http" % "1.61.0"
   val hasher      = "com.roundeights"    %% "hasher"                          % "1.2.1"
   val jodaTime    = "joda-time"           % "joda-time"                       % "2.14.1"
-  val lettuce     = "io.lettuce"          % "lettuce-core"                    % "7.4.0.RELEASE"
+  val lettuce     = "io.lettuce"          % "lettuce-core"                    % "7.9.0.RELEASE"
   val scaffeine   = "com.github.blemale" %% "scaffeine"                       % "5.3.0" % "compile"
   val scalatags   = "com.lihaoyi"        %% "scalatags"                       % "0.13.1"
-  val shogi    = "io.github.wandererxii" %% "scalashogi" % "14.0.0"
+  val shogi    = "io.github.wandererxii" %% "scalashogi" % "14.0.1"
   val uaparser = "org.uaparser"          %% "uap-scala"  % "0.21.0"
 
   object play {
@@ -59,7 +59,7 @@ object Dependencies {
   }
 
   object reactivemongo {
-    val version = "1.1.0-RC17"
+    val version = "1.1.0-RC22"
 
     val driver = "org.reactivemongo" %% "reactivemongo"            % version
     val stream = "org.reactivemongo" %% "reactivemongo-akkastream" % version
@@ -76,7 +76,7 @@ object Dependencies {
   }
 
   object kamon {
-    val version = "2.7.5"
+    val version = "2.8.1"
 
     val core       = "io.kamon" %% "kamon-core"           % version
     val influxdb   = "io.kamon" %% "kamon-influxdb"       % version
