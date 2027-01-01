@@ -87,6 +87,7 @@
 
     .embed-wrap {
       max-width: calc(60vh * (16 / 9));
+      // biome-ignore lint/suspicious/noDuplicateProperties: fallback for browsers without min()
       max-width: min(calc(60vh * (16 / 9)), 80vw);
       margin: variables.$block-gap;
     }

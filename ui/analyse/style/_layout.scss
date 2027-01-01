@@ -10,10 +10,10 @@
     --main-max-width: calc(
       (
           100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
-            #{uniboard.$hands-gap} - #{2 *
-            local.$player-bar-height} - var(--study-modes-height, 0px)
-        ) /
-        12 * 9
+            #{uniboard.$hands-gap} - #{2 * local.$player-bar-height} -
+            var(--study-modes-height, 0px)
+        )
+        / 12 * 9
     );
 
     .analyse__board {
@@ -23,11 +23,15 @@
     &:has(.main-v-minishogi, .main-v-kyotoshogi) .analyse__board {
       width: calc(
         (
-            100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
-              #{uniboard.$hands-gap} - #{2 *
-              local.$player-bar-height} - var(--study-modes-height, 0px)
-          ) /
-          7 * 5 / 12 * 11
+          100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
+            #{uniboard.$hands-gap} -
+            #{2 * local.$player-bar-height} -
+            var(--study-modes-height, 0px)
+        ) /
+          7 *
+          5 /
+          12 *
+          11
       );
       max-width: 100vw;
     }
@@ -35,11 +39,15 @@
     &:has(.main-v-dobutsu) .analyse__board {
       width: calc(
         (
-            100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
-              #{uniboard.$hands-gap} - #{2 *
-              local.$player-bar-height} - var(--study-modes-height, 0px)
-          ) /
-          6 * 3 / 12 * 11
+          100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
+            #{uniboard.$hands-gap} -
+            #{2 * local.$player-bar-height} -
+            var(--study-modes-height, 0px)
+        ) /
+          6 *
+          3 /
+          12 *
+          11
       );
       max-width: 100vw;
     }
@@ -48,10 +56,10 @@
       --main-max-width: calc(
         (
             100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
-              #{uniboard.$hands-gap} - #{2 *
-              local.$player-bar-height} - var(--study-modes-height, 0px)
-          ) /
-          12 * 11
+              #{uniboard.$hands-gap} - #{2 * local.$player-bar-height} -
+              var(--study-modes-height, 0px)
+          )
+          / 12 * 11
       );
     }
   }

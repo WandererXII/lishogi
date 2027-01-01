@@ -54,15 +54,8 @@
       auto
       auto
       local.$col1-player-clock-height;
-    grid-template-areas:
-      '.' // for move confirm
-      'user-top'
-      'board'
-      'expi-bot'
-      'user-bot'
-      'controls'
-      'moves'
-      'kb-move';
+    grid-template-areas: '.' // for move confirm
+      'user-top' 'board' 'expi-bot' 'user-bot' 'controls' 'moves' 'kb-move';
 
     // Put clocks and players in the same grid cell.
     // This allows having a single cell column, instead of

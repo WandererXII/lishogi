@@ -4,8 +4,6 @@
 @use '../abstract/variables';
 @use '../theme/generated/theme';
 
-/* stylelint-disable */
-
 :root {
   --tagify-dd-color-primary: #{theme.$c-primary};
   --tagify-dd-bg-color: #{theme.$c-bg-box};
@@ -91,7 +89,6 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  border: 1px solid $tags-border-color;
   border: 1px solid var(--tags-border-color);
   border-radius: variables.$box-radius-size;
   padding: 0 0.25em;
@@ -129,7 +126,7 @@
         transparent 75%,
         transparent
       )
-      0/5px 5px;
+      0 / 5px 5px;
     box-shadow: none;
     filter: brightness(0.95);
   }
@@ -147,13 +144,11 @@
   }
 
   &:hover {
-    border-color: $tags-hover-border-color;
     border-color: var(--tags-hover-border-color);
   }
 
   &.tagify--focus {
     transition: 0s;
-    border-color: $tags-focus-border-color;
     border-color: var(--tags-focus-border-color);
   }
 
@@ -172,7 +167,6 @@
       }
 
       #{$self}__tag > div {
-        padding: $tag-pad;
         padding: var(--tag-pad);
 
         &::before {
@@ -230,7 +224,6 @@
       box-sizing: border-box;
       max-width: 100%;
       padding: 0.35rem 0.3rem 0.35rem 0.7rem;
-      color: $tag-text-color;
       color: var(--tag-text-color, $tag-text-color);
       line-height: inherit;
       border-radius: inherit;
@@ -315,7 +308,6 @@
       margin-right: 0;
       opacity: 0;
       transform: scale(0);
-      transition: $tag-hide-transition;
       transition: var(--tag-hide-transition, $tag-hide-transition);
       pointer-events: none;
 
@@ -338,7 +330,6 @@
           }
 
           &::before {
-            box-shadow: 0 0 0 $tag-inset-shadow-size $tag-invalid-bg inset !important;
             box-shadow: 0 0 0 var(--tag-inset-shadow-size, $tag-inset-shadow-size)
               var(--tag-invalid-bg, $tag-invalid-bg) inset !important;
             transition: 0.2s;
@@ -361,11 +352,9 @@
 
     &--editable {
       > div {
-        color: $tag-text-color--edit;
         color: var(--tag-text-color--edit, $tag-text-color--edit);
 
         &::before {
-          box-shadow: 0 0 0 2px $tag-hover inset !important;
           box-shadow: 0 0 0 2px var(--tag-hover, $tag-hover) inset !important;
         }
       }
@@ -382,7 +371,6 @@
       &.tagify--invalid {
         > div {
           &::before {
-            box-shadow: 0 0 0 2px $tag-invalid-color inset !important;
             box-shadow: 0 0 0 2px var(--tag-invalid-color, $tag-invalid-color) inset !important;
           }
         }
@@ -416,12 +404,10 @@
 
       &:hover {
         color: white;
-        background: $tag-remove-btn-bg--hover;
         background: var(--tag-remove-btn-bg--hover, $tag-remove-btn-bg--hover);
 
         + div {
           &::before {
-            box-shadow: 0 0 0 $tag-inset-shadow-size rgba($tag-remove, 0.3) inset !important;
             box-shadow: 0 0 0 var(--tag-inset-shadow-size, $tag-inset-shadow-size)
               var(--tag-remove-bg, rgba($tag-remove, 0.3)) inset !important;
             transition: 0.2s;
@@ -451,12 +437,10 @@
     display: inline-block;
     min-width: $placeholder-width;
     margin: $tagMargin;
-    padding: $tag-pad;
     padding: var(--tag-pad, $tag-pad);
     line-height: inherit;
     position: relative;
     white-space: pre-wrap;
-    color: $input-color;
     color: var(--input-color, $input-color);
     box-sizing: inherit;
 
@@ -481,18 +465,10 @@
 
       &::before {
         @include placeholder(false);
-
-        @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
-          display: none;
-        }
-        @supports (-ms-ime-align: auto) {
-          display: none;
-        }
       }
 
       &:empty {
         &::before {
-          color: $placeholder-color-focus;
           color: var(--placeholder-color-focus);
 
           @include placeholder(true);
@@ -517,7 +493,6 @@
       line-height: 1em;
       margin: auto 0;
       z-index: 1;
-      color: $placeholder-color;
       color: var(--placeholder-color);
       white-space: nowrap;
       pointer-events: none;
@@ -700,5 +675,3 @@
     }
   }
 }
-
-/* stylelint-enable */

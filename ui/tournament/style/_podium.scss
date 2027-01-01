@@ -47,6 +47,7 @@
   .third .trophy {
     height: 7em;
     width: 7em;
+    // biome-ignore lint/suspicious/noDuplicateProperties: fallback for the calc() width
     width: calc(1.1056 * 65px);
     background-image: functions.img-url('icons/trophy_bronze.svg');
   }

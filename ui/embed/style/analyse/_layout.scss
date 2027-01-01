@@ -40,9 +40,9 @@ $board-height: calc(100vh - 6rem - #{$moves-min-height});
   &.main-v-minishogi,
   &.main-v-kyotoshogi {
     grid-template-columns: min(
-      100%,
-      calc((#{$board-height} - #{uniboard.$hands-gap}) / 12 * 11 / 7 * 5)
-    );
+        100%,
+        calc((#{$board-height} - #{uniboard.$hands-gap}) / 12 * 11 / 7 * 5)
+      );
   }
 
   &.main-v-chushogi {

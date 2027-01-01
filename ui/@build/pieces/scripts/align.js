@@ -1,11 +1,11 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { JSDOM } from 'jsdom';
 import { svgPathBbox } from 'svg-path-bbox';
 
 // --- CONFIGURATION ---
 const INPUT_DIR = './assets/standard/ryoko_1kanji';
-const OUTPUT_DIR = INPUT_DIR + '/out';
+const OUTPUT_DIR = `${INPUT_DIR}/out`;
 const MARGIN = 7;
 // ---------------------
 
@@ -14,7 +14,7 @@ async function processSvgs() {
     fs.mkdirSync(OUTPUT_DIR);
   }
 
-  const files = fs.readdirSync(INPUT_DIR).filter((f) => f.endsWith('.svg'));
+  const files = fs.readdirSync(INPUT_DIR).filter(f => f.endsWith('.svg'));
 
   for (const filename of files) {
     const filePath = path.join(INPUT_DIR, filename);
@@ -31,7 +31,7 @@ async function processSvgs() {
     const viewBox = svgElement.getAttribute('viewBox')?.split(/\s+|,/).map(Number);
     const canvasHeight = viewBox
       ? viewBox[3]
-      : parseFloat(svgElement.getAttribute('height') || '0');
+      : Number.parseFloat(svgElement.getAttribute('height') || '0');
 
     if (!canvasHeight) {
       console.error(`Could not determine height for ${filename}`);
@@ -39,21 +39,21 @@ async function processSvgs() {
     }
 
     // Calculate the "ink" bounding box by checking all path elements
-    let minY = Infinity;
-    let maxY = -Infinity;
+    let minY = Number.POSITIVE_INFINITY;
+    let maxY = Number.NEGATIVE_INFINITY;
 
     const paths = svgElement.querySelectorAll('path');
-    paths.forEach((p) => {
+    paths.forEach(p => {
       const d = p.getAttribute('d');
       if (d) {
-        const [x0, y0, x1, y1] = svgPathBbox(d);
+        const [, y0, , y1] = svgPathBbox(d);
         if (y0 < minY) minY = y0;
         if (y1 > maxY) maxY = y1;
       }
     });
 
     // If no paths found, skip
-    if (minY === Infinity) continue;
+    if (minY === Number.POSITIVE_INFINITY) continue;
 
     let dy = 0;
 

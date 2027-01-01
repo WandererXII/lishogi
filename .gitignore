@@ -14,7 +14,6 @@ project/target/
 /public-prod/
 node_modules/
 tsconfig.tsbuildinfo
-.stylelintcache
 
 # logs
 logs

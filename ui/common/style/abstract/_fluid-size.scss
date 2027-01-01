@@ -19,8 +19,9 @@ $vp-max-width: 1200px;
 
       @media (min-width: $min-vw) {
         #{$prop}: calc(
-          #{$min-size} + #{strip-unit($max-size - $min-size)} *
-            ((100vw - #{$min-vw}) / #{strip-unit($max-vw - $min-vw)})
+          #{$min-size} +
+            #{strip-unit($max-size - $min-size)} *
+              ((100vw - #{$min-vw}) / #{strip-unit($max-vw - $min-vw)})
         );
       }
 

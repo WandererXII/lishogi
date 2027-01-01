@@ -30,14 +30,19 @@ $col3-uniboard-controls: 3rem;
 
 $col3-uniboard-main-max-width: calc(
   (100vw * var(--board-scale)) - #{$col3-uniboard-side-min} - #{variables.$block-gap * 2} -
-    #{$col3-uniboard-table-min} - 2 * var(--main-margin, 0px) - #{$scrollbar-width}
+    #{$col3-uniboard-table-min} -
+    2 * var(--main-margin, 0px) -
+    #{$scrollbar-width}
 );
 $col3-uniboard-main-max-height: calc(
   (
-      100vh * var(--board-scale) - #{variables.$site-header-outer-height} -
-        #{$col3-uniboard-controls}
-    ) /
-    12 * 11 / 9 * 11 + #{$hands-gap}
+    100vh * var(--board-scale) - #{variables.$site-header-outer-height} - #{$col3-uniboard-controls}
+  ) /
+    12 *
+    11 /
+    9 *
+    11 +
+    #{$hands-gap}
 );
 $col3-uniboard-main-size: Min(#{$col3-uniboard-main-max-width}, #{$col3-uniboard-main-max-height});
 
@@ -65,8 +70,9 @@ $eval-gauge-width: 7px;
 $move-index-width: 44px;
 
 $col2-uniboard-main-max-width: calc(
-  (100vw * var(--board-scale)) - #{variables.$block-gap * 2} - #{$col2-uniboard-table-min} - 2 *
-    var(--main-margin, 0px) - #{$scrollbar-width}
+  (100vw * var(--board-scale)) - #{variables.$block-gap * 2} - #{$col2-uniboard-table-min} -
+    2 * var(--main-margin, 0px) -
+    #{$scrollbar-width}
 );
 $col2-uniboard-main-max-height: $col3-uniboard-main-max-height;
 $col2-uniboard-main-size: Min(#{$col2-uniboard-main-max-width}, #{$col2-uniboard-main-max-height});
@@ -81,14 +87,16 @@ $col1-uniboard-controls: $col2-uniboard-controls;
 
 $col3-uniboard-main-max-width-no-hands: calc(
   (100vw * var(--board-scale)) - #{$col3-uniboard-side-min} - #{$big-block-gap * 2} -
-    #{$col3-uniboard-table-min} - 2 * var(--main-margin, 0px) - #{$scrollbar-width}
+    #{$col3-uniboard-table-min} -
+    2 * var(--main-margin, 0px) -
+    #{$scrollbar-width}
 );
 $col3-uniboard-main-max-height-no-hands: calc(
   (
-      100vh * var(--board-scale) - #{variables.$site-header-outer-height} -
-        #{$col3-uniboard-controls}
-    ) /
-    12 * 11
+    100vh * var(--board-scale) - #{variables.$site-header-outer-height} - #{$col3-uniboard-controls}
+  ) /
+    12 *
+    11
 );
 $col3-uniboard-main-size-no-hands: Min(
   #{$col3-uniboard-main-max-width-no-hands},
@@ -98,8 +106,9 @@ $col3-uniboard-main-size-no-hands: Min(
 // COL 2 - no hands
 
 $col2-uniboard-main-max-width-no-hands: calc(
-  (100vw * var(--board-scale)) - #{$big-block-gap * 2} - #{$col2-uniboard-table-min} - 2 *
-    var(--main-margin, 0px) - #{$scrollbar-width}
+  (100vw * var(--board-scale)) - #{$big-block-gap * 2} - #{$col2-uniboard-table-min} -
+    2 * var(--main-margin, 0px) -
+    #{$scrollbar-width}
 );
 $col2-uniboard-main-max-height-no-hands: $col3-uniboard-main-max-height-no-hands;
 $col2-uniboard-main-size-no-hands: Min(

@@ -11,8 +11,6 @@ on:
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'biome.json'
-      - '.stylelintrc.json'
-      - '.prettierignore'
       - '.editorconfig'
   pull_request:
     paths:
@@ -24,8 +22,6 @@ on:
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'biome.json'
-      - '.stylelintrc.json'
-      - '.prettierignore'
       - '.editorconfig'
 
 jobs:
@@ -44,7 +40,5 @@ jobs:
         run: pnpm ui:build
       - name: 'Type check'
         run: pnpm ui:type-check
-      - name: 'Lint'
-        run: pnpm ui:lint
-      - name: 'Format'
-        run: pnpm ui:format
+      - name: 'Lint and format'
+        run: pnpm ui:check

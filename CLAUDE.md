@@ -9,8 +9,8 @@
 ## UI (TypeScript, SCSS)
 
 - Build: `pnpm ui:build` (or `pnpm ui:build:watch`)
-- Check: `pnpm ui:type-check && pnpm ui:lint && pnpm ui:format`
-- Fix: `pnpm ui:lint:fix && pnpm ui:format:fix`
+- Check: `pnpm ui:type-check && pnpm ui:check`
+- Fix: `pnpm ui:check:fix`
 
 ## Generated files
 

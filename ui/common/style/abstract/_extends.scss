@@ -114,6 +114,7 @@
 %break-word-hard {
   overflow-wrap: break-word;
   word-break: break-all; /* support: firefox */
+  // biome-ignore lint/suspicious/noDuplicateProperties: falls back to break-all
   word-break: break-word;
 }
 %break-nope {

@@ -28,7 +28,7 @@
       @extend %box-radius;
 
       position: relative;
-      aspect-ratio: 16/9;
+      aspect-ratio: 16 / 9;
       object-fit: cover;
       margin-bottom: 0.5rem;
     }
@@ -42,6 +42,7 @@
         content: icons.$article;
         font-family: lishogi;
         font-size: 1rem;
+        // biome-ignore lint/suspicious/noDuplicateProperties: fallback for browsers without cqw
         font-size: 25cqw;
         width: 100%;
         justify-content: center;
