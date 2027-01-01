@@ -36,8 +36,8 @@ final class RateLimit[K](
         k,
         (_, prev) =>
           Option(prev) match {
-            case None                                      => cost       -> makeClearAt
-            case Some((a, clearAt)) if a < credits         => (a + cost) -> clearAt
+            case None if cost <= credits                   => cost       -> makeClearAt
+            case Some((a, clearAt)) if a + cost <= credits => (a + cost) -> clearAt
             case Some((_, clearAt)) if nowMillis > clearAt => cost       -> makeClearAt
             case _ =>
               accepted = false

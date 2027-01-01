@@ -693,6 +693,91 @@ final class StudyApi(
       addChapter(studyId, data, sticky)(who)
     }
 
+  /** API import: unlike the web import, reject (without creating any chapter) non-contributors,
+    * invalid notation, and imports exceeding the chapter limit.
+    */
+  def importNotationsApi(
+      studyId: Study.Id,
+      notations: List[String],
+  )(who: Who): Fu[Either[ImportNotationsError, List[Chapter.IdName]]] =
+    if (notations.isEmpty) fuccess(Left(ImportNotationsError.Invalid("No notation provided")))
+    else
+      // Pre-check capacity before parsing, so imports to a full study cost no CPU.
+      // The authoritative permission/capacity checks and the whole write loop run
+      // inside one sequencer task, so concurrent imports cannot interleave and
+      // produce partial imports or report another request's chapter IDs.
+      byId(studyId).flatMap {
+        case None => fuccess(Left(ImportNotationsError.NotFound))
+        case Some(_) =>
+          chapterRepo.countByStudyId(studyId).flatMap { count =>
+            if (count + notations.size > Study.maxChapters)
+              fuccess(Left(ImportNotationsError.StudyFull))
+            else
+              // isValid alone accepts comment-only text; require at least one move
+              notations.find(notation =>
+                !NotationImport(notation, Nil).toOption.exists(_.root.children.nodes.nonEmpty),
+              ) match {
+                case Some(notation) =>
+                  fuccess(
+                    Left(
+                      ImportNotationsError.Invalid(
+                        s"Invalid notation: ${notation.take(64)}",
+                      ),
+                    ),
+                  )
+                case None =>
+                  val datas = notations.map { notation =>
+                    ChapterMaker.Data(
+                      name = Chapter.Name(""),
+                      notation = notation.some,
+                      mode = ChapterMaker.Mode.Normal.key,
+                    )
+                  }
+                  sequenceStudyOption(studyId) { study =>
+                    if (!study.canContribute(who.u))
+                      fuccess[Option[Either[ImportNotationsError, List[Chapter.IdName]]]](
+                        Some(Left(ImportNotationsError.Forbidden)),
+                      )
+                    else
+                      chapterRepo.countByStudyId(study.id).flatMap { count =>
+                        if (count + datas.size > Study.maxChapters)
+                          fuccess[Option[Either[ImportNotationsError, List[Chapter.IdName]]]](
+                            Some(Left(ImportNotationsError.StudyFull)),
+                          )
+                        else addAll(study, datas, who, Nil).map(_.some)
+                      }
+                  } map { _.getOrElse(Left(ImportNotationsError.NotFound)) }
+              }
+          }
+      }
+
+  // Adds chapters one by one inside the current sequencer task, collecting the
+  // IDs as they are created. A None from makeAndAddChapter means the study
+  // filled up despite the pre-checks; stop instead of reporting a partial batch
+  // as a success.
+  private def addAll(
+      study: Study,
+      datas: List[ChapterMaker.Data],
+      who: Who,
+      acc: List[Chapter.IdName],
+  ): Fu[Either[ImportNotationsError, List[Chapter.IdName]]] =
+    datas match {
+      case Nil => fuccess(Right(acc.reverse))
+      case data :: rest =>
+        makeAndAddChapter(
+          study,
+          _ => false,
+          who,
+          data.initial option (_.isEmptyInitial),
+        ) { order =>
+          chapterMaker(study, data, order, who.u)
+        } flatMap {
+          case Some(chapter) =>
+            addAll(study, rest, who, Chapter.IdName(chapter.id, chapter.name) :: acc)
+          case None => fuccess(Left(ImportNotationsError.StudyFull))
+        }
+    }
+
   def doAddChapter(study: Study, chapter: Chapter, sticky: Boolean, who: Who) =
     chapterRepo.insert(chapter) >> {
       val newStudy = study withChapter chapter
@@ -915,4 +1000,12 @@ final class StudyApi(
     socket foreach { s =>
       f(s)(studyId)
     }
+}
+
+sealed trait ImportNotationsError
+object ImportNotationsError {
+  case object NotFound                extends ImportNotationsError
+  case object Forbidden               extends ImportNotationsError
+  case object StudyFull               extends ImportNotationsError
+  case class Invalid(message: String) extends ImportNotationsError
 }
