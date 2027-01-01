@@ -19,45 +19,44 @@ object lag {
       ),
     ) {
       main(cls := "box box-pad lag")(
-        h1(
-          isLishogiLagging(),
-          span(cls := "answer short")(
-            span(cls := "waiting")(measurementInProgressThreeDot()),
-            span(cls := "nope-nope none")(noAndYourNetworkIsGood()),
-            span(cls := "nope-yep none")(noAndYourNetworkIsBad()),
-            span(cls := "yep none")(yesItWillBeFixedSoon()),
-          ),
+        h1(isLishogiLagging()),
+        p(cls := "answer")(
+          span(cls := "waiting")(measurementInProgressThreeDot()),
+          span(cls := "nope-nope none")(noAndYourNetworkIsGood()),
+          span(cls := "nope-yep none")(noAndYourNetworkIsBad()),
+          span(cls := "yep none")(yesItWillBeFixedSoon()),
         ),
-        div(cls := "answer long")(
-          andNowTheLongAnswerLagComposedOfTwoValues(),
-        ),
+        p(cls := "intro")(andNowTheLongAnswerLagComposedOfTwoValues()),
         div(cls := "sections")(
-          st.section(cls := "server")(
-            h2(lishogiServerLatency()),
-            div(cls := "meter")(
-              canvas,
-            ),
-            p(
-              lishogiServerLatencyExplanation(),
-            ),
+          gauge(
+            "server",
+            lishogiServerLatency(),
+            serverLatencyInMs(),
+            lishogiServerLatencyExplanation(),
           ),
-          st.section(cls := "network")(
-            h2(networkBetweenLishogiAndYou()),
-            div(cls := "meter")(
-              canvas,
-            ),
-            p(
-              networkBetweenLishogiAndYouExplanation(),
-            ),
+          gauge(
+            "network",
+            networkBetweenLishogiAndYou(),
+            pingInMs(),
+            networkBetweenLishogiAndYouExplanation(),
           ),
         ),
-        div(cls := "last-word")(
-          p(youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername()),
-          h2(lagCompensation()),
-          p(
-            lagCompensationExplanation(),
-          ),
-        ),
+        p(cls := "tip")(youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername()),
+        h2(lagCompensation()),
+        p(lagCompensationExplanation()),
       )
     }
+
+  private def gauge(name: String, title: Frag, unit: Frag, explanation: Frag) =
+    st.section(cls := name)(
+      h2(title),
+      div(
+        div(cls := "meter")(
+          canvas,
+          strong(cls := "value")("–"),
+        ),
+        div(cls := "unit")(unit),
+      ),
+      p(explanation),
+    )
 }

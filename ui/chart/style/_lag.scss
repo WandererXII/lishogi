@@ -1,58 +1,106 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/media-queries';
+@use 'pkg:common/theme';
 
 .lag {
-  h1 .answer {
-    display: block;
-    font-size: 0.7em;
-    margin-top: 1em;
-  }
-
-  .answer.long {
-    margin: 3em 0;
-    text-align: center;
-  }
-
-  .sections {
-    display: flex;
-    flex-flow: row wrap;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 3rem;
-  }
-
-  section {
-    @extend %flex-column;
-
-    flex: 0 1 45%;
-    align-items: center;
-    text-align: justify;
-  }
-
-  .meter {
-    width: 300px;
-    height: 300px;
-
-    @include breakpoint.breakpoint(media-queries.$mq-xx-small) {
-      width: 350px;
-      height: 350px;
-    }
-  }
-
-  p {
-    margin: 1em 0;
+  h1 {
+    margin-bottom: 1rem;
   }
 
   h2 {
-    font-size: 1.5em;
+    font-size: 1.6em;
   }
 
-  .last-word {
-    margin-top: 3em;
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
 
-    h2 {
-      margin-top: 2em;
+  .answer {
+    font-size: 1.4em;
+
+    span::before {
+      content: '';
+      display: inline-block;
+      width: 0.6em;
+      height: 0.6em;
+      margin-inline-end: 0.6em;
+      border-radius: 50%;
+      background: theme.$c-font-dimmer;
     }
+
+    .nope-nope::before {
+      background: theme.$c-good;
+    }
+
+    .nope-yep::before {
+      background: theme.$c-warn;
+    }
+
+    .yep::before {
+      background: theme.$c-bad;
+    }
+  }
+
+  .intro {
+    margin: 3rem 0 1.5rem;
+  }
+
+  .sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1.5rem;
+  }
+
+  section {
+    @extend %box-radius;
+
+    /* title, gauge and text line up between the sections */
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    padding: 2rem;
+    border: 1px solid theme.$c-border;
+    text-align: center;
+
+    p {
+      text-align: start;
+    }
+  }
+
+  .meter {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1.8;
+    margin: 0 auto;
+
+    /* keeps the default canvas width from stretching the section */
+    canvas {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .value {
+    position: absolute;
+    inset: auto 0 0;
+    color: theme.$c-font-clear;
+    font-size: 3.2em;
+    font-weight: normal;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .unit,
+  .tip {
+    color: theme.$c-font-dim;
+  }
+
+  .tip {
+    margin: 1.5rem 0 3rem;
+  }
+
+  h2 + p {
+    margin-top: 1rem;
   }
 }
