@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">Cette simultanée n\'existe pas.</string>
 	<string name="returnToSimulHomepage">Retour aux parties simultanées</string>
 	<string name="aboutSimul">Dans une simultanée, un seul joueur affronte plusieurs adversaires à la fois.</string>
-	<string name="aboutSimulImage">Face à 50 adversaires, Fischer a remporté 47 victoires, fait 2 nulles et subi 1 défaite.</string>
-	<string name="aboutSimulRealLife">Le principe s’inspire des simultanées en présentiel, où l’hôte passe de table en table pour jouer un coup à la fois.</string>
 	<string name="aboutSimulRules">Quand la simultanée commence, chaque joueur débute une partie contre l\'hôte, qui joue sente. La simultanée prend fin lorsque toutes les parties sont terminées.</string>
 	<string name="aboutSimulSettings">Les parties simultanées sont toujours amicales. Les revanches, l\'annulation de coups et la possibilité de donner du temps sont désactivées.</string>
 	<string name="whenCreateSimul">Lorsque vous créez une simultanée, vous affrontez plusieurs adversaires à la fois.</string>
@@ -1114,7 +1112,6 @@
 	<string name="nbDrawsShort">%s N</string>
 	<string name="nbLossesShort">%s D</string>
 	<string name="nbOngoingShort">%s en cours</string>
-	<string name="aboutSimulImageAlt">Bobby Fischer joue une simultanée en public</string>
 	<string name="postEdited">modifié</string>
 	<string name="deleteTopic">Supprimer le sujet</string>
 	<string name="deleteTopicConfirm">Supprimer le sujet et toutes ses réponses ?</string>

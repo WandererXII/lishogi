@@ -623,8 +623,6 @@
 	<string name="noSimulExplanation">ไม่มีมหกรรมไซมัลเทเนียสนี้</string>
 	<string name="returnToSimulHomepage">กลับสู่หน้าหลักไซมัล</string>
 	<string name="aboutSimul">ไซมัล หมายถึง ผู้เล่นเดี่ยวเล่นกับผู้เล่นหลายคนในครั้งเดียว</string>
-	<string name="aboutSimulImage">จาก 50 คู่แข่ง, ฟิสเชอร์ ชนะ 47, เสมอ 2 และ แพ้ 1</string>
-	<string name="aboutSimulRealLife">ได้ความคิดมาจากการแข่งขันระดับโลกของจริง ในเกมจริงสิ่งนี้หมายถึง โฮสต์ไซมัลจะย้ายจากโต๊ะหนึ่งไปอีกโต๊ะหนึ่ง เพื่อทำการเดินหนึ่งครั้ง</string>
 	<string name="aboutSimulRules">เมื่อไซมัลเริ่มต้น ผู้เล่นทุกคนจะเล่นเกมกับโฮสต์ผู้ซึ่งจะเล่นเป็นฝ่ายสีขาว ไซมัลจะจบเมื่อทุกเกมจบอย่างสมบูรณ์</string>
 	<string name="aboutSimulSettings">ไซมัลจะใช้การเล่นแบบธรรมดา  การขอเล่นอีกครั้ง, การเดินใหม่, หรือ \"เพิ่มเวลา\" จะไม่อนุญาตให้ใช้</string>
 	<string name="whenCreateSimul">เมื่อคุณสร้างไซมัล คุณจะได้เล่นกับหลายผู้เล่นในครั้งเดียว</string>
@@ -1072,7 +1070,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

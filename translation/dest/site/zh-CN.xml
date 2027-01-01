@@ -623,8 +623,6 @@
 	<string name="noSimulExplanation">该车轮战不存在。</string>
 	<string name="returnToSimulHomepage">返回车轮战主页</string>
 	<string name="aboutSimul">在车轮战中，一名棋手同时与多名对手对弈。</string>
-	<string name="aboutSimulImage">菲舍尔同时迎战 50 位对手，取得了 47 胜、2 和、1 负的战绩。</string>
-	<string name="aboutSimulRealLife">这种形式源于线下的车轮战。主将依次走到各张棋桌前，每局走一手棋。</string>
 	<string name="aboutSimulRules">车轮战开始时，每位参赛者都与主将对弈，主将为先手。所有对局结束后，车轮战随之结束。</string>
 	<string name="aboutSimulSettings">车轮战均为休闲对局，不能要求再来一局、悔棋或给对手加时。</string>
 	<string name="whenCreateSimul">发起车轮战后，您就可以同时与多名棋手对弈。</string>
@@ -1078,7 +1076,6 @@
 	<string name="nbDrawsShort">%s 和</string>
 	<string name="nbLossesShort">%s 负</string>
 	<string name="nbOngoingShort">%s 局进行中</string>
-	<string name="aboutSimulImageAlt">鲍比·菲舍尔在现场进行车轮战</string>
 	<string name="postEdited">编辑于</string>
 	<string name="deleteTopic">删除主题</string>
 	<string name="deleteTopicConfirm">确定要删除整个主题及其所有回复吗？</string>

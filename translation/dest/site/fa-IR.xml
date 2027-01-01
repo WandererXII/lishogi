@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">نمایش همزمان برای نمایش وجود ندارد</string>
 	<string name="returnToSimulHomepage">برگشت به صحفه اصلی نمایش های همزمان</string>
 	<string name="aboutSimul">نمایش هم زمان، بازی هم زمان یک نفر با چندین حریف است.</string>
-	<string name="aboutSimulImage">از ۵۰ بازی فیشر موفق به کسب ۴۷ برد و ۲ تساوی و یک باخت شد.</string>
-	<string name="aboutSimulRealLife">این مفهوم از رویدادهای واقعی الهام گرفته شده است. در آن جا میزبان میز به میز برای انجام حرکت خود، حرکت می کند.</string>
 	<string name="aboutSimulRules">وقتی نمایش همزمان شروع شود، هر بازیکن یک بازی را با میزبان که با مهره سفید بازی میکند آغاز میکند. نمایش وقتی تمام می شود که تمام بازی ها تمام شده باشند.</string>
 	<string name="aboutSimulSettings">نمایش های همزمان همیشه غیر رسمی هستند. بازی دوباره، پس گرفتن حرکت و اضافه کردن زمان غیرفعال شده اند.</string>
 	<string name="whenCreateSimul">وقتی یک نمایش همزمان ایجاد میکنید باید با چند نفر همزمان بازی کنید.</string>
@@ -1114,7 +1112,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

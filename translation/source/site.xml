@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation" comment="Text on the simul not found error page.">This simultaneous exhibition does not exist.</string>
 	<string name="returnToSimulHomepage" comment="Link on the simul not found page, back to the simul list.">Return to simul homepage</string>
 	<string name="aboutSimul" comment="Intro sentence in the side panel of the simul list page, also its link preview description. Simul = simultaneous exhibition.">Simuls involve a single player facing several players at once.</string>
-	<string name="aboutSimulImage" comment="Caption under a 1964 photo of chess champion Bobby Fischer giving a simultaneous exhibition; shown after the year in brackets.">Out of 50 opponents, Fischer won 47 games, drew 2 and lost 1.</string>
-	<string name="aboutSimulRealLife" comment="Explanation on the simul list page: online simuls copy real-life exhibitions, where the host walks between boards making one move at each.">The concept is taken from real world events. In real life, this involves the simul host moving from table to table to play a single move.</string>
 	<string name="aboutSimulRules" comment="Explanation on the simul list page. Sente is the shogi side that moves first.">When the simul starts, every player starts a game with the host, who starts as sente. The simul ends when all games are complete.</string>
 	<string name="aboutSimulSettings" comment="Explanation on the simul list page. Casual means unrated; takeback is undoing a move; adding time means giving the opponent extra clock time.">Simuls are always casual. Rematches, takebacks and adding time are disabled.</string>
 	<string name="whenCreateSimul" comment="Intro text at the top of the new simul form. Simul = simultaneous exhibition.">When you create a Simul, you get to play several players at once.</string>
@@ -1121,7 +1119,6 @@
 	<string name="nbDrawsShort" comment="Score of a simul host while playing. %s is a number, D stands for draws. Keep very short.">%s D</string>
 	<string name="nbLossesShort" comment="Score of a simul host while playing. %s is a number, L stands for losses. Keep very short.">%s L</string>
 	<string name="nbOngoingShort" comment="Follows the score of a simul host while playing. %s is the number of unfinished games. Keep short.">%s ongoing</string>
-	<string name="aboutSimulImageAlt" comment="Alternative text of a photo from 1964 of chess champion Bobby Fischer giving a simultaneous exhibition. IRL: in real life.">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited" comment="Forum post header, lowercase, followed by a relative time such as '3 days ago'.">edited</string>
 	<string name="deleteTopic" comment="Tooltip on a button in the first post of a forum topic. Imperative.">Delete topic</string>
 	<string name="deleteTopicConfirm" comment="Confirmation question before deleting a forum topic.">Delete the whole topic with all its replies?</string>

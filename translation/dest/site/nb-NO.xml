@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">Denne simultanoppvisningen eksisterer ikke.</string>
 	<string name="returnToSimulHomepage">Returner til simultanhjemmesiden</string>
 	<string name="aboutSimul">Simultaner består av en enkelt spiller som spiller mot flere spillere samtidig.</string>
-	<string name="aboutSimulImage">Mot 50 motstandere vant Fischer 47 partier, spilte to remis og tapte ett.</string>
-	<string name="aboutSimulRealLife">Konseptet er tatt fra virkelige oppvisninger. I disse oppvisningene beveger den som gjør oppvisning seg fra brett til brett for å gjøre enkelttrekk.</string>
 	<string name="aboutSimulRules">Når simultanen begynner, starter hver spiller et parti med verten. Simultanen avsluttes når alle partiene er ferdige.</string>
 	<string name="aboutSimulSettings">Simultaner er alltid uformelle. Omkamper, angring og ekstra tid er ikke lov.</string>
 	<string name="whenCreateSimul">Når du oppretter en simultan, får du spille mot flere spillere samtidig.</string>
@@ -1114,7 +1112,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

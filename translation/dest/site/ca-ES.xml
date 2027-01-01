@@ -658,8 +658,6 @@ en %3$s</string>
 	<string name="noSimulExplanation">Aquesta simultània no existeix.</string>
 	<string name="returnToSimulHomepage">Torna a la pàgina principal de simultànies</string>
 	<string name="aboutSimul">Les simultànies suposen enfrontar-se a més d\'un jugador alhora.</string>
-	<string name="aboutSimulImage">Contra 50 contrincants, Fischer va obtenir 47 victòries, 2 taules i 1 derrota.</string>
-	<string name="aboutSimulRealLife">La idea està presa d\'esdeveniments presencials. En aquests esdeveniments, l\'amfitrió s\'ha d\'anar movent de taula en taula per fer cada moviment.</string>
 	<string name="aboutSimulRules">Quan comencen les simultànies, cada jugador comença la partida amb l\'amfitrió, que  té les blanques. L\'exibició acaba quan s\'han completat totes les partides.</string>
 	<string name="aboutSimulSettings">Les simultànies són sempre amistoses. Les opcions de revenja, desfer la jugada i donar més temps estan desactivades.</string>
 	<string name="whenCreateSimul">Quan crees una exhibició de simultànies, has de jugar amb diversos jugadors alhora.</string>
@@ -1117,7 +1115,6 @@ en %3$s</string>
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

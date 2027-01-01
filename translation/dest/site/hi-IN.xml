@@ -656,8 +656,6 @@
 	<string name="noSimulExplanation">यह एकसमयी प्रदर्शनी मौजूद नहीं है</string>
 	<string name="returnToSimulHomepage">सिमुल के मुख्य पृष्ठ पर जाएं</string>
 	<string name="aboutSimul">सिमुल मैं एक खिलाडी अनेक खिलाडियों के विरुद्थ होता है।</string>
-	<string name="aboutSimulImage">50 प्रतिद्वंदियों में से फिशर (Fischer) ने 47 खेल जीते, 2 ड्रॉ किए और 1 हारा।</string>
-	<string name="aboutSimulRealLife">यह कांसेप्ट असली दुनिया की घटनाओं से लिया गया है। असली जिंदगी मैं सिमुल का मेजबान एक टेबल से दूसरी टेबल जाकर हर एक चाल चलता है।</string>
 	<string name="aboutSimulRules">जब सिमुल आरम्भ होता है तब हर खिलाडी एक खेल आरम्भ करता है जिसे सेंटे (sente) खेलने को दिया जाता है। सिमुल तब समाप्त हो जाता है जब सारे खेलों का अंत हो जाता है।</string>
 	<string name="aboutSimulSettings">सिमुल हमेशा आकास्मिक होते हैं। फिर से खेलने, चाल वापस लेने और अधिक समय प्रदान करने के विकलब बंद होते हैं।</string>
 	<string name="whenCreateSimul">जब आप सिमुल बनाते हैं तो आपको कई खिलाडियों के साथ एक साथ खेलने का मौका मिलता है।</string>
@@ -1115,7 +1113,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

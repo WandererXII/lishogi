@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">Esta simultânea não existe.</string>
 	<string name="returnToSimulHomepage">Voltar à página de simultâneas</string>
 	<string name="aboutSimul">A simultânea envolve um único jogador contra vários oponentes ao mesmo tempo.</string>
-	<string name="aboutSimulImage">Contra 50 adversários, Fischer venceu 47 partidas, empatou 2 e perdeu 1.</string>
-	<string name="aboutSimulRealLife">A ideia vem das simultâneas presenciais, em que o simultanista passa de mesa em mesa e faz um lance em cada tabuleiro.</string>
 	<string name="aboutSimulRules">No início da simultânea, cada jogador começa uma partida contra o simultanista, que joga como sente. A simultânea termina quando todas as partidas acabam.</string>
 	<string name="aboutSimulSettings">As partidas das simultâneas são sempre amigáveis. Não é possível pedir revanche, desfazer lances nem adicionar tempo.</string>
 	<string name="whenCreateSimul">Quando cria uma simultânea, você joga com vários adversários ao mesmo tempo.</string>
@@ -1114,7 +1112,6 @@
 	<string name="nbDrawsShort">%s E</string>
 	<string name="nbLossesShort">%s D</string>
 	<string name="nbOngoingShort">%s em curso</string>
-	<string name="aboutSimulImageAlt">Simultânea presencial com Bobby Fischer</string>
 	<string name="postEdited">editada</string>
 	<string name="deleteTopic">Excluir tópico</string>
 	<string name="deleteTopicConfirm">Excluir o tópico inteiro com todas as respostas?</string>

@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">Ez a szimultán játék nem létezik.</string>
 	<string name="returnToSimulHomepage">Visszatérés a szimultán játékok főoldalára</string>
 	<string name="aboutSimul">A szimultán játékban egy játékos játszik több ellen.</string>
-	<string name="aboutSimulImage">50 ellenfél ellen, Fisher 47-szer nyert, kétszer játszott döntetlent és egyszer vesztett</string>
-	<string name="aboutSimulRealLife">Ez a fejlesztés a való életre alapoz, ahol a szimultán játékos táblától tábláig megy és egy lépést tesz.</string>
 	<string name="aboutSimulRules">Minden játékos a szimultánt adó játékos ellen játszik, aki a világos bábukat vezeti. A szimultán akkor ér véget, amikor az összes játszma befejeződik.</string>
 	<string name="aboutSimulSettings">A szimultán játékok mindig fixáltak. Visszavágó, visszalépés és több idő adás funkciók nem elérhetőek.</string>
 	<string name="whenCreateSimul">Ha egy szimultánt hozol létre, több játékos ellen fogsz játszani.</string>
@@ -1114,7 +1112,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

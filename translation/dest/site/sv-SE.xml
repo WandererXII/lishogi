@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">Denna simultanmatch existerar inte.</string>
 	<string name="returnToSimulHomepage">Återvänd till hemsidan för simultan</string>
 	<string name="aboutSimul">Simultan går ut på att en spelare möter flera spelare samtidigt.</string>
-	<string name="aboutSimulImage">Av totalt 50 partier vann Fischer 47, spelade två remier och förlorade ett.</string>
-	<string name="aboutSimulRealLife">Konceptet är taget från verkliga evenemang. I verkligheten involverar det att simultan-värden rör sig från bord till bord för att göra sina drag.</string>
 	<string name="aboutSimulRules">När simultanmatchen börjar startar varje spelare ett parti med värden som spelar vit i alla partier.  Simultanmatchen slutar när alla partier är avklarade.</string>
 	<string name="aboutSimulSettings">Simultanpartier är alltid orankade. Returmatch, ångerdrag och \"extratid\" är inaktiverat.</string>
 	<string name="whenCreateSimul">När du skapar en simultan får du spela mot flera spelare samtidigt.</string>
@@ -1114,7 +1112,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

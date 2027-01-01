@@ -623,8 +623,6 @@
 	<string name="noSimulExplanation">この多面指しは存在しません</string>
 	<string name="returnToSimulHomepage">多面指しトップに戻る</string>
 	<string name="aboutSimul">多面指しでは、1 人が多数の相手と同時に対局します。</string>
-	<string name="aboutSimulImage">この時フィッシャーは 50 人と対局して 47 勝 2 分 1 敗でした。</string>
-	<string name="aboutSimulRealLife">実際の多面指しと同じ仕組みです。対面では、ホストが各対局者の盤を順に回って1手ずつ指します。</string>
 	<string name="aboutSimulRules">多面指しが始まると、全員がホスト（先手）と対局します。多面指しはすべての対局が終わった時に終了します。</string>
 	<string name="aboutSimulSettings">多面指しは非レート戦です。再対局、待った、持ち時間追加はできません。</string>
 	<string name="whenCreateSimul">多面指しを作成すると、同時に複数の相手と対局できます。</string>
@@ -1072,7 +1070,6 @@
 	<string name="nbDrawsShort">%s分</string>
 	<string name="nbLossesShort">%s敗</string>
 	<string name="nbOngoingShort">残り%s局</string>
-	<string name="aboutSimulImageAlt">ボビー・フィッシャーが対面で多面指しをする様子</string>
 	<string name="postEdited">編集済み</string>
 	<string name="deleteTopic">トピックを削除</string>
 	<string name="deleteTopicConfirm">すべての返信を含めてトピック全体を削除しますか？</string>

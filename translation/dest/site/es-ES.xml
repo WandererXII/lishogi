@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">Esta simultánea no existe.</string>
 	<string name="returnToSimulHomepage">Volver a la página de simultáneas</string>
 	<string name="aboutSimul">En las simultáneas, un jugador se enfrenta a varios oponentes al mismo tiempo.</string>
-	<string name="aboutSimulImage">De las 50 partidas, Fischer ganó 47, empató 2 y perdió 1.</string>
-	<string name="aboutSimulRealLife">Las simultáneas se inspiran en las exhibiciones presenciales, en las que el anfitrión va de mesa en mesa y hace una jugada en cada tablero.</string>
 	<string name="aboutSimulRules">Al comenzar la simultánea, cada participante inicia una partida contra el anfitrión, que juega como sente. La simultánea termina cuando finalizan todas las partidas.</string>
 	<string name="aboutSimulSettings">Las partidas de las simultáneas son siempre amistosas. No se puede pedir la revancha, deshacer jugadas ni añadir tiempo.</string>
 	<string name="whenCreateSimul">Al crear una simultánea, puede enfrentarse a varios jugadores a la vez.</string>
@@ -1114,7 +1112,6 @@
 	<string name="nbDrawsShort">%s T</string>
 	<string name="nbLossesShort">%s D</string>
 	<string name="nbOngoingShort">%s en curso</string>
-	<string name="aboutSimulImageAlt">Bobby Fischer en una exhibición presencial de simultáneas</string>
 	<string name="postEdited">editado</string>
 	<string name="deleteTopic">Eliminar tema</string>
 	<string name="deleteTopicConfirm">¿Quiere eliminar todo el tema con sus respuestas?</string>

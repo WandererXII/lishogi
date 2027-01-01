@@ -783,8 +783,6 @@
 	<string name="noSimulExplanation">معرض هذه التزامنية غير موجود.</string>
 	<string name="returnToSimulHomepage">العودة لصفحة التزامنية</string>
 	<string name="aboutSimul">التزامنيات هي لاعب واحد يواجه عدة خصوم في وقت واحد.</string>
-	<string name="aboutSimulImage">مع 50 خصماً, فاز فيشر بـ 47 مباراة, تعادل في اثنتين, وخسر واحدة.</string>
-	<string name="aboutSimulRealLife">تم أخذ مفهوم التزامنيات من أحداث الحياة الواقعية. حيث ينتقل المضيف من طاولة لأخرى للعب.</string>
 	<string name="aboutSimulRules">عندما تبدأ التزامنية، يبدأ كل لاعب مباراة مع المضيف، حيث يلعب المضيف بالقطع البيضاء. تنتهي التزامنية بإنتهاء جميع المبارايات.</string>
 	<string name="aboutSimulSettings">التزامنيات دائما عفوية. لا يمكن استرجاع النقلات، أضافة الوقت، او حتى طلب لعبة أخرى.</string>
 	<string name="whenCreateSimul">عندما تنشيء تزامنية، يمكنك اللعب مع عدة لاعبين في وقت واحد.</string>
@@ -1282,7 +1280,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

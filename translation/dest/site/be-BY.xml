@@ -719,8 +719,6 @@
 	<string name="noSimulExplanation">Гэтай адначасовай выставы не існуе.</string>
 	<string name="returnToSimulHomepage">Да асноўнай старонкі</string>
 	<string name="aboutSimul">Сеанс адначасовай гульні – рэжым, калі адзін гулец супрацьстаіць некалькімі супраціўнікамі адначасова.</string>
-	<string name="aboutSimulImage">Фішэр гуляў адначасова з 50 супернікамі: ён перамог у 47 гульнях, сцярпеў паразу ў адной і дзве згуляў унічыю.</string>
-	<string name="aboutSimulRealLife">Такія гульні праводзяцца і «ужывую»: сеансёр ходзіць ад стала да стала, робячы хады.</string>
 	<string name="aboutSimulRules">Калі пачынаецца сеанс адначасовай гульні, кожны ўдзельнік гуляе асобную партыю з сеансёрам. Сеанс лічыцца скончаным, калі ўсе гульні завершаны.</string>
 	<string name="aboutSimulSettings">Сеансы адначасовай гульні заўсёды таварыскія. Нельга перахадзіць ці дадаваць час.</string>
 	<string name="whenCreateSimul">Калі ты ствараеш САГ, ты мусіш гуляць з колькімі гульцамі адразу.</string>
@@ -1198,7 +1196,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

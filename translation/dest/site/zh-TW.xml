@@ -623,8 +623,6 @@
 	<string name="noSimulExplanation">此多面指不存在。</string>
 	<string name="returnToSimulHomepage">返回多面指首頁</string>
 	<string name="aboutSimul">在多面指中，一位棋手會同時與多位對手對弈。</string>
-	<string name="aboutSimulImage">費雪同時迎戰 50 位對手，取得 47 勝、2 和、1 敗的成績。</string>
-	<string name="aboutSimulRealLife">這種對弈方式源自實體多面指。主將依序走到每張棋桌前，各走一手棋。</string>
 	<string name="aboutSimulRules">多面指開始時，每位參賽者都會與主將對弈，由主將擔任先手。所有對局結束後，多面指就告結束。</string>
 	<string name="aboutSimulSettings">多面指一律採用休閒對局，無法要求再來一局、悔棋或為對手加時。</string>
 	<string name="whenCreateSimul">發起多面指後，您就能同時與多位棋手對弈。</string>
@@ -1078,7 +1076,6 @@
 	<string name="nbDrawsShort">%s 和</string>
 	<string name="nbLossesShort">%s 敗</string>
 	<string name="nbOngoingShort">%s 局進行中</string>
-	<string name="aboutSimulImageAlt">Bobby Fischer 在現場進行多面指</string>
 	<string name="postEdited">編輯於</string>
 	<string name="deleteTopic">刪除主題</string>
 	<string name="deleteTopicConfirm">確定要刪除整個主題及其所有回覆嗎？</string>

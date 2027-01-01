@@ -720,8 +720,6 @@
 	<string name="noSimulExplanation">Такої виставки одночасної гри не існує.</string>
 	<string name="returnToSimulHomepage">Вернися до сторінки виставок</string>
 	<string name="aboutSimul">Виставка втягує одного гравця боротися проти декількох за раз.</string>
-	<string name="aboutSimulImage">Фішер проти 50 суперників: 47 перемог, 2 нічиї і 1 поразка.</string>
-	<string name="aboutSimulRealLife">Суть взята з виставок в справжньому світі, де власник ходить від дошки до дошки кожного ходу.</string>
 	<string name="aboutSimulRules">Коли виставку розпочато, кожен гравець починає гру зі власником, який грає білими. Виставка закінчується, коли всі гри завершені.</string>
 	<string name="aboutSimulSettings">Виставки завжди товариські. Помсти, вернути ходи і додаткові часи вимкнені.</string>
 	<string name="whenCreateSimul">Ві виставці гратимеш одночасно проти кількох суперників.</string>
@@ -1199,7 +1197,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

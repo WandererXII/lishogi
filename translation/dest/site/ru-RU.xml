@@ -719,8 +719,6 @@
 	<string name="noSimulExplanation">Этот сеанс одновременной игры не существует.</string>
 	<string name="returnToSimulHomepage">Вернуться на страницу сеансов</string>
 	<string name="aboutSimul">В сеансе одновременной игры один игрок играет сразу с несколькими соперниками.</string>
-	<string name="aboutSimulImage">В сеансе против 50 соперников Фишер выиграл 47 партий, 2 сыграл вничью и 1 проиграл.</string>
-	<string name="aboutSimulRealLife">За образец взяты очные сеансы одновременной игры. Сеансёр переходит от стола к столу и делает по одному ходу на каждой доске.</string>
 	<string name="aboutSimulRules">В начале сеанса каждый участник начинает партию с сеансёром, который играет за сэнтэ. Сеанс завершается, когда закончены все партии.</string>
 	<string name="aboutSimulSettings">Все партии в сеансе товарищеские. Предлагать реванш, отменять ходы и добавлять время нельзя.</string>
 	<string name="whenCreateSimul">Создайте сеанс, чтобы сыграть сразу с несколькими соперниками.</string>
@@ -1198,7 +1196,6 @@
 	<string name="nbDrawsShort">%s Н</string>
 	<string name="nbLossesShort">%s П</string>
 	<string name="nbOngoingShort">В игре: %s</string>
-	<string name="aboutSimulImageAlt">Бобби Фишер проводит очный сеанс одновременной игры</string>
 	<string name="postEdited">изменено</string>
 	<string name="deleteTopic">Удалить тему</string>
 	<string name="deleteTopicConfirm">Удалить всю тему вместе со всеми ответами?</string>

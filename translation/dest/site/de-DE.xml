@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">Diese Simultanvorstellung existiert nicht.</string>
 	<string name="returnToSimulHomepage">Zurück zur Übersicht der Simultanvorstellungen</string>
 	<string name="aboutSimul">Bei einer Simultanvorstellung spielt ein Spieler gleichzeitig gegen mehrere Gegner.</string>
-	<string name="aboutSimulImage">Gegen 50 Gegner gewann Fischer 47 Partien, remisierte zwei und verlor eine.</string>
-	<string name="aboutSimulRealLife">Vorbild sind Simultanvorstellungen vor Ort. Dort geht der Veranstalter von Brett zu Brett und macht jeweils einen Zug.</string>
 	<string name="aboutSimulRules">Bei einer Simultanvorstellung beginnt jeder Teilnehmer eine Partie gegen den Veranstalter. Dieser spielt als Sente und zieht zuerst. Die Simultanvorstellung endet, wenn alle Partien beendet sind.</string>
 	<string name="aboutSimulSettings">Simultanpartien sind immer ungewertet. Revanchen, Zugrücknahmen und das Gewähren zusätzlicher Bedenkzeit sind deaktiviert.</string>
 	<string name="whenCreateSimul">Bei einer eigenen Simultanvorstellung spielen Sie gegen mehrere Gegner gleichzeitig.</string>
@@ -1120,7 +1118,6 @@
 	<string name="nbDrawsShort">%s R</string>
 	<string name="nbLossesShort">%s N</string>
 	<string name="nbOngoingShort">%s laufend</string>
-	<string name="aboutSimulImageAlt">Bobby Fischer bei einer Simultanvorstellung vor Ort</string>
 	<string name="postEdited">bearbeitet</string>
 	<string name="deleteTopic">Thema löschen</string>
 	<string name="deleteTopicConfirm">Das gesamte Thema mit allen Antworten löschen?</string>

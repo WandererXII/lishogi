@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">Questa esibizione simultanea non esiste.</string>
 	<string name="returnToSimulHomepage">Ritorna alla pagina delle simultanee</string>
 	<string name="aboutSimul">Nelle simultanee un giocatore sfida diversi avversari contemporaneamente.</string>
-	<string name="aboutSimulImage">Su 50 avversari, Fischer vinse 47 partite, ne pareggiò 2 e ne perse 1.</string>
-	<string name="aboutSimulRealLife">Questo concetto è preso da eventi reali. Nella vita reale, questo implica che il simultaneista si muova da un tavolo all\'altro per giocare le singole mosse.</string>
 	<string name="aboutSimulRules">Quando la simultanea comincia, ogni giocatore comincia una partita con il simultaneista, il quale gioca con i pezzi bianchi. La simultanea finisce quando sono finite tutte le partite.</string>
 	<string name="aboutSimulSettings">Le simultanee sono sempre amichevoli. Rivincite, ritiri di mossa e aggiunte di tempo sono disabilitate.</string>
 	<string name="whenCreateSimul">Quando crei una simultanea, giochi contro diversi avversari contemporaneamente.</string>
@@ -1115,7 +1113,6 @@ Bullet, Blitz, Classico e altre opzioni sono disponibili per un divertimento sfr
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

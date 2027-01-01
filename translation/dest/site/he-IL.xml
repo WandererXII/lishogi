@@ -690,8 +690,6 @@
 	<string name="noSimulExplanation">המשחק בו-זמנית אינו קיים</string>
 	<string name="returnToSimulHomepage">לחזור לדף בית של המשחקים בו-זמנית</string>
 	<string name="aboutSimul">משחק בו-זמנית מהווה שחקן יחיד אשר משחק נגד שחקנים רבים בו זמנית</string>
-	<string name="aboutSimulImage">מתוך 50 משחקים בו-זמנית, פישר ניצח 47 משחקים, תיקו 2, והפסיד 1.</string>
-	<string name="aboutSimulRealLife">המושג נלקח מאירועים בעולם האמיתי. בחיים אמיתיים, המארח  עובר משולחן לשולחן לשחק מהלך יחיד.</string>
 	<string name="aboutSimulRules">כאשר המשחק בו-זמנית מתחיל, כל שחקן מתחיל את המשחק עם המארח, אשר משחק את הצד הלבן. המשחק בו-זמנית מסתיים כאשר כל המשחקים מסתיימים.</string>
 	<string name="aboutSimulSettings">המשחקים בו-זמנית הם תמיד לא-לדירוג. האפשרויות של: \"נסה שוב\",\"החזר מהלך\",  ו\"תוספת זמן\" מבוטלות.</string>
 	<string name="whenCreateSimul">כאשר אתה יוצר משחק בו-זמנית , אתה מתחיל למשחק עם שחקנים רבים בו זמנית.</string>
@@ -1159,7 +1157,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

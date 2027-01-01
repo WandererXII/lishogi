@@ -623,8 +623,6 @@
 	<string name="noSimulExplanation">존재하지 않는 동시대국입니다.</string>
 	<string name="returnToSimulHomepage">동시대국 홈으로 돌아가기</string>
 	<string name="aboutSimul">동시대국에서는 1인의 플레이어가 여러 플레이어와 대국을 벌입니다.</string>
-	<string name="aboutSimulImage">50명의 상대 중, 피셔는 47국을 승리하였고, 2국은 무승부였으며 1국만을 패배하였습니다.</string>
-	<string name="aboutSimulRealLife">이 동시대국의 개념은 실제 동시대국과 동일합니다. 실제로 1인 플레이어는 테이블을 넘기며 한 수씩 둡니다.</string>
 	<string name="aboutSimulRules">동시대국이 시작되면 모든 플레이어가 호스트와 게임을 합니다. 동시대국은 모든 플레이어와 게임이 끝나면 종료됩니다.</string>
 	<string name="aboutSimulSettings">동시대국은 캐주얼 전입니다. 재대결, 무르기, 시간추가를 할 수 없습니다.</string>
 	<string name="whenCreateSimul">동시대국을 생성하면 한 번에 여러 명의 플레이어와 게임하게 됩니다.</string>
@@ -1072,7 +1070,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

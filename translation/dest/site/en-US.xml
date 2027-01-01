@@ -656,8 +656,6 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="noSimulExplanation">This simultaneous exhibition does not exist.</string>
 	<string name="returnToSimulHomepage">Return to simul homepage</string>
 	<string name="aboutSimul">Simuls involve a single player facing several players at once.</string>
-	<string name="aboutSimulImage">Out of 50 opponents, Fischer won 47 games, drew 2 and lost 1.</string>
-	<string name="aboutSimulRealLife">The concept is taken from real world events. In real life, this involves the simul host moving from table to table to play a single move.</string>
 	<string name="aboutSimulRules">When the simul starts, every player starts a game with the host, who starts as sente. The simul ends when all games are complete.</string>
 	<string name="aboutSimulSettings">Simuls are always casual. Rematches, takebacks and adding time are disabled.</string>
 	<string name="whenCreateSimul">When you create a Simul, you get to play several players at once.</string>
@@ -1122,7 +1120,6 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

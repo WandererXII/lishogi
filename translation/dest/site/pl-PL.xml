@@ -719,8 +719,6 @@
 	<string name="noSimulExplanation">Taka symultana nie istnieje</string>
 	<string name="returnToSimulHomepage">Wróć do do strony głównej symultan</string>
 	<string name="aboutSimul">Symultana to równoczesna gra z wieloma przeciwnikami.</string>
-	<string name="aboutSimulImage">Grając na 50 szachownicach Fischer wygrał 47 partii, zremisował dwie i przegrał jedną.</string>
-	<string name="aboutSimulRealLife">Pomysł został zaczerpnięty z rzeczywistych rozgrywek. Symultanista przemieszcza się pomiędzy szachownicami wykonując na nich posunięcia.</string>
 	<string name="aboutSimulRules">Gdy symultana się rozpocznie, każdy gracz rozgrywa partię przeciwko symultaniście. Symultanista gra zawsze białymi. Symultana kończy się po zakończeniu wszystkich partii.</string>
 	<string name="aboutSimulSettings">Symultany są zawsze grami towarzyskimi. Rewanż, cofanie ruchów i dodawanie czasu nie są dostępne.</string>
 	<string name="whenCreateSimul">W symultanie będziesz grał równocześnie z kilkoma przeciwnikami.</string>
@@ -1198,7 +1196,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

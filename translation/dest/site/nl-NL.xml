@@ -655,8 +655,6 @@
 	<string name="noSimulExplanation">Deze simultaan bestaat niet.</string>
 	<string name="returnToSimulHomepage">Ga terug naar de Simultaan hoofdpagina</string>
 	<string name="aboutSimul">Bij simultanen speelt één speler tegen meerdere spelers tegelijk.</string>
-	<string name="aboutSimulImage">Van de 50 tegenstanders won Fischer 47 partijen, speelde hij 2 keer remise en verloor hij 1 keer.</string>
-	<string name="aboutSimulRealLife">Dit concept bestaat ook als evenement in de echte wereld. Dan beweegt de simultaangever van tafel naar tafel om steeds één zet te spelen.</string>
 	<string name="aboutSimulRules">Wanneer de simultaan begint, begint iedere partij met de simultaangever. De simultaangever speelt iedere partij met wit en de simultaan eindigt wanneer alle partijen afgerond zijn.</string>
 	<string name="aboutSimulSettings">Simultanen zijn altijd zonder rating. Extra partijen, extra tijd en terugzetten is niet mogelijk.</string>
 	<string name="whenCreateSimul">Wanneer je een simultaan creëert, kun je tegen meerdere spelers tegelijk spelen.</string>
@@ -1114,7 +1112,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>

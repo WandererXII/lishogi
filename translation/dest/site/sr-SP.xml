@@ -687,8 +687,6 @@
 	<string name="noSimulExplanation">Симултанка не постоји</string>
 	<string name="returnToSimulHomepage">Врати се на почетну страну</string>
 	<string name="aboutSimul">Cимултанке укључује једног играча који игра против више противника одједном.</string>
-	<string name="aboutSimulImage">ОД 50 противника, Фишер је победио 47, ремизирао са 2, а изгубио од једног</string>
-	<string name="aboutSimulRealLife">Идеја је преузета из стварног живота. У стварном животу, ово укључује домаћин симултанке који иде од табле до табле да би се одиграо појединачни потез.</string>
 	<string name="aboutSimulRules">Када симултанка започне, сваки играч започиње партију против домаћина, који добија беле фигуре. Cимултанка завршава када су и све партије завршене.</string>
 	<string name="aboutSimulSettings">Симултанке су увек неформалне, враћање потеза и додавање времена је онемогућено.</string>
 	<string name="whenCreateSimul">Када креираш симултанку, играш против више играча истовремено.</string>
@@ -1156,7 +1154,6 @@
 	<string name="nbDrawsShort">%s D</string>
 	<string name="nbLossesShort">%s L</string>
 	<string name="nbOngoingShort">%s ongoing</string>
-	<string name="aboutSimulImageAlt">Simul IRL with Bobby Fischer</string>
 	<string name="postEdited">edited</string>
 	<string name="deleteTopic">Delete topic</string>
 	<string name="deleteTopicConfirm">Delete the whole topic with all its replies?</string>
