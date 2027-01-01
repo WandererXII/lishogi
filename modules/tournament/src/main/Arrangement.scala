@@ -21,6 +21,7 @@ case class Arrangement(
     scheduledAt: Option[DateTime] = none,
     lockedScheduledAt: Boolean = false,
     lastNotified: Option[DateTime] = none,
+    createdAt: Option[DateTime] = none, // missing on old ones
 ) {
 
   def users = List(user1, user2).flatten
@@ -203,5 +204,6 @@ object Arrangement {
     val lockedScheduledAt = "l"
     val updatedAt         = "ua"
     val lastNotified      = "ln"
+    val createdAt         = "ca"
   }
 }

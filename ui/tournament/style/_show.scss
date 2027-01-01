@@ -1,4 +1,5 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/variables';
 @use 'layout';
 @use 'slist';
 @use 'side';
@@ -12,42 +13,47 @@
 @use 'duel';
 @use 'actor-info';
 @use 'icons';
+@use 'modal';
 @use 'arrangement';
 @use 'robin';
 @use 'organized';
-@use 'tabs';
+@use 'games';
 @use 'player-manage';
-@use 'local';
+@use 'tour-faq';
 
 .tour {
   .pull-quote {
     margin-top: 30px;
   }
 
-  .box.created {
+  &.arena .box:has(> .pull-quote) {
     padding-bottom: 2em; /* as quote margin */
   }
 }
 
-.tour__bottom {
-  padding: 2rem;
-  margin-top: 2rem;
+/* long names are cut before the flag */
+.tour__name {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  vertical-align: bottom;
 
-  h3 {
-    font-size: 1.5rem;
+  .rank-tag,
+  .bot-tag {
+    flex: 0 0 auto;
+    margin-right: 0.3em;
   }
 
-  .tour__desc {
-    margin-bottom: 3.5rem;
-
-    p {
-      margin-top: 1.5rem;
-    }
+  .name {
+    @extend %nowrap-ellipsis;
   }
 
-  .tour__faq {
-    h3 {
-      margin: 1.5rem 0 0.5rem 0;
-    }
+  .flag {
+    flex: 0 0 auto;
+    transform: none;
   }
+}
+
+.tour__main > .box + * {
+  margin-top: variables.$block-gap;
 }

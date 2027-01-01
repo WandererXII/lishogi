@@ -510,18 +510,6 @@ final class Tournament(
       }
     }
 
-  def coOrganizersForm(id: String) =
-    Auth { implicit ctx => me =>
-      WithOwnedTournament(id, me) { tour =>
-        env.user.lightUserApi.asyncManyFallback(tour.coOrganizers) map { users =>
-          val form = TournamentForm.coOrganizers.fill(
-            users.map(_.name).mkString(", ") -> tour.coOrganizers.mkString(","),
-          )
-          Ok(html.tournament.form.coOrganizers(tour, form))
-        }
-      }
-    }
-
   def coOrganizers(id: String) =
     AuthBody { implicit ctx => me =>
       WithOwnedTournament(id, me) { tour =>
@@ -529,7 +517,7 @@ final class Tournament(
         TournamentForm.coOrganizers
           .bindFromRequest()
           .fold(
-            err => BadRequest(html.tournament.form.coOrganizers(tour, err)).fuccess,
+            _ => Redirect(routes.Tournament.show(tour.id)).flashFailure.fuccess,
             { case (input, shown) =>
               api.setCoOrganizers(
                 tour,

@@ -76,12 +76,8 @@
   }
 
   /* rows without cells of their own (infinite scroll pager) get no divider */
-  tbody tr:has(td) {
-    position: relative;
-
-    &:not(:last-child)::after {
-      @include mixins.row-divider(var(--slist-pad));
-    }
+  tbody tr:has(td):not(:last-child) {
+    border-bottom: theme.$border;
   }
 
   td:first-child,

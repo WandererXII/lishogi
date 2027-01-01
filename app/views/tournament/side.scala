@@ -2,16 +2,18 @@ package views
 package html.tournament
 
 import controllers.routes
+import views.html.base.bits.{ metaRow, sfenAnalysisLink }
 
 import lila.api.Context
 import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
+import lila.common.String.html.richText
 import lila.tournament.Tournament
 import lila.tournament.TournamentShield
 
 object side {
 
-  private val separator = " - "
+  private val separator = " · "
 
   def apply(
       tour: Tournament,
@@ -21,49 +23,73 @@ object side {
       chat: Boolean,
   )(implicit ctx: Context) =
     frag(
-      div(cls := "tour__meta")(
-        st.section(
+      div(cls := "side-meta tour__meta")(
+        div(cls := "side-meta__head")(
           tournamentIconTag(tour),
-          div(
-            p(
+          div(cls := "side-meta__setup")(
+            p(cls := "setup")(
               tour.timeControl.show,
               separator,
               views.html.game.bits.variantLink(tour.variant, tour.perfType.some),
               tour.position.isDefined ?? s"$separator${trans.thematic.txt()}",
             ),
-            tour.mode.fold(trans.casualTournament, trans.ratedTournament)(),
-            separator,
-            tour.format.trans,
-            (isGranted(_.ManageTournament) || (ctx.userId
-              .exists(tour.isOrganizer) && !tour.isFinished)) option frag(
-              " ",
-              a(href := routes.Tournament.edit(tour.id), title := trans.edit.txt())(
-                iconTag(Icons.gear),
-              ),
+            p(
+              tour.mode.fold(trans.casualTournament, trans.ratedTournament)(),
+              separator,
+              tour.format.trans,
             ),
+          ),
+          (isGranted(_.ManageTournament) || (ctx.userId
+            .exists(tour.isOrganizer) && !tour.isFinished)) option a(
+            cls      := "side-meta__edit",
+            href     := routes.Tournament.edit(tour.id),
+            title    := trans.edit.txt(),
+            dataIcon := Icons.gear,
           ),
         ),
         ctx.userId.exists(tour.isOrganizer) option div(cls := "tour-creator-buttons")(
-          button(cls := "button button-thin manage-players")(
+          button(cls := "button button-thin button-clear manage-players")(
             trans.managePlayers(),
           ),
           tour.teamBattle.isDefined option a(
-            cls  := "button button-thin tour-team-edit",
+            cls  := "button button-thin button-clear tour-team-edit",
             href := routes.Tournament.teamBattleEdit(tour.id),
           )(
             trans.team.editTeamBattle(),
           ),
-          (ctx.userId.exists(tour.isCreator) && !tour.isFinished) option a(
-            cls  := "button button-thin",
-            href := routes.Tournament.coOrganizersForm(tour.id),
-          )(trans.coOrganizers()),
+          (ctx.userId.exists(tour.isCreator) && !tour.isFinished) option frag(
+            button(cls := "button button-thin button-clear co-organizers")(
+              trans.coOrganizers(),
+            ),
+            tag("template")(cls := "co-organizers-form")(
+              views.html.tournament.form.coOrganizers(tour),
+            ),
+          ),
           ctx.userId.exists(tour.isCoOrganizer) option postForm(
             action := routes.Tournament.leaveCoOrganizers(tour.id),
           )(
-            submitButton(cls := "button button-thin button-red confirm")(
+            submitButton(cls := "button button-thin button-clear button-red confirm")(
               trans.stopCoOrganizing(),
             ),
           ),
+        ),
+        dl(cls := "side-meta__info")(
+          !tour.isScheduled option metaRow(
+            trans.organizer(),
+            showUsernameById(tour.createdBy.some),
+          ),
+          tour.coOrganizers.nonEmpty option metaRow(
+            trans.coOrganizers(),
+            fragList(tour.coOrganizers.map(id => showUsernameById(id.some))),
+          ),
+          metaRow(trans.startDate(), absClientDateTime(tour.startsAt), "tour__meta__date"),
+          metaRow(trans.endDate(), absClientDateTime(tour.finishesAt), "tour__meta__date"),
+          tour.position.map { sfen =>
+            metaRow(
+              trans.fromPosition(),
+              sfenAnalysisLink(tour.variant, sfen),
+            )
+          },
         ),
         tour.teamBattle map { battle =>
           st.section(cls := "team-battle")(
@@ -83,7 +109,6 @@ object side {
             },
           )
         },
-        tour.looksLikePrize option bits.userPrizeDisclaimer,
         verdicts.relevant option st.section(
           cls := List(
             "conditions" -> true,
@@ -91,52 +116,37 @@ object side {
             "refused"    -> (ctx.isAuth && !verdicts.accepted),
           ),
         )(
-          div(
-            (verdicts.list.sizeIs < 2) option p(trans.conditionOfEntry()),
-            verdicts.list map { v =>
-              p(
-                cls := List(
-                  "condition text" -> true,
-                  "accepted"       -> v.verdict.accepted,
-                  "refused"        -> !v.verdict.accepted,
-                ),
-              )(v.condition match {
-                case lila.tournament.Condition.TeamMember(teamId, teamName) =>
-                  trans.mustBeInTeam(teamLink(teamId, teamName, withIcon = false))
-                case c => c.name(tour.perfType)
-              })
-            },
+          (verdicts.list.sizeIs < 2) option p(trans.conditionOfEntry()),
+          verdicts.list map { v =>
+            p(
+              cls := List(
+                "condition text" -> true,
+                "accepted"       -> v.verdict.accepted,
+                "refused"        -> !v.verdict.accepted,
+              ),
+            )(v.condition match {
+              case lila.tournament.Condition.TeamMember(teamId, teamName) =>
+                trans.mustBeInTeam(teamLink(teamId, teamName, withIcon = false))
+              case c => c.name(tour.perfType)
+            })
+          },
+        ),
+        (tour.isArena && (tour.noBerserk || tour.noStreak) || tour.proMode) option st.section(
+          tour.isArena && tour.noBerserk option p(cls := "text", dataIcon := Icons.berserk)(
+            trans.arena.noBerserkAllowed(),
+          ),
+          tour.isArena && tour.noStreak option p(cls := "text", dataIcon := Icons.streak)(
+            trans.arena.noArenaStreaks(),
+          ),
+          tour.proMode option p(cls := "text", dataIcon := Icons.crown)(
+            trans.proMode(),
           ),
         ),
-        tour.isArena && tour.noBerserk option div(cls := "text", dataIcon := Icons.berserk)(
-          trans.arena.noBerserkAllowed(),
+        // always rendered, the client fills it in when the description is edited
+        st.section(cls := s"tour__desc${tour.description.isEmpty ?? " none"}")(
+          p(tour.description.map(richText(_))),
         ),
-        tour.isArena && tour.noStreak option div(cls := "text", dataIcon := Icons.streak)(
-          trans.arena.noArenaStreaks(),
-        ),
-        tour.proMode option div(cls := "text", dataIcon := Icons.crown)(
-          trans.proMode(),
-        ),
-        !tour.isScheduled option frag(trans.by(showUsernameById(tour.createdBy.some)), br),
-        tour.coOrganizers.nonEmpty option div(cls := "tour-co-organizers")(
-          trans.coOrganizers(),
-          ": ",
-          fragList(tour.coOrganizers.map(id => showUsernameById(id.some))),
-        ),
-        frag(
-          absClientDateTime(
-            tour.startsAt,
-          ),
-          " - ",
-          absClientDateTime(tour.finishesAt),
-        ),
-        tour.position.map { sfen =>
-          p(
-            trans.fromPosition.txt(),
-            separator,
-            views.html.base.bits.sfenAnalysisLink(tour.variant, sfen),
-          )
-        },
+        tour.looksLikePrize option bits.userPrizeDisclaimer,
         (tour.hasArrangements && ctx.pref.tourChallenge != lila.pref.Pref.Challenge.ALWAYS) option a(
           cls      := "text challenge-warning",
           href     := routes.Pref.form("privacy"),

@@ -1,93 +1,95 @@
 import { icons } from 'common/icons';
-import { bind } from 'common/snabbdom';
+import type { MaybeVNodes } from 'common/snabbdom';
 import { ids } from 'game/status';
-import { i18n, i18nVdom } from 'i18n';
+import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
-import type { Arrangement } from '../../interfaces';
-import { playerName } from '../util';
+import type { Arrangement, ArrangementUser } from '../../interfaces';
+import { isIn } from '../../tournament';
+import { arrangementFinished, arrangementPoints, moreButton, playerName } from '../util';
 
 const maxlength = 15;
 
 let expanded = false;
-export function arrangements(ctrl: TournamentController): VNode {
-  const upcomingOngoing = ctrl.data.standing.arrangements.filter(
-    arr => !arr.status || arr.status < ids.mate,
-  );
-  const finished = ctrl.data.standing.arrangements.filter(
-    arr => arr.status && arr.status >= ids.mate,
-  );
+// challenges and games of round-robin and organized tournaments, in a box of their own
+export function gamesView(ctrl: TournamentController): VNode {
+  const arrangements = ctrl.data.standing.arrangements;
+  const challenged =
+    isIn(ctrl) && !ctrl.data.isFinished
+      ? [...ctrl.challengeData.in, ...ctrl.challengeData.out].flatMap(c => {
+          const arr = c.tourInfo?.arrId && ctrl.findOrCreateArrangement(c.tourInfo.arrId);
+          return arr ? [arr] : [];
+        })
+      : [];
+  const challengedIds = new Set(challenged.map(a => a.id));
 
-  const myUpcoming = upcomingOngoing.filter(arr => ctrl.arrangementHasMe(arr));
-  const othersUpcoming = upcomingOngoing.filter(
-    arr => !ctrl.arrangementHasMe(arr) && (!!arr.scheduledAt || !!arr.gameId || ctrl.isOrganized()),
+  const unfinished = arrangements.filter(a => !arrangementFinished(a)).sort(compareScheduledAt);
+  const mine = unfinished.filter(a => ctrl.arrangementHasMe(a));
+  const others = unfinished.filter(
+    a => !ctrl.arrangementHasMe(a) && (!!a.scheduledAt || !!a.gameId || ctrl.isOrganized()),
   );
+  const mineFirst = [...mine, ...others];
 
-  const sortByScheduledAt = (arrs: Arrangement[]) =>
-    arrs.sort((a, b) => {
-      if (!a.scheduledAt && !b.scheduledAt) return 0;
-      if (!a.scheduledAt) return 1;
-      if (!b.scheduledAt) return -1;
-      return a.scheduledAt - b.scheduledAt;
-    });
+  const playingGroup = { title: i18n('playingRightNow'), arrs: mineFirst.filter(isPlaying) };
+  const upcomingGroup = {
+    title: i18n('broadcast:upcoming'),
+    // challenged ones are already listed on top
+    arrs: mineFirst.filter(a => !isPlaying(a) && !challengedIds.has(a.id)),
+  };
+  const finishedGroup = {
+    title: i18n('finished'),
+    arrs: arrangements
+      .filter(arrangementFinished)
+      .sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0)),
+  };
 
-  const sortedFinished = finished.sort((a, b) => {
-    if (!a.startedAt && !b.startedAt) return 0;
-    if (!a.startedAt) return 1;
-    if (!b.startedAt) return -1;
-    return b.startedAt - a.startedAt;
+  const groups = ctrl.data.isFinished
+    ? [finishedGroup, playingGroup, upcomingGroup]
+    : [playingGroup, upcomingGroup, finishedGroup];
+
+  const total = groups.reduce((sum, { arrs }) => sum + arrs.length, 0);
+  const trimArrs = total > maxlength && !expanded;
+
+  let left = trimArrs ? maxlength : total;
+  const renderedGroups = groups.flatMap(({ title, arrs }) => {
+    const shown = arrs.slice(0, left);
+    left -= shown.length;
+    return shown.length ? [h('h3.arr-group', title), renderGames(ctrl, shown)] : [];
   });
-
-  const sortedScheduled = [...sortByScheduledAt(myUpcoming), ...sortByScheduledAt(othersUpcoming)];
-
-  const arrs = ctrl.data.isFinished
-    ? [...sortedFinished, ...sortedScheduled]
-    : [...sortedScheduled, ...sortedFinished];
-
-  const trimArrs = arrs.length > maxlength && !expanded;
-  const trimmedArrs = trimArrs ? arrs.slice(0, maxlength) : arrs;
+  if (challenged.length)
+    renderedGroups.unshift(h('h3.arr-group', i18n('challenges')), renderGames(ctrl, challenged));
 
   const withNewGameButton = ctrl.isOrganized() && ctrl.isOrganizer() && !ctrl.data.isFinished;
 
-  return h('div.slist-wrap', [
-    trimmedArrs.length || (ctrl.isOrganized() && ctrl.isOrganizer())
-      ? renderGames(ctrl, trimmedArrs, withNewGameButton)
-      : h(
-          'div.text.empty-tab',
-          {
-            attrs: {
-              'data-icon': icons.infoCircle,
-            },
-          },
-          i18n('noGameFound'),
-        ),
-    trimArrs
+  return h('div.tour__games.box', [
+    withNewGameButton
       ? h(
-          'div.button.button-empty.view-more',
+          'button.new-game.text',
           {
+            attrs: { 'data-icon': icons.createNew },
             on: {
-              click: () => {
-                expanded = true;
-                ctrl.redraw();
-              },
+              click: () => ctrl.showOrganizerArrangement(ctrl.newArrangementSettings()),
             },
           },
-          i18n('more'),
+          i18n('createAGame'),
         )
+      : null,
+    ...(renderedGroups.length ? renderedGroups : [h('div.empty-tab', i18n('noGameFound'))]),
+    trimArrs
+      ? moreButton(() => {
+          expanded = true;
+          ctrl.redraw();
+        })
       : null,
   ]);
 }
 
-export function renderGames(
-  ctrl: TournamentController,
-  arrs: Arrangement[],
-  withNewGameButton = false,
-): VNode {
+export function renderGames(ctrl: TournamentController, arrs: Arrangement[]): VNode {
   const players = ctrl.data.standing.players;
   const renderedArrs = arrs.map(a => {
     const arrPlayers = [
-      a.user1 ? players.find(p => p.id === a.user1?.id) : undefined,
-      a.user2 ? players.find(p => p.id === a.user2?.id) : undefined,
+      players.find(p => p.id === a.user1?.id),
+      players.find(p => p.id === a.user2?.id),
     ];
     const at = a.startedAt || a.scheduledAt;
     const date = at ? new Date(at) : undefined;
@@ -96,32 +98,28 @@ export function renderGames(
       'tr',
       {
         key: a.id,
+        // challenges waiting for my answer
+        class: { me: ctrl.challengeData.in.some(c => c.tourInfo?.arrId === a.id) },
         attrs: {
           'data-key': a.id,
         },
       },
       [
+        h('td.game-name', { attrs: { title: a.name || '' } }, a.name),
         h(
-          'td.small.fade',
-          h('i', {
-            attrs: {
-              'data-icon':
-                a.status && a.status >= ids.mate ? icons.circleFull : icons.circleOutline,
-            },
-          }),
+          'td.p1',
+          { class: { winner: isWinner(a, a.user1) } },
+          h('span.tour__name', playerName(arrPlayers[0])),
         ),
-        ctrl.isOrganized() ? h('td.bold.small', a.name) : undefined,
+        h('td.score', score(ctrl, a)),
         h(
-          `td.small.vs-names${ctrl.isRobin() ? '.bold' : ''}`,
-          i18nVdom(
-            'xVsY',
-            h('span', playerName(arrPlayers[0])),
-            h('span', playerName(arrPlayers[1])),
-          ),
+          'td.p2',
+          { class: { winner: isWinner(a, a.user2) } },
+          h('span.tour__name', playerName(arrPlayers[1])),
         ),
-        h('td.center.status', tdStatus(a)),
-        h(
-          'td.right.small',
+        h('td.right.time', { class: { overdue: isOverdue(a) } }, [
+          // small screens have no column for it
+          a.name ? h('div.name-above', a.name) : null,
           date
             ? h(
                 'time.timeago',
@@ -129,13 +127,13 @@ export function renderGames(
                 window.lishogi.timeago.format(date),
               )
             : null,
-        ),
+        ]),
       ],
     );
   });
 
   return h(
-    'table.slist',
+    'table.slist.arr-list',
     h(
       'tbody',
       {
@@ -143,23 +141,7 @@ export function renderGames(
           click: arrangementRowClick(ctrl),
         },
       },
-      withNewGameButton
-        ? [
-            h('tr.new-game', [
-              h(
-                'td.bold.center.text',
-                {
-                  attrs: { colspan: 5, 'data-icon': icons.createNew },
-                  hook: bind('click', () => {
-                    ctrl.showOrganizerArrangement(ctrl.newArrangementSettings());
-                  }),
-                },
-                i18n('createAGame'),
-              ),
-            ]),
-            ...renderedArrs,
-          ]
-        : renderedArrs,
+      renderedArrs,
     ),
   );
 }
@@ -168,14 +150,43 @@ function arrangementRowClick(ctrl: TournamentController): (e: Event) => void {
   return e => {
     const target = (e.target as HTMLElement).closest('tr');
     const key = target?.dataset.key;
-    const arr = ctrl.data.standing.arrangements.find(a => a.id === key);
+    const arr = key ? ctrl.findOrCreateArrangement(key) : undefined;
 
     if (arr) ctrl.showArrangement(arr);
   };
 }
 
-function tdStatus(a: Arrangement): string {
-  if (!a.status) return '-';
-  else if (a.status < ids.mate) return i18n('playingRightNow');
-  else return i18n('finished');
+// games without a date last, in their stored order
+function compareScheduledAt(a: Arrangement, b: Arrangement): number {
+  if (!a.scheduledAt || !b.scheduledAt) return Number(!a.scheduledAt) - Number(!b.scheduledAt);
+  // games that should have been played already go after the ones still to come
+  return Number(isOverdue(a)) - Number(isOverdue(b)) || a.scheduledAt - b.scheduledAt;
+}
+
+function isPlaying(a: Arrangement): boolean {
+  return a.status === ids.started;
+}
+
+function isOverdue(a: Arrangement): boolean {
+  return !a.status && !!a.scheduledAt && a.scheduledAt < Date.now();
+}
+
+function isWinner(a: Arrangement, user: ArrangementUser | undefined): boolean {
+  return !!a.winner && a.winner === user?.id;
+}
+
+function score(ctrl: TournamentController, a: Arrangement): MaybeVNodes {
+  if (!arrangementFinished(a)) {
+    const icon = (icon: string, title: string) =>
+      h('i', { attrs: { 'data-icon': icon, title }, class: { playing: isPlaying(a) } });
+    if (isPlaying(a)) return [icon(icons.play, i18n('playingRightNow'))];
+    if (ctrl.arrangementChallenge(a)) return [icon(icons.challenge, i18n('challenges'))];
+    if (a.scheduledAt) return [icon(icons.clock, i18n('tourArrangements:scheduled'))];
+    return [h('span.vs', '–')];
+  }
+  return [
+    arrangementPoints(ctrl, a, a.user1?.id),
+    h('span.vs', '–'),
+    arrangementPoints(ctrl, a, a.user2?.id),
+  ];
 }

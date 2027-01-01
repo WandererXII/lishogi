@@ -75,7 +75,6 @@ html.light {
   --m-bad_bg-high_mix_10: #{color.mix($c-bad,$c-bg-high,10%)};
   --m-bad_bg-zebra2_mix_20: #{color.mix($c-bad,$c-bg-zebra2,20%)};
   --m-bad_bg-zebra2_mix_60: #{color.mix($c-bad,$c-bg-zebra2,60%)};
-  --m-bad_font_mix_80: #{color.mix($c-bad,$c-font,80%)};
   --m-bg-box_alpha_neg50: #{color.adjust($c-bg-box,$alpha:-0.5)};
   --m-bg-box_bg-page_mix_50: #{color.mix($c-bg-box,$c-bg-page,50%)};
   --m-bg-box_c-alpha_100: #{color.change($c-bg-box,$alpha:1)};
@@ -105,14 +104,13 @@ html.light {
   --m-good_bg-box_mix_10: #{color.mix($c-good,$c-bg-box,10%)};
   --m-good_bg-box_mix_15: #{color.mix($c-good,$c-bg-box,15%)};
   --m-good_bg-high_mix_80: #{color.mix($c-good,$c-bg-high,80%)};
-  --m-good_font_mix_80: #{color.mix($c-good,$c-font,80%)};
   --m-inaccuracy_bg-box_mix_15: #{color.mix($c-inaccuracy,$c-bg-box,15%)};
   --m-inaccuracy_bg-box_mix_30: #{color.mix($c-inaccuracy,$c-bg-box,30%)};
   --m-interesting_bg-box_mix_30: #{color.mix($c-interesting,$c-bg-box,30%)};
   --m-mistake_bg-box_mix_15: #{color.mix($c-mistake,$c-bg-box,15%)};
   --m-mistake_bg-box_mix_30: #{color.mix($c-mistake,$c-bg-box,30%)};
-  --m-primary_alpha_neg75: #{color.adjust($c-primary,$alpha:-0.75)};
   --m-primary_alpha_neg80: #{color.adjust($c-primary,$alpha:-0.8)};
+  --m-primary_alpha_neg90: #{color.adjust($c-primary,$alpha:-0.9)};
   --m-primary_bg-box_mix_10: #{color.mix($c-primary,$c-bg-box,10%)};
   --m-primary_bg-box_mix_12: #{color.mix($c-primary,$c-bg-box,12%)};
   --m-primary_bg-box_mix_15: #{color.mix($c-primary,$c-bg-box,15%)};
@@ -122,7 +120,6 @@ html.light {
   --m-primary_bg-box_mix_70: #{color.mix($c-primary,$c-bg-box,70%)};
   --m-primary_bg-box_mix_80: #{color.mix($c-primary,$c-bg-box,80%)};
   --m-primary_bg-box_mix_90: #{color.mix($c-primary,$c-bg-box,90%)};
-  --m-primary_bg-page_mix_20: #{color.mix($c-primary,$c-bg-page,20%)};
   --m-primary_darken_mix_80: #{color.mix($c-primary,$c-darken,80%)};
   --m-primary_font_mix_35: #{color.mix($c-primary,$c-font,35%)};
   --m-primary_lightness_10: #{color.adjust($c-primary,$lightness:10%)};
@@ -207,7 +204,6 @@ html.light {
   --m-bad_bg-high_mix_10: #{color.mix($c-bad,$c-bg-high,10%)};
   --m-bad_bg-zebra2_mix_20: #{color.mix($c-bad,$c-bg-zebra2,20%)};
   --m-bad_bg-zebra2_mix_60: #{color.mix($c-bad,$c-bg-zebra2,60%)};
-  --m-bad_font_mix_80: #{color.mix($c-bad,$c-font,80%)};
   --m-bg-box_alpha_neg50: #{color.adjust($c-bg-box,$alpha:-0.5)};
   --m-bg-box_bg-page_mix_50: #{color.mix($c-bg-box,$c-bg-page,50%)};
   --m-bg-box_c-alpha_100: #{color.change($c-bg-box,$alpha:1)};
@@ -237,14 +233,13 @@ html.light {
   --m-good_bg-box_mix_10: #{color.mix($c-good,$c-bg-box,10%)};
   --m-good_bg-box_mix_15: #{color.mix($c-good,$c-bg-box,15%)};
   --m-good_bg-high_mix_80: #{color.mix($c-good,$c-bg-high,80%)};
-  --m-good_font_mix_80: #{color.mix($c-good,$c-font,80%)};
   --m-inaccuracy_bg-box_mix_15: #{color.mix($c-inaccuracy,$c-bg-box,15%)};
   --m-inaccuracy_bg-box_mix_30: #{color.mix($c-inaccuracy,$c-bg-box,30%)};
   --m-interesting_bg-box_mix_30: #{color.mix($c-interesting,$c-bg-box,30%)};
   --m-mistake_bg-box_mix_15: #{color.mix($c-mistake,$c-bg-box,15%)};
   --m-mistake_bg-box_mix_30: #{color.mix($c-mistake,$c-bg-box,30%)};
-  --m-primary_alpha_neg75: #{color.adjust($c-primary,$alpha:-0.75)};
   --m-primary_alpha_neg80: #{color.adjust($c-primary,$alpha:-0.8)};
+  --m-primary_alpha_neg90: #{color.adjust($c-primary,$alpha:-0.9)};
   --m-primary_bg-box_mix_10: #{color.mix($c-primary,$c-bg-box,10%)};
   --m-primary_bg-box_mix_12: #{color.mix($c-primary,$c-bg-box,12%)};
   --m-primary_bg-box_mix_15: #{color.mix($c-primary,$c-bg-box,15%)};
@@ -254,7 +249,6 @@ html.light {
   --m-primary_bg-box_mix_70: #{color.mix($c-primary,$c-bg-box,70%)};
   --m-primary_bg-box_mix_80: #{color.mix($c-primary,$c-bg-box,80%)};
   --m-primary_bg-box_mix_90: #{color.mix($c-primary,$c-bg-box,90%)};
-  --m-primary_bg-page_mix_20: #{color.mix($c-primary,$c-bg-page,20%)};
   --m-primary_darken_mix_80: #{color.mix($c-primary,$c-darken,80%)};
   --m-primary_font_mix_35: #{color.mix($c-primary,$c-font,35%)};
   --m-primary_lightness_10: #{color.adjust($c-primary,$lightness:10%)};

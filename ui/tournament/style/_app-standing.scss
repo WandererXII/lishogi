@@ -1,113 +1,140 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/mixins';
-@use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
 
-.tour__standing {
-  --slist-pad: 10px;
+/* looks like the fixed columns of the round-robin table */
+.standing-table {
+  padding-bottom: 1.5rem; /* keeps the rows off the rounded corners */
+
+  table {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    height: 2.6rem;
+    padding: 0;
+    text-align: center;
+    border-bottom: theme.$border;
+  }
+
+  th {
+    border-top: theme.$border;
+    font-weight: normal;
+    background: theme.$c-bg-zebra;
+  }
+
+  tbody tr {
+    cursor: pointer;
+
+    &.me {
+      background: theme.$m-secondary_alpha_neg90;
+    }
+
+    &:hover {
+      background: theme.$m-primary_alpha_neg90;
+    }
+  }
+
+  .rank {
+    width: 2.8rem;
+  }
+
+  td.rank {
+    color: theme.$c-font-dim;
+  }
 
   .player {
-    padding-left: 0;
-    padding-right: 0;
+    text-align: left;
+  }
 
-    .rank-tag {
-      padding-right: 5px;
+  td.player .user-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+  }
+
+  .name {
+    @extend %nowrap-ellipsis;
+  }
+
+  .sheet {
+    width: 45%;
+    text-align: right;
+  }
+
+  td.sheet {
+    padding: 0.3rem 0;
+    color: theme.$c-font-dim;
+
+    > * {
+      display: inline-block; /* lets long rows wrap */
     }
+  }
 
+  .points {
+    width: 4.5rem;
+  }
+
+  td.points {
+    font-weight: bold;
+
+    &.winner {
+      color: theme.$c-brag;
+    }
+  }
+
+  tr.kicked {
     .name {
-      display: inline-block;
+      text-decoration: line-through;
+    }
+
+    .user-link,
+    td.sheet > *,
+    td.points {
+      color: theme.$c-font-dimmer;
     }
   }
+}
 
-  .user-link.long {
-    letter-spacing: -0.7px;
-  }
-
-  .user-link .rating {
-    font-style: italic;
-    font-size: 0.8em;
-  }
-
-  tr.long .user-link .rating {
-    display: block;
-    padding-left: 0;
-  }
-
-  tr {
-    @include mixins.transition;
-
-    user-select: none;
-
-    &.kicked {
-      .rank {
-        color: theme.$c-bad;
-      }
-
-      .player .name {
-        text-decoration: line-through;
-      }
-    }
-  }
-
+/* arena */
+.tour__standing {
   &.loading tbody {
     opacity: 0.6;
 
     @include mixins.transition(opacity, 0.3s);
   }
 
-  &:not(.created):not(.loading) tbody tr:hover {
-    background: theme.$m-primary_bg-box_mix_30;
+  td.sheet > * {
+    margin-left: 0.25em;
   }
 
-  td.rank {
-    @extend %roboto;
+  tr.long td.sheet {
+    font-size: 0.9em;
+  }
 
-    padding: 1em 0.75em 1em 10px;
-    width: 1px; /* helps keeping it as small as possible */
-    i {
-      opacity: 0.4;
-      font-size: 0.8em;
+  tr.xlong td.sheet {
+    font-size: 0.8em;
+  }
+
+  /* the flame must not push the score aside */
+  .points .is-gold {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      right: 100%;
+      margin: 0 0.1em 0 0;
     }
-  }
-
-  .sheet {
-    text-align: right;
-    padding-right: 0;
-    padding-left: 0;
-    letter-spacing: 0.1em;
-
-    & > * {
-      display: inline-block;
-    }
-
-    score {
-      opacity: 0.7;
-    }
-  }
-
-  tr.long .sheet {
-    font-size: 0.9rem;
-    letter-spacing: 0.06em;
-  }
-
-  tr.xlong .sheet {
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-  }
-
-  double {
-    color: theme.$c-brag;
-    /* font-weight: bold; */
   }
 
   streak {
     color: theme.$c-good;
-    /* font-weight: bold; */
   }
 
-  .total {
-    text-align: right;
-    font-weight: bold;
-    padding-right: variables.$block-gap;
+  double {
+    color: theme.$c-brag;
   }
 }

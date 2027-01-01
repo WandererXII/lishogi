@@ -4,7 +4,7 @@ import { i18n } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
 import type { ArenaPlayer, PageData } from '../../interfaces';
-import { player as renderPlayer } from '../util';
+import { rankCell, player as renderPlayer } from '../util';
 import { teamName } from './battle';
 
 const scoreTagNames = ['score', 'streak', 'double'];
@@ -27,7 +27,6 @@ function playerTr(ctrl: TournamentController, player: ArenaPlayer) {
         kicked: !!player.kicked,
         long: nbScores > 35,
         xlong: nbScores > 80,
-        disabled: !ctrl.data.isStarted && !ctrl.data.isFinished,
       },
       on: {
         click: () => {
@@ -37,49 +36,55 @@ function playerTr(ctrl: TournamentController, player: ArenaPlayer) {
       },
     },
     [
-      h(
-        'td.rank',
-        player.withdraw
-          ? h('i', {
-              attrs: {
-                'data-icon': player.kicked ? icons.cancel : icons.pause,
-                title: player.kicked ? i18n('denied') : i18n('pause'),
-              },
-            })
-          : player.rank,
-      ),
+      rankCell(player, player.rank),
       h('td.player', [
         renderPlayer(player, {
           asLink: false,
-          withRating: true,
           defender: userId === ctrl.data.defender,
         }),
         ...(battle && player.team ? [' ', teamName(battle, player.team)] : []),
       ]),
       h('td.sheet', player.sheet.scores.map(scoreTag)),
-      h('td.total', [
-        player.kicked
-          ? h('strong', '-')
-          : player.sheet.fire && !ctrl.data.isFinished
-            ? h('strong.is-gold', { attrs: dataIcon(icons.streak) }, player.sheet.total)
-            : h('strong', player.sheet.total),
-      ]),
+      h(
+        'td.points',
+        { class: { winner: !player.kicked && player.rank === 1 && !!player.sheet.total } },
+        [
+          player.kicked
+            ? h('strong', '-')
+            : player.sheet.fire && !ctrl.data.isFinished
+              ? h('strong.is-gold', { attrs: dataIcon(icons.streak) }, player.sheet.total)
+              : h('strong', player.sheet.total),
+        ],
+      ),
     ],
   );
 }
 
 let lastBody: MaybeVNodes | undefined;
 
-export function arenaStanding(ctrl: TournamentController, pag: PageData, klass?: string): VNode {
+export function arenaStanding(ctrl: TournamentController, pag: PageData): VNode {
   const tableBody = pag.currentPageResults
     ? pag.currentPageResults.map(res => playerTr(ctrl, res as ArenaPlayer))
     : lastBody;
   if (pag.currentPageResults) lastBody = tableBody;
+  if (!pag.nbResults)
+    return h('div.standing-table.tour__standing', h('div.empty-tab', i18n('noPlayersJoinedYet')));
   return h(
-    `table.slist.tour__standing${klass ? `.${klass}` : ''}`,
+    'div.standing-table.tour__standing',
     {
       class: { loading: !pag.currentPageResults },
     },
-    [h('tbody', tableBody)],
+    h('table', [
+      h(
+        'thead',
+        h('tr', [
+          h('th.rank', '#'),
+          h('th.player', i18n('player')),
+          h('th.sheet', i18n('games')),
+          h('th.points', { attrs: { title: i18n('points') } }, 'Σ'),
+        ]),
+      ),
+      h('tbody', tableBody),
+    ]),
   );
 }

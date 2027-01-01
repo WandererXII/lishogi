@@ -17,7 +17,6 @@ html {
   --m-bad_bg-zebra2_mix_20: color-mix(in srgb, var(--c-bad) 20%, var(--c-bg-zebra2) 80%);
   --m-bad_bg-zebra2_mix_60: color-mix(in srgb, var(--c-bad) 60%, var(--c-bg-zebra2) 40%);
   --m-bad_darken_mix_80: color-mix(in srgb, var(--c-bad) 80%, var(--c-darken) 20%);
-  --m-bad_font_mix_80: color-mix(in srgb, var(--c-bad) 80%, var(--c-font) 20%);
   --m-bad_lightness_11: oklch(from var(--c-bad) calc(l + 0.11) c h);
   --m-bg-box_alpha_neg50: oklch(from var(--c-bg-box) l c h / 0.5);
   --m-bg-box_bg-page_mix_50: color-mix(in srgb, var(--c-bg-box) 50%, var(--c-bg-page) 50%);
@@ -51,15 +50,14 @@ html {
   --m-good_bg-high_mix_80: color-mix(in srgb, var(--c-good) 80%, var(--c-bg-high) 20%);
   --m-good_darken_mix_50: color-mix(in srgb, var(--c-good) 50%, var(--c-darken) 50%);
   --m-good_darken_mix_85: color-mix(in srgb, var(--c-good) 85%, var(--c-darken) 15%);
-  --m-good_font_mix_80: color-mix(in srgb, var(--c-good) 80%, var(--c-font) 20%);
   --m-good_lightness_4: oklch(from var(--c-good) calc(l + 0.04) c h);
   --m-inaccuracy_bg-box_mix_15: color-mix(in srgb, var(--c-inaccuracy) 15%, var(--c-bg-box) 85%);
   --m-inaccuracy_bg-box_mix_30: color-mix(in srgb, var(--c-inaccuracy) 30%, var(--c-bg-box) 70%);
   --m-interesting_bg-box_mix_30: color-mix(in srgb, var(--c-interesting) 30%, var(--c-bg-box) 70%);
   --m-mistake_bg-box_mix_15: color-mix(in srgb, var(--c-mistake) 15%, var(--c-bg-box) 85%);
   --m-mistake_bg-box_mix_30: color-mix(in srgb, var(--c-mistake) 30%, var(--c-bg-box) 70%);
-  --m-primary_alpha_neg75: oklch(from var(--c-primary) l c h / 0.25);
   --m-primary_alpha_neg80: oklch(from var(--c-primary) l c h / 0.2);
+  --m-primary_alpha_neg90: oklch(from var(--c-primary) l c h / 0.1);
   --m-primary_bg-box_mix_10: color-mix(in srgb, var(--c-primary) 10%, var(--c-bg-box) 90%);
   --m-primary_bg-box_mix_12: color-mix(in srgb, var(--c-primary) 12%, var(--c-bg-box) 88%);
   --m-primary_bg-box_mix_15: color-mix(in srgb, var(--c-primary) 15%, var(--c-bg-box) 85%);
@@ -69,7 +67,6 @@ html {
   --m-primary_bg-box_mix_70: color-mix(in srgb, var(--c-primary) 70%, var(--c-bg-box) 30%);
   --m-primary_bg-box_mix_80: color-mix(in srgb, var(--c-primary) 80%, var(--c-bg-box) 20%);
   --m-primary_bg-box_mix_90: color-mix(in srgb, var(--c-primary) 90%, var(--c-bg-box) 10%);
-  --m-primary_bg-page_mix_20: color-mix(in srgb, var(--c-primary) 20%, var(--c-bg-page) 80%);
   --m-primary_darken_mix_80: color-mix(in srgb, var(--c-primary) 80%, var(--c-darken) 20%);
   --m-primary_font_mix_35: color-mix(in srgb, var(--c-primary) 35%, var(--c-font) 65%);
   --m-primary_lightness_10: oklch(from var(--c-primary) calc(l + 0.1) c h);
@@ -86,5 +83,4 @@ html {
   --m-secondary_bg-header-dropdown_mix_15: color-mix(in srgb, var(--c-secondary) 15%, var(--c-bg-header-dropdown) 85%);
   --m-secondary_bg-header-dropdown_mix_27: color-mix(in srgb, var(--c-secondary) 27%, var(--c-bg-header-dropdown) 73%);
   --m-secondary_bg-header-dropdown_mix_36: color-mix(in srgb, var(--c-secondary) 36%, var(--c-bg-header-dropdown) 64%);
-  --m-secondary_black_mix_60: color-mix(in srgb, var(--c-secondary) 60%, black 40%);
   --m-white_accent_mix_20: color-mix(in srgb, white 20%, var(--c-accent) 80%);}

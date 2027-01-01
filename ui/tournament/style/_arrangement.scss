@@ -1,266 +1,134 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 
-#modal-wrap.arrangement__modal {
-  width: 26em;
-  padding: 0;
-
-  @include breakpoint.breakpoint(media-queries.$mq-xx-small) {
-    width: 30em;
+.arr-modal {
+  .arr-users {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
   }
 
-  .arr-modal {
-    .arr-header {
-      @extend %box-radius-top;
+  .arr-user {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 
-      position: relative;
-      background: theme.$c-bg-zebra;
-      border-bottom: theme.$border;
-      padding: 1rem;
-
-      .edit-icon,
-      .annul-icon {
-        position: absolute;
-        top: 0.35rem;
-        left: 0;
-        font-size: 16px;
-        line-height: 28px;
-        width: 32px;
-        height: 32px;
-      }
-
-      .annul-icon {
-        color: theme.$c-red;
-        opacity: 0.8;
-
-        &:hover {
-          opacity: 1;
-        }
-      }
+    &:last-child {
+      justify-content: flex-end;
     }
 
-    .arr-users {
+    .user-link {
       display: flex;
-      flex-direction: column;
-
-      .arr-user {
-        width: 100%;
-        padding: 1rem 1rem;
-
-        &-bottom {
-          border-top: theme.$border;
-          border-bottom: theme.$border;
-        }
-
-        .arr-name {
-          display: flex;
-          font-size: 2rem;
-          padding-bottom: 0.5rem;
-
-          @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
-            font-size: 1.6rem;
-          }
-
-          .user-link {
-            @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
-              white-space: normal;
-              overflow-wrap: anywhere;
-              text-align: left;
-            }
-
-            .rating {
-              font-size: 1.25rem;
-              color: theme.$c-font-dimmer;
-            }
-
-            &.long {
-              .name {
-                font-size: 1.4rem;
-              }
-
-              .rating {
-                font-size: 1rem;
-              }
-            }
-          }
-
-          .points {
-            margin-left: auto;
-            margin-right: 0.5rem;
-            font-weight: bold;
-
-            &.winner {
-              color: theme.$c-good;
-            }
-
-            &.loser {
-              color: theme.$c-bad;
-            }
-          }
-
-          .color-icon {
-            margin-left: auto;
-          }
-        }
-
-        .suggested-time-wrap {
-          width: 100%;
-          display: flex;
-          flex-wrap: wrap;
-          position: relative;
-
-          input {
-            width: 100%;
-            color: theme.$c-font-clear;
-            opacity: 1;
-
-            &.disabled {
-              cursor: not-allowed;
-
-              &:hover ~ button:not(:disabled) {
-                background-color: theme.$c-secondary;
-                color: theme.$c-secondary-over;
-              }
-            }
-          }
-
-          .fbt {
-            @extend %box-radius;
-
-            padding: 0 1rem;
-            height: 100%;
-            position: absolute;
-            right: 0;
-          }
-
-          .flatpickr-input-wrap {
-            width: 100%;
-          }
-
-          .calendar-button-wrap {
-            width: 100%;
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-
-            button {
-              &.button-green {
-                flex: 4;
-              }
-            }
-          }
-
-          &.hide-calendar {
-            .flatpickr-calendar,
-            .calendar-button-wrap {
-              display: none;
-            }
-          }
-        }
-      }
+      align-items: baseline;
+      min-width: 0;
     }
 
-    .total-section {
-      display: flex;
-      flex-direction: column;
+    .name {
+      @extend %nowrap-ellipsis;
 
-      .values {
-        padding: 0.5rem 1rem;
-        text-align: left;
-        margin: 0.5rem 0;
-
-        i {
-          float: right;
-        }
-      }
-
-      .fbt {
-        width: 100%;
-        padding: 1.75rem 0;
-        border-top: theme.$border;
-        border-bottom: theme.$border;
-        margin-bottom: 0.5rem;
-        background-color: theme.$c-bg-zebra;
-        font-size: 1.1rem;
-        color: theme.$c-font-clearer;
-
-        &.go-to-game {
-          @extend %box-radius-bottom;
-
-          border-bottom: none;
-          margin-bottom: 0;
-        }
-
-        &:not(.disabled):hover {
-          background: theme.$c-primary;
-          color: theme.$c-primary-over;
-        }
-      }
-
-      .arr-start-wrap {
-        padding-bottom: 1rem;
-
-        .fbt {
-          &:hover {
-            background-color: theme.$c-accent;
-            color: theme.$c-accent-over;
-          }
-
-          &.disabled {
-            pointer-events: none;
-          }
-
-          &.ready {
-            background-color: theme.$c-primary;
-            color: theme.$c-primary-over;
-
-            &:not(.disabled):hover {
-              background-color: theme.$c-primary-clear;
-            }
-          }
-        }
-
-        .help {
-          font-size: 0.9rem;
-          font-style: italic;
-        }
-      }
+      font-size: 1.15rem;
     }
 
-    .title-value-wrap {
+    &.winner .name {
+      font-weight: bold;
+    }
+  }
+
+  .arr-score {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 1.6rem;
+    font-weight: bold;
+
+    .vs {
+      margin: 0 0.3em;
+      font-weight: normal;
+      color: theme.$c-font-dimmer;
+    }
+
+    .win {
+      color: theme.$c-good;
+    }
+
+    .loss {
+      color: theme.$c-bad;
+    }
+  }
+
+  .side-meta__info,
+  .arr-times,
+  .arr-actions {
+    margin: 0;
+    padding: 1.2rem 1.5rem;
+    border-top: theme.$border;
+  }
+
+  .annulled-games {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 0.5em;
+  }
+
+  .arr-times {
+    h3 {
+      margin-bottom: 0.8rem;
+      font-weight: bold;
+    }
+
+    &__opponent {
       display: flex;
       align-items: center;
+      gap: 1rem;
+      min-height: 2.2rem;
+      margin-bottom: 0.5rem;
 
-      @include breakpoint.breakpoint(media-queries.$mq-x-small) {
-        margin-left: 1rem;
-      }
+      .name {
+        @extend %nowrap-ellipsis;
 
-      .title {
-        font-weight: bold;
+        flex: 1 1 auto;
         color: theme.$c-font-dim;
       }
+    }
 
-      .value {
-        margin: 0 0.5rem;
-        color: theme.$c-font-clear;
+    input {
+      width: 100%;
+    }
 
-        &:has(.annulled-games) {
-          flex: 0 1 60%;
-        }
+    .calendar-button-wrap {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
 
-        .annulled-games {
-          display: flex;
-          flex-wrap: wrap;
-          column-gap: 0.25em;
-          font-size: 0.9em;
-        }
+      .button-green {
+        flex: 1;
       }
+    }
 
-      .right {
-        margin-left: auto;
+    .hide-calendar {
+      .flatpickr-calendar,
+      .calendar-button-wrap {
+        display: none;
       }
+    }
+  }
+
+  .arr-actions {
+    &__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    .help {
+      margin: 0.6rem 0 0;
+      text-align: right;
+      font-size: 0.9em;
+      color: theme.$c-font-dim;
     }
   }
 }

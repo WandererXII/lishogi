@@ -32,19 +32,6 @@
     }
   }
 
-  .clock {
-    flex: 0 0 auto;
-    font-weight: bold;
-    color: theme.$c-font-dim;
-    margin-left: 1rem;
-    max-width: 25vw;
-
-    &-title {
-      @extend %flex-column;
-      // text-align: right; // todo ??
-    }
-  }
-
   .tour-sched-monthly & h1 {
     color: local.$c-monthly;
   }
@@ -56,7 +43,6 @@
 
   .tour-sched-shield & h1 {
     color: local.$c-shield;
-    padding-left: 90px;
     letter-spacing: 2px;
 
     .shield-trophy {
@@ -81,18 +67,143 @@
     text-align: center;
   }
 
-  .time {
-    @extend %roboto;
+  /* status line below the title, join button on the right */
+  &__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1.5rem 0;
 
-    font-size: 1.5em;
+    /* next to the trophy */
+    .tour-sched-shield & {
+      padding-left: 70px;
+    }
   }
 
-  .shy {
-    line-height: 20px;
-    font-size: 0.9em;
-    font-weight: bold;
-    text-transform: uppercase;
-    opacity: 0.6;
-    white-space: nowrap;
+  &__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.2em;
+    margin-top: 0.4rem;
+    color: theme.$c-font-dim;
+
+    .tour__main-finished & {
+      justify-content: center;
+    }
+
+    @include breakpoint.breakpoint(media-queries.$mq-xx-small) {
+      column-gap: 0;
+    }
+
+    > * + *::before {
+      @include breakpoint.breakpoint(media-queries.$mq-xx-small) {
+        content: '·';
+        margin: 0 0.7em;
+        font-weight: normal;
+      }
+    }
+
+    .playing {
+      color: theme.$c-good;
+    }
+
+    .time {
+      display: inline;
+      font-size: 1.1em;
+      color: theme.$c-font-clear;
+    }
+  }
+
+  &__action {
+    flex: 0 0 auto;
+    margin-left: 1rem;
+
+    &:empty {
+      display: none;
+    }
+
+    .fbt {
+      @extend %box-radius;
+
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.8em 1.5em;
+      font-weight: bold;
+      background: theme.$c-bg-zebra2;
+
+      &.highlight {
+        background: theme.$c-good;
+        color: theme.$c-good-over;
+
+        &:hover {
+          background: theme.$m-good_lightness_4;
+        }
+      }
+
+      &.withdraw:hover,
+      &.denied {
+        background: theme.$c-bad;
+        color: theme.$c-bad-over;
+      }
+    }
+
+    /* fills up until the player can come back */
+    .delay-wrap {
+      @extend %box-radius;
+
+      overflow: hidden;
+      background: theme.$c-bg-zebra2;
+    }
+
+    .delay {
+      width: 0;
+      background: theme.$m-secondary_bg-box_mix_30;
+
+      .fbt {
+        white-space: nowrap;
+        background: none;
+      }
+    }
+
+    .waiting {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: theme.$c-font-dim;
+    }
+  }
+
+  @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+    &:has(.tour__main__header__action) {
+      flex-wrap: wrap;
+      padding-bottom: 1.2rem;
+    }
+
+    &__title {
+      flex-basis: 100%;
+      padding-bottom: 1rem;
+    }
+
+    &__action {
+      flex: 1 1 auto;
+      margin-left: 0;
+
+      > .fbt {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  }
+}
+
+@keyframes tour-delay {
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: 100%;
   }
 }

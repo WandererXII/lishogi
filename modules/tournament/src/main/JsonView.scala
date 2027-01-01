@@ -108,6 +108,9 @@ final class JsonView(
         (tour.isArena && tour.isStarted && myInfo.isDefined && tour.nbPlayers < 30) ?? playerRepo
           .nbActivePlayers(tour.id)
           .dmap(some)
+      nbGames <- (tour.isArena && !tour.isCreated) ?? stats
+        .fold(cached nbArenaGames tour.id)(s => fuccess(s.games))
+        .dmap(some)
     } yield Json
       .obj(
         "nbPlayers" -> tour.nbPlayers,
@@ -115,6 +118,7 @@ final class JsonView(
         "standing"  -> stand,
       )
       .add("nbActivePlayers" -> nbActivePlayers)
+      .add("nbGames" -> nbGames)
       .add("isStarted" -> tour.isStarted)
       .add("isFinished" -> tour.isFinished)
       .add("isRecentlyFinished" -> tour.isRecentlyFinished)
@@ -242,6 +246,7 @@ final class JsonView(
               "nb"     -> sheetNbs(sheet),
             )
             .add("title" -> user.title)
+            .add("countryCode" -> user.countryCode)
             .add("performance" -> player.performanceOption)
             .add("rank" -> ranking.get(user.id).map(1 +))
             .add("provisional" -> player.provisional)
@@ -286,6 +291,7 @@ final class JsonView(
               ),
             )
             .add("title" -> user.title)
+            .add("countryCode" -> user.countryCode)
             .add("performance" -> player.performanceOption)
             .add("rank" -> ranking.get(user.id).map(1 +))
             .add("provisional" -> player.provisional)
@@ -375,6 +381,8 @@ final class JsonView(
           "rating" -> rp.player.rating,
         )
         .add("title" -> light.flatMap(_.title))
+        .add("countryCode" -> light.flatMap(_.countryCode))
+        .add("provisional" -> rp.player.provisional)
         .add("berserk" -> p.berserk)
     }
     Json.obj(
@@ -451,6 +459,7 @@ final class JsonView(
           "k" -> p.rank.value,
         )
         .add("t" -> u.flatMap(_.title))
+        .add("cc" -> u.flatMap(_.countryCode))
     }
 
   private def duelJson(d: Duel): Fu[JsObject] =
@@ -494,10 +503,13 @@ final class JsonView(
       "id"    -> rt.teamId,
       "score" -> rt.score,
       "players" -> rt.leaders.map { p =>
-        Json.obj(
-          "user"  -> lightUserApi.sync(p.userId),
-          "score" -> p.score,
-        )
+        Json
+          .obj(
+            "user"   -> lightUserApi.sync(p.userId),
+            "rating" -> p.rating,
+            "score"  -> p.score,
+          )
+          .add("provisional" -> p.provisional)
       },
     )
   }
@@ -532,6 +544,8 @@ final class JsonView(
                         )
                         .add("fire" -> p.fire)
                         .add("title" -> user.title)
+                        .add("countryCode" -> user.countryCode)
+                        .add("provisional" -> p.provisional)
                     }
                   },
                 )
@@ -603,6 +617,7 @@ object JsonView {
           "sheet"  -> sheet.map(sheetJson(streakable)),
         )
         .add("title" -> light.flatMap(_.title))
+        .add("countryCode" -> light.flatMap(_.countryCode))
         .add("provisional" -> p.provisional)
         .add("withdraw" -> p.withdraw)
         .add("kicked" -> p.kicked)

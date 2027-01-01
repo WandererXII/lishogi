@@ -63,6 +63,14 @@ final private[tournament] class Cached(
         }
     }
 
+  // finished games of a running arena
+  private val nbGamesCache =
+    cacheApi[Tournament.ID, Int](64, "tournament.nbArenaGames") {
+      _.expireAfterWrite(5 seconds)
+        .buildAsyncFuture(pairingRepo.countFinished)
+    }
+  def nbArenaGames(tourId: Tournament.ID): Fu[Int] = nbGamesCache get tourId
+
   // only applies to ongoing tournaments
   private val ongoingRanking = cacheApi[Tournament.ID, Ranking](64, "tournament.ongoingRanking") {
     _.expireAfterWrite(3 seconds)

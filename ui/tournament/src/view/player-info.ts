@@ -26,7 +26,6 @@ function playerTitle(player: TourPlayer) {
     h('span.rank', 'rank' in player ? `${player.rank}. ` : ''),
     renderPlayer(player, {
       asLink: true,
-      withRating: false,
     }),
   ]);
 }
@@ -83,6 +82,11 @@ function playerInfo(ctrl: TournamentController): VNode {
               'raw',
             )
           : null,
+        numberRow(
+          i18n('rating'),
+          `${data.player.rating}${data.player.provisional ? '?' : ''}`,
+          'raw',
+        ),
         numberRow(i18n('gamesPlayed'), nb.game),
         ...(nb.game
           ? [
@@ -121,7 +125,7 @@ function playerInfo(ctrl: TournamentController): VNode {
             [
               h('th', `${Math.max(nb.game, poaLen) - i}`),
               arr?.name ? h('td.name.bold', arr.name) : undefined,
-              h('td.name', playerName(p.op)),
+              h('td.name', h('span.tour__name', playerName(p.op))),
               h(`td.is.color-icon.${p.color}`),
               h('td.score', defined(score) ? score : '*'),
             ],

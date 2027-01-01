@@ -910,6 +910,7 @@ computer analysis, game chat, and shareable URL.</string>
 	<string name="offTopicDiscussionForum">Off-Topic Discussion</string>
 	<string name="kickPlayer">Kick player</string>
 	<string name="managePlayers">Manage players</string>
+	<string name="organizer">Organizer</string>
 	<string name="coOrganizers">Co-organizers</string>
 	<string name="coOrganizersHelp">Co-organizers can edit the tournament, manage its players and games, and moderate the chat. Only the creator can delete the tournament or change its co-organizers.</string>
 	<string name="coOrganizersSavedWithoutSome">Saved, without the users who can\'t be co-organizers.</string>

@@ -1,0 +1,158 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/media-queries';
+@use 'pkg:common/theme';
+
+.tour__games {
+  /* hovered rows must not cover the rounded corners */
+  overflow: hidden;
+
+  /* a quiet row above the games */
+  .new-game {
+    display: block;
+    width: 100%;
+    padding: 0.7rem;
+    text-align: center;
+    color: theme.$c-font-dim;
+    background: none;
+    border: 0;
+    border-bottom: theme.$border;
+    cursor: pointer;
+
+    &:hover {
+      color: theme.$c-font-clear;
+      background: theme.$m-primary_alpha_neg90;
+    }
+  }
+}
+
+.empty-tab {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: theme.$c-font-dim;
+}
+
+.view-more {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  border-top: theme.$border;
+}
+
+/* label of a group of games, a row of its own */
+.arr-group {
+  padding: 0.55rem 1.25rem;
+  border-bottom: theme.$border;
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: normal;
+  text-align: center;
+  color: theme.$c-font;
+  background: theme.$c-bg-zebra;
+
+  .slist + & {
+    border-top: theme.$border;
+  }
+}
+
+/* players on both sides of a centered score */
+.arr-list {
+  /* widths have to add up to 100% */
+  table-layout: fixed;
+
+  time {
+    font-size: 1em;
+  }
+
+  /* equal ends keep the score in the middle */
+  .game-name,
+  .time {
+    width: 15%;
+    white-space: nowrap;
+    font-size: 0.9em;
+    color: theme.$c-font-dim;
+
+    @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+      width: 27%;
+    }
+  }
+
+  .overdue {
+    color: theme.$c-warn;
+  }
+
+  .game-name,
+  .name-above {
+    @extend %nowrap-ellipsis;
+
+    font-weight: bold;
+  }
+
+  .game-name {
+    @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+      display: none;
+    }
+  }
+
+  .name-above {
+    color: theme.$c-font;
+
+    @include breakpoint.breakpoint(media-queries.$mq-xx-small) {
+      display: none;
+    }
+  }
+
+  .p1,
+  .p2 {
+    @extend %nowrap-ellipsis;
+
+    width: 30%;
+
+    @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+      padding-right: 0.3rem;
+    }
+
+    &.winner {
+      font-weight: bold;
+      color: theme.$c-font-clear;
+    }
+  }
+
+  .p1 {
+    text-align: right;
+  }
+
+  .score {
+    width: 10%;
+    text-align: center;
+    white-space: nowrap;
+    font-weight: bold;
+
+    @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+      width: 13%;
+      padding: 0;
+    }
+
+    i {
+      color: theme.$c-font-dim;
+
+      &.playing {
+        color: theme.$c-good;
+      }
+    }
+
+    .vs {
+      margin: 0 0.5em;
+      font-weight: normal;
+      color: theme.$c-font-dimmer;
+    }
+
+    .win {
+      color: theme.$c-good;
+    }
+
+    .loss {
+      color: theme.$c-bad;
+    }
+  }
+}

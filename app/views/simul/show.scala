@@ -2,6 +2,7 @@ package views.html.simul
 
 import controllers.routes
 import play.api.libs.json.Json
+import views.html.base.bits.{ metaRow, sfenAnalysisLink }
 
 import lila.api.Context
 import lila.app.templating.Environment._
@@ -51,71 +52,65 @@ object show {
       } yield (handicap))
       main(cls := "simul")(
         st.aside(cls := "simul__side")(
-          div(cls := "simul__meta")(
-            div(cls := "game-infos")(
-              div(cls := "header")(
-                iconTag(Icons.simul),
-                div(
-                  span(cls := "clock")(sim.clock.config.show),
-                  div(cls := "setup")(
-                    sim.variants.map(v => variantName(v)).mkString(", "),
-                    " - ",
-                    trans.casual(),
-                    (isGranted(_.ManageSimul) || ctx.userId
-                      .has(sim.hostId)) && sim.isCreated option frag(
-                      " - ",
-                      a(href := routes.Simul.edit(sim.id), title := trans.edit.txt())(
-                        iconTag(Icons.gear),
-                      ),
-                    ),
-                  ),
+          div(cls := "side-meta simul__meta")(
+            div(cls := "side-meta__head")(
+              iconTag(Icons.simul),
+              div(cls := "side-meta__setup")(
+                p(cls := "setup")(
+                  sim.clock.config.show,
+                  " · ",
+                  sim.variants.map(v => variantName(v)).mkString(", "),
+                ),
+                p(
+                  trans.casual(),
+                  " · ",
+                  trans.hostColorX(sim.hostColor match {
+                    case Some(hostColor) => {
+                      if (handicapOpt.isDefined) handicapColorName(hostColor)
+                      else standardColorName(hostColor)
+                    }
+                    case _ => trans.randomColor()
+                  }),
                 ),
               ),
-              ~sim.proMode option div(cls := "text", dataIcon := Icons.crown)(
-                trans.proMode(),
+              ((isGranted(_.ManageSimul) || ctx.userId.has(sim.hostId)) && sim.isCreated) option a(
+                cls      := "side-meta__edit",
+                href     := routes.Simul.edit(sim.id),
+                title    := trans.edit.txt(),
+                dataIcon := Icons.gear,
               ),
-              trans.simulHostExtraTime(),
-              ": ",
-              trans.nbMinutes.pluralSameTxt(sim.clock.hostExtraMinutes),
-              br,
-              trans.hostColorX(sim.hostColor match {
-                case Some(hostColor) => {
-                  if (handicapOpt.isDefined) handicapColorName(hostColor)
-                  else standardColorName(hostColor)
-                }
-                case _ => trans.randomColor()
-              }),
+            ),
+            dl(cls := "side-meta__info")(
+              metaRow(trans.host(), showUsernameById(sim.hostId.some)),
+              sim.estimatedStartAt map { d =>
+                metaRow(trans.estimatedStart(), absClientDateTime(d))
+              },
+              metaRow(
+                trans.simulHostExtraTime(),
+                trans.nbMinutes.pluralSameTxt(sim.clock.hostExtraMinutes),
+              ),
               handicapOpt map { h =>
-                frag(
-                  br,
-                  strong(h.japanese),
-                  " ",
-                  h.english,
-                  " - ",
-                  views.html.base.bits.sfenAnalysisLink(variantForced, h.sfen),
+                metaRow(
+                  trans.handicap(),
+                  frag(
+                    strong(h.japanese),
+                    s" ${h.english} · ",
+                    sfenAnalysisLink(variantForced, h.sfen),
+                  ),
                 )
               } orElse sim.position.map { sfen =>
-                frag(
-                  br,
+                metaRow(
                   trans.fromPosition(),
-                  " - ",
-                  views.html.base.bits.sfenAnalysisLink(variantForced, sfen),
+                  sfenAnalysisLink(variantForced, sfen),
                 )
               },
             ),
-            trans.by(showUsernameById(sim.hostId.some)),
-            team map { t =>
-              frag(
-                br,
-                trans.mustBeInTeam(a(href := routes.Team.show(t.id))(t.name)),
-              )
-            },
-            sim.estimatedStartAt map { d =>
-              frag(
-                br,
-                absClientDateTime(d),
-              )
-            },
+            (~sim.proMode || team.isDefined) option st.section(
+              ~sim.proMode option p(cls := "text", dataIcon := Icons.crown)(trans.proMode()),
+              team map { t =>
+                p(trans.mustBeInTeam(a(href := routes.Team.show(t.id))(t.name)))
+              },
+            ),
           ),
           stream.map { s =>
             views.html.streamer.bits.contextualWrap(s.streamer.userId)

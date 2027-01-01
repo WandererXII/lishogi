@@ -80,7 +80,6 @@ function teamInfo(ctrl: TournamentController): VNode | undefined {
                 'td',
                 renderPlayer(p, {
                   asLink: false,
-                  withRating: true,
                   leader: i < nbLeaders,
                 }),
               ),

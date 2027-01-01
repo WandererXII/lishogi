@@ -1,72 +1,82 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 
-.player-manage {
-  .actions {
-    display: flex;
-    justify-content: flex-end;
+/* the suggested usernames may reach over the edge */
+#modal-wrap.player-manage-modal > div {
+  overflow: visible;
+}
 
-    button {
-      margin: 0 0.5rem;
+.player-manage {
+  .slist {
+    --slist-pad: 1.5rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem;
+
+    .ban {
+      flex: 1 1 20rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .autoComplete_wrapper {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    input {
+      width: 100%;
+    }
+
+    .button {
+      white-space: nowrap;
+
+      @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
+        padding: 0.8em;
+      }
     }
   }
 
   .candidates,
   .denied {
+    border-top: theme.$border;
+
     h3.title {
-      font-size: 1.2rem;
-      padding: 0.75rem;
-      text-align: center;
-      background: theme.$c-bg-zebra;
+      padding: 1.2rem 1.5rem 0.4rem;
+      font-weight: bold;
     }
 
     .table-wrap {
-      max-height: 32vh;
-      min-height: 60px;
-      overflow-x: auto;
-      overflow-y: scroll;
+      max-height: 40vh;
+      overflow: hidden auto;
+    }
 
-      tr.shaded {
-        pointer-events: none;
-        opacity: 0.5;
-      }
+    tr,
+    tr:hover {
+      cursor: default;
+      background: none;
+    }
+
+    tr.shaded {
+      pointer-events: none;
+      opacity: 0.5;
     }
   }
 
-  .other-actions {
+  .actions {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    border-top: theme.$border;
-    border-bottom: theme.$border;
+    justify-content: flex-end;
+    gap: 0.5rem;
 
-    input {
-      margin-right: 1rem;
-    }
-
-    .ban {
-      flex: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      border-right: theme.$border;
-
-      button {
-        flex: 1;
-        max-width: 12rem;
-      }
-    }
-
-    .joining {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 1.5rem;
-
-      button {
-        flex: 1;
-      }
+    .button {
+      padding: 0.5em 0.8em;
     }
   }
 }

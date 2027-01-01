@@ -1,7 +1,7 @@
 import type { Challenge, ChallengeData } from 'challenge/interfaces';
 import { randomNumber } from 'common/common';
 import { enrichText, expandMentions } from 'common/rich-text';
-import { type StoredJsonProp, type StoredProp, storedJsonProp, storedProp } from 'common/storage';
+import { type StoredJsonProp, storedJsonProp } from 'common/storage';
 import { wsSend } from 'common/ws';
 import { ids } from 'game/status';
 import type {
@@ -21,7 +21,6 @@ import type {
 import { myPage, players } from './pagination';
 import makeSocket, { type TournamentSocket } from './socket';
 import * as sound from './sound';
-import type { Tab } from './view/arrangement/tabs';
 import xhr from './xhr';
 
 interface CtrlTeamInfo {
@@ -58,7 +57,6 @@ export default class TournamentController {
   defaultArrangementPoints: Points = { w: 3, d: 2, l: 1 };
   playerManagement = false;
   newArrangement: NewArrangement | undefined;
-  activeTab: StoredProp<Tab> | undefined;
   newArrangementSettings: StoredJsonProp<NewArrangementSettings>;
   shadedCandidates: string[] = [];
   disableClicks = true;
@@ -103,11 +101,6 @@ export default class TournamentController {
       },
     );
 
-    if (this.isRobin()) this.activeTab = storedProp<Tab>('tournament.tab.robin', 'games');
-    else if (this.isOrganized()) this.activeTab = storedProp<Tab>('tournament.tab.org', 'games');
-
-    if (this.activeTab?.() === 'challenges' && !this.data.isStarted) this.activeTab('games');
-
     this.updateCreatorButtons();
 
     this.hashChange();
@@ -132,6 +125,9 @@ export default class TournamentController {
     });
     window.lishogi.pubsub.on('socket.in.challenges', this.setChallenges);
   }
+
+  arrangementChallenge = (a: Arrangement): Challenge | undefined =>
+    [...this.challengeData.in, ...this.challengeData.out].find(c => c.tourInfo?.arrId === a.id);
 
   setChallenges = (data: ChallengeData): void => {
     const filter: (c: Challenge) => boolean = (c: Challenge) => {
@@ -166,10 +162,7 @@ export default class TournamentController {
 
   reload = (data: TournamentDataBase): void => {
     // we joined a private tournament! Reload the page to load the chat
-    if (!this.data.me && data.me) {
-      if (this.data.private) window.lishogi.reload();
-      else if (this.isOrganized()) this.activeTab!('players');
-    }
+    if (!this.data.me && data.me && this.data.private) window.lishogi.reload();
 
     this.lastReloaded = Date.now();
     const old = this.data;
@@ -204,7 +197,6 @@ export default class TournamentController {
       else this.showArrangement(undefined);
     }
 
-    if (this.activeTab?.() === 'challenges' && data.isFinished) this.activeTab('games');
     if (data.isFinished || !this.isOrganizer()) this.playerManagement = false;
 
     sound.end(this.data);
@@ -227,7 +219,7 @@ export default class TournamentController {
       const start = new Date(startsAt);
       const dates = [start, new Date(start.getTime() + minutes * 60000)];
       const times = this.opts.side.querySelectorAll<HTMLElement & { date?: Date }>(
-        '.tour__meta > time',
+        '.tour__meta__date time',
       );
       times.forEach((el, i) => {
         el.date = dates[i];
@@ -464,7 +456,6 @@ export default class TournamentController {
       };
     else this.newArrangement = undefined;
     this.redraw();
-    window.scrollTo(window.scrollX, 0);
   }
 
   showPlayerInfo = (player: TourPlayer): void => {

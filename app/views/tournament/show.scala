@@ -7,7 +7,6 @@ import play.api.libs.json.Json
 import lila.api.Context
 import lila.app.templating.Environment._
 import lila.app.ui.ScalatagsTemplate._
-import lila.common.String.html.richText
 import lila.tournament.Tournament
 import lila.user.User
 
@@ -74,26 +73,12 @@ object show {
         div(cls := "tour__main")(
           div(cls := "box")(
             div(cls := "tour__main__header"),
-            div(cls := "tour__controls"),
             div(cls := "tour__pad"),
-            div(cls := "tour__bottom")(
-              div(cls := s"tour__desc${tour.description.isEmpty ?? " none"}")(
-                h2(trans.description()),
-                p(tour.description.map(richText(_))),
-              ),
-              div(
-                cls := "tour__faq",
-              )(
-                h2(trans.faq.faqAbbreviation()),
-                faq(
-                  tour.format,
-                  tour.mode.rated.some,
-                  tour.maxPlayersOrDefault.some,
-                  tour.isPrivate.option(tour.id),
-                  noBerserk = tour.noBerserk,
-                  noStreak = tour.noStreak,
-                ),
-              ),
+          ),
+          div(cls := "box tour__bottom")(
+            div(cls := "tour__faq")(
+              h2(trans.faq.faqAbbreviation()),
+              faq.ofTour(tour),
             ),
           ),
         ),

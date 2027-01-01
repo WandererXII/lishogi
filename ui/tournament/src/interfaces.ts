@@ -6,6 +6,7 @@ export interface BasePlayer {
   rating: number;
   provisional?: boolean;
   title?: string;
+  countryCode?: string;
   patron?: boolean;
 }
 
@@ -59,6 +60,7 @@ export interface TournamentOpts {
 export interface TournamentDataBase {
   nbPlayers: number;
   nbActivePlayers?: number;
+  nbGames?: number; // arena, once started
   duels: any[];
   standing: Standing;
   isStarted?: boolean;
@@ -169,6 +171,8 @@ export interface RankedTeam {
   score: number;
   players: {
     user: LightUser;
+    rating: number;
+    provisional?: boolean;
     score: number;
   }[];
 }
@@ -179,6 +183,8 @@ interface TeamInfoPlayer {
   score: number;
   fire?: boolean;
   title?: string;
+  countryCode?: string;
+  provisional?: boolean;
 }
 
 type Page = ArenaPlayer[] | ArrangementPlayer[];
@@ -216,7 +222,9 @@ export interface Duel {
 
 export interface DuelPlayer {
   n: string; // name
-  r: number; // rating
+  t?: string; // title
+  cc?: string; // country code
+  r: number; // rating, 0 if provisional
   k: number; // rank (tournament)
 }
 

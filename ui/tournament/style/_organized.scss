@@ -1,144 +1,99 @@
-@use 'pkg:common/abstract/extends';
 @use 'pkg:common/theme';
 
-.organizer-arrangement-wrap {
-  .organizer-arrangement {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    .field-wrap {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      padding: 0 var(--box-padding);
-
-      label {
-        margin: 1.5rem 0 0.5rem 0;
-        font-weight: bold;
-      }
-
-      input.disabled,
-      select.disabled {
-        opacity: 0.7;
-        cursor: not-allowed;
-      }
-
-      &.name {
-        label {
-          padding-top: 0;
-        }
-      }
-
-      &.players {
-        position: relative;
-
-        & > span.vs {
-          text-align: center;
-          position: absolute;
-          width: 3rem;
-          bottom: 25%;
-          left: calc(50% - 1.5rem);
-        }
-
-        .color-wrap {
-          margin-top: 0.5rem;
-        }
-
-        .sides {
-          display: flex;
-          align-items: center;
-          gap: 3rem;
-
-          select {
-            flex: 1;
-            max-width: calc(50% - 1.5rem);
-
-            option:disabled {
-              color: theme.$c-font-dimmer;
-            }
-          }
-        }
-      }
-
-      &.points {
-        .points-wrap {
-          display: flex;
-          gap: 1.5rem;
-
-          input {
-            flex: 1;
-            width: calc(100% / 3 - 0.5rem);
-          }
-        }
-      }
-    }
-
-    .button-wrap {
-      margin-top: 2rem;
-      margin-bottom: 2rem;
-
-      .button {
-        margin: 0 1rem;
-      }
-    }
-
-    .games-users-wrap {
-      @extend %box-radius-bottom;
-
-      width: 100%;
-      overflow: hidden;
-
-      h3 {
-        text-align: center;
-        padding: 1rem 0.25rem;
-        border-top: theme.$border;
-        border-bottom: theme.$border;
-      }
-
-      .no-game {
-        padding: 1rem;
-        text-align: center;
-      }
-    }
+.org-standing {
+  &.trimmed {
+    padding-bottom: 0;
   }
 
-  .max-arrs {
-    padding: 3rem;
+  td.sheet {
+    > * {
+      margin-left: 0.7em;
+    }
+
+    .win,
+    .playing {
+      color: theme.$c-good;
+    }
+
+    .loss {
+      color: theme.$c-bad;
+    }
   }
 }
 
-main.organized {
-  .tabs-wrap {
-    .tabs-horiz {
-      & > span {
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-      }
+.organizer-arrangement {
+  padding: 1.5rem;
 
-      .right {
-        position: absolute;
-        height: 100%;
-        right: 0;
-        width: calc(100% / 3);
-      }
+  .field-wrap {
+    margin-bottom: 1.5rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
     }
 
-    .slist {
-      tr {
-        &.new-game {
-          background: theme.$m-good_darken_mix_50;
-          color: theme.$c-good-over;
+    input,
+    select {
+      width: 100%;
 
-          &:hover {
-            background-color: theme.$c-good;
-          }
+      &.disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+    }
+  }
 
-          td {
-            padding: 1.5rem 0;
-          }
-        }
+  .sides,
+  .points-wrap {
+    display: flex;
+    gap: 1rem;
+
+    > * {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  .color-wrap {
+    margin-top: 0.5rem;
+  }
+
+  .form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .games-between {
+    margin: 1.5rem -1.5rem -1.5rem;
+    padding-top: 1.2rem;
+    border-top: theme.$border;
+
+    h3 {
+      padding: 0 1.5rem 0.4rem;
+      font-weight: bold;
+    }
+
+    /* as on small screens */
+    .arr-list {
+      --slist-pad: 1.5rem;
+
+      .game-name {
+        display: none;
+      }
+
+      .name-above {
+        display: block;
+      }
+
+      .score {
+        width: 13%;
+        padding: 0;
+      }
+
+      .time {
+        width: 27%;
       }
     }
   }

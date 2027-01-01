@@ -7,9 +7,7 @@ import * as tour from '../../tournament';
 import { teamStanding } from '../arena/battle';
 import { arenaControls } from '../arena/controls';
 import { arenaStanding } from '../arena/standing';
-import { organizedList } from '../arrangement/organized/list';
-import { robinControls } from '../arrangement/robin/controls';
-import { robinList } from '../arrangement/robin/list';
+import { organizedStanding } from '../arrangement/organized/standing';
 import { robinTable } from '../arrangement/robin/table';
 import header from '../header';
 import type { ViewHandler } from '../main';
@@ -45,27 +43,14 @@ function main(ctrl: TournamentController): MaybeVNodes {
     return [
       header(ctrl),
       gameId ? joinTheGame(gameId) : tour.isIn(ctrl) ? notice(ctrl) : null,
-      teamStanding(ctrl, 'started'),
+      teamStanding(ctrl),
       arenaControls(ctrl, pag),
-      arenaStanding(ctrl, pag, 'started'),
+      arenaStanding(ctrl, pag),
       !ctrl.data.nbPlayers ? proverbWrap(ctrl) : null,
     ];
   else if (ctrl.isRobin())
-    return [
-      header(ctrl),
-      gameId ? joinTheGame(gameId) : null,
-      robinControls(ctrl),
-      robinTable(ctrl, 'started'),
-      robinList(ctrl),
-      !ctrl.data.nbPlayers ? proverbWrap(ctrl) : null,
-    ];
-  else
-    return [
-      header(ctrl),
-      gameId ? joinTheGame(gameId) : null,
-      organizedList(ctrl),
-      !ctrl.data.nbPlayers ? proverbWrap(ctrl) : null,
-    ];
+    return [header(ctrl), gameId ? joinTheGame(gameId) : null, robinTable(ctrl)];
+  else return [header(ctrl), gameId ? joinTheGame(gameId) : null, organizedStanding(ctrl)];
 }
 
 function table(ctrl: TournamentController): VNode | undefined {

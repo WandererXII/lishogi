@@ -7,33 +7,29 @@
   background: theme.$c-bg-box;
 
   &__player {
-    @extend %metal, %flex-center-nowrap;
+    display: flex;
+    align-items: center;
+    padding: 0.5em 1.2rem;
 
-    > * {
-      padding: 0.3em 0;
-    }
-
-    & strong {
-      flex: 0 0 calc(100% / 9);
-      text-align: center;
-      background: theme.$c-bg-box;
-      margin-right: 10px;
+    .rank {
+      flex: 0 0 2.5em;
+      color: theme.$c-font-dim;
     }
 
     .user-link {
       @extend %flex-between;
 
-      flex: 1 1 100%;
-      margin-right: 1em;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
-    & i {
-      flex: 0 0 auto;
+    .name {
+      @extend %nowrap-ellipsis;
+    }
 
-      &::before {
-        color: theme.$c-accent;
-        margin-right: 5px;
-      }
+    i {
+      margin-left: 0.4em;
+      color: theme.$c-accent;
     }
   }
 }

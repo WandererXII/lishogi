@@ -2,6 +2,7 @@ import { icons } from 'common/icons';
 import { destroy, initOneWithState, update } from 'common/mini-board';
 import { numberFormat } from 'common/number';
 import { bind, dataIcon, type MaybeVNode, type MaybeVNodes, proverb } from 'common/snabbdom';
+import { ids } from 'game/status';
 import { i18n } from 'i18n';
 import { rankFromRating } from 'shogi/rank';
 import { usernameVNodes } from 'shogi/username';
@@ -43,6 +44,7 @@ export function ratio2percent(r: number): string {
   return `${Math.round(100 * r)}%`;
 }
 
+// rank, name and flag, the same in all formats. Like elsewhere, provisional ratings have no rank
 export function playerName(
   p:
     | { name: string; title?: string; rating?: number; provisional?: boolean; countryCode?: string }
@@ -60,7 +62,6 @@ export function player(
   p: BasePlayer,
   config: {
     asLink?: boolean;
-    withRating?: boolean;
     defender?: boolean;
     leader?: boolean;
     status?: { online: boolean };
@@ -79,12 +80,26 @@ export function player(
     [
       config.status ? h(`i.line${p.patron ? '.patron' : ''}`) : null,
       h(
-        `span.name${config.defender ? '.defender.text' : config.leader ? '.leader.text' : ''}`,
+        `span.name.tour__name${config.defender ? '.defender.text' : config.leader ? '.leader.text' : ''}`,
         config.leader ? { attrs: dataIcon(icons.crown) } : {},
         playerName(p),
       ),
-      config.withRating ? h('span.rating', ` ${p.rating}${p.provisional ? '?' : ''}`) : null,
     ],
+  );
+}
+
+// kicked and paused players have an icon instead of their number
+export function rankCell(p: { withdraw?: boolean; kicked?: boolean }, rank: number): VNode {
+  return h(
+    'td.rank',
+    p.withdraw
+      ? h('i', {
+          attrs: {
+            'data-icon': p.kicked ? icons.cancel : icons.pause,
+            title: p.kicked ? i18n('denied') : i18n('pause'),
+          },
+        })
+      : rank,
   );
 }
 
@@ -106,6 +121,25 @@ export function numberRow(name: string, value: any, typ?: string): VNode {
 
 export function arrangementHasUser(a: Arrangement, userId: string): boolean {
   return a.user1?.id === userId || a.user2?.id === userId;
+}
+
+export function arrangementFinished(a: Arrangement): boolean {
+  return !!a.status && a.status >= ids.mate;
+}
+
+// points of the player in a finished game
+export function arrangementPoints(
+  ctrl: TournamentController,
+  a: Arrangement,
+  userId: string | undefined,
+): VNode {
+  const points = a.points || ctrl.defaultArrangementPoints;
+  if (!a.winner) return h('span.draw', points.d);
+  return a.winner === userId ? h('span.win', points.w) : h('span.loss', points.l);
+}
+
+export function moreButton(onClick: () => void): VNode {
+  return h('button.button.button-empty.view-more', { hook: bind('click', onClick) }, i18n('more'));
 }
 
 export const flatpickrConfig: Parameters<(typeof window)['flatpickr']>[1] = {
@@ -136,23 +170,4 @@ export function arrangementMinDate(ctrl: TournamentController): Date {
 
 export function proverbWrap(ctrl: TournamentController): MaybeVNode {
   return ctrl.data.proverb ? proverb(ctrl.data.proverb) : null;
-}
-
-export function backControl(f: () => void): VNode {
-  return h('div.tour__controls.back', [
-    h(
-      'div.pager',
-      { hook: bind('click', () => f()) },
-      h(
-        'button.fbt.is.text.' + 'back',
-        {
-          attrs: {
-            'data-icon': icons.left,
-            title: i18n('back'),
-          },
-        },
-        i18n('back'),
-      ),
-    ),
-  ]);
 }

@@ -129,6 +129,9 @@ final class PairingRepo(coll: Coll)(implicit
   def count(tourId: Tournament.ID): Fu[Int] =
     coll.countSel(selectTour(tourId))
 
+  def countFinished(tourId: Tournament.ID): Fu[Int] =
+    coll.countSel(selectTour(tourId) ++ selectFinished)
+
   private[tournament] def countByTourIdAndUserIds(tourId: Tournament.ID): Fu[Map[User.ID, Int]] = {
     val max = 10_000
     coll

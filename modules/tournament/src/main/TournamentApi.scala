@@ -571,6 +571,7 @@ final class TournamentApi(
                   id = robinId.user2Id,
                 )
                 .some,
+              createdAt = DateTime.now.some,
             ).some
           }
         }
@@ -624,6 +625,7 @@ final class TournamentApi(
                 tourId = tour.id,
                 user1 = none,
                 user2 = none,
+                createdAt = DateTime.now.some,
               ).some
             }
           }

@@ -1,8 +1,9 @@
 @use 'pkg:common/vendor/flatpickr';
 @use 'pkg:common/component/fbt';
 @use 'pkg:common/component/modal';
+@use 'pkg:common/component/side-meta';
+@use 'pkg:common/form/form3';
 @use 'pkg:common/component/slist';
-@use 'pkg:common/component/tabs-horiz';
 @use 'pkg:common/component/quote';
 @use 'pkg:common/component/context-streamer';
 @use 'pkg:chat/chat';

@@ -17,6 +17,7 @@
 	<string name="organized" comment="Name of the tournament format where the organizer creates the pairings. Format label and FAQ tab next to Arena and Round-robin (adjective describing a tournament).">Organised</string>
 	<string name="existingGamesBetweenPlayers" comment="Heading in the organizer form for creating a game: games already set up between the two selected players.">Existing games between players</string>
 	<string name="pointsWDL" comment="Label of the points awarded for win, draw and loss; three numbers follow. Abbreviate win/draw/loss in that order.">Points (W/D/L)</string>
+	<string name="scheduled" comment="Adjective: state of a game between two players who agreed on a date and time but haven't started it. Game status in the list of games.">Scheduled</string>
 	<string name="gameName" comment="Organizer form label for the optional name of one arranged game.">Game name</string>
 	<string name="howDoesRoundRobinWork" comment="Question heading in the tournament FAQ about round-robin tournaments.">How does round-robin work?</string>
 	<string name="howDoesRoundRobinWorkAnswerNew" comment="Answer paragraph in the tournament FAQ about round-robin tournaments.">In a round-robin tournament, each player can play one game against every other player.</string>

@@ -9,7 +9,7 @@ import lila.app.ui.ScalatagsTemplate._
 
 object side {
 
-  private val separator  = " - "
+  private val separator  = " · "
   private val dataUserTv = attr("data-user-tv")
   private val dataTime   = attr("data-time")
 
@@ -36,47 +36,43 @@ object side {
     ctx.noBlind option {
       import pov.game
 
-      div(cls := "game__meta")(
-        st.section(
-          div(cls := "game__meta__infos", dataIcon := bits.gameIcon(game))(
-            div(
-              div(cls := "header")(
-                div(cls := "setup")(
-                  views.html.bookmark.toggle(game, bookmarked),
-                  if (game.imported)
-                    div(
-                      a(href := routes.Importer.importGame, title := trans.importGame.txt())(
-                        trans.importGame(),
-                      ),
-                    )
-                  else
-                    frag(
-                      widgets showClock game,
-                      separator,
-                      (if (game.rated) trans.rated else trans.casual).txt(),
-                      separator,
-                      bits.variantLink(game.variant, none),
-                      game.isProMode option frag(
-                        br,
-                        small(cls := "text", dataIcon := Icons.crown)(trans.proMode()),
-                      ),
-                    ),
+      div(cls := "side-meta game__meta")(
+        div(cls := "side-meta__head")(
+          iconTag(bits.gameIcon(game)),
+          div(cls := "side-meta__setup")(
+            p(cls := "setup")(
+              if (game.imported)
+                a(href := routes.Importer.importGame, title := trans.importGame.txt())(
+                  trans.importGame(),
+                )
+              else
+                frag(
+                  widgets showClock game,
+                  separator,
+                  bits.variantLink(game.variant, none),
                 ),
-                game.notationImport.flatMap(_.date).map(frag(_)) getOrElse {
-                  frag(
-                    if (game.isBeingPlayed) trans.playingRightNow()
-                    else if (game.paused) trans.gameAdjourned()
-                    else momentFromNow(game.createdAt),
-                  )
-                },
+            ),
+            p(
+              !game.imported option frag(
+                (if (game.rated) trans.rated else trans.casual).txt(),
+                separator,
               ),
-              game.notationImport.flatMap(_.user).map { importedBy =>
-                small(
-                  trans.importedByX(showUsernameById(importedBy.some, None, withOnline = false)),
+              game.notationImport.flatMap(_.date).map(frag(_)) getOrElse {
+                frag(
+                  if (game.isBeingPlayed) trans.playingRightNow()
+                  else if (game.paused) trans.gameAdjourned()
+                  else momentFromNow(game.createdAt),
                 )
               },
             ),
+            (!game.imported && game.isProMode) option p(cls := "text", dataIcon := Icons.crown)(
+              trans.proMode(),
+            ),
+            game.notationImport.flatMap(_.user).map { importedBy =>
+              p(trans.importedByX(showUsernameById(importedBy.some, None, withOnline = false)))
+            },
           ),
+          views.html.bookmark.toggle(game, bookmarked),
         ),
         game.finishedOrAborted option {
           st.section(cls := "status")(

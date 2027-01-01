@@ -14,7 +14,6 @@ function withdraw(ctrl: TournamentController): MaybeVNode {
     const candidate = ctrl.data.isCandidate;
     const pause = ctrl.data.isStarted && !candidate;
     const title = pause ? i18n('pause') : i18n('withdraw');
-    const useTitle = !candidate && !ctrl.isOrganizer();
 
     if (pause && !ctrl.isArena()) return;
     const button = h(
@@ -29,7 +28,7 @@ function withdraw(ctrl: TournamentController): MaybeVNode {
         },
         hook: bind('click', ctrl.withdraw, ctrl.redraw),
       },
-      useTitle ? h('span', title) : undefined,
+      candidate ? undefined : h('span', title),
     );
     if (candidate) return h('div.waiting', [h('span', i18n('waitingForApproval')), button]);
     else return button;

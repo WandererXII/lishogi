@@ -1,26 +1,34 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/theme';
 
-.tour__stats {
-  @extend %box-neat;
+/* boxes next to the standing */
+.tour__stats,
+.tour__duels {
+  @extend %box-neat-force;
 
   background: theme.$c-bg-box;
-  padding: 1.7em 0;
-  align-self: flex-start;
 
   h2 {
-    font-size: 1.5em;
-    margin-bottom: 1em;
-    text-align: center;
+    padding: 0.7rem 1.2rem;
+    font-size: 1.2rem;
+    background: theme.$c-bg-zebra;
+    border-bottom: theme.$border;
   }
+}
+
+.tour__stats {
+  align-self: flex-start;
 
   table {
-    margin: auto;
+    width: calc(100% - 2.4rem);
+    margin: 0.8rem 1.2rem;
+  }
+
+  th {
+    color: theme.$c-font-dim;
   }
 
   td {
-    font-weight: bold;
-    padding-left: 1em;
     text-align: right;
     line-height: 2em;
   }

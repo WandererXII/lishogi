@@ -1,10 +1,13 @@
 import { startCountdown } from 'common/clock';
 import { icons } from 'common/icons';
+import { numberFormat } from 'common/number';
 import { type MaybeVNode, onInsert } from 'common/snabbdom';
-import { i18n } from 'i18n';
+import { i18n, i18nPluralSame } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../ctrl';
-import type { TournamentDataFull } from '../interfaces';
+import type { ArrangementPlayer, TournamentDataFull } from '../interfaces';
+import { joinWithdraw } from './button';
+import { arrangementFinished } from './util';
 
 const oneDayInSeconds = 60 * 60 * 24;
 
@@ -24,11 +27,14 @@ function clock(ctrl: TournamentController): MaybeVNode {
     if (d.secondsToFinish > oneDayInSeconds && ctrl.dateToFinish)
       return h('div.clock.clock-title', [
         h('span.shy', `${i18n('ending')} `),
-        h('span', ctrl.dateToFinish.toLocaleString()),
+        h(
+          'span',
+          ctrl.dateToFinish.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
+        ),
       ]);
     else
       return h('div.clock.clock-title', [
-        h('span.shy', i18n('ending')),
+        h('span.shy', `${i18n('ending')} `),
         countdown('div.time', d.secondsToFinish, `${d.startsAt}/${d.minutes}`),
       ]);
   }
@@ -54,8 +60,8 @@ function clock(ctrl: TournamentController): MaybeVNode {
       ]);
     else
       return h('div.clock.clock-title', [
-        h('span.shy', i18n('starting')),
-        countdown('span.time.text', d.secondsToStart, d.startsAt),
+        h('span.shy', `${i18n('starting')} `),
+        countdown('div.time', d.secondsToStart, d.startsAt),
       ]);
   } else return;
 }
@@ -98,6 +104,41 @@ function title(ctrl: TournamentController) {
   );
 }
 
+function gamesPlayed(ctrl: TournamentController): string | undefined {
+  if (ctrl.isArena()) {
+    // paired as it goes, so there is no total
+    const nb = ctrl.data.nbGames;
+    return nb === undefined ? undefined : `${i18n('gamesPlayed')}: ${numberFormat(nb)}`;
+  }
+  const { players, arrangements } = ctrl.data.standing;
+  const active = (players as ArrangementPlayer[]).filter(p => !p.kicked).length;
+  const finished = arrangements.filter(arrangementFinished).length;
+  // in a round-robin each pair meets once, and games against players kicked since still count
+  const total = ctrl.isRobin()
+    ? Math.max(finished, (active * (active - 1)) / 2)
+    : arrangements.length;
+  return total ? `${i18n('gamesPlayed')}: ${finished} / ${total}` : undefined;
+}
+
+function status(ctrl: TournamentController): VNode {
+  const d = ctrl.data;
+  const games = gamesPlayed(ctrl);
+  return h('div.tour__main__header__status', [
+    d.isFinished
+      ? h('span', i18n('finished'))
+      : d.isStarted
+        ? h('span.playing', i18n('playingRightNow'))
+        : null,
+    h('span', i18nPluralSame('nbPlayers', d.nbPlayers)),
+    games ? h('span', games) : null,
+    clock(ctrl),
+  ]);
+}
+
+// status line below the title and the join button on the right, instead of separate controls
 export default function (ctrl: TournamentController): VNode {
-  return h('div.tour__main__header', [title(ctrl), clock(ctrl)]);
+  return h('div.tour__main__header', [
+    h('div.tour__main__header__title', [title(ctrl), status(ctrl)]),
+    h('div.tour__main__header__action', joinWithdraw(ctrl)),
+  ]);
 }

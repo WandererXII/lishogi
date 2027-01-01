@@ -13,6 +13,7 @@ declare global {
     id: string;
     name: string;
     title?: string;
+    countryCode?: string;
     patron?: boolean;
   }
   interface LightUserOnline extends LightUser {

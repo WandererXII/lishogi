@@ -279,6 +279,7 @@ object BSONHandlers {
         scheduledAt = r dateO Arrangement.BSONFields.scheduledAt,
         lockedScheduledAt = r boolD Arrangement.BSONFields.lockedScheduledAt,
         lastNotified = r dateO Arrangement.BSONFields.lastNotified,
+        createdAt = r dateO Arrangement.BSONFields.createdAt,
       )
     }
     def writes(w: BSON.Writer, o: Arrangement) =
@@ -299,6 +300,7 @@ object BSONHandlers {
         Arrangement.BSONFields.plies         -> o.plies,
         Arrangement.BSONFields.scheduledAt   -> o.scheduledAt,
         Arrangement.BSONFields.lockedScheduledAt -> w.boolO(o.lockedScheduledAt),
+        Arrangement.BSONFields.createdAt         -> o.createdAt,
         Arrangement.BSONFields.updatedAt         -> !o.finished ?? DateTime.now.some, // updated at
       )
   }

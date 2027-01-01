@@ -1,0 +1,100 @@
+@use '../abstract/extends';
+@use '../theme/generated/theme';
+
+/* info box on top of the side column of games, tournaments and simuls */
+.side-meta {
+  @extend %box-neat-force;
+
+  flex: 0 0 auto;
+  padding: 1.2rem;
+  background: theme.$c-bg-box;
+
+  p {
+    margin: 0;
+  }
+
+  time {
+    opacity: 1;
+  }
+
+  /* the icon sits too low next to the name */
+  .user-link .line {
+    transform: translateY(-0.1em);
+  }
+
+  > * + * {
+    margin-top: 1rem;
+  }
+
+  /* groups below the head are separated by a line */
+  > section,
+  &__info {
+    padding-top: 1rem;
+    border-top: theme.$border;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    > i {
+      @extend %flex-center;
+
+      flex: 0 0 40px;
+      justify-content: center;
+      height: 40px;
+      font-size: 34px; /* glyphs fill more of their box than the tournament icons */
+      line-height: 1;
+      color: theme.$c-font-dim;
+    }
+  }
+
+  &__setup {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: theme.$c-font-dim;
+
+    .setup {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: theme.$c-font-clear;
+    }
+  }
+
+  &__edit {
+    align-self: flex-start;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: theme.$c-font-dim;
+
+    &:hover {
+      color: theme.$c-primary;
+    }
+  }
+
+  &__info {
+    margin-bottom: 0;
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+
+      & + div {
+        margin-top: 0.5rem;
+      }
+    }
+
+    dt {
+      color: theme.$c-font-dim;
+    }
+
+    dd {
+      min-width: 0;
+      margin: 0;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+  }
+}

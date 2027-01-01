@@ -1,6 +1,6 @@
 import { randomNumber } from 'common/common';
-import { icons } from 'common/icons';
-import { bind, type MaybeVNode, onInsert } from 'common/snabbdom';
+import { modal } from 'common/modal';
+import { bind, type MaybeVNode } from 'common/snabbdom';
 import { i18n, i18nPluralSame } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
@@ -13,97 +13,70 @@ export function joinWithTeamSelector(ctrl: TournamentController): VNode {
     ctrl.redraw();
   };
   const tb = ctrl.data.teamBattle!;
-  return h(
-    'div#modal-overlay',
-    {
-      hook: bind('click', onClose),
-    },
-    [
+  return modal({
+    class: 'tour-modal.team-battle__choice',
+    key: 'team-choice',
+    content: [
+      h('h2.tour-modal__title', i18n('team:pickYourTeam')),
       h(
-        'div#modal-wrap.team-battle__choice',
-        {
-          hook: onInsert(el => {
-            el.addEventListener('click', e => e.stopPropagation());
-          }),
-        },
-        [
-          h('span.close', {
-            attrs: { 'data-icon': icons.cancel },
-            hook: bind('click', onClose),
-          }),
-          h('div.team-picker', [
-            h('h2', i18n('team:pickYourTeam')),
-            h('br'),
-            ...(tb.joinWith?.length
-              ? [
-                  h('p', i18n('team:whichTeam')),
-                  ...tb.joinWith.map(id =>
-                    h(
-                      'a.button',
-                      {
-                        hook: bind('click', () => ctrl.join(undefined, id), ctrl.redraw),
-                      },
-                      tb.teams[id],
-                    ),
-                  ),
-                ]
-              : [
-                  h('p', i18n('team:mustJoinTeam')),
-                  h(
-                    'ul',
-                    shuffleArray(Object.keys(tb.teams)).map(t =>
-                      h(
-                        'li',
-                        h(
-                          'a',
-                          {
-                            attrs: { href: `/team/${t}` },
-                          },
-                          tb.teams[t],
-                        ),
-                      ),
-                    ),
-                  ),
-                ]),
-          ]),
-        ],
+        'div.team-picker',
+        tb.joinWith?.length
+          ? [
+              h('p', i18n('team:whichTeam')),
+              ...tb.joinWith.map(id =>
+                h(
+                  'button.button',
+                  { hook: bind('click', () => ctrl.join(undefined, id), ctrl.redraw) },
+                  tb.teams[id],
+                ),
+              ),
+            ]
+          : [
+              h('p', i18n('team:mustJoinTeam')),
+              h(
+                'ul',
+                shuffleArray(Object.keys(tb.teams)).map(t =>
+                  h('li', h('a', { attrs: { href: `/team/${t}` } }, tb.teams[t])),
+                ),
+              ),
+            ],
       ),
     ],
-  );
+    onClose,
+  });
 }
 
-export function teamStanding(ctrl: TournamentController, klass?: string): VNode | null {
+export function teamStanding(ctrl: TournamentController): VNode | null {
   const battle = ctrl.data.teamBattle;
   const standing = ctrl.data.teamStanding;
   const bigBattle = battle && Object.keys(battle.teams).length > 10;
   return battle && standing
-    ? h(`table.slist.tour__team-standing${klass ? `.${klass}` : ''}`, [
-        h('tbody', [
-          ...standing.map(rt => teamTr(ctrl, battle, rt)),
-          ...(bigBattle ? [extraTeams(ctrl), myTeam(ctrl, battle)] : []),
+    ? h('div.standing-table.tour__team-standing', [
+        h('table', [
+          h(
+            'thead',
+            h('tr', [
+              h('th.rank', '#'),
+              h('th.team', i18n('team:teams')),
+              h('th.players', i18n('players')),
+              h('th.points', { attrs: { title: i18n('points') } }, 'Σ'),
+            ]),
+          ),
+          h('tbody', [
+            ...standing.map(rt => teamTr(ctrl, battle, rt)),
+            bigBattle ? myTeam(ctrl, battle) : null,
+          ]),
         ]),
+        bigBattle ? extraTeams(ctrl) : null,
       ])
     : null;
 }
 
 function extraTeams(ctrl: TournamentController): VNode {
   return h(
-    'tr',
-    h(
-      'td.more-teams',
-      {
-        attrs: { colspan: 4 },
-      },
-      h(
-        'a',
-        {
-          attrs: {
-            href: `/tournament/${ctrl.data.id}/teams`,
-          },
-        },
-        i18nPluralSame('arena:viewAllXTeams', Object.keys(ctrl.data.teamBattle!.teams).length),
-      ),
-    ),
+    'a.button.button-empty.view-more',
+    { attrs: { href: `/tournament/${ctrl.data.id}/teams` } },
+    i18nPluralSame('arena:viewAllXTeams', Object.keys(ctrl.data.teamBattle!.teams).length),
   );
 }
 
@@ -133,7 +106,18 @@ function teamTr(ctrl: TournamentController, battle: TeamBattle, team: RankedTeam
             'data-href': `/@/${p.user.name}`,
           },
         },
-        [...(i === 0 ? [h('username', playerName(p.user)), ' '] : []), `${p.score}`],
+        [
+          ...(i === 0
+            ? [
+                h(
+                  'username',
+                  playerName({ ...p.user, rating: p.rating, provisional: p.provisional }),
+                ),
+                ' ',
+              ]
+            : []),
+          `${p.score}`,
+        ],
       ),
     );
   });
@@ -164,7 +148,7 @@ function teamTr(ctrl: TournamentController, battle: TeamBattle, team: RankedTeam
         },
         players,
       ),
-      h('td.total', [h('strong', `${team.score}`)]),
+      h('td.points', `${team.score}`),
     ],
   );
 }

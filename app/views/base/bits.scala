@@ -66,4 +66,8 @@ z-index: 99;
     a(href := routes.UserAnalysis.parseArg(s"${variant.key}/${sfen.value.replace(" ", "_")}"))(
       trans.analysis(),
     )
+
+  // a row of .side-meta__info
+  def metaRow(label: Frag, value: Frag, klass: String = "") =
+    div(cls := klass)(dt(label), dd(value))
 }

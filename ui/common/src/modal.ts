@@ -15,16 +15,16 @@ export function modal(d: Modal): VNode {
     'div#modal-overlay',
     {
       key: d.key,
-      hook: bind('mousedown', d.onClose),
+      // not stopped inside of the modal, as date pickers need it to close
+      hook: bind('mousedown', e => {
+        if (e.target === e.currentTarget) d.onClose();
+      }),
     },
     [
       h(
         `div#modal-wrap.${d.class}`,
         {
-          hook: onInsert(el => {
-            el.addEventListener('mousedown', e => e.stopPropagation());
-            d.onInsert?.(el);
-          }),
+          hook: onInsert(el => d.onInsert?.(el)),
         },
         [
           h('span.close', {
@@ -57,7 +57,6 @@ export function modalJs(d: ModalJs): void {
   const wrap = document.createElement('div');
   wrap.id = 'modal-wrap';
   if (d.class) wrap.className = d.class;
-  wrap.addEventListener('mousedown', e => e.stopPropagation());
 
   const closeBtn = document.createElement('span');
   closeBtn.className = 'close';
@@ -74,11 +73,14 @@ export function modalJs(d: ModalJs): void {
   document.body.appendChild(overlay);
 
   d.onInsert?.(wrap);
-  overlay.addEventListener('mousedown', close);
+  overlay.addEventListener('mousedown', onOverlay);
+
+  function onOverlay(e: MouseEvent) {
+    if (e.target === overlay) close();
+  }
 
   function close() {
-    overlay.removeEventListener('mousedown', close);
-    wrap.removeEventListener('mousedown', e => e.stopPropagation());
+    overlay.removeEventListener('mousedown', onOverlay);
     closeBtn.removeEventListener('click', close);
     if (d.animated) {
       overlay.classList.add('closing');

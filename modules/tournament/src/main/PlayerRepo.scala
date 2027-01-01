@@ -71,8 +71,10 @@ final class PlayerRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCo
           GroupField("t")(
             "m" -> Push(
               $doc(
-                "u" -> "$uid",
-                "m" -> "$m",
+                "u"  -> "$uid",
+                "m"  -> "$m",
+                "r"  -> "$r",
+                "pr" -> "$pr",
               ),
             ),
           ),
@@ -93,9 +95,10 @@ final class PlayerRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionCo
             leadersBson <- doc.getAsOpt[List[Bdoc]]("p")
             leaders = leadersBson.flatMap { case p: Bdoc =>
               for {
-                id    <- p.getAsOpt[User.ID]("u")
-                magic <- p.int("m")
-              } yield TeamLeader(id, magic)
+                id     <- p.getAsOpt[User.ID]("u")
+                magic  <- p.int("m")
+                rating <- p.int("r")
+              } yield TeamLeader(id, magic, rating, ~p.getAsOpt[Boolean]("pr"))
             }
           } yield new RankedTeam(0, teamId, leaders)
         }.sorted.zipWithIndex map { case (rt, pos) =>

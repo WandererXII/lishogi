@@ -1,237 +1,207 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/form/cmn-toggle';
+@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
-@use 'local';
 
-main.robin {
-  .r-table-wrap {
-    $cell-size: 2.2rem;
-    $mobile-cell-size: 3.2rem;
-    $large-cell-size: 3rem;
+.r-table {
+  --r-cell: 2.6rem;
+  --r-pager: 3rem;
+  --r-rank: 2.8rem;
+  --r-player: 9.5rem;
+  --r-points: 3.2rem;
+  --r-fixed: calc(var(--r-rank) + var(--r-player) + var(--r-points));
 
-    display: flex;
-    position: relative;
+  padding-bottom: 1.5rem; /* keeps the rows off the rounded corners */
 
-    &.empty > * {
-      opacity: 0;
+  @include breakpoint.breakpoint(media-queries.$mq-x-small) {
+    --r-cell: 2.5rem;
+    --r-player: 16rem;
+  }
 
-      &.no-players {
-        opacity: 1;
-        position: absolute;
-        width: 100%;
-        margin: 1rem 0;
-        text-align: center;
-      }
-    }
+  &__top {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
 
-    table {
-      background: theme.$c-bg-box;
-
-      tr {
-        &.kicked {
-          background-color: rgba(theme.$c-bad, 0.2) !important;
-          color: theme.$c-font-dimmer !important;
-
-          .user-link {
-            color: theme.$c-font-dimmer !important;
-          }
-        }
-      }
-
-      td,
-      th {
-        min-width: $cell-size;
-        height: $cell-size;
-        border: 1px solid theme.$c-font-dimmer;
-        text-align: center;
-
-        @include breakpoint.breakpoint(local.$mq-mobile) {
-          min-width: $mobile-cell-size;
-          height: $mobile-cell-size;
-        }
-
-        &.me {
-          background-color: theme.$m-secondary_alpha_neg90;
-        }
-
-        &.hovered {
-          background-color: theme.$m-primary_alpha_neg75;
-        }
-      }
-
-      th {
-        background-color: theme.$c-bg-zebra;
-        background-clip: padding-box; // firefox...
-      }
-    }
-
-    &-players {
-      table tr {
-        &.long {
-          span.name {
-            font-size: 0.85rem;
-          }
-        }
-
-        td {
-          &.player-name {
-            min-width: 12rem;
-            padding: 0 1rem;
-            text-align: left;
-
-            i {
-              margin-right: 0.5rem;
-            }
-
-            .rating {
-              font-style: italic;
-              font-size: 0.9em;
-              opacity: 0.9;
-              color: theme.$c-font-dim;
-            }
-
-            .user-link:hover {
-              color: theme.$c-primary-over;
-            }
-          }
-        }
-      }
-    }
-
-    &-arrs {
-      overflow-x: scroll;
-
-      table {
-        table-layout: fixed;
-        overflow: hidden;
-
-        thead {
-          tr th {
-            max-width: $cell-size;
-
-            &:first-child {
-              border-left: none;
-            }
-
-            &:last-child {
-              border-right: none;
-            }
-          }
-        }
-
-        tbody {
-          tr {
-            td {
-              position: relative;
-              width: $cell-size;
-              cursor: pointer;
-
-              &.same {
-                cursor: unset;
-                position: relative;
-
-                &::before,
-                &::after {
-                  content: '';
-                  position: absolute;
-                  background-color: theme.$c-font-dimmer;
-                  transform-origin: center;
-                  opacity: 0.6;
-                }
-
-                &::before {
-                  top: 0;
-                  left: 50%;
-                  width: 2px;
-                  height: 100%;
-                  transform: translateX(-50%) rotate(45deg);
-                }
-
-                &::after {
-                  top: 50%;
-                  left: 0;
-                  width: 100%;
-                  height: 2px;
-                  transform: translateY(-50%) rotate(45deg);
-                }
-              }
-
-              & > div {
-                z-index: 100;
-                margin: auto;
-                pointer-events: none;
-              }
-
-              & .p {
-                width: 100%;
-                height: 100%;
-
-                &::after {
-                  content: '...';
-                  display: block;
-                  height: 100%;
-                  color: theme.$c-font-dimmer;
-                  font-size: 1rem;
-                  line-height: 1.6rem;
-                  letter-spacing: 2px;
-                  margin-left: 1px;
-                }
-              }
-
-              & .d {
-                width: 0;
-                height: 0;
-                border-left: 5px solid transparent;
-                border-right: 5px solid transparent;
-                border-bottom: 10px solid theme.$c-font;
-              }
-
-              & .w,
-              & .l {
-                width: 10px;
-                height: 10px;
-                border-radius: 50%;
-                background-color: theme.$c-font;
-              }
-
-              & .w {
-                background-color: theme.$m-good_font_mix_80;
-              }
-
-              & .l {
-                background-color: theme.$m-bad_font_mix_80;
-              }
-
-              &:first-child {
-                border-left: none;
-              }
-
-              &:last-child {
-                border-right: none;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    &-scores {
-      table {
-        td {
-          min-width: $large-cell-size;
-
-          &.winner {
-            color: theme.$c-brag;
-            font-weight: bold;
-            text-shadow: theme.$text-shadow;
-          }
-        }
-      }
+  /* small screens are swiped, so only the column numbers stay */
+  &.scrollable &__top {
+    @include breakpoint.breakpoint(media-queries.$mq-not-small) {
+      top: calc(-1 * var(--r-pager));
     }
   }
 
-  .tabs-horiz {
-    margin-top: 2rem;
+  .tour__controls {
+    display: none;
+    height: var(--r-pager);
+  }
+
+  &.scrollable .tour__controls {
+    display: flex;
+  }
+
+  .page {
+    min-width: 6em;
+    text-align: center;
+  }
+
+  &__head {
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__body {
+    overflow: auto hidden;
+  }
+
+  table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: calc(var(--r-fixed) + var(--r-cols) * var(--r-cell));
+    border-collapse: separate; /* collapsed borders don't move with sticky cells */
+    border-spacing: 0;
+  }
+
+  /* --tint is painted over an opaque background, as other columns scroll below the fixed ones */
+  th,
+  td {
+    --tint: transparent;
+
+    height: var(--r-cell);
+    padding: 0;
+    text-align: center;
+    border-bottom: theme.$border;
+    background: linear-gradient(var(--tint), var(--tint)) theme.$c-bg-box-opaque;
+  }
+
+  th {
+    border-top: theme.$border;
+    font-weight: normal;
+    background-color: theme.$c-bg-zebra;
+
+    &.me {
+      font-weight: bold;
+    }
+  }
+
+  .rank,
+  .player,
+  .points {
+    position: sticky;
+    z-index: 1;
+  }
+
+  .rank {
+    left: 0;
+    width: var(--r-rank);
+  }
+
+  td.rank {
+    color: theme.$c-font-dim;
+  }
+
+  .player {
+    left: var(--r-rank);
+    width: var(--r-player);
+    padding-right: 0.5rem;
+    text-align: left;
+  }
+
+  .points {
+    left: calc(var(--r-rank) + var(--r-player));
+    width: var(--r-points);
+    border-right: theme.$border;
+  }
+
+  td.points {
+    font-weight: bold;
+
+    &.winner {
+      color: theme.$c-brag;
+    }
+  }
+
+  /* fixed layout takes the widths from the first row, which is a different one in each table */
+  .opponent,
+  .game {
+    width: var(--r-cell);
+    border-right: theme.$border;
+  }
+
+  td.player {
+    .user-link {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4em;
+      min-width: 0;
+    }
+
+    .name {
+      @extend %nowrap-ellipsis;
+    }
+  }
+
+  td.game {
+    cursor: pointer;
+
+    &.win {
+      color: theme.$c-good;
+    }
+
+    &.loss {
+      color: theme.$c-bad;
+    }
+
+    &.draw,
+    &.scheduled {
+      color: theme.$c-font-dim;
+    }
+
+    &.open {
+      color: theme.$c-primary;
+    }
+
+    &.playing {
+      color: theme.$c-good;
+    }
+
+    &.same {
+      cursor: default;
+      background-color: theme.$c-bg-zebra2;
+    }
+  }
+
+  tr.me td {
+    --tint: #{theme.$m-secondary_alpha_neg90};
+  }
+
+  tbody tr:hover td,
+  .hovered {
+    --tint: #{theme.$m-primary_alpha_neg90};
+  }
+
+  tr.kicked {
+    .name {
+      text-decoration: line-through;
+    }
+
+    .user-link,
+    td.points {
+      color: theme.$c-font-dimmer;
+    }
+
+    td.game:not(.playing) {
+      color: theme.$c-font-dimmer;
+    }
+  }
+
+  &__empty {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: theme.$c-font-dim;
   }
 }

@@ -3,7 +3,6 @@ import { icons } from 'common/icons';
 import { modal } from 'common/modal';
 import type { MaybeVNode } from 'common/snabbdom';
 import throttle from 'common/throttle';
-import { ids } from 'game/status';
 import { i18n } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { opposite } from 'shogiground/util';
@@ -11,7 +10,14 @@ import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../ctrl';
 import type { Arrangement, ArrangementUser } from '../../interfaces';
 import xhr from '../../xhr';
-import { arrangementMinDate, flatpickrConfig, playerName, player as renderPlayer } from '../util';
+import {
+  arrangementFinished,
+  arrangementMinDate,
+  arrangementPoints,
+  flatpickrConfig,
+  playerName,
+  player as renderPlayer,
+} from '../util';
 
 let fInstance: any = null;
 let showCalendar = false;
@@ -30,7 +36,7 @@ export function arrangementModal(ctrl: TournamentController): MaybeVNode {
   };
 
   return modal({
-    class: 'arrangement__modal',
+    class: 'tour-modal',
     key: 'arrangement',
     onInsert() {
       stopOnlinePolling();
@@ -48,11 +54,26 @@ export function arrangementModal(ctrl: TournamentController): MaybeVNode {
       ctrl.redraw();
     },
     content: [
-      h('div.arr-modal', { hook: { destroy: stopOnlinePolling } }, [
-        header(ctrl, a),
-        users(ctrl, a),
-        totalSection(ctrl, a),
-      ]),
+      h(
+        'div.arr-modal',
+        {
+          hook: { destroy: stopOnlinePolling },
+          on: {
+            click: (e: MouseEvent) => {
+              // the clicked day may already be replaced, so it's looked up in the path
+              const wrap = document.querySelector('.suggested-time-wrap');
+              if (showCalendar && wrap && !e.composedPath().includes(wrap)) closeCalendar(ctrl, a);
+            },
+            keydown: (e: KeyboardEvent) => {
+              if (showCalendar && e.key === 'Escape') {
+                e.preventDefault(); // keeps the modal open
+                closeCalendar(ctrl, a);
+              }
+            },
+          },
+        },
+        [header(a), users(ctrl, a), details(ctrl, a), suggestedTimes(ctrl, a), actions(ctrl, a)],
+      ),
     ],
   });
 }
@@ -89,93 +110,57 @@ function loadOnlineStatus(ctrl: TournamentController): void {
       });
 }
 
-function header(ctrl: TournamentController, a: Arrangement): VNode {
-  return h('div.arr-header', [
-    ctrl.isOrganizer() && ctrl.isOrganized() && !ctrl.data.isFinished
-      ? h(
-          'a.edit-icon',
-          {
-            attrs: {
-              title: i18n('edit'),
-            },
-            on: {
-              click: () => {
-                ctrl.showArrangement(undefined);
-                ctrl.showOrganizerArrangement(a);
-              },
-            },
-          },
-          h('i', {
-            attrs: {
-              'data-icon': icons.gear,
-            },
-          }),
-        )
-      : null,
-    ctrl.isOrganizer() && !ctrl.isOrganized() && a.gameId && !ctrl.data.isFinished
-      ? h(
-          'a.annul-icon',
-          {
-            attrs: {
-              title: i18n('tourArrangements:annulResults'),
-            },
-            on: {
-              click: () => {
-                if (
-                  confirm(`${i18n('tourArrangements:annulResults')} - ${i18n('notReversible')}`)
-                ) {
-                  ctrl.annulGame(a.id, a.gameId);
-                }
-              },
-            },
-          },
-          h('i', {
-            attrs: {
-              'data-icon': icons.reload,
-            },
-          }),
-        )
-      : null,
-    h('h3', a.name || i18n('tourArrangements:gameScheduling')),
-  ]);
+function header(a: Arrangement): VNode {
+  return h('h2.tour-modal__title', a.name || statusName(a));
 }
 
-function users(ctrl: TournamentController, a: Arrangement): VNode {
-  const isFlipped = a.user1?.id === ctrl.opts.userId;
-  const users = isFlipped ? [a.user2, a.user1] : [a.user1, a.user2];
+function statusName(a: Arrangement): string {
+  if (!a.status) return i18n('tourArrangements:gameScheduling');
+  return arrangementFinished(a) ? i18n('finished') : i18n('playingRightNow');
+}
 
-  return h(
-    'div.arr-users',
-    users.map((u, i) => playerSection(ctrl, a, u, i === 0 ? 'top' : 'bottom')),
-  );
+// me on the left
+function users(ctrl: TournamentController, a: Arrangement): VNode {
+  const [left, right] =
+    a.user2 && a.user2.id === ctrl.opts.userId ? [a.user2, a.user1] : [a.user1, a.user2];
+
+  return h('div.arr-users', [
+    playerSection(ctrl, a, left),
+    h(
+      'div.arr-score',
+      arrangementFinished(a)
+        ? [
+            arrangementPoints(ctrl, a, left?.id),
+            h('span.vs', '–'),
+            arrangementPoints(ctrl, a, right?.id),
+          ]
+        : h('span.vs', '–'),
+    ),
+    playerSection(ctrl, a, right),
+  ]);
 }
 
 function playerSection(
   ctrl: TournamentController,
   a: Arrangement,
   user: ArrangementUser | undefined,
-  pos: 'top' | 'bottom',
 ): VNode {
   const player = ctrl.data.standing.players.find(p => p.id === user?.id);
 
   return h(
-    `div.arr-user.arr-user-${pos}`,
+    'div.arr-user',
+    { class: { winner: !!user && a.winner === user.id } },
     user && player
       ? [
-          h('div.arr-name', [
-            renderPlayer(player, {
-              asLink: true,
-              withRating: true,
-              status: {
-                online: !!onlineCache.get(player.id),
-              },
-            }),
-            colors(a, user),
-            points(ctrl, a, user),
-          ]),
-          action(ctrl, a, user),
+          renderPlayer(player, {
+            asLink: true,
+            status: {
+              online: !!onlineCache.get(player.id),
+            },
+          }),
+          colors(a, user),
         ]
-      : h('div.arr-name', h('div.user-link', [h('i.line'), ...playerName(player)])),
+      : h('span.user-link', h('span.name.tour__name', playerName(player))),
   );
 }
 
@@ -185,54 +170,40 @@ function somePlayerLeft(ctrl: TournamentController, a: Arrangement): boolean {
   );
 }
 
-function action(ctrl: TournamentController, a: Arrangement, user: ArrangementUser): MaybeVNode {
-  if (
-    !ctrl.arrangementHasMe(a) ||
-    ctrl.data.isFinished ||
-    a.gameId ||
-    a.locked ||
-    somePlayerLeft(ctrl, a)
-  )
-    return;
-  else
-    return user.id === ctrl.opts.userId
-      ? myTimeInput(ctrl, a, user)
-      : opponentTimeInput(ctrl, a, user);
+// my game, still to be played
+function canArrange(ctrl: TournamentController, a: Arrangement): boolean {
+  return ctrl.arrangementHasMe(a) && !ctrl.data.isFinished && !a.gameId && !somePlayerLeft(ctrl, a);
 }
 
-function opponentTimeInput(
-  ctrl: TournamentController,
-  a: Arrangement,
-  user: ArrangementUser,
-): VNode {
-  return h('div.suggested-time-wrap', [
-    h('input.disabled', {
-      key: user.scheduledAt || '',
-      attrs: {
-        title: i18n('tourArrangements:suggestedTime'),
-        disabled: true,
-        placeholder: i18n('tourArrangements:suggestedTime'),
-      },
-      hook: {
-        insert: vnode => {
-          const el = vnode.elm as HTMLInputElement;
-          if (user.scheduledAt) el.value = new Date(user.scheduledAt).toLocaleString();
-          else el.value = '';
-        },
-      },
-    }),
-    h('button.fbt', {
-      attrs: {
-        'data-icon': icons.correct,
-        disabled: !user.scheduledAt || user.scheduledAt < Date.now(),
-        title: i18n('tourArrangements:acceptSuggestedTime'),
-      },
-      on: {
-        click: () => {
-          if (user.scheduledAt) ctrl.arrangementTime(a, new Date(user.scheduledAt));
-        },
-      },
-    }),
+function suggestedTimes(ctrl: TournamentController, a: Arrangement): MaybeVNode {
+  if (a.locked || !canArrange(ctrl, a)) return;
+  const isFirst = a.user1?.id === ctrl.opts.userId;
+  const me = isFirst ? a.user1 : a.user2;
+  const opponent = isFirst ? a.user2 : a.user1;
+
+  return h('div.arr-times', [
+    h('h3', i18n('tourArrangements:suggestedTime')),
+    opponent ? opponentTime(ctrl, a, opponent) : null,
+    me ? myTimeInput(ctrl, a, me) : null,
+  ]);
+}
+
+function opponentTime(ctrl: TournamentController, a: Arrangement, user: ArrangementUser): VNode {
+  const at = user.scheduledAt;
+  const name = ctrl.data.standing.players.find(p => p.id === user.id)?.name;
+  return h('div.arr-times__opponent', [
+    h('span.name', name || '?'),
+    formatDate(at),
+    at && at > Date.now() && at !== a.scheduledAt
+      ? h(
+          'button.button.button-green.button-thin',
+          {
+            attrs: { title: i18n('tourArrangements:acceptSuggestedTime') },
+            on: { click: () => ctrl.arrangementTime(a, new Date(at)) },
+          },
+          i18n('accept'),
+        )
+      : null,
   ]);
 }
 
@@ -242,6 +213,15 @@ function showStoredTime(user: ArrangementUser): void {
   fInstance.setDate(date, false);
   // passed times can't be selected, but are still shown
   if (date) fInstance.altInput.value = date.toLocaleString();
+}
+
+// without saving the picked time
+function closeCalendar(ctrl: TournamentController, a: Arrangement): void {
+  const me = [a.user1, a.user2].find(u => u?.id === ctrl.opts.userId);
+  showCalendar = false;
+  if (me) showStoredTime(me);
+  fInstance?.altInput.blur();
+  ctrl.redraw();
 }
 
 function myTimeInput(ctrl: TournamentController, a: Arrangement, user: ArrangementUser): VNode {
@@ -263,9 +243,10 @@ function myTimeInput(ctrl: TournamentController, a: Arrangement, user: Arrangeme
                 fInstance?.set('minDate', arrangementMinDate(ctrl));
                 showStoredTime(user);
                 ctrl.redraw();
-                const el = document.querySelector('.arr-user-bottom')!;
-                if (showCalendar) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }
+                document
+                  .querySelector('.suggested-time-wrap')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              } else closeCalendar(ctrl, a);
             },
           },
         },
@@ -339,16 +320,6 @@ function myTimeInput(ctrl: TournamentController, a: Arrangement, user: Arrangeme
   );
 }
 
-function points(ctrl: TournamentController, a: Arrangement, user: ArrangementUser): MaybeVNode {
-  if (a.status && a.status >= ids.mate) {
-    const points = a.points || ctrl.defaultArrangementPoints;
-    const isWinner = a.winner === user.id;
-    const isLoser = a.winner && !isWinner;
-    const userPoints = isWinner ? points.w : isLoser ? points.l : points.d;
-    return h(`div.points${isWinner ? '.winner' : isLoser ? '.loser' : ''}`, userPoints);
-  } else return;
-}
-
 function colors(a: Arrangement, user: ArrangementUser): MaybeVNode {
   if (!a.gameId && a.color) {
     const color = a.user1?.id === user.id ? a.color : opposite(a.color);
@@ -360,96 +331,136 @@ function colors(a: Arrangement, user: ArrangementUser): MaybeVNode {
   } else return;
 }
 
-function titleValueWrap(title: string, value: MaybeVNode, extra?: MaybeVNode): VNode {
-  return h('div.title-value-wrap', [h('span.title', [title, ':']), h('span.value', value), extra]);
+function row(label: string, value: MaybeVNode | string): VNode {
+  return h('div', [h('dt', label), h('dd', value)]);
 }
 
-function totalSection(ctrl: TournamentController, a: Arrangement): VNode {
-  const hasMe = ctrl.arrangementHasMe(a);
-  const challenge = [...ctrl.challengeData.in, ...ctrl.challengeData.out].find(c => {
-    return c.tourInfo?.arrId === a.id;
-  });
-
-  const meReady = challenge?.challenger?.id === ctrl.opts.userId;
-  const opponentReady = challenge?.destUser?.id === ctrl.opts.userId;
-  const isReady = meReady || opponentReady;
-  const isPlaying = !!ctrl.myGameId();
-
+function details(ctrl: TournamentController, a: Arrangement): VNode {
   const points = ctrl.isOrganized() ? a.points || ctrl.defaultArrangementPoints : a.points;
 
-  return h('div.total-section', [
-    h('div.values', [
-      !a.startedAt
-        ? titleValueWrap(i18n('tourArrangements:scheduledAt'), formatDate(a.scheduledAt))
-        : null,
-      a.startedAt
-        ? titleValueWrap(i18n('tourArrangements:startedAt'), formatDate(a.startedAt))
-        : null,
-      points
-        ? titleValueWrap(i18n('tourArrangements:pointsWDL'), `${points.w}/${points.d}/${points.l}`)
-        : null,
-      a.prevGameIds
-        ? titleValueWrap(
-            i18n('tourArrangements:annulledGames'),
-            h(
-              'div.annulled-games',
-              a.prevGameIds.map(gid =>
-                h('a', { attrs: { href: `/${gid}`, target: '_blank' } }, `#${gid}`),
-              ),
+  return h('dl.side-meta__info', [
+    a.startedAt
+      ? row(i18n('tourArrangements:startedAt'), formatDate(a.startedAt))
+      : row(i18n('tourArrangements:scheduledAt'), formatDate(a.scheduledAt)),
+    points ? row(i18n('tourArrangements:pointsWDL'), `${points.w}/${points.d}/${points.l}`) : null,
+    a.prevGameIds?.length
+      ? row(
+          i18n('tourArrangements:annulledGames'),
+          h(
+            'div.annulled-games',
+            a.prevGameIds.map(gid =>
+              h('a', { attrs: { href: `/${gid}`, target: '_blank' } }, `#${gid}`),
             ),
-          )
-        : null,
-    ]),
-    a.gameId
-      ? h(
-          'a.fbt.go-to-game',
-          { attrs: { href: `/${a.gameId}` } },
-          i18n('tourArrangements:goToGame'),
+          ),
         )
-      : !ctrl.data.isFinished && hasMe && !somePlayerLeft(ctrl, a)
-        ? h('div.arr-start-wrap', [
-            h(
-              'button.fbt',
-              {
-                attrs: {
-                  title: !ctrl.data.isStarted
-                    ? `${i18n('starting')} ${new Date(ctrl.data.startsAt).toLocaleString()}`
-                    : isReady
-                      ? i18n('viewChallenge')
-                      : i18n('challengeToPlay'),
-                },
-                class: {
-                  ready: isReady,
-                  disabled: !ctrl.data.isStarted || isPlaying || !a.user1 || !a.user2,
-                },
-                on: {
-                  click: () => {
-                    xhr.challenge(ctrl, a);
-                  },
-                },
-              },
-              h('span', isReady ? i18n('viewChallenge') : i18n('challengeToPlay')),
-            ),
-            h(
-              'span.help',
-              isPlaying ? i18n('youArePlaying') : i18n('tourArrangements:gameWillNotStart'),
-            ),
-          ])
-        : null,
+      : null,
   ]);
 }
 
-function formatDate(dateNumber: number | undefined): VNode {
-  const date = dateNumber ? new Date(dateNumber) : undefined;
-  return date
-    ? h(
-        'span.date',
-        {
-          attrs: {
-            title: date.toUTCString(),
-          },
+function actions(ctrl: TournamentController, a: Arrangement): MaybeVNode {
+  const canManage = ctrl.isOrganizer() && !ctrl.data.isFinished;
+  const buttons = [
+    canManage && ctrl.isOrganized() ? editButton(ctrl, a) : null,
+    canManage && !ctrl.isOrganized() && a.gameId ? annulButton(ctrl, a) : null,
+    a.gameId
+      ? h('a.button', { attrs: { href: `/${a.gameId}` } }, i18n('tourArrangements:goToGame'))
+      : refuseChallengeButton(ctrl, a),
+  ];
+  const canChallenge = canArrange(ctrl, a);
+  if (!canChallenge && !buttons.some(b => b)) return;
+
+  return h('div.arr-actions', [
+    h('div.arr-actions__buttons', [...buttons, canChallenge ? challengeButton(ctrl, a) : null]),
+    canChallenge
+      ? h(
+          'p.help',
+          ctrl.myGameId() ? i18n('youArePlaying') : i18n('tourArrangements:gameWillNotStart'),
+        )
+      : null,
+  ]);
+}
+
+function editButton(ctrl: TournamentController, a: Arrangement): VNode {
+  return h(
+    'button.button.button-empty.text',
+    {
+      attrs: { 'data-icon': icons.gear },
+      on: {
+        click: () => {
+          ctrl.showArrangement(undefined);
+          ctrl.showOrganizerArrangement(a);
         },
-        `${date.toLocaleString()}`,
-      )
-    : h('span.date', '-');
+      },
+    },
+    i18n('edit'),
+  );
+}
+
+function annulButton(ctrl: TournamentController, a: Arrangement): VNode {
+  return h(
+    'button.button.button-empty.button-red',
+    {
+      on: {
+        click: () => {
+          if (confirm(`${i18n('tourArrangements:annulResults')} - ${i18n('notReversible')}`))
+            ctrl.annulGame(a.id, a.gameId);
+        },
+      },
+    },
+    i18n('tourArrangements:annulResults'),
+  );
+}
+
+// decline a received challenge or cancel a sent one
+function refuseChallengeButton(ctrl: TournamentController, a: Arrangement): MaybeVNode {
+  const challenge = ctrl.arrangementChallenge(a);
+  if (!challenge) return;
+  const isIn = ctrl.challengeData.in.includes(challenge);
+
+  return h(
+    'button.button.button-empty.button-red',
+    {
+      on: {
+        click: () =>
+          window.lishogi.xhr
+            .text('POST', `/challenge/${challenge.id}/${isIn ? 'decline' : 'cancel'}`)
+            .catch(() =>
+              window.lishogi.announce({
+                msg: i18n(isIn ? 'failedToDeclineChallenge' : 'failedToCancelChallenge'),
+              }),
+            ),
+      },
+    },
+    i18n(isIn ? 'decline' : 'cancel'),
+  );
+}
+
+function challengeButton(ctrl: TournamentController, a: Arrangement): VNode {
+  const text = ctrl.arrangementChallenge(a) ? i18n('viewChallenge') : i18n('challengeToPlay');
+  const disabled = !ctrl.data.isStarted || !!ctrl.myGameId() || !a.user1 || !a.user2;
+
+  return h(
+    'button.button',
+    {
+      attrs: {
+        title: ctrl.data.isStarted
+          ? text
+          : `${i18n('starting')} ${new Date(ctrl.data.startsAt).toLocaleString()}`,
+        disabled,
+      },
+      class: { disabled },
+      on: { click: () => xhr.challenge(ctrl, a) },
+    },
+    text,
+  );
+}
+
+function formatDate(dateNumber: number | undefined): VNode {
+  if (!dateNumber) return h('span.date', '-');
+  const date = new Date(dateNumber);
+  return h(
+    'span.date',
+    { attrs: { title: date.toUTCString() } },
+    date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
+  );
 }

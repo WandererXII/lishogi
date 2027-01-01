@@ -1,22 +1,12 @@
-@use 'pkg:breakpoint-sass' as breakpoint;
-@use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/theme';
 
 .slist {
-  &-wrap {
-    overflow-x: scroll;
-  }
-
   tbody {
     tr {
       cursor: pointer;
 
       &.me {
         background-color: theme.$m-secondary_alpha_neg90;
-      }
-
-      &.disabled {
-        cursor: default;
       }
 
       &:hover {
@@ -26,70 +16,8 @@
 
     td,
     th {
-      &.bold {
-        font-weight: bold;
-      }
-
-      &.small {
-        white-space: nowrap;
-        width: 1%;
-      }
-
-      &.status {
-        @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
-          display: none;
-        }
-      }
-
-      &.fade {
-        font-size: 0.75rem;
-        color: theme.$c-font-dim;
-      }
-
-      &.vs-names {
-        font-weight: normal;
-        font-size: 0.9rem;
-
-        @include breakpoint.breakpoint(media-queries.$mq-not-xx-small) {
-          width: auto;
-          white-space: normal;
-          overflow-wrap: anywhere;
-        }
-
-        span {
-          font-style: normal;
-          font-size: 1rem;
-
-          &:first-child {
-            margin-right: 0.15rem;
-          }
-
-          &:last-child {
-            margin-left: 0.15rem;
-          }
-        }
-
-        &.bold span {
-          font-weight: bold;
-        }
-      }
-
-      &.center {
-        text-align: center;
-      }
-
       &.right {
         text-align: right;
-
-        .buttons {
-          display: flex;
-          justify-content: flex-end;
-          gap: 0.25rem;
-        }
-      }
-
-      &.no-pad {
-        padding: 0;
       }
     }
   }

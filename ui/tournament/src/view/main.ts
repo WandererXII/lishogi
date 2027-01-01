@@ -5,12 +5,13 @@ import type TournamentController from '../ctrl';
 import { joinWithTeamSelector } from './arena/battle';
 import { teamInfoModal } from './arena/team-info';
 import { arrangementModal } from './arrangement/arrangement-modal';
-import { arrangementFormView } from './arrangement/organized/arrangement-form';
+import { gamesView } from './arrangement/arrangements';
+import { arrangementFormModal } from './arrangement/organized/arrangement-form';
 import { created } from './main/created';
 import { finished } from './main/finished';
 import { started } from './main/started';
 import { playerInfoModal } from './player-info';
-import { playerManagementView } from './player-manage';
+import { playerManagementModal } from './player-manage';
 
 export interface ViewHandler {
   name: string;
@@ -23,10 +24,6 @@ export default function (ctrl: TournamentController): VNode {
   if (ctrl.data.isFinished) handler = finished;
   else if (ctrl.data.isStarted) handler = started;
   else handler = created;
-
-  const desc = h('div', {
-    hook: onInsert(el => el.replaceWith(ctrl.opts.desc)),
-  });
 
   const faq = h('div', {
     hook: onInsert(el => el.replaceWith(ctrl.opts.faq)),
@@ -41,20 +38,20 @@ export default function (ctrl: TournamentController): VNode {
     }),
     handler.table(ctrl),
     h('div.tour__main', [
+      arrangementFormModal(ctrl),
       arrangementModal(ctrl),
       playerInfoModal(ctrl),
       teamInfoModal(ctrl),
+      playerManagementModal(ctrl),
       h(
         `div.box.${handler.name}`,
         {
           class: { 'tour__main-finished': !!ctrl.data.isFinished },
         },
-        ctrl.playerManagement
-          ? playerManagementView(ctrl)
-          : ctrl.newArrangement
-            ? arrangementFormView(ctrl)
-            : [...handler.main(ctrl), h('div.tour__bottom', [desc, faq])],
+        handler.main(ctrl),
       ),
+      ctrl.isArena() ? null : gamesView(ctrl),
+      h('div.box.tour__bottom', faq),
     ]),
     ctrl.opts.chat ? chatMembers() : null,
     ctrl.joinWithTeamSelector ? joinWithTeamSelector(ctrl) : null,

@@ -1,0 +1,27 @@
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/theme';
+
+/* modals with a title bar and groups separated by a line */
+#modal-wrap.tour-modal {
+  width: 34em;
+  padding: 0;
+  text-align: left;
+}
+
+.tour-modal__title {
+  @extend %box-radius-top;
+
+  padding: 0.9rem 3rem 0.9rem 1.5rem;
+  font-size: 1.2rem;
+  background: theme.$c-bg-zebra;
+  border-bottom: theme.$border;
+}
+
+.co-organizers-modal form {
+  padding: 1.5rem 1.5rem 0;
+
+  /* same as the title of the modal */
+  .form-label {
+    display: none;
+  }
+}

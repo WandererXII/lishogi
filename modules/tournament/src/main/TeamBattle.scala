@@ -41,7 +41,7 @@ object TeamBattle {
     }
   }
 
-  case class TeamLeader(userId: User.ID, magicScore: Int) {
+  case class TeamLeader(userId: User.ID, magicScore: Int, rating: Int, provisional: Boolean) {
     def score: Int = magicScore / 10000
   }
 

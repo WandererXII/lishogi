@@ -1,50 +1,13 @@
-@use 'sass:math';
+@use 'pkg:common/component/side-meta';
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/variables';
-@use 'pkg:common/abstract/z-index' as z;
 @use 'pkg:common/theme';
 
 /* shared with analysis */
 .game__meta {
-  @extend %box-neat-force;
-
-  background: theme.$c-bg-box;
-
-  section {
-    margin: 0 variables.$block-gap;
-    padding: 0.8em 0;
-
-    &:not(:last-child) {
-      border-bottom: theme.$border;
-    }
-  }
-
-  &__infos {
-    @extend %flex-center-nowrap;
-
-    position: relative; /* for bookmark */
-    &::before {
-      font-size: 3rem;
-      margin-right: 4%;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    time {
-      opacity: 1;
-    }
-  }
-
-  .status {
-    text-align: center;
-  }
-
   .bookmark {
-    position: absolute;
-    right: 0;
-    z-index: z.get('game-bookmark');
+    align-self: flex-start;
+    white-space: nowrap;
     color: theme.$c-font-dim;
 
     ::before {
@@ -101,12 +64,8 @@
 }
 
 @media (hover: hover) {
-  .game__meta .bookmark {
-    display: none;
-  }
-
-  .game__meta:hover .bookmark {
-    display: block;
+  .game__meta:not(:hover) .bookmark {
+    visibility: hidden;
   }
 }
 

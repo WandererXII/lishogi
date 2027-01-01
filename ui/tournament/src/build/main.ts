@@ -18,7 +18,7 @@ function start(opts: TournamentOpts): TournamentController {
   opts.classes = element.getAttribute('class')!;
   opts.side = element.querySelector('.tour__side')!.cloneNode(true) as HTMLElement;
   opts.faq = element.querySelector('.tour__faq')!.cloneNode(true) as HTMLElement;
-  opts.desc = element.querySelector('.tour__desc')!.cloneNode(true) as HTMLElement;
+  opts.desc = opts.side.querySelector<HTMLElement>('.tour__desc')!;
   opts.playerManagementButton =
     opts.side.querySelector<HTMLElement>('.manage-players') ?? undefined;
   opts.teamEditButton = opts.side.querySelector<HTMLElement>('.tour-team-edit') ?? undefined;

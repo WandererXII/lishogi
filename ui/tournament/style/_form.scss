@@ -1,9 +1,12 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/icons';
-@use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
 
 .tour__form {
+  .form-actions > a:first-child {
+    margin-right: auto;
+  }
+
   form.f-robin,
   form.f-organized {
     .f-arena {

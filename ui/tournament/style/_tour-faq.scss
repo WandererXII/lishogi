@@ -1,0 +1,66 @@
+@use 'pkg:common/abstract/extends';
+@use 'pkg:common/abstract/icons';
+@use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/variables';
+@use 'pkg:common/theme';
+
+/* questions below the tournament, answers open on click */
+.tour__faq {
+  --faq-pad: #{variables.$block-gap * 1.5}; /* as the title of the tournament */
+
+  padding-bottom: 1rem; /* keeps the rows off the rounded corners */
+
+  h2 {
+    padding: 1.2rem var(--faq-pad) 0.9rem;
+    font-size: 1.4rem;
+  }
+
+  details {
+    border-top: theme.$border;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem var(--faq-pad);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      @extend %data-icon;
+
+      content: icons.$down;
+      font-size: 0.8em;
+      color: theme.$c-font-dimmer;
+
+      @include mixins.transition(transform);
+    }
+
+    &:hover {
+      background: theme.$m-primary_alpha_neg90;
+    }
+  }
+
+  [open] > summary {
+    font-weight: bold;
+
+    &::after {
+      transform: rotate(180deg);
+    }
+  }
+
+  .answer {
+    max-width: 75ch;
+    padding: 0.2rem var(--faq-pad) 1.2rem;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}

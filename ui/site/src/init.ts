@@ -302,7 +302,9 @@ export function init(): void {
       });
     });
 
-    mousetrap.bind('esc', () => {
+    mousetrap.bind('esc', e => {
+      // e.g. an open date picker, closes only itself
+      if (e.defaultPrevented) return;
       const closeButtons = document.querySelectorAll<HTMLElement>('#modal-wrap .close');
       closeButtons.forEach(button => {
         button.click();

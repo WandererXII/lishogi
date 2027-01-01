@@ -43,22 +43,20 @@ object side {
       },
     )
 
-  private val separator = " - "
+  private val separator = " · "
 
   def meta(pov: lila.game.Pov)(implicit ctx: Context): Frag = {
     import pov.game
-    div(cls := "game__meta")(
-      st.section(
-        div(cls := "game__meta__infos", dataIcon := views.html.game.bits.gameIcon(game))(
-          div(cls := "header")(
-            div(cls := "setup")(
-              views.html.game.widgets showClock game,
-              separator,
-              (if (game.rated) trans.rated else trans.casual).txt(),
-              separator,
-              views.html.game.bits.variantLink(game.variant, game.perfType.some),
-            ),
+    div(cls := "side-meta game__meta")(
+      div(cls := "side-meta__head")(
+        iconTag(views.html.game.bits.gameIcon(game)),
+        div(cls := "side-meta__setup")(
+          p(cls := "setup")(
+            views.html.game.widgets showClock game,
+            separator,
+            views.html.game.bits.variantLink(game.variant, game.perfType.some),
           ),
+          p((if (game.rated) trans.rated else trans.casual).txt()),
         ),
       ),
       game.tournamentId map { tourId =>

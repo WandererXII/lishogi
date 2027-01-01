@@ -11,10 +11,8 @@ import { teamStanding } from '../arena/battle';
 import { arenaControls } from '../arena/controls';
 import { arenaPodium } from '../arena/podium';
 import { arenaStanding } from '../arena/standing';
-import { organizedList } from '../arrangement/organized/list';
+import { organizedStanding } from '../arrangement/organized/standing';
 import { arrangementPodium } from '../arrangement/podium';
-import { robinControls } from '../arrangement/robin/controls';
-import { robinList } from '../arrangement/robin/list';
 import { robinTable } from '../arrangement/robin/table';
 import header from '../header';
 import type { ViewHandler } from '../main';
@@ -69,7 +67,7 @@ const name = 'finished';
 
 function main(ctrl: TournamentController): MaybeVNodes {
   const pag = pagination.players(ctrl);
-  const teamS = teamStanding(ctrl, 'finished');
+  const teamS = teamStanding(ctrl);
   if (ctrl.isArena())
     return [
       ...(teamS
@@ -78,17 +76,10 @@ function main(ctrl: TournamentController): MaybeVNodes {
       arenaControls(ctrl, pag),
       arenaStanding(ctrl, pag),
     ];
-  else if (ctrl.isRobin())
-    return [
-      h('div.big_top', [confetti(ctrl.data), header(ctrl), arrangementPodium(ctrl)]),
-      robinControls(ctrl),
-      robinTable(ctrl, 'finished'),
-      robinList(ctrl),
-    ];
   else
     return [
       h('div.big_top', [confetti(ctrl.data), header(ctrl), arrangementPodium(ctrl)]),
-      organizedList(ctrl),
+      ctrl.isRobin() ? robinTable(ctrl) : organizedStanding(ctrl),
     ];
 }
 

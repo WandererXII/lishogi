@@ -773,7 +773,7 @@
 	<string name="error.unknown" comment="Generic error message shown when an action fails (popup or inline text). Noun; sometimes followed by a colon and technical details.">Error</string>
 	<string name="custom" comment="Adjective meaning user-defined: the custom background option, and the heading of the insights section where users build their own chart.">Custom</string>
 	<string name="notifications" comment="Tooltip of the notification bell icon in the top bar.">Notifications</string>
-	<string name="challenges" comment="Plural noun: game invitations. Tooltip of the header icon and title of a tournament tab (followed by a count).">Challenges</string>
+	<string name="challenges" comment="Plural noun: game invitations. Tooltip of the header icon and label above the challenges in a tournament's list of games.">Challenges</string>
 	<string name="perfRatingX" comment="Heading on a user's statistics page. %s is the rating number (bold).">Rating: %s</string>
 	<plurals name="nbSecondsToPlayTheFirstMove" comment="Countdown at the start of a game: time left to make the first move. %s is the number of seconds.">
 		<item quantity="one">%s second to play the first move</item>
@@ -909,6 +909,7 @@
 	<string name="offTopicDiscussionForum" comment="Forum category title: talk about subjects other than shogi.">Off-Topic Discussion</string>
 	<string name="kickPlayer" comment="Verb: button for the tournament organizer to remove a player.">Kick player</string>
 	<string name="managePlayers" comment="Verb phrase: button for the tournament creator that opens management of the players. Keep short.">Manage players</string>
+	<string name="organizer" comment="Noun, singular: label before the username of the user who created the tournament. Keep short.">Organiser</string>
 	<string name="coOrganizers" comment="Heading, button and label before a list of usernames: users who help the creator run a tournament. No count is supplied. Keep short.">Co-organisers</string>
 	<string name="coOrganizersHelp" comment="Help below the text box where the tournament creator lists the co-organisers.">Co-organisers can edit the tournament, manage its players and games, and moderate the chat. Only the creator can delete the tournament or change its co-organisers.</string>
 	<string name="coOrganizersSavedWithoutSome" comment="Success notice after saving the co-organisers of a tournament when some entered users were skipped, e.g. closed accounts or bots.">Saved, without the users who can't be co-organisers.</string>

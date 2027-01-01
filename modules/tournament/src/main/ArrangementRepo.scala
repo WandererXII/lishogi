@@ -48,8 +48,11 @@ final class ArrangementRepo(val coll: Coll)(implicit
   def nameById(id: Arrangement.ID): Fu[Option[String]] =
     coll.primitiveOne[String]($id(id), Arrangement.BSONFields.name)
 
+  // oldest first, the ones without a creation date keep their stored order
   def allByTour(tourId: Tournament.ID): Fu[List[Arrangement]] =
-    coll.list[Arrangement](selectTour(tourId))
+    coll
+      .list[Arrangement](selectTour(tourId))
+      .dmap(_.sortBy(_.createdAt.fold(0L)(_.getMillis)))
 
   def clearUnfinished(tourId: Tournament.ID) =
     coll.update

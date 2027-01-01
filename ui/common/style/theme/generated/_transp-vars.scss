@@ -34,7 +34,6 @@ html.transp {
   --m-bad_bg-box_mix_30: #{color.mix($c-bad,$c-bg-box,30%)};
   --m-bad_bg-box_mix_50: #{color.mix($c-bad,$c-bg-box,50%)};
   --m-bad_bg-high_mix_10: #{color.mix($c-bad,$c-bg-high,10%)};
-  --m-bad_font_mix_80: #{color.mix($c-bad,$c-font,80%)};
   --m-bg-box_alpha_neg50: #{color.adjust($c-bg-box,$alpha:-0.5)};
   --m-bg-box_bg-page_mix_50: #{color.mix($c-bg-box,$c-bg-page,50%)};
   --m-bg-box_c-alpha_100: #{color.change($c-bg-box,$alpha:1)};
@@ -59,7 +58,6 @@ html.transp {
   --m-good_bg-box_mix_10: #{color.mix($c-good,$c-bg-box,10%)};
   --m-good_bg-box_mix_15: #{color.mix($c-good,$c-bg-box,15%)};
   --m-good_bg-high_mix_80: #{color.mix($c-good,$c-bg-high,80%)};
-  --m-good_font_mix_80: #{color.mix($c-good,$c-font,80%)};
   --m-inaccuracy_bg-box_mix_15: #{color.mix($c-inaccuracy,$c-bg-box,15%)};
   --m-inaccuracy_bg-box_mix_30: #{color.mix($c-inaccuracy,$c-bg-box,30%)};
   --m-interesting_bg-box_mix_30: #{color.mix($c-interesting,$c-bg-box,30%)};

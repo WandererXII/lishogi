@@ -1,5 +1,6 @@
 import { flatpickr } from 'common/assets';
-import { bind, type MaybeVNode, type MaybeVNodes } from 'common/snabbdom';
+import { modal } from 'common/modal';
+import type { MaybeVNode } from 'common/snabbdom';
 import { i18n, i18nFormat, i18nPluralSame } from 'i18n';
 import { colorName } from 'shogi/color-name';
 import { colors } from 'shogiground/constants';
@@ -7,45 +8,39 @@ import { opposite } from 'shogiground/util';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../../../ctrl';
 import type { NewArrangement } from '../../../interfaces';
-import header from '../../header';
-import { arrangementHasUser, arrangementMinDate, backControl, flatpickrConfig } from '../../util';
+import { arrangementHasUser, arrangementMinDate, flatpickrConfig } from '../../util';
 import { renderGames } from '../arrangements';
 
 let fInstance: any = null;
 
-export function arrangementFormView(ctrl: TournamentController): MaybeVNodes {
-  return [
-    header(ctrl),
-    backControl(() => {
-      ctrl.showOrganizerArrangement(undefined);
-    }),
-    arrangementFormWrap(ctrl),
-  ];
+export function arrangementFormModal(ctrl: TournamentController): MaybeVNode {
+  const arr = ctrl.newArrangement;
+  if (!arr) return;
+  const nbGames = ctrl.data.standing.arrangements.length;
+  const isFull = nbGames >= ctrl.data.maxGames! && !arr.id;
+
+  return modal({
+    class: 'tour-modal',
+    key: 'arrangement-form',
+    onClose: () => ctrl.showOrganizerArrangement(undefined),
+    content: [
+      h('h2.tour-modal__title', formTitle(arr)),
+      isFull
+        ? h('div.empty-tab', i18nFormat('maxGamesReachedX', i18nPluralSame('nbGames', nbGames)))
+        : arrangementForm(ctrl, arr),
+    ],
+  });
 }
 
-function arrangementFormWrap(ctrl: TournamentController): MaybeVNode {
-  if (!ctrl.newArrangement) return;
-
-  return h(
-    'div.organizer-arrangement-wrap',
-    ctrl.data.standing.arrangements.length >= ctrl.data.maxGames! && !ctrl.newArrangement.id
-      ? h('div.max-arrs', [
-          i18nFormat(
-            'maxGamesReachedX',
-            i18nPluralSame('nbGames', ctrl.data.standing.arrangements.length),
-          ),
-        ])
-      : arrangementForm(ctrl, ctrl.newArrangement),
-  );
+function formTitle(arr: NewArrangement): string {
+  if (!arr.id) return i18n('createAGame');
+  const name = arr.origin?.name;
+  return name ? `${i18n('edit')} - ${name}` : i18n('edit');
 }
 
 const arrangementForm = (ctrl: TournamentController, state: NewArrangement): MaybeVNode => {
-  const points = state.points;
-
   const isNew = !state.id;
-  const canSubmit =
-    !ctrl.data.isFinished &&
-    (!isNew || ctrl.data.standing.arrangements.length < ctrl.data.maxGames!);
+  const canSubmit = !ctrl.data.isFinished;
   const hasGame = !!state.gameId;
 
   const user1Id = state.user1?.id;
@@ -98,25 +93,10 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
     ctrl.showOrganizerArrangement(undefined);
   };
 
-  const handleDelete = () => {
-    ctrl.socket.send('arrangement-delete', {
-      id: state.id,
-    });
-    ctrl.showOrganizerArrangement(undefined);
-  };
-
   const u1Disabled = !isNew && !!state.origin?.user1?.id;
   const u2Disabled = !isNew && !!state.origin?.user2?.id;
 
   return h('div.organizer-arrangement', [
-    state.id
-      ? h('div.field-wrap.id', [
-          h('label', 'ID'),
-          h('input.disabled', {
-            attrs: { disabled: true, value: state.id },
-          }),
-        ])
-      : null,
     h('div.field-wrap.name', [
       h('label', i18n('tourArrangements:gameName')),
       h('input', {
@@ -131,8 +111,7 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
     ]),
     h('div.field-wrap.players', [
       h('label', i18n('players')),
-      h('span.vs', 'vs'),
-      h('div.sides.search-wrap', [
+      h('div.sides', [
         h(
           'select',
           {
@@ -221,47 +200,24 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
         },
         i18n('tourArrangements:pointsWDL'),
       ),
-      h('div.points-wrap', [
-        h('input', {
-          class: {
-            disabled: hasGame,
-          },
-          attrs: {
-            type: 'text',
-            disabled: hasGame,
-            inputmode: 'numberic',
-            pattern: '[0-9]*',
-            value: points?.w ?? ctrl.defaultArrangementPoints.w,
-          },
-          on: { input: (e: Event) => updatePoints('w', e.target as HTMLInputElement) },
-        }),
-        h('input', {
-          class: {
-            disabled: hasGame,
-          },
-          attrs: {
-            type: 'text',
-            disabled: hasGame,
-            inputmode: 'numberic',
-            pattern: '[0-9]*',
-            value: points?.d ?? ctrl.defaultArrangementPoints.d,
-          },
-          on: { input: (e: Event) => updatePoints('d', e.target as HTMLInputElement) },
-        }),
-        h('input', {
-          class: {
-            disabled: hasGame,
-          },
-          attrs: {
-            type: 'text',
-            disabled: hasGame,
-            inputmode: 'numberic',
-            pattern: '[0-9]*',
-            value: points?.l ?? ctrl.defaultArrangementPoints.l,
-          },
-          on: { input: (e: Event) => updatePoints('l', e.target as HTMLInputElement) },
-        }),
-      ]),
+      h(
+        'div.points-wrap',
+        (['w', 'd', 'l'] as const).map(key =>
+          h('input', {
+            class: {
+              disabled: hasGame,
+            },
+            attrs: {
+              type: 'text',
+              disabled: hasGame,
+              inputmode: 'numeric',
+              pattern: '[0-9]*',
+              value: (state.points || ctrl.defaultArrangementPoints)[key],
+            },
+            on: { input: (e: Event) => updatePoints(key, e.target as HTMLInputElement) },
+          }),
+        ),
+      ),
     ]),
     h('div.field-wrap.scheduled-at', [
       h('label', i18n('tourArrangements:scheduledAt')),
@@ -299,57 +255,64 @@ const arrangementForm = (ctrl: TournamentController, state: NewArrangement): May
         },
       }),
     ]),
-    h('div.button-wrap', [
+    h('div.form-buttons', [
+      isNew ? null : hasGame ? annulButton(ctrl, state) : deleteButton(ctrl, state),
       h(
         'button.button',
         {
-          hook: bind('click', () => handleSubmit()),
+          on: { click: handleSubmit },
+          attrs: { disabled: !canSubmit },
           class: { disabled: !canSubmit },
         },
         isNew ? i18n('createAGame') : i18n('save'),
       ),
-      !isNew
-        ? h(
-            'button.button.button-red',
-            {
-              class: {
-                disabled: !hasGame || !!ctrl.data.isFinished,
-              },
-              hook: bind('click', () => {
-                if (
-                  confirm(`${i18n('tourArrangements:annulResults')} - ${i18n('notReversible')}`)
-                ) {
-                  ctrl.annulGame(state.id!, state.gameId);
-                  ctrl.showOrganizerArrangement(undefined);
-                }
-              }),
-            },
-            i18n('tourArrangements:annulResults'),
-          )
-        : null,
-      !isNew
-        ? h(
-            'button.button.button-red',
-            {
-              class: {
-                disabled: hasGame || !!ctrl.data.isFinished,
-              },
-              hook: bind('click', () => handleDelete()),
-            },
-            i18n('delete'),
-          )
-        : null,
     ]),
-    isNew && gamesBetweenUsers
-      ? h('div.games-users-wrap', [
+    isNew && gamesBetweenUsers?.length
+      ? h('div.games-between', [
           h('h3', i18n('tourArrangements:existingGamesBetweenPlayers')),
-          gamesBetweenUsers.length
-            ? renderGames(ctrl, gamesBetweenUsers)
-            : h('div.no-game', i18n('noGameFound')),
+          renderGames(ctrl, gamesBetweenUsers),
         ])
       : null,
   ]);
 };
+
+function annulButton(ctrl: TournamentController, state: NewArrangement): VNode {
+  return h(
+    'button.button.button-empty.button-red',
+    {
+      attrs: { disabled: !!ctrl.data.isFinished },
+      class: { disabled: !!ctrl.data.isFinished },
+      on: {
+        click: () => {
+          if (confirm(`${i18n('tourArrangements:annulResults')} - ${i18n('notReversible')}`)) {
+            ctrl.annulGame(state.id!, state.gameId);
+            ctrl.showOrganizerArrangement(undefined);
+          }
+        },
+      },
+    },
+    i18n('tourArrangements:annulResults'),
+  );
+}
+
+function deleteButton(ctrl: TournamentController, state: NewArrangement): VNode {
+  return h(
+    'button.button.button-empty.button-red',
+    {
+      attrs: { disabled: !!ctrl.data.isFinished },
+      class: { disabled: !!ctrl.data.isFinished },
+      on: {
+        click: () => {
+          if (confirm(`${i18n('delete')} - ${i18n('notReversible')}`)) {
+            ctrl.socket.send('arrangement-delete', { id: state.id });
+            ctrl.showOrganizerArrangement(undefined);
+          }
+        },
+      },
+    },
+    i18n('delete'),
+  );
+}
 
 function colorOptions(stateColor: Color | undefined, flip: boolean) {
   return [

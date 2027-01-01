@@ -1,5 +1,4 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
-@use '../theme/generated/theme';
 @use 'uniboard';
 @use 'variables';
 
@@ -14,14 +13,6 @@
 @mixin box-neat {
   @include box-radius;
   @include box-shadow;
-}
-
-/* line between list rows, inset from the edges. For ::after of a positioned row */
-@mixin row-divider($inset) {
-  content: '';
-  position: absolute;
-  inset: auto $inset 0;
-  border-bottom: theme.$border;
 }
 
 @mixin debug-zoom-input {

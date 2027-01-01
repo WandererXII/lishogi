@@ -1,6 +1,7 @@
 import { wsConnect } from 'common/ws';
 import type TournamentController from './ctrl';
 import type { TournamentOpts } from './interfaces';
+import { coOrganizersModal } from './view/co-organizers';
 
 export function boot(
   opts: TournamentOpts,
@@ -21,6 +22,12 @@ export function boot(
       ctrl.redraw();
     });
   }
+
+  opts.side
+    .querySelector('.co-organizers')
+    ?.addEventListener('click', () =>
+      coOrganizersModal(opts.side.querySelector<HTMLTemplateElement>('.co-organizers-form')!),
+    );
 
   return ctrl;
 }

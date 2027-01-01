@@ -5,9 +5,7 @@ import * as pagination from '../../pagination';
 import { teamStanding } from '../arena/battle';
 import { arenaControls } from '../arena/controls';
 import { arenaStanding } from '../arena/standing';
-import { organizedList } from '../arrangement/organized/list';
-import { robinControls } from '../arrangement/robin/controls';
-import { robinList } from '../arrangement/robin/list';
+import { organizedStanding } from '../arrangement/organized/standing';
 import { robinTable } from '../arrangement/robin/table';
 import header from '../header';
 import type { ViewHandler } from '../main';
@@ -20,20 +18,13 @@ function main(ctrl: TournamentController): MaybeVNodes {
   if (ctrl.isArena())
     return [
       header(ctrl),
-      teamStanding(ctrl, 'created'),
+      teamStanding(ctrl),
       arenaControls(ctrl, pag),
-      arenaStanding(ctrl, pag, 'created'),
+      arenaStanding(ctrl, pag),
       proverbWrap(ctrl),
     ];
-  else if (ctrl.isRobin())
-    return [
-      header(ctrl),
-      robinControls(ctrl),
-      robinTable(ctrl, 'created'),
-      robinList(ctrl),
-      proverbWrap(ctrl),
-    ];
-  else return [header(ctrl), organizedList(ctrl), proverbWrap(ctrl)];
+  else if (ctrl.isRobin()) return [header(ctrl), robinTable(ctrl)];
+  else return [header(ctrl), organizedStanding(ctrl)];
 }
 
 function table(_ctrl: TournamentController): VNode | undefined {

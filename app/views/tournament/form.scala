@@ -57,6 +57,7 @@ object form {
       ),
     ) {
       val fields = new TourFields(form, tour.some)
+      val canOwn = ctx.userId.exists(tour.isCreator) || isGranted(_.ManageTournament)
       main(
         div(cls := s"tour__form box box-pad${tour.isFinished ?? " tour-finished"}")(
           h1(title),
@@ -65,54 +66,44 @@ object form {
             allFieldsets(form, fields, teams = myTeams, tour = tour.some),
             form3.actions(
               a(href := routes.Tournament.show(tour.id))(trans.back()),
-              form3.submit(trans.save(), icon = Icons.trophy.some),
+              // submits the form below, as forms can't be nested
+              canOwn option submitButton(
+                attr("form")  := "tour-terminate",
+                attr("title") := s"${trans.delete.txt()} - ${trans.notReversible.txt()}",
+                cls := s"button button-empty button-red confirm${tour.isFinished ?? " disabled"}",
+              )(trans.delete()),
+              form3.submit(trans.save()),
             ),
           ),
-          (ctx.userId.exists(tour.isCreator) || isGranted(_.ManageTournament)) option frag(
-            a(
-              cls  := "button button-empty",
-              href := routes.Tournament.coOrganizersForm(tour.id),
-            )(trans.coOrganizers()),
-            postForm(cls := "terminate", action := routes.Tournament.terminate(tour.id))(
-              submitButton(
-                dataIcon := Icons.warning,
-                cls      := s"text button button-red confirm${tour.isFinished ?? " disabled"}",
-              )(s"${trans.delete.txt()} - ${trans.notReversible.txt()}"),
-            ),
-          ),
+          canOwn option postForm(
+            st.id  := "tour-terminate",
+            action := routes.Tournament.terminate(tour.id),
+          )(),
         ),
       )
     }
   }
 
-  def coOrganizers(tour: Tournament, form: Form[_])(implicit ctx: Context) = {
-    val title = s"${trans.coOrganizers.txt()} - ${tour.trans}"
-    views.html.base.layout(
-      title = title,
-      moreCss = frag(cssTag("tournament.form"), cssTag("misc.tagify")),
-      moreJs = frag(tagifyTag, jsTag("tournament.co-organizers")),
-    )(
-      main(
-        div(cls := "tour__form box box-pad")(
-          h1(title),
-          postForm(cls := "form3", action := routes.Tournament.coOrganizers(tour.id))(
-            form3.group(
-              form("coOrganizers"),
-              trans.coOrganizers(),
-              help = trans.coOrganizersHelp().some,
-            )(
-              form3.textarea(_)(
-                rows             := 2,
-                attr("data-max") := Tournament.maxCoOrganizers,
-              ),
-            ),
-            form3.hidden(form("shown")),
-            form3.actions(
-              a(href := routes.Tournament.show(tour.id))(trans.cancel()),
-              form3.submit(trans.save()),
-            ),
-          ),
+  // shown in a modal on the tournament page
+  def coOrganizers(tour: Tournament)(implicit ctx: Context) = {
+    val form = TournamentForm.coOrganizers.fill(
+      tour.coOrganizers.map(usernameOrId).mkString(", ") -> tour.coOrganizers.mkString(","),
+    )
+    postForm(cls := "form3", action := routes.Tournament.coOrganizers(tour.id))(
+      form3.group(
+        form("coOrganizers"),
+        trans.coOrganizers(),
+        help = trans.coOrganizersHelp().some,
+      )(
+        form3.textarea(_)(
+          rows             := 2,
+          attr("data-max") := Tournament.maxCoOrganizers,
         ),
+      ),
+      form3.hidden(form("shown")),
+      form3.actions(
+        a(href := routes.Tournament.show(tour.id))(trans.cancel()),
+        form3.submit(trans.save()),
       ),
     )
   }

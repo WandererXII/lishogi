@@ -3,14 +3,15 @@
 @use 'pkg:common/theme';
 
 .tour__notice {
-  background: theme.$c-good;
-  color: theme.$c-good-over;
+  padding: 0.6em 1em;
   text-align: center;
-  padding: 0.5em 0;
-  opacity: 0.8;
+  color: theme.$c-good;
+  background: theme.$m-secondary_alpha_neg90;
+  border-top: theme.$border;
 
   &.closed {
-    background: theme.$c-primary;
+    color: theme.$c-font-dim;
+    background: theme.$c-bg-zebra;
   }
 }
 

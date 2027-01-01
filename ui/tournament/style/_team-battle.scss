@@ -1,5 +1,4 @@
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
 
 $team-colors: (
@@ -35,30 +34,42 @@ team {
   cursor: pointer;
 }
 
-.tour__standing {
-  .rating {
-    padding-right: 5px;
+.tour__standing td.player {
+  .user-link {
+    display: inline-flex;
+    max-width: 100%;
+    margin-right: 0.5em;
+    vertical-align: middle;
+  }
+
+  team {
+    display: inline-block;
+    padding: 0;
+    vertical-align: middle;
   }
 }
 
 .tour__team-standing {
   .team {
-    cursor: pointer;
-
-    &:hover {
-      color: theme.$c-primary;
-    }
-
-    team {
-      @extend %break-word;
-
-      font-size: 1rem;
-    }
+    width: 35%;
   }
 
+  .team,
   .players {
+    text-align: left;
+  }
+
+  team {
     @extend %break-word;
 
+    padding-left: 0;
+    font-size: 1rem;
+  }
+
+  td.players {
+    @extend %break-word;
+
+    padding: 0.3rem 0;
     color: theme.$c-font-dim;
   }
 
@@ -78,56 +89,38 @@ team {
     }
   }
 
-  .total {
-    text-align: right;
-    font-weight: bold;
-    padding-right: variables.$block-gap;
+  /* the pager or the players follow right below */
+  &.standing-table {
+    padding-bottom: 0;
   }
 
-  .tour__main & tr:hover {
-    background: theme.$m-primary_bg-box_mix_30;
-  }
-
-  td {
-    padding: 1rem 0.5rem;
-  }
-
-  .more-teams {
-    padding: 0 !important;
-
-    a {
-      padding: 1rem 0;
-      display: block;
-      text-align: center;
-    }
-  }
-
+  /* page with all teams */
   &--full {
     td {
-      padding: 2rem 1rem;
+      padding: 1rem;
+    }
 
-      &.team {
-        color: theme.$c-brag;
-        font-weight: bold;
-      }
+    .team {
+      font-weight: bold;
+    }
+
+    .total {
+      text-align: right;
+      font-weight: bold;
     }
   }
-}
-
-.team-battle__choice {
-  a {
-    display: block;
-    margin-top: 1rem;
-  }
-}
-
-.tour__duels team {
-  line-height: normal;
 }
 
 .team-picker {
-  ul {
-    text-align: left;
-    font-size: 1.1em;
+  padding: 1.5rem;
+
+  .button {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  li {
+    margin-top: 0.5rem;
   }
 }

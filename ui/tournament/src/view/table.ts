@@ -1,7 +1,6 @@
 import { icons } from 'common/icons';
 import { bindNonPassive } from 'common/snabbdom';
 import { i18n } from 'i18n';
-import { rankFromRating, rankTag } from 'shogi/rank';
 import { opposite } from 'shogiground/util';
 import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../ctrl';
@@ -14,14 +13,13 @@ import type {
   TeamBattle,
 } from '../interfaces';
 import { teamName } from './arena/battle';
-import { miniBoard, player as renderPlayer } from './util';
+import { miniBoard, playerName, player as renderPlayer } from './util';
 
 function featuredPlayer(player: FeaturedPlayer) {
   return h('div.tour__featured__player', [
-    h('strong', `#${player.rank}`),
+    h('span.rank', `#${player.rank}`),
     renderPlayer(player, {
       asLink: true,
-      withRating: true,
     }),
     player.berserk
       ? h('i', {
@@ -42,12 +40,17 @@ function featured(f: Featured): VNode {
   ]);
 }
 
-function duelPlayerMeta(p: DuelPlayer) {
-  return h('em.rank', `#${p.k}`);
-}
-function duelPlayerName(p: DuelPlayer) {
-  const r = rankFromRating(p.r);
-  return h('strong', [rankTag(r), p.n]);
+function duelPlayer(p: DuelPlayer, battle?: TeamBattle, duelTeams?: DuelTeams): VNode {
+  const team = duelTeams?.[p.n.toLowerCase()];
+  return h('div.tour__duels__player', [
+    h('span.rank', `#${p.k}`),
+    h(
+      'span.name.tour__name',
+      // the rating is 0 while provisional
+      playerName({ name: p.n, title: p.t, rating: p.r, countryCode: p.cc }),
+    ),
+    battle && team ? teamName(battle, team) : null,
+  ]);
 }
 
 function renderDuel(battle?: TeamBattle, duelTeams?: DuelTeams) {
@@ -58,16 +61,7 @@ function renderDuel(battle?: TeamBattle, duelTeams?: DuelTeams) {
         key: d.id,
         attrs: { href: `/${d.id}` },
       },
-      [
-        battle && duelTeams
-          ? h(
-              'line.t',
-              [0, 1].map(i => teamName(battle, duelTeams[d.p[i].n.toLowerCase()])),
-            )
-          : undefined,
-        h('line.a', [duelPlayerName(d.p[0]), h('span', duelPlayerMeta(d.p[1]))]),
-        h('line.b', [h('span', duelPlayerMeta(d.p[0])), duelPlayerName(d.p[1])]),
-      ],
+      d.p.map(p => duelPlayer(p, battle, duelTeams)),
     );
 }
 

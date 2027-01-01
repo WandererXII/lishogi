@@ -1,20 +1,22 @@
 import { icons } from 'common/icons';
+import { modal } from 'common/modal';
 import type { MaybeVNode } from 'common/snabbdom';
 import { i18n } from 'i18n';
-import { h, type VNode, type VNodes } from 'snabbdom';
+import { h, type VNode } from 'snabbdom';
 import type TournamentController from '../ctrl';
-import header from './header';
-import { backControl } from './util';
+import { playerName } from './util';
 
-export function playerManagementView(ctrl: TournamentController): VNodes {
-  return [
-    header(ctrl),
-    backControl(() => {
+export function playerManagementModal(ctrl: TournamentController): MaybeVNode {
+  if (!ctrl.playerManagement) return;
+  return modal({
+    class: 'tour-modal.player-manage-modal',
+    key: 'player-manage',
+    content: [playerManagement(ctrl)],
+    onClose() {
       ctrl.playerManagement = false;
       ctrl.redraw();
-    }),
-    playerManagement(ctrl),
-  ];
+    },
+  });
 }
 
 let toKick: LightUser | undefined;
@@ -22,42 +24,39 @@ function playerManagement(ctrl: TournamentController): VNode {
   // co-organizers can't kick the creator
   const canKick = !!toKick && (ctrl.isCreator() || toKick.id !== ctrl.data.createdBy);
   return h('div.player-manage', [
-    ctrl.data.candidatesOnly ? renderCandidates(ctrl) : null,
-    renderDenied(ctrl),
-    h('div.other-actions', [
+    h('h2.tour-modal__title', i18n('managePlayers')),
+    h('div.player-manage__actions', [
       h('div.ban', [
-        h(
-          'div.search',
-          h('input', {
-            on: {
-              input() {
-                if (toKick) {
-                  toKick = undefined;
-                  ctrl.redraw();
-                }
-              },
-            },
-            hook: {
-              destroy() {
+        h('input', {
+          attrs: { placeholder: i18n('username'), 'aria-label': i18n('username') },
+          on: {
+            input() {
+              if (toKick) {
                 toKick = undefined;
-              },
-              insert(vnode) {
-                requestAnimationFrame(() => {
-                  const el = vnode.elm as HTMLInputElement;
-                  window.lishogi.userAutocomplete(el, {
-                    tour: ctrl.data.id,
-                    focus: false,
-                    selectExactOnEnter: true,
-                    onSelect(v) {
-                      toKick = v;
-                      ctrl.redraw();
-                    },
-                  });
-                });
-              },
+                ctrl.redraw();
+              }
             },
-          }),
-        ),
+          },
+          hook: {
+            destroy() {
+              toKick = undefined;
+            },
+            insert(vnode) {
+              requestAnimationFrame(() => {
+                const el = vnode.elm as HTMLInputElement;
+                window.lishogi.userAutocomplete(el, {
+                  tour: ctrl.data.id,
+                  focus: false,
+                  selectExactOnEnter: true,
+                  onSelect(v) {
+                    toKick = v;
+                    ctrl.redraw();
+                  },
+                });
+              });
+            },
+          },
+        }),
         h(
           'button.button.button-red',
           {
@@ -78,28 +77,28 @@ function playerManagement(ctrl: TournamentController): VNode {
           i18n('kickPlayer'),
         ),
       ]),
-      h('div.joining', [
-        ctrl.reloading === 'joining'
-          ? h('i.ddloader')
-          : h(
-              'button.button',
-              {
-                class: {
-                  'button-red': !ctrl.data.isClosed,
-                  'button-green': !!ctrl.data.isClosed,
-                },
-                on: {
-                  click: () => {
-                    ctrl.reloading = 'joining';
-                    ctrl.redraw();
-                    ctrl.closeJoining(!ctrl.data.isClosed);
-                  },
-                },
-              },
-              ctrl.data.isClosed ? i18n('openJoining') : i18n('closeJoining'),
-            ),
-      ]),
+      h(
+        'button.button.button-empty.joining',
+        {
+          attrs: { disabled: ctrl.reloading === 'joining' },
+          class: {
+            'button-red': !ctrl.data.isClosed,
+            'button-green': !!ctrl.data.isClosed,
+            disabled: ctrl.reloading === 'joining',
+          },
+          on: {
+            click: () => {
+              ctrl.reloading = 'joining';
+              ctrl.redraw();
+              ctrl.closeJoining(!ctrl.data.isClosed);
+            },
+          },
+        },
+        ctrl.data.isClosed ? i18n('openJoining') : i18n('closeJoining'),
+      ),
     ]),
+    ctrl.data.candidates?.length ? renderCandidates(ctrl) : null,
+    ctrl.data.denied?.length ? renderDenied(ctrl) : null,
   ]);
 }
 
@@ -109,7 +108,7 @@ function renderCandidates(ctrl: TournamentController): MaybeVNode {
     h(
       'div.table-wrap',
       h(
-        'table.slist.slist-pad',
+        'table.slist',
         h(
           'tbody',
           (ctrl.data.candidates || []).map(c => {
@@ -133,6 +132,7 @@ function renderCandidates(ctrl: TournamentController): MaybeVNode {
                         title: i18n('accept'),
                         disabled: !!ctrl.data.isFull,
                       },
+                      class: { disabled: !!ctrl.data.isFull },
                       on: {
                         click: () => {
                           ctrl.processCandidate(c.id, true);
@@ -170,7 +170,7 @@ function renderDenied(ctrl: TournamentController) {
     h(
       'div.table-wrap',
       h(
-        'table.slist.slist-pad',
+        'table.slist',
         h(
           'tbody',
           (ctrl.data.denied || []).map(d => {
@@ -208,6 +208,6 @@ function renderUser(user: LightUser) {
     {
       attrs: { href: `/@/${user.name}` },
     },
-    user.name,
+    playerName(user),
   );
 }

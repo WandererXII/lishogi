@@ -1,7 +1,6 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/theme';
 
 #modal-wrap.actor-info-modal {
@@ -25,24 +24,25 @@
       justify-content: center;
 
       h2 {
-        @extend %metal;
+        @extend %box-radius-top;
 
-        font-size: 1.4em;
-        padding: 0.6rem 1rem;
+        padding: 0.9rem 3rem 0.9rem 1.5rem;
+        font-size: 1.2rem;
+        text-align: left;
+        background: theme.$c-bg-zebra;
         border-bottom: theme.$border;
       }
 
       table {
-        margin: 1rem auto;
+        width: calc(100% - 3rem);
+        margin: 1rem 1.5rem;
 
         th {
           text-align: left;
-          padding-right: 1rem;
+          color: theme.$c-font-dim;
         }
 
         td {
-          font-weight: bold;
-          padding-left: 10px;
           text-align: right;
           line-height: 1.8em;
         }
@@ -69,6 +69,7 @@
           }
 
           &.score {
+            padding-right: 1.5rem;
             font-weight: bold;
           }
         }
@@ -76,7 +77,9 @@
         th {
           @extend %roboto;
 
-          padding-left: 7px;
+          width: 1%;
+          padding-left: 1.5rem;
+          color: theme.$c-font-dim;
         }
 
         &.win td.score {

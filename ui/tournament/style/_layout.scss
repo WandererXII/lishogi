@@ -33,6 +33,7 @@ $chat-optimal-size: calc(
 
   &__main {
     grid-area: main;
+    min-width: 0; /* wide tables scroll inside of their box */
   }
 
   &__pad {
@@ -55,7 +56,8 @@ $chat-optimal-size: calc(
       display: flex;
 
       > * {
-        flex: 0 0 50%;
+        flex: 0 1 50%;
+        min-width: 0;
       }
     }
 
@@ -82,10 +84,6 @@ $chat-optimal-size: calc(
 
   &.robin,
   &.organized {
-    .tour__main {
-      overflow: auto;
-    }
-
     @include breakpoint.breakpoint(local.$mq-col3) {
       grid-template-areas:
         'side  main main'
