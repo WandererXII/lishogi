@@ -71,8 +71,9 @@
     border-top: theme.$border;
 
     h3 {
-      padding: 0 1.5rem 0.4rem;
+      padding: 0 1.5rem 0.75rem;
       font-weight: bold;
+      border-bottom: theme.$border;
     }
 
     /* as on small screens */

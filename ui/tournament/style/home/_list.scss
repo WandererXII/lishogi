@@ -70,8 +70,8 @@
         padding-left: var(--box-padding);
       }
 
-      &:not(.arrangements) thead th {
-        padding: 0;
+      &:not(.arrangements) thead {
+        display: none;
       }
 
       &.arrangements thead th:nth-child(2),

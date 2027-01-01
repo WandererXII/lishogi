@@ -100,6 +100,13 @@
   white-space: nowrap;
 }
 
+/* bar above the rows of a list */
+%list-header {
+  background: theme.$c-bg-zebra;
+  color: theme.$c-font;
+  border-bottom: theme.$border;
+}
+
 %box-padding {
   padding: 5vh var(--box-padding);
 }

@@ -48,6 +48,7 @@
 
   .slist {
     table-layout: fixed;
+    border-top: theme.$border;
 
     .col-icon {
       width: 5.2rem;

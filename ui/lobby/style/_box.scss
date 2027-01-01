@@ -9,12 +9,11 @@
     background: theme.$c-bg-box;
 
     &__top {
-      @extend %flex-between;
+      @extend %flex-between, %list-header;
 
       flex: 0 0 auto;
       height: 3em;
       padding: 0 1.25rem;
-      background: theme.$c-bg-zebra;
 
       @include mixins.transition;
 

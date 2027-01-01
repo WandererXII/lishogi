@@ -19,12 +19,10 @@
   background: theme.$c-bg-box;
 
   &__top {
-    @extend %flex-center-nowrap;
+    @extend %flex-center-nowrap, %list-header;
 
     height: 3em;
     padding: 0 1.25rem;
-    background: theme.$c-bg-zebra;
-    color: theme.$c-font;
 
     @include mixins.transition;
 

@@ -12,10 +12,8 @@
   }
 
   thead {
-    @extend %base-font;
+    @extend %base-font, %list-header;
 
-    background: theme.$c-bg-zebra;
-    color: theme.$c-font;
     font-weight: bold;
 
     th.large {
@@ -78,6 +76,11 @@
   /* rows without cells of their own (infinite scroll pager) get no divider */
   tbody tr:has(td):not(:last-child) {
     border-bottom: theme.$border;
+  }
+
+  /* divides the list from a title or another list right above it */
+  :is(h1, p, .box__top, .box__pad, .slist) + &:has(tr) {
+    border-top: theme.$border;
   }
 
   td:first-child,

@@ -49,8 +49,9 @@
     border-top: theme.$border;
 
     h3.title {
-      padding: 1.2rem 1.5rem 0.4rem;
+      padding: 1.2rem 1.5rem 0.75rem;
       font-weight: bold;
+      border-bottom: theme.$border;
     }
 
     .table-wrap {
