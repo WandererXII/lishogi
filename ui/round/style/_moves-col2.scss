@@ -1,25 +1,21 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/uniboard';
+@use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
 @use 'local';
 
 .rmoves {
   @include breakpoint.breakpoint(local.$mq-col2) {
+    /* the row of the player above continues behind the rounded corners of the bar */
+    background: linear-gradient(var(--top-bg) 0 0) top / 100% variables.$box-radius-size no-repeat;
+
     @include mixins.has-bg-img {
-      background: theme.$c-bg-box;
+      background-color: theme.$c-bg-box;
     }
 
     .ceval-bar {
-      border-radius: 0;
-
-      &:empty {
-        display: none;
-      }
-
-      > .ceval {
-        background: theme.$c-bg-box;
-      }
+      background: theme.$c-bg-box;
     }
 
     .message {
@@ -31,6 +27,26 @@
         color: theme.$c-font-dim;
         font-size: 3em;
         margin-right: 12px;
+      }
+    }
+
+    .ceval-bar .turn {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 uniboard.$table-padding;
+    }
+
+    .ceval-bar .message {
+      box-sizing: border-box;
+      height: 100%;
+      margin: 0;
+      padding: 0 uniboard.$table-padding;
+      font-size: 0.9em;
+      line-height: 1.2;
+
+      &::before {
+        font-size: 2em;
       }
     }
 

@@ -21,6 +21,7 @@ import * as util from '../util';
 import { boardMenu, hasActions } from './button';
 import renderExpiration from './expiration';
 import { gameOverModal, hasGameOverModal } from './game-over-modal';
+import { turnText } from './turn';
 
 const autoScroll = throttle(100, (cont: HTMLElement, ctrl: RoundController) =>
   window.requestAnimationFrame(() => scrollToPath(cont, ctrl.path, isCol1())),
@@ -156,6 +157,13 @@ function initMessage(ctrl: RoundController) {
     : null;
 }
 
+// unlimited games have no clock to show it in
+function renderTurn(ctrl: RoundController): VNode | undefined {
+  const d = ctrl.data;
+  if (d.clock || d.correspondence || !game.playable(d)) return;
+  return h('div.turn', turnText(ctrl));
+}
+
 function col1Button(ctrl: RoundController, dir: number, icon: string, disabled: boolean) {
   return h('button.fbt', {
     attrs: {
@@ -197,6 +205,10 @@ export function render(ctrl: RoundController): VNode | undefined {
       },
       renderMoves(ctrl),
     );
+  const message = initMessage(ctrl);
+  const expiration = ceval ? undefined : renderExpiration(ctrl);
+  // the countdown to the first move takes the bar over, the message is then shown below it
+  const messageInBar = !col1 && !ceval && !expiration;
   return ctrl.nvui
     ? undefined
     : h(
@@ -205,9 +217,14 @@ export function render(ctrl: RoundController): VNode | undefined {
           class: { impasse: ctrl.impasseHelp },
         },
         [
-          h('div.ceval-bar', ceval ? renderCeval(ceval) : renderExpiration(ctrl)),
+          h(
+            'div.ceval-bar',
+            ceval
+              ? renderCeval(ceval)
+              : expiration || (messageInBar ? message || renderTurn(ctrl) : null),
+          ),
           ceval ? renderPvs(ceval) : null,
-          initMessage(ctrl) ||
+          (!messageInBar && message) ||
             (moves
               ? col1
                 ? h('div.col1-moves', [

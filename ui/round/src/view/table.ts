@@ -1,9 +1,7 @@
 import type { MaybeVNodes } from 'common/snabbdom';
 import * as game from 'game';
 import * as status from 'game/status';
-import { i18n, i18nFormatCapitalized, i18nPluralSame } from 'i18n';
-import { colorName } from 'shogi/color-name';
-import { isHandicap } from 'shogiops/handicaps';
+import { i18n, i18nPluralSame } from 'i18n';
 import { h, type VNode } from 'snabbdom';
 import { renderClock } from '../clock/clock-view';
 import renderCorresClock from '../corres-clock/corres-clock-view';
@@ -13,6 +11,7 @@ import * as button from './button';
 import renderExpiration from './expiration';
 import { renderForecast } from './forecast';
 import * as replay from './replay';
+import { turnText } from './turn';
 import * as renderUser from './user';
 
 function renderPlayer(ctrl: RoundController, position: Position) {
@@ -101,31 +100,14 @@ function whosTurn(ctrl: RoundController, color: Color, position: Position) {
   const toMove = d.game.player === color;
   const running = toMove && !status.paused(d);
   return h(`div.rclock.rclock-turn.rclock-${position}`, { class: { running } }, [
-    toMove
-      ? h(
-          'div.rclock-turn__text',
-          !d.player.spectator && color === d.player.color
-            ? i18n('yourTurn')
-            : i18nFormatCapitalized(
-                'xPlays',
-                colorName(
-                  color,
-                  isHandicap({ rules: d.game.variant.key, sfen: d.game.initialSfen }),
-                ),
-              ),
-        )
-      : renderTimeLimit(ctrl),
+    toMove ? h('div.rclock-turn__text', turnText(ctrl)) : renderTimeLimit(ctrl),
   ]);
 }
 
-function renderTimeLimit(ctrl: RoundController): VNode {
+function renderTimeLimit(ctrl: RoundController): VNode | undefined {
   const days = ctrl.data.correspondence?.daysPerTurn;
-  const limit = !days
-    ? i18n('unlimited')
-    : days === 1
-      ? i18n('oneDay')
-      : i18nPluralSame('nbDays', days);
-  return h('div.rclock-turn__limit', limit);
+  if (!days) return;
+  return h('div.rclock-turn__limit', days === 1 ? i18n('oneDay') : i18nPluralSame('nbDays', days));
 }
 
 function showCorresClock(ctrl: RoundController): boolean {
@@ -144,10 +126,13 @@ function anyClock(ctrl: RoundController, position: Position) {
   else return whosTurn(ctrl, player.color, position);
 }
 
+// unlimited games never show one, others until they end
+function hasNoClock({ data }: RoundController): boolean {
+  return !data.clock && (!data.correspondence || status.finished(data) || status.aborted(data));
+}
+
 export const renderTable = (ctrl: RoundController): MaybeVNodes => [
-  h(
-    `div.round__app__table${!ctrl.data.clock && (status.finished(ctrl.data) || status.aborted(ctrl.data)) ? '.no-clock' : ''}`,
-  ),
+  h(`div.round__app__table${hasNoClock(ctrl) ? '.no-clock' : ''}`),
   renderExpiration(ctrl),
   renderPlayer(ctrl, 'top'),
   ...(ctrl.data.player.spectator

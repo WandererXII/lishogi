@@ -30,7 +30,7 @@
 }
 
 .rcontrols .forecast {
-  $row-height: calc(4rem - 1px); // with the border, same as .ricons
+  $row-height: var(--actions-height, calc(4rem - 1px)); // same as .ricons
 
   background: theme.$c-bg-zebra;
   border-top: theme.$border;

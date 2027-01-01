@@ -137,11 +137,26 @@
 }
 
 .round__app__table.no-clock ~ {
+  .ruser {
+    /* the padding towards the moves is only there to balance the clock on the other side */
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+  }
+
   .ruser-top {
     @extend %box-radius-top;
   }
 
   .ruser-bottom {
     @extend %box-radius-bottom;
+  }
+
+  /* not shown, but still tints the player whose turn it is */
+  .rclock-turn {
+    @include breakpoint.breakpoint(local.$mq-col2) {
+      display: none;
+    }
   }
 }

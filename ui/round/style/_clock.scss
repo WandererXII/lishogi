@@ -10,10 +10,12 @@
   @include breakpoint.breakpoint(local.$mq-col2) {
     --clock-height: 62px;
     --user-height: 44px;
+    --actions-height: 56px;
 
     @media (max-height: 800px) {
       --clock-height: 50px;
       --user-height: 36px;
+      --actions-height: 48px;
     }
 
     /* shared by the clock and the player */
@@ -337,11 +339,22 @@
   }
 
   .moretime {
-    opacity: 0.4;
+    color: theme.$c-font;
+    opacity: 0.6;
 
     @include breakpoint.breakpoint(local.$mq-col2) {
       font-size: 1.5em;
     }
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  /* on a tinted background */
+  &.running .moretime {
+    color: theme.$c-font-clearer;
+    opacity: 0.8;
 
     &:hover {
       opacity: 1;

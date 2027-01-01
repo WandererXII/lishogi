@@ -120,9 +120,8 @@ $c-danger-over: #fff;
     min-height: 0;
 
     .fbt {
-      height: 44px;
+      height: var(--actions-height);
       padding: 0;
-      font-size: 1em;
     }
 
     // the menu is in the board controls
