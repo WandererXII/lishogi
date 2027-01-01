@@ -8,7 +8,7 @@
     "@types/howler": "^2.2.13",
     "@types/tinycolor2": "1.4.6",
     "@types/yaireo__tagify": "^4.27.0",
-    "chart.js": "^4.6.3",
+    "chart.js": "^4.6.4",
     "flatpickr": "^4.6.13",
     "shogiground": "catalog:",
     "shogiops": "catalog:",

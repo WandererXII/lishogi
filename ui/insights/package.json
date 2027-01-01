@@ -5,7 +5,7 @@
   "type": "module",
   "dependencies": {
     "breakpoint-sass": "catalog:",
-    "chart.js": "^4.6.3",
+    "chart.js": "^4.6.4",
     "chartjs-plugin-datalabels": "^2.2.0",
     "common": "workspace:*",
     "i18n": "workspace:*",

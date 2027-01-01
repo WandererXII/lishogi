@@ -6,9 +6,9 @@
   "dependencies": {
     "@build/helpers": "workspace:*",
     "autoprefixer": "^10.7.1",
-    "cssnano": "^10.0.2",
-    "postcss": "^8.5.34",
-    "sass-embedded": "^1.109.0",
+    "cssnano": "^10.3.0",
+    "postcss": "^8.5.35",
+    "sass-embedded": "^2.3.0",
     "sass-graph-ts": "^5.1.0"
   },
   "scripts": {

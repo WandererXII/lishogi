@@ -8,8 +8,8 @@ allowBuilds:
   ttf2woff2: false
 catalog:
   breakpoint-sass: github:WandererXII/breakpoint#4.1
-  shogiground: ^0.11.0
-  shogiops: ^0.22.0
+  shogiground: ^0.11.2
+  shogiops: ^0.22.1
   snabbdom: ^3.6.4
 
 minimumReleaseAge: 1440
