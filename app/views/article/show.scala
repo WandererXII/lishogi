@@ -17,16 +17,9 @@ object show {
   )(implicit ctx: Context) = {
     val isAuthor      = !article.isSystemPage && ctx.me.exists(_.id == article.author)
     val isMod         = isGranted(_.ArticleMod)
-    val isAdmin       = isGranted(_.Admin)
     val isAuthorOrMod = isAuthor || isMod
     val editable      = (isAuthor && article.editable) || isMod
     val likesDisabled = !ctx.me.exists(u => article.likeableBy(u.id))
-
-    val editButton = editable option a(
-      dataIcon := Icons.gear,
-      cls      := "edit-link button text",
-      href     := routes.Article.edit(article.id, langCode),
-    )(trans.article.editArticle())
 
     views.html.base.layout(
       title = article.title(langCode),
@@ -57,56 +50,10 @@ object show {
           cls := List(
             "article page-menu__content box" -> true,
             "official" -> article.categories.contains(Article.Category.Official),
-            "editable" -> editable,
             "no-likes" -> likesDisabled,
           ),
         )(
-          isAuthorOrMod option
-            div(cls := s"state-line state-${article.state.key}")(
-              article.state match {
-                case Article.State.Draft =>
-                  frag(
-                    p(trans.article.articleIsADraft()),
-                    isAdmin option systemKeyForm(article),
-                    stateButton(
-                      article,
-                      Article.State.ToPublish,
-                      trans.article.submitForPublishing.txt(),
-                    ),
-                    editButton,
-                  )
-                case Article.State.ToPublish =>
-                  frag(
-                    p(trans.article.articleUnderReview()),
-                    isAdmin option systemKeyForm(article),
-                    stateButton(article, Article.State.Draft, trans.article.draft.txt()),
-                    (isMod || isGranted(_.ArticlePublisher)) option stateButton(
-                      article,
-                      Article.State.Published,
-                      "Publish",
-                      isMod option st.input(
-                        name        := "boost",
-                        tpe         := "number",
-                        value       := Article.defaultRankBoost.toString,
-                        attr("min") := "0",
-                        attr("max") := "365",
-                      ),
-                    ),
-                    editButton,
-                  )
-                case _ =>
-                  frag(
-                    p(trans.article.published()),
-                    isAdmin option systemKeyForm(article),
-                    (isMod && !article.isSystemPage) option stateButton(
-                      article,
-                      Article.State.Draft,
-                      "Unpublish",
-                    ),
-                    editButton,
-                  )
-              },
-            ),
+          isAuthorOrMod option manage(article, langCode, editable),
           article
             .image(langCode) map { img =>
             st.img(
@@ -139,45 +86,32 @@ object show {
               span(cls := "text", dataIcon := Icons.clock)(
                 semanticDate(article.publishedAt.getOrElse(article.updatedAt)),
               ),
-              (ctx.isAuth && !article.isSystemPage) option a(
-                href     := s"${routes.Report.form}?username=${article.author}",
-                dataIcon := Icons.warning,
-                title    := trans.reportXToModerators.txt(article.author),
-              ),
               div(cls := "langs")(
                 article.translations.toSeq.map { case (lc, c) =>
                   a(
                     cls  := s"lang-alt${(langCode == lc) ?? " selected"}",
                     href := s"${routes.Article.show(article.id, lc, c.slug)}",
+                    (langCode == lc) option (attr("aria-current") := "true"),
                   )(lila.i18n.LangList.nameByStr(lc))
                 },
-                (editable && article.translatable) option a(
-                  dataIcon := Icons.createNew,
-                  href     := routes.Article.translate(article.id, langCode),
-                  title    := trans.article.translateArticle.txt(),
-                ),
+              ),
+              (ctx.isAuth && !article.isSystemPage) option a(
+                cls      := "report",
+                href     := s"${routes.Report.form}?username=${article.author}",
+                dataIcon := Icons.warning,
+                title    := trans.reportXToModerators.txt(article.author),
               ),
             ),
           ),
-          !article.isSystemPage option (
-            if (editable)
-              div(
-                cls              := "chip-list",
-                attr("data-url") := routes.Article.setCategories(article.id),
-                attr("data-max") := (Article.Category.MaxPerArticle - (!isMod && article.categories
-                  .contains(Article.Category.Official)).??(1)),
-              )(
-                Article.Category.all.filter(c => c != Article.Category.Official || isMod) map { c =>
-                  div(
-                    cls                := s"chip${article.categories.contains(c) ?? " selected"}",
-                    attr("data-categ") := c.key,
-                  )(Article.Category.trans(c))
-                },
-              )
-            else
-              div(cls := "chip-list")(
-                article.categories.map(c => div(cls := "chip")(Article.Category.trans(c))),
-              )
+          (!editable && !article.isSystemPage && article.categories.nonEmpty) option div(
+            cls := "chip-list",
+          )(
+            article.categories.map { c =>
+              a(
+                cls  := "chip",
+                href := addQueryParameter(routes.Article.default().url, "category", c.key),
+              )(Article.Category.trans(c))
+            },
           ),
           div(cls := "intro", lang := langCode)(
             article.intro(langCode),
@@ -188,19 +122,26 @@ object show {
           !article.isSystemPage option div(cls := "footer")(
             div(cls := "buttons")(
               button(
-                cls                := "text button button-red like-button",
+                cls                := "text button button-clear like-button",
                 attr("data-liked") := liked.toString,
                 dataIcon           := (if (liked) Icons.heartFull else Icons.heartOutline),
               )(article.likes),
-              (article.published && ctx.noKid) option a(
-                href     := routes.Article.discuss(article.id),
-                cls      := "button text discuss",
-                dataIcon := Icons.talkAlt,
-              )(
-                trans.article.discuss(),
-              ),
+              ctx.noKid option {
+                if (article.published)
+                  a(
+                    href     := routes.Article.discuss(article.id),
+                    cls      := "button text discuss",
+                    dataIcon := Icons.talkAlt,
+                  )(trans.article.discuss())
+                else
+                  button(
+                    cls      := "button text discuss disabled",
+                    dataIcon := Icons.talkAlt,
+                    disabled,
+                  )(trans.article.discuss())
+              },
             ),
-            a(href := routes.Plan.index)(
+            a(cls := "donate", href := routes.Plan.index)(
               trans.begForDonations(),
             ),
           ),
@@ -208,22 +149,4 @@ object show {
       ),
     )
   }
-
-  private def stateButton(
-      article: Article,
-      state: Article.State,
-      title: String,
-      extra: Option[Frag] = None,
-  ) =
-    postForm(action := routes.Article.setState(article.id))(
-      extra,
-      submitButton(cls := "button")(title),
-      form3.hidden("state", state.key),
-    )
-
-  private def systemKeyForm(article: Article) =
-    postForm(action := routes.Article.setSystemKey(article.id))(
-      st.input(name := "systemKey", value := ~article.systemKey),
-      submitButton(cls := "button")("System key"),
-    )
 }

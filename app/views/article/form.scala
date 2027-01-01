@@ -97,7 +97,7 @@ object form {
   def edit(form: Form[ArticleForm.ContentSetup], article: Article, langCode: Article.Lang.Code)(
       implicit ctx: Context,
   ) = {
-    val title = s"${trans.edit.txt()} - ${article.id}"
+    val title = s"${trans.edit.txt()} - ${article.title(langCode)}"
     views.html.base.layout(
       title = title,
       moreCss = cssTag("misc.article.form"),
@@ -132,20 +132,23 @@ object form {
             form3.submit(trans.save(), icon = Icons.article.some),
           ),
         ),
-        (article.langCodes.size > 1) option postForm(
-          cls    := "delete delete-lang",
-          action := routes.Article.deleteLang(article.id, langCode),
-        )(
-          submitButton(
-            dataIcon := Icons.warning,
-            cls      := s"text button button-red confirm",
-          )(trans.article.deleteXLangOfArticle(langCode)),
-        ),
-        postForm(cls := "delete", action := routes.Article.deleteArticle(article.id))(
-          submitButton(
-            dataIcon := Icons.warning,
-            cls      := s"text button button-red confirm",
-          )(trans.article.deleteArticle()),
+        div(cls := "article-form__delete")(
+          (article.langCodes.size > 1) option postForm(
+            action := routes.Article.deleteLang(article.id, langCode),
+          )(
+            submitButton(
+              dataIcon := Icons.trashBin,
+              cls      := "text button button-empty button-red confirm",
+              st.title := trans.article.deleteXLangOfArticle.txt(langCode),
+            )(trans.article.deleteXLangOfArticle(langCode)),
+          ),
+          postForm(action := routes.Article.deleteArticle(article.id))(
+            submitButton(
+              dataIcon := Icons.trashBin,
+              cls      := "text button button-empty button-red confirm",
+              st.title := trans.article.deleteArticle.txt(),
+            )(trans.article.deleteArticle()),
+          ),
         ),
       )
     }

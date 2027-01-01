@@ -11,67 +11,141 @@
 @use 'pkg:common/theme';
 @use 'pkg:common/shogiground/coords';
 
+.article-manage {
+  --c-state: #{theme.$c-font-dim};
+  --c-state-over: #{theme.$c-bg-box-opaque};
+
+  border-top: 4px solid var(--c-state);
+  border-bottom: theme.$border;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  padding: 1.25rem var(--box-padding);
+
+  &.state-topublish {
+    --c-state: #{theme.$c-warn};
+    --c-state-over: #{theme.$c-warn-over};
+  }
+
+  &.state-published {
+    --c-state: #{theme.$c-good};
+    --c-state-over: #{theme.$c-good-over};
+  }
+
+  &.state-system {
+    --c-state: #{theme.$c-primary};
+    --c-state-over: #{theme.$c-primary-over};
+  }
+
+  &__top,
+  &__status,
+  &__actions,
+  &__field,
+  &__input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  &__top {
+    justify-content: space-between;
+  }
+
+  &__state {
+    @extend %box-radius;
+
+    padding: 0.2rem 0.7rem;
+    background: var(--c-state);
+    color: var(--c-state-over);
+  }
+
+  &__actions {
+    margin-left: auto;
+    justify-content: flex-end;
+
+    .text::before {
+      line-height: 1rem;
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1.25rem;
+  }
+
+  &__label {
+    font-weight: bold;
+  }
+
+  &__hint {
+    color: theme.$c-font-dim;
+  }
+
+  #article-boost {
+    width: 6rem;
+  }
+
+  &__system {
+    margin-top: 1.25rem;
+
+    summary {
+      width: fit-content;
+      cursor: pointer;
+      color: theme.$c-font-dim;
+
+      &:hover {
+        color: theme.$c-font-clear;
+      }
+    }
+  }
+
+  .chip {
+    border: none;
+    cursor: pointer;
+  }
+
+  .full .chip:not(.selected) {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  @include breakpoint.breakpoint(media-queries.$mq-not-x-small) {
+    &__actions {
+      width: 100%;
+      justify-content: stretch;
+
+      & > * {
+        flex: 1 1 40%;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    &__row {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
 .article {
+  // side margin that keeps text at a readable width; % is relative to the text's container
+  --text-margin: max(0px, calc((100% - 56rem) / 2));
+
   position: relative;
 
-  .state-line {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    background: theme.$c-bad;
-    color: theme.$c-bad-over;
-    text-align: center;
-    font-size: 1.1rem;
-
-    p {
-      margin: 0 auto 0 1rem;
-      font-weight: bold;
-    }
-
-    .edit-link {
-      &::before {
-        line-height: 1rem;
-      }
-    }
-
-    &.state-topublish {
-      background: theme.$c-warn;
-      color: theme.$c-warn-over;
-
-      input {
-        width: 5rem;
-      }
-    }
-
-    &.state-published {
-      background: theme.$c-good;
-      color: theme.$c-good-over;
-
-      form {
-        margin-left: auto;
-      }
-    }
+  .like-button[data-liked='true'] {
+    color: theme.$c-bad;
   }
 
-  .chip-list {
+  & > .chip-list {
     margin: 1rem var(--box-padding) 0;
     justify-content: center;
-  }
-
-  &.editable {
-    .chip-list {
-      .chip {
-        cursor: pointer;
-      }
-
-      &.full .chip {
-        &:not(.selected) {
-          opacity: 0.5;
-          pointer-events: none;
-        }
-      }
-    }
   }
 
   &.no-likes {
@@ -103,8 +177,7 @@
 
     gap: 1rem;
     background: theme.$c-bg-zebra;
-    padding: 0.75rem 0;
-    padding: 1.4rem var(--box-padding) 1.4rem var(--box-padding);
+    padding: 1.4rem var(--box-padding);
     text-align: center;
 
     .meta {
@@ -114,8 +187,16 @@
       gap: 1.5rem;
       width: 100%;
 
-      .like-button {
+      .like-button:not([data-liked='true']) {
         color: inherit;
+
+        &:hover {
+          color: theme.$c-bad;
+        }
+      }
+
+      .report {
+        color: theme.$c-font-dim;
 
         &:hover {
           color: theme.$c-bad;
@@ -126,17 +207,23 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        gap: 0.25rem;
         margin-left: auto;
 
-        a {
-          padding: 0.15rem 0.4rem;
-        }
-
         .lang-alt {
-          color: inherit;
+          @extend %box-radius;
+
+          padding: 0.15rem 0.5rem;
+          color: theme.$c-font-dim;
 
           &:hover {
             color: theme.$c-primary-hover;
+          }
+
+          &.selected {
+            background: theme.$c-bg-box;
+            color: theme.$c-font-clear;
+            font-weight: bold;
           }
         }
       }
@@ -146,33 +233,55 @@
   .intro {
     font-size: 1.2em;
     font-weight: bold;
-    margin: 2rem var(--box-padding);
+    margin: 2rem max(var(--box-padding), var(--text-margin));
   }
 
   .body {
     margin: 0 var(--box-padding);
+
+    & > * {
+      margin-inline: var(--text-margin);
+    }
+
+    & > :is(ul, ol) {
+      margin-inline: calc(var(--text-margin) + 25px);
+    }
+
+    // media may use the full width
+    & > :is(p:has(> img:only-child), .block-img, .embed, .movement-boards, .mini-board-wrap) {
+      margin-inline: auto;
+    }
+
+    & > table {
+      width: auto;
+      min-width: min(56rem, 100%);
+      margin-inline: auto;
+    }
   }
 
   .footer {
-    padding-bottom: 2rem;
+    padding: 2rem var(--box-padding);
 
     .buttons {
       display: flex;
-      justify-content: center;
-      margin: 2rem;
       gap: 1rem;
+      margin-inline: var(--text-margin);
 
       & > * {
         flex: 1;
       }
     }
 
-    & > a {
+    .donate {
       display: block;
-      width: 80%;
-      padding: 1rem;
-      margin: auto;
+      margin-top: 2rem;
       text-align: center;
+      font-size: 0.9em;
+      color: theme.$c-font-dim;
+
+      &:hover {
+        color: theme.$c-primary-hover;
+      }
     }
   }
 }

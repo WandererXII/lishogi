@@ -221,7 +221,7 @@ final class Article(env: Env) extends LilaController(env) {
       AsAuthorOrMod(id) { art =>
         if (art.langCodes.size > 1)
           api.deleteLang(art.id, lang) >> negotiate(
-            html = Redirect(routes.Article.showRedirect(id)).flashSuccess.fuccess,
+            html = redirectToShow(art, art.langCodes - lang).flashSuccess.fuccess,
             json = jsonOkResult.fuccess,
           )
         else BadRequest.fuccess
@@ -285,20 +285,23 @@ final class Article(env: Env) extends LilaController(env) {
 
   def setSystemKey(id: String) =
     AuthBody { implicit ctx => _ =>
-      if (isGranted(_.Admin)) {
-        implicit val body = ctx.body
-        env.article.forms.systemKey
-          .bindFromRequest()
-          .fold(
-            _ => BadRequest.fuccess,
-            systemKey =>
-              api.setSystemKey(id, systemKey) map {
-                case true => Redirect(routes.Article.showRedirect(id))
-                case false =>
-                  BadRequest(s"System key '$systemKey' is already used by another article")
-              },
-          )
-      } else Unauthorized.fuccess
+      if (isGranted(_.Admin))
+        OptionFuResult(api.byId(id)) { art =>
+          implicit val body = ctx.body
+          env.article.forms.systemKey
+            .bindFromRequest()
+            .fold(
+              _ => BadRequest.fuccess,
+              systemKey =>
+                api.setSystemKey(id, systemKey) map {
+                  case true => redirectToShow(art, art.langCodes).flashSuccess
+                  case false =>
+                    redirectToShow(art, art.langCodes)
+                      .flashFailure(s"System key '$systemKey' is already used by another article")
+                },
+            )
+        }
+      else Unauthorized.fuccess
     }
 
   def like(id: String) = Auth { implicit ctx => me =>
@@ -444,6 +447,14 @@ final class Article(env: Env) extends LilaController(env) {
         fuccess(routes.Article.show(art.id, lang, art.slug(lang)))
       }
     }
+
+  // straight to the article: a flash message doesn't survive the extra redirect of showRedirect
+  private def redirectToShow(art: ArticleModel, langCodes: Set[ArticleModel.Lang.Code])(implicit
+      ctx: Context,
+  ): Result = {
+    val lang = ArticleModel.Lang.resolve(langCodes, ctx.lang)
+    Redirect(routes.Article.show(art.id, lang, art.slug(lang)))
+  }
 
   private def authorOrMod(article: ArticleModel)(implicit ctx: Context): Boolean =
     isGranted(_.ArticleMod) || (!article.isSystemPage && ctx.userId.has(article.author))

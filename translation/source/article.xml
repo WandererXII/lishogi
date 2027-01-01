@@ -8,7 +8,9 @@
   <string name="myArticles" comment="Side menu link: articles written by the reader.">My articles</string>
   <string name="articlesWrittenByX" comment="Title of an author page. %s is the username, possibly with a player title.">Articles written by %s</string>
   <string name="submittedArticles" comment="Side menu link and page title for moderators: articles submitted and waiting for review before publishing.">Submitted articles</string>
-  <string name="draft" comment="Button on an article waiting for review that moves it back to the unpublished draft state.">Draft</string>
+  <string name="draft" comment="Button on an article waiting for review that moves it back to the unpublished draft state.">Back to draft</string>
+  <string name="statusDraft" comment="Short status label on an article that is not finished or submitted yet (noun).">Draft</string>
+  <string name="statusInReview" comment="Short status label on an article that moderators are checking before publishing.">In review</string>
   <string name="published" comment="Short status text shown to the author above an article: this article is published (adjective).">Published</string>
   <string name="translateArticle" comment="Button and icon tooltip on an article to write a version in another language (verb).">Translate article</string>
   <string name="translator" comment="Noun for the person who translated an article: label before a username (followed by a colon) and label of a form field.">Translator</string>
@@ -18,6 +20,7 @@
   <string name="editArticle" comment="Button and link on an article page to edit it (verb).">Edit article</string>
   <string name="deleteArticle" comment="Red button in the article edit form that deletes the whole article (verb).">Delete article</string>
   <string name="deleteXLangOfArticle" comment="Red button in the article edit form that deletes only one translation. %s is a language code such as en or ja-JP.">Delete %s language version of article</string>
+  <string name="categories" comment="Label in front of the category chips an author picks for an article (plural noun).">Categories</string>
   <string name="categoryAll" comment="Filter chip that shows articles of all categories (plural, refers to categories or articles).">All</string>
   <string name="categoryOfficial" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Adjective: articles published officially by Lishogi.">Official</string>
   <string name="categoryAnalysis" comment="Article category, shown as a filter chip in the article list and as a tag on articles. Noun: game or position analysis.">Analysis</string>

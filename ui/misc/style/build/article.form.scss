@@ -27,8 +27,13 @@
     aspect-ratio: 16 / 9;
   }
 
-  form.delete {
-    margin-bottom: 1rem;
+  &__delete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 1rem;
+    padding-top: 1.5rem;
+    border-top: theme.$border;
   }
 
   #markdown-editor {

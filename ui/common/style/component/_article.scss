@@ -87,7 +87,16 @@
       padding: 0.5rem;
       background: theme.$c-accent;
       color: theme.$c-accent-over;
-      text-transform: uppercase;
+
+      &-draft {
+        background: theme.$c-bg-zebra2;
+        color: theme.$c-font-clear;
+      }
+
+      &-topublish {
+        background: theme.$c-warn;
+        color: theme.$c-warn-over;
+      }
     }
   }
 }

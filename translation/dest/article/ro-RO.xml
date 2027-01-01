@@ -8,7 +8,7 @@
   <string name="myArticles">My articles</string>
   <string name="articlesWrittenByX">Articles written by %s</string>
   <string name="submittedArticles">Submitted articles</string>
-  <string name="draft">Draft</string>
+  <string name="draft">Back to draft</string>
   <string name="published">Published</string>
   <string name="translateArticle">Translate article</string>
   <string name="translator">Translator</string>

@@ -19,6 +19,12 @@ window.lishogi.ready.then(() => {
     );
     let saved = new Set(selected);
 
+    function updateChip(chip: HTMLElement) {
+      const on = selected.has(chip.dataset.categ!);
+      chip.classList.toggle('selected', on);
+      chip.setAttribute('aria-pressed', String(on));
+    }
+
     function updateFullState() {
       if (selected.size >= maxCategs) chipList!.classList.add('full');
       else chipList!.classList.remove('full');
@@ -26,9 +32,7 @@ window.lishogi.ready.then(() => {
     updateFullState();
 
     function render() {
-      chips.forEach(chip => {
-        chip.classList.toggle('selected', selected.has(chip.dataset.categ!));
-      });
+      chips.forEach(updateChip);
       updateFullState();
     }
 
@@ -88,8 +92,8 @@ window.lishogi.ready.then(() => {
           return;
         }
 
-        chip.classList.toggle('selected');
         on ? selected.delete(c) : selected.add(c);
+        updateChip(chip);
 
         updateFullState();
         update();

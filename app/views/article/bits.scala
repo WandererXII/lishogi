@@ -66,6 +66,13 @@ object bits {
     )
   }
 
+  def stateName(state: Article.State)(implicit ctx: Context): Frag =
+    state match {
+      case Article.State.Draft     => trans.article.statusDraft()
+      case Article.State.ToPublish => trans.article.statusInReview()
+      case _                       => trans.article.published()
+    }
+
   private val widgetImageSizeMultiplier = 35
   def widget(
       preview: Article.Preview,
@@ -100,13 +107,16 @@ object bits {
         div(cls := "desc")(
           !preview.isSystemPage option s"${usernameOrId(preview.author)} - ",
           preview.langCodes.toList.map(l => lila.i18n.LangList.nameByStr(l)).mkString(" - "),
+          preview.systemKey.map(k => div(cls := "system-key")(k)),
           !preview.isSystemPage option semanticDate(
             preview.publishedAt.getOrElse(preview.updatedAt),
           ),
         ),
       ),
-      (preview.state != lila.article.Article.State.Published) option div(cls := "ribbon")(
-        preview.state.key,
+      (preview.state != lila.article.Article.State.Published) option div(
+        cls := s"ribbon ribbon-${preview.state.key}",
+      )(
+        stateName(preview.state),
       ),
     )
   }
