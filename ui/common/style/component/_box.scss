@@ -73,4 +73,9 @@
   .box {
     @include mixins.box-radius;
   }
+
+  /* keeps row backgrounds of lists inside the rounded corners, clip doesn't break sticky children */
+  .box:where(:not(.box-pad)) {
+    overflow: clip;
+  }
 }
