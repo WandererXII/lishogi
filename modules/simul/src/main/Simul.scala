@@ -5,6 +5,7 @@ import java.time.Instant
 import shogi.format.forsyth.Sfen
 import shogi.variant.Variant
 
+import lila.rating.Perf
 import lila.rating.PerfType
 import lila.user.User
 
@@ -21,7 +22,8 @@ case class Simul(
     estimatedStartAt: Option[Instant] = None,
     hostId: String,
     hostRating: Int,
-    hostGameId: Option[String], // game the host is focusing on
+    hostProvisional: Option[Boolean] = None, // missing in older simuls
+    hostGameId: Option[String],              // game the host is focusing on
     startedAt: Option[Instant],
     finishedAt: Option[Instant],
     hostSeenAt: Option[Instant],
@@ -125,6 +127,9 @@ case class Simul(
 
   def variantRich = variants.sizeIs > 3
 
+  // none when provisional or unknown
+  def hostStableRating: Option[Int] = hostProvisional.has(false) option hostRating
+
   def isHost(userOption: Option[User]): Boolean = userOption ?? isHost
   def isHost(user: User): Boolean               = user.id == hostId
   def isHost(userId: User.ID): Boolean          = userId == hostId
@@ -150,8 +155,8 @@ object Simul {
 
   case class OnStart(simul: Simul) extends AnyVal
 
-  def hostRatingOf(host: User, variants: List[Variant]): Int =
-    host.perfs.bestRatingIn {
+  def hostPerfOf(host: User, variants: List[Variant]): Perf =
+    host.perfs.bestPerfIn {
       variants.map { variant =>
         PerfType.from(
           variant = variant,
@@ -171,14 +176,16 @@ object Simul {
       text: String,
       estimatedStartAt: Option[Instant],
       team: Option[String],
-  ): Simul =
+  ): Simul = {
+    val hostPerf = hostPerfOf(host, variants)
     Simul(
       _id = lila.common.ThreadLocalRandom nextString 8,
       name = name,
       status = SimulStatus.Created,
       clock = clock,
       hostId = host.id,
-      hostRating = hostRatingOf(host, variants),
+      hostRating = hostPerf.intRating,
+      hostProvisional = hostPerf.provisional.some,
       hostGameId = none,
       createdAt = nowInstant,
       estimatedStartAt = estimatedStartAt,
@@ -194,5 +201,6 @@ object Simul {
       text = text,
       team = team,
     )
+  }
 
 }

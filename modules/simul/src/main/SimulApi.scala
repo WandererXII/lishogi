@@ -91,13 +91,11 @@ final class SimulApi(
       repo.findCreated(simulId) flatMap {
         _.filterNot(_.isStarted) ?? { prev =>
           val variants = setup.actualVariants
-          val hostRating =
-            if (variants == prev.variants) fuccess(prev.hostRating)
-            else
-              userRepo byId prev.hostId dmap {
-                _.fold(prev.hostRating)(Simul.hostRatingOf(_, variants))
-              }
-          hostRating flatMap { rating =>
+          val newHostPerf =
+            (variants != prev.variants) ?? {
+              userRepo byId prev.hostId dmap2 { Simul.hostPerfOf(_, variants) }
+            }
+          newHostPerf flatMap { perf =>
             update(
               prev.copy(
                 name = setup.name,
@@ -109,7 +107,8 @@ final class SimulApi(
                 text = setup.text,
                 estimatedStartAt = setup.estimatedStartAt,
                 team = setup.team,
-                hostRating = rating,
+                hostRating = perf.fold(prev.hostRating)(_.intRating),
+                hostProvisional = perf.fold(prev.hostProvisional)(_.provisional.some),
                 applicants = prev.applicants.filter(a => variants.contains(a.player.variant)),
               ),
             ) >>- socket.edited(simulId)

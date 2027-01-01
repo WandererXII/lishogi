@@ -60,19 +60,21 @@ case class Perfs(
 
   def bestStandardRating: Int = bestRatingIn(PerfType.standard)
 
-  def bestRatingIn(types: List[PerfType]): Int = {
+  def bestRatingIn(types: List[PerfType]): Int = bestPerfIn(types).intRating
+
+  def bestPerfIn(types: List[PerfType]): Perf = {
     val ps = types map apply match {
       case Nil => List(realTime)
       case x   => x
     }
     val minNb = ps.foldLeft(0)(_ + _.nb) / 10
-    ps.foldLeft(none[Int]) {
+    ps.foldLeft(none[Perf]) {
       case (ro, p) if p.nb >= minNb =>
-        ro.fold(p.intRating.some) { r =>
-          Some(if (p.intRating > r) p.intRating else r)
+        ro.fold(p.some) { r =>
+          Some(if (p.intRating > r.intRating) p else r)
         }
       case (ro, _) => ro
-    } | Perf.default.intRating
+    } | Perf.default
   }
 
   def bestProgressIn(types: List[PerfType]): Int =
