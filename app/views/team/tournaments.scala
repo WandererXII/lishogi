@@ -17,20 +17,22 @@ object tournaments {
     ) {
       main(
         div(cls := "box")(
-          h1(
-            views.html.team.bits.link(t),
-            " - ",
-            trans.tournaments(),
+          div(cls := "box__top")(
+            h1(
+              views.html.team.bits.link(t),
+              " - ",
+              trans.tournaments(),
+            ),
           ),
           div(cls := "team-tournaments team-tournaments--both")(
             div(cls := "team-tournaments__next")(
-              h2(trans.team.upcomingTourns()),
+              h2(cls := "team-tournaments__title")(trans.team.upcomingTourns()),
               table(cls := "slist slist-pad")(
                 renderList(tours.next),
               ),
             ),
             div(cls := "team-tournaments__past")(
-              h2(trans.team.completedTourns()),
+              h2(cls := "team-tournaments__title")(trans.team.completedTourns()),
               table(cls := "slist slist-pad")(
                 renderList(tours.past),
               ),

@@ -29,12 +29,12 @@
   <string name="joinRequestDefaultMessage" comment="Prefilled text of a request to join a team, written as the applicant. The translation must be at least 30 characters long or the form rejects it.">Hello, I would like to join the team!</string>
   <string name="willBeReviewed" comment="Shown on the form for requesting to join a team, before sending.">Your join request will be reviewed by the team leader.</string>
   <string name="beingReviewed" comment="Shown on a team page to a reader whose join request is still pending; a cancel button follows.">Your join request is being reviewed by the team leader.</string>
-  <string name="teamBattle" comment="Bold title of a button on a team page that creates a tournament between several teams.">Team Battle</string>
-  <string name="teamBattleOverview" comment="Description under the Team Battle button on a team page.">A battle of multiple teams, each player scores points for their team</string>
-  <string name="teamTournament" comment="Bold title of a button on a team page that creates a tournament for this team, and label of such tournaments in team tournament lists.">Team tournament</string>
-  <string name="teamTournamentOverview" comment="Description under the Team tournament button. Arena is a tournament format name; translate it as elsewhere in tournaments.">An Arena tournament that only members of your team can join</string>
-  <string name="messageAllMembers" comment="Imperative. Bold title of a button on a team page for leaders, and heading of the page it opens.">Message all members</string>
-  <string name="messageAllMembersOverview" comment="Description under the button for messaging all team members.">Send a private message to every member subscribed to team messages</string>
+  <string name="teamBattle" comment="Link on a team page that creates a tournament between several teams.">Team Battle</string>
+  <string name="teamBattleOverview" comment="Tooltip on the Team Battle link on a team page.">A battle of multiple teams, each player scores points for their team</string>
+  <string name="teamTournament" comment="Link on a team page that creates a tournament for this team, and label of such tournaments in team tournament lists.">Team tournament</string>
+  <string name="teamTournamentOverview" comment="Tooltip on the Team tournament link. Arena is a tournament format name; translate it as elsewhere in tournaments.">An Arena tournament that only members of your team can join</string>
+  <string name="messageAllMembers" comment="Imperative. Link on a team page for leaders, and heading of the page it opens.">Message all members</string>
+  <string name="messageAllMembersOverview" comment="Tooltip on the link for messaging all team members.">Send a private message to every member subscribed to team messages</string>
   <string name="messageAllMembersLongDescription" comment="Explanation above the form where a team leader writes a message to all members. Keep the line breaks.">Send a private message to all members of the team who are subscribed to team messages. Members who unsubscribed will not receive it.
 You can use this to call players to join a tournament or a team battle.
 Players who don't like receiving your messages might unsubscribe or leave the team.</string>

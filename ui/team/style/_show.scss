@@ -1,19 +1,33 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/media-queries';
+@use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
 @use 'ui/tournament/style/icons';
 
-$section-margin: 3vh;
-$section-margin-more: 5vh;
-
+/* side column next to the main box, like tournaments and simuls */
 .team-show {
-  @extend %break-word;
+  @extend %break-word, %flex-column;
 
-  overflow: hidden;
+  gap: variables.$block-gap;
 
-  .box__top {
-    margin-bottom: 1.7vh;
+  @include breakpoint.breakpoint(media-queries.$mq-small) {
+    display: grid;
+    grid-template-areas: 'side main';
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  &__main {
+    grid-area: main;
+  }
+
+  &__side {
+    @extend %flex-column;
+
+    grid-area: side;
+    min-width: 0;
+    gap: variables.$block-gap;
   }
 
   h1 {
@@ -21,175 +35,146 @@ $section-margin-more: 5vh;
   }
 
   .mchat {
-    height: 40vh;
-    margin-bottom: $section-margin;
-
-    &__tabs,
-    &__content,
-    &__say,
-    &__tab-active {
-      background: theme.$c-bg-zebra !important;
-    }
+    height: 26em;
   }
 
   .chat__members {
-    margin-bottom: $section-margin;
+    flex: 0 0 auto;
     height: auto;
-  }
+    margin: 0;
 
-  &__content {
-    margin: 0 var(--box-padding);
-
-    @include breakpoint.breakpoint(media-queries.$mq-small) {
-      display: flex;
-
-      &__col1 {
-        flex: 0 0 35%;
-        margin-right: var(--box-padding);
-      }
-
-      &__col2 {
-        flex: 1;
-      }
+    @include breakpoint.breakpoint(media-queries.$mq-not-small) {
+      margin: 0 variables.$block-gap;
     }
   }
 
-  &__meta {
-    color: theme.$c-font-dim;
-    margin-bottom: $section-margin;
-  }
+  &__tools {
+    @extend %flex-column;
 
-  &__actions {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(30ch, 1fr));
-    grid-gap: 1vmin;
-    margin-bottom: $section-margin;
+    gap: 0.5rem;
 
-    .button {
-      display: flex;
+    .button-thin {
+      @extend %nowrap-ellipsis;
+
+      padding: 0.5em 0.8em;
       text-align: left;
-      width: 100%;
-
-      strong {
-        display: block;
-      }
-
-      em {
-        color: theme.$c-font-dim;
-        text-transform: none;
-        white-space: normal;
-      }
     }
+  }
+
+  &__subscribe {
+    @extend %flex-between-nowrap;
+
+    gap: 1em;
+
+    > label {
+      flex: 1;
+      cursor: pointer;
+    }
+  }
+
+  &__pending {
+    align-self: center;
+  }
+
+  /* text of borderless buttons lines up with the content below */
+  .box__top__actions .button-empty {
+    margin-right: -1em;
   }
 
   &__desc {
-    @extend %box-neat;
-
-    padding: 1.5em 2.5em;
-    background: theme.$c-bg-zebra;
-    font-size: 1.1em;
-    margin-bottom: $section-margin-more;
+    padding: 0 var(--box-padding) 5vh;
+    line-height: 1.6;
   }
 
-  &__members {
-    margin-bottom: $section-margin;
+  /* bar above each list, same as in the list of simuls */
+  &__section {
+    .slist {
+      --slist-pad: var(--box-padding);
+    }
 
-    h2 {
+    &__top {
+      @extend %base-font, %list-header;
+
+      margin: 0;
+      padding: 0.75rem var(--box-padding);
+      border-top: theme.$border;
       font-size: 1em;
-    }
+      font-weight: bold;
 
-    @include breakpoint.breakpoint(media-queries.$mq-not-small) {
-      display: none;
-    }
-  }
+      a {
+        color: theme.$c-font;
 
-  &__tour {
-    margin-bottom: $section-margin-more;
-    border-bottom: none;
-
-    table {
-      @extend %box-neat-force;
-
-      .tour-icon {
-        width: 40px;
-        height: 40px;
+        &:hover {
+          color: theme.$c-primary;
+        }
       }
     }
   }
 
-  &__requests {
-    margin-bottom: $section-margin-more;
+  &__members .userlist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20ch, 1fr));
+    gap: 0 1em;
+    padding: 1rem var(--box-padding);
 
-    h2,
-    table {
-      margin: 0;
+    /* more members load on scroll, the side column below has to stay reachable */
+    @include breakpoint.breakpoint(media-queries.$mq-not-small) {
+      max-height: 20em;
+      overflow-y: auto;
     }
 
-    td {
-      padding: 0.5rem 0.7rem;
+    .paginated {
+      @extend %nowrap-ellipsis;
+
+      padding: 0.35em 0;
     }
   }
 
-  h2 {
-    margin-bottom: 1rem;
+  .tour-icon {
+    width: 40px;
+    height: 40px;
   }
 
-  .userlist > div.paginated {
-    padding: 5px 0 5px 25px;
+  &__requests .slist td {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
   }
 
   &__forum {
-    margin-bottom: $section-margin-more;
-    width: 100%;
-
-    &__posts {
-      @extend %box-neat-force;
-    }
-
     &__post {
       display: block;
+      padding: 1em var(--box-padding);
       color: theme.$c-font;
-      padding: 1em 2.5em;
-      overflow: hidden;
 
-      &:nth-child(odd) {
-        background: theme.$c-bg-zebra;
+      & + & {
+        border-top: theme.$border;
       }
 
       &:hover {
         background: theme.$m-primary_bg-box_mix_10;
+        color: theme.$c-font;
       }
 
       strong {
-        font-size: 1.3em;
+        font-size: 1.15em;
         font-weight: normal;
+      }
+
+      p {
+        margin: 0;
+        color: theme.$c-font-dim;
       }
     }
 
     .meta {
       @extend %flex-between;
 
-      margin-bottom: 0.5rem;
-    }
+      gap: 0 1em;
+      margin-bottom: 0.3rem;
 
-    p {
-      color: theme.$c-font-dim;
-    }
-
-    a.more {
-      display: block;
-      text-align: right;
-      margin: 10px 10px 0 0;
-    }
-  }
-
-  &__subscribe {
-    div {
-      @extend %flex-center;
-
-      label {
-        margin-left: 1rem;
-        cursor: pointer;
+      span {
+        font-size: 0.9em;
+        color: theme.$c-font-dim;
       }
     }
   }

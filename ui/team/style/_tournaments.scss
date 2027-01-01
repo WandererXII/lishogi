@@ -2,30 +2,32 @@
 @use 'pkg:common/theme';
 
 .team-tournaments {
-  &--both {
-    @extend %flex-wrap;
+  /* bar above each list, same as in the list of simuls */
+  &__title {
+    @extend %base-font, %list-header;
 
-    margin-top: -2em;
-
-    h2 {
-      @extend %box-padding;
-      // padding-bottom: 1em;
-      border-bottom: theme.$border;
-    }
-
-    & > div {
-      flex: 1 0 50%;
-      min-width: min(60ch, 100%);
-
-      &:last-child .slist {
-        border-left: theme.$border;
-      }
-    }
+    margin: 0;
+    padding: 0.75rem var(--box-padding);
+    border-top: theme.$border;
+    font-size: 1em;
+    font-weight: bold;
   }
 
   .slist {
     td {
       padding: 0.5rem 1rem;
+
+      &:first-child {
+        padding-left: var(--slist-pad);
+      }
+
+      &:last-child {
+        padding-right: var(--slist-pad);
+      }
+    }
+
+    .infos {
+      @extend %break-nope;
     }
 
     .header {

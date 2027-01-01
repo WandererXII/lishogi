@@ -2,6 +2,7 @@ package views.html.team
 
 import controllers.routes
 import play.api.libs.json.Json
+import views.html.base.bits.metaRow
 
 import lila.api.Context
 import lila.app.mashup.TeamInfo
@@ -54,154 +55,135 @@ object show {
       canonicalPath = lila.common.CanonicalPath(routes.Team.show(t.id)).some,
     ) {
       val enabledOrLeader = t.enabled || info.ledByMe || isGranted(_.ManageTeam)
-      main(cls := "team-show box")(
-        div(cls := "box__top")(
-          h1(cls := "text", dataIcon := Icons.banner)(t.name),
-          div(
-            if (t.disabled) span(cls := "staff")(teamClosed())
-            else nbMembers.plural(t.nbMembers, strong(t.nbMembers.localize)),
-          ),
-        ),
-        div(cls := "team-show__content")(
-          div(cls := "team-show__content__col1")(
-            enabledOrLeader option st.section(cls := "team-show__meta")(
-              p(
-                teamLeaders.pluralSame(t.leaders.size),
-                ": ",
-                fragList(t.leaders.toList.map { l =>
-                  showUsernameById(l.some)
-                }),
-              ),
-            ),
-            (t.enabled && chatOption.isDefined) option frag(
-              views.html.chat.frag,
-              views.html.chat.members,
-            ),
-            div(cls := "team-show__actions")(
+      main(cls := "team-show")(
+        div(cls := "team-show__main box")(
+          div(cls := "box__top")(
+            h1(t.name),
+            div(cls := "box__top__actions")(
               (t.enabled && !info.mine) option frag(
                 if (info.requestedByMe && !t.open)
                   frag(
-                    strong(beingReviewed()),
+                    strong(cls := "team-show__pending")(beingReviewed()),
                     postForm(action := routes.Team.quit(t.id))(
-                      submitButton(cls := "button button-red button-empty confirm")(trans.cancel()),
+                      submitButton(cls := "button button-red button-empty confirm")(
+                        trans.cancel(),
+                      ),
                     ),
                   )
                 else ctx.isAuth option joinButton(t),
               ),
-              canSubscribe(t, info) option {
-                postForm(
-                  cls    := "team-show__subscribe form3",
-                  action := routes.Team.subscribe(t.id),
-                )(
-                  div(
-                    span(form3.cmnToggle("team-subscribe", "subscribe", checked = info.subscribed)),
-                    label(`for` := "team-subscribe")(subscribeToMessages()),
-                  ),
-                )
-              },
               (info.mine && !info.ledByMe) option
                 postForm(cls := "quit", action := routes.Team.quit(t.id))(
                   submitButton(cls := "button button-empty button-red confirm")(quitTeam.txt()),
                 ),
-              t.enabled && info.ledByMe option frag(
-                a(
-                  href     := routes.Tournament.teamBattleForm(t.id),
-                  cls      := "button button-empty text",
-                  dataIcon := Icons.trophy,
-                )(
-                  span(
-                    strong(teamBattle()),
-                    em(teamBattleOverview()),
-                  ),
-                ),
-                a(
-                  href     := s"${routes.Tournament.form}?team=${t.id}",
-                  cls      := "button button-empty text",
-                  dataIcon := Icons.trophy,
-                )(
-                  span(
-                    strong(teamTournament()),
-                    em(teamTournamentOverview()),
-                  ),
-                ),
-                a(
-                  href     := routes.Team.pmAll(t.id),
-                  cls      := "button button-empty text",
-                  dataIcon := Icons.mail,
-                )(
-                  span(
-                    strong(messageAllMembers()),
-                    em(messageAllMembersOverview()),
-                  ),
+            ),
+          ),
+          div(cls := "team-show__desc")(richText(t.description)),
+          (t.enabled && info.hasRequests) option
+            st.section(cls := "team-show__section team-show__requests")(
+              h2(cls := "team-show__section__top")(xJoinRequests.pluralSame(info.requests.size)),
+              views.html.team.request.list(info.requests, t.some),
+            ),
+          (t.enabled && info.tours.nonEmpty) option
+            st.section(cls := "team-show__section team-tournaments")(
+              h2(cls := "team-show__section__top")(
+                a(href := routes.Team.tournaments(t.id))(trans.tournaments(), " »"),
+              ),
+              table(cls := "slist")(
+                tournaments.renderList(
+                  info.tours.next ::: info.tours.past.take(5 - info.tours.next.size),
                 ),
               ),
-              ((t.enabled && info.ledByMe) || isGranted(_.ManageTeam)) option
-                a(
-                  href     := routes.Team.edit(t.id),
-                  cls      := "button button-empty text",
-                  dataIcon := Icons.gear,
-                )(
-                  trans.settings.settings(),
-                ),
             ),
-            t.enabled option div(cls := "team-show__members")(
-              st.section(cls := "recent-members")(
-                h2(teamRecentMembers()),
-                div(cls := "userlist infinitescroll")(
-                  pagerNext(members, np => routes.Team.show(t.id, np).url),
-                  members.currentPageResults.map { member =>
-                    div(cls := "paginated")(showUsernameLight(member))
-                  },
-                ),
+          (t.enabled && ctx.noKid) option
+            st.section(cls := "team-show__section team-show__forum")(
+              h2(cls := "team-show__section__top")(
+                a(href := teamForumUrl(t.id))(trans.forum(), " »"),
+              ),
+              info.forumPosts.take(10).map { post =>
+                a(
+                  cls  := "team-show__forum__post",
+                  href := routes.ForumPost.redirect(post.postId),
+                )(
+                  div(cls := "meta")(
+                    strong(post.topicName),
+                    span(
+                      post.userId map usernameOrId,
+                      " - ",
+                      momentFromNow(post.createdAt),
+                    ),
+                  ),
+                  p(shorten(post.text, 200)),
+                )
+              },
+            ),
+          t.enabled option st.section(cls := "team-show__section team-show__members")(
+            h2(cls := "team-show__section__top")(teamRecentMembers()),
+            div(cls := "userlist infinitescroll")(
+              pagerNext(members, np => routes.Team.show(t.id, np).url),
+              members.currentPageResults.map { member =>
+                div(cls := "paginated")(showUsernameLight(member))
+              },
+            ),
+          ),
+        ),
+        div(cls := "team-show__side")(
+          div(cls := "side-meta team-show__meta")(
+            div(cls := "side-meta__head")(
+              iconTag(Icons.banner),
+              div(cls := "side-meta__setup")(
+                if (t.disabled) p(cls := "staff")(teamClosed())
+                else p(cls := "setup")(nbMembers.plural(t.nbMembers, t.nbMembers.localize)),
+                t.location.map { loc => p(richText(loc)) },
+              ),
+              ((t.enabled && info.ledByMe) || isGranted(_.ManageTeam)) option a(
+                cls      := "side-meta__edit",
+                href     := routes.Team.edit(t.id),
+                st.title := trans.settings.settings.txt(),
+                dataIcon := Icons.gear,
+              ),
+            ),
+            enabledOrLeader option dl(cls := "side-meta__info")(
+              metaRow(
+                teamLeaders.pluralSame(t.leaders.size),
+                fragList(t.leaders.toList.map { l =>
+                  showUsernameById(l.some, withOnline = false)
+                }),
+              ),
+            ),
+            (t.enabled && info.ledByMe) option st.section(cls := "team-show__tools")(
+              a(
+                href     := routes.Tournament.teamBattleForm(t.id),
+                cls      := "button button-thin button-clear text",
+                dataIcon := Icons.trophy,
+                st.title := teamBattleOverview.txt(),
+              )(teamBattle()),
+              a(
+                href     := s"${routes.Tournament.form}?team=${t.id}",
+                cls      := "button button-thin button-clear text",
+                dataIcon := Icons.trophy,
+                st.title := teamTournamentOverview.txt(),
+              )(teamTournament()),
+              a(
+                href     := routes.Team.pmAll(t.id),
+                cls      := "button button-thin button-clear text",
+                dataIcon := Icons.mail,
+                st.title := messageAllMembersOverview.txt(),
+              )(messageAllMembers()),
+            ),
+            canSubscribe(t, info) option st.section(
+              postForm(
+                cls    := "team-show__subscribe",
+                action := routes.Team.subscribe(t.id),
+              )(
+                label(`for` := "team-subscribe")(subscribeToMessages()),
+                span(form3.cmnToggle("team-subscribe", "subscribe", checked = info.subscribed)),
               ),
             ),
           ),
-          div(cls := "team-show__content__col2")(
-            st.section(cls := "team-show__desc")(
-              richText(t.description),
-              t.location.map { loc =>
-                frag(br, trans.location(), ": ", richText(loc))
-              },
-            ),
-            t.enabled && info.hasRequests option div(cls := "team-show__requests")(
-              h2(xJoinRequests.pluralSame(info.requests.size)),
-              views.html.team.request.list(info.requests, t.some),
-            ),
-            div(cls := "team-show__tour-forum")(
-              t.enabled && info.tours.nonEmpty option frag(
-                st.section(cls := "team-show__tour team-tournaments")(
-                  h2(a(href := routes.Team.tournaments(t.id))(trans.tournaments())),
-                  table(cls := "slist")(
-                    tournaments.renderList(
-                      info.tours.next ::: info.tours.past.take(5 - info.tours.next.size),
-                    ),
-                  ),
-                ),
-              ),
-              t.enabled && ctx.noKid option
-                st.section(cls := "team-show__forum")(
-                  h2(a(href := teamForumUrl(t.id))(trans.forum())),
-                  div(cls := "team-show__forum__posts")(
-                    info.forumPosts.take(10).map { post =>
-                      a(
-                        cls  := "team-show__forum__post",
-                        href := routes.ForumPost.redirect(post.postId),
-                      )(
-                        div(cls := "meta")(
-                          strong(post.topicName),
-                          em(
-                            post.userId map usernameOrId,
-                            " - ",
-                            momentFromNow(post.createdAt),
-                          ),
-                        ),
-                        p(shorten(post.text, 200)),
-                      )
-                    },
-                  ),
-                  a(cls := "more", href := teamForumUrl(t.id))(t.name, " ", trans.forum(), " »"),
-                ),
-            ),
+          (t.enabled && chatOption.isDefined) option frag(
+            views.html.chat.frag,
+            views.html.chat.members,
           ),
         ),
       )
