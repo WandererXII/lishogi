@@ -1,8 +1,8 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/variables';
 @use 'pkg:common/component/dropdown-menu';
 @use 'pkg:common/theme';
+@use 'action-button';
 @use 'local';
 
 $c-danger: #b8433f;
@@ -16,19 +16,19 @@ $c-danger-over: #fff;
 }
 
 .ricons {
-  @extend %box-shadow, %box-radius;
+  @include action-button.row;
 
   position: relative;
-  display: flex;
   justify-content: center;
-  border-top: theme.$border;
-  border-bottom: theme.$border;
-  min-height: 4rem;
+
+  &.empty {
+    display: none;
+  }
 
   .fbt {
+    @include action-button.button;
+
     flex: 1;
-    font-size: 1.1em;
-    padding: 0.75rem 0;
 
     &.hidden {
       padding-right: 0;
@@ -61,9 +61,10 @@ $c-danger-over: #fff;
   .dropdown-menu-open {
     @extend %button-none;
 
-    flex: 0 0 4rem;
+    @include action-button.button;
+
+    flex: 0 0 52px;
     font-size: 1.3em;
-    border-left: theme.$border;
 
     &:hover,
     &:focus-visible,
@@ -95,35 +96,7 @@ $c-danger-over: #fff;
     }
   }
 
-  @include breakpoint.breakpoint(local.$mq-col1) {
-    background: theme.$c-bg-box;
-    border: none;
-
-    > .fbt {
-      border-radius: variables.$box-radius-size;
-    }
-
-    > .fbt:not(:last-child) {
-      border-top-right-radius: 0;
-      border-bottom-right-radius: 0;
-    }
-
-    .dropdown-menu-open {
-      border-radius: 0 variables.$box-radius-size variables.$box-radius-size 0;
-    }
-  }
-
   @include breakpoint.breakpoint(local.$mq-col2) {
-    box-shadow: none;
-    border-radius: 0;
-    border-bottom: none;
-    min-height: 0;
-
-    .fbt {
-      height: var(--actions-height);
-      padding: 0;
-    }
-
     // the menu is in the board controls
     .dropdown-menu-open {
       display: none;

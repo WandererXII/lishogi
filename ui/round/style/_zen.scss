@@ -21,7 +21,7 @@
 }
 
 body.playing.zen {
-  .ricons {
+  .rcontrols {
     @include breakpoint.breakpoint(local.$mq-col1) {
       margin: 0.5em 0 1em 0;
     }

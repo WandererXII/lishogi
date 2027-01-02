@@ -1,0 +1,68 @@
+@use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/uniboard';
+@use 'pkg:common/theme';
+@use 'local';
+
+$height: 44px;
+
+/* row of buttons, both during and after the game */
+@mixin row {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 8px;
+  padding: uniboard.$table-inset;
+
+  /* below the moves */
+  @include breakpoint.breakpoint(local.$mq-col2) {
+    @include mixins.inset-border;
+
+    border-top: theme.$border;
+  }
+}
+
+@mixin button {
+  @include mixins.box-radius;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: $height;
+  padding: 0 0.5em;
+  border: none;
+  font-size: 1em;
+  background: theme.$c-bg-zebra2;
+}
+
+@mixin primary {
+  @include button;
+
+  &.me {
+    background: theme.$m-primary_bg-box_mix_80;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(.disabled) {
+      background: theme.$c-primary;
+      color: theme.$c-primary-over;
+    }
+  }
+}
+
+/* accept and decline */
+@mixin icon($color, $over) {
+  @include button;
+
+  flex: 0 0 52px;
+  font-size: 1.3em;
+  line-height: 1;
+  color: $color;
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: $color;
+      color: $over;
+    }
+  }
+}

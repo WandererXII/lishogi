@@ -2,13 +2,22 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/functions';
 @use 'pkg:common/abstract/mixins';
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
+@use 'action-button';
 @use 'local';
 
 .rcontrols {
   text-align: center;
   width: 100%;
+
+  @include breakpoint.breakpoint(local.$mq-col1) {
+    @include mixins.box-neat;
+
+    margin-top: variables.$block-gap;
+    background: theme.$c-bg-box;
+  }
 
   p {
     margin: 0;
@@ -30,50 +39,48 @@
   .suggestion,
   .pending,
   .negotiation {
-    padding: 0.5em 3%;
-    background: theme.$c-bg-zebra;
+    @include action-button.row;
 
-    @include breakpoint.breakpoint(local.$mq-col2) {
-      border-top: theme.$border;
+    align-items: center;
+
+    .button.button {
+      @include action-button.primary;
+
+      flex: 1 1 40%;
+      color: theme.$c-font;
+      font-family: inherit;
+      font-weight: normal;
+
+      &:not(:focus-visible) {
+        box-shadow: none;
+      }
     }
   }
 
   .suggestion {
-    @extend %flex-center;
-
-    justify-content: space-around;
+    justify-content: center;
 
     p {
       width: 100%;
     }
 
-    h5 {
-      width: 100%;
-      font-size: 1.2rem;
-      text-align: center;
-      margin-left: 1rem;
-    }
-
-    .button {
-      margin: 0.5em 0 0 0;
-    }
-
     .sealed-move {
+      padding: 0.6rem 0;
       font-size: 1.1rem;
-      padding: 2rem 1rem;
     }
   }
 
   .pending {
-    @extend %flex-center-nowrap;
+    flex-wrap: nowrap;
 
     p {
-      flex: 3 1;
-      margin-right: 7px;
+      flex: 1 1 0;
+      text-align: left;
     }
 
-    .button {
-      flex: 1 1;
+    .button.button {
+      flex: 0 0 auto;
+      padding: 0 1.2em;
     }
   }
 
@@ -82,166 +89,22 @@
       background: theme.$c-accent;
       color: theme.$c-accent-over;
     }
-
-    to {
-      background: theme.$c-bg-zebra;
-      color: theme.$c-font;
-    }
   }
 
   .negotiation {
-    @extend %flex-center-nowrap;
-
+    flex-wrap: nowrap;
     animation: flash-once 1s ease-in;
-    padding: 0;
-    border-top: theme.$border;
 
     p {
-      flex: 3 1 auto;
-      margin: 0.5rem;
-      font-size: 1.1em;
-    }
-
-    a {
-      flex: 0 0 4rem;
-      font-size: 1.5em;
-      height: var(--actions-height); // same as .ricons
-      line-height: var(--actions-height);
-      background: theme.$c-bg-box;
+      flex: 1 1 0;
     }
 
     .accept {
-      border-left: theme.$border;
-      color: theme.$c-good;
+      @include action-button.icon(theme.$c-good, theme.$c-good-over);
     }
 
     .decline {
-      border-right: theme.$border;
-      color: theme.$c-bad;
-    }
-
-    a:hover {
-      background: theme.$c-good;
-      color: theme.$c-good-over;
-    }
-
-    a.decline:hover {
-      background: theme.$c-bad;
-    }
-
-    @include breakpoint.breakpoint(local.$mq-col1) {
-      a {
-        height: auto;
-        line-height: 1.6em;
-        flex: 0 0 2.5rem;
-        padding: 0.2em 1.2em;
-      }
-
-      border: none;
-    }
-  }
-
-  .follow-up {
-    @extend %flex-column;
-
-    position: relative; /* for rematch-decline */
-    background: theme.$c-bg-zebra;
-
-    .fbt {
-      padding: 12px 0;
-
-      &.analysis-button {
-        border-top: theme.$border;
-
-        &:active {
-          color: unset;
-        }
-
-        &:focus {
-          background: theme.$c-secondary-dim;
-          color: theme.$c-secondary-over;
-        }
-      }
-    }
-
-    > .fbt:first-child {
-      border-top: theme.$border;
-      margin-top: 0;
-    }
-
-    .fbt.strong {
-      padding: 1.8em 0;
-      font-size: 1.2em;
-    }
-
-    .weak {
-      font-weight: normal;
-      padding: 6px 0;
-    }
-
-    .weak::before {
-      opacity: 0.7;
-    }
-
-    form .fbt {
-      width: 100%;
-    }
-
-    @include breakpoint.breakpoint(local.$mq-col2) {
-      flex-flow: row wrap;
-      gap: 8px;
-      padding: 12px;
-      background: none;
-      border-top: theme.$border;
-
-      > .fbt,
-      > form {
-        flex: 1 1 40%;
-      }
-
-      .fbt.fbt {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        height: 44px;
-        padding: 0 0.5em;
-        border: none;
-        border-radius: variables.$box-radius-size;
-        font-size: 1em;
-        background: theme.$c-bg-zebra2;
-
-        &.me {
-          background: theme.$m-primary_bg-box_mix_80;
-        }
-
-        @media (hover: hover) {
-          &:hover:not(.disabled) {
-            background: theme.$c-primary;
-            color: theme.$c-primary-over;
-          }
-        }
-      }
-
-      .rematch-decline {
-        top: 12px;
-        height: 44px;
-        margin: 0;
-      }
-    }
-
-    @include breakpoint.breakpoint(local.$mq-col1) {
-      @include mixins.box-shadow;
-
-      background: theme.$c-bg-box;
-      margin-top: variables.$block-gap;
-      border-radius: variables.$box-radius-size;
-      border-top: none;
-      overflow: hidden;
-
-      > .fbt:first-child {
-        border-top: none;
-      }
+      @include action-button.icon(theme.$c-bad, theme.$c-bad-over);
     }
   }
 
@@ -253,24 +116,73 @@
     a {
       order: 1;
     }
+  }
 
-    .accept {
-      border-left: none;
-      border-right: theme.$border;
+  .follow-up {
+    @include action-button.row;
+
+    position: relative; /* for rematch-decline */
+
+    &:empty {
+      display: none;
+    }
+
+    > .fbt,
+    > form {
+      flex: 1 1 40%;
+    }
+
+    /* the cross covers the end of the row */
+    @include breakpoint.breakpoint(local.$mq-col1) {
+      .rematch-decline + .fbt {
+        flex-basis: 100%;
+      }
+    }
+
+    .fbt.fbt {
+      @include action-button.primary;
+    }
+
+    form .fbt {
+      width: 100%;
+    }
+
+    .weak {
+      font-weight: normal;
+
+      &::before {
+        opacity: 0.7;
+      }
+    }
+
+    /* rematch offer sent */
+    .suggestion {
+      width: 100%;
+      min-height: action-button.$height;
+      padding: 0;
+      border: none;
+    }
+  }
+
+  .resume-button {
+    @include action-button.row;
+
+    position: relative;
+
+    .fbt.resume {
+      @include action-button.primary;
+
+      width: 100%;
     }
   }
 
   .rematch,
   .resume {
     &.fbt {
-      font-size: 1.2em;
       color: theme.$c-font-clear;
-      height: 5.5rem;
     }
 
     &.me {
-      background: theme.$m-primary_bg-box_mix_80;
-
       &::before {
         display: none;
       }
@@ -281,30 +193,12 @@
       }
     }
 
-    &.fbt:not(.disabled):hover,
-    &.fbt.active {
-      background: theme.$c-primary;
-      color: theme.$c-primary-over;
+    &.fbt:not(.disabled):hover {
       animation: none;
     }
   }
 
-  .resume-button {
-    position: relative;
-
-    @include breakpoint.breakpoint(local.$mq-col2) {
-      border-top: theme.$border;
-
-      .resume-decline {
-        margin-top: 0;
-      }
-    }
-
-    .fbt.resume {
-      width: 100%;
-    }
-  }
-
+  /* covers the end of the button in one column, sticks out of the table otherwise */
   .rematch-decline,
   .resume-decline,
   .post-game-study-decline {
@@ -312,12 +206,11 @@
 
     justify-content: center;
     position: absolute;
-    top: 0;
-    right: 0;
+    top: uniboard.$table-inset;
+    right: uniboard.$table-inset;
     z-index: 3; // above the rubber-band text
     width: 3.5rem;
-    height: 5.5rem;
-    margin-top: 1px;
+    height: action-button.$height;
     border: 0;
     opacity: 0.7;
     background: theme.$m-bad_bg-box_mix_50;
@@ -390,7 +283,14 @@
     }
 
     &-decline {
+      top: 0;
       height: calc(1.5rem + 25px);
     }
+  }
+
+  /* rows above each other are one group, only the first one has the line */
+  > :not(:first-child, .follow-up) {
+    padding-top: 0;
+    border-top: none;
   }
 }

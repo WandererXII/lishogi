@@ -10,12 +10,10 @@
   @include breakpoint.breakpoint(local.$mq-col2) {
     --clock-height: 62px;
     --user-height: 44px;
-    --actions-height: 56px;
 
     @media (max-height: 800px) {
       --clock-height: 50px;
       --user-height: 36px;
-      --actions-height: 48px;
     }
 
     /* shared by the clock and the player */

@@ -1,9 +1,12 @@
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/abstract/icons';
+@use 'pkg:common/abstract/mixins';
 @use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/theme';
 
 .ceval + .pv_box {
+  @include mixins.inset-border;
+
   border-top: theme.$border;
 }
 
@@ -15,6 +18,8 @@
   padding-left: var(--gauge-width);
 
   .pv {
+    @include mixins.inset-border($left: calc(#{uniboard.$table-inset} - var(--gauge-width)));
+
     position: relative;
     display: flex;
     flex-wrap: wrap;

@@ -1,4 +1,5 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
+@use '../theme/generated/theme';
 @use 'uniboard';
 @use 'variables';
 
@@ -27,6 +28,17 @@
       width: 10vw;
     }
   }
+}
+
+/* horizontal borders of the element stop before its edges */
+@mixin inset-border($left: uniboard.$table-inset, $right: uniboard.$table-inset) {
+  border-image: linear-gradient(
+      to right,
+      transparent #{$left},
+      theme.$c-border #{$left} calc(100% - #{$right}),
+      transparent 0
+    )
+    1;
 }
 
 @mixin transition($prop: all, $dur: variables.$transition-duration) {

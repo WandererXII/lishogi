@@ -27,6 +27,8 @@ $line-height: 24px;
 
   &-column {
     @extend %flex-wrap;
+
+    padding: 4px 0;
   }
 
   move {
@@ -248,14 +250,17 @@ $line-height: 24px;
 
     /* the whole row, also under the number */
     > move {
-      flex: 0 0 100%;
+      @extend %box-radius;
+
+      flex: 0 0 calc(100% - 2 * #{uniboard.$table-inset});
       display: flex;
       align-items: center;
       justify-content: space-between;
       box-sizing: border-box;
       height: var(--move-height);
-      margin-left: calc(-1 * var(--move-index-width));
-      padding: 0 uniboard.$table-padding 0 calc(var(--move-index-width) + 0.4em);
+      margin: 0 uniboard.$table-inset 0 calc(#{uniboard.$table-inset} - var(--move-index-width));
+      padding: 0 (uniboard.$table-padding - uniboard.$table-inset) 0
+        calc(var(--move-index-width) + 0.4em - #{uniboard.$table-inset});
       font-size: 1.1rem;
       line-height: var(--move-height);
 
@@ -289,7 +294,7 @@ $line-height: 24px;
       flex: 0 0 100%;
       box-sizing: border-box;
       max-width: 100%;
-      padding: 0 8px 6px calc((var(--move-index-width) + var(--gauge-width)) / 2);
+      padding: 0 uniboard.$table-inset 6px calc((var(--move-index-width) + var(--gauge-width)) / 2);
 
       > comment {
         @extend %break-word, %box-radius;

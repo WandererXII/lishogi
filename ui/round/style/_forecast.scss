@@ -1,7 +1,7 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/extends';
-@use 'pkg:common/abstract/variables';
 @use 'pkg:common/theme';
+@use 'action-button';
 @use 'local';
 
 .round__app {
@@ -30,20 +30,19 @@
 }
 
 .rcontrols .forecast {
-  $row-height: var(--actions-height, calc(4rem - 1px)); // same as .ricons
-
-  background: theme.$c-bg-zebra;
-  border-top: theme.$border;
+  @include action-button.row;
 
   .row {
     display: flex;
-    height: $row-height;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    height: action-button.$height;
   }
 
   // one line, so the box never changes its height
   p,
   .play {
-    padding: 0 0.6rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -51,7 +50,7 @@
 
   p {
     flex: 1 1 0;
-    line-height: $row-height;
+    line-height: action-button.$height;
   }
 
   .news {
@@ -67,40 +66,27 @@
     }
   }
 
-  .leave,
-  .save {
-    flex: 0 0 4rem;
-    font-size: 1.5em;
-    background: theme.$c-bg-box;
-  }
-
   .leave {
-    border-right: theme.$border;
+    @include action-button.icon(theme.$c-font, theme.$c-font-clearer);
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: theme.$c-secondary;
       color: theme.$c-secondary-over;
     }
   }
 
   .save {
-    border-left: theme.$border;
-    color: theme.$c-good;
+    @include action-button.icon(theme.$c-good, theme.$c-good-over);
 
     &:disabled {
       color: theme.$m-good_alpha_neg80;
     }
-
-    &:hover:not(:disabled) {
-      background: theme.$c-good;
-      color: theme.$c-good-over;
-    }
   }
 
   .play {
+    @include action-button.button;
+
     width: 100%;
-    height: 3.4rem;
-    font-size: 1.1em;
     font-weight: bold;
     background: theme.$c-good;
     color: theme.$c-good-over;
@@ -108,10 +94,6 @@
     &:hover:not(:disabled) {
       filter: brightness(1.1);
     }
-  }
-
-  @include breakpoint.breakpoint(local.$mq-col1) {
-    margin-top: variables.$block-gap;
   }
 }
 

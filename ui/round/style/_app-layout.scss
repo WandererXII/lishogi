@@ -141,12 +141,6 @@
 
     .rcontrols {
       align-self: flex-end;
-
-      .ricons {
-        &.empty {
-          display: none;
-        }
-      }
     }
 
     @include breakpoint.breakpoint(media-queries.$mq-short) {
