@@ -29,16 +29,14 @@ object bits {
       a(cls := active.active("bots"), href := routes.PlayApi.botOnline)(trans.onlineBots()),
     )
 
-  def leaderboard(header: Frag, url: Option[Call] = none)(rows: Seq[Frag]) =
-    st.section(cls := "leaderboard")(
-      url.fold(div(cls := "leaderboard__top")(header)) { u =>
-        a(cls := "leaderboard__top", href := u)(header)
+  def leaderboard(header: Frag, url: Option[Call] = none, modifier: String = "")(rows: Seq[Frag]) =
+    st.section(cls := s"leaderboard slist-light $modifier")(
+      url.fold(div(cls := "slist-light__top")(header)) { u =>
+        a(cls := "slist-light__top", href := u)(header)
       },
-      table(cls := "slist slist-compact")(
-        tbody(
-          if (rows.isEmpty) tr(td(cls := "empty")("-"))
-          else rows,
-        ),
+      div(cls := "slist-light__content")(
+        if (rows.isEmpty) div(cls := "slist-light__empty")("-")
+        else rows,
       ),
     )
 

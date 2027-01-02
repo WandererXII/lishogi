@@ -1,0 +1,140 @@
+@use '../abstract/extends';
+@use '../abstract/mixins';
+@use '../abstract/uniboard';
+@use '../abstract/variables';
+@use '../theme/generated/theme';
+
+$header-height: 3.2rem;
+$row-height: 40px; // same as the moves of a game
+$content-padding: 4px;
+
+/* Box with a title and rows, looks like the moves next to a board.
+   Rows are links, or hold a __link that covers the whole row next to other links. */
+.slist-light {
+  @extend %flex-column, %box-neat-force;
+
+  background: theme.$c-bg-box;
+
+  &__top {
+    @extend %flex-center-nowrap;
+
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    height: $header-height;
+    padding: 0 uniboard.$table-padding;
+    border-bottom: theme.$border;
+
+    @include mixins.inset-border;
+
+    h2 {
+      @extend %base-font, %nowrap-ellipsis;
+
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: normal;
+      color: theme.$c-font;
+
+      @include mixins.transition(color);
+
+      &::before {
+        color: theme.$c-font-dim;
+      }
+    }
+  }
+
+  a.slist-light__top:hover h2 {
+    color: theme.$c-primary;
+  }
+
+  &__content {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: var(--slist-light-cols, minmax(0, 1fr) auto);
+    align-content: start;
+    overflow: hidden auto;
+    box-sizing: border-box;
+    padding: $content-padding uniboard.$table-inset;
+  }
+
+  &__row {
+    @extend %box-radius;
+
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    position: relative;
+    height: $row-height;
+    padding: 0 (uniboard.$table-padding - uniboard.$table-inset);
+    line-height: $row-height;
+
+    @include mixins.transition(background);
+
+    &,
+    &:is(:hover, :focus, :active),
+    a,
+    .user-link {
+      color: theme.$c-font-dim;
+    }
+
+    &:hover {
+      background: theme.$m-primary_bg-box_mix_20;
+    }
+
+    > * {
+      @extend %nowrap-ellipsis;
+    }
+
+    > :first-child {
+      color: theme.$c-font;
+    }
+
+    > :last-child {
+      text-align: right;
+    }
+
+    > :not(:first-child, :empty) {
+      padding-left: 1em;
+    }
+
+    /* the tooltip opens only from the name */
+    > .user-link {
+      justify-self: start;
+      max-width: 100%;
+
+      &:last-child {
+        justify-self: end;
+      }
+    }
+
+    time {
+      font-size: 0.9em;
+    }
+
+    a:hover {
+      color: theme.$c-primary;
+    }
+  }
+
+  &__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* other links stay above the one that covers the row */
+  &__row:has(.slist-light__link) > a:not(.slist-light__link) {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__empty {
+    grid-column: 1 / -1;
+    line-height: $row-height;
+    text-align: center;
+  }
+
+  /* a username and a tournament */
+  &--winners {
+    --slist-light-cols: fit-content(50%) minmax(0, 1fr);
+  }
+}

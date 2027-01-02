@@ -28,9 +28,11 @@ object shields {
                 routes.Tournament.categShields(categ.key).some,
               )(
                 awards.map { aw =>
-                  tr(
-                    td(cls := "name")(showUsernameById(aw.owner.value.some)),
-                    td(a(href := routes.Tournament.show(aw.tourId))(showDate(aw.date))),
+                  div(cls := "slist-light__row")(
+                    showUsernameById(aw.owner.value.some),
+                    a(cls := "slist-light__link", href := routes.Tournament.show(aw.tourId))(
+                      showDate(aw.date),
+                    ),
                   )
                 },
               )

@@ -2,6 +2,7 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
 @use 'pkg:common/abstract/media-queries';
 @use 'pkg:common/abstract/variables';
+@use 'pkg:common/component/slist-light';
 @use 'local';
 
 .lobby {
@@ -91,7 +92,14 @@
       'about about about about';
 
     &__forum {
-      height: calc(36em + #{variables.$block-gap}); /* five whole rows in tournaments and studies */
+      height: calc(
+        2 *
+          (
+            #{slist-light.$header-height} + 5 * #{slist-light.$row-height} +
+              2 * #{slist-light.$content-padding}
+          ) +
+          #{variables.$block-gap}
+      ); /* five whole rows in tournaments and studies */
     }
 
     &__side {

@@ -37,19 +37,12 @@ object bits {
     }
 
   def enterable(tours: List[Tournament])(implicit ctx: Context) =
-    table(cls := "tournaments slist slist-compact")(
+    frag(
       tours map { tour =>
-        tr(
-          td(cls := "name")(
-            a(
-              cls  := s"text ${tour.format}",
-              href := routes.Tournament.show(tour.id),
-            )(
-              tour.trans,
-            ),
-          ),
-          td(momentFromNow(tour.startsAt)),
-          td(dataIcon := Icons.person, cls := "text")(tour.nbPlayers),
+        a(cls := "slist-light__row", href := routes.Tournament.show(tour.id))(
+          span(tour.trans),
+          span(momentFromNow(tour.startsAt)),
+          span(dataIcon := Icons.person, cls := "text")(tour.nbPlayers),
         )
       },
     )

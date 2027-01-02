@@ -1,7 +1,6 @@
-@use '../abstract/extends';
-@use '../abstract/mixins';
 @use '../abstract/variables';
 @use '../theme/generated/theme';
+@use 'slist-light';
 
 .leaderboards {
   display: grid;
@@ -11,41 +10,6 @@
 }
 
 .leaderboard {
-  @extend %box-neat-force;
-
-  container-type: inline-size;
   min-width: 0;
   border: theme.$border;
-  background: theme.$c-bg-box;
-
-  &__top {
-    @extend %flex-center-nowrap, %list-header;
-
-    height: 3em;
-    padding: 0 1.25rem;
-
-    @include mixins.transition;
-
-    h2 {
-      @extend %base-font, %nowrap-ellipsis;
-
-      margin: 0;
-      font-size: 1em;
-      font-weight: bold;
-    }
-  }
-
-  a.leaderboard__top:hover {
-    background: theme.$c-bg-zebra2;
-    color: theme.$c-font-clear;
-  }
-
-  /* the username leaves half of the box to a tournament name */
-  .slist td:not(.name) {
-    max-width: 50cqi;
-  }
-
-  td.empty {
-    text-align: center;
-  }
 }

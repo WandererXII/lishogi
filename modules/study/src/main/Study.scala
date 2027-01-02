@@ -131,7 +131,7 @@ object Study {
     def id = _id
   }
 
-  case class MiniStudy(_id: Id, name: String, likes: Likes, createdAt: Instant) {
+  case class MiniStudy(_id: Id, name: String, likes: Likes, ownerId: User.ID) {
     def id = _id
   }
 

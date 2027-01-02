@@ -123,17 +123,19 @@ object bits {
       ),
     )
 
-  def home(studies: List[lila.study.Study.MiniStudy]) =
-    table(cls := "studies slist slist-compact")(
+  def home(studies: List[lila.study.Study.MiniStudy])(implicit ctx: Context) =
+    frag(
       studies map { s =>
-        tr(
-          td(cls := "name")(
-            a(cls := "text", href := routes.Study.show(s.id.value))(
-              s.name,
-            ),
+        a(cls := "slist-light__row", href := routes.Study.show(s.id.value))(
+          span(s.name),
+          showUsernameById(
+            s.ownerId.some,
+            withOnline = false,
+            withTooltip = false,
+            withFlag = false,
+            withLink = false,
           ),
-          td(momentFromNow(s.createdAt)),
-          td(dataIcon := Icons.heartFull, cls := "text")(s.likes.value),
+          span(dataIcon := Icons.heartFull, cls := "text likes")(s.likes.value),
         )
       },
     )

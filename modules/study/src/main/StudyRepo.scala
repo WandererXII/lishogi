@@ -213,10 +213,9 @@ final class StudyRepo(private[study] val coll: AsyncColl)(implicit
     }
 
   private val miniStudyProjection = $doc(
-    F.name      -> true,
-    F.ownerId   -> true,
-    F.likes     -> true,
-    F.createdAt -> true,
+    F.name    -> true,
+    F.ownerId -> true,
+    F.likes   -> true,
   )
   def hot(nb: Int) =
     coll {

@@ -34,50 +34,29 @@ object bits {
       tournamentWinners: List[lila.tournament.Winner],
   )(implicit ctx: Context) =
     frag(
-      div(cls := "lobby__leaderboard lobby__box")(
-        a(cls := "lobby__box__top", href := langHref(routes.User.list))(
-          h2(cls := "title text", dataIcon := Icons.toriGate)(trans.leaderboard()),
+      div(cls := "lobby__leaderboard lobby__box slist-light")(
+        a(cls := "slist-light__top", href := langHref(routes.User.list))(
+          h2(cls := "text", dataIcon := Icons.toriGate)(trans.leaderboard()),
         ),
-        div(cls := "lobby__box__content")(
-          table(cls := "slist slist-compact")(
-            tbody(
-              leaderboard map { l =>
-                tr(
-                  td(showUsernameLight(l.user, rating = l.rating.some)),
-                  lila.rating.PerfType.byKey(l.perfKey) map { pt =>
-                    td(cls := "text", dataIcon := pt.icon)(l.rating)
-                  },
-                  td(showRatingProgress(l.progress)),
-                )
-              },
-            ),
-          ),
+        div(cls := "slist-light__content")(
+          leaderboard map { l =>
+            a(cls := "slist-light__row", href := userUrl(l.user.name, mod = false))(
+              showUsernameLight(l.user, rating = l.rating.some, withLink = false),
+              span(
+                cls      := "text",
+                dataIcon := lila.rating.PerfType.byKey(l.perfKey).map(_.icon),
+              )(l.rating),
+              span(showRatingProgress(l.progress)),
+            )
+          },
         ),
       ),
-      div(cls := "lobby__winners lobby__box")(
-        a(cls := "lobby__box__top", href := langHref(routes.Tournament.leaderboard))(
-          h2(cls := "title text", dataIcon := Icons.trophy)(trans.tournamentWinners()),
+      div(cls := "lobby__winners lobby__box slist-light slist-light--winners")(
+        a(cls := "slist-light__top", href := langHref(routes.Tournament.leaderboard))(
+          h2(cls := "text", dataIcon := Icons.trophy)(trans.tournamentWinners()),
         ),
-        div(cls := "lobby__box__content")(
-          table(cls := "slist slist-compact")(
-            tbody(
-              tournamentWinners take 10 map { w =>
-                val name = w.trans
-                tr(
-                  td(showUsernameById(w.userId.some)),
-                  td(
-                    a(
-                      cls   := "tourname",
-                      title := name,
-                      href  := langHref(routes.Tournament.show(w.tourId)),
-                    )(
-                      name,
-                    ),
-                  ),
-                )
-              },
-            ),
-          ),
+        div(cls := "slist-light__content")(
+          tournamentWinners take 10 map views.html.tournament.leaderboard.winnerRow,
         ),
       ),
     )
@@ -85,11 +64,11 @@ object bits {
   def tournaments(
       tours: List[lila.tournament.Tournament],
   )(implicit ctx: Context) =
-    div(cls := "lobby__tournaments lobby__box")(
-      a(cls := "lobby__box__top", href := langHref(routes.Tournament.homeDefault(1)))(
-        h2(cls := "title text", dataIcon := Icons.trophy)(trans.openTournaments()),
+    div(cls := "lobby__tournaments lobby__box slist-light")(
+      a(cls := "slist-light__top", href := langHref(routes.Tournament.homeDefault(1)))(
+        h2(cls := "text", dataIcon := Icons.trophy)(trans.openTournaments()),
       ),
-      div(id := "enterable_tournaments", cls := "enterable_list lobby__box__content")(
+      div(id := "enterable_tournaments", cls := "slist-light__content")(
         views.html.tournament.bits.enterable(tours),
       ),
     )
@@ -97,21 +76,21 @@ object bits {
   def studies(
       studies: List[lila.study.Study.MiniStudy],
   )(implicit ctx: Context) =
-    div(cls := "lobby__studies lobby__box")(
-      a(cls := "lobby__box__top", href := langHref(routes.Study.allDefault(1)))(
-        h2(cls := "title text", dataIcon := Icons.study)(trans.studyMenu()),
+    div(cls := "lobby__studies lobby__box slist-light")(
+      a(cls := "slist-light__top", href := langHref(routes.Study.allDefault(1)))(
+        h2(cls := "text", dataIcon := Icons.study)(trans.studyMenu()),
       ),
-      div(cls := "lobby__box__content")(
+      div(cls := "slist-light__content")(
         views.html.study.bits.home(studies),
       ),
     )
 
   def shogiDescription(implicit ctx: Context): Frag =
-    div(cls := "lobby__description lobby__box")(
-      a(cls := "lobby__box__top", href := langHref(routes.Learn.index))(
-        h2(cls := "title text", dataIcon := Icons.shogiFull)(trans.shogi()),
+    div(cls := "lobby__description lobby__box slist-light")(
+      a(cls := "slist-light__top", href := langHref(routes.Learn.index))(
+        h2(cls := "text", dataIcon := Icons.shogiFull)(trans.shogi()),
       ),
-      div(cls := "lobby__box__content")(
+      div(cls := "slist-light__content")(
         p(
           trans.siteDescription(),
           br,
@@ -125,18 +104,18 @@ object bits {
     )
 
   def forumRecent(posts: List[lila.forum.MiniForumPost])(implicit ctx: Context): Frag =
-    div(cls := "lobby__forum lobby__box")(
-      a(cls := "lobby__box__top", href := routes.ForumCateg.index)(
-        h2(cls := "title text", dataIcon := Icons.talkAlt)(trans.latestForumPosts()),
+    div(cls := "lobby__forum lobby__box slist-light")(
+      a(cls := "slist-light__top", href := routes.ForumCateg.index)(
+        h2(cls := "text", dataIcon := Icons.talkAlt)(trans.latestForumPosts()),
       ),
-      ctx.noKid option div(cls := "lobby__box__content")(
+      ctx.noKid option div(cls := "slist-light__content")(
         views.html.forum.post.recent(posts),
       ),
     )
 
   def articles(previews: List[lila.article.Article.Preview])(implicit ctx: Context): Frag =
     div(cls := "lobby__article")(
-      div(cls := "lobby__box__content")(
+      div(cls := "lobby__article__content")(
         previews map { preview =>
           div(cls := "article-widget")(
             views.html.article.bits.widget(

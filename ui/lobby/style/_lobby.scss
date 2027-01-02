@@ -1,4 +1,5 @@
 @use 'pkg:breakpoint-sass' as breakpoint;
+@use 'pkg:common/abstract/uniboard';
 @use 'pkg:common/abstract/variables';
 @use 'pkg:common/abstract/extends';
 @use 'pkg:common/theme';
@@ -11,7 +12,6 @@
 @use 'stream';
 @use 'spotlight';
 @use 'timeline';
-@use 'box';
 @use 'forum';
 @use 'article';
 @use 'support';
@@ -75,23 +75,26 @@ body {
   }
 }
 
-.lobby__winners td:last-child {
-  width: 100%;
-  max-width: 0;
+.lobby__leaderboard,
+.lobby__tournaments {
+  --slist-light-cols: minmax(0, 1fr) auto auto;
 }
 
-.lobby__studies td:last-child::before {
+.lobby__studies {
+  --slist-light-cols: minmax(0, 1fr) fit-content(40%) auto;
+}
+
+.lobby__studies .likes::before {
   color: theme.$c-red;
 }
 
 .lobby__description {
-  .lobby__box__content {
-    display: flex;
-    height: 100%;
+  .slist-light__content {
+    display: block;
 
     p {
       line-height: 1.5;
-      margin: 1rem 1.25rem;
+      margin: 1rem (uniboard.$table-padding - uniboard.$table-inset);
     }
   }
 }

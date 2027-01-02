@@ -1,7 +1,6 @@
 package views.html.tournament
 
 import controllers.routes
-import play.api.i18n.Lang
 
 import lila.api.Context
 import lila.app.templating.Environment._
@@ -10,24 +9,24 @@ import lila.rating.PerfType
 
 object leaderboard {
 
-  private def freqWinner(w: lila.tournament.Winner)(implicit lang: Lang) =
-    tr(
-      td(showUsernameById(w.userId.some)),
-      td(cls := "name")(
-        a(
-          title := s"${w.trans} - ${showDate(w.date)}",
-          href  := routes.Tournament.show(w.tourId),
-        )(w.trans),
-      ),
+  def winnerRow(w: lila.tournament.Winner)(implicit ctx: Context): Frag =
+    div(cls := "slist-light__row")(
+      showUsernameById(w.userId.some),
+      a(
+        cls   := "slist-light__link",
+        title := s"${w.trans} - ${showDate(w.date)}",
+        href  := langHref(routes.Tournament.show(w.tourId)),
+      )(w.trans),
     )
 
   private def freqWinners(fws: lila.tournament.FreqWinners, perfType: PerfType)(implicit
-      lang: Lang,
+      ctx: Context,
   ) =
     views.html.user.bits.leaderboard(
       h2(cls := "text", dataIcon := perfType.icon)(perfType.trans),
+      modifier = "slist-light--winners",
     )(
-      List(fws.yearly, fws.monthly, fws.custom).flatten.map(freqWinner),
+      List(fws.yearly, fws.monthly, fws.custom).flatten.map(winnerRow),
     )
 
   def apply(winners: lila.tournament.AllWinners)(implicit ctx: Context) =

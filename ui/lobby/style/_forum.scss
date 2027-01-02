@@ -2,20 +2,17 @@
 @use 'local';
 
 .lobby__forum {
+  --slist-light-cols: minmax(0, 1fr) fit-content(40%);
+
   .excerpt {
     display: none;
   }
 
   @include breakpoint.breakpoint(local.$mq-col2) {
-    td.name {
-      width: auto;
-      max-width: 32ch;
-    }
+    --slist-light-cols: fit-content(32ch) minmax(0, 1fr) fit-content(21ch);
 
     .excerpt {
-      display: table-cell;
-      width: 100%;
-      max-width: 0;
+      display: block;
     }
   }
 }

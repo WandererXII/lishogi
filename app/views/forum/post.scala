@@ -12,23 +12,24 @@ import lila.forum.Post
 object post {
 
   def recent(posts: List[lila.forum.MiniForumPost])(implicit ctx: Context) =
-    table(cls := "posts slist slist-compact")(
+    frag(
       posts map { p =>
-        val url = routes.ForumPost.redirect(p.postId)
-        tr(
-          td(cls := "name")(
-            a(
-              cls      := "text",
-              dataIcon := p.isTeam.option(Icons.banner),
-              href     := url,
-              title    := p.topicName,
-            )(
-              shorten(p.topicName, 30),
-            ),
+        a(cls := "slist-light__row", href := routes.ForumPost.redirect(p.postId))(
+          span(
+            cls      := "text",
+            dataIcon := p.isTeam.option(Icons.banner),
+            title    := p.topicName,
+          )(
+            shorten(p.topicName, 30),
           ),
-          td(cls := "excerpt")(ctx.isAuth option a(href := url)(shorten(p.text, 70))),
-          td(momentFromNow(p.createdAt)),
-          td(showUsernameById(p.userId, withOnline = false, withTooltip = false)),
+          span(cls := "excerpt")(ctx.isAuth option shorten(p.text, 70)),
+          showUsernameById(
+            p.userId,
+            withOnline = false,
+            withTooltip = false,
+            withFlag = false,
+            withLink = false,
+          ),
         )
       },
     )

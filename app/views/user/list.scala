@@ -37,9 +37,9 @@ object list {
           div(cls := "community")(
             bits.leaderboard(h2(trans.onlinePlayers()))(
               online map { u =>
-                tr(
-                  td(cls := "name")(showUsername(u)),
-                  td(showBestPerf(u)),
+                a(cls := "slist-light__row", href := userUrl(u.username, mod = false))(
+                  showUsername(u, withLink = false),
+                  span(showBestPerf(u)),
                 )
               },
             ),
@@ -64,16 +64,9 @@ object list {
     bits.leaderboard(
       h2(cls := "text", dataIcon := Icons.trophy)(trans.tournamentWinners()),
       routes.Tournament.leaderboard.some,
+      modifier = "slist-light--winners",
     )(
-      winners take 10 map { w =>
-        val name = w.trans
-        tr(
-          td(showUsernameById(w.userId.some)),
-          td(cls := "name")(
-            a(title := name, href := routes.Tournament.show(w.tourId))(name),
-          ),
-        )
-      },
+      winners take 10 map views.html.tournament.leaderboard.winnerRow,
     )
 
   private def userTopPerf(users: List[User.LightPerf], perfType: PerfType)(implicit lang: Lang) =
@@ -82,9 +75,9 @@ object list {
       routes.User.topNb(200, perfType.key).some,
     )(
       users map { l =>
-        tr(
-          td(cls := "name")(showUsernameLight(l.user, rating = l.rating.some)),
-          td(l.rating),
+        a(cls := "slist-light__row", href := userUrl(l.user.name, mod = false))(
+          showUsernameLight(l.user, rating = l.rating.some, withLink = false),
+          span(l.rating),
         )
       },
     )
@@ -94,9 +87,9 @@ object list {
       h2(cls := "text", dataIcon := Icons.challenge)(trans.activePlayers()),
     )(
       users map { u =>
-        tr(
-          td(cls := "name")(showUsernameLight(u.user)),
-          td(title := trans.gamesPlayed.txt())(s"#${u.count.localize}"),
+        a(cls := "slist-light__row", href := userUrl(u.user.name, mod = false))(
+          showUsernameLight(u.user, withLink = false),
+          span(title := trans.gamesPlayed.txt())(s"#${u.count.localize}"),
         )
       },
     )
